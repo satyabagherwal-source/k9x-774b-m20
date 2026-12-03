@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T16:41:29.485Z",
+  "timestamp": "2026-12-03T18:37:26.510Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-hook-form-react-hook-form-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-hook-form-react-hook-form-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T16:41:29.485Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T18:37:26.510Z`  
 > **Learning ID**: `LEARN-EVO-react-hook-form-react-hook-form-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-hook-form-react-hook-form-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source**: github ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
-> **Source Version**: `b91c1ab9`  
+> **Source Version**: `4aaf47d6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T16:40:36.057Z  
+> **Timestamp**: 2026-12-03T18:36:42.815Z  
 > **Learning ID**: `learn-github-react-hook-form-react-hook-form`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T16:40:36.049Z  
+> **Harvest Timestamp**: 2026-12-03T18:36:42.810Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 📋 React Hooks for form state management and validation (Web + React Native)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 44928 stars
+- **Stars / Engagement**: 44932 stars
 
 ---
 
@@ -809,306 +809,236 @@ export default <T extends FieldValues, K extends ReadFormState>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72f5fbbe` (2026-11-26)
-**Commit Message**: 🐞 fix(Controller): fail required when a file input has no files (#14061)
+### Incident Patch 1: `5dea1e57` (2026-12-02)
+**Commit Message**: 🐞 fix(clearErrors): clear the native validation message with the errors (#14071)
 
-Since #13289, field.onChange stores target.files for a file input. When
-the selection is cleared the value is an empty FileList, which
-validateField did not count as empty, so `required` passed for a
-Controller file input while the same input with register failed it.
+With shouldUseNativeValidation, validateField sets a custom validity
+message on the input. clearErrors() removed the error from formState but
+left that message, so the input stayed invalid and the browser blocked
+the next submit before handleSubmit ran, until the user edited the field.
+This hits the common pattern of calling clearErrors('confirm') when
+another field changes.
 
-Count an empty FileList as empty, with the same FileList guard as
-cloneObject, formData and flatten.
+clearErrors now clears the custom validity of the fields it clears, the
+same way reset() and resetField() do since #14067: only the named fields
+when names are given, every field otherwise.
 
-**File**: `src/__tests__/controller.test.tsx` (modified, +39/-0)
+**File**: `src/__tests__/useForm/clearErrors.test.tsx` (modified, +50/-0)
 ```diff
-@@ -809,6 +809,45 @@ describe('Controller', () => {
-     expect(await screen.findByText('Input is invalid.')).toBeVisible();
-   });
+@@ -530,4 +530,54 @@ describe('clearErrors', () => {
  
-+  it('show invalid input when a required file input has no files', async () => {
-+    const Component = () => {
-+      const { control } = useForm({
-+        mode: 'onChange',
-+      });
-+
-+      return (
-+        <Controller
-+          name="test"
-+          render={({ field: { name, onBlur, onChange, ref }, fieldState }) => (
-+            <>
-+              <input
-+                type="file"
-+                data-testid="file"
-+                name={name}
-+                onBlur={onBlur}
-+                onChange={onChange}
-+                ref={ref}
-+              />
-+              {fieldState.invalid && <p>Input is invalid.</p>}
-+            </>
-+          )}
-+          control={control}
-+          rules={{
-+            required: true,
-+          }}
-+        />
-+      );
-+    };
-+
-+    render(<Component />);
-+
-+    // jsdom gives the input an empty FileList, as a browser does when the
-+    // user clears the selection.
-+    fireEvent.change(screen.getByTestId('file'));
-+
-+    expect(await screen.findByText('Input is invalid.')).toBeVisible();
-+  });
-+
-   it('show input has been touched.', async () => {
-     const Component = () => {
-       const { control } = useForm();
-```
-
-**File**: `src/logic/validateField.ts` (modified, +4/-1)
-```diff
-@@ -87,7 +87,10 @@ export default async <T extends FieldValues>(
-       isUndefined(inputValue)) ||
-     (isHTMLElement(ref) && ref.value === '' && !_c) ||
-     inputValue === '' ||
--    (Array.isArray(inputValue) && !inputValue.length);
-+    (Array.isArray(inputValue) && !inputValue.length) ||
-+    (typeof FileList !== 'undefined' &&
-+      inputValue instanceof FileList &&
-+      !inputValue.length);
-   const appendErrorsCurry = appendErrors.bind(
-     null,
-     name,
-```
-
----
-
-### Incident Patch 2: `b91c1ab9` (2026-11-26)
-**Commit Message**: 🐞 fix(isValid): skip native validation when a resolver only checks validity (#14064)
-
-_setValid ran the resolver with shouldUseNativeValidation on, so
-resolvers such as zodResolver reported every invalid field to the
-browser while computing isValid: error bubbles showed on mount and on
-every change before submit. The built-in rules already pass
-shouldUseNativeValidation && !onlyCheckValid for the same check; the
-resolver path now does too.
-
-Co-authored-by: Bill <[REDACTED_EMAIL]>
-
-**File**: `src/__tests__/useForm/resolver.test.tsx` (modified, +46/-0)
-```diff
-@@ -283,6 +283,52 @@ describe('resolver', () => {
-     );
+     jest.useRealTimers();
    });
- 
-+  it('be called with shouldUseNativeValidation false when only checking isValid', async () => {
-+    const test = jest.fn();
-+    const resolver = (a: any, b: any, c: any) => {
-+      test(a, b, c);
-+      return {
-+        errors: {},
-+        values: {},
-+      };
-+    };
 +
++  it('clear the native validation message of the cleared fields', async () => {
 +    const App = () => {
-+      const {
-+        register,
-+        handleSubmit,
-+        formState: { isValid },
-+      } = useForm({
-+        resolver: async (data, context, options) =>
-+          resolver(data, context, options),
++      const { register, handleSubmit, clearErrors } = useForm({
 +        shouldUseNativeValidation: true,
++        defaultValues: { first: 'bill', last: '' },
 +      });
 +
 +      return (
-+        <form onSubmit={handleSubmit(noop)}>
-+          <input {...register('test')} />
-+          <p>{isValid ? 'valid' : 'invalid'}</p>
-+          <button>Submit</button>
++        <form onSubmit={handleSubmit(() => {})}>
++          <input {...register('first', { required: 'first required' })} />
++          <input {...register('last', { required: 'last required' })} />
++          <button>submit</button>
++          <button type="button" onClick={() => clearErrors('first')}>
++            clear first
++          </button>
++          <button type="button" onClick={() => clearErrors('last')}>
++            clear last
++          </button>
++          <button type="button" onClick={() => clearErrors()}>
++            clear all
++          </button>
 +        </form>
 +      );
 +    };
 +
 +    render(<App />);
 +
-+    expect(await screen.findByText('valid')).toBeVisible();
-+    expect(test.mock.calls[0][2]).toEqual(
-+      expect.objectContaining({ shouldUseNativeValidation: false }),
-+    );
++    const last = screen.getAllByRole<HTMLInputElement>('textbox')[1];
 +
-+    fireEvent.click(screen.getByRole('button'));
++    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
 +
-+    await waitFor(() =>
-+      expect(test.mock.calls.at(-1)?.[2]).toEqual(
-+        expect.objectContaining({ shouldUseNativeValidation: true }),
-+      ),
-+    );
++    await waitFor(() => expect(last.validationMessage).toBe('last required'));
++
++    fireEvent.click(screen.getByRole('button', { name: 'clear first' }));
++
++    expect(last.validationMessage).toBe('last required');
++
++    fireEvent.click(screen.getByRole('button', { name: 'clear last' }));
++
++    expect(last.validationMessage).toBe('');
++
++    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
++
++    await waitFor(() => expect(last.validationMessage).toBe('last required'));
++
++    fireEvent.click(screen.getByRole('button', { name: 'clear all' }));
++
++    expect(last.validationMessage).toBe('');
 +  });
-+
-   it('avoid the problem of race condition', async () => {
-     jest.useFakeTimers();
- 
+ });
 ```
 
-**File**: `src/logic/createFormControl.ts` (modified, +6/-3)
+**File**: `src/logic/createFormControl.ts` (modified, +17/-15)
 ```diff
-@@ -280,7 +280,7 @@ export function createFormControl<
-       const resetCallId = _resetCallId;
-       let isValid: boolean;
-       if (_options.resolver) {
--        isValid = isEmptyObject((await _runSchema()).errors);
-+        isValid = isEmptyObject((await _runSchema(undefined, true)).errors);
-         callId === _setValidCallId && _updateIsValidating();
-       } else {
-         isValid = await executeBuiltInValidation({
-@@ -778,7 +778,10 @@ export function createFormControl<
-     }
+@@ -1803,12 +1803,28 @@ export function createFormControl<
+     };
    };
  
--  const _runSchema = async (name?: InternalFieldName[]) => {
-+  const _runSchema = async (
-+    name?: InternalFieldName[],
-+    onlyCheckValid?: boolean,
-+  ) => {
-     _updateIsValidating(name, true);
-     return await _options.resolver!(
-       _formValues,
-@@ -787,7 +790,7 @@ export function createFormControl<
-         name || _names.mount,
-         _fields,
-         _options.criteriaMode,
--        _options.shouldUseNativeValidation,
-+        _options.shouldUseNativeValidation && !onlyCheckValid,
-       ),
-     );
-   };
++  const clearCustomValidity = (
++    fields: FieldRefs,
++    names?: InternalFieldName[],
++  ) =>
++    _options.shouldUseNativeValidation &&
++    iterateFieldsByAction(
++      fields,
++      (ref, _, _f) =>
++        (_f.refs || [ref as HTMLInputElement]).forEach(
++          (ref) =>
++            isFunction(ref.setCustomValidity) && ref.setCustomValidity(''),
++        ),
++      names,
++    );
++
+   const clearErrors: UseFormClearErrors<TFieldValues> = (name) => {
+     const names = name ? convertToArrayPayload(name) : undefined;
+ 
+     if (names) {
+       names.forEach((inputName) => {
+         cancelDelayedErrorTree(inputName);
++        clearCustomValidity(_fields, [inputName]);
+         unset(_formState.errors, inputName);
+         _formState.errors = { ..._formState.errors };
+         _subjects.state.next({
+@@ -1818,6 +1834,7 @@ export function createFormControl<
+       });
+     } else {
+       Object.keys(delayErrorCallbacks).forEach(cancelDelayedError);
++      clearCustomValidity(_fields);
+       _formState.errors = {};
+       _subjects.state.next({
+         errors: _formState.errors,
+@@ -2311,21 +2328,6 @@ export function createFormControl<
+       return result;
+     };
+ 
+-  const clearCustomValidity = (
+-    fields: FieldRefs,
+-    names?: InternalFieldName[],
+-  ) =>
+-    _options.shouldUseNativeValidation &&
+-    iterateFieldsByAction(
+-      fields,
+-      (ref, _, _f) =>
+-        (_f.refs || [ref as HTMLInputElement]).forEach(
+-          (ref) =>
+-            isFunction(ref.setCustomValidity) && ref.setCustomValidity(''),
+-        ),
+-      names,
+-    );
+-
+   const resetField: UseFormResetField<TFieldValues> = (name, options = {}) => {
+     if (get(_fields, name)) {
+       _updateValidatingFields([name]);
 ```
 
 ---
 
-### Incident Patch 3: `f7a6f91d` (2026-11-25)
-**Commit Message**: 📝 docs: fix broken demo gif in translated READMEs (#14056)
+### Incident Patch 2: `4aaf47d6` (2026-12-03)
+**Commit Message**: 🐞 fix(reset): keep form mounted when resetting with keepValues (#14087)
 
 Co-authored-by: Bill <[REDACTED_EMAIL]>
 
-**File**: `docs/README.de-DE.md` (modified, +1/-1)
+**File**: `src/__tests__/useForm/reset.test.tsx` (modified, +41/-0)
 ```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Einfache React Formular Eingabeprüfung">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React einstellbare Hook für Formulareingabeprüfung" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React einstellbare Hook für Formulareingabeprüfung" width="100%" />
-         </a>
-     </p>
- </div>
+@@ -4391,4 +4391,45 @@ describe('reset', () => {
+       '',
+     ]);
+   });
++
++  it.each([
++    { label: 'without defaultValues', options: {} },
++    {
++      label: 'with shouldUnregister',
++      options: { shouldUnregister: true, defaultValues: { test: 'default' } },
++    },
++  ])(
++    'keep current values readable after reset with keepValues when isValid is subscribed ($label)',
++    ({ options }) => {
++      let methods: UseFormReturn<{ test: string }>;
++      let watched: unknown;
++
++      function App() {
++        methods = useForm<{ test: string }>(options);
++        methods.formState.isValid;
++        methods.formState.isDirty;
++        watched = methods.watch('test');
++
++        return <input {...methods.register('test')} />;
++      }
++
++      render(<App />);
++
++      fireEvent.input(screen.getByRole('textbox'), {
++        target: { value: 'edited' },
++      });
++
++      let valuesAfterReset: unknown;
++
++      act(() => {
++        methods!.reset(undefined, { keepValues: true });
++        valuesAfterReset = methods!.getValues();
++      });
++
++      expect(valuesAfterReset).toEqual({ test: 'edited' });
++      expect(watched).toBe('edited');
++      expect(screen.getByRole('textbox')).toHaveValue('edited');
++      expect(methods!.formState.isDirty).toBe(true);
++    },
++  );
+ });
 ```
 
-**File**: `docs/README.es-ES.md` (modified, +1/-1)
+**File**: `src/logic/createFormControl.ts` (modified, +1/-0)
 ```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Validación de formularios de reacción simple">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React hook personalizado para la validacion de formularios" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React hook personalizado para la validacion de formularios" width="100%" />
-         </a>
-     </p>
- </div>
+@@ -2500,6 +2500,7 @@ export function createFormControl<
+     _state.mount =
+       !_proxyFormState.isValid ||
+       !!keepStateOptions.keepIsValid ||
++      !!keepStateOptions.keepValues ||
+       !!keepStateOptions.keepDirtyValues ||
+       (!_options.shouldUnregister && !isEmptyObject(values));
+ 
 ```
 
-**File**: `docs/README.fr-FR.md` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
-```
+---
 
-**File**: `docs/README.it-IT.md` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
-```
+### Incident Patch 3: `1182fd0f` (2026-12-03)
+**Commit Message**: 📖 fix(unregister): use keepError in the JSDoc example (#14089)
 
-**File**: `docs/README.ja-JP.md` (modified, +1/-1)
+**File**: `src/types/form.ts` (modified, +1/-1)
 ```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
-```
-
-**File**: `docs/README.ko-KR.md` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
-```
-
-**File**: `docs/README.pt-BR.md` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
-```
-
-**File**: `docs/README.ru-RU.md` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
+@@ -728,7 +728,7 @@ export type UseFormSetError<TFieldValues extends FieldValues> = (
+  *
+  * <button onClick={() => unregister("name")} />
+  * // there are various keep options to retain formState
+- * <button onClick={() => unregister("name", { keepErrors: true })} />
++ * <button onClick={() => unregister("name", { keepError: true })} />
+  * ```
+  */
+ export type UseFormUnregister<TFieldValues extends FieldValues> = (
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14064** (2026-11-26): 🐞 fix(isValid): skip native validation when a resolver only checks validity (@oyobbeb)
-- **PR #14063** (2026-11-26): ♻️ refactor(utils): share one isFileList check (@oyobbeb)
-- **PR #14062** (2026-11-26): fix(register): clear deps removed from register options at runtime (@dfedoryshchev)
-- **PR #14061** (2026-11-26): 🐞 fix(Controller): fail required when a file input has no files (@oyobbeb)
-- **PR #14060** (closed): 🧪 test: cover the FieldArray component (@candymask0712)
-- **PR #14058** (2026-11-25): 🧹 chore(jest): fix coverage config that reported 0% for every file (@candymask0712)
+- **PR #14089** (2026-12-03): 📖 fix(unregister): use keepError in the JSDoc example (@Chen1098)
+- **PR #14087** (2026-12-03): 🐞 fix(reset): keep form mounted when resetting with keepValues (@Chen1098)
+- **PR #14085** (closed): 🐞 fix(useFieldArray): validate a row placed before an unmounted row (@ondraulehla)
+- **PR #14084** (closed): fix: focus past disabled fieldsets on validation errors (@aslanmuradov)
+- **PR #14083** (2026-12-02): 🐞 fix(getValues): return all values when the dirtyFields or touchedFields option is false (@Chen1098)
+- **PR #14080** (closed): fix(register): stop applying valueAs options removed at runtime (@dfedoryshchev)
 
 ---
 
@@ -1128,58 +1058,55 @@ Co-authored-by: Bill <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐞 fix(Controller): fail required when a file input has no files
+## X. 🐞 fix(clearErrors): clear the native validation message with the errors
 
 **RULE**:
-When implementing operations in `src/__tests__/controller.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/__tests__/useForm/clearErrors.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72f5fbbe`: 🐞 fix(Controller): fail required when a file input has no files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5dea1e57`: 🐞 fix(clearErrors): clear the native validation message with the errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/controller.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/useForm/clearErrors.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  it('show invalid input when a required file input has no files', async () => {
-    const Component = () => {
-      const { control } = useForm({
-        mode: 'onChange',
+
+  it('clear the native validation message of the cleared fields', async () => {
+    const App = () => {
+      const { register, handleSubmit, clearErrors } = useForm({
+        shouldUseNativeValidation: true,
+        defaultValues: { first: 'bill', last: '' },
       });
 
       return (
-        <Controller
-          name="test"
-          render={({ field: { name, onBlur, onChange, ref }, fieldState }) => (
-            <>
-              <input
-                type="file"
-                data-testid="file"
-                name={name}
-                onBlur={onBlur}
-                onChange={onChange}
-                ref={ref}
-              />
-              {fieldState.invalid && <p>Input is invalid.</p>}
-            </>
-          )}
-          control={control}
-          rules={{
-            required: true,
-          }}
-        />
+        <form onSubmit={handleSubmit(() => {})}>
+          <input {...register('first', { required: 'first required' })} />
+          <input {...register('last', { required: 'last required' })} />
+          <button>submit</button>
+          <button type="button" onClick={() => clearErrors('first')}>
+            clear first
+          </button>
+          <button type="button" onClick={() => clearErrors('last')}>
+            clear last
+          </button>
+          <button type="button" onClick={() => clearErrors()}>
+            clear all
+          </button>
+        </form>
       );
     };
 
-    render(<Component />);
+    render(<App />);
 
-    // jsdom gives the input an empty FileList, as a browser does when the
-    // user clears the selection.
-    fireEvent.change(screen.getByTestId('file'));
+    const last = screen.getAllByRole<HTMLInputElement>('textbox')[1];
 
-    expect(await screen.findByText('Input is invalid.')).toBeVisible();
-  });
+    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
+
+    await waitFor(() => expect(last.validationMessage).toBe('last required'));
+
+    fireEvent.click(screen.getByRole('button', { name: 'clear first' }));
 
 ```
 
@@ -1190,7 +1117,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72f5fbbe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5dea1e57` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

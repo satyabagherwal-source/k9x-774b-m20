@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T18:26:57.705Z",
+  "last_updated": "2026-12-03T18:36:48.976Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3426,14 +3426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-hook-form-react-hook-form",
-      "content_hash": "7543d33d0a748f3f8327a01a46ff8aa6b6c0c93333dfe3752f1f34f5f53e2ee1",
-      "verified_at": "2026-11-28T22:47:13.170Z",
+      "content_hash": "bc99b9cba8730dd5757b83589a4b259af1627a155cd16b621987d983af983647",
+      "verified_at": "2026-12-03T18:36:44.257Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T22:47:13.170Z"
+      "last_updated": "2026-12-03T18:36:44.257Z"
     },
     "higress-group/higress": {
       "repository": "higress-group/higress",
@@ -4131,14 +4131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ajeetdsouza-zoxide",
-      "content_hash": "141b5c74dd4bbff00fd9d113af8d645a5c342edbec5b8a9e84c9d658d605fb2b",
-      "verified_at": "2026-12-02T16:04:55.233Z",
+      "content_hash": "32643f5dfcf89d070037f84acd4dd1c2a4988ffa03f590acf2d58102f879a66b",
+      "verified_at": "2026-12-03T18:36:38.164Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T16:04:55.233Z"
+      "last_updated": "2026-12-03T18:36:38.165Z"
     },
     "react-native-elements/react-native-elements": {
       "repository": "react-native-elements/react-native-elements",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "31598930b79bce986411f1f7b44c3e510c5a35868b3a993c863572bf2ab69371",
-      "verified_at": "2026-12-02T23:08:27.256Z",
+      "content_hash": "188504c51971fcd4fab1952986a5820267b3d2fab1a5f9aa8bd2b378a75f37ba",
+      "verified_at": "2026-12-03T18:36:48.975Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T23:08:27.256Z"
+      "last_updated": "2026-12-03T18:36:48.975Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -15861,14 +15861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-flint-gguf",
-      "content_hash": "cefacec86c85aaa6fe27d6a7f8d1997d91bc460e7a3a5e08db9aa9b7faa095a8",
-      "verified_at": "2026-11-28T21:49:50.167Z",
+      "content_hash": "3f44a4f0087252bcffe2f556c6de19fa0d05db98ce5a83651116461d979150cd",
+      "verified_at": "2026-12-03T18:36:36.982Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:49:50.167Z"
+      "last_updated": "2026-12-03T18:36:36.982Z"
     },
     "gauthierpiarrette/highball": {
       "repository": "gauthierpiarrette/highball",

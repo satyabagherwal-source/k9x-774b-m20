@@ -15766,3 +15766,8 @@
 | `CYCLE-20261203-ZFLM` | `2026-12-03T18:26:51.706Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12068` | Yes (`caeb18f5...`) |
 | `CYCLE-20261203-ZIH7` | `2026-12-03T18:26:55.435Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12069` | Yes (`526df989...`) |
 | `CYCLE-20261203-ZK7V` | `2026-12-03T18:26:57.691Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12070` | Yes (`11e8bc2b...`) |
+| `CYCLE-20261203-BZ6V` | `2026-12-03T18:36:36.967Z` | `unsloth/flint-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md` | Yes (`3f44a4f0...`) |
+| `CYCLE-20261203-C025` | `2026-12-03T18:36:38.093Z` | `ajeetdsouza/zoxide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md` | Yes (`32643f5d...`) |
+| `CYCLE-20261203-C4SY` | `2026-12-03T18:36:44.242Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12071` | Yes (`bc99b9cb...`) |
+| `CYCLE-20261203-C8G2` | `2026-12-03T18:36:48.962Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12072` | Yes (`188504c5...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T18:37:26.178Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-2F4C5675` [Domain H] | Yes (`d4a0c302...`) |

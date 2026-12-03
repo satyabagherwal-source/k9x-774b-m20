@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T18:27:04.987Z",
+  "last_updated": "2026-12-03T18:37:27.195Z",
   "total_verified_learnings": 9202,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29902,
+  "total_items": 29908,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115089,10 +115089,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "repository": "react-hook-form/react-hook-form",
-      "source_version": "b91c1ab9",
-      "content_hash": "fafe90e4f47423d46b64e017d950a79c89a8ce7885c66511dbd299d12df0eb23",
+      "source_version": "4aaf47d6",
+      "content_hash": "dbf1ea4e206a728bbc1f265c72397af3f194ae8c0ebf7a10131a03316820197f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T16:40:38.327Z"
+      "persisted_at": "2026-12-03T18:36:44.770Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-hook-form-react-hook-for": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-hook-form-react-hook-for",
@@ -115102,9 +115102,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-hook-form-react-hook-form-learnings",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "e33bc01dde38b4e88bead144ba376c9d57410545df758ac5dc913c0b036b14bc",
+      "content_hash": "ab90f28af23e222439b223f70502ad8f748b069b275cfa063853725eec4bc1d5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:47:56.498Z"
+      "persisted_at": "2026-12-03T18:37:27.195Z"
     },
     "RULE-2": {
       "learning_id": "RULE-2",
@@ -216153,8 +216153,8 @@
       "slug": "temporalio-temporal",
       "platform": "github",
       "source_url": "https://github.com/temporalio/temporal",
-      "source_version": "6123f9ee",
-      "content_hash": "31598930b79bce986411f1f7b44c3e510c5a35868b3a993c863572bf2ab69371",
+      "source_version": "624f45c6",
+      "content_hash": "188504c51971fcd4fab1952986a5820267b3d2fab1a5f9aa8bd2b378a75f37ba",
       "dossier_path": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "promoted_rules": [
@@ -216232,6 +216232,11 @@
           "number": 11854,
           "title": "Send worker heartbeats to worker state machine",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12072,
+          "title": "scheduler migration data transforms",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216239,7 +216244,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T23:08:26.867Z",
+      "verified_at": "2026-12-03T18:36:48.661Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216293,10 +216298,10 @@
       "relative_path": "08_VERIFICATION/temporalio-temporal-verification-protocol-empirical-defect-shield-for-temporalio.md",
       "title": "Verification Protocol: Empirical Defect Shield for temporalio/temporal",
       "repository": "temporalio/temporal",
-      "source_version": "6123f9ee",
-      "content_hash": "edce218efc356f2bd1bc243d5d6b1cd7d2474224b0fecc85e0b01861f63e09ef",
+      "source_version": "624f45c6",
+      "content_hash": "dcc9d570a6abb273cf7a66c83631c4daa365961cb8c2593e6b76c834d0b9abca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:08:28.340Z"
+      "persisted_at": "2026-12-03T18:36:49.766Z"
     },
     "learn-github-alibaba-zvec": {
       "learning_id": "learn-github-alibaba-zvec",
@@ -251082,10 +251087,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "repository": "temporalio/temporal",
-      "source_version": "6123f9ee",
-      "content_hash": "e6d4cfaddaddbe284b337e8051ca80b6f902f0dd8c2bb9ed415362e53fb87b42",
+      "source_version": "624f45c6",
+      "content_hash": "60032695cdf5fc2519eedb785013df4b615c75fda2a9483453a5799872521156",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T23:08:28.024Z"
+      "persisted_at": "2026-12-03T18:36:49.527Z"
     },
     "rule-7277": {
       "learning_id": "rule-7277",
@@ -281097,8 +281102,8 @@
       "slug": "react-hook-form-react-hook-form",
       "platform": "github",
       "source_url": "https://github.com/react-hook-form/react-hook-form",
-      "source_version": "170a9e75",
-      "content_hash": "7543d33d0a748f3f8327a01a46ff8aa6b6c0c93333dfe3752f1f34f5f53e2ee1",
+      "source_version": "4aaf47d6",
+      "content_hash": "bc99b9cba8730dd5757b83589a4b259af1627a155cd16b621987d983af983647",
       "dossier_path": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "promoted_rules": [
@@ -281136,6 +281141,11 @@
           "number": 11165,
           "title": "🐞 fix(reset): clear the native validation message with the errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12071,
+          "title": "🐞 fix(clearErrors): clear the native validation message with the errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281143,7 +281153,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:47:12.915Z",
+      "verified_at": "2026-12-03T18:36:43.943Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281392,9 +281402,9 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "47e4739c9192d6c16b2cb41a5016d712c05d350f69680161aa79c0c5045cee7d",
+      "content_hash": "e5e8280c04621cf8b930389e695879e28a0f0cdea990710a1b50bf2ecb966138",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T16:41:29.995Z"
+      "persisted_at": "2026-12-03T18:37:26.930Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-react-hook-form-react-hook-form-lea": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-react-hook-form-react-hook-form-lea",
@@ -287232,7 +287242,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/flint-GGUF",
       "source_version": "hf-unsloth-flint-gguf",
-      "content_hash": "cefacec86c85aaa6fe27d6a7f8d1997d91bc460e7a3a5e08db9aa9b7faa095a8",
+      "content_hash": "3f44a4f0087252bcffe2f556c6de19fa0d05db98ce5a83651116461d979150cd",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md",
       "promoted_rules": [],
@@ -287241,7 +287251,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:49:49.796Z",
+      "verified_at": "2026-12-03T18:36:36.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287258,9 +287268,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/flint-GGUF Core Invariants",
       "repository": "unsloth/flint-GGUF",
       "source_version": "hf-unsloth-flint-gguf",
-      "content_hash": "a62922c9d184b928d2960d1fdc040cda05ba09a18e50973e4fefcc2eeb650142",
+      "content_hash": "78be55f31e1c1a95c4637d3de91998d16c79f33e9e495028b2983eb9883d4fec",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T21:49:50.484Z"
+      "persisted_at": "2026-12-03T18:36:37.246Z"
     },
     "rule-9016": {
       "learning_id": "rule-9016",
@@ -287332,9 +287342,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-flint-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-flint-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb8009ab070a18f02e4d0d9af5085bba4957d5df66e92d08837e5110fe379850",
+      "content_hash": "016e568013c0b0e1bbae0d22c94db6894342ee65a37511889d28a43739145499",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T21:50:08.862Z"
+      "persisted_at": "2026-12-03T18:36:54.966Z"
     },
     "learn-huggingface-minimaxai-minimax-m3-1-flash": {
       "learning_id": "learn-huggingface-minimaxai-minimax-m3-1-flash",
@@ -299383,8 +299393,8 @@
       "slug": "ajeetdsouza-zoxide",
       "platform": "github",
       "source_url": "https://github.com/ajeetdsouza/zoxide",
-      "source_version": "833b5354",
-      "content_hash": "141b5c74dd4bbff00fd9d113af8d645a5c342edbec5b8a9e84c9d658d605fb2b",
+      "source_version": "155acd3c",
+      "content_hash": "32643f5dfcf89d070037f84acd4dd1c2a4988ffa03f590acf2d58102f879a66b",
       "dossier_path": "07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
       "promoted_rules": [
@@ -299419,7 +299429,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T16:04:54.876Z",
+      "verified_at": "2026-12-03T18:36:37.756Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299461,10 +299471,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ajeetdsouza-zoxide-technical-construction-intelligence-ajeetdsouza-zoxide-core-i.md",
       "title": "Technical Construction Intelligence: ajeetdsouza/zoxide Core Invariants",
       "repository": "ajeetdsouza/zoxide",
-      "source_version": "833b5354",
-      "content_hash": "554151177b9f7b5f104cf9d4f2f2cc39f70a2c76c2a722957e9856ad9cdd6054",
+      "source_version": "155acd3c",
+      "content_hash": "4e5312f0dada093876a13a7c6f7fa34a6c42bcac13bb84bb5e939bcb8c3670de",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T16:04:55.796Z"
+      "persisted_at": "2026-12-03T18:36:38.713Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide",
@@ -299473,10 +299483,10 @@
       "relative_path": "08_VERIFICATION/ajeetdsouza-zoxide-verification-protocol-empirical-defect-shield-for-ajeetdsouza.md",
       "title": "Verification Protocol: Empirical Defect Shield for ajeetdsouza/zoxide",
       "repository": "ajeetdsouza/zoxide",
-      "source_version": "833b5354",
-      "content_hash": "e2f0ecbd289755ed5736aa55679e69a342b7d697529716f898a5125c07fcacd3",
+      "source_version": "155acd3c",
+      "content_hash": "9e6b35be111af37db9007962a78a445cf5d19bfd3f10cd5d8e118ad8978c70a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:04:56.041Z"
+      "persisted_at": "2026-12-03T18:36:38.975Z"
     },
     "rule-9220": {
       "learning_id": "rule-9220",
@@ -299524,9 +299534,9 @@
       "title": "Technical Construction Intelligence: ajeetdsouza-zoxide-learnings Core Invariants",
       "repository": "ajeetdsouza-zoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0cd8b7aeefcdc5319fa1d3f995b9fa523eed5bd198231caf4be8773acf4ca3d",
+      "content_hash": "2a041586c12ed6f63e9b5755837e8a38d849b14ba04fb508d43084805cbea0ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T16:05:07.750Z"
+      "persisted_at": "2026-12-03T18:36:54.174Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide-learnings",
@@ -299536,9 +299546,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ajeetdsouza-zoxide-learnings",
       "repository": "ajeetdsouza-zoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8f1d3fbbc762f97cdfe320f6bb6647304e86c053786a8df9b9ed10f8d612415",
+      "content_hash": "f1676658e04b21e6cc4c91b663c20cca0b59991f272a9e7f19f9ca0af0d91fc1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:05:08.036Z"
+      "persisted_at": "2026-12-03T18:36:54.431Z"
     },
     "rule-9221": {
       "learning_id": "rule-9221",
@@ -413860,6 +413870,82 @@
       "content_hash": "775c893e515d733f6c4299cf8f559792cf40e5d41e311b584e6c018943e2072c",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T18:26:57.951Z"
+    },
+    "candidate_directive-v0-11-0": {
+      "item_id": "candidate_directive-v0-11-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C0C8-v0-11-0.md",
+      "title": "v0.11.0",
+      "repository": "ajeetdsouza/zoxide",
+      "source_version": "155acd3c",
+      "content_hash": "2dec03d45baccc1a6ed5b55f5e1ab6d77cee9a3df0a67c88defd83db8d89b3b9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T18:36:38.457Z"
+    },
+    "rule-12071": {
+      "learning_id": "rule-12071",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12071,
+      "title": "🐞 fix(clearErrors): clear the native validation message with the errors",
+      "source_url": "https://github.com/react-hook-form/react-hook-form",
+      "source_version": "4aaf47d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:36:43.943Z"
+    },
+    "candidate_directive-fix-clearerrors-clear-the-native-validation-message-with-the-errors": {
+      "item_id": "candidate_directive-fix-clearerrors-clear-the-native-validation-message-with-the-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D1J6-fix-clearerrors-clear-the-native-validation-message-with-the-errors.md",
+      "title": "🐞 fix(clearErrors): clear the native validation message with the errors",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d79636dc5e9ca01ed79f14fa6432f9a93fd4b22486fc291f8782e1a6276cd8a2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T18:37:26.659Z"
+    },
+    "rule-12072": {
+      "learning_id": "rule-12072",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12072,
+      "title": "scheduler migration data transforms",
+      "source_url": "https://github.com/temporalio/temporal",
+      "source_version": "624f45c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:36:48.661Z"
+    },
+    "candidate_directive-scheduler-migration-data-transforms": {
+      "item_id": "candidate_directive-scheduler-migration-data-transforms",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C8O0-scheduler-migration-data-transforms.md",
+      "title": "scheduler migration data transforms",
+      "repository": "temporalio/temporal",
+      "source_version": "624f45c6",
+      "content_hash": "52ad70ab9e394e9fbbd3d1537fee30ee2a6cfde85f17de128ee05c18d66ef919",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T18:36:49.252Z"
+    },
+    "candidate_directive-release-v0-11-0": {
+      "item_id": "candidate_directive-release-v0-11-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CC9W-release-v0-11-0.md",
+      "title": "release): v0.11.0",
+      "repository": "ajeetdsouza-zoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad7499b0ee58b786e3aecd98e2bbb6c33dc7b97f5664f6ab481002d03b053898",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T18:36:53.925Z"
     }
   },
   "ai-builder-brain": {

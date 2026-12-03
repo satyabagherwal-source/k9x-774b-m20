@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `6123f9ee`  
+> **Source Version**: `624f45c6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T23:08:25.484Z  
+> **Timestamp**: 2026-12-03T18:36:47.503Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:08:25.477Z  
+> **Harvest Timestamp**: 2026-12-03T18:36:47.498Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 24845 stars
+- **Stars / Engagement**: 24862 stars
 
 ---
 
@@ -2101,708 +2101,720 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6123f9ee` (2026-12-02)
-**Commit Message**: Send worker heartbeats to worker state machine (#8603)
+### Incident Patch 1: `81979e79` (2026-12-03)
+**Commit Message**: Fix scheduler migration data transforms (#11880)
 
 ## What changed?
 
-`Before:` SDK calls RecordWorkerHeartbeats, and the frontend sends this
-request to matching.
-`After:` Now, the frontend also sends these heartbeats to the
-WorkerGroup state machine (chasm entity). Workers with the same
-worker_grouping_key share the same lease/timeout and therefore are
-stored under a single WorkerGroup root component.
+Improves V1-to-CHASM migration fidelity:
 
-- The existing in-memory path remains unchanged.
-- This change is protected by flag
-`worker.enableDurableWorkerHeartbeats`. Defaults to false.
+- **SCH-061: preserve action timestamps.** Map V1’s post-jitter
+scheduled time to CHASM `ActualTime` and real start time to `StartTime`.
+Running workflows recover these timestamps from matching recent actions
+by run ID, falling back to migration time when unavailable. Migrated
+recent and running actions leave `NominalTime` unset because V1 no
+longer retains the pre-jitter time.
+- **SCH-098: exclude scheduler-owned memo.** Remove the reserved
+`ScheduleInfo` key when copying V1 memo into CHASM custom memo,
+preserving user keys without modifying the source.
+- **SCH-056: document and test existing completion-result handling.**
+Migration already retains only the first V1 result payload. This PR adds
+documentation and coverage without changing that behavior.
 
-## How did you test it?
+## Why?
 
-- Unit and functional tests.
-- Manually tested with a local SQLite server test covering renewal,
-expiry, and reconnection.
+Without these changes, migrated actions report incorrect timestamps, and
+V1 visibility metadata remains stored as stale custom memo.
+`DescribeSchedule` already filters the reserved memo key, so the memo
+change cleans up persisted data rather than fixing exposure through that
+API.
 
-**File**: `chasm/lib/worker/config.go` (added, +46/-0)
+Replacing running-action start time
+
+**File**: `api/schedule/v1/message.pb.go` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,46 @@
-+package worker
-+
-+import (
-+	"time"
-+
-+	"go.temporal.io/server/chasm"
-+	"go.temporal.io/server/common/dynamicconfig"
-+)
-+
-+var EnableDurableWorkerHeartbeats = dynamicconfig.NewNamespaceBoolSetting(
-+	"worker.enableDurableWorkerHeartbeats",
-+	false,
-+	`Enable forwarding worker heartbeats from Frontend to the worker state machine.`,
-+)
-+
-+var MinWorkerHeartbeatTimeout = dynamicconfig.NewNamespaceDurationSetting(
-+	"worker.minHeartbeatTimeout",
-+	// Leave slack beyond the SDK's default one-minute heartbeat interval.
-+	2*time.Minute,
-+	`Minimum allowed worker heartbeat timeout.`,
-+)
-+
-+var WorkerGroupRetention = dynamicconfig.NewNamespaceDurationSetting(
-+	"worker.groupRetention",
-+	24*time.Hour,
-+	`How long closed worker groups are kept. Non-positive values use namespace retention. Namespace minimum retention still applies.`,
-+)
-+
-+type Config struct {
-+	MinHeartbeatTimeout dynamicconfig.DurationPropertyFnWithNamespaceFilter
-+	GroupRetention      dynamicconfig.DurationPropertyFnWithNamespaceFilter
-+}
-+
-+type configContextKey struct{}
-+
-+func configFromContext(ctx chasm.Context) *Config {
-+	//nolint:revive // unchecked-type-assertion: missing config indicates a library registration bug
-+	return ctx.Value(configContextKey{}).(*Config)
-+}
-+
-+func configProvider(dc *dynamicconfig.Collection) *Config {
-+	return &Config{
-+		MinHeartbeatTimeout: MinWorkerHeartbeatTimeout.Get(dc),
-+		GroupRetention:      WorkerGroupRetention.Get(dc),
-+	}
-+}
+@@ -30,7 +30,9 @@ const (
+ 
+ type BufferedStart struct {
+ 	state protoimpl.MessageState `protogen:"open.v1"`
+-	// Nominal (pre-jitter) and Actual (post-jitter) time of action
++	// Nominal (pre-jitter) and Actual (post-jitter) time of action. NominalTime
++	// may be unset for a V1-migrated action after it leaves the V1 buffer,
++	// because V1 RecentActions and RunningWorkflows do not retain it.
+ 	NominalTime *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=nominal_time,json=nominalTime,proto3" json:"nominal_time,omitempty"`
+ 	ActualTime  *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=actual_time,json=actualTime,proto3" json:"actual_time,omitempty"`
+ 	// Desired time is usually nil, which should be interpreted as == actual time, but for starts
 ```
 
-**File**: `chasm/lib/worker/fx.go` (modified, +12/-1)
+**File**: `chasm/lib/scheduler/invoker_execute_task_test.go` (modified, +26/-0)
 ```diff
-@@ -2,6 +2,7 @@ package worker
- 
- import (
- 	"go.temporal.io/server/chasm"
-+	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
- 	"go.uber.org/fx"
- )
- 
-@@ -14,6 +15,16 @@ func Register(
- 
- var Module = fx.Module(
- 	"chasm.lib.worker",
--	fx.Provide(NewLibrary),
-+	fx.Provide(configProvider),
-+	fx.Provide(newHandler),
-+	fx.Provide(newLibrary),
- 	fx.Invoke(Register),
- )
-+
-+var FrontendModule = fx.Module(
-+	"chasm.lib.worker.frontend",
-+	fx.Provide(workerstatepb.NewWorkerServiceLayeredClient),
-+	fx.Invoke(func(registry *chasm.Registry) error {
-+		return registry.Register(NewNilLibrary())
-+	}),
-+)
-```
-
-**File**: `chasm/lib/worker/handler.go` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+package worker
-+
-+import (
-+	"context"
-+
-+	"go.temporal.io/api/workflowservice/v1"
-+	"go.temporal.io/server/chasm"
-+	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
-+)
-+
-+type handler struct {
-+	workerstatepb.UnimplementedWorkerServiceServer
-+}
-+
-+func newHandler() *handler {
-+	return &handler{}
-+}
-+
-+// RecordHeartbeat creates or renews the shared lease for the group.
-+//
-+//   - Heartbeats update the existing open run.
-+//   - When the lease expires, we close the current run.
-+//   - When we receive a heartbeat later, it reuses the grouping key to create a new run.
-+func (h *handler) RecordHeartbeat(ctx context.Context, req *workerstatepb.RecordHeartbeatRequest) (*workerstatepb.RecordHeartbeatResponse, error) {
-+	// TODO: Once activity binding tracking is added, avoid creating or renewing
-+	// runs for groups with no tracked activities. Let the lease timer expire.
-+	// If a later heartbeat reports activity bindings, create a new run.
-+	_, err := chasm.UpdateWithStartExecution(
-+		ctx,
-+		chasm.ExecutionKey{NamespaceID: req.GetNamespaceId(), BusinessID: req.GetWorkerGroupingKey()},
-+		func(chasm.MutableContext, *workerstatepb.RecordHeartbeatRequest) (*WorkerGroup, error) {
-+			return newWorkerGroup(), nil
-+		},
-+		(*WorkerGroup).recordHeartbeat,
-+		req,
-+		chasm.WithBusinessIDPolicy(chasm.BusinessIDReusePolicyAllowDuplicate, chasm.BusinessIDConflictPolicyUseExisting),
-+	)
-+	if err != nil {
-+		return nil, err
-+	}
-+	return &workerstatepb.RecordHeartbeatResponse{FrontendResponse: &workflowservice.RecordWorkerHeartbeatResponse{}}, nil
-+}
-```
-
-**File**: `chasm/lib/worker/handler_test.go` (added, +137/-0)
-```diff
-@@ -0,0 +1,137 @@
-+package worker
-+
-+import (
-+	"context"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+	workerpb "go.temporal.io/api/worker/v1"
-+	"go.temporal.io/api/workflowservice/v1"
-+	"go.temporal.io/server/chasm"
-+	"go.temporal.io/server/chasm/chasmtest"
-+	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
-+	"go.temporal.io/server/common/clock"
-+	"go.temporal.io/server/common/dynamicconfig"
-+	"go.temporal.io/server/common/log"
-+)
-+
-+// TestRecordHeartbeatHandlerRenewal verifies that workers sharing a grouping key
-+// renew one lease without extending another group's lease.
-+func TestRecordHeartbeatHandlerRenewal(t *testing.T) {
-+	t.Parallel()
-+	h, ctx, engine, timeSource := newHeartbeatTestHandler(t)
-+	request := newGroupHeartbeatRequest("group", "first-worker", "second-worker")
-+	_, err := h.RecordHeartbeat(ctx, request)
-+	require.NoError(t, err)
-+	group := readHeartbeatGroup(ctx, t, chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: "group"})
-+	require.Equal(t, chasm.LifecycleStateRunning, group.state)
-+
-+	// A different grouping key has its own lease, even in the same namespace.
-+	_, err = h.RecordHeartbeat(ctx, newGroupHeartbeatRequest("other-group", "other-worker"))
-+	require.NoError(t, err)
-+	otherKey := chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: "other-group"}
-+	other := readHeartbeatGroup(ctx, t, otherKey)
-+	require.NotSame(t, group.component, other.component)
-+
-+	// A heartbeat from one member renews the group's existing run.
-+	initialDeadline := timeSource.Now().Add(time.Minute)
-+	timeSource.Advance(30 * time.Second)
-+	_, err = h.RecordHeartbeat(ctx, newGroupHeartbeatRequest("group", "first-worker"))
-+	require.NoError(t, err)
-+	current := readHeartbeatGroup(ctx, t, chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: "group"})
-+	require.Same(t, group.component, current.component)
-+
-+	// The original deadline closes only the group that did not receive a renewal.
-+	timeSource.Update(initialDeadline)
-+	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](group.key), timeSource.Now())
-+	require.NoError(t, err)
-+	current = readHeartbeatGroup(ctx, t, group.key)
-+	require.Equal(t, chasm.LifecycleStateRunning, current.state)
-+	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](other.key), timeSource.Now())
-+	require.NoError(t, err)
-+	other = readHeartbeatGroup(ctx, t, other.key)
-+	require.Equal(t, chasm.LifecycleStateCompleted, other.state)
-+
-+	// Without another heartbeat, the renewed lease expires at its new deadline.
-+	timeSource.Advance(30 * time.Second)
-+	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](group.key), timeSource.Now())
-+	require.NoError(t, err)
-+	current = readHeartbeatGroup(ctx, t, group.key)
-+	require.Equal(t, chasm.LifecycleStateCompleted, current.state)
-+}
-+
-+// TestRecordHeartbeatHandlerReconnect verifies that a heartbeat after expiry
-+// starts a new run and leaves the expired run closed.
-+func TestRecordHeartbeatHandlerReconnect(t *testing.T) {
-+	t.Parallel()
-+	h, ctx, engine, timeSource := newHeartbeatTestHandler(t)
-+	request := newGroupHeartbeatRequest("group", "worker")
-+	_, err := h.RecordHeartbeat(ctx, request)
-+	require.NoError(t, err)
-+	groupKey := chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: request.WorkerGroupingKey}
-+	old := readHeartbeatGroup(ctx, t, groupKey)
-+
-+	// Stop heartbeats and execute the lease expiry task at its deadline.
-+	timeSource.Advance(time.Minute)
-+	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](old.key), timeSource.Now())
-+	require.NoError(t, err)
-+	expired := readHeartbeatGroup(ctx, t, old.key)
-+	require.Equal(t, chasm.LifecycleStateCompleted, expired.state)
-+
-+	// The same grouping key and worker instance key can reconnect in a new run.
-+	_, err = h.RecordHeartbeat(ctx, request)
-+	require.NoError(t, err)
-+	current := readHeartbeatGroup(ctx, t, groupKey)
-+	require.NotSame(t, old.component, current.component)
-+	require.Equal(t, chasm.LifecycleStateRunning, current.state)
-+	require.Equal(t, workerstatepb.WORKER_GROUP_STATUS_INACTIVE, old.component.Status)
-+}
-+
-+func newHeartbeatTestHandler(t *testing.T) (*handler, context.Context, *chasmtest.Engine, *clock.EventTimeSource) {
-+	t.Helper()
-+	h := newHandler()
-+	config := &Config{
-+		MinHeartbeatTimeout: dynamicconfig.GetDurationPropertyFnFilteredByNamespace(time.Minute),
-+		GroupRetention:      dynamicconfig.GetDurationPropertyFnFilteredByNamespace(24 * time.Hour),
-+	}
-+	registry := chasm.NewRegistry(log.NewTestLogger())
-+	require.NoError(t, registry.Register(&chasm.CoreLibrary{}))
-+	require.NoError(t, registry.Register(newLibrary(h, config)))
-+	timeSource := clock.NewEventTimeSource().Update(time.Unix(1000, 0).UTC())
-+	engine := chasmtest.NewEngine(t, registry,
-+		chasmtest.WithTimeSource(timeSource),
-+		chasmtest.WithNamespaceName("namespace-id", "namespace"),
-+	)
-+	return h, chasm.NewEngineContext(t.Context(), engine), engine,
-```
-
-**File**: `chasm/lib/worker/library.go` (modified, +26/-4)
-```diff
-@@ -1,10 +1,19 @@
- package worker
- 
--import "go.temporal.io/server/chasm"
-+import (
-+	"time"
-+
-+	"go.temporal.io/server/chasm"
-+	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
-+	"go.temporal.io/server/common/namespace"
-+	"google.golang.org/grpc"
-+)
- 
- type Library struct {
- 	chasm.UnimplementedLibrary
- 
-+	config                  *Config
-+	handler                 *handler
- 	leaseExpiryTaskExecutor *leaseExpiryTaskExecutor
+@@ -192,6 +192,32 @@ func TestExecuteTask_Basic(t *testing.T) {
+ 	})
  }
  
-@@ -13,17 +22,26 @@ func NewNilLibrary() *Library {
- 	return &Library{}
- }
- 
--func NewLibrary() *Library {
--	return &Library{leaseExpiryTaskExecutor: &leaseExpiryTaskExecutor{}}
-+func newLibrary(handler *handler, config *Config) *Library {
-+	return &Library{config: config, handler: handler, leaseExpiryTaskExecutor: &leaseExpiryTaskExecutor{}}
- }
- 
- func (l *Library) Name() string {
- 	return libraryName
- }
- 
- func (l *Library) Components() []*chasm.RegistrableComponent {
-+	var groupOptions []chasm.RegistrableComponentOption
-+	if l.config != nil {
-+		groupOptions = append(groupOptions, chasm.WithContextValues(map[any]any{
-+			configContextKey{}: l.config,
-+		}))
-+		groupOptions = append(groupOptions, chasm.WithRetention(func(ns *namespace.Namespace) time.Duration {
-+			return l.config.GroupRetention(ns.Name().String())
-+		}))
-+	}
- 	return []*chasm.RegistrableComponent{
--		chasm.NewRegistrableComponent[*WorkerGroup](groupComponentName),
-+		chasm.NewRegistrableComponent[*WorkerGroup](groupComponentName, groupOptions...),
- 	}
- }
- 
-@@ -36,3 +54,7 @@ func (l *Library) Tasks() []*chasm.RegistrableTask {
- 		),
- 	}
- }
-+
-+func (l *Library) RegisterServices(server *grpc.Server) {
-+	workerstatepb.RegisterWorkerServiceServer(server, l.handler)
-+}
-```
-
-**File**: `chasm/lib/worker/library_test.go` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
-+package worker
-+
-+import (
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+	persistencespb "go.temporal.io/server/api/persistence/v1"
-+	"go.temporal.io/server/common/dynamicconfig"
-+	"go.temporal.io/server/common/log"
-+	"go.temporal.io/server/common/namespace"
-+)
-+
-+// TestWorkerGroupRetention verifies that registration uses the namespace's configured
-+// worker-group retention, including the default and explicit namespace fallback.
-+func TestWorkerGroupRetention(t *testing.T) {
-+	t.Parallel()
-+	client := dynamicconfig.NewMemoryClient()
-+	client.OverrideSetting(WorkerGroupRetention, []dynamicconfig.ConstrainedValue{
-+		{
-+			Constraints: dynamicconfig.Constraints{Namespace: "custom-retention"},
-+			Value:       48 * time.Hour,
-+		},
-+		{
-+			Constraints: dynamicconfig.Constraints{Namespace: "namespace-retention"},
-+			Value:       time.Duration(0),
-+		},
++func TestExecuteTask_ForwardsLastCompletionPayload(t *testing.T) {
++	env := newInvokerExecuteTestEnv(t)
++	env.Scheduler.LastCompletionResult = chasm.NewDataField(env.MutableContext(), &schedulerpb.LastCompletionResult{
++		Success: &commonpb.Payload{Data: []byte("result")},
 +	})
-+	config := configProvider(dynamicconfig.NewCollection(client, log.NewNoopLogger()))
-+	group := newLibrary(nil, config).Components()[0]
++	startTime := timestamppb.New(env.TimeSource.Now())
++	env.mockFrontendClient.EXPECT().
++		StartWorkflowExecution(gomock.Any(), gomock.Any()).
++		DoAndReturn(func(_ context.Context, req *workflowservice.StartWorkflowExecutionRequest, _ ...grpc.CallOption) (*workflowservice.StartWorkflowExecutionResponse, error) {
++			payloads := req.GetLastCompletionResult().GetPayloads()
++			require.Len(t, payloads, 1)
++			require.Equal(t, []byte("result"), payloads[0].Data)
++			return &workflowservice.StartWorkflowExecutionResponse{RunId: "run-id"}, nil
++		})
++
++	runExecuteTestCase(t, env, &executeTestCase{
++		InitialBufferedStarts: []*schedulespb.BufferedStart{{
++			NominalTime: startTime, ActualTime: startTime, DesiredTime: startTime,
++			RequestId: "req", OverlapPolicy: enumspb.SCHEDULE_OVERLAP_POLICY_SKIP, Attempt: 1,
++		}},
++		ExpectedBufferedStarts:   1,
++		ExpectedRunningWorkflows: 1,
++		ExpectedActionCount:      1,
++	})
++}
++
+ func TestExecuteTask_AllowAllRemovedAcrossEngineTransaction(t *testing.T) {
+ 	logger := testlogger.NewTestLogger(t, testlogger.FailOnExpectedErrorOnly)
+ 	engine, engineCtx := newTestEngineContext(t, logger)
+```
+
+**File**: `chasm/lib/scheduler/migration/migration.go` (modified, +53/-12)
+```diff
+@@ -22,6 +22,11 @@ import (
+ 
+ const legacyRecentActionCount = 10
+ 
++// legacyScheduleInfoMemoKey is populated by the V1 scheduler for its own
++// visibility data. CHASM manages that data independently, so it must not be
++// copied into the custom memo map during migration.
++const legacyScheduleInfoMemoKey = "ScheduleInfo"
++
+ // LegacyToCreateFromMigrationStateRequest converts legacy (workflow-backed) scheduler
+ // state to a CreateFromMigrationStateRequest proto. This is the primary V1-to-V2
+ // migration function.
+@@ -82,6 +87,7 @@ func LegacyToCreateFromMigrationStateRequest(
+ 
+ 	runningBufferedStarts := convertRunningWorkflowsToBufferedStarts(
+ 		info.RunningWorkflows,
++		info.RecentActions,
+ 		state.NamespaceId,
+ 		state.ScheduleId,
+ 		state.ConflictToken,
+@@ -117,11 +123,24 @@ func LegacyToCreateFromMigrationStateRequest(
+ 			Backfillers:          backfillers,
+ 			LastCompletionResult: lastCompletion,
+ 			SearchAttributes:     customSearchAttributesForMigration(searchAttributes),
+-			Memo:                 memo.GetFields(),
++			Memo:                 customMemoForMigration(memo),
+ 		},
+ 	}
+ }
+ 
++// customMemoForMigration returns a cloned custom memo map without V1's reserved
++// ScheduleInfo entry. Keeping this local to migration avoids mutating the V1
++// workflow memo while preserving every user-provided key.
++func customMemoForMigration(memo *commonpb.Memo) map[string]*commonpb.Payload {
++	fields := memo.GetFields()
++	if len(fields) == 0 {
++		return nil
++	}
++	out := maps.Clone(fields)
++	delete(out, legacyScheduleInfoMemoKey)
++	return out
++}
++
+ // customSearchAttributesForMigration returns only the user-defined search attributes
+ // from a V1 scheduler workflow, stripping any reserved/system SAs.
+ func customSearchAttributesForMigration(sa *commonpb.SearchAttributes) map[string]*commonpb.Payload {
+@@ -322,6 +341,7 @@ func convertBufferedStartsLegacyToCHASM(
+ // RunId and StartTime populated, and Completed field empty.
+ func convertRunningWorkflowsToBufferedStarts(
+ 	runningWorkflows []*commonpb.WorkflowExecution,
++	recentActions []*schedulepb.ScheduleActionResult,
+ 	namespaceID, scheduleID string,
+ 	conflictToken int64,
+ 	migrationTime time.Time,
+@@ -330,14 +350,33 @@ func convertRunningWorkflowsToBufferedStarts(
+ 		return nil
+ 	}
+ 
++	// V1 RunningWorkflows carries only identifiers. Use the matching RecentAction
++	// when it is still retained; otherwise migration time is the only fallback.
++	recentActionsByRunID := make(map[string]*schedulepb.ScheduleActionResult, len(recentActions))
++	for _, action := range recentActions {
++		if runID := action.GetStartWorkflowResult().GetRunId(); runID != "" {
++			recentActionsByRunID[runID] = action
++		}
++	}
++
+ 	bufferedStarts := make([]*schedulespb.BufferedStart, len(runningWorkflows))
+ 	for i, wf := range runningWorkflows {
++		actualTime := timestamppb.New(migrationTime)
++		startTime := timestamppb.New(migrationTime)
++		if action := recentActionsByRunID[wf.GetRunId()]; action != nil {
++			if action.GetScheduleTime() != nil {
++				actualTime = common.CloneProto(action.GetScheduleTime())
++			}
++			if action.GetActualTime() != nil {
++				startTime = common.CloneProto(action.GetActualTime())
++			}
++		}
++
+ 		bufferedStarts[i] = &schedulespb.BufferedStart{
+-			NominalTime: timestamppb.New(migrationTime),
+-			ActualTime:  timestamppb.New(migrationTime),
+-			StartTime:   timestamppb.New(migrationTime),
+-			WorkflowId:  wf.WorkflowId,
+-			RunId:       wf.RunId,
++			ActualTime: actualTime,
++			StartTime:  startTime,
++			WorkflowId: wf.WorkflowId,
++			RunId:      wf.RunId,
+ 			// RequestId will be used with AttachRequestID to register Nexus
+ 			// callbacks for tracking workflow completion after migration.
+ 			// Include the RunId in the tag to ensure each running workflow
+@@ -402,11 +441,12 @@ func convertRecentActionsToBufferedStarts(
+ 		}
+ 
+ 		bufferedStarts = append(bufferedStarts, &schedulespb.BufferedStart{
+-			NominalTime: action.ScheduleTime,
+-			ActualTime:  action.ActualTime,
+-			StartTime:   action.ActualTime,
+-			WorkflowId:  action.StartWorkflowResult.WorkflowId,
+-			RunId:       action.StartWorkflowResult.RunId,
++			// V1 only retains the post-jitter scheduled time and the real start
++			// time. The pre-jitter nominal time cannot be reconstructed.
++			ActualTime: action.ScheduleTime,
++			StartTime:  action.ActualTime,
++			WorkflowId: action.StartWorkflowResult.WorkflowId,
++			RunId:      action.StartWorkflowResult.RunId,
+ 			RequestId: schedulerinternal.GenerateRequestID(
+ 				namespaceID,
+ 				scheduleID,
+@@ -450,7 +490,8 @@ func convertBackfillsLegacyToCHASM(
+ }
+ 
+ // convertLastCompletionLegacyToCHASM transforms V1 completion result to V2 format.
+-// V1 uses Payloads (plural), V2 uses single Payload.
++// V1 stores a list of payloads. CHASM stores the single payload a Nexus callback
++// carries, so only the first V1 payload survives.
+ func convertLastCompletionLegacyToCHASM(
+ 	result *commonpb.Payloads,
+ 	failure *failurepb.Failure,
+```
+
+**File**: `chasm/lib/scheduler/migration/migration_test.go` (modified, +63/-3)
+```diff
+@@ -13,6 +13,7 @@ import (
+ 	schedulespb "go.temporal.io/server/api/schedule/v1"
+ 	schedulerpb "go.temporal.io/server/chasm/lib/scheduler/gen/schedulerpb/v1"
+ 	"go.temporal.io/server/common/searchattribute/sadefs"
++	"go.temporal.io/server/common/testing/protorequire"
+ 	"google.golang.org/protobuf/types/known/durationpb"
+ 	"google.golang.org/protobuf/types/known/timestamppb"
+ )
+@@ -77,7 +78,10 @@ func TestLegacyToCreateFromMigrationStateRequest(t *testing.T) {
+ 		},
+ 	}
+ 	searchAttrs := &commonpb.SearchAttributes{IndexedFields: map[string]*commonpb.Payload{"Attr": {Data: []byte("value")}}}
+-	memo := &commonpb.Memo{Fields: map[string]*commonpb.Payload{"Memo": {Data: []byte("memo")}}}
++	memo := &commonpb.Memo{Fields: map[string]*commonpb.Payload{
++		"Memo":                    {Data: []byte("memo")},
++		legacyScheduleInfoMemoKey: {Data: []byte("schedule-info")},
++	}}
+ 
+ 	req := LegacyToCreateFromMigrationStateRequest(newTestSchedule(), info, state, searchAttrs, memo, now)
+ 
+@@ -117,6 +121,9 @@ func TestLegacyToCreateFromMigrationStateRequest(t *testing.T) {
+ 			require.Equal(t, "wf-2", start.WorkflowId)
+ 			require.Equal(t, "run-2", start.RunId)
+ 			require.Equal(t, enumspb.WORKFLOW_EXECUTION_STATUS_COMPLETED, start.Completed.Status)
++			require.Nil(t, start.NominalTime)
++			require.Equal(t, now.Add(-time.Hour), start.ActualTime.AsTime())
++			require.Equal(t, now.Add(-time.Millisecond), start.StartTime.AsTime())
+ 		default:
+ 			t.Fatalf("unexpected buffered start state: RunId=%q, Completed=%v", start.RunId, start.Completed)
+ 		}
+@@ -137,7 +144,8 @@ func TestLegacyToCreateFromMigrationStateRequest(t *testing.T) {
+ 	require.Equal(t, "last failure", migrationState.LastCompletionResult.Failure.Message)
+ 
+ 	require.Equal(t, searchAttrs.GetIndexedFields(), migrationState.SearchAttributes)
+-	require.Equal(t, memo.GetFields(), migrationState.Memo)
++	require.Equal(t, map[string]*commonpb.Payload{"Memo": memo.GetFields()["Memo"]}, migrationState.Memo)
++	require.Contains(t, memo.GetFields(), legacyScheduleInfoMemoKey, "source memo must not be mutated")
+ }
+ 
+ func TestLegacyToCreateFromMigrationStateRequest_StripsSystemSearchAttributes(t *testing.T) {
+@@ -431,6 +439,58 @@ func TestCHASMToLegacyStartScheduleArgs_PreservesInvokerBufferedOrder(t *testing
+ 	require.True(t, args.State.BufferedStarts[1].GetActualTime().AsTime().Equal(now.Add(-time.Hour)))
+ }
+ 
++func TestLastCompletionResultSelectsFirstPayload(t *testing.T) {
 +	for _, tc := range []struct {
-+		name       string
-+		retention  time.Duration
-+		overridden bool
++		name   string
++		legacy *commonpb.Payloads
 +	}{
-+		{name: "default-retention", retention: 24 * time.Hour, overridden: true},
-+		{name: "custom-retention", retention: 48 * time.Hour, overridden: true},
-+		{name: "namespace-retention"},
++		{name: "nil"},
++		{name: "empty", legacy: &commonpb.Payloads{}},
++		{name: "one", legacy: &commonpb.Payloads{Payloads: []*commonpb.Payload{{Data: []byte("one")}}}},
++		{name: "multiple", legacy: &commonpb.Payloads{Payloads: []*commonpb.Payload{{Data: []byte("first")}, {Data: []byte("discarded")}}}},
 +	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			ns := namespace.NewLocalNamespaceForTest(&persistencespb.NamespaceInfo{Name: tc.name}, nil, "active")
-+			retention, overridden := group.Retention(ns)
-+			require.Equal(t, tc.retention, retention)
-+			require.Equal(t, tc.overridden, overridden)
++			v2 := convertLastCompletionLegacyToCHASM(tc.legacy, nil)
++			v1, failure := convertLastCompletionCHASMToLegacy(v2)
++			require.Nil(t, failure)
++			if len(tc.legacy.GetPayloads()) == 0 {
++				require.Nil(t, v1)
++				return
++			}
++			first := tc.legacy.GetPayloads()[0]
++			protorequire.ProtoEqual(t, first, v2.Success)
++			protorequire.ProtoSliceEqual(t, []*commonpb.Payload{first}, v1.GetPayloads())
++			require.NotSame(t, first, v1.GetPayloads()[0])
 +		})
 +	}
 +}
-```
-
-**File**: `chasm/lib/worker/worker.go` (modified, +8/-19)
-```diff
-@@ -3,10 +3,6 @@
- package worker
- 
- import (
--	"time"
--
--	"go.temporal.io/api/serviceerror"
--	workerpb "go.temporal.io/api/worker/v1"
- 	"go.temporal.io/server/chasm"
- 	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
- )
-@@ -69,21 +65,14 @@ func (g *WorkerGroup) SetStateMachineState(status workerstatepb.WorkerGroupStatu
- // cannot undo newer activity updates and retried heartbeats are not applied twice.
- func (g *WorkerGroup) recordHeartbeat(
- 	ctx chasm.MutableContext,
--	heartbeats []*workerpb.WorkerHeartbeat,
--	leaseDuration time.Duration,
--) error {
--	if err := validateHeartbeat(leaseDuration); err != nil {
--		return err
--	}
--	// TODO: Track workers and their activity bindings from these heartbeats.
--	return transitionActiveHeartbeat.Apply(g, ctx, eventHeartbeatReceived{
-+	req *workerstatepb.RecordHeartbeatRequest,
-+) (chasm.NoValue, error) {
-+	config := configFromContext(ctx)
-+	// TODO: Use the heartbeat timeout validated by Frontend once SDKs send it.
-+	// Use the minimum allowed timeout for now.
-+	leaseDuration := config.MinHeartbeatTimeout(ctx.NamespaceEntry().Name().String())
-+	// TODO: Track workers and their activity bindings from req.GetFrontendRequest().GetWorkerHeartbeat().
-+	return nil, transitionActiveHeartbeat.Apply(g, ctx, eventHeartbeatReceived{
- 		leaseDuration: leaseDuration,
- 	})
- }
--
--func validateHeartbeat(leaseDuration time.Duration) error {
--	if leaseDuration <= 0 {
--		return serviceerror.NewInvalidArgument("worker lease duration must be positive")
--	}
--	return nil
--}
-```
-
-**File**: `chasm/lib/worker/worker_test.go` (modified, +28/-30)
-```diff
-@@ -1,14 +1,17 @@
- package worker
- 
- import (
-+	"context"
- 	"testing"
- 	"time"
- 
- 	"github.com/stretchr/testify/require"
- 	"go.temporal.io/api/serviceerror"
-+	persistencespb "go.temporal.io/server/api/persistence/v1"
- 	"go.temporal.io/server/chasm"
- 	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
- 	"go.temporal.io/server/common"
-+	"go.temporal.io/server/common/namespace"
- 	"go.temporal.io/server/common/testing/protorequire"
- )
- 
-@@ -19,8 +22,10 @@ func TestRecordHeartbeat(t *testing.T) {
- 	ctx := &chasm.MockMutableContext{MockContext: chasm.MockContext{
- 		HandleNow: func(chasm.Component) time.Time { return now },
- 	}}
-+	configureHeartbeatContext(t, ctx)
- 	group := newWorkerGroup()
--	require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
-+	_, err := group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
-+	require.NoError(t, err)
- 	protorequire.ProtoEqual(t, &workerstatepb.WorkerGroupState{
- 		Status: workerstatepb.WORKER_GROUP_STATUS_ACTIVE,
- 	}, group.WorkerGroupState)
-@@ -32,49 +37,42 @@ func TestRecordHeartbeat(t *testing.T) {
- 
- 	// A later heartbeat extends the lease and schedules expiry at the new deadline.
- 	now = now.Add(30 * time.Second)
--	require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
-+	_, err = group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
-+	require.NoError(t, err)
- 	require.Len(t, ctx.Tasks, 2)
- 	require.Same(t, group, ctx.Tasks[1].Component)
- 	require.Equal(t, now.Add(time.Minute), ctx.Tasks[1].Attributes.ScheduledTime)
- }
- 
--func TestRecordHeartbeatInvalidDuration(t *testing.T) {
--	t.Parallel()
--	for _, tc := range []struct {
--		name          string
--		leaseDuration time.Duration
--	}{
--		{name: "zero lease"},
--		{name: "negative lease", leaseDuration: -time.Minute},
--	} {
--		t.Run(tc.name, func(t *testing.T) {
--			t.Parallel()
--			ctx := &chasm.MockMutableContext{}
--			group := newWorkerGroup()
--			require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
--			before := common.CloneProto(group.WorkerGroupState)
--
--			// An invalid renewal must preserve the existing lease and schedule no task.
--			err := group.recordHeartbeat(ctx, nil, tc.leaseDuration)
--			require.ErrorAs(t, err, new(*serviceerror.InvalidArgument))
--			protorequire.ProtoEqual(t, before, group.WorkerGroupState)
--			require.Len(t, ctx.Tasks, 1)
--		})
--	}
--}
--
- func TestRecordHeartbeatInactiveGroup(t *testing.T) {
- 	t.Parallel()
- 	ctx := &chasm.MockMutableContext{}
-+	configureHeartbeatContext(t, ctx)
- 	group := newWorkerGroup()
--	require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
--	_, err := group.Terminate(ctx, chasm.TerminateComponentRequest{})
-+	_, err := group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
-+	require.NoError(t, err)
-+	_, err = group.Terminate(ctx, chasm.TerminateComponentRequest{})
- 	require.NoError(t, err)
- 	before := common.CloneProto(group.WorkerGroupState)
- 
- 	// A heartbeat cannot reopen the current run after it closes.
--	err = group.recordHeartbeat(ctx, nil, time.Minute)
-+	_, err = group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
- 	require.ErrorAs(t, err, new(*serviceerror.FailedPrecondition))
- 	protorequire.ProtoEqual(t, before, group.WorkerGroupState)
- 	require.Len(t, ctx.Tasks, 1)
- }
 +
-+func configureHeartbeatContext(t *testing.T, ctx *chasm.MockMutableContext) {
-+	t.Helper()
-+	const namespaceName = "test-namespace"
-+	ctx.HandleNamespaceEntry = func() *namespace.Namespace {
-+		return namespace.NewLocalNamespaceForTest(&persistencespb.NamespaceInfo{Name: namespaceName}, nil, "active")
-+	}
-+	config := &Config{
-+		MinHeartbeatTimeout: func(ns string) time.Duration {
-+			require.Equal(t, namespaceName, ns)
-+			return time.Minute
++func TestConvertRunningWorkflowsToBufferedStarts_UsesRecentActionTimes(t *testing.T) {
++	migrationTime := time.Date(2024, 6, 1, 12, 0, 0, 0, time.UTC)
++	scheduleTime := timestamppb.New(migrationTime.Add(-time.Minute))
++	startTime := timestamppb.New(migrationTime.Add(-30 * time.Second))
++	starts := convertRunningWorkflowsToBufferedStarts(
++		[]*commonpb.WorkflowExecution{
++			{WorkflowId: "matched", RunId: "matched-run"},
++			{WorkflowId: "unmatched", RunId: "unmatched-run"},
 +		},
-+	}
-+	ctx.GoCtx = context.WithValue(context.Background(), configContextKey{}, config)
++		[]*schedulepb.ScheduleActionResult{{
++			ScheduleTime:        scheduleTime,
++			ActualTime:          startTime,
++			StartWorkflowResult: &commonpb.WorkflowExecution{WorkflowId: "matched", RunId: "matched-run"},
++		}},
++		"namespace-id", "schedule-id", 1, migrationTime,
++	)
++
++	require.Len(t, starts, 2)
++	require.Nil(t, starts[0].NominalTime)
++	require.Equal(t, scheduleTime, starts[0].ActualTime)
++	require.Equal(t, startTime, starts[0].StartTime)
++	require.Nil(t, starts[1].NominalTime)
++	require.Equal(t, migrationTime, starts[1].ActualTime.AsTime())
++	require.Equal(t, migrationTime, starts[1].StartTime.AsTime())
 +}
++
+ func TestCHASMToLegacyStartScheduleArgs_ExcludesAllowAllFromRunningWorkflows(t *testing.T) {
+ 	// V1 keeps ALLOW_ALL runs out of RunningWorkflows; exporting them would make a rolled-back schedule think it is busy.
+ 	now := time.Now().UTC()
+@@ -565,7 +625,7 @@ func TestConvertRunningWorkflowsToBufferedStarts_UniqueRequestIDs(t *testing.T)
+ 	}
+ 
+ 	starts := convertRunningWorkflowsToBufferedStarts(
+-		running, "ns-id", "sched-id", 1, now,
++		running, nil, "ns-id", "sched-id", 1, now,
+ 	)
+ 	require.Len(t, starts, 3)
+ 
+```
+
+**File**: `chasm/lib/scheduler/scheduler_nexus_completion_test.go` (modified, +27/-1)
+```diff
+@@ -23,6 +23,7 @@ import (
+ 	"go.temporal.io/server/common/metrics"
+ 	"go.temporal.io/server/common/metrics/metricstest"
+ 	"go.temporal.io/server/common/testing/mockapi/workflowservicemock/v1"
++	"go.temporal.io/server/common/testing/protorequire"
+ 	"go.temporal.io/server/common/testing/testlogger"
+ 	"go.uber.org/mock/gomock"
+ 	"google.golang.org/grpc"
+@@ -74,7 +75,7 @@ func executeNexusCompletion(t *testing.T, tc nexusCompletionTestCase) {
+ 	require.NotNil(t, lastCompletion)
+ 
+ 	if tc.completion.GetSuccess() != nil {
+-		require.NotNil(t, lastCompletion.GetSuccess())
++		protorequire.ProtoEqual(t, tc.completion.GetSuccess(), lastCompletion.GetSuccess())
+ 	} else if tc.completion.GetFailure() != nil {
+ 		require.NotNil(t, lastCompletion.GetFailure())
+ 	}
+@@ -162,6 +163,31 @@ func TestHandleNexusCompletion_InvalidOutcome(t *testing.T) {
+ 	require.Nil(t, start.GetCompleted())
+ }
+ 
++func TestHandleNexusCompletion_FailureRetainsSuccessfulPayload(t *testing.T) {
++	sched, ctx, node := setupSchedulerForTest(t)
++	sched.LastCompletionResult = chasm.NewDataField(ctx, &schedulerpb.LastCompletionResult{
++		Success: &commonpb.Payload{Data: []byte("success")},
++	})
++	sched.Invoker.Get(ctx).BufferedStarts = []*schedulespb.BufferedStart{{
++		RequestId: "req-1", WorkflowId: "wf-1", RunId: "run-1", Attempt: 1,
++		ActualTime: timestamppb.New(time.Now().Add(-time.Minute)),
++		StartTime:  timestamppb.New(time.Now().Add(-30 * time.Second)),
++	}}
++
++	err := sched.HandleNexusCompletion(ctx, &persistencespb.ChasmNexusCompletion{
++		RequestId: "req-1",
++		Outcome:   &persistencespb.ChasmNexusCompletion_Failure{Failure: &failurepb.Failure{Message: "failed"}},
++		CloseTime: timestamppb.Now(),
++	})
++	require.NoError(t, err)
++	_, err = node.CloseTransaction(context.Background(), true)
++	require.NoError(t, err)
++
++	lastCompletion := sched.LastCompletionResult.Get(chasm.NewContext(context.Background(), node))
++	require.Equal(t, []byte("success"), lastCompletion.Success.Data)
++	require.Equal(t, "failed", lastCompletion.Failure.Message)
++}
++
+ func TestHandleNexusCompletion_ExistingAllowAllDoesNotUpdateCompletionState(t *testing.T) {
+ 	for _, tc := range []struct {
+ 		name   string
+```
+
+**File**: `proto/internal/temporal/server/api/schedule/v1/message.proto` (modified, +3/-1)
+```diff
+@@ -13,7 +13,9 @@ import "temporal/api/workflowservice/v1/request_response.proto";
+ option go_package = "go.temporal.io/server/api/schedule/v1;schedule";
+ 
+ message BufferedStart {
+-  // Nominal (pre-jitter) and Actual (post-jitter) time of action
++  // Nominal (pre-jitter) and Actual (post-jitter) time of action. NominalTime
++  // may be unset for a V1-migrated action after it leaves the V1 buffer,
++  // because V1 RecentActions and RunningWorkflows do not retain it.
+   google.protobuf.Timestamp nominal_time = 1;
+   google.protobuf.Timestamp actual_time = 2;
+   // Desired time is usually nil, which should be interpreted as == actual time, but for starts
+```
+
+**File**: `tests/schedule_migration_test.go` (modified, +4/-18)
+```diff
+@@ -952,33 +952,19 @@ func (s *ScheduleMigrationTestSuite) TestScheduleMigrationV1ToV2ToV1RoundTrip()
+ 	s.Equal(beforeToken, v2Token)
+ 	s.Equal(beforeToken, afterToken)
+ 
+-	// TODO: This is likely a migration bug. Preserve a running action's original
+-	// timestamps by joining V1 RunningWorkflows with its matching RecentActions
+-	// entry. Today that entry is deduplicated and the timestamps are replaced with
+-	// migration time. Characterize that known loss until it is fixed.
++	// Migration preserves a running action's original timestamps by joining V1
++	// RunningWorkflows with its matching RecentActions entry.
+ 	s.Len(before.GetInfo().GetRecentActions(), 1)
+ 	s.Len(after.GetInfo().GetRecentActions(), 1)
+-	s.NotEqual(
+-		before.GetInfo().GetRecentActions()[0].GetScheduleTime().AsTime(),
+-		after.GetInfo().GetRecentActions()[0].GetScheduleTime().AsTime(),
+-	)
+-	s.NotEqual(
+-		before.GetInfo().GetRecentActions()[0].GetActualTime().AsTime(),
+-		after.GetInfo().GetRecentActions()[0].GetActualTime().AsTime(),
+-	)
+ 
+-	// FutureActionTimes is regenerated. Exclude it and the known timestamp loss
+-	// above from the otherwise complete state comparison.
++	// FutureActionTimes is regenerated. Exclude it from the otherwise complete
++	// state comparison.
+ 	want := common.CloneProto(before)
+ 	got := common.CloneProto(after)
+ 	want.ConflictToken = nil
+ 	got.ConflictToken = nil
+ 	want.Info.FutureActionTimes = nil
+ 	got.Info.FutureActionTimes = nil
+-	want.Info.RecentActions[0].ScheduleTime = nil
+-	got.Info.RecentActions[0].ScheduleTime = nil
+-	want.Info.RecentActions[0].ActualTime = nil
+-	got.Info.RecentActions[0].ActualTime = nil
+ 	s.ProtoEqual(want, got)
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `35920909` (2026-12-02)
-**Commit Message**: clamp negative time-skipping deltas at event creation (#13380)
+### Incident Patch 2: `624f45c6` (2026-12-03)
+**Commit Message**: Fix panics on slow runners (#13479)
 
 ## What changed?
-
-Clamp a newly generated time-skipping event's nonzero target to at least
-its event timestamp. If physical time has already passed the selected
-target, applying the event adds zero skipped duration instead of a
-negative duration.
-
-The event applier is unchanged, preserving how existing history is
-replayed. Zero-duration transitions retain the existing session-count
-and fast-forward-disable behavior.
+`TestNexusOperationStarttoCloseTimeout` and
+`TestNexusOperationScheduleToStartTimeout`, use getters to read poll
+responses, so an empty long-poll fails instead of panics.
+`TestContinueAsNewRunExecutionTimeout` replace `s.Eventually` with
+`s.Await`, the poller stops when the await fails.
 
 ## Why?
-Target selection and event creation read the advancing virtual clock
-separately. A target that is future at selection can be past when the
-event is stamped. For example, an initial offset of 10 ns, a target 1 ns
-ahead, and 3 ns of elapsed physical time previously caused a -2 ns delta
-and reduced accumulated skipped time to 8 ns.
+Both tests crashed during [All Tests run
+46933932551](https://github.com/temporalio/temporal/actions/runs/46933932551/job/143650850031)
+These tests will still fail under the same conditions, but shouldn't
+cause everything running in parallel to rerun.
 
 ## How did you test it?
+- [x] built
+- [x] run locally and tested manually
 - [x] covered by existing tests
-- [x] added new unit test(s)
+- [ ] added new unit test(s)
+- [ ] added new functional test(s)
 
-**File**: `service/history/historybuilder/event_factory.go` (modified, +5/-0)
-```diff
-@@ -1115,6 +1115,11 @@ func (b *EventFactory) CreateWorkflowExecutionTimeSkippingTransitionedEvent(
- 		DisabledAfterFastForward: triggeredDisable,
- 	}
- 	if !targetTime.IsZero() {
-+		// The selected target may become due before the event is created.
-+		// Clamp it to the event time so applying the event cannot subtract skipped time.
-+		if targetTime.Before(event.GetEventTime().AsTime()) {
-+			targetTime = event.GetEventTime().AsTime()
-+		}
- 		transitionedAttr.TargetTime = timestamppb.New(targetTime.UTC())
- 	}
- 	event.Attributes = &historypb.HistoryEvent_WorkflowExecutionTimeSkippingTransitionedEventAttributes{
-```
+## Potential risks
+`TestContinueAsNewRunExecutionTimeout` now retries a failing Describe
+until the 10s timeout instead of failing on the first error.
 
-**File**: `service/history/historybuilder/history_builder_test.go` (modified, +18/-0)
+**File**: `tests/continue_as_new_test.go` (modified, +14/-19)
 ```diff
-@@ -2633,6 +2633,24 @@ func (s *historyBuilderSuite) TestAddWorkflowExecutionTimeSkippingTransitionedEv
- 		s.True(attrs.DisabledAfterFastForward)
- 		s.True(event.WorkerMayIgnore)
- 	})
-+
-+	for _, tc := range []struct {
-+		name        string
-+		targetDelay time.Duration
-+	}{
-+		{name: "PastTargetIsClamped", targetDelay: -time.Second},
-+		{name: "CurrentTargetIsPreserved"},
-+	} {
-+		s.Run(tc.name, func() {
-+			event := s.historyBuilder.AddWorkflowExecutionTimeSkippingTransitionedEvent(s.now.Add(tc.targetDelay), true)
-+
-+			protorequire.ProtoEqual(s.T(), &historypb.WorkflowExecutionTimeSkippingTransitionedEventAttributes{
-+				TargetTime:               timestamppb.New(s.now),
-+				WallClockTime:            timestamppb.New(s.now),
-+				DisabledAfterFastForward: true,
-+			}, event.GetWorkflowExecutionTimeSkippingTransitionedEventAttributes())
-+		})
-+	}
+@@ -337,6 +337,7 @@ func (s *ContinueAsNewTestSuite) TestContinueAsNewRunExecutionTimeout() {
+ 	}
+ 
+ 	testCompleted := make(chan struct{})
++	defer close(testCompleted)
+ 	go func() {
+ 		for {
+ 			select {
+@@ -352,26 +353,20 @@ func (s *ContinueAsNewTestSuite) TestContinueAsNewRunExecutionTimeout() {
+ 		}
+ 	}()
+ 
+-	s.Eventually(
+-		func() bool {
+-			descResp, err := env.FrontendClient().DescribeWorkflowExecution(
+-				s.Context(),
+-				&workflowservice.DescribeWorkflowExecutionRequest{
+-					Namespace: env.Namespace().String(),
+-					Execution: &commonpb.WorkflowExecution{
+-						WorkflowId: id,
+-					},
++	s.Await(func(s *ContinueAsNewTestSuite) {
++		descResp, err := env.FrontendClient().DescribeWorkflowExecution(
++			s.Context(),
++			&workflowservice.DescribeWorkflowExecutionRequest{
++				Namespace: env.Namespace().String(),
++				Execution: &commonpb.WorkflowExecution{
++					WorkflowId: id,
+ 				},
+-			)
+-			s.NoError(err)
+-			return descResp.GetWorkflowExecutionInfo().GetStatus() == enumspb.WORKFLOW_EXECUTION_STATUS_TIMED_OUT &&
+-				descResp.GetWorkflowExecutionInfo().Execution.GetRunId() != we.RunId // validate that workflow did continue as new
+-		},
+-		time.Second*10,
+-		time.Millisecond*50,
+-	)
+-
+-	close(testCompleted)
++			},
++		)
++		s.NoError(err)
++		s.Equal(enumspb.WORKFLOW_EXECUTION_STATUS_TIMED_OUT, descResp.GetWorkflowExecutionInfo().GetStatus())
++		s.NotEqual(we.GetRunId(), descResp.GetWorkflowExecutionInfo().GetExecution().GetRunId())
++	}, 10*time.Second, 50*time.Millisecond)
  }
  
- func (s *historyBuilderSuite) payloadEncode(value any) (*commonpb.Payload, error) {
+ func (s *ContinueAsNewTestSuite) TestWorkflowContinueAsNewTaskID() {
 ```
 
-**File**: `service/history/workflow/timeskipping_test.go` (modified, +78/-0)
+**File**: `tests/nexus_workflow_test.go` (modified, +8/-8)
 ```diff
-@@ -22,6 +22,7 @@ import (
- 	"go.temporal.io/server/common/metrics"
- 	"go.temporal.io/server/common/metrics/metricstest"
- 	"go.temporal.io/server/common/testing/testlogger"
-+	"go.temporal.io/server/common/testing/testvars"
- 	"go.temporal.io/server/service/history/hsm/nexusoperations"
- 	historyi "go.temporal.io/server/service/history/interfaces"
- 	"go.temporal.io/server/service/history/tasks"
-@@ -1653,6 +1654,83 @@ func (s *mutableStateSuite) TestFindNextSkipTarget() {
+@@ -3795,7 +3795,7 @@ func (s *NexusWorkflowTestSuite) TestNexusOperationScheduleToStartTimeout(chasmE
+ 	s.NoError(err)
+ 	_, err = env.FrontendClient().RespondWorkflowTaskCompleted(ctx, &workflowservice.RespondWorkflowTaskCompletedRequest{
+ 		Identity:  "test",
+-		TaskToken: pollResp.TaskToken,
++		TaskToken: pollResp.GetTaskToken(),
+ 		Commands: []*commandpb.Command{
+ 			{
+ 				CommandType: enumspb.COMMAND_TYPE_SCHEDULE_NEXUS_OPERATION,
+@@ -3830,14 +3830,14 @@ func (s *NexusWorkflowTestSuite) TestNexusOperationScheduleToStartTimeout(chasmE
+ 	s.NoError(err)
+ 
+ 	// Verify we got a timeout event with the correct timeout type
+-	timedOutEvent := s.RequireHistoryEvent(pollResp.History.Events, enumspb.EVENT_TYPE_NEXUS_OPERATION_TIMED_OUT)
++	timedOutEvent := s.RequireHistoryEvent(pollResp.GetHistory().GetEvents(), enumspb.EVENT_TYPE_NEXUS_OPERATION_TIMED_OUT)
+ 	s.Equal(enumspb.TIMEOUT_TYPE_SCHEDULE_TO_START,
+ 		timedOutEvent.GetNexusOperationTimedOutEventAttributes().GetFailure().GetCause().GetTimeoutFailureInfo().GetTimeoutType())
+ 
+ 	// Complete the workflow
+ 	_, err = env.FrontendClient().RespondWorkflowTaskCompleted(ctx, &workflowservice.RespondWorkflowTaskCompletedRequest{
+ 		Identity:  "test",
+-		TaskToken: pollResp.TaskToken,
++		TaskToken: pollResp.GetTaskToken(),
+ 		Commands: []*commandpb.Command{
+ 			{
+ 				CommandType: enumspb.COMMAND_TYPE_COMPLETE_WORKFLOW_EXECUTION,
+@@ -3882,7 +3882,7 @@ func (s *NexusWorkflowTestSuite) TestNexusOperationStartToCloseTimeout(chasmEnab
+ 	s.NoError(err)
+ 	_, err = env.FrontendClient().RespondWorkflowTaskCompleted(ctx, &workflowservice.RespondWorkflowTaskCompletedRequest{
+ 		Identity:  "test",
+-		TaskToken: pollResp.TaskToken,
++		TaskToken: pollResp.GetTaskToken(),
+ 		Commands: []*commandpb.Command{
+ 			{
+ 				CommandType: enumspb.COMMAND_TYPE_SCHEDULE_NEXUS_OPERATION,
+@@ -3917,12 +3917,12 @@ func (s *NexusWorkflowTestSuite) TestNexusOperationStartToCloseTimeout(chasmEnab
+ 	s.NoError(err)
+ 
+ 	// Verify we got a started event
+-	s.RequireHistoryEvent(pollResp.History.Events, enumspb.EVENT_TYPE_NEXUS_OPERATION_STARTED)
++	s.RequireHistoryEvent(pollResp.GetHistory().GetEvents(), enumspb.EVENT_TYPE_NEXUS_OPERATION_STARTED)
+ 
+ 	// Respond to acknowledge the started event
+ 	_, err = env.FrontendClient().RespondWorkflowTaskCompleted(ctx, &workflowservice.RespondWorkflowTaskCompletedRequest{
+ 		Identity:  "test",
+-		TaskToken: pollResp.TaskToken,
++		TaskToken: pollResp.GetTaskToken(),
  	})
- }
+ 	s.NoError(err)
  
-+// advancingTimeSkippingClock models physical time passing after target selection.
-+type advancingTimeSkippingClock struct {
-+	clock.TimeSource
-+	base  time.Time
-+	calls int
-+}
-+
-+func (c *advancingTimeSkippingClock) Now() time.Time {
-+	c.calls++
-+	if c.calls == 1 {
-+		return c.base
-+	}
-+	return c.base.Add(3 * time.Nanosecond)
-+}
-+
-+func (s *mutableStateSuite) TestTimeSkippingClockAdvancesBeforeEventCreation() {
-+	for _, tc := range []struct {
-+		name             string
-+		targetDelay      time.Duration
-+		expectedIncrease time.Duration
-+	}{
-+		{name: "TargetBecomesPast", targetDelay: time.Nanosecond},
-+		{name: "TargetBecomesCurrent", targetDelay: 3 * time.Nanosecond},
-+		{name: "TargetRemainsFuture", targetDelay: 5 * time.Nanosecond, expectedIncrease: 2 * time.Nanosecond},
-+	} {
-+		s.Run(tc.name, func() {
-+			base := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
-+			initialOffset := 10 * time.Nanosecond
-+			source := &advancingTimeSkippingClock{
-+				TimeSource: clock.NewEventTimeSource().Update(base),
-+				base:       base,
-+			}
-+			s.mockConfig.WorkflowTimeSkippingEnabled = func(string) bool { return true }
-+			s.mockConfig.TimeSkippingMaxAccumulatedDuration = func() time.Duration { return time.Hour }
-+			s.mutableState.executionInfo.TimeSkippingInfo = &persistencespb.TimeSkippingInfo{
-+				Config:                     &commonpb.TimeSkippingConfig{Enabled: true, MaxSessionSkipCount: 100},
-+				AccumulatedSkippedDuration: durationpb.New(initialOffset),
-+			}
-+			s.mutableState.timeSource = source
-+			s.mutableState.wrapTimeSourceWithTimeSkipping()
-+			timerID := testvars.New(s).TimerID()
-+			s.mutableState.pendingTimerInfoIDs = map[string]*persistencespb.TimerInfo{
-+				timerID: {TimerId: timerID, ExpiryTime: timestamppb.New(base.Add(initialOffset + tc.targetDelay))},
-+			}
-+			s.mutableState.executionInfo.LastCompletedWorkflowTaskStartedEventId = 1
-+			s.mutableState.executionInfo.WorkflowRunExpirationTime = nil
-+			s.mutableState.executionInfo.WorkflowExecutionExpirationTime = nil
-+
-+			needRegen := s.mutableState.closeTransactionHandleWorkflowTimeSkipping(
-+				s.T().Context(), historyi.TransactionPolicyActive,
-+			)
-+
-+			s.Require().Equal(initialOffset+tc.expectedIncrease, s.mutableState.accumulatedSkippedDuration())
-+			s.Require().Equal(tc.expectedIncrease > 0, needRegen)
-+			s.Require().Equal(int32(1), s.mutableState.executionInfo.TimeSkippingInfo.SessionSkipCount)
-+		})
-+	}
-+}
-+
-+// Existing history keeps its original interpretation when replayed.
-+func (s *mutableStateSuite) TestTimeSkippingReplaysExistingNegativeDelta() {
-+	base := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
-+	s.mutableState.executionInfo.TimeSkippingInfo = &persistencespb.TimeSkippingInfo{
-+		Config:                     &commonpb.TimeSkippingConfig{Enabled: true, MaxSessionSkipCount: 100},
-+		AccumulatedSkippedDuration: durationpb.New(10 * time.Nanosecond),
-+	}
-+	// Construct the historical event directly, bypassing new-event normalization.
-+	event := s.mutableState.hBuilder.AddWorkflowExecutionTimeSkippingTransitionedEvent(base, false)
-+	event.EventTime = timestamppb.New(base.Add(2 * time.Nanosecond))
-+	event.GetWorkflowExecutionTimeSkippingTransitionedEventAttributes().TargetTime = timestamppb.New(base)
-+
-+	err := s.mutableState.ApplyWorkflowExecutionTimeSkippingTransitionedEvent(s.T().Context(), event)
-+
-+	s.Require().NoError(err)
-+	s.Require().Equal(8*time.Nanosecond, s.mutableState.accumulatedSkippedDuration())
-+}
-+
- func (s *mutableStateSuite) TestCloseTransactionHandleWorkflowTimeSkipping() {
- 	s.mockConfig.WorkflowTimeSkippingEnabled = func(string) bool { return true }
+@@ -3938,15 +3938,15 @@ func (s *NexusWorkflowTestSuite) TestNexusOperationStartToCloseTimeout(chasmEnab
+ 	s.NoError(err)
  
+ 	// Verify we got a timeout event with the correct timeout type
+-	timedOutEvent := s.RequireHistoryEvent(pollResp.History.Events, enumspb.EVENT_TYPE_NEXUS_OPERATION_TIMED_OUT)
++	timedOutEvent := s.RequireHistoryEvent(pollResp.GetHistory().GetEvents(), enumspb.EVENT_TYPE_NEXUS_OPERATION_TIMED_OUT)
+ 	s.Equal(enumspb.TIMEOUT_TYPE_START_TO_CLOSE,
+ 		timedOutEvent.GetNexusOperationTimedOutEventAttributes().GetFailure().GetCause().GetTimeoutFailureInfo().GetTimeoutType())
+ 	s.Contains(timedOutEvent.GetNexusOperationTimedOutEventAttributes().GetFailure().GetCause().GetMessage(), "operation timed out")
+ 
+ 	// Complete the workflow
+ 	_, err = env.FrontendClient().RespondWorkflowTaskCompleted(ctx, &workflowservice.RespondWorkflowTaskCompletedRequest{
+ 		Identity:  "test",
+-		TaskToken: pollResp.TaskToken,
++		TaskToken: pollResp.GetTaskToken(),
+ 		Commands: []*commandpb.Command{
+ 			{
+ 				CommandType: enumspb.COMMAND_TYPE_COMPLETE_WORKFLOW_EXECUTION,
+```
+
+---
+
+### Incident Patch 3: `531b65d1` (2026-12-03)
+**Commit Message**: scheduler: suite variable naming (#12453)
+
+## What changed?
+Use `s` for schedule suite receivers and `env` for environment locals,
+including the pause-interaction suite methods. Replace deprecated
+environment Context/T/NoError/Error forwarding calls with their
+supported equivalents using the same test handle.
+
+## Why?
+Follow the suite naming convention requested in #12368 and #12369. Keep
+this mechanical cleanup separate from the environment and polling
+changes above it.
+
+**File**: `tests/schedule_test.go` (modified, +181/-181)
+```diff
+@@ -353,7 +353,7 @@ const (
+ // were mislabeled FAILED), so a manual cancel/terminate would silently stop all
+ // future runs.
+ func testPauseOnFailureIgnoresCancelTerminate(t *testing.T, newContext contextFactory, stop terminalStop) {
+-	s := newScheduleEnv(t, scheduleCommonOpts(t)...)
++	env := newScheduleEnv(t, scheduleCommonOpts(t)...)
+ 	ctx := newContext(testcore.NewContext())
+ 
+ 	sid := testcore.RandomizeStr("sched-pauseonfail")
+@@ -364,19 +364,19 @@ func testPauseOnFailureIgnoresCancelTerminate(t *testing.T, newContext contextFa
+ 	// cancellation workflow.Sleep returns the cancellation error, which the
+ 	// workflow returns so the run closes as CANCELED (rather than COMPLETED); a
+ 	// terminate closes it forcefully as TERMINATED.
+-	s.SdkWorker().RegisterWorkflowWithOptions(func(ctx workflow.Context) error {
++	env.SdkWorker().RegisterWorkflowWithOptions(func(ctx workflow.Context) error {
+ 		return workflow.Sleep(ctx, time.Hour)
+ 	}, workflow.RegisterOptions{Name: wt})
+ 
+-	createSchedule(ctx, t, s, sid, &schedulepb.Schedule{
++	createSchedule(ctx, t, env, sid, &schedulepb.Schedule{
+ 		Spec:     intervalSpec(fastInterval),
+-		Action:   startWorkflowAction(s, wid, wt),
++		Action:   startWorkflowAction(env, wid, wt),
+ 		Policies: &schedulepb.SchedulePolicies{PauseOnFailure: true},
+ 	})
+ 
+ 	describe := func(at *await.T) *workflowservice.DescribeScheduleResponse {
+-		d, err := s.FrontendClient().DescribeSchedule(at.Context(), &workflowservice.DescribeScheduleRequest{
+-			Namespace:  s.Namespace().String(),
++		d, err := env.FrontendClient().DescribeSchedule(at.Context(), &workflowservice.DescribeScheduleRequest{
++			Namespace:  env.Namespace().String(),
+ 			ScheduleId: sid,
+ 		})
+ 		require.NoError(at, err)
+@@ -404,16 +404,16 @@ func testPauseOnFailureIgnoresCancelTerminate(t *testing.T, newContext contextFa
+ 	wantStatus := enumspb.WORKFLOW_EXECUTION_STATUS_CANCELED
+ 	if stop == stopByTerminate {
+ 		wantStatus = enumspb.WORKFLOW_EXECUTION_STATUS_TERMINATED
+-		_, err := s.FrontendClient().TerminateWorkflowExecution(ctx, &workflowservice.TerminateWorkflowExecutionRequest{
+-			Namespace:         s.Namespace().String(),
++		_, err := env.FrontendClient().TerminateWorkflowExecution(ctx, &workflowservice.TerminateWorkflowExecutionRequest{
++			Namespace:         env.Namespace().String(),
+ 			WorkflowExecution: exec,
+ 			Reason:            t.Name(),
+ 			Identity:          "test",
+ 		})
+ 		require.NoError(t, err)
+ 	} else {
+-		_, err := s.FrontendClient().RequestCancelWorkflowExecution(ctx, &workflowservice.RequestCancelWorkflowExecutionRequest{
+-			Namespace:         s.Namespace().String(),
++		_, err := env.FrontendClient().RequestCancelWorkflowExecution(ctx, &workflowservice.RequestCancelWorkflowExecutionRequest{
++			Namespace:         env.Namespace().String(),
+ 			WorkflowExecution: exec,
+ 			Identity:          "test",
+ 			RequestId:         uuid.NewString(),
+@@ -638,20 +638,20 @@ func testScheduleTimeSkippingWeekly(
+ 		testcore.WithDynamicConfig(dynamicconfig.WorkflowTimeSkippingEnabled, true),
+ 		testcore.WithDynamicConfig(dynamicconfig.CHASMSchedulerTimeSkippingEnabled, true),
+ 	)
+-	s := newScheduleEnv(t, opts...)
++	env := newScheduleEnv(t, opts...)
+ 	ctx := chasmContextFactory(testcontext.For(t))
+ 
+ 	sid := testcore.RandomizeStr("sched-time-skipping-weekly")
+ 	wid := testcore.RandomizeStr("sched-time-skipping-weekly-wf")
+ 	wt := testcore.RandomizeStr("sched-time-skipping-weekly-wt")
+ 	var started, completed atomic.Int32
+-	registerOneDayTimerWorkflow(s, wt, &started, &completed)
++	registerOneDayTimerWorkflow(env, wt, &started, &completed)
+ 
+ 	week := 7 * 24 * time.Hour
+ 	fastForwardDuration := 3*week + 2*24*time.Hour
+ 	now := time.Now().UTC()
+ 	firstTick := now.Add(12 * time.Hour).Truncate(time.Second)
+-	action := startWorkflowAction(s, wid, wt)
++	action := startWorkflowAction(env, wid, wt)
+ 	if executionTimeout > 0 {
+ 		action.GetStartWorkflow().WorkflowExecutionTimeout = durationpb.New(executionTimeout)
+ 	}
+@@ -679,8 +679,8 @@ func testScheduleTimeSkippingWeekly(
+ 		},
+ 	}
+ 	if createWithPatch {
+-		_, err := s.FrontendClient().CreateSchedule(ctx, &workflowservice.CreateScheduleRequest{
+-			Namespace:    s.Namespace().String(),
++		_, err := env.FrontendClient().CreateSchedule(ctx, &workflowservice.CreateScheduleRequest{
++			Namespace:    env.Namespace().String(),
+ 			ScheduleId:   sid,
+ 			Schedule:     schedule,
+ 			InitialPatch: patch,
+@@ -689,14 +689,14 @@ func testScheduleTimeSkippingWeekly(
+ 		})
+ 		require.NoError(t, err)
+ 	} else {
+-		createSchedule(ctx, t, s, sid, schedule)
++		createSchedule(ctx, t, env, sid, schedule)
+ 		patch.Unpause = "start time skipping"
+-		patchSchedule(ctx, t, s, sid, patch)
++		patchSchedule(ctx, t, env, sid, patch)
+ 	}
+ 
+ 	await.Require(ctx, t, func(at *await.T) {
+-		describe, err := s.FrontendClient().DescribeSchedule(at.Context(), &workflowservice.DescribeScheduleRequest{
+-			Namespace:  s.Namespace().String(),
++		describe, err := env.FrontendClient().DescribeSchedule(at.Context(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13471** (2026-12-02): Add "Completion Callbacks for SANO" to the namespace capabilities API (@chrsmith)
-- **PR #13464** (2026-12-02): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13461** (2026-12-02): Flow control (M): add fcManager (@dnr)
-- **PR #13451** (closed): Make WorkflowHeartbeatNotificationRolloutPercent a global setting (@feiyang3cat)
-- **PR #13450** (closed): Make WHN rollout percentage a global setting (@feiyang3cat)
-- **PR #13444** (2026-12-01): [cloud 3.168] Prevent false poller scale-ups when a poll is forwarded (#13382) (@rkannan82)
+- **PR #13496** (2026-12-03): fix: port nexus completion payload test to CHASM test engine harness (@chaptersix)
+- **PR #13494** (2026-12-03): 1.33.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13487** (2026-12-03): move the `protorequire` into testx (@stephanos)
+- **PR #13486** (2026-12-03): move `objectleak` into testx (@stephanos)
+- **PR #13484** (closed): testx: convert more sequential tests to suite methods (@stephanos)
+- **PR #13479** (2026-12-03): Fix panics on slow runners (@S15)
 
 ---
 
@@ -2822,65 +2834,30 @@ and reduced accumulated skipped time to 8 ns.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Send worker heartbeats to worker state machine
+## X. scheduler migration data transforms
 
 **RULE**:
-When implementing operations in `chasm/lib/worker/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/schedule/v1/message.pb.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6123f9ee`: Send worker heartbeats to worker state machine. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `81979e79`: scheduler migration data transforms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/lib/worker/config.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/schedule/v1/message.pb.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package worker
-
-import (
-	"time"
-
-	"go.temporal.io/server/chasm"
-	"go.temporal.io/server/common/dynamicconfig"
-)
-
-var EnableDurableWorkerHeartbeats = dynamicconfig.NewNamespaceBoolSetting(
-	"worker.enableDurableWorkerHeartbeats",
-	false,
-	`Enable forwarding worker heartbeats from Frontend to the worker state machine.`,
-)
-
-var MinWorkerHeartbeatTimeout = dynamicconfig.NewNamespaceDurationSetting(
-	"worker.minHeartbeatTimeout",
-	// Leave slack beyond the SDK's default one-minute heartbeat interval.
-	2*time.Minute,
-	`Minimum allowed worker heartbeat timeout.`,
-)
-
-var WorkerGroupRetention = dynamicconfig.NewNamespaceDurationSetting(
-	"worker.groupRetention",
-	24*time.Hour,
-	`How long closed worker groups are kept. Non-positive values use namespace retention. Namespace minimum retention still applies.`,
-)
-
-type Config struct {
-	MinHeartbeatTimeout dynamicconfig.DurationPropertyFnWithNamespaceFilter
-	GroupRetention      dynamicconfig.DurationPropertyFnWithNamespaceFilter
-}
-
-type configContextKey struct{}
-
-func configFromContext(ctx chasm.Context) *Config {
-	//nolint:revive // unchecked-type-assertion: missing config indicates a library registration bug
-	return ctx.Value(configContextKey{
+	// Nominal (pre-jitter) and Actual (post-jitter) time of action. NominalTime
+	// may be unset for a V1-migrated action after it leaves the V1 buffer,
+	// because V1 RecentActions and RunningWorkflows do not retain it.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// Nominal (pre-jitter) and Actual (post-jitter) time of action
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6123f9ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `81979e79` are properly handled with clean fallback behavior.

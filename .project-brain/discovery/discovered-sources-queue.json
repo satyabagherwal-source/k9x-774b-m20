@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T18:27:04.175Z",
+  "updated_at": "2026-12-03T18:36:53.502Z",
   "stats": {
-    "total_discovered": 13964,
-    "approved_pending_harvest": 13262,
+    "total_discovered": 13968,
+    "approved_pending_harvest": 13266,
     "harvested_count": 0,
     "rejected_count": 702,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13286,
+      "COMMUNITY_AND_EXPERT": 13290,
       "OFFICIAL_DOCUMENTATION": 385,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -302324,6 +302324,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
         "fileName": "dkhamsing-open-source-ios-apps-learnings.md"
+      }
+    },
+    "SRC-89640193DD26": {
+      "id": "SRC-89640193DD26",
+      "url": "https://github.com/ajeetdsouza/zoxide/compare/v0.10.0...v0.11.0",
+      "title": "https://github.com/ajeetdsouza/zoxide/compare/v0.10.0...v0.11.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T18:36:53.135Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
+        "fileName": "ajeetdsouza-zoxide-learnings.md"
+      }
+    },
+    "SRC-C24E3EBE3A26": {
+      "id": "SRC-C24E3EBE3A26",
+      "url": "https://github.com/ajeetdsouza/zoxide/compare/v0.9.9...v0.10.0",
+      "title": "https://github.com/ajeetdsouza/zoxide/compare/v0.9.9...v0.10.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T18:36:53.259Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
+        "fileName": "ajeetdsouza-zoxide-learnings.md"
+      }
+    },
+    "SRC-27D215F1E648": {
+      "id": "SRC-27D215F1E648",
+      "url": "https://github.com/ajeetdsouza/zoxide/compare/v0.9.8...v0.9.9",
+      "title": "https://github.com/ajeetdsouza/zoxide/compare/v0.9.8...v0.9.9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T18:36:53.381Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
+        "fileName": "ajeetdsouza-zoxide-learnings.md"
+      }
+    },
+    "SRC-F4C2DD939FCA": {
+      "id": "SRC-F4C2DD939FCA",
+      "url": "https://github.com/ajeetdsouza/zoxide/compare/v0.9.7...v0.9.8",
+      "title": "https://github.com/ajeetdsouza/zoxide/compare/v0.9.7...v0.9.8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T18:36:53.502Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
+        "fileName": "ajeetdsouza-zoxide-learnings.md"
       }
     }
   }

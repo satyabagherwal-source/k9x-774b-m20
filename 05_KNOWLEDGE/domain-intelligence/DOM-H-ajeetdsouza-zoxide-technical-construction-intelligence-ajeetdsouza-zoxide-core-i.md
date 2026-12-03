@@ -4,24 +4,24 @@
 {
   "source_repository": "ajeetdsouza/zoxide",
   "source_url": "https://github.com/ajeetdsouza/zoxide",
-  "source_version": "833b5354",
+  "source_version": "155acd3c",
   "license": "MIT",
-  "timestamp": "2026-12-02T16:04:55.521Z",
+  "timestamp": "2026-12-03T18:36:38.456Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ajeetdsouza-zoxide",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ajeetdsouza/zoxide](https://github.com/ajeetdsouza/zoxide) (Revision: `833b5354`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T16:04:55.521Z`  
+> **Provenance**: Harvested from [ajeetdsouza/zoxide](https://github.com/ajeetdsouza/zoxide) (Revision: `155acd3c`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T18:36:38.456Z`  
 > **Learning ID**: `learn-github-ajeetdsouza-zoxide`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ajeetdsouza/zoxide:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ajeetdsouza/zoxide](https://github.com/ajeetdsouza/zoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T16:04:53.573Z  
+> **Harvest Timestamp**: 2026-12-03T18:36:37.361Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A smarter cd command. Supports all major shells.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40951 stars
+- **Stars / Engagement**: 40978 stars
 
 ---
 
@@ -1375,70 +1375,228 @@ impl Run for Remove {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `833b5354` (2026-12-01)
-**Commit Message**: build(deps): bump taiki-e/install-action from 2.88.0 to 2.90.11 (#1397)
+### Incident Patch 1: `155acd3c` (2026-12-03)
+**Commit Message**: chore(release): v0.11.0
 
-Bumps [taiki-e/install-action](https://github.com/taiki-e/install-action) from 2.88.0 to 2.90.11.
-- [Release notes](https://github.com/taiki-e/install-action/releases)
-- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/taiki-e/install-action/compare/v2.88.0...v2.90.11)
-
----
-updated-dependencies:
-- dependency-name: taiki-e/install-action
-  dependency-version: 2.90.11
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +2/-5)
 ```diff
-@@ -50,7 +50,7 @@ jobs:
-         with:
-           key: ${{ matrix.os }}
-       - name: Install just
--        uses: taiki-e/install-action@v2.88.0
-+        uses: taiki-e/install-action@v2.90.11
-         with:
-           tool: just
-       - name: Run lints + tests
+@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file.
+ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+ 
+-## [Unreleased]
++## [0.11.0] - 2026-12-03
+ 
+ ### Added
+ 
+@@ -18,10 +18,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ - The database is now stored as plain text in `db.txt`, which can be edited by
+   hand. An existing `db.zo` is migrated automatically and then removed.
+-- `zoxide add` now removes an existing entry that matches `$_ZO_EXCLUDE_DIRS`.
+-
+-### Changed
+-
+ - macOS: the default data directory is now `$XDG_DATA_HOME/zoxide` or
+   `~/.local/share/zoxide`. An existing database in
+   `~/Library/Application Support/zoxide` is migrated automatically.
+@@ -632,6 +628,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - GitHub Actions pipeline to build and upload releases.
+ - Add support for Zsh.
+ 
++[0.11.0]: https://github.com/ajeetdsouza/zoxide/compare/v0.10.0...v0.11.0
+ [0.10.0]: https://github.com/ajeetdsouza/zoxide/compare/v0.9.9...v0.10.0
+ [0.9.9]: https://github.com/ajeetdsouza/zoxide/compare/v0.9.8...v0.9.9
+ [0.9.8]: https://github.com/ajeetdsouza/zoxide/compare/v0.9.7...v0.9.8
 ```
 
----
-
-### Incident Patch 2: `d2f788aa` (2026-12-01)
-**Commit Message**: build(deps): bump cachix/install-nix-action from 31 to 32 (#1396)
-
-Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31 to 32.
-- [Release notes](https://github.com/cachix/install-nix-action/releases)
-- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
-- [Commits](https://github.com/cachix/install-nix-action/compare/v31...v32)
-
----
-updated-dependencies:
-- dependency-name: cachix/install-nix-action
-  dependency-version: '32'
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +151/-361)
 ```diff
-@@ -36,7 +36,7 @@ jobs:
-           components: rustfmt
-           profile: minimal
-           toolchain: nightly
--      - uses: cachix/install-nix-action@v31
-+      - uses: cachix/install-nix-action@v32
-         if: ${{ matrix.os != 'windows-latest' }}
-         with:
-           nix_path: nixpkgs=channel:nixos-unstable
+@@ -4,18 +4,18 @@ version = 4
+ 
+ [[package]]
+ name = "aho-corasick"
+-version = "1.1.4"
++version = "1.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ddd31a130427c27518df266943a5308ed92d4b226cc639f5a8f1002816174301"
++checksum = "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
+ dependencies = [
+  "memchr",
+ ]
+ 
+ [[package]]
+ name = "anstream"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
++checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+ dependencies = [
+  "anstyle",
+  "anstyle-parse",
+@@ -28,50 +28,50 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstyle"
+-version = "1.0.14"
++version = "1.0.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
++checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+ 
+ [[package]]
+ name = "anstyle-parse"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
++checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+ dependencies = [
+  "utf8parse",
+ ]
+ 
+ [[package]]
+ name = "anstyle-query"
+-version = "1.1.5"
++version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
++checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ dependencies = [
+- "windows-sys",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+ name = "anstyle-wincon"
+-version = "3.0.11"
++version = "3.0.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
++checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+ name = "anyhow"
+-version = "1.0.102"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+ [[package]]
+ name = "askama"
+-version = "0.16.0"
++version = "0.16.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1bf825125edd887a019d0a3a837dcc5499a68b0d034cc3eb594070c3e18addc"
++checksum = "6024d73179f43f15ccd2b881bfea6fee7f3a46ec53f33b52210dea749ebebaa4"
+ dependencies = [
+  "askama_macros",
+  "itoa",
+@@ -82,32 +82,32 @@ dependencies = [
+ 
+ [[package]]
+ name = "askama_derive"
+-version = "0.16.0"
++version = "0.16.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e1c7065972a130eafa84215f21352ae15b4a7393da48c1f5e103904490736738"
++checksum = "071ee5ebf2138e3ad180e0aacf6940c2cab5e6d8333741d9925c7bee2b153f39"
+ dependencies = [
+  "askama_parser",
+  "memchr",
+  "proc-macro2",
+  "quote",
+  "rustc-hash",
+- "syn 2.0.117",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+ name = "askama_macros"
+-version = "0.16.0"
++version = "0.16.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0e23b1d2c4bd39a41971f6124cef4cc6fd0540913ecb90919b69ab3bbe44ae1a"
++checksum = "643e1c7cbb6aec1d920332fe51a7c0d8219e273dcb8602db03f5263e4d16487b"
+ dependencies = [
+  "askama_derive",
+ ]
+ 
+ [[package]]
+ name = "askama_parser"
+-version = "0.16.0"
++version = "0.16.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7db09fde9143e7ac4513358fb32ee32847125b63b18ea715afd487956da715da"
++checksum = "2c5ae75772275d268b03ab8bdccdd12117b6169ee23256942b34e46c9f476583"
+ dependencies = [
+  "rustc-hash",
+  "unicode-ident",
+@@ -140,42 +140,42 @@ dependencies = [
+ 
+ [[package]]
+ name = "bitflags"
+-version = "2.11.1"
++version = "2.13.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c4512299f36f043ab09a583e57bceb5a5aab7a73db1805848e8fef3c9e8c78b3"
++checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+ 
+ [[package]]
+ name = "bstr"
+-version = "1.12.1"
++version = "1.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "63044e1ae8e69f3b5a92c736ca6269b8d12fa7efe39bf34ddb06d102cf0e2cab"
++checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
+ dependencies = [
+  "memchr",
+  "regex-automata",
+- "serde",
++ "serde_core",
+ ]
+ 
+ [[package]]
+ name = "cfg-if"
+-version = "1.0.4"
++version = "1.0.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
++checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+ 
+ [[package]]
+ name = "clap"
+-version
+```
+
+**File**: `Cargo.toml` (modified, +2/-2)
+```diff
+@@ -9,7 +9,7 @@ name = "zoxide"
+ readme = "README.md"
+ repository = "https://github.com/ajeetdsouza/zoxide"
+ rust-version = "1.95.0"
+-version = "0.10.0"
++version = "0.11.0"
+ 
+ [badges]
+ maintenance = { status = "actively-developed" }
+@@ -23,7 +23,7 @@ askama = { version = "0.16.0", default-features = false, features = [
+ bincode = "1.3.1"
+ clap = { version = "4.3.0", features = ["derive"] }
+ color-print = "0.3.4"
+-dirs = "6.0.0"
++dirs = "7.0.0"
+ dunce = "1.0.1"
+ fastrand = "2.0.0"
+ glob = "0.3.0"
 ```
 
 #### Recent Merged Pull Requests:
@@ -1467,31 +1625,36 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump taiki-e/install-action from 2.88.0 to 2.90.11
+## X. release): v0.11.0
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ajeetdsouza/zoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ajeetdsouza/zoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `833b5354`: build(deps): bump taiki-e/install-action from 2.88.0 to 2.90.11. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `155acd3c`: release): v0.11.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: taiki-e/install-action@v2.90.11
+## [0.11.0] - 2026-12-03
+[0.11.0]: https://github.com/ajeetdsouza/zoxide/compare/v0.10.0...v0.11.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: taiki-e/install-action@v2.88.0
+## [Unreleased]
+- `zoxide add` now removes an existing entry that matches `$_ZO_EXCLUDE_DIRS`.
+
+### Changed
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `833b5354` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `155acd3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

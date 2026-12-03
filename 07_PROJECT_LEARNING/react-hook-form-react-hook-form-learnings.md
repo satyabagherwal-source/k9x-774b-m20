@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source**: github ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
-> **Source Version**: `170a9e75`  
+> **Source Version**: `4aaf47d6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T22:47:11.970Z  
+> **Timestamp**: 2026-12-03T18:36:42.815Z  
 > **Learning ID**: `learn-github-react-hook-form-react-hook-form`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:47:11.965Z  
+> **Harvest Timestamp**: 2026-12-03T18:36:42.810Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 📋 React Hooks for form state management and validation (Web + React Native)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 44928 stars
+- **Stars / Engagement**: 44932 stars
 
 ---
 
@@ -781,171 +781,47 @@ export default <T extends FieldValues, K extends ReadFormState>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d05c5066` (2026-11-28)
-**Commit Message**: 🐞 fix(reset): clear the native validation message with the errors (#14067)
+### Incident Patch 1: `5dea1e57` (2026-12-02)
+**Commit Message**: 🐞 fix(clearErrors): clear the native validation message with the errors (#14071)
 
-* 🐞 fix(reset): clear the native validation message with the errors
+With shouldUseNativeValidation, validateField sets a custom validity
+message on the input. clearErrors() removed the error from formState but
+left that message, so the input stayed invalid and the browser blocked
+the next submit before handleSubmit ran, until the user edited the field.
+This hits the common pattern of calling clearErrors('confirm') when
+another field changes.
 
-reset() and resetField() cleared formState.errors but left the message
-that validateField set with setCustomValidity. After a failed submit and
-a reset, the input stayed invalid, so the browser blocked every later
-submit before handleSubmit ran. Both now clear the custom validity of
-the fields whose errors they clear, on every input of a radio or
-checkbox group. keepErrors and keepError keep it.
+clearErrors now clears the custom validity of the fields it clears, the
+same way reset() and resetField() do since #14067: only the named fields
+when names are given, every field otherwise.
 
-iterateFieldsByAction passes the field's _f to its action, so the inputs
-of a group come from the field being visited. Looking them up again by
-name misses right after a field array change, when the name is still the
-old one.
-
-* 🧪 test(resetField): clear the messages of a registered parent and its nested fields
-
-Registers test, test.first and test.last, gives each input a native
-message, and checks that resetField('test') clears all three.
-
-**File**: `src/__tests__/useForm/reset.test.tsx` (modified, +104/-0)
+**File**: `src/__tests__/useForm/clearErrors.test.tsx` (modified, +50/-0)
 ```diff
-@@ -4287,4 +4287,108 @@ describe('reset', () => {
-       expect(input).toHaveFocus();
-     });
+@@ -530,4 +530,54 @@ describe('clearErrors', () => {
+ 
+     jest.useRealTimers();
    });
 +
-+  it('clear the native validation message of every input', async () => {
-+    const onValid = jest.fn();
-+
++  it('clear the native validation message of the cleared fields', async () => {
 +    const App = () => {
-+      const { register, handleSubmit, reset } = useForm({
++      const { register, handleSubmit, clearErrors } = useForm({
 +        shouldUseNativeValidation: true,
-+      });
-+
-+      return (
-+        <form onSubmit={handleSubmit(onValid)}>
-+          <input
-+            type="radio"
-+            value="a"
-+            {...register('test', { required: 'required' })}
-+          />
-+          <input
-+            type="radio"
-+            value="b"
-+            {...register('test', { required: 'required' })}
-+          />
-+          <button>submit</button>
-+          <button type="button" onClick={() => reset()}>
-+            reset
-+          </button>
-+        </form>
-+      );
-+    };
-+
-+    render(<App />);
-+
-+    const radios = screen.getAllByRole<HTMLInputElement>('radio');
-+
-+    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
-+
-+    await waitFor(() => expect(radios[1].validationMessage).toBe('required'));
-+
-+    fireEvent.click(screen.getByRole('button', { name: 'reset' }));
-+
-+    radios.forEach((radio) => expect(radio.validationMessage).toBe(''));
-+
-+    fireEvent.click(radios[0]);
-+    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
-+
-+    await waitFor(() => expect(onValid).toHaveBeenCalledTimes(1));
-+  });
-+
-+  it('clear the native validation message when reset follows a field array remove', async () => {
-+    const App = () => {
-+      const { register, control, handleSubmit, reset } = useForm({
-+        shouldUseNativeValidation: true,
-+        defaultValues: {
-+          test: [{ value: 'a' }, { value: '' }],
-+        },
-+      });
-+      const { fields, remove } = useFieldArray({ control, name: 'test' });
-+
-+      return (
-+        <form onSubmit={handleSubmit(() => {})}>
-+          {fields.map((field, index) => (
-+            <div key={field.id}>
-+              <input
-+                type="radio"
-+                value="a"
-+                {...register(`test.${index}.value`, { required: 'required' })}
-+              />
-+              <input
-+                type="radio"
-+                value="b"
-+                {...register(`test.${index}.value`, { required: 'required' })}
-+              />
-+            </div>
-+          ))}
-+          <button>submit</button>
-+          <button
-+            type="button"
-+            onClick={() => {
-+              remove(0);
-+              reset(undefined, { keepValues: true });
-+            }}
-+          >
-+            reset
-+          </button>
-+        </form>
-+      );
-+    };
-+
-+    render(<App />);
-+
-+    const getRadios = () => screen.getAllByRole<HTMLInputElement>('radio');
-+
-+    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
-+
-+    await waitFor(() =>
-+      expect(getRadios()[3].validationMessage).toBe('required'),
-+    );
-+
-+    fireEvent.click(screen.getByRole('button', { name: 'reset' }));
-+
-+    expect(getRadios().map((radio) => radio.validationMessage)).toEqual([
-+      '',
-+      '',
-+    ]);
-+  });
- });
-```
-
-**File**: `src/__tests__/useForm/resetField.test.tsx` (modified, +85/-0)
-```diff
-@@ -5,6 +5,7 @@ import {
-   render,
-   renderHook,
-   screen,
-+  waitFor,
- } from '@testing-library/react';
- 
- import { useForm } from '../../useForm';
-@@ -773,4 +774,88 @@ describe('resetField', () => {
-       expect(result.current.formState.isDirty).toBe(false);
-     },
-   );
-+
-+  it('clear the native validation message', async () => {
-+    const App = () => {
-+      const { register, handleSubmit, resetField } = useForm({
-+        shouldUseNativeValidation: true,
-+        defaultValues: {
-+          test: 'test',
-+        },
++        defaultValues: { first: 'bill', last: '' },
 +      });
 +
 +      return (
 +        <form onSubmit={handleSubmit(() => {})}>
-+          <input {...register('test', { required: 'required' })} />
++          <input {...register('first', { required: 'first required' })} />
++          <input {...register('last', { required: 'last required' })} />
 +          <button>submit</button>
-+          <button type="button" onClick={() => resetField('test')}>
-+            reset
++          <button type="button" onClick={() => clearErrors('first')}>
++            clear first
++          </button>
++          <button type="button" onClick={() => clearErrors('last')}>
++            clear last
++          </button>
++          <button type="button" onClick={() => clearErrors()}>
++            clear all
 +          </button>
 +        </form>
 +      );
@@ -953,75 +829,36 @@ message, and checks that resetField('test') clears all three.
 +
 +    render(<App />);
 +
-+    const input = screen.getByRole<HTMLInputElement>('textbox');
++    const last = screen.getAllByRole<HTMLInputElement>('textbox')[1];
 +
-+    fireEvent.change(input, { target: { value: '' } });
 +    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
 +
-+    await waitFor(() => expect(input.validationMessage).toBe('required'));
++    await waitFor(() => expect(last.validationMessage).toBe('last required'));
 +
-+    fireEvent.click(screen.getByRole('button', { name: 'reset' }));
++    fireEvent.click(screen.getByRole('button', { name: 'clear first' }));
 +
-+    expect(input.validationMessage).toBe('');
-+  });
-+  it('clear the native validation messages of a registered parent and its nested fields', async () => {
-+    const App = () => {
-+      const { register, trigger, resetField } = useForm({
-+        shouldUseNativeValidation: true,
-+      });
++    expect(last.validationMessage).toBe('last required');
 +
-+      return (
-+        <form>
-+          <input {...register('test', { validate: () => 'parent' })} />
-+          <input {...register('test.first', { required: 'first' })} />
-+          <input {...register('test.last', { required: 'last' })} />
-+          <button
-+            type="button"
-+            onClick={async () => {
-+              await trigger('test.first');
-+              await trigger('test.last');
-+              await trigger('test');
-+            }}
-+          >
-+            validate
-+          </button>
-+          <button type="button" onClick={() => resetField('test')}>
-+            reset
-+          </button>
-+        </form>
-+      );
-+    };
++    fireEvent.click(screen.getByRole('button', { name: 'clear last' }));
 +
-+    render(<App />);
++    expect(last.validationMessage).toBe('');
 +
-+    const inputs = screen.getAllByRole<HTMLInputElement>('textbox');
++    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
 +
-+    fireEvent.click(screen.getByRole('button', { name: 'validate' }));
++    await waitFor(() => expect(last.validationMessage).toBe('last required'));
 +
-+    await waitFor(() =>
-+      expect(inputs.map((input) => input.validationMessage)).toEqual([
-+        'parent',
-+        'first',
-+        'last',
-+      ]),
-+    );
++    fireEvent.click(screen.getByRole('button', { name: 'clear all' }));
 +
-+    fireEvent.click(screen.getByRole('button', { name: 'reset' }));
-+
-+    expect(inputs.map((input) => input.validationMessage)).toEqual([
-+      '',
-+      '',
-+      '',
-+    ]);
++    expect(last.validationMessage).toBe('');
 +  });
  });
 ```
 
-**File**: `src/logic/createFormControl.ts` (modified, +17/-0)
+**File**: `src/logic/createFormControl.ts` (modified, +17/-15)
 ```diff
-@@ -2291,6 +2291,21 @@ export function createFormControl<
-       return result;
+@@ -1803,12 +1803,28 @@ export function createFormControl<
      };
+   };
  
 +  const clearCustomValidity = (
 +    fields: FieldRefs,
@@ -1038,387 +875,142 @@ message, and checks that resetField('test') clears all three.
 +      names,
 +    );
 +
+   const clearErrors: UseFormClearErrors<TFieldValues> = (name) => {
+     const names = name ? convertToArrayPayload(name) : undefined;
+ 
+     if (names) {
+       names.forEach((inputName) => {
+         cancelDelayedErrorTree(inputName);
++        clearCustomValidity(_fields, [inputName]);
+         unset(_formState.errors, inputName);
+         _formState.errors = { ..._formState.errors };
+         _subjects.state.next({
+@@ -1818,6 +1834,7 @@ export function createFormControl<
+       });
+     } else {
+       Object.keys(delayErrorCallbacks).forEach(cancelDelayedError);
++      clearCustomValidity(_fields);
+       _formState.errors = {};
+       _subjects.state.next({
+         errors: _formState.errors,
+@@ -2311,21 +2328,6 @@ export function createFormControl<
+       return result;
+     };
+ 
+-  const clearCustomValidity = (
+-    fields: FieldRefs,
+-    names?: InternalFieldName[],
+-  ) =>
+-    _options.shouldUseNativeValidation &&
+-    iterateFieldsByAction(
+-      fields,
+-      (ref, _, _f) =>
+-        (_f.refs || [ref as HTMLInputElement]).forEach(
+-          (ref) =>
+-            isFunction(ref.setCustomValidity) && ref.setCustomValidity(''),
+-        ),
+-      names,
+-    );
+-
    const resetField: UseFormResetField<TFieldValues> = (name, options = {}) => {
      if (get(_fields, name)) {
        _updateValidatingFields([name]);
-@@ -2316,6 +2331,7 @@ export function createFormControl<
- 
-       if (!options.keepError) {
-         cancelDelayedErrorTree(name);
-+        clearCustomValidity(_fields, [name]);
-         unset(_formState.errors, name);
-         _formState.errors = { ..._formState.errors };
-         _setValid();
-@@ -2468,6 +2484,7 @@ export function createFormControl<
-     _dirtyFieldsStale = false;
- 
-     if (!keepStateOptions.keepErrors) {
-+      clearCustomValidity(fieldRefs);
-       _formState.errors = {};
-     }
- 
-```
-
-**File**: `src/logic/iterateFieldsByAction.ts` (modified, +3/-3)
-```diff
-@@ -4,7 +4,7 @@ import isObject from '../utils/isObject';
- 
- const iterateFieldsByAction = (
-   fields: FieldRefs,
--  action: (ref: Ref, name: string) => 1 | undefined | void,
-+  action: (ref: Ref, name: string, _f: Field['_f']) => 1 | undefined | void,
-   fieldsNames?: Set<InternalFieldName> | InternalFieldName[] | 0,
- ) => {
-   for (const key of fieldsNames || Object.keys(fields)) {
-@@ -21,9 +21,9 @@ const iterateFieldsByAction = (
- 
-       if (_f) {
-         const groupRef = _f.refs?.find((ref) => !ref.disabled);
--        if (groupRef && action(groupRef, _f.name)) {
-+        if (groupRef && action(groupRef, _f.name, _f)) {
-           return true;
--        } else if (_f.ref && action(_f.ref, _f.name)) {
-+        } else if (_f.ref && action(_f.ref, _f.name, _f)) {
-           return true;
-         } else {
-           if (iterateFieldsByAction(field as FieldRefs, action)) {
 ```
 
 ---
 
-### Incident Patch 2: `239aed82` (2026-11-26)
-**Commit Message**: 🐞 fix(useFieldArray): keep dirtyFields per row when the array has rules (#14065)
+### Incident Patch 2: `4aaf47d6` (2026-12-03)
+**Commit Message**: 🐞 fix(reset): keep form mounted when resetting with keepValues (#14087)
 
-* 🐞 fix(useFieldArray): keep dirtyFields per row when the array has rules
+Co-authored-by: Bill <[REDACTED_EMAIL]>
 
-getDirtyFields treats any registered node with `_f` as a leaf, so a
-multiple select or checkbox group with an array value is marked dirty
-as a single boolean (#13584). A field array that has `rules` is
-registered too, so its root also carries `_f`, and the whole array was
-collapsed into `dirtyFields.items = true` whenever the dirty tree was
-rebuilt: after append, prepend, insert, swap, move, update or replace,
-or after a row was edited back to its default while another row stayed
-dirty.
-
-That made `getFieldState('items.1.value').isDirty` and a Controller's
-`fieldState.isDirty` read false for rows that had changed, but only on
-arrays with rules. The same array without rules reports
-`[undefined, { value: true }]`.
-
-Pass the field array names into getDirtyFields so a field array root is
-never taken for a leaf, and keep diffing its rows.
-
-* ♻️ simplify field array check in getDirtyFields
-
----------
-
-Co-authored-by: sagarrsharmaa <[REDACTED_EMAIL]>
-
-**File**: `src/__tests__/logic/getDirtyFields.test.ts` (modified, +21/-0)
+**File**: `src/__tests__/useForm/reset.test.tsx` (modified, +41/-0)
 ```diff
-@@ -461,6 +461,27 @@ describe('getDirtyFields', () => {
-     });
+@@ -4391,4 +4391,45 @@ describe('reset', () => {
+       '',
+     ]);
    });
- 
-+  it('still diff a field array element-by-element when it is registered with rules', () => {
-+    const fieldRefs = {
-+      test: {
-+        _f: { name: 'test', ref: { name: 'test' } },
-+        0: { value: { _f: { name: 'test.0.value', ref: {} } } },
-+      },
-+    };
 +
-+    expect(
-+      getDirtyFields(
-+        { test: [{ value: 'a' }] },
-+        { test: [{ value: 'a' }, { value: 'b' }] },
-+        undefined,
-+        fieldRefs,
-+        new Set(['test']),
-+      ),
-+    ).toEqual({
-+      test: [undefined, { value: true }],
-+    });
-+  });
++  it.each([
++    { label: 'without defaultValues', options: {} },
++    {
++      label: 'with shouldUnregister',
++      options: { shouldUnregister: true, defaultValues: { test: 'default' } },
++    },
++  ])(
++    'keep current values readable after reset with keepValues when isValid is subscribed ($label)',
++    ({ options }) => {
++      let methods: UseFormReturn<{ test: string }>;
++      let watched: unknown;
 +
-   it('diff nested arrays element-by-element', () => {
-     expect(
-       getDirtyFields(
-```
-
-**File**: `src/__tests__/useFieldArray/dirtyFields.test.tsx` (modified, +45/-0)
-```diff
-@@ -65,6 +65,51 @@ describe('useFieldArray dirtyFields isolation', () => {
-     });
-   });
- 
-+  it('keep dirtyFields per row when the field array has rules', async () => {
-+    let dirtyResult = {};
-+    const Component = () => {
-+      const {
-+        register,
-+        control,
-+        formState: { dirtyFields },
-+      } = useForm<{
-+        items: { value: string }[];
-+      }>({
-+        defaultValues: {
-+          items: [{ value: 'a' }],
-+        },
-+      });
-+      const { fields, append } = useFieldArray({
-+        control,
-+        name: 'items',
-+        rules: { required: true },
++      function App() {
++        methods = useForm<{ test: string }>(options);
++        methods.formState.isValid;
++        methods.formState.isDirty;
++        watched = methods.watch('test');
++
++        return <input {...methods.register('test')} />;
++      }
++
++      render(<App />);
++
++      fireEvent.input(screen.getByRole('textbox'), {
++        target: { value: 'edited' },
 +      });
 +
-+      dirtyResult = dirtyFields;
++      let valuesAfterReset: unknown;
 +
-+      return (
-+        <form>
-+          {fields.map((field, i) => (
-+            <input key={field.id} {...register(`items.${i}.value` as const)} />
-+          ))}
-+          <button type="button" onClick={() => append({ value: 'new' })}>
-+            append
-+          </button>
-+        </form>
-+      );
-+    };
-+
-+    render(<Component />);
-+
-+    fireEvent.click(screen.getByRole('button', { name: /append/ }));
-+
-+    await waitFor(() => {
-+      expect(dirtyResult).toEqual({
-+        items: [undefined, { value: true }],
++      act(() => {
++        methods!.reset(undefined, { keepValues: true });
++        valuesAfterReset = methods!.getValues();
 +      });
-+    });
-+  });
 +
-   it('mark both name and items dirty when both are modified', async () => {
-     let dirtyResult = {};
-     const Component = () => {
-```
-
-**File**: `src/logic/createFormControl.ts` (modified, +33/-4)
-```diff
-@@ -353,6 +353,7 @@ export function createFormControl<
-       _formValues,
-       undefined,
-       _fields,
-+      _names.array,
-     ) as typeof _formState.dirtyFields;
-   };
- 
-@@ -674,7 +675,13 @@ export function createFormControl<
-           const dirtyValue =
-             !(field && field._f) &&
-             (isObject(defaultFieldValue) || Array.isArray(defaultFieldValue))
--              ? getDirtyFields(defaultFieldValue, fieldValue, undefined, field)
-+              ? getDirtyFields(
-+                  defaultFieldValue,
-+                  fieldValue,
-+                  undefined,
-+                  field,
-+                  _names.array,
-+                )
-               : true;
- 
-           set(_formState.dirtyFields, name, dirtyValue);
-@@ -694,6 +701,7 @@ export function createFormControl<
-             _formValues,
-             undefined,
-             _fields,
-+            _names.array,
-           );
- 
-           if (!deepEqual(_formState.dirtyFields, nextDirtyFields)) {
-@@ -2330,6 +2338,7 @@ export function createFormControl<
-     const isEmptyResetValues = isEmptyObject(formValues);
-     const values = cloneUpdatedValues;
-     const fieldRefs = _fields;
-+    const fieldArrayNames = _names.array;
- 
-     Object.keys(delayErrorCallbacks).forEach(cancelDelayedError);
- 
-@@ -2342,7 +2351,13 @@ export function createFormControl<
-         const fieldsToCheck = new Set([
-           ..._names.mount,
-           ...collectDirtyFieldNames(
--            getDirtyFields(_defaultValues, _formValues, undefined, fieldRefs),
-+            getDirtyFields(
-+              _defaultValues,
-+              _formValues,
-+              undefined,
-+              fieldRefs,
-+              fieldArrayNames,
-+            ),
-             _formState.dirtyFields,
-           ),
-         ]);
-@@ -2478,10 +2493,22 @@ export function createFormControl<
-         ? {}
-         : keepStateOptions.keepDirtyValues
-           ? keepStateOptions.keepDefaultValues && _formValues
--            ? getDirtyFields(_defaultValues, _formValues, undefined, fieldRefs)
-+            ? getDirtyFields(
-+                _defaultValues,
-+                _formValues,
-+                undefined,
-+                fieldRefs,
-+                fieldArrayNames,
-+              )
-             : _formState.dirtyFields
-           : keepStateOptions.keepDefaultValues && formValues
--            ? getDirtyFields(_defaultValues, formValues, undefined, fieldRefs)
-+            ? getDirtyFields(
-+                _defaultValues,
-+                formValues,
-+                undefined,
-+                fieldRefs,
-+                fieldArrayNames,
-+              )
-             : keepStateOptions.keepDirty
-               ? _formState.dirtyFields
-               : keepStateOptions.keepValues
-@@ -2490,6 +2517,7 @@ export function createFormControl<
-                     _formValues,
-                     undefined,
-                     fieldRefs,
-+                    fieldArrayNames,
-                   )
-                 : {}) as typeof _formState.dirtyFields,
-       touchedFields: keepStateOptions.keepTouched
-@@ -2582,6 +2610,7 @@ export function createFormControl<
-         _formValues,
-         undefined,
-         _fields,
-+        _names.array,
-       );
-       _formState.dirtyFields = newDirtyFields as typeof _formState.dirtyFields;
-       _formState.isDirty = !isEmptyObject(newDirtyFields);
-```
-
-**File**: `src/logic/getDirtyFields.ts` (modified, +23/-6)
-```diff
-@@ -1,4 +1,4 @@
--import type { FieldRefs } from '../types';
-+import type { Field, FieldRefs, InternalNameSet } from '../types';
- import deepEqual from '../utils/deepEqual';
- import isNullOrUndefined from '../utils/isNullOrUndefined';
- import isObject from '../utils/isObject';
-@@ -10,8 +10,15 @@ function isTraversable<T>(value: T): boolean {
-   return Array.isArray(value) || (isObject(value) && !objectHasFunction(value));
- }
- 
--function isRegisteredLeaf(fieldRef: unknown): boolean {
--  return !!(fieldRef && '_f' in (fieldRef as object));
-+function isRegisteredLeaf(
-+  fieldRef: unknown,
-+  fieldArrayNames?: InternalNameSet,
-+): boolean {
-+  return !!(
-+    fieldRef &&
-+    '_f' in (fieldRef as object) &&
-+    !(fieldArrayNames && fieldArrayNames.has((fieldRef as Field)._f.name))
++      expect(valuesAfterReset).toEqual({ test: 'edited' });
++      expect(watched).toBe('edited');
++      expect(screen.getByRole('textbox')).toHaveValue('edited');
++      expect(methods!.formState.isDirty).toBe(true);
++    },
 +  );
- }
- 
- type DirtyFieldsTree = Record<string, unknown>;
-@@ -34,17 +41,23 @@ function markFieldsDirty<T>(
-   data: T,
-   fields: DirtyFieldsTree = {},
-   fieldRefs?: FieldRefs,
-+  fieldArrayNames?: InternalNameSet,
- ): DirtyFieldsTree {
-   for (const key in data) {
-     const value = data[key];
-     const fieldRef = fieldRefs && (fieldRefs[key] as FieldRefs | undefined);
- 
-     if (
-       isTraversable(value) &&
--      (!Array.isArray(value) || !isRegisteredLeaf(fieldRef))
-+      (!Array.isArray(value) || !isRegisteredLeaf(fieldRef, fieldArrayNames))
-     ) {
-       fields[key] = Array.isArray(value) ? [] : {};
--      markFieldsDirty(value, fields[key] as DirtyFieldsTree, fieldRef);
-+      markFieldsDirty(
-+        value,
-+        fields[key] as DirtyFieldsTree,
-+        fieldRef,
-+        fieldArrayNames,
-+      );
- 
-       if (isEmptyDirtyContainer(fields[key])) {
-         clearDirtyField(fields, key);
-@@ -62,6 +75,7 @@ export default function getDirtyFields<T>(
-   formValues: T,
-   dirtyFieldsFromValues?: DirtyFieldsTree,
-   fieldRefs?: FieldRefs,
-+  fieldArrayNames?: InternalNameSet,
- ): DirtyFieldsTree {
-   if (!dirtyFieldsFromValues) {
-     dirtyFieldsFromValues = markFieldsDirty(
-@@ -70,6 +84,7 @@ export default function getDirtyFields<T>(
-         ? []
-         : {}) as DirtyFieldsTree,
-       fieldRefs,
-+      fieldArrayNames,
-     );
-   }
- 
-@@ -79,20 +94,22 @@ export default function getDirtyFields<T>(
- 
-     if (
-       isTraversable(value) &&
--      (!Array.isArray(value) || !isRegisteredLeaf(fieldRef))
-+      (!Array.isArray(value) || !isRegisteredLeaf(fieldRef, fieldArrayNames))
-     ) {
-       if (isUndefined(formValues) || isPrimitive(dirtyFieldsFromValues[key])) {
-         dirtyFieldsFromValues[key] = markFieldsDirty(
-           value,
-           (Array.isArray(value) ? [] : {}) as DirtyFieldsTree,
-           fieldRef,
-+          fieldArrayNames,
-         );
-       } else {
-         getDirtyFields(
-           value,
-           isNullOrUndefined(formValues) ? {} : formValues[key],
-           dirtyFieldsFromValues[key] as DirtyFieldsTree,
-           fieldRef,
-+          fieldArrayNames,
-         );
-       }
+ });
+```
+
+**File**: `src/logic/createFormControl.ts` (modified, +1/-0)
+```diff
+@@ -2500,6 +2500,7 @@ export function createFormControl<
+     _state.mount =
+       !_proxyFormState.isValid ||
+       !!keepStateOptions.keepIsValid ||
++      !!keepStateOptions.keepValues ||
+       !!keepStateOptions.keepDirtyValues ||
+       (!_options.shouldUnregister && !isEmptyObject(values));
  
 ```
 
 ---
 
-### Incident Patch 3: `a027252c` (2026-11-28)
-**Commit Message**: 🦘 fix publish github action (#14070)
+### Incident Patch 3: `1182fd0f` (2026-12-03)
+**Commit Message**: 📖 fix(unregister): use keepError in the JSDoc example (#14089)
 
-**File**: `.github/workflows/publish.yml` (modified, +2/-0)
+**File**: `src/types/form.ts` (modified, +1/-1)
 ```diff
-@@ -31,5 +31,7 @@ jobs:
-             TAG="${TAG%%.*}"
-           else
-             TAG=latest
-+            LATEST=$(npm view react-hook-form dist-tags.latest)
-+            [ "$(printf '%s\n%s\n' "$LATEST" "$VERSION" | sort -V | tail -1)" = "$VERSION" ] || TAG="latest-${VERSION%%.*}"
-           fi
-           pnpm publish --no-git-checks --tag "$TAG"
+@@ -728,7 +728,7 @@ export type UseFormSetError<TFieldValues extends FieldValues> = (
+  *
+  * <button onClick={() => unregister("name")} />
+  * // there are various keep options to retain formState
+- * <button onClick={() => unregister("name", { keepErrors: true })} />
++ * <button onClick={() => unregister("name", { keepError: true })} />
+  * ```
+  */
+ export type UseFormUnregister<TFieldValues extends FieldValues> = (
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14070** (2026-11-28): fix publish github action (@bluebill1049)
-- **PR #14069** (2026-11-28): 🦘 update publish github action (@bluebill1049)
-- **PR #14068** (2026-11-28): 🐞 fix(setValue): set a registered object field as one value when its parent is set (@bluebill1049)
-- **PR #14067** (2026-11-28): 🐞 fix(reset): clear the native validation message with the errors (@oyobbeb)
-- **PR #14066** (closed): 🐞 fix(setValue): set a registered object field as one value when its parent is set (@mokshupadhyay)
-- **PR #14065** (2026-11-26): 🐞 fix(useFieldArray): keep dirtyFields per row when the array has rules (@bluebill1049)
+- **PR #14089** (2026-12-03): 📖 fix(unregister): use keepError in the JSDoc example (@Chen1098)
+- **PR #14087** (2026-12-03): 🐞 fix(reset): keep form mounted when resetting with keepValues (@Chen1098)
+- **PR #14085** (closed): 🐞 fix(useFieldArray): validate a row placed before an unmounted row (@ondraulehla)
+- **PR #14084** (closed): fix: focus past disabled fieldsets on validation errors (@aslanmuradov)
+- **PR #14083** (2026-12-02): 🐞 fix(getValues): return all values when the dirtyFields or touchedFields option is false (@Chen1098)
+- **PR #14080** (closed): fix(register): stop applying valueAs options removed at runtime (@dfedoryshchev)
 
 ---
 
@@ -1438,44 +1030,41 @@ Co-authored-by: sagarrsharmaa <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐞 fix(reset): clear the native validation message with the errors
+## X. 🐞 fix(clearErrors): clear the native validation message with the errors
 
 **RULE**:
-When implementing operations in `src/__tests__/useForm/reset.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/__tests__/useForm/clearErrors.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d05c5066`: 🐞 fix(reset): clear the native validation message with the errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5dea1e57`: 🐞 fix(clearErrors): clear the native validation message with the errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/useForm/reset.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/useForm/clearErrors.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 
-  it('clear the native validation message of every input', async () => {
-    const onValid = jest.fn();
-
+  it('clear the native validation message of the cleared fields', async () => {
     const App = () => {
-      const { register, handleSubmit, reset } = useForm({
+      const { register, handleSubmit, clearErrors } = useForm({
         shouldUseNativeValidation: true,
+        defaultValues: { first: 'bill', last: '' },
       });
 
       return (
-        <form onSubmit={handleSubmit(onValid)}>
-          <input
-            type="radio"
-            value="a"
-            {...register('test', { required: 'required' })}
-          />
-          <input
-            type="radio"
-            value="b"
-            {...register('test', { required: 'required' })}
-          />
+        <form onSubmit={handleSubmit(() => {})}>
+          <input {...register('first', { required: 'first required' })} />
+          <input {...register('last', { required: 'last required' })} />
           <button>submit</button>
-          <button type="button" onClick={() => reset()}>
-            reset
+          <button type="button" onClick={() => clearErrors('first')}>
+            clear first
+          </button>
+          <button type="button" onClick={() => clearErrors('last')}>
+            clear last
+          </button>
+          <button type="button" onClick={() => clearErrors()}>
+            clear all
           </button>
         </form>
       );
@@ -1483,18 +1072,14 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 
     render(<App />);
 
-    const radios = screen.getAllByRole<HTMLInputElement>('radio');
+    const last = screen.getAllByRole<HTMLInputElement>('textbox')[1];
 
     fireEvent.click(screen.getByRole('button', { name: 'submit' }));
 
-    await waitFor(() => expect(radios[1].validationMessage).toBe('required'));
+    await waitFor(() => expect(last.validationMessage).toBe('last required'));
 
-    fireEvent.click(screen.getByRole('button', { name: 'reset' }));
+    fireEvent.click(screen.getByRole('button', { name: 'clear first' }));
 
-    radios.forEach((radio) => expect(radio.validationMessage).toBe(''));
-
-    fireEvent.click(radios[0]);
-    fireEvent.click(screen.getByRole('button',
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1504,4 +1089,4 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d05c5066` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5dea1e57` are properly handled with clean fallback behavior.

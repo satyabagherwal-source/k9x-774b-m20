@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T18:27:04.498Z",
+  "last_updated": "2026-12-03T18:37:26.659Z",
   "directives": [
     {
       "id": "CD-001",
@@ -102193,6 +102193,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9D0719-add-bracemark-by-0xc22b.md",
       "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-C0C8",
+      "directive_title": "v0.11.0",
+      "source_repo": "ajeetdsouza/zoxide",
+      "source_commit": "155acd3c",
+      "staged_file": "11_INBOX/candidate-directives/CD-C0C8-v0-11-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-D1J6",
+      "directive_title": "🐞 fix(clearErrors): clear the native validation message with the errors",
+      "source_repo": "react-hook-form-react-hook-form-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D1J6-fix-clearerrors-clear-the-native-validation-message-with-the-errors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-C8O0",
+      "directive_title": "scheduler migration data transforms",
+      "source_repo": "temporalio/temporal",
+      "source_commit": "624f45c6",
+      "staged_file": "11_INBOX/candidate-directives/CD-C8O0-scheduler-migration-data-transforms.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CC9W",
+      "directive_title": "release): v0.11.0",
+      "source_repo": "ajeetdsouza-zoxide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CC9W-release-v0-11-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
     }
   ]
 }

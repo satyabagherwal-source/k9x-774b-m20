@@ -15799,3 +15799,8 @@ Every entry in this ledger must capture:
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `ed7638d7` | Multi-dimensional audit evidence | 2026-12-03T18:26:51.709Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `e426026a` | Multi-dimensional audit evidence | 2026-12-03T18:26:55.439Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `0777e710` | Multi-dimensional audit evidence | 2026-12-03T18:26:57.698Z |
+| `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-03T18:36:36.973Z |
+| `learn-github-ajeetdsouza-zoxide` | `https://github.com/ajeetdsouza/zoxide` | `155acd3c` | Multi-dimensional audit evidence | 2026-12-03T18:36:38.098Z |
+| `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `4aaf47d6` | Multi-dimensional audit evidence | 2026-12-03T18:36:44.248Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `624f45c6` | Multi-dimensional audit evidence | 2026-12-03T18:36:48.967Z |
+| `learn-dom-h-2f4c5675` | `project://react-hook-form-react-hook-form` | `4aaf47d6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-03T18:37:26.178Z |

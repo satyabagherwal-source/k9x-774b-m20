@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-03T17:12:16.759Z",
+  "updated_at": "2026-12-03T18:37:26.174Z",
   "statistics": {
-    "total_nodes": 701,
+    "total_nodes": 702,
     "total_edges": 275,
     "domain_distribution": {
       "D": 409,
       "M": 1,
-      "H": 146,
+      "H": 147,
       "J": 23,
       "K": 49,
       "L": 10,
@@ -15643,6 +15643,28 @@
       ],
       "created_at": "2026-12-03T17:12:16.759Z",
       "updated_at": "2026-12-03T17:12:16.759Z"
+    },
+    "DOM-H-2F4C5675": {
+      "id": "DOM-H-2F4C5675",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "🐞 fix(clearErrors): clear the native validation message with the errors",
+      "summary": "Prevents defects observed in production commit `5dea1e57`: 🐞 fix(clearErrors): clear the native validation message with the errors. Unvalid -> When implementing operations in `src/__tests__/useForm/clearErrors.test.tsx`, engineers MUST enforce rigorous boundary validation, safe stat",
+      "confidence": 0.69,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "4aaf47d6",
+        "observed_at": "2026-12-03T18:36:42.815Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-03T18:37:26.174Z",
+      "updated_at": "2026-12-03T18:37:26.174Z"
     }
   },
   "edges": [

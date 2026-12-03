@@ -2193,10 +2193,10 @@
     "repository": "react-hook-form/react-hook-form",
     "platform": "github",
     "sourceUrl": "https://github.com/react-hook-form/react-hook-form",
-    "sourceVersion": "170a9e75",
+    "sourceVersion": "4aaf47d6",
     "license": "MIT",
-    "contentHash": "7543d33d0a748f3f8327a01a46ff8aa6b6c0c93333dfe3752f1f34f5f53e2ee1",
-    "lastHarvestedAt": "2026-11-28T22:47:13.162Z",
+    "contentHash": "bc99b9cba8730dd5757b83589a4b259af1627a155cd16b621987d983af983647",
+    "lastHarvestedAt": "2026-12-03T18:36:44.248Z",
     "learningId": "learn-github-react-hook-form-react-hook-form"
   },
   "higress-group-higress": {
@@ -2663,10 +2663,10 @@
     "repository": "ajeetdsouza/zoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/ajeetdsouza/zoxide",
-    "sourceVersion": "833b5354",
+    "sourceVersion": "155acd3c",
     "license": "MIT",
-    "contentHash": "141b5c74dd4bbff00fd9d113af8d645a5c342edbec5b8a9e84c9d658d605fb2b",
-    "lastHarvestedAt": "2026-12-02T16:04:55.223Z",
+    "contentHash": "32643f5dfcf89d070037f84acd4dd1c2a4988ffa03f590acf2d58102f879a66b",
+    "lastHarvestedAt": "2026-12-03T18:36:38.098Z",
     "learningId": "learn-github-ajeetdsouza-zoxide"
   },
   "react-native-elements-react-native-elements": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "6123f9ee",
+    "sourceVersion": "624f45c6",
     "license": "MIT",
-    "contentHash": "31598930b79bce986411f1f7b44c3e510c5a35868b3a993c863572bf2ab69371",
-    "lastHarvestedAt": "2026-12-02T23:08:27.243Z",
+    "contentHash": "188504c51971fcd4fab1952986a5820267b3d2fab1a5f9aa8bd2b378a75f37ba",
+    "lastHarvestedAt": "2026-12-03T18:36:48.967Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -10555,8 +10555,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/flint-GGUF",
     "sourceVersion": "hf-unsloth-flint-gguf",
     "license": "Open-Source",
-    "contentHash": "cefacec86c85aaa6fe27d6a7f8d1997d91bc460e7a3a5e08db9aa9b7faa095a8",
-    "lastHarvestedAt": "2026-11-28T21:49:50.156Z",
+    "contentHash": "3f44a4f0087252bcffe2f556c6de19fa0d05db98ce5a83651116461d979150cd",
+    "lastHarvestedAt": "2026-12-03T18:36:36.973Z",
     "learningId": "learn-huggingface-unsloth-flint-gguf"
   },
   "gauthierpiarrette-highball": {

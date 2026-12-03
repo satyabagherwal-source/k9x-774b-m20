@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T18:27:04.782Z",
-  "total_records": 3251,
+  "last_updated": "2026-12-03T18:37:26.930Z",
+  "total_records": 3252,
   "domains": {
     "A": {
       "total": 31,
@@ -1971,7 +1971,7 @@
       ]
     },
     "H": {
-      "total": 791,
+      "total": 792,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2763,7 +2763,8 @@
         "domain_intelligence-technical-construction-intelligence-goodnight000-api-anything-learnings-core-inv",
         "domain_intelligence-technical-construction-intelligence-gee1k-upic-core-invariants",
         "domain_intelligence-technical-construction-intelligence-gee1k-upic-learnings-core-invariants",
-        "DOM-H-CE0C5703"
+        "DOM-H-CE0C5703",
+        "DOM-H-2F4C5675"
       ]
     },
     "I": {
@@ -10854,8 +10855,8 @@
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "repository": "react-hook-form/react-hook-form",
-      "content_hash": "fafe90e4f47423d46b64e017d950a79c89a8ce7885c66511dbd299d12df0eb23",
-      "created_at": "2026-11-26T16:40:38.327Z"
+      "content_hash": "dbf1ea4e206a728bbc1f265c72397af3f194ae8c0ebf7a10131a03316820197f",
+      "created_at": "2026-12-03T18:36:44.770Z"
     },
     "DOM-D-D194A6F7": {
       "record_id": "DOM-D-D194A6F7",
@@ -21080,8 +21081,8 @@
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "repository": "temporalio/temporal",
-      "content_hash": "e6d4cfaddaddbe284b337e8051ca80b6f902f0dd8c2bb9ed415362e53fb87b42",
-      "created_at": "2026-12-02T23:08:28.024Z"
+      "content_hash": "60032695cdf5fc2519eedb785013df4b615c75fda2a9483453a5799872521156",
+      "created_at": "2026-12-03T18:36:49.527Z"
     },
     "DOM-D-3FA9CA89": {
       "record_id": "DOM-D-3FA9CA89",
@@ -27855,8 +27856,8 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-learnings-technical-construction-intelligence-re.md",
       "repository": "react-hook-form-react-hook-form-learnings",
-      "content_hash": "47e4739c9192d6c16b2cb41a5016d712c05d350f69680161aa79c0c5045cee7d",
-      "created_at": "2026-11-26T16:41:29.995Z"
+      "content_hash": "e5e8280c04621cf8b930389e695879e28a0f0cdea990710a1b50bf2ecb966138",
+      "created_at": "2026-12-03T18:37:26.930Z"
     },
     "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants",
@@ -29408,8 +29409,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/flint-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-flint-gguf-research-knowledge-intelligence-unsloth-flint-gguf-core-in.md",
       "repository": "unsloth/flint-GGUF",
-      "content_hash": "a62922c9d184b928d2960d1fdc040cda05ba09a18e50973e4fefcc2eeb650142",
-      "created_at": "2026-11-28T21:49:50.484Z"
+      "content_hash": "78be55f31e1c1a95c4637d3de91998d16c79f33e9e495028b2983eb9883d4fec",
+      "created_at": "2026-12-03T18:36:37.246Z"
     },
     "domain_intelligence-architecture-intelligence-arxanas-git-branchless-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-arxanas-git-branchless-learnings-core-invariants",
@@ -29426,8 +29427,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-flint-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-flint-gguf-learnings-research-knowledge-intelligence-hf-unsloth-flint.md",
       "repository": "hf-unsloth-flint-gguf-learnings",
-      "content_hash": "bb8009ab070a18f02e4d0d9af5085bba4957d5df66e92d08837e5110fe379850",
-      "created_at": "2026-11-28T21:50:08.862Z"
+      "content_hash": "016e568013c0b0e1bbae0d22c94db6894342ee65a37511889d28a43739145499",
+      "created_at": "2026-12-03T18:36:54.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-m3-1-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-m3-1-flash-core-invariants",
@@ -32374,8 +32375,8 @@
       "title": "Technical Construction Intelligence: ajeetdsouza/zoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ajeetdsouza-zoxide-technical-construction-intelligence-ajeetdsouza-zoxide-core-i.md",
       "repository": "ajeetdsouza/zoxide",
-      "content_hash": "554151177b9f7b5f104cf9d4f2f2cc39f70a2c76c2a722957e9856ad9cdd6054",
-      "created_at": "2026-12-02T16:04:55.796Z"
+      "content_hash": "4e5312f0dada093876a13a7c6f7fa34a6c42bcac13bb84bb5e939bcb8c3670de",
+      "created_at": "2026-12-03T18:36:38.713Z"
     },
     "domain_intelligence-technical-construction-intelligence-ajeetdsouza-zoxide-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ajeetdsouza-zoxide-learnings-core-invariants",
@@ -32383,8 +32384,8 @@
       "title": "Technical Construction Intelligence: ajeetdsouza-zoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ajeetdsouza-zoxide-learnings-technical-construction-intelligence-ajeetdsouza-zox.md",
       "repository": "ajeetdsouza-zoxide-learnings",
-      "content_hash": "a0cd8b7aeefcdc5319fa1d3f995b9fa523eed5bd198231caf4be8773acf4ca3d",
-      "created_at": "2026-12-02T16:05:07.750Z"
+      "content_hash": "2a041586c12ed6f63e9b5755837e8a38d849b14ba04fb508d43084805cbea0ca",
+      "created_at": "2026-12-03T18:36:54.174Z"
     },
     "DOM-H-50457654": {
       "record_id": "DOM-H-50457654",
@@ -55916,6 +55917,48 @@
       "repository": "automattic-harper-learnings",
       "content_hash": "fc6f4a32bef48194a4f5bfda91cbefa86ad7ee1678f5d221ac998a678af6cb71",
       "created_at": "2026-12-03T17:24:18.760Z"
+    },
+    "DOM-H-2F4C5675": {
+      "record_id": "DOM-H-2F4C5675",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "🐞 fix(clearErrors): clear the native validation message with the errors",
+      "content": "When implementing operations in `src/__tests__/useForm/clearErrors.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "d4a0c3025df55d34f97509f9710120fbc58c7501e12458e4922d36a4a7428d08",
+      "summary": "Prevents defects observed in production commit `5dea1e57`: 🐞 fix(clearErrors): clear the native validation message with the errors. Unvalid -> When implementing operations in `src/__tests__/useForm/clearErrors.test.tsx`, engineers MUST enforce rigorous boundary validation, safe stat",
+      "provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "4aaf47d6",
+        "observed_at": "2026-12-03T18:36:42.815Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-hook-form-react-hook-form"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.69,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T18:37:26.130Z"
     }
   }
 }

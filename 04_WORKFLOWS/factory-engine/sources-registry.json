@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T17:54:10.203Z",
+    "lastChecked": "2026-12-03T18:36:48.628Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T17:54:10.203Z"
+    "lastVerified": "2026-12-03T18:36:48.628Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T18:27:01.156Z",
-    "lastVerified": "2026-12-03T18:27:01.156Z",
+    "lastChecked": "2026-12-03T18:36:52.506Z",
+    "lastVerified": "2026-12-03T18:36:52.506Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -755,11 +755,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "react-hook-form-react-hook-form": {
-    "name": "react-hook-form",
+    "name": "react-hook-form/react-hook-form",
     "officialUrl": "https://github.com/react-hook-form/react-hook-form",
-    "lastChecked": "2026-12-01T12:14:12.390Z",
-    "revisionIdentifier": "170a9e75",
-    "lastVerified": "2026-12-01T12:14:12.390Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-03T18:36:42.810Z",
+    "lastVerified": "2026-12-03T18:36:42.810Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-react-hook-form-react-hook-form",
+    "contentHash": "bc99b9cba8730dd5757b83589a4b259af1627a155cd16b621987d983af983647",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "gardener-gardener": {
     "name": "gardener/gardener",
@@ -1234,9 +1244,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-03T13:38:13.244Z",
+    "lastChecked": "2026-12-03T18:36:43.668Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-03T13:38:13.244Z"
+    "lastVerified": "2026-12-03T18:36:43.668Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1353,14 +1363,14 @@
     "officialUrl": "https://github.com/ajeetdsouza/zoxide",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T16:04:53.573Z",
-    "lastVerified": "2026-12-02T16:04:53.573Z",
+    "lastChecked": "2026-12-03T18:36:37.361Z",
+    "lastVerified": "2026-12-03T18:36:37.361Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ajeetdsouza-zoxide",
-    "contentHash": "141b5c74dd4bbff00fd9d113af8d645a5c342edbec5b8a9e84c9d658d605fb2b",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "contentHash": "32643f5dfcf89d070037f84acd4dd1c2a4988ffa03f590acf2d58102f879a66b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5676,9 +5686,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-02T21:40:21.704Z",
+    "lastChecked": "2026-12-03T18:36:46.284Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-02T21:40:21.704Z"
+    "lastVerified": "2026-12-03T18:36:46.284Z"
   },
   "xudong-huang-may": {
     "name": "Xudong-Huang/may",
@@ -6625,14 +6635,14 @@
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T23:08:25.477Z",
-    "lastVerified": "2026-12-02T23:08:25.477Z",
+    "lastChecked": "2026-12-03T18:36:47.498Z",
+    "lastVerified": "2026-12-03T18:36:47.498Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "31598930b79bce986411f1f7b44c3e510c5a35868b3a993c863572bf2ab69371",
+    "contentHash": "188504c51971fcd4fab1952986a5820267b3d2fab1a5f9aa8bd2b378a75f37ba",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12361,6 +12371,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-z-image-turbo",
     "contentHash": "b9a45346f4a99e7862643bf89dabc4bc081ab2f11df6845ae3ac57574b77ae1e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-unsloth-flint-gguf": {
+    "name": "unsloth/flint-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/flint-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T18:36:36.129Z",
+    "lastVerified": "2026-12-03T18:36:36.129Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-flint-gguf",
+    "contentHash": "3f44a4f0087252bcffe2f556c6de19fa0d05db98ce5a83651116461d979150cd",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
