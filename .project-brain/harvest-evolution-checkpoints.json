@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T11:49:20.996Z",
+  "last_updated": "2026-12-03T11:59:50.576Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T10:30:11.120Z",
@@ -1448,7 +1448,7 @@
       "staged_for_review": 1
     },
     "astral-sh-ruff-learnings.md": {
-      "processed_at": "2026-12-02T08:57:23.134Z",
+      "processed_at": "2026-12-03T11:59:43.219Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1913,7 +1913,7 @@
       "staged_for_review": 0
     },
     "electron-electron-learnings.md": {
-      "processed_at": "2026-11-26T11:49:37.923Z",
+      "processed_at": "2026-12-03T11:59:47.270Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3258,7 +3258,7 @@
       "staged_for_review": 0
     },
     "avajs-ava-learnings.md": {
-      "processed_at": "2026-11-28T13:56:01.170Z",
+      "processed_at": "2026-12-03T11:59:45.908Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4308,7 +4308,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7263,
+  "total_dossiers_evaluated": 7266,
   "total_canonical_promoted": 692,
-  "total_staged_for_review": 5496
+  "total_staged_for_review": 5499
 }

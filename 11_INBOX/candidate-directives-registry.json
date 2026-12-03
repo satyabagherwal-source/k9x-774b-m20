@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T11:49:19.803Z",
+  "last_updated": "2026-12-03T11:59:49.768Z",
   "directives": [
     {
       "id": "CD-001",
@@ -2512,14 +2512,14 @@
       "learning_id": "learn-github-dkhamsing-open-source-ios-apps"
     },
     {
-      "id": "CD-3VK7",
+      "id": "CD-5MUT",
       "directive_title": "Empirical Invariant Guard in package.json",
       "source_repo": "avajs-ava-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3VK7-empirical-invariant-guard-in-package-json.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-5MUT-empirical-invariant-guard-in-package-json.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-28",
+      "date_staged": "2026-12-03",
       "domain_letter": "D"
     },
     {
@@ -100375,6 +100375,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-5LSW",
+      "directive_title": "[ty] Build use-def maps for stub functions on demand",
+      "source_repo": "astral-sh-ruff-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5LSW-ty-build-use-def-maps-for-stub-functions-on-demand.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5PFR",
+      "directive_title": "position the video Picture-in-Picture mute button",
+      "source_repo": "electron-electron-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5PFR-position-the-video-picture-in-picture-mute-button.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-A47500",
+      "directive_title": "[ty] Build use-def maps for stub functions on demand",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-ruff",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A47500--ty-build-use-def-maps-for-stub-function.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-75545C",
+      "directive_title": "Empirical Invariant Guard in package.json",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "avajs-ava",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-75545C-empirical-invariant-guard-in-package-jso.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-315DEB",
+      "directive_title": "position the video Picture-in-Picture mute button",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "electron-electron",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-315DEB-position-the-video-picture-in-picture-mu.md",
+      "staged_date": "2026-12-03"
     }
   ]
 }

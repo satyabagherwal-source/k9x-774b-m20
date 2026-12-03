@@ -15678,3 +15678,6 @@ Every entry in this ledger must capture:
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `95da8260` | Multi-dimensional audit evidence | 2026-12-03T11:48:57.797Z |
 | `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `0c3c984e` | Multi-dimensional audit evidence | 2026-12-03T11:49:02.891Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `778b2739` | Multi-dimensional audit evidence | 2026-12-03T11:49:09.889Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `f535755a` | Multi-dimensional audit evidence | 2026-12-03T11:59:34.956Z |
+| `learn-github-avajs-ava` | `https://github.com/avajs/ava` | `9ea5e5e1` | Multi-dimensional audit evidence | 2026-12-03T11:59:35.871Z |
+| `learn-github-electron-electron` | `https://github.com/electron/electron` | `bca345b7` | Multi-dimensional audit evidence | 2026-12-03T11:59:39.291Z |

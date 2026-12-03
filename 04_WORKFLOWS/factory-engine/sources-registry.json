@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T11:12:25.387Z",
+    "lastChecked": "2026-12-03T11:59:41.659Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T11:12:25.387Z"
+    "lastVerified": "2026-12-03T11:59:41.659Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T11:49:14.023Z",
-    "lastVerified": "2026-12-03T11:49:14.023Z",
+    "lastChecked": "2026-12-03T11:59:43.018Z",
+    "lastVerified": "2026-12-03T11:59:43.018Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -525,8 +525,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T06:33:33.343Z",
-    "lastVerified": "2026-12-03T06:33:33.343Z",
+    "lastChecked": "2026-12-03T11:59:36.817Z",
+    "lastVerified": "2026-12-03T11:59:36.817Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -3517,9 +3517,9 @@
   "seekstorm-seekstorm": {
     "name": "SeekStorm",
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
-    "lastChecked": "2026-12-02T15:18:26.165Z",
+    "lastChecked": "2026-12-03T11:59:39.157Z",
     "revisionIdentifier": "4bb74f4c",
-    "lastVerified": "2026-12-02T15:18:26.165Z"
+    "lastVerified": "2026-12-03T11:59:39.157Z"
   },
   "nasiko-labs-nasiko": {
     "name": "nasiko",
@@ -4393,9 +4393,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-02T16:45:07.590Z",
+    "lastChecked": "2026-12-03T11:59:34.097Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-02T16:45:07.590Z"
+    "lastVerified": "2026-12-03T11:59:34.097Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -7964,14 +7964,14 @@
     "officialUrl": "https://github.com/astral-sh/ruff",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T08:57:10.941Z",
-    "lastVerified": "2026-12-02T08:57:10.941Z",
+    "lastChecked": "2026-12-03T11:59:33.314Z",
+    "lastVerified": "2026-12-03T11:59:33.314Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-astral-sh-ruff",
-    "contentHash": "7cefc6675320bdbb2b714483bc2922da43d077084767129e49d9e0fefcd8bccb",
+    "contentHash": "4ba884ba0360f6afb6844164c0e561aaf2184ae31b94440ffd793cfb962bd257",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11366,6 +11366,40 @@
     "contentHash": "e17069b0c7db1faa0ccd68871b5cc98ea218e8d2d04c7558bd232e9f9f7a6b96",
     "promotedRulesCount": 1,
     "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "avajs-ava": {
+    "name": "avajs/ava",
+    "officialUrl": "https://github.com/avajs/ava",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-03T11:59:34.755Z",
+    "lastVerified": "2026-12-03T11:59:34.755Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-avajs-ava",
+    "contentHash": "de9fd1932840387f6d49a1a3e7906047b07ade3a67272fac05a1ec0563bc3c84",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "electron-electron": {
+    "name": "electron/electron",
+    "officialUrl": "https://github.com/electron/electron",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-03T11:59:37.818Z",
+    "lastVerified": "2026-12-03T11:59:37.818Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-electron-electron",
+    "contentHash": "0634744788f5206979adf65711ae03303d98841da52f227f87e03aa5402d959c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

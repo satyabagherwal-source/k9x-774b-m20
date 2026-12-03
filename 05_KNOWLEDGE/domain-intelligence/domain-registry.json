@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T11:49:20.133Z",
+  "last_updated": "2026-12-03T11:59:50.099Z",
   "total_records": 3227,
   "domains": {
     "A": {
@@ -9096,8 +9096,8 @@
       "title": "Architecture Intelligence: electron/electron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-architecture-intelligence-electron-electron-core-invariants.md",
       "repository": "electron/electron",
-      "content_hash": "cffae5529333a8eb201b0de077add341fd460e83c0a199bc3d7e8aa78125d54b",
-      "created_at": "2026-11-24T01:15:42.370Z"
+      "content_hash": "5b3a1ae86417ad3778872817d4eec48e02bb6ec006f8b04d7c3de9771b7f26e6",
+      "created_at": "2026-12-03T11:59:39.937Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-core-invariants",
@@ -9183,8 +9183,8 @@
       "title": "Architecture Intelligence: electron-electron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-learnings-architecture-intelligence-electron-electron-learning.md",
       "repository": "electron-electron-learnings",
-      "content_hash": "46aaff4e271a6bed5d249446407e208960e6a425c28cd9f3daf66a3b1424ead5",
-      "created_at": "2026-11-24T01:15:47.119Z"
+      "content_hash": "d6250101a66f8c5cc7e721b874ba3a9be7d9aaf0692ed2dbb635ef979d439c32",
+      "created_at": "2026-12-03T11:59:50.099Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants",
@@ -24926,8 +24926,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "b8815bad2db7c1646ffcd304e2f4c40a18682789bd6c23186c02a5759b47c01e",
-      "created_at": "2026-12-02T08:57:13.015Z"
+      "content_hash": "c8d59289456cc157dc4848030904d4bc766778506e58be14fcb282c1b55d949d",
+      "created_at": "2026-12-03T11:59:35.582Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -24935,8 +24935,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "a4c36da5e0a529c0a53ffc397c2190ec8a1de95ea8e4ec7e59cade6e4265913f",
-      "created_at": "2026-12-02T08:57:24.845Z"
+      "content_hash": "e24299ee855b544ba67b1254c8ab217c7b5dea0ecdee3713a71620fe08afa958",
+      "created_at": "2026-12-03T11:59:45.397Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -27568,8 +27568,8 @@
       "title": "Architecture Intelligence: avajs/ava Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-avajs-ava-architecture-intelligence-avajs-ava-core-invariants.md",
       "repository": "avajs/ava",
-      "content_hash": "3807f54f05e5cab49168bf1b4b29c08dad72829d15dc68701d7ff20901c4dcdd",
-      "created_at": "2026-11-28T13:55:44.816Z"
+      "content_hash": "6b034b4cc1bfde189de5a615ca93af1212543daf279fea5b9b83700d5102bd1d",
+      "created_at": "2026-12-03T11:59:36.512Z"
     },
     "domain_intelligence-technical-construction-intelligence-apple-foundationdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apple-foundationdb-core-invariants",
@@ -27629,8 +27629,8 @@
       "title": "Architecture Intelligence: avajs-ava-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-avajs-ava-learnings-architecture-intelligence-avajs-ava-learnings-core-invariant.md",
       "repository": "avajs-ava-learnings",
-      "content_hash": "e18c3ddc0841e85efa6689a28552d61aa4f155cac8e04380e2b7d6571b2bd149",
-      "created_at": "2026-11-28T13:56:01.773Z"
+      "content_hash": "f0c3eb644cd962b5f4d082bc685516b03a4f3457698e86d583187aaf5ece4acc",
+      "created_at": "2026-12-03T11:59:46.716Z"
     },
     "DOM-I-6DA6494F": {
       "record_id": "DOM-I-6DA6494F",

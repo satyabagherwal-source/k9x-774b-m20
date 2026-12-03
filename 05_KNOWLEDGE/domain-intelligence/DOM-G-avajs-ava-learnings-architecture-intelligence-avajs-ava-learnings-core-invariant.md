@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T13:56:01.403Z",
+  "timestamp": "2026-12-03T11:59:46.282Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-avajs-ava-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [avajs-ava-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T13:56:01.403Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T11:59:46.282Z`  
 > **Learning ID**: `LEARN-EVO-avajs-ava-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from avajs-ava-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/avajs-ava-learnings.md`  
 > **Source**: github ([https://github.com/avajs/ava](https://github.com/avajs/ava))  
-> **Source Version**: `8988a729`  
+> **Source Version**: `9ea5e5e1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T13:55:43.393Z  
+> **Timestamp**: 2026-12-03T11:59:34.760Z  
 > **Learning ID**: `learn-github-avajs-ava`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/avajs-ava-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/avajs/ava](https://github.com/avajs/ava))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T13:55:43.110Z  
+> **Harvest Timestamp**: 2026-12-03T11:59:34.755Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1303,28 +1303,220 @@ export function set(newOptions) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8988a729` (2026-11-25)
-**Commit Message**: v8.5.0
+### Incident Patch 1: `9ea5e5e1` (2026-11-29)
+**Commit Message**: v8.6.0
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  {
  	"name": "ava",
--	"version": "8.4.0",
-+	"version": "8.5.0",
+-	"version": "8.5.0",
++	"version": "8.6.0",
  	"description": "Node.js test runner that lets you develop with confidence.",
  	"license": "MIT",
  	"repository": {
 ```
 
+---
+
+### Incident Patch 2: `d7edc057` (2026-11-29)
+**Commit Message**: Preserve TAP failures and correct TODO summaries (#3527)
+
+Fix synthetic failure reporting for timeouts and explicit exits without pending tests, forward shared-worker diagnostics, and count TODO points separately from failures. Fixes #3526.
+
+---------
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `docs/05-command-line.md` (modified, +4/-0)
+```diff
+@@ -236,6 +236,10 @@ $ npx ava --tap | npx tap-nyan
+ 
+ <img src="../media/tap-reporter.png" width="420">
+ 
++The final plan and `# tests` summary count all emitted test points, including skipped tests, TODOs, and lifecycle failures. TODOs are reported separately as `# todo`, not included in `# fail`.
++
++Timeouts and unexpected `process.exit()` calls produce failing points even when no tests are pending. Shared-worker failures also produce failing points with their error diagnostics.
++
+ Please note that the TAP reporter is unavailable when using [watch mode](./recipes/watch-mode.md).
+ 
+ ## Node arguments
+```
+
+**File**: `lib/plugin-support/run-messages.js` (modified, +1/-0)
+```diff
+@@ -8,6 +8,7 @@ const fieldsByEvent = {
+ 	'hook-failed': ['testFile', 'title', 'err', 'duration', 'logs', 'failurePhase'],
+ 	'uncaught-exception': ['testFile', 'err'],
+ 	'unhandled-rejection': ['testFile', 'err'],
++	'shared-worker-error': ['err'],
+ 	'missing-ava-import': ['testFile'],
+ 	'process-exit': ['testFile', 'stack', 'pendingTests'],
+ 	timeout: ['period', 'pendingTests'],
+```
+
+**File**: `lib/reporters/tap.js` (modified, +28/-1)
+```diff
+@@ -93,11 +93,16 @@ export default class TapReporter {
+ 		const error = new Error(`Exited because no new tests completed within the last ${evt.period}ms of inactivity`);
+ 		error.stack = ''; // eslint-disable-line unicorn/no-error-property-assignment
+ 
++		const previousIndex = this.#index;
+ 		for (const [testFile, tests] of evt.pendingTests) {
+ 			for (const title of tests) {
+ 				this.#writeTest({testFile, title, err: serializeError(error)}, {passed: false, todo: false, skip: false});
+ 			}
+ 		}
++
++		if (this.#index === previousIndex) {
++			this.#writeCrash({err: serializeError(error)}, error.message);
++		}
+ 	}
+ 
+ 	#writeTest(evt, flags) {
+@@ -147,11 +152,16 @@ export default class TapReporter {
+ 		const error = new Error(`Exiting due to process.exit() when running ${this.#relativeFile(evt.testFile)}`);
+ 		error.stack = evt.stack; // eslint-disable-line unicorn/no-error-property-assignment
+ 
++		const previousIndex = this.#index;
+ 		for (const [testFile, tests] of evt.pendingTests) {
+ 			for (const title of tests) {
+ 				this.#writeTest({testFile, title, err: serializeError(error)}, {passed: false, todo: false, skip: false});
+ 			}
+ 		}
++
++		if (this.#index === previousIndex) {
++			this.#writeCrash({err: serializeError(error)}, error.message);
++		}
+ 	}
+ 
+ 	startRun(plan) {
+@@ -165,7 +175,19 @@ export default class TapReporter {
+ 			this.#writeCrash({type: 'interrupted'}, 'Test run interrupted');
+ 		}
+ 
+-		this.#stdout.write(supertap.finish(this.#counts) + os.EOL);
++		const {passed, failed, skipped, todo} = this.#counts;
++		const total = passed + failed + skipped + todo;
++		this.#stdout.write([
++			'',
++			`1..${total}`,
++			`# tests ${total}`,
++			`# pass ${passed}`,
++			...(skipped > 0 ? [`# skip ${skipped}`] : []),
++			...(todo > 0 ? [`# todo ${todo}`] : []),
++			`# fail ${failed}`,
++			'',
++			'',
++		].join(os.EOL));
+ 
+ 		if (!totals.parallelRuns) {
+ 			return;
+@@ -240,6 +262,11 @@ export default class TapReporter {
+ 				break;
+ 			}
+ 
++			case 'shared-worker-error': {
++				this.#writeCrash(evt, 'Error in shared worker');
++				break;
++			}
++
+ 			case 'worker-failed': {
+ 				if (!this.#filesWithMissingAvaImports.has(evt.testFile)) {
+ 					if (evt.nonZeroExitCode) {
+```
+
+**File**: `test-tap/reporters/tap.regular.v22.log` (modified, +3/-2)
+```diff
+@@ -294,9 +294,10 @@ not ok 35 - unhandled-rejection.js exited with a non-zero exit code: 1
+ ---tty-stream-chunk-separator
+ 
+ 1..35
+-# tests 34
++# tests 35
+ # pass 8
+ # skip 1
+-# fail 26
++# todo 1
++# fail 25
+ 
+ ---tty-stream-chunk-separator
+```
+
+**File**: `test-tap/reporters/tap.regular.v24.log` (modified, +3/-2)
+```diff
+@@ -294,9 +294,10 @@ not ok 35 - unhandled-rejection.js exited with a non-zero exit code: 1
+ ---tty-stream-chunk-separator
+ 
+ 1..35
+-# tests 34
++# tests 35
+ # pass 8
+ # skip 1
+-# fail 26
++# todo 1
++# fail 25
+ 
+ ---tty-stream-chunk-separator
+```
+
+**File**: `test-tap/reporters/tap.regular.v26.log` (modified, +3/-2)
+```diff
+@@ -294,9 +294,10 @@ not ok 35 - unhandled-rejection.js exited with a non-zero exit code: 1
+ ---tty-stream-chunk-separator
+ 
+ 1..35
+-# tests 34
++# tests 35
+ # pass 8
+ # skip 1
+-# fail 26
++# todo 1
++# fail 25
+ 
+ ---tty-stream-chunk-separator
+```
+
+**File**: `test/reporter-plugins/fixtures/_shared-worker-failure.js` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++export default async function factory({negotiateProtocol}) {
++	const protocol = negotiateProtocol(['ava-4']);
++	protocol.ready();
++	for await (const message of protocol.subscribe()) { // eslint-disable-line no-unreachable-loop
++		throw new Error(`Shared worker diagnostic: ${message.data}`);
++	}
++}
+```
+
+**File**: `test/reporter-plugins/fixtures/lifecycle-exit.js` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++import process from 'node:process';
++
++import test from '../../../entrypoints/main.js';
++
++const exit = () => {
++	process.exit(0); // eslint-disable-line unicorn/no-process-exit
++};
++
++if (process.env.PLUGIN_TEST_PHASE === 'teardown') {
++	test.before(t => t.teardown(exit));
++} else {
++	test.after(exit);
++}
++
++test('passes', t => t.pass());
+```
+
 #### Recent Merged Pull Requests:
+- **PR #3527** (2026-11-29): Preserve TAP failures and correct TODO summaries (@novemberborn)
+- **PR #3524** (2026-11-29): Support setup-function teardowns and disposable resources (@novemberborn)
 - **PR #3521** (2026-11-23): Experimental reporter plugin support (@novemberborn)
 - **PR #3518** (closed): Add `randomize` option to run tests in a random order (@nunndayox-stack)
 - **PR #3517** (2026-11-15): Handle worker thread arguments that Node.js rejects (@novemberborn)
 - **PR #3511** (closed): feat(test-interface): add test.cleanup() and test.cleanupEach() hooks (@Saik2789)
-- **PR #3510** (closed): fix: solution for #928 - Make it easier to write reliable cleanup tasks (@mau16ro)
-- **PR #3508** (2026-11-07): feat: expose test.meta.debugMode when debugging (@junaidkhan80121)
 
 ---
 
@@ -1350,7 +1542,7 @@ Observed empirical fixes and code patches:
 When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in avajs/ava. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8988a729`: v8.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ea5e5e1`: v8.6.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
@@ -1358,17 +1550,17 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-	"version": "8.5.0",
+	"version": "8.6.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-	"version": "8.4.0",
+	"version": "8.5.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8988a729` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ea5e5e1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T11:49:09.900Z",
+  "last_updated": "2026-12-03T11:59:39.301Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "7cefc6675320bdbb2b714483bc2922da43d077084767129e49d9e0fefcd8bccb",
-      "verified_at": "2026-12-02T08:57:12.378Z",
+      "content_hash": "4ba884ba0360f6afb6844164c0e561aaf2184ae31b94440ffd793cfb962bd257",
+      "verified_at": "2026-12-03T11:59:34.966Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:57:12.378Z"
+      "last_updated": "2026-12-03T11:59:34.966Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",
@@ -12711,14 +12711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-electron-electron",
-      "content_hash": "b095a4aebab7415c8af9999c648f7e223b1bd78cced10cb1bfb9337f7e97cb5a",
-      "verified_at": "2026-11-26T11:49:33.424Z",
+      "content_hash": "0634744788f5206979adf65711ae03303d98841da52f227f87e03aa5402d959c",
+      "verified_at": "2026-12-03T11:59:39.300Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T11:49:33.424Z"
+      "last_updated": "2026-12-03T11:59:39.300Z"
     },
     "mistralai/Timestral-209M": {
       "repository": "mistralai/Timestral-209M",
@@ -15366,14 +15366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-avajs-ava",
-      "content_hash": "0bd27cc83937356bfd9ef1ef062c050bc5c33287bfc121931020d7bbce56be8f",
-      "verified_at": "2026-11-28T13:55:44.349Z",
+      "content_hash": "de9fd1932840387f6d49a1a3e7906047b07ade3a67272fac05a1ec0563bc3c84",
+      "verified_at": "2026-12-03T11:59:35.882Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T13:55:44.349Z"
+      "last_updated": "2026-12-03T11:59:35.882Z"
     },
     "mochajs/mocha": {
       "repository": "mochajs/mocha",

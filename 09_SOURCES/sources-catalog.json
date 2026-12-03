@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "cf416366",
+    "sourceVersion": "f535755a",
     "license": "MIT",
-    "contentHash": "7cefc6675320bdbb2b714483bc2922da43d077084767129e49d9e0fefcd8bccb",
-    "lastHarvestedAt": "2026-12-02T08:57:12.369Z",
+    "contentHash": "4ba884ba0360f6afb6844164c0e561aaf2184ae31b94440ffd793cfb962bd257",
+    "lastHarvestedAt": "2026-12-03T11:59:34.956Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {
@@ -8443,10 +8443,10 @@
     "repository": "electron/electron",
     "platform": "github",
     "sourceUrl": "https://github.com/electron/electron",
-    "sourceVersion": "b5e057ba",
+    "sourceVersion": "bca345b7",
     "license": "MIT",
-    "contentHash": "b095a4aebab7415c8af9999c648f7e223b1bd78cced10cb1bfb9337f7e97cb5a",
-    "lastHarvestedAt": "2026-11-26T11:49:33.397Z",
+    "contentHash": "0634744788f5206979adf65711ae03303d98841da52f227f87e03aa5402d959c",
+    "lastHarvestedAt": "2026-12-03T11:59:39.291Z",
     "learningId": "learn-github-electron-electron"
   },
   "hf-mistralai-timestral-209m": {
@@ -10223,10 +10223,10 @@
     "repository": "avajs/ava",
     "platform": "github",
     "sourceUrl": "https://github.com/avajs/ava",
-    "sourceVersion": "8988a729",
+    "sourceVersion": "9ea5e5e1",
     "license": "MIT",
-    "contentHash": "0bd27cc83937356bfd9ef1ef062c050bc5c33287bfc121931020d7bbce56be8f",
-    "lastHarvestedAt": "2026-11-28T13:55:44.341Z",
+    "contentHash": "de9fd1932840387f6d49a1a3e7906047b07ade3a67272fac05a1ec0563bc3c84",
+    "lastHarvestedAt": "2026-12-03T11:59:35.871Z",
     "learningId": "learn-github-avajs-ava"
   },
   "maxrave-dev-kotlin-footguns": {

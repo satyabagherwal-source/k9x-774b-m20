@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T11:49:38.422Z",
+  "timestamp": "2026-12-03T11:59:49.632Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-electron-electron-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [electron-electron-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T11:49:38.422Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T11:59:49.632Z`  
 > **Learning ID**: `LEARN-EVO-electron-electron-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/electron-electron-learnings.md`  
 > **Source**: github ([https://github.com/electron/electron](https://github.com/electron/electron))  
-> **Source Version**: `b5e057ba`  
+> **Source Version**: `bca345b7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T11:49:31.925Z  
+> **Timestamp**: 2026-12-03T11:59:37.823Z  
 > **Learning ID**: `learn-github-electron-electron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/electron-electron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/electron/electron](https://github.com/electron/electron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T11:49:31.919Z  
+> **Harvest Timestamp**: 2026-12-03T11:59:37.818Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: :electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 124102 stars
+- **Stars / Engagement**: 124278 stars
 
 ---
 
@@ -352,15 +352,14 @@ export default sharedTexture;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56067** (2026-11-26): **build: update PGO profiles**
-  *Symptoms*: Updates the PGO profile state files to the profiles generated and uploaded by [this workflow run](https://github.com/electron/electron/actions/runs/45749462512).  Notes: none
+- **Issue #56152** (2026-12-03): **docs: add openSUSE install instructions to the C++ Linux tutorial**
+  *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > **No Release Notes**
+  > ⚠️ This PR contains unsigned commits. This repository enforces [commit signatures](https://docs.github.com/en/authentication/managing-commit-signature-verification) for all incoming PRs. To get your PR merged, please sign those commits (`git rebase --exec 'git commit -S --amend --no-edit -n' @{upstream}`) and force push them to this branch (`git push --force-with-lease`)  For more information on signing commits, see GitHub's documentation on [Telling Git about your signing key](https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key).  
+  > This PR was automatically closed because the PR template was not properly filled out. The following required sections are missing:  - `#### Description of Change` - `#### Checklist` - `#### Release Notes`  Please update your PR description to include all required sections and reopen the PR.
 
-- **Issue #56062** (2026-11-26): **chore: bump chromium to 156.0.8078.114 (45-x-y)**
-  *Symptoms*: Updating Chromium to 156.0.8078.114.  See [all changes in 156.0.8078.109..156.0.8078.114](https://chromium.googlesource.com/chromium/src/+log/156.0.8078.109..156.0.8078.114?n=10000&pretty=fuller)  <!-- Original-Version: 156.0.8078.109 -->  Notes: Updated Chromium to 156.0.8078.114.
-  **Post-Mortem & Fix Analysis**:
-  > **Release Notes Persisted**  > Updated Chromium to 156.0.8078.114.
+- **Issue #56151** (2026-12-03): **chore: cherry-pick 109 changes from angle, chromium, dawn, dxc, leveldb, skia and v8**
+  *Symptoms*: #### Description of Change  Backports the following changes:  * [`068becc8e39b`](https://chromium-review.googlesource.com/c/angle/angle/+/8785027) from angle — GL: Read the last row separately when a pack fills its buffer * [`686adbb2a398`](https://chromium-review.googlesource.com/c/angle/angle/+/8811041) from angle — [M156] Translator: Wrap struct constructors after return * [`0ffc161d3955`](https://chromium-review.googlesource.com/c/angle/angle/+/8762798) from angle — GL: Pause transform feedback before forcing program binding * [`19db44ea67cf`](https://chromium-review.googlesource.com/c/angle/angle/+/8466369) from angle — GL: Read pixels via scratch FBO for MRT * [`1e26cb4cf2d7`](https://chromium-review.googlesource.com/c/angle/angle/+/8770418) from angle — GL: Don't skip 3D texture recreation without glCopyImageSubData * [`2bc9dd59aead`](https://chromium-review.googlesource.com/c/angle/angle/+/8750101) from angle — Vulkan: Reset all cached default attribs on VAO bind * [`30a546e7880a`](https://chromium-review.googlesource.com/c/angle/angle/+/8717648) from angle — GL: Recreate 3D texture on depth increase from zero-extent level * [`6f9142504805`](https://chromium-review.googlesource.com/c/angle/angle/+/8834436) from angle — Translator: Don't multiply variable field counts by array size * [`745ee992bd53`](https://chromium-review.googlesource.com/c/angle/angle/+/8750102) from angle — Vulkan: Skip streamed attribs in XFB write hazard check * [`8cf27555267d`](https://chromium-
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -377,788 +376,399 @@ export default sharedTexture;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e1dee6a9` (2026-11-24)
-**Commit Message**: fix: dangling pointer when releasing an OSR shared texture in the paint handler (#55982)
+### Incident Patch 1: `f2398db9` (2026-12-01)
+**Commit Message**: fix: position the video Picture-in-Picture mute button (#56089)
 
-* fix: dangling pointer when releasing an OSR shared texture in the paint handler
+* fix: position the video Picture-in-Picture mute button
 
-OffscreenSharedTextureValue held a non-owning raw_ptr to the heap
-OffscreenReleaserHolder, and ownership passed to the JS texture's
-release monitor. Calling texture.release() synchronously from a
-`paint` handler freed the holder while the native value was still on
-the stack in OffScreenVideoConsumer::OnFrameCaptured. When the value
-was destroyed, the dangling raw_ptr check fired and crashed the
-browser process with SIGTRAP. This intermittently killed the
-api-shared-texture spec worker on macOS arm64.
+Chromium 148 (CL 7682308), shipped in Electron 42, added a mute button
+to the video Picture-in-Picture window and positioned it relative to
+the live caption button. picture-in-picture.patch compiles the live
+caption code out with #if 0, and the mute button's SetPosition() call
+sits inside that same block. The button was still created, since
+media::kPictureInPictureMuteControl is enabled by default, but it was
+never positioned. It stayed at (0,0), on top of the favicon and source
+title.
 
-Make the holder ref-counted, and have both the in-flight value and
-the release monitor hold a scoped_refptr. release() now drops only
-the JS reference, and the frame goes back to the capturer's pool when
-the last reference is gone.
+Close the #if 0 block before the live caption code and position the
+mute button in the slot the live caption button would have used, at
+the trailing edge of the bottom controls. Views mirrors it to the
+bottom-left in right-to-left locales.
 
-Add a regression test that releases the texture synchronously inside
-the paint handler. It crashes deterministically without this change.
+Add a testing-only getVideoPictureInPictureLayoutForTesting() binding
+that returns the logical bounds of the window's controls, and a spec
+that checks the mute button is on the bottom row at the trailing edge,
+below the source title. The spec fails without the fix (the button is
+at x = 0) and passes with it.
 
-Co-Authored-By: Copilot <[REDACTED_EMAIL]>
+Fixes #56006
 
-* fix: keep unreleased OSR shared texture frames alive after GC
+Assisted-By: Claude
 
-Before the ref-counting change, garbage
-
-**File**: `shell/browser/osr/README.md` (modified, +1/-1)
+**File**: `patches/chromium/fix_move_autopipsettingshelper_behind_branding_buildflag.patch` (modified, +5/-5)
 ```diff
-@@ -34,7 +34,7 @@ This section provides a brief summary about how an offscreen frame is generated
- 
- 1. `OffScreenVideoConsumer::OnFrameCaptured` is called when the frame is captured. It creates an Electron C++ struct `OffscreenSharedTextureValue` to extract the required info and handle from the callback. It then creates an `OffscreenReleaserHolder` to take ownership of the handle and the mojom remote releaser to prevent releasing.
- 2. It calls the `callback_` with the `OffscreenSharedTextureValue`, which goes to `OffScreenRenderWidgetHostView::OnPaint`. When shared texture mode is enabled, it directly redirects the callback to an `OnPaintCallback` target set during the initialization of `OffScreenRenderWidgetHostView`, currently set by `OffScreenWebContentsView`, whose `callback_` is also set during initialization. Finally, it goes to `WebContents::OnPaint`.
--3. The `WebContents::OnPaint` uses `gin_converter` (`osr_converter.cc`) to convert the `OffscreenSharedTextureValue` to a `v8::Object`. It converts most of the value to a corresponding `v8::Value`, and the handle is converted to a `Buffer`. It also creates a `release` function to destroy the releaser and free the frame we previously took ownership of. The frame can now be reused for further capturing. Finally, it creates a release monitor to detect if the `release` function is called before the garbage collector destroys the JS object; if not, it prints a warning.
-+3. The `WebContents::OnPaint` uses `gin_converter` (`osr_converter.cc`) to convert the `OffscreenSharedTextureValue` to a `v8::Object`. It converts most of the value to a corresponding `v8::Value`, and the handle is converted to a `Buffer`. It also creates a `release` function that drops the JS object's reference to the ref-counted `OffscreenReleaserHolder`. Once that reference and the in-flight `OffscreenSharedTextureValue` are both gone, the holder is destroyed and the frame can be reused for further capturing. `release` may be called synchronously from the `paint` handler. Finally, it creates a release monitor to detect if the `release` function is called before the garbage collector destroys the JS object; if not, it prints a warning and intentionally leaks the frame, so any `textureInfo` the app kept keeps referring to a valid handle.
- 4. The data is then emitted to the `paint` event of `webContents`. You can now grab the data and pass it to your native code for further processing. You can pass the `textureInfo` to other processes using Electron IPC, but you can only `release` it in the main process. Do not keep it for long, or it will drain the buffer pool.
- 
- ### Native Handling
+@@ -163,7 +163,7 @@ index 7c391b3c037e891a6c190a283ed06afc7d9c38f6..d84a22bb14a8100182bd6ccc716812bb
+  
+    // The display of the opener window, cached during
+ diff --git a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
+-index b46c56ac49219df7be1fd3b158539683c4a8147e..568bad687e00cfe6ad20a061fd55562cd83a7644 100644
++index f65754495ecce2694a4b47eb45e4c06311c06899..39be540a20c43b01cb7eee2ee998d2844a8ed179 100644
+ --- a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
+ +++ b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
+ @@ -118,8 +118,10 @@ constexpr gfx::Size kMinWindowSize(284, 160);
+@@ -276,23 +276,23 @@ index b46c56ac49219df7be1fd3b158539683c4a8147e..568bad687e00cfe6ad20a061fd55562c
+  
+    // Notify the controller that the bounds have changed.
+    controller_->UpdateLayerBounds();
+-@@ -1814,6 +1830,7 @@ void VideoOverlayWindowViews::ShowInactive() {
++@@ -1825,6 +1841,7 @@ void VideoOverlayWindowViews::ShowInactive() {
+    non_client_view()->frame_view()->UpdateWindowRoundedCorners();
+  #endif
+  
+ +#if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+    // If there is an existing overlay view, remove it now.
+    RemoveOverlayViewIfExists();
+  
+-@@ -1835,6 +1852,7 @@ void VideoOverlayWindowViews::ShowInactive() {
++@@ -1846,6 +1863,7 @@ void VideoOverlayWindowViews::ShowInactive() {
+      overlay_view_->ShowBubble(GetNativeView());
+      SetBounds(CalculateAndUpdateWindowBounds());
+    }
+ +#endif
+  
+    // When the window is first shown, make the title and top controls
+    // visible for a few seconds.
+-@@ -2432,10 +2450,15 @@ void VideoOverlayWindowViews::MaybeUnregisterFrameSinkHierarchy() {
++@@ -2443,10 +2461,15 @@ void VideoOverlayWindowViews::MaybeUnregisterFrameSinkHierarchy() {
+  }
+  
+  bool VideoOverlayWindowViews::IsOverlayViewShown() const {
+@@ -308,7 +308,7 @@ index b46c56ac49219df7be1fd3b158539683c4a8147e..568bad687e00cfe6ad20a061fd55562c
+    if (overlay_view_) {
+      // Remove and delete the outgoing view.  Note the trailing `T` on the method
+      // name -- this removes `overlay_view_` and returns a unique_ptr to it which
+-@@ -2444,6 +2467,7 @@ void VideoOverlayWindowViews::RemoveOverlayViewIfExists() {
++@@ -2455,6 +2478,7 @@ void VideoOverlayWindowViews::RemoveOverlayViewIfExists() {
+      GetContentsView()->RemoveChildViewT(overlay_view_.ExtractAsDangling());
+      OnSizeConstraintsChanged();
+    }
 ```
 
-**File**: `shell/browser/osr/osr_paint_event.h` (modified, +14/-3)
+**File**: `patches/chromium/picture-in-picture.patch` (modified, +19/-8)
 ```diff
-@@ -6,6 +6,7 @@
- #ifndef ELECTRON_SHELL_BROWSER_OSR_OSR_PAINT_EVENT_H
- #define ELECTRON_SHELL_BROWSER_OSR_OSR_PAINT_EVENT_H
- 
-+#include "base/memory/ref_counted.h"
- #include "content/public/common/widget_type.h"
- #include "media/base/video_types.h"
- #include "mojo/public/cpp/bindings/pending_remote.h"
-@@ -36,20 +37,30 @@ struct OffscreenNativePixmapPlaneInfo {
-                                  int fd);
- };
- 
--struct OffscreenReleaserHolder {
-+// Shared between the in-flight OffscreenSharedTextureValue and the JS texture
-+// object's release monitor. JS `release()` can run while the paint event is
-+// still being emitted, so the value must not hold a non-owning pointer to it.
-+// The frame returns to the capturer's pool once the last reference is gone.
-+struct OffscreenReleaserHolder
-+    : public base::RefCounted<OffscreenReleaserHolder> {
-   OffscreenReleaserHolder() = delete;
--  ~OffscreenReleaserHolder();
-   OffscreenReleaserHolder(
-       gfx::GpuMemoryBufferHandle gmb_handle,
-       mojo::PendingRemote<viz::mojom::FrameSinkVideoConsumerFrameCallbacks>
-           releaser);
-+  OffscreenReleaserHolder(const OffscreenReleaserHolder&) = delete;
-+  OffscreenReleaserHolder& operator=(const OffscreenReleaserHolder&) = delete;
- 
-   // GpuMemoryBufferHandle, keep the scoped handle alive
-   gfx::GpuMemoryBufferHandle gmb_handle;
- 
-   // Releaser, hold this to prevent FrameSinkVideoCapturer recycle frame
-   mojo::PendingRemote<viz::mojom::FrameSinkVideoConsumerFrameCallbacks>
-       releaser;
-+
-+ private:
-+  friend class base::RefCounted<OffscreenReleaserHolder>;
-+  ~OffscreenReleaserHolder();
- };
- 
- struct OffscreenSharedTextureValue {
-@@ -90,7 +101,7 @@ struct OffscreenSharedTextureValue {
-   int64_t frame_count;
- 
-   // Releaser holder
--  raw_ptr<OffscreenReleaserHolder> releaser_holder;
-+  scoped_refptr<OffscreenReleaserHolder> releaser_holder;
- 
- #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
-   // On Windows it is a HANDLE to the shared D3D11 texture.
+@@ -46,7 +46,7 @@ index ffaf5f5f5f68ab6811c115ef66c8eb8f7f370027..6a43f6b515aacac600e3928a33bda6ed
+                  ui::ImageModel::FromVectorIcon(*icon, kColorPipWindowForeground,
+                                                 kCloseButtonIconSize));
+ diff --git a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
+-index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683c4a8147e 100644
++index b402f16f5c694bf54ce554f832ef556878603376..f65754495ecce2694a4b47eb45e4c06311c06899 100644
+ --- a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
+ +++ b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
+ @@ -18,14 +18,18 @@
+@@ -168,15 +168,26 @@ index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683
+    live_status_->SetPosition(timestamp_position);
+    live_status_->SetMaximumWidthSingleLine(max_timestamp_width);
+    live_status_->SetSize(
+-@@ -1727,7 +1740,6 @@ void VideoOverlayWindowViews::OnUpdateControlsBounds() {
++@@ -1727,7 +1740,17 @@ void VideoOverlayWindowViews::OnUpdateControlsBounds() {
+             .width(),
+         kTimestampHeight});
+    live_status_->SetVisible(is_live_);
+ -
+++#endif
+++  // Electron does not create the live caption button, so place the mute
+++  // button in its spot at the trailing edge of the bottom controls.
+++  if (toggle_mute_button_) {
+++    toggle_mute_button_->SetPosition(
+++        {bottom_controls_bounds.right() - kBottomControlsHorizontalMargin -
+++             kActionButtonSize.width(),
+++         bottom_controls_bounds.bottom() - kBottomControlsVerticalMargin -
+++             kActionButtonSize.height()});
+++  }
+++#if 0
+    gfx::Rect live_caption_button_bounds(
+        bottom_controls_bounds.right() - kBottomControlsHorizontalMargin -
+            kActionButtonSize.width(),
+-@@ -1746,7 +1758,7 @@ void VideoOverlayWindowViews::OnUpdateControlsBounds() {
++@@ -1746,7 +1769,7 @@ void VideoOverlayWindowViews::OnUpdateControlsBounds() {
+    live_caption_dialog_->SetPosition(
+        {live_caption_button_bounds.right() - live_caption_dialog_->width(),
+         live_caption_button_bounds.y() - live_caption_dialog_->height()});
+@@ -185,7 +196,7 @@ index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683
+    // The play/pause button and replay/forward 10 seconds buttons should not be
+    // visible while dragging the progress bar or for live media.
+    const bool is_dragging_progress_bar =
+-@@ -2176,14 +2188,20 @@ gfx::Rect VideoOverlayWindowViews::GetProgressViewBounds() {
++@@ -2176,14 +2199,20 @@ gfx::Rect VideoOverlayWindowViews::GetProgressViewBounds() {
+  }
+  
+  gfx::Rect VideoOverlayWindowViews::GetLiveCaptionButtonBounds() {
+@@ -206,15 +217,15 @@ index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683
+  }
+  
+  gfx::Rect VideoOverlayWindowViews::GetToggleMuteButtonBounds() {
+-@@ -2195,6 +2213,7 @@ gfx::Rect VideoOverlayWindowViews::GetToggleMuteButtonBounds() {
++@@ -2195,6 +2224,7 @@ gfx::Rect VideoOverlayWindowViews::GetToggleMuteButtonBounds() {
+  
+  bool VideoOverlayWindowViews::HasHighMediaEngagement(
+      const url::Origin& origin) const {
+ +#if 0
+    MediaEngagementService* service =
+        MediaEngagementService::Get(Profile::FromBrowserContext(
+            GetController()->GetWebContents()->GetBrowserContext()));
+-@@ -2203,6 +2222,8 @@ bool VideoOverlayWindowViews::HasHighMediaEngagement(
++@@ -2203,6 +2233,8 @@ bool VideoOverlayWindowViews::HasHighMediaEngagement(
+    }
+  
+    return service->HasHighEngagement(origin);
+@@ -223,7 +234,7 @@ index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683
+  }
+  
+  bool VideoOverlayWindowViews::IsTrustedForMediaPlayback() const {
+-@@ -2469,11 +2490,14 @@ void VideoOverlayWindowViews::UpdateTimestampLabel(base::TimeDelta current_time,
++@@ -2469,11 +2501,14 @@ void VideoOverlayWindowViews::UpdateTimestampLabel(base::TimeDelta current_time,
+  }
+  
+  void VideoOverlayWindowViews::OnLiveCaptionButtonPressed() {
+@@ -238,7 +249,7 @@ index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683
+    if (wanted_visibility == live_caption_dialog_->GetVisible()) {
+      return;
+    }
+-@@ -2506,6 +2530,7 @@ void VideoOverlayWindowViews::SetLiveCaptionDialogVisibility(
++@@ -2506,6 +2541,7 @@ void VideoOverlayWindowViews::SetLiveCaptionDialogVisibility(
+    if (toggle_mute_button_) {
+      toggle_mute_button_->SetEnabled(!wanted_visibility);
+    }
 ```
 
-**File**: `shell/browser/osr/osr_video_consumer.cc` (modified, +4/-3)
+**File**: `shell/common/api/electron_api_testing.cc` (modified, +45/-0)
 ```diff
-@@ -170,9 +170,10 @@ void OffScreenVideoConsumer::OnFrameCaptured(
-     }
- #endif
- 
--    // The release holder will be released from JS side when `release` called
--    texture.releaser_holder = new OffscreenReleaserHolder(std::move(gmb_handle),
--                                                          std::move(callbacks));
-+    // The JS texture object takes a reference; the frame is returned once it
-+    // calls `release()` and this value goes out of scope.
-+    texture.releaser_holder = base::MakeRefCounted<OffscreenReleaserHolder>(
-+        std::move(gmb_handle), std::move(callbacks));
- 
-     callback_.Run(content_rect, {}, std::move(texture));
-     return;
-```
-
-**File**: `shell/common/gin_converters/osr_converter.cc` (modified, +17/-5)
-```diff
-@@ -9,6 +9,7 @@
- #include "v8-function.h"
- 
- #include <string>
-+#include <tuple>
- 
- #include "base/containers/to_vector.h"
- #include "base/task/single_thread_task_runner.h"
-@@ -51,12 +52,22 @@ std::string OsrWidgetTypeToString(content::WidgetType type) {
- 
- struct OffscreenReleaseHolderMonitor {
-   explicit OffscreenReleaseHolderMonitor(
--      electron::OffscreenReleaserHolder* holder)
--      : holder_(holder) {
--    CHECK(holder);
-+      scoped_refptr<electron::OffscreenReleaserHolder> holder)
-+      : holder_(std::move(holder)) {
-+    CHECK(holder_);
-   }
- 
--  void ReleaseTexture() { holder_.ClearAndDelete(); }
-+  void ReleaseTexture() { holder_.reset(); }
-+
-+  // Called when the texture object is garbage collected without `release()`.
-+  // The app may still hold `textureInfo` (and may later import it), so keep
-+  // the native handle and frame alive rather than recycling them underneath
-+  // it. This intentionally leaks the frame, matching the warning emitted.
-+  void LeakUnreleasedTexture() {
-+    if (holder_) {
-+      std::ignore = holder_.release();
-+    }
-+  }
- 
-   [[nodiscard]] bool IsTextureReleased() const { return holder_ == nullptr; }
- 
-@@ -69,7 +80,7 @@ struct OffscreenReleaseHolderMonitor {
-   void ResetPersistent() const { persistent_->Reset(); }
- 
-  private:
--  raw_ptr<electron::OffscreenReleaserHolder> holder_;
-+  scoped_refptr<electron::OffscreenReleaserHolder> holder_;
-   std::unique_ptr<v8::Persistent<v8::Value>> persistent_;
- };
- 
-@@ -163,6 +174,7 @@ v8::Local<v8::Value> Converter<electron::OffscreenSharedTextureValue>::ToV8(
-       [](const v8::WeakCallbackInfo<OffscreenReleaseHolderMonitor>& data) {
-         auto* monitor = data.GetParameter();
-         if (!monitor->IsTextureReleased()) {
-+          monitor->LeakUnreleasedTexture();
-           // Emit a warning when user didn't properly manually release the
-           // texture, output it in second pass callback.
-           data.SetSecondPassCallback([](const v8::WeakCallbackInfo<
-```
-
-**File**: `spec/api-shared-texture.spec.ts` (modified, +29/-0)
-```diff
-@@ -237,4 +237,33 @@ ifdescribe(!skip)('sharedTexture module', { retry: 0 }, () => {
-     it('successfully imported and rendered with managed api, with iframe', (ctx) =>
-       runSharedTextureTest(ctx, 'managed', true));
-   });
-+
-+  describe('offscreen shared texture', () => {
-+    it('does not crash when release() is called synchronously from the paint handler', async () => {
-+      const osr = new BrowserWindow({
-+        width: 128,
-+        height: 128,
-+        show: false,
-+        webPreferences: {
-+          backgroundThrottling: false,
-+          offscreen: { useSharedTexture: true }
-+        }
-+      });
-+
-+      const painted = new Promise<boolean>((resolve) => {
-+        osr.webContents.once('paint', (event) => {
-+          osr.webContents.stopPainting();
-+          // Releasing while the paint event is still being emitted used to leave
-+          // the native paint value with a dangling pointer to the released frame.
-+          event.texture?.release();
-+          resolve(!!event.texture);
-+        });
-+      });
-+      await osr.loadFile(osrPath);
-+      expect(await painted).toBe(true);
-+      // Let the native paint dispatch unwind so any dangling-pointer check would fire.
-+      await setTimeout();
-+      expect(osr.webContents.isDestroyed()).toBe(false);
-+    });
-+  });
- });
-```
-
----
-
-### Incident Patch 2: `6bfda2a6` (2026-11-24)
-**Commit Message**: fix: throw WebAssembly traps as RuntimeError on Linux instead of crashing (#56028)
-
-* fix: catch WebAssembly traps on Linux without crashReporter
-
-Sandboxed renderers used Content's default trap handler setup, which
-assumes Crashpad forwards SIGSEGV to V8; Electron only wires that up
-after crashReporter.start(). Move the override to RendererClientBase so
-both renderer clients use electron::SetUpWebAssemblyTrapHandler().
-
-That helper also enabled the trap handler on release builds with only
-base's stack dump callback set, which never runs because official
-builds don't install base's signal handlers. When no SIGSEGV handler is
-installed, let V8 install its own.
-
-Fixes #56025
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01NayLZn2pYDgpeB93Q5mWyf
-
-* test: tidy WebAssembly trap spec titles
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01NayLZn2pYDgpeB93Q5mWyf
-
-* fix: let V8 handle wasm traps first after crashReporter.start() on Linux
-
-On Linux, crashReporter.start() installs Crashpad's signal handler in the
-main process in front of the SIGSEGV handler V8 uses for WebAssembly trap
-ha
-
-**File**: `shell/browser/api/electron_api_crash_reporter.cc` (modified, +5/-0)
-```diff
-@@ -147,6 +147,11 @@ void Start(const std::string& submit_url,
-     electron::ScopedAllowBlockingForElectron allow_blocking;
-     ::crash_reporter::InitializeCrashpad(IsBrowserProcess(), process_type);
-   }
-+  // Crashpad's signal handler now sits in front of any SIGSEGV handler V8
-+  // installed for WebAssembly traps, so let V8 look at faults first. Child
-+  // processes do the same in ElectronMainDelegate.
-+  ::crash_reporter::SetFirstChanceExceptionHandler(
-+      v8::TryHandleWebAssemblyTrapPosix);
-   if (ignore_system_crash_handler) {
-     crashpad::CrashpadInfo::GetCrashpadInfo()
-         ->set_system_crash_reporter_forwarding(crashpad::TriState::kDisabled);
-```
-
-**File**: `shell/common/v8_util.cc` (modified, +14/-2)
-```diff
-@@ -28,6 +28,8 @@
- 
- #if BUILDFLAG(IS_LINUX) && (defined(ARCH_CPU_X86_64) || defined(ARCH_CPU_ARM64))
- #define ENABLE_WEB_ASSEMBLY_TRAP_HANDLER_LINUX
-+#include <signal.h>
-+
- #include "base/command_line.h"
- #include "base/debug/stack_trace.h"
- #include "components/crash/core/app/crashpad.h"  // nogncheck
-@@ -383,9 +385,19 @@ void SetUpWebAssemblyTrapHandler() {
-     return;
-   }
- 
-+  // The stack dump callback below only runs if base's in-process stack dump
-+  // handlers are installed, which official builds skip unless
-+  // ELECTRON_ENABLE_STACK_DUMPING is set. When nothing handles SIGSEGV yet,
-+  // let V8 install its own handler instead.
-+  struct sigaction current_action = {};
-+  const bool no_sigsegv_handler =
-+      sigaction(SIGSEGV, nullptr, &current_action) == 0 &&
-+      !(current_action.sa_flags & SA_SIGINFO) &&
-+      current_action.sa_handler == SIG_DFL;
-+
-   const bool use_v8_default_handler =
--      base::CommandLine::ForCurrentProcess()->HasSwitch(
--          ::switches::kDisableInProcessStackTraces);
-+      no_sigsegv_handler || base::CommandLine::ForCurrentProcess()->HasSwitch(
-+                                ::switches::kDisableInProcessStackTraces);
- 
-   if (use_v8_default_handler) {
-     // There is no signal handler yet, but it's okay if v8 registers one.
-```
-
-**File**: `shell/renderer/electron_renderer_client.cc` (modified, +0/-12)
-```diff
-@@ -11,15 +11,13 @@
+@@ -23,14 +23,19 @@
  #include "base/task/sequenced_task_runner.h"
- #include "components/cdm/renderer/key_system_support_update.h"
- #include "content/public/renderer/render_frame.h"
--#include "electron/fuses.h"
- #include "net/http/http_request_headers.h"
- #include "shell/common/api/electron_bindings.h"
+ #include "build/build_config.h"
+ #include "chrome/browser/browser_process.h"
++#include "chrome/browser/picture_in_picture/picture_in_picture_window_manager.h"
++#include "chrome/browser/ui/views/overlay/toggle_mute_button.h"
++#include "chrome/browser/ui/views/overlay/video_overlay_window_views.h"
+ #include "components/prefs/pref_service.h"
+ #include "content/browser/media/capture/screenshot_capture_request_impl.h"  // nogncheck
+ #include "content/browser/network_service_instance_impl.h"  // nogncheck
+ #include "content/public/browser/browser_task_traits.h"
+ #include "content/public/browser/browser_thread.h"
+ #include "content/public/browser/desktop_capture.h"
+ #include "content/public/browser/network_service_instance.h"
++#include "content/public/browser/picture_in_picture_window_controller.h"
+ #include "content/public/browser/storage_partition.h"
++#include "content/public/browser/video_picture_in_picture_window_controller.h"
+ #include "content/public/common/content_switches.h"
+ #include "gin/array_buffer.h"
+ #include "shell/browser/api/electron_api_session.h"
+@@ -43,6 +48,8 @@
+ #include "shell/browser/window_list.h"
+ #include "shell/common/callback_util.h"
+ #include "shell/common/gin_converters/callback_converter.h"
++#include "shell/common/gin_converters/content_converter.h"
++#include "shell/common/gin_converters/gfx_converter.h"
  #include "shell/common/gin_helper/dictionary.h"
- #include "shell/common/gin_helper/event_emitter_caller.h"
- #include "shell/common/node_bindings.h"
+ #include "shell/common/gin_helper/error_thrower.h"
+ #include "shell/common/gin_helper/function_template.h"
+@@ -51,6 +58,7 @@
  #include "shell/common/node_includes.h"
- #include "shell/common/node_util.h"
--#include "shell/common/v8_util.h"
- #include "shell/renderer/electron_api_service_impl.h"
- #include "shell/renderer/electron_render_frame_observer.h"
- #include "shell/renderer/web_worker_observer.h"
-@@ -410,16 +408,6 @@ void ElectronRendererClient::WillDestroyWorkerContextOnWorkerThread(
-   RendererClientBase::WillDestroyWorkerContextOnWorkerThread(context);
+ #include "shell/common/v8_code_cache_test_helpers.h"  // nogncheck
+ #include "ui/accessibility/platform/ax_platform.h"
++#include "ui/views/controls/label.h"
+ #include "v8/include/cppgc/allocation.h"
+ #include "v8/include/cppgc/persistent.h"
+ #include "v8/include/v8-cppgc.h"
+@@ -607,6 +615,41 @@ void TriggerV8FatalError(v8::Isolate* isolate) {
+   v8::Object::New(isolate)->SetInternalField(0, v8::Undefined(isolate));
  }
  
--void ElectronRendererClient::SetUpWebAssemblyTrapHandler() {
--#if ((BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)) && \
--     defined(ARCH_CPU_X86_64)) ||                                       \
--    ((BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)) && defined(ARCH_CPU_ARM64))
--  if (electron::fuses::IsWasmTrapHandlersEnabled()) {
--    electron::SetUpWebAssemblyTrapHandler();
--  }
--#endif
--}
--
- v8::Local<v8::Context> ElectronRendererClient::GetEnvironmentContext(
-     content::RenderFrame* render_frame) const {
-   node::Environment* env = GetEnvironment(render_frame);
-```
-
-**File**: `shell/renderer/electron_renderer_client.h` (modified, +0/-1)
-```diff
-@@ -58,7 +58,6 @@ class ElectronRendererClient : public RendererClientBase {
-       v8::Local<v8::Context> context) override;
-   void WillDestroyWorkerContextOnWorkerThread(
-       v8::Local<v8::Context> context) override;
--  void SetUpWebAssemblyTrapHandler() override;
-   std::unique_ptr<media::KeySystemSupportRegistration> GetSupportedKeySystems(
-       content::RenderFrame* render_frame,
-       media::GetSupportedKeySystemsCB cb) override;
-```
-
-**File**: `shell/renderer/renderer_client_base.cc` (modified, +14/-0)
-```diff
-@@ -30,6 +30,7 @@
- #include "shell/common/node_util.h"
- #include "shell/common/options_switches.h"
- #include "shell/common/plugin.mojom.h"
-+#include "shell/common/v8_util.h"
- #include "shell/common/world_ids.h"
- #include "shell/renderer/api/context_bridge/object_cache.h"
- #include "shell/renderer/api/electron_api_context_bridge.h"
-@@ -353,6 +354,19 @@ void RendererClientBase::SetRuntimeFeaturesDefaultsBeforeBlinkInitialization() {
- #endif
- }
- 
-+// Both the sandboxed and unsandboxed renderer clients need this. Content's
-+// default implementation assumes Crashpad forwards SIGSEGV to V8 on Linux, but
-+// Electron only sets that up after crashReporter.start() has been called.
-+void RendererClientBase::SetUpWebAssemblyTrapHandler() {
-+#if ((BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)) && \
-+     defined(ARCH_CPU_X86_64)) ||                                       \
-+    ((BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)) && defined(ARCH_CPU_ARM64))
-+  if (electron::fuses::IsWasmTrapHandlersEnabled()) {
-+    electron::SetUpWebAssemblyTrapHandler();
-+  }
-+#endif
++// Lays out the video Picture-in-Picture window opened by |web_contents| and
++// returns the logical (unmirrored, so the same in RTL locales) bounds of its
++// controls. The title and playback control containers both cover the window
++// from its origin, so their children's bounds are window-relative. Returns
++// null if |web_contents| has no video Picture-in-Picture window open.
++v8::Local<v8::Value> GetVideoPictureInPictureLayoutForTesting(
++    v8::Isolate* isolate,
++    content::WebContents* web_contents) {
++  // Check that |web_contents| owns the active session, and that it is a video
++  // session (a document session has a child WebContents), so that this getter
++  // never attaches a new Picture-in-Picture controller to |web_contents|.
++  auto* manager = PictureInPictureWindowManager::GetInstance();
++  if (!web_contents || manager->GetWebContents() != web_contents ||
++      manager->GetChildWebContents())
++    return v8::Null(isolate);
++  auto* controller = content::PictureInPictureWindowController::
++      GetOrCreateVideoPictureInPictureController(web_contents);
++  // Electron always creates video Picture-in-Picture windows with
++  // CreateVideoOverlayWindow(), which returns a VideoOverlayWindowViews.
++  auto* window =
++      static_cast<VideoOverlayWindowViews*>(controller->GetWindowForTesting());
++  if (!window || !window->IsVisible())
++    return v8::Null(isolate);
++
++  window->OnUpdateControlsBounds();
++
++  auto result = gin_helper::Dictionary::CreateEmpty(isolate);
++  result.Set("windowSize", window->GetBounds().size());
++  result.Set("originBounds", window->origin_for_testing()->bounds());
++  if (window->toggle_mute_button_for_testing())
++    result.Set("muteButtonBounds",
++               window->toggle_mute_button_for_testing()->bounds());
++  return result.GetHandle();
 +}
 +
- void RendererClientBase::ExposeInterfacesToBrowser(mojo::BinderMap* binders) {
-   // NOTE: Do not add binders directly within this method. Instead, modify the
-   // definition of |ExposeElectronRendererInterfacesToBrowser()| to ensure
+ void Initialize(v8::Local<v8::Object> exports,
+                 v8::Local<v8::Value> unused,
+                 v8::Local<v8::Context> context,
+@@ -660,6 +703,8 @@ void Initialize(v8::Local<v8::Object> exports,
+       "commitPendingLocalStateWrites");
+   dict.SetMethod<&ClearHeldPromiseForTesting>("clearHeldPromiseForTesting");
+   dict.SetMethod<&TriggerV8FatalError>("triggerV8FatalError");
++  dict.SetMethod<&GetVideoPictureInPictureLayoutForTesting>(
++      "getVideoPictureInPictureLayoutForTesting");
+   dict.SetMethod<&SetSystemPickerStubForTesting>(
+       "setSystemPickerStubForTesting");
+   dict.SetMethod<&GetSystemPickerStubOpenCount>("getSystemPickerStubOpenCount");
 ```
 
-**File**: `shell/renderer/renderer_client_base.h` (modified, +1/-0)
+**File**: `spec/api-web-contents.spec.ts` (modified, +36/-0)
 ```diff
-@@ -121,6 +121,7 @@ class RendererClientBase : public content::ContentRendererClient
-   // content::ContentRendererClient:
-   void RenderThreadStarted() override;
-   void SetRuntimeFeaturesDefaultsBeforeBlinkInitialization() override;
-+  void SetUpWebAssemblyTrapHandler() override;
-   void ExposeInterfacesToBrowser(mojo::BinderMap* binders) override;
-   void RenderFrameCreated(content::RenderFrame*) override;
-   void SetPendingCreateNewWindowStartupData(mojo_base::BigBuffer data) override;
-```
-
-**File**: `spec/chromium.spec.ts` (modified, +47/-0)
-```diff
-@@ -36,6 +36,7 @@ import {
-   ifdescribe,
-   defer,
-   focusWebContents,
-+  getSpecTimeout,
-   itremote,
-   listen,
-   spawnAndWait,
-@@ -568,6 +569,52 @@ describe('web security', () => {
+@@ -6845,6 +6845,42 @@ describe('webContents module', { retry: 0 }, () => {
+       const result = await w.webContents.executeJavaScript('runTest(true)', true);
+       expect(result).toBe(true);
+     });
++
++    ifit(isTestingBindingAvailable())(
++      'places the mute button at the trailing edge of the bottom controls',
++      async () => {
++        const w = new BrowserWindow({ show: false });
++        await w.loadFile(path.join(fixturesPath, 'api', 'picture-in-picture.html'));
++        await w.webContents.executeJavaScript(
++          `(async () => {
++          if (video.readyState < HTMLMediaElement.HAVE_METADATA) {
++            await new Promise((resolve) => video.addEventListener('loadedmetadata', resolve, { once: true }));
++          }
++          await video.requestPictureInPicture();
++          return true;
++        })()`,
++          true
++        );
++
++        const testing = process._linkedBinding('electron_common_testing');
++        let layout: any = null;
++        await waitUntil(() => {
++          layout = testing.getVideoPictureInPictureLayoutForTesting(w.webContents);
++          return layout !== null;
++        });
++
++        const { windowSize, originBounds, muteButtonBounds: mute } = layout;
++        expect(mute).toBeDefined();
++        // The bounds are logical (unmirrored), so in every locale the mute button
++        // belongs on the bottom row at the trailing edge, not over the source
++        // title at the leading edge of the top row.
++        expect(mute.x).toBeGreaterThan(windowSize.width / 2);
++        expect(mute.y).toBeGreaterThan(windowSize.height / 2);
++        expect(mute.x + mute.width).toBeLessThanOrEqual(windowSize.width);
++        expect(mute.y + mute.height).toBeLessThanOrEqual(windowSize.height);
++        expect(mute.y).toBeGreaterThanOrEqual(originBounds.y + originBounds.height);
++      }
++    );
    });
- });
  
-+describe('WebAssembly traps', () => {
-+  // The fixture runs the module in a separate app so a regression shows up as
-+  // a crashed process rather than taking down the spec runner.
-+  const runWasmTrapFixture = async (mode: string, ...args: string[]) => {
-+    const appPath = path.join(fixturesPath, 'apps', 'wasm-trap', 'main.js');
-+    const timeout = getSpecTimeout() - 5_000;
-+    const result = await spawnAndWait(process.execPath, [appPath, mode, ...args], { timeout });
-+    const resultLine = result.stdout.split(/\r?\n/).find((line) => line.startsWith('RESULT '));
-+    return { ...result, resultLine };
-+  };
-+
-+  const places = {
-+    main: 'the main process',
-+    sandboxed: 'a sandboxed renderer',
-+    unsandboxed: 'an unsandboxed renderer'
-+  };
-+  for (const [mode, where] of Object.entries(places)) {
-+    it(`throws a catchable RuntimeError for an out-of-bounds access in ${where}`, async () => {
-+      const { code, signal, stderr, resultLine } = await runWasmTrapFixture(mode);
-+      expect(resultLine, `code ${code} signal ${signal} stderr ${stderr}`).toBe(
-+        'RESULT caught RuntimeError: memory access out of bounds'
-+      );
-+    });
-+  }
-+
-+  ifit(process.platform === 'linux')(
-+    'throws a catchable RuntimeError in the main process after crashReporter.start()',
-+    async () => {
-+      const crashesDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'electron-wasm-trap-'));
-+      defer(() => fs.promises.rm(crashesDir, { recursive: true, force: true }));
-+      const { code, signal, stderr, resultLine } = await runWasmTrapFixture('main-crash-reporter', crashesDir);
-+      // The Crashpad handler is a separate process, so give it a moment to
-+      // finish writing a dump if the trap reached it.
-+      await setTimeout(1000);
-+      const dumps = ['completed', 'new', 'pending'].flatMap((dir) => {
-+        const dirPath = path.join(crashesDir, dir);
-+        return fs.existsSync(dirPath) ? fs.readdirSync(dirPath).filter((file) => file.endsWith('.dmp')) : [];
-+      });
-+      expect(resultLine, `code ${code} signal ${signal} stderr ${stderr}`).toBe(
-+        'RESULT caught RuntimeError: memory access out of bounds'
-+      );
-+      expect(dumps).toEqual([]);
-+    }
-+  );
-+});
-+
- describe('command line switches', () => {
-   let appProcess: ChildProcess.ChildProcessWithoutNullStreams | undefined;
-   afterEach(() => {
-```
-
-**File**: `spec/fixtures/apps/wasm-trap/main.js` (added, +57/-0)
-```diff
-@@ -0,0 +1,57 @@
-+// Runs a WebAssembly function that reads past the end of its memory, either
-+// in the main process or in a renderer, and prints how the trap was reported.
-+// Usage: electron main.js <main|sandboxed|unsandboxed>
-+//        electron main.js main-crash-reporter <crash dumps dir>
-+const { app, BrowserWindow, crashReporter } = require('electron');
-+
-+// (module (memory 1) (func (export "f") (param i32) (result i32)
-+//   local.get 0 i32.load))
-+const wasmBytes = [
-+  0, 97, 115, 109, 1, 0, 0, 0, 1, 6, 1, 96, 1, 127, 1, 127, 3, 2, 1, 0, 5, 3, 1, 0, 1, 7, 5, 1, 1, 102, 0, 0, 10, 9, 1,
-+  7, 0, 32, 0, 40, 2, 0, 11
-+];
-+
-+function runOutOfBoundsLoad(bytes) {
-+  const instance = new WebAssembly.Instance(new WebAssembly.Module(new Uint8Array(bytes)));
-+  try {
-+    instance.exports.f(0x10000);
-+    return 'no-trap';
-+  } catch (e) {
-+    return `caught ${e.name}: ${e.message}`;
-+  }
-+}
-+
-+const mode = process.argv[2];
-+
-+app.whenReady().then(async () => {
-+  if (mode === 'main-crash-reporter') {
-+    // Crashpad's signal handler goes in front of the one V8 uses for traps.
-+    app.setPath('crashDumps', process.argv[3]);
-+    crashReporter.start({
-+      submitURL: 'http://127.0.0.1',
-+      uploadToServer: false,
-+      ignoreSystemCrashHandler: true
-+    });
-+  }
-+
-+  if (mode === 'main' || mode === 'main-crash-reporter') {
-+    console.log(`RESULT ${runOutOfBoundsLoad(wasmBytes)}`);
-+    app.exit(0);
-+    return;
-+  }
-+
-+  const w = new BrowserWindow({
-+    show: false,
-+    webPreferences: { sandbox: mode === 'sandboxed' }
-+  });
-+  w.webContents.on('render-process-gone', (_event, details) => {
-+    console.log(`RESULT renderer-gone ${details.reason}`);
-+    app.exit(0);
-+  });
-+  await w.loadURL('about:blank');
-+  const result = await w.webContents.executeJavaScript(
-+    `(${runOutOfBoundsLoad.toString()})(${JSON.stringify(wasmBytes)})`
-+  );
-+  console.log(`RESULT ${result}`);
-+  app.exit(0);
-+});
+   describe('Shared Workers', () => {
 ```
 
 ---
 
-### Incident Patch 3: `48fe6dc4` (2026-11-24)
-**Commit Message**: fix: crash when a spellcheck provider answers a superseded request (#56015)
+### Incident Patch 2: `1699a86a` (2026-12-02)
+**Commit Message**: build(deps): bump slackapi/slack-github-action from 4.0.0 to 4.1.0 (#56142)
 
-Since Chromium 146 (CL 7452579), shipped in Electron 41, Blink's
-spellcheck user-action restrictions are always on. Blink now cancels an
-in-flight spellcheck request whenever the selection or contents change
-without a user gesture, and then sends a new request. Editors such as
-CKEditor do this constantly. SpellCheckClient isn't told about the
-cancellation. It assumed only one request at a time and replaced the
-pending request when a new one arrived. The provider's callback for the
-old request then finished the new request using the old results and
-cleared it, so the new request's callback dereferenced null and crashed
-the renderer.
+Bumps [slackapi/slack-github-action](https://github.com/slackapi/slack-github-action) from 4.0.0 to 4.1.0.
+- [Release notes](https://github.com/slackapi/slack-github-action/releases)
+- [Changelog](https://github.com/slackapi/slack-github-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/slackapi/slack-github-action/compare/dcb1066f776dd043e64d0e8ba94ca15cc7e1875d...0bc3581177d9a0f8d555e07689384b376528e8fa)
 
-Give each request an ID and bind it to both the posted SpellCheckText
-task and the JS callback. Callbacks and tasks for requests that were
-replaced or already finished are now ignored. This also guards against
-a provider calling the same callback twice.
+---
+updated-dependencies:
+- dependency-name: slackapi/slack-github-action
+  dependency-version: 4.1.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-The test is a crash case rather than a webFrame spec because the spec
-runner enables UnrestrictSpellingAndGrammarForTesting. That turns off
-the restriction that triggers the overlapping requests.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-Also verified manually with th
-
-**File**: `shell/renderer/api/electron_api_spell_check_client.cc` (modified, +25/-7)
+**File**: `.github/workflows/audit-branch-ci.yml` (modified, +1/-1)
 ```diff
-@@ -50,18 +50,21 @@ struct Word {
- class SpellCheckClient::SpellcheckRequest {
-  public:
-   SpellcheckRequest(
-+      int id,
-       const std::u16string& text,
-       std::unique_ptr<blink::WebTextCheckingCompletion> completion)
--      : text_(text), completion_(std::move(completion)) {}
-+      : id_(id), text_(text), completion_(std::move(completion)) {}
-   SpellcheckRequest(const SpellcheckRequest&) = delete;
-   SpellcheckRequest& operator=(const SpellcheckRequest&) = delete;
-   ~SpellcheckRequest() = default;
- 
-+  [[nodiscard]] int id() const { return id_; }
-   [[nodiscard]] const std::u16string& text() const { return text_; }
-   blink::WebTextCheckingCompletion* completion() { return completion_.get(); }
-   std::vector<Word>& wordlist() { return word_list_; }
- 
-  private:
-+  int id_;
-   std::u16string text_;          // Text to be checked in this task.
-   std::vector<Word> word_list_;  // List of Words found in text
-   // The interface to send the misspelled ranges to Blink.
-@@ -105,12 +108,13 @@ void SpellCheckClient::RequestCheckingOfText(
-     pending_request_param_->completion()->DidCancelCheckingText();
-   }
- 
--  pending_request_param_ =
--      std::make_unique<SpellcheckRequest>(text, std::move(completion_callback));
-+  const int request_id = ++last_request_id_;
-+  pending_request_param_ = std::make_unique<SpellcheckRequest>(
-+      request_id, text, std::move(completion_callback));
- 
-   base::SingleThreadTaskRunner::GetCurrentDefault()->PostTask(
-       FROM_HERE, base::BindOnce(&SpellCheckClient::SpellCheckText,
--                                weak_factory_.GetWeakPtr()));
-+                                weak_factory_.GetWeakPtr(), request_id));
- }
- 
- bool SpellCheckClient::IsSpellCheckingEnabled() const {
-@@ -121,7 +125,15 @@ bool SpellCheckClient::IsShowingSpellingUI() {
-   return false;
- }
- 
--void SpellCheckClient::SpellCheckText() {
-+bool SpellCheckClient::IsPendingRequest(int request_id) const {
-+  return pending_request_param_ && pending_request_param_->id() == request_id;
-+}
-+
-+void SpellCheckClient::SpellCheckText(int request_id) {
-+  // Blink may replace a request before this task runs.
-+  if (!IsPendingRequest(request_id))
-+    return;
-+
-   const auto& text = pending_request_param_->text();
-   if (text.empty() || spell_check_.IsEmpty()) {
-     pending_request_param_->completion()->DidCancelCheckingText();
-@@ -177,11 +189,16 @@ void SpellCheckClient::SpellCheckText() {
-   }
- 
-   // Send out all the words data to the spellchecker to check
--  SpellCheckWords(scope, words);
-+  SpellCheckWords(scope, request_id, words);
- }
- 
- void SpellCheckClient::OnSpellCheckDone(
-+    int request_id,
-     const std::vector<std::u16string>& misspelled_words) {
-+  // Ignore callbacks for requests that were superseded or already completed.
-+  if (!IsPendingRequest(request_id))
-+    return;
-+
-   const absl::flat_hash_set<std::u16string> misspelled{misspelled_words.begin(),
-                                                        misspelled_words.end()};
-   std::vector<blink::WebTextCheckingResult> results;
-@@ -211,6 +228,7 @@ void SpellCheckClient::OnSpellCheckDone(
- }
- 
- void SpellCheckClient::SpellCheckWords(const SpellCheckScope& scope,
-+                                       int request_id,
-                                        const std::set<std::u16string>& words) {
-   DCHECK(!scope.spell_check_.IsEmpty());
- 
-@@ -220,7 +238,7 @@ void SpellCheckClient::SpellCheckWords(const SpellCheckScope& scope,
- 
-   v8::Local<v8::FunctionTemplate> templ = gin_helper::CreateFunctionTemplate(
-       isolate_, base::BindRepeating(&SpellCheckClient::OnSpellCheckDone,
--                                    weak_factory_.GetWeakPtr()));
-+                                    weak_factory_.GetWeakPtr(), request_id));
-   v8::Local<v8::Value> args[] = {gin::ConvertToV8(isolate_, words),
-                                  templ->GetFunction(context).ToLocalChecked()};
-   // Call javascript with the words and the callback function
+@@ -175,7 +175,7 @@ jobs:
+           if-no-files-found: warn
+       - name: Send Slack message if errors
+         if: ${{ always() && steps.audit-errors.outputs.errorsFound && github.ref == 'refs/heads/main' }}
+-        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
++        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+         with:
+           payload: |
+             link: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 ```
 
-**File**: `shell/renderer/api/electron_api_spell_check_client.h` (modified, +8/-2)
+**File**: `.github/workflows/pull-request-labeled.yml` (modified, +1/-1)
 ```diff
-@@ -68,12 +68,16 @@ class SpellCheckClient : public blink::WebSpellCheckPanelHostClient,
-   // Run through the word iterator and send out requests
-   // to the JS API for checking spellings of words in the current
-   // request.
--  void SpellCheckText();
-+  void SpellCheckText(int request_id);
-+
-+  // Whether |request_id| identifies the request currently awaiting results.
-+  bool IsPendingRequest(int request_id) const;
- 
-   // Call JavaScript to check spelling a word.
-   // The javascript function will callback OnSpellCheckDone
-   // with the results of all the misspelled words.
-   void SpellCheckWords(const SpellCheckScope& scope,
-+                       int request_id,
-                        const std::set<std::u16string>& words);
- 
-   // Returns whether or not the given word is a contraction of valid words
-@@ -85,7 +89,8 @@ class SpellCheckClient : public blink::WebSpellCheckPanelHostClient,
-                      std::vector<std::u16string>* contraction_words);
- 
-   // Callback for the JS API which returns the list of misspelled words.
--  void OnSpellCheckDone(const std::vector<std::u16string>& misspelled_words);
-+  void OnSpellCheckDone(int request_id,
-+                        const std::vector<std::u16string>& misspelled_words);
- 
-   // Represents character attributes used for filtering out characters which
-   // are not supported by this SpellCheck object.
-@@ -103,6 +108,7 @@ class SpellCheckClient : public blink::WebSpellCheckPanelHostClient,
-   // (When Blink sends two or more requests, we cancel the previous
-   // requests so we do not have to use vectors.)
-   std::unique_ptr<SpellcheckRequest> pending_request_param_;
-+  int last_request_id_ = 0;
- 
-   raw_ptr<v8::Isolate> isolate_;
-   v8::Global<v8::Context> context_;
+@@ -18,7 +18,7 @@ jobs:
+     permissions: {}
+     steps:
+       - name: Trigger Slack workflow
+-        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
++        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+         with:
+           webhook: ${{ secrets.BACKPORT_REQUESTED_SLACK_WEBHOOK_URL }} 
+           webhook-type: webhook-trigger
 ```
 
-**File**: `spec/fixtures/crash-cases/spellcheck-provider-superseded-request/index.html` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+<html>
-+<body>
-+<script>
-+  const { ipcRenderer, webFrame } = require('electron');
-+  const callbacks = [];
-+  webFrame.setSpellCheckProvider('en-US', {
-+    spellCheck: (words, callback) => {
-+      // Hold every callback so that Blink starts a new request while an
-+      // earlier one is still waiting for its results.
-+      callbacks.push(callback);
-+      ipcRenderer.send('spell-check-request', callbacks.length);
-+    }
-+  });
-+  ipcRenderer.on('flush', () => {
-+    for (const callback of callbacks.splice(0)) callback([]);
-+    ipcRenderer.send('flushed', document.querySelector('input').value);
-+  });
-+</script>
-+<input />
-+</body>
-+</html>
-```
+---
 
-**File**: `spec/fixtures/crash-cases/spellcheck-provider-superseded-request/index.js` (added, +70/-0)
+### Incident Patch 3: `42f6cd4b` (2026-12-02)
+**Commit Message**: build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 (#56139)
+
+build(deps): bump github/codeql-action/upload-sarif
+
+Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.3 to 4.39.5.
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211befe2c739303b9a4c066...915412ff23e8b7659517e607487dbeae018f2934)
+
+---
+updated-dependencies:
+- dependency-name: github/codeql-action/upload-sarif
+  dependency-version: 4.39.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,70 @@
-+const { app, BrowserWindow, ipcMain } = require('electron');
-+
-+const { once } = require('node:events');
-+const path = require('node:path');
-+const { setTimeout } = require('node:timers/promises');
-+
-+// Blink cancels an in-flight spellcheck request when the selection changes
-+// without a user gesture, then sends the next one.
-+app
-+  .whenReady()
-+  .then(async () => {
-+    const win = new BrowserWindow({
-+      show: false,
-+      webPreferences: {
-+        nodeIntegration: true,
-+        contextIsolation: false
-+      }
-+    });
-+
-+    win.webContents.on('render-process-gone', () => {
-+      process.exit(1);
-+    });
-+
-+    const waitForRequest = (count) =>
-+      new Promise((resolve) => {
-+        const listener = (_event, n) => {
-+          if (n >= count) {
-+            ipcMain.off('spell-check-request', listener);
-+            resolve();
-+          }
-+        };
-+        ipcMain.on('spell-check-request', listener);
-+      });
-+
-+    const typeText = async (text) => {
-+      for (const keyCode of text) {
-+        win.webContents.sendInputEvent({ type: 'char', keyCode });
-+        await setTimeout(30);
-+      }
-+    };
-+
-+    const timeout = setTimeout(10000).then(() => {
-+      throw new Error('Timed out waiting for overlapping spellcheck requests');
-+    });
-+
-+    await win.loadFile(path.join(__dirname, 'index.html'));
-+    win.focus();
-+    await win.webContents.executeJavaScript('document.querySelector("input").focus()', true);
-+
-+    const firstRequest = waitForRequest(1);
-+    await typeText('first ');
-+    await Promise.race([firstRequest, timeout]);
-+
-+    const secondRequest = waitForRequest(2);
-+    await typeText('second ');
-+    await Promise.race([secondRequest, timeout]);
-+
-+    const flushed = once(ipcMain, 'flushed');
-+    win.webContents.send('flush');
-+    const [, value] = await flushed;
-+    if (value !== 'first second ') {
-+      throw new Error(`Unexpected input value: ${value}`);
-+    }
-+
-+    app.quit();
-+  })
-+  .catch((error) => {
-+    console.error(error);
-+    process.exit(2);
-+  });
+@@ -51,6 +51,6 @@ jobs:
+ 
+       # Upload the results to GitHub's code scanning dashboard.
+       - name: "Upload to code-scanning"
+-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           sarif_file: results.sarif
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56067** (2026-11-26): build: update PGO profiles (@electron-pgo-updater[bot])
-- **PR #56062** (2026-11-26): chore: bump chromium to 156.0.8078.114 (45-x-y) (@electron-roller[bot])
-- **PR #56056** (2026-11-26): build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (@dependabot[bot])
-- **PR #56055** (2026-11-25): ci: retry unsent siso spawn-helper frames on ENOBUFS until cancelled (@trop[bot])
-- **PR #56054** (2026-11-25): fix: dangling pointer when releasing an OSR shared texture in the paint handler (@trop[bot])
-- **PR #56053** (2026-11-26): fix: dangling pointer when releasing an OSR shared texture in the paint handler (@trop[bot])
+- **PR #56152** (closed): docs: add openSUSE install instructions to the C++ Linux tutorial (@Avinesh)
+- **PR #56151** (2026-12-03): chore: cherry-pick 109 changes from angle, chromium, dawn, dxc, leveldb, skia and v8 (@electron-security-backports[bot])
+- **PR #56149** (2026-12-03): chore: cherry-pick 232 changes from angle, chromium, dawn, dxc, icu, leveldb, libvpx, skia and v8 (@electron-security-backports[bot])
+- **PR #56147** (2026-12-03): chore: cherry-pick 63 changes from angle, chromium, dawn, dxc, libvpx, skia and v8 (@electron-security-backports[bot])
+- **PR #56145** (2026-12-02): build: update PGO profiles (@electron-pgo-updater[bot])
+- **PR #56144** (2026-12-02): chore: bump chromium to 156.0.8078.129 (45-x-y) (@electron-roller[bot])
 
 ---
 
@@ -1178,31 +788,39 @@ Also verified manually with th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dangling pointer when releasing an OSR shared texture in the paint handler
+## X. position the video Picture-in-Picture mute button
 
 **RULE**:
-When implementing operations in `shell/browser/osr/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in electron/electron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `patches/chromium/fix_move_autopipsettingshelper_behind_branding_buildflag.patch`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in electron/electron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e1dee6a9`: dangling pointer when releasing an OSR shared texture in the paint handler. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f2398db9`: position the video Picture-in-Picture mute button. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `shell/browser/osr/README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `patches/chromium/fix_move_autopipsettingshelper_behind_branding_buildflag.patch`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-3. The `WebContents::OnPaint` uses `gin_converter` (`osr_converter.cc`) to convert the `OffscreenSharedTextureValue` to a `v8::Object`. It converts most of the value to a corresponding `v8::Value`, and the handle is converted to a `Buffer`. It also creates a `release` function that drops the JS object's reference to the ref-counted `OffscreenReleaserHolder`. Once that reference and the in-flight `OffscreenSharedTextureValue` are both gone, the holder is destroyed and the frame can be reused for further capturing. `release` may be called synchronously from the `paint` handler. Finally, it creates a release monitor to detect if the `release` function is called before the garbage collector destroys the JS object; if not, it prints a warning and intentionally leaks the frame, so any `textureInfo` the app kept keeps referring to a valid handle.
+index f65754495ecce2694a4b47eb45e4c06311c06899..39be540a20c43b01cb7eee2ee998d2844a8ed179 100644
+@@ -1825,6 +1841,7 @@ void VideoOverlayWindowViews::ShowInactive() {
+@@ -1846,6 +1863,7 @@ void VideoOverlayWindowViews::ShowInactive() {
+@@ -2443,10 +2461,15 @@ void VideoOverlayWindowViews::MaybeUnregisterFrameSinkHierarchy() {
+@@ -2455,6 +2478,7 @@ void VideoOverlayWindowViews::RemoveOverlayViewIfExists() {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-3. The `WebContents::OnPaint` uses `gin_converter` (`osr_converter.cc`) to convert the `OffscreenSharedTextureValue` to a `v8::Object`. It converts most of the value to a corresponding `v8::Value`, and the handle is converted to a `Buffer`. It also creates a `release` function to destroy the releaser and free the frame we previously took ownership of. The frame can now be reused for further capturing. Finally, it creates a release monitor to detect if the `release` function is called before the garbage collector destroys the JS object; if not, it prints a warning.
+index b46c56ac49219df7be1fd3b158539683c4a8147e..568bad687e00cfe6ad20a061fd55562cd83a7644 100644
+@@ -1814,6 +1830,7 @@ void VideoOverlayWindowViews::ShowInactive() {
+@@ -1835,6 +1852,7 @@ void VideoOverlayWindowViews::ShowInactive() {
+@@ -2432,10 +2450,15 @@ void VideoOverlayWindowViews::MaybeUnregisterFrameSinkHierarchy() {
+@@ -2444,6 +2467,7 @@ void VideoOverlayWindowViews::RemoveOverlayViewIfExists() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e1dee6a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f2398db9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T11:49:20.700Z",
+  "last_updated": "2026-12-03T11:59:50.350Z",
   "total_verified_learnings": 9199,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29675,
+  "total_items": 29679,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112329,10 +112329,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-architecture-intelligence-electron-electron-core-invariants.md",
       "title": "Architecture Intelligence: electron/electron Core Invariants",
       "repository": "electron/electron",
-      "source_version": "26919e55",
-      "content_hash": "cffae5529333a8eb201b0de077add341fd460e83c0a199bc3d7e8aa78125d54b",
+      "source_version": "bca345b7",
+      "content_hash": "5b3a1ae86417ad3778872817d4eec48e02bb6ec006f8b04d7c3de9771b7f26e6",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T01:15:42.370Z"
+      "persisted_at": "2026-12-03T11:59:39.937Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron",
@@ -112341,10 +112341,10 @@
       "relative_path": "08_VERIFICATION/electron-electron-verification-protocol-empirical-defect-shield-for-electron-ele.md",
       "title": "Verification Protocol: Empirical Defect Shield for electron/electron",
       "repository": "electron/electron",
-      "source_version": "b5e057ba",
-      "content_hash": "2ef560c2f26a46697611e7928f0e7997aca9e691df15ad872b13765eeaf6a411",
+      "source_version": "bca345b7",
+      "content_hash": "6bd968977a17b7ac28cb3fc57890bff6322442e9f389b43974b65d8e799376a3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T11:49:34.311Z"
+      "persisted_at": "2026-12-03T11:59:40.191Z"
     },
     "candidate_directive-runtimes-finish-internal-call-request-on-validation-error": {
       "item_id": "candidate_directive-runtimes-finish-internal-call-request-on-validation-error",
@@ -112486,9 +112486,9 @@
       "title": "Architecture Intelligence: electron-electron-learnings Core Invariants",
       "repository": "electron-electron-learnings",
       "source_version": "HEAD",
-      "content_hash": "46aaff4e271a6bed5d249446407e208960e6a425c28cd9f3daf66a3b1424ead5",
+      "content_hash": "d6250101a66f8c5cc7e721b874ba3a9be7d9aaf0692ed2dbb635ef979d439c32",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T01:15:47.119Z"
+      "persisted_at": "2026-12-03T11:59:50.099Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron-learnings",
@@ -112498,9 +112498,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for electron-electron-learnings",
       "repository": "electron-electron-learnings",
       "source_version": "HEAD",
-      "content_hash": "945620dee4078941a5d9d1ee52786df4a20aff9c3d7966b26ee4a94f5e0cf1d9",
+      "content_hash": "6adfd4f62a96e794f9d985aef1a6112fdc586ad8521f807039a41760a6679eb1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T11:49:39.146Z"
+      "persisted_at": "2026-12-03T11:59:50.350Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants",
@@ -238033,8 +238033,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "cf416366",
-      "content_hash": "7cefc6675320bdbb2b714483bc2922da43d077084767129e49d9e0fefcd8bccb",
+      "source_version": "f535755a",
+      "content_hash": "4ba884ba0360f6afb6844164c0e561aaf2184ae31b94440ffd793cfb962bd257",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -238087,6 +238087,11 @@
           "number": 11741,
           "title": "[ty] Fix a panic on nested global and nonlocal writes in classes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11986,
+          "title": "[ty] Build use-def maps for stub functions on demand",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238094,7 +238099,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T08:57:12.066Z",
+      "verified_at": "2026-12-03T11:59:34.589Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238148,10 +238153,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "cf416366",
-      "content_hash": "347ac3c7d5b6fd4c97d1aa3d04b82491887c36deba2f0f30614ef5304a924a4e",
+      "source_version": "f535755a",
+      "content_hash": "8792b5ac18cb856748ca30fd00b1bccd5daa150ad68f0e265da05fe0a40896b5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:57:13.324Z"
+      "persisted_at": "2026-12-03T11:59:35.846Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -238261,9 +238266,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a13466032b1474f5c4a658d14fae1dd1050c078e7133886c3f92c68e1b60a90",
+      "content_hash": "d67b353416d56174000de47a31eec469f3a104d518f745a6b2602dec6ce6ee66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:57:25.141Z"
+      "persisted_at": "2026-12-03T11:59:45.648Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -264972,10 +264977,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "cf416366",
-      "content_hash": "b8815bad2db7c1646ffcd304e2f4c40a18682789bd6c23186c02a5759b47c01e",
+      "source_version": "f535755a",
+      "content_hash": "c8d59289456cc157dc4848030904d4bc766778506e58be14fcb282c1b55d949d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T08:57:13.015Z"
+      "persisted_at": "2026-12-03T11:59:35.582Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -264985,9 +264990,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4c36da5e0a529c0a53ffc397c2190ec8a1de95ea8e4ec7e59cade6e4265913f",
+      "content_hash": "e24299ee855b544ba67b1254c8ab217c7b5dea0ecdee3713a71620fe08afa958",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T08:57:24.845Z"
+      "persisted_at": "2026-12-03T11:59:45.397Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -276495,8 +276500,8 @@
       "slug": "electron-electron",
       "platform": "github",
       "source_url": "https://github.com/electron/electron",
-      "source_version": "b5e057ba",
-      "content_hash": "b095a4aebab7415c8af9999c648f7e223b1bd78cced10cb1bfb9337f7e97cb5a",
+      "source_version": "bca345b7",
+      "content_hash": "0634744788f5206979adf65711ae03303d98841da52f227f87e03aa5402d959c",
       "dossier_path": "07_PROJECT_LEARNING/electron-electron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/electron-electron-learnings.md",
       "promoted_rules": [
@@ -276519,6 +276524,11 @@
           "number": 10669,
           "title": "dangling pointer when releasing an OSR shared texture in the paint handler",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11987,
+          "title": "position the video Picture-in-Picture mute button",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276526,7 +276536,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T11:49:33.064Z",
+      "verified_at": "2026-12-03T11:59:38.982Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280392,10 +280402,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-avajs-ava-architecture-intelligence-avajs-ava-core-invariants.md",
       "title": "Architecture Intelligence: avajs/ava Core Invariants",
       "repository": "avajs/ava",
-      "source_version": "8988a729",
-      "content_hash": "3807f54f05e5cab49168bf1b4b29c08dad72829d15dc68701d7ff20901c4dcdd",
+      "source_version": "9ea5e5e1",
+      "content_hash": "6b034b4cc1bfde189de5a615ca93af1212543daf279fea5b9b83700d5102bd1d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T13:55:44.816Z"
+      "persisted_at": "2026-12-03T11:59:36.512Z"
     },
     "agent_contract-agent-contract-avajs-ava-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-avajs-ava-autonomous-specialist-persona",
@@ -280416,10 +280426,10 @@
       "relative_path": "08_VERIFICATION/avajs-ava-verification-protocol-empirical-defect-shield-for-avajs-ava.md",
       "title": "Verification Protocol: Empirical Defect Shield for avajs/ava",
       "repository": "avajs/ava",
-      "source_version": "8988a729",
-      "content_hash": "a2fef56c8f14e9a49f247e6f2f3148905c8165b3973a4e6f0b48079580c665fb",
+      "source_version": "9ea5e5e1",
+      "content_hash": "987efaefa6d595ad7e0e16cf112a4b39befff48bae18fa9baf34bd0368d657c3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T13:55:45.033Z"
+      "persisted_at": "2026-12-03T11:59:36.803Z"
     },
     "rule-8916": {
       "learning_id": "rule-8916",
@@ -280712,9 +280722,9 @@
       "title": "Architecture Intelligence: avajs-ava-learnings Core Invariants",
       "repository": "avajs-ava-learnings",
       "source_version": "HEAD",
-      "content_hash": "e18c3ddc0841e85efa6689a28552d61aa4f155cac8e04380e2b7d6571b2bd149",
+      "content_hash": "f0c3eb644cd962b5f4d082bc685516b03a4f3457698e86d583187aaf5ece4acc",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T13:56:01.773Z"
+      "persisted_at": "2026-12-03T11:59:46.716Z"
     },
     "agent_contract-agent-contract-avajs-ava-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-avajs-ava-learnings-autonomous-specialist-persona",
@@ -280736,9 +280746,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for avajs-ava-learnings",
       "repository": "avajs-ava-learnings",
       "source_version": "HEAD",
-      "content_hash": "b13d792331df3054d6837317f6e5151874763ad1bb95196f14ffd40d3f01373a",
+      "content_hash": "ceb2edb1f904d51ae863d68ac4f2b1dbec619c4d76f2c65aa9e43549a2fd6536",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T13:56:01.986Z"
+      "persisted_at": "2026-12-03T11:59:46.981Z"
     },
     "domain_intelligence-content-information-intelligence-dkhamsing-open-source-ios-apps-learnings-core-i": {
       "item_id": "domain_intelligence-content-information-intelligence-dkhamsing-open-source-ios-apps-learnings-core-i",
@@ -370313,13 +370323,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-package-json",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3VK7-empirical-invariant-guard-in-package-json.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5MUT-empirical-invariant-guard-in-package-json.md",
       "title": "Empirical Invariant Guard in package.json",
       "repository": "avajs-ava-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7f2c805de1a222186ee5b8da7ce81fbddccadfdac37f982028f7cedfc420ab5",
+      "content_hash": "1bc8f7d78be941c7c090ca349a1e3fcd68bf0c7509e4b442598bc5156596e444",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T13:56:01.544Z"
+      "persisted_at": "2026-12-03T11:59:46.421Z"
     },
     "domain_intelligence-quality-verification-intelligence-meshery-meshery-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-meshery-meshery-core-invariants",
@@ -410501,6 +410511,58 @@
       "content_hash": "4236dbc1ba8bc385c4ece804937d11ee6447ef22701ef72c48fe95d4efc5c59d",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T11:49:19.803Z"
+    },
+    "rule-11986": {
+      "learning_id": "rule-11986",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11986,
+      "title": "[ty] Build use-def maps for stub functions on demand",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "f535755a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T11:59:34.589Z"
+    },
+    "candidate_directive-ty-build-use-def-maps-for-stub-functions-on-demand": {
+      "item_id": "candidate_directive-ty-build-use-def-maps-for-stub-functions-on-demand",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5LSW-ty-build-use-def-maps-for-stub-functions-on-demand.md",
+      "title": "[ty] Build use-def maps for stub functions on demand",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c004eddf17fab6c3e471c84277d5e28e8d4ee7c42a2aaeccfe24283e53c7227",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T11:59:45.063Z"
+    },
+    "rule-11987": {
+      "learning_id": "rule-11987",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11987,
+      "title": "position the video Picture-in-Picture mute button",
+      "source_url": "https://github.com/electron/electron",
+      "source_version": "bca345b7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T11:59:38.982Z"
+    },
+    "candidate_directive-position-the-video-picture-in-picture-mute-button": {
+      "item_id": "candidate_directive-position-the-video-picture-in-picture-mute-button",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5PFR-position-the-video-picture-in-picture-mute-button.md",
+      "title": "position the video Picture-in-Picture mute button",
+      "repository": "electron-electron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fa353d4ba90e520986c20e381254d39238c4ca5e20b5279df1e0103173a551b2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T11:59:49.768Z"
     }
   },
   "ai-builder-brain": {
