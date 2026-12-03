@@ -15787,3 +15787,6 @@
 | `CYCLE-20261203-RHCK` | `2026-12-03T19:16:39.956Z` | `KRAFTON/Raon-1-mini-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md` | Yes (`b277e57b...`) |
 | `CYCLE-20261203-RJIO` | `2026-12-03T19:16:42.768Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12081` | Yes (`f3be405c...`) |
 | `CYCLE-20261203-RPAM` | `2026-12-03T19:16:50.254Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12082` | Yes (`003479c8...`) |
+| `CYCLE-20261203-4251` | `2026-12-03T19:26:26.773Z` | `ornith-ai/Ornith-1.5-122B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md` | Yes (`d89b52e7...`) |
+| `CYCLE-20261203-479S` | `2026-12-03T19:26:33.424Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12083` | Yes (`8b985156...`) |
+| `CYCLE-20261203-4BLI` | `2026-12-03T19:26:39.030Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12084` | Yes (`de695367...`) |

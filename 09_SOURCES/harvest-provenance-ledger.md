@@ -15820,3 +15820,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-krafton-raon-1-mini-preview` | `https://huggingface.co/KRAFTON/Raon-1-mini-preview` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-03T19:16:39.960Z |
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `add693e1` | Multi-dimensional audit evidence | 2026-12-03T19:16:42.772Z |
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `f955d267` | Multi-dimensional audit evidence | 2026-12-03T19:16:50.258Z |
+| `learn-huggingface-ornith-ai-ornith-1-5-122b` | `https://huggingface.co/ornith-ai/Ornith-1.5-122B` | `hf-ornith-` | Multi-dimensional audit evidence | 2026-12-03T19:26:26.779Z |
+| `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `9a10b1b0` | Multi-dimensional audit evidence | 2026-12-03T19:26:33.429Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `180ac4ef` | Multi-dimensional audit evidence | 2026-12-03T19:26:39.036Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T19:16:56.461Z",
+  "last_updated": "2026-12-03T19:26:45.054Z",
   "total_records": 3252,
   "domains": {
     "A": {
@@ -11101,8 +11101,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "e7dae9b8440a000cfa929ffd9c08272b95782d83b69b3584405cc41e52512c72",
-      "created_at": "2026-12-03T14:29:31.516Z"
+      "content_hash": "6480eb0371a2e3d5d5fc853a1907d0446469a73381f87780b07a8457529b5003",
+      "created_at": "2026-12-03T19:26:39.574Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -11371,8 +11371,8 @@
       "title": "Technical Construction Intelligence: karakeep-app/karakeep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-technical-construction-intelligence-karakeep-app-karakeep-.md",
       "repository": "karakeep-app/karakeep",
-      "content_hash": "20b7299238b47acc56ddefabca19022dd67648a812de8fc48e90ec45fe0475b5",
-      "created_at": "2026-11-30T02:54:43.982Z"
+      "content_hash": "51a114de88b849ec8021b27f5dcf0f6926816a185a06e7e3024338ec2ae073e3",
+      "created_at": "2026-12-03T19:26:33.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7",
@@ -11389,8 +11389,8 @@
       "title": "Technical Construction Intelligence: karakeep-app-karakeep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-learnings-technical-construction-intelligence-karakeep-app.md",
       "repository": "karakeep-app-karakeep-learnings",
-      "content_hash": "e003bb621a05ce701b379a104898aab11cad7b685d9c770736d01c5771d19df0",
-      "created_at": "2026-11-30T02:54:56.647Z"
+      "content_hash": "8ba2ef6da81366c09c2aa2edc9fd43206950d6cfa4f229a2d7877d5bc28b12b0",
+      "created_at": "2026-12-03T19:26:43.910Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants",
@@ -28248,8 +28248,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "dc5e58b2da22b9c6ea4294d853f2fa93f1ed67416d75ab6988ce49b8a39287ff",
-      "created_at": "2026-12-03T14:29:40.980Z"
+      "content_hash": "91a8aec8f989d8b55c74679e8d297902b85b16485c07008a9409218ed7c0962e",
+      "created_at": "2026-12-03T19:26:45.054Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -29544,8 +29544,8 @@
       "title": "Research & Knowledge Intelligence: ornith-ai/Ornith-1.5-122B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ornith-ai-ornith-1-5-122b-research-knowledge-intelligence-ornith-ai-ornith-1-.md",
       "repository": "ornith-ai/Ornith-1.5-122B",
-      "content_hash": "a89c4c66a8da85ab08535599bbefcc11ba7b290d68e061130d059d338dd8470c",
-      "created_at": "2026-11-28T22:36:26.971Z"
+      "content_hash": "aa99898bea108cd1566d3487f7f8719e354476756fec00e96d615163ee8640c4",
+      "created_at": "2026-12-03T19:26:27.046Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ornith-ai-ornith-1-5-122b-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ornith-ai-ornith-1-5-122b-learnings-core-inva",
@@ -29553,8 +29553,8 @@
       "title": "Research & Knowledge Intelligence: hf-ornith-ai-ornith-1.5-122b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ornith-ai-ornith-1-5-122b-learnings-research-knowledge-intelligence-hf-ornith.md",
       "repository": "hf-ornith-ai-ornith-1.5-122b-learnings",
-      "content_hash": "294729d0cf99222993fb64e2a7b1b6fd9df14f1be37f0e232f57855ac6b4bc93",
-      "created_at": "2026-11-28T22:36:44.858Z"
+      "content_hash": "2064c85211c2fdce86dc909676460afc7c7ce400c536c41e6daceca970f6a23a",
+      "created_at": "2026-12-03T19:26:43.005Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-deepseek-v4-1-flash-1017-abliterated-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-deepseek-v4-1-flash-1017-abliterated-",

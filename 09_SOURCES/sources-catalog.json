@@ -2493,10 +2493,10 @@
     "repository": "karakeep-app/karakeep",
     "platform": "github",
     "sourceUrl": "https://github.com/karakeep-app/karakeep",
-    "sourceVersion": "c95ec8a7",
+    "sourceVersion": "9a10b1b0",
     "license": "AGPL-3.0",
-    "contentHash": "d60d4e0b6afa159956b889acda6d9bbd3a9b93f7ae404b5b8af141744c636341",
-    "lastHarvestedAt": "2026-11-30T02:54:43.383Z",
+    "contentHash": "8b985156572d095ef35f0473b1e3b512edb1739a42766ff8f1df567573bf3a23",
+    "lastHarvestedAt": "2026-12-03T19:26:33.429Z",
     "learningId": "learn-github-karakeep-app-karakeep"
   },
   "authzed-spicedb": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "422b82ec",
+    "sourceVersion": "180ac4ef",
     "license": "NOASSERTION",
-    "contentHash": "00d00b2d08ac70f7c4ece79ddac76627c33c4a8f79138c666961c3305b2ec7a1",
-    "lastHarvestedAt": "2026-12-03T14:29:30.872Z",
+    "contentHash": "de6953672a5abe745ca9fecfcb79979a040b1af4d1a4c773a92bbe1a08293f8f",
+    "lastHarvestedAt": "2026-12-03T19:26:39.036Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -10625,8 +10625,8 @@
     "sourceUrl": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
     "sourceVersion": "hf-ornith-ai-ornith-1.5-122b",
     "license": "Open-Source",
-    "contentHash": "617aac191b11f81c370ec531fcb8688970a318d743ebdf0d498314d3909e59b5",
-    "lastHarvestedAt": "2026-11-28T22:36:26.632Z",
+    "contentHash": "d89b52e7c7fee8c782b6e125bbf0bcdc633a7c96af4ac9dd36d3d1b741133473",
+    "lastHarvestedAt": "2026-12-03T19:26:26.779Z",
     "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b"
   },
   "lokoe-mehdi-scouter": {

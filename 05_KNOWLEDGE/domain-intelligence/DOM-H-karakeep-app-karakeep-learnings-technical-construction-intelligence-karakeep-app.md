@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T02:54:56.245Z",
+  "timestamp": "2026-12-03T19:26:43.528Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karakeep-app-karakeep-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karakeep-app-karakeep-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T02:54:56.245Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T19:26:43.528Z`  
 > **Learning ID**: `LEARN-EVO-karakeep-app-karakeep-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from karakeep-app-karakeep-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md`  
 > **Source**: github ([https://github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep))  
-> **Source Version**: `c95ec8a7`  
+> **Source Version**: `9a10b1b0`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T02:54:41.940Z  
+> **Timestamp**: 2026-12-03T19:26:32.018Z  
 > **Learning ID**: `learn-github-karakeep-app-karakeep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T02:54:41.934Z  
+> **Harvest Timestamp**: 2026-12-03T19:26:32.013Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 30947 stars
+- **Stars / Engagement**: 31023 stars
 
 ---
 
@@ -781,558 +781,65 @@ export function cleanupApiClient() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8568b936` (2026-11-29)
-**Commit Message**: test: fix three flaky tests that fail main intermittently
+### Incident Patch 1: `9a10b1b0` (2026-12-03)
+**Commit Message**: docs: update S3 region requirement in environment variables documentation (#3457)
 
-- highlights e2e: the View options menu hands the focus back to its button
-  after it closes. When that lands in the middle of the drag, Chromium
-  cancels the text selection, so wait for the focus to return first.
-- lists e2e: inviting before the collaborators query has loaded folds the
-  post-invite refetch into the initial fetch, so the invitee never shows.
-  Wait for the owner's row before inviting.
-- auth: the per-email login limit test makes 51 sign-ins, each hashing a
-  password, which can outlast the default 5s timeout on slow CI runners.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/web/server/auth.test.ts` (modified, +3/-1)
+**File**: `docs/docs/03-configuration/01-environment-variables.md` (modified, +1/-1)
 ```diff
-@@ -679,6 +679,8 @@ describe("rate limiting", () => {
-     expect((await attempt(10)).status).toBe(429);
-   });
- 
-+  // 51 sign-ins, each hashing a password, can outlast the default 5s timeout on
-+  // slow CI runners.
-   test("limits login attempts per email across client IPs", async () => {
-     const { call } = await setupWithRateLimits();
-     const attempt = (i: number) =>
-@@ -694,7 +696,7 @@ describe("rate limiting", () => {
-       expect((await attempt(i)).status).toBe(401);
-     }
-     expect((await attempt(50)).status).toBe(429);
--  });
-+  }, 30000);
- 
-   test("limits password reset requests per email, even without an IP", async () => {
-     const { call } = await setupWithRateLimits();
-```
-
-**File**: `packages/e2e_tests/tests/web/highlights.test.ts` (modified, +8/-0)
-```diff
-@@ -76,6 +76,14 @@ async function openReaderView(page: Page, bookmarkId: string) {
-     .click();
-   await page.getByRole("menuitemradio", { name: "Reader view" }).click();
-   await expect(page).toHaveURL(/section=cached/);
-+  // The closing menu hands the focus back to its button. Moving the focus in
-+  // the middle of a drag cancels the text selection, so wait for it first.
-+  await expect(
-+    page.getByRole("button", {
-+      name: "View options: Reader view",
-+      exact: true,
-+    }),
-+  ).toBeFocused();
-   const heading = page.getByRole("heading", { name: READER_TEXT });
-   await expect(heading).toBeVisible();
-   return heading;
-```
-
-**File**: `packages/e2e_tests/tests/web/lists.test.ts` (modified, +3/-0)
-```diff
-@@ -422,6 +422,9 @@ it("invites a collaborator who accepts and sees the list", async ({ page }) => {
-     .getByRole("menuitem", { name: "Manage collaborators", exact: true })
-     .click();
-   const dialog = page.getByRole("dialog", { name: /Manage collaborators/ });
-+  // Inviting before the collaborators have loaded folds the refetch into the
-+  // initial (pre-invite) fetch, so the dialog would never show the invitee.
-+  await expect(dialog.getByText(owner.email)).toBeVisible();
-   await dialog.getByPlaceholder("Enter email address").fill(collaborator.email);
-   await dialog.getByPlaceholder("Enter email address").press("Enter");
-   await expect(dialog.getByText(collaborator.email)).toBeVisible();
+@@ -43,7 +43,7 @@ Karakeep supports two storage backends for assets: local filesystem (default) an
+ | Name                             | Required          | Default | Description                                                                                               |
+ | -------------------------------- | ----------------- | ------- | --------------------------------------------------------------------------------------------------------- |
+ | ASSET_STORE_S3_ENDPOINT          | No                | Not set | The S3 endpoint URL. Required for S3-compatible services like MinIO. **Setting this enables S3 storage**. |
+-| ASSET_STORE_S3_REGION            | No                | Not set | The S3 region to use.                                                                                     |
++| ASSET_STORE_S3_REGION            | Yes when using S3 | Not set | The S3 region to use.                                                                                     |
+ | ASSET_STORE_S3_BUCKET            | Yes when using S3 | Not set | The S3 bucket name where assets will be stored.                                                           |
+ | ASSET_STORE_S3_ACCESS_KEY_ID     | Yes when using S3 | Not set | The S3 access key ID for authentication.                                                                  |
+ | ASSET_STORE_S3_SECRET_ACCESS_KEY | Yes when using S3 | Not set | The S3 secret access key for authentication.                                                              |
 ```
 
 ---
 
-### Incident Patch 2: `e879dc78` (2026-11-29)
-**Commit Message**: fix(workers): share import batches fairly across users (#3448)
+### Incident Patch 2: `c46824a9` (2026-12-03)
+**Commit Message**: fix(ai): expand $aiTags to tags never attached by a human (#3461)
 
-* fix(workers): share import batches fairly across users
+$aiTags used the same filter as $userTags, so it listed human-attached
+tags instead of excluding them.
 
-The import worker picked each batch by ordering every pending staged item
-by its session's lastProcessedAt. That tracks sessions, not users, so a
-user with three active imports got three turns for everyone else's one.
-It also filled a whole batch from a single session, and sorting every
-pending row on each loop got slow with large imports (~300ms per batch at
-1M pending items).
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Batches now go round-robin across users: each user's items are ranked and
-the batch takes everyone's first item, then everyone's second, with the
-least recently served user first. Only the oldest `limit` pending items
-of each active session are considered, read from a new
-(importSessionId, status, createdAt) index that replaces the
-(importSessionId, status) one, so the cost no longer grows with import
-size (~0.7ms per batch on the same data).
-
-The selection moves into selectNextImportBatch so it can be tested
-against an in-memory database.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(workers): remember a user's import turn after their session drains
-
-A user's last-served ti
-
-**File**: `apps/workers/workers/importBatchSelection.test.ts` (added, +264/-0)
+**File**: `apps/web/components/settings/AISettings.tsx` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,264 @@
-+import { eq, inArray } from "drizzle-orm";
-+import { beforeEach, describe, expect, test } from "vitest";
-+
-+import type { DB } from "@karakeep/db";
-+import { getInMemoryDB } from "@karakeep/db/drizzle";
-+import {
-+  importSessions,
-+  importStagingBookmarks,
-+  users,
-+} from "@karakeep/db/schema";
-+
-+import { selectNextImportBatch } from "./importBatchSelection";
-+
-+type SessionStatus = (typeof importSessions.$inferInsert)["status"];
-+type StagingStatus = (typeof importStagingBookmarks.$inferInsert)["status"];
-+
-+const BASE = new Date("2026-01-01T00:00:00.000Z").getTime();
-+const at = (seconds: number) => new Date(BASE + seconds * 1000);
-+
-+let db: DB;
-+// staged item id -> owning user id, to check who got served.
-+let ownerOf: Map<string, string>;
-+
-+beforeEach(() => {
-+  db = getInMemoryDB(true);
-+  ownerOf = new Map();
-+});
-+
-+async function createUser() {
-+  const [user] = await db
-+    .insert(users)
-+    .values({ name: "Test", email: `${crypto.randomUUID()}@test.com` })
-+    .returning();
-+  return user.id;
-+}
-+
-+async function createSession(
-+  userId: string,
-+  opts: { status?: SessionStatus; lastProcessedAt?: Date | null } = {},
-+) {
-+  const [session] = await db
-+    .insert(importSessions)
-+    .values({
-+      name: "import",
-+      userId,
-+      status: opts.status ?? "running",
-+      lastProcessedAt: opts.lastProcessedAt ?? null,
-+    })
-+    .returning();
-+  return session.id;
-+}
-+
-+/** Stages `count` items, one second apart starting at `startAt`, in order. */
-+async function stageItems(
-+  userId: string,
-+  sessionId: string,
-+  count: number,
-+  opts: { startAt?: number; status?: StagingStatus } = {},
-+) {
-+  const startAt = opts.startAt ?? 0;
-+  const rows = await db
-+    .insert(importStagingBookmarks)
-+    .values(
-+      Array.from({ length: count }, (_, i) => ({
-+        importSessionId: sessionId,
-+        type: "link" as const,
-+        url: `https://example.com/${sessionId}/${i}`,
-+        status: opts.status ?? "pending",
-+        createdAt: at(startAt + i),
-+      })),
-+    )
-+    .returning({ id: importStagingBookmarks.id });
-+  const ids = rows.map((r) => r.id);
-+  for (const id of ids) {
-+    ownerOf.set(id, userId);
-+  }
-+  return ids;
-+}
-+
-+/**
-+ * Does what the worker does with a selected batch: claims the items (moving
-+ * them out of "pending") and stamps their sessions' lastProcessedAt.
-+ */
-+async function serve(ids: string[], servedAt: Date) {
-+  const claimed = await db
-+    .update(importStagingBookmarks)
-+    .set({ status: "processing", processingStartedAt: servedAt })
-+    .where(inArray(importStagingBookmarks.id, ids))
-+    .returning({ sessionId: importStagingBookmarks.importSessionId });
-+  for (const sessionId of new Set(claimed.map((c) => c.sessionId))) {
-+    await db
-+      .update(importSessions)
-+      .set({ lastProcessedAt: servedAt })
-+      .where(eq(importSessions.id, sessionId));
-+  }
-+}
-+
-+function countByUser(ids: string[]) {
-+  const counts: Record<string, number> = {};
-+  for (const id of ids) {
-+    const owner = ownerOf.get(id)!;
-+    counts[owner] = (counts[owner] ?? 0) + 1;
-+  }
-+  return counts;
-+}
-+
-+describe("selectNextImportBatch", () => {
-+  test("users get an equal share regardless of how many sessions they have", async () => {
-+    const userA = await createUser();
-+    const userB = await createUser();
-+    for (let i = 0; i < 3; i++) {
-+      const session = await createSession(userA);
-+      await stageItems(userA, session, 20, { startAt: i * 100 });
-+    }
-+    const sessionB = await createSession(userB);
-+    await stageItems(userB, sessionB, 20, { startAt: 1000 });
-+
-+    const batch = await selectNextImportBatch(db, 10);
-+
-+    expect(batch).toHaveLength(10);
-+    expect(countByUser(batch)).toEqual({ [userA]: 5, [userB]: 5 });
-+  });
-+
-+  test("a single batch is spread across all users with pending items", async () => {
-+    const userIds = [
-+      await createUser(),
-+      await createUser(),
-+      await createUser(),
-+    ];
-+    for (const [i, userId] of userIds.entries()) {
-+      const session = await createSession(userId);
-+      await stageItems(userId, session, 20, { startAt: i * 100 });
-+    }
-+
-+    const batch = await selectNextImportBatch(db, 10);
-+
-+    const counts = countByUser(batch);
-+    expect(Object.keys(counts).sort()).toEqual([...userIds].sort());
-+    for (const userId of userIds) {
-+      expect(counts[userId]).toBeGreaterThanOrEqual(3);
-+    }
-+  });
-+
-+  test("the least recently served user goes first", async () => {
-+    const recent = await createUser();
-+    const stale = await createUser();
-+    const never = await createUser();
-+    await stageItems(
-+      recent,
-+      await createSession(recent, { lastProcessedAt: at(500) }),
-+      5,
-+    );
-+    await stageItems(
-+      stale,
-+      await createSession(stale, { lastProcessedAt: at(100) }),
-+      5,
-+    );
-+    await stageItems(never, await createSession(never), 5);
-+
-+    const batch = await selectNextImportBat
+@@ -795,7 +795,7 @@ function expandTagPlaceholders(
+ ): string[] {
+   const tagsStr = `[${tags.map((t) => t.name).join(", ")}]`;
+   const aiTagsStr = `[${tags
+-    .filter((t) => t.numBookmarksByAttachedType["human"] ?? true)
++    .filter((t) => (t.numBookmarksByAttachedType["human"] ?? 0) === 0)
+     .map((t) => t.name)
+     .join(", ")}]`;
+   const userTagsStr = `[${tags
 ```
 
-**File**: `apps/workers/workers/importBatchSelection.ts` (added, +86/-0)
+**File**: `apps/workers/workers/inference/tagging.ts` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,86 @@
-+import { and, asc, eq, inArray, max, sql } from "drizzle-orm";
-+import { alias } from "drizzle-orm/sqlite-core";
-+
-+import type { DB } from "@karakeep/db";
-+import { importSessions, importStagingBookmarks } from "@karakeep/db/schema";
-+
-+/**
-+ * Picks the ids of the next pending staged bookmarks to import, round-robin
-+ * across users so that every user with pending items gets an equal share of
-+ * each batch, no matter how many sessions or items they have.
-+ *
-+ * - Users take turns: each user's items are ranked, and the batch takes
-+ *   everyone's first item, then everyone's second, and so on. Ties go to the
-+ *   user served least recently, across all of their sessions.
-+ * - Within a user, their least recently served session goes first, and items
-+ *   within a session come out oldest first.
-+ *
-+ * To keep this cheap with large imports, only the oldest `limit` pending items
-+ * of each active session are considered (via the
-+ * (importSessionId, status, createdAt) index): a user can't get more than
-+ * `limit` items in one batch anyway.
-+ *
-+ * Returns only ids: the caller claims the rows atomically.
-+ */
-+export async function selectNextImportBatch(
-+  db: DB,
-+  limit: number,
-+): Promise<string[]> {
-+  // The oldest `limit` pending items of a session, correlated on the outer
-+  // session row. Aliased so it doesn't bind to the outer staging table.
-+  const oldest = alias(importStagingBookmarks, "oldest");
-+  const oldestPendingOfSession = db
-+    .select({ id: oldest.id })
-+    .from(oldest)
-+    .where(
-+      and(
-+        eq(oldest.importSessionId, importSessions.id),
-+        eq(oldest.status, "pending"),
-+      ),
-+    )
-+    .orderBy(oldest.createdAt)
-+    .limit(limit);
-+
-+  // When the user was last served, across all of their sessions. This can't
-+  // be taken from the candidate rows below: a session drops out of those as
-+  // soon as it has no pending items left, and the user would then look like
-+  // they were never served.
-+  const userSession = alias(importSessions, "userSession");
-+  const userLastServedAt = db
-+    .select({ at: max(userSession.lastProcessedAt) })
-+    .from(userSession)
-+    .where(eq(userSession.userId, importSessions.userId));
-+
-+  // drizzle has no window function API, so the rank is an sql fragment.
-+  const ranked = db
-+    .select({
-+      id: importStagingBookmarks.id,
-+      createdAt: importStagingBookmarks.createdAt,
-+      userRank: sql<number>`ROW_NUMBER() OVER (
-+        PARTITION BY ${importSessions.userId}
-+        ORDER BY ${importSessions.lastProcessedAt}, ${importStagingBookmarks.createdAt}
-+      )`.as("userRank"),
-+      userLastServedAt: sql<number | null>`(${userLastServedAt})`.as(
-+        "userLastServedAt",
-+      ),
-+    })
-+    .from(importSessions)
-+    .innerJoin(
-+      importStagingBookmarks,
-+      inArray(importStagingBookmarks.id, oldestPendingOfSession),
-+    )
-+    .where(inArray(importSessions.status, ["pending", "running"]))
-+    .as("ranked");
-+
-+  const rows = await db
-+    .select({ id: ranked.id })
-+    .from(ranked)
-+    .orderBy(
-+      asc(ranked.userRank),
-+      asc(ranked.userLastServedAt),
-+      asc(ranked.createdAt),
-+    )
-+    .limit(limit);
-+
-+  return rows.map((r) => r.id);
-+}
-```
-
-**File**: `apps/workers/workers/importWorker.ts` (modified, +2/-27)
-```diff
-@@ -29,6 +29,7 @@ import { ImportSessionsService } from "@karakeep/trpc/models/importSessions.serv
- 
- import { registry } from "../metrics";
- import { buildImpersonatingTRPCClient } from "../trpc";
-+import { selectNextImportBatch } from "./importBatchSelection";
- 
- // Prometheus metrics
- const importStagingProcessedCounter = new Counter({
-@@ -200,7 +201,7 @@ export class ImportWorker {
- 
-     // 2. Get candidate IDs with fair scheduling across users
-     const batchLimit = Math.min(this.batchSize, availableCapacity);
--    const candidateIds = await this.getNextBatchFairly(batchLimit);
-+    const candidateIds = await selectNextImportBatch(db, batchLimit);
- 
-     if (candidateIds.length === 0) return 0;
- 
-@@ -321,32 +322,6 @@ export class ImportWorker {
-     return res[0]?.count ?? 0;
-   }
- 
--  private async getNextBatchFairly(limit: number): Promise<string[]> {
--    // Query pending item IDs from active sessions, ordered by:
--    // 1. User's last-served timestamp (fairness)
--    // 2. Staging item creation time (FIFO within user)
--    // Returns only IDs - actual rows will be fetched atomically during claim
--    const results = await db
--      .select({
--        id: importStagingBookmarks.id,
--      })
--      .from(importStagingBookmarks)
--      .innerJoin(
--        importSessions,
--        eq(importStagingBookmarks.importSessionId, importSessions.id),
--      )
--      .where(
--        and(
--          eq(importStagingBookmarks.status, "pending"),
--          inArray(importSessions.status, ["pending", "running"]),
--        ),
--      )
--      .orderBy(importSessions.lastProcessedAt, importStagingBookmarks.createdAt)
--      .limit(limit);
--
--    return results.map((r) => r.id);
--  }
--
-   private async attachBookmarkToLists(
-     caller: Awaited<ReturnType<typeof buildImpersonatingTRPCClient>>,
-     session: typeof importSessions.$inferSelect,
-```
-
-**File**: `packages/db/drizzle/0098_import_staging_session_status_created_at_idx.sql` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+DROP INDEX `importStaging_session_status_idx`;--> statement-breakpoint
-+CREATE INDEX `importStaging_session_status_createdAt_idx` ON `importStagingBookmarks` (`importSessionId`,`status`,`createdAt`);
-\ No newline at end of file
-```
-
-**File**: `packages/db/drizzle/meta/_journal.json` (modified, +7/-0)
-```diff
-@@ -687,6 +687,13 @@
-       "when": 1794141285242,
-       "tag": "0097_assets_highlights_pagination_indexes",
-       "breakpoints": true
-+    },
-+    {
-+      "idx": 98,
-+      "version": "6",
-+      "when": 1795962523563,
-+      "tag": "0098_import_staging_session_status_created_at_idx",
-+      "breakpoints": true
-     }
-   ]
- }
-\ No newline at end of file
-```
-
-**File**: `packages/db/schema.ts` (modified, +2/-1)
-```diff
-@@ -1122,9 +1122,10 @@ export const importStagingBookmarks = sqliteTable(
-     completedAt: integer("completedAt", { mode: "timestamp" }),
-   },
-   (isb) => [
--    index("importStaging_session_status_idx").on(
-+    index("importStaging_session_status_createdAt_idx").on(
-       isb.importSessionId,
-       isb.status,
-+      isb.createdAt,
-     ),
-     index("importStaging_completedAt_idx").on(isb.completedAt),
-     index("importStaging_resultBookmarkId_idx").on(isb.resultBookmarkId),
-```
-
----
-
-### Incident Patch 3: `ff1f44ab` (2026-11-29)
-**Commit Message**: chore: add working guidelines to AGENTS.md
-
-Generalize recurring review feedback on agent work into guidelines (keep
-changes small, work with the framework, protect compatibility, verify the
-actual behavior, preserve product conventions). Also fix stale facts: the
-shadcn components path, SQLite as the database, the mobile app description,
-the plugins package and the dev:worktree command.
-
-**File**: `AGENTS.md` (modified, +44/-4)
-```diff
-@@ -8,7 +8,7 @@ Karakeep is a monorepo project managed with Turborepo. It is a "read-it-later" b
- 
- - **Frontend:** Next.js, React, TypeScript, Tailwind CSS
- - **Backend:** Hono (a lightweight web framework), tRPC
--- **Database:** Drizzle ORM (likely with a relational database like PostgreSQL or SQLite)
-+- **Database:** Drizzle ORM on SQLite
- - **Tooling:** Oxfmt, oxlint, Vitest, pnpm
- 
- ## Project Structure
-@@ -18,10 +18,10 @@ The project is organized into `apps` and `packages`:
- ### Applications (`apps/`)
- 
- - **`web`:** The main web application, built with Next.js.
--- **`browser-extension`:** A browser extension, likely for saving content to karakeep.
-+- **`browser-extension`:** The browser extension for saving content to Karakeep (Chrome, Firefox, Safari).
- - **`cli`:** A command-line interface for interacting with the service.
- - **`landing`:** A landing page for the project.
--- **`mobile`:** A mobile application (details unknown).
-+- **`mobile`:** The iOS and Android app, built with Expo / React Native.
- - **`mcp`:** The Model Context Protocol (MCP) server to communicate with Karakeep.
- - **`workers`:** Background workers for processing tasks.
- 
-@@ -31,6 +31,7 @@ The project is organized into `apps` and `packages`:
- - **`db`:** Database schema and migrations, using Drizzle ORM.
- - **`e2e_tests`:** End-to-end tests for the project.
- - **`open-api`:** OpenAPI specifications for the API.
-+- **`plugins`:** Pluggable backends (queue, asset store, search, rate limiting, vector store).
- - **`sdk`:** A software development kit for interacting with the API.
- - **`shared`:** Shared code and types between packages.
- - **`shared-react`:** Shared React components and hooks.
-@@ -51,9 +52,10 @@ The project is organized into `apps` and `packages`:
- 
- ## Other info
- 
--- This project uses shadcn/ui. The shadcn components in the web app are in `packages/web/components/ui`.
-+- This project uses shadcn/ui. The shadcn components in the web app are in `apps/web/components/ui`.
- - This project uses Tailwind CSS.
- - For the mobile app, we use [expo](https://expo.dev/).
-+- Skills in `.agents/skills`: `dev-env` (run web + workers in a worktree and log in as the seeded user) and `fill-translations` (sync locales from English).
- 
- ### Common Commands
- 
-@@ -67,5 +69,43 @@ The project is organized into `apps` and `packages`:
- - `pnpm db:generate --name description_of_schema_change`: db migration after making schema changes
- 
- Starting services:
-+- `pnpm dev:worktree`: Start web + workers in a git worktree, avoiding port and DB clashes with other worktrees. See the `dev-env` skill.
- - `pnpm web`: Start the web application (this doesn't return, unless you kill it).
- - `pnpm workers`: Starts the background workers (this doesn't return, unless you kill it).
-+
-+## How to work in this repo
-+
-+### Keep changes small
-+
-+- Build the simplest version that solves the problem and is easy to review. If complexity grows, propose cutting scope or corner cases before adding machinery.
-+- Keep one concern per change. Leave unrelated code, formatting, copy and translations alone; report unrelated bugs separately.
-+- Fix the cause where it belongs. Remove unused code and dependencies instead of adding workarounds around them.
-+- Keep the main flow easy to follow. Add helpers, modules, error handling and tracing only when they clarify enough to justify their cost.
-+
-+### Work with the framework
-+
-+- Follow the framework's model of the app. If a solution bypasses it, stop and find the intended approach, or propose simplifying the feature.
-+- Check official documentation, current releases and reported issues before claiming a limitation or patching a dependency.
-+- Reuse existing helpers and standard components. Supply chain risk is real: add a dependency only when it's widely used and actively maintained, and when it's worth the ongoing cost.
-+
-+### Protect compatibility and production data
-+
-+- Keep API changes compatible both ways: old mobile and extension clients call new servers, and new clients call old servers. Explain and verify how the change handles both.
-+- Design queries for a large multi-tenant SQLite database. Check index use, keep lookups targeted and avoid scans across users or redundant I/O.
-+- Check permissions against each role's responsibilities and use the least privilege needed.
-+- Make features requiring extra services opt-in through environment variables, preserving existing behavior by default. Keep mobile feature switches server-controlled.
-+
-+### Verify the actual behavior
-+
-+- Run the change; passing typechecks is not enough. For bug fixes, reproduce the failure before and verify the behavior after.
-+- Match tests to risk. Avoid elaborate mocks or new internal exports for obvious fixes; give new subsystems coverage comparable to existing ones, and exercise core flows with varied scenarios.
-+- Supply before/after screenshots for every visual change without being asked, in light and dark mode at desktop and phone widths. Inspec
+@@ -220,7 +220,7 @@ async function replaceTagsPlaceholders(
+   const tags = (await api.tags.list({})).tags;
+   const tagsString = `[${tags.map((tag) => tag.name).join(", ")}]`;
+   const aiTagsString = `[${tags
+-    .filter((tag) => tag.numBookmarksByAttachedType.human ?? true)
++    .filter((tag) => (tag.numBookmarksByAttachedType.human ?? 0) === 0)
+     .map((tag) => tag.name)
+     .join(", ")}]`;
+   const userTagsString = `[${tags
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3448** (2026-11-29): fix(workers): share import batches fairly across users (@MohamedBassem)
-- **PR #3447** (2026-11-29): docs: split end-user help pages out of the self-hosting docs (@MohamedBassem)
-- **PR #3446** (2026-11-29): perf(workers): store the screenshot and PDF while the page is parsed (@MohamedBassem)
-- **PR #3445** (2026-11-29): feat(mobile): save links while the server is unreachable (@MohamedBassem)
-- **PR #3443** (2026-11-29): fix(workers): decode non-UTF-8 pages correctly when archiving and fetching (@MohamedBassem)
-- **PR #3442** (2026-11-29): fix(workers): keep non-UTF-8 pages intact when autoconsent is enabled (@MohamedBassem)
+- **PR #3461** (2026-12-03): fix(ai): expand $aiTags to tags never attached by a human (@MohamedBassem)
+- **PR #3459** (closed): fix(ai): send the AI-only tags for $aiTags (@Juupeee)
+- **PR #3457** (2026-12-03): docs: update S3 region requirement in environment variables documenta… (@rioncm)
+- **PR #3456** (closed): fix(cli): exit non-zero when a command reports an error (@Juupeee)
+- **PR #3455** (closed): Add a Deploy on NodeRings button (@shaygun)
+- **PR #3451** (closed): Infer titles and descriptions for uploaded images (@jollyvebs)
 
 ---
 
@@ -1352,33 +859,31 @@ the plugins package and the dev:worktree command.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: fix three flaky tests that fail main intermittently
+## X. docs: update S3 region requirement in environment variables documentation
 
 **RULE**:
-When implementing operations in `apps/web/server/auth.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/03-configuration/01-environment-variables.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8568b936`: test: fix three flaky tests that fail main intermittently. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9a10b1b0`: docs: update S3 region requirement in environment variables documentation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/web/server/auth.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/03-configuration/01-environment-variables.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  // 51 sign-ins, each hashing a password, can outlast the default 5s timeout on
-  // slow CI runners.
-  }, 30000);
+| ASSET_STORE_S3_REGION            | Yes when using S3 | Not set | The S3 region to use.                                                                                     |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  });
+| ASSET_STORE_S3_REGION            | No                | Not set | The S3 region to use.                                                                                     |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8568b936` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9a10b1b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

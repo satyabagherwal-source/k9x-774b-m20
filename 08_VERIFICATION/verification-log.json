@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-AWQM",
-    "timestamp": "2026-12-02T05:44:17.470Z",
-    "repository": "oracle-devrel/oracle-ai-developer-hub",
-    "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-    "contentHash": "06379e5da36e5c44fdfc869e762a4b4f8480ce070b9246ff0772d46c46c7aa1f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-OADJ",
-    "timestamp": "2026-12-02T05:54:41.671Z",
-    "repository": "autotrust/GEV-26B-Decide-NVFP4",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-    "contentHash": "c6ade85b7f454a34dd25df8b0acfce9fefbf4b6fd9b788a3cf3530f9e960bb84",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-OP5X",
-    "timestamp": "2026-12-02T05:55:00.837Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "a63e6e406b0cf62479d434a1b1068fe5298470026884c11ade2c11e2b24e92e6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-0TOL",
     "timestamp": "2026-12-02T06:04:26.565Z",
     "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "fabio-rovai/open-ontologies",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
     "contentHash": "003479c82dc342447a205020fa6edf9d07e73e73b329ff5a2383a7956f89c0ae",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-4251",
+    "timestamp": "2026-12-03T19:26:26.773Z",
+    "repository": "ornith-ai/Ornith-1.5-122B",
+    "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
+    "contentHash": "d89b52e7c7fee8c782b6e125bbf0bcdc633a7c96af4ac9dd36d3d1b741133473",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-479S",
+    "timestamp": "2026-12-03T19:26:33.424Z",
+    "repository": "karakeep-app/karakeep",
+    "learningId": "learn-github-karakeep-app-karakeep",
+    "contentHash": "8b985156572d095ef35f0473b1e3b512edb1739a42766ff8f1df567573bf3a23",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-4BLI",
+    "timestamp": "2026-12-03T19:26:39.030Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "de6953672a5abe745ca9fecfcb79979a040b1af4d1a4c773a92bbe1a08293f8f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

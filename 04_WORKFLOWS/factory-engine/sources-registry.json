@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T19:16:53.756Z",
-    "lastVerified": "2026-12-03T19:16:53.756Z",
+    "lastChecked": "2026-12-03T19:26:42.523Z",
+    "lastVerified": "2026-12-03T19:26:42.523Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -108,12 +108,12 @@
     "lastVerified": "2026-12-03T03:01:46.044Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T18:47:37.812Z",
-    "lastVerified": "2026-12-03T18:47:37.812Z",
+    "lastChecked": "2026-12-03T19:26:38.486Z",
+    "lastVerified": "2026-12-03T19:26:38.486Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -122,7 +122,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0bc1142b"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -1123,11 +1124,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "karakeep-app-karakeep": {
-    "name": "karakeep",
+    "name": "karakeep-app/karakeep",
     "officialUrl": "https://github.com/karakeep-app/karakeep",
-    "lastChecked": "2026-12-01T13:03:20.800Z",
-    "revisionIdentifier": "c95ec8a7",
-    "lastVerified": "2026-12-01T13:03:20.800Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-03T19:26:32.013Z",
+    "lastVerified": "2026-12-03T19:26:32.013Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-karakeep-app-karakeep",
+    "contentHash": "8b985156572d095ef35f0473b1e3b512edb1739a42766ff8f1df567573bf3a23",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pingcap-tidb": {
     "name": "pingcap/tidb",
@@ -1616,14 +1627,14 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T14:29:29.403Z",
-    "lastVerified": "2026-12-03T14:29:29.403Z",
+    "lastChecked": "2026-12-03T19:26:37.638Z",
+    "lastVerified": "2026-12-03T19:26:37.638Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "00d00b2d08ac70f7c4ece79ddac76627c33c4a8f79138c666961c3305b2ec7a1",
+    "contentHash": "de6953672a5abe745ca9fecfcb79979a040b1af4d1a4c773a92bbe1a08293f8f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1741,9 +1752,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-02T16:54:46.216Z",
+    "lastChecked": "2026-12-03T19:26:23.473Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-02T16:54:46.216Z"
+    "lastVerified": "2026-12-03T19:26:23.473Z"
   },
   "hf-apple-lensvlm-9b": {
     "name": "apple/LensVLM-9B",
@@ -5980,9 +5991,9 @@
   "olric-data-olric": {
     "name": "olric",
     "officialUrl": "https://github.com/olric-data/olric",
-    "lastChecked": "2026-12-02T22:37:18.600Z",
+    "lastChecked": "2026-12-03T19:26:36.099Z",
     "revisionIdentifier": "9092df94",
-    "lastVerified": "2026-12-02T22:37:18.600Z"
+    "lastVerified": "2026-12-03T19:26:36.099Z"
   },
   "dicklesworthstone-destructive_command_guard": {
     "name": "Dicklesworthstone/destructive_command_guard",
@@ -6967,9 +6978,9 @@
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
     "officialUrl": "https://github.com/aquasecurity/trivy-operator",
-    "lastChecked": "2026-12-02T23:57:59.904Z",
+    "lastChecked": "2026-12-03T19:26:30.945Z",
     "revisionIdentifier": "689215dd",
-    "lastVerified": "2026-12-02T23:57:59.904Z"
+    "lastVerified": "2026-12-03T19:26:30.945Z"
   },
   "open-source-legal-opencontracts": {
     "name": "Open-Source-Legal/OpenContracts",
@@ -12453,6 +12464,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
     "contentHash": "b277e57b08f2aea1ea72f9d368928c2ff777869452d4b8ee2e3f28c5e31b25b7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ornith-ai-ornith-1.5-122b": {
+    "name": "ornith-ai/Ornith-1.5-122B",
+    "officialUrl": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T19:26:25.973Z",
+    "lastVerified": "2026-12-03T19:26:25.973Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
+    "contentHash": "d89b52e7c7fee8c782b6e125bbf0bcdc633a7c96af4ac9dd36d3d1b741133473",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
