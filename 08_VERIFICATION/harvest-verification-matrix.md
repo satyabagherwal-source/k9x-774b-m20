@@ -15875,3 +15875,4 @@
 | `CYCLE-20261203-HGNA` | `2026-12-03T23:48:48.646Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12133` | Yes (`061ae317...`) |
 | `CYCLE-20261203-HLL5` | `2026-12-03T23:48:55.049Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12134` | Yes (`6949d1f8...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T23:49:26.609Z` | `higress-group-higress` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-E2E7E848` [Domain I] | Yes (`bdd4770d...`) |
+| `CYCLE-20261203-TF47` | `2026-12-03T23:58:06.535Z` | `speridlabs/idol` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md` | Yes (`e3e27816...`) |

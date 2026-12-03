@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T23:48:58.554Z",
-    "lastVerified": "2026-12-03T23:48:58.554Z",
+    "lastChecked": "2026-12-03T23:58:18.343Z",
+    "lastVerified": "2026-12-03T23:58:18.343Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -113,9 +113,9 @@
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
     "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "lastChecked": "2026-12-03T03:01:46.044Z",
+    "lastChecked": "2026-12-03T23:58:15.867Z",
     "revisionIdentifier": "b0144700",
-    "lastVerified": "2026-12-03T03:01:46.044Z"
+    "lastVerified": "2026-12-03T23:58:15.867Z"
   },
   "dathere-qsv": {
     "name": "qsv",
@@ -211,9 +211,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T23:19:48.469Z",
+    "lastChecked": "2026-12-03T23:58:18.334Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T23:19:48.469Z"
+    "lastVerified": "2026-12-03T23:58:18.334Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1505,9 +1505,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-03T19:07:40.041Z",
+    "lastChecked": "2026-12-03T23:58:13.345Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-03T19:07:40.041Z"
+    "lastVerified": "2026-12-03T23:58:13.345Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -2004,9 +2004,9 @@
   "fission-fission": {
     "name": "fission",
     "officialUrl": "https://github.com/fission/fission",
-    "lastChecked": "2026-12-03T04:25:06.661Z",
+    "lastChecked": "2026-12-03T23:58:10.865Z",
     "revisionIdentifier": "8152c961",
-    "lastVerified": "2026-12-03T04:25:06.661Z"
+    "lastVerified": "2026-12-03T23:58:10.865Z"
   },
   "trufflesecurity-trufflehog": {
     "name": "trufflesecurity/trufflehog",
@@ -3015,9 +3015,9 @@
   "jhen0409-react-native-debugger": {
     "name": "react-native-debugger",
     "officialUrl": "https://github.com/jhen0409/react-native-debugger",
-    "lastChecked": "2026-12-01T17:31:52.244Z",
+    "lastChecked": "2026-12-03T23:58:08.427Z",
     "revisionIdentifier": "bd3435a4",
-    "lastVerified": "2026-12-01T17:31:52.244Z"
+    "lastVerified": "2026-12-03T23:58:08.427Z"
   },
   "sorintlab-stolon": {
     "name": "stolon",
@@ -3419,9 +3419,9 @@
   "sigoden-aichat": {
     "name": "aichat",
     "officialUrl": "https://github.com/sigoden/aichat",
-    "lastChecked": "2026-12-02T21:08:10.662Z",
+    "lastChecked": "2026-12-03T23:58:03.310Z",
     "revisionIdentifier": "82976d34",
-    "lastVerified": "2026-12-02T21:08:10.662Z"
+    "lastVerified": "2026-12-03T23:58:03.310Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -13024,6 +13024,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
     "contentHash": "dfd99c4bf89440d66fd6305da2ffb68c43781ce21b42c28b6f45af048c8e53cf",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-speridlabs-idol": {
+    "name": "speridlabs/idol",
+    "officialUrl": "https://huggingface.co/speridlabs/idol",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T23:58:05.851Z",
+    "lastVerified": "2026-12-03T23:58:05.851Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-speridlabs-idol",
+    "contentHash": "e3e27816ab0d46cf29d5f8b727900310800771b93b5ebd9681cf7e18d2e91257",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

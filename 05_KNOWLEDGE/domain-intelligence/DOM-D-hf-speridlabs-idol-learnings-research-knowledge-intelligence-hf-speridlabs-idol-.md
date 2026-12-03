@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T03:15:07.422Z",
+  "timestamp": "2026-12-03T23:58:18.682Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-speridlabs-idol-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-speridlabs-idol-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T03:15:07.422Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T23:58:18.682Z`  
 > **Learning ID**: `LEARN-EVO-hf-speridlabs-idol-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-speridlab`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T03:14:47.311Z  
+> **Timestamp**: 2026-12-03T23:58:05.984Z  
 > **Learning ID**: `learn-huggingface-speridlabs-idol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/speridlabs/idol](https://huggingface.co/speridlabs/idol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T03:14:47.148Z  
+> **Harvest Timestamp**: 2026-12-03T23:58:05.851Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-3d
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 42358 downloads | 2628 likes
+- **Stars / Engagement**: 30506 downloads | 1903 likes
 
 ---
 

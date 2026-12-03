@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T23:48:55.062Z",
-  "total_cycles_completed": 15046,
-  "total_learnings_persisted": 15046,
+  "last_updated": "2026-12-03T23:58:06.544Z",
+  "total_cycles_completed": 15047,
+  "total_learnings_persisted": 15047,
   "total_rules_promoted": 13150,
   "history": [
-    {
-      "timestamp": "2026-12-03T13:07:17.889Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T13:07:22.288Z",
       "repository": "pixeltable/pixeltable",
@@ -1403,6 +1396,13 @@
       "repository": "apache/shardingsphere",
       "learningId": "learn-github-apache-shardingsphere",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T23:58:06.544Z",
+      "repository": "speridlabs/idol",
+      "learningId": "learn-huggingface-speridlabs-idol",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

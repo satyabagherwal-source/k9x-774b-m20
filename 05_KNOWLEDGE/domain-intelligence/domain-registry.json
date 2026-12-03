@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T23:49:29.125Z",
+  "last_updated": "2026-12-03T23:58:21.678Z",
   "total_records": 3273,
   "domains": {
     "A": {
@@ -9043,8 +9043,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c282c7f11453e1a56019e83fb5c09da009b39d88dd9bda0353aceec61d049aee",
-      "created_at": "2026-12-03T21:43:00.905Z"
+      "content_hash": "da9b2087cb6e6976b0df1772521d03a8847e3aea179bc28031e6d26d7019036e",
+      "created_at": "2026-12-03T23:58:19.852Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -18923,8 +18923,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "e1bb89ddee946fbd49aa8dfd20724da602b08b658d825ea422e0522d57bdfd54",
-      "created_at": "2026-12-03T10:46:23.802Z"
+      "content_hash": "527c47717ca50241c703b7ad958323bfca657825adce4173b3be8d81b4daa4d0",
+      "created_at": "2026-12-03T23:58:21.678Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -28206,8 +28206,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/idol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-idol-research-knowledge-intelligence-speridlabs-idol-core-invarian.md",
       "repository": "speridlabs/idol",
-      "content_hash": "c316b08a4ff526eb57e8c47abc724c2145efc377fdabda302a371237decc8f33",
-      "created_at": "2026-11-29T03:14:48.319Z"
+      "content_hash": "5e80d712f5e377cb36ddad6557a48afac39c88ecc8d67754042af5f95e0c7487",
+      "created_at": "2026-12-03T23:58:06.789Z"
     },
     "domain_intelligence-architecture-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meshery-meshery-core-invariants",
@@ -28233,8 +28233,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-idol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-idol-learnings-research-knowledge-intelligence-hf-speridlabs-idol-.md",
       "repository": "hf-speridlabs-idol-learnings",
-      "content_hash": "341bb349f003665a85e11c0d59c4a749b5d4540e9861e5f544c0e731c09f61a8",
-      "created_at": "2026-11-29T03:15:07.546Z"
+      "content_hash": "3f03d8f7a12cf8932aab13b3d0be37a916fce00d9b86a09f059b54be4bac4bbc",
+      "created_at": "2026-12-03T23:58:18.789Z"
     },
     "domain_intelligence-architecture-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meshery-meshery-learnings-core-invariants",

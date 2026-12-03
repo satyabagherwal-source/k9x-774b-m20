@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-THI2",
-    "timestamp": "2026-12-02T11:34:39.578Z",
-    "repository": "litmuschaos/litmus",
-    "learningId": "learn-github-litmuschaos-litmus",
-    "contentHash": "d7eb8e2f0f6ea478744835faafac4a7cc19df62ce313bfdcb2f51e36b53f82b2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-TKMK",
     "timestamp": "2026-12-02T11:34:43.628Z",
     "repository": "paradedb/paradedb",
@@ -7492,6 +7477,21 @@
     "contentHash": "6949d1f8d5b7f5b47e5f7b32db354dbd9356d3d5301524d53d2ecbbc9b358d62",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-TF47",
+    "timestamp": "2026-12-03T23:58:06.535Z",
+    "repository": "speridlabs/idol",
+    "learningId": "learn-huggingface-speridlabs-idol",
+    "contentHash": "e3e27816ab0d46cf29d5f8b727900310800771b93b5ebd9681cf7e18d2e91257",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

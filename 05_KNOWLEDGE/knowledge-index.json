@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T23:49:29.363Z",
+  "last_updated": "2026-12-03T23:58:21.678Z",
   "total_verified_learnings": 9207,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c282c7f11453e1a56019e83fb5c09da009b39d88dd9bda0353aceec61d049aee",
+      "content_hash": "da9b2087cb6e6976b0df1772521d03a8847e3aea179bc28031e6d26d7019036e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T21:43:00.905Z"
+      "persisted_at": "2026-12-03T23:58:19.852Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a4dc9fd2ca1423e7cea5c91c21f13587be532d3bd80b36694e68469336b476c",
+      "content_hash": "653dee9493990d328ea12437620bf85f34326081faec7869c2ac65b98d2a6991",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T21:43:01.151Z"
+      "persisted_at": "2026-12-03T23:58:20.071Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a820dbea0c78ab2cd1ff521da11b041b588c0fc6903129e083739cc4f7355e80",
+      "content_hash": "9c6d86417d15512c72b2f48ccf3517d018f22fc5410724a45b2838bc35845f20",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:43:01.356Z"
+      "persisted_at": "2026-12-03T23:58:20.254Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -242906,9 +242906,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1bb89ddee946fbd49aa8dfd20724da602b08b658d825ea422e0522d57bdfd54",
+      "content_hash": "527c47717ca50241c703b7ad958323bfca657825adce4173b3be8d81b4daa4d0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T10:46:23.802Z"
+      "persisted_at": "2026-12-03T23:58:21.678Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -282694,7 +282694,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/speridlabs/idol",
       "source_version": "hf-speridlabs-idol",
-      "content_hash": "8479e3eaa2e0510c574ff731f6e15a7d9c39c1b814f234101bf92f2fc22f838f",
+      "content_hash": "e3e27816ab0d46cf29d5f8b727900310800771b93b5ebd9681cf7e18d2e91257",
       "dossier_path": "07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md",
       "promoted_rules": [],
@@ -282703,7 +282703,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T03:14:47.676Z",
+      "verified_at": "2026-12-03T23:58:06.279Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282720,9 +282720,9 @@
       "title": "Research & Knowledge Intelligence: speridlabs/idol Core Invariants",
       "repository": "speridlabs/idol",
       "source_version": "hf-speridlabs-idol",
-      "content_hash": "c316b08a4ff526eb57e8c47abc724c2145efc377fdabda302a371237decc8f33",
+      "content_hash": "5e80d712f5e377cb36ddad6557a48afac39c88ecc8d67754042af5f95e0c7487",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T03:14:48.319Z"
+      "persisted_at": "2026-12-03T23:58:06.789Z"
     },
     "rule-8952": {
       "learning_id": "rule-8952",
@@ -282834,9 +282834,9 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-idol-learnings Core Invariants",
       "repository": "hf-speridlabs-idol-learnings",
       "source_version": "HEAD",
-      "content_hash": "341bb349f003665a85e11c0d59c4a749b5d4540e9861e5f544c0e731c09f61a8",
+      "content_hash": "3f03d8f7a12cf8932aab13b3d0be37a916fce00d9b86a09f059b54be4bac4bbc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T03:15:07.546Z"
+      "persisted_at": "2026-12-03T23:58:18.789Z"
     },
     "candidate_directive-server-guard-remaining-deletecontext-logger-calls-against-nil": {
       "item_id": "candidate_directive-server-guard-remaining-deletecontext-logger-calls-against-nil",
@@ -409672,13 +409672,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZOL3-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TP7U-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f636887df4e671bd8364845d9cc005ec4e8467f2044dcb9cc05d332d0fe82e90",
+      "content_hash": "fa21bca4f5e7dd2bc225cf7e4d5f58381e9ef3aace9a8fae4456a7dd1650d536",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T21:43:00.666Z"
+      "persisted_at": "2026-12-03T23:58:19.632Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
