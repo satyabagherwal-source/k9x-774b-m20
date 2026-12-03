@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T14:41:10.126Z",
+  "last_updated": "2026-12-03T14:51:01.611Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29780,
+  "total_items": 29787,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "03b75867",
-      "content_hash": "4a464c5598a8bd7f329311a0fd281f856a866f699786c46f6892da90435325ec",
+      "source_version": "7aae6cba",
+      "content_hash": "f5839abe3dde91e87dd2aa2ff57e98e4e0b775b5cb9828c6918f9cd556e5a54d",
       "domain_letter": "B",
-      "persisted_at": "2026-12-03T09:40:56.335Z"
+      "persisted_at": "2026-12-03T14:50:55.049Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "03b75867",
-      "content_hash": "a0b4359f87fbd6606ca0ef2a3be9442b25155486589053bbace117924a138d20",
+      "source_version": "7aae6cba",
+      "content_hash": "d80d4cba7a2ab604a8b801e3bffe44c21703b30f13308fd729857a5dc56dcc9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:40:56.644Z"
+      "persisted_at": "2026-12-03T14:50:55.276Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ea79b2368f682d02aef5b9afff24d28b87cf28ea6fd823f48763cbeecee5e48",
+      "content_hash": "70715da6595d1d429d5762a0a0f7e731d20b1f440bd3350187537045caecd0a0",
       "domain_letter": "B",
-      "persisted_at": "2026-12-03T09:41:36.299Z"
+      "persisted_at": "2026-12-03T14:50:59.802Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee8025be161cbba57f89b0abe43c1cdc55cf2ee634c3586a01e5f03ec86c1ae7",
+      "content_hash": "e0d991556b6d351462f3b82181c3a1649ac99f95eb268b9291763e267789f467",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:41:36.586Z"
+      "persisted_at": "2026-12-03T14:51:00.040Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e9caf3bf6a0e30c63424627267499f6927188fe23a19459056ffefd3a078eb3",
+      "content_hash": "ffaa66a578d2ab6effadb364463c5fdbcdede741298b12a795081c1c5c681f02",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T13:28:29.481Z"
+      "persisted_at": "2026-12-03T14:51:01.188Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4cd4a44e76a90e6cc086d2fe99a1c4bca0f5a0bcf9aebd0a0f0ed7e430caeee",
+      "content_hash": "3a128cccb3531a666424004d6a50e902926d3723103fcda6dafae3d8fa7833b2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T13:28:29.700Z"
+      "persisted_at": "2026-12-03T14:51:01.414Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "498313c5341d1a58ec29e85e4feb119477687c6a028b3669687a08dab581af92",
+      "content_hash": "cfcc83d8116d8b6816932706175eb5edf27e6a2e4b6053f3be039ac56e17b243",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:28:29.889Z"
+      "persisted_at": "2026-12-03T14:51:01.611Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -214697,8 +214697,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "03b75867",
-      "content_hash": "23aa7941e59be2a69bf4fc0268e9af0eb8226a0d07cfeeb9ad2c6ac49f2926c5",
+      "source_version": "7aae6cba",
+      "content_hash": "f49f87a584a68ea6cd20d68158b0d0cf1f2b588e775b8f9fff804704610181a7",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214916,6 +214916,11 @@
           "number": 11963,
           "title": "test: fix up IPv6 address for \"changed node IP\" test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12027,
+          "title": "fix IPv6 mask and wildcard CIDR in IPsec encrypted overlay",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214923,7 +214928,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T09:40:55.329Z",
+      "verified_at": "2026-12-03T14:50:54.234Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230723,8 +230728,8 @@
       "slug": "lingyired-status-trio",
       "platform": "github",
       "source_url": "https://github.com/lingyired/status-trio",
-      "source_version": "c458b8af",
-      "content_hash": "598993ba48cd5cd63b6c77871d4a2620c12e25801fbebf5983f5b0aa6f9f3e86",
+      "source_version": "ddc7798d",
+      "content_hash": "d67f365745cfb3bcede9c87f45c7b23efedc5340cfc34de8399f7151dbfc38ee",
       "dossier_path": "07_PROJECT_LEARNING/lingyired-status-trio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lingyired-status-trio-learnings.md",
       "promoted_rules": [
@@ -230774,7 +230779,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:46:49.501Z",
+      "verified_at": "2026-12-03T14:50:48.376Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230828,10 +230833,10 @@
       "relative_path": "08_VERIFICATION/lingyired-status-trio-verification-protocol-empirical-defect-shield-for-lingyire.md",
       "title": "Verification Protocol: Empirical Defect Shield for lingyired/status-trio",
       "repository": "lingyired/status-trio",
-      "source_version": "c458b8af",
-      "content_hash": "0bdc5b502a6f8ef1b13ff02b0ce8ec9d7abdfc6a556955562a1f5af79229f661",
+      "source_version": "ddc7798d",
+      "content_hash": "296fb74e6eb880e56b073ec494c20ce03b48a2edebb9326ac20807b88ba0553e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:46:50.373Z"
+      "persisted_at": "2026-12-03T14:50:49.536Z"
     },
     "learn-huggingface-naiveai-naive-n0-5-flash": {
       "learning_id": "learn-huggingface-naiveai-naive-n0-5-flash",
@@ -230974,9 +230979,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lingyired-status-trio-learnings",
       "repository": "lingyired-status-trio-learnings",
       "source_version": "HEAD",
-      "content_hash": "afd4271c076cd4ddb36422cc6eae6e08b75ba983534d82951666120cd8ae3559",
+      "content_hash": "e3afe903d7391b5dfead5144be88699df1a1e1ef8cf598393e3f3c5eefc1dffc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:46:54.298Z"
+      "persisted_at": "2026-12-03T14:50:58.976Z"
     },
     "candidate_directive-dual-frequency-context-decoupling-for-hybrid-local-sparse-transformer-layers": {
       "item_id": "candidate_directive-dual-frequency-context-decoupling-for-hybrid-local-sparse-transformer-layers",
@@ -409157,13 +409162,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BPYQ-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9UPZ-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "259104f62eff8833b5fbbbeaf77c4ab1a19b9672383c34b202a10c5edb538d8a",
+      "content_hash": "c3165675d032c7547cb519db7f14f992db5169266d1362bd81fb3749fa8f99c4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T13:28:29.237Z"
+      "persisted_at": "2026-12-03T14:51:00.938Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
@@ -412057,6 +412062,92 @@
       "content_hash": "2d3eaed9f5109f32c6b95c93074ca66bf98bc84c7d2c55d62d2206c4f5f99910",
       "domain_letter": "K",
       "persisted_at": "2026-12-03T14:41:07.847Z"
+    },
+    "candidate_directive-publish-only-when-a-periodic-reading-changed": {
+      "item_id": "candidate_directive-publish-only-when-a-periodic-reading-changed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9LK0-publish-only-when-a-periodic-reading-changed.md",
+      "title": "publish only when a periodic reading changed",
+      "repository": "lingyired/status-trio",
+      "source_version": "ddc7798d",
+      "content_hash": "3756c555f816c377ac022c099975791c2f2766994b599e4852c7e82bc5954285",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T14:50:49.060Z"
+    },
+    "domain_intelligence-architecture-intelligence-lingyired-status-trio-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-lingyired-status-trio-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-architecture-intelligence-lingyired-status-trio-core-invar.md",
+      "title": "Architecture Intelligence: lingyired/status-trio Core Invariants",
+      "repository": "lingyired/status-trio",
+      "source_version": "ddc7798d",
+      "content_hash": "f3a0aba329c1b66bbb0362133748463312d1f22f08259006a3f094e83752f281",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T14:50:49.305Z"
+    },
+    "rule-12027": {
+      "learning_id": "rule-12027",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12027,
+      "title": "fix IPv6 mask and wildcard CIDR in IPsec encrypted overlay",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "7aae6cba",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T14:50:54.234Z"
+    },
+    "candidate_directive-fix-ipv6-mask-and-wildcard-cidr-in-ipsec-encrypted-overlay": {
+      "item_id": "candidate_directive-fix-ipv6-mask-and-wildcard-cidr-in-ipsec-encrypted-overlay",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9PZ6-fix-ipv6-mask-and-wildcard-cidr-in-ipsec-encrypted-overlay.md",
+      "title": "fix IPv6 mask and wildcard CIDR in IPsec encrypted overlay",
+      "repository": "cilium/cilium",
+      "source_version": "7aae6cba",
+      "content_hash": "716c35d6d7b4d947793bb65124f17e0c58542a9d45c85aa06028afb3bce557d5",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T14:50:54.787Z"
+    },
+    "candidate_directive-render-publish-only-when-a-periodic-reading-changed": {
+      "item_id": "candidate_directive-render-publish-only-when-a-periodic-reading-changed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9SU6-render-publish-only-when-a-periodic-reading-changed.md",
+      "title": "render): publish only when a periodic reading changed",
+      "repository": "lingyired-status-trio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0db5083a752125b40d8862a3bf7966c1d7f5cadffad97cc96df29fabc256566e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T14:50:58.499Z"
+    },
+    "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-learnings-architecture-intelligence-lingyired-status-trio-.md",
+      "title": "Architecture Intelligence: lingyired-status-trio-learnings Core Invariants",
+      "repository": "lingyired-status-trio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4dcd1e4a0653f94ffdad371e2987970cebf8a243d39bd1f2fe1c0315813e0e25",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T14:50:58.744Z"
+    },
+    "candidate_directive-ipsec-fix-ipv6-mask-and-wildcard-cidr-in-ipsec-encrypted-overlay": {
+      "item_id": "candidate_directive-ipsec-fix-ipv6-mask-and-wildcard-cidr-in-ipsec-encrypted-overlay",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9TO0-ipsec-fix-ipv6-mask-and-wildcard-cidr-in-ipsec-encrypted-overlay.md",
+      "title": "ipsec: fix IPv6 mask and wildcard CIDR in IPsec encrypted overlay",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fbe364fbec4f2785fdf7ce0e68e4b27fe614c89756087ad2242b63976d5a915f",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T14:50:59.568Z"
     }
   },
   "ai-builder-brain": {

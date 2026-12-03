@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T09:41:35.874Z",
+  "timestamp": "2026-12-03T14:50:59.424Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T09:41:35.874Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T14:50:59.424Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `03b75867`  
+> **Source Version**: `7aae6cba`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T09:40:54.224Z  
+> **Timestamp**: 2026-12-03T14:50:53.162Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:40:54.219Z  
+> **Harvest Timestamp**: 2026-12-03T14:50:53.157Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25955 stars
+- **Stars / Engagement**: 25958 stars
 
 ---
 
@@ -1285,15 +1285,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50449** (2026-12-03): **README: Update releases**
+  *Symptoms*: Update for v1.20.0-pre.5. 
+  **Post-Mortem & Fix Analysis**:
+  > /test
+
 - **Issue #50444** (2026-12-03): **Revert 50254**
   *Symptoms*: Revert #50254, it was not reviewed before submission. 
   **Post-Mortem & Fix Analysis**:
   > [BPF checks passed](https://github.com/cilium/cilium/actions/runs/47009335928/job/143922842885?pr=50444), force-merging the revert.
-
-- **Issue #50436** (2026-12-02): **defaults: Restrict runtime access to user/group**
-  *Symptoms*: Rather than allowing read and execute permissions by default for all users on the host, limit only to the owner user/group (default: root).  ```release-note Reduce the read permissions of /var/run/cilium to only the necessary users and groups. ```
-  **Post-Mortem & Fix Analysis**:
-  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1310,33 +1310,182 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92d2ffc5` (2026-12-02)
-**Commit Message**: wireguard: test: fix up IPv6 address for "changed node IP" test
+### Incident Patch 1: `085902aa` (2026-12-02)
+**Commit Message**: ipsec: fix IPv6 mask and wildcard CIDR in IPsec encrypted overlay
 
-Let's actually change the node IP for *both* address families.
+exactMatchMaskIPv6 is initialized as net.CIDRMask(0, 128) (/0) instead of
+net.CIDRMask(128, 128) (/128), causing enableIPSecIPv6Do to program the IPv6
+overlay XFRM_DIR_OUT policy with a /0 -> /0 selector instead of an exact
+/128 -> /128 host-pair selector. In addition, enableIPSecIPv6Do and
+enableIPsecIPv6 pass the IPv4 wildcardCIDR (0.0.0.0/0) instead of
+wildcardCIDR6 (::/0) for the IPv6 overlay IPSecDirIn policy and default-drop
+log entry.
 
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+Use net.CIDRMask(128, 128) for exactMatchMaskIPv6 and wildcardCIDR6 for IPv6
+wildcard subnets, and add a unit test verifying the IPv6 encrypted overlay
+XFRM parameters.
 
-**File**: `pkg/wireguard/agent/agent_test.go` (modified, +1/-1)
+Fixes: 90aa20ab2e1d ("ipsec: Prepare XFRM rules for Encrypted Overlay with IPv6")
+Fixes: 3aa7c6098493 ("ipsec: refactor enableIPsecIPv{4,6} to utilize helper methods")
+Signed-off-by: Jim Chen <[REDACTED_EMAIL]>
+
+**File**: `pkg/datapath/linux/ipsec.go` (modified, +4/-4)
 ```diff
-@@ -161,7 +161,7 @@ var (
- 	k8s2NodeIPv4   = net.ParseIP("192.168.60.12")
- 	k8s2NodeIPv4_2 = net.ParseIP("192.168.60.13")
- 	k8s2NodeIPv6   = net.ParseIP("fd01::c")
--	k8s2NodeIPv6_2 = net.ParseIP("fd01::c")
-+	k8s2NodeIPv6_2 = net.ParseIP("fd01::d")
+@@ -30,7 +30,7 @@ import (
  
- 	pod1IPv4Str = "10.0.0.1"
- 	pod1IPv4    = iputil.IPToPrefix(net.ParseIP(pod1IPv4Str))
+ var (
+ 	exactMatchMaskIPv4 = net.IPv4Mask(255, 255, 255, 255)
+-	exactMatchMaskIPv6 = net.CIDRMask(0, 128)
++	exactMatchMaskIPv6 = net.CIDRMask(128, 128)
+ 	wildcardIP         = net.ParseIP(wildcardIPv4)
+ 	wildcardCIDR       = &net.IPNet{IP: wildcardIP, Mask: net.IPv4Mask(0, 0, 0, 0)}
+ 	wildcardIP6        = net.ParseIP(wildcardIPv6)
+@@ -672,8 +672,8 @@ func (n *linuxNodeHandler) enableIPSecIPv6Do(oldNode, newNode *nodeTypes.Node, n
+ 
+ 	params = ipsecTypes.NewParameters(template)
+ 	params.Dir = ipsec.IPSecDirIn
+-	params.SourceSubnet = wildcardCIDR
+-	params.DestSubnet = wildcardCIDR
++	params.SourceSubnet = wildcardCIDR6
++	params.DestSubnet = wildcardCIDR6
+ 	params.SourceTunnelIP = &remoteUnderlayIP
+ 	params.DestTunnelIP = &localUnderlayIP
+ 	spi, err = n.ipsecAgent.UpsertIPsecEndpoint(params)
+@@ -690,7 +690,7 @@ func (n *linuxNodeHandler) enableIPsecIPv6(oldNode, newNode *nodeTypes.Node, nod
+ 	var spi uint8
+ 
+ 	errs = errors.Join(errs, ipsec.IPsecDefaultDropPolicy(true))
+-	errs = errors.Join(errs, upsertIPsecLog(n.log, errs, "default-drop IPv6", wildcardCIDR, wildcardCIDR, spi, 0))
++	errs = errors.Join(errs, upsertIPsecLog(n.log, errs, "default-drop IPv6", wildcardCIDR6, wildcardCIDR6, spi, 0))
+ 
+ 	var addedCIDRs, removedCIDRs []netip.Prefix
+ 	if oldNode != nil {
+```
+
+**File**: `pkg/datapath/linux/node_test.go` (modified, +54/-0)
+```diff
+@@ -17,7 +17,9 @@ import (
+ 	"golang.org/x/sys/unix"
+ 
+ 	"github.com/cilium/cilium/pkg/datapath/config"
++	"github.com/cilium/cilium/pkg/datapath/linux/ipsec"
+ 	fakeipsec "github.com/cilium/cilium/pkg/datapath/linux/ipsec/fake"
++	ipsecTypes "github.com/cilium/cilium/pkg/datapath/linux/ipsec/types"
+ 	"github.com/cilium/cilium/pkg/datapath/linux/linux_defaults"
+ 	"github.com/cilium/cilium/pkg/datapath/linux/route"
+ 	iputil "github.com/cilium/cilium/pkg/ip"
+@@ -402,3 +404,55 @@ func TestClassifyRemoteCIDRs(t *testing.T) {
+ 		})
+ 	}
+ }
++
++type recordingIPsecAgent struct {
++	fakeipsec.Agent
++	upserted []*ipsecTypes.Parameters
++}
++
++func (r *recordingIPsecAgent) UpsertIPsecEndpoint(params *ipsecTypes.Parameters) (uint8, error) {
++	r.upserted = append(r.upserted, ipsecTypes.NewParameters(params))
++	return 1, nil
++}
++
++func TestEnableIPSecIPv6DoEncryptedOverlay(t *testing.T) {
++	log := hivetest.Logger(t)
++	lns := node.NewTestLocalNodeStore(node.LocalNode{})
++	recAgent := &recordingIPsecAgent{}
++
++	handler := newNodeHandler(log, DatapathConfiguration{}, nil, kpr.KPRConfig{}, recAgent, fakeipsec.Config{}, lns, newNodePolicy(), nil, nil, nil)
++	handler.nodeConfig = config.Config{
++		EnableIPv6:          true,
++		EnableIPSec:         true,
++		EnableEncapsulation: true,
++		NodeIPv6:            netip.MustParseAddr("fd00::1"),
++		CiliumInternalIPv6:  netip.MustParseAddr("fd01::1"),
++	}
++
++	remoteNode := &nodeTypes.Node{
++		Name:   "remote-node",
++		BootID: "b892866c-26cb-4018-8a55-c0330551a2be",
++		IPAddresses: []nodeTypes.Address{
++			{Type: addressing.NodeInternalIP, IP: iputil.AddrFrom(netip.MustParseAddr("fd00::2"))},
++			{Type: addressing.NodeCiliumInternalIP, IP: iputil.AddrFrom(netip.MustParseAddr("fd01::2"))},
++		},
++		IPv6AllocCIDR: nodeTypes.PrefixFrom(netip.MustParsePrefix("fd02::/96")),
++	}
++
++	// Pass remoteNode as both oldNode and newNode so addedCIDRs/removedCIDRs are empty
++	// and no kernel route netlink operations are invoked.
++	updated, err := handler.enableIPSecIPv6Do(remoteNode, remoteNode, 0x1234, false, nil)
++	require.NoError(t, err)
++	require.True(t, updated)
++	require.Len(t, recAgent.upserted, 5)
++
++	overlayOut := recAgent.upserted[3]
++	require.Equal(t, ipsec.IPSecDirOut, overlayOut.Dir)
++	require.Equal(t, "fd00::1/128", overlayOut.SourceSubnet.String())
++	require.Equal(t, "fd00::2/128", overlayOut.DestSubnet.String())
++
++	overlayIn := recAgent.upserted[4]
++	require.Equal(t, ipsec.IPSecDirIn, overlayIn.Dir)
++	require.Equal(t, "::/0", overlayIn.SourceSubnet.String())
++	require.Equal(t, "::/0", overlayIn.DestSubnet.String())
++}
+```
+
+---
+
+### Incident Patch 2: `c249d7ac` (2026-11-26)
+**Commit Message**: network-driver: store prefix length as *int instead of *uint8
+
+This facilitates some prefix/address operations, as netip APIs use
+integers to represent prefix lengths.
+
+Signed-off-by: Leonardo Di Giovanna <[REDACTED_EMAIL]>
+
+**File**: `pkg/networkdriver/networkconfig/networkconfig.go` (modified, +5/-5)
+```diff
+@@ -45,7 +45,7 @@ type networkConfigSpec struct {
+ 
+ type ipNetworkConfigSpec struct {
+ 	CIDR         netip.Prefix        `json:"cidr" yaml:"cidr"`
+-	PrefixLength *uint8              `json:"prefixLength,omitempty" yaml:"prefixLength,omitempty"`
++	PrefixLength *int                `json:"prefixLength,omitempty" yaml:"prefixLength,omitempty"`
+ 	Routes       []ipStaticRouteSpec `json:"routes,omitempty" yaml:"routes,omitempty"`
+ }
+ 
+@@ -212,9 +212,9 @@ func parseIPv4Spec(spec *v2alpha1.IPv4NetworkConfigSpec) (ipNetworkConfigSpec, b
+ 	if err != nil {
+ 		return ipNetworkConfigSpec{}, false
+ 	}
+-	var prefixLength *uint8
++	var prefixLength *int
+ 	if spec.PrefixLength != nil {
+-		prefixLength = new(*spec.PrefixLength)
++		prefixLength = new(int(*spec.PrefixLength))
+ 	}
+ 
+ 	routes := make([]ipStaticRouteSpec, 0, len(spec.Routes))
+@@ -238,9 +238,9 @@ func parseIPv6Spec(spec *v2alpha1.IPv6NetworkConfigSpec) (ipNetworkConfigSpec, b
+ 	if err != nil {
+ 		return ipNetworkConfigSpec{}, false
+ 	}
+-	var prefixLength *uint8
++	var prefixLength *int
+ 	if spec.PrefixLength != nil {
+-		prefixLength = new(*spec.PrefixLength)
++		prefixLength = new(int(*spec.PrefixLength))
+ 	}
+ 
+ 	routes := make([]ipStaticRouteSpec, 0, len(spec.Routes))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50449** (2026-12-03): README: Update releases (@joestringer)
 - **PR #50444** (2026-12-03): Revert 50254 (@joestringer)
 - **PR #50436** (2026-12-02): defaults: Restrict runtime access to user/group (@joestringer)
 - **PR #50429** (closed): loader: retry XDP attach with frags on EOPNOTSUPP and ERANGE (@LeeJaeG)
 - **PR #50428** (2026-12-02): Prepare for release v1.21.0-pre.5 (@cilium-release-bot[bot])
 - **PR #50427** (2026-12-02): bpf: add `UpdateNoExist()` API to maps (@ekoops)
-- **PR #50426** (closed): sockets: test: reduce test-scope in TestPrivilegedSocketDestroyers() (@julianwiedmann)
 
 ---
 
@@ -1356,31 +1505,37 @@ Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wireguard: test: fix up IPv6 address for "changed node IP" test
+## X. ipsec: fix IPv6 mask and wildcard CIDR in IPsec encrypted overlay
 
 **RULE**:
-When implementing operations in `pkg/wireguard/agent/agent_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/datapath/linux/ipsec.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `92d2ffc5`: wireguard: test: fix up IPv6 address for "changed node IP" test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `085902aa`: ipsec: fix IPv6 mask and wildcard CIDR in IPsec encrypted overlay. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/wireguard/agent/agent_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/datapath/linux/ipsec.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	k8s2NodeIPv6_2 = net.ParseIP("fd01::d")
+	exactMatchMaskIPv6 = net.CIDRMask(128, 128)
+	params.SourceSubnet = wildcardCIDR6
+	params.DestSubnet = wildcardCIDR6
+	errs = errors.Join(errs, upsertIPsecLog(n.log, errs, "default-drop IPv6", wildcardCIDR6, wildcardCIDR6, spi, 0))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	k8s2NodeIPv6_2 = net.ParseIP("fd01::c")
+	exactMatchMaskIPv6 = net.CIDRMask(0, 128)
+	params.SourceSubnet = wildcardCIDR
+	params.DestSubnet = wildcardCIDR
+	errs = errors.Join(errs, upsertIPsecLog(n.log, errs, "default-drop IPv6", wildcardCIDR, wildcardCIDR, spi, 0))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `92d2ffc5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `085902aa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

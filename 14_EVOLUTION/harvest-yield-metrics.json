@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T14:40:55.847Z",
-  "total_cycles_completed": 14874,
-  "total_learnings_persisted": 14874,
-  "total_rules_promoted": 13036,
+  "last_updated": "2026-12-03T14:50:54.524Z",
+  "total_cycles_completed": 14876,
+  "total_learnings_persisted": 14876,
+  "total_rules_promoted": 13037,
   "history": [
-    {
-      "timestamp": "2026-12-02T23:48:33.568Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T23:58:09.082Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T00:08:48.484Z",
       "repository": "actix/actix-web",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T14:40:55.847Z",
       "repository": "sceneview/sceneview",
       "learningId": "learn-github-sceneview-sceneview",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T14:50:48.774Z",
+      "repository": "lingyired/status-trio",
+      "learningId": "learn-github-lingyired-status-trio",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T14:50:54.524Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

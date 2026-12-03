@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "03b75867",
+    "sourceVersion": "7aae6cba",
     "license": "Apache-2.0",
-    "contentHash": "23aa7941e59be2a69bf4fc0268e9af0eb8226a0d07cfeeb9ad2c6ac49f2926c5",
-    "lastHarvestedAt": "2026-12-03T09:40:55.698Z",
+    "contentHash": "f49f87a584a68ea6cd20d68158b0d0cf1f2b588e775b8f9fff804704610181a7",
+    "lastHarvestedAt": "2026-12-03T14:50:54.518Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -12513,10 +12513,10 @@
     "repository": "lingyired/status-trio",
     "platform": "github",
     "sourceUrl": "https://github.com/lingyired/status-trio",
-    "sourceVersion": "c458b8af",
+    "sourceVersion": "ddc7798d",
     "license": "Apache-2.0",
-    "contentHash": "598993ba48cd5cd63b6c77871d4a2620c12e25801fbebf5983f5b0aa6f9f3e86",
-    "lastHarvestedAt": "2026-11-28T20:46:49.759Z",
+    "contentHash": "d67f365745cfb3bcede9c87f45c7b23efedc5340cfc34de8399f7151dbfc38ee",
+    "lastHarvestedAt": "2026-12-03T14:50:48.716Z",
     "learningId": "learn-github-lingyired-status-trio"
   },
   "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf": {

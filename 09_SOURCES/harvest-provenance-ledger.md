@@ -15727,3 +15727,5 @@ Every entry in this ledger must capture:
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `b2d5ceea` | Multi-dimensional audit evidence | 2026-12-03T14:29:33.256Z |
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `8131b7b3` | Multi-dimensional audit evidence | 2026-12-03T14:40:52.524Z |
 | `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `0b1e5c97` | Multi-dimensional audit evidence | 2026-12-03T14:40:55.839Z |
+| `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `ddc7798d` | Multi-dimensional audit evidence | 2026-12-03T14:50:48.716Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `7aae6cba` | Multi-dimensional audit evidence | 2026-12-03T14:50:54.518Z |

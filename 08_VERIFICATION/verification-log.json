@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-XQ5M",
-    "timestamp": "2026-12-02T00:26:06.634Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "8028c038c27281868f85216acf6cdc35025c46fe460f1d844f8028a27d8ea923",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-AMFR",
-    "timestamp": "2026-12-02T00:36:08.343Z",
-    "repository": "NaiveAI/Naive-N0.5-Flash",
-    "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
-    "contentHash": "d0e7237b77d0eb31b86b11151c3c565f0722062b8df2edb0f9491a6da8696ec7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-AVM5",
     "timestamp": "2026-12-02T00:36:20.237Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7460,36 @@
     "repository": "sceneview/sceneview",
     "learningId": "learn-github-sceneview-sceneview",
     "contentHash": "9d46847703a1a2be896c61ada2c1d6acb1497fcd9a498d7c2f8f73aeaf1bea28",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-9LAF",
+    "timestamp": "2026-12-03T14:50:48.711Z",
+    "repository": "lingyired/status-trio",
+    "learningId": "learn-github-lingyired-status-trio",
+    "contentHash": "d67f365745cfb3bcede9c87f45c7b23efedc5340cfc34de8399f7151dbfc38ee",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-9PRK",
+    "timestamp": "2026-12-03T14:50:54.512Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "f49f87a584a68ea6cd20d68158b0d0cf1f2b588e775b8f9fff804704610181a7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

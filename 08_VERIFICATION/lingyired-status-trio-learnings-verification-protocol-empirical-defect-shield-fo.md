@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T20:46:53.833Z",
+  "timestamp": "2026-12-03T14:50:58.344Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lingyired-status-trio-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lingyired-status-trio-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T20:46:53.833Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T14:50:58.344Z`  
 > **Learning ID**: `LEARN-EVO-lingyired-status-trio-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source**: github ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
-> **Source Version**: `c458b8af`  
+> **Source Version**: `ddc7798d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T20:46:48.713Z  
+> **Timestamp**: 2026-12-03T14:50:48.000Z  
 > **Learning ID**: `learn-github-lingyired-status-trio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:46:48.709Z  
+> **Harvest Timestamp**: 2026-12-03T14:50:47.872Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Status Trio — a native macOS app that combines Wi-Fi, battery, and volume into one compact, configurable status icon for the menu bar, the Dock, or both, inspired by the iPhone Duo combined status bar.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2180 stars
+- **Stars / Engagement**: 2255 stars
 
 ---
 
@@ -61,237 +61,6 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `.agents/skills/ui-ux-pro-max/scripts/core.py`
-```
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-UI/UX Pro Max Core - BM25 search engine for UI/UX style guides
-"""
-
-import csv
-import difflib
-import re
-from pathlib import Path
-from math import log
-from collections import defaultdict
-
-# ============ CONFIGURATION ============
-DATA_DIR = Path(__file__).parent.parent / "data"
-MAX_RESULTS = 3
-
-CSV_CONFIG = {
-    "style": {
-        "file": "styles.csv",
-        "search_cols": ["Style ID", "Style Category", "Aliases", "Keywords", "Best For", "Type", "AI Prompt Keywords"],
-        "output_cols": ["Style ID", "Style Category", "Aliases", "Status", "Parent Style ID", "Preferred Mode", "Type", "Keywords", "Primary Colors", "Effects & Animation", "Best For", "Light Mode ✓", "Dark Mode ✓", "Performance", "Accessibility", "Framework Compatibility", "Complexity", "AI Prompt Keywords", "CSS/Technical Keywords", "Implementation Checklist", "Design System Variables"]
-    },
-    "color": {
-        "file": "colors.csv",
-        "search_cols": ["Product Type", "Notes"],
-        "output_cols": ["Product Type", "Primary", "On Primary", "Secondary", "On Secondary", "Accent", "On Accent", "Background", "Foreground", "Card", "Card Foreground", "Muted", "Muted Foreground", "Border", "Destructive", "On Destructive", "Ring", "Notes"]
-    },
-    "chart": {
-        "file": "charts.csv",
-        "search_cols": ["Data Type", "Keywords", "Best Chart Type", "When to Use", "When NOT to Use", "Accessibility Notes"],
-        "output_cols": ["Data Type", "Keywords", "Best Chart Type", "Secondary Options", "When to Use", "When NOT to Use", "Data Volume Threshold", "Color Guidance", "Accessibility Grade", "Accessibility Risk", "Accessibility Notes", "A11y Fallback", "Library Recommendation", "Interactive Level"]
-    },
-    "landing": {
-        "file": "landing.csv",
-        "search_cols": ["Pattern ID", "Pattern Name", "Aliases", "Keywords", "Conversion Optimization", "Section Order"],
-        "output_cols": ["Pattern ID", "Pattern Name", "Aliases", "Keywords", "Section Order", "Primary CTA Placement", "Color Strategy", "Conversion Optimization"]
-    },
-    "product": {
-        "file": "products.csv",
-        "search_cols": ["Product Type", "Keywords", "Primary Style Recommendation", "Key Considerations"],
-        "output_cols": ["Product Type", "Keywords", "Primary Style Recommendation", "Secondary Styles", "Landing Page Pattern", "Dashboard Style (if applicable)", "Color Palette Focus"]
-    },
-    "ux": {
-        "file": "ux-guidelines.csv",
-        "search_cols": ["Category", "Issue", "Description", "Platform"],
-        "output_cols": ["Category", "Issue", "Platform", "Description", "Do", "Don't", "Code Example Good", "Code Example Bad", "Severity"]
-    },
-    "typography": {
-        "file": "typography.csv",
-        "search_cols": ["Font Pairing Name", "Category", "Mood/Style Keywords", "Best For", "Heading Font", "Body Font"],
-        "output_cols": ["Font Pairing Name", "Category", "Heading Font", "Body Font", "Mood/Style Keywords", "Best For", "Google Fonts URL", "CSS Import", "Tailwind Config", "Notes"]
-    },
-    "icons": {
-        "file": "icons.csv",
-        "search_cols": ["Category", "Icon Name", "Keywords", "Best For", "Library"],
-        "output_cols": ["Category", "Icon Name", "Keywords", "Library", "Import Code", "Usage", "Best For", "Style", "Semantic Role", "Allowed Contexts"]
-    },
-    "gsap": {
-        "file": "motion.csv",
-        "search_cols": ["Category", "Intensity Tier", "Keywords", "Trigger"],
-        "output_cols": ["Category", "Intensity Tier", "Trigger", "Duration", "Easing", "GSAP Snippet", "Framework Notes", "Do", "Don't", "Performance Notes"]
-    },
-    "react": {
-        "file": "react-performance.csv",
-        "search_cols": ["Category", "Issue", "Keywords", "Description"],
-        "output_cols": ["Category", "Issue", "Platform", "Description", "Do", "Don't", "Code Example Good", "Code Example Bad", "Severity"]
-    },
-    "web": {
-        "file": "app-interface.csv",
-        "search_cols": ["Category", "Issue", "Keywords", "Description"],
-        "output_cols": ["Category", "Issue", "Platform", "Description", "Do", "Don't", "Code Example Good", "Code Example Bad", "Severity"]
-    },
-    "google-fonts": {
-        "file": "google-fonts.csv",
-        "search_cols": ["Family", "Category", "Stroke", "Classifications", "Keywords", "Subsets", "Designers"],
-        "output_cols": ["Family", "Category", "Stroke", "Classifications", "Styles", "Variable Axes", "Subsets", "Designers", "Popularity Rank", "Google Fonts URL"]
-    }
-}
-
-# Output columns whose content (code samples, checklists) must never be
-# hard-truncated for display -- truncating mid-snippet destroys the value.
-UNTRUNCATED_COLS = {
-    "Code Example Good", "Code Example Bad", "Code Good", "Code Bad",
-    "Implementation Checklist", "Design System Variables", "CSS Import",
-    "Tailwind Config", "GSAP Snippet",
-}
-
-STACK_CONFIG = {
-    "react":            {"file": "stacks/react.csv"},
-    "nextjs":           {"file": "stacks/nextjs.csv"},
-    "vue":              {"file": "stacks/vue.csv"},
-    "svelte":           {"file": "stacks/svelte.csv"},
-    "astro":            {"file": "stacks/astro.csv"},
-    "swiftui":          {"file": "stacks/swiftui.csv"},
-    "react-native":     {"file": "stacks/react-native.csv"},
-    "flutter":          {"file": "stacks/flutter.csv"},
-    "nuxtjs":           {"file": "stacks/nuxtjs.csv"},
-    "nuxt-ui":          {"file": "stacks/nuxt-ui.csv"},
-    "html-tailwind":    {"file": "stacks/html-tailwind.csv"},
-    "shadcn":           {"file": "stacks/shadcn.csv"},
-    "jetpack-compose":  {"file": "stacks/jetpack-compose.csv"},
-    "threejs":          {"file": "stacks/threejs.csv"},
-    "angular":          {"file": "stacks/angular.csv"},
-    "laravel":          {"file": "stacks/laravel.csv"},
-    "javafx":           {"file": "stacks/javafx.csv"},
-    "wpf":              {"file": "stacks/wpf.csv"},
-    "winui":            {"file": "stacks/winui.csv"},
-    "avalonia":         {"file": "stacks/avalonia.csv"},
-    "uno":              {"file": "stacks/uno.csv"},
-    "uwp":              {"file": "stacks/uwp.csv"},
-}
-
-# Common columns for all stacks
-_STACK_COLS = {
-    "search_cols": ["Category", "Guideline", "Description", "Do", "Don't",
-                    "Code Good", "Code Bad"],
-    "output_cols": ["Category", "Guideline", "Description", "Do", "Don't",
-                    "Code Good", "Code Bad", "Severity", "Docs URL",
-                    "Applies To", "Status", "Verified At"]
-}
-
-WEB_STACK_CURRENT_MAJORS = {
-    "react": 19,
-    "nextjs": 16,
-    "vue": 3,
-    "svelte": 5,
-    "astro": 7,
-    "angular": 22,
-    "html-tailwind": 4,
-    "nuxtjs": 4,
-    "nuxt-ui": 4,
-}
-WEB_STACKS = frozenset(WEB_STACK_CURRENT_MAJORS) | {"shadcn"}
-
-STACK_CURRENT_VERSIONS = {
-    **{stack: (major,) for stack, major in WEB_STACK_CURRENT_MAJORS.items()},
-    "react-native": (0, 86),
-    "flutter": (3, 44),
-    "swiftui": (16,),
-    "jetpack-compose": (1, 11),
-    "avalonia": (12,),
-    "winui": (3,),
-    "javafx": (26,),
-    "threejs": (0, 185),
-    "laravel": (13,),
-}
-LEGACY_ONLY_STACKS = frozenset({"uwp"})
-STACK_CURRENT_APPLICABILITY = {
-    "react": "react 19.2.x",
-    "nextjs": "nextjs 16.2",
-    "vue": "vue 3.5.x",
-    "svelte": "svelte 5",
-    "astro": "astro 7.1.6",
-    "angular": "angular 22.x",
-    "html-tailwind": "html-tailwind 4.3",
-    "shadcn": "shadcn cli 4",
-    "nuxtjs": "nuxtjs 4.5",
-    "nuxt-ui": "nuxt-ui 4.12.0",
-    "react-native": "react-native 0.86.x",
-    "flutter": "flutter 3.44.x",
-    "swiftui": "swiftui current",
-    "jetpack-compose": "jetpack-compose 1.11.4",
-    "avalonia": "avalonia 12",
-    "uwp": "uwp legacy",
-    "winui": "winui current",
-    "wpf": "wpf current",
-    "uno": "uno current",
-    "javafx": "javafx 26",
-    "threejs": "threejs 0.185.1",
-    "laravel": "laravel 13.x",
-}
-
-_STACK_QUERY_NAMES = {
-    "react": r"react",
-    "nextjs": r"next(?:\.js|js)?",
-    "vue": r"vue",
-    "svelte": r"svelte",
-    "astro": r"astro",
-    "angular": r"angular",
-    "html-tailwind": r"tailwind(?:\s*css)?",
-    "nuxtjs": r"nuxt(?:\.js|js)?",
-    "nuxt-ui": r"nuxt\s*ui",
-    "react-native": r"react[\s-]*native",
-    "flutter": r"flutter",
-    "swiftui": r"(?:ios|swiftui\s+ios)",
-    "jetpack-compose": r"(?:jetpack\s*)?compose",
-    "avalonia": r"avalonia",
-    "winui": r"winui",
-    "javafx": r"javafx",
-    "threejs": r"three(?:\.js|js)?",
-    "laravel": r"laravel",
-}
-
-AVAILABLE_STACKS = list(STACK_CONFIG.keys())
-
-_INDEX_VERSION = 2
-_SEARCH_CALIBRATION_VERSION = "2026-08-12-v1"
-
-# Search calibration uses evidence coverage first; raw BM25 floors are kept
-# domain-specific because corpora vary greatly in size and document length.
-# Values are intentionally conservative and are measured by the calibration suite.
-_DOMAIN_SCORE_FLOORS = {
-    "style": 4.3, "landing": 4.0, "product": 6.0, "icons": 5.8,
-    "react": 3.3,
-}
-_SEARCH_THRESHOLDS = {
-    domain: {"min_score": _DOMAIN_SCORE_FLOORS.get(domain, 0.0),
-             "min_margin": 0.0, "min_coverage": 0.5 if domain == "landing" else 0.0}
-    for domain in CSV_CONFIG
-}
-_STACK_THRESHOLD = {"min_score": 3.6, "min_margin": 0.0, "min_coverage": 1 / 3}
-_NO_THRESHOLD = {"min_score": 0.0, "min_margin": 0.0, "min_coverage": 0.0}
-_STYLE_IDENTITY_FIELDS = ("Style ID", "Style Category", "Aliases")
-_LANDING_IDENTITY_FIELDS = ("Pattern ID", "Pattern Name", "Aliases")
-_DOMAIN_QUERY_REWRITES = {
-    "color": {term: None for term in (
-        "color", "palette", "hex", "rgb", "token", "semantic",
-        "destructive", "muted", "foreground")},
-    "landing": {"testimonial": "testimonials"},
-    "style": {"css": None, "implementation": None, "variable": None,
-              "checklist": None, "tailwind": None},
-    "ux": {"ux": "accessibility", "usability": "accessibility",
-           "wcag": "accessibility"},
-    "google-fonts": {"typography": "font"},
-    "icons": {"lucide": None, "symbol": None, "glyph": None, "pictogram": None},
-    "gsap": {"gsap
-```
 
 ### Core Architecture Module: `.agents/skills/writing-skills/render-graphs.js`
 ```
@@ -595,6 +364,11 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         self.environment = environment
         environment.start()
         updaterManager.start(activationPolicy: environment.activationPolicy)
+        if !backgroundUITesting.isEnabled {
+            // Warm the summary panel's first SwiftUI layout while the user is
+            // not looking, so the first click is not the one paying for it.
+            environment.statusBarController.scheduleFirstOpenPrewarm()
+        }
     }
 
     /// Keeps "another copy is running" and "the lock is unusable" apart in the
@@ -742,6 +516,7 @@ final class AppEnvironment {
     private var hardwareRingDemandWiring: IconHardwareDemandWiring?
     private var airPodsDemandWiring: IconAirPodsDemandWiring?
     private var hardwareSamplingSettingsCancellables = Set<AnyCancellable>()
+    private var menuBarInstancesRuntime: MenuBarInstancesRuntime?
     private var localIconDemandWiring: IconLiveDemandWiring?
     private var localIconPluginCancellables = Set<AnyCancellable>()
     private let localIconRefreshCoalescer = IconLiveResolutionCoalescer(
@@ -883,10 +658,25 @@ final class AppEnvironment {
         store.bindExternalVolumeSettings(settings)
         store.bindExternalBrightnessSettings(settings)
         store.start()
+        let menuBarRuntime = MenuBarInstancesRuntime(
+            store: store,
+            settings: settings,
+            statusBarController: statusBarController,
+            localization: localization,
+            openSettings: { [weak self] in
+                self?.settingsWindowController.show()
+            },
+            openMenuBarInstanceSettings: { [weak self] id in
+                self?.settingsWindowController.show(section: .menuBarInstances, menuBarInstanceID: id)
+            }
+        )
+        menuBarRuntime.start()
+        menuBarInstancesRuntime = menuBarRuntime
         telemetryReporter.start()
     }
 
     func stop() {
+        menuBarInstancesRuntime?.stop()
         settings.flushPendingPersists()
         memoryPressureMonitor.stop()
         memoryPressureMonitor.onPressure = nil
@@ -896,23 +686,7 @@ final class AppEnvironment {
         statusBarController.visibilityDidChange = nil
         stopPreviewResourceLifecycle()
         appIconController.dockChargingAnimationEligibilityDidChange = nil
-        appIconController.dockContentDidChange = nil
-        dockVisibilityMonitor?.onChange = nil
-        if isDockVisibilityMonitoring {
-            dockVisibilityMonitor?.stop()
-            isDockVisibilityMonitoring = false
-        }
-        dockChargingAnimationPresenter?.clear()
-        chargingEffectMotionMonitor.onChange = nil
-        chargingEffectMotionMonitor.stop()
-        chargingEffectCancellables.removeAll()
-        bluetoothAudioIconOverrideSynchronizer.stop()
-        bluetoothNearbyBatteryOptOutSynchronizer.stop()
-        lowPowerModeControlSynchronizer.stop()
-        inputSourceLifecycleCancellables.removeAll()
-        inputSourceController.stop()
-        appIconController.stop()
-     
+        appIconContr
 ```
 
 ### Core Architecture Module: `Sources/StatusTrioCore/App/AppIconController.swift`
@@ -1431,23 +1205,204 @@ final class BluetoothNearbyBatteryOptOutSynchronizer {
 
 ```
 
+### Core Architecture Module: `Sources/StatusTrioCore/App/CarbonHotKeyBackend.swift`
+```
+import Carbon
+import Foundation
+
+private struct UncheckedSendableCarbonEvent: @unchecked Sendable {
+    let event: EventRef
+}
+
+struct HotKeyActivationGate {
+    private var pressedHotKeyIDs: Set<UInt32> = []
+
+    mutating func shouldActivate(
+        hotKeyID: UInt32,
+        isRegistered: Bool = true
+    ) -> Bool {
+        guard isRegistered else { return false }
+        return pressedHotKeyIDs.insert(hotKeyID).inserted
+    }
+
+    mutating func didRelease(hotKeyID: UInt32) {
+        pressedHotKeyIDs.remove(hotKeyID)
+    }
+
+    mutating func reset() {
+        pressedHotKeyIDs.removeAll()
+    }
+}
+
+@MainActor
+final class CarbonHotKeyBackend: GlobalShortcutRegistering {
+    private struct Registration {
+        let hotKeyID: UInt32
+        let ref: EventHotKeyRef
+        let action: @MainActor () -> Void
+    }
+
+    private static let signature: OSType = 0x5354_484B
+    private static let handlerUPP: EventHandlerUPP = { _, event, userData in
+        guard let event, let userData else {
+            return OSStatus(eventNotHandledErr)
+        }
+        let backend = Unmanaged<CarbonHotKeyBackend>
+            .fromOpaque(userData)
+            .takeUnretainedValue()
+        let boxedEvent = UncheckedSendableCarbonEvent(event: event)
+        return MainActor.assumeIsolated {
+            backend.handleEvent(boxedEvent.event)
+        }
+    }
+
+    private var registrations: [UUID: Registration] = [:]
+    private var eventHandlerRef: EventHandlerRef?
+    private var nextHotKeyID: UInt32 = 1
+    private var activationGate = HotKeyActivationGate()
+
+    func register(
+        _ shortcut: StatusPanelShortcut,
+        action: @escaping @MainActor () -> Void
+    ) throws -> UUID {
+        try installEventHandlerIfNeeded()
+
+        let hotKeyID = nextHotKeyID
+        nextHotKeyID &+= 1
+        if nextHotKeyID == 0 {
+            nextHotKeyID = 1
+        }
+        var hotKeyRef: EventHotKeyRef?
+        let hotKeyIDValue = EventHotKeyID(
+            signature: Self.signature,
+            id: hotKeyID
+        )
+        let result = RegisterEventHotKey(
+            shortcut.keyCode,
+            shortcut.modifiers,
+            hotKeyIDValue,
+            GetApplicationEventTarget(),
+            OptionBits(kEventHotKeyExclusive),
+            &hotKeyRef
+        )
+        guard result == noErr, let hotKeyRef else {
+            throw result == OSStatus(eventHotKeyExistsErr)
+                ? GlobalShortcutRegistrationFailure.conflict
+                : GlobalShortcutRegistrationFailure.other
+        }
+
+        let token = UUID()
+        registrations[token] = Registration(
+            hotKeyID: hotKeyID,
+            ref: hotKeyRef,
+            action: action
+        )
+        return token
+    }
+
+    func unregister(_ token: UUID) {
+        guard let registration = registrations.removeValue(forKey: token) else {
+            return
+        }
+        UnregisterEventHotKey(registration.ref)
+        activationGate.didRelease(hotKeyID: registration.hotKeyID)
+    }
+
+    func stop() {
+        for registration in registrations.values {
+            UnregisterEventHotKey(registration.ref)
+        }
+        registrations.removeAll()
+        activationGate.reset()
+        if let eventHandlerRef {
+            RemoveEventHandler(eventHandlerRef)
+            self.eventHandlerRef = nil
+        }
+    }
+
+    private func installEventHandlerIfNeeded() throws {
+        guard eventHandlerRef == nil else { return }
+        var eventTypes = [
+            EventTypeSpec(
+                eventClass: OSType(kEventClassKeyboard),
+                eventKind: UInt32(kEventHotKeyPressed)
+            ),
+            EventTypeSpec(
+                eventClass: OSType(kEventClassKeyboard),
+                eventKind: UInt32(kEventHotKeyReleased)
+            )
+        ]
+        var handlerRef: EventHandlerRef?
+        let result = eventTypes.withUnsafeMutableBufferPointer { buffer in
+            InstallEventHandler(
+                GetApplicationEventTarget(),
+                Self.handlerUPP,
+                buffer.count,
+                buffer.baseAddress,
+                Unmanaged.passUnretained(self).toOpaque(),
+                &handlerRef
+            )
+        }
+        guard result == noErr, let handlerRef else {
+            throw GlobalShortcutRegistrationFailure.other
+        }
+        eventHandlerRef = handlerRef
+    }
+
+    private func handleEvent(_ event: EventRef) -> OSStatus {
+        var hotKeyID = EventHotKeyID()
+        let parameterResult = GetEventParameter(
+            event,
+            EventParamName(kEventParamDirectObject),
+            EventParamType(typeEventHotKeyID),
+            nil,
+            MemoryLayout<EventHotKeyID>.size,
+            nil,
+            &hotKeyID
+        )
+        guard parameterResult == noErr,
+              hotKeyID.signature == Self.signature else {
+            return OSStatus(eventNotHandledErr)
+        }
+
+        let eventKind = GetEventKind(event)
+        if eventKind == UInt32(kEventHotKeyReleased) {
+            activationGate.didRelease(hotKeyID: hotKeyID.id)
+            return noErr
+        }
+        guard eventKind == UInt32(kEventHotKeyPressed),
+              let registration = registrations.values.first(
+                  where: { $0.hotKeyID == hotKeyID.id }
+              ),
+              activationGate.shouldActivate(
+                  hotKeyID: hotKeyID.id,
+                  isRegistered: true
+              ) else {
+            return OSStatus(eventNotHandledErr)
+        }
+        registration.action()
+        return noErr
+    }
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #385** (2026-11-25): **[Bug]非macbook麦克风，调节音量滑块显示异常**
-  *Symptoms*: 现象如下：  <img width="1278" height="263" alt="image" src="https://github.com/user-attachments/assets/78325f85-723b-41d0-9c0b-0c95ea93f47d" />
+- **Issue #404** (2026-11-30): **[Bug] 未授予定位权限时「显示内网 IP」失效，内网 IP 应不依赖定位并与「已连接」一起显示**
+  *Symptoms*: ## 现象 用户勾选了「显示内网 IP」，但没有给定位权限；结果 Wi‑Fi 行的内网 IP 不显示（旧版本会显示）。  ## 结论：内网 IP 不依赖定位权限 - 内网 IP 来自 `Sources/StatusTrioCore/Monitoring/LocalIPController.swift`：`getifaddrs` + SystemConfiguration，读取本机接口地址，**不需要 CoreLocation**。 - 只有 Wi‑Fi **SSID / 名称**需要定位权限（`WiFiSummaryPresentation` / `wifi.nameAccess`）。 - 因此把内网 IP 一起藏起来是回归，应该解耦。  ## 根因（代码已核对） `Sources/StatusTrioCore/Presentation/Panel/PanelPresentationMapper.swift:501-536` 的 `wifiSummary`：  ```swift let permissionHidesName = connection == .wifi     && wifi.state.isNetworkAssociated     && (wifi.ssid?.isEmpty ?? true)     && wifi.nameAccess != .authorized  if permissionHidesName {     title = wifiSubtitle(wifi, localization: localization)   // "已连接"     subtitle = localization.string(.wifiSummaryNameAccessHint) // 邀请授权     measurements = nil     intent = ... .locationSettings / .requestWiFiNameAccess } else {     // 正常分支：subtitle/measurements 会把 localIPAddress 拼进去 } ```  - 进入 `permissionHidesName` 分支后，`localIPAddress` 参数**完全没有被使用**； - 即便 `StatusPanelViewModel` 已经传入了 `settings.showsLocalIPAddress ? store.localIP.details.address : nil`（`StatusPanelViewModel.swift:334`、1555、1621），也会被丢掉； - 旧版本没有这个“无权限就整行替换”的分支，所以 IP 还在。  ## 建议修复 1. `permissionHidesName` 分支保留内网 IP：    - 用户要求：把 IP 加在**「已连接」标题后面**，例如 `已连接 · 192.168.1.23`（英文 `Connected · 192.168.1.23`）；    - 如果 `localIPAddress == nil`（未开启显示/IP 不可用），保持现有标题不变；    - 副标题仍然是定位权限提示，不变。 2. 注意分隔符和本地化：用中间点或空格，避免影响现有标题的 `lineLimit`/截断；IP 部分建议 `monospacedDigit()` 并允许 `minimumScaleFactor` 或换行策略，英文/长 IPv6
   **Post-Mortem & Fix Analysis**:
-  > 这个会在下个版本修复。 这个是当没有输入输出设备的时候显示异常
-  > 已在 v1.10.5（构建 73）修复：无输入 / 输出设备时的显示异常（隐藏滑杆并显示「无可用…」提示）。可在 v1.10.5 更新验证。
+  > 已确认：标题格式用 **`已连接 · IP`**（英文 `Connected · IP`），IP 追加在「已连接」后面；副标题继续显示定位授权提示。  本次只处理 IPv4（`LocalIPResolver` 当前只读 IPv4）；IPv6 内网地址不显示，后续如果需要再单独加。
+  > 已修复并在 v1.10.6（构建 74）中发布：未授权定位时仍显示内网 IP。感谢反馈。
 
-- **Issue #383** (2026-11-25): **[Bug] 开启「合盖不睡眠」提示「暂时无法读取状态，未做修改」，实为辅助程序冷启动/读取失败被误报**
-  *Symptoms*: ## 现象 点击「合盖不睡眠」时，下方出现提示：**「暂时无法读取「合盖不睡眠」状态，未做修改。」**，开关保持关闭。用户截图见反馈。  ## 代码路径 `Sources/StatusTrioCore/Monitoring/SleepControlController.swift:558-565`（`performEnableLidSleep`）：  ```swift let current: Bool? do { current = try await client.readDisableSleep() } catch { current = nil } guard let current else {     lidSleepExternalState = .stateUnreadable   // ← 所有错误都归到这里     return .failed } ```  `readDisableSleep()`（`HighPowerModeClient.swift:170-178`）会抛 `HighPowerModeClientError.helperUnavailable`（XPC 超时/连不上）等错误。这里**捕获所有错误后统一当作“状态不可读”**，于是提示成了「暂时无法读取…未做修改」。  ## 为什么会读失败（可能原因，按可能性） 1. **辅助程序冷启动**：Helper 空闲会退出，点击时第一次 XPC 请求要把它拉起来；`request(timeoutError:)` 超时（通常 1–2 秒）就抛错。表现为“第一次点没反应/提示读不到，再点一次又好了”。 2. Helper 版本/权限边界：`canEnableLidSleep` 在 `helperCapability == .undetected/.detecting` 时是放行的（乐观），没等版本握手完成就发读写请求，失败就被误报为“状态不可读”。 3. 辅助程序刚安装/授权后服务尚未就绪。  ## 建议修复 1. **区分错误类型**，不要都显示“暂时无法读取状态”：    - `helperUnavailable` / 超时 → 提示「辅助程序正在启动，请稍后重试」，并可自动重试；    - `helperNeedsUpdate` → 提示更新辅助程序；    - 只有真正读回了无法解析的值，才用“状态不可读”。 2. **读取失败自动重试**：冷启动场景下重试 1–2 次（例如间隔 0.5s / 1s），成功则继续开启流程；仍失败再提示。 3. **确保 Helper 就绪再写入**：点击时先 `await helperReadiness.waitUntilReady(timeout:)`（或复用现有 probe），避免在 `.undetected/.detecting` 状态直接发请求。 4. **状态清理**：后续任一次成功读取后清除 `lidSleepExternalState = .stateUnreadable`，不要让提示一直挂着。 5. 可选：面板打开且「合盖不睡眠」行可见时，做一次**有界的** helper 预热（只读、停止路径明确），减少首次点击失败率；注意不要变成常驻轮询。 6. 帮助文案补充：提示里可以加一句「再点一次即可」或在重试中显示进度。  ## 需要用户补充 - 再点一次是否能成功开启？ - 设置里的「特权辅助程序」状态（已就绪 / 未安装 / 需更新）？ - 是否只在面板刚打开后的第一次点击出现，之后正常？ - 是否安装了新版 A
+- **Issue #400** (2026-11-30): **[Bug] 滑杆左右滚动方向不应跟随「自然滚动」，应固定右侧增大、左侧减小**
+  *Symptoms*: ## 现象 在滑杆上左右滚动（水平方向）调节音量/亮度时，方向会随系统「自然滚动」设置改变；用户期望左右方向固定：**往右 = 增大，往左 = 减小**，与滑杆本身的方向一致。  ## 现有实现（已核对） `Sources/StatusTrioCore/UI/PopupVolumeScrollAdjustment.swift:53-62`：  ```swift guard let (delta, axis) = Self.dominantDelta(deltaX: deltaX, deltaY: deltaY) else { return nil } // Both axes share one convention: positive is "right"/"up" and raises // the level, so the same natural-scrolling handling applies to each. let scrollUpDelta = usesNaturalScrolling     ? (isDirectionInverted ? -delta : delta)     : delta ```  - 水平和垂直共用同一套 `usesNaturalScrolling`（应用设置）+ `isDirectionInvertedFromDevice`（系统自然滚动）翻转逻辑； - 系统开了自然滚动（`isDirectionInverted == true`）而应用里「自然滚动」开关关着时，横向 delta 不翻转，左右方向就反了； - 传参处：`StatusBarController.swift:1736-1806` 对 volume/brightness/audioInput 都传 `event.scrollingDeltaX` 与 `isDirectionInvertedFromDevice`。  ## 期望行为 - **水平轴**：物理往右 = 增大，物理往左 = 减小，**不受系统自然滚动、也不受应用内自然滚动设置影响**。 - **垂直轴**：维持现有逻辑（由应用内「自然滚动」设置决定向上/向下谁增大），本次不改。  ### 建议映射 ```swift let physicalDeltaX = isDirectionInverted ? -deltaX : deltaX  // 物理右为正 let physicalDeltaY = isDirectionInverted ? -deltaY : deltaY  // 垂直再按 usesNaturalScrolling 处理 ``` - 水平：直接用 `physicalDeltaX`，正值增大； - 垂直：沿用现在的 `usesNaturalScrolling ? physicalDeltaY : deltaY`； - 触摸板双指横滑、鼠标横向滚轮（含倾斜滚轮）都按同一物理方向； - 触控板惯性滚动（momentum）保持现有降噪/合并逻辑不变。  ## 需要同步修改的测试 `Tests/StatusTrioCoreTests/PopupHorizontalScrollTests.swift` 目前**明确按旧行为断言**：  ```swift // Natural scrolling follows physical direction; otherwise the // system-reported sign decides, exactly like th
   **Post-Mortem & Fix Analysis**:
-  > 已在分支 `dsh-a150ceba-f00c` 修复，待验收：  - 首次读取 `disablesleep` 遇到 helper 冷启动（XPC 超时）会按 0.5s / 1s 自动重试两次，成功则继续开启，不再误报「暂时无法读取状态」。 - 区分提示：helper 未响应 →「辅助程序正在启动，请稍后重试」；daemon 明确拒绝/无法解析 →「暂时无法读取…」；helper 需更新 → 沿用原有提示。 - 读取前按需等待 helper 就绪；任一次成功读取会清除残留提示。 - 已补 12 种语言文案与回归测试。本地 `verify-local.sh full` 通过（4007 tests / 0 failures）。  请在冷启动后首次点击确认能正常开启。
-  > 补充：失败不再只有一句笼统文案，已加稳定诊断码（提交 4c2353c7，仍在本分支待验收）。  提示会变成「…（错误码 DS-R4）」这种，码表：  读取侧： - DS-R0 未分类/旧 helper 无码 - DS-R1 pmset 启动失败 - DS-R2 pmset -g 超时 - DS-R3 pmset -g 退出码非 0（带 stderr） - DS-R4 输出无 SleepDisabled 行 - DS-R5 SleepDisabled 值不是 0/1 - DS-H1 helper 未响应（冷启动重试后仍失败）  写入侧： - DS-W1 pmset 启动失败 / DS-W2 超时 / DS-W3 退出码非 0（带 pmset 原文）/ DS-W4 写入后状态不一致  实现要点：码走现有 XPC 错误串，不改方法签名、不升协议版本；旧 helper 无码时回退 DS-R0，保持原文案。app 同时用统一日志（category=SleepControl）记录码与 detail，排障可用： `log show --predicate 'category == "SleepControl"' --last 1h`  本地 `verify-local.sh full` 通过（4009 tests / 0 failures），另跑 docs profile 通过。码表见 docs/issue-383-lid-sleep-diagnostics.md。
+  > 已修复并在 v1.10.6（构建 74）中发布：滑杆横向滚动固定为右增左减。感谢反馈。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1464,614 +1419,999 @@ final class BluetoothNearbyBatteryOptOutSynchronizer {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `16ab796c` (2026-11-28)
-**Commit Message**: Merge branch 'fix/wifi-local-ip-without-location'
+### Incident Patch 1: `a6ff34bb` (2026-12-02)
+**Commit Message**: perf(render): publish only when a periodic reading changed
 
-**File**: `Sources/StatusTrioCore/Presentation/Panel/PanelPresentationMapper.swift` (modified, +6/-1)
+An @Published write notifies every observer even for an identical value, so a
+poller that assigns unconditionally re-renders the panel, the icon or a settings
+page once per tick. Guard the periodic publishers:
+
+- Apple device discovery: keep the last candidates on screen through a cycle
+  instead of emptying them (that was the list flashing once a minute), and only
+  publish a result that differs.
+- Mobile battery snapshots/failures, nearby BLE rows/failures and scanning state,
+  the live audio-input reading, and the panel brightness summary only publish
+  on change.
+- Document the rule in .agents/rules/performance.md: compare first, publish once,
+  and never empty a surface as a loading state.
+
+**File**: `.agents/rules/performance.md` (modified, +24/-0)
 ```diff
-@@ -523,7 +523,12 @@ enum PanelPresentationMapper {
-         let measurements: String?
-         let intent: PanelSummaryIntent
-         if permissionHidesName {
--            title = wifiSubtitle(wifi, localization: localization)
-+            // The local address comes from getifaddrs and needs no Location
-+            // permission, so withholding the name must not hide it too (#404).
-+            // It trails the connection state because the first line is the row
-+            // label, and the second line stays the access invitation.
-+            let connectionState = wifiSubtitle(wifi, localization: localization)
-+            title = NetworkRowSubtitle.appending(localIPAddress, to: connectionState) ?? connectionState
-             subtitle = localization.string(.wifiSummaryNameAccessHint)
-             measurements = nil
-             intent = wifi.nameAccess == .denied || wifi.nameAccess == .restricted
+@@ -6,6 +6,30 @@ and windows are closed.
+ 
+ - Keep the app low-power at rest. Stop demand-driven work when its surface,
+   permission, or device disappears, and bound caches and retry loops.
++
++## Publish only on change
++
++An `@Published` write notifies every observer even when the value is identical, so
++an unconditional assignment in a poller re-renders the menu bar icon, the panel,
++or a settings page once per tick for no change. Every periodic reader must
++compare before it writes:
++
++```swift
++let next = panelState(from: snapshot)
++if battery != next { battery = next }
++```
++
++- Build the value into a local `next` first, then publish it only when `!=`
++  says so. Do this for scalars, lists, level maps and summary structs alike.
++- The dedupe belongs at the publisher, not at each subscriber: a guard in
++  `SystemStatusStore.publish(_:)` or a panel `publish…` helper covers every view.
++- A periodic round must not empty a surface as a "loading" state. Keep the last
++  answer on screen and replace it whole when the new one lands; clearing first
++  is what makes a list flash once per cycle
++  (`AppleDeviceDiscoveryController.startDiscovery`).
++- Values whose meaning is a timestamp (`batteryLevelsUpdatedAt`,
++  `nextRefreshAt`) may still publish when re-confirmed. The rule is about values
++  a view renders.
+ - Reuse the existing measurement scripts rather than inventing a benchmark:
+   `scripts/measure-menu-bar-charging-cpu.sh`,
+   `scripts/measure-dock-charging-cpu.sh`, and `scripts/measure-memory.py`.
 ```
 
-**File**: `Sources/StatusTrioCore/UI/NetworkRowSubtitle.swift` (modified, +16/-0)
+**File**: `Sources/StatusTrioCore/Monitoring/AppleDeviceDiscoveryController.swift` (modified, +17/-12)
 ```diff
-@@ -25,6 +25,22 @@ enum NetworkRowSubtitle {
+@@ -124,20 +124,24 @@ final class AppleDeviceDiscoveryController: ObservableObject {
+     private var isActive: Bool { isEnabled && !claims.isEmpty }
+ 
+     private func updateLifecycle() {
+-        if isActive { startDiscovery() }
++        if isActive { startDiscovery(clearingPrevious: true) }
+         else { stopDiscovery(clearCandidates: false) }
+     }
+ 
+-    private func startDiscovery() {
++    /// `clearingPrevious` is only true when a new active period starts. A
++    /// periodic cycle keeps the previous answer on screen and replaces it whole
++    /// when it lands: clearing here emptied the Apple-device rows for the length
++    /// of every cycle, which read as the list flashing every minute.
++    private func startDiscovery(clearingPrevious: Bool = false) {
+         guard isActive else { return }
+         refreshTask?.cancel()
+         refreshTask = nil
+         generation &+= 1
+         let currentGeneration = generation
+         discoveryGeneration = currentGeneration
+-        candidates = []
++        if clearingPrevious, !candidates.isEmpty { candidates = [] }
+         task?.cancel()
+-        isDiscovering = true
++        if !isDiscovering { isDiscovering = true }
+         let reader = self.reader
+         task = Task { [weak self, reader] in
+             do {
+@@ -164,22 +168,23 @@ final class AppleDeviceDiscoveryController: ObservableObject {
+     ) {
+         guard generation == currentGeneration, isActive else { return }
+         let sorted = values.sorted { $0.id.rowID < $1.id.rowID }
+-        candidates = sorted
+-        isDiscovering = false
++        if candidates != sorted { candidates = sorted }
++        if isDiscovering { isDiscovering = false }
+         task = nil
+         // Only a cycle that finished without any failure is evidence about which
+         // devices exist. A failed or partially failed cycle leaves the previous
+         // answer in place: a device that lived only on the failed route must not
+         // look absent.
+         if failureCategory == nil, (routeDiagnostics?.failedRouteCount ?? 0) == 0 {
+-            lastSuccessfulCandidateIDs = Set(sorted.map(\.id))
++            let ids = Set(sorted.map(\.id))
++            if lastSuccessfulCandidateIDs != ids { lastSuccessfulCandidateIDs = ids }
+         }
+         let diagnostics = AppleDeviceDiscoveryDiagnostics.make(
+             from: sorted,
+             failureCategory: failureCategory,
+             routeDiagnostics: routeDiagnostics
+         )
+-        discoveryDiagnostics = diagnostics
++        if discoveryDiagnostics != diagnostics { discoveryDiagnostics = diagnostics }
+         logIfChanged(diagnostics, candidates: sorted)
+         if isActive {
+             scheduleRefresh()
+@@ -274,14 +279,14 @@ final class AppleDeviceDiscoveryController: ObservableObject {
+         task = nil
+         refreshTask?.cancel()
+         refreshTask = nil
+-        isDiscovering = false
++        if isDiscovering { isDiscovering = false }
+         if clearCandidates {
+-            candidates = []
++            if !candidates.isEmpty { candidates = [] }
+             // No cycle has completed for this new active period yet. Keeping an
+             // old answer would make the first frames treat "not discovered yet"
+             // as "gone" and hide rows until the first cycle lands.
+-            lastSuccessfulCandidateIDs = nil
+-            discoveryDiagnostics = nil
++            if lastSuccessfulCandidateIDs != nil { lastSuccessfulCandidateIDs = nil }
++            if discoveryDiagnostics != nil { discoveryDiagnostics = nil }
+             lastLoggedDiagnostics = nil
          }
      }
- 
-+    /// Trails an address behind text that already names the link state.
-+    static func appending(_ suffix: String?, to text: String?) -> String? {
-+        let text = nonEmpty(text)
-+        let suffix = nonEmpty(suffix)
-+        switch (text, suffix) {
-+        case let (text?, suffix?):
-+            return text + separator + suffix
-+        case let (text?, nil):
-+            return text
-+        case let (nil, suffix?):
-+            return suffix
-+        case (nil, nil):
-+            return nil
-+        }
-+    }
-+
-     private static func nonEmpty(_ value: String?) -> String? {
-         guard let value, !value.isEmpty else { return nil }
-         return value
 ```
 
-**File**: `Tests/StatusTrioCoreTests/LocalIPTests.swift` (modified, +11/-0)
+**File**: `Sources/StatusTrioCore/Monitoring/BluetoothDeviceController.swift` (modified, +18/-15)
 ```diff
-@@ -91,6 +91,17 @@ final class NetworkRowSubtitleTests: XCTestCase {
-         XCTAssertNil(NetworkRowSubtitle.prepending(nil, to: nil))
-         XCTAssertNil(NetworkRowSubtitle.prepending("", to: ""))
+@@ -1106,8 +1106,8 @@ final class BluetoothDeviceController: ObservableObject {
+         nearbyBatteryDevices.removeAll { hiddenIDs.contains($0.id) }
+         nearbyBLEReadFailures.subtract(hiddenIDs)
+         if !enabled {
+-            nearbyBatteryDevices = []
+-            nearbyBLEReadFailures = []
++            if !nearbyBatteryDevices.isEmpty { nearbyBatteryDevices = [] }
++            if !nearbyBLEReadFailures.isEmpty { nearbyBLEReadFailures = [] }
+             nearbyBLECandidates = []
+         }
+         scheduleNearbyRowExpiry()
+@@ -1131,8 +1131,8 @@ final class BluetoothDeviceController: ObservableObject {
+             updateNearbyBatteryScanner()
+         }
+         if !keepingResults, nearbyBLEDiscoveryRequests.isEmpty {
+-            nearbyBatteryDevices = []
+-            nearbyBLEReadFailures = []
++            if !nearbyBatteryDevices.isEmpty { nearbyBatteryDevices = [] }
++            if !nearbyBLEReadFailures.isEmpty { nearbyBLEReadFailures = [] }
+             nearbyBLECandidates = []
+         }
      }
-+
-+    func testTheAddressTrailsTheConnectionState() {
-+        XCTAssertEqual(
-+            NetworkRowSubtitle.appending("192.168.1.20", to: "Connected"),
-+            "Connected · 192.168.1.20"
-+        )
-+        XCTAssertEqual(NetworkRowSubtitle.appending(nil, to: "Connected"), "Connected")
-+        XCTAssertEqual(NetworkRowSubtitle.appending("", to: "Connected"), "Connected")
-+        XCTAssertEqual(NetworkRowSubtitle.appending("192.168.1.20", to: nil), "192.168.1.20")
-+        XCTAssertNil(NetworkRowSubtitle.appending(nil, to: nil))
-+    }
+@@ -1184,7 +1184,7 @@ final class BluetoothDeviceController: ObservableObject {
+         nearbyBLESystemSleeping = sleeping
+         if sleeping {
+             nearbyBatteryScanner?.stop()
+-            isDiscoveringNearbyBLEDevices = false
++            if isDiscoveringNearbyBLEDevices { isDiscoveringNearbyBLEDevices = false }
+         } else {
+             updateNearbyBatteryScanner()
+         }
+@@ -1200,7 +1200,7 @@ final class BluetoothDeviceController: ObservableObject {
+         nearbyBLEDisplaySleeping = sleeping
+         if sleeping {
+             nearbyBatteryScanner?.stop()
+-            isDiscoveringNearbyBLEDevices = false
++            if isDiscoveringNearbyBLEDevices { isDiscoveringNearbyBLEDevices = false }
+         } else {
+             updateNearbyBatteryScanner()
+         }
+@@ -1695,8 +1695,8 @@ final class BluetoothDeviceController: ObservableObject {
+             if nearbyBatteryScanner.isRunning || nearbyScannerCallbackIsInstalled {
+                 stopNearbyBatteryScanner(clearResults: !nearbyBLEEnabled)
+             } else if !nearbyBLEEnabled {
+-                nearbyBatteryDevices = []
+-                nearbyBLEReadFailures = []
++                if !nearbyBatteryDevices.isEmpty { nearbyBatteryDevices = [] }
++                if !nearbyBLEReadFailures.isEmpty { nearbyBLEReadFailures = [] }
+                 nearbyBLECandidates = []
+             }
+             return
+@@ -1769,11 +1769,12 @@ final class BluetoothDeviceController: ObservableObject {
+         nearbyBatteryScanner.onIsScanningChanged = { [weak self] scanning in
+             Task { @MainActor [weak self] in
+                 guard let self, generation == self.nearbyScannerGeneration else { return }
+-                self.isDiscoveringNearbyBLEDevices = scanning
++                if self.isDiscoveringNearbyBLEDevices != scanning { self.isDiscoveringNearbyBLEDevices = scanning }
+             }
+         }
+         nearbyBatteryScanner.start()
+-        isDiscoveringNearbyBLEDevices = nearbyBatteryScanner.isScanning
++        let scanning = nearbyBatteryScanner.isScanning
++        if isDiscoveringNearbyBLEDevices != scanning { isDiscoveringNearbyBLEDevices = scanning }
+         if !nearbyBatteryScanner.isRunning {
+             nearbyBatteryScanner.onDevicesChanged = nil
+             nearbyBatteryScanner.onCandidatesChanged = nil
+@@ -1805,10 +1806,10 @@ final class BluetoothDeviceController: ObservableObject {
+         nearbyBLEReadTokens = [:]
+         nearbyBLEInitialReadTokens = [:]
+         nearbyScannerCallbackIsInstalled = false
+-        isDiscoveringNearbyBLEDevices = false
++        if isDiscoveringNearbyBLEDevices { isDiscoveringNearbyBLEDevices = false }
+         if clearResults {
+-            nearbyBatteryDevices = []
+-            nearbyBLEReadFailures = []
++            if !nearbyBatteryDevices.isEmpty { nearbyBatteryDevices = [] }
++            if !nearbyBLEReadFailures.isEmpty { nearbyBLEReadFailures = [] }
+             nearbyBLECandidates = []
+         } else {
+             scheduleNearbyBatteryCacheExpiration()
+@@ -1838,8 +1839,10 @@ final class BluetoothDeviceController: ObservableObject {
+                 && now.timeIntervalSince(device.lastUpdated) <= nearbyBatteryCacheLifetime {
+             devicesByID[device.id] = device
+         }
+-        nearbyBatteryDevices = devicesByID.values.sorted { $0.id.uuidString < $1.id.uuidString }
+-        nearbyBLEReadFailures.subtract(accepted.map(\.id))
++        let ordered = devicesByID.values.sorted { $0.id.uuidString < $1.id.uuidString }
++        if nearbyBatteryDevices != ordered { nearbyBatteryDevices = ordered }
++        let remainingFailures = nearbyBLEReadFailures.subtracting(accepted.map(\.id))
++        if nearbyBLEReadFailures != remainingFailures { nearbyBLEReadFailures = remainingFailures }
+         scheduleNearbyBatteryCacheExpiration()
+     }
+ 
+```
+
+**File**: `Sources/StatusTrioCore/Monitoring/MobileBatteryController.swift` (modified, +15/-13)
+```diff
+@@ -61,8 +61,8 @@ final class MobileBatteryController: ObservableObject {
+         if claims.isEmpty {
+             updateLifecycle()
+             if !keepingResults && !isBackgroundRefreshEnabled {
+-                snapshots = []
+-                failures = []
++                if !snapshots.isEmpty { snapshots = [] }
++                if !failures.isEmpty { failures = [] }
+             }
+         }
+     }
+@@ -118,8 +118,8 @@ final class MobileBatteryController: ObservableObject {
+             cancelActiveWork()
+             expiryTask?.cancel()
+             expiryTask = nil
+-            snapshots = []
+-            failures = []
++            if !snapshots.isEmpty { snapshots = [] }
++            if !failures.isEmpty { failures = [] }
+             return
+         }
+         updateLifecycle()
+@@ -149,9 +149,9 @@ final class MobileBatteryController: ObservableObject {
+         cancelActiveWork()
+         expiryTask?.cancel()
+         expiryTask = nil
+-        snapshots = []
+-        failures = []
+-        isRefreshing = false
++        if !snapshots.isEmpty { snapshots = [] }
++        if !failures.isEmpty { failures = [] }
++        if isRefreshing { isRefreshing = false }
+     }
+ 
+     private var isEnabled: Bool { isReadingEnabled && isSurfaceVisible && !claims.isEmpty && !authorizedDeviceIDs.isEmpty }
+@@ -185,7 +185,7 @@ final class MobileBatteryController: ObservableObject {
+         readTask?.cancel()
+         readTask = nil
+         activeReadDemandIDs = []
+-        isRefreshing = false
++        if isRefreshing { isRefreshing = false }
+         refreshTask?.cancel()
+         refreshTask = nil
+     }
+@@ -207,7 +207,7 @@ final class MobileBatteryController: ObservableObject {
+         let selectedIDs = requestedIDs ?? effectiveReadIDs
+         guard !selectedIDs.isEmpty else { return }
+         activeReadDemandIDs = effectiveReadIDs
+-        isRefreshing = true
++        if !isRefreshing { isRefreshing = true }
+         readTask = Task { [weak self, reader] in
+             do {
+                 let result = try await reader.read(selectedIDs: selectedIDs)
+@@ -235,18 +235,20 @@ final class MobileBatteryController: ObservableObject {
+         let snapshots = result.snapshots.filter { requestedIdentities.contains($0.identity) }
+         readTask = nil
+         activeReadDemandIDs = []
+-        isRefreshing = false
+-        failures = result.failures.filter { failure in
++        if isRefreshing { isRefreshing = false }
++        let acceptedFailures = result.failures.filter { failure in
+             guard let deviceID = failure.deviceID else { return false }
+             return acceptedReadIDs.contains { $0.matchesHelperIdentifier(deviceID) }
+         }
++        if failures != acceptedFailures { failures = acceptedFailures }
+ 
+         if !snapshots.isEmpty {
+             var byIdentity = Dictionary(uniqueKeysWithValues: self.snapshots.map { ($0.identity, $0) })
+             for snapshot in snapshots {
+                 byIdentity[snapshot.identity] = snapshot
+             }
+-            self.snapshots = byIdentity.values.sorted { $0.identity < $1.identity }
++            let ordered = byIdentity.values.sorted { $0.identity < $1.identity }
++            if self.snapshots != ordered { self.snapshots = ordered }
+         }
+         for snapshot in snapshots {
+             guard let parentID = snapshot.parentID else { continue }
+@@ -345,7 +347,7 @@ final class MobileBatteryController: ObservableObject {
+     private func pruneExpiredSnapshots() {
+         let now = clock()
+         let fresh = snapshots.filter { now < $0.observedAt.addingTimeInterval(Self.cacheLifetime) }
+-        if fresh.count != snapshots.count { snapshots = fresh }
++        if fresh != snapshots { snapshots = fresh }
+     }
+ 
  }
- 
- @MainActor
 ```
 
-**File**: `Tests/StatusTrioCoreTests/PanelPresentationMapperTests.swift` (modified, +48/-3)
+**File**: `Sources/StatusTrioCore/Presentation/Panel/StatusPanelViewModel.swift` (modified, +2/-1)
 ```diff
-@@ -441,7 +441,7 @@ final class PanelPresentationMapperTests: XCTestCase {
-                 localIPAddress: "192.168.1.20",
-                 localization: localization
+@@ -1506,11 +1506,12 @@ final class StatusPanelViewModel: ObservableObject {
+             publishAudioInput(mapInput(store.liveInput))
+         }
+         if isVisible(.brightness) {
+-            brightness = BrightnessPanelMapper.map(
++            let next = BrightnessPanelMapper.map(
+                 store.popupSnapshot.brightness,
+                 localization: localization,
+                 hiddenDisplayIDs: settings.hiddenBrightnessDisplayIDs
              )
--            XCTAssertEqual(row.title, "Connected")
-+            XCTAssertEqual(row.title, "Connected · 192.168.1.20")
-             XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
-             XCTAssertNil(row.measurements)
-             XCTAssertEqual(row.accessibilityValue, "")
-@@ -549,11 +549,56 @@ final class PanelPresentationMapperTests: XCTestCase {
-             localization: localization
-         )
++            if brightness != next { brightness = next }
+         }
+         if isVisible(.inputSource) {
+             publishInputSource(
+```
+
+**File**: `Sources/StatusTrioCore/Store/SystemStatusStore.swift` (modified, +2/-2)
+```diff
+@@ -1965,11 +1965,11 @@ final class SystemStatusStore: ObservableObject {
+                 // user is currently scrolling.
+                 var reconciled = value
+                 reconciled.scalar = pending
+-                liveInput = reconciled
++                if liveInput != reconciled { liveInput = reconciled }
+                 return
+             }
+         }
+-        liveInput = value
++        if liveInput != value { liveInput = value }
+     }
  
--        XCTAssertEqual(row.title, "Connected")
-+        XCTAssertEqual(row.title, "Connected · 192.168.1.20")
-         XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
+     /// Starts and stops the wired link read.
+```
+
+**File**: `Tests/StatusTrioCoreTests/AppleDeviceDiscoveryControllerTests.swift` (modified, +27/-1)
+```diff
+@@ -35,6 +35,30 @@ final class AppleDeviceDiscoveryControllerTests: XCTestCase {
+         await reader.finishAll()
+     }
+ 
++    /// A periodic cycle must not empty the rows while it runs: the panel read
++    /// that as the Apple-device list flashing once a minute.
++    func testPeriodicCycleKeepsTheRowsUntilItsResultLands() async {
++        let reader = ControlledMobileBatteryReader()
++        let controller = AppleDeviceDiscoveryController(reader: reader)
++        controller.request("foreground-summary")
++        controller.setEnabled(true)
++        await waitUntil { await reader.discoveryCount == 1 }
++        await reader.completeDiscovery(0, with: [candidate(id: "phone-1", model: "iPhone18,1")])
++        await waitUntil { controller.candidates.count == 1 }
++
++        controller.refresh()
++        await waitUntil { await reader.discoveryCount == 2 }
 +        XCTAssertEqual(
-+            row.accessibilityLabel,
-+            "Connected · 192.168.1.20, Allow location to show Wi-Fi name"
++            controller.candidates.count, 1,
++            "A periodic cycle keeps the last answer on screen until the new one lands"
 +        )
-         XCTAssertEqual(row.intent, .requestWiFiNameAccess)
-     }
- 
-+    func testWiFiNamePermissionKeepsTheConnectionStateWhenNoAddressIsShown() {
-+        let localization = makeLocalization(.english)
-+        let row = PanelPresentationMapper.network(
-+            wifi: WiFiStatus(
-+                state: .connected,
-+                rssi: -58,
-+                nameAccess: .notDetermined,
-+                band: .fiveGHz
-+            ),
-+            connection: .wifi,
-+            wired: nil,
-+            isConstrained: false,
-+            isResolvingName: false,
-+            localization: localization
-+        )
-+
-+        XCTAssertEqual(row.title, "Connected")
-+        XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
++        await reader.completeDiscovery(1, with: [candidate(id: "phone-1", model: "iPhone18,1")])
++        await waitUntil { !controller.isDiscovering }
++        XCTAssertEqual(controller.candidates.count, 1)
++        controller.stop()
++        await reader.finishAll()
 +    }
 +
-+    func testWiFiNamePermissionAppendsTheAddressBehindTheLocalizedState() {
-+        let localization = makeLocalization(.simplifiedChinese)
-+        let row = PanelPresentationMapper.network(
-+            wifi: WiFiStatus(
-+                state: .connected,
-+                rssi: -58,
-+                nameAccess: .denied,
-+                band: .fiveGHz
-+            ),
-+            connection: .wifi,
-+            wired: nil,
-+            isConstrained: false,
-+            isResolvingName: false,
-+            localIPAddress: "192.168.1.23",
-+            localization: localization
-+        )
-+
-+        XCTAssertEqual(row.title, "已连接 · 192.168.1.23")
-+        XCTAssertEqual(row.intent, .locationSettings)
-+    }
-+
-     func testWiFiLocationSettingsActionSwapsTheLinesAndKeepsTheConnectionState() {
-         let localization = makeLocalization(.english)
-         let row = PanelPresentationMapper.network(
-@@ -571,7 +616,7 @@ final class PanelPresentationMapperTests: XCTestCase {
-             localization: localization
-         )
+     func testForegroundClaimRequiresEnabledMasterAndNeverReadsBattery() async {
+         let reader = ControlledMobileBatteryReader()
+         let controller = AppleDeviceDiscoveryController(reader: reader)
+@@ -102,7 +126,9 @@ final class AppleDeviceDiscoveryControllerTests: XCTestCase {
+         controller.refresh()
  
--        XCTAssertEqual(row.title, "Connected")
-+        XCTAssertEqual(row.title, "Connected · 192.168.1.20")
-         XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
-         XCTAssertEqual(row.intent, .locationSettings)
-     }
+         XCTAssertGreaterThan(controller.discoveryGeneration, firstGeneration)
+-        XCTAssertTrue(controller.candidates.isEmpty)
++        // The rows stay up until the new cycle lands: emptying them here made
++        // the Apple-device list flash on every periodic cycle.
++        XCTAssertEqual(controller.candidates.count, 1)
+         controller.setEnabled(false)
+         controller.stop()
+         await reader.finishAll()
 ```
 
 ---
 
-### Incident Patch 2: `811d5416` (2026-11-28)
-**Commit Message**: fix(panel): 未授权定位时仍显示内网 IP (#404)
+### Incident Patch 2: `4fe39649` (2026-12-02)
+**Commit Message**: fix(bluetooth): publish the report and the accessory levels as one map
 
-定位权限只影响 Wi-Fi 名称；内网 IP 来自 getifaddrs，不应被一起隐藏。
-无权限分支把 IP 追加到连接状态标题后（已连接 · IP），副标题仍为授权提示，
-VoiceOver 通过标题标签读到 IP。附中英文与空地址测试。
+A level read published the report first and let the accessory power source add
+the levels it carries a few milliseconds later. For a device the report cannot
+describe (the mouse whose 45% only the accessory source knows) that took the
+level off its row and put it back — a flash at panel-open speed, and one that
+also fed the battery-first row ranking.
 
-**File**: `Sources/StatusTrioCore/Presentation/Panel/PanelPresentationMapper.swift` (modified, +6/-1)
+The read now asks the second source first and publishes once: the merged map when
+it answers, the report alone when it does not. A 250 ms deadline keeps a stuck
+accessory read from holding the list back, a superseded read drops its pending
+merge, and a failed report still publishes its failure line.
+
+**File**: `Sources/StatusTrioCore/Monitoring/BluetoothDeviceController.swift` (modified, +95/-57)
 ```diff
-@@ -523,7 +523,12 @@ enum PanelPresentationMapper {
-         let measurements: String?
-         let intent: PanelSummaryIntent
-         if permissionHidesName {
--            title = wifiSubtitle(wifi, localization: localization)
-+            // The local address comes from getifaddrs and needs no Location
-+            // permission, so withholding the name must not hide it too (#404).
-+            // It trails the connection state because the first line is the row
-+            // label, and the second line stays the access invitation.
-+            let connectionState = wifiSubtitle(wifi, localization: localization)
-+            title = NetworkRowSubtitle.appending(localIPAddress, to: connectionState) ?? connectionState
-             subtitle = localization.string(.wifiSummaryNameAccessHint)
-             measurements = nil
-             intent = wifi.nameAccess == .denied || wifi.nameAccess == .restricted
-```
-
-**File**: `Sources/StatusTrioCore/UI/NetworkRowSubtitle.swift` (modified, +16/-0)
-```diff
-@@ -25,6 +25,22 @@ enum NetworkRowSubtitle {
-         }
-     }
- 
-+    /// Trails an address behind text that already names the link state.
-+    static func appending(_ suffix: String?, to text: String?) -> String? {
-+        let text = nonEmpty(text)
-+        let suffix = nonEmpty(suffix)
-+        switch (text, suffix) {
-+        case let (text?, suffix?):
-+            return text + separator + suffix
-+        case let (text?, nil):
-+            return text
-+        case let (nil, suffix?):
-+            return suffix
-+        case (nil, nil):
-+            return nil
-+        }
-+    }
-+
-     private static func nonEmpty(_ value: String?) -> String? {
-         guard let value, !value.isEmpty else { return nil }
-         return value
-```
-
-**File**: `Tests/StatusTrioCoreTests/LocalIPTests.swift` (modified, +11/-0)
-```diff
-@@ -91,6 +91,17 @@ final class NetworkRowSubtitleTests: XCTestCase {
-         XCTAssertNil(NetworkRowSubtitle.prepending(nil, to: nil))
-         XCTAssertNil(NetworkRowSubtitle.prepending("", to: ""))
-     }
-+
-+    func testTheAddressTrailsTheConnectionState() {
-+        XCTAssertEqual(
-+            NetworkRowSubtitle.appending("192.168.1.20", to: "Connected"),
-+            "Connected · 192.168.1.20"
-+        )
-+        XCTAssertEqual(NetworkRowSubtitle.appending(nil, to: "Connected"), "Connected")
-+        XCTAssertEqual(NetworkRowSubtitle.appending("", to: "Connected"), "Connected")
-+        XCTAssertEqual(NetworkRowSubtitle.appending("192.168.1.20", to: nil), "192.168.1.20")
-+        XCTAssertNil(NetworkRowSubtitle.appending(nil, to: nil))
-+    }
+@@ -312,6 +312,7 @@ final class CoreBluetoothStateMonitor: NSObject, @preconcurrency CBCentralManage
  }
  
+ 
++
  @MainActor
+ final class BluetoothDeviceController: ObservableObject {
+     @Published private(set) var devices: [BluetoothDevice] = []
+@@ -398,6 +399,12 @@ final class BluetoothDeviceController: ObservableObject {
+     /// described. A demand inside the throttle window is skipped only while both
+     /// still match what is on screen: a device that joined or left is something
+     /// that read cannot vouch for.
++    /// Identifies the accessory merge in flight so its answer, its deadline, and
++    /// a newer read cannot publish each other's maps.
++    private var accessoryMergeID: UInt64 = 0
++    /// How long a level read waits for the second source before publishing what
++    /// the report carries on its own.
++    private let accessoryMergeDeadline: Duration
+     private var lastBatteryReadCompletedAt: Date?
+     private var lastBatteryReadConnectedAddresses: Set<String> = []
+     /// Whether that read ran with the summary surface on screen. The summary is
+@@ -634,6 +641,7 @@ final class BluetoothDeviceController: ObservableObject {
+         nearbyBatteryScanner: (any BluetoothLEBatteryScanning)? = nil,
+         batteryLevelCacheLifetime: TimeInterval = BluetoothDeviceController.defaultBatteryLevelCacheLifetime,
+         batteryReadThrottle: TimeInterval = BluetoothDeviceController.defaultBatteryReadThrottle,
++        accessoryMergeDeadline: Duration = .milliseconds(250),
+         now: @escaping @Sendable () -> Date = Date.init,
+     ) {
+         self.worker = worker
+@@ -648,6 +656,7 @@ final class BluetoothDeviceController: ObservableObject {
+         self.safetyNetSleep = safetyNetSleep
+         self.batteryLevelCacheLifetime = batteryLevelCacheLifetime
+         self.batteryReadThrottle = batteryReadThrottle
++        self.accessoryMergeDeadline = accessoryMergeDeadline
+         self.now = now
+         // The default bag reaches the same centers the controller was given, so
+         // an injected `NotificationCenter` keeps driving the controller.
+@@ -1414,28 +1423,32 @@ final class BluetoothDeviceController: ObservableObject {
+                 // state from a report that carries no level for any device: the
+                 // panel reports it once instead of staying silent.
+                 let connectedLevels = levels.map { self.connectedBatteryLevels($0) }
+-                let failed = levels == nil
+-                if self.batteryLevelsReadFailed != failed {
+-                    self.batteryLevelsReadFailed = failed
+-                }
+-                let published = connectedLevels ?? [:]
+-                if self.batteryLevels != published {
+-                    self.batteryLevels = published
+-                }
+-                self.batteryLevelsUpdatedAt = failed ? nil : self.now()
+-                self.hasCompletedBatteryRead = true
+-                if levels == nil {
+-                    // A failed read proves the cache is not what the system
+-                    // currently reports, so it must not be drawn on the next open.
+-                    self.invalidateBatteryLevelCache()
++                // Publish once. The report lands in two parts for the devices
++                // it cannot describe — the primary levels, then the accessory
++                // power source's — and publishing the first part alone took a
++                // level off a row for a few frames before the second part put it
++                // back. The second source is asked first instead, with a short
++                // deadline so a source that never answers cannot hold the list
++                // back.
++                let needsAccessory = self.accessoryBatteryReader != nil
++                    && BluetoothBatteryLevelFallback.isNeeded(
++                        levels: connectedLevels,
++                        devices: self.devices,
++                        needsChargingState: self.hasBluetoothSummarySurface
++                    )
++                if needsAccessory {
++                    self.startAccessoryMerge(
++                        request: request,
++                        primary: connectedLevels,
++                        readFailed: levels == nil
++                    )
+                 } else {
+-                    self.recordBatteryLevelCache(connectedLevels)
+-                    self.recordBatteryReadCompletion()
++                    self.publishBatteryRead(
++                        connectedLevels,
++                        readFailed: levels == nil,
++                        observedAt: self.now()
++                    )
+                 }
+-                // The primary source is published first and on its own. The
+-                // second source is an addition to it, never a precondition for
+-                // it, so a read that never answers cannot hold the list back.
+-                self.readAccessoryLevelsIfNeeded(request: request, levels: connectedLevels)
+             }
+         }
+   
 ```
 
-**File**: `Tests/StatusTrioCoreTests/PanelPresentationMapperTests.swift` (modified, +48/-3)
+**File**: `docs/bluetooth-status.md` (modified, +15/-0)
 ```diff
-@@ -441,7 +441,7 @@ final class PanelPresentationMapperTests: XCTestCase {
-                 localIPAddress: "192.168.1.20",
-                 localization: localization
-             )
--            XCTAssertEqual(row.title, "Connected")
-+            XCTAssertEqual(row.title, "Connected · 192.168.1.20")
-             XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
-             XCTAssertNil(row.measurements)
-             XCTAssertEqual(row.accessibilityValue, "")
-@@ -549,11 +549,56 @@ final class PanelPresentationMapperTests: XCTestCase {
-             localization: localization
-         )
+@@ -277,6 +277,21 @@ report keeps its line under the list unless the second source actually supplied
+ level, so a report that failed outright is never quietly replaced by a partial
+ answer.
  
--        XCTAssertEqual(row.title, "Connected")
-+        XCTAssertEqual(row.title, "Connected · 192.168.1.20")
-         XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
-+        XCTAssertEqual(
-+            row.accessibilityLabel,
-+            "Connected · 192.168.1.20, Allow location to show Wi-Fi name"
-+        )
-         XCTAssertEqual(row.intent, .requestWiFiNameAccess)
-     }
++### The report and the second source are published together
++
++A level read used to publish the report first and let the second source add what
++it carried a few milliseconds later. For a device the report cannot describe — the
++mouse whose reading only the accessory source has — that briefly took the level
++off a row and put it back: at panel-open speed it read as a flash, and the
++battery-first row ranking moved the row with it. The read now asks the second
++source first and publishes one map when it answers.
++
++The wait is bounded (`BluetoothDeviceController`'s 250 ms accessory-merge
++deadline): a second source that never answers publishes the report on its own, so
++a stuck accessory read still cannot hold the list back. A read that is superseded
++by a newer one drops its pending merge, and a failed report still publishes its
++failure line.
++
+ ## Levels refresh on the system's own notifications
  
-+    func testWiFiNamePermissionKeepsTheConnectionStateWhenNoAddressIsShown() {
-+        let localization = makeLocalization(.english)
-+        let row = PanelPresentationMapper.network(
-+            wifi: WiFiStatus(
-+                state: .connected,
-+                rssi: -58,
-+                nameAccess: .notDetermined,
-+                band: .fiveGHz
-+            ),
-+            connection: .wifi,
-+            wired: nil,
-+            isConstrained: false,
-+            isResolvingName: false,
-+            localization: localization
-+        )
-+
-+        XCTAssertEqual(row.title, "Connected")
-+        XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
-+    }
-+
-+    func testWiFiNamePermissionAppendsTheAddressBehindTheLocalizedState() {
-+        let localization = makeLocalization(.simplifiedChinese)
-+        let row = PanelPresentationMapper.network(
-+            wifi: WiFiStatus(
-+                state: .connected,
-+                rssi: -58,
-+                nameAccess: .denied,
-+                band: .fiveGHz
-+            ),
-+            connection: .wifi,
-+            wired: nil,
-+            isConstrained: false,
-+            isResolvingName: false,
-+            localIPAddress: "192.168.1.23",
-+            localization: localization
-+        )
-+
-+        XCTAssertEqual(row.title, "已连接 · 192.168.1.23")
-+        XCTAssertEqual(row.intent, .locationSettings)
-+    }
-+
-     func testWiFiLocationSettingsActionSwapsTheLinesAndKeepsTheConnectionState() {
-         let localization = makeLocalization(.english)
-         let row = PanelPresentationMapper.network(
-@@ -571,7 +616,7 @@ final class PanelPresentationMapperTests: XCTestCase {
-             localization: localization
-         )
- 
--        XCTAssertEqual(row.title, "Connected")
-+        XCTAssertEqual(row.title, "Connected · 192.168.1.20")
-         XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
-         XCTAssertEqual(row.intent, .locationSettings)
-     }
+ Every monitored connection event advances the connection generation before
 ```
 
 ---
 
-### Incident Patch 3: `985be9c1` (2026-11-28)
-**Commit Message**: revert: 撤回误合并的菜单栏实例功能
+### Incident Patch 3: `4d7f3d30` (2026-12-02)
+**Commit Message**: fix(bluetooth): keep the last rows and levels through a close and a connection event
 
-**File**: `.agents/skills/brainstorming/SKILL.md` (modified, +38/-60)
+Reopening the panel blanked the battery rows until a fresh read landed. The log
+showed why: the connection notification that registering fires advanced the
+event handler straight after the open, and that handler cleared the levels, while
+the store's demand reconcile ran a release right after the claim and cleared the
+rows again.
+
+- A released claim, a stopped monitoring session, and a connection event no
+  longer take the reading off screen. They stop and invalidate the read (the gate
+  still drops a completion from the previous snapshot) but keep what is drawn:
+  the reopened panel would redraw exactly that. The rows are kept the same way,
+  so nothing is dropped only to be rebuilt from the cache.
+- What a surface may draw is now aged at draw time
+  (`displayableBatteryLevels`, thirty minutes) instead of by clearing the stored
+  map. A failed read still withdraws it.
+- Turning "show battery levels" off is a display policy: the view passes an empty
+  map and stops claiming, while the reading stays for the next time it is on.
+- Docs and the tests that pinned the old clear-on-claim rule follow the n
+
+**File**: `Sources/StatusTrioCore/Monitoring/BluetoothDeviceController.swift` (modified, +31/-9)
 ```diff
-@@ -31,10 +31,6 @@ Before you start implementing, you must, in order:
- 3. Get their approval of that doc.
- 4. Invoke the superpowers:writing-plans skill.
+@@ -368,7 +368,6 @@ final class BluetoothDeviceController: ObservableObject {
+     /// draws its cached device rows with this, so a row and its level arrive in
+     /// the same paint instead of the level trailing the row by a frame or a read.
+     var displayableBatteryLevels: [String: BluetoothBatteryLevel] {
+-        guard batteryLevels.isEmpty else { return batteryLevels }
+         guard !batteryLevelsReadFailed else { return [:] }
+         switch availability {
+         case .idle, .initializing, .available:
+@@ -377,6 +376,12 @@ final class BluetoothDeviceController: ObservableObject {
+              .poweredOff, .unavailable, .failed:
+             return [:]
+         }
++        if !batteryLevels.isEmpty {
++            // The published map outlives the claim that read it, so it is aged
++            // against the same window as the remembered one.
++            guard let observedAt = batteryLevelsUpdatedAt,
++                  now().timeIntervalSince(observedAt) <= batteryLevelCacheLifetime else { return [:] }
++        }
+         guard let readAt = cachedBatteryLevelsReadAt,
+               now().timeIntervalSince(readAt) <= batteryLevelCacheLifetime else { return [:] }
+         let connected = connectedAddressesForRead
+@@ -865,11 +870,16 @@ final class BluetoothDeviceController: ObservableObject {
+         }
+         invalidateDeviceRead()
+         stopNearbyBatteryScanner(clearResults: true)
+-        clearBatteryLevels()
++        // The level stays: it is the same in-memory reading the reopened panel
++        // would draw a moment later, and blanking here is what made every
++        // reopen wait for a fresh read. `displayableBatteryLevels` ages it.
++        invalidateBatteryReadKeepingLevels()
+         clearDeviceActions()
+-        devices = []
+-        hasLoadedDevices = false
+-        batteryLevelsReadFailed = false
++        // The rows stay too. They are the same in-memory list the reopened panel
++        // would draw, and dropping them only to redraw an identical list from the
++        // cache is what made the section flash on every reopen. The next read
++        // replaces them only if it differs, and a radio that went away still
++        // clears them below (`receiveSystemState`).
+         nearbyBLEDiscoveryRequests.removeAll()
+         visibleNearbyBLERequests.removeAll()
+         nearbyBatteryCacheExpirationTask?.cancel()
+@@ -1261,8 +1271,11 @@ final class BluetoothDeviceController: ObservableObject {
+             return
+         }
+         batteryLevelsEnabled = enabled
+-        // Levels read for a released claim must not outlive it.
+-        clearBatteryLevels()
++        // The last level stays on screen through a released claim. It is the same
++        // in-memory reading the panel is about to redraw, and blanking it here is
++        // what made every reopen wait for a fresh read. `displayableBatteryLevels`
++        // ages it; a device that left is pruned by the next device list.
++        invalidateBatteryReadKeepingLevels()
+         // The registration follows the claim: it is only worth holding while a
+         // surface is actually showing levels.
+         updateAccessoryBatteryEvents()
+@@ -1510,6 +1523,16 @@ final class BluetoothDeviceController: ObservableObject {
+         }
+     }
  
--If nothing is open when you write your first message and there's one
--sensible way, steps 1 to 3 happen in that message (see Your First
--Message).
++    /// Advances the read gate so a completion from the previous snapshot cannot
++    /// publish, without taking the level off screen. A connection change is the
++    /// system's cue to re-read, not a reason to blank the rows while it does:
++    /// the fresh device list decides which levels still apply, and a device that
++    /// really left is pruned by the connected filter on the way through.
++    private func invalidateBatteryReadKeepingLevels() {
++        _ = batteryRequestGate.advance()
++        if batteryLevelsReadFailed { batteryLevelsReadFailed = false }
++    }
++
+     private func clearBatteryLevels() {
+         let stack = Thread.callStackSymbols.prefix(4).joined(separator: " | ")
+         BluetoothBatteryRepaintDiagnostics.log("clear published=\(batteryLevels.count) cache=\(cachedBatteryLevels.count) stack=\(stack)")
+@@ -2200,8 +2223,7 @@ final class BluetoothDeviceController: ObservableObject {
+         // a second event in one burst must still clear, and a warm claim must not
+         // restart a read against the pre-change device list.
+         connectionGeneration &+= 1
+-        clearBatteryLevels()
+-        invalidateBatteryLevelCache()
++        invalidateBatteryReadKeepingLevels()
+         // The system just said the device set changed; the read that follows the
+         // debounce is not a redundant reopen, so the throttle window is not its to obey.
+         forcesNextBatteryRead = true
+```
+
+**File**: `Sources/StatusTrioCore/UI/BluetoothStatusView.swift` (modified, +13/-2)
+```diff
+@@ -311,7 +311,7 @@ struct BluetoothStatusView: View {
+                 } else {
+                     BluetoothDeviceList(
+                         devices: displayedDevices,
+-                        batteryLevels: controller.displayableBatteryLevels.merging(appleProjection.batteryLevels, uniquingKeysWith: { _, apple in apple }),
++                        batteryLevels: rowBatteryLevels,
+                         nearbyReadingsByID: Dictionary(controller.nearbyBatteryDevices.map { ($0.id, $0) }, uniquingKeysWith: { old, new in
+                             new.lastUpdated >= old.lastUpdated ? new : old
+                         }),
+@@ -610,11 +610,22 @@ struct BluetoothStatusView: View {
+         return "\(showsBatteryLevels)-\(controller.hasLoadedDevices)-\(controller.availability)-\(names)"
+     }
+ 
++    /// The levels the rows draw. The setting is a display policy, not a data
++    /// policy: the controller keeps the last reading in memory so a reopen does
++    /// not wait on a read, and switching it off empties the rows here.
++    private var rowBatteryLevels: [String: BluetoothBatteryLevel] {
++        guard showsBatteryLevels else { return [:] }
++        return controller.displayableBatteryLevels.merging(
++            appleProjection.batteryLevels,
++            uniquingKeysWith: { _, apple in apple }
++        )
++    }
++
+     private var summaryPresentation: BluetoothSummary {
+         BluetoothSummary.presentation(
+             availability: effectiveAvailability,
+             devices: displayedDevices,
+-            batteryLevels: controller.displayableBatteryLevels
++            batteryLevels: rowBatteryLevels
+         )
+     }
+ 
+```
+
+**File**: `Tests/StatusTrioCoreTests/BluetoothBatteryControllerTests.swift` (modified, +27/-26)
+```diff
+@@ -36,7 +36,9 @@ struct BluetoothBatteryControllerTests {
+         #expect(batteryReader.readCount == 1)
+ 
+         controller.releaseBatteryLevels("test")
+-        #expect(controller.batteryLevels.isEmpty)
++        // The assertion that mattered is that the read stops; the level it
++        // already published stays on screen and ages out on its own.
++        #expect(controller.batteryLevels.count == 1)
+         #expect(batteryReader.readCount == 1)
+ 
+         controller.deactivate()
+@@ -132,7 +134,9 @@ struct BluetoothBatteryControllerTests {
+ 
+         controller.releaseBatteryLevels("test")
+ 
+-        #expect(controller.batteryLevels.isEmpty)
++        // The claim release stops the read; the level it published stays for the
++        // next surface that shows the row (the display ages it, not the claim).
++        #expect(controller.batteryLevels.count == 1)
+         #expect(batteryReader.readCount == 1)
+     }
+ 
+@@ -505,7 +509,7 @@ struct BluetoothBatteryLevelCacheTests {
+ 
+         controller.releaseBatteryLevels("summary")
+         controller.releaseTransientState()
+-        #expect(controller.batteryLevels.isEmpty)
++        #expect(controller.batteryLevels.count == 1, "The close keeps the level it just drew")
+         #expect(controller.cachedBatteryLevels.count == 1)
+ 
+         clock.advance(by: 5 * 60)
+@@ -517,12 +521,11 @@ struct BluetoothBatteryLevelCacheTests {
+         #expect(batteryReader.readCount == 2)
+         #expect(controller.batteryLevelsUpdatedAt != clock.now, "The painted date is the cached read's")
+ 
+-        // The device read landing starts its own level read; let it own the
+-        // pending completion before answering, or the answer is superseded.
+-        await waitUntil { controller.hasLoadedDevices && controller.devices.count == 1 }
++        // The level is already on screen; the reopen's read only refreshes it.
++        await waitUntil { batteryReader.readCount >= 2 }
+         batteryReader.finish(with: makeLevels())
+-        await waitUntil { controller.batteryLevelsUpdatedAt == clock.now }
+-        #expect(controller.batteryLevels[key]?.right == 80)
++        await waitUntil { controller.batteryLevels[key]?.right == 80 }
++        #expect(controller.hasCompletedBatteryRead)
+     }
+ 
+     /// Closing the panel stops monitoring, and the reopened panel's claim arrives
+@@ -545,7 +548,7 @@ struct BluetoothBatteryLevelCacheTests {
+         controller.releaseBatteryLevels("summary")
+         controller.releaseTransientState()
+         #expect(controller.cachedBatteryLevels.count == 1)
+-        #expect(!controller.batteryLevels.isEmpty == false)
++        #expect(controller.batteryLevels.count == 1, "The close keeps the level it drew")
+ 
+         // The claim arrives first; activation only follows the next device read.
+         controller.requestBatteryLevels("summary")
+@@ -556,9 +559,9 @@ struct BluetoothBatteryLevelCacheTests {
+ 
+     /// The popover's content view is retained after close, so its disappear hook
+     /// can be skipped and the battery claim survives the reopen with another
+-    /// activation keeping the controller on. The repaint must not depend on the
+-    /// claim count dropping to zero: that path never runs here.
+-    @Test func aClaimThatSurvivedTheCloseStillPaintsTheCache() async {
++    /// activation keeping the controller on. A close must not take the level
++    /// off screen in the first place: that leave was the blank on every reopen.
++    @Test func aCloseKeepsTheLevelItJustDrew() async {
+         let batteryReader = BlockingBluetoothBatteryReader()
+         let clock = BluetoothBatteryTestClock()
+         let controller = makeController(
+@@ -580,14 +583,15 @@ struct BluetoothBatteryLevelCacheTests {
+ 
+         controller.releaseVisibleSurface(BluetoothDeviceController.bluetoothSummarySurfaceToken)
+         controller.releaseTransientState()
+-        #expect(controller.batteryLevels.isEmpty)
+-        #expect(controller.cachedBatteryLevels.count == 1, "cache kept across the close")
+-        #expect(controller.cachedBatteryLevelsReadAt != nil)
++        // The level is not taken off screen by the close: it is the same
++        // in-memory reading the reopened panel would draw a moment later.
++        #expect(controller.batteryLevels[key]?.left == 85, "The close keeps the level it just drew")
++        #expect(controller.cachedBatteryLevels.count == 1)
+         #expect(controller.isBatteryLevelsRequested, "The skipped disappear hook left the claim set")
+ 
+         controller.holdVisibleSurface(BluetoothDeviceController.bluetoothSummarySurfaceToken)
+         controller.requestBatteryLevels("summary")
+-        #expect(controller.batteryLevels[key]?.left == 85, "The reopen paints the last read at once")
++        #expect(controller.batteryLevels[key]?.left == 85, "The reopen has nothing to wait for")
+         #expect(controller.hasCompletedBatteryRead)
+         controller.deactivate()
+         controller.releaseActivation("settings")
+@@ -643,9 +647,9 @@ str
+```
+
+**File**: `Tests/StatusTrioCoreTests/BluetoothBatteryLevelHandoffTests.swift` (modified, +7/-7)
+```diff
+@@ -64,9 +64,10 @@ final class BluetoothBatteryLevelHandoffTests: XCTestCase {
+ 
+     /// The setting can change while the summary stays on screen, and then the
+     /// row's `onDisappear` never runs. The claim has to be dropped where the
+-    /// change arrives: otherwise the read keeps running and the level the user
+-    /// just switched off stays on screen until they visit another page and come
+-    /// back.
++    /// change arrives: otherwise the read keeps running for a row that is no
++    /// longer showing levels. The reading itself stays in memory — the row hides
++    /// it here (the view's `rowBatteryLevels`), so switching the setting back on
++    /// does not wait for a read.
+     func testTurningTheSettingOffReleasesTheSummaryClaimImmediately() async {
+         let batteryReader = HandoffBatteryReader()
+         let controller = BluetoothDeviceController(
+@@ -97,10 +98,9 @@ final class BluetoothBatteryLevelHandoffTests: XCTestCase {
+             controller.isBatteryLevelsRequested,
+             "the row kept reading after the setting was switched off"
+         )
+-        XCTAssertTrue(
+-            controller.batteryLevels.isEmpty,
+-            "levels outlived the claim that asked for them"
+-        )
++        // Withdrawn from the row rather than from memory: the view returns an
++        // empty map when the setting is off, and the next open is instant.
++        XCTAssertEqual(controller.batteryLevels.count, 1)
+ 
+         // Back on: the row claims again, so the level returns without a detour
+         // through the detail page.
+```
+
+**File**: `Tests/StatusTrioCoreTests/BluetoothConnectionEventTests.swift` (modified, +7/-4)
+```diff
+@@ -54,7 +54,9 @@ final class BluetoothConnectionEventTests: XCTestCase {
+         rig.events.emit()
+         let received = await rig.sleeper.waitForCallCount(1, timeout: .seconds(2))
+         XCTAssertTrue(received)
+-        XCTAssertTrue(rig.controller.batteryLevels.isEmpty)
++        // The event re-reads; it no longer blanks the row it already drew. Only
++        // the read gate is invalidated, so a late completion cannot publish.
++        XCTAssertFalse(rig.controller.batteryLevels.isEmpty)
+         let reads = rig.battery.readCount
+         rig.controller.requestBatteryLevels("battery")
+         XCTAssertEqual(rig.battery.readCount, reads, "old devices must not warm a new battery read")
+@@ -107,9 +109,10 @@ final class BluetoothConnectionEventTests: XCTestCase {
+         await waitUntil { !rig.controller.batteryLevels.isEmpty }
+ 
+         rig.events.emit()
+-        // Clearing is synchronous in the event handler; the wait only lets the
+-        // MainActor task that carries the notification run.
+-        await waitUntil { rig.controller.batteryLevels.isEmpty }
++        // The event handler advances the read gate on the MainActor task that
++        // carries the notification; the level it drew stays on screen.
++        await settle()
++        XCTAssertFalse(rig.controller.batteryLevels.isEmpty)
+         let reads = rig.battery.readCount
+         rig.controller.requestBatteryLevels("battery")
+         XCTAssertEqual(rig.battery.readCount, reads, "the second event must invalidate even while a refresh is scheduled")
+```
+
+**File**: `Tests/StatusTrioCoreTests/BluetoothDemandLifecycleTests.swift` (modified, +18/-8)
+```diff
+@@ -390,8 +390,10 @@ final class BluetoothDemandLifecycleTests: XCTestCase {
+         let preferencesBefore = serializedPreferences(fixture.suite.defaults)
+ 
+         fixture.settings.setBluetoothNetworkIconDevice(address: nil, symbolName: nil)
+-        await waitUntil { fixture.store.bluetoothDevices.devices.isEmpty }
++        await waitUntil { fixture.stateMonitor.stopCount == 1 }
+ 
++        // The rows are kept for the next open; only the monitoring stops.
++        XCTAssertEqual(fixture.store.bluetoothDevices.devices.count, 1)
+         XCTAssertEqual(fixture.stateMonitor.stopCount, 1)
+         XCTAssertEqual(fixture.cache.storedEntryCount, 0)
+         XCTAssertTrue(
+@@ -408,9 +410,9 @@ final class BluetoothDemandLifecycleTests: XCTestCase {
+             )
+         ]))
+         await settle()
+-        XCTAssertTrue(
+-            fixture.store.bluetoothDevices.devices.isEmpty,
+-            "a completion from the released read must not repopulate cleared state"
++        XCTAssertFalse(
++            fixture.store.bluetoothDevices.devices.contains { $0.id == "STALE" },
++            "a completion from the released read must not repopulate state"
+         )
+         fixture.store.stop()
+     }
+@@ -434,14 +436,19 @@ final class BluetoothDemandLifecycleTests: XCTestCase {
+         XCTAssertEqual(fixture.store.bluetoothDevices.cachedDevices, [device])
+ 
+         fixture.store.setPopoverVisible(false)
+-        await waitUntil { fixture.store.bluetoothDevices.devices.isEmpty }
++        await waitUntil { fixture.stateMonitor.stopCount == 1 }
+ 
+         XCTAssertEqual(
+             fixture.store.bluetoothDevices.cachedDevices,
+             [device],
+             "The last read stays in memory so a reopen can draw its rows immediately"
+         )
+-        XCTAssertFalse(fixture.store.bluetoothDevices.hasLoadedDevices)
++        XCTAssertEqual(
++            fixture.store.bluetoothDevices.devices,
++            [device],
++            "and the rows themselves stay on screen instead of being dropped and redrawn"
++        )
++        XCTAssertTrue(fixture.store.bluetoothDevices.hasLoadedDevices)
+         fixture.store.stop()
+     }
+ 
+@@ -572,8 +579,11 @@ final class BluetoothDemandLifecycleTests: XCTestCase {
+         XCTAssertEqual(fixture.store.bluetoothDevices.devices.count, 1)
+ 
+         fixture.store.setIconBluetoothDemand(false)
+-        await waitUntil { fixture.store.bluetoothDevices.devices.isEmpty }
+-        XCTAssertEqual(fixture.store.bluetoothDevices.availability, .idle)
++        await waitUntil { fixture.store.bluetoothDevices.availability == .idle }
++        XCTAssertEqual(
++            fixture.store.bluetoothDevices.devices.count, 1,
++            "The rows stay for the next open; only the demand stops"
++        )
+         fixture.store.stop()
+     }
+ 
+```
+
+**File**: `docs/bluetooth-status.md` (modified, +40/-30)
+```diff
+@@ -279,15 +279,21 @@ answer.
+ 
+ ## Levels refresh on the system's own notifications
+ 
+-Every monitored connection event immediately clears battery levels and advances
+-the connection generation, before checking the debounce latch. A device read
+-captures this generation when it starts; battery reads, including repeated warm
+-claims, resume only after a device snapshot from the current generation arrives.
+-An older profiler completion can settle the existing read latch but cannot
+-restore battery reads. Bursts still share the existing debounced device refresh;
+-no additional polling or concurrent profiler process is introduced. Because a
+-connection notification carries no address, other devices can briefly lose their
+-battery display while the fresh snapshot is pending.
++Every monitored connection event advances the connection generation before
++checking the debounce latch, and invalidates the battery read gate so a late
++completion from the pre-change snapshot cannot publish. It does not take the
++existing levels off screen: the levels that were drawn stay drawn while the fresh
++snapshot and report land, and a device that really left is pruned by the
++connected filter on the way through. Blanking first was what made every reopen
++wait for a read, because registering the connection notification fires one of
++these events on the way in.
++
++A device read captures the generation when it starts; battery reads, including
++repeated warm claims, resume only after a device snapshot from the current
++generation arrives. An older profiler completion can settle the existing read
++latch but cannot restore battery reads. Bursts still share the existing debounced
++device refresh; no additional polling or concurrent profiler process is
++introduced.
+ 
+ The safety-net poll stays, and is still deliberately slow, but a level that changes
+ is now re-read within a few seconds. While a surface is showing levels the
+@@ -318,27 +324,31 @@ wait for one) does observe them, so only a real accessory event exercises this p
+ ## A reopened panel paints the last read
+ 
+ Reading levels means running `system_profiler`, which takes a second or two. The
+-device rows already stand in their last read while that read runs; the levels do
+-the same. The controller keeps the last completed level map in memory only, and
+-publishing it is still bound to the claim: releasing the claim clears what the
+-rows show. A reopened panel therefore paints the remembered levels at once and
+-starts the fresh read behind them.
 -
- Two things aren't implementing: a spike they said yes to (see Spike to
- feel things out), and doing what they asked once they've opted out of
- the questions.
-@@ -46,8 +42,7 @@ a handoff, files they pointed at, earlier conversation), dig in before your
- first message. Read what they referred to and the code or material it
- connects to, and keep reading until you can explain how the relevant
- parts work today and what this change would touch. Never ask what the
--project or their context already answers, or reopen what they've
--already decided.
-+project or their context already answers.
- 
- ## Your First Message
- 
-@@ -63,17 +58,8 @@ Move the work forward, with one of these:
-   has to be built, like a constraint, a conflict, or a cheaper path, say
-   so plainly. How to build it comes later, once you understand what they
-   want (see Lay out the approaches). End with one line inviting
--  corrections. Then, if they haven't told you why they want it, even if
--  you can guess, ask about that: one open question in their own terms,
--  with nothing to pick from. If they have told you, and their request
--  and the project leave open something whose answer would change what
--  gets built, ask about the one that would change it most; when its
--  choices can be named, sketch each concretely, with what it trades off
--  and which you'd pick. If nothing like that is open, there's one
--  sensible way: end with the short design itself (the approach, a line on
--  why the others don't fit, and the design in a few lines) and ask them
--  to approve it. Their approval covers the approach and the design: write
--  the short design doc as approved and go on to the plan.
-+  corrections, then one question about what they want: the thing their
-+  request leaves open whose answer would most change what gets built.
-   Specs are often incomplete, so confirm before you build on one.
- - **They haven't:** one open question, in their own terms, about the
-   biggest thing their request leaves unsettled. Say why you're asking:
-@@ -86,9 +72,10 @@ How the message ends depends on whether their message asked for
- brainstorming:
- 
- - **They asked for it** (by name, by invoking it, or by asking for a
--  design discussion): end there. They want this conversation.
--- **They didn't:** they may not want a conversation at all. End with a
--  light, one-line offer to just get going instead, like
-+  design discussion): end with your question. They want this
-+  conversation.
-+- **They didn't:** they may not want a conversation at all. After your
-+  question, add a light, one-line offer to just get going instead, like
-   "Or if you'd rather I just dive in, say so." If they take you up on
-   it, this skill is done: state any significant how-it-gets-made choice
-   (platform, language, medium) in one plain line, then do what they
-@@ -98,33 +85,28 @@ That's the whole message.
- 
- ## The Conversation
- 
--Ask a question only when the answer would change what gets built and
--neither the request nor the project answers it. Otherwise, state your
--call and your reason as a proposal they can correct, and move the work
--forward. Process steps are always your calls: writing things up, where
--files go, looking further, how to show something. Do them and say so.
--Ask one at a time. Use plain language, pitched just a little above where
--your human partner is. Match their vocabulary; never use process jargon.
--You never need to quote this skill to your human partner.
-+Each message ends with one question: a single sentence with no list of
-+example answers hanging off it. Use plain language, pitched just a little
-+above where your human partner is. Match their vocabulary; never use
-+process jargon. You never need to quote this skill to your human
-+partner.
- 
- Be clear and concise. Lead with what matters. Avoid jargon. When you
- report what you found, give them the most important findings and offer
- the rest.
- 
--**Get them describing.** Until you know why they want it, ask open
--questions, with no example answers attached. Their own words carry
--intent that your options can't. Once you know why, when a decision has
--choices you can name, sketch each concretely, with what it trades off
--and which you'd pick. When they say "just guess" or "what do you think?",
--propose something concrete.
-+**Get them describing.** Open questions come first. Their own words carry
-+intent that your options can't. Offer a short menu only when they're
-+stuck. When they say "just guess" or "what do you think?", propose
-+something concrete.
- 
- **How it gets made.** Every project rests on choices about medium, tools,
- materials, and resources: the platform, programming language, and
--libraries for an app; the
-```
-
-**File**: `.agents/skills/brainstorming/scripts/start-server.sh` (modified, +0/-7)
-```diff
-@@ -114,13 +114,6 @@ umask 077
- SESSION_ID="$$-$(date +%s)"
- 
- if [[ -n "$PROJECT_DIR" ]]; then
--  # Make the project dir absolute now: the script cds into its own directory
--  # before starting the server, which would re-root a relative path there.
--  # mkdir -p keeps the existing behavior of creating a missing project dir.
--  if ! PROJECT_DIR="$(mkdir -p -- "$PROJECT_DIR" && CDPATH='' cd -- "$PROJECT_DIR" && pwd)"; then
--    echo "{\"error\": \"Cannot create or enter --project-dir\"}"
--    exit 1
--  fi
-   SESSION_DIR="${PROJECT_DIR}/.superpowers/brainstorm/${SESSION_ID}"
-   # Persist the bound port and key per project so a restart reuses them and an
-   # already-open browser tab reconnects to the same URL with a valid cookie.
-```
-
-**File**: `.agents/skills/executing-plans/SKILL.md` (modified, +4/-6)
-```diff
-@@ -123,8 +123,7 @@ The workspace and ledger are shared with superpowers:subagent-driven-development
- and the new one resumes from the same ledger.
- 
- - Each plan owns a workspace: at skill start, run
--  `../subagent-driven-development/scripts/sdd-workspace PLAN_FILE` by its
--  absolute path, from the working tree you're executing in — it
-+  `../subagent-driven-development/scripts/sdd-workspace PLAN_FILE` — it
-   prints the plan's git-ignored directory
-   (`<repo-root>/.superpowers/sdd/<plan-basename>/`), home to every
-   artifact for THIS plan: ledger, briefs, review packages. Another plan's
-@@ -170,8 +169,7 @@ in the workspace and read its tail; read a brief, not the whole plan.
- 
- ### 1. Take the task
- 
--- Run this skill's `scripts/task-start PLAN_FILE N` by its absolute path,
--  from the working tree you're executing in. It prints the brief
-+- Run this skill's `scripts/task-start PLAN_FILE N`. It prints the brief
-   path and BASE (the commit the task's range is cut from) in one call.
-   Read the brief for every task, including ones you remember from setup:
-   what you remember is a summary, the brief has the exact values,
-@@ -224,7 +222,7 @@ the claim. If any item is missing, the task is not complete: finish it.
- ### 4. Complete the task
- 
- Run this skill's `scripts/task-done PLAN_FILE N BASE -- <test command>`
--by its absolute path, from the working tree you're executing in, with the test command the brief names for the whole task. It runs the
-+with the test command the brief names for the whole task. It runs the
- tests, keeps the full output in the workspace, prints the tail, and — only
- if they pass — appends the completion line to the ledger:
- 
-@@ -236,7 +234,7 @@ mark the todo complete and take the next task.
- ## Final Review
- 
- Run `../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD`
--by its absolute path, from the working tree you're executing in (MERGE_BASE = the commit the branch started from, e.g.
-+(MERGE_BASE = the commit the branch started from, e.g.
- `git merge-base main HEAD`) and review from the file it prints.
- 
- **With a subagent tool:** dispatch the reviewer on the most capable
-```
-
-**File**: `.agents/skills/executing-plans/scripts/task-done` (modified, +2/-5)
-```diff
-@@ -20,10 +20,7 @@ base=$3
- shift 4
- sdd="$(cd "$(dirname "$0")/../../subagent-driven-development/scripts" && pwd)"
- 
--# The repository the workspace and ledger belong to (see sdd-repo); BASE and
--# HEAD are read there, not in the bare cwd.
--repo=$("${BASH:-bash}" "$sdd/sdd-repo" --with-commit)
--git -C "$repo" rev-parse --verify --quiet "$base" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
-+git rev-parse --verify --quiet "$base" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
- 
- dir=$("$sdd/sdd-workspace" "$plan")
- log="$dir/task-${n}-tests.log"
-@@ -50,6 +47,6 @@ fi
- 
- last=$(grep -v '^[[:space:]]*$' "$log" | tail -n 1) || last="(no output)"
- [ -f "$ledger" ] || printf '# SDD ledger — plan: %s\n' "$plan" > "$ledger"
--line="Task $n: complete (commits $(git -C "$repo" rev-parse --short=7 "$base")..$(git -C "$repo" rev-parse --short=7 HEAD), tests: $cmd → $last)"
-+line="Task $n: complete (commits $(git rev-parse --short=7 "$base")..$(git rev-parse --short=7 HEAD), tests: $cmd → $last)"
- printf '%s\n' "$line" >> "$ledger"
- echo "ledger: $line"
-```
-
-**File**: `.agents/skills/executing-plans/scripts/task-start` (modified, +1/-5)
-```diff
-@@ -20,13 +20,9 @@ plan=$1
- n=$2
- sdd="$(cd "$(dirname "$0")/../../subagent-driven-development/scripts" && pwd)"
- 
--# BASE comes from the same repository the brief is written into (sdd-repo
--# also refuses one with no commit yet), not from the bare cwd.
--repo=$("${BASH:-bash}" "$sdd/sdd-repo" --with-commit)
- out=$("$sdd/task-brief" "$plan" "$n")
- brief=$(printf '%s\n' "$out" | sed -n 's/^wrote \(.*\): [0-9][0-9]* lines$/\1/p')
- [ -n "$brief" ] || { echo "task-brief did not report a path: $out" >&2; exit 1; }
--base=$(git -C "$repo" rev-parse --verify HEAD)
- 
- echo "brief: $brief"
--echo "base: $base"
-+echo "base: $(git rev-parse HEAD)"
-```
-
-**File**: `.agents/skills/status-trio-settings/references/modules/menubar.md` (removed, +0/-7)
-```diff
-@@ -1,7 +0,0 @@
--# Module: menubar
+-The memory is bounded by half an hour (`BluetoothDeviceController
+-.defaultBatteryLevelCacheLifetime`). Past it the row waits for the fresh read
+-rather than present a level from another state of use as current. Only what
+-actually contradicts the reading drops it: a connect/disconnect notification or a
+-level read that failed. A radio state report does not — reopening the panel
+-resolves through `.initializing` on every activation, and discarding a good level
+-there was what blanked the first second of every reopen. The restore refuses to
+-paint while the radio is known unreachable, so keeping the level is safe. The
+-restored map is filtered by the connected rows before it is published, so a
+-device that left while the panel was closed never gets its old level painted
+-back.
 -
--Generated from `SettingsSemanticCatalog`. Do not edit by hand.
--
--| id | title | type | default | storage key |
--|---|---|---|---|---|
--| `menubar.instances` | 菜单栏实例 | `object` | — | menuBarInstances.v1 |
-```
-
-**File**: `.agents/skills/status-trio-settings/references/settings-schema.json` (modified, +0/-26)
-```diff
-@@ -3061,32 +3061,6 @@
-       "type" : "boolean",
-       "uiPath" : "设置 › 保持唤醒 › 盒盖不睡眠"
-     },
--    {
--      "accessPolicy" : {
--        "containsSensitiveInfo" : false,
--        "developmentProfile" : true,
--        "externalRead" : true,
--        "externalWrite" : false,
--        "requiresConfirmation" : false,
--        "systemSideEffect" : false,
--        "transferable" : false,
--        "uiAccessible" : true
--      },
--      "category" : "menubar",
--      "description" : "用户自定义的菜单栏实例配置（菜单栏专用，独立于主图标，不影响 Dock）。",
--      "id" : "menubar.instances",
--      "keywords" : [
--        "menu bar",
--        "instance",
--        "菜单栏",
--        "实例"
--      ],
--      "provider" : "menubar",
--      "storageKey" : "menuBarInstances.v1",
--      "title" : "菜单栏实例",
--      "type" : "object",
--      "uiPath" : "设置 › 菜单栏实例"
--    },
-     {
-       "accessPolicy" : {
-         "containsSensitiveInfo" : false,
-```
-
-**File**: `.agents/skills/subagent-driven-development/SKILL.md` (modified, +4/-7)
-```diff
-@@ -111,8 +111,7 @@ sequences — the single most expensive failure observed. Track progress in
- a ledger file, not only in todos.
- 
- - Each plan owns a workspace: at skill start, run this skill's
--  `bash scripts/sdd-workspace PLAN_FILE` by its absolute path, from the
--  working tree you're executing in — it prints the plan's git-ignored
-+  `bash scripts/sdd-workspace PLAN_FILE` — it prints the plan's git-ignored
-   directory (under `<repo-root>/.superpowers/sdd/`), home to
-   every artifact for THIS plan: ledger, briefs, reports, review packages.
-   Another plan's directory is never yours to read or write.
-@@ -201,8 +200,7 @@ Record BASE (`git rev-parse HEAD`) before dispatching — the review package
- and fix-round diffs need it.
- 
- - **Task brief:** before dispatching an implementer, run this skill's
--  `bash scripts/task-brief PLAN_FILE N` by its absolute path, from the
--  working tree you're executing in — it extracts the task's full text to a
-+  `bash scripts/task-brief PLAN_FILE N` — it extracts the task's full text to a
-   uniquely named file and prints the path. Compose the dispatch so the
-   brief stays the single source of
-   requirements. Your dispatch should contain: (1) one line on where this
-@@ -240,7 +238,7 @@ Template: [implementer-prompt.md](implementer-prompt.md)
- 
- Implementer subagents report one of four statuses. Handle each appropriately:
- 
--**DONE:** Generate the review package (`bash scripts/review-package PLAN_FILE BASE HEAD` by its absolute path, from the working tree you're executing in — it prints the unique file path it wrote; BASE is the commit you recorded before dispatching the implementer — never `HEAD~1`, which silently drops all but the last commit of a multi-commit task), then dispatch the task reviewer with the printed path.
-+**DONE:** Generate the review package (`bash scripts/review-package PLAN_FILE BASE HEAD`, from this skill's directory — it prints the unique file path it wrote; BASE is the commit you recorded before dispatching the implementer — never `HEAD~1`, which silently drops all but the last commit of a multi-commit task), then dispatch the task reviewer with the printed path.
- 
- **Any other status** (DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED): read
- [references/handling-reports.md](references/handling-reports.md) and follow
-@@ -259,8 +257,7 @@ required. Implementer self-review never replaces the task review; both are
- needed.
- 
- - Hand the reviewer its diff as a file: run this skill's
--  `bash scripts/review-package PLAN_FILE BASE HEAD` by its absolute path, from
--  the working tree you're executing in, and pass the reviewer the file path
-+  `bash scripts/review-package PLAN_FILE BASE HEAD` and pass the reviewer the file path
-   it prints (or, without bash: `git log --oneline`, `git diff --stat`,
-   and `git diff -U10` for the range, redirected to one uniquely named
-   file). The output never enters your own context, and the reviewer sees
+-Clearing the published levels when the claim is released is what keeps the
+-half-hour window from showing up anywhere except the moment after a reopen. There
+-is no background refresh: while no surface claims levels, nothing reads them.
++device rows and their levels both stay in memory across a close, so a reopened
++panel draws the section it drew a moment ago and starts the fresh read behind it.
++Nothing is cleared when the claim is released or the monitoring stops: the same
++reading is what the reopened panel would draw anyway, and clearing it was the
++blank on every reopen. The claim still decides whether a read runs; it no longer
++decides whether the last reading may be shown.
++
++What a surface may draw is bounded by half an hour
++(`BluetoothDeviceController.defaultBatteryLevelCacheLifetime`): past it
++`displayableBatteryLevels` returns nothing and the row waits for the fresh read
++rather than present a level from another state of use as current. The bound is
++applied at draw time, not by clearing the stored reading.
++
++Only a level read that failed withdraws what is drawn: the report could not be
++read, which is a different statement from "this device has no level". A radio
++state report does not — reopening the panel resolves through `.initializing` on
++every activation. The draw refuses while the radio is known unreachable, so
++keeping the level is safe. Levels are filtered by the connected rows before they
++are drawn, so a device that left while the panel closed never shows its old
++level. Turning the level setting off is a display policy: the row is passed an
++empty map and stops claiming the read, while the reading stays in memory for the
++next time it 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #407** (closed): feat(airpods): redesign listening controls as tracks and harden spatial confirmation (@KryptonGao)
 - **PR #399** (2026-11-26): fix(settings): 补齐 CoreSettingsProvider 映射并加固开发 Profile (@lingyired)
 - **PR #394** (2026-11-25): feat(settings): 设置语义基础设施（Settings Semantic Infrastructure） (@lingyired)
 - **PR #386** (2026-11-24): feat: add memory pressure to the bottom indicator / 底部指示器新增内存压力 (@kongyuna)
 - **PR #382** (2026-11-24): 精简设置文案并修复音频、强退和发布验证 (@lingyired)
 - **PR #373** (2026-11-22): fix(release): verify the public appcast through the GitHub API first (@lingyired)
-- **PR #372** (2026-11-22): docs(release): note M1 sensor temperature monitoring cost (@lingyired)
 
 ---
 
@@ -2091,36 +2431,54 @@ VoiceOver 通过标题标签读到 IP。附中英文与空地址测试。
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'fix/wifi-local-ip-without-location'
+## X. render): publish only when a periodic reading changed
 
 **RULE**:
-When implementing operations in `Sources/StatusTrioCore/Presentation/Panel/PanelPresentationMapper.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/rules/performance.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `16ab796c`: Merge branch 'fix/wifi-local-ip-without-location'. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6ff34bb`: render): publish only when a periodic reading changed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Presentation/Panel/PanelPresentationMapper.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/rules/performance.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            // The local address comes from getifaddrs and needs no Location
-            // permission, so withholding the name must not hide it too (#404).
-            // It trails the connection state because the first line is the row
-            // label, and the second line stays the access invitation.
-            let connectionState = wifiSubtitle(wifi, localization: localization)
-            title = NetworkRowSubtitle.appending(localIPAddress, to: connectionState) ?? connectionState
+
+## Publish only on change
+
+An `@Published` write notifies every observer even when the value is identical, so
+an unconditional assignment in a poller re-renders the menu bar icon, the panel,
+or a settings page once per tick for no change. Every periodic reader must
+compare before it writes:
+
+```swift
+let next = panelState(from: snapshot)
+if battery != next { battery = next }
+```
+
+- Build the value into a local `next` first, then publish it only when `!=`
+  says so. Do this for scalars, lists, level maps and summary structs alike.
+- The dedupe belongs at the publisher, not at each subscriber: a guard in
+  `SystemStatusStore.publish(_:)` or a panel `publish…` helper covers every view.
+- A periodic round must not empty a surface as a "loading" state. Keep the last
+  answer on screen and replace it whole when the new one lands; clearing first
+  is what makes a list flash once per cycle
+  (`AppleDeviceDiscoveryController.startDiscovery`).
+- Values whose meaning is a timestamp (`batteryLevelsUpdatedAt`,
+  `nextRefreshAt`) may still publish when re-confirmed. The rule is about values
+  a view renders.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            title = wifiSubtitle(wifi, localization: localization)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `16ab796c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6ff34bb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

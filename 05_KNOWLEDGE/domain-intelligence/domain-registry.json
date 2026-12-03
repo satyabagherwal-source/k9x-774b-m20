@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T14:41:09.792Z",
-  "total_records": 3235,
+  "last_updated": "2026-12-03T14:51:01.188Z",
+  "total_records": 3237,
   "domains": {
     "A": {
       "total": 31,
@@ -1420,7 +1420,7 @@
       ]
     },
     "G": {
-      "total": 535,
+      "total": 537,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1956,7 +1956,9 @@
         "domain_intelligence-architecture-intelligence-pingcap-autoflow-core-invariants",
         "domain_intelligence-architecture-intelligence-pingcap-autoflow-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-vitest-dev-vitest-core-invariants",
-        "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-lingyired-status-trio-core-invariants",
+        "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants"
       ]
     },
     "H": {
@@ -8978,8 +8980,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "4a464c5598a8bd7f329311a0fd281f856a866f699786c46f6892da90435325ec",
-      "created_at": "2026-12-03T09:40:56.335Z"
+      "content_hash": "f5839abe3dde91e87dd2aa2ff57e98e4e0b775b5cb9828c6918f9cd556e5a54d",
+      "created_at": "2026-12-03T14:50:55.049Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -8996,8 +8998,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "2ea79b2368f682d02aef5b9afff24d28b87cf28ea6fd823f48763cbeecee5e48",
-      "created_at": "2026-12-03T09:41:36.299Z"
+      "content_hash": "70715da6595d1d429d5762a0a0f7e731d20b1f440bd3350187537045caecd0a0",
+      "created_at": "2026-12-03T14:50:59.802Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -9005,8 +9007,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "4e9caf3bf6a0e30c63424627267499f6927188fe23a19459056ffefd3a078eb3",
-      "created_at": "2026-12-03T13:28:29.481Z"
+      "content_hash": "ffaa66a578d2ab6effadb364463c5fdbcdede741298b12a795081c1c5c681f02",
+      "created_at": "2026-12-03T14:51:01.188Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -55665,6 +55667,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-03T13:18:24.029Z"
+    },
+    "domain_intelligence-architecture-intelligence-lingyired-status-trio-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-lingyired-status-trio-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: lingyired/status-trio Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-architecture-intelligence-lingyired-status-trio-core-invar.md",
+      "repository": "lingyired/status-trio",
+      "content_hash": "f3a0aba329c1b66bbb0362133748463312d1f22f08259006a3f094e83752f281",
+      "created_at": "2026-12-03T14:50:49.305Z"
+    },
+    "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: lingyired-status-trio-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-learnings-architecture-intelligence-lingyired-status-trio-.md",
+      "repository": "lingyired-status-trio-learnings",
+      "content_hash": "4dcd1e4a0653f94ffdad371e2987970cebf8a243d39bd1f2fe1c0315813e0e25",
+      "created_at": "2026-12-03T14:50:58.744Z"
     }
   }
 }

@@ -15694,3 +15694,5 @@
 | `CYCLE-20261203-I94Z` | `2026-12-03T14:29:33.251Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12024` | Yes (`49f02a5f...`) |
 | `CYCLE-20261203-WT9H` | `2026-12-03T14:40:52.517Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12025` | Yes (`1d6e02ad...`) |
 | `CYCLE-20261203-WVTL` | `2026-12-03T14:40:55.833Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12026` | Yes (`9d468477...`) |
+| `CYCLE-20261203-9LAF` | `2026-12-03T14:50:48.711Z` | `lingyired/status-trio` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md` | Yes (`d67f3657...`) |
+| `CYCLE-20261203-9PRK` | `2026-12-03T14:50:54.512Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12027` | Yes (`f49f87a5...`) |
