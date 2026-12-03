@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T17:01:41.501Z",
-  "total_records": 3246,
+  "last_updated": "2026-12-03T17:12:18.205Z",
+  "total_records": 3249,
   "domains": {
     "A": {
       "total": 31,
@@ -41,7 +41,7 @@
       ]
     },
     "B": {
-      "total": 34,
+      "total": 35,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -76,7 +76,8 @@
         "domain_intelligence-product-intelligence-0xcub3-wblock-core-invariants",
         "domain_intelligence-product-intelligence-0xcub3-wblock-learnings-core-invariants",
         "domain_intelligence-product-intelligence-dubzzz-fast-check-core-invariants",
-        "domain_intelligence-product-intelligence-dubzzz-fast-check-learnings-core-invariants"
+        "domain_intelligence-product-intelligence-dubzzz-fast-check-learnings-core-invariants",
+        "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants"
       ]
     },
     "C": {
@@ -1968,7 +1969,7 @@
       ]
     },
     "H": {
-      "total": 790,
+      "total": 791,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2759,7 +2760,8 @@
         "domain_intelligence-technical-construction-intelligence-goodnight000-api-anything-core-invariants",
         "domain_intelligence-technical-construction-intelligence-goodnight000-api-anything-learnings-core-inv",
         "domain_intelligence-technical-construction-intelligence-gee1k-upic-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-gee1k-upic-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-gee1k-upic-learnings-core-invariants",
+        "DOM-H-CE0C5703"
       ]
     },
     "I": {
@@ -3271,7 +3273,7 @@
       ]
     },
     "L": {
-      "total": 34,
+      "total": 35,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3306,7 +3308,8 @@
         "domain_intelligence-deployment-operations-intelligence-clastix-kamaji-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-clastix-kamaji-learnings-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-learnings-core-invariant",
-        "DOM-L-BAA30567"
+        "DOM-L-BAA30567",
+        "domain_intelligence-deployment-operations-intelligence-cockroachdb-cockroach-core-invariants"
       ]
     },
     "M": {
@@ -10195,8 +10198,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "4bc34158099e6fb19823c314a689e98f2ffec117fce315abd7a6d46c67fc532b",
-      "created_at": "2026-12-01T10:43:39.925Z"
+      "content_hash": "c68188c8c0f59117864266a6911aab5cb0db99f3c4d4b129bd10e95ba8c11ea6",
+      "created_at": "2026-12-03T17:11:32.324Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -19020,8 +19023,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "c99337651d3e55910bafc5bff1ed9bbf4c30420475f2d4d569f56c6e521eb323",
-      "created_at": "2026-12-02T14:23:45.359Z"
+      "content_hash": "d9bd929a68ac2029ba9ac78dc4773625fa696df6efa030cd0010b4e97886fb14",
+      "created_at": "2026-12-03T17:11:26.982Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -19029,8 +19032,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "0d62dedc65b0fd75b10d82870d9b0078f4b8e1ec0ff8a732e90f6f0fc34ea786",
-      "created_at": "2026-12-02T14:24:02.404Z"
+      "content_hash": "8872069ab6d0e7054246a4d1c7c3587503ec279e748dd1a480b121a4c851a348",
+      "created_at": "2026-12-03T17:11:43.331Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",
@@ -27322,8 +27325,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "b2b143e825ffda60762b1df656f4aa1c91b014a6b41016f0145098529841e6c8",
-      "created_at": "2026-12-01T10:44:23.093Z"
+      "content_hash": "1f7e03b6f53ee25e91be0f2b728b8655b7631856f250b10fbf98a036fb3443b7",
+      "created_at": "2026-12-03T17:12:18.205Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -29145,8 +29148,8 @@
       "title": "Research & Knowledge Intelligence: lodestones/Kromoss Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-kromoss-research-knowledge-intelligence-lodestones-kromoss-core-in.md",
       "repository": "lodestones/Kromoss",
-      "content_hash": "74a5ebff25a87b3a322d9691e4956f09ef7fe3824952a863b8b49ee286c43513",
-      "created_at": "2026-11-28T20:28:01.143Z"
+      "content_hash": "b286cccf538d2668b209c4b9abc4d243a59e600500219408c27bf184b5608a8d",
+      "created_at": "2026-12-03T17:11:22.258Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lodestones-kromoss-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lodestones-kromoss-learnings-core-invariants",
@@ -29154,8 +29157,8 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-kromoss-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-kromoss-learnings-research-knowledge-intelligence-hf-lodestones-kr.md",
       "repository": "hf-lodestones-kromoss-learnings",
-      "content_hash": "149d5693a23d4e71112e0cfe99c1cdb267b376fd65e0d85161e862924e4db9fa",
-      "created_at": "2026-11-28T20:28:14.382Z"
+      "content_hash": "97ba13b2c167a25882259e59cbd1c2bd4bd83b04eb7d7823d5840cec70d5a470",
+      "created_at": "2026-12-03T17:11:44.320Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants",
@@ -55833,6 +55836,66 @@
       "repository": "GeoPortApp/geoport-desktop",
       "content_hash": "e4fa767dc33bd83fd3739c04d2f87ffa4eb71e841cd8af8d774abdd8fad0d8b7",
       "created_at": "2026-12-03T17:01:25.172Z"
+    },
+    "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: argoproj/argo-workflows Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-argoproj-argo-workflows-product-intelligence-argoproj-argo-workflows-core-invari.md",
+      "repository": "argoproj/argo-workflows",
+      "content_hash": "a52ce46c3c3a3bb25d111f4377cdb80dc326092a759a40fdece26cf124e087c2",
+      "created_at": "2026-12-03T17:11:35.891Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-cockroachdb-cockroach-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-cockroachdb-cockroach-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: cockroachdb/cockroach Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-cockroachdb-cockroach-deployment-operations-intelligence-cockroachdb-cockroach-c.md",
+      "repository": "cockroachdb/cockroach",
+      "content_hash": "998ff204cb4840c2a14666c1cc94456b8a28a939e834fa265c11ce27e273ec6f",
+      "created_at": "2026-12-03T17:11:39.343Z"
+    },
+    "DOM-H-CE0C5703": {
+      "record_id": "DOM-H-CE0C5703",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Performance time origin on Apple platforms",
+      "content": "When implementing operations in `packages/react-native/ReactCommon/react/timing/primitives.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "6769dc4cf3285bd464c5aeaa1fdcf93ba6abb4eba7b3526da2a2499d5a9dc1b7",
+      "summary": "Prevents defects observed in production commit `5bb45eb1`: Performance time origin on Apple platforms. Unvalidated execution paths cause run -> When implementing operations in `packages/react-native/ReactCommon/react/timing/primitives.h`, engineers MUST enforce rigorous boundary vali",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "31ad1f3f",
+        "observed_at": "2026-12-03T17:11:30.347Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.97,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T17:12:16.716Z"
     }
   }
 }

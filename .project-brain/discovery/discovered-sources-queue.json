@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T17:01:39.084Z",
+  "updated_at": "2026-12-03T17:12:17.575Z",
   "stats": {
-    "total_discovered": 13936,
-    "approved_pending_harvest": 13235,
+    "total_discovered": 13939,
+    "approved_pending_harvest": 13238,
     "harvested_count": 0,
     "rejected_count": 701,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13264,
+      "COMMUNITY_AND_EXPERT": 13267,
       "OFFICIAL_DOCUMENTATION": 382,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -301715,6 +301715,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
         "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-3FEC5A3D8276": {
+      "id": "SRC-3FEC5A3D8276",
+      "url": "https://github.com/react/react-native/issues/60450",
+      "title": "https://github.com/react/react-native/issues/60450",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T17:12:17.329Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
+      }
+    },
+    "SRC-9792A415F7CC": {
+      "id": "SRC-9792A415F7CC",
+      "url": "https://github.com/react/react-native/pull/60473",
+      "title": "https://github.com/react/react-native/pull/60473",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T17:12:17.454Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
+      }
+    },
+    "SRC-9DE41585B783": {
+      "id": "SRC-9DE41585B783",
+      "url": "https://github.com/react/react/pull/38519",
+      "title": "https://github.com/react/react/pull/38519",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T17:12:17.575Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
       }
     }
   }

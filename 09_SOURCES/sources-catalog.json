@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "e5702d5d",
+    "sourceVersion": "2895f22b",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "c05eb6c122473244f2b9b3a2ff530a926d4f131be9bb223a3d6a3ca9ee227509",
-    "lastHarvestedAt": "2026-12-02T14:23:44.789Z",
+    "contentHash": "1a0017b70d222f0220ff5604c872b7b515c167a19d5f8cfa9c2797158a37c73a",
+    "lastHarvestedAt": "2026-12-03T17:11:26.418Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -4813,10 +4813,10 @@
     "repository": "cockroachdb/cockroach",
     "platform": "github",
     "sourceUrl": "https://github.com/cockroachdb/cockroach",
-    "sourceVersion": "d30c905f",
+    "sourceVersion": "11147ab5",
     "license": "NOASSERTION",
-    "contentHash": "f69ac0887d52fd96fb2a748a2e6011255373a043de5c654445ae64b4599121c4",
-    "lastHarvestedAt": "2026-10-19T02:10:00.942Z",
+    "contentHash": "d2414b77cdceff2c6bc34907263c8d074d9cd189ffe00dce519ea051d6ede380",
+    "lastHarvestedAt": "2026-12-03T17:11:38.807Z",
     "learningId": "learn-github-cockroachdb-cockroach"
   },
   "react95-io-react95": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "50aa01c7",
+    "sourceVersion": "0e046d90",
     "license": "Apache-2.0",
-    "contentHash": "7186be2a9b616040f12c7430ce08cfce9be49f765010cb81d6f87eb2f00ad7d0",
-    "lastHarvestedAt": "2026-12-02T21:40:22.718Z",
+    "contentHash": "a6142ea33369c3b1aeef6894cab91d8acfc093276a0b58e8e7f733b20dbe3430",
+    "lastHarvestedAt": "2026-12-03T17:11:35.350Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -10273,10 +10273,10 @@
     "repository": "react/react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/react/react-native",
-    "sourceVersion": "03a67659",
+    "sourceVersion": "31ad1f3f",
     "license": "MIT",
-    "contentHash": "96bda96f157bbe1ef277314c2ab5d26d8de35a11624e9cb8f9ab47ddba5a3d93",
-    "lastHarvestedAt": "2026-12-01T10:43:39.459Z",
+    "contentHash": "3ae534896c38bc3c715c1cd1bafd2b4b3d939532d5701ba67bac1174c4a185c7",
+    "lastHarvestedAt": "2026-12-03T17:11:31.799Z",
     "learningId": "learn-github-react-react-native"
   },
   "faker-js-faker": {
@@ -10405,8 +10405,8 @@
     "sourceUrl": "https://huggingface.co/lodestones/Kromoss",
     "sourceVersion": "hf-lodestones-kromoss",
     "license": "Open-Source",
-    "contentHash": "0468be8ca27d748f92a129e568517ca36d1fc7303b0d3224e6abf3d1b367aacc",
-    "lastHarvestedAt": "2026-11-28T20:28:00.809Z",
+    "contentHash": "eff866d77de681ee4efcc2eb19b4b2d7df273e9ced97d2487f9eac8b7075f572",
+    "lastHarvestedAt": "2026-12-03T17:11:21.982Z",
     "learningId": "learn-huggingface-lodestones-kromoss"
   },
   "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16": {

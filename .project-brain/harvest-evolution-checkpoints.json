@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T17:01:42.385Z",
+  "last_updated": "2026-12-03T17:12:18.705Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T16:13:32.049Z",
@@ -273,7 +273,7 @@
       "staged_for_review": 1
     },
     "iii-hq-iii-learnings.md": {
-      "processed_at": "2026-12-02T14:24:01.479Z",
+      "processed_at": "2026-12-03T17:11:42.530Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1508,7 +1508,7 @@
       "staged_for_review": 1
     },
     "hf-lodestones-kromoss-learnings.md": {
-      "processed_at": "2026-11-28T20:28:14.022Z",
+      "processed_at": "2026-12-03T17:11:44.024Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3253,7 +3253,7 @@
       "staged_for_review": 1
     },
     "react-react-native-learnings.md": {
-      "processed_at": "2026-12-01T10:44:22.074Z",
+      "processed_at": "2026-12-03T17:12:16.763Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -4318,7 +4318,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7347,
-  "total_canonical_promoted": 696,
-  "total_staged_for_review": 5569
+  "total_dossiers_evaluated": 7350,
+  "total_canonical_promoted": 697,
+  "total_staged_for_review": 5570
 }

@@ -15731,3 +15731,9 @@
 | `CYCLE-20261203-XJBH` | `2026-12-03T17:01:24.365Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/geoportapp-geoport-learnings.md` | Yes (`6d805713...`) |
 | `CYCLE-20261203-XO41` | `2026-12-03T17:01:30.577Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12047` | Yes (`980d1fcf...`) |
 | `CYCLE-20261203-XPM3` | `2026-12-03T17:01:32.523Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12048` | Yes (`42968a15...`) |
+| `CYCLE-20261203-ACFS` | `2026-12-03T17:11:21.976Z` | `lodestones/Kromoss` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md` | Yes (`eff866d7...`) |
+| `CYCLE-20261203-AFV1` | `2026-12-03T17:11:26.413Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12049` | Yes (`1a0017b7...`) |
+| `CYCLE-20261203-AK0I` | `2026-12-03T17:11:31.794Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12050` | Yes (`3ae53489...`) |
+| `CYCLE-20261203-AMR4` | `2026-12-03T17:11:35.344Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12051` | Yes (`a6142ea3...`) |
+| `CYCLE-20261203-APF6` | `2026-12-03T17:11:38.802Z` | `cockroachdb/cockroach` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12052` | Yes (`d2414b77...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T17:12:16.762Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CE0C5703` [Domain H] | Yes (`6769dc4c...`) |

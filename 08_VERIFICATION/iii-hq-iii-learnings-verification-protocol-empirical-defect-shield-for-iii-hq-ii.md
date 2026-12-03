@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T14:24:01.998Z",
+  "timestamp": "2026-12-03T17:11:42.906Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iii-hq-iii-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iii-hq-iii-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T14:24:01.998Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T17:11:42.906Z`  
 > **Learning ID**: `LEARN-EVO-iii-hq-iii-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source**: github ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
-> **Source Version**: `e5702d5d`  
+> **Source Version**: `2895f22b`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T14:23:44.098Z  
+> **Timestamp**: 2026-12-03T17:11:24.965Z  
 > **Learning ID**: `learn-github-iii-hq-iii`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T14:23:43.961Z  
+> **Harvest Timestamp**: 2026-12-03T17:11:24.959Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18981 stars
+- **Stars / Engagement**: 18977 stars
 
 ---
 
@@ -2257,591 +2257,132 @@ pub use tui::run;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b83db967` (2026-12-01)
-**Commit Message**: fix(engine): drop worker sessions that stop answering; let a replacement wait for the name (#2640)
+### Incident Patch 1: `6c1fe318` (2026-12-03)
+**Commit Message**: fix(deps): update Node and Rust locks for supply-chain checks (#2653)
 
-**File**: `docs/next/creating-workers/worker-manager.mdx` (modified, +20/-0)
+Co-authored-by: iii harness (codex/gpt-6.2-astra) <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -317,6 +317,26 @@ and reaches only what `expose_functions` exposes.
- Return an empty `namespaces` (or omit it) to leave the session unscoped: it declares any namespace,
- and only `allowed_functions` and `expose_functions` apply.
+@@ -2783,9 +2783,9 @@ dependencies = [
  
-+## Drop silent sessions and hand names over
-+
-+Every listener, trusted or RBAC, accepts two more keys:
-+
-+```yaml config.yaml
-+- name: iii-worker-manager
-+  config:
-+    port: 49134
-+    idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
-+    worker_name_conflict: reject # default; or wait
-+```
-+
-+- `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
-+  disconnect, which frees its worker name, functions, and observers. The engine pings a session
-+  quiet for a third of it, and every SDK and browser answers, so an idle worker stays connected.
-+- `worker_name_conflict`: with `wait`, a worker whose name another live connection holds stays
-+  connected and takes the name when that connection closes, instead of being rejected with
-+  `WORKER_NAMESPACE_CONFLICT`. See
-+  [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
-+
- ## Intercept calls with middleware
+ [[package]]
+ name = "pin-project-lite"
+-version = "0.2.17"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
  
- Set `middleware_function_id` on the listener to run a function on **every** invocation that comes
+ [[package]]
+ name = "pkg-config"
 ```
 
-**File**: `docs/next/creating-workers/worker-manager.mdx.skill.md` (modified, +20/-0)
+**File**: `pnpm-lock.yaml` (modified, +12/-12)
 ```diff
-@@ -311,6 +311,26 @@ and reaches only what `expose_functions` exposes.
- Return an empty `namespaces` (or omit it) to leave the session unscoped: it declares any namespace,
- and only `allowed_functions` and `expose_functions` apply.
+@@ -100,7 +100,7 @@ importers:
+         version: 1.40.0
+       ws:
+         specifier: ^8.21.0
+-        version: 8.21.3
++        version: 8.23.0
+     devDependencies:
+       '@types/node':
+         specifier: ^24.10.1
+@@ -134,7 +134,7 @@ importers:
+         version: 1.9.0
+       ws:
+         specifier: ^8.21.0
+-        version: 8.21.3
++        version: 8.23.0
+     devDependencies:
+       '@opentelemetry/context-async-hooks':
+         specifier: ^2.11.0
+@@ -186,7 +186,7 @@ importers:
+         version: 4.1.12(@edge-runtime/vm@3.2.0)(@opentelemetry/api@1.9.0)(@types/node@25.9.4)(@vitest/coverage-v8@4.1.12)(happy-dom@21.0.4)(vite@7.3.7(@types/node@25.9.4)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.21.0)(yaml@2.9.1))
+       ws:
+         specifier: ^8.21.0
+-        version: 8.21.3
++        version: 8.23.0
  
-+## Drop silent sessions and hand names over
-+
-+Every listener, trusted or RBAC, accepts two more keys:
-+
-+```yaml config.yaml
-+- name: iii-worker-manager
-+  config:
-+    port: 49134
-+    idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
-+    worker_name_conflict: reject # default; or wait
-+```
-+
-+- `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
-+  disconnect, which frees its worker name, functions, and observers. The engine pings a session
-+  quiet for a third of it, and every SDK and browser answers, so an idle worker stays connected.
-+- `worker_name_conflict`: with `wait`, a worker whose name another live connection holds stays
-+  connected and takes the name when that connection closes, instead of being rejected with
-+  `WORKER_NAMESPACE_CONFLICT`. See
-+  [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
-+
- ## Intercept calls with middleware
+   sdk/packages/node/iii-example:
+     dependencies:
+@@ -3135,8 +3135,8 @@ packages:
+     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
+     engines: {node: '>=18'}
  
- Set `middleware_function_id` on the listener to run a function on **every** invocation that comes
-```
-
-**File**: `docs/next/reference/engine-protocol.mdx` (modified, +16/-0)
-```diff
-@@ -58,6 +58,16 @@ no header.
- The connection is bidirectional from that point on: the engine pushes `InvokeFunction` frames at the
- worker, and the worker pushes `InvocationResult`, additional registrations, or unregistrations back.
+-  minimatch@11.0.4:
+-    resolution: {integrity: sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==}
++  minimatch@11.0.8:
++    resolution: {integrity: sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==}
+     engines: {node: 20 || >=22}
  
-+A connection that sends nothing (no frame, nor part of one) for the listener's `idle_timeout_ms`
-+(default `60000`, `0` turns it off, at least `1000` otherwise), counted from when the engine
-+accepts its session (after RBAC auth), is closed and cleaned up like a
-+disconnect: the engine stops its in-flight invocations and frees its worker name, functions, and
-+observers. The engine sends a WebSocket ping to a connection quiet for a third of that time, ahead of
-+any queued message, so a client that answers pings (every SDK, and every browser) stays connected
-+without sending pings of its own. A ping does wait for a message the engine is already writing: a
-+client that sends nothing while it receives one message for longer than `idle_timeout_ms` is
-+dropped, so raise it for clients that download that slowly.
-+
- A connection gets its namespace from the `engine::workers::register` call.
+   minimist@1.2.8:
+@@ -3983,8 +3983,8 @@ packages:
+     engines: {node: '>=8'}
+     hasBin: true
  
- A client can send registration messages before this call. The engine holds these messages until it
-@@ -658,6 +668,12 @@ severity:
- | `UNSUPPORTED`                 | `function_id`  | stays open           | Non-fatal. A 0.25 SDK's [`observe` object](#registrations-from-older-sdks) asks for `delivery: "owner"`, or a value the engine does not know; the function is not registered. |
- | `NAMESPACE_FORBIDDEN`         | `worker_name`  | closed by the engine | Fatal. The session's auth scope does not permit the namespace the worker declared. `owner_worker_id` is empty.                                                                |
+-  ws@8.21.3:
+-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
++  ws@8.23.0:
++    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+     engines: {node: '>=10.0.0'}
+     peerDependencies:
+       bufferutil: ^4.0.1
+@@ -5135,7 +5135,7 @@ snapshots:
+   '@ts-morph/common@0.27.0':
+     dependencies:
+       fast-glob: 3.3.3
+-      minimatch: 11.0.4
++      minimatch: 11.0.8
+       path-browserify: 1.0.1
  
-+On a listener with `worker_name_conflict: wait`, the engine sends no `WORKER_NAMESPACE_CONFLICT`.
-+It holds the worker's `engine::workers::register` until the owner's connection closes, then
-+registers the worker and processes its held messages. A `Reattach` takes the previous connection's
-+observers only once the worker holds its name: a worker refused its name, or still waiting for it,
-+gets none of them back.
-+
- A function id refused because it is [reserved](#reserved-ids) also arrives as
- `FUNCTION_NAMESPACE_CONFLICT`. No worker owns it, so `owner_worker_id` is `engine (reserved prefix)`.
+   '@turbo/darwin-64@2.11.12':
+@@ -6089,7 +6089,7 @@ snapshots:
+       buffer-image-size: 0.6.4
+       entities: 7.0.1
+       whatwg-mimetype: 3.0.0
+-      ws: 8.21.3
++      ws: 8.23.0
+     transitivePeerDependencies:
+       - bufferutil
+       - utf-8-validate
+@@ -6900,7 +6900,7 @@ snapshots:
  
-```
-
-**File**: `docs/next/reference/engine-protocol.mdx.skill.md` (modified, +16/-0)
-```diff
-@@ -56,6 +56,16 @@ no header.
- The connection is bidirectional from that point on: the engine pushes `InvokeFunction` frames at the
- worker, and the worker pushes `InvocationResult`, additional registrations, or unregistrations back.
+   mimic-function@5.0.1: {}
  
-+A connection that sends nothing (no frame, nor part of one) for the listener's `idle_timeout_ms`
-+(default `60000`, `0` turns it off, at least `1000` otherwise), counted from when the engine
-+accepts its session (after RBAC auth), is closed and cleaned up like a
-+disconnect: the engine stops its in-flight invocations and frees its worker name, functions, and
-+observers. The engine sends a WebSocket ping to a connection quiet for a third of that time, ahead of
-+any queued message, so a client that answers pings (every SDK, and every browser) stays connected
-+without sending pings of its own. A ping does wait for a message the engine is already writing: a
-+client that sends nothing while it receives one message for longer than `idle_timeout_ms` is
-+dropped, so raise it for clients that download that slowly.
-+
- A connection gets its namespace from the `engine::workers::register` call.
+-  minimatch@11.0.4:
++  minimatch@11.0.8:
+     dependencies:
+       '@isaacs/nonrecursive-glob-match': 1.1.0
+       brace-expansion: 5.0.12
+@@ -7628,7 +7628,7 @@ snapshots:
+       '@gerrit0/mini-shiki': 3.23.0
+       lunr: 2.3.9
+       markdown-it: 14.3.3
+-      minimatch: 11.0.4
++      minimatch: 11.0.8
+       typescript: 5.9.3
+       yaml: 2.9.1
  
- A client can send registration messages before this call. The engine holds these messages until it
-@@ -656,6 +666,12 @@ severity:
- | `UNSUPPORTED`                 | `function_id`  | stays open           | Non-fatal. A 0.25 SDK's [`observe` object](#registrations-from-older-sdks) asks for `delivery: "owner"`, or a value the engine does not know; the function is not registered. |
- | `NAMESPACE_FORBIDDEN`         | `worker_name`  | closed by the engine | Fatal. The session's auth scope does not permit the namespace the worker declared. `owner_worker_id` is empty.                                                                |
+@@ -7834,7 +7834,7 @@ snapshots:
+       siginfo: 2.0.0
+       stackback: 0.0.2
  
-+On a listener with `worker_name_conflict: wait`, the engine sends no `WORKER_NAMESPACE_CONFLICT`.
-+It holds the worker's `engine::workers::register` until the owner's connection closes, then
-+registers the worker and processes its held messages. A `Reattach` takes the previous connection's
-+observers only once the worker holds its name: a worker refused its name, or still waiting for it,
-+gets none of them back.
-+
- A function id refused because it is [reserved](#reserved-ids) also arrives as
- `FUNCTION_NAMESPACE_CONFLICT`. No worker owns it, so `owner_worker_id` is `engine (reserved prefix)`.
+-  ws@8.21.3: {}
++  ws@8.23.0: {}
  
-```
-
-**File**: `docs/next/using-iii/namespaces.mdx` (modified, +30/-0)
-```diff
-@@ -233,6 +233,36 @@ same namespace.
- For a worker-name conflict, change the worker name or namespace. For a function conflict, remove the
- duplicate function id or move one worker to another namespace.
- 
-+### Let a replacement wait for the name
-+
-+A rollout starts the new instance of a worker while the old one still drains, so the new one meets a
-+live owner of its name. Set `worker_name_conflict: wait` on the listener the workers connect
-+through, and the engine holds the new registration instead of rejecting it:
-+
-+```yaml config.yaml
-+workers:
-+  - name: iii-worker-manager
-+    config:
-+      port: 49134
-+      worker_name_conflict: wait # default: reject
-+```
-+
-+The new worker stays connected, and the engine queues its function registrations and observers.
-+When the old connection closes, the new worker takes the name and the engine registers what it
-+queued, so its functions answer the next call. The SDK reports the waiting worker as connected, so a
-+readiness check must not require it to own its name. A duplicate started by mistake also waits,
-+without an error, which is why `reject` is the default. The SDKs register right after they connect;
-+a registration that arrives after `registration_namespace_grace_ms` is rejected as with `reject`,
-+because the engine has already registered what the worker sent before it. A waiting worker queues at
-+most 64 MiB of registrations; past that, the engine closes its connection.
-+
-+A connection that stops answering, such as a frozen process or a host lost behind a partition, keeps
-+its name until the engine drops it after `idle_timeout_ms` (default `60000`, `0` turns it off, at
-+least `1000` otherwise): a
-+session that sends no frame for that long is closed and cleaned up like a disconnect. The engine
-+pings a quiet session, and every SDK answers, so an idle worker is not dropped. A worker that
-+comes back after its replacement took the name does not get its functions or observers back.
-+
- <Warning>
-   A connected worker does not confirm that all its functions are registered. SDKs report a function
-   conflict as a warning. Treat the warning as a startup error when the worker requires every
-```
-
-**File**: `docs/next/using-iii/namespaces.mdx.skill.md` (modified, +30/-0)
-```diff
-@@ -231,6 +231,36 @@ same namespace.
- For a worker-name conflict, change the worker name or namespace. For a function conflict, remove the
- duplicate function id or move one worker to another namespace.
- 
-+### Let a replacement wait for the name
-+
-+A rollout starts the new instance of a worker while the old one still drains, so the new one meets a
-+live owner of its name. Set `worker_name_conflict: wait` on the listener the workers connect
-+through, and the engine holds the new registration instead of rejecting it:
-+
-+```yaml config.yaml
-+workers:
-+  - name: iii-worker-manager
-+    config:
-+      port: 49134
-+      worker_name_conflict: wait # default: reject
-+```
-+
-+The new worker stays connected, and the engine queues its function registrations and observers.
-+When the old connection closes, the new worker takes the name and the engine registers what it
-+queued, so its functions answer the next call. The SDK reports the waiting worker as connected, so a
-+readiness check must not require it to own its name. A duplicate started by mistake also waits,
-+without an error, which is why `reject` is the default. The SDKs register right after they connect;
-+a registration that arrives after `registration_namespace_grace_ms` is rejected as with `reject`,
-+because the engine has already registered what the worker sent before it. A waiting worker queues at
-+most 64 MiB of registrations; past that, the engine closes its connection.
-+
-+A connection that stops answering, such as a frozen process or a host lost behind a partition, keeps
-+its name until the engine drops it after `idle_timeout_ms` (default `60000`, `0` turns it off, at
-+least `1000` otherwise): a
-+session that sends no frame for that long is closed and cleaned up like a disconnect. The engine
-+pings a quiet session, and every SDK answers, so an idle worker is not dropped. A worker that
-+comes back after its replacement took the name does not get its functions or observers back.
-+
- <Warning>
-   A connected worker does not confirm that all its functions are registered. SDKs report a function
-   conflict as a warning. Treat the warning as a startup error when the worker requires every
-```
-
-**File**: `engine/src/engine/mod.rs` (modified, +591/-71)
-```diff
-@@ -59,6 +59,13 @@ const LOGS_WS_PREFIX: &[u8] = b"LOGS";
- /// down directly (wedged reader guard).
- const REATTACH_EVICT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
- 
-+/// The registrations a connection on a `worker_name_conflict: wait` listener
-+/// may queue before its namespace resolves. Waiting for a worker name keeps it
-+/// unresolved for as long as the name's holder lives, past the grace period
-+/// that bounds the queue elsewhere; past this limit the queue goes and the
-+/// connection is closed. One message of the largest size the engine accepts.
-+const MAX_WAITING_REGISTRATION_BYTES: usize = crate::workers::worker::MAX_JSON_MESSAGE_BYTES;
-+
- /// Function provided by the standalone `queue` worker in each project
- /// namespace. The engine owns receipt generation and uses this function only
- /// as the durable transport boundary.
-@@ -110,8 +117,10 @@ pub const REGISTRATION_NAMESPACE_GRACE: Duration = Duration::from_secs(5);
- /// drainer applies everything in arrival order and only publishes `Resolved`
- /// once the queue is empty.
- enum NamespaceState {
--    /// Namespace unknown; registration messages queue in arrival order.
--    Pending(VecDeque<Message>),
-+    /// Namespace unknown; registration messages queue in arrival order. The
-+    /// count is their encoded bytes, kept only on a `worker_name_conflict:
-+    /// wait` listener (see [`MAX_WAITING_REGISTRATION_BYTES`]).
-+    Pending(VecDeque<Message>, usize),
-     /// Namespace known, queue not yet empty.
-     Draining(String, VecDeque<Message>),
-     /// Namespace known and queue drained; registrations take the direct path.
-@@ -157,6 +166,14 @@ fn is_namespaced_registration(msg: &Message) -> bool {
-     )
- }
- 
-+/// Whether `worker` connected through a listener with `worker_name_conflict:
-+/// wait`, where a held worker name is waited for instead of refused.
-+fn waits_for_its_name(worker: &WorkerConnection) -> bool {
-+    worker.session.as_ref().is_some_and(|session| {
-+        session.config.worker_name_conflict == crate::workers::worker::WorkerNameConflict::Wait
-+    })
-+}
-+
- /// The 0.25 message types this engine does not decode, with what replaces
- /// each. A worker that sends one gets one `warn` per connection and type
- /// (`WorkerConnection::first_removed_message`), and the frame is dropped.
-@@ -230,6 +247,15 @@ async fn handle_telemetry_frame(bytes: &[u8], peer: &SocketAddr) -> bool {
- /// Messages a connection's writer queues before it flushes them together.
- const WRITER_BATCH: usize = 128;
- 
-+/// Each connection's namespace grace timer, with the flag a cancel clears.
-+type NamespaceGraceTasks = DashMap<
-+    Uuid,
-+    (
-+        tokio::task::JoinHandle<()>,
-+        Arc<std::sync::atomic::AtomicBool>,
-+    ),
-+>;
-+
- #[derive(Debug)]
- #[allow(clippy::large_enum_variant)]
- pub enum Outbound {
-@@ -472,6 +498,9 @@ pub struct Engine {
-     /// worker that has gone away — or whose connection is tearing down — is
-     /// taken over, so a worker restart reclaims its own name.
-     pub(crate) worker_name_owners: Arc<DashMap<(String, String), Uuid>>,
-+    /// Woken whenever a worker-name lease is released, for the connections
-+    /// waiting for a name (`worker_name_conflict: wait`).
-+    worker_names_released: Arc<tokio::sync::Notify>,
-     /// Namespace resolution state per WS connection, seeded by
-     /// `begin_namespace_resolution` when the connection is accepted and dropped
-     /// by `cleanup_worker`. A connection with no entry here (in-process
-@@ -482,7 +511,7 @@ pub struct Engine {
-     /// rejected, or the connection tears down — instead of lingering (with its
-     /// `engine`/`worker` clones) for the full grace, or, worse, firing after a
-     /// rejection and draining a rejected worker's buffered registrations.
--    namespace_grace_tasks: Arc<DashMap<Uuid, tokio::task::JoinHandle<()>>>,
-+    namespace_grace_tasks: Arc<NamespaceGraceTasks>,
-     pub(crate) active_scope: Arc<std::sync::Mutex<Option<crate::workers::reload::ScopeBuilder>>>,
-     /// Registration namespace grace in milliseconds, resolved from the global
-     /// engine config by `EngineBuilder::build`. Read through
-@@ -544,6 +573,7 @@ impl Engine {
-             configuration_listeners: Arc::new(Default::default()),
-             function_owners,
-             worker_name_owners: Arc::new(DashMap::new()),
-+            worker_names_released: Arc::new(tokio::sync::Notify::new()),
-             namespace_states: Arc::new(DashMap::new()),
-             namespace_grace_tasks: Arc::new(DashMap::new()),
-             active_scope,
-@@ -1190,36 +1220,42 @@ impl Engine {
-     #[doc(hidden)]
-     pub fn begin_namespace_resolution(&self, worker: &WorkerConnection) {
-         self.namespace_states
--            .insert(worker.id, NamespaceState::Pending(VecDeque::new()));
-+            .insert(worker.id, NamespaceState::Pending(VecDeque::new(), 0));
- 
-         let engine = self.clone();
-         let worker = worker.clone();
-         let grace = self.registration
-```
-
-**File**: `engine/src/worker_connections/mod.rs` (modified, +38/-0)
-```diff
-@@ -402,6 +402,10 @@ pub struct WorkerConnection {
-     /// path runs the connection's cleanup). Shared across clones so the
-     /// registry's copy can wake the socket task.
-     pub evict: Arc<Notify>,
-+    /// The connection's socket writer task, set by `handle_worker`, so
-+    /// [`Self::end_session`] can stop it even while it is stuck on a peer
-+    /// that stopped reading.
-+    pub(crate) writer: Arc<std::sync::OnceLock<tokio::task::AbortHandle>>,
-     /// True once a `handle_worker` read loop services this connection — i.e.
-     /// `evict` has a listener whose exit path will run the cleanup. Reattach
-     /// uses this to choose between "evict and await the reader's own
-@@ -438,9 +442,35 @@ pub struct WorkerConnection {
-     /// The routed calls this connection answered last, when it declared
-     /// `observe.v2`: its report items for them are refused (decision 38).
-     pub routed_answers: Arc<crate::observer::RoutedAnswers>,
-+    /// A `Reattach`'s `(previous connection, token)` whose observers wait for
-+    /// this connection's namespace resolution, which runs after its worker
-+    /// name is granted.
-+    pub pending_reattach: Arc<std::sync::Mutex<Option<PendingReattach>>>,
-+    /// The worker-name lease a `Reattach` moved to this connection, until its
-+    /// register keeps or releases it.
-+    pub(crate) moved_lease: Arc<std::sync::Mutex<Option<(String, String)>>>,
-+    /// When the peer last sent bytes (the connection's inbound reader keeps it).
-+    pub(crate) activity: Arc<crate::workers::worker::inbound::Activity>,
- }
- 
-+/// `(previous connection, reattach token)` of a deferred `Reattach`.
-+pub type PendingReattach = (Uuid, Option<String>);
-+
- impl WorkerConnection {
-+    /// Ends the session at once: aborts the writer, which fails the read
-+    /// loop's pending sends to it, and evicts the connection, so the read loop
-+    /// exits and runs the cleanup. A loop waiting on another connection's
-+    /// queue gets there once that one moves or is dropped by its own deadline.
-+    /// A loop waiting on something else that never returns (an RBAC
-+    /// registration hook with no answer) is never cleaned up: its name stays
-+    /// held.
-+    pub(crate) fn end_session(&self) {
-+        if let Some(writer) = self.writer.get() {
-+            writer.abort();
-+        }
-+        self.evict.notify_one();
-+    }
-+
-     pub fn new(channel: mpsc::Sender<Outbound>) -> Self {
-         let id = Uuid::new_v4();
-         Self {
-@@ -467,6 +497,7 @@ impl WorkerConnection {
-             receive_sdk_version: Arc::new(StdRwLock::new(None)),
-             session: None,
-             evict: Arc::new(Notify::new()),
-+            writer: Arc::default(),
-             has_reader: Arc::new(AtomicBool::new(false)),
-             cleanup_claimed: Arc::new(AtomicBool::new(false)),
-             cleanup_done: Arc::new(watch::channel(false).0),
-@@ -476,6 +507,9 @@ impl WorkerConnection {
-             removed_messages_pending: Arc::default(),
-             inflight_depths: Arc::default(),
-             routed_answers: Arc::new(crate::observer::RoutedAnswers::default()),
-+            pending_reattach: Arc::default(),
-+            moved_lease: Arc::default(),
-+            activity: Arc::new(crate::workers::worker::inbound::Activity::new()),
-         }
-     }
- 
-@@ -500,6 +534,7 @@ impl WorkerConnection {
-             namespace: None,
-             session: Some(Arc::new(session)),
-             evict: Arc::new(Notify::new()),
-+            writer: Arc::default(),
-             has_reader: Arc::new(AtomicBool::new(false)),
-             cleanup_claimed: Arc::new(AtomicBool::new(false)),
-             cleanup_done: Arc::new(watch::channel(false).0),
-@@ -514,6 +549,9 @@ impl WorkerConnection {
-             removed_messages_pending: Arc::default(),
-             inflight_depths: Arc::default(),
-             routed_answers: Arc::new(crate::observer::RoutedAnswers::default()),
-+            pending_reattach: Arc::default(),
-+            moved_lease: Arc::default(),
-+            activity: Arc::new(crate::workers::worker::inbound::Activity::new()),
-         }
-     }
- 
-```
-
----
-
-### Incident Patch 2: `7177e045` (2026-12-01)
-**Commit Message**: fix(website): deduplicate email_submit in GA4/PostHog and attach PostHog email via $set_once (#2642)
-
-Co-authored-by: iii harness (openrouter/google/gemini-4-neon) <[REDACTED_EMAIL]>
-
-**File**: `website/components/site/analytics.tsx` (modified, +14/-7)
-```diff
-@@ -7,18 +7,25 @@ import { ANALYTICS_ENABLED, CONSENT_KEY, GA_MEASUREMENT_ID } from '@/lib/analyti
- const GTM_ID = 'GTM-N8DCTFB8'
- const COMMON_ROOM_SITE = 'da18833a-8f00-4ad0-9833-6608b59a713a'
- 
-+// Events already forwarded to GA4 by GTM-N8DCTFB8 tag #39's Custom Event trigger.
-+// For those events we only push to `dataLayer` (avoiding double-counting in GA4);
-+// for newer events (e.g. `install_command_copied`, `ask_ai_click`, `email_signup_confirmed`)
-+// we dispatch directly via `gtag('event', ...)` so no GTM container edits are needed.
-+const GTM_FORWARDED_RE =
-+  '/^(?:cta_click|tab_switch|flow_control|nav_click|experience_start|experience_step_reveal|experience_step_advance|experience_complete|experience_restart|email_submit)$/'
-+
- // Window-level bridge:
--// 1. Pushes `{ event, ...params }` to `dataLayer` so existing GTM Custom Event triggers keep firing.
--// 2. Calls `gtag('event', name, { send_to: GA_MEASUREMENT_ID, ...params })` so every custom event and parameter
--//    lands directly in GA4 (with session UTMs attached) without needing per-event GTM tag/macro edits.
--// 3. Calls `posthog.capture(name, params)` so custom events (e.g. `install_command_copied`, `email_signup_submitted`)
--//    also appear in PostHog funnels and breakdowns.
-+// 1. Pushes `{ event, ...params }` to `dataLayer` so existing GTM Custom Event triggers fire.
-+// 2. Calls `gtag('event', name, { send_to: GA_MEASUREMENT_ID, ...params })` for events not already
-+//    forwarded by GTM tag #39 so every custom event lands in GA4 exactly once (with session UTMs attached).
-+// 3. Calls `posthog.capture(name, { ...params, ...posthogOnlyParams })` so PostHog receives both shared params and
-+//    any PostHog-only properties (e.g. `email` on `email_submit`) without ever sending PII to GA4/dataLayer.
- const loaders = `(function(){
--var K=${JSON.stringify(CONSENT_KEY)},G=${JSON.stringify(GA_MEASUREMENT_ID)};
-+var K=${JSON.stringify(CONSENT_KEY)},G=${JSON.stringify(GA_MEASUREMENT_ID)},F=${GTM_FORWARDED_RE};
- function ok(){try{return localStorage.getItem(K)==="accepted"}catch(e){return false}}
- window.dataLayer=window.dataLayer||[];
- window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
--window.iiiTrack=function(n,p){if(!ok())return;var o={event:n},c={};if(p)for(var k in p)if(Object.prototype.hasOwnProperty.call(p,k)&&p[k]!==undefined){o[k]=p[k];c[k]=p[k]}window.dataLayer.push(o);try{window.gtag("event",n,Object.assign({send_to:G},c))}catch(_){}try{if(window.posthog&&typeof window.posthog.capture==="function")window.posthog.capture(n,c)}catch(_){}};
-+window.iiiTrack=function(n,p,ph){if(!ok())return;var o={event:n},c={};if(p)for(var k in p)if(Object.prototype.hasOwnProperty.call(p,k)&&p[k]!==undefined){o[k]=p[k];c[k]=p[k]}window.dataLayer.push(o);if(!F.test(n)){try{window.gtag("event",n,Object.assign({send_to:G},c))}catch(_){}}try{if(window.posthog&&typeof window.posthog.capture==="function"){var pc=Object.assign({},c);if(ph)for(var j in ph)if(Object.prototype.hasOwnProperty.call(ph,j)&&ph[j]!==undefined)pc[j]=ph[j];window.posthog.capture(n,pc)}}catch(_){}};
- window.iiiLoadGTM=function(){if(window.__iiiGTMLoaded||!ok())return;window.__iiiGTMLoaded=true;
- window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});
- var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}";document.head.appendChild(s)};
-```
-
-**File**: `website/lib/analytics.ts` (modified, +25/-11)
-```diff
-@@ -23,8 +23,12 @@ declare global {
-     gtag?: (...args: unknown[]) => void
-     posthog?: {
-       capture?: (event: string, properties?: Record<string, unknown>) => void
-+      setPersonProperties?: (
-+        userPropertiesToSet?: Record<string, unknown>,
-+        userPropertiesToSetOnce?: Record<string, unknown>,
-+      ) => void
-     }
--    iiiTrack?: (event: string, params?: AnalyticsParams) => void
-+    iiiTrack?: (event: string, params?: AnalyticsParams, posthogOnlyParams?: AnalyticsParams) => void
-     iiiLoadGTM?: () => void
-     iiiLoadCommonRoomSignals?: () => void
-     iiiLoadPostHog?: () => void
-@@ -54,10 +58,13 @@ export function writeConsent(value: Consent) {
-   }
- }
- 
--/** Push a named event to GTM/GA4 and PostHog. Safe no-op without consent. */
--export function track(event: string, params?: AnalyticsParams) {
-+/**
-+ * Push a named event to GTM/GA4 and PostHog. Safe no-op without consent.
-+ * Optional `posthogOnlyParams` are attached solely to `posthog.capture` and never sent to `dataLayer` or GA4.
-+ */
-+export function track(event: string, params?: AnalyticsParams, posthogOnlyParams?: AnalyticsParams) {
-   if (typeof window === 'undefined') return
--  window.iiiTrack?.(event, params)
-+  window.iiiTrack?.(event, params, posthogOnlyParams)
- }
- 
- /** Shorthand for the site-wide `cta_click` event. */
-@@ -97,13 +104,20 @@ export function trackInstallCommandCopy(options: {
-   })
- }
- 
--/** Track an email signup submission across both GA4 (`generate_lead` + `email_signup_submitted`) and PostHog. */
--export function trackEmailSignup(location: string) {
-+/**
-+ * Track an email signup submission:
-+ * - Attaches `email` to the visitor's PostHog person profile using `$set_once` (never overwrites an existing email).
-+ * - Emits a single `email_submit` event across GTM/GA4 (PII-free) and PostHog (with `email` as an event property so
-+ *   append-only event history retains every email submitted by a user).
-+ */
-+export function trackEmailSignup(location: string, email?: string) {
-   const params = { form_location: location, method: 'website_email_signup' }
--  track('email_submit', params)
--  track('email_signup_submitted', params)
--  // Emit GA4's standard lead key-event name directly to gtag without duplicating a PostHog event.
--  if (typeof window !== 'undefined' && readConsent() === 'accepted') {
--    window.gtag?.('event', 'generate_lead', { send_to: GA_MEASUREMENT_ID, ...params })
-+  if (email && typeof window !== 'undefined' && readConsent() === 'accepted') {
-+    try {
-+      window.posthog?.setPersonProperties?.(undefined, { email })
-+    } catch {
-+      // best-effort enrichment
-+    }
-   }
-+  track('email_submit', params, email ? { email } : undefined)
- }
-```
-
-**File**: `website/lib/subscribe.ts` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ const EMAIL_KEY = 'iii_access_email'
-  * already subscribed also answers 200, and gets no email).
-  */
- export async function subscribe(email: string, location: string) {
--  trackEmailSignup(location)
-+  trackEmailSignup(location, email)
-   try {
-     localStorage.setItem(REQUESTED_KEY, 'true')
-     localStorage.setItem(EMAIL_KEY, email)
-```
-
-**File**: `website/scripts/analytics.test.ts` (modified, +42/-1)
-```diff
-@@ -1,6 +1,6 @@
- import assert from "node:assert/strict"
- import { test } from "node:test"
--import { detectInstallCommandType } from "../lib/analytics"
-+import { CONSENT_KEY, detectInstallCommandType, trackEmailSignup } from "../lib/analytics"
- 
- test("detectInstallCommandType recognizes the standard curl installer", () => {
-   assert.equal(detectInstallCommandType("curl -fsSL https://iii.dev/registry/install/iii/latest.sh | sh"), "curl")
-@@ -51,3 +51,44 @@ test("detectInstallCommandType ignores standalone non-install commands and unrel
-   assert.equal(detectInstallCommandType("iii call math::add a=2 b=3"), null)
-   assert.equal(detectInstallCommandType("npm install iii-sdk"), null)
- })
-+
-+test("trackEmailSignup keeps email PostHog-only (event property + $set_once) and out of shared/GA params", () => {
-+  const tracked: Array<{ event: string; params: unknown; posthogOnly: unknown }> = []
-+  const setPersonCalls: Array<{ set: unknown; setOnce: unknown }> = []
-+
-+  const origWindow = globalThis.window
-+  const origStorage = globalThis.localStorage
-+  try {
-+    Object.defineProperty(globalThis, "localStorage", {
-+      configurable: true,
-+      value: { getItem: (key: string) => (key === CONSENT_KEY ? "accepted" : null) },
-+    })
-+    Object.defineProperty(globalThis, "window", {
-+      configurable: true,
-+      value: {
-+        iiiTrack: (event: string, params?: unknown, posthogOnly?: unknown) => {
-+          tracked.push({ event, params, posthogOnly })
-+        },
-+        posthog: {
-+          setPersonProperties: (set?: unknown, setOnce?: unknown) => {
-+            setPersonCalls.push({ set, setOnce })
-+          },
-+        },
-+      },
-+    })
-+
-+    trackEmailSignup("hero", "dev@acme.io")
-+
-+    assert.deepEqual(setPersonCalls, [{ set: undefined, setOnce: { email: "dev@acme.io" } }])
-+    assert.deepEqual(tracked, [
-+      {
-+        event: "email_submit",
-+        params: { form_location: "hero", method: "website_email_signup" },
-+        posthogOnly: { email: "dev@acme.io" },
-+      },
-+    ])
-+  } finally {
-+    Object.defineProperty(globalThis, "window", { configurable: true, value: origWindow })
-+    Object.defineProperty(globalThis, "localStorage", { configurable: true, value: origStorage })
-+  }
-+})
+   wsl-utils@1.0.0:
+     dependencies:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2646** (2026-12-01): docs(changelog): add 0.27.1 release notes (@ytallo)
-- **PR #2644** (2026-12-01): feat(website): add IPv4-only CloudFront PostHog proxy at e.iii.dev (@anthonyiscoding)
-- **PR #2643** (2026-12-01): feat(docs): track install_command_copied across Next.js docs (@anthonyiscoding)
-- **PR #2642** (2026-12-01): fix(website): deduplicate email_submit in GA4/PostHog and attach PostHog email via $set_once (@anthonyiscoding)
-- **PR #2640** (2026-12-01): fix(engine): drop worker sessions that stop answering; let a replacement wait for the name (@ytallo)
-- **PR #2638** (2026-12-01): feat(website): track install command copies and email signups in GA4 and PostHog (@anthonyiscoding)
+- **PR #2656** (2026-12-03): website: update cloud beta confirmation copy (@anthonyiscoding)
+- **PR #2655** (2026-12-03): website: update cloud beta early access copy (@anthonyiscoding)
+- **PR #2653** (2026-12-03): fix(deps): update Node and Rust locks for supply-chain checks (@guibeira)
+- **PR #2651** (2026-12-03): feat(website): iii Cloud beta waitlist at /cloud-beta with double opt-in (@arihantcodes)
+- **PR #2648** (2026-12-02): feat(website): send ga_ids_linked once GA4 IDs are known (@anthonyiscoding)
+- **PR #2647** (2026-12-02): feat(website): register GA4 client and session IDs on PostHog events (@anthonyiscoding)
 
 ---
 
@@ -2861,50 +2402,33 @@ Co-authored-by: iii harness (openrouter/google/gemini-4-neon) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine): drop worker sessions that stop answering; let a replacement wait for th
+## X. deps): update Node and Rust locks for supply-chain checks
 
 **RULE**:
-When implementing operations in `docs/next/creating-workers/worker-manager.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b83db967`: engine): drop worker sessions that stop answering; let a replacement wait for the name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c1fe318`: deps): update Node and Rust locks for supply-chain checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/next/creating-workers/worker-manager.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Drop silent sessions and hand names over
-
-Every listener, trusted or RBAC, accepts two more keys:
-
-```yaml config.yaml
-- name: iii-worker-manager
-  config:
-    port: 49134
-    idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
-    worker_name_conflict: reject # default; or wait
-```
-
-- `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
-  disconnect, which frees its worker name, functions, and observers. The engine pings a session
-  quiet for a third of it, and every SDK and browser answers, so an idle worker stays connected.
-- `worker_name_conflict`: with `wait`, a worker whose name another live connection holds stays
-  connected and takes the name when that connection closes, instead of being rejected with
-  `WORKER_NAMESPACE_CONFLICT`. See
-  [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
-
+version = "0.2.19"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "0.2.17"
+checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b83db967` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c1fe318` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T17:01:32.542Z",
+  "last_updated": "2026-12-03T17:11:38.817Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3396,14 +3396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iii-hq-iii",
-      "content_hash": "c05eb6c122473244f2b9b3a2ff530a926d4f131be9bb223a3d6a3ca9ee227509",
-      "verified_at": "2026-12-02T14:23:44.846Z",
+      "content_hash": "1a0017b70d222f0220ff5604c872b7b515c167a19d5f8cfa9c2797158a37c73a",
+      "verified_at": "2026-12-03T17:11:26.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T14:23:44.846Z"
+      "last_updated": "2026-12-03T17:11:26.427Z"
     },
     "crawlseo/crawlseo": {
       "repository": "crawlseo/crawlseo",
@@ -7341,14 +7341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cockroachdb-cockroach",
-      "content_hash": "f69ac0887d52fd96fb2a748a2e6011255373a043de5c654445ae64b4599121c4",
-      "verified_at": "2026-10-19T02:10:00.946Z",
+      "content_hash": "d2414b77cdceff2c6bc34907263c8d074d9cd189ffe00dce519ea051d6ede380",
+      "verified_at": "2026-12-03T17:11:38.816Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T02:10:00.946Z"
+      "last_updated": "2026-12-03T17:11:38.816Z"
     },
     "react95-io/React95": {
       "repository": "react95-io/React95",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "7186be2a9b616040f12c7430ce08cfce9be49f765010cb81d6f87eb2f00ad7d0",
-      "verified_at": "2026-12-02T21:40:22.727Z",
+      "content_hash": "a6142ea33369c3b1aeef6894cab91d8acfc093276a0b58e8e7f733b20dbe3430",
+      "verified_at": "2026-12-03T17:11:35.358Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T21:40:22.727Z"
+      "last_updated": "2026-12-03T17:11:35.358Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -15426,14 +15426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native",
-      "content_hash": "96bda96f157bbe1ef277314c2ab5d26d8de35a11624e9cb8f9ab47ddba5a3d93",
-      "verified_at": "2026-12-01T10:43:39.467Z",
+      "content_hash": "3ae534896c38bc3c715c1cd1bafd2b4b3d939532d5701ba67bac1174c4a185c7",
+      "verified_at": "2026-12-03T17:11:31.808Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T10:43:39.467Z"
+      "last_updated": "2026-12-03T17:11:31.808Z"
     },
     "faker-js/faker": {
       "repository": "faker-js/faker",
@@ -15621,14 +15621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lodestones-kromoss",
-      "content_hash": "0468be8ca27d748f92a129e568517ca36d1fc7303b0d3224e6abf3d1b367aacc",
-      "verified_at": "2026-11-28T20:28:00.820Z",
+      "content_hash": "eff866d77de681ee4efcc2eb19b4b2d7df273e9ced97d2487f9eac8b7075f572",
+      "verified_at": "2026-12-03T17:11:21.990Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:28:00.820Z"
+      "last_updated": "2026-12-03T17:11:21.990Z"
     },
     "HemmingwayAI/Hemmingway-1": {
       "repository": "HemmingwayAI/Hemmingway-1",

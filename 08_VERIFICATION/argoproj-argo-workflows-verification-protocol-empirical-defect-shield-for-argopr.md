@@ -4,22 +4,22 @@
 {
   "source_repository": "argoproj/argo-workflows",
   "source_url": "https://github.com/argoproj/argo-workflows",
-  "source_version": "50aa01c7",
+  "source_version": "0e046d90",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T21:40:22.975Z",
+  "timestamp": "2026-12-03T17:11:35.635Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-workflows",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `50aa01c7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T21:40:22.975Z`  
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `0e046d90`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T17:11:35.635Z`  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `argoproj/argo-workflows` (Commit: `50aa01c7`)
+- **Target Repository**: `argoproj/argo-workflows` (Commit: `0e046d90`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T21:40:21.281Z  
+> **Harvest Timestamp**: 2026-12-03T17:11:33.910Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17134 stars
+- **Stars / Engagement**: 17135 stars
 
 ---
 
@@ -778,11 +778,11 @@ func githubMatch(secret string, r *http.Request) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17743** (2026-12-02): **Killercoda interactive tutorials not compatible with v4+**
-  *Symptoms*: ### Pre-requisites  - [x] I have double-checked my configuration - [x] I have tested with the `:latest` image tag (i.e. `quay.io/argoproj/workflow-controller:latest`) and can confirm the issue still exists on `:latest`. If not, I have explained why, **in detail**, in my description below. - [x] I have searched existing issues and could not find a match for this bug - [ ] I'd like to contribute the fix myself (see [contributing guide](https://github.com/argoproj/argo-workflows/blob/main/docs/CONTRIBUTING.md))  ### What happened? What did you expect to happen?  First, wasn't sure what kind of issue to create, happy to move to discussion or slack if it's more appropriate  I'm going through the argo interactive tutorials in Killercoda. The first project, which is installation and deploying the workflow controller references installing using the `kubectl apply -n argo -f https://github.com/argoproj/argo-workflows/releases/download/{version}/install.yaml` method. This works for releases <v4, but fails on >=v4 with `CustomResourceDefinition.apiextensions.k8s.io "workflowtemplates.argoproj.io" is invalid: metadata.annotations: Too long: may not be more than 262144 bytes`. I saw another issues somewhere else with a similar failure (https://github.com/argoproj/argo-workflows/issues/15629) that makes me think this is actually fixed with the server side install, but just that killercoda is out of date on it's material. Additionally, the release notes still reference this install.yaml met
+- **Issue #17759** (2026-12-03): **chore(deps): update dependency sigstore/cosign to v2.6.6 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [sigstore/cosign](https://redirect.github.com/sigstore/cosign) | uses-with | patch | `v2.6.5` → `v2.6.6` |  ---  ### Release Notes  <details> <summary>sigstore/cosign</summary>  ### [`v2.6.6`](https://redirect.github.com/sigstore/cosign/releases/tag/v2.6.6)  [Compare Source](https://redirect.github.com/sigstore/cosign/compare/v2.6.5...v2.6.6)  #### Changelog  - [`75f97a8`](https://redirect.github.com/sigstore/cosign/commit/75f97a8b8b2e018b75b53bf7ecfa1afce63a0213) Get timestamp bytes from payload for attestations ([#&#8203;5251](https://redirect.github.com/sigstore/cosign/issues/5251)) - [`9ad6085`](https://redirect.github.com/sigstore/cosign/commit/9ad6085aa3b325127f3caa79fc5b17a46601ecac) Move old verifier to encoding/json/v2 for case sensitivity ([#&#8203;5252](https://redirect.github.com/sigstore/cosign/issues/5252)) - [`1db7f78`](https://redirect.github.com/sigstore/cosign/commit/1db7f787244a23efeb0d439b05ad833256d08f35) Automatically require signed timestamp with Rekor v2 entries ([#&#8203;4666](https://redirect.github.com/sigstore/cosign/issues/4666)) ([#&#8203;5075](https://redirect.github.com/sigstore/cosign/issues/5075))  ##### Thanks to all contributors!  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenev
 
-- **Issue #17726** (2026-12-01): **fix(sqldb): keep in-use session open across reconnect (cherry-pick #17379 for 4.1)**
-  *Symptoms*: Cherry-picked fix(sqldb): keep in-use session open across reconnect (#17379)  Signed-off-by: Santhi Prakash <b.santhiprakash@gmail.com>
+- **Issue #17758** (2026-12-03): **chore(deps): update dependency prettier to v3.10.2 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [prettier](https://prettier.io) ([source](https://redirect.github.com/prettier/prettier)) | [`3.10.1` → `3.10.2`](https://renovatebot.com/diffs/npm/prettier/3.10.1/3.10.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/prettier/3.10.2?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/prettier/3.10.2?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/prettier/3.10.1/3.10.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/prettier/3.10.1/3.10.2?slim=true) |  ---  ### Release Notes  <details> <summary>prettier/prettier (prettier)</summary>  ### [`v3.10.2`](https://redirect.github.com/prettier/prettier/blob/HEAD/CHANGELOG.md#3102)  [Compare Source](https://redirect.github.com/prettier/prettier/compare/3.10.1...3.10.2)  [diff](https://redirect.github.com/prettier/prettier/compare/3.10.1...3.10.2)  ##### JavaScript: Fix missing semicolon after `prettier-ignore`d class property ([#&#8203;20557](https://redirect.github.com/prettier/prettier/pull/20557) by [@&#8203;kovsu](https://redirect.github.com/kovsu))  <!-- prettier-ignore -->  ```jsx // Input class C {  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -799,128 +799,106 @@ func githubMatch(secret string, r *http.Request) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `50aa01c7` (2026-12-02)
-**Commit Message**: fix(cron): record lastScheduledTime when the workflow already exists. Fixes #14719 (#17717)
+### Incident Patch 1: `06017183` (2026-12-03)
+**Commit Message**: fix(ci): accept updated pending feature notes in PR Feature Check (#17742)
 
-Signed-off-by: Abhishek Sharma <[REDACTED_EMAIL]>
+Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
 
-**File**: `workflow/cron/operator.go` (modified, +7/-1)
+**File**: `.github/pr-readiness/checks.config.json` (modified, +2/-2)
 ```diff
-@@ -137,8 +137,14 @@ func (woc *cronWfOperationCtx) run(ctx context.Context, scheduledRuntime time.Ti
- 
- 	runWf, err := util.SubmitWorkflow(ctx, woc.wfClient, woc.wfClientset, woc.cronWf.Namespace, wf, wfDefaults, &v1alpha1.SubmitOpts{})
- 	if err != nil {
--		// If the workflow already exists (i.e. this is a duplicate submission), do not report an error
-+		// If the workflow already exists (i.e. this is a duplicate submission), do not report an error.
-+		// The name is derived from the scheduled time, so the run happened and only the status update
-+		// was lost. Record it, or this run is seen as missed again and resubmitted once the workflow is gone.
- 		if apierrors.IsAlreadyExists(err) {
-+			last := woc.cronWf.Status.LastScheduledTime
-+			if last == nil || last.Before(&v1.Time{Time: scheduledRuntime}) {
-+				woc.cronWf.Status.LastScheduledTime = &v1.Time{Time: scheduledRuntime}
-+			}
- 			return
- 		}
- 		woc.reportCronWorkflowError(ctx, v1alpha1.ConditionTypeSubmissionError, fmt.Sprintf("Failed to submit Workflow: %s", err))
+@@ -47,9 +47,9 @@
+       "id": "features",
+       "match": { "check": "feature-pr-handling" },
+       "title": "Feature description (.features/)",
+-      "guidance": "Feature PRs need a valid `.features/pending/*.md` file. Run `make feature-new` to create one, edit it, then check it with `make features-validate`.",
++      "guidance": "Feature PRs need a valid `.features/pending/*.md` file. Run `make feature-new` to create one, or update the existing pending file of the unreleased feature this PR extends, then check it with `make features-validate`.",
+       "stepGuidance": {
+-        "No ./.features/*.md addition": "This is a `feat:` PR but no feature description file was added. Run `make feature-new` and edit the generated file under `.features/pending/`.",
++        "No ./.features/*.md addition or update": "This is a `feat:` PR but no feature description file was added or updated. If this PR extends an unreleased feature, update its existing file under `.features/pending/`; otherwise run `make feature-new` and edit the generated file.",
+         "Validate ./.features/*.md changes": "Your `.features/pending/*.md` file failed validation. Run `make features-validate` locally and fix the reported problems."
+       }
+     },
 ```
 
-**File**: `workflow/cron/operator_test.go` (modified, +82/-0)
+**File**: `.github/pr-readiness/test/classify.test.ts` (modified, +2/-2)
 ```diff
-@@ -610,3 +610,85 @@ func TestCronWorkflowDefaultsErrorSurfacesOnValidate(t *testing.T) {
- 	assert.Equal(t, v1alpha1.ConditionTypeSpecError, woc.cronWf.Status.Conditions[0].Type)
- 	assert.Contains(t, woc.cronWf.Status.Conditions[0].Message, "WorkflowDefaults")
- }
-+
-+// If the Workflow for a scheduled time already exists, that run already happened and only the
-+// bookkeeping was lost (for example the status patch failed during an API server outage).
-+// The CronWorkflow must still record it, or the same run keeps showing up as missed and is
-+// submitted a second time once the first Workflow is gone. See #14719.
-+func TestRunRecordsLastScheduledTimeWhenWorkflowAlreadyExists(t *testing.T) {
-+	ctx := logging.TestContext(t.Context())
-+	testMetrics, err := metrics.New(ctx, telemetry.TestScopeName, telemetry.TestScopeName, &telemetry.MetricsConfig{}, metrics.Callbacks{})
-+	require.NoError(t, err)
-+
-+	scheduledRuntime := time.Now().UTC().Truncate(time.Hour)
-+
-+	newWoc := func(t *testing.T, lastScheduledTime *v1.Time) (*cronWfOperationCtx, *fake.Clientset) {
-+		t.Helper()
-+		var cronWf v1alpha1.CronWorkflow
-+		v1alpha1.MustUnmarshal("@testdata/scheduled-wf.yaml", &cronWf)
-+		cronWf.Spec.Schedules = []string{"0 * * * *"}
-+		cronWf.Spec.Timezone = "UTC"
-+		cronWf.Spec.StartingDeadlineSeconds = new(int64(2 * 60 * 60))
-+		cronWf.Status.LastScheduledTime = lastScheduledTime
-+		cronWf.SetSchedule(cronWf.Spec.GetScheduleWithTimezoneString())
-+
-+		existing := &v1alpha1.Workflow{ObjectMeta: v1.ObjectMeta{
-+			Name:      getChildWorkflowName(cronWf.Name, scheduledRuntime),
-+			Namespace: cronWf.Namespace,
-+		}}
-+		cs := fake.NewClientset(cronWf.DeepCopy(), existing)
-+		return &cronWfOperationCtx{
-+			wfClientset: cs,
-+			wfClient:    cs.ArgoprojV1alpha1().Workflows(cronWf.Namespace),
-+			cronWfIf:    cs.ArgoprojV1alpha1().CronWorkflows(cronWf.Namespace),
-+			cronWf:      &cronWf,
-+			log:         logging.RequireLoggerFromContext(ctx),
-+			metrics:     testMetrics,
-+			ctx:         ctx,
-+		}, cs
-+	}
-+
-+	t.Run("RecordsTheRunThatAlreadyHappened", func(t *testing.T) {
-+		woc, cs := newWoc(t, &v1.Time{Time: scheduledRuntime.Add(-time.Hour)})
-+
-+		woc.run(ctx, scheduledRuntime)
-+
-+		persisted, err := cs.ArgoprojV1alpha1().CronWorkflows(woc.cronWf.Namespace).Get(ctx, woc.cronWf.Name, v1.GetOptions{})
-+		require.NoError(t, err)
-+		require.NotNil(t, persisted.Status.LastScheduledTime)
-+		assert.Equal(t, scheduledRuntime.Unix(), persisted.Status.LastScheduledTime.Unix(),
-+			"the existing Workflow is proof this run happened, so lastScheduledTime must move to it")
-+		assert.Empty(t, persisted.Status.Conditions, "an already-existing Workflow is not a submission error")
-+
-+		missed, err := woc.shouldOutstandingWorkflowsBeRun(ctx)
-+		require.NoError(t, err)
-+		assert.True(t, missed.IsZero(), "the run must not be reported as missed again, got %v", missed)
-+
-+		wfs, err := cs.ArgoprojV1alpha1().Workflows(woc.cronWf.Namespace).List(ctx, v1.ListOptions{})
-+		require.NoError(t, err)
-+		assert.Len(t, wfs.Items, 1)
-+	})
-+
-+	t.Run("DoesNotMoveLastScheduledTimeBackwards", func(t *testing.T) {
-+		later := scheduledRuntime.Add(time.Hour)
-+		woc, cs := newWoc(t, &v1.Time{Time: later})
-+
-+		woc.run(ctx, scheduledRuntime)
-+
-+		persisted, err := cs.ArgoprojV1alpha1().CronWorkflows(woc.cronWf.Namespace).Get(ctx, woc.cronWf.Name, v1.GetOptions{})
-+		require.NoError(t, err)
-+		require.NotNil(t, persisted.Status.LastScheduledTime)
-+		assert.Equal(t, later.Unix(), persisted.Status.LastScheduledTime.Unix())
-+	})
-+
-+	t.Run("RecordsWhenNeverScheduledBefore", func(t *testing.T) {
-+		woc, cs := newWoc(t, nil)
-+
-+		woc.run(ctx, scheduledRuntime)
-+
-+		persisted, err := cs.ArgoprojV1alpha1().CronWorkflows(woc.cronWf.Namespace).Get(ctx, woc.cronWf.Name, v1.GetOptions{})
-+		require.NoError(t, err)
-+		require.NotNil(t, persisted.Status.LastScheduledTime)
-+		assert.Equal(t, scheduledRuntime.Unix(), persisted.Status.LastScheduledTime.Unix())
-+	})
-+}
+@@ -253,15 +253,15 @@ test('targetsDefaultBranch terminates on a cycle', () => {
+ const featureSignal = {
+   guidance: 'generic feature guidance',
+   stepGuidance: {
+-    'No ./.features/*.md addition': 'run make feature-new',
++    'No ./.features/*.md addition or update': 'run make feature-new',
+     'Validate ./.features/*.md changes': 'run make features-validate',
+   },
+ };
+ 
+ test('pickStepGuidance returns the failing step guidance', () => {
+   const steps = [
+     { name: 'Check if feature PR', conclusion: 'success' },
+-    { name: 'No ./.features/*.md addition', conclusion: 'failure' },
++    { name: 'No ./.features/*.md addition or update', conclusion: 'failure' },
+   ];
+   assert.equal(pickStepGuidance(featureSignal, steps), 'run make feature-new');
+ });
+```
+
+**File**: `.github/workflows/pr-feature.yaml` (modified, +8/-8)
+```diff
+@@ -45,25 +45,25 @@ jobs:
+         with:
+           fetch-depth: 50
+ 
+-      - name: Ensure ./.features/pending/*.md addition(s)
++      - name: Ensure ./.features/pending/*.md addition or update
+         if: steps.check-type.outputs.is_feat == 'true'
+         id: changed-files
+         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
+         with:
+           files: |
+             .features/pending/*.md
+ 
+-      - name: No ./.features/*.md addition
+-        if: steps.check-type.outputs.is_feat == 'true' && steps.changed-files.outputs.added_files_count == 0
++      - name: No ./.features/*.md addition or update
++        if: steps.check-type.outputs.is_feat == 'true' && steps.changed-files.outputs.any_changed != 'true'
+         run: |
+-          echo "No feature description was added to the ./.features/pending/ directory for this feature PR."
+-          echo "Please add a .md file to the ./.features/pending/ directory."
++          echo "No feature description was added or updated in the ./.features/pending/ directory for this feature PR."
++          echo "Please add a .md file to the ./.features/pending/ directory, or update the pending file of the feature this PR extends."
+           echo "See docs/pull-requests.md for more details."
+           false
+ 
+       - name: Validate ./.features/*.md changes
+-        if: steps.check-type.outputs.is_feat == 'true' && steps.changed-files.outputs.added_files_count > 0
++        if: steps.check-type.outputs.is_feat == 'true' && steps.changed-files.outputs.any_changed == 'true'
+         run: |
+-          echo "A feature description was added to the ./.features/ directory."
++          echo "A feature description was added or updated in the ./.features/pending/ directory."
+           make features-validate \
+-            || { echo "New ./.features/*.md file failed validation."; exit 1; }
++            || { echo "./.features/*.md validation failed."; exit 1; }
+```
+
+**File**: `docs/pull-requests.md` (modified, +1/-0)
+```diff
+@@ -62,6 +62,7 @@ The file name isn't used by the tooling, it just needs to be unique to avoid col
+ Edit the file to describe your feature: the issue number is required, and the `Component` field must match one of the components in `hack/featuregen/components.go`.
+ Validate the file with `make features-validate` (also run by `pre-commit`), and preview its release notes entry with `make features-preview`.
+ Include the file in your PR.
++If your PR extends a feature that has not been released yet, update that feature's existing file in `.features/pending/` instead of adding a new one, so the release notes get a single entry.
+ 
+ ## Opening the PR
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17726** (2026-12-01): fix(sqldb): keep in-use session open across reconnect (cherry-pick #17379 for 4.1) (@argo-cd-cherry-pick-bot[bot])
-- **PR #17725** (2026-12-01): chore(deps): update module github.com/aws/aws-sdk-go-v2/config to v1.33.24 (main) (@renovate[bot])
-- **PR #17724** (2026-12-01): chore(deps): update dependency minimatch to v11.0.10 (main) (@renovate[bot])
-- **PR #17723** (2026-12-01): chore(deps): update k8s.io/gengo digest to 14b0fe4 (main) (@renovate[bot])
-- **PR #17722** (2026-12-01): chore(deps): update google.golang.org/genproto/googleapis/api digest to 828f6ef (main) (@renovate[bot])
-- **PR #17717** (2026-12-02): fix(cron): record lastScheduledTime when the workflow already exists. Fixes #14719 (@abhisheksharma2411)
+- **PR #17759** (2026-12-03): chore(deps): update dependency sigstore/cosign to v2.6.6 (main) (@renovate[bot])
+- **PR #17758** (2026-12-03): chore(deps): update dependency prettier to v3.10.2 (main) (@renovate[bot])
+- **PR #17753** (2026-12-03): chore(deps): update dependency @playwright/test to v1.65.2 (main) (@renovate[bot])
+- **PR #17752** (2026-12-03): chore(deps): update dependency @babel/preset-env to v7.29.17 (main) (@renovate[bot])
+- **PR #17751** (2026-12-03): chore(deps): update dependency @babel/core to v7.29.17 (main) (@renovate[bot])
+- **PR #17750** (2026-12-03): chore(deps): update google.golang.org/genproto/googleapis/api digest to 22e8acf (main) (@renovate[bot])
 
 ---
 
@@ -940,37 +918,33 @@ Signed-off-by: Abhishek Sharma <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cron): record lastScheduledTime when the workflow already exists. Fixes #14719
+## X. ci): accept updated pending feature notes in PR Feature Check
 
 **RULE**:
-When implementing operations in `workflow/cron/operator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/pr-readiness/checks.config.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `50aa01c7`: cron): record lastScheduledTime when the workflow already exists. Fixes #14719. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `06017183`: ci): accept updated pending feature notes in PR Feature Check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/cron/operator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/pr-readiness/checks.config.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// If the workflow already exists (i.e. this is a duplicate submission), do not report an error.
-		// The name is derived from the scheduled time, so the run happened and only the status update
-		// was lost. Record it, or this run is seen as missed again and resubmitted once the workflow is gone.
-			last := woc.cronWf.Status.LastScheduledTime
-			if last == nil || last.Before(&v1.Time{Time: scheduledRuntime}) {
-				woc.cronWf.Status.LastScheduledTime = &v1.Time{Time: scheduledRuntime}
-			}
+      "guidance": "Feature PRs need a valid `.features/pending/*.md` file. Run `make feature-new` to create one, or update the existing pending file of the unreleased feature this PR extends, then check it with `make features-validate`.",
+        "No ./.features/*.md addition or update": "This is a `feat:` PR but no feature description file was added or updated. If this PR extends an unreleased feature, update its existing file under `.features/pending/`; otherwise run `make feature-new` and edit the generated file.",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		// If the workflow already exists (i.e. this is a duplicate submission), do not report an error
+      "guidance": "Feature PRs need a valid `.features/pending/*.md` file. Run `make feature-new` to create one, edit it, then check it with `make features-validate`.",
+        "No ./.features/*.md addition": "This is a `feat:` PR but no feature description file was added. Run `make feature-new` and edit the generated file under `.features/pending/`.",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `50aa01c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `06017183` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

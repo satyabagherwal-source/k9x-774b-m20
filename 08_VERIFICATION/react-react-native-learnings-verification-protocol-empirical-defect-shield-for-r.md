@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T10:44:22.693Z",
+  "timestamp": "2026-12-03T17:12:17.787Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-react-native-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-react-native-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T10:44:22.693Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T17:12:17.787Z`  
 > **Learning ID**: `LEARN-EVO-react-react-native-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source**: github ([https://github.com/react/react-native](https://github.com/react/react-native))  
-> **Source Version**: `03a67659`  
+> **Source Version**: `31ad1f3f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T10:43:38.168Z  
+> **Timestamp**: 2026-12-03T17:11:30.347Z  
 > **Learning ID**: `learn-github-react-react-native`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/react-native](https://github.com/react/react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T10:43:38.162Z  
+> **Harvest Timestamp**: 2026-12-03T17:11:30.343Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A framework for building native applications using React
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 127033 stars
+- **Stars / Engagement**: 127036 stars
 
 ---
 
@@ -142,10 +142,11 @@ function getAndroidAssetSuffix(scale /*: number */) /*: string */ {
 }
 
 // See https://developer.android.com/guide/topics/resources/drawable-resource.html
+// HEIC and HEIF are absent because the Android Gradle plugin fails the build on
+// such a file in a drawable folder, so those images are packaged as raw
+// resources.
 const drawableFileTypes /*: Set<string> */ = new Set([
   'gif',
-  'heic',
-  'heif',
   'jpeg',
   'jpg',
   'ktx',
@@ -647,499 +648,371 @@ export {prepareDebuggerShellFromDotSlashFile};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0fcf6ecc` (2026-12-01)
-**Commit Message**: [iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread on small views
+### Incident Patch 1: `5bb45eb1` (2026-12-02)
+**Commit Message**: Fix Performance time origin on Apple platforms
 
-## Summary:
+Summary:
+`performance.now()` excludes device sleep on Apple platforms, but the epoch offset was sampled from a clock that includes it. That made `performance.timeOrigin + performance.now()` lag wall time by sleep accumulated before the offset was initialized. Compute the offset from the same platform clock as `performance.now()` without changing the boot-relative timestamp contract. Run the existing epoch-mapping test on macOS as well.
 
-Fixes #60302.
+Fixes https://github.com/react/react-native/issues/60450: sleep before the origin is initialized no longer skews the sum. Sleep after initialization is still excluded.
 
-On iOS, an outset `boxShadow` with a negative spread logs CoreGraphics `invalid numeric value (NaN)` errors when the view is smaller than twice the spread on either axis. The most common case is a view with zero size, such as the first frame of a measure-then-animate indicator. Tailwind's `shadow-sm` is enough to trigger it, because its second layer has `-1px` spread.
+Changelog:
+[iOS][Fixed] - Use a consistent clock for `performance.timeOrigin` and `performance.now()` on Apple platforms
 
-`RCTGetOutsetBoxShadowLayer` builds the shadow rect with `CGRectInset(bounds, -spread, -spread)`. When that would make the width or height negative, `CGRectInset` returns `CGRectNull` (origin at infinity). The null rect then goes into `RCTPathCreateWithRoundedRect` for both the shadow path and the padded mask path, and `CGPathAddArc` receives NaN. This has been happening since #50636 (0.80). Before that, the shadow rect size was clamped with `fmax(…, 0)`.
+Differential Revision: D135623722
 
-This change caps each axis's inset at half the layer's size, so a negative spread can shrink the rect to zero but not past it. The rect stays centred on the layer, as in 0.79. For any spread that doesn't overshrink the rect, `CGRectInset` gets 
+Pull Request resolved: https://github.com/react/react-native/pull/60473
 
-**File**: `packages/react-native/React/Fabric/Utils/RCTBoxShadow.mm` (modified, +7/-1)
+**File**: `packages/react-native/ReactCommon/react/timing/primitives.h` (modified, +15/-17)
 ```diff
-@@ -78,7 +78,13 @@ static CGColorRef colorRefFromSharedColor(const SharedColor &color)
-   const RCTCornerInsets shadowRectCornerInsets =
-       RCTGetCornerInsets(cornerRadiiForBoxShadow(cornerRadii, shadow.spreadDistance), UIEdgeInsetsZero);
+@@ -320,9 +320,9 @@ class HighResTimeStamp {
  
--  CGRect shadowRect = CGRectInset(shadowLayer.bounds, -shadow.spreadDistance, -shadow.spreadDistance);
-+  // A negative spread can shrink the shadow rect to zero but not past it: CGRectInset would return CGRectNull, which
-+  // ends up as NaN in CoreGraphics. Capping each inset at half the size keeps the rect centred on the layer.
-+  const CGRect bounds = shadowLayer.bounds;
-+  CGRect shadowRect = CGRectInset(
-+      bounds,
-+      fmin(-shadow.spreadDistance, bounds.size.width / 2),
-+      fmin(-shadow.spreadDistance, bounds.size.height / 2));
-   shadowRect = CGRectOffset(shadowRect, shadow.offsetX, shadow.offsetY);
-   CGPathRef shadowRectPath = RCTPathCreateWithRoundedRect(shadowRect, shadowRectCornerInsets, nil, NO);
-   shadowLayer.shadowPath = shadowRectPath;
-```
-
-**File**: `packages/react-native/React/Tests/Fabric/RCTBoxShadowTests.mm` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+/*
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ */
-+
-+#import <XCTest/XCTest.h>
-+
-+#import <React/RCTBoxShadow.h>
-+
-+using namespace facebook::react;
-+
-+static BoxShadow outsetShadow(Float offsetX, Float offsetY, Float blurRadius, Float spreadDistance)
-+{
-+  return {
-+      .offsetX = offsetX,
-+      .offsetY = offsetY,
-+      .blurRadius = blurRadius,
-+      .spreadDistance = spreadDistance,
-+      .color = colorFromRGBA(0, 0, 0, 255),
-+      .inset = false,
-+  };
-+}
-+
-+static RCTCornerRadii uniformCornerRadii(CGFloat radius)
-+{
-+  return {radius, radius, radius, radius, radius, radius, radius, radius};
-+}
-+
-+static CGRect shadowPathBounds(CALayer *shadowLayer)
-+{
-+  return CGPathGetBoundingBox(shadowLayer.shadowPath);
-+}
-+
-+static CGRect maskPathBounds(CALayer *shadowLayer)
-+{
-+  return CGPathGetBoundingBox(((CAShapeLayer *)shadowLayer.mask).path);
-+}
-+
-+#define RCTAssertRectEqual(actual, expected)   \
-+  XCTAssertTrue(                               \
-+      CGRectEqualToRect((actual), (expected)), \
-+      @"%@ is not equal to %@",                \
-+      NSStringFromCGRect(actual),              \
-+      NSStringFromCGRect(expected))
-+
-+@interface RCTBoxShadowTests : XCTestCase
-+
-+@end
-+
-+@implementation RCTBoxShadowTests
-+
-+- (void)testOutsetShadowWithNegativeSpreadOnZeroSizedLayerIsEmpty
-+{
-+  CALayer *shadowLayer =
-+      RCTGetBoxShadowLayer(outsetShadow(0, 1, 2, -1), uniformCornerRadii(8), UIEdgeInsetsZero, CGSizeZero);
-+
-+  RCTAssertRectEqual(shadowPathBounds(shadowLayer), CGRectMake(0, 1, 0, 0));
-+  // Mask = layer rect (empty, at the origin) + shadow rect padded by 2 * (blur + 1).
-+  RCTAssertRectEqual(maskPathBounds(shadowLayer), CGRectMake(-6, -5, 12, 12));
-+}
-+
-+- (void)testOutsetShadowWithNegativeSpreadClampsEachAxisIndependently
-+{
-+  CALayer *shadowLayer =
-+      RCTGetBoxShadowLayer(outsetShadow(0, 0, 0, -1), uniformCornerRadii(0), UIEdgeInsetsZero, CGSizeMake(100, 1));
-+
-+  // The width shrinks by the spread on each side; the height cannot go below zero, so it collapses onto the centre.
-+  RCTAssertRectEqual(shadowPathBounds(shadowLayer), CGRectMake(1, 0.5, 98, 0));
-+}
-+
-+- (void)testOutsetShadowWithNegativeSpreadSmallerThanLayer
-+{
-+  CALayer *shadowLayer =
-+      RCTGetBoxShadowLayer(outsetShadow(2, 3, 0, -5), uniformCornerRadii(0), UIEdgeInsetsZero, CGSizeMake(100, 50));
-+
-+  RCTAssertRectEqual(shadowPathBounds(shadowLayer), CGRectMake(7, 8, 90, 40));
-+}
-+
-+- (void)testOutsetShadowWithZeroSpread
-+{
-+  CALayer *shadowLayer =
-+      RCTGetBoxShadowLayer(outsetShadow(2, 3, 0, 0), uniformCornerRadii(0), UIEdgeInsetsZero, CGSizeMake(100, 50));
-+
-+  RCTAssertRectEqual(shadowPathBounds(shadowLayer), CGRectMake(2, 3, 100, 50));
-+}
-+
-+- (void)testOutsetShadowWithPositiveSpread
-+{
-+  CALayer *shadowLayer =
-+      RCTGetBoxShadowLayer(outsetShadow(2, 3, 0, 5), uniformCornerRadii(0), UIEdgeInsetsZero, CGSizeMake(100, 50));
-+
-+  RCTAssertRectEqual(shadowPathBounds(shadowLayer), CGRectMake(-3, -2, 110, 60));
-+}
-+
-+@end
-```
-
----
-
-### Incident Patch 2: `00cecb8b` (2026-11-30)
-**Commit Message**: Ship ExifInterface so a HEIC image does not crash Android (#60371)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/react-native/ReactAndroid/build.gradle.kts` (modified, +3/-0)
-```diff
-@@ -769,6 +769,9 @@ dependencies {
-   compileOnly(project(":packages:react-native:ReactAndroid:hermes-engine"))
+   static HighResDuration computeUnsafeOriginFromUnixTimeStamp() noexcept
+   {
+-    auto systemNow = std::chrono::system_clock::now();
+-    auto steadyNow = std::chrono::steady_clock::now();
+-    return HighResDuration(systemNow.time_since_epoch() - steadyNow.time_since_epoch());
++    const auto systemNow = std::chrono::system_clock::now();
++    const auto monotonicNow = platformNow();
++    return HighResDuration(systemNow.time_since_epoch() - monotonicNow.time_since_epoch());
+   }
  
-   implementation(libs.androidx.collection)
-+  // Fresco reads a HEIF's EXIF orientation through ExifInterface but doesn't
-+  // declare it, so without it the first HEIC image throws NoClassDefFoundError
-+  implementation(libs.androidx.exifinterface)
+ #ifdef __APPLE__
+@@ -342,35 +342,33 @@ class HighResTimeStamp {
+   }
+ #endif
  
-   testImplementation(libs.junit)
-   testImplementation(libs.assertj)
-```
-
-**File**: `packages/react-native/gradle/libs.versions.toml` (modified, +2/-0)
-```diff
-@@ -12,6 +12,7 @@ androidx-annotation = "1.6.0"
- androidx-appcompat = "1.7.0"
- androidx-autofill = "1.3.0"
- androidx-collection = "1.4.4"
-+androidx-exifinterface = "1.4.2"
- androidx-benchmark-macro-junit4 = "1.3.3"
- androidx-profileinstaller = "1.4.1"
- androidx-swiperefreshlayout = "1.1.0"
-@@ -60,6 +61,7 @@ androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "a
- androidx-appcompat-resources = { module = "androidx.appcompat:appcompat-resources", version.ref = "androidx-appcompat" }
- androidx-autofill = { module = "androidx.autofill:autofill", version.ref = "androidx-autofill" }
- androidx-collection = { module = "androidx.collection:collection", version.ref = "androidx-collection" }
-+androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version.ref = "androidx-exifinterface" }
- androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "androidx-benchmark-macro-junit4" }
- androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso-core" }
- androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-junit" }
-```
-
----
-
-### Incident Patch 3: `3708c5aa` (2026-11-30)
-**Commit Message**: fix: map aria-* props in Switch, ScrollView and ActivityIndicator
-
-## Summary:
-
-Part of #59377.
-
-`Switch`, `ScrollView` and `ActivityIndicator` render a native component directly, not a `View`, so `aria-*`, `id` and `tabIndex` reach the native side under their web-style names, which the native side does not read. `<Switch aria-label="Wi-Fi" />` has no label (Android marks it `NAF`), while `accessibilityLabel` works; the same for `ActivityIndicator` and `ScrollView`.
-
-This change moves the conversion `View` does into `resolveAriaProps` (`src/private/components/view`) and uses it in the three components. The logic is copied from `View.js` unchanged, so the props behave the same as on `View`. `View.js` itself is not changed here, to stay clear of #59102; it can switch to the helper afterwards.
-
-Overlap: #59072 maps `aria-hidden` on `ScrollView` and `ActivityIndicator`. This change covers it as well (and also on `Switch`, which #59072 leaves out on purpose); happy to rebase on it or drop the overlap, whichever the maintainers prefer. `RefreshControl` and `Modal` are left out: `Modal` is not an accessibility element, and `RefreshControl` wraps the scroll view on Android.
-
-## Changelog:
-
-
-**File**: `packages/react-native/Libraries/Components/ActivityIndicator/ActivityIndicator.js` (modified, +2/-1)
-```diff
-@@ -13,6 +13,7 @@
- import type {HostInstance} from '../../../src/private/types/HostInstance';
- import type {ViewProps} from '../View/ViewPropTypes';
++  static std::chrono::steady_clock::time_point platformNow() noexcept
++  {
++#ifdef __APPLE__
++    return machAbsoluteTimeToSteadyClockTimePoint();
++#else
++    return std::chrono::steady_clock::now();
++#endif
++  }
++
+ #ifdef REACT_NATIVE_DEBUG
+   static std::function<std::chrono::steady_clock::time_point()> &getTimeStampProvider()
+   {
+     static std::function<std::chrono::steady_clock::time_point()> timeStampProvider = nullptr;
+     return timeStampProvider;
+   }
++#endif
  
-+import resolveAriaProps from '../../../src/private/components/view/resolveAriaProps';
- import StyleSheet, {type ColorValue} from '../../StyleSheet/StyleSheet';
- import Platform from '../../Utilities/Platform';
- import View from '../View/View';
-@@ -142,7 +143,7 @@ const ActivityIndicator: component(
-     animating,
-     color,
-     hidesWhenStopped,
--    ...restProps,
-+    ...resolveAriaProps(restProps),
-     ref: forwardedRef,
-     style: sizeStyle,
-     size: sizeProp,
+   static std::chrono::steady_clock::time_point chronoNow()
+   {
++#ifdef REACT_NATIVE_DEBUG
+     auto &timeStampProvider = getTimeStampProvider();
+     if (timeStampProvider != nullptr) {
+       return timeStampProvider();
+     }
+-#ifdef __APPLE__
+-    return machAbsoluteTimeToSteadyClockTimePoint();
+-#else
+-    return std::chrono::steady_clock::now();
+ #endif
++    return platformNow();
+   }
+-#else
+-  inline static std::chrono::steady_clock::time_point chronoNow()
+-  {
+-#ifdef __APPLE__
+-    return machAbsoluteTimeToSteadyClockTimePoint();
+-#else
+-    return std::chrono::steady_clock::now();
+-#endif
+-  }
+-#endif
+ };
+ 
+ inline constexpr HighResDuration operator-(const HighResTimeStamp &lhs, const HighResTimeStamp &rhs)
 ```
 
-**File**: `packages/react-native/Libraries/Components/ActivityIndicator/__tests__/ActivityIndicator-itest.js` (modified, +11/-0)
+**File**: `packages/react-native/src/private/webapis/performance/__tests__/Performance-itest.js` (modified, +3/-23)
 ```diff
-@@ -55,4 +55,15 @@ describe('ActivityIndicator', () => {
-       ),
-     ).toEqual(<rn-androidProgressBar width="20" height="20" />);
-   });
-+
-+  it('maps aria-label to accessibilityLabel', () => {
-+    const root = Fantom.createRoot();
-+    Fantom.runTask(() => {
-+      root.render(<ActivityIndicator aria-label="Loading orders" />);
-+    });
-+
-+    expect(
-+      root.getRenderedOutput({props: ['accessibilityLabel']}).toJSX(),
-+    ).toEqual(<rn-androidProgressBar accessibilityLabel="Loading orders" />);
-+  });
- });
-```
-
-**File**: `packages/react-native/Libraries/Components/ScrollView/ScrollView.js` (modified, +2/-1)
-```diff
-@@ -31,6 +31,7 @@ import {
-   VScrollContentViewNativeComponent,
-   VScrollViewNativeComponent,
- } from '../../../src/private/components/scrollview/VScrollViewNativeComponents';
-+import resolveAriaProps from '../../../src/private/components/view/resolveAriaProps';
- import AnimatedImplementation from '../../Animated/AnimatedImplementation';
- import FrameRateLogger from '../../Interaction/FrameRateLogger';
- import {findNodeHandle} from '../../ReactNative/RendererProxy';
-@@ -1900,7 +1901,7 @@ class ScrollView extends React.Component<ScrollViewProps, ScrollViewState> {
-     const {experimental_endDraggingSensitivityMultiplier, ...otherProps} =
-       this.props;
-     const props = {
--      ...otherProps,
-+      ...resolveAriaProps(otherProps),
-       alwaysBounceHorizontal,
-       alwaysBounceVertical,
-       style: StyleSheet.compose(baseStyle, this.props.style),
-```
-
-**File**: `packages/react-native/Libraries/Components/ScrollView/__tests__/ScrollView-itest.js` (modified, +32/-0)
-```diff
-@@ -71,6 +71,38 @@ describe('<ScrollView>', () => {
+@@ -10,8 +10,6 @@
+ 
+ import '@react-native/fantom/src/setUpDefaultReactNativeEnvironment';
+ 
+-import * as Fantom from '@react-native/fantom';
+-
+ describe('Performance', () => {
+   it('does NOT allow creating instances of Performance directly', () => {
+     expect(() => {
+@@ -51,27 +49,9 @@ describe('Performance', () => {
+       expect(second).toBe(first);
+     });
+ 
+-    // On macOS, `performance.now()` is backed by a monotonic clock that does
+-    // NOT include time spent while the system is asleep. This causes the
+-    // monotonic time to drift relative to wall time (`Date.now()`) the longer
+-    // the machine has been running, so we can't reliably compare
+-    // `performance.now() + performance.timeOrigin` against `Date.now()` like
+-    // we can on other platforms.
+-    const itIfNotMacOS = Fantom.getHostPlatform() === 'macos' ? it.skip : it;
+-
+-    itIfNotMacOS('allows moving timestamps to Unix epoch', () => {
+-      // We need to truncate timestamps because `Date.now()` only provides
+-      // integer millisecond precision.
+-      const adjustedMonotonicTime = Math.trunc(
+-        performance.now() + performance.timeOrigin,
+-      );
+-      const wallTime = Date.now();
+-      const adjustedMonotonicTimeAfter = Math.trunc(
+-        performance.now() + performance.timeOrigin,
+-      );
+-
+-      expect(wallTime).toBeGreaterThanOrEqual(adjustedMonotonicTime);
+-      expect(adjustedMonotonicTimeAfter).toBeGreaterThanOrEqual(wallTime);
++    it('maps monotonic timestamps to Unix time on a fresh runtime', () => {
++      const estimatedWallTime = performance.timeOrigin + performance.now();
++      expect(Math.abs(Date.now() - estimatedWallTime)).toBeLessThan(100);
      });
    });
- 
-+  describe('web-style accessibility props', () => {
-+    it('maps aria-label to accessibilityLabel', () => {
-+      const root = Fantom.createRoot();
-+
-+      Fantom.runTask(() => {
-+        root.render(<ScrollView aria-label="Photos" />);
-+      });
-+
-+      expect(
-+        root.getRenderedOutput({props: ['accessibilityLabel']}).toJSX(),
-+      ).toEqual(
-+        <rn-scrollView accessibilityLabel="Photos">
-+          <rn-view />
-+        </rn-scrollView>,
-+      );
-+    });
-+
-+    it('maps id to nativeID', () => {
-+      const root = Fantom.createRoot();
-+
-+      Fantom.runTask(() => {
-+        root.render(<ScrollView id="feed" />);
-+      });
-+
-+      expect(root.getRenderedOutput({props: ['nativeID']}).toJSX()).toEqual(
-+        <rn-scrollView nativeID="feed">
-+          <rn-view />
-+        </rn-scrollView>,
-+      );
-+    });
-+  });
-+
-   describe('ref', () => {
-     it('receives an instance or null', () => {
-       const root = Fantom.createRoot();
-```
-
-**File**: `packages/react-native/Libraries/Components/Switch/Switch.js` (modified, +2/-1)
-```diff
-@@ -14,6 +14,7 @@ import type {NativeSyntheticEvent} from '../../Types/CoreEventTypes';
- import type {AccessibilityState} from '../View/ViewAccessibility';
- import type {ViewProps} from '../View/ViewPropTypes';
- 
-+import resolveAriaProps from '../../../src/private/components/view/resolveAriaProps';
- import StyleSheet from '../../StyleSheet/StyleSheet';
- import Platform from '../../Utilities/Platform';
- import useMergeRefs from '../../Utilities/useMergeRefs';
-@@ -187,7 +188,7 @@ const Switch: component(
-     trackColor,
-     value,
-     ...restProps
--  } = props;
-+  } = resolveAriaProps(props);
-   const trackColorForFalse = trackColor?.false;
-   const trackColorForTrue = trackColor?.true;
- 
-```
-
-**File**: `packages/react-native/Libraries/Components/Switch/__tests__/Switch-itest.js` (modified, +42/-0)
-```diff
-@@ -111,4 +111,46 @@ describe('Switch', () => {
-     expect(onValueChange).toHaveBeenCalledWith(true);
-     expect(onChange).toHaveBeenCalled();
-   });
-+
-+  describe('web-style accessibility props', () => {
-+    it('maps aria-label to accessibilityLabel', () => {
-+      const root = render(<Switch value={false} aria-label="Wi-Fi" />);
-+
-+      expect(
-+        root.getRenderedOutput({props: ['accessibilityLabel']}).toJSX(),
-+      ).toEqual(<rn-androidSwitch accessibilityLabel="Wi-Fi" />);
-+    });
-+
-+    it('gives aria-label precedence over accessibilityLabel', () => {
-+      const root = render(
-+        <Switch
-+          value={false}
-+          aria-label="aria value"
-+          accessibilityLabel="native value"
-+        />,
-+      );
-+
-+      expect(
-+        root.getRenderedOutput({props: ['accessibilityLabel']}).toJSX(),
-+      ).toEqual(<rn-androidSwitch accessibilityLabel="aria value" />);
-+    });
-+
-+    it('maps aria-disabled to accessibilityState', () => {
-+      const root = render(<Switch value={false} aria-disabled={true} />);
-+
-+      expect(
-+        root.getRenderedOutput({props: ['accessibilityState']}).toJSX(),
-+      ).toEqual(
-+        <rn-androidSwitch accessibilityState="{disabled:true,selected:null,checked:None,busy:false,expanded:null}" />,
-+      );
-+    });
-+
-+    it('maps id to nativeID', () => {
-+      const root = render(<Switch value={false} id="wifi" />);
-+
-+      expect(root.getRenderedOutput({props: ['nativeID']}).toJSX()).toEqual(
-+        <rn-androidSwitch nativeID="wifi" />,
-+      );
-+    });
-+  });
  });
 ```
 
-**File**: `packages/react-native/src/private/components/view/resolveAriaProps.js` (added, +111/-0)
+---
+
+### Incident Patch 2: `06a3524b` (2026-12-02)
+**Commit Message**: [iOS] Fix packager reload command after the first reload (0.89 regression) (#60033)
+
+* Register packager reload handler per RCTDevSettings instance
+
+Each RCTDevSettings owns its RCTPackagerConnection, but the reload and devMenu
+handlers were guarded by a process-wide counter from the time the connection
+was a singleton. On reload the new instance initializes before the old one
+invalidates, so the new connection never gets a reload handler and only the
+first packager reload works. Register the handlers on every instance and stop
+the connection on invalidate.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Handle each packager command on one RCTDevSettings only
+
+The packager sends a command to every connection, and RCTTriggerReloadCommandListeners
+reloads every host. With two live hosts, a handler on each connection reloaded each host
+twice. Let the first live instance that receives a command own packager commands until
+it is invalidated.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Ignore a packager reload in instances it already replaced
+
+With two hosts, the owner of packager commands could be invalidated before the other
+host handled the same reload command. That 
+
+**File**: `packages/react-native/React/CoreModules/RCTDevSettings.mm` (modified, +56/-23)
 ```diff
-@@ -0,0 +1,111 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @flow strict-local
-+ * @format
-+ */
-+
-+import type {ViewProps} from '../../../../Libraries/Components/View/ViewPropTypes';
-+
-+/**
-+ * Converts the web-style accessibility props (`aria-*`, `id`, `tabIndex`) to
-+ * the props the native side reads, the same way `View` does. For components
-+ * that render a native component directly instead of a `View`: without it,
-+ * the native side drops these props.
-+ */
-+export default function resolveAriaProps<T extends {...ViewProps, ...}>(
-+  props: T,
-+): T {
-+  const {
-+    'aria-busy': ariaBusy,
-+    'aria-checked': ariaChecked,
-+    'aria-disabled': ariaDisabled,
-+    'aria-expanded': ariaExpanded,
-+    'aria-hidden': ariaHidden,
-+    'aria-label': ariaLabel,
-+    'aria-labelledby': ariaLabelledBy,
-+    'aria-live': ariaLive,
-+    'aria-modal': ariaModal,
-+    'aria-selected': ariaSelected,
-+    'aria-valuemax': ariaValueMax,
-+    'aria-valuemin': ariaValueMin,
-+    'aria-valuenow': ariaValueNow,
-+    'aria-valuetext': ariaValueText,
-+    id,
-+    tabIndex,
-+    ...otherProps
-+  } = props;
-+
-+  const resolvedProps = otherProps as {...ViewProps, ...};
-+
-+  const parsedAriaLabelledBy = ariaLabelledBy?.split(/\s*,\s*/g);
-+  if (parsedAriaLabelledBy !== undefined) {
-+    resolvedProps.accessibilityLabelledBy = parsedAriaLabelledBy;
-+  }
-+
-+  if (ariaLabel !== undefined) {
-+    resolvedProps.accessibilityLabel = ariaLabel;
-+  }
-+
-+  if (ariaLive !== undefined) {
-+    resolvedProps.accessibilityLiveRegion =
-+      ariaLive === 'off' ? 'none' : ariaLive;
-+  }
-+
-+  if (ariaModal !== undefined) {
-+    resolvedProps.accessibilityViewIsModal = ariaModal;
-+  }
-+
-+  if (ariaHidden !== undefined) {
-+    resolvedProps.accessibilityElementsHidden = ariaHidden;
-+    if (ariaHidden === true) {
-+      resolvedProps.importantForAccessibility = 'no-hide-descendants';
-+    }
-+  }
-+
-+  if (id !== undefined) {
-+    resolvedProps.nativeID = id;
-+  }
-+
-+  if (tabIndex !== undefined) {
-+    resolvedProps.focusable = !tabIndex;
-+  }
-+
-+  if (
-+    ariaBusy != null ||
-+    ariaChecked != null ||
-+    ariaDisabled != null ||
-+    ariaExpanded != null ||
-+    ariaSelected != null
-+  ) {
-+    const accessibilityState = props.accessibilityState;
-+    resolvedProps.accessibilityState = {
-+      busy: ariaBusy ?? accessibilityState?.busy,
-+      checked: ariaChecked ?? accessibilityState?.checked,
-+      disabled: ariaDisabled ?? accessibilityState?.disabled,
-+      expanded: ariaExpanded ?? accessibilityState?.expanded,
-+      selected: ariaSelected ?? accessibilityState?.selected,
-+    };
-+  }
-+
-+  if (
-+    ariaValueMax != null ||
-+    ariaValueMin != null ||
-+    ariaValueNow != null ||
-+    ariaValueText != null
-+  ) {
-+    const accessibilityValue = props.accessibilityValue;
-+    resolvedProps.accessibilityValue = {
-+      max: ariaValueMax ?? accessibilityValue?.max,
-+      min: ariaValueMin ?? accessibilityValue?.min,
-+      now: ariaValueNow ?? accessibilityValue?.now,
-+      text: ariaValueText ?? accessibilityValue?.text,
-+    };
-+  }
-+
-+  // $FlowFixMe[incompatible-type] The aria-* props are replaced, the rest of T is kept
-+  return resolvedProps;
+@@ -124,13 +124,16 @@ - (void)_reloadWithDefaults:(NSDictionary *)defaultValues
+ @end
+ 
+ #if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
+-static RCTHandlerToken reloadToken;
+-static RCTHandlerToken devMenuToken;
+-static constinit std::atomic<int> numInitializedModules{0};
++// A packager sends each command to every connection, one per instance. The first reload handler retires every
++// instance before the next one runs. devMenu retires nobody, so one live instance owns it until it retires.
++static __weak RCTDevSettings *devMenuOwner;
+ #endif
+ 
+ @interface RCTDevSettings () <RCTBridgeModule, RCTInvalidating, NativeDevSettingsSpec, RCTDevSettingsInspectable> {
+   BOOL _isJSLoaded;
++#if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
++  std::atomic<bool> _retired;
++#endif
+ }
+ 
+ @property (nonatomic, strong) Class executorClass;
+@@ -179,6 +182,12 @@ - (instancetype)initWithDataSource:(id<RCTDevSettingsDataSource>)dataSource
+                                              selector:@selector(jsLoaded:)
+                                                  name:@"RCTInstanceDidLoadBundle"
+                                                object:nil];
++#if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
++    [[NSNotificationCenter defaultCenter] addObserver:self
++                                             selector:@selector(_retire:)
++                                                 name:RCTTriggerReloadCommandNotification
++                                               object:nil];
++#endif
+   }
+   return self;
+ }
+@@ -190,27 +199,26 @@ - (void)initialize
+ #endif
+ 
+ #if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
+-  if (numInitializedModules++ == 0) {
+-    reloadToken = [self
+-        addNotificationHandler:^(id params) {
++  __weak __typeof(self) weakSelf = self;
++  [self
++      addNotificationHandler:^(__unused id params) {
++        if ([weakSelf _canHandlePackagerReload]) {
+           RCTTriggerReloadCommandListeners(@"Global hotkey");
+         }
+-                         queue:dispatch_get_main_queue()
+-                     forMethod:@"reload"];
++      }
++                       queue:dispatch_get_main_queue()
++                   forMethod:@"reload"];
+ #if RCT_DEV_MENU
+-    __weak __typeof(self) weakSelf = self;
+-    devMenuToken = [self
+-        addNotificationHandler:^(id params) {
+-          __typeof(self) strongSelf = weakSelf;
+-          if (strongSelf == nullptr) {
+-            return;
+-          }
++  [self
++      addNotificationHandler:^(__unused id params) {
++        __typeof(self) strongSelf = weakSelf;
++        if ([strongSelf _claimDevMenu]) {
+           [[strongSelf.moduleRegistry moduleForName:"DevMenu"] show];
+         }
+-                         queue:dispatch_get_main_queue()
+-                     forMethod:@"devMenu"];
++      }
++                       queue:dispatch_get_main_queue()
++                   forMethod:@"devMenu"];
+ #endif
+-  }
+ #endif
+ 
+ #if RCT_ENABLE_INSPECTOR
+@@ -219,6 +227,32 @@ - (void)initialize
+ #endif
+ }
+ 
++#if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
++- (BOOL)_canHandlePackagerReload
++{
++  return !_retired;
 +}
++
++- (BOOL)_claimDevMenu
++{
++  RCTAssertMainQueue();
++  if (_retired) {
++    return NO;
++  }
++  RCTDevSettings *owner = devMenuOwner;
++  if (owner != nil && owner != self && !owner->_retired) {
++    return NO;
++  }
++  devMenuOwner = self;
++  return YES;
++}
++
++- (void)_retire:(__unused NSNotification *)notification
++{
++  _retired = true;
++}
++#endif
++
+ - (dispatch_queue_t)methodQueue
+ {
+   return dispatch_get_main_queue();
+@@ -228,12 +262,11 @@ - (void)invalidate
+ {
+   [super invalidate];
+ #if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
+-  if (--numInitializedModules == 0) {
+-    [_packagerConnection removeHandler:reloadToken];
+-#if RCT_DEV_MENU
+-    [_packagerConnection removeHandler:devMenuToken];
++  [self _retire:nil];
+ #endif
+-  }
++#if RCT_DEV
++  // stop removes the handlers, but a command already queued on the main queue still runs; _retired stops it.
++  [_packagerConnection stop];
+ #endif
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `e565afef` (2026-12-02)
+**Commit Message**: Sync OSS Fabric renderer to restore startup initialization
+
+Summary:
+## Context
+The previous OSS renderer refresh removed the import of `react-native/setup-env` with the legacy event pipeline. Metro only runs that initialization module before application code when it is already in the dependency graph. Its absence leaves RN globals undefined and causes app startup to fail with `ReferenceError: Property 'window' doesn't exist`.
+
+## Changes
+Sync the development, production, and profiling OSS Fabric bundles from React commit `d27a4db0e22abd379013cf89a465d7d89678b8cb` (https://github.com/react/react/pull/38519), which restores `react-native/setup-env` as the first runtime import. Each generated bundle changes only by adding that require before React and updating its SignedSource signature. Preserve `flushSync` and leave dependencies, shims, the renderer revision marker, and internal renderer bundles unchanged.
+
+Verified compatibility with unmodified released React 19.3.0 and 19.3.1 and the complete released Scheduler 0.28.0 package. All six React/renderer combinations pass actual native startup and renderer behavior checks, including initialization before application entry, native view
+
+**File**: `packages/react-native/Libraries/Renderer/implementations/ReactFabric-dev.js` (modified, +2/-1)
+```diff
+@@ -7,7 +7,7 @@
+  * @noflow
+  * @nolint
+  * @preventMunge
+- * @generated SignedSource<<002013d87e381e4dc255c509357549a6>>
++ * @generated SignedSource<<42489dd566b7bc738c5c2ca3ed868e26>>
+  *
+  * This file was sync'd from the facebook/react repository.
+  */
+@@ -16516,6 +16516,7 @@ __DEV__ &&
+       "function" ===
+         typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart &&
+       __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
++    require("react-native/setup-env");
+     var React = require("react"),
+       reactPrivateInterface = require("react-native/react-private-interface"),
+       Scheduler = require("scheduler"),
+```
+
+**File**: `packages/react-native/Libraries/Renderer/implementations/ReactFabric-prod.js` (modified, +2/-1)
+```diff
+@@ -7,12 +7,13 @@
+  * @noflow
+  * @nolint
+  * @preventMunge
+- * @generated SignedSource<<7d9c6a7b1084c5ed9ccdf315b8a3383f>>
++ * @generated SignedSource<<6a0415f100512266db302ced15fc683a>>
+  *
+  * This file was sync'd from the facebook/react repository.
+  */
+ 
+ "use strict";
++require("react-native/setup-env");
+ var React = require("react"),
+   reactPrivateInterface = require("react-native/react-private-interface"),
+   Scheduler = require("scheduler"),
+```
+
+**File**: `packages/react-native/Libraries/Renderer/implementations/ReactFabric-profiling.js` (modified, +2/-1)
+```diff
+@@ -7,7 +7,7 @@
+  * @noflow
+  * @nolint
+  * @preventMunge
+- * @generated SignedSource<<46e531e7ad16e76a30aebf9f132fdd71>>
++ * @generated SignedSource<<1154d68c010fe819285e510bf9957567>>
+  *
+  * This file was sync'd from the facebook/react repository.
+  */
+@@ -17,6 +17,7 @@
+   "function" ===
+     typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart &&
+   __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
++require("react-native/setup-env");
+ var React = require("react"),
+   reactPrivateInterface = require("react-native/react-private-interface"),
+   Scheduler = require("scheduler"),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #60407** (2026-11-30): Skip `display: none` children when finding a flex container's baseline (#2107) (@javache)
-- **PR #60406** (2026-11-30): Apply a length flex basis in a container sized by its content (#2108) (@javache)
-- **PR #60405** (2026-11-30): Make Node::owner_ a relaxed atomic pointer (#2094) (@javache)
-- **PR #60402** (closed): [Android] Fix one-frame content jump in multiline TextInput when a line is added or removed (@tomekzaw)
-- **PR #60401** (2026-11-30): Add Node realpathSync.native Flow declaration (#60401) (@javache)
-- **PR #60400** (closed): Avoid duplicate text-input objects in ReactCommon tests (@javache)
+- **PR #60512** (2026-12-03): Count gaps in a flex container's min-content size (#2103) (@javache)
+- **PR #60507** (2026-12-03): [RN][Changelog] Add changelog for v0.89.0-rc.5 (@gabrieldonadel)
+- **PR #60502** (2026-12-03): Look up a cached color without reordering the cache (@ide)
+- **PR #60501** (2026-12-03): Spell `[Symbol.iterator]` instead of `@@iterator` in `HTMLCollection` and `NodeList` (#60501) (@SamChou19815)
+- **PR #60498** (2026-12-03): Extend `Iterable` in `ReadonlyURLSearchParams` instead of declaring `@@iterator` (@SamChou19815)
+- **PR #60497** (2026-12-02): Report font scale changes to JS while the host stays resumed (#60497) (@ww1321)
 
 ---
 
@@ -1159,37 +1032,61 @@ Overlap: #59072 maps `aria-hidden` on `ScrollView` and `ActivityIndicator`. This
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread o
+## X. Performance time origin on Apple platforms
 
 **RULE**:
-When implementing operations in `packages/react-native/React/Fabric/Utils/RCTBoxShadow.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native/ReactCommon/react/timing/primitives.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0fcf6ecc`: [iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread on small views. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5bb45eb1`: Performance time origin on Apple platforms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/React/Fabric/Utils/RCTBoxShadow.mm`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/ReactCommon/react/timing/primitives.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // A negative spread can shrink the shadow rect to zero but not past it: CGRectInset would return CGRectNull, which
-  // ends up as NaN in CoreGraphics. Capping each inset at half the size keeps the rect centred on the layer.
-  const CGRect bounds = shadowLayer.bounds;
-  CGRect shadowRect = CGRectInset(
-      bounds,
-      fmin(-shadow.spreadDistance, bounds.size.width / 2),
-      fmin(-shadow.spreadDistance, bounds.size.height / 2));
+    const auto systemNow = std::chrono::system_clock::now();
+    const auto monotonicNow = platformNow();
+    return HighResDuration(systemNow.time_since_epoch() - monotonicNow.time_since_epoch());
+  static std::chrono::steady_clock::time_point platformNow() noexcept
+  {
+#ifdef __APPLE__
+    return machAbsoluteTimeToSteadyClockTimePoint();
+#else
+    return std::chrono::steady_clock::now();
+#endif
+  }
+
+#endif
+#ifdef REACT_NATIVE_DEBUG
+    return platformNow();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  CGRect shadowRect = CGRectInset(shadowLayer.bounds, -shadow.spreadDistance, -shadow.spreadDistance);
+    auto systemNow = std::chrono::system_clock::now();
+    auto steadyNow = std::chrono::steady_clock::now();
+    return HighResDuration(systemNow.time_since_epoch() - steadyNow.time_since_epoch());
+#ifdef __APPLE__
+    return machAbsoluteTimeToSteadyClockTimePoint();
+#else
+    return std::chrono::steady_clock::now();
+#else
+  inline static std::chrono::steady_clock::time_point chronoNow()
+  {
+#ifdef __APPLE__
+    return machAbsoluteTimeToSteadyClockTimePoint();
+#else
+    return std::chrono::steady_clock::now();
+#endif
+  }
+#endif
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0fcf6ecc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5bb45eb1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

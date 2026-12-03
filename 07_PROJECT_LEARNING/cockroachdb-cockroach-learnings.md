@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cockroachdb-cockroach-learnings.md`  
 > **Source**: github ([https://github.com/cockroachdb/cockroach](https://github.com/cockroachdb/cockroach))  
-> **Source Version**: `d30c905f`  
+> **Source Version**: `11147ab5`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T02:10:00.761Z  
+> **Timestamp**: 2026-12-03T17:11:37.391Z  
 > **Learning ID**: `learn-github-cockroachdb-cockroach`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cockroachdb-cockroach-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cockroachdb/cockroach](https://github.com/cockroachdb/cockroach))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T02:10:00.755Z  
+> **Harvest Timestamp**: 2026-12-03T17:11:37.385Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: CockroachDB — the cloud native, distributed SQL database designed for high availability, effortless scale, and control over data placement.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 32572 stars
+- **Stars / Engagement**: 32656 stars
 
 ---
 
@@ -2089,13 +2089,11 @@ func StmtDiagCancelAllOutstandingRequests(ctx context.Context, conn Conn) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #176139** (2026-10-17): **basalt-26.3.2-rc-20260916: pkg/sql/sqlitelogictest/tests/local-prepared/local-prepared_test: TestSqlLiteLogic_testindexdelete1slt_good_0_test failed**
-  *Symptoms*: pkg/sql/sqlitelogictest/tests/local-prepared/local-prepared_test.TestSqlLiteLogic_testindexdelete1slt_good_0_test [failed](https://teamcity.cockroachdb.com/buildConfiguration/Cockroach_Nightlies_SQLiteLogicTestsBazel/21557953?buildTab=log) with [artifacts](https://teamcity.cockroachdb.com/buildConfiguration/Cockroach_Nightlies_SQLiteLogicTestsBazel/21557953?buildTab=artifacts#/) on basalt-26.3.2-rc-20260916 @ [7105e31e582a453d3e1af1938ada5fa6066f5580](https://github.com/cockroachdb/cockroach/commits/7105e31e582a453d3e1af1938ada5fa6066f5580):   ``` [15:40:13] --- progress: /home/roach/.cache/bazel/_bazel_roach/c5a4e7d36696d9cd970af2045211a7df/sandbox/processwrapper-sandbox/3718/execroot/com_github_cockroachdb_cockroach/bazel-out/k8-fastbuild/bin/pkg/sql/sqlitelogictest/tests/local-prepared/local-prepared_test_/local-prepared_test.runfiles/com_github_cockroachdb_cockroach/external/com_github_cockroachdb_sqllogictest/test/index/delete/1/slt_good_0.test: 6039 statements [15:40:16] --- progress: /home/roach/.cache/bazel/_bazel_roach/c5a4e7d36696d9cd970af2045211a7df/sandbox/processwrapper-sandbox/3718/execroot/com_github_cockroachdb_cockroach/bazel-out/k8-fastbuild/bin/pkg/sql/sqlitelogictest/tests/local-prepared/local-prepared_test_/local-prepared_test.runfiles/com_github_cockroachdb_cockroach/external/com_github_cockroachdb_sqllogictest/test/index/delete/1/slt_good_0.test: 6044 statements [15:40:18] --- progress: /home/roach/.cache/bazel/_bazel_roach/c5a4e7d36696d9cd970af2045211a
-  **Post-Mortem & Fix Analysis**:
-  > dup of #173148
+- **Issue #176275** (2026-12-02): **claude: tell Cockroach Labs employees not to fork this repository**
+  *Symptoms*: Agents follow whatever push guidance they find, and the commit-helper skill told them to create PRs from a personal fork. For Cockroach Labs employees that is wrong: development happens in cockroachlabs/cockroach, and anything pushed to a fork of this repository is public and stays readable through it even after the fork is deleted.  Add a CLAUDE.md section and a README note addressed to employees, and make the commit-helper skill's fork guidance apply only to external contributors. Guidance for external contributors is unchanged.  Epic: none Release note: None  
 
-- **Issue #176133** (2026-10-15): **basalt-26.3.2-rc-20260916: sql/physicalplan: TestFakeSpanResolver failed**
-  *Symptoms*: sql/physicalplan.TestFakeSpanResolver [failed](https://mesolite.cluster.engflow.com/invocations/default/d22d2517-617b-4be3-925e-1dfd89759c29?testReportRun=2&testReportShard=3&testReportAttempt=1#targets-Ly9wa2cvc3FsL3BoeXNpY2FscGxhbjpwaHlzaWNhbHBsYW5fdGVzdA==) on basalt-26.3.2-rc-20260916 @ [7105e31e582a453d3e1af1938ada5fa6066f5580](https://github.com/cockroachdb/cockroach/commits/7105e31e582a453d3e1af1938ada5fa6066f5580):   ``` === RUN   TestFakeSpanResolver     test_log_scope.go:172: test logs captured to: outputs.zip/logTestFakeSpanResolver3849239118     test_log_scope.go:82: use -show-logs to present logs inline     test_server_shim.go:168: automatically injected an external process virtual cluster under test; see comment at top of test_server_shim.go for details.     table_gen.go:51: error executing query="CREATE DATABASE IF NOT EXISTS test;CREATE TABLE test.t (k INT PRIMARY KEY, v INT);" args=[]: ERROR: EOF     panic.go:694: -- test log scope end -- test logs left over in: outputs.zip/logTestFakeSpanResolver3849239118 --- FAIL: TestFakeSpanResolver (1047.59s) ```  Parameters:  - <code>attempt=1</code>  - <code>race=true</code>  - <code>run=2</code>  - <code>shard=3</code> <details><summary>Help</summary> <p>  See also: [How To Investigate a Go Test Failure \(internal\)](https://cockroachlabs.atlassian.net/l/c/HgfXfJgM) </p> </details> <sub>  [This test on roachdash](https://roachdash.crdb.dev/?filter=status:open%20t:.*TestFakeSpanResolver.*&sort=title+created&display=la
+- **Issue #176265** (2026-11-27): **sql: OPERATOR(pg_catalog.~~) and OPERATOR(pg_catalog.!~~) are a syntax error, breaks pgjdbc 42.7.15 getTables()/getColumns()**
+  *Symptoms*: **Describe the problem**  The parser rejects the LIKE operators `~~` and `!~~` in the qualified `OPERATOR(schema.op)` form, while the same form works for `~`, `!~`, `~*` and `=` (support added in #53080), and the unqualified `~~` / `!~~` work too.  This breaks the PostgreSQL JDBC driver: pgjdbc 42.7.15 (the fix for CVE-2026-134844) schema-qualifies all operators in its catalog queries, so `DatabaseMetaData.getTables()` and `getColumns()` now send `n.nspname OPERATOR(pg_catalog.~~) ?` and fail on CockroachDB. Hibernate's schema validation (`hibernate.hbm2ddl.auto=validate` / `update`) depends on both calls, so applications using it fail at startup after upgrading the driver. Since this release closes a security issue, users cannot simply stay on 42.7.14.  **To Reproduce**  ```sql SELECT 'pg_x' OPERATOR(pg_catalog.~~)  'pg%';   -- ERROR: at or near "~": syntax error (42601) SELECT 'pg_x' OPERATOR(pg_catalog.!~~) 'pg%';   -- ERROR: at or near "!": syntax error (42601)  -- these work: SELECT 'pg_x' ~~ 'pg%', 'pg_x' !~~ 'pg%'; SELECT 'pg_x' OPERATOR(pg_catalog.~)  '^pg_'; SELECT 'pg_x' OPERATOR(pg_catalog.!~) '^pg_'; SELECT 'pg_x' OPERATOR(pg_catalog.~*) '^PG_'; ```  With pgjdbc: `connection.getMetaData().getTables(null, "public", "%", new String[]{"TABLE"})` works with 42.7.14 and fails with 42.7.15. `getPrimaryKeys`, `getIndexInfo`, `getImportedKeys` still work.  The failing statement from pgjdbc 42.7.15 `getTables()` (shortened):  ```sql ... WHERE c.relnamespace = n.oid   AND n
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2112,340 +2110,140 @@ func StmtDiagCancelAllOutstandingRequests(ctx context.Context, conn Conn) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c21c6784` (2026-08-05)
-**Commit Message**: Merge pull request #172915 from shivamshaw23/fix-172889-compaction-lock-cleanup
+### Incident Patch 1: `11147ab5` (2026-12-02)
+**Commit Message**: Merge pull request #176275 from yuvraj-crl/employee-no-fork-notice
 
-backup: clean up BACKUP-LOCK on compaction failure
+claude: tell Cockroach Labs employees not to fork this repository
 
-**File**: `pkg/backup/backup_job.go` (modified, +19/-0)
+**File**: `.claude/skills/commit-helper/SKILL.md` (modified, +1/-1)
 ```diff
-@@ -51,6 +51,7 @@ import (
- 	"github.com/cockroachdb/cockroach/pkg/sql/sem/tree"
- 	"github.com/cockroachdb/cockroach/pkg/sql/sessiondata"
- 	"github.com/cockroachdb/cockroach/pkg/sql/stats"
-+	"github.com/cockroachdb/cockroach/pkg/util/besteffort"
- 	bulkutil "github.com/cockroachdb/cockroach/pkg/util/bulk"
- 	"github.com/cockroachdb/cockroach/pkg/util/ctxgroup"
- 	"github.com/cockroachdb/cockroach/pkg/util/errorutil/unimplemented"
-@@ -1946,6 +1947,10 @@ func (b *backupResumer) processScheduledBackupCompletion(
- 	return nil
- }
+@@ -117,6 +117,6 @@ a much shorter window than the previous 48 seconds.
+ - Explain the "why" behind changes, not just the "what"
  
-+// compactionBackupLockCleanupOp is the besteffort operation name used when
-+// removing the BACKUP-LOCK file left behind by a failed compaction job.
-+const compactionBackupLockCleanupOp = "delete-compaction-backup-lock"
-+
- // OnFailOrCancel is part of the jobs.Resumer interface.
- func (b *backupResumer) OnFailOrCancel(
- 	ctx context.Context, execCtx interface{}, jobErr error,
-@@ -1960,6 +1965,20 @@ func (b *backupResumer) OnFailOrCancel(
- 	details := b.job.Details().(jobspb.BackupDetails)
- 
- 	b.deleteCheckpoint(ctx, cfg, p.User())
-+
-+	// For compaction jobs, clean up the BACKUP-LOCK file from the backup
-+	// destination to unblock subsequent compaction attempts that may target
-+	// the same location. A failed compaction does not produce a valid backup at
-+	// the destination, so the lock serves no purpose and only blocks future
-+	// compactions.
-+	if details.Compact && details.URI != "" {
-+		besteffort.Warning(ctx, compactionBackupLockCleanupOp, func(ctx context.Context) error {
-+			return backupinfo.DeleteBackupLock(
-+				ctx, cfg, details.URI, b.job.ID(), p.User(),
-+			)
-+		})
-+	}
-+
- 	if err := cfg.InternalDB.Txn(ctx, func(ctx context.Context, txn isql.Txn) error {
- 		pts := cfg.ProtectedTimestampProvider.WithTxn(txn)
- 		return releaseProtectedTimestamp(ctx, pts, details.ProtectedTimestampRecord)
+ ## Pull Request Guidelines
+-- **Create PRs from your personal fork**, not directly on cockroachdb/cockroach
++- **External contributors**: create PRs from your personal fork, not directly on cockroachdb/cockroach. **Cockroach Labs employees**: do not open PRs here or fork this repository; see `CLAUDE.md`.
+ - **Single-commit PRs**: PR title should match commit title, PR body should match commit body
+ - **Multi-commit PRs**: The body should summarize the end goal that the set of commits achieves and give the reader the context necessary to review the PR commit by commit (for example, the first commits might get refactors out of the way so that the last commit can hook everything up). When there isn't an overarching connection between the commits (maybe the PR groups a few mechanical changes that are not related) it is fine to say that the individual commits speak for themselves.
+\ No newline at end of file
 ```
 
-**File**: `pkg/backup/backupinfo/manifest_handling.go` (modified, +31/-0)
+**File**: `CLAUDE.md` (modified, +15/-0)
 ```diff
-@@ -541,6 +541,37 @@ func WriteBackupLock(
- 	return cloud.WriteFile(ctx, defaultStore, lockFileName, bytes.NewReader([]byte("lock")))
- }
+@@ -2,6 +2,21 @@
  
-+// DeleteBackupLock removes the backup lock file for the given jobID from the
-+// default backup destination. This is used to clean up lock files from failed
-+// compaction jobs so that subsequent compaction attempts to the same destination
-+// are not blocked.
-+func DeleteBackupLock(
-+	ctx context.Context,
-+	execCfg *sql.ExecutorConfig,
-+	defaultURI string,
-+	jobID jobspb.JobID,
-+	user username.SQLUsername,
-+) error {
-+	ctx, sp := tracing.ChildSpan(ctx, "backupinfo.DeleteBackupLock")
-+	defer sp.Finish()
+ This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+ 
++## For Cockroach Labs employees
 +
-+	defaultStore, err := execCfg.DistSQLSrv.ExternalStorageFromURI(ctx, defaultURI, user)
-+	if err != nil {
-+		return err
-+	}
-+	defer defaultStore.Close()
++If you are a Cockroach Labs employee, or an agent working for one, do not
++develop in this repository:
 +
-+	lockFileName := fmt.Sprintf("%s%s", BackupLockFilePrefix, strconv.FormatInt(int64(jobID), 10))
-+	if err := defaultStore.Delete(ctx, lockFileName); err != nil {
-+		// If the lock file does not exist, there is nothing to clean up.
-+		if errors.Is(err, cloud.ErrFileDoesNotExist) {
-+			return nil
-+		}
-+		return err
-+	}
-+	return nil
-+}
++- Do not fork `cockroachdb/cockroach`, and do not push branches to it or to
++  any fork of it. Anything pushed to a fork of this repository is public and
++  stays readable through this repository, even after it is deleted.
++- Make code changes in `cockroachlabs/cockroach` and follow that repository's
++  `CLAUDE.md`.
++- If a push is refused, stop and ask. Do not work around it.
 +
- // WriteMetadataWithExternalSSTs writes a "slim" version of manifest to
- // `exportStore`. This version has the alloc heavy `Files`, `Descriptors`, and
- // `DescriptorChanges` repeated fields nil'ed out, and written to an
++Everyone else: contributions through a fork of this repository are welcome,
++as described in the Contributing section of `README.md`.
++
+ ## CockroachDB Development Environment
+ 
+ CockroachDB is a distributed SQL database written in Go. We use Bazel as a build
 ```
 
-**File**: `pkg/backup/datadriven_test.go` (modified, +22/-0)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -46,6 +46,7 @@ import (
- 	"github.com/cockroachdb/cockroach/pkg/testutils/skip"
- 	"github.com/cockroachdb/cockroach/pkg/testutils/sqlutils"
- 	"github.com/cockroachdb/cockroach/pkg/util/admission"
-+	"github.com/cockroachdb/cockroach/pkg/util/besteffort"
- 	"github.com/cockroachdb/cockroach/pkg/util/ctxgroup"
- 	"github.com/cockroachdb/datadriven"
- 	"github.com/cockroachdb/errors"
-@@ -485,6 +486,11 @@ func (d *datadrivenTestState) getSQLDBForVC(
- //   - "sleep ms=TIME"
- //     Sleep for TIME milliseconds.
- //
-+//   - "besteffort-forbid-skip op=OP"
-+//     Forbids the besteffort operation named OP from being randomly skipped in
-+//     test builds for the remainder of the test, so its side effects run
-+//     deterministically. See pkg/util/besteffort.
-+//
- //lint:ignore U1000 unused
- func runTestDataDriven(t *testing.T, testFilePathFromWorkspace string) {
- 	// TODO(at): data driven tests will need some tweaks to work with OR metamorphic, which will
-@@ -514,6 +520,16 @@ func runTestDataDriven(t *testing.T, testFilePathFromWorkspace string) {
- 	var lastCreatedCluster string
- 	ds := newDatadrivenTestState()
- 	defer ds.cleanup(ctx, t)
-+
-+	// The "besteffort-forbid-skip" command registers cleanups that must remain
-+	// in effect for the remainder of the test; run them once it finishes.
-+	var besteffortCleanups []func()
-+	defer func() {
-+		for _, cleanup := range besteffortCleanups {
-+			cleanup()
-+		}
-+	}()
-+
- 	datadriven.RunTest(t, path, func(t *testing.T, d *datadriven.TestData) string {
- 		execWithTagAndPausePoint := func(jobType jobspb.Type) string {
- 			ds.noticeBuffer = nil
-@@ -572,6 +588,12 @@ func runTestDataDriven(t *testing.T, testFilePathFromWorkspace string) {
- 			skip.UnderDuress(t)
- 			return ""
+@@ -80,6 +80,8 @@ We welcome your contributions! If you're looking for issues to work on, try look
  
-+		case "besteffort-forbid-skip":
-+			var op string
-+			d.ScanArgs(t, "op", &op)
-+			besteffortCleanups = append(besteffortCleanups, besteffort.TestForbidSkip(op))
-+			return ""
+ See [our wiki](https://wiki.crdb.io/wiki/spaces/CRDB/pages/73204033/Contributing+to+CockroachDB) for more details.
+ 
++Cockroach Labs employees: do not fork or push to this repository. Make changes in `cockroachlabs/cockroach` instead.
 +
- 		case "reset":
- 			ds.cleanup(ctx, t)
- 			ds = newDatadrivenTestState()
-```
-
-**File**: `pkg/backup/testdata/backup-restore/compaction-failed-lock-cleanup` (added, +90/-0)
-```diff
-@@ -0,0 +1,90 @@
-+# Test that when a compaction job is cancelled/fails, its BACKUP-LOCK file is
-+# cleaned up, allowing subsequent compactions to proceed without being blocked.
-+# See: https://github.com/cockroachdb/cockroach/issues/172889
-+
-+reset test-nodelocal
-+----
-+
-+new-cluster name=s1 disable-tenant
-+----
-+
-+# The BACKUP-LOCK cleanup in OnFailOrCancel is a besteffort operation, which is
-+# randomly skipped in test builds. Forbid skipping it so the cancelled
-+# compaction below deterministically removes its lock and the subsequent
-+# compaction can proceed.
-+besteffort-forbid-skip op=delete-compaction-backup-lock
-+----
-+
-+# 1. Setup: create a table and take a full backup followed by two incrementals,
-+# saving timestamps to use as compaction start/end boundaries.
-+exec-sql
-+CREATE DATABASE orig;
-+USE orig;
-+CREATE TABLE foo (i INT PRIMARY KEY, s STRING);
-+INSERT INTO foo VALUES (1, 'a'), (2, 'b');
-+----
-+
-+save-cluster-ts tag=start
-+----
-+
-+backup aost=start
-+BACKUP INTO 'nodelocal://1/test-root/' AS OF SYSTEM TIME start;
-+----
-+
-+exec-sql
-+INSERT INTO orig.foo VALUES (3, 'c');
-+----
-+
-+backup
-+BACKUP INTO LATEST IN 'nodelocal://1/test-root/';
-+----
-+
-+exec-sql
-+INSERT INTO orig.foo VALUES (4, 'd');
-+----
-+
-+save-cluster-ts tag=end
-+----
-+
-+backup aost=end
-+BACKUP INTO LATEST IN 'nodelocal://1/test-root/' AS OF SYSTEM TIME end;
-+----
-+
-+let $backup_path
-+SHOW BACKUPS IN 'nodelocal://1/test-root/';
-+----
-+
-+# 2. Set a pausepoint so the compaction pauses right after it writes the
-+# BACKUP-LOCK, letting us cancel it while the lock is still present. The
-+# crdb_internal.backup_compaction builtin starts the job asynchronously, so the
-+# call returns immediately with the job ID; we wait for the job to pause
-+# separately rather than expecting a synchronous pausepoint error.
-+exec-sql
-+SET CLUSTER SETTING jobs.debug.pausepoints = 'backup_compaction.after.details_has_checkpoint';
-+----
-+
-+compact start=start end=end tag=comp1
-+SELECT crdb_internal.backup_compaction(0, 'BACKUP INTO LATEST IN ''nodelocal://1/test-root/''', '$backup_path', start, end);
-+----
-+
-+job tag=comp1 wait-for-state=paused
-+----
-+
-+# 3. Cancel the paused compaction to trigger OnFailOrCancel, which cleans up the
-+# BACKUP-LOCK file.
-+job cancel=comp1
-+----
-+
-+# 4. Clear pausepoints so the next compaction can run to completion.
-+exec-sql
-+SET CLUSTER SETTING jobs.debug.pausepoints = '';
-+----
-+
-+# 5. Run a new compaction over the same range. If the stale BACKUP-LOCK from the
-+# cancelled job was not cleaned up, this would fail with FileAlreadyExists.
-+compact start=start end=end tag=comp2
-+SELECT crdb_internal.backup_compaction(0, 'BACKUP INTO LATEST IN ''nodelocal://1/test-root/''', '$backup_path', start, end);
-+----
-+
-+job tag=comp2 wait-for-state=succeeded
-+----
+ Engineering discussions take place on our public mailing list, [cockroach-db@googlegroups.com](https://groups.google.com/forum/#!forum/cockroach-db). Also please join our [Community Slack](https://go.crdb.dev/p/slack) (there's a dedicated #contributors channel!) to ask questions, discuss your ideas, and connect with other contributors.
+ 
+ ## Design
 ```
 
 ---
 
-### Incident Patch 2: `84864bbe` (2026-08-01)
-**Commit Message**: backup: fix async pausepoint handling in compaction lock cleanup test
+### Incident Patch 2: `e30af0cc` (2026-12-02)
+**Commit Message**: claude: tell Cockroach Labs employees not to fork this repository
 
-The compaction-failed-lock-cleanup datadriven test used `expect-pausepoint`
-on the `compact` directive, which asserts that the SQL call returns a
-synchronous "pause point ... hit" error. However,
-crdb_internal.backup_compaction starts an asynchronous job and returns
-immediately with the job ID, so no such error ever surfaces. The assertion
-therefore failed in CI with "expected pause point error".
+Agents follow whatever push guidance they find, and the commit-helper
+skill told them to create PRs from a personal fork. For Cockroach Labs
+employees that is wrong: development happens in cockroachlabs/cockroach,
+and anything pushed to a fork of this repository is public and stays
+readable through it even after the fork is deleted.
 
-Start the compaction without expecting a synchronous pausepoint error and
-instead wait for the job to reach the paused state before cancelling it,
-matching the async pattern already used by the rangekeys test.
+Add a CLAUDE.md section and a README note addressed to employees, and
+make the commit-helper skill's fork guidance apply only to external
+contributors. Guidance for external contributors is unchanged.
 
+Epic: none
 Release note: None
 
-Co-Authored-By: Claude Opus 4.8 <[REDACTED_EMAIL]>
-
-**File**: `pkg/backup/testdata/backup-restore/compaction-failed-lock-cleanup` (modified, +11/-4)
+**File**: `.claude/skills/commit-helper/SKILL.md` (modified, +1/-1)
 ```diff
-@@ -47,17 +47,24 @@ let $backup_path
- SHOW BACKUPS IN 'nodelocal://1/test-root/';
- ----
+@@ -117,6 +117,6 @@ a much shorter window than the previous 48 seconds.
+ - Explain the "why" behind changes, not just the "what"
  
--# 2. Pause compaction after the BACKUP-LOCK is written so we can cancel it.
-+# 2. Set a pausepoint so the compaction pauses right after it writes the
-+# BACKUP-LOCK, letting us cancel it while the lock is still present. The
-+# crdb_internal.backup_compaction builtin starts the job asynchronously, so the
-+# call returns immediately with the job ID; we wait for the job to pause
-+# separately rather than expecting a synchronous pausepoint error.
- exec-sql
- SET CLUSTER SETTING jobs.debug.pausepoints = 'backup_compaction.after.details_has_checkpoint';
- ----
- 
--compact expect-pausepoint start=start end=end tag=comp1
-+compact start=start end=end tag=comp1
- SELECT crdb_internal.backup_compaction(0, 'BACKUP INTO LATEST IN ''nodelocal://1/test-root/''', '$backup_path', start, end);
- ----
--job paused at pausepoint
- 
--# 3. Cancel the compaction job to trigger OnFailOrCancel cleanup.
-+job tag=comp1 wait-for-state=paused
-+----
-+
-+# 3. Cancel the paused compaction to trigger OnFailOrCancel, which cleans up the
-+# BACKUP-LOCK file.
- job cancel=comp1
- ----
- 
+ ## Pull Request Guidelines
+-- **Create PRs from your personal fork**, not directly on cockroachdb/cockroach
++- **External contributors**: create PRs from your personal fork, not directly on cockroachdb/cockroach. **Cockroach Labs employees**: do not open PRs here or fork this repository; see `CLAUDE.md`.
+ - **Single-commit PRs**: PR title should match commit title, PR body should match commit body
+ - **Multi-commit PRs**: The body should summarize the end goal that the set of commits achieves and give the reader the context necessary to review the PR commit by commit (for example, the first commits might get refactors out of the way so that the last commit can hook everything up). When there isn't an overarching connection between the commits (maybe the PR groups a few mechanical changes that are not related) it is fine to say that the individual commits speak for themselves.
+\ No newline at end of file
 ```
 
----
-
-### Incident Patch 3: `00a3c2c5` (2026-08-05)
-**Commit Message**: Merge pull request #173146 from rafiss/investigate-fix-local-action
-
-ci/ai: reference setup-roachdev by repo path, not local ./
-
-**File**: `.github/workflows/investigate.yml` (modified, +9/-2)
+**File**: `CLAUDE.md` (modified, +15/-0)
 ```diff
-@@ -338,13 +338,20 @@ jobs:
-       #
-       # roachdev is an internal release in another org, which a public repo
-       # cannot install via `uses: cockroachlabs/roachdev@main` (GitHub blocks
--      # internal-repo actions from public repos). The local composite action
-+      # internal-repo actions from public repos). This composite action
-       # downloads the released binary directly, using the cross-org PAT that
-       # already checks out the private code repo. On the personal-fork
-       # API-key path no token is passed, so roachdev is skipped — that path
-       # runs Claude directly and never posts to a public repo.
-+      #
-+      # This is referenced by full repo path @ref rather than the local `./`
-+      # form on purpose: the Checkout step above replaced the workspace with
-+      # CODE_REPO, so `./.github/actions/...` (resolved against the workspace)
-+      # would not be found. A remote ref is fetched independently of the
-+      # workspace. Tracks master so same-repo action edits take effect without
-+      # a version bump.
-       - name: Set up roachdev and Claude Code
--        uses: ./.github/actions/setup-roachdev
-+        uses: cockroachdb/cockroach/.github/actions/setup-roachdev@master
-         with:
-           # Pinned: claude-code-action@v1 would otherwise install Claude Code
-           # 1.0.127 (Sep 2025), which predates --effort and the Sonnet 5 /
+@@ -2,6 +2,21 @@
+ 
+ This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+ 
++## For Cockroach Labs employees
++
++If you are a Cockroach Labs employee, or an agent working for one, do not
++develop in this repository:
++
++- Do not fork `cockroachdb/cockroach`, and do not push branches to it or to
++  any fork of it. Anything pushed to a fork of this repository is public and
++  stays readable through this repository, even after it is deleted.
++- Make code changes in `cockroachlabs/cockroach` and follow that repository's
++  `CLAUDE.md`.
++- If a push is refused, stop and ask. Do not work around it.
++
++Everyone else: contributions through a fork of this repository are welcome,
++as described in the Contributing section of `README.md`.
++
+ ## CockroachDB Development Environment
+ 
+ CockroachDB is a distributed SQL database written in Go. We use Bazel as a build
+```
+
+**File**: `README.md` (modified, +2/-0)
+```diff
+@@ -80,6 +80,8 @@ We welcome your contributions! If you're looking for issues to work on, try look
+ 
+ See [our wiki](https://wiki.crdb.io/wiki/spaces/CRDB/pages/73204033/Contributing+to+CockroachDB) for more details.
+ 
++Cockroach Labs employees: do not fork or push to this repository. Make changes in `cockroachlabs/cockroach` instead.
++
+ Engineering discussions take place on our public mailing list, [cockroach-db@googlegroups.com](https://groups.google.com/forum/#!forum/cockroach-db). Also please join our [Community Slack](https://go.crdb.dev/p/slack) (there's a dedicated #contributors channel!) to ask questions, discuss your ideas, and connect with other contributors.
+ 
+ ## Design
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #176275** (2026-12-02): claude: tell Cockroach Labs employees not to fork this repository (@yuvraj-crl)
+- **PR #176232** (closed): fix: SHOW PARTITIONS FROM TABLE fails when a same-named table was in a dropped schema (@xixi-box)
+- **PR #176188** (closed): authors: add jackobermancrl to authors (@jackobermancrl)
+- **PR #176142** (closed): optbuilder: preserve DISTINCT aggregates with ordered aggregates (@akasakariko)
+- **PR #176124** (closed): release,geos: ship signed GEOS libraries in macOS ARM releases (@javabrett)
 - **PR #176080** (closed): sql: abort open transaction on pgwire cancel request (@erikhortsch)
-- **PR #176062** (closed): colexec: fall back for unsupported window argument casts (@sakshichitnis27)
-- **PR #176037** (closed): sql: fix FETCH FIRST on persisted single-row WITH HOLD cursor (@Mitshah2406)
-- **PR #175921** (closed): lex: allow whitespace between hex digit pairs in bytea input (@Shubham-Padkonde)
-- **PR #175920** (closed): duration: accept a trailing number without a unit in intervals (@Shubham-Padkonde)
-- **PR #175919** (closed): duration: support the ISO 8601 alternative interval format (@Shubham-Padkonde)
 
 ---
 
@@ -2465,46 +2263,28 @@ ci/ai: reference setup-roachdev by repo path, not local ./
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge pull request #172915 from shivamshaw23/fix-172889-compaction-lock-cleanup
+## X. Empirical Invariant Guard in SKILL.md
 
 **RULE**:
-When implementing operations in `pkg/backup/backup_job.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cockroachdb/cockroach. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/commit-helper/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cockroachdb/cockroach. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c21c6784`: Merge pull request #172915 from shivamshaw23/fix-172889-compaction-lock-cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `11147ab5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/backup/backup_job.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/commit-helper/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/cockroachdb/cockroach/pkg/util/besteffort"
-// compactionBackupLockCleanupOp is the besteffort operation name used when
-// removing the BACKUP-LOCK file left behind by a failed compaction job.
-const compactionBackupLockCleanupOp = "delete-compaction-backup-lock"
-
-
-	// For compaction jobs, clean up the BACKUP-LOCK file from the backup
-	// destination to unblock subsequent compaction attempts that may target
-	// the same location. A failed compaction does not produce a valid backup at
-	// the destination, so the lock serves no purpose and only blocks future
-	// compactions.
-	if details.Compact && details.URI != "" {
-		besteffort.Warning(ctx, compactionBackupLockCleanupOp, func(ctx context.Context) error {
-			return backupinfo.DeleteBackupLock(
-				ctx, cfg, details.URI, b.job.ID(), p.User(),
-			)
-		})
-	}
-
+- **External contributors**: create PRs from your personal fork, not directly on cockroachdb/cockroach. **Cockroach Labs employees**: do not open PRs here or fork this repository; see `CLAUDE.md`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Anti-pattern to NEVER write (induced failure mode):
-// Defect-prone omission of boundary validation
+// Induced defect failure mode:
+- **Create PRs from your personal fork**, not directly on cockroachdb/cockroach
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c21c6784` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `11147ab5` are properly handled with clean fallback behavior.

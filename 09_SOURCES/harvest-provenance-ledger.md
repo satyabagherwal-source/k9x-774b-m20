@@ -15764,3 +15764,9 @@ Every entry in this ledger must capture:
 | `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `b555ae97` | Multi-dimensional audit evidence | 2026-12-03T17:01:24.371Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `ceb5c80b` | Multi-dimensional audit evidence | 2026-12-03T17:01:30.582Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `d53e2e0e` | Multi-dimensional audit evidence | 2026-12-03T17:01:32.529Z |
+| `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-03T17:11:21.982Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `2895f22b` | Multi-dimensional audit evidence | 2026-12-03T17:11:26.418Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `31ad1f3f` | Multi-dimensional audit evidence | 2026-12-03T17:11:31.799Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `0e046d90` | Multi-dimensional audit evidence | 2026-12-03T17:11:35.350Z |
+| `learn-github-cockroachdb-cockroach` | `https://github.com/cockroachdb/cockroach` | `11147ab5` | Multi-dimensional audit evidence | 2026-12-03T17:11:38.807Z |
+| `learn-dom-h-ce0c5703` | `project://react-react-native` | `31ad1f3f` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-03T17:12:16.762Z |

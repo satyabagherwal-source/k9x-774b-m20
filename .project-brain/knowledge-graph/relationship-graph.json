@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-03T16:49:05.898Z",
+  "updated_at": "2026-12-03T17:12:16.759Z",
   "statistics": {
-    "total_nodes": 700,
-    "total_edges": 274,
+    "total_nodes": 701,
+    "total_edges": 275,
     "domain_distribution": {
       "D": 409,
       "M": 1,
-      "H": 145,
+      "H": 146,
       "J": 23,
       "K": 49,
       "L": 10,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 267,
+      "CONSTRAINED_BY_ARCHITECTURE": 268,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -15620,6 +15620,29 @@
       ],
       "created_at": "2026-12-03T16:49:05.898Z",
       "updated_at": "2026-12-03T16:49:05.898Z"
+    },
+    "DOM-H-CE0C5703": {
+      "id": "DOM-H-CE0C5703",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Performance time origin on Apple platforms",
+      "summary": "Prevents defects observed in production commit `5bb45eb1`: Performance time origin on Apple platforms. Unvalidated execution paths cause run -> When implementing operations in `packages/react-native/ReactCommon/react/timing/primitives.h`, engineers MUST enforce rigorous boundary vali",
+      "confidence": 0.97,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "31ad1f3f",
+        "observed_at": "2026-12-03T17:11:30.347Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-03T17:12:16.759Z",
+      "updated_at": "2026-12-03T17:12:16.759Z"
     }
   },
   "edges": [
@@ -18362,6 +18385,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-58891F4A [D] with Domain M",
       "created_at": "2026-12-03T16:49:05.898Z"
+    },
+    {
+      "id": "EDGE-BF8105F0D1EA",
+      "sourceId": "DOM-H-CE0C5703",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-CE0C5703 [H] with Domain G",
+      "created_at": "2026-12-03T17:12:16.759Z"
     }
   ]
 }
