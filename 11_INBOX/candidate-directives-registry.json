@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T05:15:34.024Z",
+  "last_updated": "2026-12-03T05:25:23.762Z",
   "directives": [
     {
       "id": "CD-001",
@@ -98631,6 +98631,66 @@
       "source_repo": "clockworklabs-spacetimedb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9A85E4-databases-failing-to-load-on-missing-st-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-2EVA",
+      "directive_title": "drain waiter cancellation",
+      "source_repo": "aio-libs-aiohttp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2EVA-drain-waiter-cancellation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2FTU",
+      "directive_title": "integrate recovery admission and runtime reliability safeguards",
+      "source_repo": "goodrain-rainbond-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2FTU-integrate-recovery-admission-and-runtime-reliability-safeguards.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2GMM",
+      "directive_title": "Merge 'core/translate: build every foreign key action program in one function' f",
+      "source_repo": "tursodatabase-turso-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2GMM-merge-core-translate-build-every-foreign-key-action-program-in-one-function-f.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-2B0CDB",
+      "directive_title": "drain waiter cancellation",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aio-libs-aiohttp",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2B0CDB-drain-waiter-cancellation.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-C2D662",
+      "directive_title": "integrate recovery admission and runtime reliability safeguards",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "goodrain-rainbond",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C2D662-integrate-recovery-admission-and-runtime.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-4592DA",
+      "directive_title": "Merge 'core/translate: build every foreign key action program in one function' f",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tursodatabase-turso",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4592DA-merge-core-translate-build-every-foreign.md",
       "staged_date": "2026-12-03"
     }
   ]

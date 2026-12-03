@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T05:15:26.002Z",
+  "last_updated": "2026-12-03T05:25:16.585Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4071,14 +4071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goodrain-rainbond",
-      "content_hash": "98e29e825fc76105f9ab68149bec3f834852e0e79b9fe21c535f74f6b448ab7d",
-      "verified_at": "2026-12-02T10:29:28.649Z",
+      "content_hash": "aae97c9e37e7114c274519ddadb7c561799f8f5ca82198d6b643d0eeddd3f6b5",
+      "verified_at": "2026-12-03T05:25:11.093Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:29:28.649Z"
+      "last_updated": "2026-12-03T05:25:11.093Z"
     },
     "bee-san/Ciphey": {
       "repository": "bee-san/Ciphey",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "2e9cda0777ae0aa510f429c899e3f3015c917c496e949b76d697364e9f849e85",
-      "verified_at": "2026-12-03T01:16:27.858Z",
+      "content_hash": "90a35f0ae145b630464385b921bbff94418b5af7149f95c1d9b380c623971580",
+      "verified_at": "2026-12-03T05:25:16.585Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:16:27.858Z"
+      "last_updated": "2026-12-03T05:25:16.585Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -14556,14 +14556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aio-libs-aiohttp",
-      "content_hash": "436f2e3084500d18c578914c46488ba264d169424514a937e4f4f91ceb8dc9fc",
-      "verified_at": "2026-11-28T04:38:42.769Z",
+      "content_hash": "a9cfc1ce9950471c2c72269a380991d660e87864d99dd1aa2e0cef3280c6f375",
+      "verified_at": "2026-12-03T05:25:06.911Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T04:38:42.769Z"
+      "last_updated": "2026-12-03T05:25:06.911Z"
     },
     "iPlug2/iPlug2": {
       "repository": "iPlug2/iPlug2",

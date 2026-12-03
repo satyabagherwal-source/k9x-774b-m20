@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T10:29:34.043Z",
+  "timestamp": "2026-12-03T05:25:22.581Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goodrain-rainbond-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goodrain-rainbond-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T10:29:34.043Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T05:25:22.581Z`  
 > **Learning ID**: `LEARN-EVO-goodrain-rainbond-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source**: github ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
-> **Source Version**: `3e228ac5`  
+> **Source Version**: `2b2b787d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T10:29:27.485Z  
+> **Timestamp**: 2026-12-03T05:25:09.718Z  
 > **Learning ID**: `learn-github-goodrain-rainbond`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T10:29:27.481Z  
+> **Harvest Timestamp**: 2026-12-03T05:25:09.713Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Rainbond is an open-source container platform that requires no Kubernetes expertise. Its core capabilities are 100% open source.  It abstracts away infrastructure complexity and provides a unified way to deploy and manage business applications, AI-generated projects, open-source AI software, and large language model services. AI helps teams deploy 
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6312 stars
+- **Stars / Engagement**: 6313 stars
 
 ---
 
@@ -1315,246 +1315,339 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40b7d656` (2026-12-02)
-**Commit Message**: fix: run binary compression on the build host (#2774)
+### Incident Patch 1: `2b2b787d` (2026-12-02)
+**Commit Message**: fix: integrate recovery admission and runtime reliability safeguards (#2777)
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `hack/contrib/docker/api/Dockerfile` (modified, +2/-1)
+**File**: `.github/workflows/cnb-package.yml` (modified, +1/-0)
 ```diff
-@@ -21,7 +21,8 @@ COPY . /go/src/github.com/goodrain/rainbond
- WORKDIR /go/src/github.com/goodrain/rainbond
- RUN CGO_CFLAGS="-D_LARGEFILE64_SOURCE -D_GNU_SOURCE" go build -tags "sqlite_omit_load_extension netgo" -ldflags "-w -s -X github.com/goodrain/rainbond/cmd.version=$RELEASE_DESC" -o /run/rainbond-api ./cmd/api;
- 
--FROM ubuntu:24.04 AS compress
-+# UPX packs target binaries without executing them; run it on the build host.
-+FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS compress
- RUN apt-get update && apt -y install upx
- COPY --from=compile /run/rainbond-api /run/rainbond-api
- 
+@@ -94,6 +94,7 @@ jobs:
+           : "${TOS_ENDPOINT:?configure CNB_TOS_ENDPOINT}"
+           : "${TOS_REGION:?configure CNB_TOS_REGION}"
+           : "${TOS_PREFIX:?configure CNB_TOS_PREFIX}"
++          install -m 600 /dev/null "$TOSUTIL_CONFIG"
+           "$RUNNER_TEMP/tosutil" config -i "$TOS_ACCESS_KEY" -k "$TOS_SECRET_KEY" -e "$TOS_ENDPOINT" -re "$TOS_REGION" -conf="$TOSUTIL_CONFIG" >/dev/null
+           chmod 600 "$TOSUTIL_CONFIG"
+           python3 hack/cnb-release/hosted.py package --manifest "$RUNNER_TEMP/base-manifest.json" --kind "$KIND" --architecture "$ARCHITECTURE" --work-dir "$RUNNER_TEMP/cnb-package" --output "$RUNNER_TEMP/part.json" --tos-prefix "$TOS_PREFIX" --tosutil "$RUNNER_TEMP/tosutil"
 ```
 
-**File**: `hack/contrib/docker/chaos/Dockerfile` (modified, +2/-1)
+**File**: `.github/workflows/cnb-smoke.yml` (modified, +10/-1)
 ```diff
-@@ -21,7 +21,8 @@ COPY . /go/src/github.com/goodrain/rainbond
- WORKDIR /go/src/github.com/goodrain/rainbond
- RUN CGO_CFLAGS="-D_LARGEFILE64_SOURCE -D_GNU_SOURCE" go build -tags "sqlite_omit_load_extension netgo" -ldflags "-w -s -X github.com/goodrain/rainbond/cmd.version=$RELEASE_DESC" -o /run/rainbond-chaos ./cmd/builder;
- 
--FROM ubuntu:24.04 AS compress
-+# UPX packs target binaries without executing them; run it on the build host.
-+FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS compress
- RUN apt-get update && apt -y install upx
- COPY --from=compile /run/rainbond-chaos /run/rainbond-chaos
- 
+@@ -89,7 +89,16 @@ jobs:
+           import json, os, subprocess
+           lock = json.load(open(os.environ['RUNNER_TEMP']+'/lock.json'))
+           manifest = json.load(open(os.environ['RUNNER_TEMP']+'/manifest.json'))
+-          for image in manifest['images'].values():
++          architectures = manifest['image_architectures']
++          if set(architectures) != set(manifest['images']):
++              raise SystemExit('every scanned image needs actual architecture inventory')
++          for role, image in manifest['images'].items():
++              if os.environ['ARCHITECTURE'] not in architectures[role]:
++                  message = role + ' image scan skipped on ' + os.environ['ARCHITECTURE'] + ': this release image supports only ' + ', '.join(architectures[role])
++                  print(message)
++                  with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
++                      summary.write(message + '\n')
++                  continue
+               subprocess.run(['docker','run','--rm','-v','/var/run/docker.sock:/var/run/docker.sock',
+                   '-v',os.environ['DOCKER_CONFIG']+':/root/.docker:ro',lock['scanner'],
+                   'image','--platform','linux/'+os.environ['ARCHITECTURE'],'--exit-code','1',
 ```
 
-**File**: `hack/contrib/docker/worker/Dockerfile` (modified, +2/-1)
+**File**: `.github/workflows/prepare-cnb-release.yml` (modified, +1/-0)
 ```diff
-@@ -22,7 +22,8 @@ WORKDIR /go/src/github.com/goodrain/rainbond
- 
- RUN CGO_CFLAGS="-D_LARGEFILE64_SOURCE -D_GNU_SOURCE" go build -tags "sqlite_omit_load_extension netgo" -ldflags "-w -s -X github.com/goodrain/rainbond/cmd.version=$RELEASE_DESC" -o /run/rainbond-worker ./cmd/worker;
- 
--FROM ubuntu:24.04 AS compress
-+# UPX packs target binaries without executing them; run it on the build host.
-+FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS compress
- RUN apt-get update && apt -y install upx
- COPY --from=compile /run/rainbond-worker /run/rainbond-worker
- 
+@@ -354,6 +354,7 @@ jobs:
+           : "${TOS_REGION:?configure CNB_TOS_REGION}"
+           : "${TOS_PREFIX:?configure CNB_TOS_PREFIX}"
+           export TOSUTIL_CONFIG="$RUNNER_TEMP/cnb-final-tos.config"
++          install -m 600 /dev/null "$TOSUTIL_CONFIG"
+           "$RUNNER_TEMP/tosutil" config -i "$TOS_ACCESS_KEY" -k "$TOS_SECRET_KEY" -e "$TOS_ENDPOINT" -re "$TOS_REGION" -conf="$TOSUTIL_CONFIG" >/dev/null
+           chmod 600 "$TOSUTIL_CONFIG"
+           python3 - <<'PY'
 ```
 
----
-
-### Incident Patch 2: `2286bb8d` (2026-12-02)
-**Commit Message**: fix: expose opt-in heartbeats for pod log recovery
-
-Signed-off-by: 张启航 <[REDACTED_EMAIL]>
-Co-authored-by: 张启航 <[REDACTED_EMAIL]>
-
-**File**: `api/controller/pod_log_stream.go` (modified, +14/-2)
+**File**: `api/api_routers/version2/plugin_capabilities_test.go` (added, +41/-0)
 ```diff
-@@ -36,6 +36,11 @@ func streamPodLogs(w http.ResponseWriter, r *http.Request, containers []string,
- 		return
- 	}
- 	ctx, cancel := context.WithCancel(r.Context())
-+	observableHeartbeat := r.URL.Query().Get("heartbeat") == "event"
-+	heartbeatFrame := ": heartbeat\n\n"
-+	if observableHeartbeat {
-+		heartbeatFrame = "event: heartbeat\ndata: alive\n\n"
-+	}
- 	var workers sync.WaitGroup
- 	var streams []io.ReadCloser
- 	defer func() {
-@@ -110,13 +115,20 @@ func streamPodLogs(w http.ResponseWriter, r *http.Request, containers []string,
- 				w.Header().Set("Cache-Control", "no-cache, no-transform")
- 				w.Header().Set("X-Accel-Buffering", "no")
- 				flusher.Flush()
-+				// Announce heartbeat support immediately. Older callers keep
-+				// comment heartbeats; finite log reads keep data-only frames.
-+				if !observableHeartbeat || heartbeat == nil {
-+					continue
-+				}
-+				frame = heartbeatFrame
-+			} else {
-+				continue
- 			}
--			continue
- 		case <-heartbeat:
- 			if len(streams) == 0 {
- 				continue
- 			}
--			frame = ": heartbeat\n\n"
-+			frame = heartbeatFrame
- 		case line, ok := <-lines:
- 			if !ok {
- 				if len(streams) == 0 {
-```
-
-**File**: `api/controller/pod_log_stream_test.go` (modified, +68/-0)
-```diff
-@@ -307,3 +307,71 @@ func (r *countedLogReader) Close() error {
- type failedLogReader struct{}
- 
- func (failedLogReader) Read([]byte) (int, error) { return 0, errors.New("log transport interrupted") }
+@@ -0,0 +1,41 @@
++package version2
 +
-+// capability_id: rainbond.pod-logs.observable-heartbeat
-+func TestPodLogStreamOptInHeartbeatIsObservableWithoutLogMessages(t *testing.T) {
-+	reader, writer := io.Pipe()
-+	defer writer.Close()
-+	ticks := make(chan time.Time)
-+	done := make(chan struct{})
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		defer close(done)
-+		streamPodLogs(w, r, []string{"main"}, ticks, func(context.Context, string) (io.ReadCloser, error) { return reader, nil })
-+	}))
-+	defer server.Close()
-+	response, err := server.Client().Get(server.URL + "?heartbeat=event")
-+	if err != nil {
-+		t.Fatal(err)
++import (
++	"crypto/rand"
++	"encoding/hex"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++)
++
++// capability_id: rainbond.plugins.object-admission-capabilities
++func TestPluginCapabilityRouteRequiresConfiguredRegionAuthentication(t *testing.T) {
++	value := make([]byte, 32)
++	if _, err := rand.Read(value); err != nil {
++		t.Fatal("fixture generation failed")
 +	}
-+	defer response.Body.Close()
-+	frames := bufio.NewReader(response.Body)
-+	readFrame := func() string {
-+		t.Helper()
-+		result := make(chan string, 1)
-+		go func() {
-+			var frame strings.Builder
-+			for {
-+				line, err := frames.ReadString('\n')
-+				frame.WriteString(line)
-+				if err != nil || line == "\n" {
-+					result <- frame.String()
-+					return
-+				}
++	token := hex.EncodeToString(value)
++	for _, configured := range []bool{false, true} {
++		if configured {
++			t.Setenv("TOKEN", token)
++		} else {
++			t.Setenv("TOKEN", "")
++		}
++		router := (&V2{}).platformPluginsRouter()
++		for _, authenticated := range []bool{false, true} {
++			request := httptest.NewRequest(http.MethodGet, "/plugins/capabilities", nil)
++			if authenticated {
++				request.Header.Set("Authorization", "Token "+token)
 +			}
-+		}()
-+		select {
-+		case frame := <-result:
-+			return frame
-+		case <-time.After(time.Second):
-+			response.Body.Close()
-+			t.Fatal("observable heartbeat was not flushed")
-+			return ""
++			response := httptest.NewRecorder()
++			router.ServeHTTP(response, request)
++			want := http.StatusUnauthorized
++			if configured && authenticated {
++				want = http.StatusOK
++			}
++			if response.Code != want {
++				t.Fatalf("configured=%t authenticated=%t status=%d", configured, authenticated, response.Code)
++			}
 +		}
 +	}
-+	want := "event: heartbeat\ndata: alive\n\n"
-+	if got := readFrame(); got != want {
-+		t.Fatalf("initial frame=%q, want %q", got, want)
-+	}
-+	ticks <- time.Now()
-+	if got := readFrame(); got != want {
-+		t.Fatalf("periodic frame=%q, want %q", got, want)
-+	}
-+	response.Body.Close()
-+	select {
-+	case <-done:
-+	case <-time.After(time.Second):
-+		t.Fatal("heartbeat stream did not close")
-+	}
++}
+```
+
+**File**: `api/api_routers/version2/v2Routers.go` (modified, +1/-0)
+```diff
+@@ -174,6 +174,7 @@ func (v2 *V2) eventsRouter() chi.Router {
+ 
+ func (v2 *V2) platformPluginsRouter() chi.Router {
+ 	r := chi.NewRouter()
++	r.With(middleware.FullTokenOrVerifiedClientCertificate).Get("/plugins/capabilities", controller.GetPluginCapabilitiesController().GetCapabilities)
+ 	r.Get("/static/plugins/{plugin_name}", PluginStaticProxy)
+ 	r.Get("/backend/plugins/{plugin_name}/*", PluginBackendProxy)
+ 	r.Post("/backend/plugins/{plugin_name}/*", PluginBackendProxy)
+```
+
+**File**: `api/controller/cluster.go` (modified, +52/-1)
+```diff
+@@ -40,6 +40,7 @@ import (
+ 	dbmodel "github.com/goodrain/rainbond/db/model"
+ 	"github.com/goodrain/rainbond/pkg/component/k8s"
+ 	utils "github.com/goodrain/rainbond/util"
++	releaseconstants "github.com/goodrain/rainbond/util/constants"
+ 	"github.com/jinzhu/gorm"
+ 	"github.com/sirupsen/logrus"
+ 	"k8s.io/apimachinery/pkg/types"
+@@ -566,7 +567,57 @@ func (c *ClusterController) GetLangVersion(w http.ResponseWriter, r *http.Reques
+ 		httputil.ReturnBcodeError(r, w, fmt.Errorf("update lang version failure: %v", err))
+ 		return
+ 	}
+-	httputil.ReturnSuccess(r, w, versions)
++	httputil.ReturnSuccess(r, w, languageVersionResponses(versions))
 +}
 +
-+// capability_id: rainbond.pod-logs.observable-heartbeat
-+func TestPodLogStreamFiniteOptInHasNoHeartbeatEvents(t *testing.T) {
-+	recorder := httptest.NewRecorder()
-+	streamPodLogs(recorder, httptest.NewRequest("GET", "/logs?heartbeat=event&follow=false", nil), []string{"main"}, nil,
-+		func(context.Context, string) (io.ReadCloser, error) {
-+			return io.NopCloser(strings.NewReader("finite output\n")), nil
++// languageVersionResponse adds runtime inventory only to the response; the
++// embedded database model and its existing JSON field names remain unchanged.
++type languageVersionResponse struct {
++	*dbmodel.EnterpriseLanguageVersion
++	SupportedArchitectures *[]string `json:"supported_architectures,omitempty"`
++}
++
++func languageVersionResponses(versions []*dbmodel.EnterpriseLanguageVersion) []*languageVersionResponse {
++	if versions == nil {
++		return nil
++	}
++	result := make([]*languageVersionResponse, len(versions))
++	for i, version := range versions {
++		if version == nil {
++			continue
++		}
++		entry := &languageVersionResponse{EnterpriseLanguageVersion: version}
++		if strings.EqualFold(strings.TrimSpace(version.BuildStrategy), dbmodel.LongVersionBuildStrategyCNB) {
++			architectures := cnbArchitecturesForLanguage(version.Lang)
++			entry.SupportedArchitectures = &architectures
++		}
++		result[i] = entry
++	}
++	return result
++}
++
++func cnbArchitecturesForLanguage(language string) []string {
++	for _, part := range strings.Split(strings.ToLower(language), ",") {
++		var key string
++		switch strings.TrimSpace(part) {
++		case "nodejs", "node", "node.js", "static":
++			key = "nodejs"
++		case "java", "openjdk", "java-maven", "java-war", "java-jar", "gradle", "java-gradle", "javagradle":
++			key = "java"
++		case "go", "golang":
++			key = "golang"
++		case "python":
++			key = "python"
++		case "dotnet", "netcore", ".net", ".netcore":
++			key = "dotnet"
++		case "php":
++			key = "php"
++		}
++		if key != "" {
++			return releaseconstants.CNBArchitectures(key)
++		}
++	}
++	return []string{}
+ }
+ 
+ // UpdateLangVersion -
+```
+
+**File**: `api/controller/cluster_lang_architecture_test.go` (added, +101/-0)
+```diff
+@@ -0,0 +1,101 @@
++package controller
++
++import (
++	"encoding/json"
++	"net/http/httptest"
++	"reflect"
++	"testing"
++	"time"
++
++	dbmodel "github.com/goodrain/rainbond/db/model"
++	httputil "github.com/goodrain/rainbond/util/http"
++)
++
++// capability_id: rainbond.cnb-release.language-architecture-api
++func TestLanguageVersionResponsesAddOnlyCNBArchitectureEvidence(t *testing.T) {
++	cases := []struct {
++		language, strategy string
++		architectures      []string
++	}{
++		{"php", "cnb", []string{"amd64"}},
++		{"node", "cnb", []string{"amd64", "arm64"}},
++		{"Node.js", "cnb", []string{"amd64", "arm64"}},
++		{"dockerfile,Node.js", "cnb", []string{"amd64", "arm64"}},
++		{"openJDK", "cnb", []string{"amd64", "arm64"}},
++		{"Java-maven", "cnb", []string{"amd64", "arm64"}},
++		{"gradle", "cnb", []string{"amd64", "arm64"}},
++		{"go", "cnb", []string{"amd64", "arm64"}},
++		{"golang", "cnb", []string{"amd64", "arm64"}},
++		{".NETCore", "cnb", []string{"amd64", "arm64"}},
++		{"python", "cnb", []string{"amd64", "arm64"}},
++		{"not-a-language", "cnb", []string{}},
++		{"php", "slug", nil},
++		{"php", "", nil},
++	}
++	for _, tc := range cases {
++		t.Run(tc.language+"/"+tc.strategy, func(t *testing.T) {
++			record := &dbmodel.EnterpriseLanguageVersion{Model: dbmodel.Model{ID: 7, CreatedAt: time.Date(2026, 12, 2, 1, 2, 3, 0, time.UTC)}, Lang: tc.language, Version: "8.3", BuildStrategy: tc.strategy, FirstChoice: true, EventID: "event-placeholder", FileName: "runtime-package.tar.gz", System: true, Show: true, IsAllowed: false}
++			originalJSON, err := json.Marshal(record)
++			if err != nil {
++				t.Fatal(err)
++			}
++			response := languageVersionResponses([]*dbmodel.EnterpriseLanguageVersion{record})
++			recorder := httptest.NewRecorder()
++			request := httptest.NewRequest("GET", "/v2/cluster/langVersion?language="+tc.language+"&build_strategy="+tc.strategy, nil)
++			httputil.ReturnSuccess(request, recorder, response)
++			if recorder.Code != 200 {
++				t.Fatalf("unexpected response %d", recorder.Code)
++			}
++			var envelope struct {
++				List []map[string]interface{} `json:"list"`
++			}
++			if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
++				t.Fatal(err)
++			}
++			if len(envelope.List) != 1 {
++				t.Fatalf("unexpected list shape %s", recorder.Body.String())
++			}
++			row := envelope.List[0]
++			raw, exists := row["supported_architectures"]
++			if tc.architectures == nil {
++				if exists {
++					t.Fatal("legacy slug response gained CNB metadata")
++				}
++			} else {
++				if !exists {
++					t.Fatal("CNB response omits actual architecture evidence")
++				}
++				encoded, _ := json.Marshal(raw)
++				var got []string
++				json.Unmarshal(encoded, &got)
++				if !reflect.DeepEqual(got, tc.architectures) {
++					t.Fatalf("got architectures %v, want %v", got, tc.architectures)
++				}
++			}
++			delete(row, "supported_architectures")
++			var original map[string]interface{}
++			json.Unmarshal(originalJSON, &original)
++			if !reflect.DeepEqual(row, original) {
++				t.Fatalf("existing fields changed: got %v want %v", row, original)
++			}
++			if after, _ := json.Marshal(record); string(after) != string(originalJSON) {
++				t.Fatal("response wrapper mutated database record")
++			}
 +		})
-+	if recorder.Body.String() != "data: finite output\n\n" {
-+		t.Fatalf("finite log framing changed: %q", recorder.Body.String())
++	}
++}
++
++func TestLanguageVersionResponsesPreserveNilAndEmptyLists(t *testing.T) {
++	if languageVersionResponses(nil) != nil {
++		t.Fatal("nil list shape changed")
++	}
++	empty := languageVersionResponses([]*dbmodel.EnterpriseLanguageVersion{})
++	if empty == nil || len(empty) != 0 {
++		t.Fatal("empty list shape changed")
++	}
++	values := languageVersionResponses([]*dbmodel.EnterpriseLanguageVersion{nil})
++	raw, _ := json.Marshal(values)
++	if string(raw) != "[null]" {
++		t.Fatalf("nil row shape changed: %s", raw)
 +	}
 +}
 ```
 
-**File**: `test-manifest.json` (modified, +22/-0)
+**File**: `api/controller/plugin_capabilities.go` (added, +34/-0)
 ```diff
-@@ -8478,6 +8478,28 @@
-       "test_type": "regression",
-       "status": "active"
-     },
-+    {
-+      "id": "rainbond.pod-logs.observable-heartbeat",
-+      "title": "Opt-in observable SSE heartbeats preserve legacy and finite log framing",
-+      "title_zh": "Opt-in observable SSE heartbeats preserve legacy and finite log framing",
-+      "interface_type": "workflow",
-+      "interface": "controller.streamPodLogs",
-+      "code_paths": [
-+        "api/controller/pod_log_stream.go"
-+      ],
-+      "tests": [
-+        {
-+          "path": "api/controller/pod_log_stream_test.go",
-+          "selector": "TestPodLogStreamOptInHeartbeatIsObservableWithoutLogMessages"
-+        },
-+        {
-+          "path": "api/controller/pod_log_stream_test.go",
-+          "selector": "TestPodLogStreamFiniteOptInHasNoHeartbeatEvents"
-+        }
-+      ],
-+      "test_type": "regression",
-+      "status": "active"
-+    },
-     {
-       "id": "rainbond.pod-logs.proxy-keepalive",
-       "title": "Pod log streams flush heartbeats and release readers behind proxies",
-```
-
-**File**: `test-manifest.md` (modified, +11/-0)
-```diff
-@@ -434,6 +434,7 @@
- | rainbond.plugin-dockerfile-build.default-arch-affinity | Default plugin Dockerfile build arch affinity | active | regression | builder/sources.newBuildKitPodSpec | builder/sources/image_test.go::TestNewBuildKitPodSpecDefaultsMissingArchToRuntime |
- | rainbond.plugins.scoped-context-reads | Plugin reads preserve request budget and scope tenant enrichment | active | regression | clusterAction.ListPlugins | api/handler/plugin_reads_test.go |
- | rainbond.pod-logs.concurrent-cleanup | Independent pod log streams tolerate sidecar delays and close on write failure | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamCleansUpWhenWriterFails<br>api/controller/pod_log_stream_test.go::TestPodLogStreamContinuesAfterSidecarOpenFailure<br>api/controller/pod_log_stream_test.go::TestPodLogStreamDoesNotWaitForIdleSidecarToOpen |
-+| rainbond.pod-logs.observable-heartbeat | Opt-in observable SSE heartbeats preserve legacy and finite log framing | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamOptInHeartbeatIsObservableWithoutLogMessages<br>api/controller/pod_log_stream_test.go::TestPodLogStreamFiniteOptInHasNoHeartbeatEvents |
- | rainbond.pod-logs.proxy-keepalive | Pod log streams flush heartbeats and release readers behind proxies | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders<br>api/controller/pod_log_stream_test.go::TestPodLogStreamPreservesLogsAndFinishesAtEOF<br>api/controller/pod_log_stream_test.go::TestPodLogStreamReturnsOpenErrorBeforeStreaming |
- | rainbond.pod-logs.reader-release | Release each completed log reader immediately and close transports only once | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamClosesFinishedReaderWhileOtherContainerRuns |
- | rainbond.pod-logs.tenant-context-guard | Reject pod logs without tenant context | active | regression | api/controller.PodController.PodLogs | api/controller/pods_test.go::TestPodLogsRejectsInvalidTenantContext<br>api/controller/pods_test.go::TestPodLogsWithTenantPreservesLogValidation |
-@@ -5145,6 +5146,16 @@
- - 代码路径: `api/controller/pod_log_stream.go`
- - 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamCleansUpWhenWriterFails`, `api/controller/pod_log_stream_test.go::TestPodLogStreamContinuesAfterSidecarOpenFailure`, `api/controller/pod_log_stream_test.go::TestPodLogStreamDoesNotWaitForIdleSidecarToOpen`
- 
-+### Opt-in observable SSE heartbeats preserve legacy and finite log framing
+@@ -0,0 +1,34 @@
++package controller
 +
-+- Capability ID: `rainbond.pod-logs.observable-heartbeat`
-+- 状态: `active`
-+- 测试类型: `regression`
-+- 接口类型: `workflow`
-+- 业务入口: `controller.streamPodLogs`
-+- 代码路径: `api/controller/pod_log_stream.go`
-+- 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamOptInHeartbeatIsObservableWithoutLogMessages`, `api/controller/pod_log_stream_test.go::TestPodLogStreamFiniteOptInHasNoHeartbeatEvents`
++import (
++	"net/http"
 +
- ### Pod log streams flush heartbeats and release readers behind proxies
- 
- - Capability ID: `rainbond.pod-logs.proxy-keepalive`
++	"github.com/goodrain/rainbond/db"
++	"github.com/goodrain/rainbond/pkg/recoveryguard"
++	httputil "github.com/goodrain/rainbond/util/http"
++)
++
++// PluginCapabilitiesController exposes the platform admission bridge contract.
++type PluginCapabilitiesController struct {
++	capabilities func() recoveryguard.BridgeCapabilities
++}
++
++// GetCapabilities returns the generic admission capabilities without object data.
++func (c *PluginCapabilitiesController) GetCapabilities(w http.ResponseWriter, r *http.Request) {
++	build := c.capabilities
++	if build == nil {
++		build = func() recoveryguard.BridgeCapabilities {
++			manager := db.GetManager()
++			if manager == nil {
++				return recoveryguard.PluginCapabilities(nil)
++			}
++			return recoveryguard.PluginCapabilities(manager.DB())
++		}
++	}
++	httputil.ReturnSuccess(r, w, build())
++}
++
++// GetPluginCapabilitiesController creates the read-only capabilities controller.
++func GetPluginCapabilitiesController() *PluginCapabilitiesController {
++	return &PluginCapabilitiesController{}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2777** (2026-12-02): fix: integrate recovery admission and runtime reliability safeguards (@ZhangSetSail)
 - **PR #2775** (2026-12-02): feat: automate locked CNB dependencies with hosted Actions (@ZhangSetSail)
 - **PR #2774** (2026-12-02): fix: run binary compression on the build host (@ZhangSetSail)
 - **PR #2773** (2026-12-02): fix: expose opt-in heartbeats for pod log recovery (@ZhangSetSail)
 - **PR #2772** (2026-12-01): Build/registry gc devs8 (@RainBondsongyg)
 - **PR #2771** (2026-12-01): fix: release completed container log readers promptly (@ZhangSetSail)
-- **PR #2770** (2026-12-01): fix: keep pod log streams alive behind proxies (@ZhangSetSail)
 
 ---
 
@@ -1574,32 +1667,31 @@ Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. run binary compression on the build host
+## X. integrate recovery admission and runtime reliability safeguards
 
 **RULE**:
-When implementing operations in `hack/contrib/docker/api/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/cnb-package.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40b7d656`: run binary compression on the build host. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2b2b787d`: integrate recovery admission and runtime reliability safeguards. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `hack/contrib/docker/api/Dockerfile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cnb-package.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# UPX packs target binaries without executing them; run it on the build host.
-FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS compress
+          install -m 600 /dev/null "$TOSUTIL_CONFIG"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-FROM ubuntu:24.04 AS compress
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40b7d656` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2b2b787d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

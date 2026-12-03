@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T05:15:33.584Z",
+  "updated_at": "2026-12-03T05:25:20.661Z",
   "stats": {
-    "total_discovered": 13409,
+    "total_discovered": 13410,
     "approved_pending_harvest": 12743,
     "harvested_count": 0,
-    "rejected_count": 666,
+    "rejected_count": 667,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12763,
+      "COMMUNITY_AND_EXPERT": 12764,
       "OFFICIAL_DOCUMENTATION": 362,
       "STANDARDS_AND_SPECIFICATIONS": 179,
       "ENGINEERING_BLOGS": 7,
@@ -290366,6 +290366,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
         "fileName": "clockworklabs-spacetimedb-learnings.md"
+      }
+    },
+    "SRC-332A515B6977": {
+      "id": "SRC-332A515B6977",
+      "url": "http://python.org/logo.png",
+      "title": "http://python.org/logo.png",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T05:25:20.661Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md",
+        "fileName": "aio-libs-aiohttp-learnings.md"
       }
     }
   }

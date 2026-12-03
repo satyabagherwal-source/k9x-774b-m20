@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T05:15:29.874Z",
-    "lastVerified": "2026-12-03T05:15:29.874Z",
+    "lastChecked": "2026-12-03T05:25:20.039Z",
+    "lastVerified": "2026-12-03T05:25:20.039Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T04:44:25.534Z",
+    "lastChecked": "2026-12-03T05:25:12.958Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T04:44:25.534Z"
+    "lastVerified": "2026-12-03T05:25:12.958Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1161,14 +1161,14 @@
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T08:46:01.121Z",
-    "lastVerified": "2026-12-02T08:46:01.121Z",
+    "lastChecked": "2026-12-03T05:25:15.238Z",
+    "lastVerified": "2026-12-03T05:25:15.238Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "c60843b186016ebaa6d8c0787f29a82838d507a9db89f2b9ef58be9ebb50141a",
+    "contentHash": "90a35f0ae145b630464385b921bbff94418b5af7149f95c1d9b380c623971580",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2105,8 +2105,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T00:40:14.545Z",
-    "lastVerified": "2026-12-03T00:40:14.545Z",
+    "lastChecked": "2026-12-03T05:25:08.187Z",
+    "lastVerified": "2026-12-03T05:25:08.187Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2393,14 +2393,14 @@
     "officialUrl": "https://github.com/goodrain/rainbond",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T10:29:27.481Z",
-    "lastVerified": "2026-12-02T10:29:27.481Z",
+    "lastChecked": "2026-12-03T05:25:09.713Z",
+    "lastVerified": "2026-12-03T05:25:09.713Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "98e29e825fc76105f9ab68149bec3f834852e0e79b9fe21c535f74f6b448ab7d",
+    "contentHash": "aae97c9e37e7114c274519ddadb7c561799f8f5ca82198d6b643d0eeddd3f6b5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6242,9 +6242,9 @@
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
     "officialUrl": "https://github.com/SilasMarvin/lsp-ai",
-    "lastChecked": "2026-12-02T03:05:50.381Z",
+    "lastChecked": "2026-12-03T05:24:57.898Z",
     "revisionIdentifier": "1e910a8c",
-    "lastVerified": "2026-12-02T03:05:50.381Z"
+    "lastVerified": "2026-12-03T05:24:57.898Z"
   },
   "hf-google-gemma-4-31b-it": {
     "name": "google/gemma-4-31B-it",
@@ -10471,5 +10471,29 @@
     "lastChecked": "2026-12-03T05:15:11.777Z",
     "revisionIdentifier": "1211aa6b",
     "lastVerified": "2026-12-03T05:15:11.777Z"
+  },
+  "aio-libs-aiohttp": {
+    "name": "aio-libs/aiohttp",
+    "officialUrl": "https://github.com/aio-libs/aiohttp",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-03T05:25:05.377Z",
+    "lastVerified": "2026-12-03T05:25:05.377Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aio-libs-aiohttp",
+    "contentHash": "a9cfc1ce9950471c2c72269a380991d660e87864d99dd1aa2e0cef3280c6f375",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jasonjmcghee-rem": {
+    "name": "rem",
+    "officialUrl": "https://github.com/jasonjmcghee/rem",
+    "lastChecked": "2026-12-03T05:25:02.935Z",
+    "revisionIdentifier": "f4f68049",
+    "lastVerified": "2026-12-03T05:25:02.935Z"
   }
 }

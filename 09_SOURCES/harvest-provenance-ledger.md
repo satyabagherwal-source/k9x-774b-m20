@@ -15592,3 +15592,6 @@ Every entry in this ledger must capture:
 | `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `8779dd6f` | Multi-dimensional audit evidence | 2026-12-03T05:15:21.451Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `945494e3` | Multi-dimensional audit evidence | 2026-12-03T05:15:24.034Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `1b8162dc` | Multi-dimensional audit evidence | 2026-12-03T05:15:25.990Z |
+| `learn-github-aio-libs-aiohttp` | `https://github.com/aio-libs/aiohttp` | `b5acd437` | Multi-dimensional audit evidence | 2026-12-03T05:25:06.903Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `2b2b787d` | Multi-dimensional audit evidence | 2026-12-03T05:25:11.085Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `1c7e32d7` | Multi-dimensional audit evidence | 2026-12-03T05:25:16.577Z |

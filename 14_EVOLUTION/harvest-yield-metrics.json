@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T05:15:25.998Z",
-  "total_cycles_completed": 14746,
-  "total_learnings_persisted": 14746,
-  "total_rules_promoted": 12919,
+  "last_updated": "2026-12-03T05:25:16.582Z",
+  "total_cycles_completed": 14749,
+  "total_learnings_persisted": 14749,
+  "total_rules_promoted": 12922,
   "history": [
-    {
-      "timestamp": "2026-12-02T11:34:39.590Z",
-      "repository": "litmuschaos/litmus",
-      "learningId": "learn-github-litmuschaos-litmus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T11:34:43.640Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T11:45:34.906Z",
-      "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T11:45:37.461Z",
       "repository": "yyjeqhc/webcodex",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T05:15:25.998Z",
       "repository": "clockworklabs/SpacetimeDB",
       "learningId": "learn-github-clockworklabs-spacetimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T05:25:06.908Z",
+      "repository": "aio-libs/aiohttp",
+      "learningId": "learn-github-aio-libs-aiohttp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T05:25:11.090Z",
+      "repository": "goodrain/rainbond",
+      "learningId": "learn-github-goodrain-rainbond",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T05:25:16.582Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

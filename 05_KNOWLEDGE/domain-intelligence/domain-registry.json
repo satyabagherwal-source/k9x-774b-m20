@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T05:15:34.341Z",
+  "last_updated": "2026-12-03T05:25:24.001Z",
   "total_records": 3202,
   "domains": {
     "A": {
@@ -9411,10 +9411,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "1623f7a09b4bbf496a392485b318a4e7d73515fc807c90963cdcd07b74cccc31",
-      "created_at": "2026-12-03T01:16:28.354Z"
+      "content_hash": "08c553fd7737bac705c841dc35579928b4a975d8687ffad45e460086035ad820",
+      "created_at": "2026-12-03T05:25:17.107Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -22886,8 +22886,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "789ac056b445ef742205f226172ad36cf4f42313e7b68e686eaeee4288517503",
-      "created_at": "2026-12-02T10:29:29.132Z"
+      "content_hash": "7e158a017557aac18dd78748acffa294b2e51fa7b80747e75a7735973befb6f3",
+      "created_at": "2026-12-03T05:25:11.597Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -22955,8 +22955,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "2783a0c073fd9413520a878b67828fc96d50abc85edef1bb3f5db326cfc94deb",
-      "created_at": "2026-12-02T10:29:34.388Z"
+      "content_hash": "06483e7cbfe7225b52b47d72e42b997497d852cffa3d5e407aba9210fc91900c",
+      "created_at": "2026-12-03T05:25:22.943Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -25364,8 +25364,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "a5026eea3037c2cf017405db57e7d01ed3890ee4444b2047f2c52783808f9c1d",
-      "created_at": "2026-12-02T08:46:09.028Z"
+      "content_hash": "fae1551d488eba7b3f3fbfb0471f860f38a235c4558cc6dd5e1bb68d322b7618",
+      "created_at": "2026-12-03T05:25:24.001Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -26051,8 +26051,8 @@
       "title": "Technical Construction Intelligence: aio-libs/aiohttp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aio-libs-aiohttp-technical-construction-intelligence-aio-libs-aiohttp-core-invar.md",
       "repository": "aio-libs/aiohttp",
-      "content_hash": "0ff961224dd8a258f4d60dd51929bbd8d4cf46ec3e57dabc27652fa66b0c44fe",
-      "created_at": "2026-11-28T04:38:43.248Z"
+      "content_hash": "4cd1217949b1d320789b325ae80ef3342bf1f7e88f0ab49ff37545e43ee17732",
+      "created_at": "2026-12-03T05:25:07.432Z"
     },
     "domain_intelligence-architecture-intelligence-wzh4869-appports-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wzh4869-appports-core-invariants",
@@ -26078,8 +26078,8 @@
       "title": "Technical Construction Intelligence: aio-libs-aiohttp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aio-libs-aiohttp-learnings-technical-construction-intelligence-aio-libs-aiohttp-.md",
       "repository": "aio-libs-aiohttp-learnings",
-      "content_hash": "86bdaaec9af96f3b7cbd3c6e9caca35162be34ead7e527a5fc5d8868764cad97",
-      "created_at": "2026-11-28T04:39:23.805Z"
+      "content_hash": "33f6561fa881cb3b5bfc876a7dd98342b39fb4027f90618ab4071700feab137c",
+      "created_at": "2026-12-03T05:25:21.719Z"
     },
     "domain_intelligence-architecture-intelligence-wzh4869-appports-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wzh4869-appports-learnings-core-invariants",
