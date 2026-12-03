@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T20:38:04.965Z",
+  "last_updated": "2026-12-03T20:50:22.730Z",
   "total_verified_learnings": 9204,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29978,
+  "total_items": 29985,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "c1bba2cd",
-      "content_hash": "10f4508c0a669d4febddeb7cc25e9eea3fcd771616850427abe285eea2525823",
+      "source_version": "24b82809",
+      "content_hash": "92ac6dc11cb623f7789f9fb1be538735771fd91d57eb1e13f31d398190ae7596",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T18:14:19.268Z"
+      "persisted_at": "2026-12-03T20:49:30.836Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "c1bba2cd",
-      "content_hash": "48ca7cfce80ad1d1c48ac0734d1898bc148f91b8abee0c0d69908bd7a581f234",
+      "source_version": "24b82809",
+      "content_hash": "3c88f7a5bd805e735bcf109585d1c120b67970159288eae914554c7c126db178",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:14:19.665Z"
+      "persisted_at": "2026-12-03T20:49:31.166Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -216848,13 +216848,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "c1bba2cd",
-      "content_hash": "704cf14d07517fe6d89b613aaa270581aa76b48dc400dbea867028d21072f132",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "24b82809",
+      "content_hash": "1a3f7de6f7027341210333bb6aa7574d9ccbd3b944a92b06ed1d36dfc30e3e75",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217030,6 +217030,11 @@
           "number": 11870,
           "title": "Log the CUDA MSM cutoff at startup in cuda builds",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12100,
+          "title": "Empirical Invariant Guard in test_db_backup.sh",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217037,7 +217042,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:14:18.530Z",
+      "verified_at": "2026-12-03T20:49:29.693Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242977,8 +242982,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "441ca4e4",
-      "content_hash": "de69672cf6a2fab58f6f222b790a9ee05164d49b12d5205e4332a30435628a1c",
+      "source_version": "f6ed4e4e",
+      "content_hash": "b48ad70196a832019dac7e55ce87d58075341f4fca65daeee9cec7cd179c29c2",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -243051,6 +243056,11 @@
           "number": 11684,
           "title": "Empirical Invariant Guard in ClusterResourceLimits.java",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12101,
+          "title": "Empirical Invariant Guard in abi-spec.json",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243058,7 +243068,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T23:48:33.201Z",
+      "verified_at": "2026-12-03T20:49:31.877Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243100,10 +243110,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "441ca4e4",
-      "content_hash": "faeabe0c15c9d0c996ab70b22b23fad3b0e21d114e3b0962bd1b4b7f92481988",
+      "source_version": "f6ed4e4e",
+      "content_hash": "20695d48cd099168103643565e07685d14d98f880df418d70138dc84083b0174",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T23:48:34.239Z"
+      "persisted_at": "2026-12-03T20:49:33.023Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -243112,10 +243122,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "441ca4e4",
-      "content_hash": "3b44615f3d1ca532fdb55a4b047216ad68a4dfe290b3e7c08274ad973692d550",
+      "source_version": "f6ed4e4e",
+      "content_hash": "9678d931591288f5aea6bde527883c10a992309f6d111a82ed5ac46b5f2e0592",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T23:48:34.535Z"
+      "persisted_at": "2026-12-03T20:49:33.334Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -243124,10 +243134,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "441ca4e4",
-      "content_hash": "c3fff2bb681561234e05ec718b13dd85f6f054f66137ae91a6de13434708071e",
+      "source_version": "f6ed4e4e",
+      "content_hash": "040e15cf990b76515ddceb5ad4021a4609a8b58949d97ddd200986c6c51ba0f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:48:34.802Z"
+      "persisted_at": "2026-12-03T20:49:33.617Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -264234,9 +264244,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "0da4b7771215bbecb21fd0a5d230f625d04b0d7e3a73479d6c69053ad1500ec9",
+      "content_hash": "84ceb3a370ccec7ab6d60aea022e8e0ac863ba0b773c97097070508ec4457f99",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T05:34:11.764Z"
+      "persisted_at": "2026-12-03T20:50:22.385Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -264246,9 +264256,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "940552da694dd09f8280834b707e1f93a6dbcf58889ace7c81b7d4d52582932d",
+      "content_hash": "12528e30f88b2f6acb1b86cf337d4a5db3dfe9e747fb31e94bda2d3d7256e9c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:34:11.951Z"
+      "persisted_at": "2026-12-03T20:50:22.730Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -289058,7 +289068,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
       "source_version": "hf-fastvideo-fasth3-omni-comfy",
-      "content_hash": "35934eccc904f73c862cdc2ddefccdaa956ec43b7566d60b465e54428d8e87b5",
+      "content_hash": "0d0b797797a8093d10392cf587208a8db2e7042e43088d1c36cbce3b85a3c733",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md",
       "promoted_rules": [],
@@ -289067,7 +289077,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T00:10:22.023Z",
+      "verified_at": "2026-12-03T20:49:13.427Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289084,9 +289094,9 @@
       "title": "Research & Knowledge Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
       "repository": "FastVideo/FastH3-Omni-Comfy",
       "source_version": "hf-fastvideo-fasth3-omni-comfy",
-      "content_hash": "e215a6b8ed25bfab06d52894c92f05ed03e74b1457198512808e9942c0eb93c5",
+      "content_hash": "f588ed0c781587eac5bc1d65977c5e17e28969d0e771544aabd017daad0367bc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:10:22.566Z"
+      "persisted_at": "2026-12-03T20:49:14.203Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in",
@@ -289096,9 +289106,9 @@
       "title": "Research & Knowledge Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
       "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "742f211c19a5b608601d0b08d732f23128b310b9c490baebe1a66f83b1cd4f3e",
+      "content_hash": "404228031d8e7cd690ea35c5be995b129bc04130312af055c4317b3a459eb8f5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:10:42.962Z"
+      "persisted_at": "2026-12-03T20:49:37.130Z"
     },
     "learn-huggingface-baidu-unlimited-ocr-2": {
       "learning_id": "learn-huggingface-baidu-unlimited-ocr-2",
@@ -364395,14 +364405,19 @@
       "slug": "feathersjs-feathers",
       "platform": "github",
       "source_url": "https://github.com/feathersjs/feathers",
-      "source_version": "61e15794",
-      "content_hash": "3c20016017f8ddcbd203cb80207108e0ae147ea94f54cae086ee5e782eed4b7b",
+      "source_version": "aaf621a7",
+      "content_hash": "38f5adf6756990f0a9acf9d4f77e79b6f3b7f18fec63544793b4b691ff7910a2",
       "dossier_path": "07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
       "promoted_rules": [
         {
           "number": 10750,
           "title": "Revised the documentation to match the ServiceMethods interface",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12099,
+          "title": "Align context.dispatch with REST handler",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -364411,7 +364426,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T18:24:18.868Z",
+      "verified_at": "2026-12-03T20:49:22.531Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -364453,10 +364468,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-technical-construction-intelligence-feathersjs-feathers-core.md",
       "title": "Technical Construction Intelligence: feathersjs/feathers Core Invariants",
       "repository": "feathersjs/feathers",
-      "source_version": "61e15794",
-      "content_hash": "f41ff672872c1795c66289f9236fdff139611d5f4fb3a8d4fc6e58df6fcba2ae",
+      "source_version": "aaf621a7",
+      "content_hash": "63a7ee1d551f19669ff08d73e6dc27059ddd21a6acc41c4f79cba49691af4686",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T18:24:19.890Z"
+      "persisted_at": "2026-12-03T20:49:23.697Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers",
@@ -364465,10 +364480,10 @@
       "relative_path": "08_VERIFICATION/feathersjs-feathers-verification-protocol-empirical-defect-shield-for-feathersjs.md",
       "title": "Verification Protocol: Empirical Defect Shield for feathersjs/feathers",
       "repository": "feathersjs/feathers",
-      "source_version": "61e15794",
-      "content_hash": "b0d832495a409d044f1a24971d1a54764b8fb3b433ae3532b962d41a3f64631c",
+      "source_version": "aaf621a7",
+      "content_hash": "ee169c7d964580497e3f34522918ca2f6c6566a3c15e65d61a24e22b5cf929af",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T18:24:20.345Z"
+      "persisted_at": "2026-12-03T20:49:24.018Z"
     },
     "rule-10751": {
       "learning_id": "rule-10751",
@@ -364542,9 +364557,9 @@
       "title": "Technical Construction Intelligence: feathersjs-feathers-learnings Core Invariants",
       "repository": "feathersjs-feathers-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a1415dac4fa25c36b8d429a9cbe5b74f56c3f435ed48d95f062a5d03e62152d",
+      "content_hash": "e2288d50104260355e11cf18554d283838a7238b03e2e7f37c6fb2a0d0bfc046",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T18:24:29.739Z"
+      "persisted_at": "2026-12-03T20:49:38.461Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers-learnings",
@@ -364554,9 +364569,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for feathersjs-feathers-learnings",
       "repository": "feathersjs-feathers-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4f0bdc1ad6c2eb9f762b3d15d4b3d87d6807f6fe658dfbe445ca6ee18bca23c",
+      "content_hash": "43a927a261b98ee3b1d7364b52eebf71b16dfc0ea78804c53493944e82b2ba16",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T18:24:30.025Z"
+      "persisted_at": "2026-12-03T20:49:38.775Z"
     },
     "candidate_directive-deps-bump-hcl-v2-to-2-25-0": {
       "item_id": "candidate_directive-deps-bump-hcl-v2-to-2-25-0",
@@ -414985,6 +415000,96 @@
       "content_hash": "47edaf0586f07ba01bede35c6d35d012822d6bfcd9d7d165fe5dd27e66e07a1b",
       "domain_letter": "L",
       "persisted_at": "2026-12-03T20:38:04.693Z"
+    },
+    "rule-12099": {
+      "learning_id": "rule-12099",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12099,
+      "title": "Align context.dispatch with REST handler",
+      "source_url": "https://github.com/feathersjs/feathers",
+      "source_version": "aaf621a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:49:22.531Z"
+    },
+    "candidate_directive-align-context-dispatch-with-rest-handler": {
+      "item_id": "candidate_directive-align-context-dispatch-with-rest-handler",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2Q3F-align-context-dispatch-with-rest-handler.md",
+      "title": "Align context.dispatch with REST handler",
+      "repository": "feathersjs/feathers",
+      "source_version": "aaf621a7",
+      "content_hash": "4ba7f55517d5e725d4b2ebe924ad0fdda930c2e946080f94e1c68b2284b57f72",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T20:49:23.357Z"
+    },
+    "rule-12100": {
+      "learning_id": "rule-12100",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12100,
+      "title": "Empirical Invariant Guard in test_db_backup.sh",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "24b82809",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:49:29.693Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-test_db_backup-sh": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-test_db_backup-sh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZCV-empirical-invariant-guard-in-test_db_backup-sh.md",
+      "title": "Empirical Invariant Guard in test_db_backup.sh",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "26aab8ca9e020601573c65734604e205014d7219ba53e34d5c7ab655da3f78bf",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T20:50:22.029Z"
+    },
+    "rule-12101": {
+      "learning_id": "rule-12101",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12101,
+      "title": "Empirical Invariant Guard in abi-spec.json",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "f6ed4e4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:49:31.877Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-abi-spec-json": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-abi-spec-json",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2X9C-empirical-invariant-guard-in-abi-spec-json.md",
+      "title": "Empirical Invariant Guard in abi-spec.json",
+      "repository": "vespa-engine/vespa",
+      "source_version": "f6ed4e4e",
+      "content_hash": "8e83226867ad8463f8db5d0fa63ce8c3a5c57f42514378fc982305a18fc88789",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T20:49:32.647Z"
+    },
+    "candidate_directive-socketio-align-context-dispatch-with-rest-handler": {
+      "item_id": "candidate_directive-socketio-align-context-dispatch-with-rest-handler",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-31HF-socketio-align-context-dispatch-with-rest-handler.md",
+      "title": "socketio): Align context.dispatch with REST handler",
+      "repository": "feathersjs-feathers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cd5216bedf980061a20ca19aeb9aeab62185489bb7166b57fb72459283a85623",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T20:49:38.116Z"
     }
   },
   "ai-builder-brain": {

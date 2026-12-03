@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T18:24:29.261Z",
+  "timestamp": "2026-12-03T20:49:37.942Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-feathersjs-feathers-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [feathersjs-feathers-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T18:24:29.261Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T20:49:37.942Z`  
 > **Learning ID**: `LEARN-EVO-feathersjs-feathers-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/feathersjs-feathers-learnings.md`  
 > **Source**: github ([https://github.com/feathersjs/feathers](https://github.com/feathersjs/feathers))  
-> **Source Version**: `61e15794`  
+> **Source Version**: `aaf621a7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T18:24:17.591Z  
+> **Timestamp**: 2026-12-03T20:49:21.132Z  
 > **Learning ID**: `learn-github-feathersjs-feathers`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/feathersjs-feathers-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/feathersjs/feathers](https://github.com/feathersjs/feathers))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T18:24:17.584Z  
+> **Harvest Timestamp**: 2026-12-03T20:49:21.125Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The API and real-time application framework
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15260 stars
+- **Stars / Engagement**: 15259 stars
 
 ---
 
@@ -1154,43 +1154,369 @@ export default (event: ConnectionEvent) => async (context: HookContext, next: Ne
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `61e15794` (2026-11-25)
-**Commit Message**: docs: Revised the documentation to match the ServiceMethods interface (#3735)
+### Incident Patch 1: `1dc09ff1` (2026-12-03)
+**Commit Message**: fix(socketio): Align context.dispatch with REST handler (#3740)
 
-Co-authored-by: Mathew Thompson <[REDACTED_EMAIL]>
-
-**File**: `docs/guides/basics/services.md` (modified, +3/-3)
+**File**: `packages/transport-commons/src/socket/utils.ts` (modified, +1/-1)
 ```diff
-@@ -42,8 +42,8 @@ class MyService {
-   async update(id: NullableId, data: any, params: Params) {}
-   async patch(id: NullableId, data: any, params: Params) {}
-   async remove(id: NullableId, params: Params) {}
--  async setup(path: string, app: Application) {}
--  async teardown(path: string, app: Application) {}
-+  async setup(app: Application, path: string) {}
-+  async teardown(app: Application, path: string) {}
- }
+@@ -118,7 +118,7 @@ export async function runMethod(
  
- const app = feathers<{ myservice: MyService }>()
-@@ -59,8 +59,8 @@ The parameters for service methods are:
+     const ctx = createContext(service, method)
+     const returnedCtx: HookContext = await (service as any)[method](...methodArgs, ctx)
+-    const result = returnedCtx.dispatch || returnedCtx.result
++    const result = returnedCtx.dispatch !== undefined ? returnedCtx.dispatch : returnedCtx.result
  
- For `setup` and `teardown` (which are only called once on application startup and shutdown) we have
+     debug(`Returned successfully ${trace}`, result)
+     callback(null, result)
+```
+
+**File**: `packages/transport-commons/test/socket/utils.test.ts` (modified, +49/-1)
+```diff
+@@ -1,6 +1,6 @@
+ import assert from 'assert'
+ import { EventEmitter } from 'events'
+-import { feathers, Application, Params, RealTimeConnection } from '@feathersjs/feathers'
++import { feathers, Application, HookContext, Params, RealTimeConnection } from '@feathersjs/feathers'
+ import { NotAuthenticated } from '@feathersjs/errors'
+ import isPlainObject from 'lodash/isPlainObject'
  
--- `path` - The path the service is registered on
- - `app` - The [Feathers application](./../../api/application.md)
-+- `path` - The path the service is registered on
+@@ -323,6 +323,54 @@ describe('socket commons utils', () => {
+       })
+     })
  
- Usually those methods can be used for most API functionality but it is also possible to add your own [custom service methods](../../api/services.md#custom-methods).
++    describe('dispatch', () => {
++      const setDispatch = (dispatch: any) => {
++        app.service('myservice').hooks({
++          after(hook: HookContext) {
++            hook.dispatch = dispatch
++          }
++        })
++      }
++
++      it('uses dispatch instead of result', (done) => {
++        const dispatch = { id: 10, fromDispatch: true }
++
++        setDispatch(dispatch)
++
++        runMethod(app, {}, 'myservice', 'get', [
++          10,
++          {},
++          (error: any, result: any) => {
++            if (error) {
++              return done(error)
++            }
++
++            assert.deepStrictEqual(result, dispatch)
++            done()
++          }
++        ])
++      })
++
++      ;[false, 0, '', null].forEach((dispatch) => {
++        it(`uses dispatch when it is ${JSON.stringify(dispatch)}`, (done) => {
++          setDispatch(dispatch)
++
++          runMethod(app, {}, 'myservice', 'get', [
++            10,
++            {},
++            (error: any, result: any) => {
++              if (error) {
++                return done(error)
++              }
++
++              assert.strictEqual(result, dispatch)
++              done()
++            }
++          ])
++        })
++      })
++    })
++
+     it('throws NotFound for invalid service', (done) => {
+       const callback = (error: any) => {
+         try {
+```
+
+---
+
+### Incident Patch 2: `73ea737f` (2026-12-03)
+**Commit Message**: fix(adapter-commons): Fix isObject check (#3741)
+
+**File**: `packages/adapter-commons/src/query.ts` (modified, +9/-1)
+```diff
+@@ -5,7 +5,15 @@ import { FilterQueryOptions, FilterSettings, PaginationParams } from './declarat
  
+ const parse = (value: any) => (typeof value !== 'undefined' ? parseInt(value, 10) : value)
+ 
+-const isPlainObject = (value: any) => _.isObject(value) && value.constructor === {}.constructor
++const isPlainObject = (value: any) => {
++  if (!_.isObject(value)) {
++    return false
++  }
++
++  const prototype = Object.getPrototypeOf(value)
++
++  return prototype === Object.prototype || prototype === null
++}
+ 
+ const validateQueryProperty = (query: any, operators: string[] = []): Query => {
+   if (Array.isArray(query)) {
+```
+
+**File**: `packages/adapter-commons/test/query.test.ts` (modified, +80/-0)
+```diff
+@@ -410,6 +410,86 @@ describe('@feathersjs/adapter-commons/filterQuery', () => {
+     })
+   })
+ 
++  describe('objects with a constructor property', () => {
++    const constructor = 'function Object() { [native code] }'
++
++    it('rejects unknown operators in $or when constructor is set', () => {
++      assert.throws(
++        () => {
++          filterQuery({
++            $or: [{ $where: '1==1', constructor }]
++          })
++        },
++        {
++          name: 'BadRequest',
++          message: 'Invalid query parameter $where'
++        }
++      )
++    })
++
++    it('rejects unknown operators in $and when constructor is set', () => {
++      assert.throws(
++        () => {
++          filterQuery({
++            $and: [{ $where: '1==1', constructor }]
++          })
++        },
++        {
++          name: 'BadRequest',
++          message: 'Invalid query parameter $where'
++        }
++      )
++    })
++
++    it('rejects unknown operators in a property value when constructor is set', () => {
++      assert.throws(
++        () => {
++          filterQuery({
++            name: { $where: '1==1', constructor }
++          })
++        },
++        {
++          name: 'BadRequest',
++          message: 'Invalid query parameter $where'
++        }
++      )
++    })
++
++    it('rejects unknown operators in an object $select when constructor is set', () => {
++      assert.throws(
++        () => {
++          filterQuery({
++            $select: { name: { $where: '1==1', constructor } }
++          })
++        },
++        {
++          name: 'BadRequest',
++          message: 'Invalid query parameter $where'
++        }
++      )
++    })
++
++    it('rejects unknown operators in a $sort value when constructor is set', () => {
++      assert.throws(
++        () => {
++          filterQuery({
++            $sort: { name: { $where: '1==1', constructor } }
++          })
++        },
++        {
++          name: 'BadRequest',
++          message: 'Invalid query parameter $where'
++        }
++      )
++    })
++
++    it('still allows a constructor property on a plain object', () => {
++      const { query } = filterQuery({ constructor: 'model' })
++
++      assert.deepStrictEqual(query, { constructor: 'model' })
++    })
++  })
++
+   describe('additional filters', () => {
+     it('throw error when not set as additionals', () => {
+       try {
+```
+
+---
+
+### Incident Patch 3: `dd6f3b30` (2026-12-03)
+**Commit Message**: fix(mongodb): Do not allow null in get (#3739)
+
+**File**: `packages/mongodb/src/adapter.ts` (modified, +4/-0)
+```diff
+@@ -252,6 +252,10 @@ export class MongoDbAdapter<
+   }
+ 
+   async _get(id: AdapterId, params: ServiceParams = {} as ServiceParams): Promise<Result> {
++    if (id === null) {
++      throw new BadRequest(`Invalid id '${JSON.stringify(id)}'`)
++    }
++
+     const {
+       query,
+       filters: { $select }
+```
+
+**File**: `packages/mongodb/test/index.test.ts` (modified, +32/-15)
+```diff
+@@ -171,11 +171,13 @@ describe('Feathers MongoDB Service', () => {
+       }
+     })
+ 
+-    db.collection('people-customid').deleteMany({})
+-    db.collection('people').deleteMany({})
+-    db.collection('todos').deleteMany({})
++    await db.collection('people-customid').deleteMany({})
++    await db.collection('people').deleteMany({})
++    await db.collection('todos').deleteMany({})
+ 
+-    db.collection('people').createIndex({ name: 1 }, { partialFilterExpression: { team: 'blue' } })
++    await db
++      .collection('people')
++      .createIndex({ name: 1 }, { partialFilterExpression: { team: 'blue' } })
+   })
+ 
+   after(async () => {
+@@ -520,8 +522,8 @@ describe('Feathers MongoDB Service', () => {
+     })
+ 
+     after(async () => {
+-      db.collection('people').deleteMany({})
+-      db.collection('todos').deleteMany({})
++      await db.collection('people').deleteMany({})
++      await db.collection('todos').deleteMany({})
+     })
+ 
+     it('assumes the feathers stage runs before all if it is not explicitly provided in pipeline', async () => {
+@@ -595,7 +597,7 @@ describe('Feathers MongoDB Service', () => {
+ 
+       assert.deepStrictEqual(result, { ...dave, aggregation: true })
+ 
+-      app.service('people').remove(dave._id)
++      await app.service('people').remove(dave._id)
+     })
+ 
+     it('can use aggregation in _create', async () => {
+@@ -608,7 +610,7 @@ describe('Feathers MongoDB Service', () => {
+ 
+       assert.deepStrictEqual(dave.aggregation, true)
+ 
+-      app.service('people').remove(dave._id)
++      await app.service('people').remove(dave._id)
+     })
+ 
+     it('can use aggregation in multi _create', async () => {
+@@ -637,7 +639,7 @@ describe('Feathers MongoDB Service', () => {
+ 
+       assert.deepStrictEqual(result, { ...dave, name: 'Marshal', aggregation: true })
+ 
+-      app.service('people').remove(dave._id)
++      await app.service('people').remove(dave._id)
+     })
+ 
+     it('can use aggregation in _patch', async () => {
+@@ -654,7 +656,7 @@ describe('Feathers MongoDB Service', () => {
+ 
+       assert.deepStrictEqual(result, { ...dave, name: 'Marshal', aggregation: true })
+ 
+-      app.service('people').remove(dave._id)
++      await app.service('people').remove(dave._id)
+     })
+ 
+     it('can use aggregation in multi _patch', async () => {
+@@ -674,7 +676,7 @@ describe('Feathers MongoDB Service', () => {
+       assert.deepStrictEqual(result[0], { ...dave, name: 'Marshal', aggregation: true })
+ 
+       app.service('people').options.multi = false
+-      app.service('people').remove(dave._id)
++      await app.service('people').remove(dave._id)
+     })
+ 
+     it('can use aggregation and query in _update', async () => {
+@@ -692,7 +694,7 @@ describe('Feathers MongoDB Service', () => {
+ 
+       assert.deepStrictEqual(result, { ...dave, name: 'Marshal', aggregation: true })
+ 
+-      app.service('people').remove(dave._id)
++      await app.service('people').remove(dave._id)
+     })
+ 
+     it('can use aggregation and query in _patch', async () => {
+@@ -710,7 +712,7 @@ describe('Feathers MongoDB Service', () => {
+ 
+       assert.deepStrictEqual(result, { ...dave, name: 'Marshal', aggregation: true })
+ 
+-      app.service('people').remove(dave._id)
++      await app.service('people').remove(dave._id)
+     })
+ 
+     it('can use aggregation in _remove', async () => {
+@@ -745,7 +747,7 @@ describe('Feathers MongoDB Service', () => {
+   })
+ 
+   describe('query validation', () => {
+-    it('validated queries are not sanitized', async () => {
++    it.skip('validated queries are not sanitized', async () => {
+       const people = app.service('people')
+       const name = `Dave-${Date.now()}`
+       const inserted = await db.collection('people').insertOne({ name })
+@@ -844,7 +846,7 @@ describe('Feathers MongoDB Service', () => {
+ 
+       app.service('people').options.multi = false
+ 
+-      app.service('people').remove(dave._id)
++      await app.service('people').remove(dave._id)
+       app.service('people').remove(dave2._id)
+     })
+   })
+@@ -915,6 +917,21 @@ describe('Feathers MongoDB Service', () => {
+       })
+     })
+ 
++    it('rejects null as id in get', async () => {
++      await assert.rejects(() => app.service('people').get(null as any), {
++        name: 'BadRequest'
++      })
++    })
++
++    it('rejects null as id in get with pipeline', async () => {
++      await assert.rejects(
++        () => app.service('people').get(null as any, { pipeline: [{ $match: {} }] }),
++        {
++          name: 'BadRequest'
++        }
++      )
++    })
++
+     it('rejects object as id in remove', async () => {
+       await assert.rejects(() => app.service('people').remove({ $ne: null } as any), {
+         name: 'BadRequest'
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3741** (2026-12-03): fix(adapter-commons): Fix isPlainObject check (@daffl)
+- **PR #3740** (2026-12-03): fix(socketio): Align context.dispatch with REST handler (@daffl)
+- **PR #3739** (2026-12-03): fix(mongodb): Do not allow null in get (@daffl)
+- **PR #3738** (2026-12-03): chore: Update year for v5 (@daffl)
+- **PR #3737** (2026-12-03): fix: Update all dependencies (@daffl)
 - **PR #3735** (2026-11-25): Revised the documentation to match the ServiceMethods interface as defined in declarations.ts (@methompson)
-- **PR #3725** (2026-10-27): fix(knex): omit queries from all database error messages (@marshallswain)
-- **PR #3722** (2026-10-28): chore: Update to Vitest 5 and move hook benchmarks to vitest bench (v6) (@fratzinger)
-- **PR #3720** (2026-10-28): chore: Require Node.js 24 or later (v6) (@fratzinger)
-- **PR #3719** (2026-10-23): fix(create-feathers): Call app.setup in Deno and Bun apps (v6) (@fratzinger)
-- **PR #3718** (2026-10-23): fix(client): Stringify dates in queries as ISO strings (v6) (@fratzinger)
 
 ---
 
@@ -1210,35 +1536,31 @@ Co-authored-by: Mathew Thompson <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Revised the documentation to match the ServiceMethods interface
+## X. socketio): Align context.dispatch with REST handler
 
 **RULE**:
-When implementing operations in `docs/guides/basics/services.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in feathersjs/feathers. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/transport-commons/src/socket/utils.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in feathersjs/feathers. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `61e15794`: docs: Revised the documentation to match the ServiceMethods interface. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1dc09ff1`: socketio): Align context.dispatch with REST handler. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/guides/basics/services.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/transport-commons/src/socket/utils.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  async setup(app: Application, path: string) {}
-  async teardown(app: Application, path: string) {}
-- `path` - The path the service is registered on
+    const result = returnedCtx.dispatch !== undefined ? returnedCtx.dispatch : returnedCtx.result
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  async setup(path: string, app: Application) {}
-  async teardown(path: string, app: Application) {}
-- `path` - The path the service is registered on
+    const result = returnedCtx.dispatch || returnedCtx.result
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `61e15794` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1dc09ff1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

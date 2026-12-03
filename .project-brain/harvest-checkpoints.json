@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T20:36:51.806Z",
+  "last_updated": "2026-12-03T20:49:32.260Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "704cf14d07517fe6d89b613aaa270581aa76b48dc400dbea867028d21072f132",
-      "verified_at": "2026-12-03T18:14:18.789Z",
+      "content_hash": "1a3f7de6f7027341210333bb6aa7574d9ccbd3b944a92b06ed1d36dfc30e3e75",
+      "verified_at": "2026-12-03T20:49:30.077Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:14:18.789Z"
+      "last_updated": "2026-12-03T20:49:30.077Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -4491,14 +4491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-feathersjs-feathers",
-      "content_hash": "3c20016017f8ddcbd203cb80207108e0ae147ea94f54cae086ee5e782eed4b7b",
-      "verified_at": "2026-11-26T18:24:19.292Z",
+      "content_hash": "38f5adf6756990f0a9acf9d4f77e79b6f3b7f18fec63544793b4b691ff7910a2",
+      "verified_at": "2026-12-03T20:49:22.936Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T18:24:19.292Z"
+      "last_updated": "2026-12-03T20:49:22.936Z"
     },
     "litmuschaos/litmus": {
       "repository": "litmuschaos/litmus",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "de69672cf6a2fab58f6f222b790a9ee05164d49b12d5205e4332a30435628a1c",
-      "verified_at": "2026-12-02T23:48:33.571Z",
+      "content_hash": "b48ad70196a832019dac7e55ce87d58075341f4fca65daeee9cec7cd179c29c2",
+      "verified_at": "2026-12-03T20:49:32.259Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T23:48:33.571Z"
+      "last_updated": "2026-12-03T20:49:32.259Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
@@ -16326,14 +16326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
-      "content_hash": "35934eccc904f73c862cdc2ddefccdaa956ec43b7566d60b465e54428d8e87b5",
-      "verified_at": "2026-11-29T00:10:22.325Z",
+      "content_hash": "0d0b797797a8093d10392cf587208a8db2e7042e43088d1c36cbce3b85a3c733",
+      "verified_at": "2026-12-03T20:49:13.839Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T00:10:22.325Z"
+      "last_updated": "2026-12-03T20:49:13.839Z"
     },
     "YoanWai/agent-manager": {
       "repository": "YoanWai/agent-manager",

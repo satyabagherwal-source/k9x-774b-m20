@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "3d7d6ae0",
+    "sourceVersion": "24b82809",
     "license": "Apache-2.0",
-    "contentHash": "09930ba5988b6146c65108275a810695cccb8a470549c2c31746c144ef05d81c",
-    "lastHarvestedAt": "2026-12-03T15:46:56.032Z",
+    "contentHash": "1a3f7de6f7027341210333bb6aa7574d9ccbd3b944a92b06ed1d36dfc30e3e75",
+    "lastHarvestedAt": "2026-12-03T20:49:30.066Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2903,10 +2903,10 @@
     "repository": "feathersjs/feathers",
     "platform": "github",
     "sourceUrl": "https://github.com/feathersjs/feathers",
-    "sourceVersion": "61e15794",
+    "sourceVersion": "aaf621a7",
     "license": "MIT",
-    "contentHash": "3c20016017f8ddcbd203cb80207108e0ae147ea94f54cae086ee5e782eed4b7b",
-    "lastHarvestedAt": "2026-11-26T18:24:19.267Z",
+    "contentHash": "38f5adf6756990f0a9acf9d4f77e79b6f3b7f18fec63544793b4b691ff7910a2",
+    "lastHarvestedAt": "2026-12-03T20:49:22.921Z",
     "learningId": "learn-github-feathersjs-feathers"
   },
   "litmuschaos-litmus": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "441ca4e4",
+    "sourceVersion": "f6ed4e4e",
     "license": "Apache-2.0",
-    "contentHash": "de69672cf6a2fab58f6f222b790a9ee05164d49b12d5205e4332a30435628a1c",
-    "lastHarvestedAt": "2026-12-02T23:48:33.561Z",
+    "contentHash": "b48ad70196a832019dac7e55ce87d58075341f4fca65daeee9cec7cd179c29c2",
+    "lastHarvestedAt": "2026-12-03T20:49:32.248Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -10865,8 +10865,8 @@
     "sourceUrl": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
     "sourceVersion": "hf-fastvideo-fasth3-omni-comfy",
     "license": "Open-Source",
-    "contentHash": "35934eccc904f73c862cdc2ddefccdaa956ec43b7566d60b465e54428d8e87b5",
-    "lastHarvestedAt": "2026-11-29T00:10:22.317Z",
+    "contentHash": "0d0b797797a8093d10392cf587208a8db2e7042e43088d1c36cbce3b85a3c733",
+    "lastHarvestedAt": "2026-12-03T20:49:13.828Z",
     "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy"
   },
   "yoanwai-agent-manager": {

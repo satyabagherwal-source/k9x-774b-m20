@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T20:38:04.693Z",
-  "total_records": 3260,
+  "last_updated": "2026-12-03T20:50:22.385Z",
+  "total_records": 3261,
   "domains": {
     "A": {
       "total": 31,
@@ -3281,7 +3281,7 @@
       ]
     },
     "L": {
-      "total": 38,
+      "total": 39,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3320,7 +3320,8 @@
         "domain_intelligence-deployment-operations-intelligence-cockroachdb-cockroach-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants",
         "DOM-L-613F0FE1",
-        "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants",
+        "DOM-L-16BC2142"
       ]
     },
     "M": {
@@ -9364,10 +9365,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "10f4508c0a669d4febddeb7cc25e9eea3fcd771616850427abe285eea2525823",
-      "created_at": "2026-12-03T18:14:19.268Z"
+      "content_hash": "92ac6dc11cb623f7789f9fb1be538735771fd91d57eb1e13f31d398190ae7596",
+      "created_at": "2026-12-03T20:49:30.836Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -18946,8 +18947,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "faeabe0c15c9d0c996ab70b22b23fad3b0e21d114e3b0962bd1b4b7f92481988",
-      "created_at": "2026-12-02T23:48:34.239Z"
+      "content_hash": "20695d48cd099168103643565e07685d14d98f880df418d70138dc84083b0174",
+      "created_at": "2026-12-03T20:49:33.023Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -24782,8 +24783,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "0da4b7771215bbecb21fd0a5d230f625d04b0d7e3a73479d6c69053ad1500ec9",
-      "created_at": "2026-12-03T05:34:11.764Z"
+      "content_hash": "84ceb3a370ccec7ab6d60aea022e8e0ac863ba0b773c97097070508ec4457f99",
+      "created_at": "2026-12-03T20:50:22.385Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -29811,8 +29812,8 @@
       "title": "Research & Knowledge Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastvideo-fasth3-omni-comfy-research-knowledge-intelligence-fastvideo-fasth3-.md",
       "repository": "FastVideo/FastH3-Omni-Comfy",
-      "content_hash": "e215a6b8ed25bfab06d52894c92f05ed03e74b1457198512808e9942c0eb93c5",
-      "created_at": "2026-11-29T00:10:22.566Z"
+      "content_hash": "f588ed0c781587eac5bc1d65977c5e17e28969d0e771544aabd017daad0367bc",
+      "created_at": "2026-12-03T20:49:14.203Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in",
@@ -29820,8 +29821,8 @@
       "title": "Research & Knowledge Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastvideo-fasth3-omni-comfy-learnings-research-knowledge-intelligence-hf-fast.md",
       "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
-      "content_hash": "742f211c19a5b608601d0b08d732f23128b310b9c490baebe1a66f83b1cd4f3e",
-      "created_at": "2026-11-29T00:10:42.962Z"
+      "content_hash": "404228031d8e7cd690ea35c5be995b129bc04130312af055c4317b3a459eb8f5",
+      "created_at": "2026-12-03T20:49:37.130Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-ocr-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-ocr-2-core-invariants",
@@ -47216,8 +47217,8 @@
       "title": "Technical Construction Intelligence: feathersjs/feathers Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-technical-construction-intelligence-feathersjs-feathers-core.md",
       "repository": "feathersjs/feathers",
-      "content_hash": "f41ff672872c1795c66289f9236fdff139611d5f4fb3a8d4fc6e58df6fcba2ae",
-      "created_at": "2026-11-26T18:24:19.890Z"
+      "content_hash": "63a7ee1d551f19669ff08d73e6dc27059ddd21a6acc41c4f79cba49691af4686",
+      "created_at": "2026-12-03T20:49:23.697Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-learnings-core-invariant",
@@ -47225,8 +47226,8 @@
       "title": "Technical Construction Intelligence: feathersjs-feathers-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-learnings-technical-construction-intelligence-feathersjs-fea.md",
       "repository": "feathersjs-feathers-learnings",
-      "content_hash": "3a1415dac4fa25c36b8d429a9cbe5b74f56c3f435ed48d95f062a5d03e62152d",
-      "created_at": "2026-11-26T18:24:29.739Z"
+      "content_hash": "e2288d50104260355e11cf18554d283838a7238b03e2e7f37c6fb2a0d0bfc046",
+      "created_at": "2026-12-03T20:49:38.461Z"
     },
     "domain_intelligence-research-knowledge-intelligence-kandinskylab-kandinsky-imagesr-2-0-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-kandinskylab-kandinsky-imagesr-2-0-core-invarian",
@@ -56105,6 +56106,54 @@
       "repository": "mariadb-server-learnings",
       "content_hash": "47edaf0586f07ba01bede35c6d35d012822d6bfcd9d7d165fe5dd27e66e07a1b",
       "created_at": "2026-12-03T20:38:04.693Z"
+    },
+    "DOM-L-16BC2142": {
+      "record_id": "DOM-L-16BC2142",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Empirical Invariant Guard in test_db_backup.sh",
+      "content": "When implementing operations in `.ci/test_db_backup.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "c53e53dda7ec4c1d2bd39ff52d779f913e781d63cdd5f021800ef2bc0c84d3b1",
+      "summary": "Prevents defects observed in production commit `c1bba2cd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and sile -> When implementing operations in `.ci/test_db_backup.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and me",
+      "provenance": {
+        "source_uri": "project://aleo-labs-protocol-snarkos/aleo-labs-protocol-snarkos-learnings.md",
+        "source_version": "24b82809",
+        "observed_at": "2026-12-03T20:49:28.332Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aleo-labs-protocol-snarkos)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of aleo-labs-protocol-snarkos"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T20:50:20.725Z"
     }
   }
 }

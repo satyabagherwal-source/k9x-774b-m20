@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T20:38:05.216Z",
+  "last_updated": "2026-12-03T20:50:23.049Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T19:52:26.499Z",
@@ -148,9 +148,9 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-03T05:34:10.920Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-03T20:50:20.787Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "google-tcmalloc-learnings.md": {
       "processed_at": "2026-12-03T13:28:26.392Z",
@@ -1663,7 +1663,7 @@
       "staged_for_review": 1
     },
     "hf-fastvideo-fasth3-omni-comfy-learnings.md": {
-      "processed_at": "2026-11-29T00:10:42.678Z",
+      "processed_at": "2026-12-03T20:49:36.702Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3988,7 +3988,7 @@
       "staged_for_review": 1
     },
     "feathersjs-feathers-learnings.md": {
-      "processed_at": "2026-11-26T18:24:28.554Z",
+      "processed_at": "2026-12-03T20:49:37.512Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4328,7 +4328,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7407,
-  "total_canonical_promoted": 700,
-  "total_staged_for_review": 5606
+  "total_dossiers_evaluated": 7410,
+  "total_canonical_promoted": 701,
+  "total_staged_for_review": 5607
 }

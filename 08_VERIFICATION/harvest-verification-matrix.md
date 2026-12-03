@@ -15815,3 +15815,8 @@
 | `CYCLE-20261203-MM6M` | `2026-12-03T20:36:51.790Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12098` | Yes (`23aef95c...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T20:37:25.907Z` | `hf-openuncensored-ergo-uncensored` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-72BA340E` [Domain D] | Yes (`78f7b51d...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T20:38:03.508Z` | `mariadb-server` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-613F0FE1` [Domain L] | Yes (`999fbff9...`) |
+| `CYCLE-20261203-2IQM` | `2026-12-03T20:49:13.822Z` | `FastVideo/FastH3-Omni-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md` | Yes (`0d0b7977...`) |
+| `CYCLE-20261203-2PR6` | `2026-12-03T20:49:22.914Z` | `feathersjs/feathers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12099` | Yes (`38f5adf6...`) |
+| `CYCLE-20261203-2V9O` | `2026-12-03T20:49:30.060Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12100` | Yes (`1a3f7de6...`) |
+| `CYCLE-20261203-2WYB` | `2026-12-03T20:49:32.243Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12101` | Yes (`b48ad701...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T20:50:20.787Z` | `aleo-labs-protocol-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-16BC2142` [Domain L] | Yes (`c53e53dd...`) |

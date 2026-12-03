@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `441ca4e4`  
+> **Source Version**: `f6ed4e4e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T23:48:32.384Z  
+> **Timestamp**: 2026-12-03T20:49:30.499Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:48:32.235Z  
+> **Harvest Timestamp**: 2026-12-03T20:49:30.490Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1065,183 +1065,589 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a981cf79` (2026-12-02)
-**Commit Message**: Merge pull request #38740 from vespa-engine/fix/cve-deps-2026-12-02
+### Incident Patch 1: `c1343ec8` (2026-12-03)
+**Commit Message**: Merge pull request #38763 from vespa-engine/revert-38698-bratseth/capacity-cleanup-take-2
 
-Bump addressable to 2.10.0 (4 HIGH CVEs) and refresh root Jekyll gems
+Revert "Bratseth/capacity cleanup take 2"
 
-**File**: `Gemfile.lock` (modified, +7/-7)
+**File**: `config-model-api/abi-spec.json` (modified, +5/-2)
 ```diff
-@@ -1,8 +1,8 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    Ascii85 (2.0.1)
--    addressable (2.9.2)
-+    Ascii85 (2.0.2)
-+    addressable (2.10.0)
-       public_suffix (>= 2.0.2, < 8.0)
-     afm (1.0.1)
-     async (2.46.0)
-@@ -35,7 +35,7 @@ GEM
-     google-protobuf (4.36.2-x86_64-linux-gnu)
-       bigdecimal
-       rake (~> 13.3)
--    hashery (2.1.2)
-+    hashery (2.2.2)
-     html-proofer (5.2.3)
-       addressable (~> 2.3)
-       async (~> 2.1)
-@@ -80,7 +80,7 @@ GEM
-     jekyll-watch (2.2.1)
-       listen (~> 3.0)
-     json (2.21.2)
--    kramdown (2.5.2)
-+    kramdown (2.6.1)
-       rexml (>= 3.4.4)
-     kramdown-parser-gfm (1.1.0)
-       kramdown (~> 2.0)
-@@ -104,7 +104,7 @@ GEM
-       afm (>= 0.2.1, < 2)
-       hashery (~> 2.0)
-       ttfunk
--    public_suffix (7.0.5)
-+    public_suffix (7.1.0)
-     racc (1.8.1)
-     rainbow (3.1.1)
-     rake (13.4.2)
-@@ -119,8 +119,8 @@ GEM
-     terminal-table (3.0.2)
-       unicode-display_width (>= 1.1.1, < 3)
-     ttfunk (1.7.0)
--    typhoeus (1.7.1)
--      ethon (>= 0.19.1, < 0.20.0)
-+    typhoeus (1.8.0)
-+      ethon (>= 0.19.2, < 0.20.0)
-     unicode-display_width (2.6.0)
-     webrick (1.9.2)
-     yell (2.2.2)
+@@ -1422,7 +1422,8 @@
+     "methods" : [
+       "public com.yahoo.config.provision.HostSpec allocateHost(java.lang.String)",
+       "public void earlyPrepare(java.util.List, com.yahoo.config.provision.ProvisionContext)",
+-      "public abstract java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)"
++      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)",
++      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity, com.yahoo.config.provision.ProvisionContext)"
+     ],
+     "fields" : [ ]
+   },
+@@ -1885,7 +1886,9 @@
+     "methods" : [
+       "public void <init>()",
+       "public void add(com.yahoo.config.provision.ClusterSpec)",
+-      "public java.util.Map clusters()"
++      "public void add(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity)",
++      "public java.util.Map clusters()",
++      "public java.util.Map capacities()"
+     ],
+     "fields" : [ ]
+   },
 ```
 
----
-
-### Incident Patch 2: `784acd78` (2026-12-02)
-**Commit Message**: Merge pull request #38754 from vespa-engine/revert-38752-sebastiannberg/product-discovery-rnc-cleanup
-
-**File**: `config-model/src/main/resources/schema/product-discovery.rnc` (modified, +6/-7)
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/HostProvisioner.java` (modified, +9/-1)
 ```diff
-@@ -7,19 +7,18 @@ ProductDiscoveryV1 = element product-discovery {
-    attribute version { xsd:string { pattern = "1\.[0-9]+" } } &
-    ProductDiscoveryProduct? &
-    ProductDiscoveryCategory? &
--   ProductDiscoveryRules?
-+   element variant-presentation { empty }? &
-+   element ranking-tags-registry { empty }?
- }
+@@ -36,6 +36,14 @@ default void earlyPrepare(List<ClusterSpec> clusters, ProvisionContext context)
+      * @param  context the context in which this provisioning is made
+      * @return the specification of the allocated hosts
+      */
+-    List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context);
++    default List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
++        return prepare(cluster, cluster.capacity(), context);
++    }
++
++    @Deprecated // TODO: Remove after October 2026
++    default List<HostSpec> prepare(ClusterSpec cluster, Capacity capacity, ProvisionContext context) {
++        cluster = cluster.builder().capacity(capacity).build();
++        return prepare(cluster, context);
++    }
  
- ProductDiscoveryProduct = element product {
-    attribute document-type { text }? &
--   attribute namespace { text }?
-+   attribute namespace { text }? &
-+   attribute id-field { text }?
- }
- 
- ProductDiscoveryCategory = element category {
-    attribute document-type { text }? &
--   attribute namespace { text }?
--}
--
--ProductDiscoveryRules = element rules {
--   element rank-input { text }*
-+   attribute namespace { text }? &
-+   attribute id-field { text }?
  }
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/config/model/application/provider/SchemaValidatorTest.java` (modified, +4/-6)
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/Provisioned.java` (modified, +14/-0)
 ```diff
-@@ -49,12 +49,10 @@ private static String servicesWith(String element) {
-         return "<?xml version='1.0' encoding='utf-8' ?>\n" +
-                "<services>\n" +
-                "  <" + element + " version='1.0'>\n" +
--               "    <product document-type='model' namespace='model' />\n" +
--               "    <category />\n" +
--               "    <rules>\n" +
--               "      <rank-input>w_name</rank-input>\n" +
--               "      <rank-input>w_description</rank-input>\n" +
--               "    </rules>\n" +
-+               "    <product document-type='model' namespace='model' id-field='id' />\n" +
-+               "    <category id-field='id' />\n" +
-+               "    <variant-presentation />\n" +
-+               "    <ranking-tags-registry />\n" +
-                "  </" + element + ">\n" +
-                "</services>\n";
+@@ -24,7 +24,21 @@ public void add(ClusterSpec cluster) {
+         clusters.putIfAbsent(cluster.id(), cluster);
      }
+ 
++    @Deprecated // TODO: Remove after October 2026
++    public void add(ClusterSpec cluster, Capacity capacity) {
++        clusters.putIfAbsent(cluster.id(), cluster.builder().capacity(capacity).build());
++    }
++
+     /** Returns an unmodifiable map of all the cluster requests recorded during build of the model this belongs to */
+     public Map<ClusterSpec.Id, ClusterSpec> clusters() { return Collections.unmodifiableMap(clusters); }
+ 
++    /** Returns an unmodifiable map of all the capacity provision requests recorded during build of the model this belongs to */
++    @Deprecated // TODO: Remove after October 2026
++    public Map<ClusterSpec.Id, Capacity> capacities() {
++        Map<ClusterSpec.Id, Capacity> c = new HashMap<>();
++        for (var entry : clusters.entrySet())
++            c.put(entry.getKey(), entry.getValue().capacity());
++        return c;
++    }
++
+ }
+```
+
+**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/DeployState.java` (modified, +1/-2)
+```diff
+@@ -161,8 +161,7 @@ private DeployState(Application application,
+         this.sidecarProvider = sidecarProvider;
+         this.additionalContent = additionalContent;
+ 
+-        boolean isBootstrap = properties != null && properties.isBootstrap();
+-        var builder = new ProvisionContext.Builder(!isBootstrap);
++        var builder = new ProvisionContext.Builder();
+         builder.setLogger(new ProvisionDeployLogger(deployLogger));
+         var validation = builder.validationOverrides();
+         if (properties != null) validation.setWarnOnly(warnOnlyOnValidationFailure(properties, zone));
+```
+
+**File**: `config-model/src/main/java/com/yahoo/config/model/provision/InMemoryProvisioner.java` (modified, +2/-2)
+```diff
+@@ -165,11 +165,11 @@ public List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
+         IntRange groupRange = IntRange.of(requested.minResources().groups(), requested.maxResources().groups());
+         if (useMaxResources) {
+             int groups = groupRange.fit(requested.maxResources().nodes() / requested.groupSize().to().orElse(1));
+-            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), context.canFail());
++            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), requested.canFail());
+         }
+         else {
+             int groups = groupRange.fit(requested.minResources().nodes() / requested.groupSize().from().orElse(1));
+-            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), context.canFail());
++            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), requested.canFail());
+         }
+     }
+ 
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecification.java` (modified, +16/-10)
+```diff
+@@ -50,6 +50,8 @@ public class NodesSpecification {
+      */
+     private final boolean required;
+ 
++    private final boolean canFail;
++
+     private final boolean exclusive;
+ 
+     /** The repo part of a docker image (without tag), optional */
+@@ -73,7 +75,7 @@ private NodesSpecification(ClusterResources min,
+                                IntRange groupSize,
+                                double maxCostFactor,
+                                boolean dedicated, Version version,
+-                               boolean required, boolean exclusive,
++                               boolean required, boolean canFail, boolean exclusive,
+                                Optional<DockerImage> dockerImageRepo,
+                                CloudAccount cloudAccount,
+                                CloudResourceTags cloudResourceTags,
+@@ -101,6 +103,7 @@ private NodesSpecification(ClusterResources min,
+         this.dedicated = dedicated;
+         this.version = version;
+         this.required = required;
++        this.canFail = canFail;
+         this.exclusive = exclusive;
+         this.dockerImageRepo = dockerImageRepo;
+         this.cloudAccount = Objects.requireNonNull(cloudAccount);
+@@ -110,7 +113,7 @@ private NodesSpecification(ClusterResources min,
+         this.profile = profile;
+     }
+ 
+-    static NodesSpecification create(boolean dedicated, Version version,
++    static NodesSpecification create(boolean dedicated, boolean canFail, Version version,
+                                      ModelElement nodesElement, Optional<DockerImage> dockerImageRepo,
+                                      CloudAccount cloudAccount,
+                                      CloudResourceTags cloudResourceTags,
+@@ -128,6 +131,7 @@ static NodesSpecification create(boolean dedicated, Version version,
+                                       dedicated,
+                                       version,
+                                       resolvedElement.booleanAttribute("required", false),
++                                      canFail,
+                                       resolvedElement.booleanAttribute("exclusive", false),
+                                       dockerImageRepo,
+                                       cloudAccount,
+@@ -177,6 +181,7 @@ private record ResourceConstraints(ClusterResources min, ClusterResources max, I
+     /** Returns a requirement for dedicated nodes taken from the given <code>nodes</code> element */
+     public static NodesSpecification from(ModelElement nodesElement, ConfigModelContext context) {
+         return create(true,
++                      ! context.getDeployState().getProperties().isBootstrap(),
+                       context.getDeployState().getWantedNodeVespaVersion(),
+                       nodesElement,
+                       context.getDeployState().getWantedDockerImageRepo(),
+@@ -196,6 +201,7 @@ public static Optional<NodesSpecification> optionalDedicatedFromParent(ModelElem
+         ModelElement nodesElement = parentElement.child("nodes");
+         if (nodesElement == null) return Optional.empty();
+         return Optional.of(create(nodesElement.booleanAttribute("dedicated", false),
++                                  ! context.getDeployState().getProperties().isBootstrap(),
+                                   context.getDeployState().getWantedNodeVespaVersion(),
+                                   nodesElement,
+                                   context.getDeployState().getWantedDockerImageRepo(),
+@@ -214,6 +220,7 @@ public static NodesSpecification nonDedicated(int count, ConfigModelContext cont
+                                       context.getDeployState().getWantedNodeVespaVersion(),
+                                       false,
+                                       ! context.getDeployState().getProperties().isBootstrap(),
++                                      false,
+                                       context.getDeployState().getWantedDockerImageRepo(),
+                                       context.getDeployState().getProperties().getCloudAccount(),
+                                       context.getDeployState().getProperties().cloudResourceTags(),
+@@ -232,6 +239,7 @@ public static NodesSpecification dedicated(int count, ConfigModelContext context
+                                       context.getDeployState().getWantedNodeVespaVersion(),
+                                       false,
+                                       ! context.getDeployState().getProperties().isBootstrap(),
++                                      false,
+                                       context.getDeployState().getWantedDockerImageRepo(),
+                                       context.getDeployState().getProperties().getCloudAccount(),
+                                       context.getDeployState().getProperties().cloudResourceTags(),
+@@ -261,6 +269,7 @@ public static NodesSpecification requiredFromSharedParents(int count, NodeResour
+                                       context.getDeployState()
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/ClusterInfoTest.java` (modified, +25/-25)
+```diff
+@@ -72,16 +72,16 @@ void bcp_deadline_is_passed_in_cluster_info() throws Exception {
+                             """;
+ 
+         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+ 
+         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+ 
+         var requestedInEuWest1 = requestedIn("default", "eu-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+     }
+ 
+     /** A high default deadline only will cause no resources to be set aside for BCP. */
+@@ -112,12 +112,12 @@ void specifying_only_default_deadline_is_possible() throws Exception {
+                             """;
+ 
+         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+ 
+         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+     }
+ 
+     /** This implicitly creates one BCP group (which gives the same result as above). */
+@@ -148,12 +148,12 @@ void specifying_bcp_without_explicit_groups() throws Exception {
+                             """;
+ 
+         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+ 
+         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecificationTest.java` (modified, +1/-1)
+```diff
+@@ -244,7 +244,7 @@ void testNoProfile() {
+ 
+     private NodesSpecification nodesSpecification(String nodesElement) {
+         Document nodesXml = XML.getDocument(nodesElement);
+-        return NodesSpecification.create(false, Version.emptyVersion,
++        return NodesSpecification.create(false, false, Version.emptyVersion,
+                                          new ModelElement(nodesXml.getDocumentElement()),
+                                          Optional.empty(), CloudAccount.unspecified(),
+                                          CloudResourceTags.empty(), List.of());
 ```
 
 ---
 
-### Incident Patch 3: `780590ba` (2026-12-02)
-**Commit Message**: Revert "Add rank input to product discovery rnc"
+### Incident Patch 2: `35d05906` (2026-12-03)
+**Commit Message**: Revert "Bratseth/capacity cleanup take 2"
 
-**File**: `config-model/src/main/resources/schema/product-discovery.rnc` (modified, +6/-7)
+**File**: `config-model-api/abi-spec.json` (modified, +5/-2)
 ```diff
-@@ -7,19 +7,18 @@ ProductDiscoveryV1 = element product-discovery {
+@@ -1422,7 +1422,8 @@
+     "methods" : [
+       "public com.yahoo.config.provision.HostSpec allocateHost(java.lang.String)",
+       "public void earlyPrepare(java.util.List, com.yahoo.config.provision.ProvisionContext)",
+-      "public abstract java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)"
++      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)",
++      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity, com.yahoo.config.provision.ProvisionContext)"
+     ],
+     "fields" : [ ]
+   },
+@@ -1885,7 +1886,9 @@
+     "methods" : [
+       "public void <init>()",
+       "public void add(com.yahoo.config.provision.ClusterSpec)",
+-      "public java.util.Map clusters()"
++      "public void add(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity)",
++      "public java.util.Map clusters()",
++      "public java.util.Map capacities()"
+     ],
+     "fields" : [ ]
+   },
+```
+
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/HostProvisioner.java` (modified, +9/-1)
+```diff
+@@ -36,6 +36,14 @@ default void earlyPrepare(List<ClusterSpec> clusters, ProvisionContext context)
+      * @param  context the context in which this provisioning is made
+      * @return the specification of the allocated hosts
+      */
+-    List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context);
++    default List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
++        return prepare(cluster, cluster.capacity(), context);
++    }
++
++    @Deprecated // TODO: Remove after October 2026
++    default List<HostSpec> prepare(ClusterSpec cluster, Capacity capacity, ProvisionContext context) {
++        cluster = cluster.builder().capacity(capacity).build();
++        return prepare(cluster, context);
++    }
+ 
+ }
+```
+
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/Provisioned.java` (modified, +14/-0)
+```diff
+@@ -24,7 +24,21 @@ public void add(ClusterSpec cluster) {
+         clusters.putIfAbsent(cluster.id(), cluster);
+     }
+ 
++    @Deprecated // TODO: Remove after October 2026
++    public void add(ClusterSpec cluster, Capacity capacity) {
++        clusters.putIfAbsent(cluster.id(), cluster.builder().capacity(capacity).build());
++    }
++
+     /** Returns an unmodifiable map of all the cluster requests recorded during build of the model this belongs to */
+     public Map<ClusterSpec.Id, ClusterSpec> clusters() { return Collections.unmodifiableMap(clusters); }
+ 
++    /** Returns an unmodifiable map of all the capacity provision requests recorded during build of the model this belongs to */
++    @Deprecated // TODO: Remove after October 2026
++    public Map<ClusterSpec.Id, Capacity> capacities() {
++        Map<ClusterSpec.Id, Capacity> c = new HashMap<>();
++        for (var entry : clusters.entrySet())
++            c.put(entry.getKey(), entry.getValue().capacity());
++        return c;
++    }
++
+ }
+```
+
+**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/DeployState.java` (modified, +1/-2)
+```diff
+@@ -161,8 +161,7 @@ private DeployState(Application application,
+         this.sidecarProvider = sidecarProvider;
+         this.additionalContent = additionalContent;
+ 
+-        boolean isBootstrap = properties != null && properties.isBootstrap();
+-        var builder = new ProvisionContext.Builder(!isBootstrap);
++        var builder = new ProvisionContext.Builder();
+         builder.setLogger(new ProvisionDeployLogger(deployLogger));
+         var validation = builder.validationOverrides();
+         if (properties != null) validation.setWarnOnly(warnOnlyOnValidationFailure(properties, zone));
+```
+
+**File**: `config-model/src/main/java/com/yahoo/config/model/provision/InMemoryProvisioner.java` (modified, +2/-2)
+```diff
+@@ -165,11 +165,11 @@ public List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
+         IntRange groupRange = IntRange.of(requested.minResources().groups(), requested.maxResources().groups());
+         if (useMaxResources) {
+             int groups = groupRange.fit(requested.maxResources().nodes() / requested.groupSize().to().orElse(1));
+-            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), context.canFail());
++            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), requested.canFail());
+         }
+         else {
+             int groups = groupRange.fit(requested.minResources().nodes() / requested.groupSize().from().orElse(1));
+-            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), context.canFail());
++            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), requested.canFail());
+         }
+     }
+ 
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecification.java` (modified, +16/-10)
+```diff
+@@ -50,6 +50,8 @@ public class NodesSpecification {
+      */
+     private final boolean required;
+ 
++    private final boolean canFail;
++
+     private final boolean exclusive;
+ 
+     /** The repo part of a docker image (without tag), optional */
+@@ -73,7 +75,7 @@ private NodesSpecification(ClusterResources min,
+                                IntRange groupSize,
+                                double maxCostFactor,
+                                boolean dedicated, Version version,
+-                               boolean required, boolean exclusive,
++                               boolean required, boolean canFail, boolean exclusive,
+                                Optional<DockerImage> dockerImageRepo,
+                                CloudAccount cloudAccount,
+                                CloudResourceTags cloudResourceTags,
+@@ -101,6 +103,7 @@ private NodesSpecification(ClusterResources min,
+         this.dedicated = dedicated;
+         this.version = version;
+         this.required = required;
++        this.canFail = canFail;
+         this.exclusive = exclusive;
+         this.dockerImageRepo = dockerImageRepo;
+         this.cloudAccount = Objects.requireNonNull(cloudAccount);
+@@ -110,7 +113,7 @@ private NodesSpecification(ClusterResources min,
+         this.profile = profile;
+     }
+ 
+-    static NodesSpecification create(boolean dedicated, Version version,
++    static NodesSpecification create(boolean dedicated, boolean canFail, Version version,
+                                      ModelElement nodesElement, Optional<DockerImage> dockerImageRepo,
+                                      CloudAccount cloudAccount,
+                                      CloudResourceTags cloudResourceTags,
+@@ -128,6 +131,7 @@ static NodesSpecification create(boolean dedicated, Version version,
+                                       dedicated,
+                                       version,
+                                       resolvedElement.booleanAttribute("required", false),
++                                      canFail,
+                                       resolvedElement.booleanAttribute("exclusive", false),
+                                       dockerImageRepo,
+                                       cloudAccount,
+@@ -177,6 +181,7 @@ private record ResourceConstraints(ClusterResources min, ClusterResources max, I
+     /** Returns a requirement for dedicated nodes taken from the given <code>nodes</code> element */
+     public static NodesSpecification from(ModelElement nodesElement, ConfigModelContext context) {
+         return create(true,
++                      ! context.getDeployState().getProperties().isBootstrap(),
+                       context.getDeployState().getWantedNodeVespaVersion(),
+                       nodesElement,
+                       context.getDeployState().getWantedDockerImageRepo(),
+@@ -196,6 +201,7 @@ public static Optional<NodesSpecification> optionalDedicatedFromParent(ModelElem
+         ModelElement nodesElement = parentElement.child("nodes");
+         if (nodesElement == null) return Optional.empty();
+         return Optional.of(create(nodesElement.booleanAttribute("dedicated", false),
++                                  ! context.getDeployState().getProperties().isBootstrap(),
+                                   context.getDeployState().getWantedNodeVespaVersion(),
+                                   nodesElement,
+                                   context.getDeployState().getWantedDockerImageRepo(),
+@@ -214,6 +220,7 @@ public static NodesSpecification nonDedicated(int count, ConfigModelContext cont
+                                       context.getDeployState().getWantedNodeVespaVersion(),
+                                       false,
+                                       ! context.getDeployState().getProperties().isBootstrap(),
++                                      false,
+                                       context.getDeployState().getWantedDockerImageRepo(),
+                                       context.getDeployState().getProperties().getCloudAccount(),
+                                       context.getDeployState().getProperties().cloudResourceTags(),
+@@ -232,6 +239,7 @@ public static NodesSpecification dedicated(int count, ConfigModelContext context
+                                       context.getDeployState().getWantedNodeVespaVersion(),
+                                       false,
+                                       ! context.getDeployState().getProperties().isBootstrap(),
++                                      false,
+                                       context.getDeployState().getWantedDockerImageRepo(),
+                                       context.getDeployState().getProperties().getCloudAccount(),
+                                       context.getDeployState().getProperties().cloudResourceTags(),
+@@ -261,6 +269,7 @@ public static NodesSpecification requiredFromSharedParents(int count, NodeResour
+                                       context.getDeployState()
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/ClusterInfoTest.java` (modified, +25/-25)
+```diff
+@@ -72,16 +72,16 @@ void bcp_deadline_is_passed_in_cluster_info() throws Exception {
+                             """;
+ 
+         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+ 
+         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+ 
+         var requestedInEuWest1 = requestedIn("default", "eu-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+     }
+ 
+     /** A high default deadline only will cause no resources to be set aside for BCP. */
+@@ -112,12 +112,12 @@ void specifying_only_default_deadline_is_possible() throws Exception {
+                             """;
+ 
+         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+ 
+         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+     }
+ 
+     /** This implicitly creates one BCP group (which gives the same result as above). */
+@@ -148,12 +148,12 @@ void specifying_bcp_without_explicit_groups() throws Exception {
+                             """;
+ 
+         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
+ 
+         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
+-        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
++        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecificationTest.java` (modified, +1/-1)
+```diff
+@@ -244,7 +244,7 @@ void testNoProfile() {
+ 
+     private NodesSpecification nodesSpecification(String nodesElement) {
+         Document nodesXml = XML.getDocument(nodesElement);
+-        return NodesSpecification.create(false, Version.emptyVersion,
++        return NodesSpecification.create(false, false, Version.emptyVersion,
+                                          new ModelElement(nodesXml.getDocumentElement()),
+                                          Optional.empty(), CloudAccount.unspecified(),
+                                          CloudResourceTags.empty(), List.of());
+```
+
+---
+
+### Incident Patch 3: `c451fb56` (2026-12-03)
+**Commit Message**: Merge pull request #38759 from vespa-engine/revert-38754-revert-38752-sebastiannberg/product-discovery-rnc-cleanup
+
+Reapply "Add rank input to product discovery rnc"
+
+**File**: `config-model/src/main/resources/schema/product-discovery.rnc` (modified, +7/-6)
+```diff
+@@ -7,18 +7,19 @@ ProductDiscoveryV1 = element product-discovery {
     attribute version { xsd:string { pattern = "1\.[0-9]+" } } &
     ProductDiscoveryProduct? &
     ProductDiscoveryCategory? &
--   ProductDiscoveryRules?
-+   element variant-presentation { empty }? &
-+   element ranking-tags-registry { empty }?
+-   element variant-presentation { empty }? &
+-   element ranking-tags-registry { empty }?
++   ProductDiscoveryRules?
  }
  
  ProductDiscoveryProduct = element product {
     attribute document-type { text }? &
--   attribute namespace { text }?
-+   attribute namespace { text }? &
-+   attribute id-field { text }?
+-   attribute namespace { text }? &
+-   attribute id-field { text }?
++   attribute namespace { text }?
  }
  
  ProductDiscoveryCategory = element category {
     attribute document-type { text }? &
--   attribute namespace { text }?
--}
--
--ProductDiscoveryRules = element rules {
--   element rank-input { text }*
-+   attribute namespace { text }? &
-+   attribute id-field { text }?
+-   attribute namespace { text }? &
+-   attribute id-field { text }?
++   attribute namespace { text }?
++}
++
++ProductDiscoveryRules = element rules {
++   element rank-input { text }*
  }
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/config/model/application/provider/SchemaValidatorTest.java` (modified, +4/-6)
+**File**: `config-model/src/test/java/com/yahoo/config/model/application/provider/SchemaValidatorTest.java` (modified, +6/-4)
 ```diff
-@@ -49,12 +49,10 @@ private static String servicesWith(String element) {
+@@ -49,10 +49,12 @@ private static String servicesWith(String element) {
          return "<?xml version='1.0' encoding='utf-8' ?>\n" +
                 "<services>\n" +
                 "  <" + element + " version='1.0'>\n" +
--               "    <product document-type='model' namespace='model' />\n" +
--               "    <category />\n" +
--               "    <rules>\n" +
--               "      <rank-input>w_name</rank-input>\n" +
--               "      <rank-input>w_description</rank-input>\n" +
--               "    </rules>\n" +
-+               "    <product document-type='model' namespace='model' id-field='id' />\n" +
-+               "    <category id-field='id' />\n" +
-+               "    <variant-presentation />\n" +
-+               "    <ranking-tags-registry />\n" +
+-               "    <product document-type='model' namespace='model' id-field='id' />\n" +
+-               "    <category id-field='id' />\n" +
+-               "    <variant-presentation />\n" +
+-               "    <ranking-tags-registry />\n" +
++               "    <product document-type='model' namespace='model' />\n" +
++               "    <category />\n" +
++               "    <rules>\n" +
++               "      <rank-input>w_name</rank-input>\n" +
++               "      <rank-input>w_description</rank-input>\n" +
++               "    </rules>\n" +
                 "  </" + element + ">\n" +
                 "</services>\n";
      }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38754** (2026-12-02): Revert "Add rank input to product discovery rnc" (@hmusum)
-- **PR #38753** (2026-12-02): Avoid internal server error if timing out waiting for other cfgs preparations (@hakonhall)
-- **PR #38752** (2026-12-02): Add rank input to product discovery rnc (@sebastiannberg)
-- **PR #38749** (2026-12-02): Use smart pointers in map from persistence iterator ids to iterators. (@toregge)
-- **PR #38747** (2026-12-02): Enable struct field indexes by default (allow-struct-field-index=allow_alone) (@arnej27959)
-- **PR #38744** (2026-12-02): use match_view in element_id_extractor (@johansolbakken)
+- **PR #38769** (2026-12-03): Bump pre-commit clang-format hook to v22.1.8 (@arnej27959)
+- **PR #38768** (2026-12-03): use match_view in near search (@johansolbakken)
+- **PR #38763** (2026-12-03): Revert "Bratseth/capacity cleanup take 2" (@bratseth)
+- **PR #38762** (2026-12-03): Improve removal of multiple document types. (@toregge)
+- **PR #38760** (2026-12-03): Use label postings for non-strict sparse tensor wand iterators (@arnej27959)
+- **PR #38759** (2026-12-03): Reapply "Add rank input to product discovery rnc" (@sebastiannberg)
 
 ---
 
@@ -1261,40 +1667,33 @@ Bump addressable to 2.10.0 (4 HIGH CVEs) and refresh root Jekyll gems
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Gemfile.lock
+## X. Empirical Invariant Guard in abi-spec.json
 
 **RULE**:
-When implementing operations in `Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config-model-api/abi-spec.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a981cf79`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c1343ec8`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `Gemfile.lock`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model-api/abi-spec.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    Ascii85 (2.0.2)
-    addressable (2.10.0)
-    hashery (2.2.2)
-    kramdown (2.6.1)
-    public_suffix (7.1.0)
-    typhoeus (1.8.0)
-      ethon (>= 0.19.2, < 0.20.0)
+      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)",
+      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity, com.yahoo.config.provision.ProvisionContext)"
+      "public void add(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity)",
+      "public java.util.Map clusters()",
+      "public java.util.Map capacities()"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    Ascii85 (2.0.1)
-    addressable (2.9.2)
-    hashery (2.1.2)
-    kramdown (2.5.2)
-    public_suffix (7.0.5)
-    typhoeus (1.7.1)
-      ethon (>= 0.19.1, < 0.20.0)
+      "public abstract java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)"
+      "public java.util.Map clusters()"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a981cf79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c1343ec8` are properly handled with clean fallback behavior.

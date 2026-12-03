@@ -15848,3 +15848,8 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e3090a21` | Multi-dimensional audit evidence | 2026-12-03T20:36:51.795Z |
 | `learn-dom-d-72ba340e` | `project://hf-openuncensored-ergo-uncensored` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md` | 2026-12-03T20:37:25.907Z |
 | `learn-dom-l-613f0fe1` | `project://mariadb-server` | `f980e724` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md` | 2026-12-03T20:38:03.508Z |
+| `learn-huggingface-fastvideo-fasth3-omni-comfy` | `https://huggingface.co/FastVideo/FastH3-Omni-Comfy` | `hf-fastvid` | Multi-dimensional audit evidence | 2026-12-03T20:49:13.828Z |
+| `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `aaf621a7` | Multi-dimensional audit evidence | 2026-12-03T20:49:22.921Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `24b82809` | Multi-dimensional audit evidence | 2026-12-03T20:49:30.066Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `f6ed4e4e` | Multi-dimensional audit evidence | 2026-12-03T20:49:32.248Z |
+| `learn-dom-l-16bc2142` | `project://aleo-labs-protocol-snarkos` | `24b82809` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | 2026-12-03T20:50:20.787Z |
