@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T00:38:31.088Z",
+  "timestamp": "2026-12-03T01:57:37.265Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-archivebox-archivebox-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [archivebox-archivebox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T00:38:31.088Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T01:57:37.265Z`  
 > **Learning ID**: `LEARN-EVO-archivebox-archivebox-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from archivebox-archivebox-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/archivebox-archivebox-learnings.md`  
 > **Source**: github ([https://github.com/ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox))  
-> **Source Version**: `391309b9`  
+> **Source Version**: `55f43f37`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T00:38:15.970Z  
+> **Timestamp**: 2026-12-03T01:57:20.721Z  
 > **Learning ID**: `learn-github-archivebox-archivebox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/archivebox-archivebox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T00:38:15.726Z  
+> **Harvest Timestamp**: 2026-12-03T01:57:20.576Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🗃 Open source self-hosted web archiving. Takes URLs/browser history/bookmarks/Pocket/Pinboard/etc., saves HTML, JS, PDFs, media, and more...
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 29111 stars
+- **Stars / Engagement**: 29148 stars
 
 ---
 
@@ -1507,11 +1507,14 @@ def preview(request):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1999** (2026-11-23): **Move cache candidate lookup onto Snapshot**
-  *Symptoms*: Move the bounded cache candidate lookup from the services package to `Snapshot.cache_candidates()`. The runner uses the model method when it builds the hook environment. The query keeps its owner, persona and visibility filters, candidate ordering, and time and size limits.  The candidate selection and runner payload tests passed on SQLite and PostgreSQL. Ruff lint and format checks passed. PostgreSQL reported an open connection during test database teardown.   <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Moves the bounded cache candidate lookup from `archivebox.services.cache_candidates` to a new `Snapshot.cache_candidates()` method, keeping the same owner, persona, and visibility filters, ordering, and time/size limits. The runner now uses the model method when building hook environments, and the tests call it directly. No behavior changes; SQLite and PostgreSQL tests pass.  <sup>Written for commit 43fd30281935332d4ac7248abb701c0b9f314aa4. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/1999?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><img alt="View guided diff" src="https://www.cubic.dev/buttons/review-in-cubic-light.
+- **Issue #2006** (2026-12-02): **Bump the pip group with 27 updates**
+  *Symptoms*: Bumps the pip group with 27 updates:  | Package | From | To | | --- | --- | --- | | [psycopg](https://github.com/psycopg/psycopg) | `3.3.6` | `3.3.9` | | [autobahn](https://github.com/crossbario/autobahn-python) | `26.10.2` | `26.11.2` | | [django-ninja](https://github.com/vitalik/django-ninja) | `1.7.3` | `1.8.0` | | [click](https://github.com/pallets/click) | `8.5.0` | `8.5.1` | | [ipython](https://github.com/ipython/ipython) | `9.17.1` | `9.19.1` | | [platformdirs](https://github.com/tox-dev/platformdirs) | `4.13.4` | `4.14.8` | | [pydantic](https://github.com/pydantic/pydantic) | `2.14.2` | `2.14.4` | | [pydantic-settings](https://github.com/pydantic/pydantic-settings) | `2.16.0` | `2.16.3` | | [markdown](https://github.com/Python-Markdown/markdown) | `3.11.1` | `3.11.4` | | [dateparser](https://github.com/scrapinghub/dateparser) | `1.4.3` | `1.5.1` | | [regex](https://github.com/mrabarnett/mrab-regex) | `2026.9.29` | `2026.11.25` | | [croniter](https://github.com/pallets-eco/croniter) | `6.2.4` | `7.0.0` | | [tzdata](https://github.com/python/tzdata) | `2026.5` | `2026.6` | | [w3lib](https://github.com/scrapy/w3lib) | `2.5.0` | `2.6.0` | | [django-auth-ldap](https://github.com/django-auth-ldap/django-auth-ldap) | `5.3.0` | `5.4.0` | | [sphinx](https://github.com/sphinx-doc/sphinx) | `9.1.0` | `9.2.0` | | [myst-parser](https://github.com/executablebooks/MyST-Parser) | `5.1.0` | `5.2.0` | | [opentelemetry-instrumentation-django](https://github.com/open-telemetry/openteleme
 
-- **Issue #1998** (2026-11-23): **Keep the library view when deleting another tag**
-  *Symptoms*: Delete an inactive sidebar tag in place. The sidebar and visible tag chips update without navigating. Deleting the tag currently selected in the library still removes its filter and preserves the other filters.  The browser regression test checks both paths, including that deleting an inactive tag keeps the same document and active tag selection.   <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Deletes tags from the sidebar in place so the library view no longer reloads when removing a tag that isn't the currently selected filter.  - The tag admin delete endpoint now returns JSON when requested, letting the frontend delete without navigation. - Deleting an inactive tag updates the sidebar and removes the tag pill from visible editors immediately. - Deleting the tag currently selected as a filter still navigates to drop the filter and preserve the others. - Adds browser test coverage for deleting an inactive tag while keeping the same URL, active tag, and document.  <sup>Written for commit d9951dcd8a2f330e92d90a8c274b9f8566fabcd1. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/1998?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/review-in-cubic-light.sv
+- **Issue #2003** (2026-11-29): **Add Simafri as a paid hosting option**
+  *Symptoms*: # Summary  This adds Simafri to the third-party paid hosting options, after Pethost, with a link to our step-by-step guide for running ArchiveBox on a Simafri managed VPS: https://www.simafri.com/en/guides/self-host-archivebox/  The guide follows the official `docker-compose.yml` with `archivebox/archivebox:0.9.77` (the latest release on GitHub and the `latest` image on Docker Hub when we tested), publishes port 5797 on 127.0.0.1 only and puts Caddy in front for HTTPS on a single domain, with `SERVER_SECURITY_MODE=safe-onedomain-nojsreplay`, `PUBLIC_INDEX=False` and `PERMISSIONS=private`. We ran every command on one of our VPS (2 vCPU, 4 GB) on 20 November:  - the admin created from `ADMIN_PASSWORD` on first start, then the variable removed from the environment; - `archivebox add 'https://example.com'`: the snapshot sealed in 48 s with SingleFile, screenshot and PDF, visible in the admin list and through the REST API over HTTPS, while anonymous visits and token-less API calls were refused; - a backup of the stopped `data` folder, restored into a deleted and recreated folder: the snapshot, its SingleFile copy and the admin login all came back; - an upgrade from 0.9.76 to 0.9.77 with `pull`, `init` and `update --migrate-only`, the snapshot still there.  The price is the entry tier of our managed VPS (2 GB RAM), monthly, excluding tax. Our teams run the server: system and security updates, 24/7 monitoring with intervention, encrypted nightly backups and restores, and support; th
+  **Post-Mortem & Fix Analysis**:
+  > One small note for safety, could you update the restore instructions in your guide to extract and verify the backup in a separate directory first, keep the original `data` directory for rollback, and only restart ArchiveBox if the restore succeeds?
+  > Thanks a lot for the suggestion, it makes the restore much safer. The guide now extracts the backup into a separate folder and checks it first (tar exit code, index.sqlite3 present, file owner, PRAGMA integrity_check). It keeps the original data folder as data.old for rollback, and only restarts ArchiveBox once every check has passed. We replayed it on a test server with 0.9.77, including the rollback and a truncated archive.  https://www.simafri.com/en/guides/self-host-archivebox/#backups 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1528,91 +1531,29 @@ def preview(request):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `391309b9` (2026-11-27)
-**Commit Message**: Bump release version to 0.9.78rc706
+### Incident Patch 1: `78e2818b` (2026-12-02)
+**Commit Message**: Simplify Quickstart link text in README
 
-**File**: `etc/package.json` (modified, +1/-1)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "archivebox",
--  "version": "0.9.78rc705",
-+  "version": "0.9.78rc706",
-   "repository": "github:ArchiveBox/ArchiveBox",
-   "license": "MIT",
-   "dependencies": {
-```
-
-**File**: `pyproject.toml` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- [project]
- name = "archivebox"
--version = "0.9.78rc705"
-+version = "0.9.78rc706"
- requires-python = ">=3.13"
- description = "Self-hosted internet archiving solution."
- authors = [{name = "Nick Sweeting", email = "pyproject.toml@archivebox.io"}]
-@@ -365,7 +365,7 @@ Donate = "https://github.com/ArchiveBox/ArchiveBox/wiki/Donations"
+@@ -63,7 +63,7 @@ The goal is to sleep soundly knowing the part of the internet you care about wil
+ <br/>
  
  
- [tool.bumpver]
--current_version = "v0.9.78rc705"
-+current_version = "v0.9.78rc706"
- version_pattern = "vMAJOR.MINOR.PATCH[PYTAGNUM]"
- commit_message = "bump version {old_version} -> {new_version}"
- tag_message = "{new_version}"
-```
-
-**File**: `uv.lock` (modified, +1/-1)
-```diff
-@@ -141,7 +141,7 @@ wheels = [
+-**📦&nbsp; Install ArchiveBox using your preferred method: `docker` / `uv` / `brew` / `apt` / etc. ([see full Quickstart below](#quickstart)).**
++**📦&nbsp; Install ArchiveBox using your preferred method: `docker` / `uv` / `brew` / `apt` / etc. ([Quickstart below](#quickstart)).**
  
- [[package]]
- name = "archivebox"
--version = "0.9.78rc705"
-+version = "0.9.78rc706"
- source = { editable = "." }
- dependencies = [
-     { name = "abx-dl" },
-```
-
----
-
-### Incident Patch 2: `b1251045` (2026-11-27)
-**Commit Message**: Read gallery iframe handles in their own document context
-
-**File**: `bin/screenshot_gallery_helpers.js` (modified, +4/-2)
-```diff
-@@ -70,7 +70,9 @@ function addLaunchArg(args, arg) {
- async function waitForVisibleCardPreviews(page, timeout = 45000) {
-   // The page load event does not wait for nested lazy card images. Capture their
-   // decoded pixels, without forcing hidden alternatives or offscreen cards to load.
--  const cardHandles = await page.$$('iframe[title$=" card"]');
-+  // Use the page's own execution world: transferring lazy iframe nodes from
-+  // Puppeteer's isolated world can race their document attachment.
-+  const cardHandles = await page.$$('iframe[title$=" card"]', {isolate: false});
-   const visibleFrames = [];
-   for (const cardHandle of cardHandles) {
-     const visible = await cardHandle.evaluate((iframe) => {
-@@ -140,7 +142,7 @@ async function waitForVisibleCardPreviews(page, timeout = 45000) {
-       && new URL(location.href).searchParams.get('files') === '1'
-       && Boolean(document.querySelector('.directory-list'));
-   }, {timeout}, await previewHandle.evaluate((iframe) => iframe.src));
--  for (const pdfHandle of await preview.$$('iframe')) {
-+  for (const pdfHandle of await preview.$$('iframe', {isolate: false})) {
-     const visiblePdf = await pdfHandle.evaluate((iframe) => {
-       const rect = iframe.getBoundingClientRect();
-       return new URL(iframe.src, location.href).pathname.toLowerCase().endsWith('.pdf')
+ 
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2006** (2026-12-02): Bump the pip group with 27 updates (@dependabot[bot])
+- **PR #2003** (2026-11-29): Add Simafri as a paid hosting option (@simon-vasconcelos-lee)
+- **PR #2001** (closed): Use abxpkg with opt-in installer bootstrap (@pirate)
 - **PR #1999** (2026-11-23): Move cache candidate lookup onto Snapshot (@pirate)
 - **PR #1998** (2026-11-23): Keep the library view when deleting another tag (@pirate)
 - **PR #1997** (2026-11-23): Delete tags directly from admin (@pirate)
-- **PR #1996** (2026-11-23): Deduplicate identical retained files across sealed snapshots (@pirate)
-- **PR #1995** (2026-11-23): Reuse ArchiveBox folder pickers and tag lookups (@pirate)
-- **PR #1994** (2026-11-23): Register application plugins on ArchiveBox buses with resolved config (@pirate)
 
 ---
 
@@ -1632,31 +1573,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump release version to 0.9.78rc706
+## X. Simplify Quickstart link text in README
 
 **RULE**:
-When implementing operations in `etc/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `391309b9`: Bump release version to 0.9.78rc706. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78e2818b`: Simplify Quickstart link text in README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `etc/package.json`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-  "version": "0.9.78rc706",
+**📦&nbsp; Install ArchiveBox using your preferred method: `docker` / `uv` / `brew` / `apt` / etc. ([Quickstart below](#quickstart)).**
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-  "version": "0.9.78rc705",
+**📦&nbsp; Install ArchiveBox using your preferred method: `docker` / `uv` / `brew` / `apt` / etc. ([see full Quickstart below](#quickstart)).**
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `391309b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78e2818b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

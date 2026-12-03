@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "2e36ab18",
+    "sourceVersion": "5ae5f363",
     "license": "AGPL-3.0",
-    "contentHash": "3c403c8e064e1674f871738864cfb4ddae51ca1db0497bb0b02891696b638718",
-    "lastHarvestedAt": "2026-12-02T05:02:35.694Z",
+    "contentHash": "a66b06937b7738bf73a870c4df5b80ef4dcc8ad3f93a20a2c320d44591ab387a",
+    "lastHarvestedAt": "2026-12-03T01:57:31.880Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -9283,10 +9283,10 @@
     "repository": "ArchiveBox/ArchiveBox",
     "platform": "github",
     "sourceUrl": "https://github.com/ArchiveBox/ArchiveBox",
-    "sourceVersion": "391309b9",
+    "sourceVersion": "55f43f37",
     "license": "MIT",
-    "contentHash": "6c2529ac7481948f112c7156850589cd5675f7ab285439cb8260bcb3f319291d",
-    "lastHarvestedAt": "2026-11-28T00:38:17.366Z",
+    "contentHash": "6e3bc36c5275bbf6cc3e72b617eea4ef1a9fcc1879c1bf0fa03909e85470f41d",
+    "lastHarvestedAt": "2026-12-03T01:57:22.021Z",
     "learningId": "learn-github-archivebox-archivebox"
   },
   "buriy-python-readability": {

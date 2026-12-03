@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-9LYU",
-    "timestamp": "2026-12-01T13:23:30.294Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "ea679fab0f92fc5f6675766d7f7664221c6bae86b1ce60b95252ee615b2e2ab3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-9P5L",
-    "timestamp": "2026-12-01T13:23:34.425Z",
-    "repository": "zulip/zulip",
-    "learningId": "learn-github-zulip-zulip",
-    "contentHash": "472320fc69622067e4c5e8f374edcc7db11803dcfa2f27ac9f246e07d9800483",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-9RW9",
     "timestamp": "2026-12-01T13:23:37.977Z",
     "repository": "RustCrypto/hashes",
@@ -7490,6 +7460,36 @@
     "repository": "gardener/gardener",
     "learningId": "learn-github-gardener-gardener",
     "contentHash": "adb13f0eb562091d51e49a320f248116af94dd72ac87824f5a471c3c499061b6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-MXNL",
+    "timestamp": "2026-12-03T01:57:22.017Z",
+    "repository": "ArchiveBox/ArchiveBox",
+    "learningId": "learn-github-archivebox-archivebox",
+    "contentHash": "6e3bc36c5275bbf6cc3e72b617eea4ef1a9fcc1879c1bf0fa03909e85470f41d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-N59F",
+    "timestamp": "2026-12-03T01:57:31.875Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "a66b06937b7738bf73a870c4df5b80ef4dcc8ad3f93a20a2c320d44591ab387a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

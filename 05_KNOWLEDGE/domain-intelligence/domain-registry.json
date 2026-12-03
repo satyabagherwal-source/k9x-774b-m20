@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T01:48:00.254Z",
+  "last_updated": "2026-12-03T01:57:40.338Z",
   "total_records": 3195,
   "domains": {
     "A": {
@@ -9772,8 +9772,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "1ad5271560a864dcbdc87dacea8d472c1757e3abb7d2f15d192442db7ecbc637",
-      "created_at": "2026-12-02T05:02:36.208Z"
+      "content_hash": "f7ac2e230cc8cbbf7b46658ac135000056cedfb869a597652c5b9ba7cc69af2c",
+      "created_at": "2026-12-03T01:57:32.365Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -9841,8 +9841,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "68a427108a641dc6bc36850739e5829b22f4f184362cc1c9722635d4ea62ab0b",
-      "created_at": "2026-12-02T05:02:41.708Z"
+      "content_hash": "e79aad5b69c42f67f03cff6a02ca5c58116b95bb84ae5628374e8f8f63c3b5d0",
+      "created_at": "2026-12-03T01:57:38.994Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -37090,8 +37090,8 @@
       "title": "Architecture Intelligence: ArchiveBox/ArchiveBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-archivebox-archivebox-architecture-intelligence-archivebox-archivebox-core-invar.md",
       "repository": "ArchiveBox/ArchiveBox",
-      "content_hash": "d9aabe6a341b39797358f16b89a17778a57a938fe0c2b19b3b97e2daf4bde73c",
-      "created_at": "2026-11-28T00:38:17.882Z"
+      "content_hash": "5dc2ecf21282b400c1094dd7f9410a786d6a56084e9831c2631b2bb9c5d5a681",
+      "created_at": "2026-12-03T01:57:22.517Z"
     },
     "domain_intelligence-content-information-intelligence-vcaesar-riot-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-vcaesar-riot-core-invariants",
@@ -37108,8 +37108,8 @@
       "title": "Architecture Intelligence: archivebox-archivebox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-archivebox-archivebox-learnings-architecture-intelligence-archivebox-archivebox-.md",
       "repository": "archivebox-archivebox-learnings",
-      "content_hash": "7dcbe3e7f781dfe4d1be8d9ab87d8f79458fe5039b0a060cc542856230ed062e",
-      "created_at": "2026-11-28T00:38:31.521Z"
+      "content_hash": "7feb4c2ec951a15dc0c224aff25e7c92c54a62820e06800527552e2710a5fc66",
+      "created_at": "2026-12-03T01:57:37.632Z"
     },
     "domain_intelligence-content-information-intelligence-vcaesar-riot-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-vcaesar-riot-learnings-core-invariants",
@@ -53984,8 +53984,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ff2c4c866cd55f91c481aaac5fe1a272ca4aa5565830d0d8399de1bd81062299",
-      "created_at": "2026-12-02T23:28:09.440Z"
+      "content_hash": "480bc9f8b224d9f54c4da3b680922a2b34af00fcf0f63718871b5fa9e70aa06f",
+      "created_at": "2026-12-03T01:57:40.338Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

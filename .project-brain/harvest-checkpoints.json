@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T01:47:53.191Z",
+  "last_updated": "2026-12-03T01:57:31.888Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "3c403c8e064e1674f871738864cfb4ddae51ca1db0497bb0b02891696b638718",
-      "verified_at": "2026-12-02T05:02:35.702Z",
+      "content_hash": "a66b06937b7738bf73a870c4df5b80ef4dcc8ad3f93a20a2c320d44591ab387a",
+      "verified_at": "2026-12-03T01:57:31.887Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T05:02:35.702Z"
+      "last_updated": "2026-12-03T01:57:31.887Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -13971,14 +13971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-archivebox-archivebox",
-      "content_hash": "6c2529ac7481948f112c7156850589cd5675f7ab285439cb8260bcb3f319291d",
-      "verified_at": "2026-11-28T00:38:17.375Z",
+      "content_hash": "6e3bc36c5275bbf6cc3e72b617eea4ef1a9fcc1879c1bf0fa03909e85470f41d",
+      "verified_at": "2026-12-03T01:57:22.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T00:38:17.375Z"
+      "last_updated": "2026-12-03T01:57:22.029Z"
     },
     "buriy/python-readability": {
       "repository": "buriy/python-readability",

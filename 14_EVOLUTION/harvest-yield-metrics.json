@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T01:47:53.188Z",
-  "total_cycles_completed": 14703,
-  "total_learnings_persisted": 14703,
-  "total_rules_promoted": 12882,
+  "last_updated": "2026-12-03T01:57:31.885Z",
+  "total_cycles_completed": 14705,
+  "total_learnings_persisted": 14705,
+  "total_rules_promoted": 12884,
   "history": [
-    {
-      "timestamp": "2026-12-02T08:33:45.655Z",
-      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T08:35:43.764Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T08:45:50.386Z",
       "repository": "zed-industries/zed",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T01:47:53.188Z",
       "repository": "gardener/gardener",
       "learningId": "learn-github-gardener-gardener",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T01:57:22.027Z",
+      "repository": "ArchiveBox/ArchiveBox",
+      "learningId": "learn-github-archivebox-archivebox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T01:57:31.885Z",
+      "repository": "volcengine/OpenViking",
+      "learningId": "learn-github-volcengine-openviking",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

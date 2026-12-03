@@ -15514,3 +15514,5 @@
 | `CYCLE-20261203-Y7Q6` | `2026-12-03T01:38:08.670Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11881` | Yes (`f9f41ebc...`) |
 | `CYCLE-20261203-AMFK` | `2026-12-03T01:47:47.600Z` | `webrecorder/browsertrix-crawler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11882` | Yes (`9eb8ef9f...`) |
 | `CYCLE-20261203-AQQI` | `2026-12-03T01:47:53.178Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11883` | Yes (`adb13f0e...`) |
+| `CYCLE-20261203-MXNL` | `2026-12-03T01:57:22.017Z` | `ArchiveBox/ArchiveBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11884` | Yes (`6e3bc36c...`) |
+| `CYCLE-20261203-N59F` | `2026-12-03T01:57:31.875Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11885` | Yes (`a66b0693...`) |

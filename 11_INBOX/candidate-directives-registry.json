@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T01:48:00.026Z",
+  "last_updated": "2026-12-03T01:57:40.123Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92816,14 +92816,14 @@
       "domain_letter": "L"
     },
     {
-      "id": "CD-B1LY",
+      "id": "CD-NBMF",
       "directive_title": "index): stop failing a file for records that name nothing",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-B1LY-index-stop-failing-a-file-for-records-that-name-nothing.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-NBMF-index-stop-failing-a-file-for-records-that-name-nothing.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-02",
+      "date_staged": "2026-12-03",
       "domain_letter": "I"
     },
     {
@@ -97632,6 +97632,57 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-43D14D-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-N9IV",
+      "directive_title": "Simplify Quickstart link text in README",
+      "source_repo": "archivebox-archivebox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-N9IV-simplify-quickstart-link-text-in-readme.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-N5H7",
+      "directive_title": "allow owner_user_id task ownership for one-off runs",
+      "source_repo": "volcengine/OpenViking",
+      "source_commit": "5ae5f363",
+      "staged_file": "11_INBOX/candidate-directives/CD-N5H7-allow-owner_user_id-task-ownership-for-one-off-runs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B4FB70",
+      "directive_title": "Simplify Quickstart link text in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "archivebox-archivebox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B4FB70-simplify-quickstart-link-text-in-readme.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-NAL7",
+      "directive_title": "compile): allow owner_user_id task ownership for one-off runs",
+      "source_repo": "volcengine-openviking-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NAL7-compile-allow-owner_user_id-task-ownership-for-one-off-runs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D080B3",
+      "directive_title": "index): stop failing a file for records that name nothing",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D080B3-index-stop-failing-a-file-for-records-th.md",
       "staged_date": "2026-12-03"
     }
   ]
