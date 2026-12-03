@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T22:37:57.613Z",
+  "last_updated": "2026-12-03T22:47:38.374Z",
   "total_records": 3267,
   "domains": {
     "A": {
@@ -13056,8 +13056,8 @@
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "repository": "invertase/react-native-firebase",
-      "content_hash": "e3ebcb0cab2b2e24f38e623d26c92f71b492d9b5805b4441d08c90e64d2d4682",
-      "created_at": "2026-11-26T20:04:24.007Z"
+      "content_hash": "0c0edfcaec4d0a644d0945649f787048cf28e3dc6266b7210a1bc5dfcb7898cd",
+      "created_at": "2026-12-03T22:47:30.219Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -13159,8 +13159,8 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-learnings-technical-construction-intelligence-in.md",
       "repository": "invertase-react-native-firebase-learnings",
-      "content_hash": "0385c1dcb61b2d6d98eab765901791643e0a40b5eeea12f9bf4d9e90cfed16e1",
-      "created_at": "2026-11-26T20:04:43.952Z"
+      "content_hash": "119ec4a74bc4b902ea0fd64adb4f2f9ca75a10b75e3f418f873b023f9e309fe8",
+      "created_at": "2026-12-03T22:47:38.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants",
@@ -21429,8 +21429,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "d2e781414de27a62ae3883f44be408477310b5b4738ebca9fc64ce03711020cc",
-      "created_at": "2026-11-30T06:47:52.789Z"
+      "content_hash": "5bcbecd6f43690babd8c825b841e614be41129c8c70c124bde2881b434ba5de3",
+      "created_at": "2026-12-03T22:47:23.673Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -21438,8 +21438,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "851eaf257f9a1e0ae0f32e6adf17cd86fd121958e9d952dccf4187443a2a9a86",
-      "created_at": "2026-11-30T06:48:10.924Z"
+      "content_hash": "471b1e959fdd54998c017a93f514fcced7420800257a41f6e78102a5398c7a77",
+      "created_at": "2026-12-03T22:47:35.088Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",
@@ -22855,8 +22855,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Large-4-1T-A52B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-research-knowledge-intelligence-mistralai-m.md",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
-      "content_hash": "320f879ff54541df369b24b908607b966bca1bc6fb62381d3941052cb89339fd",
-      "created_at": "2026-11-29T02:03:08.963Z"
+      "content_hash": "7d0047de91dce8c701a9a9e9234a422a3fae799a4f23829532ff1f35ae15f0f6",
+      "created_at": "2026-12-03T22:47:21.998Z"
     },
     "DOM-D-BBC8733A": {
       "record_id": "DOM-D-BBC8733A",
@@ -22906,8 +22906,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-large-4-1t-a52b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-mistralai-mistral-large-4-1t-a52b-learnings",
-      "content_hash": "272f2059d7b0c9ad83ea3ed9c75ceacacd70062aa044f45c8812b5f3c5597aad",
-      "created_at": "2026-11-29T02:03:30.256Z"
+      "content_hash": "02d1899eecc141b84d9139bf11cc16d7367537e55a9ec26465422478c21781cc",
+      "created_at": "2026-12-03T22:47:35.858Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants",

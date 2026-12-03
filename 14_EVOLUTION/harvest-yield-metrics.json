@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T22:37:43.156Z",
-  "total_cycles_completed": 15021,
-  "total_learnings_persisted": 15021,
-  "total_rules_promoted": 13132,
+  "last_updated": "2026-12-03T22:47:29.706Z",
+  "total_cycles_completed": 15024,
+  "total_learnings_persisted": 15024,
+  "total_rules_promoted": 13134,
   "history": [
-    {
-      "timestamp": "2026-12-03T11:34:09.304Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T11:34:13.320Z",
-      "repository": "software-mansion/react-native-screens",
-      "learningId": "learn-github-software-mansion-react-native-screens",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T11:34:14.890Z",
-      "repository": "clastix/kamaji",
-      "learningId": "learn-github-clastix-kamaji",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T11:48:57.804Z",
       "repository": "zed-industries/zed",
@@ -1403,6 +1382,27 @@
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
       "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T22:47:21.704Z",
+      "repository": "mistralai/Mistral-Large-4-1T-A52B",
+      "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T22:47:23.094Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T22:47:29.706Z",
+      "repository": "invertase/react-native-firebase",
+      "learningId": "learn-github-invertase-react-native-firebase",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

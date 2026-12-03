@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-7CUU",
-    "timestamp": "2026-12-02T09:53:28.278Z",
-    "repository": "pola-rs/polars",
-    "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "964577bb55efcfdd8428704f6780cd343f63a47776d84d04c9e35f76847f74ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-7CYY",
-    "timestamp": "2026-12-02T09:53:28.426Z",
-    "repository": "vllm-sr/d3",
-    "learningId": "learn-huggingface-vllm-sr-d3",
-    "contentHash": "c3911f69e2b6c04c178ca5a810f5ac1baee98ea305f59e11555059ff046b46e8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-7GPB",
-    "timestamp": "2026-12-02T09:53:33.263Z",
-    "repository": "darrylmorley/whatcable",
-    "learningId": "learn-github-darrylmorley-whatcable",
-    "contentHash": "07008f15eed641dac7dcdf940f53a49bcdd6c86711395270be5c32f3c3c6c415",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-N97P",
     "timestamp": "2026-12-02T10:05:50.053Z",
     "repository": "apache/arrow",
@@ -7492,6 +7447,51 @@
     "contentHash": "aed5ca119e1e9ae0c28622935b049fe0e4810be9fd60601ffc76bd5c6f27ddb4",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-AFRX",
+    "timestamp": "2026-12-03T22:47:21.693Z",
+    "repository": "mistralai/Mistral-Large-4-1T-A52B",
+    "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
+    "contentHash": "5ac1a91e58eaabb65931ac41244858c8a50d926321a3ae6219e3a61cc6d5f549",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-AGUJ",
+    "timestamp": "2026-12-03T22:47:23.083Z",
+    "repository": "ClementTsang/bottom",
+    "learningId": "learn-github-clementtsang-bottom",
+    "contentHash": "8cfa3e9e1dc0552ed30b0894c32beb08eb37ea69e60b21d1cb05aef7aa0ef2c1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-ALY8",
+    "timestamp": "2026-12-03T22:47:29.696Z",
+    "repository": "invertase/react-native-firebase",
+    "learningId": "learn-github-invertase-react-native-firebase",
+    "contentHash": "5134f259a84be06ba66f0c10c061867770ee600418d0693473dc30fcfb9a1123",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

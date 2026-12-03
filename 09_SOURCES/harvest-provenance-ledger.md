@@ -15882,3 +15882,6 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `60ec64a8` | Multi-dimensional audit evidence | 2026-12-03T22:18:07.337Z |
 | `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-03T22:27:56.195Z |
 | `learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf` | `https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-03T22:37:43.150Z |
+| `learn-huggingface-mistralai-mistral-large-4-1t-a52b` | `https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-03T22:47:21.698Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `8ebc8521` | Multi-dimensional audit evidence | 2026-12-03T22:47:23.088Z |
+| `learn-github-invertase-react-native-firebase` | `https://github.com/invertase/react-native-firebase` | `77a8177a` | Multi-dimensional audit evidence | 2026-12-03T22:47:29.701Z |

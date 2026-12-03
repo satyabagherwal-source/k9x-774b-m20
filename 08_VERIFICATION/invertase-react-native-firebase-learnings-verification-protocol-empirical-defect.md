@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T20:04:43.516Z",
+  "timestamp": "2026-12-03T22:47:37.978Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-invertase-react-native-firebase-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [invertase-react-native-firebase-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T20:04:43.516Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T22:47:37.978Z`  
 > **Learning ID**: `LEARN-EVO-invertase-react-native-firebase-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  
 > **Source**: github ([https://github.com/invertase/react-native-firebase](https://github.com/invertase/react-native-firebase))  
-> **Source Version**: `dbf81872`  
+> **Source Version**: `77a8177a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T20:04:22.589Z  
+> **Timestamp**: 2026-12-03T22:47:28.308Z  
 > **Learning ID**: `learn-github-invertase-react-native-firebase`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/invertase/react-native-firebase](https://github.com/invertase/react-native-firebase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T20:04:22.583Z  
+> **Harvest Timestamp**: 2026-12-03T22:47:28.303Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🔥 A well-tested feature-rich modular Firebase implementation for React Native. Supports both iOS & Android platforms for all Firebase services.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 12327 stars
+- **Stars / Engagement**: 12332 stars
 
 ---
 
@@ -1594,11 +1594,15 @@ extern NSString *const DEFAULT_APP_NAME;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9517** (2026-11-23): **build(deps): bump the github-actions-minor-patch group across 1 directory with 2 updates**
-  *Symptoms*: Bumps the github-actions-minor-patch group with 2 updates in the / directory: [actions/setup-java](https://github.com/actions/setup-java) and [hendrikmuhs/ccache-action](https://github.com/hendrikmuhs/ccache-action).  Updates `actions/setup-java` from 6.2.0 to 6.3.0 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/actions/setup-java/releases">actions/setup-java's releases</a>.</em></p> <blockquote> <h2>v6.3.0</h2> <h2>Behavior change: Java problem matcher is now opt-in</h2> <p>Starting with v6.3.0, <code>setup-java</code> no longer registers the Java problem matcher by default (<a href="https://redirect.github.com/actions/setup-java/issues/1326">#1326</a>, fixes <a href="https://redirect.github.com/actions/setup-java/issues/1322">#1322</a>). Java compiler warnings, compiler errors, and uncaught exceptions are no longer turned into annotations on pull request diffs unless you opt in.</p> <p>To keep annotations, set <code>problem-matcher: true</code>:</p> <pre lang="yaml"><code>- uses: actions/setup-java@v6   with:     distribution: temurin     java-version: '25'     problem-matcher: true </code></pre> <p>Compiler output still appears in the build logs, and compilation errors still fail the build. Only annotations are affected.</p> <p><strong>Why:</strong> inline annotations cluttered pull request reviews, and GitHub Actions caps annotations at 10 errors, 10 warnings, and 10 notices per step, and 50 per job. Larger Java builds therefore
+- **Issue #9533** (2026-12-01): **ci(app-check): require a shared secret for the e2e App Check token helper**
+  *Symptoms*: `fetchAppCheckTokenV2` mints real App Check tokens for the shared test project and could be called by anyone with its URL and an app id. It now rejects calls without a `data.secret` matching the `E2E_HELPER_SECRET` Secret Manager secret.  - macOS e2e reads the secret from `e2eHelperSecret` in `tests/harness.overrides.js`; the macOS workflow writes that file from the `E2E_HELPER_SECRET` repo secret - Without the secret the macOS App Check custom-provider tests skip, so fork PRs are unaffected - iOS and Android use debug tokens and are untouched; the helper is live-only, so the Functions emulator is not involved - `appId` is validated before `createToken`  Already deployed to `react-native-firebase-testing` with this change. `E2E_HELPER_SECRET` is set in Secret Manager and as the repo secret. See `okf-bundle/testing/firebase-testing-project.md` for the setup.  Checked against the deployed function:  - macOS e2e got a token with the secret supplied: [`token fetch attempt with configured debug token should work`](https://github.com/invertase/react-native-firebase/actions/runs/46667416793/job/142713244153?pr=9533#step:28:172) passes in the "Other" job. On macOS that test goes through the custom provider and calls the live `fetchAppCheckTokenV2`. - curl probes against the live URL cannot get a token: no secret, wrong secret, empty secret, a non-string secret, and an iOS app id without a secret all return 403 `PERMISSION_DENIED`. A request with no `data` and a GET return 400 `INVALI
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/invertase/react-native-firebase/pull/9533?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 75.49%. Comparing base ([`ce0f96f`](https://app.codecov.io/gh/invertase/react-native-firebase/commit/ce0f96f1ddb8cd641d55943fd6f628de52f607f4?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase)) to head ([`9d12044`](https://app.codecov.io/gh/invertase/react-native-firebase/commit/9d120446ae0267231af6b9a1dbbc487dd1f8ba23?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase)). :warning: Report is 2 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@    
 
-- **Issue #9515** (2026-11-20): **ci(android): skip hosted disk cleanup on self-hosted runners**
-  *Symptoms*: ### Description  Since #9501, the overflow route can place Android e2e matrix cells on self-hosted `linux-nested-virt-self-hosted` runners. Those runners have no `docker` CLI, so `AdityaGarg8/remove-unwanted-software` fails at `sudo docker image prune` (`sudo: docker: command not found`) and the job dies in the first step.  The cleanup step exists to recover space on GitHub-hosted images. The self-hosted runners report ~800 GB free, so this gates the step to `runner.environment == 'github-hosted'` rather than only dropping the docker removal (the apt removals that follow it target the hosted image too).  This is the only workflow using that action.  ### Related issues  Follow-up to #9501.  ### Release Summary  CI only; no release note.  ### Checklist  - I read the [Contributor Guide](https://github.com/invertase/react-native-firebase/blob/main/CONTRIBUTING.md) and followed the process outlined there for submitting PRs.   - [x] Yes - My change supports the following platforms;   - [x] `Android`   - [ ] `iOS`   - [ ] `Other` (macOS, web) - My change includes tests;   - [ ] `e2e` tests added or updated in `packages/\*\*/e2e`   - [ ] `jest` tests added or updated in `packages/\*\*/__tests__` - [ ] I have updated TypeScript types that are affected by my change. - This is a breaking change;   - [ ] Yes   - [x] No  ### Test Plan  - Failure reproduced on a self-hosted runner in the Android e2e workflow: `Free Disk Space (Ubuntu)` exits 1 with `sudo: docker: command not found`, with `
+- **Issue #9532** (2026-12-03): **feat(app, sdk): bump Firebase JS SDK to 13.4.0**
+  *Symptoms*: - Related to #9450  Bumps the Firebase JS SDK to 13.4.0 (`packages/app` dependency, root, `tests/` and `tests-macos/`).  The 13.1.0 and 13.3.0 bumps only moved `packages/app`. Compare-types reads the root `node_modules/firebase`, so it kept checking against 13.0.0. Moving the root pin brings in the public API that landed in 13.1.0 and 13.3.0. This PR documents it in the compare-types configs and leaves the implementation for later.  **`configs/ai.ts`** - `SpeechMetadata` (missing) and `TextPart.speechMetadata` (different shape): multi-speaker TTS hints. RN Firebase AI has no multi-speaker TTS path. - `AIErrorCode` (different shape): new `ALREADY_INITIALIZED` for `getAI()` calls that conflict with a cached instance. RN `getAI()` does not cache instances, so it never raises this code.  **`configs/firestore-pipelines.ts`** - Window functions, in preview upstream: `rank`, `WindowFunction`, `AliasedWindowFunction`, `WindowSpec`, `DocumentWindowFrame`, `RangeWindowFrame`, `AddWindowFieldsStageOptions`, plus `'WindowFunction'` in `ExpressionType`. - DML stages: `InsertStageOptions`, `UpdateStageOptions`, `UpsertStageOptions`, `DeleteStageOptions`, plus `atomic` on `PipelineExecuteOptions`. - `LiteralsStageOptions`: the `literals()` pipeline source.  **Pin guard** - `compare-types` now exits 1 before comparing if the `firebase` versions in the root, `packages/app`, `tests` and `tests-macos` `package.json` files differ.  Once this lands, the `firebase` part of the Dependabot npm-minor
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/invertase/react-native-firebase/pull/9532?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 75.76%. Comparing base ([`dbf8187`](https://app.codecov.io/gh/invertase/react-native-firebase/commit/dbf81872ab833d954ebce7d38b04c84bfd608393?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase)) to head ([`2a12d26`](https://app.codecov.io/gh/invertase/react-native-firebase/commit/2a12d261e91f96bbc27ae1cfa6e4668d8e61b4f5?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase)). :warning: Report is 4 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@    
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1615,197 +1619,1115 @@ extern NSString *const DEFAULT_APP_NAME;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dbf81872` (2026-11-25)
-**Commit Message**: chore(release): release packages
+### Incident Patch 1: `bba75322` (2026-12-02)
+**Commit Message**: fix(messaging, ios): reset isHeadless on bridgeless and scene root views (#9513)
 
-**File**: `CHANGELOG.md` (modified, +20/-0)
+**File**: `packages/messaging/ios/RNFBMessaging/RNFBMessaging+NSNotificationCenter.h` (modified, +5/-0)
 ```diff
-@@ -3,6 +3,26 @@
- All notable changes to this project will be documented in this file.
- See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+@@ -24,6 +24,11 @@ NS_ASSUME_NONNULL_BEGIN
+ + (_Nonnull instancetype)sharedInstance;
+ @property(nonatomic) BOOL isHeadless;
  
-+## [27.2.0](https://github.com/invertase/react-native-firebase/compare/v27.1.1...v27.2.0) (2026-11-25)
++// Writes `isHeadless` to the `isHeadless` app property of the React root views in the app
++// delegate window and in every connected window scene. Only an existing key with a different
++// value is updated.
++- (void)syncRootViewHeadlessProperty;
 +
-+### Features
-+
-+- **app, sdk:** bump Firebase Android SDK to 35.2.0 ([#9488](https://github.com/invertase/react-native-firebase/issues/9488)) ([9000dbf](https://github.com/invertase/react-native-firebase/commit/9000dbf0d6e8d59595aaeb87698b5a040ce80861))
-+- **app, sdk:** bump Firebase JS SDK to 13.3.0 ([#9489](https://github.com/invertase/react-native-firebase/issues/9489)) ([336ede8](https://github.com/invertase/react-native-firebase/commit/336ede826930709257c764445f7f388852811757))
-+
-+### Bug Fixes
-+
-+- **android:** tolerate deprecated JNI invokeJavaMethod on RN 0.89+ ([#9492](https://github.com/invertase/react-native-firebase/issues/9492)) ([4aa429a](https://github.com/invertase/react-native-firebase/commit/4aa429a1c522429de2ee9b47b587b8c2504de4f2))
-+- **app, ios:** share GoogleUtilities when only Messaging or Analytics is installed under SPM ([#9451](https://github.com/invertase/react-native-firebase/issues/9451)) ([0d426fe](https://github.com/invertase/react-native-firebase/commit/0d426fe30d3b10a7b00405af72e7cadd3b7c744d))
-+- **attw:** pack staged packages with repo Yarn Berry ([b33c962](https://github.com/invertase/react-native-firebase/commit/b33c962c0b69920faf84a861d8e5f759502b7c3d))
-+- **e2e:** make check BUSY for unrecorded identity AVD on any port ([e99601f](https://github.com/invertase/react-native-firebase/commit/e99601fd527bc8132f4a057382ea0f284072cf77))
-+- **e2e:** release Detox-respawned identity AVD qemu ([b9ac2ff](https://github.com/invertase/react-native-firebase/commit/b9ac2fff164922fbe96491aa107e92f9c3b7b54d))
-+- **firestore:** align updateDoc, onSnapshot and initializeFirestore error handling with firebase-js-sdk ([#9392](https://github.com/invertase/react-native-firebase/issues/9392)) ([3edcab9](https://github.com/invertase/react-native-firebase/commit/3edcab953c9e4fe8a1bf2c03b0ec6024a9f6e83b))
-+- **functions:** map network and auth token errors to callable error codes ([#9422](https://github.com/invertase/react-native-firebase/issues/9422)) ([b278991](https://github.com/invertase/react-native-firebase/commit/b278991e22ab327d6012bbedb21fadb5d14d43f5))
-+- **messaging, ios:** make the AppDelegate forwarding header public again ([904f7d4](https://github.com/invertase/react-native-firebase/commit/904f7d410e5d70ad26efd70b4a30f5b3c79442b5))
-+- **messaging, ios:** refresh the Podfile.lock checksum for the public header ([66f977c](https://github.com/invertase/react-native-firebase/commit/66f977c319e0be7d7e5be4d0f2cc5be49650e77d))
-+- **perf:** remove the frame metrics listener when a screen trace stops ([#9482](https://github.com/invertase/react-native-firebase/issues/9482)) ([439611d](https://github.com/invertase/react-native-firebase/commit/439611d7e85b73e8f4397a172f918b30a9422375))
-+
- ## [27.1.1](https://github.com/invertase/react-native-firebase/compare/v27.1.0...v27.1.1) (2026-11-10)
+ @end
  
- ### Bug Fixes
+ NS_ASSUME_NONNULL_END
 ```
 
-**File**: `lerna.json` (modified, +1/-1)
+**File**: `packages/messaging/ios/RNFBMessaging/RNFBMessaging+NSNotificationCenter.m` (modified, +50/-61)
 ```diff
-@@ -77,6 +77,6 @@
-     "userUrlFormat": "{{host}}/{{user}}"
-   },
-   "ignoreChanges": ["**/docs/**", "**/.github/**", "**/e2e/**", "**/tests/**", "**/tests-macos/**"],
--  "version": "27.1.1",
-+  "version": "27.2.0",
-   "$schema": "node_modules/lerna/schemas/lerna-schema.json"
+@@ -27,7 +27,6 @@
+ #import <RNFBApp/RNFBRCTEventEmitter.h>
+ #import <RNFBApp/RNFBSharedUtils.h>
+ #import <React/RCTConvert.h>
+-#import <React/RCTRootView.h>
+ 
+ #import "RNFBMessaging+AppDelegatePrivate.h"
+ #import "RNFBMessaging+FIRMessagingDelegate.h"
+@@ -85,19 +84,6 @@ - (void)application_onDidFinishLaunchingNotification:(nonnull NSNotification *)n
+   [[RNFBMessagingUNUserNotificationCenter sharedInstance] observe];
+   [[RNFBMessagingFIRMessagingDelegate sharedInstance] observe];
+ 
+-  RCTRootView *rctRootView;
+-  // `window` is optional on UIApplicationDelegate; scene-based apps may not implement it.
+-  if ([UIApplication sharedApplication].delegate != nil &&
+-      [[UIApplication sharedApplication].delegate respondsToSelector:@selector(window)] &&
+-      [UIApplication sharedApplication].delegate.window != nil &&
+-      [UIApplication sharedApplication].delegate.window.rootViewController != nil &&
+-      [UIApplication sharedApplication].delegate.window.rootViewController.view != nil &&
+-      [[UIApplication sharedApplication].delegate.window.rootViewController.view
+-          isKindOfClass:[RCTRootView class]]) {
+-    rctRootView =
+-        (RCTRootView *)[UIApplication sharedApplication].delegate.window.rootViewController.view;
+-  }
+-
+   if ([[RNFBJSON shared] getBooleanValue:@"messaging_ios_auto_register_for_remote_messages"
+                             defaultValue:YES]) {
+ #if TARGET_IPHONE_SIMULATOR && TARGET_CPU_ARM64
+@@ -114,16 +100,7 @@ - (void)application_onDidFinishLaunchingNotification:(nonnull NSNotification *)n
+   if (notification.userInfo[UIApplicationLaunchOptionsRemoteNotificationKey]) {
+     if ([UIApplication sharedApplication].applicationState == UIApplicationStateBackground) {
+       isHeadless = YES;
+-      if (rctRootView != nil) {
+-        NSMutableDictionary *appPropertiesDict = rctRootView.appProperties != nil
+-                                                     ? [rctRootView.appProperties mutableCopy]
+-                                                     : [NSMutableDictionary dictionary];
+-        if ([appPropertiesDict objectForKey:@"isHeadless"] != nil &&
+-            [appPropertiesDict[@"isHeadless"] isEqual:@([RCTConvert BOOL:@(NO)])]) {
+-          appPropertiesDict[@"isHeadless"] = @([RCTConvert BOOL:@(isHeadless)]);
+-          rctRootView.appProperties = appPropertiesDict;
+-        }
+-      }
++      [self syncRootViewHeadlessProperty];
+ 
+       // When an app launches in the background (BG mode) and is launched with the notification
+       // launch option the app delegate method
+@@ -141,54 +118,66 @@ - (void)application_onDidFinishLaunchingNotification:(nonnull NSNotification *)n
+ #endif
+     } else {
+       isHeadless = NO;
+-      if (rctRootView != nil) {
+-        NSMutableDictionary *appPropertiesDict = rctRootView.appProperties != nil
+-                                                     ? [rctRootView.appProperties mutableCopy]
+-                                                     : [NSMutableDictionary dictionary];
+-        if ([appPropertiesDict objectForKey:@"isHeadless"] != nil &&
+-            [appPropertiesDict[@"isHeadless"] isEqual:@([RCTConvert BOOL:@(YES)])]) {
+-          appPropertiesDict[@"isHeadless"] = @([RCTConvert BOOL:@(isHeadless)]);
+-          rctRootView.appProperties = appPropertiesDict;
+-        }
+-      }
++      [self syncRootViewHeadlessProperty];
+     }
+   } else {
+     isHeadless = NO;
+-    if (rctRootView != nil) {
+-      NSMutableDictionary *appPropertiesDict = rctRootView.appProperties != nil
+-                                                   ? [rctRootView.appProperties mutableCopy]
+-                                                   : [NSMutableDictionary dictionary];
+-      if ([appPropertiesDict objectForKey:@"isHeadless"] != nil &&
+-          [appPropertiesDict[@"isHeadless"] isEqual:@([RCTConvert BOOL:@(YES)])]) {
+-        appPropertiesDict[@"isHeadless"] = @([RCTConvert BOOL:@(isHeadless)]);
+-        rctRootView.appProperties = appPropertiesDict;
+-      }
+-    }
++    [self syncRootViewHeadlessProperty];
+   }
+ }
+ 
+ - (void)application_onDidEnterForeground {
+   isHeadless = NO;
+-  if ([UIApplication sharedApplication].delegate != nil &&
+-      [[UIApplication sharedApplication].delegate respondsToSelector:@selector(window)] &&
+-      [UIApplication sharedApplication].delegate.window != nil &&
+-      [UIApplication sharedApplication].delegate.window.rootViewController != nil &&
+-      [UIApplication sharedApplication].delegate.window.rootViewController.view != nil &&
+-      [[UIApplication sharedApplication].delegate.window.rootViewController.view
+-          isKindOfClass:[RCTRootView class]]) {
+-    RCTRootView *rctRootView =
+-        (RCTRootView *)[UIApplication sharedApplication].delegate.window.rootViewController.view;
++  [self syncRootViewHeadlessProperty];
++}
+ 
+-    if (rctRootView.appProperties != nil &&
+-        [rctRootView.appProperties[@"isHeadless"] isEqual:@(YES)]) {
+-      NSMutableDictionary *appPropertiesDict = 
+```
+
+**File**: `packages/messaging/ios/RNFBMessagingUnitTests/HostStubs/RNFBApp/RNFBJSON.h` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++/**
++ * Host-only stub for macOS XCTest. Not shipped in the production pod.
++ */
++#import <Foundation/Foundation.h>
++
++@interface RNFBJSON : NSObject
+++ (RNFBJSON *)shared;
++- (BOOL)getBooleanValue:(NSString *)key defaultValue:(BOOL)defaultValue;
++@end
+```
+
+**File**: `packages/messaging/ios/RNFBMessagingUnitTests/HostStubs/RNFBApp/RNFBJSONHostStub.m` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++/**
++ * Host-only stub for macOS XCTest. Not shipped in the production pod.
++ */
++#import <RNFBApp/RNFBJSON.h>
++
++@implementation RNFBJSON
++
+++ (RNFBJSON *)shared {
++  static RNFBJSON *shared;
++  static dispatch_once_t once;
++  dispatch_once(&once, ^{
++    shared = [[RNFBJSON alloc] init];
++  });
++  return shared;
++}
++
++- (BOOL)getBooleanValue:(NSString *)key defaultValue:(BOOL)defaultValue {
++  (void)key;
++  return defaultValue;
++}
++
++@end
+```
+
+**File**: `packages/messaging/ios/RNFBMessagingUnitTests/HostStubs/RNFBMessaging/RNFBMessagingCollaboratorsHostStub.m` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
++/**
++ * Host-only stub for macOS XCTest. Not shipped in the production pod.
++ * Collaborators that RNFBMessaging+NSNotificationCenter.m starts after launch; not under test.
++ */
++#import <Foundation/Foundation.h>
++
++@interface RNFBMessagingAppDelegate : NSObject
+++ (instancetype)sharedInstance;
++- (void)observe;
++@end
++
++@implementation RNFBMessagingAppDelegate
++
+++ (instancetype)sharedInstance {
++  static RNFBMessagingAppDelegate *shared;
++  static dispatch_once_t once;
++  dispatch_once(&once, ^{
++    shared = [[RNFBMessagingAppDelegate alloc] init];
++  });
++  return shared;
++}
++
++- (void)observe {
++}
++
++@end
++
++@interface RNFBMessagingUNUserNotificationCenter : NSObject
+++ (instancetype)sharedInstance;
++- (void)observe;
++@end
++
++@implementation RNFBMessagingUNUserNotificationCenter
++
+++ (instancetype)sharedInstance {
++  static RNFBMessagingUNUserNotificationCenter *shared;
++  static dispatch_once_t once;
++  dispatch_once(&once, ^{
++    shared = [[RNFBMessagingUNUserNotificationCenter alloc] init];
++  });
++  return shared;
++}
++
++- (void)observe {
++}
++
++@end
+```
+
+**File**: `packages/messaging/ios/RNFBMessagingUnitTests/HostStubs/UIKit/UIApplicationHostStub.m` (modified, +2/-0)
+```diff
+@@ -29,6 +29,8 @@ - (void)endBackgroundTask:(UIBackgroundTaskIdentifier)identifier {
+ 
+ - (void)resetForTesting {
+   self.applicationState = UIApplicationStateActive;
++  self.delegate = nil;
++  self.connectedScenes = [NSSet set];
+   self.registeredForRemoteNotifications = NO;
+   self.unregisterForRemoteNotificationsCallCountForTesting = 0;
  }
 ```
 
-**File**: `packages/ai/CHANGELOG.md` (modified, +4/-0)
+**File**: `packages/messaging/ios/RNFBMessagingUnitTests/HostStubs/UIKit/UIWindowHostStub.m` (added, +37/-0)
 ```diff
-@@ -3,6 +3,10 @@
- All notable changes to this project will be documented in this file.
- See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
- 
-+## [27.2.0](https://github.com/invertase/react-native-firebase/compare/v27.1.1...v27.2.0) (2026-11-25)
+@@ -0,0 +1,37 @@
++/**
++ * Host-only stub for macOS XCTest. Not shipped in the production pod.
++ */
++#import <UIKit/UIKit.h>
 +
-+**Note:** Version bump only for package @react-native-firebase/ai
++@implementation UIView
++@end
 +
- ## [27.1.1](https://github.com/invertase/react-native-firebase/compare/v27.1.0...v27.1.1) (2026-11-10)
- 
- **Note:** Version bump only for package @react-native-firebase/ai
++@implementation UIViewController
++
++- (instancetype)init {
++  self = [super init];
++  if (self) {
++    _childViewControllers = @[];
++  }
++  return self;
++}
++
++@end
++
++@implementation UIWindow
++@end
++
++@implementation UIScene
++@end
++
++@implementation UIWindowScene
++
++- (instancetype)init {
++  self = [super init];
++  if (self) {
++    _windows = @[];
++  }
++  return self;
++}
++
++@end
 ```
 
-**File**: `packages/ai/package.json` (modified, +5/-5)
+**File**: `packages/messaging/ios/RNFBMessagingUnitTests/HostStubs/UserNotifications/UserNotifications.h` (modified, +3/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@react-native-firebase/ai",
--  "version": "27.1.1",
-+  "version": "27.2.0",
-   "author": "Invertase <oss@invertase.io> (http://invertase.io)",
-   "description": "React Native Firebase - Firebase AI is a fully-managed, unified AI development platform for building and using generative AI",
-   "main": "./dist/module/index.js",
-@@ -28,16 +28,16 @@
-     "generative-ai"
-   ],
-   "peerDependencies": {
--    "@react-native-firebase/app": "27.1.1"
-+    "@react-native-firebase/app": "27.2.0"
-   },
-   "publishConfig": {
-     "access": "public",
-     "provenance": true
-   },
-   "devDependencies": {
--    "@react-native-firebase/app": "27.1.1",
--    "@react-native-firebase/app-check": "27.1.1",
--    "@react-native-firebase/auth": "27.1.1",
-+    "@react-native-firebase/app": "27.2.0",
-+    "@react-native-firebase/app-check": "27.2.0",
-+    "@react-native-firebase/auth": "27.2.0",
-     "@types/text-encoding": "^0.0.40",
-     "react-native-builder-bob": "^0.41.0",
-     "typescript": "^6.0.3"
+@@ -16,3 +16,6 @@
+ @property(nonatomic, strong) UNNotificationRequest *request;
+ - (instancetype)initWithUserInfo:(NSDictionary *)userInfo;
+ @end
++
++@protocol UNUserNotificationCenterDelegate <NSObject>
++@end
 ```
 
-**File**: `packages/analytics/CHANGELOG.md` (modified, +6/-0)
+---
+
+### Incident Patch 2: `79d7ecc7` (2026-12-02)
+**Commit Message**: fix(app-check, ios): share AppCheckCore when another SPM package also uses it (#9496)
+
+**File**: `.github/workflows/scripts/check-ios-spm-deps.js` (added, +308/-0)
 ```diff
-@@ -3,6 +3,12 @@
- All notable changes to this project will be documented in this file.
- See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
- 
-+## [27.2.0](https://github.com/invertase/react-native-firebase/compare/v27.1.1...v27.2.0) (2026-11-25)
+@@ -0,0 +1,308 @@
++// Verifies that sdkVersions.ios.spmDeps in packages/app/package.json is compatible with the
++// app-check and GoogleUtilities ranges firebase-ios-sdk's Package.swift declares at
++// sdkVersions.ios.firebase. RNFB declares each with upToNextMajorVersion, so its range must
++// overlap Firebase's or SPM resolution fails. Node builtins only.
++//
++// Usage:
++//   node .github/workflows/scripts/check-ios-spm-deps.js [package.json] [Package.swift]
++//     Without Package.swift, fetches it from GitHub at the sdkVersions.ios.firebase tag.
++//     Exit 0 when every range overlaps, 1 when one does not or a value cannot be read.
++//   node .github/workflows/scripts/check-ios-spm-deps.js --bounds <firebase version> [Package.swift]
++//     Prints Firebase's lower bounds as JSON, fetching Package.swift when no path is given.
 +
-+### Bug Fixes
++const fs = require('fs');
++const https = require('https');
++const path = require('path');
++const { stripSwiftComments } = require('./check-ios-probe-sdk-pin.js');
 +
-+- **android:** tolerate deprecated JNI invokeJavaMethod on RN 0.89+ ([#9492](https://github.com/invertase/react-native-firebase/issues/9492)) ([4aa429a](https://github.com/invertase/react-native-firebase/commit/4aa429a1c522429de2ee9b47b587b8c2504de4f2))
++const repoRoot = path.resolve(__dirname, '../../..');
++const DEFAULT_PACKAGE_JSON = path.join(repoRoot, 'packages/app/package.json');
 +
- ## [27.1.1](https://github.com/invertase/react-native-firebase/compare/v27.1.0...v27.1.1) (2026-11-10)
- 
- **Note:** Version bump only for package @react-native-firebase/analytics
++const SPM_DEPS = {
++  appCheck: 'google/app-check',
++  googleUtilities: 'google/GoogleUtilities',
++};
++
++const VERSION = /^\d+\.\d+\.\d+$/;
++const FIREBASE_VERSION = /\blet\s+firebaseVersion\s*=\s*"([^"]*)"/;
++const STRING_CONSTANT = /\blet\s+([A-Za-z_]\w*)\s*=\s*"([^"]*)"/g;
++const PACKAGE_DECLARATION =
++  /\.package\s*\(\s*(?:name\s*:\s*"[^"]*"\s*,\s*)?url\s*:\s*("[^"]*"|[A-Za-z_]\w*)\s*,\s*(?:"([^"]+)"\s*\.\.<\s*"([^"]+)"|from\s*:\s*"([^"]+)"|\.upToNextMajor\s*\(\s*from\s*:\s*"([^"]+)"\s*\))\s*\)/g;
++
++function packageSwiftUrl(firebaseVersion) {
++  return `https://raw.githubusercontent.com/firebase/firebase-ios-sdk/${firebaseVersion}/Package.swift`;
++}
++
++function repoPath(url) {
++  return url
++    .replace(/^https?:\/\/github\.com\//, '')
++    .replace(/\.git$/, '')
++    .toLowerCase();
++}
++
++function parseVersion(version) {
++  if (!VERSION.test(version)) {
++    throw new Error(`"${version}" is not an x.y.z version.`);
++  }
++  return version.split('.').map(Number);
++}
++
++function compareVersions(a, b) {
++  const [left, right] = [parseVersion(a), parseVersion(b)];
++  for (let i = 0; i < 3; i += 1) {
++    if (left[i] !== right[i]) {
++      return left[i] < right[i] ? -1 : 1;
++    }
++  }
++  return 0;
++}
++
++function nextMajor(version) {
++  return `${parseVersion(version)[0] + 1}.0.0`;
++}
++
++/**
++ * Returns `{ appCheck, googleUtilities }` as `{ lower, upper }` (upper exclusive) from
++ * firebase-ios-sdk's Package.swift. Resolves `let x = "<url>"` constants used as `url:`.
++ * Throws unless each package has exactly one versioned declaration.
++ */
++function parseFirebaseSpmRanges(packageSwiftSource) {
++  const code = stripSwiftComments(packageSwiftSource);
++  const constants = new Map();
++  for (const [, name, value] of code.matchAll(STRING_CONSTANT)) {
++    constants.set(name, (constants.get(name) ?? new Set()).add(value));
++  }
++  const trackedKey = url =>
++    Object.keys(SPM_DEPS).find(key => repoPath(url) === SPM_DEPS[key].toLowerCase());
++  const found = {};
++  for (const match of code.matchAll(PACKAGE_DECLARATION)) {
++    const urlToken = match[1];
++    const urls = urlToken.startsWith('"')
++      ? [urlToken.slice(1, -1)]
++      : Array.from(constants.get(urlToken) ?? []);
++    const keys = urls.map(trackedKey).filter(Boolean);
++    if (keys.length === 0) {
++      continue;
++    }
++    if (urls.length > 1) {
++      throw new Error(`url constant ${urlToken} is defined with more than one value.`);
++    }
++    const lower = match[2] ?? match[4] ?? match[5];
++    (found[keys[0]] ??= []).push({ lower, upper: match[3] ?? nextMajor(lower) });
++  }
++  const result = {};
++  for (const [key, repo] of Object.entries(SPM_DEPS)) {
++    const ranges = found[key] ?? [];
++    if (ranges.length !== 1) {
++      throw new Error(
++        `Expected exactly one versioned .package(url: ".../${repo}.git", ...) declaration ` +
++          `in firebase-ios-sdk Package.swift, found ${ranges.length}.`,
++      );
++    }
++    result[key] = ranges[0];
++  }
++  return result;
++}
++
++/** Throws when Package.swift declares a `firebaseVersion` other than `expected`. */
++function assertPackageSwiftVersion(packageSwiftSource, expected) {
++  const declared = stripSwiftComments(packageSwiftSource).match(FIREBASE_VERSION)?.[1];
++  if (declared !== undefined && declared !== expected) {
++    throw new Error(`Package.swift is for firebase-ios-sdk ${declared}, expected ${expected}.`);
++  }
++}
++
++/** Returns `{ appCheck, googleUtilities }` lower bounds from firebase-ios-sdk's Package.swift. */
++function parseFirebaseSpmDeps(packageSwiftSource) {
++  const ranges = parseFirebaseSpmRanges(packageSwiftSource);
++  return Object.fromEntries(Object.entries(ranges).map(([key, range]) => [key, range.lower]));
++}
++
++/** Returns `{ firebase, spmDeps }` from package.json text; throws when a value is missing. */
++function readIosSpmCon
 ```
 
-**File**: `packages/analytics/package.json` (modified, +3/-3)
+**File**: `.github/workflows/test_rn_bare_ios_build.yml` (modified, +7/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@react-native-firebase/analytics",
--  "version": "27.1.1",
-+  "version": "27.2.0",
-   "author": "Invertase <oss@invertase.io> (http://invertase.io)",
-   "description": "React Native Firebase - The analytics module provides out of the box support with Google Analytics for Firebase. Integration with the Android & iOS allows for in-depth analytical insight reporting, such as device information, location, user actions and more.",
-   "main": "./dist/module/index.js",
-@@ -44,7 +44,7 @@
-     "analytics"
-   ],
-   "peerDependencies": {
--    "@react-native-firebase/app": "27.1.1",
-+    "@react-native-firebase/app": "27.2.0",
-     "expo": ">=47.0.0"
-   },
-   "publishConfig": {
-@@ -55,7 +55,7 @@
-     "superstruct": "^2.0.2"
-   },
-   "devDependencies": {
--    "@react-native-firebase/app": "27.1.1",
-+    "@react-native-firebase/app": "27.2.0",
-     "expo": "^55.0.18",
-     "react-native-builder-bob": "^0.41.0",
-     "typescript": "^6.0.3"
+@@ -21,6 +21,7 @@ on:
+       - '.github/workflows/test_rn_bare_ios_build.yml'
+       - '.github/workflows/scripts/check_rnfb_app_ios_objc_imports.rb'
+       - '.github/workflows/scripts/check-ios-probe-sdk-pin.js'
++      - '.github/workflows/scripts/check-ios-spm-deps.js'
+       - '.github/workflows/scripts/test-rn-bare-ios-build.sh'
+       - '.github/workflows/scripts/lib/rn-bare-probe-assertions.sh'
+       - '.github/workflows/scripts/lib/rn-bare-probe-launch-assertions.sh'
+@@ -29,6 +30,7 @@ on:
+       - '.github/workflows/scripts/compute-xcode-ccache-key.sh'
+       - 'packages/app/__tests__/rnfb_app_ios_objc_import_guard_test.rb'
+       - 'packages/app/__tests__/iosProbeSdkPin.test.js'
++      - 'packages/app/__tests__/iosSpmDeps.test.js'
+       - 'packages/app/__tests__/iosProbeSingleCopyAssertions.test.js'
+       - 'packages/app/__tests__/iosProbeLaunchSmoke.test.js'
+   push:
+@@ -48,6 +50,7 @@ on:
+       - '.github/workflows/test_rn_bare_ios_build.yml'
+       - '.github/workflows/scripts/check_rnfb_app_ios_objc_imports.rb'
+       - '.github/workflows/scripts/check-ios-probe-sdk-pin.js'
++      - '.github/workflows/scripts/check-ios-spm-deps.js'
+       - '.github/workflows/scripts/test-rn-bare-ios-build.sh'
+       - '.github/workflows/scripts/lib/rn-bare-probe-assertions.sh'
+       - '.github/workflows/scripts/lib/rn-bare-probe-launch-assertions.sh'
+@@ -56,6 +59,7 @@ on:
+       - '.github/workflows/scripts/compute-xcode-ccache-key.sh'
+       - 'packages/app/__tests__/rnfb_app_ios_objc_import_guard_test.rb'
+       - 'packages/app/__tests__/iosProbeSdkPin.test.js'
++      - 'packages/app/__tests__/iosSpmDeps.test.js'
+       - 'packages/app/__tests__/iosProbeSingleCopyAssertions.test.js'
+       - 'packages/app/__tests__/iosProbeLaunchSmoke.test.js'
+ 
+@@ -205,6 +209,9 @@ jobs:
+       - name: Check probe SDK pin matches app SDK version
+         run: node .github/workflows/scripts/check-ios-probe-sdk-pin.js
+ 
++      - name: Check SPM dependency ranges overlap firebase-ios-sdk Package.swift
++        run: node .github/workflows/scripts/check-ios-spm-deps.js
++
+       # https://github.com/maxim-lobanov/setup-xcode/releases
+       - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+         with:
 ```
 
-**File**: `packages/app-check/CHANGELOG.md` (modified, +6/-0)
+**File**: `okf-bundle/ios-spm-native-imports.md` (modified, +62/-4)
 ```diff
-@@ -3,6 +3,12 @@
- All notable changes to this project will be documented in this file.
- See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+@@ -3,7 +3,7 @@ type: Reference
+ title: iOS SPM native integration decisions
+ description: Why RNFB uses dual imports, Objective-C helpers for Swift Firebase products, and an app framework-embedding phase.
+ tags: [ios, spm, cocoapods, imports, firebase, cxx-modules]
+-timestamp: 2026-09-11T00:00:00Z
++timestamp: 2026-11-18T00:00:00Z
+ ---
  
-+## [27.2.0](https://github.com/invertase/react-native-firebase/compare/v27.1.1...v27.2.0) (2026-11-25)
+ # iOS SPM native integration decisions
+@@ -300,15 +300,31 @@ One declarer is not enough. With only `RNFBMessaging` or only
+ privately into that pod's framework. `RNFBApp.podspec` is therefore the
+ second declarer: `rnfirebase_declare_shared_google_utilities` in
+ `packages/app/firebase_spm.rb` makes the same `spm_dependency` call
+-(same URL, `upToNextMajorVersion` from `8.1.3`, same three products) when
++(same URL, `upToNextMajorVersion` from `sdkVersions.ios.spmDeps.googleUtilities`,
++same three products) when
+ SPM is active (`spm_dependency` defined and `rnfirebase_spm_disabled?`
+ false) **and** `@react-native-firebase/messaging` or
+ `@react-native-firebase/analytics` is installed. Installed means a
+ `package.json` in the sibling directory of the `app` package
+ (`<app>/../messaging`, `<app>/../analytics`): the monorepo `packages/`
+ layout and a consumer `node_modules/@react-native-firebase/` layout both
+-match. Without either sibling, RNFBApp declares nothing extra. Keep the
+-three declarations identical; `firebase_spm_test.rb` compares them.
++match. Without either sibling, RNFBApp declares nothing extra. All three
++declarers build the call from `rnfirebase_google_utilities_spm`;
++`firebase_spm_test.rb` fails if a podspec declares GoogleUtilities inline.
 +
-+### Bug Fixes
-+
-+- **android:** tolerate deprecated JNI invokeJavaMethod on RN 0.89+ ([#9492](https://github.com/invertase/react-native-firebase/issues/9492)) ([4aa429a](https://github.com/invertase/react-native-firebase/commit/4aa429a1c522429de2ee9b47b587b8c2504de4f2))
-+
- ## [27.1.1](https://github.com/invertase/react-native-firebase/compare/v27.1.0...v27.1.1) (2026-11-10)
++`sdkVersions.ios.spmDeps` in `packages/app/package.json` holds the lower
++bounds for the packages RNFB declares next to Firebase (`googleUtilities`,
++`appCheck`). Each `upToNextMajorVersion` range must overlap the range
++`firebase-ios-sdk`'s `Package.swift` requires at `sdkVersions.ios.firebase`,
++or SPM resolution fails. `scripts/update-firebase-sdk-versions.sh --apply`
++reads that `Package.swift` at the new tag before writing any file and, when
++the iOS SDK version changes, sets both bounds to Firebase's lower bounds. A
++bound raised above Firebase's on purpose is reset by the next iOS SDK bump.
++`.github/workflows/scripts/check-ios-spm-deps.js` (run by
++`test_rn_bare_ios_build.yml`, tests in
++`packages/app/__tests__/iosSpmDeps.test.js`) fetches the same file at
++`sdkVersions.ios.firebase` and fails when either RNFB range does not overlap
++Firebase's.
  
- ### Bug Fixes
+ Known gaps:
+ 
+@@ -351,6 +367,48 @@ An app-only fixture (`--modules ""`) is not a clean zero baseline:
+ `FirebaseCore` / `GULLogger` classes are privately duplicated in `RNFBApp`
+ there.
+ 
++### AppCheckCore: share it when another SPM package also uses it
++
++`RNFBAppCheck.podspec` only needs `FirebaseAppCheck`, which pulls in
++`AppCheckCore` and `AppCheckRecaptchaProvider` from `google/app-check`. In an
++RNFB-only graph nothing else uses them and there is no duplicate. When
++another SPM package also uses `AppCheckCore` (GoogleSignIn-iOS 10.1.0 does,
++for example through `@react-native-google-signin/google-signin` with
++`iosDependencyManager: 'spm'`), Xcode builds a shared
++`AppCheckCore_…_PackageProduct` framework for it but still links a private
++copy into `RNFBAppCheck`: 32 `GAC*` / AppCheckCore Swift classes load twice
++(GitHub [#9419](https://github.com/invertase/react-native-firebase/issues/9419)).
++
++The private copy comes in through `AppCheckRecaptchaProvider`, whose target
++depends on the `AppCheckCore` *target* in the same package. Xcode merges
++`AppCheckRecaptchaProvider.o` into `RNFBAppCheck` and `AppCheckCore.o` with
++it, so declaring `AppCheckCore` alone changes nothing. The fix declares both
++products (`rnfirebase_declare_app_check_core` in
++`packages/app/firebase_spm.rb`, `upToNextMajorVersion` from
++`sdkVersions.ios.spmDeps.appCheck`) from `RNFBAppCheck.podspec` and, through
++`rnfirebase_declare_shared_app_check_core`, from `RNFBApp.podspec` when
++`@react-native-firebase/app-check` is installed (same sibling lookup, pnpm
++gap and installed-but-not-autolinked gap as the GoogleUtilities declarer).
++Both declarers are needed, as for GoogleUtilities.
++
++Measured on a generated `app-check,auth` Expo fixture plus
++`@react-native-google-signin/google-signin` 17.0.0 in SPM mode (Firebase iOS
++SDK 13.1.1, app-check 12.1.0, Release simulator build, empty DerivedData).
++The fixture runner cannot add non-RNFB packages, so this was a one-off build,
++with `EXPO_USE_PRECOMPILED_MODULES=0`, because in precompiled mode Expo
++builds pods that depend on `React-Core`, `RNGoogleSignin` included, as static
++libraries (`expo-modules-autolinking` `scripts/ios/precompiled_modules.rb`).
++CI does not build this graph, so nothing enforces the 0 below; rerun it by
++hand when changing these declarations.
++
++| Declarations | Duplicate classes |
++| --- | --- |
++| none (before) | 32, `RNFBAppCheck` vs `AppCheckCore_…_PackageProduct` |
++| `AppCheckCore` + `AppCheckRecaptchaProvider` fro
 ```
 
-**File**: `packages/app-check/package.json` (modified, +3/-3)
+**File**: `packages/analytics/RNFBAnalytics.podspec` (modified, +1/-8)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@react-native-firebase/app-check",
--  "version": "27.1.1",
-+  "version": "27.2.0",
-   "author": "Invertase <oss@invertase.io> (http://invertase.io)",
-   "description": "React Native Firebase - App Check",
-   "main": "./dist/module/index.js",
-@@ -45,11 +45,11 @@
-     "appCheck"
-   ],
-   "peerDependencies": {
--    "@react-native-firebase/app": "27.1.1",
-+    "@react-native-firebase/app": "27.2.0",
-     "expo": ">=47.0.0"
-   },
-   "devDependencies": {
--    "@react-native-firebase/app": "27.1.1",
-+    "@react-native-firebase/app": "27.2.0",
-     "expo": "^55.0.18",
-     "react-native-builder-bob": "^0.41.0",
-     "typescript": "^6.0.3"
+@@ -104,14 +104,7 @@ Pod::Spec.new do |s|
+   # instead of each compiling its own copy. Verified with a passing run
+   # (fix applied) and a failing negative control (fix reverted).
+   if defined?(spm_dependency) && !rnfirebase_spm_disabled?
+-    # 8.1.3 floor matches the GoogleUtilities version firebase-ios-sdk 12.x
+-    # resolves transitively; bump this alongside firebase_sdk_version if
+-    # firebase-ios-sdk ever moves to GoogleUtilities 9.x.
+-    spm_dependency(s,
+-      url: 'https://github.com/google/GoogleUtilities.git',
+-      requirement: { kind: 'upToNextMajorVersion', minimumVersion: '8.1.3' },
+-      products: ['GULNetwork', 'GULReachability', 'GULMethodSwizzler']
+-    )
++    spm_dependency(s, **rnfirebase_google_utilities_spm)
+   end
+ 
+   unless defined?(spm_dependency) && !rnfirebase_spm_disabled?
+```
+
+**File**: `packages/app-check/RNFBAppCheck.podspec` (modified, +3/-0)
+```diff
+@@ -65,6 +65,9 @@ Pod::Spec.new do |s|
+ 
+   # Firebase dependencies
+   firebase_dependency(s, firebase_sdk_version, ['FirebaseAppCheck'], 'Firebase/AppCheck')
++  # Declared directly so RNFBAppCheck links the shared AppCheckCore framework
++  # instead of a private copy; RNFBApp is the second declarer (#9419).
++  rnfirebase_declare_app_check_core(s)
+ 
+   if defined?($RNFirebaseAsStaticFramework)
+     Pod::UI.puts "#{s.name}: Using overridden static_framework value of '#{$RNFirebaseAsStaticFramework}'"
+```
+
+**File**: `packages/app/RNFBApp.podspec` (modified, +2/-0)
+```diff
+@@ -83,6 +83,8 @@ Pod::Spec.new do |s|
+   # Second GoogleUtilities declarer alongside RNFBMessaging / RNFBAnalytics so a
+   # graph with only one of them shares one framework per product (#9408).
+   rnfirebase_declare_shared_google_utilities(s, __dir__)
++  # Second AppCheckCore declarer alongside RNFBAppCheck (#9419).
++  rnfirebase_declare_shared_app_check_core(s, __dir__)
+ 
+   if defined?($RNFirebaseAsStaticFramework)
+     Pod::UI.puts "#{s.name}: Using overridden static_framework value of '#{$RNFirebaseAsStaticFramework}'"
+```
+
+**File**: `packages/app/__tests__/firebase_spm_test.rb` (modified, +100/-15)
+```diff
+@@ -739,6 +739,10 @@ def with_rnfb_layout(*siblings)
+     end
+   end
+ 
++  def spm_dep_pin(name)
++    JSON.parse(File.read(File.join(__dir__, '..', 'package.json'))).dig('sdkVersions', 'ios', 'spmDeps', name)
++  end
++
+   def capture_spm_calls
+     calls = []
+     Object.define_method(:spm_dependency) { |spec, **kwargs| calls << { spec: spec, **kwargs } }
+@@ -775,7 +779,8 @@ def test_declares_shared_google_utilities_when_sibling_installed_and_spm_active
+     assert_equal 1, calls.length
+     assert_same spec, calls[0][:spec]
+     assert_equal 'https://github.com/google/GoogleUtilities.git', calls[0][:url]
+-    assert_equal({ kind: 'upToNextMajorVersion', minimumVersion: '8.1.3' }, calls[0][:requirement])
++    expected = { kind: 'upToNextMajorVersion', minimumVersion: spm_dep_pin('googleUtilities') }
++    assert_equal expected, calls[0][:requirement]
+     assert_equal %w[GULNetwork GULReachability GULMethodSwizzler], calls[0][:products]
+   end
+ 
+@@ -810,22 +815,11 @@ def test_skips_shared_google_utilities_without_spm_dependency
+     end
+   end
+ 
+-  def test_shared_google_utilities_matches_messaging_and_analytics_podspecs
+-    calls = capture_spm_calls
+-    load_firebase_spm
+-    with_rnfb_layout('messaging') do |app_dir|
+-      rnfirebase_declare_shared_google_utilities(MockSpec.new, app_dir)
+-    end
+-    declared = calls[0]
+-
++  def test_messaging_and_analytics_podspecs_use_shared_google_utilities_spec
+     %w[messaging/RNFBMessaging analytics/RNFBAnalytics].each do |podspec|
+       source = File.read(File.join(__dir__, '..', '..', "#{podspec}.podspec"))
+-      block = source[/spm_dependency\(s,.*?GoogleUtilities.*?\]\s*\)/m]
+-      refute_nil block, "#{podspec}.podspec no longer declares GoogleUtilities"
+-      assert_includes block, "url: '#{declared[:url]}'"
+-      assert_includes block, "kind: '#{declared[:requirement][:kind]}'"
+-      assert_includes block, "minimumVersion: '#{declared[:requirement][:minimumVersion]}'"
+-      assert_equal declared[:products], block[/products:\s*\[(.*?)\]/m, 1].scan(/'([^']+)'/).flatten
++      assert_includes source, 'spm_dependency(s, **rnfirebase_google_utilities_spm)'
++      refute_includes source, 'GoogleUtilities.git', "#{podspec}.podspec declares GoogleUtilities inline"
+     end
+   end
+ 
+@@ -835,6 +829,76 @@ def test_rnfbapp_podspec_calls_shared_google_utilities_declarer
+     assert_includes source, 'rnfirebase_declare_shared_google_utilities(s, __dir__)'
+   end
+ 
++  # ── AppCheckCore declarers (RNFBAppCheck + RNFBApp) ──
++
++  def test_declares_app_check_core_when_spm_active
++    calls = capture_spm_calls
++    load_firebase_spm
++    spec = MockSpec.new(name: 'RNFBAppCheck')
++
++    assert rnfirebase_declare_app_check_core(spec)
++
++    assert_equal 1, calls.length
++    assert_same spec, calls[0][:spec]
++    assert_equal 'https://github.com/google/app-check.git', calls[0][:url]
++    assert_equal({ kind: 'upToNextMajorVersion', minimumVersion: spm_dep_pin('appCheck') }, calls[0][:requirement])
++    assert_equal %w[AppCheckCore AppCheckRecaptchaProvider], calls[0][:products]
++  end
++
++  def test_skips_app_check_core_when_spm_disabled
++    calls = capture_spm_calls
++    load_firebase_spm
++    $RNFirebaseDisableSPM = true
++
++    refute rnfirebase_declare_app_check_core(MockSpec.new)
++    assert_empty calls
++  end
++
++  def test_skips_app_check_core_without_spm_dependency
++    load_firebase_spm
++
++    refute rnfirebase_declare_app_check_core(MockSpec.new)
++  end
++
++  def test_rnfbapp_declares_app_check_core_only_with_app_check_installed
++    calls = capture_spm_calls
++    load_firebase_spm
++
++    with_rnfb_layout('messaging', 'auth') do |app_dir|
++      refute rnfirebase_declare_shared_app_check_core(MockSpec.new, app_dir)
++    end
++    with_rnfb_layout do |app_dir|
++      FileUtils.mkdir_p(File.join(app_dir, '..', 'app-check'))
++      refute rnfirebase_declare_shared_app_check_core(MockSpec.new, app_dir)
++    end
++    assert_empty calls
++
++    with_rnfb_layout('app-check') do |app_dir|
++      assert rnfirebase_declare_shared_app_check_core(MockSpec.new, app_dir)
++    end
++    assert_equal 1, calls.length
++    assert_equal %w[AppCheckCore AppCheckRecaptchaProvider], calls[0][:products]
++  end
++
++  def test_rnfbapp_skips_app_check_core_when_spm_disabled
++    calls = capture_spm_calls
++    load_firebase_spm
++    $RNFirebaseDisableSPM = true
++
++    with_rnfb_layout('app-check') do |app_dir|
++      refute rnfirebase_declare_shared_app_check_core(MockSpec.new, app_dir)
++    end
++    assert_empty calls
++  end
++
++  def test_podspecs_call_app_check_core_declarers
++    app = File.read(File.join(__dir__, '..', 'RNFBApp.podspec'))
++    app_check = File.read(File.join(__dir__, '..', '..', 'app-check', 'RNFBAppCheck.podspec'))
++
++    assert_includes app, 'rnfirebase_declare_shared_app_check_core(s, __dir__)'
++    assert_includes app_check, 'rnfirebase_declare_app_check_core(s)'
++  end
++
+   # ── URL from package.json ──
+ 
+   def test_reads_spm_url_from_package_json
+@@ -843,6 +907,27 @@ d
+```
+
+**File**: `packages/app/__tests__/iosSpmDeps.test.js` (added, +807/-0)
+```diff
+@@ -0,0 +1,807 @@
++const { spawnSync } = require('child_process');
++const fs = require('fs');
++const os = require('os');
++const path = require('path');
++
++const repoRoot = path.resolve(__dirname, '../../..');
++const scriptPath = path.join(repoRoot, '.github/workflows/scripts/check-ios-spm-deps.js');
++const updateScriptPath = path.join(repoRoot, 'scripts/update-firebase-sdk-versions.sh');
++const realPackageJson = path.join(repoRoot, 'packages/app/package.json');
++const scriptsDir = path.join(repoRoot, '.github/workflows/scripts');
++
++const {
++  assertPackageSwiftVersion,
++  checkSpmDeps,
++  fetchText,
++  packageSwiftUrl,
++  parseFirebaseSpmDeps,
++  parseFirebaseSpmRanges,
++  readIosSpmConfig,
++} = require('../../../.github/workflows/scripts/check-ios-spm-deps.js');
++
++const UTILITIES_URL = 'https://github.com/google/GoogleUtilities.git';
++const APP_CHECK_URL = 'https://github.com/google/app-check.git';
++
++function firebasePackageSwift({
++  utilities = `    .package(\n      url: "${UTILITIES_URL}",\n      "8.1.4" ..< "9.0.0"\n    ),`,
++  appCheck = '  return .package(url: appCheckURL, "12.0.0" ..< "13.0.0")',
++} = {}) {
++  return `// swift-tools-version:6.0
++import PackageDescription
++
++let package = Package(
++  name: "Firebase",
++  dependencies: [
++    .package(
++      url: "https://github.com/google/promises.git",
++      "2.4.0" ..< "3.0.0"
++    ),
++${utilities}
++    appCheckDependency(),
++  ],
++  targets: []
++)
++
++func appCheckDependency() -> Package.Dependency {
++  let appCheckURL = "${APP_CHECK_URL}"
++
++  if let localPath = Context.environment["FIREBASE_APP_CHECK_LOCAL_PATH"] {
++    return .package(path: localPath)
++  }
++
++  if let branch = Context.environment["FIREBASE_APP_CHECK_BRANCH"] {
++    return .package(url: appCheckURL, branch: branch)
++  }
++
++${appCheck}
++}
++`;
++}
++
++function packageJson({
++  firebase = '13.1.1',
++  spmDeps = { appCheck: '12.0.0', googleUtilities: '8.1.4' },
++  extra = {},
++} = {}) {
++  return JSON.stringify(
++    { name: 'app', sdkVersions: { ios: { firebase, spmDeps, iosTarget: '15.0' } }, ...extra },
++    null,
++    2,
++  );
++}
++
++describe('check-ios-spm-deps', function () {
++  describe('parseFirebaseSpmDeps', function () {
++    it('reads the inline GoogleUtilities range and the app-check helper range', function () {
++      expect(parseFirebaseSpmDeps(firebasePackageSwift())).toEqual({
++        appCheck: '12.0.0',
++        googleUtilities: '8.1.4',
++      });
++      expect(parseFirebaseSpmRanges(firebasePackageSwift())).toEqual({
++        appCheck: { lower: '12.0.0', upper: '13.0.0' },
++        googleUtilities: { lower: '8.1.4', upper: '9.0.0' },
++      });
++    });
++
++    it('accepts from:, .upToNextMajor(from:), name: and urls without .git', function () {
++      const source = firebasePackageSwift({
++        utilities:
++          '    .package(name: "GoogleUtilities", url: "https://github.com/google/GoogleUtilities", from: "8.2.0"),',
++        appCheck: '  return .package(url: appCheckURL, .upToNextMajor(from: "12.3.0"))',
++      });
++      expect(parseFirebaseSpmRanges(source)).toEqual({
++        appCheck: { lower: '12.3.0', upper: '13.0.0' },
++        googleUtilities: { lower: '8.2.0', upper: '9.0.0' },
++      });
++    });
++
++    it('accepts an inline app-check url', function () {
++      const source = firebasePackageSwift({
++        appCheck: `  return .package(url: "${APP_CHECK_URL}", "11.0.0" ..< "12.0.0")`,
++      });
++      expect(parseFirebaseSpmDeps(source).appCheck).toBe('11.0.0');
++    });
++
++    it('ignores branch: and path: declarations and commented-out ranges', function () {
++      const source = firebasePackageSwift({
++        utilities: `    // .package(url: "${UTILITIES_URL}", "7.0.0" ..< "8.0.0"),
++    /* .package(url: "${UTILITIES_URL}", "6.0.0" ..< "7.0.0"), */
++    .package(url: "${UTILITIES_URL}", "8.1.4" ..< "9.0.0"),`,
++      });
++      expect(parseFirebaseSpmDeps(source)).toEqual({
++        appCheck: '12.0.0',
++        googleUtilities: '8.1.4',
++      });
++    });
++
++    it('does not match repositories whose name only ends with a tracked name', function () {
++      const source = firebasePackageSwift({
++        utilities: `    .package(url: "${UTILITIES_URL}", "8.1.4" ..< "9.0.0"),
++    .package(url: "https://github.com/example/not-app-check.git", "1.0.0" ..< "2.0.0"),`,
++      });
++      expect(parseFirebaseSpmDeps(source).appCheck).toBe('12.0.0');
++    });
++
++    it('throws when a package has no versioned declaration', function () {
++      expect(() => parseFirebaseSpmDeps(firebasePackageSwift({ utilities: '' }))).toThrow(
++        /GoogleUtilities\.git.*found 0/,
++      );
++      expect(() => parseFirebaseSpmDeps(firebasePackageSwift({ appCheck: '' }))).toThrow(
++        /app-check\.git.*found 0/,
++      );
++    });
++
++    it('throws when the url constant is not defined', function () {
++      const source = firebasePackageSwift().replace(/let appCheckURL = "[^"]*"/, '');
++      expect(() => parseFirebaseSpmDeps(source)).toThrow(/app-check\.git.
+```
+
+---
+
+### Incident Patch 3: `fade531d` (2026-12-01)
+**Commit Message**: fix(analytics, ios): forward UIScene links to Analytics from the Expo config plugin (#9509)
+
+**File**: `.github/workflows/scripts/test-expo-ios-link.sh` (modified, +17/-1)
+```diff
+@@ -108,6 +108,22 @@ if [[ -z "$factory_line" || -z "$configure_line" || "$factory_line" -gt "$config
+   log "ERROR: App Check provider factory must be registered before FirebaseApp.configure() (factory line ${factory_line:-missing}, configure line ${configure_line:-missing})"
+   exit 1
+ fi
++if ! grep -q '@react-native-firebase/analytics-sceneLinkAttribution' "$APP_DELEGATE"; then
++  log "ERROR: missing Analytics UIScene link attribution patch tag in AppDelegate"
++  exit 1
++fi
++for analytics_call in 'FirebaseAnalytics.Analytics.handleOpen(url)' 'FirebaseAnalytics.Analytics.handleUserActivity(userActivity)'; do
++  analytics_call_count="$(grep -cF "$analytics_call" "$APP_DELEGATE" || true)"
++  if [[ "$analytics_call_count" -ne 1 ]]; then
++    log "ERROR: expected exactly one ${analytics_call} in AppDelegate, found ${analytics_call_count}"
++    exit 1
++  fi
++done
++# expo-router is in the fixture, so Auth's openURL fix must also guard the override Analytics added.
++if ! grep -q '@react-native-firebase/auth-openURL' "$APP_DELEGATE"; then
++  log "ERROR: missing Auth reCAPTCHA openURL patch tag in the AppDelegate openURL override"
++  exit 1
++fi
+ if ! awk '/UIApplicationSupportsMultipleScenes/{getline; if ($0 ~ /<false\/>/) found=1} END{exit !found}' "$INFO_PLIST"; then
+   log "ERROR: UIApplicationSupportsMultipleScenes is not false (single-scene contract)"
+   exit 1
+@@ -116,7 +132,7 @@ if ! grep -q 'UISceneDelegateClassName' "$INFO_PLIST"; then
+   log "ERROR: Info.plist missing UIScene manifest entries"
+   exit 1
+ fi
+-log "PASS: Expo SceneDelegate has Auth reCAPTCHA canHandle callback; AppDelegate owns exactly one configure after App Check; single-scene manifest"
++log "PASS: Expo SceneDelegate has Auth reCAPTCHA canHandle callback; AppDelegate owns exactly one configure after App Check and forwards links to Analytics; single-scene manifest"
+ log "--- end Expo 58 UIScene / RNFB plugin contract ---"
+ 
+ # Diagnosis: did #9164's rnfirebase_add_spm_core_to_app_target run during
+```
+
+**File**: `.github/workflows/test_expo_ios_link.yml` (modified, +10/-0)
+```diff
+@@ -16,6 +16,11 @@ on:
+       - 'packages/app/ios/**'
+       - 'packages/app/plugin/**'
+       - 'packages/app/app.plugin.js'
++      - 'packages/analytics/plugin/**'
++      - 'packages/analytics/app.plugin.js'
++      - 'packages/analytics/RNFBAnalytics.podspec'
++      - 'packages/auth/plugin/**'
++      - 'packages/auth/app.plugin.js'
+       - 'packages/app/__tests__/firebase_spm*_test.rb'
+       - 'scripts/e2e/lib/ios-simulator-helpers.sh'
+       - '.github/workflows/test_expo_ios_link.yml'
+@@ -37,6 +42,11 @@ on:
+       - 'packages/app/ios/**'
+       - 'packages/app/plugin/**'
+       - 'packages/app/app.plugin.js'
++      - 'packages/analytics/plugin/**'
++      - 'packages/analytics/app.plugin.js'
++      - 'packages/analytics/RNFBAnalytics.podspec'
++      - 'packages/auth/plugin/**'
++      - 'packages/auth/app.plugin.js'
+       - 'packages/app/__tests__/firebase_spm*_test.rb'
+       - 'scripts/e2e/lib/ios-simulator-helpers.sh'
+       - '.github/workflows/test_expo_ios_link.yml'
+```
+
+**File**: `.spellcheck.dict.txt` (modified, +1/-0)
+```diff
+@@ -280,6 +280,7 @@ Subcollection
+ subpath
+ substring
+ SVG
++SwiftUI
+ switchOn
+ TestFlight
+ TestLab
+```
+
+**File**: `docs/analytics/usage/index.mdx` (modified, +95/-0)
+```diff
+@@ -470,6 +470,101 @@ async function startOnDeviceConversion() {
+ }
+ ```
+ 
++# iOS UIScene life cycle: link attribution
++
++Firebase Analytics records campaign attribution from the URLs and Universal Links that open your app. Firebase's `FIRAnalytics+AppDelegate.h` header says this handling is automatic only "if neither SwiftUI nor UIScene lifecycle is adopted". When an app adopts the UIScene life cycle (its `Info.plist` declares `UIApplicationSceneManifest`, as apps created from the React Native 0.88+ or Expo SDK 58+ templates do), the header asks you to call `handleOpenURL` from `scene(_:willConnectTo:options:)` and `scene(_:openURLContexts:)`, and `handleUserActivity` from `scene(_:willConnectTo:options:)` and `scene(_:continue:)`.
++
++In a bare React Native app, add the calls to your `SceneDelegate` next to the existing `RCTLinkingManager` calls:
++
++```swift
++import FirebaseAnalytics
++
++// In your SceneDelegate class:
++
++func scene(
++  _ scene: UIScene,
++  willConnectTo session: UISceneSession,
++  options connectionOptions: UIScene.ConnectionOptions
++) {
++  // ... existing window and React Native setup ...
++
++  for context in connectionOptions.urlContexts {
++    Analytics.handleOpen(context.url)
++  }
++  for userActivity in connectionOptions.userActivities {
++    Analytics.handleUserActivity(userActivity)
++  }
++}
++
++func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
++  for context in URLContexts {
++    Analytics.handleOpen(context.url)
++  }
++  RCTLinkingManager.scene(scene, openURLContexts: URLContexts)
++}
++
++func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
++  Analytics.handleUserActivity(userActivity)
++  RCTLinkingManager.scene(scene, continue: userActivity)
++}
++```
++
++The Objective-C equivalent, in a `SceneDelegate.m` that already has `#import <React/RCTLinkingManager.h>` for its existing `RCTLinkingManager` calls:
++
++```objectivec
++#import <FirebaseAnalytics/FirebaseAnalytics.h>
++
++// In your SceneDelegate implementation:
++
++- (void)scene:(UIScene *)scene
++    willConnectToSession:(UISceneSession *)session
++                 options:(UISceneConnectionOptions *)connectionOptions
++{
++  // ... existing window and React Native setup ...
++
++  for (UIOpenURLContext *context in connectionOptions.URLContexts) {
++    [FIRAnalytics handleOpenURL:context.URL];
++  }
++  for (NSUserActivity *userActivity in connectionOptions.userActivities) {
++    [FIRAnalytics handleUserActivity:userActivity];
++  }
++}
++
++- (void)scene:(UIScene *)scene openURLContexts:(NSSet<UIOpenURLContext *> *)URLContexts
++{
++  for (UIOpenURLContext *context in URLContexts) {
++    [FIRAnalytics handleOpenURL:context.URL];
++  }
++  [RCTLinkingManager scene:scene openURLContexts:URLContexts];
++}
++
++- (void)scene:(UIScene *)scene continueUserActivity:(NSUserActivity *)userActivity
++{
++  [FIRAnalytics handleUserActivity:userActivity];
++  [RCTLinkingManager scene:scene continueUserActivity:userActivity];
++}
++```
++
++If you use Expo SDK 58+, including EAS Build, add the Analytics config plugin to your `app.json` / `app.config.js` instead of editing `AppDelegate.swift` or `SceneDelegate.swift` manually, then re-run prebuild:
++
++```json
++{
++  "expo": {
++    "plugins": ["@react-native-firebase/app", "@react-native-firebase/analytics"]
++  }
++}
++```
++
++Expo's scene delegate forwards scene URLs and user activities to the `application(_:open:options:)` and `application(_:continue:restorationHandler:)` methods of your `AppDelegate`. When the app target's `Info.plist` declares `UIApplicationSceneManifest`, the plugin adds those overrides to `AppDelegate.swift` during prebuild, with `FirebaseAnalytics.Analytics.handleOpen(_:)` and `FirebaseAnalytics.Analytics.handleUserActivity(_:)` calls. If your `AppDelegate` already overrides one of those methods, the plugin adds the call at the start of it. If your `AppDelegate` already calls one of those Analytics methods, the plugin leaves that method alone and prints a warning.
++
++When you use the plugin, let it make these calls: do not also add the scene delegate calls shown above to the `SceneDelegate.swift` that Expo SDK 58 prebuild generates, or a link can be recorded twice. The scene delegate calls are for apps where the plugin does not add them, such as bare React Native apps or an Objective-C `AppDelegate`. If `SceneDelegate.swift` calls `handleOpen` or `handleUserActivity` anywhere when the plugin runs, the plugin leaves that method to `SceneDelegate.swift`, removes the code it added for it to `AppDelegate.swift` unless you edited that code, and prints a warning. `SceneDelegate.swift` then has to make the call for links that launch the app and for links that arrive while it is running, as in the snippet above.
++
++If your `AppDelegate` is Objective-C, the plugin prints a warning and leaves it unchanged. Expo's scene delegate forwards only to a Swift `AppDelegate` that inherits from `ExpoAppDelegate`, which an Objective-C class cannot subclass, so convert your `AppDele
+```
+
+**File**: `docs/index.mdx` (modified, +2/-2)
+```diff
+@@ -102,7 +102,7 @@ Place `google-services.json` and `GoogleService-Info.plist` at the paths referen
+ 
+ > Listing a module in the Config Plugins (the `"plugins"` array in the JSON above) is only required for React Native Firebase modules that involve _native installation steps_ - e.g. modifying the Xcode project, `Podfile`, `build.gradle`, `AndroidManifest.xml` etc. React Native Firebase modules without native steps will work out of the box; no `"plugins"` entry is required. Not all modules have Expo Config Plugins provided yet. A React Native Firebase module has Config Plugin support if it contains an `app.plugin.js` file in its package directory (e.g.`node_modules/@react-native-firebase/app/app.plugin.js`).
+ 
+-If you use `@react-native-firebase/analytics` with Expo, including EAS Build, and want to configure iOS Analytics Podfile flags, add the Analytics config plugin to the same `expo.plugins` array in `app.json` / `app.config.js` (after `@react-native-firebase/app`), then re-run prebuild:
++If you use `@react-native-firebase/analytics` with Expo, including EAS Build, add the Analytics config plugin to the same `expo.plugins` array in `app.json` / `app.config.js` (after `@react-native-firebase/app`), then re-run prebuild. On Expo SDK 58+ (iOS UIScene life cycle) the plugin is required for campaign attribution from the URLs and Universal Links that open your app: it adds the Firebase Analytics link handling calls to `AppDelegate.swift` (see [iOS UIScene life cycle: link attribution](/analytics/usage#ios-uiscene-life-cycle-link-attribution)). The plugin also configures the optional iOS Analytics `Podfile` flags:
+ 
+ ```json
+ // File: app.json — one entry inside expo.plugins[]. Add after @react-native-firebase/app; re-run prebuild after editing.
+@@ -124,7 +124,7 @@ If you use `@react-native-firebase/analytics` with Expo, including EAS Build, an
+ }
+ ```
+ 
+-The `withoutAdIdSupport` option adds `$RNFirebaseAnalyticsWithoutAdIdSupport = true` to opt out of iOS Ad ID support. The `googleAppMeasurementOnDeviceConversion` option adds `$RNFirebaseAnalyticsGoogleAppMeasurementOnDeviceConversion = true` to include Google Analytics on-device conversion measurement support. You may omit either option if it is not needed. Merge this Analytics plugin entry into your existing `plugins` list rather than replacing unrelated plugins.
++The `withoutAdIdSupport` option adds `$RNFirebaseAnalyticsWithoutAdIdSupport = true` to opt out of iOS Ad ID support. The `googleAppMeasurementOnDeviceConversion` option adds `$RNFirebaseAnalyticsGoogleAppMeasurementOnDeviceConversion = true` to include Google Analytics on-device conversion measurement support. You may omit either option if it is not needed; with neither option, list the plugin as a plain `"@react-native-firebase/analytics"` string. Merge this Analytics plugin entry into your existing `plugins` list rather than replacing unrelated plugins.
+ 
+ #### Dynamic frameworks (required)
+ 
+```
+
+**File**: `okf-bundle/testing/agent-command-policy.md` (modified, +13/-1)
+```diff
+@@ -45,7 +45,7 @@ Single source for **which shell commands agents may run** in this repo. E2e `yar
+ | iOS XCTest unit tests (in-package)                              | `yarn tests:ios:unit`                                                                                                                                                                                                                                                                      | ad-hoc `xcodebuild test`; CocoaPods `test_spec`; `tests/ios/testingTests` host UI tests                                                                       |
+ | iOS Ruby unit tests (SPM / CocoaPods helpers)                   | `yarn lint:ruby` / `yarn tests:ios:ruby` (after root `yarn` or `yarn ruby:install` when gems are missing)                                                                                                                                                                                  | ad-hoc `ruby packages/app/__tests__/…_test.rb`, bare `ruby …/run_with_coverage.rb` without the yarn script as the agent gate                                  |
+ | iOS CocoaPods provisioning before shared build                 | `yarn tests:ios:pod:install` (after root `yarn` or `yarn ruby:install` when gems are missing; required order below)                                                                                                                                                                         | bare `pod install`, `cd tests/ios && pod install`, or assuming `yarn tests:ios:build` creates CocoaPods support files                                          |
+-| Expo documented-path iOS link (workspace `test-expo/`; also the user-facing Expo example) | `yarn test-expo:ios:link` (repo root; script `.github/workflows/scripts/test-expo-ios-link.sh`). **Build-only** (`xcodebuild build`; does not launch). Builds into `RNFB_TEST_EXPO_DERIVED_DATA` (default `/tmp/test-expo-derived-data-<tag>`), wiped before every `xcodebuild`; Swift package checkouts in `RNFB_TEST_EXPO_SPM_PACKAGES` (default `/tmp/test-expo-spm-packages-<tag>`, never wiped, shared with the launch smoke and the fixture runner) — [§ Expo iOS DerivedData](#expo-ios-derived-data). Keep `expo.autolinking.exclude: ["@expo/ui"]` in `test-expo/package.json` — [gotcha](#expo-router-autolink-exclude-expo-ui) | ad-hoc `expo prebuild` / `xcodebuild` outside that script; `cd test-expo && …` as the agent gate (link, typecheck, or launch); `yarn test-rn-bare:ios:build` as this closer; dropping the `@expo/ui` autolink exclude |
++| Expo documented-path iOS link (workspace `test-expo/`; also the user-facing Expo example) | `yarn test-expo:ios:link` (repo root; script `.github/workflows/scripts/test-expo-ios-link.sh`). **Build-only** (`xcodebuild build`; does not launch). Builds into `RNFB_TEST_EXPO_DERIVED_DATA` (default `/tmp/test-expo-derived-data-<tag>`), wiped before every `xcodebuild`; Swift package checkouts in `RNFB_TEST_EXPO_SPM_PACKAGES` (default `/tmp/test-expo-spm-packages-<tag>`, never wiped, shared with the launch smoke and the fixture runner) — [§ Expo iOS DerivedData](#expo-ios-derived-data). Keep `expo.autolinking.exclude: ["@expo/ui"]` in `test-expo/package.json` — [gotcha](#expo-router-autolink-exclude-expo-ui). After `packages/*/plugin/src` edits run `yarn lerna:prepare` first — [gotcha](#test-expo-link-stale-plugin-build) | ad-hoc `expo prebuild` / `xcodebuild` outside that script; `cd test-expo && …` as the agent gate (link, typecheck, or launch); `yarn test-rn-bare:ios:build` as this closer; dropping the `@expo/ui` autolink exclude |
+ | Expo iOS 27 UIScene launch smoke (`test-expo/`; after link) | `yarn test-expo:ios:launch-smoke` (repo root; script `.github/workflows/scripts/test-expo-ios-launch-smoke.sh`). **Debug build + launch** on an iOS 27 simulator via `simctl` (runs its own Debug `xcodebuild`, which reuses `RNFB_TEST_EXPO_SPM_PACKAGES`; starts fixture Metro internally; requires prior `yarn test-expo:ios:link` in the same checkout). Simulator: `RNFB_TEST_EXPO_IOS27_DEVICE` (default `iPhone 18 Pro`) on `RNFB_TEST_EXPO_IOS27_RUNTIME` (default `iOS 27.0`); set both when the host has no such available simulator (the script exits 1). Not Detox | ad-hoc `simctl` / `xcodebuild` / `cd test-expo && expo start` outside that script; `open -a Simulator`; Device Hub |
+ | Expo per-module duplicate Objective-C class check (generated blank Expo app under gitignored `test-expo/.fixtures/<modules>/`) | `yarn test-expo-fixture:ios:dupes --modules <m>[,<m>…] [--expect-duplicates N \| --report-only]` (repo root; script `.github/workflows/scripts/test-expo-fixture-ios-dupes.sh`). Generates `@react-native-firebase/app` + the listed modules with `lib/make-expo-fixture.sh` (pins from `test-expo/package.json`), prebuilds, builds Release unsigned for the iOS Simulator from an empty DerivedData (`RNFB_TEST_EXPO_FIXTURE_DERIVED_DATA`, default `/tmp/test-expo-fixture-derived-data-<tag>-<modules>`; Swift package
+```
+
+**File**: `okf-bundle/testing/coverage-design.md` (modified, +1/-1)
+```diff
+@@ -117,7 +117,7 @@ For native-bridge features, **platform parity precedes coverage expansion**: iOS
+ 
+ After `tests:<platform>:test-cover`:
+ 
+-* **JS:** `npx jest <path> --coverage --collectCoverageFrom='packages/<pkg>/lib/**/*.ts' --coverageReporters=text`
++* **JS:** `yarn tests:jest --watchman=false <paths> --coverage --coverageReporters=text '--collectCoverageFrom=packages/{<pkg>,<pkg2>}/lib/**/*.ts'` — paths before the glob ([validation checklist § focused coverage](validation-checklist.md#jest-collect-coverage-from-order))
+ * **iOS Ruby:** `yarn tests:ios:ruby` → `coverage/ios-ruby/lcov.info` (`SF:` / `DA:` lines); HTML under `coverage/ios-ruby/` — [§ iOS Ruby SimpleCov](#ios-ruby-simplecov)
+ * **iOS native:** `yarn tests:ios:unit` → `coverage/ios-unit/lcov.info` (merged into `coverage/ios-native/lcov.info`). After e2e: `yarn tests:ios:test:process-coverage` → e2e LLVM export **then merge unit LCOV** → `coverage/ios-native/lcov.info` (`DA:` lines). **Deletes processed `.profraw`** — re-run e2e before re-processing. Non-zero exit from the trailing NYC JS report does not mean native LCOV is missing — [§ E2e iOS native](#e2e-ios-native-llvm).
+ * **Android native:** `yarn tests:android:unit` (produces module `*.exec`) then e2e + `yarn tests:android:post-e2e-coverage` → merged **`jacocoTestReport`** XML per `sourcefile`. **Deletes processed `emulator_coverage.ec`** after a successful report — re-run e2e before re-processing. Unit-only: `yarn tests:android:test:jacoco-report` (same merged task; needs fresh `*.exec` and any available `*.ec`).
+```
+
+**File**: `okf-bundle/testing/validation-checklist.md` (modified, +3/-0)
+```diff
+@@ -78,6 +78,9 @@ yarn tests:jest --watchman=false packages/firestore/__tests__/pipelines.test.ts
+ 
+ Optional: `yarn tests:jest-coverage`.
+ 
++<a id="jest-collect-coverage-from-order"></a>
++**Focused coverage:** `--collectCoverageFrom` is an array option, so test paths placed after it are swallowed as globs and Jest runs every suite; put the test paths first and pass one brace glob (`yarn tests:jest --watchman=false packages/analytics/plugin packages/auth/plugin --coverage --coverageReporters=text '--collectCoverageFrom=packages/{analytics,auth}/plugin/src/**/*.ts'`).
++
+ <a id="jest-unhandled-rejections"></a>
+ **Unhandled rejections:** on Node 24 an unhandled promise rejection crashes the Jest process (`triggerUncaughtException`), aborting the file so other tests report nothing; a `process.on('unhandledRejection')` listener in a test cannot reliably observe it (Jest sandboxes `process`). Assert the handler is attached instead: spy the method returning the promise, wrap the returned promise's `then` to capture the derived promise, and assert that resolves (pattern: `packages/app-check/__tests__/initializeAppCheck.test.ts`). When proving such tests fail on old code, run them one at a time (`-t`) so each failure is reported.
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9533** (2026-12-01): ci(app-check): require a shared secret for the e2e App Check token helper (@russellwheatley)
+- **PR #9532** (2026-12-03): feat(app, sdk): bump Firebase JS SDK to 13.4.0 (@Mastersam07)
+- **PR #9527** (closed): build(deps): bump ruby/setup-ruby from 1.338.0 to 1.342.0 in the github-actions-minor-patch group across 1 directory (@dependabot[bot])
+- **PR #9521** (closed): build(deps): bump react from 19.0.0 to 19.3.1 (@dependabot[bot])
 - **PR #9517** (closed): build(deps): bump the github-actions-minor-patch group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #9515** (2026-11-20): ci(android): skip hosted disk cleanup on self-hosted runners (@Mastersam07)
-- **PR #9514** (closed): build(deps): bump install-artifact-from-github from 1.4.0 to 1.8.1 (@dependabot[bot])
-- **PR #9512** (closed): test(firestore, pipelines): stop asserting backend rejection of a scalar IN (@Mastersam07)
-- **PR #9510** (2026-11-23): build(deps): dependency updates 20261119 (@russellwheatley)
-- **PR #9506** (closed): build(deps): bump expo-constants from 58.0.9 to 58.0.16 (@dependabot[bot])
 
 ---
 
@@ -1825,32 +2747,25 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): release packages
+## X. messaging, ios): reset isHeadless on bridgeless and scene root views
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in invertase/react-native-firebase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/messaging/ios/RNFBMessaging/RNFBMessaging+NSNotificationCenter.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in invertase/react-native-firebase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dbf81872`: release): release packages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bba75322`: messaging, ios): reset isHeadless on bridgeless and scene root views. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/messaging/ios/RNFBMessaging/RNFBMessaging+NSNotificationCenter.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## [27.2.0](https://github.com/invertase/react-native-firebase/compare/v27.1.1...v27.2.0) (2026-11-25)
+// Writes `isHeadless` to the `isHeadless` app property of the React root views in the app
+// delegate window and in every connected window scene. Only an existing key with a different
+// value is updated.
+- (void)syncRootViewHeadlessProperty;
 
-### Features
-
-- **app, sdk:** bump Firebase Android SDK to 35.2.0 ([#9488](https://github.com/invertase/react-native-firebase/issues/9488)) ([9000dbf](https://github.com/invertase/react-native-firebase/commit/9000dbf0d6e8d59595aaeb87698b5a040ce80861))
-- **app, sdk:** bump Firebase JS SDK to 13.3.0 ([#9489](https://github.com/invertase/react-native-firebase/issues/9489)) ([336ede8](https://github.com/invertase/react-native-firebase/commit/336ede826930709257c764445f7f388852811757))
-
-### Bug Fixes
-
-- **android:** tolerate deprecated JNI invokeJavaMethod on RN 0.89+ ([#9492](https://github.com/invertase/react-native-firebase/issues/9492)) ([4aa429a](https://github.com/invertase/react-native-firebase/commit/4aa429a1c522429de2ee9b47b587b8c2504de4f2))
-- **app, ios:** share GoogleUtilities when only Messaging or Analytics is installed under SPM ([#9451](https://github.com/invertase/react-native-firebase/issues/9451)) ([0d426fe](https://github.com/invertase/react-native-firebase/commit/0d426fe30d3b10a7b00405af72e7cadd3b7c744d))
-- **attw:** pack staged packages with repo Yarn Berry ([b33c9
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1860,7 +2775,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dbf81872` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bba75322` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

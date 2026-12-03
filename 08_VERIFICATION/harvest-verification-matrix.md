@@ -15849,3 +15849,6 @@
 | `CYCLE-20261203-8U3N` | `2026-12-03T22:18:07.331Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12116` | Yes (`9980484f...`) |
 | `CYCLE-20261203-LGGU` | `2026-12-03T22:27:56.190Z` | `LiquidAI/LFM3-VL-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md` | Yes (`060127d8...`) |
 | `CYCLE-20261203-Y1D5` | `2026-12-03T22:37:43.145Z` | `unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md` | Yes (`aed5ca11...`) |
+| `CYCLE-20261203-AFRX` | `2026-12-03T22:47:21.693Z` | `mistralai/Mistral-Large-4-1T-A52B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md` | Yes (`5ac1a91e...`) |
+| `CYCLE-20261203-AGUJ` | `2026-12-03T22:47:23.083Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12117` | Yes (`8cfa3e9e...`) |
+| `CYCLE-20261203-ALY8` | `2026-12-03T22:47:29.696Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12118` | Yes (`5134f259...`) |

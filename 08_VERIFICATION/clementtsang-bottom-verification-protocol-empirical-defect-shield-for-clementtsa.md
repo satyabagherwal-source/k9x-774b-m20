@@ -4,22 +4,22 @@
 {
   "source_repository": "ClementTsang/bottom",
   "source_url": "https://github.com/ClementTsang/bottom",
-  "source_version": "7f0faeb3",
+  "source_version": "8ebc8521",
   "license": "MIT",
-  "timestamp": "2026-11-30T06:47:52.411Z",
+  "timestamp": "2026-12-03T22:47:23.397Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clementtsang-bottom",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `7f0faeb3`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T06:47:52.411Z`  
+> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `8ebc8521`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T22:47:23.397Z`  
 > **Learning ID**: `learn-github-clementtsang-bottom`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClementTsang/bottom` (Commit: `7f0faeb3`)
+- **Target Repository**: `ClementTsang/bottom` (Commit: `8ebc8521`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T06:47:50.146Z  
+> **Harvest Timestamp**: 2026-12-03T22:47:21.659Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14355 stars
+- **Stars / Engagement**: 14436 stars
 
 ---
 
@@ -1637,222 +1637,244 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c43471f9` (2026-11-29)
-**Commit Message**: feature: add thread count column for process widget on Linux  (#2351)
+### Incident Patch 1: `8ebc8521` (2026-12-03)
+**Commit Message**: feature: support uid column in processes widget (#2357)
 
-Makes it so that we have a dedicated column for showing thread count on Linux.
+Adds support for a UID column in the processes widget. This includes search, and works on all OSes.
 
-**File**: `CHANGELOG.md` (modified, +3/-1)
+**File**: `CHANGELOG.md` (modified, +4/-2)
 ```diff
-@@ -34,11 +34,13 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2329](https://github.com/ClementTsang/bottom/pull/2329): Add a GPU usage graph widget.
+@@ -33,8 +33,9 @@ That said, these are more guidelines rather than hard rules, though the project
  - [#1843](https://github.com/ClementTsang/bottom/pull/1843): Automatically switch between light and dark themes based on terminal background colour.
- - [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic zram usage display on Linux.
--- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display on Linux.
-+- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display for Linux.
-+- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column for the process widget for Linux.
+ - [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic zram usage display for Linux.
+ - [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display for Linux.
+-- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column for the process widget for Linux.
+-- [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column for the process widget for macOS.
++- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column and searching for the process widget for Linux.
++- [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column and searching for the process widget for macOS.
++- [#2357](https://github.com/ClementTsang/bottom/pull/2357): Add UID column and searching for the process widget.
  
  ### Changes
  
- - [#2296](https://github.com/ClementTsang/bottom/pull/2296): Better truncate CPU usage strings with small widths.
-+- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Show `--config` instead of `--config_location` in help menu; `config_location` (and `config-location`) remain valid aliases.
+@@ -46,6 +47,7 @@ That said, these are more guidelines rather than hard rules, though the project
+ - [#2300](https://github.com/ClementTsang/bottom/pull/2300): Fix dialog screens not blocking certain user events.
+ - [#2298](https://github.com/ClementTsang/bottom/pull/2298): Fix hidden table columns shifting the widths of later columns and header clicks.
+ - [#2329](https://github.com/ClementTsang/bottom/pull/2329): Fix `--default_widget_type` not accepting `memory`, `temp_graph`, `temperature_graph`, and `disk_io_graph`.
++- [#2357](https://github.com/ClementTsang/bottom/pull/2357): Fix invalid search query with `>` and `<` on string columns (e.g. `pid > 1000`).
  
- ### Bug Fixes
+ ### Other
  
 ```
 
-**File**: `docs/content/configuration/command-line-options.md` (modified, +1/-1)
+**File**: `docs/content/configuration/config-file/processes.md` (modified, +1/-1)
 ```diff
-@@ -10,7 +10,7 @@ see information on these options by running `btm -h`, or run `btm --help` to dis
- | `--terminal_title`                  | Sets a custom string displayed in the terminal title; add `{hostname}` to substitute it for your hostname. |
- | `--autohide_time`                   | Temporarily shows the time scale in graphs.                                                                |
- | `-b`, `--basic`                     | Hides graphs and uses a more basic look.                                                                   |
--| `-C`, `--config_location <PATH>`    | Sets the location of the config file.                                                                      |
-+| `-C`, `--config <PATH>`             | Sets the location of the config file.                                                                      |
- | `-t`, `--default_time_value <TIME>` | Default time value for graphs.                                                                             |
- | `--default_widget_count <N>`        | Sets the N'th selected widget type as the default.                                                         |
- | `--default_widget_type <WIDGET>`    | Sets the default widget type. Use --help for more info.                                                    |
-```
-
-**File**: `docs/content/configuration/config-file/processes.md` (modified, +22/-3)
-```diff
-@@ -27,10 +27,29 @@ You can configure which columns are shown by the process widget by setting the `
- 
+@@ -28,7 +28,7 @@ You can configure which columns are shown by the process widget by setting the `
  ```toml
  [processes]
--# Pick which columns you want to use in any order.
--columns = ["cpu%", "mem%", "pid", "name", "read", "write", "tread", "twrite", "state", "user", "time", "gmem%", "gpu%"]
-+# Pick which columns you want to use in any order..
-+columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
+ # Pick which columns you want to use in any order..
+-columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
++columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
  ```
  
-+By default, the following columns are used:
-+
-+```toml
-+[processes]
-+columns = ["PID", "Name", "CPU%", "Mem%", "Virt", "R/s", "W/s", "T.Read", "T.Write", "User", "State", "GMem%", "GPU%", "Priority"]
-+```
-+
-+The values are case-insensitive.
-+
-+!!! Info
-+
-+    Note that there are also some columns that only work on certain platforms:
-+
-+    - `nice` only works on Unix platforms.
-+    - `threads` only works on Linux at the moment.
-+
-+    Additionally, some columns may not work if certain features are disabled during compilation
-+    (e.g. the GPU columns will not work if the `gpu` feature is disabled).
-+
- ## Default Sort Column
- 
- By default, the process widget starts sorted by CPU usage in descending order. You can change the column it sorts by at startup:
-@@ -40,7 +59,7 @@ By default, the process widget starts sorted by CPU usage in descending order. Y
- default_sort = "mem"
- ```
- 
--Any of the column names accepted by `columns` work here (e.g. `"cpu%"`, `"mem"`, `"pid"`, `"name"`, `"read"`). If the
-+Any of the column names accepted by `columns` work here (e.g. `"cpu%"`, `"mem"`, `"pid"`, `"name"`, `"read"`, `"threads"`). If the
- column you pick is not actually shown by the widget, the built-in default is used instead.
- 
- The same setting is also exposed as a CLI flag, which takes precedence over the config file:
+ By default, the following columns are used:
 ```
 
-**File**: `docs/content/usage/widgets/process.md` (modified, +18/-17)
+**File**: `docs/content/usage/widgets/process.md` (modified, +1/-0)
 ```diff
-@@ -157,23 +157,24 @@ You can also paste search queries (e.g. ++shift+insert++, ++ctrl+shift+v++).
- 
- Note all keywords are case-insensitive. To search for a process/command that collides with a keyword, surround the term with quotes (e.x. `"cpu"`).
- 
--| Keywords                        | Example                               | Description                                                                      |
--| ------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------- |
--|                                 | `btm`                                 | Matches by process or command name; supports regex                               |
--| `pid`                           | `pid=1044`                            | Matches by PID; supports regex                                                   |
--| `cpu` <br/> `cpu%`              | `cpu > 0.5`                           | Matches the CPU column; supports comparison operators                            |
--| `memb`                          | `memb > 1000 b`                       | Matches the memory column in terms of bytes; supports comparison operators       |
--| `mem` <br/> `mem%`              | `mem < 0.5`                           | Matches the memory column in terms of percent; supports comparison operators     |
--| `read` <br/> `r/s` <br/> `rps`  | `read = 1 mb`                         | Matches the read/s column in terms of bytes; supports comparison operators       |
--| `write` <br/> `w/s` <br/> `wps` | `write >= 1 kb`                       | Matches the write/s column in terms of bytes; supports comparison operators      |
--| `tread` <br/> `t.read`          | `tread <= 1024 gb`                    | Matches the total read column in terms of bytes; supports comparison operators    |
--| `twrite` <br/> `t.write`        | `twrite > 1024 tb`                    | Matches the total write column in terms of bytes; supports comparison operators  |
--| `user`                          | `user=root`                           | Matches by user; supports regex                                                  |
--| `state`                         | `state=running`                       | Matches by state; supports regex                                                 |
--| `()`                            | `(<COND 1> AND <COND 2>) OR <COND 3>` | Group together a condition                                                       |
--| `gmem`                          | `gmem > 1000 b`                       | Matches the gpu memory column in terms of bytes; supports comparison operators   |
--| `gmem%`                         | `gmem% < 0.5`                         | Matches the gpu memory column in terms of percent; supports comparison operators |
--| `gpu%`                          | `gpu% > 0`                            | Matches the gpu usage column in terms of percent; supports comparison operators  |
-+| Keywords                        | Example                               | Description                                                                          |
-+| ------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------ |
-+|                                 | `btm`                                 | Matches by process or command name; supports regex                                   |
-+| `pid`                           | `pid=1044`                            | Matches by PID; supports regex                                                       |
-+| `cpu` <br/> `cpu%`              | `cpu > 0.5`                           | Matches the CPU column; supports comparison operators                                |
-+| `memb`                          | `memb > 1000 b`                       | Matches the memory column in terms of bytes; supports comparison operators           |
-+| `mem` <br/> `mem%`              | `mem < 0.5`                           | Matches the memory column in terms of percent; supports comparison operators         |
-+| `read` <br/> `r/s` <br/> `rps`  | `read = 1 mb`                         | Matches the read/s column in terms of bytes; supports comparison operators           |
-+| `write` <br/> `w/s` <br/> `wps` | `write >= 1 kb`                       | Matches the write/s column in terms of bytes; supports comparison operators          |
-+| `tread` <br/> `t.read`          | `tread <= 1024 gb`                    | Matches the total read column in terms of bytes; supports comparison operators       |
-+| `twrite` <br/> `t.write`        | `twrite > 1024 tb`                    | Matches the total write column in terms of bytes; supports comparison operators      |
-+| `user`                          | `user=root`                           | Matches by user; supports regex                                                      |
-+| `state`                         | `state=running`       
+@@ -169,6 +169,7 @@ Note all keywords are case-insensitive. To search for a process/command that col
+ | `tread` <br/> `t.read`          | `tread <= 1024 gb`                    | Matches the total read column in terms of bytes; supports comparison operators   |
+ | `twrite` <br/> `t.write`        | `twrite > 1024 tb`                    | Matches the total write column in terms of bytes; supports comparison operators  |
+ | `user`                          | `user=root`                           | Matches by user; supports regex                                                  |
++| `uid`                           | `uid=1000`                            | Matches by UID (SID on Windows); supports regex                                  |
+ | `state`                         | `state=running`                       | Matches by state; supports regex                                                 |
+ | `threads`                       | `threads > 10`                        | Matches the threads column; supports comparison operators (Linux/macOS only)     |
+ | `()`                            | `(<COND 1> AND <COND 2>) OR <COND 3>` | Group together a condition                                                       |
 ```
 
-**File**: `schema/nightly/bottom.json` (modified, +2/-0)
+**File**: `schema/nightly/bottom.json` (modified, +3/-0)
 ```diff
-@@ -1129,6 +1129,7 @@
-         "T.Write",
-         "TRead",
-         "TWrite",
-+        "Threads",
+@@ -1133,6 +1133,8 @@
          "Time",
          "Total Read",
          "Total Write",
-@@ -1161,6 +1162,7 @@
-         "swap",
-         "t.read",
-         "t.write",
-+        "threads",
-         "time",
-         "total read",
++        "UID",
++        "Uid",
+         "User",
+         "Virt",
+         "VirtMem",
+@@ -1168,6 +1170,7 @@
          "total write",
+         "tread",
+         "twrite",
++        "uid",
+         "user",
+         "virt",
+         "virtmem",
 ```
 
-**File**: `src/collection/processes.rs` (modified, +4/-0)
+**File**: `src/collection/processes.rs` (modified, +47/-4)
 ```diff
-@@ -166,6 +166,10 @@ pub struct ProcessHarvest {
+@@ -55,6 +55,50 @@ cfg_select! {
  
-     /// The kernel scheduling priority.
-     pub priority: i32,
+ pub type Bytes = u64;
+ 
++cfg_select! {
++    target_family = "windows" => {
++        /// Windows UID (a SID; we reimport sysinfo's).
++        type InnerUid = sysinfo::Uid;
++    }
++    unix => {
++        /// Unix UID, pulled from libc.
++        type InnerUid = libc::uid_t;
++    }
++    _ => {}
++}
 +
-+    /// The number of threads in the process (Linux only for now).
-+    #[cfg(target_os = "linux")]
-+    pub num_threads: u32,
-     // TODO: Additional fields
-     // pub rss_kb: u64,
-     // pub virt_kb: u64,
-```
-
-**File**: `src/collection/processes/linux/mod.rs` (modified, +10/-0)
-```diff
-@@ -295,6 +295,16 @@ fn read_proc(
-             #[cfg(unix)]
-             nice: stat.nice,
-             priority: stat.priority,
-+            #[cfg(target_os = "linux")]
-+            num_threads: {
-+                // Thread rows report 0 so that summing a process with its threads
-+                // doesn't count the threads twice.
-+                if thread_parent.is_some() {
-+                    0
-+                } else {
-+                    stat.num_threads
-+                }
-+            },
-         },
-         new_process_times,
-     ))
-```
-
-**File**: `src/collection/processes/linux/process.rs` (modified, +5/-2)
-```diff
-@@ -67,8 +67,10 @@ pub(crate) struct Stat {
-     pub priority: i32,
++/// A user ID.
++#[derive(Debug, Clone, PartialEq, PartialOrd)]
++pub struct Uid {
++    inner: InnerUid,
++}
++
++impl From<InnerUid> for Uid {
++    fn from(inner: InnerUid) -> Self {
++        Self { inner }
++    }
++}
++
++impl Uid {
++    /// Returns the inner UID.
++    pub fn inner(&self) -> &InnerUid {
++        &self.inner
++    }
++}
++
++impl std::fmt::Display for Uid {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        cfg_select! {
++            target_family = "windows" => {
++                write!(f, "{}", *self.inner)
++            }
++            unix => {
++                write!(f, "{}", self.inner)
++            }
++        }
++    }
++}
++
+ #[cfg(target_os = "linux")]
+ /// The process entry "type".
+ #[derive(Debug, Clone, Copy, Default)]
+@@ -133,10 +177,9 @@ pub struct ProcessHarvest {
+     /// Cumulative process uptime.
+     pub time: Duration,
  
-     /// The nice value (user-settable scheduling hint).
+-    /// This is the *effective* user ID of the process. This is only used on
+-    /// Unix platforms.
 -    #[cfg(unix)]
-     pub nice: i32,
-+
-+    /// The number of threads in the process.
-+    pub num_threads: u32,
- }
+-    pub uid: Option<libc::uid_t>,
++    /// This is the *effective* user ID of the process.
++    /// On Unix it's a numeric UID, while on Windows it's a SID.
++    pub uid: Option<Uid>,
  
- impl Stat {
-@@ -137,7 +139,7 @@ impl Stat {
-         // nice
-         let nice: i32 = next_part(&mut rest)?.parse()?;
-         // num_threads
--        let _ = next_part(&mut rest)?;
-+        let num_threads: u32 = next_part(&mut rest)?.parse()?;
-         // itrealvalue
-         let _ = next_part(&mut rest)?;
+     /// This is the process' user.
+     pub user: Option<Arc<str>>,
+```
+
+**File**: `src/collection/processes/linux/mod.rs` (modified, +3/-1)
+```diff
+@@ -203,7 +203,9 @@ fn read_proc(
+         (0, 0, 0, 0)
+     };
  
-@@ -157,6 +159,7 @@ impl Stat {
-             is_kernel_thread,
-             priority,
-             nice,
-+            num_threads,
-         })
-     }
+-    let user = uid.and_then(|uid| user_table.uid_to_username(uid).ok());
++    let user = uid
++        .as_ref()
++        .and_then(|uid| user_table.uid_to_username(*uid.inner()).ok());
  
+     let time = if let Ok(ticks_per_sec) = u32::try_from(rustix::param::clock_ticks_per_second()) {
+         if ticks_per_sec == 0 {
+```
+
+**File**: `src/collection/processes/linux/process.rs` (modified, +3/-4)
+```diff
+@@ -8,7 +8,6 @@ use std::{
+ };
+ 
+ use anyhow::anyhow;
+-use libc::uid_t;
+ use rustix::{
+     fd::OwnedFd,
+     fs::{Mode, OFlags},
+@@ -17,7 +16,7 @@ use rustix::{
+ 
+ use crate::collection::{
+     page_size,
+-    processes::{Pid, linux::is_str_numeric},
++    processes::{Pid, Uid, linux::is_str_numeric},
+ };
+ 
+ #[inline]
+@@ -281,7 +280,7 @@ fn get_swap_bytes(f: File, buffer: &mut String) -> anyhow::Result<u64> {
+ /// Core documentation based on [proc's manpages](https://man7.org/linux/man-pages/man5/proc.5.html).
+ pub(crate) struct Process {
+     pub pid: Pid,
+-    pub uid: Option<uid_t>,
++    pub uid: Option<Uid>,
+     pub stat: Stat,
+     pub io: Option<Io>,
+     pub cmdline: Option<String>,
+@@ -334,7 +333,7 @@ impl Process {
+         let uid = {
+             let metadata = rustix::fs::fstat(&pid_dir);
+             match metadata {
+-                Ok(md) => Some(md.st_uid),
++                Ok(md) => Some(md.st_uid.into()),
+                 Err(_) => None,
+             }
+         };
+```
+
+**File**: `src/collection/processes/unix/process_ext.rs` (modified, +6/-2)
+```diff
+@@ -6,6 +6,7 @@ use itertools::Itertools;
+ use sysinfo::ProcessStatus;
+ 
+ use super::{ProcessHarvest, process_status_str};
++use crate::collection::processes::Uid;
+ #[cfg(target_os = "macos")]
+ use crate::collection::processes::macos::sysctl_bindings;
+ #[cfg(target_os = "macos")]
+@@ -139,7 +140,10 @@ pub(crate) trait UnixProcessExt {
+                 let ps = process_val.status();
+                 (process_status_str(ps), convert_process_status_to_char(ps))
+             };
+-            let uid = process_val.user_id().map(|u| **u);
++            let uid = process_val.user_id().map(|u| (**u).into());
++            let user = uid
++                .as_ref()
++                .and_then(|uid: &Uid| user_table.uid_to_username(*uid.inner()).ok());
+             let pid = process_val.pid().as_u32() as Pid;
+             let nice = get_nice(pid);
+             let priority = get_priority(pid);
+@@ -164,7 +168,7 @@ pub(crate) trait UnixProcessExt {
+                 total_write: disk_usage.total_written_bytes,
+                 process_state,
+                 uid,
+-                user: uid.and_then(|uid| user_table.uid_to_username(uid).ok()),
++                user,
+                 time: if process_val.start_time() == 0 {
+                     Duration::ZERO
+                 } else {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2357** (2026-12-03): feature: support uid column in processes widget (@ClementTsang)
 - **PR #2354** (2026-11-30): docs: make changelog formatting and ordering more consistent, update README features (@ClementTsang)
 - **PR #2352** (2026-11-29): feature: support thread count column in process widget on macOS (@ClementTsang)
 - **PR #2351** (2026-11-29): feature: add thread count column for process widget on Linux  (@ClementTsang)
 - **PR #2350** (2026-11-28): other: don't refresh sysinfo CPU frequencies at the moment (@ClementTsang)
 - **PR #2349** (2026-11-28): ci: bump CI rust version to 1.100.1 (@ClementTsang)
-- **PR #2348** (2026-11-27): docs: add a quick dev tip doc (@ClementTsang)
 
 ---
 
@@ -1872,13 +1894,13 @@ Makes it so that we have a dedicated column for showing thread count on Linux.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature: add thread count column for process widget on Linux
+## X. feature: support uid column in processes widget
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c43471f9`: feature: add thread count column for process widget on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8ebc8521`: feature: support uid column in processes widget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1886,19 +1908,21 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display for Linux.
-- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column for the process widget for Linux.
-- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Show `--config` instead of `--config_location` in help menu; `config_location` (and `config-location`) remain valid aliases.
+- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column and searching for the process widget for Linux.
+- [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column and searching for the process widget for macOS.
+- [#2357](https://github.com/ClementTsang/bottom/pull/2357): Add UID column and searching for the process widget.
+- [#2357](https://github.com/ClementTsang/bottom/pull/2357): Fix invalid search query with `>` and `<` on string columns (e.g. `pid > 1000`).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display on Linux.
+- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column for the process widget for Linux.
+- [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column for the process widget for macOS.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c43471f9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8ebc8521` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

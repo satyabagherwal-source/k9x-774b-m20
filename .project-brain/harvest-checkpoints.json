@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T22:37:43.159Z",
+  "last_updated": "2026-12-03T22:47:29.710Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5466,14 +5466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-invertase-react-native-firebase",
-      "content_hash": "90f884d1ab6988f7e112d9fc13572834f764ee6a3f3668c067cea0d49bcd61f3",
-      "verified_at": "2026-11-26T20:04:23.396Z",
+      "content_hash": "5134f259a84be06ba66f0c10c061867770ee600418d0693473dc30fcfb9a1123",
+      "verified_at": "2026-12-03T22:47:29.709Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T20:04:23.396Z"
+      "last_updated": "2026-12-03T22:47:29.709Z"
     },
     "PeerDB-io/peerdb": {
       "repository": "PeerDB-io/peerdb",
@@ -5961,14 +5961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clementtsang-bottom",
-      "content_hash": "6458670935f66b9c23ea59084012a799b8419af6d474d46f713707239c0acfe2",
-      "verified_at": "2026-11-30T06:47:51.995Z",
+      "content_hash": "8cfa3e9e1dc0552ed30b0894c32beb08eb37ea69e60b21d1cb05aef7aa0ef2c1",
+      "verified_at": "2026-12-03T22:47:23.097Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T06:47:51.995Z"
+      "last_updated": "2026-12-03T22:47:23.097Z"
     },
     "jhen0409/react-native-debugger": {
       "repository": "jhen0409/react-native-debugger",
@@ -17271,14 +17271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
-      "content_hash": "bfb047bb6d273917e0de8ab7fb1ca289e9a28d836b7b0ce5e423108ae2b7cf7b",
-      "verified_at": "2026-11-29T02:03:08.694Z",
+      "content_hash": "5ac1a91e58eaabb65931ac41244858c8a50d926321a3ae6219e3a61cc6d5f549",
+      "verified_at": "2026-12-03T22:47:21.707Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T02:03:08.694Z"
+      "last_updated": "2026-12-03T22:47:21.707Z"
     },
     "Jakeschincariol/arena-skill": {
       "repository": "Jakeschincariol/arena-skill",

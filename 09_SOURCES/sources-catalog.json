@@ -3563,10 +3563,10 @@
     "repository": "invertase/react-native-firebase",
     "platform": "github",
     "sourceUrl": "https://github.com/invertase/react-native-firebase",
-    "sourceVersion": "dbf81872",
+    "sourceVersion": "77a8177a",
     "license": "NOASSERTION",
-    "contentHash": "90f884d1ab6988f7e112d9fc13572834f764ee6a3f3668c067cea0d49bcd61f3",
-    "lastHarvestedAt": "2026-11-26T20:04:23.333Z",
+    "contentHash": "5134f259a84be06ba66f0c10c061867770ee600418d0693473dc30fcfb9a1123",
+    "lastHarvestedAt": "2026-12-03T22:47:29.701Z",
     "learningId": "learn-github-invertase-react-native-firebase"
   },
   "peerdb-io-peerdb": {
@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "7f0faeb3",
+    "sourceVersion": "8ebc8521",
     "license": "MIT",
-    "contentHash": "6458670935f66b9c23ea59084012a799b8419af6d474d46f713707239c0acfe2",
-    "lastHarvestedAt": "2026-11-30T06:47:51.984Z",
+    "contentHash": "8cfa3e9e1dc0552ed30b0894c32beb08eb37ea69e60b21d1cb05aef7aa0ef2c1",
+    "lastHarvestedAt": "2026-12-03T22:47:23.088Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {
@@ -11485,8 +11485,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
     "sourceVersion": "hf-mistralai-mistral-large-4-1t-a52b",
     "license": "Open-Source",
-    "contentHash": "bfb047bb6d273917e0de8ab7fb1ca289e9a28d836b7b0ce5e423108ae2b7cf7b",
-    "lastHarvestedAt": "2026-11-29T02:03:08.685Z",
+    "contentHash": "5ac1a91e58eaabb65931ac41244858c8a50d926321a3ae6219e3a61cc6d5f549",
+    "lastHarvestedAt": "2026-12-03T22:47:21.698Z",
     "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b"
   },
   "jakeschincariol-arena-skill": {

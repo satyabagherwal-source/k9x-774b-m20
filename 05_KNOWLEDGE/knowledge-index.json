@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T22:37:57.849Z",
+  "last_updated": "2026-12-03T22:47:38.623Z",
   "total_verified_learnings": 9205,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30026,
+  "total_items": 30031,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222358,8 +222358,8 @@
       "slug": "invertase-react-native-firebase",
       "platform": "github",
       "source_url": "https://github.com/invertase/react-native-firebase",
-      "source_version": "dbf81872",
-      "content_hash": "90f884d1ab6988f7e112d9fc13572834f764ee6a3f3668c067cea0d49bcd61f3",
+      "source_version": "77a8177a",
+      "content_hash": "5134f259a84be06ba66f0c10c061867770ee600418d0693473dc30fcfb9a1123",
       "dossier_path": "07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
       "promoted_rules": [
@@ -222382,6 +222382,11 @@
           "number": 10252,
           "title": "build(deps): dependency updates 20261119",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12118,
+          "title": "messaging, ios): reset isHeadless on bridgeless and scene root views",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222389,7 +222394,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T20:04:23.022Z",
+      "verified_at": "2026-12-03T22:47:29.416Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222431,10 +222436,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "repository": "invertase/react-native-firebase",
-      "source_version": "dbf81872",
-      "content_hash": "e3ebcb0cab2b2e24f38e623d26c92f71b492d9b5805b4441d08c90e64d2d4682",
+      "source_version": "77a8177a",
+      "content_hash": "0c0edfcaec4d0a644d0945649f787048cf28e3dc6266b7210a1bc5dfcb7898cd",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T20:04:24.007Z"
+      "persisted_at": "2026-12-03T22:47:30.219Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-invertase-react-native-firebas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-invertase-react-native-firebas",
@@ -222444,9 +222449,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for invertase-react-native-firebase-learnings",
       "repository": "invertase-react-native-firebase-learnings",
       "source_version": "HEAD",
-      "content_hash": "14696a8457aac099ce5d3786de39ddd2e0e62f4e87756a4797c3bf305c507411",
+      "content_hash": "0a9b2cc1f928f1123f047ba70143a0d884d6526397f5bbccbd6f027b9d0335b7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T20:04:44.236Z"
+      "persisted_at": "2026-12-03T22:47:38.623Z"
     },
     "learn-github-freenet-freenet-core": {
       "learning_id": "learn-github-freenet-freenet-core",
@@ -222888,9 +222893,9 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "repository": "invertase-react-native-firebase-learnings",
       "source_version": "HEAD",
-      "content_hash": "0385c1dcb61b2d6d98eab765901791643e0a40b5eeea12f9bf4d9e90cfed16e1",
+      "content_hash": "119ec4a74bc4b902ea0fd64adb4f2f9ca75a10b75e3f418f873b023f9e309fe8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T20:04:43.952Z"
+      "persisted_at": "2026-12-03T22:47:38.374Z"
     },
     "learn-huggingface-black-forest-labs-flux-1-schnell": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
@@ -251778,8 +251783,8 @@
       "slug": "clementtsang-bottom",
       "platform": "github",
       "source_url": "https://github.com/ClementTsang/bottom",
-      "source_version": "7f0faeb3",
-      "content_hash": "6458670935f66b9c23ea59084012a799b8419af6d474d46f713707239c0acfe2",
+      "source_version": "8ebc8521",
+      "content_hash": "8cfa3e9e1dc0552ed30b0894c32beb08eb37ea69e60b21d1cb05aef7aa0ef2c1",
       "dossier_path": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "promoted_rules": [
@@ -251837,6 +251842,11 @@
           "number": 11337,
           "title": "add thread count column for process widget on Linux",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12117,
+          "title": "support uid column in processes widget",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251844,7 +251854,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T06:47:51.606Z",
+      "verified_at": "2026-12-03T22:47:22.785Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251886,10 +251896,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "repository": "ClementTsang/bottom",
-      "source_version": "7f0faeb3",
-      "content_hash": "d2e781414de27a62ae3883f44be408477310b5b4738ebca9fc64ce03711020cc",
+      "source_version": "8ebc8521",
+      "content_hash": "5bcbecd6f43690babd8c825b841e614be41129c8c70c124bde2881b434ba5de3",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T06:47:52.789Z"
+      "persisted_at": "2026-12-03T22:47:23.673Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom",
@@ -251898,10 +251908,10 @@
       "relative_path": "08_VERIFICATION/clementtsang-bottom-verification-protocol-empirical-defect-shield-for-clementtsa.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClementTsang/bottom",
       "repository": "ClementTsang/bottom",
-      "source_version": "7f0faeb3",
-      "content_hash": "dba5952d91966465a8e7e715715ce7ee9de3b7b6892712b4eb5b9eeb380ec162",
+      "source_version": "8ebc8521",
+      "content_hash": "00a1f3b3825215d89e6d628fe037d68742abace852c3ebacaba869911b9b36c6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T06:47:53.108Z"
+      "persisted_at": "2026-12-03T22:47:23.917Z"
     },
     "candidate_directive-other-set-unused_dependencies-lint-to-deny": {
       "item_id": "candidate_directive-other-set-unused_dependencies-lint-to-deny",
@@ -251923,9 +251933,9 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "851eaf257f9a1e0ae0f32e6adf17cd86fd121958e9d952dccf4187443a2a9a86",
+      "content_hash": "471b1e959fdd54998c017a93f514fcced7420800257a41f6e78102a5398c7a77",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T06:48:10.924Z"
+      "persisted_at": "2026-12-03T22:47:35.088Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings",
@@ -251935,9 +251945,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clementtsang-bottom-learnings",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "2506088e660ac722f6532f2015055fc9a927094385b5115444a123e1f2ab5aa1",
+      "content_hash": "02390f0d8e7e5a8170c9b32d6d02071782530c7682e046d263996d11b2231ff6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T06:48:11.222Z"
+      "persisted_at": "2026-12-03T22:47:35.323Z"
     },
     "learn-huggingface-burner22-numbat": {
       "learning_id": "learn-huggingface-burner22-numbat",
@@ -256714,7 +256724,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
       "source_version": "hf-mistralai-mistral-large-4-1t-a52b",
-      "content_hash": "bfb047bb6d273917e0de8ab7fb1ca289e9a28d836b7b0ce5e423108ae2b7cf7b",
+      "content_hash": "5ac1a91e58eaabb65931ac41244858c8a50d926321a3ae6219e3a61cc6d5f549",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md",
       "promoted_rules": [],
@@ -256723,7 +256733,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T02:03:08.385Z",
+      "verified_at": "2026-12-03T22:47:21.371Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256740,9 +256750,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Large-4-1T-A52B Core Invariants",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
       "source_version": "hf-mistralai-mistral-large-4-1t-a52b",
-      "content_hash": "320f879ff54541df369b24b908607b966bca1bc6fb62381d3941052cb89339fd",
+      "content_hash": "7d0047de91dce8c701a9a9e9234a422a3fae799a4f23829532ff1f35ae15f0f6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:03:08.963Z"
+      "persisted_at": "2026-12-03T22:47:21.998Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-large-4-1t-a52b-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-large-4-1t-a52b-learnings-c",
@@ -256752,9 +256762,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-large-4-1t-a52b-learnings Core Invariants",
       "repository": "hf-mistralai-mistral-large-4-1t-a52b-learnings",
       "source_version": "HEAD",
-      "content_hash": "272f2059d7b0c9ad83ea3ed9c75ceacacd70062aa044f45c8812b5f3c5597aad",
+      "content_hash": "02d1899eecc141b84d9139bf11cc16d7367537e55a9ec26465422478c21781cc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:03:30.256Z"
+      "persisted_at": "2026-12-03T22:47:35.858Z"
     },
     "learn-github-nats-io-nats-go": {
       "learning_id": "learn-github-nats-io-nats-go",
@@ -415707,6 +415717,70 @@
       "content_hash": "ef80b30861006e56e745ca81d4860c6723ecb290c69f6491652f8c1bf7e850a8",
       "domain_letter": "I",
       "persisted_at": "2026-12-03T22:18:14.626Z"
+    },
+    "rule-12117": {
+      "learning_id": "rule-12117",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12117,
+      "title": "support uid column in processes widget",
+      "source_url": "https://github.com/ClementTsang/bottom",
+      "source_version": "8ebc8521",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T22:47:22.785Z"
+    },
+    "candidate_directive-support-uid-column-in-processes-widget": {
+      "item_id": "candidate_directive-support-uid-column-in-processes-widget",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AH36-support-uid-column-in-processes-widget.md",
+      "title": "support uid column in processes widget",
+      "repository": "ClementTsang/bottom",
+      "source_version": "8ebc8521",
+      "content_hash": "bda1f50c671dd93026098a67160ac54ba005c53d854e880e5a742c34b3b9b896",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T22:47:23.398Z"
+    },
+    "rule-12118": {
+      "learning_id": "rule-12118",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12118,
+      "title": "messaging, ios): reset isHeadless on bridgeless and scene root views",
+      "source_url": "https://github.com/invertase/react-native-firebase",
+      "source_version": "77a8177a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T22:47:29.416Z"
+    },
+    "candidate_directive-messaging-ios-reset-isheadless-on-bridgeless-and-scene-root-views": {
+      "item_id": "candidate_directive-messaging-ios-reset-isheadless-on-bridgeless-and-scene-root-views",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ASGL-messaging-ios-reset-isheadless-on-bridgeless-and-scene-root-views.md",
+      "title": "messaging, ios): reset isHeadless on bridgeless and scene root views",
+      "repository": "invertase-react-native-firebase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f87df878347a350749fcd2bf4f06bab8a4dbcd8eb89be43f2ff4f85f1744cc6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T22:47:38.136Z"
+    },
+    "candidate_directive-feature-support-uid-column-in-processes-widget": {
+      "item_id": "candidate_directive-feature-support-uid-column-in-processes-widget",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-APWG-feature-support-uid-column-in-processes-widget.md",
+      "title": "feature: support uid column in processes widget",
+      "repository": "clementtsang-bottom-learnings",
+      "source_version": "HEAD",
+      "content_hash": "051fa3794d0ac8ec30b20f044cc1ef0a376c14be873f238755c500ac25fa56ea",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T22:47:34.821Z"
     }
   },
   "ai-builder-brain": {
