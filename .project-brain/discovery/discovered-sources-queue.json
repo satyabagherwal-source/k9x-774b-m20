@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T08:06:38.605Z",
+  "updated_at": "2026-12-03T08:21:35.965Z",
   "stats": {
-    "total_discovered": 13511,
-    "approved_pending_harvest": 12831,
+    "total_discovered": 13513,
+    "approved_pending_harvest": 12833,
     "harvested_count": 0,
     "rejected_count": 680,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12857,
+      "COMMUNITY_AND_EXPERT": 12859,
       "OFFICIAL_DOCUMENTATION": 367,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -292512,6 +292512,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitejs-vite-learnings.md",
         "fileName": "vitejs-vite-learnings.md"
+      }
+    },
+    "SRC-127E4278FCB0": {
+      "id": "SRC-127E4278FCB0",
+      "url": "https://github.com/step-security/harden-runner/compare/bf7454d06d71f1098171f2acdf0cd4708d7b5920...aebdcf6156ab6691adf63218240e476564a1ed4c",
+      "title": "https://github.com/step-security/harden-runner/compare/bf7454d06d71f1098171f2acdf0cd4708d7b5920...aebdcf6156ab6691adf63218240e476564a1ed4c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T08:21:35.681Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webpack-webpack-learnings.md",
+        "fileName": "webpack-webpack-learnings.md"
+      }
+    },
+    "SRC-881CFC1BB93D": {
+      "id": "SRC-881CFC1BB93D",
+      "url": "https://github.com/github/codeql-action/compare/e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81...915412ff23e8b7659517e607487dbeae018f2934",
+      "title": "https://github.com/github/codeql-action/compare/e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81...915412ff23e8b7659517e607487dbeae018f2934",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T08:21:35.964Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webpack-webpack-learnings.md",
+        "fileName": "webpack-webpack-learnings.md"
       }
     }
   }

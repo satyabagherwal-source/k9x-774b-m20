@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T08:06:38.024Z",
-    "lastVerified": "2026-12-03T08:06:38.024Z",
+    "lastChecked": "2026-12-03T08:21:34.777Z",
+    "lastVerified": "2026-12-03T08:21:34.777Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -293,8 +293,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T07:36:47.955Z",
-    "lastVerified": "2026-12-03T07:36:47.955Z",
+    "lastChecked": "2026-12-03T08:21:21.826Z",
+    "lastVerified": "2026-12-03T08:21:21.826Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1320,8 +1320,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T03:44:02.838Z",
-    "lastVerified": "2026-12-03T03:44:02.838Z",
+    "lastChecked": "2026-12-03T08:21:16.858Z",
+    "lastVerified": "2026-12-03T08:21:16.858Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2487,14 +2487,14 @@
     "officialUrl": "https://github.com/crate/crate",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-02T12:22:19.761Z",
-    "lastVerified": "2026-12-02T12:22:19.761Z",
+    "lastChecked": "2026-12-03T08:21:23.526Z",
+    "lastVerified": "2026-12-03T08:21:23.526Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-crate",
-    "contentHash": "05ccc04153387657dacec9d42da4f02b50b99a623a9d77c62f106acbaf61fe07",
+    "contentHash": "9a400764714d90198fce40e52db18686de870c82e75d5130137ae21781e34f54",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3420,12 +3420,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "koderover-zadig": {
-    "name": "koderover/zadig",
+    "name": "zadig",
     "officialUrl": "https://github.com/koderover/zadig",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T13:43:55.037Z",
-    "lastVerified": "2026-12-02T13:43:55.037Z",
+    "lastChecked": "2026-12-03T08:21:14.478Z",
+    "lastVerified": "2026-12-03T08:21:14.478Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-koderover-zadig",
@@ -3434,7 +3434,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e110eab5"
   },
   "doobidoo-mcp-memory-service": {
     "name": "doobidoo/mcp-memory-service",
@@ -7312,9 +7313,9 @@
   "bgreenwell-doxx": {
     "name": "doxx",
     "officialUrl": "https://github.com/bgreenwell/doxx",
-    "lastChecked": "2026-12-02T05:54:37.953Z",
+    "lastChecked": "2026-12-03T08:21:06.816Z",
     "revisionIdentifier": "062819a1",
-    "lastVerified": "2026-12-02T05:54:37.953Z"
+    "lastVerified": "2026-12-03T08:21:06.816Z"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
     "name": "autotrust/GEV-26B-Decide-NVFP4",
@@ -10883,5 +10884,29 @@
     "lastChecked": "2026-12-03T08:06:15.931Z",
     "revisionIdentifier": "e72164ce",
     "lastVerified": "2026-12-03T08:06:15.931Z"
+  },
+  "webpack-webpack": {
+    "name": "webpack/webpack",
+    "officialUrl": "https://github.com/webpack/webpack",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-03T08:21:17.545Z",
+    "lastVerified": "2026-12-03T08:21:17.545Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webpack-webpack",
+    "contentHash": "ac8d86d75c21dfd7f751ed6f058f0d3e10ee7f3485a69303ae159c8bd7748059",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 28,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "shpigford-chops": {
+    "name": "chops",
+    "officialUrl": "https://github.com/Shpigford/chops",
+    "lastChecked": "2026-12-03T08:21:11.796Z",
+    "revisionIdentifier": "9d379d58",
+    "lastVerified": "2026-12-03T08:21:11.796Z"
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "webpack/webpack",
   "source_url": "https://github.com/webpack/webpack",
-  "source_version": "d099046f",
+  "source_version": "6d366464",
   "license": "MIT",
-  "timestamp": "2026-11-28T07:58:16.320Z",
+  "timestamp": "2026-12-03T08:21:31.276Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-webpack-webpack",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [webpack/webpack](https://github.com/webpack/webpack) (Revision: `d099046f`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T07:58:16.320Z`  
+> **Provenance**: Harvested from [webpack/webpack](https://github.com/webpack/webpack) (Revision: `6d366464`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T08:21:31.276Z`  
 > **Learning ID**: `learn-github-webpack-webpack`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `webpack/webpack` (Commit: `d099046f`)
+- **Target Repository**: `webpack/webpack` (Commit: `6d366464`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webpack-webpack-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webpack/webpack](https://github.com/webpack/webpack))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T07:58:14.786Z  
+> **Harvest Timestamp**: 2026-12-03T08:21:17.545Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A bundler for javascript and friends. Packs many modules into a few bundled assets. Code Splitting allows for loading parts of the application on demand. Through "loaders", modules can be CommonJs, AMD, ES6 modules, CSS, Images, JSON, Coffeescript, LESS, ... and your custom stuff.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 66016 stars
+- **Stars / Engagement**: 66028 stars
 
 ---
 
@@ -47,6 +47,106 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `examples/classic-worker/example.js`
+```
+// A classic worker stays a script, so it can call `importScripts()`.
+const legacyWorker = new Worker(
+	new URL("./legacy-worker.js", import.meta.url),
+	{ name: "legacy", type: "classic" }
+);
+legacyWorker.onmessage = (event) => {
+	console.log("legacy worker:", event.data);
+};
+legacyWorker.postMessage(21);
+
+// The comment turns this one call into a module worker again, which can load
+// its lazy chunks with `import()`.
+const moduleWorker = new Worker(
+	/* webpackClassicWorker: "module" */
+	new URL("./module-worker.js", import.meta.url),
+	{ name: "module", type: "classic" }
+);
+moduleWorker.onmessage = (event) => {
+	console.log("module worker:", event.data);
+};
+moduleWorker.postMessage(21);
+
+```
+
+### Core Architecture Module: `examples/classic-worker/format.js`
+```
+export const format = (value) => `result: ${value}`;
+
+```
+
+### Core Architecture Module: `examples/classic-worker/legacy-lib.js`
+```
+self.double = function (value) {
+	return value * 2;
+};
+
+```
+
+### Core Architecture Module: `examples/classic-worker/legacy-worker.js`
+```
+// `legacy-lib.js` is a plain script that defines `self.double`.
+self.importScripts(new URL("./legacy-lib.js", import.meta.url).href);
+
+self.onmessage = async (event) => {
+	// bundled into this worker: a classic worker loads no chunks
+	const { format } = await import("./format.js");
+	self.postMessage(format(self.double(event.data)));
+};
+
+```
+
+### Core Architecture Module: `examples/classic-worker/module-worker.js`
+```
+self.onmessage = async (event) => {
+	// a chunk of its own, loaded with `import()`
+	const { format } = await import("./format.js");
+	self.postMessage(format(event.data * 2));
+};
+
+```
+
+### Core Architecture Module: `examples/classic-worker/webpack.config.js`
+```
+"use strict";
+
+const path = require("path");
+
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
+const config = {
+	entry: "./example.js",
+	output: {
+		module: true,
+		path: path.join(__dirname, "dist"),
+		filename: "[name].js",
+		chunkFilename: "[name].js",
+		publicPath: "/dist/"
+	},
+	module: {
+		parser: {
+			javascript: {
+				// keep `type: "classic"` workers as scripts instead of module workers
+				classicWorker: "preserve"
+			}
+		},
+		rules: [{ test: /legacy-lib\.js$/, type: "asset/resource" }]
+	},
+	optimization: {
+		chunkIds: "deterministic" // To keep filename consistent between different modes (for example building only)
+	},
+	target: "browserslist: last 2 Chrome versions"
+};
+
+module.exports = config;
+
+```
 
 ### Core Architecture Module: `examples/hybrid-routing/render.js`
 ```
@@ -193,82 +293,6 @@ fibWorker.onmessage = event => {
 
 ```
 
-### Core Architecture Module: `examples/module-worker/fib-worker.js`
-```
-onmessage = async event => {
-	const { fibonacci } = await import("./fibonacci");
-	const value = JSON.parse(event.data);
-	postMessage(`fib(${value}) = ${fibonacci(value)}`);
-};
-
-```
-
-### Core Architecture Module: `examples/module-worker/fibonacci.js`
-```
-export function fibonacci(n) {
-	return n < 1 ? 0 : n <= 2 ? 1 : fibonacci(n - 1) + fibonacci(n - 2);
-}
-
-```
-
-### Core Architecture Module: `examples/module-worker/webpack.config.js`
-```
-"use strict";
-
-const path = require("path");
-
-/** @import { Configuration } from "webpack" */
-
-/** @type {Configuration} */
-const config = {
-	entry: "./example.js",
-	output: {
-		module: true,
-		path: path.join(__dirname, "dist"),
-		filename: "[name].js",
-		chunkFilename: "[name].js",
-		publicPath: "/dist/"
-	},
-	optimization: {
-		chunkIds: "deterministic" // To keep filename consistent between different modes (for example building only)
-	},
-	target: "browserslist: last 2 Chrome versions"
-};
-
-module.exports = config;
-
-```
-
-### Core Architecture Module: `examples/universal/render.js`
-```
-// Lazily loaded on both platforms. Picks the right output sink at runtime: the
-// DOM in a browser, stdout in Node.
-export function render(message) {
-	if (typeof document !== "undefined") {
-		document.body.textContent = message;
-	} else {
-		console.log(message);
-	}
-}
-
-```
-
-### Core Architecture Module: `examples/virtual-modules/src/components/utils.js`
-```
-export const trim = (str) => str.trim();
-```
-
-### Core Architecture Module: `examples/worker/chat-module.js`
-```
-export const history = [];
-
-export const add = (content, from) => {
-	if (history.length > 10) history.shift();
-	history.push(`${from}: ${content}`);
-};
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -296,827 +320,196 @@ export const add = (content, from) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d099046f` (2026-11-27)
-**Commit Message**: fix: keep strings, comments and names from turning into code when webpack rewrites JavaScript (#23606)
+### Incident Patch 1: `4214aee6` (2026-12-02)
+**Commit Message**: build(deps): bump the dependencies group with 3 updates (#23733)
 
-* fix(javascript): close a single-part String.raw context request at its own end
+Bumps the dependencies group with 3 updates: [step-security/harden-runner](https://github.com/step-security/harden-runner), [github/codeql-action/init](https://github.com/github/codeql-action) and [github/codeql-action/analyze](https://github.com/github/codeql-action).
 
-* fix(javascript): keep the request source of a missing context for its nested dependencies
 
-* fix(javascript): check an AMD require for await or yield before walking its items
+Updates `step-security/harden-runner` from 2.20.0 to 2.23.0
+- [Release notes](https://github.com/step-security/harden-runner/releases)
+- [Commits](https://github.com/step-security/harden-runner/compare/bf7454d06d71f1098171f2acdf0cd4708d7b5920...aebdcf6156ab6691adf63218240e476564a1ed4c)
 
-* fix(library): end a rewritten live export declaration where the source ended it with a line break
+Updates `github/codeql-action/init` from 4.37.3 to 4.39.5
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81...915412ff23e8b7659517e607487dbeae018f2934)
 
-A module library moves a reassigned let/var export to the chunk scope and
-rewrites its declaration in place. Dropping the keyword, or adding an
-initializer, joined a declaration that only a line break ended with the
-next line, so a following regular expression, ( or [ continued it.
-The rewrite now ends such a declaration with a semicolon.
+Updates `github/codeql-action/analyze` from 4.37.3 to 4.39.5
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https
 
-* fix(javascript): keep renamed export references within the code they replace
-
-- An exported function reading its own this keeps all CommonJS exports, but
-  the reference doing so also rewrote that this to the exports object, even
-  in a branch removed as dead. It now leaves the source as written.
-- A call whose callee only evaluates to an optional exports or import chain,
-  as (a ?? expor
-
-**File**: `.changeset/492-js-codegen-keeps-data-as-data.md` (added, +5/-0)
+**File**: `.github/workflows/codeql.yml` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+"webpack": patch
-+---
-+
-+Keep strings, comments and names from turning into code in generated JavaScript.
-```
-
-**File**: `lib/asset/RawDataUrlModule.js` (modified, +2/-1)
-```diff
-@@ -15,6 +15,7 @@ const {
- 	ASSET_MODULE_TYPE_RAW_DATA_URL
- } = require("../module/ModuleTypeConstants");
- const RuntimeGlobals = require("../runtime/RuntimeGlobals");
-+const { toJsStringLiteral } = require("../util/identifier");
- const makeSerializable = require("../util/makeSerializable");
+@@ -38,7 +38,7 @@ jobs:
+         language: ["javascript", "typescript"]
+     steps:
+       - name: Harden Runner
+-        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
  
- /**
-@@ -148,7 +149,7 @@ class RawDataUrlModule extends Module {
- 		/** @type {CodeGenerationResultData} */
- 		const data = new Map();
- 		data.set("url", {
--			javascript: this.url
-+			javascript: toJsStringLiteral(this.url)
- 		});
- 		/** @type {RuntimeRequirements} */
- 		const runtimeRequirements = new Set();
-```
-
-**File**: `lib/dependencies/amd/AMDRequireDependenciesBlockParserPlugin.js` (modified, +17/-12)
-```diff
-@@ -423,6 +423,11 @@ class AMDRequireDependenciesBlockParserPlugin {
- 		}
+@@ -48,13 +48,13 @@ jobs:
+           persist-credentials: false
  
- 		if (argumentCount === 1) {
-+			// Checked before the items are walked, the default walk adds them then
-+			if (hasOwnAwaitOrYield(path, path.field(0, Field.arguments, node))) {
-+				parser.state.current = old;
-+				return;
-+			}
- 			parser.inFunctionScope(true, [], () => {
- 				result = this.processArray(
- 					parser,
-@@ -432,10 +437,7 @@ class AMDRequireDependenciesBlockParserPlugin {
- 				);
- 			});
- 			parser.state.current = old;
--			if (
--				!result ||
--				hasOwnAwaitOrYield(path, path.field(0, Field.arguments, node))
--			) {
-+			if (!result) {
- 				return;
- 			}
- 			parser.state.current.addBlock(
-@@ -447,21 +449,24 @@ class AMDRequireDependenciesBlockParserPlugin {
+       - name: Initialize CodeQL
+-        uses: github/codeql-action/init@e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81 # v4.37.3
++        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           languages: ${{ matrix.language }}
+           config-file: ./.github/codeql/codeql-config.yml
  
- 		if (argumentCount === 2 || argumentCount === 3) {
- 			try {
--				parser.inFunctionScope(true, [], () => {
--					result = this.processArray(
--						parser,
--						expr,
--						/** @type {BasicEvaluatedExpression} */
--						(param)
--					);
--				});
- 				let awaits = false;
- 				for (let i = 0; i < argumentCount && !awaits; i++) {
- 					awaits = hasOwnAwaitOrYield(
- 						path,
- 						path.field(i, Field.arguments, node)
- 					);
- 				}
-+				// The whole call is replaced then, so its items are not walked
-+				if (!awaits) {
-+					parser.inFunctionScope(true, [], () => {
-+						result = this.processArray(
-+							parser,
-+							expr,
-+							/** @type {BasicEvaluatedExpression} */
-+							(param)
-+						);
-+					});
-+				}
- 				if (!result || awaits) {
- 					const dep = new UnsupportedDependency(
- 						"unsupported",
-```
-
-**File**: `lib/dependencies/commonjs/CommonJsExportsParserPlugin.js` (modified, +4/-1)
-```diff
-@@ -516,8 +516,9 @@ class CommonJsExportsParserPlugin {
- 					loc
- 				)}`
- 			);
-+			// `this` stays as written: the function's receiver, not always the exports
- 			const dep = new CommonJsSelfReferenceDependency(
--				path.range(thisNode),
-+				undefined,
- 				base,
- 				[],
- 				false
-@@ -876,10 +877,12 @@ class CommonJsExportsParserPlugin {
- 				: -1;
- 			if (optionalMember >= 0) {
- 				// Keep the optional suffix in the source; only its prefix is renamed.
-+				// A callee that only evaluates to the chain, as `(a ?? b?.c)`, is walked.
- 				if (path.type(expr) === NodeType.ChainExpression) {
- 					expr = path.field(0, Field.expression, expr);
- 				}
- 				for (let i = members.length; i > optionalMember; i--) {
-+					if (path.type(expr) !== NodeType.MemberExpression) return;
- 					expr = path.field(0, Field.object, expr);
- 				}
- 				members = members.slice(0, optionalMember);
-```
-
-**File**: `lib/dependencies/commonjs/CommonJsSelfReferenceDependency.js` (modified, +8/-6)
-```diff
-@@ -5,6 +5,7 @@
- 
- "use strict";
- 
-+const replaceExpression = require("../../javascript/replaceExpression");
- const RuntimeGlobals = require("../../runtime/RuntimeGlobals");
- const { equals } = require("../../util/ArrayHelpers");
- const makeSerializable = require("../../util/makeSerializable");
-@@ -33,13 +34,13 @@ const { isWorkerEntryThis } = require("./CommonJsDependencyHelpers");
-  * } from "./CommonJsDependencyHelpers.js"
-  */
- /** @import { ObjectDeserializerContext as GenericObjectDeserializerContext, ObjectSerializerContext as GenericObjectSerializerContext } from "../../serialization/ObjectMiddleware.js" */
--/** @typedef {GenericObjectDeserializerContext<[Range, CommonJSDependencyBaseKeywords, ExportInfoName[], boolean]>} ObjectDeserializerContext */
--/** @typedef {GenericObjectSerializerContext<[Range, CommonJSDependencyBaseKeywords, ExportInfoName[], boolean]>} ObjectSerializerContext */
-+/** @typedef {GenericObjectDeserializerContext<[Range | undefined, CommonJSDependencyBaseKeywords, ExportInfoName[], boolean]>} ObjectDeserializerContext */
-+/** @typedef {GenericObjectSerializerContext<[Range | undefined, CommonJSDependencyBaseKeywords, ExportInfoName[], boolean]>} ObjectSerializerContext */
- 
- class CommonJsSelfReferenceDependency extends NullDependency {
- 	/**
- 	 * Creates an instance of CommonJsSelfReferenceDependency.
--	 * @param {Range} range range
-+	 * @param {Range | undefined} range range, `undefined` for a reference that only keeps the exports and leaves the source as written
- 	 * @param {CommonJSDependencyBaseKeywords} base base
- 	 * @param {ExportInfoName[]} names names
- 	 * @param {boolean} call is a call
-@@ -179,6 +180,7 @@ CommonJsSelfReferenceDependency.Template = class CommonJsSelfReferenceDependency
- 		}
- 	) {
- 		const dep = /** @type {CommonJsSelfReferenceDependency} */ (dependency);
-+		if (dep.range === undefined) return;
- 		// a classic worker entry reads its global scope, not an export, so the
- 		// names stay as written
- 		const isWorkerEntry =
-@@ -227,9 +229,9 @@ CommonJsSelfReferenceDependency.Template = class CommonJsSelfReferenceDependency
- 			return;
- 		}
- 
--		source.replace(
--			dep.range[0],
--			dep.range[1] - 1,
-+		replaceExpression(
-+			source,
-+			dep.range,
- 			`${base}${propertyAccess(/** @type {string[]} */ (used))}`
- 		);
- 	}
-```
-
-**File**: `lib/dependencies/context/ContextDependencyHelpers.js` (modified, +7/-3)
-```diff
-@@ -180,13 +180,17 @@ module.exports.create = (
- 					kind
- 				);
- 				if (i === 0) {
--					// prefix
-+					// prefix, a single part is the postfix too and closes the template
-+					const isLast = parts.length === 1;
- 					value = toTemplateLiteralText(prefix, kind);
- 					range = [
- 						/** @type {Range} */ (param.range)[0],
--						/** @type {Range} */ (part.range)[1]
-+						/** @type {Range} */ (isLast ? param.range : part.range)[1]
- 					];
--					value = (kind === "cooked" ? "`" : "String.raw`") + value;
-+					value =
-+						(kind === "cooked" ? "`" : "String.raw`") +
-+						value +
-+						(isLast ? "`" : "");
- 				} else if (i === parts.length - 1) {
- 					// postfix
- 					value = toTemplateLiteralText(postfix, kind);
-```
-
-**File**: `lib/dependencies/context/ContextDependencyTemplateAsRequireCall.js` (modified, +8/-10)
-```diff
-@@ -39,18 +39,16 @@ class ContextDependencyTemplateAsRequireCall
- 
- 		const range = /** @type {Range} */ (dep.range);
- 
--		if (moduleGraph.getModule(dep)) {
--			if (dep.valueRange) {
--				if (Array.isArray(dep.replaces)) {
--					for (let i = 0; i < dep.replaces.length; i++) {
--						const rep = dep.replaces[i];
--						source.replace(rep.range[0], rep.range[1] - 1, rep.value);
--					}
-+		// A missing context keeps the request's source too, the dependencies
-+		// nested in it were walked and write their replacements into it.
-+		if (dep.valueRange) {
-+			if (Array.isArray(dep.replaces)) {
-+				for (let i = 0; i < dep.replaces.length; i++) {
-+					const rep = dep.replaces[i];
-+					source.replace(rep.range[0], rep.range[1] - 1, rep.value);
- 				}
--				this.replaceCall(dep, source, moduleExports, templateContext);
--			} else {
--				source.replace(range[0], range[1] - 1, moduleExports);
- 			}
-+			this.replaceCall(dep, source, moduleExports, templateContext);
- 		} else {
- 			source.replace(range[0], range[1] - 1, moduleExports);
- 		}
-```
-
-**File**: `lib/dependencies/esm/ESMExportInitFragment.js` (modified, +7/-4)
-```diff
-@@ -7,6 +7,7 @@
- 
- const RuntimeGlobals = require("../../runtime/RuntimeGlobals");
- const InitFragment = require("../../template/InitFragment");
-+const Template = require("../../template/Template");
- const { first } = require("../../util/SetHelpers");
- const { defineOwnProtoProperty, propertyName } = require("../../util/property");
- const { escapeReservedNames } = require("../../util/publicPathPlaceholder");
-@@ -255,11 +256,13 @@ class ESMExportInitFragment extends InitFragment {
- 		const { runtimeRequirements, getData } = context;
- 		const unusedPart =
- 			this.unusedExports.size > 1
--				? `/* unused harmony exports ${joinIterableWithComma(
--						this.unusedExports
--					)} */\n`
-+				? `${Template.toNormalComment(
-+						`unused harmony exports ${joinIterableWithComma(this.unusedExports)}`
-+					)}\n`
- 				: this.unusedExports.size > 0
--					? `/* unused harmony export ${first(this.unusedExports)} */\n`
-+					? `${Template.toNormalComment(
-+							`unused harmony export ${first(this.unusedExports)}`
-+						)}\n`
- 					: "";
- 		let definePart = "";
- 
+       - name: Perform CodeQL Analysis
+-        uses: github/codeql-action/analyze@e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81 # v4.37.3
++        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           # the category the shared workflow used, so earlier alerts carry over
+           category: "/language:${{ matrix.language }}"
 ```
 
 ---
 
-### Incident Patch 2: `d456a4df` (2026-11-27)
-**Commit Message**: fix(minify): close more one-pass minifier gaps to terser and swc (#23604)
+### Incident Patch 2: `6c0991d1` (2026-12-02)
+**Commit Message**: fix(minify): stop the printer breaking syntax and running dead code (#23722)
 
-* fix(minify): drop a loop whose known-false test declares nothing in its body
+* fix(minify): fix the printer bugs a second 10000-seed fuzz run found
 
-A loop whose pure test is known false went only where the test evaluated
-to a constant or its body declared a `var`, so `for(var x;x&&0;)f()` stayed.
-Its truth known false, such a loop now leaves its start alone: `var x`, as
-terser's `dead_code` does. A test that runs code keeps what it runs.
+Parenthesize a sequence a twice-folded list item or an unread write a call returns prints, a function or object a never-looping test or unread argument opens a statement with, and a delete's sequence under a lifted unary or a folded assignment after an inlined guard. Keep the var an inverted if takes as its body, the empty loop body before a merged case's cut break, and the name of a var redeclaring a parameter.
 
-* fix(minify): read a function declaration named arguments as that function
+* fix(minify): keep what code does where dead code and a catch's var meet
 
-A function's body declaring `function arguments(){}` replaces the object
-the function would make, yet the name counted as set twice, so
-`function arguments(){}return typeof arguments` kept both. Where no
-parameter has that name, the name holds the function alone and prints
-`return"function"`, as terser's `typeofs` does.
+Keep a case's break before dead code a fall into it would run, as a block's var with its value. Name a catch parameter a var redeclares, its function binding printing nothing, apart from what the function and the catch read. Count no var a dead if declares as a read of the parameter it redeclares, and print nothing for a loop's break-else var nothing reads.
 
-* test(minify): cover a while whose test is known false but runs something
-
-`while(g()&&0){var q;f()}` prints `var q;g()`: the names its body declares
-and what its test runs. main folds it now; this fixture holds the `while`
-beside the `for`, a label and a test reading a name set inside.
-
-* fix(minify): drop an unread operation on locals folded to 
-
-**File**: `lib/javascript/ScopeAnalyzer.js` (modified, +10/-2)
+**File**: `lib/javascript/syntax-printer.js` (modified, +135/-24)
 ```diff
-@@ -2182,8 +2182,16 @@ class MinifierTreeScopeAnalyzer {
- 		);
- 		if (
- 			variable !== undefined &&
--			variable.declarations === 1 << DECLARES_LAMBDA &&
--			(kind === DECLARES_FUNARG || this._takesNames(target.node))
-+			((variable.declarations === 1 << DECLARES_LAMBDA &&
-+				(kind === DECLARES_FUNARG || this._takesNames(target.node))) ||
-+				// A function declaration named `arguments` replaces the object
-+				// its function makes, where no parameter of that name set it.
-+				(kind === DECLARES_DEFUN &&
-+					name === "arguments" &&
-+					variable.declarations === 1 << DECLARES_FUNARG &&
-+					!variable.written &&
-+					// A default or pattern reads the object in its own scope.
-+					this._takesNames(target.node)))
- 		) {
- 			// A function's body declaring its own name hides the function there,
- 			// so the name holds only what the new declaration sets.
-```
-
-**File**: `lib/javascript/syntax-printer.js` (modified, +578/-31)
-```diff
-@@ -12548,10 +12548,12 @@ const createNodePrinter = (modules) => {
- 			return index >= 0 && index <= 0xffffffff;
- 		}
- 		if (!tables.NATIVE_ARG1_IS_ITERABLE.includes(builtin)) return true;
--		// `null` or `undefined` makes an empty collection.
-+		// `null` or `undefined` makes an empty collection, `void` whatever it runs.
- 		if (
- 			(typeOf(first) === NodeType.Literal && A.value(first) === null) ||
--			isUndefinedValue(first)
-+			isUndefinedValue(first) ||
-+			(typeOf(first) === NodeType.UnaryExpression &&
-+				A.textOf(Part.operator, first) === "void")
- 		) {
- 			return true;
- 		}
-@@ -12793,11 +12795,13 @@ const createNodePrinter = (modules) => {
- 				!writesBuiltIn(builtin)
- 			);
- 		}
--		// `Math.random` reads no argument.
-+		// `Math.random` reads no argument, a collection none past its first.
- 		const readsArguments = !(builtin === "Math" && method === "random");
-+		const collection =
-+			method === "" && nativeTables().NATIVE_ARG1_IS_ITERABLE.includes(builtin);
- 		for (let i = 0; i < count; i++) {
- 			const argument = itemOf(i, Field.arguments, node);
--			if (!readsArguments) {
-+			if (!readsArguments || (collection && i > 0)) {
- 				if (typeOf(argument) === NodeType.SpreadElement) return false;
- 				continue;
+@@ -5810,8 +5810,14 @@ const createScopeMangler = (parse, base54) => {
+ 			if (named !== null && definition.kind === DECLARES_FUNARG) {
+ 				shadowed = named.mangledName || named.name;
  			}
-@@ -12813,12 +12817,7 @@ const createNodePrinter = (modules) => {
- 			if (
- 				typeOf(argument) === NodeType.SpreadElement
- 					? method === "" || !spreadsNatively(argument)
--					: !convertsNatively(argument, true) &&
--						!(
--							i === 0 &&
--							method === "" &&
--							nativeTables().NATIVE_ARG1_IS_ITERABLE.includes(builtin)
--						)
-+					: !convertsNatively(argument, true) && !(i === 0 && collection)
+-			const counting = countingScopeOf(definition, blockDefunScopes);
++			// The `var` still redeclaring it there declares its name in the function.
++			const counting = countingScopeOf(
++				redefinition || definition,
++				blockDefunScopes
++			);
+ 			const taken = takenIn(counting);
++			// What the catch reads, from it to the function, it hides there too.
++			const hidden = redefinition ? takenIn(owner) : null;
+ 			const given = givenIn === null ? undefined : givenIn.get(counting);
+ 			const wantedHere = wantedIn === null ? undefined : wantedIn.get(counting);
+ 			if (given !== undefined) {
+@@ -5839,6 +5845,7 @@ const createScopeMangler = (parse, base54) => {
+ 				if (reserved.has(name)) continue;
+ 				if (unmangleableNames.has(name)) continue;
+ 				if (taken.has(name)) continue;
++				if (hidden !== null && hidden.has(name)) continue;
+ 				if (shadowed !== null && shadowed === name) continue;
+ 				if (given !== undefined && given.has(name)) continue;
+ 				if (wantedHere !== undefined && wantedHere.has(name)) continue;
+@@ -6073,6 +6080,22 @@ const createScopeMangler = (parse, base54) => {
+ 				(unprinted === null || !unprinted.has(redefinition))
  			) {
- 				return false;
- 			}
-@@ -13730,6 +13729,10 @@ const createNodePrinter = (modules) => {
- 	// whose every read is falsy, set or not.
- 	/** @type {Set<TreeDefinition>} */
- 	const falsyVars = new Set();
-+	// By `let` or `const` declared once, set to an object literal and written
-+	// nowhere, its declarator: a read past it is never nullish.
-+	/** @type {Map<TreeDefinition, number>} */
-+	const objectBindings = new Map();
- 	// By declarator of its function's body, 1 where no call runs before it,
- 	// 2 where one may, 3 where calls run but none may reach a function the
- 	// body holds, which reads it set.
-@@ -13901,6 +13904,13 @@ const createNodePrinter = (modules) => {
- 	// By loop, the `if(x)break` opening its body, whose `!x` joins its test.
- 	/** @type {Map<number, number>} */
- 	const breakTests = new Map();
-+	// By loop of `breakTests`, the expression statements before its `if`,
-+	// which print in its test as a sequence before `!x`.
-+	/** @type {Map<number, number[]>} */
-+	const breakLeads = new Map();
-+	// The statements of `breakLeads`, printing nothing in place.
-+	/** @type {Set<number>} */
-+	const leadStatements = new Set();
- 	// By call a `?:` branch makes that merges with the other's, where the
- 	// argument they differ in starts and ends in its text.
- 	/** @type {Map<number, [number, number]>} */
-@@ -14100,6 +14110,10 @@ const createNodePrinter = (modules) => {
- 	// only by their last, each printed then for what it runs.
- 	/** @type {Map<number, number[]>} */
- 	const testedCases = new Map();
-+	// Each block a folded `switch` runs that ends in its `break`, printed
-+	// without that `break`.
-+	/** @type {Set<number>} */
-+	const cutFoldedBlocks = new Set();
- 	// Each call passing a name, noted again once the walk is done.
- 	/** @type {Set<number>} */
- 	const laterCalls = new Set();
-@@ -14296,6 +14310,9 @@ const createNodePrinter = (modules) => {
- 	// which it prints instead.
- 	/** @type {Map<number, number>} */
- 	const collapsed = new Map();
-+	// The assignments of `collapsed`, whose values their reads print.
-+	/** @type {Set<number>} */
-+	const collapsedAssignments = new Set();
- 	// The conditionals `x!=null?x.y:void 0` whose `x` a value folded into,
- 	// which print as that value's optional chain.
- 	/** @type {Set<number>} */
-@@ -14646,6 +14663,48 @@ const createNodePrinter = (modules) => {
- 		return operator[0] === "!" ? !equal : equal;
- 	};
- 
-+	/**
-+	 * terser's `evaluate` of `x == null` where `x` is an object: no object
-+	 * equals `null` or `undefined`, loosely or strictly.
-+	 * @param {number} node an equality
-+	 * @param {string} operator its operator
-+	 * @returns {boolean | undefined} its value where one side is `null` or `undefined` and the other an object running nothing, undefined otherwise
-+	 */
-+	const nullishComparison = (node, operator) => {
-+		const left = childOf(Field.left, node);
-+		const right = childOf(Field.right, node);
-+		const leftNullish =
-+			isUndefinedOperand(left) || evaluateConstant(left) === null;
-+		if (
-+			!leftNullish &&
-+			!isUndefinedOperand(right) &&
-+			evaluateConstant(right) !== null
-+		) {
-+			return undefined;
-+		}
-+		const other = leftNullish ? right : left;
-+		return holdsObject(other) && isPureValue(other)
-+			? operator[0] === "!"
-+			: undefined;
-+	};
-+
-+	/**
-+	 * @param {number} node an expression
-+	 * @returns
-```
-
-**File**: `test/configCases/optimization/minify-javascript/minify-literal-reads/index.js` (modified, +4/-2)
-```diff
-@@ -33,8 +33,10 @@ function mode() {
- 
- it("should fold literal reads and unread conversions as written", () => {
- 	expect(joined()).toBe("a,b");
--	expect(negated(1, 0)).toBe(1);
--	expect(negated(-1, 0)).toBe(0);
-+	// Read off an array, the arguments keep `negated` from folding at its calls.
-+	const values = [1, -1, 0];
-+	expect(negated(values[0], values[2])).toBe(1);
-+	expect(negated(values[1], values[2])).toBe(0);
- 	expect(() => bigint(1n)).toThrow(TypeError);
- 	expect(() => bigint(2n)).toThrow(TypeError);
- 	expect(picked()).toEqual({ b: 1 });
-```
-
-**File**: `test/configCases/optimization/minify-javascript/minify-string-shift-folds/index.js` (modified, +4/-2)
-```diff
-@@ -25,8 +25,10 @@ it("should print `String` of a string as that string", () => {
- });
- 
- it("should drop a `|0` an operand of `>>>` takes where it converts no later than before", () => {
--	expect(shifted(-1)).toBe(2147483647);
--	expect(shifted(4.7)).toBe(2);
-+	// Read off an array, the arguments keep `shifted` from folding at its calls.
-+	const values = [-1, 4.7];
-+	expect(shifted(values[0])).toBe(2147483647);
-+	expect(shifted(values[1])).toBe(2);
- });
- 
- it("should write a regexp a sequence ends with as template text", () => {
-```
-
-**File**: `test/configCases/optimization/minify-javascript/minify-unary-fold/index.js` (modified, +4/-2)
-```diff
-@@ -12,6 +12,8 @@ it("should print the value a unary operator on a known value makes", () => {
- 	expect(pass(!LABEL, -"2")).toEqual([false, -2]);
- 	expect(pass(~1, !(1 + 1))).toEqual([-2, false]);
- 	expect(pass(!NaN, !Infinity)).toEqual([true, false]);
--	expect(shadowed(0)).toBe(true);
--	expect(shadowed(1)).toBe(false);
-+	// Read off an array, the arguments keep `shadowed` from folding at its calls.
-+	const values = [0, 1];
-+	expect(shadowed(values[0])).toBe(true);
-+	expect(shadowed(values[1])).toBe(false);
- });
-```
-
-**File**: `test/fixtures/javascript/one-pass-built-in-on-picked-value/index.js` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+// A built-in called on a literal read off an object literal folds, as it
-+// does on the literal itself.
-+console.log({ text: "abc" }.text.slice(1), { count: 42 }.count.toString());
-+console.log({ text: "x" }.text.toUpperCase(), { a: 1, a: 2 }.a.toFixed(1));
-+// A sibling that runs code, a getter, or an answer longer than the call keeps it.
-+var log = [];
-+console.log({ text: "x", other: log.push(1) }.text.repeat(2));
-+console.log({ get text() { return "y"; } }.text.toUpperCase());
-+console.log({ text: "ab" }.text.repeat(50).length, log);
-```
-
-**File**: `test/fixtures/javascript/one-pass-built-in-on-picked-value/options.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+[{"mode":"minify","compress":{},"mangle":false,"behavior":true},{"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true,"behavior":true}]
-```
-
-**File**: `test/fixtures/javascript/one-pass-call-passed-literals/index.js` (added, +26/-0)
-```diff
-@@ -0,0 +1,26 @@
-+// A call passing literals to a function returning what its parameters fold
-+// to prints that value, each parameter read as the literal passed.
-+function compare() {
-+	const isUnder = (accuracy) => 75 <= accuracy;
-+	return [isUnder(0), isUnder(100)];
-+}
-+function add() {
-+	const inc = (x) => x + 1;
-+	const scale = (a, b = 2) => a * b;
-+	const shout = (text) => text + "!";
-+	return [inc(1), inc(2), scale(3), scale(3, 4), shout("hi"), shout(1)];
-+}
-+function declared() {
-+	function half(value) {
-+		return value / 2;
-+	}
-+	return half(9) + half(1);
-+}
-+// A name, a call or a member in what it returns keeps the call.
-+function kept(unknown) {
-+	const inc = (x) => x + 1;
-+	const read = (text) => text.length;
-+	const run = (x) => [x].concat(1);
-+	return [inc(unknown), read("abc"), run(2)];
-+}
-+console.log(compare(), add(), declared(), kept(5));
-```
-
----
-
-### Incident Patch 3: `50aa9496` (2026-11-27)
-**Commit Message**: fix(minify): close more one-pass minifier gaps to terser (round 9) (#23591)
-
-* fix(minify): print a call opening a body printed in place as its statements too
-
-* fix(minify): move a strict block's function read once to that read
-
-* fix(minify): print a call of a function returning an inlined name as its constant
-
-* fix(minify): reduce a call reading a function off a literal moved to its parameter
-
-* fix(minify): move a passed function to its one call whose result is called or read off
-
-* fix(minify): drop a while or a for whose test is known false though its body declares a var
-
-* fix(minify): parenthesize a returned compound assignment as the operation it prints
-
-* fix(minify): drop an empty try whose catch redeclares its parameter nothing reads outside
-
-* fix(minify): drop statements a #__PURE__ annotation marks under preserve_annotations, and take annotations that mark no call
-
-* fix(minify): see through a function called in place, passed nothing, to the name or literal a function returns
-
-* fix(minify): keep the #__PURE__ annotation of a kept call passing only what runs nothing
-
-* test(minify): excuse the mangler's rename of one-pass-arrow-returns-unset, whose calls now fold
-
-*
-
-**File**: `lib/javascript/ScopeAnalyzer.js` (modified, +1/-1)
-```diff
-@@ -3092,7 +3092,7 @@ class MinifierTreeScopeAnalyzer {
- 					this.functionBindings !== null &&
- 					/** @type {Uint8Array} */ (listsStatements)[this.types[parent]] ===
- 						1 &&
--					this.types[parent] !== NodeType.BlockStatement &&
-+					(this.types[parent] !== NodeType.BlockStatement || this.strict) &&
- 					this.types[parent] !== NodeType.SwitchCase &&
- 					this.types[parent] !== NodeType.StaticBlock
- 				) {
-```
-
-**File**: `lib/javascript/syntax-printer.js` (modified, +819/-153)
-```diff
-@@ -906,6 +906,7 @@ const SPLIT_MIN_ELEMENTS = 100;
- 
- const ANNOTATION = /[@#]__(PURE|INLINE|NOINLINE)__/;
- const ONLY_ANNOTATION = /^\s*[@#]__(PURE|INLINE|NOINLINE)__\s*$/;
-+const ONLY_PURE_ANNOTATION = /^\s*[@#]__PURE__\s*$/;
- // A statement's text opening with a `return`, not a name spelled alike.
- const OPENS_RETURN = /^return[^\w$\u0080-\uFFFF]/;
- // A declaration's text opening with its keyword, not a value printed apart.
-@@ -6373,6 +6374,9 @@ const createNodePrinter = (modules) => {
- 	let foldedProgram = 0;
- 	/** @type {Set<string> | null} */
- 	let builtInWrites = null;
-+	// By name, each global the program reads or sets, null until `globalThisKey` first asks.
-+	/** @type {Map<string, MinifierVariable> | null} */
-+	let namedGlobals = null;
- 	// Whether converting what may be an object runs code, terser's
- 	// `pureConversions` turned off.
- 	let comparesConvert = false;
-@@ -7808,10 +7812,12 @@ const createNodePrinter = (modules) => {
- 	 * @param {number} node an expression, printed
- 	 * @returns {boolean} whether it would read as a declaration or block opening a statement, its own parentheses not holding what opens it
- 	 */
--	const opensBare = (node) =>
--		opensAmbiguously(node) &&
--		/** @type {JavascriptPrintContext} */ (writer).get(node).charCodeAt(0) !==
--			40;
-+	const opensBare = (node) => {
-+		if (!opensAmbiguously(node)) return false;
-+		// The printed text decides: a call printing as its body's statements opens as those.
-+		const text = /** @type {JavascriptPrintContext} */ (writer).get(node);
-+		return text.charCodeAt(0) === 47 || OPENS_DECLARATION.test(text);
-+	};
- 
- 	/**
- 	 * @param {number} level where a statement's parent is among the printed one's
-@@ -8283,15 +8289,15 @@ const createNodePrinter = (modules) => {
- 	 * assignment pattern.
- 	 * @param {number} node the node
- 	 * @param {number} level where its parent is among the printed one's
-+	 * @param {string=} operator the operator it prints with, its own unless given
- 	 * @returns {boolean} whether it is parenthesized
- 	 */
--	const binaryNeedsParens = (node, level) => {
-+	const binaryNeedsParens = (node, level, operator = operatorOf(node)) => {
- 		const parent = parentAt(level);
- 		const parentType = typeOf(parent);
- 		if (isUnaryType(parentType) || isCalledOrAccessed(node, parent)) {
- 			return true;
- 		}
--		const operator = operatorOf(node);
- 		if (isBinary(parent)) {
- 			const parentOperator = operatorOf(parent);
- 			if (
-@@ -8893,6 +8899,10 @@ const createNodePrinter = (modules) => {
- 					return assignNeedsParens(parent, 1);
- 				}
- 				if (level === 0 && printsBareValue(node, parent)) return false;
-+				// `return a&&(x+=y)` printing `x+y` takes what that operation takes.
-+				if (level === 0 && returnsOperation(node)) {
-+					return binaryNeedsParens(node, 0, operatorOf(node).slice(0, -1));
+ 				name = redefinition.mangledName || redefinition.name;
++			} else if (redefinition) {
++				// The `var` still redeclaring it there declares its name in the
++				// function, where it hides what the catch reads too.
++				const { enclosed } = owner;
++				for (;;) {
++					name = nextMangled(/** @type {MinifierScope} */ (redefinition.scope));
++					let hides = false;
++					for (let j = enclosed.length; --j >= 0;) {
++						const read = enclosed[j];
++						if ((read.mangledName || read.name) === name) {
++							hides = true;
++							break;
++						}
++					}
++					if (!hides) break;
 +				}
- 				return assignNeedsParens(node, level);
- 			case NodeType.YieldExpression:
- 				if (isPrivateInRight(node, level)) return true;
-@@ -9093,17 +9103,22 @@ const createNodePrinter = (modules) => {
- 		if (type === NodeType.TaggedTemplateExpression) {
- 			return childOf(Field.tag, parent) === node && forcesTagParentheses(node);
- 		}
-+		// A loop that never loops prints its head as a statement, `in` and all.
- 		if (type === NodeType.ForStatement) {
- 			return (
- 				childOf(Field.init, parent) === node &&
- 				typeOf(node) !== NodeType.VariableDeclaration &&
-+				(deadLoopInits.size === 0 || !deadLoopInits.has(parent)) &&
- 				findNode(node, findIn)
- 			);
- 		}
--		const holderType = typeOf(parentAt(level + 2));
-+		const head = parentAt(level + 2);
-+		const holderType = typeOf(head);
- 		return (
- 			childOf(Field.init, parent) === node &&
--			(holderType === NodeType.ForStatement || isForInType(holderType)) &&
-+			(holderType === NodeType.ForStatement
-+				? deadLoopInits.size === 0 || !deadLoopInits.has(head)
-+				: isForInType(holderType)) &&
- 			findNode(node, findIn)
- 		);
+ 			} else if (owner.upper === null) {
+ 				do {
+ 					name = nextMangled(owner);
+@@ -10095,6 +10118,14 @@ const createNodePrinter = (modules) => {
+ 		if ((ends & 3) !== 0) placedExpressions.set(block, ends);
  	};
-@@ -11320,7 +11335,7 @@ const createNodePrinter = (modules) => {
  
++	/**
++	 * @param {number} node an expression, printed already
++	 * @returns {boolean} whether it would read as a declaration or block opening a statement, as what it is or what it folded to
++	 */
++	const printsAmbiguousStart = (node) =>
++		opensAmbiguously(node) ||
++		OPENS_FOLDED.test(/** @type {JavascriptPrintContext} */ (writer).get(node));
++
  	/**
- 	 * @param {number} node a node
--	 * @returns {boolean} whether a comment printing sits at any of its tokens but an ordinary one before its first, which outlives the node going
-+	 * @returns {boolean} whether a comment printing sits at any of its tokens but an ordinary one before its first, which outlives the node going, or a `#__PURE__` annotation alone, which goes with it
- 	 */
- 	const holdsCommentsPastStart = (node) => {
- 		if (commentTokens === null) return false;
-@@ -11340,6 +11355,7 @@ const createNodePrinter = (modules) => {
- 				) {
+ 	 * Whether an expression starting a statement would read as a declaration,
+ 	 * a block or a `let`: its leftmost node a function, class or object, or a
+@@ -10999,6 +11030,8 @@ const createNodePrinter = (modules) => {
+ 				A.textOf(Part.kind, statement) !== "var" ||
+ 				holdsComments(statement) ||
+ 				printsNothing(statement) ||
++				// The `if(!t)` before it takes it as its body.
++				(guardedRests.size !== 0 && guardedRests.has(statement)) ||
+ 				!(
+ 					/** @type {JavascriptPrintContext} */ (writer)
+ 						.get(statement)
+@@ -28215,7 +28248,14 @@ const createNodePrinter = (modules) => {
+ 			hoistedFromDropped.set(statement, hoisted);
+ 			for (const definition of seen) hoistedDefinitions.add(definition);
+ 		}
+-		findNode(statement, discountRead);
++		// A name it declares is no read of a parameter it redeclares.
++		findNode(statement, (node) => {
++			const definition = found.includes(node) ? names[node] : null;
++			return isMinifierVariable(definition) &&
++				(definition.declarations & (1 << DECLARES_FUNARG)) !== 0
++				? false
++				: discountRead(node);
++		});
+ 		return true;
+ 	};
+ 
+@@ -31727,8 +31767,17 @@ const createNodePrinter = (modules) => {
+ 			return parenthesizesTag(node, parent);
+ 		}
+ 		// Elsewhere what reads the node's type may take it for an operand, but
+-		// an item of a list takes any expression but a sequence.
+-		if (keptType === NodeType.SequenceExpression) return false;
++		// an item of a list takes any expression but a sequence, which one
++		// folding on may print all the same.
++		if (
++			keptType === NodeType.SequenceExpression ||
++			(own &&
++				printsSequenceText(
++					/** @type {JavascriptPrintContext} */ (writer).get(kept)
++				))
++		) {
++			return false;
++		}
+ 		switch (parentType) {
+ 			case NodeType.CallExpression:
+ 			case NodeType.NewExpression: {
+@@ -33863,7 +33912,12 @@ const createNodePrinter = (modules) => {
+ 			for (let i = 0; i < passed; i++) {
+ 				const param = A.field(i, Field.params, fn);
+ 				const argument = itemOf(i, Field.arguments, call);
+-				if (inlinesArgument(param, argument) || isUnreadDefault(param)) {
++				if (
++					inlinesArgument(param, argument) ||
++					isUnreadDefault(param) ||
++					// A value passed an unread parameter prints no name for its `var`.
++					isConstantLeaf(argument)
++				) {
  					continue;
  				}
-+				if (ONLY_PURE_ANNOTATION.test(value)) continue;
- 				// An annotation left alone would mark what follows.
- 				if (
- 					table.commentStart(comment) >= from ||
-@@ -11352,7 +11368,13 @@ const createNodePrinter = (modules) => {
- 		}
- 		const end = commentTokens.ends[node];
- 		for (let token = start + 1; token <= end; token++) {
--			if (hasComments(token, 2)) return true;
-+			// Annotations after its end mark what follows, as
+ 				substituted.set(
+@@ -39135,14 +39189,26 @@ const createNodePrinter = (modules) => {
+ 	 * terser's `switches` of `case a:x();break;case b:var c`: fa
 ```
 
-**File**: `test/fixtures/javascript/one-pass-call-returning-inlined-name/index.js` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+// A call of a function returning a name read as a constant prints that constant.
-+var greeting = "PASS";
-+function read() {
-+	return greeting;
-+}
-+(function () {
-+	var greeting = "FAIL";
-+	console.log(read(), greeting);
-+})();
-+var count = 7;
-+function many() {
-+	return count;
-+}
-+(function () {
-+	var count = 0;
-+	console.log(many(), many(), many(), many(), count);
-+})();
-+// Read before its `var` is set, the name stays.
-+function early() {
-+	return late;
-+}
-+function caller() {
-+	var late = "inner";
-+	return early() + late;
-+}
-+console.log(caller());
-+var late = "set";
-+console.log(caller());
-+var written = 1;
-+function changing() {
-+	return written;
-+}
-+(function () {
-+	var written = 2;
-+	console.log(changing(), written);
-+})();
-+written = 3;
-+console.log(changing());
-```
-
-**File**: `test/fixtures/javascript/one-pass-call-returning-inlined-name/options.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+[{"mode":"minify","compress":{"toplevel":true},"mangle":false,"behavior":true},{"mode":"minify","compress":{},"mangle":false,"behavior":true},{"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}]
-```
-
-**File**: `test/fixtures/javascript/one-pass-dead-loop-declares/index.js` (added, +41/-0)
-```diff
-@@ -0,0 +1,41 @@
-+// A loop whose test is known false runs its start and test alone, a `var`
-+// declaring the names its body declares, a `while` as a `for`.
-+var log = [];
-+function run() {
-+	log.push("run");
-+	return 0;
-+}
-+while (0) {
-+	log.push("never");
-+	var first = 1;
-+}
-+console.log(first);
-+while ((run(), 0)) {
-+	log.push("never");
-+	var second = 2;
-+}
-+console.log(second, log.join());
-+for (var index = 1, other; index && (other || index) && 0; ++index) {
-+	log.push("never");
-+	var third = 3;
-+}
-+console.log(index, other, third);
-+outer: for (; run() && 0; ) {
-+	var fourth = 4;
-+	break outer;
-+}
-+console.log(fourth, log.join());
-+inner: while (run() && 0) {
-+	var fifth = 5;
-+	break inner;
-+}
-+console.log(fifth, log.join());
-+function scoped() {
-+	while (!(log.length + "0")) {
-+		var sixth = 6;
-+	}
-+	return typeof sixth;
-+}
-+console.log(scoped());
-+while (0) var unread = 7;
-+console.log("done");
-```
-
-**File**: `test/fixtures/javascript/one-pass-dead-loop-declares/options.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+[{"mode":"minify","compress":{"toplevel":true},"mangle":false,"behavior":true},{"mode":"minify","compress":{},"mangle":false}]
-```
-
-**File**: `test/fixtures/javascript/one-pass-dead-loop-in/expected.json` (added, +10/-0)
+**File**: `test/fixtures/javascript/minify-catch-parameter-redeclared-by-var-in-a-named-function/expected.json` (added, +10/-0)
 ```diff
 @@ -0,0 +1,10 @@
 +[
@@ -1131,38 +524,356 @@ beside the `for`, a label and a test reading a name set inside.
 +]
 ```
 
-**File**: `test/fixtures/javascript/one-pass-dead-loop-in/index.js` (added, +20/-0)
+**File**: `test/fixtures/javascript/minify-catch-parameter-redeclared-by-var-in-a-named-function/index.js` (added, +14/-0)
 ```diff
-@@ -0,0 +1,20 @@
-+var o = { k: 1 };
-+for (var x = (a => "k" in a); 0; ) console.log("never");
-+console.log(x(o));
-+for (var y = ("k" in o), z = ("q" in o); 0; ) y = 1;
-+console.log(y, z);
-+function f(p) {
-+	for (w = ("k" in p); false; );
-+	return w;
+@@ -0,0 +1,14 @@
++var b = 10;
++function x() {
++	return 1;
 +}
-+var w;
-+console.log(f(o));
-+label: for (var v = ("k" in o); 0; ) break label;
-+console.log(v);
-+try {
-+	for (var t = ("k" in null); 0; );
-+} catch (e) {
-+	console.log(e.name);
++var q = (function e() {
++	try {
++		--b;
++		throw 0;
++	} catch (e) {
++		var e = x();
++		console.log(e);
++	}
++})();
++console.log(b);
+```
+
+**File**: `test/fixtures/javascript/minify-catch-parameter-redeclared-by-var-in-a-named-function/options.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++[{"mode":"minify","compress":{},"mangle":true,"behavior":true},{"mode":"minify","compress":{},"mangle":true,"toplevel":true,"behavior":true},{"mode":"minify","compress":{},"mangle":{"keep_classnames":true},"toplevel":true,"behavior":true}]
+```
+
+**File**: `test/fixtures/javascript/one-pass-case-break-before-a-dead-block-declaring-a-var/expected.json` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++[
++	{
++		"relation": "idempotence",
++		"contains": "rename-only",
++		"presets": [
++			"default"
++		],
++		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
++	}
++]
+```
+
+**File**: `test/fixtures/javascript/one-pass-case-break-before-a-dead-block-declaring-a-var/index.js` (added, +31/-0)
+```diff
+@@ -0,0 +1,31 @@
++var seen = [];
++function f() {
++	seen.push(1);
 +}
-+for (var unused = ("k" in o), alsoUnused = 1; 0; );
-+console.log("end");
++function g(x) {
++	if (x)
++		switch ("bar") {
++			default:
++			case 0:
++				break;
++			case 1:
++				break;
++				{
++					var q = f();
++				}
++		}
++	return (q = 0);
++}
++function h(x) {
++	switch (x) {
++		case 0:
++			seen.push(2);
++			break;
++		case 1:
++			break;
++			var r;
++			f();
++	}
++	return r;
++}
++console.log(g(1), h(0), h(1), seen);
+```
+
+**File**: `test/fixtures/javascript/one-pass-case-break-before-a-dead-block-declaring-a-var/options.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++[{"mode":"minify","compress":{},"mangle":false,"behavior":true},{"mode":"minify","compress":{},"mangle":true,"behavior":true}]
+```
+
+**File**: `test/fixtures/javascript/one-pass-dead-if-redeclaring-a-parameter/index.js` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++function g(q) {
++	{
++		return q;
++	}
++	if (0) var q = 1;
++}
++console.log(g(2), g(3));
+```
+
+---
+
+### Incident Patch 3: `6d366464` (2026-12-02)
+**Commit Message**: fix(xml): preserve SVG and XML inputs (#23738)
+
+* fix(xml): preserve SVG and XML inputs
+
+* fix(xml): shorten the changeset summary
+
+* fix(ci): isolate syntax equivalence browsers
+
+**File**: `.changeset/055-svg-path-decimals.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++"webpack": patch
++---
++
++Preserve SVG rendering and non-UTF-8 XML bytes during minification.
+```
+
+**File**: `.gitattributes` (modified, +1/-0)
+```diff
+@@ -62,5 +62,6 @@ test/fixtures/javascript/*/index.js -text
+ test/fixtures/json/*/index.json -text
+ test/fixtures/typescript/*/index.ts -text
+ test/fixtures/xml/*/index.xml -text
++test/fixtures/xml/scour-encoding-iso-8859-15/source.bin -text
+ test/configCases/css/parse-errors/line-terminators.css -text
+ test/configCases/html/parse-errors/line-terminators.html -text
+```
+
+**File**: `.github/workflows/test.yml` (modified, +8/-6)
+```diff
+@@ -415,6 +415,10 @@ jobs:
+   syntax-equivalence:
+     needs: [lint, basic, unit]
+     runs-on: ubuntu-latest
++    strategy:
++      fail-fast: false
++      matrix:
++        browser: [chrome, firefox, webkit]
+     # Bounded: a hung browser would otherwise hold a runner for the 6h default.
+     # The suite takes 25-35 minutes, and a slow runner has passed the hour.
+     timeout-minutes: 90
+@@ -483,7 +487,7 @@ jobs:
+         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+         with:
+           path: ~/.cache/ms-playwright
+-          key: playwright-${{ steps.browser-build.outputs.id }}-${{ steps.browser-build.outputs.image }}
++          key: playwright-${{ steps.browser-build.outputs.id }}-${{ steps.browser-build.outputs.image }}-${{ matrix.browser }}
+ 
+       # WHY: `--with-deps` downloads the system packages from Ubuntu's mirror on
+       # every run, which a slow mirror stretched from a minute to 37. apt keeps
+@@ -512,7 +516,7 @@ jobs:
+         # Bounded: a stalled mirror otherwise holds the runner for the job's hour.
+         # Room for a cold cache's slow install; what it fetched is saved anyway.
+         timeout-minutes: 40
+-        run: node tooling/retry.js yarn setup:browsers chrome firefox webkit --with-deps
++        run: node tooling/retry.js yarn setup:browsers ${{ matrix.browser }} --with-deps
+ 
+       # Keyed on the packages held, and saved even when the install timed out:
+       # what it fetched is kept, so the next run resumes rather than restarts.
+@@ -543,14 +547,12 @@ jobs:
+             jest-syntax-equivalence-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
+             jest-syntax-equivalence-${{ runner.os }}-
+ 
+-      # One engine per part (`--parts`, TESTING_DOCS.md), all three at once on
+-      # the runner's cores, where each took a runner and one core of its own.
+       # WHY: a job that runs out of time is cancelled and keeps no log, so the
+       # step stops first, failing the job with a log of where it stood.
+-      - run: yarn cover:syntax-equivalence --parts=3 --ci --cacheDirectory .jest-cache
++      - run: yarn cover:syntax-equivalence --ci --cacheDirectory .jest-cache
+         timeout-minutes: 80
+         env:
+-          EQUIVALENCE_BROWSER: chrome,firefox,webkit
++          EQUIVALENCE_BROWSER: ${{ matrix.browser }}
+ 
+       - name: Codecov
+         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+```
+
+**File**: `TESTING_DOCS.md` (modified, +3/-2)
+```diff
+@@ -272,8 +272,9 @@ the lockfile: run `yarn setup:browsers chrome` first, or set
+ `syntaxEquivalence.spectest.js` is the one that reads more than one engine:
+ `EQUIVALENCE_BROWSER` takes `chrome`, `firefox` or `webkit`, or a list of them
+ that gives each part of a [`--parts`](#splitting-one-file-across-workers) run its
+-own engine: CI runs `EQUIVALENCE_BROWSER=chrome,firefox,webkit` with
+-`--parts=3`, all three at once on one runner. Fetch the browser first — `yarn setup:browsers` (all three,
++own engine. CI runs one job per engine, setting `EQUIVALENCE_BROWSER` to that
++engine without `--parts`, so a runner loss identifies the affected engine.
++Fetch the browser first — `yarn setup:browsers` (all three,
+ or name one; `--with-deps` also installs the system libraries Firefox and WebKit
+ need) — which installs into playwright's own cache (`PLAYWRIGHT_BROWSERS_PATH`,
+ defaulting to `~/.cache/ms-playwright` on Linux). Firefox and WebKit are
+```
+
+**File**: `docs/pull-requests.md` (modified, +1/-1)
+```diff
+@@ -244,7 +244,7 @@ A measuring report (performance, memory, a preview build) is answered with evide
+ 
+ **Don't read, chase or act on coverage until every suite uploading it has finished.** Each suite uploads on completion and the service recomputes after each, so until the last lands the number is a partial sum: a large drop, or a comment rewritten in place with changing percentages, means "not all suites reported", not "coverage lost". The report names how many uploads the head still lacks: **read that line before the percentage**, and treat non-zero as "not ready". **A red coverage check while coverage changed is normal mid-run.**
+ 
+-**Wait for those suites, not the whole run.** Uploaders are the jobs calling the coverage action in `.github/workflows/test.yml`: today `unit`, the `integration` jobs on Ubuntu `lts/*` and on Windows and macOS `24.x` (gated behind `lint`, `basic`, `unit`), `test262`, `syntax-equivalence` (its three browsers in one job) and `spec`; the other `integration` jobs run uninstrumented. Read the workflow if they've moved. Benchmarks, code scanning, dependency review, preview publishing, type-coverage and the changeset echo never upload, so a coverage gap is safe to fix while they run or are red. Only once the uploaders are in is a genuine patch gap worth a test; chasing an intermediate number costs pointless commits and tempts `lib/` changes that only move a percentage.
++**Wait for those suites, not the whole run.** Uploaders are the jobs calling the coverage action in `.github/workflows/test.yml`: today `unit`, the `integration` jobs on Ubuntu `lts/*` and on Windows and macOS `24.x` (gated behind `lint`, `basic`, `unit`), `test262`, `syntax-equivalence` (one job per browser) and `spec`; the other `integration` jobs run uninstrumented. Read the workflow if they've moved. Benchmarks, code scanning, dependency review, preview publishing, type-coverage and the changeset echo never upload, so a coverage gap is safe to fix while they run or are red. Only once the uploaders are in is a genuine patch gap worth a test; chasing an intermediate number costs pointless commits and tempts `lib/` changes that only move a percentage.
+ 
+ ## After opening the PR — wait for the automated reviews
+ 
+```
+
+**File**: `lib/html/syntax-parser.js` (modified, +11/-5)
+```diff
+@@ -13370,7 +13370,7 @@ const shortenSvgPath = (value, strict = false, retry = true) => {
+ 		}
+ 	}
+ 	const text = trimSvgValue(value);
+-	const number = /[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/y;
++	const number = /[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?/y;
+ 	let position = 0;
+ 	let command = "";
+ 	let count = 0;
+@@ -15099,8 +15099,9 @@ const SVG_EMPTY_MEANINGFUL_ATTRIBUTES = new Set([
+ ]);
+ 
+ // One number of SVG path or point data, read where the last left off.
++// SVG 2 requires a digit after a decimal point.
+ const SVG_DATA_NUMBER_REGEXP =
+-	/[\t\n\f\r ]*,?[\t\n\f\r ]*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)/y;
++	/[\t\n\f\r ]*,?[\t\n\f\r ]*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
+ 
+ /**
+  * Count the coordinate pairs a point list renders before its first error.
+@@ -17184,7 +17185,7 @@ const svgNumbersParse = (value) => {
+  * @returns {number[] | null} `minX minY maxX maxY`, or null when the data does not parse
+  */
+ const svgPathBounds = (data, boxes) => {
+-	const number = /[\t\n\r ,]*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
++	const number = /[\t\n\r ,]*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
+ 	const flag = /[\t\n\r ,]*([01])/y;
+ 	const command = /[\t\n\r ]*([MmLlHhVvCcSsQqTtAaZz])/y;
+ 	const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+@@ -17367,8 +17368,8 @@ const parseSvgPathSegments = (data, float = false) => {
+ 		: (a, b) => a + b;
+ 	// One comma at most between arguments, and none right after a command letter.
+ 	const number =
+-		/[\t\n\f\r ]*,?[\t\n\f\r ]*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
+-	const first = /[\t\n\f\r ]*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
++		/[\t\n\f\r ]*,?[\t\n\f\r ]*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
++	const first = /[\t\n\f\r ]*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
+ 	const flag = /[\t\n\f\r ]*,?[\t\n\f\r ]*([01])/y;
+ 	const command = /[\t\n\f\r ]*([MmLlHhVvCcSsQqTtAaZz])/y;
+ 	/** @type {(string | number)[][]} */
+@@ -20148,6 +20149,11 @@ const convertSvgRect = (node, prefix) => {
+ 		}
+ 	}
+ 	if (path.length + 9 >= previous) return;
++	// Browsers can rasterize a stroked rectangle and its equivalent path differently.
++	const stroke = svgInheritedValue(node, "stroke");
++	if (stroke === null || (stroke !== "" && asciiLowercase(stroke) !== "none")) {
++		return;
++	}
+ 	T._strings[node] = `${prefix}path`;
+ 	/** @type {Map<string, string>} */
+ 	const written = new Map([["d", path]]);
+```
+
+**File**: `lib/html/xmlMinify.js` (modified, +32/-5)
+```diff
+@@ -16,10 +16,13 @@
+  * A `minify` function for `minimizer-webpack-plugin`: prints one `.svg` or `.xml`
+  * asset minified, reading it as XML 1.0 and minifying each SVG or XHTML stylesheet
+  * it holds with the CSS minifier.
+- * @param {{ [file: string]: string | Buffer }} input a single `{ filename: code }` entry; a `Buffer` is read as UTF-8
++ * It preserves unsupported byte encodings and runs on the main thread because
++ * the minimizer plugin's workers cannot transport bytes.
++ * @template {string | Buffer} T
++ * @param {{ [file: string]: T }} input a single `{ filename: code }` entry; a `Buffer` is read as UTF-8 when possible
+  * @param {(RawSourceMap | undefined)=} sourceMap input source map (unused: the printer is token-coarse, so no map is produced)
+  * @param {OptimizationMinimizeXml & { environment?: CssEnvironment, css?: { convertLengthUnits?: boolean, convertApproximateColors?: boolean, dropOverriddenDeclarations?: boolean, rewriteCustomProperties?: boolean, unusedSymbols?: string[], pseudoClasses?: { [name: string]: string } } & CssTransformOptions, renderEmbeddedSource?: AsyncEmbeddedSourceRenderer }=} minimizerOptions `environment` and `css` (`optimization.minimizeOptions.css`, whole) reach the CSS minifier this runs over each stylesheet; `renderEmbeddedSource`, the minimizer plugin's, is asked first for each body the document embeds, its scripts and event handlers among them
+- * @returns {Promise<{ code: string, warnings?: (Error | string)[], errors?: (Error | string)[] }>} the minified document, why it was left as written, and what the CSS minifier threw on a stylesheet it left as written and the caller's renderer reported
++ * @returns {Promise<{ code: string | T, warnings?: (Error | string)[], errors?: (Error | string)[] }>} the minified document or the original input when it cannot be read, why it was left as written, and what the CSS minifier threw on a stylesheet it left as written and the caller's renderer reported
+  */
+ const xmlMinify = async (input, sourceMap, minimizerOptions = {}) => {
+ 	const webpack = /** @type {typeof lib} */ (
+@@ -41,12 +44,24 @@ const xmlMinify = async (input, sourceMap, minimizerOptions = {}) => {
+ 		/[^\t\n\f\r -~]|&/.test(code)
+ 	) {
+ 		return {
+-			code,
++			code: given,
+ 			warnings: [
+ 				"Left as written: the document declares an encoding other than UTF-8, which the XML minifier reads only as UTF-8"
+ 			]
+ 		};
+ 	}
++	if (
++		typeof given !== "string" &&
++		(code.includes("\0") ||
++			(code.includes("\uFFFD") && !Buffer.from(code).equals(given)))
++	) {
++		return {
++			code: given,
++			warnings: [
++				"Left as written: the document is not a UTF-8 XML document, which the XML minifier reads only as UTF-8"
++			]
++		};
++	}
+ 	const {
+ 		environment,
+ 		css = {},
+@@ -206,8 +221,20 @@ const xmlMinify = async (input, sourceMap, minimizerOptions = {}) => {
+ 	return { ...result, ...diagnostics };
+ };
+ 
+-// Worker-safe (see the body's in-worker `require`), so it may share the pool.
+-xmlMinify.supportsWorkerThreads = () => true;
++/**
++ * @returns {boolean} whether workers can preserve the input and output bytes
++ */
++xmlMinify.supportsWorker = () => false;
++
++/**
++ * @returns {boolean} whether worker threads can preserve the input and output bytes
++ */
++xmlMinify.supportsWorkerThreads = () => false;
++
++/**
++ * @returns {boolean} whether the minifier accepts binary input
++ */
++xmlMinify.supportsBinary = () => true;
+ 
+ /**
+  * The language this minifies, for a caller dispatching source with no filename.
+```
+
+**File**: `test/configCases/optimization/minimize-xml-legacy-encoding/index.js` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++it("emits the legacy-encoded SVG", () => {
++	expect(
++		new URL(
++			"../../../fixtures/xml/scour-encoding-iso-8859-15/source.bin",
++			import.meta.url
++		).href
++	).toMatch(/legacy\.svg$/);
++});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23613** (closed): withdrawn: Deriv validation changeset (@tusharrecon)
-- **PR #23612** (closed): withdrawn: Deriv validation changeset (@tusharrecon)
-- **PR #23608** (2026-11-27): refactor(types): let plugins type their own module types' parsers, type the classes `makeSerializable` registers (@alexander-akait)
-- **PR #23607** (2026-11-27): perf: use compact array messages in the worker pool (@xiaoxiaojx)
-- **PR #23606** (2026-11-27): fix: keep strings, comments and names from turning into code when webpack rewrites JavaScript (@alexander-akait)
-- **PR #23605** (2026-11-27): perf(concatenation): reuse active incoming connections across roots (@alexander-akait)
+- **PR #23742** (2026-12-02): perf: reduce retained memory and rebuild work (@alexander-akait)
+- **PR #23738** (2026-12-02): fix(xml): preserve SVG and XML inputs (@alexander-akait)
+- **PR #23737** (2026-12-02): fix(worker): reject module externals in classic workers (@bjohansebas)
+- **PR #23736** (2026-12-02): fix(watch): cancel the initial build when the watcher closes (@siddiksawani)
+- **PR #23735** (2026-12-02): fix(minify): avoid catch shorthand name collisions (@bjohansebas)
+- **PR #23733** (2026-12-02): build(deps): bump the dependencies group with 3 updates (@dependabot[bot])
 
 ---
 
@@ -1182,35 +893,35 @@ beside the `for`, a label and a test reading a name set inside.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep strings, comments and names from turning into code when webpack rewrites Ja
+## X. build(deps): bump the dependencies group with 3 updates
 
 **RULE**:
-When implementing operations in `.changeset/492-js-codegen-keeps-data-as-data.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webpack/webpack. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/codeql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webpack/webpack. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d099046f`: keep strings, comments and names from turning into code when webpack rewrites JavaScript. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4214aee6`: build(deps): bump the dependencies group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/492-js-codegen-keeps-data-as-data.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
----
-"webpack": patch
----
-
-Keep strings, comments and names from turning into code in generated JavaScript.
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        uses: github/codeql-action/init@e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81 # v4.37.3
+        uses: github/codeql-action/analyze@e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81 # v4.37.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d099046f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4214aee6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

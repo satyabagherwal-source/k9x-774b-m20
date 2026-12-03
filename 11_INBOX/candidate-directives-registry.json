@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T08:06:42.088Z",
+  "last_updated": "2026-12-03T08:21:39.945Z",
   "directives": [
     {
       "id": "CD-001",
@@ -99382,11 +99382,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-EBTD",
+      "id": "CD-D59E",
       "directive_title": "search): deduplicate nested code entities in ranked results",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-EBTD-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-D59E-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -99465,6 +99465,55 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8B146E-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-D3QZ",
+      "directive_title": "Add initial predicate pushdown support to parquet fdw",
+      "source_repo": "crate-crate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D3QZ-add-initial-predicate-pushdown-support-to-parquet-fdw.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-D2K0",
+      "directive_title": "build(deps): bump the dependencies group with 3 updates",
+      "source_repo": "webpack-webpack-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D2K0-build-deps-bump-the-dependencies-group-with-3-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-DBDBB3",
+      "directive_title": "build(deps): bump the dependencies group with 3 updates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "webpack-webpack",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DBDBB3-build-deps-bump-the-dependencies-group-w.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-C369EC",
+      "directive_title": "Add initial predicate pushdown support to parquet fdw",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crate-crate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C369EC-add-initial-predicate-pushdown-support-t.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-3D9619",
+      "directive_title": "search): deduplicate nested code entities in ranked results",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3D9619-search-deduplicate-nested-code-entities-.md",
       "staged_date": "2026-12-03"
     }
   ]

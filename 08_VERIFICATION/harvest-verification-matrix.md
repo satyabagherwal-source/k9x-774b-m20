@@ -15601,3 +15601,5 @@
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T07:55:04.391Z` | `solidjs-solid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-6331D64D` [Domain K] | Yes (`ff5f3c1a...`) |
 | `CYCLE-20261203-TKR0` | `2026-12-03T08:06:26.892Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11948` | Yes (`aab29a79...`) |
 | `CYCLE-20261203-TQDM` | `2026-12-03T08:06:34.186Z` | `vitejs/vite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11949` | Yes (`b437c23f...`) |
+| `CYCLE-20261203-CVWB` | `2026-12-03T08:21:27.803Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11950` | Yes (`9a400764...`) |
+| `CYCLE-20261203-CY9N` | `2026-12-03T08:21:30.875Z` | `webpack/webpack` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11951` | Yes (`ac8d86d7...`) |

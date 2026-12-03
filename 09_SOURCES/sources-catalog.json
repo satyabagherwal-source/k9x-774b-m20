@@ -1893,10 +1893,10 @@
     "repository": "webpack/webpack",
     "platform": "github",
     "sourceUrl": "https://github.com/webpack/webpack",
-    "sourceVersion": "d099046f",
+    "sourceVersion": "6d366464",
     "license": "MIT",
-    "contentHash": "59652434d5eda50eef77f31b08c80257ef82a5f51169114d642c06dc4df8051a",
-    "lastHarvestedAt": "2026-11-28T07:58:16.089Z",
+    "contentHash": "ac8d86d75c21dfd7f751ed6f058f0d3e10ee7f3485a69303ae159c8bd7748059",
+    "lastHarvestedAt": "2026-12-03T08:21:30.881Z",
     "learningId": "learn-github-webpack-webpack"
   },
   "rollup-rollup": {
@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "8df6d56c",
+    "sourceVersion": "985bbd9c",
     "license": "Apache-2.0",
-    "contentHash": "05ccc04153387657dacec9d42da4f02b50b99a623a9d77c62f106acbaf61fe07",
-    "lastHarvestedAt": "2026-12-02T12:22:21.520Z",
+    "contentHash": "9a400764714d90198fce40e52db18686de870c82e75d5130137ae21781e34f54",
+    "lastHarvestedAt": "2026-12-03T08:21:27.808Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {

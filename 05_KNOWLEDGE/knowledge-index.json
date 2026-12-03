@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T08:06:42.715Z",
+  "last_updated": "2026-12-03T08:21:40.886Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29565,
+  "total_items": 29569,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f91f62a7b6f2fa867014308e0cbc2d842fc4fb37ecfc15347b6c37274f145786",
+      "content_hash": "3a147d4ee481f8fa3ac2d371272493d1f9bc2ef0d30acc2f880d1e069b4d9544",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:54:35.754Z"
+      "persisted_at": "2026-12-03T08:21:40.262Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "40d23c993dfa025b6d09b410cb0f848b69804092a548f792225bf7e7d5b2b373",
+      "content_hash": "d37842b21bd6d22330418dc179e45479c536a78f38af32d9fbdb22d6c786bf81",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:54:36.017Z"
+      "persisted_at": "2026-12-03T08:21:40.605Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff53c96fea6320a0fe0cd1205f39b7b13ae914e2df6b6de167ce50729f705f10",
+      "content_hash": "619110fa911811e32e2fa8cd49c3b8a65ae876eedb1a0cf334cb6a9586fd26a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:54:36.257Z"
+      "persisted_at": "2026-12-03T08:21:40.886Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -220781,8 +220781,8 @@
       "slug": "crate-crate",
       "platform": "github",
       "source_url": "https://github.com/crate/crate",
-      "source_version": "8df6d56c",
-      "content_hash": "05ccc04153387657dacec9d42da4f02b50b99a623a9d77c62f106acbaf61fe07",
+      "source_version": "985bbd9c",
+      "content_hash": "9a400764714d90198fce40e52db18686de870c82e75d5130137ae21781e34f54",
       "dossier_path": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "promoted_rules": [
@@ -220850,6 +220850,11 @@
           "number": 11775,
           "title": "UPDATE statements not updating all rows if first update added column",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11950,
+          "title": "Add initial predicate pushdown support to parquet fdw",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220857,7 +220862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T12:22:21.136Z",
+      "verified_at": "2026-12-03T08:21:27.424Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220911,10 +220916,10 @@
       "relative_path": "08_VERIFICATION/crate-crate-verification-protocol-empirical-defect-shield-for-crate-crate.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate/crate",
       "repository": "crate/crate",
-      "source_version": "8df6d56c",
-      "content_hash": "8f4247e19cd66d24f1d83dac34f1ab179ac3ebacbec9fe5f6c9a119b3aee7ba9",
+      "source_version": "985bbd9c",
+      "content_hash": "475de7c92e9a15b2ad97751f01285ea1b08f2e52f5c22ef7d609ef5d41acb88e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:22:22.558Z"
+      "persisted_at": "2026-12-03T08:21:28.857Z"
     },
     "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action": {
       "item_id": "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action",
@@ -270748,10 +270753,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-quality-verification-intelligence-crate-crate-core-invariants.md",
       "title": "Quality & Verification Intelligence: crate/crate Core Invariants",
       "repository": "crate/crate",
-      "source_version": "08f06b74",
-      "content_hash": "745f043ab871df8080aa70861d91040088526368477f61711d999ecafd5ba062",
+      "source_version": "985bbd9c",
+      "content_hash": "2c51906da2925817ab9de3b4e1ac67c983ceead9684b21d0432449f9fd5265f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:30:51.725Z"
+      "persisted_at": "2026-12-03T08:21:28.544Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants",
@@ -276292,8 +276297,8 @@
       "slug": "webpack-webpack",
       "platform": "github",
       "source_url": "https://github.com/webpack/webpack",
-      "source_version": "d099046f",
-      "content_hash": "59652434d5eda50eef77f31b08c80257ef82a5f51169114d642c06dc4df8051a",
+      "source_version": "6d366464",
+      "content_hash": "ac8d86d75c21dfd7f751ed6f058f0d3e10ee7f3485a69303ae159c8bd7748059",
       "dossier_path": "07_PROJECT_LEARNING/webpack-webpack-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webpack-webpack-learnings.md",
       "promoted_rules": [
@@ -276316,6 +276321,11 @@
           "number": 11064,
           "title": "keep strings, comments and names from turning into code when webpack rewrites Ja",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11951,
+          "title": "build(deps): bump the dependencies group with 3 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276323,7 +276333,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T07:58:15.824Z",
+      "verified_at": "2026-12-03T08:21:30.505Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276365,10 +276375,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-technical-construction-intelligence-webpack-webpack-core-invaria.md",
       "title": "Technical Construction Intelligence: webpack/webpack Core Invariants",
       "repository": "webpack/webpack",
-      "source_version": "d099046f",
-      "content_hash": "5a9042349a519a528b4fc8166a51439777e0f62280b9cd046b295473a875a0a2",
+      "source_version": "6d366464",
+      "content_hash": "1625b6864c53eeb6a49ce9f4c8faa10b7dc4f732e2feb283523c7dcb55b5fd58",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T07:58:16.508Z"
+      "persisted_at": "2026-12-03T08:21:31.649Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack",
@@ -276377,10 +276387,10 @@
       "relative_path": "08_VERIFICATION/webpack-webpack-verification-protocol-empirical-defect-shield-for-webpack-webpac.md",
       "title": "Verification Protocol: Empirical Defect Shield for webpack/webpack",
       "repository": "webpack/webpack",
-      "source_version": "d099046f",
-      "content_hash": "90878bfca4237dc040527d31ac34c718d4dd85e155f3fc025fe695e2e9ec14d9",
+      "source_version": "6d366464",
+      "content_hash": "b8399b38116131e7e7df219054cdcc11c07c90819988e8e40254bed69061ee60",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:58:16.691Z"
+      "persisted_at": "2026-12-03T08:21:31.964Z"
     },
     "learn-github-electron-electron": {
       "learning_id": "learn-github-electron-electron",
@@ -276488,9 +276498,9 @@
       "title": "Technical Construction Intelligence: webpack-webpack-learnings Core Invariants",
       "repository": "webpack-webpack-learnings",
       "source_version": "HEAD",
-      "content_hash": "b63c59e9e08de5b44dd2ea063adc47063ab7a31524f2df553ee67939e7d82ef4",
+      "content_hash": "797c5f33bc5d1121b190472ccde890ce1b860bbd97b86e39b711858a44aaffb2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T07:58:56.746Z"
+      "persisted_at": "2026-12-03T08:21:36.761Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack-learnings",
@@ -276500,9 +276510,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webpack-webpack-learnings",
       "repository": "webpack-webpack-learnings",
       "source_version": "HEAD",
-      "content_hash": "80c4900fc8364b3841e4eddeba90739169ee793c023fd1d5c756ea109d4d6034",
+      "content_hash": "b1df9e4f8ca776e9db3ba9d9aa53ee948d14437d930bab5a6815c93bbd452000",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:58:56.977Z"
+      "persisted_at": "2026-12-03T08:21:37.099Z"
     },
     "candidate_directive-build-make-natives-code-cache-generation-deterministic": {
       "item_id": "candidate_directive-build-make-natives-code-cache-generation-deterministic",
@@ -299874,9 +299884,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crate-crate-learnings",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac9de40d639133af38df64a3f40dc4be0d0162bccce516bada54328b9efa8313",
+      "content_hash": "20a8587e9e447f52b72ecdd83728e7d12cfae3cfb306d957bcc2c144e5c2129f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:22:29.772Z"
+      "persisted_at": "2026-12-03T08:21:38.646Z"
     },
     "rule-9245": {
       "learning_id": "rule-9245",
@@ -391650,9 +391660,9 @@
       "title": "Quality & Verification Intelligence: crate-crate-learnings Core Invariants",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "a502548b51f423d004013913084b73534200f713527a9861bb875759a633de11",
+      "content_hash": "2e0f6eab1451f8e1c907edd1bd91228dd67968fef5cba345954cc0e41fc21b75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:30:57.135Z"
+      "persisted_at": "2026-12-03T08:21:38.329Z"
     },
     "rule-11492": {
       "learning_id": "rule-11492",
@@ -408797,13 +408807,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EBTD-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-D59E-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b113768fd57bc9cbf71e4b4562b275510fde47c3a971317079fbb31398fa3d1",
+      "content_hash": "585b6803ea24c8c3b41c648d2d0923c7d5644dfb82adf9fa4c3bb61f642c72ef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:54:35.480Z"
+      "persisted_at": "2026-12-03T08:21:39.945Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
@@ -408904,6 +408914,58 @@
       "content_hash": "85d1ae96dd337a0209649ada0c15b950da209f4e2254aec39838fdcc3d2bc62f",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T08:06:40.600Z"
+    },
+    "rule-11950": {
+      "learning_id": "rule-11950",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11950,
+      "title": "Add initial predicate pushdown support to parquet fdw",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "985bbd9c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T08:21:27.424Z"
+    },
+    "candidate_directive-add-initial-predicate-pushdown-support-to-parquet-fdw": {
+      "item_id": "candidate_directive-add-initial-predicate-pushdown-support-to-parquet-fdw",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D3QZ-add-initial-predicate-pushdown-support-to-parquet-fdw.md",
+      "title": "Add initial predicate pushdown support to parquet fdw",
+      "repository": "crate-crate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55cf0528d327bb931b06cdb094dbe46cab868bd75a79d850797f36169958b635",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T08:21:37.979Z"
+    },
+    "rule-11951": {
+      "learning_id": "rule-11951",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11951,
+      "title": "build(deps): bump the dependencies group with 3 updates",
+      "source_url": "https://github.com/webpack/webpack",
+      "source_version": "6d366464",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T08:21:30.505Z"
+    },
+    "candidate_directive-build-deps-bump-the-dependencies-group-with-3-updates": {
+      "item_id": "candidate_directive-build-deps-bump-the-dependencies-group-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D2K0-build-deps-bump-the-dependencies-group-with-3-updates.md",
+      "title": "build(deps): bump the dependencies group with 3 updates",
+      "repository": "webpack-webpack-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dbbe42453c8b360c3c5e362612a89372309aa5e4d5c54cff6af36ad2c4ab058d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T08:21:36.433Z"
     }
   },
   "ai-builder-brain": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-B595",
-    "timestamp": "2026-12-01T18:32:37.721Z",
-    "repository": "aws-amplify/amplify-js",
-    "learningId": "learn-github-aws-amplify-amplify-js",
-    "contentHash": "f98de2a8e03534b2a2bdfd8957c202536ab08a8a49fe755bd8dfc3bd461f5237",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-BBMJ",
-    "timestamp": "2026-12-01T18:32:45.979Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "39499da7016538195a23a6d79caa99135a29872fdec77f5dc4d2ec8870cb5dfc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-OMD0",
     "timestamp": "2026-12-01T18:43:06.420Z",
     "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -7490,6 +7460,36 @@
     "repository": "vitejs/vite",
     "learningId": "learn-github-vitejs-vite",
     "contentHash": "b437c23f8228f8a87bcffe113ad6c1862fdf0e4efc8e4ffdb4e35adcdc416f49",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-CVWB",
+    "timestamp": "2026-12-03T08:21:27.803Z",
+    "repository": "crate/crate",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "9a400764714d90198fce40e52db18686de870c82e75d5130137ae21781e34f54",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-CY9N",
+    "timestamp": "2026-12-03T08:21:30.875Z",
+    "repository": "webpack/webpack",
+    "learningId": "learn-github-webpack-webpack",
+    "contentHash": "ac8d86d75c21dfd7f751ed6f058f0d3e10ee7f3485a69303ae159c8bd7748059",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

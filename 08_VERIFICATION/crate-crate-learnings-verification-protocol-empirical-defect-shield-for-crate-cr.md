@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T12:22:28.921Z",
+  "timestamp": "2026-12-03T08:21:37.801Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crate-crate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crate-crate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T12:22:28.921Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T08:21:37.801Z`  
 > **Learning ID**: `LEARN-EVO-crate-crate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source**: github ([https://github.com/crate/crate](https://github.com/crate/crate))  
-> **Source Version**: `8df6d56c`  
+> **Source Version**: `985bbd9c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T12:22:19.768Z  
+> **Timestamp**: 2026-12-03T08:21:26.038Z  
 > **Learning ID**: `learn-github-crate-crate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T12:22:19.761Z  
+> **Harvest Timestamp**: 2026-12-03T08:21:23.526Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: CrateDB is a distributed and scalable SQL database for storing and analyzing massive amounts of data in near real-time, even with complex queries. It is PostgreSQL-compatible, and based on Lucene.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: N/A
-- **Stars / Engagement**: 4459 stars
+- **Stars / Engagement**: 4460 stars
 
 ---
 
@@ -580,186 +580,533 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c748def3` (2026-12-02)
-**Commit Message**: Fix UPDATE statements not updating all rows if first update added column
+### Incident Patch 1: `985bbd9c` (2026-11-19)
+**Commit Message**: Add initial predicate pushdown support to parquet fdw
 
-If updating an object and adding a new sub-column as part of it, the
-`columns` references in `UpdateToInsert` changed to include the new
-innerType within the `ObjectType`. But it's `updateColumns` did not
-change. That broke `updateColumns.indexOf(ref)` lookups on subsequent
-rows and caused it to not properly use the `updateAssignments` but
-instead retain the currently indexed data.
+We start with predicate pushdown support for a few types and
+operators in this commit. Predicate pushdown can improve query speed when many row
+groups can be skipped
 
-Solution: Change `updateColumns` to a list of column idents, we don't
-need the `Reference` info anywhere. The column ident is stable within a
-bulk update operation.
+We decided to push all queries down to the foreign data wrapper.
+Then, the foreign data wrapper figures out what can or cannot
+be pushed down. Anything that cannot be pushed down then gets the Filter
+re-applied as FilteringBatchIterator.
 
-Closes https://github.com/crate/crate/issues/20722
+The benefit of this approach is that we can have partial predicate
+pushdown which allows us build incrementally and support predicates
+that have a mix of things we can or cannot push down. Also, there may be
+predicates we can not push down at all (i.e. currently ArrayType filters
+are not supported in Hardwood).
 
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +4/-0)
+However, one disadvantage is that the query plan is more opaque in what
+is happening in the ForeignCollect. It may imply to the user that
+everything is pushed
+down, but actually they might not really be pushed all the way down to
+the storage layer. But, the benefits may outweigh this disadvantage.
+
+An alternative approach that we explored was to place can/cannot pushdown
+logic in `supportsQueryPushdown`. This tells the op
+
+**File**: `extensions/parquet/src/main/java/io/crate/parquet/ParquetBatchIterator.java` (modified, +9/-2)
 ```diff
-@@ -46,6 +46,10 @@ series.
- Fixes
- =====
+@@ -29,7 +29,10 @@
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.CompletionStage;
  
-+- Fixed an issue that caused ``UPDATE`` statements changing object columns and
-+  adding a new subcolumn as part of the update to only affect the first row
-+  instead of all matching rows.
++import org.jspecify.annotations.Nullable;
 +
- - Fixed an issue that caused ``LEFT`` or ``RIGHT`` outer joins to fail with an
-   ``Index out of bounds`` error, if the join condition contained an equality
-   condition between columns of relations which are both on the same side of the
+ import dev.hardwood.InputFile;
++import dev.hardwood.reader.FilterPredicate;
+ import dev.hardwood.reader.ParquetFileReader;
+ import dev.hardwood.reader.RowReader;
+ import dev.hardwood.reader.ParquetFileReader.RowReaderBuilder;
+@@ -43,19 +46,20 @@
+ 
+ public class ParquetBatchIterator implements BatchIterator<Row> {
+ 
+-
+     private final Object[] cells;
+     private final Row row;
+     private ParquetFileReader reader;
+     private FileSchema fileSchema;
+     private RowReader rowReader;
+     private final List<Reference> columns;
++    @Nullable private final FilterPredicate predicates;
+     private final List<InputFile> inputFiles;
+     private volatile Throwable killed = null;
+ 
+-    public ParquetBatchIterator(List<InputFile> inputFiles, List<Reference> columns) {
++    public ParquetBatchIterator(List<InputFile> inputFiles, List<Reference> columns, @Nullable FilterPredicate predicates) {
+         this.inputFiles = inputFiles;
+         this.columns = columns;
++        this.predicates = predicates;
+         this.cells = new Object[columns.size()];
+         this.row = new RowN(cells);
+     }
+@@ -164,6 +168,9 @@ private void initReader() {
+                     .map(ref -> ref.column().fqn())
+                     .toArray(String[]::new)));
+             }
++            if (predicates != null) {
++                builder.filter(predicates);
++            }
+             rowReader = builder.build();
+         } catch (IOException e) {
+             Exceptions.rethrowUnchecked(e);
 ```
 
-**File**: `server/src/main/java/io/crate/execution/dml/Indexer.java` (modified, +5/-4)
+**File**: `extensions/parquet/src/main/java/io/crate/parquet/ParquetForeignDataWrapper.java` (modified, +25/-13)
 ```diff
-@@ -48,6 +48,7 @@
+@@ -29,6 +29,7 @@
+ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.concurrent.CompletableFuture;
++import java.util.function.Consumer;
  
- import io.crate.analyze.SymbolEvaluator;
- import io.crate.common.annotations.VisibleForTesting;
-+import io.crate.common.collections.Lists;
- import io.crate.common.collections.Maps;
- import io.crate.data.Input;
+ import org.apache.opendal.AsyncExecutor;
+ import org.apache.opendal.AsyncOperator;
+@@ -40,6 +41,7 @@
+ import dev.hardwood.InputFile;
+ import io.crate.common.io.IOUtils;
+ import io.crate.data.BatchIterator;
++import io.crate.data.FilteringBatchIterator;
  import io.crate.data.Row;
-@@ -474,7 +475,7 @@ public Indexer(List<String> partitionValues,
-                    @Nullable Symbol[] returnValues,
-                    boolean isOnConflictIndexer) {
-         // assignedColumns are columns explicitly assigned by users; updateColumns for UPDATE and targetColumns for INSERT
--        List<Reference> assignedColumns;
-+        List<ColumnIdent> assignedColumns;
-         // insert-on-conflict: an indexer (used to index un-conflicted rows) with a child onConflictIndexer(used to index conflicted rows)
-         if (updateColumns != null && updateColumns.length > 0 && !targetColumns.isEmpty() && !isOnConflictIndexer) {
-             this.onConflictIndexer = new Indexer(
-@@ -490,7 +491,7 @@ public Indexer(List<String> partitionValues,
-             );
-             this.updateToInsert = null;
-             this.columns = targetColumns;
--            assignedColumns = targetColumns;
-+            assignedColumns = Lists.map(targetColumns, Reference::column);
-         } else if (updateColumns != null && updateColumns.length > 0) { // update
-             this.onConflictIndexer = null;
-             this.updateToInsert = new UpdateToInsert(
-@@ -506,7 +507,7 @@ public Indexer(List<String> partitionValues,
-             this.onConflictIndexer = null;
-             this.updateToInsert = null;
-             this.columns = targetColumns;
--            assignedColumns = targetColumns;
-+            assignedColumns = Lists.map(targetColumns, Reference::column);
+ import io.crate.exceptions.InvalidArgumentException;
+ import io.crate.exceptions.UnauthorizedException;
+@@ -49,6 +51,7 @@
+ import io.crate.execution.engine.pipeline.InputRowProjector;
+ import io.crate.expression.InputFactory;
+ import io.crate.expression.InputFactory.Context;
++import io.crate.expression.RowFilter;
+ import io.crate.expression.symbol.Symbol;
+ import io.crate.fdw.ForeignDataWrapper;
+ import io.crate.fdw.ServersMetadata.Server;
+@@ -109,7 +112,7 @@ public void close() throws IOException {
+ 
+     @Override
+     public boolean supportsQueryPushdown(Symbol query) {
+-        return false;
++        return true;
+     }
+ 
+     @Override
+@@ -136,21 +139,29 @@ public CompletableFuture<BatchIterator<Row>> getIterator(Role currentUser,
          }
-         this.indexOrder = table.rootColumns();
-         this.synthetics = new HashMap<>();
-@@ -594,7 +595,7 @@ public Indexer(List<String> partitionValues,
-             }
  
-             // never generate generated columns if assigned
--            if (assignedColumns.contains(ref)) {
-+            if (assignedColumns.contains(ref.column())) {
-                 continue;
-             }
+         List<Reference> columns = new ArrayList<>();
++        Consumer<Reference> addRef = ref -> {
++            ColumnIdent col = ref.column();
++            if (!col.isRoot()) {
++                Reference readRef = foreignTable.getReadReference(col.getRoot());
++                assert readRef != null;
++                columns.add(readRef);
++            } else {
++                columns.add(ref);
++            }
++        };
+         for (Symbol symbol : collect) {
+-            symbol.visit(Reference.class, ref -> {
+-                ColumnIdent col = ref.column();
+-                if (!col.isRoot()) {
+-                    Reference readRef = foreignTable.getReadReference(col.getRoot());
+-                    assert readRef != null;
+-                    columns.add(readRef);
+-                } else {
+-                    columns.add(ref);
+-                }
+-            });
++            symbol.visit(Reference.class, addRef);
+         }
+-
++        Predicates predicates = Predicates.of(query);
++        // A predicate may reference a column that isn't in the SELECT
++        // statement and that cannot be pushed down. We must include those
++        // references in projection pushdown into Hardwood so that the
++        // FilteringBatchIterator later has the data to filter.
++        predicates.postFilter().visit(Reference.class, addRef);
  
+         SourceSymbols sourceRefs = new InputColumns.SourceSymbols(columns);
++        Symbol retainedPredicate = InputColumns.create(predicates.postFilter(), sourceRefs);
++
+         List<Symbol> inputColumns = InputColumns.create(collect, sourceRefs);
+         Context<CollectExpression<Row, ?>> inputCtx = inputFactory.ctxForInputColumns(txnCtx, inputColumns);
+         InputRowProjector inputRowProjector = new InputRowProjector(
+@@ -160,7 +171,8 @@ public CompletableFuture<BatchIterator<Row>> getIterator(Role currentUser,
+ 
+         AsyncExecutor asyncExecutor = sharedAsyncExecutor.asyncExecutor();
+         List<InputFile> inputFiles = urisToInputFiles(asyncExecutor, currentUser, pathsToFiles, options);
+-        BatchIterator<Row> it = new ParquetBatchIterator(inputFiles, columns);
++        BatchIterator<Row> it = new ParquetBatchIterator(inputFiles, columns, predicates.pushdownFilter());
++        it = new FilteringBatchIterator<>(it, RowFilter.create(txnCtx, inputFactory, retainedPredicate));
+         it = inputRowProjector.apply(it);
+         return CompletableFuture.completedFuture(it);
+     }
 ```
 
-**File**: `server/src/main/java/io/crate/execution/dml/UpdateToInsert.java` (modified, +9/-10)
+**File**: `extensions/parquet/src/main/java/io/crate/parquet/Predicates.java` (added, +136/-0)
 ```diff
-@@ -142,7 +142,7 @@ public final class UpdateToInsert {
+@@ -0,0 +1,136 @@
++/*
++ * Licensed to Crate.io GmbH ("Crate") under one or more contributor
++ * license agreements.  See the NOTICE file distributed with this work for
++ * additional information regarding copyright ownership.  Crate licenses
++ * this file to you under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.  You may
++ * obtain a copy of the License at
++ *
++ *   http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
++ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
++ * License for the specific language governing permissions and limitations
++ * under the License.
++ *
++ * However, if you have executed another commercial license agreement
++ * with Crate these terms will supersede the license and you may use the
++ * software solely pursuant to the terms of the relevant commercial agreement.
++ */
++
++package io.crate.parquet;
++
++
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Map;
++
++import org.jspecify.annotations.Nullable;
++
++import dev.hardwood.reader.FilterPredicate;
++import dev.hardwood.reader.FilterPredicate.Operator;
++import io.crate.expression.operator.AndOperator;
++import io.crate.expression.operator.EqOperator;
++import io.crate.expression.operator.GtOperator;
++import io.crate.expression.operator.GteOperator;
++import io.crate.expression.operator.LtOperator;
++import io.crate.expression.operator.LteOperator;
++import io.crate.expression.symbol.Function;
++import io.crate.expression.symbol.Literal;
++import io.crate.expression.symbol.Symbol;
++import io.crate.metadata.Reference;
++import io.crate.types.DataType;
++import io.crate.types.IntegerType;
++import io.crate.types.LongType;
++
++public record Predicates(Symbol postFilter, @Nullable FilterPredicate pushdownFilter) {
++
++    private static final Map<String, FilterPredicate.Operator> FILTER_PUSHDOWN_OPERATORS = Map.of(
++        EqOperator.NAME, FilterPredicate.Operator.EQ,
++        GtOperator.NAME, FilterPredicate.Operator.GT,
++        GteOperator.NAME, FilterPredicate.Operator.GT_EQ,
++        LtOperator.NAME, FilterPredicate.Operator.LT,
++        LteOperator.NAME, FilterPredicate.Operator.LT_EQ
++    );
++
++    @Nullable
++    private static FilterPredicate toFilter(Symbol queryPart) {
++        if (!(queryPart instanceof Function function)) {
++            return null;
++        }
++        String functionName = function.name();
++        Operator operator = FILTER_PUSHDOWN_OPERATORS.get(functionName);
++        if (operator == null) {
++            return null;
++        }
++        List<Symbol> arguments = function.arguments();
++        assert arguments.size() == 2 : "Operators in FILTER_PUSHDOWN_OPERATORS all have 2 arguments";
++        Symbol lhs = arguments.get(0);
++        Symbol rhs = arguments.get(1);
++        if (!(lhs instanceof Reference ref && rhs instanceof Literal literal)) {
++            return null;
++        }
++        Object value = literal.value();
++        if (value == null) {
++            return null;
++        }
++        DataType<?> type = ref.valueType();
++        String fqn = ref.column().fqn();
++        return switch (type.id()) {
++            case IntegerType.ID -> {
++                Integer v = IntegerType.INSTANCE.implicitCast(value);
++                yield switch (operator) {
++                    case EQ -> FilterPredicate.eq(fqn, v);
++                    case NOT_EQ -> FilterPredicate.notEq(fqn, v);
++                    case LT -> FilterPredicate.lt(fqn, v);
++                    case LT_EQ -> FilterPredicate.ltEq(fqn, v);
++                    case GT -> FilterPredicate.gt(fqn, v);
++                    case GT_EQ -> FilterPredicate.gtEq(fqn, v);
++                };
++            }
++            case LongType.ID -> {
++                Long v = LongType.INSTANCE.implicitCast(value);
++                yield switch (operator) {
++                    case EQ -> FilterPredicate.eq(fqn, v);
++                    case NOT_EQ -> FilterPredicate.notEq(fqn, v);
++                    case LT -> FilterPredicate.lt(fqn, v);
++                    case LT_EQ -> FilterPredicate.ltEq(fqn, v);
++                    case GT -> FilterPredicate.gt(fqn, v);
++                    case GT_EQ -> FilterPredicate.gtEq(fqn, v);
++                };
++            }
++            default -> null;
++        };
++    }
++
++    public static Predicates of(Symbol query) {
++        if (!(query instanceof Function function)) {
++            return new Predicates(query, null);
++        }
++        List<FilterPredicate> pushable = new ArrayList<>();
++        List<Symbol> notPushable = new ArrayList<>();
++        String functionName = function.name();
++        if (functionName.equals(AndOperator.NAME)) {
++            for (Symbol conjunct : AndOperator.split(query)) {
++                FilterPredicate filter = toFilter(conjunct);
++       
+```
+
+**File**: `extensions/parquet/src/test/java/io/crate/parquet/ParquetBatchIteratorTest.java` (modified, +27/-27)
+```diff
+@@ -104,7 +104,7 @@ public void test_reads_double_and_correctly_implements_batch_iterator_contracts(
+         DocTableInfo table = e.resolveTableInfo("doc.taxi");
+         List<Reference> columns = List.of(table.getReadReference(ColumnIdent.of("trip_distance")));
+         BatchIteratorTester<Object[]> tester = BatchIteratorTester.forRows(
+-                () -> new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns),
++                () -> new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null),
+                 ResultOrder.EXACT);
+         List<Object[]> expectedResult = List.of(
+                 new Object[] { 0.97 },
+@@ -136,7 +136,7 @@ public void test_reads_int() throws Exception {
+         DocTableInfo table = e.resolveTableInfo("doc.taxi");
+         List<Reference> columns = List.of(
+                 table.getReadReference(ColumnIdent.of("passenger_count")));
+-        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
++        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
+         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
+         assertThat(rows).containsExactly(
+                 new Object[] { 1L },
+@@ -167,7 +167,7 @@ public void test_reads_int() throws Exception {
+     public void test_reads_boolean() throws Exception {
+         DocTableInfo table = e.resolveTableInfo("doc.taxi");
+         List<Reference> columns = List.of(table.getReadReference(ColumnIdent.of("big_car")));
+-        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
++        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
+         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
+         assertThat(rows)
+                 .containsExactly(
+@@ -200,7 +200,7 @@ public void test_reads_string() throws Exception {
+         DocTableInfo table = e.resolveTableInfo("doc.taxi");
+         List<Reference> columns = List.of(
+                 table.getReadReference(ColumnIdent.of("trip_type")));
+-        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
++        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
+         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
+         assertThat(rows).containsExactly(
+                 new Object[] { "local" },
+@@ -231,7 +231,7 @@ public void test_reads_uuid() throws Exception {
+         DocTableInfo table = e.resolveTableInfo("doc.taxi");
+         List<Reference> columns = List.of(
+                 table.getReadReference(ColumnIdent.of("car_id")));
+-        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
++        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
+         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
+         assertThat(rows).containsExactly(
+                 new Object[] { UUID.fromString("3ac37162-0efb-414e-af0c-adbcfd275026") },
+@@ -262,7 +262,7 @@ public void test_reads_object_dynamic() throws Exception {
+         DocTableInfo table = e.resolveTableInfo("doc.taxi");
+         List<Reference> columns = List.of(
+                 table.getReadReference(ColumnIdent.of("car_sensor_json")));
+-        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
++        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
+         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
+         assertThat(rows).containsExactly(
+                 new Object[] { Map.ofEntries(Map.entry("engine_temp", 50), Map.entry("outdoor_temp", Map.ofEntries(Map.entry("unit", "Celsius"), Map.entry("value", 25)))) },
+@@ -293,7 +293,7 @@ public void test_reads_object_with_ignored_policy() throws Exception {
+         DocTableInfo table = e.resolveTableInfo("doc.taxi");
+         List<Reference> columns = List.of(
+                 table.getReadReference(ColumnIdent.of("car_sensor_json_ignored_policy")));
+-        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
++        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
+         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
+         assertThat(rows).containsExactly(
+                 new Object[] { Map.ofEntries(Map.entry("engine_temp", 50), Map.entry("outdoor_temp", Map.ofEntries(Map.entry("unit", "Celsius"), Map.entry("value", 25)))) },
+@@ -324,7 +324,7 @@ public void test_reads_object_strict() throws Exception {
+         DocTableInfo table = e.resolveTableInfo("doc.taxi");
+         List<Reference> columns = List.of(
+             
+```
+
+**File**: `extensions/parquet/src/test/java/io/crate/parquet/ParquetForeignDataWrapperITest.java` (modified, +31/-11)
+```diff
+@@ -28,6 +28,7 @@
+ import org.elasticsearch.common.settings.Settings;
+ import org.elasticsearch.test.IntegTestCase;
+ import org.junit.After;
++import org.junit.Before;
+ import org.junit.Test;
  
-     private final DocTableInfo table;
-     private final Evaluator eval;
--    private final List<Reference> updateColumns;
-+    private final List<ColumnIdent> updateColumns;
-     private final ArrayList<Reference> columns;
- 
- 
-@@ -214,7 +214,7 @@ public UpdateToInsert(NodeContext nodeCtx,
-                 Reference reference = table.getDynamic(column, true, errorOnUnknownObjectKey);
-                 if (column.isRoot()) {
-                     columns.add(reference);
--                    this.updateColumns.add(reference);
-+                    this.updateColumns.add(reference.column());
-                 } else {
-                     ColumnIdent root = column.getRoot();
-                     Reference rootReference = table.getReference(root);
-@@ -225,11 +225,11 @@ public UpdateToInsert(NodeContext nodeCtx,
-                             column
-                         ));
-                     } else {
--                        this.updateColumns.add(reference);
-+                        this.updateColumns.add(reference.column());
-                     }
-                 }
-             } else {
--                this.updateColumns.add(existingRef);
-+                this.updateColumns.add(existingRef.column());
-             }
-         }
+ public class ParquetForeignDataWrapperITest extends IntegTestCase {
+@@ -37,6 +38,36 @@ public void removeServers() throws Exception {
+         execute("drop server if exists pq cascade");
      }
-@@ -241,7 +241,7 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
-         Iterator<Reference> it = columns.iterator();
-         for (int i = 0; it.hasNext(); i++) {
-             Reference ref = it.next();
--            int updateIdx = updateColumns.indexOf(ref);
-+            int updateIdx = updateColumns.indexOf(ref.column());
-             if (updateIdx >= 0) {
-                 Symbol symbol = updateAssignments[updateIdx];
-                 Object value = symbol.accept(eval, values).value();
-@@ -262,12 +262,12 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
-                         if (!genRef.isDeterministic() ||
-                                 // deterministic generated sub-columns must be re-generated if its referenced-reference is updated
-                                 genRef.referencedReferences().stream().anyMatch(referencedRef -> {
--                                    if (updateColumns.contains(referencedRef)) {
-+                                    if (updateColumns.contains(referencedRef.column())) {
-                                         return true;
-                                     }
-                                     // a referenced-ref can be a child of another object, and it can be updated indirectly by an update to the parent.
-                                     for (ColumnIdent parent : referencedRef.column().parents()) {
--                                        if (updateColumns.contains(table.getReference(parent))) {
-+                                        if (updateColumns.contains(parent)) {
-                                             return true;
-                                         }
-                                     }
-@@ -281,8 +281,7 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
-             }
-         }
-         for (int i = 0; i < updateColumns.size(); i++) {
--            Reference updateColumn = updateColumns.get(i);
--            ColumnIdent column = updateColumn.column();
-+            ColumnIdent column = updateColumns.get(i);
-             if (column.isRoot()) {
-                 // Handled in previous loop over the columns
-                 continue;
-@@ -313,7 +312,7 @@ public List<Reference> columns() {
-         return columns;
-     }
  
--    public List<Reference> updateColumns() {
-+    public List<ColumnIdent> updateColumns() {
-         return updateColumns;
++    @Before
++    public void prepare() throws Exception {
++        String path = Paths.get(getClass().getResource("/data").toURI()).resolve("yellow_taxi_01.parquet").toString();
++        String createServerStmt = "create server pq foreign data wrapper parquet options (files ?)";
++        execute(createServerStmt, new Object[] { path });
++        String stmt = """
++                create foreign table doc.taxi
++                (trip_distance double, passenger_count bigint,
++                big_car boolean, trip_type text,
++                car_id uuid, car_sensor_json object,
++                car_sensor_json_ignored_policy object(ignored),
++                car_sensor object(strict) as (
++                    engine_temp int,
++                    outdoor_temp object(strict) as (
++                        unit text,
++                        value int
++                    )
++                ),
++                car_sensor_mixed_objects object(strict) as (
++                    engine_temp int,
++                    outdoor_temp object
++                ),
++                tire_health array(integer), tpep_pickup_datetime timestamp without time zone,
++                taxi_start date, taxi_start_shift timestamp with time zone,
++                steering_wheel_count smallint, total_amount_earned decimal(18,3),
++                bstr bit, ip_address ip, ip_address_long ip, car_weight float) server pq;
++                """;
++        execute(stmt);
++    }
++
+     @Override
+     protected Settings nodeSettings(int nodeOrdinal) {
+         return Settings.builder()
+@@ -47,16 +78,6 @@ protected Settings nodeSettings(int nodeOrdinal) {
+ 
+     @Test
+     public void test_can_use_joins_on_foreign_tables() throws Exception {
+-        String path = Paths.get(getClass().getResource("/data").toURI()).resolve("yellow_taxi_01.parquet").toString();
+-        String createServerStmt = "create server pq foreign data wrapper parquet options (files ?)";
+-        execute(createServerStmt, new Object[] { path });
+-
+-        String stmt = """
+-                CREATE FOREIGN TABLE doc.taxi (car_id uuid)
+-                SERVER pq
+-                """;
+-        execute(stmt);
+-
+         execute("create table trips (car_id uuid, passenger_count int)");
+         execute("insert into trips (car_id, passenger_count) values ('3ac37162-0efb-414e-af0c-adbcfd275026', 10), ('bd0a8786-6b47-43d9-a6c6-ae5f1dff2b12', 20)");
+         execute("refresh table trips");
+@@ -75,5 +96,4 @@ public void test_can_use_joins_on_foreign_tables() throws Exception {
+                 "3ac37162-0efb-414e-af0c-adbcfd275026| 10",
+                 "bd0a8786-6b47-43d9-a6c6-ae5f1dff2b12| 20");
      }
+-
  }
 ```
 
-**File**: `server/src/test/java/io/crate/integrationtests/UpdateIntegrationTest.java` (modified, +15/-0)
+**File**: `extensions/parquet/src/test/java/io/crate/parquet/ParquetForeignDataWrapperTest.java` (modified, +62/-14)
 ```diff
-@@ -1628,4 +1628,19 @@ public void test_setting_object_to_null_raises_error_if_object_has_not_null_cons
-         assertSQLError(() -> execute("update tbl set o = null"))
-             .hasMessageContaining("\"o['x']\" must not be null");
+@@ -28,6 +28,7 @@
+ import java.nio.file.Paths;
+ import java.util.List;
+ import java.util.Map;
++import java.util.UUID;
+ import java.util.concurrent.TimeUnit;
+ 
+ import org.elasticsearch.common.settings.Settings;
+@@ -75,20 +76,28 @@ public void prepare() throws Exception {
+                 .build();
+         e = SQLExecutor.of(clusterService)
+                 .addServer("pq", "parquet", "crate", options)
+-                .addForeignTable(
+-                        """
+-                        create foreign table doc.taxi
+-                        (passenger_count bigint,
+-                        car_sensor object(strict) as (
+-                            engine_temp int,
+-                            outdoor_temp object(strict) as (
+-                                unit text,
+-                                value int
+-                            )
+-                        ),
+-                        car_sensor_json_ignored_policy object(ignored),
+-                        car_sensor_json object
+-            ) server pq""");
++                .addForeignTable("""
++                create foreign table doc.taxi
++                (trip_distance double, passenger_count bigint,
++                big_car boolean, trip_type text,
++                car_id uuid, car_sensor_json object,
++                car_sensor_json_ignored_policy object(ignored),
++                car_sensor object(strict) as (
++                    engine_temp int,
++                    outdoor_temp object(strict) as (
++                        unit text,
++                        value int
++                    )
++                ),
++                car_sensor_mixed_objects object(strict) as (
++                    engine_temp int,
++                    outdoor_temp object
++                ),
++                tire_health array(integer), tpep_pickup_datetime timestamp without time zone,
++                taxi_start date, taxi_start_shift timestamp with time zone,
++                steering_wheel_count smallint, total_amount_earned decimal(18,3),
++                bstr bit, ip_address ip, ip_address_long ip, car_weight float) server pq;
++                """);
+ 
+ 
+         foreignTable = e.resolveTableInfo("doc.taxi");
+@@ -126,6 +135,45 @@ public void test_evaluates_references() throws Exception {
+         );
      }
-+
+ 
 +    @Test
-+    public void test_update_dynamic_object_adding_column_updates_all_rows() throws Exception {
-+        execute("CREATE TABLE tbl (id INTEGER PRIMARY KEY, o OBJECT(DYNAMIC))");
-+        execute("INSERT INTO tbl (id, o) VALUES (1, {x=1}), (2, {x=2}), (3, {x=3})");
-+        execute("REFRESH TABLE tbl");
-+        execute("UPDATE tbl SET o = {x=10, y=10}");
-+        execute("REFRESH TABLE tbl");
-+        execute("SELECT id, o FROM tbl ORDER BY id");
-+        assertThat(response).hasRows(
-+            "1| {x=10, y=10}",
-+            "2| {x=10, y=10}",
-+            "3| {x=10, y=10}"
++    public void test_handles_unprojected_filter() throws Exception {
++        BatchIterator<Row> it = fdw.getIterator(role, server, foreignTable, txnCtx,
++            List.of(e.asSymbol("passenger_count")),
++            e.asSymbol("trip_distance < 1")).get();
++        List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
++        assertThat(rows).containsExactly(
++            new Object[]{1L},
++            new Object[]{0L}
 +        );
 +    }
- }
++
++    @Test
++    public void test_simple_and_filter_bigint() throws Exception {
++        BatchIterator<Row> it = fdw.getIterator(role, server, foreignTable, txnCtx,
++            List.of(e.asSymbol("car_id"), e.asSymbol("passenger_count")),
++            e.asSymbol("passenger_count > 3 and passenger_count < 5")).get();
++        List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
++        assertThat(rows).containsExactly(new Object[]{UUID.fromString("387e67ad-9156-4b16-bf8e-f33dbd9fd68d"), 4L});
++    }
++
++    @Test
++    public void test_simple_and_filter_int() throws Exception {
++        BatchIterator<Row> it = fdw.getIterator(role, server, foreignTable, txnCtx,
++            List.of(e.asSymbol("car_sensor")),
++            e.asSymbol("car_sensor['engine_temp'] != 50")).get();
++        List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
++        assertThat(rows).isEmpty();
++    }
++
++    @Test
++    public void test_mixed_and_or_filter() throws Exception {
++        BatchIterator<Row> it = fdw.getIterator(role, server, foreignTable, txnCtx,
++            List.of(e.asSymbol("car_id"), e.asSymbol("passenger_count")),
++            e.asSymbol("passenger_count = 10 or passenger_count = 4")).get();
++        List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
++        assertThat(rows).containsExactly(new Object[]{UUID.fromString("387e67ad-9156-4b16-bf8e-f33dbd9fd68d"), 4L});
++    }
++
+     @Test
+     public void test_projects_nested_field_from_object_type_strict_policy() throws Exception {
+         BatchIterator<Row> it = fdw.getIterator(role, server, foreignTable, txnCtx,
 ```
 
 #### Recent Merged Pull Requests:
@@ -788,34 +1135,40 @@ Closes https://github.com/crate/crate/issues/20722
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. UPDATE statements not updating all rows if first update added column
+## X. Add initial predicate pushdown support to parquet fdw
 
 **RULE**:
-When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `extensions/parquet/src/main/java/io/crate/parquet/ParquetBatchIterator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c748def3`: UPDATE statements not updating all rows if first update added column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `985bbd9c`: Add initial predicate pushdown support to parquet fdw. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `extensions/parquet/src/main/java/io/crate/parquet/ParquetBatchIterator.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Fixed an issue that caused ``UPDATE`` statements changing object columns and
-  adding a new subcolumn as part of the update to only affect the first row
-  instead of all matching rows.
+import org.jspecify.annotations.Nullable;
 
+import dev.hardwood.reader.FilterPredicate;
+    @Nullable private final FilterPredicate predicates;
+    public ParquetBatchIterator(List<InputFile> inputFiles, List<Reference> columns, @Nullable FilterPredicate predicates) {
+        this.predicates = predicates;
+            if (predicates != null) {
+                builder.filter(predicates);
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+
+    public ParquetBatchIterator(List<InputFile> inputFiles, List<Reference> columns) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c748def3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `985bbd9c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

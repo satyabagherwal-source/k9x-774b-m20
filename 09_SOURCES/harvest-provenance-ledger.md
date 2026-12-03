@@ -15634,3 +15634,5 @@ Every entry in this ledger must capture:
 | `learn-dom-k-6331d64d` | `project://solidjs-solid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/solidjs-solid-learnings.md` | 2026-12-03T07:55:04.391Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `7259ca8e` | Multi-dimensional audit evidence | 2026-12-03T08:06:26.897Z |
 | `learn-github-vitejs-vite` | `https://github.com/vitejs/vite` | `c126c33a` | Multi-dimensional audit evidence | 2026-12-03T08:06:34.191Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `985bbd9c` | Multi-dimensional audit evidence | 2026-12-03T08:21:27.808Z |
+| `learn-github-webpack-webpack` | `https://github.com/webpack/webpack` | `6d366464` | Multi-dimensional audit evidence | 2026-12-03T08:21:30.881Z |
