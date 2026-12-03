@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T16:25:51.166Z",
-    "lastVerified": "2026-12-03T16:25:51.166Z",
+    "lastChecked": "2026-12-03T16:37:09.579Z",
+    "lastVerified": "2026-12-03T16:37:09.579Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,14 +112,14 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T15:47:00.844Z",
-    "lastVerified": "2026-12-03T15:47:00.844Z",
+    "lastChecked": "2026-12-03T16:37:03.867Z",
+    "lastVerified": "2026-12-03T16:37:03.867Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "53ef0b2d875160d7b4a4a7d7d8316ae88f8653d84def4c08a20b36483aa73a2f",
+    "contentHash": "92f100f1394104460de51cd56f8542cce5c794a4d9361d39e80093c36a5f3fe7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -357,9 +357,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-03T11:34:11.283Z",
+    "lastChecked": "2026-12-03T16:36:51.883Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-03T11:34:11.283Z"
+    "lastVerified": "2026-12-03T16:36:51.883Z"
   },
   "run-llama-llama_index": {
     "name": "run-llama/llama_index",
@@ -381,9 +381,9 @@
   "lapce-lapce": {
     "name": "lapce",
     "officialUrl": "https://github.com/lapce/lapce",
-    "lastChecked": "2026-12-02T14:03:00.759Z",
+    "lastChecked": "2026-12-03T16:36:41.887Z",
     "revisionIdentifier": "fbd06b35",
-    "lastVerified": "2026-12-02T14:03:00.759Z"
+    "lastVerified": "2026-12-03T16:36:41.887Z"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
     "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -4965,9 +4965,9 @@
   "sfu-db-connector-x": {
     "name": "connector-x",
     "officialUrl": "https://github.com/sfu-db/connector-x",
-    "lastChecked": "2026-12-02T19:46:04.985Z",
+    "lastChecked": "2026-12-03T16:36:54.395Z",
     "revisionIdentifier": "df5ccf38",
-    "lastVerified": "2026-12-02T19:46:04.985Z"
+    "lastVerified": "2026-12-03T16:36:54.395Z"
   },
   "hf-google-cellgemma-e4b": {
     "name": "google/cellgemma-e4b",
@@ -5954,9 +5954,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-02T21:08:18.138Z",
+    "lastChecked": "2026-12-03T16:36:49.376Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-02T21:08:18.138Z"
+    "lastVerified": "2026-12-03T16:36:49.376Z"
   },
   "olric-data-olric": {
     "name": "olric",
@@ -12120,5 +12120,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-reflection-beam-1.0-501b-a23b": {
+    "name": "reflection/Beam-1.0-501B-A23B",
+    "officialUrl": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T16:36:44.680Z",
+    "lastVerified": "2026-12-03T16:36:44.680Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
+    "contentHash": "8a4045cb619b0720f6114400aadf19f51ba65d5231382af2335c054dd6760e7b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "alejandrobujan-tendedero": {
+    "name": "tendedero",
+    "officialUrl": "https://github.com/alejandrobujan/tendedero",
+    "lastChecked": "2026-12-03T16:36:47.228Z",
+    "revisionIdentifier": "483e54ba",
+    "lastVerified": "2026-12-03T16:36:47.228Z"
   }
 }

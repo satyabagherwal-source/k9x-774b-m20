@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T16:25:47.385Z",
+  "last_updated": "2026-12-03T16:37:05.646Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "53ef0b2d875160d7b4a4a7d7d8316ae88f8653d84def4c08a20b36483aa73a2f",
-      "verified_at": "2026-12-03T15:47:02.359Z",
+      "content_hash": "92f100f1394104460de51cd56f8542cce5c794a4d9361d39e80093c36a5f3fe7",
+      "verified_at": "2026-12-03T16:37:05.645Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:47:02.359Z"
+      "last_updated": "2026-12-03T16:37:05.645Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -13881,14 +13881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-      "content_hash": "e77eea094a7cee5d24ce791316c2c43c540458d8a839f956ccdc0ffbdf471cee",
-      "verified_at": "2026-11-28T19:53:56.554Z",
+      "content_hash": "8a4045cb619b0720f6114400aadf19f51ba65d5231382af2335c054dd6760e7b",
+      "verified_at": "2026-12-03T16:36:45.770Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T19:53:56.554Z"
+      "last_updated": "2026-12-03T16:36:45.770Z"
     },
     "webrecorder/pywb": {
       "repository": "webrecorder/pywb",

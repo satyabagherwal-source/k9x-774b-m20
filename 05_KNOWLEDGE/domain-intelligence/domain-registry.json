@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T16:25:54.820Z",
+  "last_updated": "2026-12-03T16:37:14.201Z",
   "total_records": 3242,
   "domains": {
     "A": {
@@ -9975,8 +9975,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b32ab0d7fbd287d948589ff16a4e1beeb479a790f4536b2bd24246630c9f83c3",
-      "created_at": "2026-12-03T14:41:09.792Z"
+      "content_hash": "ef3ae269074450894221865964b8b176aeace7a77293857285d63e538d2e9bbc",
+      "created_at": "2026-12-03T16:37:14.201Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -19277,8 +19277,8 @@
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "6cce6783768bf9273982d4a729d108cabc562a0d95da58bc53b19cb62a8945ba",
-      "created_at": "2026-11-30T20:34:59.430Z"
+      "content_hash": "1b99e5f531e0c286a92671cafd6113a5d6c3666beb917bc87689bc76dd06f734",
+      "created_at": "2026-12-03T16:37:06.378Z"
     },
     "DOM-D-11540386": {
       "record_id": "DOM-D-11540386",
@@ -23187,8 +23187,8 @@
       "title": "Technical Construction Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-learnings-technical-construction-intelligence-dathere-qsv-learnings-.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "d280771929a9a70482e513a75055e192153f47c8b547ef1daaf07c25ea6c248e",
-      "created_at": "2026-11-30T20:35:43.318Z"
+      "content_hash": "3939b04f35174b6b10c6f63f473c018ca86d1e90d728409cb46c79b439de51a2",
+      "created_at": "2026-12-03T16:37:12.642Z"
     },
     "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant",
@@ -29042,8 +29042,8 @@
       "title": "Research & Knowledge Intelligence: reflection/Beam-1.0-501B-A23B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-research-knowledge-intelligence-reflection-beam.md",
       "repository": "reflection/Beam-1.0-501B-A23B",
-      "content_hash": "44aa14b8ab778d1fcac1145a38a90ae758aacae00ae23c509596ffd95cb26ed2",
-      "created_at": "2026-11-28T19:53:56.826Z"
+      "content_hash": "f2b4e65dee3059e2ae1001e37bf4372979fb112a7d13f14a92eed1dbcf99dfb7",
+      "created_at": "2026-12-03T16:36:46.155Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants",
@@ -29078,8 +29078,8 @@
       "title": "Research & Knowledge Intelligence: hf-reflection-beam-1.0-501b-a23b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-learnings-research-knowledge-intelligence-hf-re.md",
       "repository": "hf-reflection-beam-1.0-501b-a23b-learnings",
-      "content_hash": "d0ebcd655d154bdb3af399804066ae99c14591ef30dc387a66b68254723b91a7",
-      "created_at": "2026-11-28T19:54:09.599Z"
+      "content_hash": "411872c8fd060e908e28cc140ff96198bd75de0cab62165d773ab46a52aa1752",
+      "created_at": "2026-12-03T16:37:10.261Z"
     },
     "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea": {
       "record_id": "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea",

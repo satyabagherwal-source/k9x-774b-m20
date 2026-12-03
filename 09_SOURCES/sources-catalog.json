@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "96386940",
+    "sourceVersion": "cd7ded4d",
     "license": "NOASSERTION",
-    "contentHash": "53ef0b2d875160d7b4a4a7d7d8316ae88f8653d84def4c08a20b36483aa73a2f",
-    "lastHarvestedAt": "2026-12-03T15:47:02.349Z",
+    "contentHash": "92f100f1394104460de51cd56f8542cce5c794a4d9361d39e80093c36a5f3fe7",
+    "lastHarvestedAt": "2026-12-03T16:37:05.634Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -9225,8 +9225,8 @@
     "sourceUrl": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
     "sourceVersion": "hf-reflection-beam-1.0-501b-a23b",
     "license": "Open-Source",
-    "contentHash": "e77eea094a7cee5d24ce791316c2c43c540458d8a839f956ccdc0ffbdf471cee",
-    "lastHarvestedAt": "2026-11-28T19:53:56.545Z",
+    "contentHash": "8a4045cb619b0720f6114400aadf19f51ba65d5231382af2335c054dd6760e7b",
+    "lastHarvestedAt": "2026-12-03T16:36:45.759Z",
     "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b"
   },
   "webrecorder-pywb": {

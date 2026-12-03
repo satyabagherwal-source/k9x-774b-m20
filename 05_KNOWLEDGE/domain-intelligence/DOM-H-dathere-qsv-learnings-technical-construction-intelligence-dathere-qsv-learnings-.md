@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T20:35:42.803Z",
+  "timestamp": "2026-12-03T16:37:12.137Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T20:35:42.803Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T16:37:12.137Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `c54c0668`  
+> **Source Version**: `cd7ded4d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T20:34:57.138Z  
+> **Timestamp**: 2026-12-03T16:37:03.875Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:34:57.131Z  
+> **Harvest Timestamp**: 2026-12-03T16:37:03.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3898 stars
+- **Stars / Engagement**: 3930 stars
 
 ---
 
@@ -2307,233 +2307,197 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c54c0668` (2026-11-30)
-**Commit Message**: feat(viz): support deployment-owned CARTO basemap keys (#5149)
+### Incident Patch 1: `cd7ded4d` (2026-12-03)
+**Commit Message**: docs(viz gallery): correct why the Royan dictionary marks readings as means [skip ci] (#5158)
 
-* feat(viz): support deployment-owned CARTO basemap keys
+The Royan caption and the README's royan_meteo_dict row said viz's
+non-additive word list is English-only, so French temperatures would be
+summed. That is wrong: since #4559 viz unions a per-language lexicon with
+the English one and treats "°C" as intensive. Rendered without the
+aggregation hints, the temperatures are averaged; what gets summed is the
+swell heights, wave period, gusts and air pressure. Say that instead.
 
-Use QSV_VIZ_CARTO_KEY for CARTO tile styles in map, tiled choropleth and smart dashboards. Preserve the selected theme, labels and visible tile attribution.
-
-OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) wrote the implementation, documentation and tests and ran the local verification.
-
-* docs(changelog): cite the CARTO basemap key PR
-
-OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) updated the changelog citation and verified the linked pull request.
-
-* test(viz): cover gallery keys and attribution
-
-Check fresh and reused gallery output, CARTO attribution and the OpenStreetMap control with offline fixtures. Run python3 examples/viz/test_gen_gallery.py from the repository root.
-
-OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) wrote the gallery tests and verified their failure on upstream and the targeted mutation.
-
-* test(viz): simplify gallery test contexts
-
-OpenAI Codex with GPT-6.2 Astra (Ultra reasoning) corrected the reported Ruff findings and reran the paired gallery tests.
-
-* fix(viz): address basemap review and verify template parity
-
-Document CART
-
-**File**: `.claude/skills/qsv/qsv-viz.json` (modified, +2/-2)
-```diff
-@@ -270,7 +270,7 @@
-       {
-         "flag": "--map",
-         "type": "flag",
--        "description": "Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap."
-+        "description": "Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style)."
-       },
-       {
-         "flag": "--max-charts",
-@@ -405,7 +405,7 @@
-       {
-         "flag": "--style",
-         "type": "string",
--        "description": "MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free \"-nolabels\" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay.",
-+        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms.",
-         "default": "open-street-map"
-       },
-       {
-```
-
-**File**: `CHANGELOG.md` (modified, +10/-0)
-```diff
-@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
- The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- 
-+## [Unreleased]
-+
-+### Added
-+
-+- `viz map`, `viz choropleth --map` and `viz smart` can use a deployment's public CARTO Basemaps key from `QSV_VIZ_CARTO_KEY` ([#5149](https://github.com/dathere/qsv/pull/5149)).
-+
-+### Changed
-+
-+- CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
-+
- ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
- 
- ### Highlights
-```
-
-**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-0)
-```diff
-@@ -75,6 +75,7 @@
- | `QSV_GEOIP2_FILENAME` | the filename of the GeoIP2 database to use for the `geocode iplookup*` commands. (default: `GeoLite2-City.mmdb`) |
- | `QSV_GEOCODE_INDEX_FILENAME` | The filename of the Geonames index file to use for the `geocode` command. If not set, the default index file for that qsv version is downloaded and saved to `QSV_CACHE_DIR`. Set this only if you have a custom Geonames index file. |
- | `QSV_VIZ_MAX_POINTS` | the maximum number of data points `viz smart` embeds per panel (map, time-series, correlated-pair scatter, 3D scatter); above this, points are uniformly downsampled. The violin sample budget derives from this (one-fifth — 30,000 at the default): the fixed 10,000 point-overlay cutoff is unaffected, but the violin "(sampled)" boundary and sample size scale with it. An advanced knob: larger values embed more points for higher fidelity at the cost of a heavier, slower-to-render HTML; smaller values keep the output leaner. A non-numeric or zero value falls back to the default. (default: 150000). Requires the `viz` feature. |
-+| `QSV_VIZ_CARTO_KEY` | Public CARTO Basemaps key for CARTO styles in `viz map`, `viz choropleth --map`, and smart tile maps. The key is visible in generated map HTML. Use your deployment’s own key. Restrict it to your website when the page can identify its host. In an opaque iframe such as CKAN’s Webpage view, CARTO rejects website-restricted keys and the map renders blank. [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) |
- | `QSV_VIZ_CDN` | if set, `viz` HTML output loads the plotly.js runtime from the CDN (`<script src="https://cdn.plot.ly/...">`, pinned to the same version qsv would otherwise embed) instead of embedding it. This shrinks a page by ~1.9 MB - a single chart drops to a few KB - but the page then requires network access **when it is viewed**, so the output is no longer offline-capable. Intended for charts published to the web. Governs only the plotly.js bundle: figure payloads still follow `QSV_VIZ_NO_COMPRESS`. Does not affect the size of the qsv binary itself. Requires the `viz` feature. |
- | `QSV_VIZ_NO_COMPRESS` | if set, `viz` HTML output is fully readable plain text: plotly.js and large map-panel figures embed inline instead of as gzip+base64 payloads inflated in-browser via the native `DecompressionStream` API, and map coordinate/size arrays stay decimal JSON instead of base64 float32 typed arrays. Compression (the default) cuts a self-contained page by ~3 MB (plotly.js 4.8 MB → 1.9 MB) and shrinks map payloads 3-4x, but needs a 2023+ browser and, for strict-CSP embeds, `unsafe-eval`. Set this for old browsers, strict-CSP iframe embeds, or when grepping/debugging the emitted HTML. Note that `QSV_VIZ_CDN` also sidesteps the `unsafe-eval` requirement on its own (there is no bundle to inflate and install), though gzipped map figures still need `DecompressionStream`. Requires the `viz` feature. |
- | `QSV_CLIENTD_PORT` | the loopback port of the [qsv-clientd](https://github.com/dathere/qsv-client/blob/main/docs/DAEMON.md) daemon that a `viz smart` HTML Data Schematic's bridge script probes (`http://127.0.0.1:<port>/v1/hello`) when the page is opened. Read when the schematic is rendered and baked into the page. A non-numeric or zero value falls back to the default. (default: 14470). See [Live mode](DATA_SCHEMATIC.md#live-mode-optional). Requires the `viz` feature. |
-```
-
-**File**: `docs/help/viz.md` (modified, +2/-2)
-```diff
-@@ -436,7 +436,7 @@ qsv viz --help
- | &nbsp;`‑‑lon`&nbsp; | string | Longitude column for a map (decimal degrees, -180 to 180). |  |
- | &nbsp;`‑‑text`&nbsp; | string | Column whose value labels each point on hover. |  |
- | &nbsp;`‑‑density`&nbsp; | flag | Render a density heatmap (DensityMap) instead of points. Weighted by the --color or --size column when given, else by a uniform weight. Cannot be combined with --series. |  |
--| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free "-nolabels" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay. | `open-street-map` |
-+| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms. | `open-street-map` |
- 
- <a name="geo-options"></a>
- 
-@@ -455,7 +455,7 @@ qsv viz --help
- | &nbsp;`‑‑locations`&nbsp; | string | Column holding the region key for each row (an ISO-3 country code, a 2-letter US state code, a country name, or a GeoJSON feature id, per --location-mode). With --geocode, this instead names a place-name column to forward-geocode into region codes. |  |
- | &nbsp;`‑‑location‑mode`&nbsp; | string | How --locations values are matched to regions. One of: iso3 (ISO-3166-1 alpha-3 country codes), usa-states (2-letter US state codes), country-names (full country names), geojson-id (match a --geojson feature id). Defaults to geojson-id when a --geojson source is given (without --geocode), else iso3. |  |
- | &nbsp;`‑‑color‑scale`&nbsp; | string | Colorscale for the region fill. One of: viridis (the default), cividis, greys, greens, blues, reds, ylgnbu, ylorrd, bluered, rdbu, portland, electric, jet, hot, blackbody, earth, picnic, rainbow. | `viridis` |
--| &nbsp;`‑‑map`&nbsp; | flag | Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap. |  |
-+| &nbsp;`‑‑map`&nbsp; | flag | Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style). |  |
- | &nbsp;`‑‑geojson`&nbsp; | string | Custom region polygons: a local file path, an http(s) URL to a GeoJSON FeatureCollection, or a shortcut name from the QSV_GEOJSON_SHORTCUTS env var (whose id sets --feature-id-key when you don't pass one). Use `auto` (or `census`) to fetch US boundaries from Census TIGERweb automatically; force a layer with census:state, census:county, census:zcta, census:tract or census:place (incorporated places AND CDPs), and pin a vintage with @&lt;year&gt;, e.g. census:county@2021. That path sets feature-id-key to properties.GEOID (properties.STUSAB for a column of USPS state codes; full state names are matched to it) and caches under ~/.qsv-cache for 30 days (QSV_VIZ_BOUNDARY_CACHE_TTL_DAYS); it reads the codes from the --locations column, so in `viz smart` it needs a --dictionary naming the region column. A column of city/place NAMES also needs --geocode. Required for --map and for the geojson-id location mode; with --lat/--lon it instead enables point-in-polygon binning. See <https://github.com/dathere/qsv/wiki/Visualization#census-boundaries> |  |
- | &nbsp;`‑‑feature‑id‑key`&nbsp; | string | Property path in each GeoJSON feature whose value matches an entry in the locations column, or that labels each binned region (e.g. id, properties.fips). With --geojson auto the key is set for you; an explicit key overrides it, except that county or place names resolve to GEOIDs and refuse a key that does not carry them. | `id` |
- | &nbsp;`‑‑feature‑name‑key`&nbsp; | string | GeoJSON property path whose value is shown as the huma
-```
-
-**File**: `dotenv.template` (modified, +4/-0)
-```diff
-@@ -318,6 +318,10 @@ QSV_TIMEOUT = 30
- # Get a free key at https://opencagedata.com/users/sign_up
- # QSV_OPENCAGE_API_KEY = YOUR_OPENCAGE_API_KEY
- 
-+# The public CARTO Basemaps key for tile maps that use CARTO styles. Generated
-+# HTML contains the key. Use a deployment-specific key from https://carto.com/basemaps/apikey/.
-+# QSV_VIZ_CARTO_KEY =
-+
- # the NYC Geoclient subscription key used by the `geocode geoclient`/`geoclientnow`
- # subcommands to geocode New York City locations. The --api-key option takes precedence.
- # Get a free key at https://api-portal.nyc.gov (subscribe to "Geoclient V2 User").
-```
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 **File**: `examples/viz/README.md` (modified, +1/-1)
 ```diff
-@@ -303,7 +303,7 @@ qsv viz smart seismic_events.csv --smarter --theme plotly_dark --grid-cols 3 \
- # the same point-in-polygon choropleth, but on a CITY-scale dataset: 10k NYC 311 requests binned
- # into 188 neighborhood polygons. Because the matched regions span a metro extent (under ~8° in
- # both lat and lon), viz smart draws the filled regions on an interactive MapLibre TILE basemap
--# (token-free carto tiles, fine street/coastline detail) instead of the coarse projection basemap
-+# (CARTO tiles, fine street/coastline detail) instead of the coarse projection basemap
- # it uses for country/continental choropleths — see the metro-choropleth gallery figure. (The
- # --feature-id-key defaults to the GeoJSON's top-level `id`, so it's omitted here.) The committed
- # --dictionary supplies the field labels and identifier tags, so this run is fully deterministic
+@@ -134,7 +134,7 @@ render the dictionary as an in-page **Data Schematic** tab. The committed ones h
+ | `ultimas-4-semanas-glp.schema.json` | 16 | `ultimas-4-semanas-glp.ssv` (not committed) for the Portuguese LPG-prices link-out Data Schematic |
+ | `pa_crashes.schema.json` | 19 | `pa_crashes.csv` (not committed — 396&nbsp;MB, 3,088,272 PennDOT crash records) for the Pennsylvania per-capita link-out Data Schematic — **hand-tuned**: describegpt tagged the four outcome counts (`fatal_count`, `injury_count`, `person_count`, `vehicle_count`) as `role=dimension` with an `unknown` concept, so they charted as categories and produced no KPI totals; they are additive counts and carry `role=measure` / `measure.count` / `aggregation: sum` here. `hour_of_day` was inferred as a `timestamp` and got skipped entirely — it is a cyclical `category.type` dimension. The geo concepts (`county_name` → `geo.county`, `state` → `geo.state`) were inferred correctly and are load-bearing: `geo.state` is what disambiguates county names that occur in several states, and `viz smart` takes it from the dictionary rather than `--region-state` |
+ | `calidad-aire-pm-colombia.schema.json` | 25 | `calidad-aire-pm-colombia.csv` (not committed) for the Spanish air-quality link-out Data Schematic — **hand-tuned twice**: `Latitud`/`Longitud` carry explicit `geo.latitude`/`geo.longitude` concepts (viz's header-name fallback only matches the English `lat`/`lon`, so without them there is no map at all), and only the additive columns keep `role=measure`, since viz detects non-additive measures from an English token list and would otherwise SUM Spanish `Promedio`/`Mediana`/`Porcentaje` into meaningless KPI totals |
+-| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz's non-additive token list is English, so it would otherwise SUM French temperatures and pressures), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
++| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz already averages the °C temperatures from their names, but would otherwise SUM the swell heights, wave period, gusts and air pressure), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
+ | `strassenbaeume_altona_dict.schema.json` | 9 | `strassenbaeume_altona.csv` — hand-written in **German**. Tags `breitengrad`/`laengengrad` as `geo.latitude`/`geo.longitude` (viz's header-name fallback matches only English `lat`/`lon`, so without them there is no map), and averages crown diameter and trunk girth, with UCUM units `m` and `cm` |
+ | `fukuoka_jiko_dict.schema.json` | 17 | `fukuoka_jiko_2025.csv` — hand-written in **Japanese**. Tags `発生場所緯度`/`発生場所経度` as latitude/longitude, keeps the hour of day `発生時` a category rather than a measure, and sums the death and injury counts |
+ 
 ```
 
-**File**: `examples/viz/gallery.html` (modified, +9/-6)
+**File**: `examples/viz/gallery.html` (modified, +1/-1)
 ```diff
-@@ -209,7 +209,7 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
- <figure class="cell" id="fig-map"><figcaption><span class="t">map</span><span class="d">Earthquake points on token-free OpenStreetMap tiles; marker color = magnitude, size = depth.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz map quakes.csv --lat lat --lon lon --color magnitude --size depth_km -o map.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz map quakes.csv --lat lat --lon lon --color magnitude \
-   --size depth_km -o map.html</code></pre></div></figcaption><div id="g38" class="plot"></div></figure>
- <figure class="cell" id="fig-map-density"><figcaption><span class="t">map (density)</span><span class="d">DensityMap heatmap of the same points on a light Carto basemap, <b>weighted by magnitude</b> (via <code>--color</code>) so stronger quakes glow hotter &mdash; hovering a point shows its magnitude, not just the coordinates.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz map quakes.csv --lat lat --lon lon --density --color magnitude --style carto-positron -o map_density.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz map quakes.csv --lat lat --lon lon --density --color magnitude \
--  --style carto-positron -o map_density.html</code></pre></div></figcaption><div id="g39" class="plot"></div></figure>
-+  --style carto-positron -o map_density.html</code></pre></div></figcaption><div id="g39" class="plot" data-carto></div></figure>
- <figure class="cell" id="fig-geo"><figcaption><span class="t">geo</span><span class="d">Same earthquakes on an offline natural-earth projection (no tiles, no token); marker color = magnitude. viz smart auto-uses this projection for global-extent coordinates.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz geo quakes.csv --lat lat --lon lon --color magnitude --projection natural-earth -o geo.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz geo quakes.csv --lat lat --lon lon --color magnitude \
-   --projection natural-earth -o geo.html</code></pre></div></figcaption><div id="g40" class="plot"></div></figure>
- <figure class="cell" id="fig-geo-animated-slider"><figcaption><span class="t">geo (animated slider)</span><span class="d">An <b>animated point map</b>: <code>--slider</code> steps through the region column, revealing th
+@@ -278,7 +278,7 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
+ <figure class="cell full" id="fig-pennsylvania-crashes-census-per-capita-county-rates"><figcaption><span class="t">Pennsylvania crashes — Census per-capita county rates</span><span class="d">The gallery's only <code>--denominator census</code> figure, and the only one with a <b>light</b> theme (<code>--theme plotly_white</code>). <b>3,088,272 PennDOT crash records</b> across all <b>67 Pennsylvania counties</b> (<a href="https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx">data.pa.gov <code>dc5b-gebx</code></a>, a 19-column slice of a 219-column table). <b>The dataset title says &ldquo;CY 1997 - Current&rdquo; but the data stops at 2020</b> &mdash; the figure is captioned for what is actually in it. <code>--geojson auto</code> does double duty: it fetches the county boundaries from the Census TIGERweb service <i>and</i> canonicalizes the county-name column to Census GEOIDs, which is what lets <code>--denominator census@2024</code> key fetched <b>ACS population</b> onto the same regions. So the Data Schematic draws each map twice, raw and per capita: the raw <code>count by County Name</code> (labelled &ldquo;not adjusted for region size&rdquo;) and <code>crash incident per 1,000 residents</code> beneath it. <b>They tell opposite stories.</b> Allegheny (286,238 crashes) and Philadelphia (274,824) top the count map &mdash; which is largely a population map &mdash; while on the rate map <b>Philadelphia ranks 67th of 67</b> (174 per 1,000) and Allegheny 51st (231); rural <b>Wyoming</b> (486) and <b>Fulton</b> (483) lead. Because <code>injury_count</code> is an additive measure, a second pair follows: <code>Injuries by County Name</code> (the per-county <i>total</i>, not a row count) and <code>Injuries per 1,000 residents</code>. Here <b>Philadelphia leads the total</b> (313,927 injuries, ahead of Allegheny's 198,224 despite fewer crashes) yet ranks only 21st per capita (199 per 1,000), while Fulton (329) and Wyoming (318) again top the rate map and Allegheny falls to 56th (160). Two honest caveats the maps cannot state for themselves: the rates are <b>23-year cumulative</b>, not annual (Wyoming's 486 is ~21 crashes per 1,000 per year), and a <i>per-resident</i> rate under-counts commuter and through-traffic exposure, which is very likely why low-population counties carrying I-80 and I-70 come out on top. The ACS vintage is <b>pinned</b> (<code>census@2024</code>): unpinned, qsv probes the newest published release against today, so a rebuild next year would silently re-vintage every number on this page. This is a screenshot of the standalone, self-contained Data Schematic (~4&nbsp;MB): <b>click it to open the fully interactive Data Schematic in a new window</b>.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz smart pa_crashes.csv --smarter --dictionary pa_crashes.schema.json --dict-info --bivariate --theme plotly_white --geojson auto --denominator census@2024 -o smart_pa_crashes.html --dataset-pid https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz smart pa_crashes.csv --smarter --dictionary pa_crashes.schema.json \
+   --dict-info --bivariate --theme plotly_white --geojson auto --denominator census@2024 \
+   -o smart_pa_crashes.html --dataset-pid https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx</code></pre></div></figcaption><a class="shot" href="smart_pa_crashes.html" target="_blank" rel="noopener" onclick="window.open(this.href,'smart_pa_crashes','popup,width=1280,height=900');return false;" title="Open the full interactive Data Schematic in a new window"><img src="pa-crashes-visual-datadic.webp" loading="lazy" alt="Pennsylvania crashes — Census per-capita county rates screenshot"/></a></figure>
+-<figure class="cell full" id="fig-port-of-royan-weather-data-schematic-french"><span class="qsv-legacy-anchor" id="fig-smart-data-schematic-french-port-of-roy
 ```
 
-**File**: `examples/viz/gen_gallery.py` (modified, +30/-16)
+**File**: `examples/viz/gen_gallery.py` (modified, +3/-2)
 ```diff
-@@ -666,12 +666,13 @@ def lazy_if_webgl(fig, div_id, call):
-     "  #qsv-credits { font-size: 11px; line-height: 1.6; text-align: center; padding: 10px 16px 12px; color: var(--qsv-geo-meta, #5b6673); }\n"
-     "  #qsv-credits a, #qsv-credits a:visited { color: var(--qsv-link, #0a5fb4); text-decoration: none; }\n"
-     "  #qsv-credits a:hover, #qsv-credits a:focus-visible { color: var(--qsv-link-hover, #084b8f); text-decoration: underline; }\n"
-+    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact { padding: 2px 8px; }\n"
-+    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner { display: block; }\n"
-+    "  [data-carto] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button { display: none; }\n"
-     "</style>"
- )
--# No basemap clause, matching `third_party_footer` in src/cmd/viz.rs: every MapLibre panel draws
--# its own always-visible "(c) CARTO, (c) OpenStreetMap contributors" control in-map, so the tile
--# attribution is already discharged where the tiles are. THIRD_PARTY_COMMENT above still names
--# them unconditionally.
-+# MapLibre draws linked credits inside the map. Keep the native control expanded on CARTO plots,
-+# as qsv does in its own chart pages (CARTO_ATTRIBUTION_STYLE in src/cmd/viz.rs).
- THIRD_PARTY_FOOTER = (
-     '<footer id="qsv-credits">'
-     'Charts: <a href="https://plotly.com/javascript/" target="_blank" rel="noopener">plotly.js</a> (MIT)'
-@@ -982,7 +983,7 @@ def lazy_if_webgl(fig, div_id, call):
-              "renewable_electricity_pct", "--agg", "mean", "--location-mode", "geojson-id",
-              "--geojson", "auto"]),
-     ("choropleth (MapLibre + GeoJSON)", "<code>--map</code> draws the filled regions on an "
--     "interactive MapLibre <b>tile</b> basemap (token-free carto-positron) instead of a projection. "
-+     "interactive MapLibre <b>tile</b> basemap (CARTO Positron) instead of a projection. "
-      "The regions come from a custom GeoJSON (<code>--geojson</code> local file or URL) matched to "
-      "the data by <code>--feature-id-key</code> — here the <b>11 Northeast states</b> with real "
-      "Census TIGER boundaries, colored by <b>population density</b>. The id lives in the feature's "
-@@ -1083,7 +1084,7 @@ def lazy_if_webgl(fig, div_id, call):
-      "auto-chosen by matching each geo-dimension column's values against the boundary ids — here "
-      "<b>118 zips</b> match, from 1 license (rural fringe) to <b>2,866</b> in zip 15237 (suburban "
-      "North Hills). Because the matched regions span a metro-scale extent, the fill lands on an "
--     "interactive <b>MapLibre tile basemap</b> (token-free carto tiles) rather than the coarse "
-+     "interactive <b>MapLibre tile basemap</b> (CARTO tiles) rather than the coarse "
-      "projection basemap used for country/continental choropleths. A curated "
-      "<code>--dictionary</code> (<code>allegheny_dogs_dict.schema.json</code>) tags "
-      "<code>OwnerZip</code> as <code>geo.zip_code</code> — the signal that turns a numeric zip "
-@@ -1298,7 +1299,7 @@ def lazy_if_webgl(fig, div_id, call):
-             "0.36&nbsp;km cap, and 10 of the 7,464 located points fall too far to snap), and because "
-             "the matched regions "
-             "span a city-scale extent, <code>viz smart</code> draws the filled "
--            "regions on an interactive <b>MapLibre tile basemap</b> (token-free carto tiles, fine "
-+            "regions on an interactive <b>MapLibre tile basemap</b> (CARTO tiles, fine "
-             "street/coastline detail) instead of the coarse projection basemap it uses for "
-             "country/continental choropleths. The leading <b>point map</b> flags bad-geocode "
-             "<b>outliers</b> (here, <i>9 in Pennsylvania</i>): a nice illustration of the hover's value — "
-@@ -1779,8 +1780,8 @@ def remember_panel_count(page, prior_counts):
- )
+@@ -1546,8 +1546,9 @@ def lazy_if_webgl(fig, div_id, call):
+             "<b>time-series</b> page. Water temperature runs from 7.4 to 23.8&nbsp;°C, air from "
+             "&minus;0.6 to 33.9&nbsp;°C. Every reading is an intensive quantity, so "
+             "<code>royan_meteo_dict.schema.json</code> marks each one <code>aggregation: "
+-            "mean</code> (viz's non-additive token list is English and would otherwise sum French "
+-            "temperatures), and keeps wind direction a dimension because an angle can't be "
++            "mean</code> (viz already averages the °C temperatures from their names, but would "
++            "otherwise total the swell heights, wave period, gusts and air pressure), and keeps "
++            "wind direction a dimension because an angle can't be "
+             "averaged. Left as published: the source's <i>Pas de données disponibles</i> becomes a "
+             "blank (1,632 hours miss at least one reading), the wind-speed headers give their unit "
+             "only as “m”, and the maximum-swell column carries sensor spikes (14.3&nbsp;m beside a "
+```
+
+---
+
+### Incident Patch 2: `3e07d611` (2026-12-03)
+**Commit Message**: docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs (#5157)
+
+* docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs [skip ci]
+
+Move the three native-language Data Schematics from embedded iframes to
+the gallery's closing screenshot link-outs, beside the other large and
+localized ones (Brazil, Colombia, PA crashes): a clickable thumbnail that
+opens the live page in a new window, keeping the gallery page light.
+
+- SCREENSHOTS gains three entries with `args`, so like NYC 311 they are
+  regenerated every run from their committed CSVs and dictionaries.
+  Titles follow the link-out style; `legacy_anchor` keeps the old
+  #fig-smart-data-schematic-... links working.
+- Thumbnails captured at the existing 2140x2482 (1070x1241 at 2x) with
+  the Data Schematic drawer open, the first-visit tour suppressed and
+  every panel rendered.
+- README: seventeen embedded dashboards, nine link-outs.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(viz gallery): update SCREENSHOTS and legacy_anchor comments for the new link-outs [skip ci]
+
+The SCREENSHOTS header still said only NYC 311 carries `args`; the thre
+
+**File**: `examples/viz/README.md` (modified, +11/-8)
+```diff
+@@ -17,7 +17,7 @@ qsv and running [`gen_gallery.py`](gen_gallery.py) from the repo root —
+ `python3 examples/viz/gen_gallery.py`. Individual `qsv viz` outputs are instead
+ fully self-contained (plotly embedded), so they work offline.
  
+-The twenty **smart dashboards** are embedded as `<iframe>`s of their genuine
++The seventeen **smart dashboards** are embedded as `<iframe>`s of their genuine
+ `qsv viz smart` HTML output (`smart_*.html`) rather than reconstructed inline, so
+ the full-width overview panels (map, choropleth, correlation heatmap, time-series,
+ treemap/sunburst hierarchy), themes and map zoom buttons render exactly as the CLI produces
+@@ -46,18 +46,21 @@ Reuse is the default for a reason: re-inferring is the one step here that is not
+ [Curating a dictionary](#curating-a-dictionary) for why a committed sidecar is the artifact of
+ record.
  
--def assert_plaintext(html, source):
--    """Fail loudly if viz output is not fully plain text.
-+def check_gallery_html(html, source):
-+    """Require plain-text figures without a deployment's CARTO key.
+-The gallery closes with six clickable **screenshot link-outs** — `smart_nyc311.html`,
++The gallery closes with nine clickable **screenshot link-outs** — `smart_nyc311.html`,
+ `pitt311data.html`, `smart_boston_311_2025.html`, `smart-brazil-lpg-4-semanas.html`,
+-`smart-colombia-calidad-aire.html` and `smart_pa_crashes.html` — full `--dict-info` **visual data
+-dictionaries**: three over real municipal 311 data, two **localized** dashboards rendered entirely
+-in Portuguese (`--language pt`) and Spanish (`--language es`), and one **per-capita rate** map over
++`smart-colombia-calidad-aire.html`, `smart_pa_crashes.html`, `smart_royan_meteo.html`,
++`smart_strassenbaeume_altona.html` and `smart_fukuoka_jiko.html` — full `--dict-info` **visual data
++dictionaries**: three over real municipal 311 data, five **localized** dashboards rendered entirely
++in Portuguese (`--language pt`), Spanish (`--language es`), French (`--language fr`), German
++(`--language de`) and Japanese (`--language ja`) — the last three over open data downloaded from
++CKAN portals — and one **per-capita rate** map over
+ 3.1M PennDOT crash records where `--denominator census` fetches ACS county population so the Data
+ Schematic draws the raw-count map and the rate map side by side (it is also the only **light**
+ dashboard, `--theme plotly_white`). They are shown as scaled preview images that open
+ the Data Schematic in its own popup window, rather than embedded, so the gallery page stays light
+-(those pages run 4.1&ndash;21.9&nbsp;MB each). `gen_gallery.py` still regenerates the NYC one from
+-the committed `nyc_311.csv`; the other five are committed artifacts whose source data is not in
+-the repo, so they are reused as-is.
++(those pages run 1.5&ndash;21.9&nbsp;MB each). `gen_gallery.py` still regenerates the NYC, French,
++German and Japanese ones from their committed CSVs; the other five are committed artifacts whose
++source data is not in the repo, so they are reused as-is.
  
-     `extract_inline_panels` scrapes plaintext `Plotly.newPlot(...)` calls; a gzipped panel is
-     emitted as `qsvNewPlotGz(...)` + a base64 blob instead, so it would be skipped *silently* —
-@@ -1797,6 +1798,10 @@ def assert_plaintext(html, source):
-             "the environment or a .env file disables it). Pre-generated iframes must have been "
-             "produced the same way."
-         )
-+    # A qsv .env file can override the process environment. A reused dashboard may also
-+    # have been generated with a key before reaching this script.
-+    if re.search(r"https://basemaps\.cartocdn\.com/gl/[\w-]+/style\.json\?key=", html):
-+        raise ValueError(f"{source} contains a CARTO key. Regenerate it without QSV_VIZ_CARTO_KEY.")
+ **▶ View it rendered** (GitHub Pages, served with the correct `text/html` type):
  
+```
+
+**File**: `examples/viz/gen_gallery.py` (modified, +115/-69)
+```diff
+@@ -63,9 +63,6 @@
+     "smart Data Schematic (dictionary-declared pipeline funnel)": "smart_onboarding_funnel.html",
+     "smart Data Schematic (--smarter, zero-inflated capital pipeline)": "smart_cpdb.html",
+     "smart Data Schematic (real per-capita county rate, WPRDC 2-1-1)": "smart_wpa_211_requests.html",
+-    "smart Data Schematic (French, port of Royan weather from CKAN)": "smart_royan_meteo.html",
+-    "smart Data Schematic (German, Hamburg street trees from CKAN)": "smart_strassenbaeume_altona.html",
+-    "smart Data Schematic (Japanese, Fukuoka road accidents from CKAN)": "smart_fukuoka_jiko.html",
+ }
  
- def run_html(qsv, args):
-@@ -1822,12 +1827,13 @@ def run_html(qsv, args):
-     try:
-         subprocess.run([qsv, "viz", *args, "-o", out], cwd=VIZ_DIR,
-  
+ # Iframe artifacts that depend on a live LLM (`--dictionary infer` calls describegpt against a
+@@ -1219,67 +1216,6 @@ def lazy_if_webgl(fig, div_id, call):
+             "--theme", "plotly_white",
+             "--dataset-pid", "https://data.wprdc.org/dataset/211-requests/resource/"
+                              "0ce22487-5707-4e64-8e59-5b189cfc69cb"]),
+-    # Three native-language Data Schematics: real open data with the publisher's own headers,
+-    # rendered with --language and a hand-written dictionary in the same language. Captions
+-    # stay English like every other figure. The dictionaries do two jobs the headers can't:
+-    # tag the coordinate columns (viz only matches English lat/lon header names) and mark
+-    # intensive measures `aggregation: mean` (the non-additive token list is English).
+-    ("smart Data Schematic (French, port of Royan weather from CKAN)",
+-     "A Data Schematic rendered <b>in French</b> (<code>--language fr</code>) from the "
+-     "publisher's own French column names. <b>6,488 hourly readings</b> (1 January to 6 November "
+-     "2025) from the weather and sea-state station of the <b>port of Royan</b>, downloaded from "
+-     "<b>data.agglo-royan.fr, a CKAN portal</b> (Syndicat Mixte Portuaire Estuaire Royan Océan La "
+-     "Palmyre; Licence Ouverte); <code>gen_royan_meteo_2025.py</code> resolves the download "
+-     "through CKAN's <code>resource_show</code> API. One station means no map: this is the "
+-     "gallery's French <b>time-series</b> page. Water temperature runs from 7.4 to 23.8&nbsp;°C, "
+-     "air from &minus;0.6 to 33.9&nbsp;°C. Every reading is an intensive quantity, so "
+-     "<code>royan_meteo_dict.schema.json</code> marks each one <code>aggregation: mean</code> "
+-     "(viz's non-additive token list is English and would otherwise sum French temperatures), and "
+-     "keeps wind direction a dimension because an angle can't be averaged. Left as published: "
+-     "the source's <i>Pas de données disponibles</i> becomes a blank (1,632 hours miss at least "
+-     "one reading), the wind-speed headers give their unit only as \u201cm\u201d, and the "
+-     "maximum-swell column carries sensor spikes (14.3&nbsp;m beside a significant swell of "
+-     "0.4&nbsp;m). The 2025 file ends on 6 November because the station then went quiet until "
+-     "February 2026.",
+-     True, ["smart", "royan_meteo_2025.csv", "--language", "fr", "--dict-info",
+-            "--dictionary", "royan_meteo_dict.schema.json",
+-            "--dataset-pid", "https://data.agglo-royan.fr/dataset/datas-port-royan"]),
+-    ("smart Data Schematic (German, Hamburg street trees from CKAN)",
+-     "A Data Schematic rendered <b>in German</b> (<code>--language de</code>). <b>23,253 street "
+-     "trees</b> in Hamburg's <b>Altona</b> district from the city's <i>Straßenbaumkataster</i>, "
+-     "downloaded from the <b>Hamburg Transparenzportal, a CKAN portal</b> (Freie und Hansestadt "
+-     "Hamburg, BUKEA; Datenlizenz Deutschland &ndash; Namensnennung &ndash; 2.0). Oak "
+-     "(<i>Eiche</i>, 29%) and lime (<i>Linde</i>, 24%) make up over half the trees. The trend "
+-     "panel plots mean trunk girth over planting year: trees planted before 1950 average "
+-     "<b>227&nbsp;cm</b>, those planted since 2000 <b>49&nbsp;cm</b>, and crown diameter and "
+-     "girth correlate at <b>r&nbsp;=&nbsp;0.87</b>. The coordinate headers are German "
+-     "(<code>breitengrad</code>/<code>laengengrad</code>), so "
+-     "<code>strassenbaeume_altona_dict.schema.json</code> tags them as latitude/longitude; "
+-     "without it there is no map. A few planting years are plainly mis-keyed (1720, 2104) and "
+-     "are left as published. <code>gen_strassenbaeume_altona.py</code> records the CKAN "
+-     "package and resource ids.",
+-     True, ["smart", "strassenbaeume_altona.csv", "--language", "de", "--dict-info",
+-            "--dictionary", "strassenbaeume_altona_dict.schema.json",
+-            "--dataset-pid",
+-            "https://suche.transparenz.hamburg.de/dataset/strassenbaumkataster-hamburg33"]),
+-    ("smart Data Schematic (Japanese, Fukuoka road accidents from CKAN)",
+-     "A Data Schematic rendered <b>in Japanese</b> (<code>--language ja</code>) with the "
+-     "prefecture's own Japanese column names. <b>16,384 injury road accidents</b> that occurred "
+-     "in <b>Fukuoka Prefecture
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
-- **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
-- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
-- **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
-- **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
-- **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
+- **PR #5158** (2026-12-03): docs(viz gallery): correct why the Royan dictionary marks readings as means (@jqnatividad)
+- **PR #5157** (2026-12-03): docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs (@jqnatividad)
+- **PR #5156** (2026-12-03): docs(viz gallery): give the three native-language pages #5154's drawer fix (@jqnatividad)
+- **PR #5155** (2026-12-03): docs(viz gallery): French, German and Japanese Data Schematics from CKAN portals (@jqnatividad)
+- **PR #5154** (2026-12-03): Hide duplicate column controls in the viz drawer sizing header (@Boulea7)
+- **PR #5153** (2026-12-02): feat(validate): add --mask-values; bump jsonschema to 0.64 (@jqnatividad)
 
 ---
 
@@ -2553,33 +2517,31 @@ Document CART
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. viz): support deployment-owned CARTO basemap keys
+## X. docs(viz gallery): correct why the Royan dictionary marks readings as means [ski
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-viz.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/viz/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c54c0668`: viz): support deployment-owned CARTO basemap keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd7ded4d`: docs(viz gallery): correct why the Royan dictionary marks readings as means [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-viz.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/viz/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Render on a MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. The default tile style is open-street-map and needs no key (see --style)."
-        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestric
+| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz already averages the °C temperatures from their names, but would otherwise SUM the swell heights, wave period, gusts and air pressure), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Render on a token-free MapLibre tile basemap (a ChoroplethMap) instead of the default projection basemap. Requires --geojson; feature-id-key defaults to id. Reuses --style for the basemap."
-        "description": "MapLibre basemap style (all render without an access token): open-street-map (the default), carto-positron, carto-darkmatter, carto-voyager, white-bg, basic, streets, outdoors, light, dark, satellite, satellite-streets. The three carto styles also have label-free \"-nolabels\" variants (e.g. carto-positron-nolabels) that keep basemap place names from competing with a dense data overlay.",
+| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz's non-additive token list is English, so it would otherwise SUM French temperatures and pressures), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c54c0668` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd7ded4d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

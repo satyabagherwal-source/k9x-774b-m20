@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-B7IR",
-    "timestamp": "2026-12-02T02:28:34.131Z",
-    "repository": "argmaxinc/whisperkit-coreml",
-    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-    "contentHash": "ee2e326c242451cf9064680433dbe441c56e0b6f93efdca0a4729904953db52c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-B94Q",
-    "timestamp": "2026-12-02T02:28:36.218Z",
-    "repository": "yvgude/lean-ctx",
-    "learningId": "learn-github-yvgude-lean-ctx",
-    "contentHash": "a8b65d72e31212ef6dd6583adbc5b83a4fe37812a5068f2d94197b76005f46af",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-BEVD",
     "timestamp": "2026-12-02T02:28:43.657Z",
     "repository": "argoproj/argo-workflows",
@@ -7490,6 +7460,36 @@
     "repository": "NihilDigit/piko",
     "learningId": "learn-github-nihildigit-piko",
     "contentHash": "7a80e8d6a03534649226e0a692197f5838bad6587cb16e7e15f26d576d657f8e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-1UEX",
+    "timestamp": "2026-12-03T16:36:45.753Z",
+    "repository": "reflection/Beam-1.0-501B-A23B",
+    "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
+    "contentHash": "8a4045cb619b0720f6114400aadf19f51ba65d5231382af2335c054dd6760e7b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-29R0",
+    "timestamp": "2026-12-03T16:37:05.628Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "92f100f1394104460de51cd56f8542cce5c794a4d9361d39e80093c36a5f3fe7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

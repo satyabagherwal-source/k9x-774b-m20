@@ -15755,3 +15755,5 @@ Every entry in this ledger must capture:
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `7edd4cc2` | Multi-dimensional audit evidence | 2026-12-03T16:13:24.415Z |
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-03T16:25:34.830Z |
 | `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `70036709` | Multi-dimensional audit evidence | 2026-12-03T16:25:47.374Z |
+| `learn-huggingface-reflection-beam-1-0-501b-a23b` | `https://huggingface.co/reflection/Beam-1.0-501B-A23B` | `hf-reflect` | Multi-dimensional audit evidence | 2026-12-03T16:36:45.759Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `cd7ded4d` | Multi-dimensional audit evidence | 2026-12-03T16:37:05.634Z |

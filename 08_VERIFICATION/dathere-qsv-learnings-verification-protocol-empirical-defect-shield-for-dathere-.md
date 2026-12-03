@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T15:08:41.109Z",
+  "timestamp": "2026-12-03T16:37:12.137Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T15:08:41.109Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T16:37:12.137Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `1300ae47`  
+> **Source Version**: `cd7ded4d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T15:08:31.686Z  
+> **Timestamp**: 2026-12-03T16:37:03.875Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T15:08:31.679Z  
+> **Harvest Timestamp**: 2026-12-03T16:37:03.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3916 stars
+- **Stars / Engagement**: 3930 stars
 
 ---
 
@@ -2304,419 +2304,197 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1300ae47` (2026-12-02)
-**Commit Message**: feat(validate): add --mask-values; bump jsonschema to 0.64 (#5153)
+### Incident Patch 1: `cd7ded4d` (2026-12-03)
+**Commit Message**: docs(viz gallery): correct why the Royan dictionary marks readings as means [skip ci] (#5158)
 
-* feat(validate): add --mask-values; bump jsonschema to 0.64
-
---mask-values writes "value" in place of the field values quoted in JSON
-Schema validation error messages (error report, --fail-fast summary and
---sarif log), using jsonschema's ValidationError::masked_with. dynamicEnum
-builds its own message, which jsonschema prints verbatim, so it reads a
-MASK_VALUES static to leave the cell out. The invalid records file still
-holds the full rows. Like --sarif, the flag is refused in RFC 4180 mode and
-with `validate schema`, where there is nothing to mask.
-
-jsonschema 0.64 also fixes schemas whose `then`/`else` without an `if`
-hold an external $ref that can't be fetched (jsonschema#2056); add a
-regression test using --offline.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5153 [skip ci]
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
+The Royan caption and the README's royan_meteo_dict row said viz's
+non-additive word list is English-only, so French temperatures would be
+summed. That is wrong: since #4559 viz unions a per-language lexicon with
+the English one and treats "°C" as intensive. Rendered without the
+aggregation hints, the temperatures are averaged; what gets summed is the
+swell heights, wave period, gusts and air pressure. Say that instead.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/qsv/qsv-validate.json` (modified, +5/-0)
+**File**: `examples/viz/README.md` (modified, +1/-1)
 ```diff
-@@ -111,6 +111,11 @@
-         "type": "flag",
-         "description": "When validating without a JSON Schema, return the RFC 4180 check as a JSON file instead of a message."
-       },
-+      {
-+        "flag": "--mask-values",
-+        "type": "flag",
-+        "description": "Write \"value\" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode."
-+      },
-       {
-         "flag": "--no-format-validation",
-         "type": "flag",
+@@ -134,7 +134,7 @@ render the dictionary as an in-page **Data Schematic** tab. The committed ones h
+ | `ultimas-4-semanas-glp.schema.json` | 16 | `ultimas-4-semanas-glp.ssv` (not committed) for the Portuguese LPG-prices link-out Data Schematic |
+ | `pa_crashes.schema.json` | 19 | `pa_crashes.csv` (not committed — 396&nbsp;MB, 3,088,272 PennDOT crash records) for the Pennsylvania per-capita link-out Data Schematic — **hand-tuned**: describegpt tagged the four outcome counts (`fatal_count`, `injury_count`, `person_count`, `vehicle_count`) as `role=dimension` with an `unknown` concept, so they charted as categories and produced no KPI totals; they are additive counts and carry `role=measure` / `measure.count` / `aggregation: sum` here. `hour_of_day` was inferred as a `timestamp` and got skipped entirely — it is a cyclical `category.type` dimension. The geo concepts (`county_name` → `geo.county`, `state` → `geo.state`) were inferred correctly and are load-bearing: `geo.state` is what disambiguates county names that occur in several states, and `viz smart` takes it from the dictionary rather than `--region-state` |
+ | `calidad-aire-pm-colombia.schema.json` | 25 | `calidad-aire-pm-colombia.csv` (not committed) for the Spanish air-quality link-out Data Schematic — **hand-tuned twice**: `Latitud`/`Longitud` carry explicit `geo.latitude`/`geo.longitude` concepts (viz's header-name fallback only matches the English `lat`/`lon`, so without them there is no map at all), and only the additive columns keep `role=measure`, since viz detects non-additive measures from an English token list and would otherwise SUM Spanish `Promedio`/`Mediana`/`Porcentaje` into meaningless KPI totals |
+-| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz's non-additive token list is English, so it would otherwise SUM French temperatures and pressures), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
++| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz already averages the °C temperatures from their names, but would otherwise SUM the swell heights, wave period, gusts and air pressure), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
+ | `strassenbaeume_altona_dict.schema.json` | 9 | `strassenbaeume_altona.csv` — hand-written in **German**. Tags `breitengrad`/`laengengrad` as `geo.latitude`/`geo.longitude` (viz's header-name fallback matches only English `lat`/`lon`, so without them there is no map), and averages crown diameter and trunk girth, with UCUM units `m` and `cm` |
+ | `fukuoka_jiko_dict.schema.json` | 17 | `fukuoka_jiko_2025.csv` — hand-written in **Japanese**. Tags `発生場所緯度`/`発生場所経度` as latitude/longitude, keeps the hour of day `発生時` a category rather than a measure, and sums the death and injury counts |
+ 
 ```
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `examples/viz/gallery.html` (modified, +1/-1)
 ```diff
-@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Added
- 
- - `viz map`, `viz choropleth --map` and `viz smart` can use a deployment's public CARTO Basemaps key from `QSV_VIZ_CARTO_KEY` ([#5149](https://github.com/dathere/qsv/pull/5149)).
-+- `validate --mask-values` writes `value` in place of the field values that JSON Schema validation error messages quote, so the error report and the `--sarif` log don't repeat the data itself (e.g. PII). It covers `dynamicEnum` messages too. The invalid records file still holds the full rows ([#5153](https://github.com/dathere/qsv/pull/5153)).
- 
- ### Changed
- 
- - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
-+- `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
- 
- ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
+@@ -278,7 +278,7 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
+ <figure class="cell full" id="fig-pennsylvania-crashes-census-per-capita-county-rates"><figcaption><span class="t">Pennsylvania crashes — Census per-capita county rates</span><span class="d">The gallery's only <code>--denominator census</code> figure, and the only one with a <b>light</b> theme (<code>--theme plotly_white</code>). <b>3,088,272 PennDOT crash records</b> across all <b>67 Pennsylvania counties</b> (<a href="https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx">data.pa.gov <code>dc5b-gebx</code></a>, a 19-column slice of a 219-column table). <b>The dataset title says &ldquo;CY 1997 - Current&rdquo; but the data stops at 2020</b> &mdash; the figure is captioned for what is actually in it. <code>--geojson auto</code> does double duty: it fetches the county boundaries from the Census TIGERweb service <i>and</i> canonicalizes the county-name column to Census GEOIDs, which is what lets <code>--denominator census@2024</code> key fetched <b>ACS population</b> onto the same regions. So the Data Schematic draws each map twice, raw and per capita: the raw <code>count by County Name</code> (labelled &ldquo;not adjusted for region size&rdquo;) and <code>crash incident per 1,000 residents</code> beneath it. <b>They tell opposite stories.</b> Allegheny (286,238 crashes) and Philadelphia (274,824) top the count map &mdash; which is largely a population map &mdash; while on the rate map <b>Philadelphia ranks 67th of 67</b> (174 per 1,000) and Allegheny 51st (231); rural <b>Wyoming</b> (486) and <b>Fulton</b> (483) lead. Because <code>injury_count</code> is an additive measure, a second pair follows: <code>Injuries by County Name</code> (the per-county <i>total</i>, not a row count) and <code>Injuries per 1,000 residents</code>. Here <b>Philadelphia leads the total</b> (313,927 injuries, ahead of Allegheny's 198,224 despite fewer crashes) yet ranks only 21st per capita (199 per 1,000), while Fulton (329) and Wyoming (318) again top the rate map and Allegheny falls to 56th (160). Two honest caveats the maps cannot state for themselves: the rates are <b>23-year cumulative</b>, not annual (Wyoming's 486 is ~21 crashes per 1,000 per year), and a <i>per-resident</i> rate under-counts commuter and through-traffic exposure, which is very likely why low-population counties carrying I-80 and I-70 come out on top. The ACS vintage is <b>pinned</b> (<code>census@2024</code>): unpinned, qsv probes the newest published release against today, so a rebuild next year would silently re-vintage every number on this page. This is a screenshot of the standalone, self-contained Data Schematic (~4&nbsp;MB): <b>click it to open the fully interactive Data Schematic in a new window</b>.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz smart pa_crashes.csv --smarter --dictionary pa_crashes.schema.json --dict-info --bivariate --theme plotly_white --geojson auto --denominator census@2024 -o smart_pa_crashes.html --dataset-pid https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz smart pa_crashes.csv --smarter --dictionary pa_crashes.schema.json \
+   --dict-info --bivariate --theme plotly_white --geojson auto --denominator census@2024 \
+   -o smart_pa_crashes.html --dataset-pid https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx</code></pre></div></figcaption><a class="shot" href="smart_pa_crashes.html" target="_blank" rel="noopener" onclick="window.open(this.href,'smart_pa_crashes','popup,width=1280,height=900');return false;" title="Open the full interactive Data Schematic in a new window"><img src="pa-crashes-visual-datadic.webp" loading="lazy" alt="Pennsylvania crashes — Census per-capita county rates screenshot"/></a></figure>
+-<figure class="cell full" id="fig-port-of-royan-weather-data-schematic-french"><span class="qsv-legacy-anchor" id="fig-smart-data-schematic-french-port-of-roy
 ```
 
-**File**: `Cargo.lock` (modified, +10/-20)
+**File**: `examples/viz/gen_gallery.py` (modified, +3/-2)
 ```diff
-@@ -2856,16 +2856,6 @@ dependencies = [
-  "percent-encoding",
- ]
- 
--[[package]]
--name = "fraction"
--version = "0.17.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e246562084dde8ebbcc943b261c406ce4f68e5032ec28029a251a47d6a295500"
--dependencies = [
-- "num",
-- "num-bigint 0.4.8",
--]
--
- [[package]]
- name = "fs4"
- version = "1.1.1"
-@@ -4216,22 +4206,23 @@ dependencies = [
- 
- [[package]]
- name = "jsonschema"
--version = "0.63.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b0802aebc749a4ef12e76aee083622b100249be0dc6d2103d84bbb2f7936a1ae"
-+checksum = "c6721332ada72b7f5856796590e1b2f99983663135c59dd8e151989f4d7ecdb3"
- dependencies = [
-  "ahash",
-  "bytecount",
-  "data-encoding",
-  "email_address",
-  "fancy-regex 0.20.2",
-- "fraction",
-  "getrandom 0.3.4",
-  "idna",
-  "itoa",
-  "jsonschema-regex",
-  "jsonschema-value",
-+ "num-bigint 0.4.8",
-  "num-cmp",
-+ "num-integer",
-  "num-traits",
-  "percent-encoding",
-  "referencing",
-@@ -4247,22 +4238,21 @@ dependencies = [
- 
- [[package]]
- name = "jsonschema-regex"
--version = "0.63.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ba1527289dfcb1400df61b5c591218e8e30031376671f611faecb5b9a1ff4987"
-+checksum = "8d513bd86526493cd60c1ff718e3d648289fb4f95e47f897bbecb1cae42d4ff2"
- dependencies = [
-  "regex-syntax",
- ]
- 
- [[package]]
- name = "jsonschema-value"
--version = "0.63.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a95285ab129d630f01cf2f1345c28662116340fac1a35eb0795e5dbbf0ef990d"
-+checksum = "74afb691bf8e8dbd9b4aba7734be50012862ac330497c0d77df58509d48963db"
- dependencies = [
-  "ahash",
-  "bytecount",
-- "fraction",
-  "getrandom 0.3.4",
-  "memchr",
-  "num-cmp",
-@@ -7710,9 +7700,9 @@ dependencies = [
- 
- [[package]]
- name = "referencing"
--version = "0.63.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "858eb92e3a3c1d120695a04d5c6e8861915ee4394b8f77c90adbf686d6ddbf6e"
-+checksum = "eaa17476671ba3b2a03813bd53e8bc71bfa749a617abf5ab6f7fbdbbd6bbae63"
- dependencies = [
-  "ahash",
-  "fluent-uri",
+@@ -1546,8 +1546,9 @@ def lazy_if_webgl(fig, div_id, call):
+             "<b>time-series</b> page. Water temperature runs from 7.4 to 23.8&nbsp;°C, air from "
+             "&minus;0.6 to 33.9&nbsp;°C. Every reading is an intensive quantity, so "
+             "<code>royan_meteo_dict.schema.json</code> marks each one <code>aggregation: "
+-            "mean</code> (viz's non-additive token list is English and would otherwise sum French "
+-            "temperatures), and keeps wind direction a dimension because an angle can't be "
++            "mean</code> (viz already averages the °C temperatures from their names, but would "
++            "otherwise total the swell heights, wave period, gusts and air pressure), and keeps "
++            "wind direction a dimension because an angle can't be "
+             "averaged. Left as published: the source's <i>Pas de données disponibles</i> becomes a "
+             "blank (1,632 hours miss at least one reading), the wind-speed headers give their unit "
+             "only as “m”, and the maximum-swell column carries sensor spikes (14.3&nbsp;m beside a "
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 2: `3e07d611` (2026-12-03)
+**Commit Message**: docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs (#5157)
+
+* docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs [skip ci]
+
+Move the three native-language Data Schematics from embedded iframes to
+the gallery's closing screenshot link-outs, beside the other large and
+localized ones (Brazil, Colombia, PA crashes): a clickable thumbnail that
+opens the live page in a new window, keeping the gallery page light.
+
+- SCREENSHOTS gains three entries with `args`, so like NYC 311 they are
+  regenerated every run from their committed CSVs and dictionaries.
+  Titles follow the link-out style; `legacy_anchor` keeps the old
+  #fig-smart-data-schematic-... links working.
+- Thumbnails captured at the existing 2140x2482 (1070x1241 at 2x) with
+  the Data Schematic drawer open, the first-visit tour suppressed and
+  every panel rendered.
+- README: seventeen embedded dashboards, nine link-outs.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(viz gallery): update SCREENSHOTS and legacy_anchor comments for the new link-outs [skip ci]
+
+The SCREENSHOTS header still said only NYC 311 carries `args`; the thre
+
+**File**: `examples/viz/README.md` (modified, +11/-8)
 ```diff
-@@ -267,7 +267,7 @@ jaq-std = "3"
- # not used directly: compiles in jiff's bundled tzdb so minijinja-contrib's datetime filters
- # can fall back to it for zone names missing from the OS database (minijinja#1008)
- jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
--jsonschema = { version = "0.63", features = [
-+jsonschema = { version = "0.64", features = [
-     "idna",
-     "resolve-file",
-     "resolve-http",
+@@ -17,7 +17,7 @@ qsv and running [`gen_gallery.py`](gen_gallery.py) from the repo root —
+ `python3 examples/viz/gen_gallery.py`. Individual `qsv viz` outputs are instead
+ fully self-contained (plotly embedded), so they work offline.
+ 
+-The twenty **smart dashboards** are embedded as `<iframe>`s of their genuine
++The seventeen **smart dashboards** are embedded as `<iframe>`s of their genuine
+ `qsv viz smart` HTML output (`smart_*.html`) rather than reconstructed inline, so
+ the full-width overview panels (map, choropleth, correlation heatmap, time-series,
+ treemap/sunburst hierarchy), themes and map zoom buttons render exactly as the CLI produces
+@@ -46,18 +46,21 @@ Reuse is the default for a reason: re-inferring is the one step here that is not
+ [Curating a dictionary](#curating-a-dictionary) for why a committed sidecar is the artifact of
+ record.
+ 
+-The gallery closes with six clickable **screenshot link-outs** — `smart_nyc311.html`,
++The gallery closes with nine clickable **screenshot link-outs** — `smart_nyc311.html`,
+ `pitt311data.html`, `smart_boston_311_2025.html`, `smart-brazil-lpg-4-semanas.html`,
+-`smart-colombia-calidad-aire.html` and `smart_pa_crashes.html` — full `--dict-info` **visual data
+-dictionaries**: three over real municipal 311 data, two **localized** dashboards rendered entirely
+-in Portuguese (`--language pt`) and Spanish (`--language es`), and one **per-capita rate** map over
++`smart-colombia-calidad-aire.html`, `smart_pa_crashes.html`, `smart_royan_meteo.html`,
++`smart_strassenbaeume_altona.html` and `smart_fukuoka_jiko.html` — full `--dict-info` **visual data
++dictionaries**: three over real municipal 311 data, five **localized** dashboards rendered entirely
++in Portuguese (`--language pt`), Spanish (`--language es`), French (`--language fr`), German
++(`--language de`) and Japanese (`--language ja`) — the last three over open data downloaded from
++CKAN portals — and one **per-capita rate** map over
+ 3.1M PennDOT crash records where `--denominator census` fetches ACS county population so the Data
+ Schematic draws the raw-count map and the rate map side by side (it is also the only **light**
+ dashboard, `--theme plotly_white`). They are shown as scaled preview images that open
+ the Data Schematic in its own popup window, rather than embedded, so the gallery page stays light
+-(those pages run 4.1&ndash;21.9&nbsp;MB each). `gen_gallery.py` still regenerates the NYC one from
+-the committed `nyc_311.csv`; the other five are committed artifacts whose source data is not in
+-the repo, so they are reused as-is.
++(those pages run 1.5&ndash;21.9&nbsp;MB each). `gen_gallery.py` still regenerates the NYC, French,
++German and Japanese ones from their committed CSVs; the other five are committed artifacts whose
++source data is not in the repo, so they are reused as-is.
+ 
+ **▶ View it rendered** (GitHub Pages, served with the correct `text/html` type):
+ 
 ```
 
-**File**: `docs/help/validate.md` (modified, +1/-0)
+**File**: `examples/viz/gen_gallery.py` (modified, +115/-69)
 ```diff
-@@ -297,6 +297,7 @@ qsv validate --help
- | &nbsp;`‑‑trim`&nbsp; | flag | Trim leading and trailing whitespace from fields before validating. |  |
- | &nbsp;`‑‑no‑format‑validation`&nbsp; | flag | Disable JSON Schema format validation. Ignores all JSON Schema "format" keywords (e.g. date,email, uri, currency, etc.). This is useful when you want to validate the structure of the CSV file w/o worrying about the data types and domain/range of the fields. Without this option, a "format" that qsv does not know (e.g. a typo like "emial") is not checked, and a warning names it. |  |
- | &nbsp;`‑‑fail‑fast`&nbsp; | flag | Stops on first error. |  |
-+| &nbsp;`‑‑mask‑values`&nbsp; | flag | Write "value" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode. |  |
- | &nbsp;`‑‑valid`&nbsp; | string | Valid record output file suffix. | `valid` |
- | &nbsp;`‑‑invalid`&nbsp; | string | Invalid record output file suffix. | `invalid` |
- | &nbsp;`‑‑split‑ragged`&nbsp; | flag | Opt-in mode: instead of aborting on the first row with the wrong number of columns (a "ragged" row), write well-formed rows to the '&lt;input&gt;.&lt;valid&gt;' file and the ragged rows to the '&lt;input&gt;.&lt;invalid&gt;' file, with a report appended to '&lt;input&gt;.validation-errors.tsv'. Returns a non-zero exit code when any ragged row is found. Only column-count mismatches are diverted; malformed quoting and non-UTF-8 data still abort validation. Works in both RFC 4180 and JSON Schema validation modes. The split files are written next to each input file, so this is intended for on-disk file input(s). A compressed input keeps its full name (data.csv.sz.valid). In RFC 4180 mode, which checks every entry in a zip archive, an entry is named for both (data.zip.data.csv.valid; data.zip.sub/x.csv.valid for an entry in a folder). Piped stdin's are 'stdin.csv.*' in the current directory. If any split file would be written twice, or would overwrite an input, nothing is written. |  |
-```
-
-**File**: `src/cmd/validate.rs` (modified, +40/-4)
-```diff
-@@ -247,6 +247,11 @@ Validate options:
-                                Without this option, a "format" that qsv does not know (e.g. a
-                                typo like "emial") is not checked, and a warning names it.
-     --fail-fast                Stops on first error.
-+    --mask-values              Write "value" in place of the field values quoted in JSON Schema
-+                               validation error messages, so the error report and the SARIF log
-+                               don't repeat the data itself (e.g. personally identifiable info).
-+                               The invalid records file still holds the full rows.
-+                               Only for JSON Schema validation mode.
-     --valid <suffix>           Valid record output file suffix. [default: valid]
-     --invalid <suffix>         Invalid record output file suffix. [default: invalid]
-     --split-ragged             Opt-in mode: instead of aborting on the first row with the wrong
-@@ -384,7 +389,7 @@ use std::{
-     str,
-     sync::{
-         Arc, OnceLock,
--        atomic::{AtomicU16, Ordering},
-+        atomic::{AtomicBool, AtomicU16, Ordering},
-     },
- };
- 
-@@ -425,6 +430,13 @@ use crate::{
- 
- static TIMEOUT_SECS: AtomicU16 = AtomicU16::new(30);
- 
-+/// `--mask-values`. A static because keyword validators are built by plain factory functions;
-+/// `dynamicEnum` reads it to leave the cell out of its message, which jsonschema's masking
-+/// can't reach (it prints custom keyword messages verbatim).
-+static MASK_VALUES: AtomicBool = AtomicBool::new(false);
-+/// jsonschema's own default placeholder, so built-in and custom keyword messages read alike
-+const MASK_PLACEHOLDER: &str = "value";
-+
- #[cfg(not(feature = "lite"))]
- static QSV_CACHE_DIR: OnceLock<String> = OnceLock::new();
- 
-@@ -454,6 +466,7 @@ struct Args {
-     flag_trim:                 bool,
-     flag_no_format_validation: bool,
-     flag_fail_fast:            bool,
-+    flag_mask_values:          bool,
-     flag_valid:                Option<String>,
-     flag_invalid:              Option<String>,
-     flag_split_ragged:         bool,
-@@ -1092,9 +1105,13 @@ impl<'i, F: Json> Keyword<'i, F> for DynEnumValidator {
-         if self.accepts::<F>(&instance) {
-             return Ok(());
-         }
-+        let shown = if MASK_VALUES.load(Ordering::Relaxed) {
-+            MASK_PLACEHOLDER.to_string()
-+        } else {
-+            instance.to_value().to_string()
-+        };
-         Err(ValidationError::custom(format!(
--            "{} is not a valid dynamicEnum value",
--            instance.to_value()
-+            "{shown} is not a valid dynamicEnum value"
-         )))
-     }
- 
-@@ -2019,6 +2036,9 @@ fn detect_custom_schema_features(schema: &Value) -> (bool, bool, bool, bool) {
- pub fn run(argv: &[&str]) -> CliResult<()> {
-     let args: Args = util::get_args(USAGE, argv)?;
- 
-+    // set before the schema compiles, as row validation reads it in dynamicEnum
-+    MASK_VALUES.store(args.flag_mask_values, Ordering::Relaxed);
-+
-     // set before the `schema` branch too: `load_json` reads it when the schema is a URL
-     TIMEOUT_SECS.store(
-         util::timeout_secs(args.flag_timeout)? as u16,
-@@ -2030,6 +2050,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-             "--sarif reports CSV validation errors; it does not apply to `validate schema`."
-         );
-     }
-+    if args.flag_mask_values && args.cmd_schema {
-+        return fail_incorrectusage_clierror!(
-+            "--mask-values masks CSV values in validation errors; it does not apply to `validate \
-+             schema`."
-+        );
-+    }
- 
-     // Is the JSON Schema file valid?
-     if args.cmd_schema {
-@@ -2087,6 +2113,11 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 "--sarif is only supported in JSON Schema validation mode."
-             );
-         }
-+        if args.flag_mask_values {
-+            return fail_incorrectusage_clierror!(
-+                "--mask-values is only supported in JSON Schema validation mode."
-+            );
-+        }
-         // For RFC 4180 validation mode, we support Extended Input Support
-         return validate_rfc4180_mode(&args);
-     }
-@@ -2388,6 +2419,7 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-     };
-     let flag_trim = args.flag_trim;
-     let flag_fail_fast = args.flag_fail_fast;
-+    let mask_values = args.flag_mask_values;
-     let split_ragged = args.flag_split_ragged;
-     let mut itoa_buffer = itoa::Buffer::new();
-     let batch_pariter_min_len = batch_size / num_jobs;
-@@ -2474,7 +2506,11 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-                     .map(|e| FieldError {
-                         field:   instance_field(e.instance_path()),
-                         rule:    sarif_rule_for_keyword(e.kind().keyword()),
--                        message: e.to_string(),
-+                        message: if mask_values {
-+                            e
-```
-
-**File**: `tests/test_validate.rs` (modified, +110/-0)
-```diff
-@@ -4613,6 +4613,116 @@ fn validate_offline_refuses_external_refs() {
-     }
+@@ -63,9 +63,6 @@
+     "smart Data Schematic (dictionary-declared pipeline funnel)": "smart_onboarding_funnel.html",
+     "smart Data Schematic (--smarter, zero-inflated capital pipeline)": "smart_cpdb.html",
+     "smart Data Schematic (real per-capita county rate, WPRDC 2-1-1)": "smart_wpa_211_requests.html",
+-    "smart Data Schematic (French, port of Royan weather from CKAN)": "smart_royan_meteo.html",
+-    "smart Data Schematic (German, Hamburg street trees from CKAN)": "smart_strassenbaeume_altona.html",
+-    "smart Data Schematic (Japanese, Fukuoka road accidents from CKAN)": "smart_fukuoka_jiko.html",
  }
  
-+#[test]
-+fn validate_external_ref_in_then_else_without_if() {
-+    // jsonschema < 0.64 resolved an external $ref under a `then` or `else` that has no `if`,
-+    // so the schema failed to compile when the target can't be fetched (jsonschema#2056).
-+    // Without `if` those keywords are ignored, so nothing needs resolving and every row is
-+    // valid.
-+    let wrk = Workdir::new("validate_external_ref_in_then_else_without_if").flexible(true);
-+    wrk.create("data.csv", vec![svec!["n"], svec!["ab"], svec!["abcd"]]);
-+    for keyword in ["then", "else"] {
-+        let schema = format!("{keyword}.json");
-+        // --offline refuses every external $ref, so resolving this one would fail
-+        wrk.create_from_string(
-+            &schema,
-+            &format!(
-+                r#"{{
-+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
-+                    "type": "object",
-+                    "properties": {{ "n": {{ "{keyword}": {{ "$ref": "http://127.0.0.1:1/name.json" }} }} }}
-+                }}"#
-+            ),
-+        );
-+
-+        let mut cmd = wrk.command("validate");
-+        cmd.arg("data.csv").arg("--offline").arg(&schema);
-+        wrk.assert_success(&mut cmd);
-+        assert!(
-+            !wrk.path("data.csv.validation-errors.tsv").exists(),
-+            "{keyword}: unexpected validation errors"
-+        );
-+
-+        let mut cmd = wrk.command("validate");
-+        cmd.arg("schema").arg("--offline").arg(&schema);
-+        wrk.assert_success(&mut cmd);
-+    }
-+}
-+
-+#[test]
-+fn validate_mask_values() {
-+    let wrk = Workdir::new("validate_mask_values").flexible(true);
-+    wrk.create("lookup.csv", vec![svec!["code"], svec!["A1"]]);
-+    wrk.create(
-+        "data.csv",
-+        vec![
-+            svec!["id", "ssn", "code"],
-+            svec!["1", "123-45-6789", "A1"],
-+            svec!["secret-id", "987654321", "Z9-secret"],
-+        ],
-+    );
-+    wrk.create_from_string(
-+        "schema.json",
-+        r#"{
-+            "$schema": "https://json-schema.org/draft/2020-12/schema",
-+            "type": "object",
-+            "properties": {
-+                "id": { "type": "integer" },
-+                "ssn": { "type": "string", "pattern": "^[0-9]{3}-[0-9]{2}-[0-9]{4}$" },
-+                "code": { "type": "string", "dynamicEnum": "lookup.csv" }
-+            }
-+        }"#,
-+    );
-+    let secrets = ["secret-id", "987654321", "Z9-secret"];
-+
-+    // unmasked, the report quotes the failing values
-+    let mut cmd = wrk.command("validate");
-+    cmd.arg("data.csv").arg("schema.json");
-+    wrk.assert_err(&mut cmd);
-+    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
-+    for secret in secrets {
-+        assert!(report.contains(secret), "{secret} missing from {report}");
-+    }
-+
-+    let mut cmd = wrk.command("validate");
-+    cmd.arg("data.csv")
-+        .arg("schema.json")
-+        .arg("--mask-values")
-+        .args(["--sarif", "out.sarif"]);
-+    wrk.assert_err(&mut cmd);
-+    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
-+    assert_eq!(
-+        report,
-+        "row_number\tfield\terror\n2\tid\tvalue is not of type \"integer\"\n2\tssn\tvalue does \
-+         not match \"^[0-9]{3}-[0-9]{2}-[0-9]{4}$\"\n2\tcode\tvalue is not a valid dynamicEnum \
-+         value\n"
-+    );
-+    let sarif: String = wrk.from_str(&wrk.path("out.sarif"));
-+    for secret in secrets {
-+        assert!(!sarif.contains(secret), "{secret} leaked into {sarif}");
-+    }
-+    // the invalid records file still holds the full row
-+    let invalid: String = wrk.from_str(&wrk.path("data.csv.invalid"));
-+    assert!(
-+        invalid.contains("Z9-secret"),
-+        "unexpected invalid file: {invalid}"
-+    );
-+
-+    // with nothing to mask, the flag is refused rather than silently ignored
-+    let mut cmd = wrk.command("validate");
-+    cmd.arg("data.csv").arg("--mask-values");
-+    assert!(
-+        wrk.stderr_on_error(&mut cmd)
-+            .contains("--mask-values is only supported in JSON Schema validation mode")
-+    );
-+    let mut cmd = wrk.command("validate");
-+    cmd.arg("schema").arg("schema.json").arg("--mask-values");
-+    assert!(
-+        wrk.stderr_on_error(&mut cmd)
-+            .contains("--mask-values masks CSV values in validation errors; it does not apply")
-+    );
-+}
-+
- #[test]
- fn validate_local_files_named_http_are_not_urls() {
-     // a local schema or dynamicEnum lookup whose name starts with "http" used to be
+ # Iframe artifacts that depend on a live LLM (`--dictionary infer` calls describegpt against a
+@@ -1219,67 +1216,6 @@ def lazy_if_webgl(fig, div_id, call):
+             "--theme", "plotly_white",
+             "--dataset-pid", "https://data.wprdc.org/dataset/211-requests/resource/"
+                              "0ce22487-5707-4e64-8e59-5b189cfc69cb"]),
+-    # Three native-language Data Schematics: real open data with the publisher's own headers,
+-    # rendered with --language and a hand-written dictionary in the same language. Captions
+-    # stay English like every other figure. The dictionaries do two jobs the headers can't:
+-    # tag the coordinate columns (viz only matches English lat/lon header names) and mark
+-    # intensive measures `aggregation: mean` (the non-additive token list is English).
+-    ("smart Data Schematic (French, port of Royan weather from CKAN)",
+-     "A Data Schematic rendered <b>in French</b> (<code>--language fr</code>) from the "
+-     "publisher's own French column names. <b>6,488 hourly readings</b> (1 January to 6 November "
+-     "2025) from the weather and sea-state station of the <b>port of Royan</b>, downloaded from "
+-     "<b>data.agglo-royan.fr, a CKAN portal</b> (Syndicat Mixte Portuaire Estuaire Royan Océan La "
+-     "Palmyre; Licence Ouverte); <code>gen_royan_meteo_2025.py</code> resolves the download "
+-     "through CKAN's <code>resource_show</code> API. One station means no map: this is the "
+-     "gallery's French <b>time-series</b> page. Water temperature runs from 7.4 to 23.8&nbsp;°C, "
+-     "air from &minus;0.6 to 33.9&nbsp;°C. Every reading is an intensive quantity, so "
+-     "<code>royan_meteo_dict.schema.json</code> marks each one <code>aggregation: mean</code> "
+-     "(viz's non-additive token list is English and would otherwise sum French temperatures), and "
+-     "keeps wind direction a dimension because an angle can't be averaged. Left as published: "
+-     "the source's <i>Pas de données disponibles</i> becomes a blank (1,632 hours miss at least "
+-     "one reading), the wind-speed headers give their unit only as \u201cm\u201d, and the "
+-     "maximum-swell column carries sensor spikes (14.3&nbsp;m beside a significant swell of "
+-     "0.4&nbsp;m). The 2025 file ends on 6 November because the station then went quiet until "
+-     "February 2026.",
+-     True, ["smart", "royan_meteo_2025.csv", "--language", "fr", "--dict-info",
+-            "--dictionary", "royan_meteo_dict.schema.json",
+-            "--dataset-pid", "https://data.agglo-royan.fr/dataset/datas-port-royan"]),
+-    ("smart Data Schematic (German, Hamburg street trees from CKAN)",
+-     "A Data Schematic rendered <b>in German</b> (<code>--language de</code>). <b>23,253 street "
+-     "trees</b> in Hamburg's <b>Altona</b> district from the city's <i>Straßenbaumkataster</i>, "
+-     "downloaded from the <b>Hamburg Transparenzportal, a CKAN portal</b> (Freie und Hansestadt "
+-     "Hamburg, BUKEA; Datenlizenz Deutschland &ndash; Namensnennung &ndash; 2.0). Oak "
+-     "(<i>Eiche</i>, 29%) and lime (<i>Linde</i>, 24%) make up over half the trees. The trend "
+-     "panel plots mean trunk girth over planting year: trees planted before 1950 average "
+-     "<b>227&nbsp;cm</b>, those planted since 2000 <b>49&nbsp;cm</b>, and crown diameter and "
+-     "girth correlate at <b>r&nbsp;=&nbsp;0.87</b>. The coordinate headers are German "
+-     "(<code>breitengrad</code>/<code>laengengrad</code>), so "
+-     "<code>strassenbaeume_altona_dict.schema.json</code> tags them as latitude/longitude; "
+-     "without it there is no map. A few planting years are plainly mis-keyed (1720, 2104) and "
+-     "are left as published. <code>gen_strassenbaeume_altona.py</code> records the CKAN "
+-     "package and resource ids.",
+-     True, ["smart", "strassenbaeume_altona.csv", "--language", "de", "--dict-info",
+-            "--dictionary", "strassenbaeume_altona_dict.schema.json",
+-            "--dataset-pid",
+-            "https://suche.transparenz.hamburg.de/dataset/strassenbaumkataster-hamburg33"]),
+-    ("smart Data Schematic (Japanese, Fukuoka road accidents from CKAN)",
+-     "A Data Schematic rendered <b>in Japanese</b> (<code>--language ja</code>) with the "
+-     "prefecture's own Japanese column names. <b>16,384 injury road accidents</b> that occurred "
+-     "in <b>Fukuoka Prefecture
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5158** (2026-12-03): docs(viz gallery): correct why the Royan dictionary marks readings as means (@jqnatividad)
+- **PR #5157** (2026-12-03): docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs (@jqnatividad)
+- **PR #5156** (2026-12-03): docs(viz gallery): give the three native-language pages #5154's drawer fix (@jqnatividad)
+- **PR #5155** (2026-12-03): docs(viz gallery): French, German and Japanese Data Schematics from CKAN portals (@jqnatividad)
+- **PR #5154** (2026-12-03): Hide duplicate column controls in the viz drawer sizing header (@Boulea7)
 - **PR #5153** (2026-12-02): feat(validate): add --mask-values; bump jsonschema to 0.64 (@jqnatividad)
-- **PR #5152** (2026-12-01): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /.claude/skills (@dependabot[bot])
-- **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
-- **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
-- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
-- **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
 
 ---
 
@@ -2736,35 +2514,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. validate): add --mask-values; bump jsonschema to 0.64
+## X. docs(viz gallery): correct why the Royan dictionary marks readings as means [ski
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-validate.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/viz/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1300ae47`: validate): add --mask-values; bump jsonschema to 0.64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd7ded4d`: docs(viz gallery): correct why the Royan dictionary marks readings as means [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-validate.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/viz/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      {
-        "flag": "--mask-values",
-        "type": "flag",
-        "description": "Write \"value\" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode."
-      },
+| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz already averages the °C temperatures from their names, but would otherwise SUM the swell heights, wave period, gusts and air pressure), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz's non-additive token list is English, so it would otherwise SUM French temperatures and pressures), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1300ae47` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd7ded4d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

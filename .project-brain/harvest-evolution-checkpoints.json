@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T16:25:55.404Z",
+  "last_updated": "2026-12-03T16:37:14.788Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T16:13:32.049Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-03T14:41:08.909Z",
+      "processed_at": "2026-12-03T16:37:13.320Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -748,7 +748,7 @@
       "staged_for_review": 1
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2026-12-02T15:08:39.840Z",
+      "processed_at": "2026-12-03T16:37:10.615Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1488,7 +1488,7 @@
       "staged_for_review": 1
     },
     "hf-reflection-beam-1.0-501b-a23b-learnings.md": {
-      "processed_at": "2026-11-28T19:54:09.306Z",
+      "processed_at": "2026-12-03T16:37:09.818Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4313,7 +4313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7338,
+  "total_dossiers_evaluated": 7341,
   "total_canonical_promoted": 695,
-  "total_staged_for_review": 5563
+  "total_staged_for_review": 5565
 }

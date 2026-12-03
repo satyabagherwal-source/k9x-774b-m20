@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T16:25:52.496Z",
+  "updated_at": "2026-12-03T16:37:11.882Z",
   "stats": {
-    "total_discovered": 13926,
-    "approved_pending_harvest": 13225,
+    "total_discovered": 13930,
+    "approved_pending_harvest": 13229,
     "harvested_count": 0,
     "rejected_count": 701,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13254,
+      "COMMUNITY_AND_EXPERT": 13258,
       "OFFICIAL_DOCUMENTATION": 382,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -301495,6 +301495,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
         "fileName": "nihildigit-piko-learnings.md"
+      }
+    },
+    "SRC-6B1AFD0081F4": {
+      "id": "SRC-6B1AFD0081F4",
+      "url": "https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx",
+      "title": "https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T16:37:11.443Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-F2A127BF1F38": {
+      "id": "SRC-F2A127BF1F38",
+      "url": "https://data.wprdc.org/dataset/211-requests/resource",
+      "title": "https://data.wprdc.org/dataset/211-requests/resource",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T16:37:11.606Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-00A5190BC64C": {
+      "id": "SRC-00A5190BC64C",
+      "url": "https://data.agglo-royan.fr/dataset/datas-port-royan",
+      "title": "https://data.agglo-royan.fr/dataset/datas-port-royan",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T16:37:11.739Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-27DE4147CD95": {
+      "id": "SRC-27DE4147CD95",
+      "url": "https://suche.transparenz.hamburg.de/dataset/strassenbaumkataster-hamburg33",
+      "title": "https://suche.transparenz.hamburg.de/dataset/strassenbaumkataster-hamburg33",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T16:37:11.882Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }
