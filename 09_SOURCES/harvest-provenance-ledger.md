@@ -15867,3 +15867,5 @@ Every entry in this ledger must capture:
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `3107d373` | Multi-dimensional audit evidence | 2026-12-03T21:22:31.792Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `205eefa9` | Multi-dimensional audit evidence | 2026-12-03T21:22:37.432Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `ccb1c859` | Multi-dimensional audit evidence | 2026-12-03T21:22:38.107Z |
+| `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8` | `https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-03T21:32:29.915Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `e6dd82ba` | Multi-dimensional audit evidence | 2026-12-03T21:32:49.833Z |

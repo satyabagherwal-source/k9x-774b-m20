@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T21:22:45.940Z",
+  "last_updated": "2026-12-03T21:32:56.984Z",
   "directives": [
     {
       "id": "CD-001",
@@ -102589,11 +102589,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-1I5Z",
+      "id": "CD-MQS2",
       "directive_title": "cache: Add read-through helper with stale-cache race protection.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1I5Z-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-MQS2-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -102946,6 +102946,37 @@
       "source_repo": "gardener-gardener",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AAAE38--renovate-fix-istio-updates.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-MLIR",
+      "directive_title": "allocate a memcache value only as its data arrives",
+      "source_repo": "dragonflydb/dragonfly",
+      "source_commit": "e6dd82ba",
+      "staged_file": "11_INBOX/candidate-directives/CD-MLIR-allocate-a-memcache-value-only-as-its-data-arrives.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MPKQ",
+      "directive_title": "facade): allocate a memcache value only as its data arrives",
+      "source_repo": "dragonflydb-dragonfly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MPKQ-facade-allocate-a-memcache-value-only-as-its-data-arrives.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-48281B",
+      "directive_title": "cache: Add read-through helper with stale-cache race protection.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-48281B-cache-add-read-through-helper-with-stale.md",
       "staged_date": "2026-12-03"
     }
   ]

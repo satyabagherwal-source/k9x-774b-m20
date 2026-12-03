@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-SGYW",
-    "timestamp": "2026-12-02T08:45:54.536Z",
-    "repository": "openbmb/MiniCPM-V-4.7-1B",
-    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-    "contentHash": "b40f6938788e9c6951fa60a25a61223bf8721e889b38aa9ea9eb99dbb125212b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-SN2B",
-    "timestamp": "2026-12-02T08:46:02.435Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "c60843b186016ebaa6d8c0787f29a82838d507a9db89f2b9ef58be9ebb50141a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-6WIN",
     "timestamp": "2026-12-02T08:57:07.871Z",
     "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
@@ -7490,6 +7460,36 @@
     "repository": "RediSearch/RediSearch",
     "learningId": "learn-github-redisearch-redisearch",
     "contentHash": "a3b1686f73f730894f8cc677d993ee9031df9bdb058d8e08658be8bd16ac66fa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-M5W6",
+    "timestamp": "2026-12-03T21:32:29.910Z",
+    "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
+    "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
+    "contentHash": "0611f4c01457355afa7669657239e134d1f71be6781de364f45c1df3a8d75e81",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-ML9G",
+    "timestamp": "2026-12-03T21:32:49.828Z",
+    "repository": "dragonflydb/dragonfly",
+    "learningId": "learn-github-dragonflydb-dragonfly",
+    "contentHash": "3ef40b978fa38ff4dca8d9c2a23f47c3c3616b9abc8c8d683129dc9804029f19",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

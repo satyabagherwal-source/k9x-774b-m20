@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "849912c9",
+    "sourceVersion": "e6dd82ba",
     "license": "NOASSERTION",
-    "contentHash": "78e8508117729a675ade7c929d7a6c07dc3c24831bcc1b2ae5822085adc9dbd1",
-    "lastHarvestedAt": "2026-12-03T00:30:34.584Z",
+    "contentHash": "3ef40b978fa38ff4dca8d9c2a23f47c3c3616b9abc8c8d683129dc9804029f19",
+    "lastHarvestedAt": "2026-12-03T21:32:49.833Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -11395,8 +11395,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8",
     "sourceVersion": "hf-tencent-hy-simulmt-30b-a3b-fp8",
     "license": "Open-Source",
-    "contentHash": "7e2b37b553bb240832b1ea5558ff8240cb2f21c8a2f726b7a60a4a362ff0e81b",
-    "lastHarvestedAt": "2026-11-29T00:46:57.397Z",
+    "contentHash": "0611f4c01457355afa7669657239e134d1f71be6781de364f45c1df3a8d75e81",
+    "lastHarvestedAt": "2026-12-03T21:32:29.915Z",
     "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8"
   },
   "hf-prithivmlmods-gender-classifier-mini": {

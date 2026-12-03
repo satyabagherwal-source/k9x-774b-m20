@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T21:22:45.427Z",
+  "updated_at": "2026-12-03T21:32:55.029Z",
   "stats": {
-    "total_discovered": 14037,
-    "approved_pending_harvest": 13335,
+    "total_discovered": 14038,
+    "approved_pending_harvest": 13336,
     "harvested_count": 0,
     "rejected_count": 702,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13352,
+      "COMMUNITY_AND_EXPERT": 13353,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -303930,6 +303930,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
         "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-F2B0D6CD9462": {
+      "id": "SRC-F2B0D6CD9462",
+      "url": "https://raw.githubusercontent.com/memcached/memcached/refs/heads/master/doc/protocol.txt",
+      "title": "https://raw.githubusercontent.com/memcached/memcached/refs/heads/master/doc/protocol.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:32:55.028Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T21:22:46.181Z",
+  "last_updated": "2026-12-03T21:32:57.313Z",
   "total_records": 3265,
   "domains": {
     "A": {
@@ -9098,8 +9098,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "fdf1263b6560fd5410e1dd8f11284c1afc9dac5ebb0bd2819a16c557b0ec6fb0",
-      "created_at": "2026-12-03T00:30:35.093Z"
+      "content_hash": "33883f092626e1363159104807d0cdec96cd872f78c7618055eaa6d94a209666",
+      "created_at": "2026-12-03T21:32:50.491Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -9116,8 +9116,8 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-learnings-technical-construction-intelligence-dragonflydb-.md",
       "repository": "dragonflydb-dragonfly-learnings",
-      "content_hash": "420c266b2dbddfe15d02967278f4f06522f6556d369d3bbbff33e658877e8791",
-      "created_at": "2026-12-03T00:30:42.653Z"
+      "content_hash": "104b1d30d0cb32cedc350ed2c41c270b71a7156d355fcd347c12deea5c334a1a",
+      "created_at": "2026-12-03T21:32:55.757Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -30164,8 +30164,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-SimulMT-30B-A3B-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-simulmt-30b-a3b-fp8-research-knowledge-intelligence-tencent-hy-sim.md",
       "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
-      "content_hash": "1874ca40117ea10c164c4382f8846dd0d00c68c40085a3d83a78fb8b3d86b10b",
-      "created_at": "2026-11-29T00:46:57.645Z"
+      "content_hash": "679a0e11185b9901cd8fbe7c5dbde3c906bf2d46e1c3cf399e822e5db5d36e3f",
+      "created_at": "2026-12-03T21:32:30.232Z"
     },
     "DOM-D-E5720888": {
       "record_id": "DOM-D-E5720888",
@@ -30224,8 +30224,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-simulmt-30b-a3b-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-research-knowledge-intelligence-hf-t.md",
       "repository": "hf-tencent-hy-simulmt-30b-a3b-fp8-learnings",
-      "content_hash": "300dd89bd98a1e0b6ffc8b048b0b26082638e148b0697b07f5739e981f32b39e",
-      "created_at": "2026-11-29T00:47:11.209Z"
+      "content_hash": "8db15973529c186f35dbcc644912aa4072248805099549c7fbbd22c040d251ad",
+      "created_at": "2026-12-03T21:32:54.182Z"
     },
     "domain_intelligence-research-knowledge-intelligence-audio-cpp-audio-cpp-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-audio-cpp-audio-cpp-gguf-core-invariants",
@@ -47212,8 +47212,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "fba4d39b1340dea49584a1cd950f762a0088c9824b15ca0c76b8485da259d7ec",
-      "created_at": "2026-12-03T19:52:27.443Z"
+      "content_hash": "c811e94077b9b5037fb50d7db4c8f77746c56d5b6bdfa22851fd480c7aa959a0",
+      "created_at": "2026-12-03T21:32:57.313Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T21:22:38.116Z",
+  "last_updated": "2026-12-03T21:32:49.844Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "78e8508117729a675ade7c929d7a6c07dc3c24831bcc1b2ae5822085adc9dbd1",
-      "verified_at": "2026-12-03T00:30:34.592Z",
+      "content_hash": "3ef40b978fa38ff4dca8d9c2a23f47c3c3616b9abc8c8d683129dc9804029f19",
+      "verified_at": "2026-12-03T21:32:49.843Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T00:30:34.592Z"
+      "last_updated": "2026-12-03T21:32:49.843Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -17121,14 +17121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
-      "content_hash": "7e2b37b553bb240832b1ea5558ff8240cb2f21c8a2f726b7a60a4a362ff0e81b",
-      "verified_at": "2026-11-29T00:46:57.406Z",
+      "content_hash": "0611f4c01457355afa7669657239e134d1f71be6781de364f45c1df3a8d75e81",
+      "verified_at": "2026-12-03T21:32:29.924Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T00:46:57.406Z"
+      "last_updated": "2026-12-03T21:32:29.924Z"
     },
     "prithivMLmods/Gender-Classifier-Mini": {
       "repository": "prithivMLmods/Gender-Classifier-Mini",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T21:22:38.113Z",
-  "total_cycles_completed": 15006,
-  "total_learnings_persisted": 15006,
-  "total_rules_promoted": 13124,
+  "last_updated": "2026-12-03T21:32:49.840Z",
+  "total_cycles_completed": 15008,
+  "total_learnings_persisted": 15008,
+  "total_rules_promoted": 13125,
   "history": [
-    {
-      "timestamp": "2026-12-03T10:07:32.656Z",
-      "repository": "QwikDev/qwik",
-      "learningId": "learn-github-qwikdev-qwik",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T10:07:39.404Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T10:19:43.509Z",
       "repository": "vitest-dev/vitest",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T21:22:38.113Z",
       "repository": "RediSearch/RediSearch",
       "learningId": "learn-github-redisearch-redisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T21:32:29.921Z",
+      "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
+      "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T21:32:49.840Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

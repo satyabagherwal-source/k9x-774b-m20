@@ -15834,3 +15834,5 @@
 | `CYCLE-20261203-9CDN` | `2026-12-03T21:22:31.787Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12107` | Yes (`62bc946f...`) |
 | `CYCLE-20261203-9GQA` | `2026-12-03T21:22:37.426Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`d068b48e...`) |
 | `CYCLE-20261203-9H92` | `2026-12-03T21:22:38.102Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12108` | Yes (`a3b1686f...`) |
+| `CYCLE-20261203-M5W6` | `2026-12-03T21:32:29.910Z` | `tencent/Hy-SimulMT-30B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md` | Yes (`0611f4c0...`) |
+| `CYCLE-20261203-ML9G` | `2026-12-03T21:32:49.828Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12109` | Yes (`3ef40b97...`) |

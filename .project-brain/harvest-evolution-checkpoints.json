@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T21:22:46.632Z",
+  "last_updated": "2026-12-03T21:32:57.817Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-03T19:52:26.499Z",
+      "processed_at": "2026-12-03T21:32:56.303Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1763,7 +1763,7 @@
       "staged_for_review": 1
     },
     "hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md": {
-      "processed_at": "2026-11-29T00:47:10.936Z",
+      "processed_at": "2026-12-03T21:32:53.830Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1903,7 +1903,7 @@
       "staged_for_review": 1
     },
     "dragonflydb-dragonfly-learnings.md": {
-      "processed_at": "2026-12-03T00:30:41.453Z",
+      "processed_at": "2026-12-03T21:32:54.637Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4333,7 +4333,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7419,
+  "total_dossiers_evaluated": 7422,
   "total_canonical_promoted": 702,
-  "total_staged_for_review": 5612
+  "total_staged_for_review": 5614
 }
