@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T06:43:58.759Z",
-    "lastVerified": "2026-12-03T06:43:58.759Z",
+    "lastChecked": "2026-12-03T06:55:41.124Z",
+    "lastVerified": "2026-12-03T06:55:41.124Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -293,8 +293,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T06:14:56.232Z",
-    "lastVerified": "2026-12-03T06:14:56.232Z",
+    "lastChecked": "2026-12-03T06:55:35.323Z",
+    "lastVerified": "2026-12-03T06:55:35.323Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -710,9 +710,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-03T02:18:39.115Z",
+    "lastChecked": "2026-12-03T06:55:30.866Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-12-03T02:18:39.115Z"
+    "lastVerified": "2026-12-03T06:55:30.866Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -1895,14 +1895,14 @@
     "officialUrl": "https://github.com/lancedb/lancedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T10:39:46.535Z",
-    "lastVerified": "2026-12-02T10:39:46.535Z",
+    "lastChecked": "2026-12-03T06:55:37.005Z",
+    "lastVerified": "2026-12-03T06:55:37.005Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "237be5be64cef5fd89bc0d08b1c1b30cd0b02e64ae1bcc94dfc7ac1c17d6ff69",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 19,
+    "contentHash": "d71b127e2ffd100d1a6d5a221b8bd81d62e5c2007c7674339124995bb6e5b764",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2929,9 +2929,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-02T12:22:10.101Z",
+    "lastChecked": "2026-12-03T06:55:27.836Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-02T12:22:10.101Z"
+    "lastVerified": "2026-12-03T06:55:27.836Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -6854,14 +6854,14 @@
     "officialUrl": "https://github.com/topgrade-rs/topgrade",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T04:33:33.909Z",
-    "lastVerified": "2026-12-02T04:33:33.909Z",
+    "lastChecked": "2026-12-03T06:55:26.007Z",
+    "lastVerified": "2026-12-03T06:55:26.007Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topgrade-rs-topgrade",
-    "contentHash": "3fe47d7a20c87c04ec5e461aedc4f8c4e53d32cf1cb6e18a415d94e33759f9b3",
+    "contentHash": "3d47e2f27aa778ffffefb3117f1d6a420f8b786b6ebfa6487e57ab7b594f3978",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10680,5 +10680,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "goose3-goose3": {
+    "name": "goose3",
+    "officialUrl": "https://github.com/goose3/goose3",
+    "lastChecked": "2026-12-03T06:55:22.820Z",
+    "revisionIdentifier": "87b6003d",
+    "lastVerified": "2026-12-03T06:55:22.820Z"
+  },
+  "aheze-popovers": {
+    "name": "Popovers",
+    "officialUrl": "https://github.com/aheze/Popovers",
+    "lastChecked": "2026-12-03T06:55:25.475Z",
+    "revisionIdentifier": "576b4d3e",
+    "lastVerified": "2026-12-03T06:55:25.475Z"
   }
 }

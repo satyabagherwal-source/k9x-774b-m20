@@ -15577,3 +15577,6 @@
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T06:34:15.392Z` | `beclab-olares` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A9C40460` [Domain D] | Yes (`2a848ecd...`) |
 | `CYCLE-20261203-VAF2` | `2026-12-03T06:43:47.966Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md` | Yes (`4836342a...`) |
 | `CYCLE-20261203-VF7G` | `2026-12-03T06:43:54.172Z` | `sozercan/kaset` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11930` | Yes (`3d637718...`) |
+| `CYCLE-20261203-AAJG` | `2026-12-03T06:55:27.964Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11931` | Yes (`3d47e2f2...`) |
+| `CYCLE-20261203-AI6S` | `2026-12-03T06:55:37.876Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md` | Yes (`d71b127e...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T06:56:20.980Z` | `lancedb-lancedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3EEF0580` [Domain D] | Yes (`c02559fe...`) |

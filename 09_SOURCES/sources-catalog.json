@@ -6863,10 +6863,10 @@
     "repository": "topgrade-rs/topgrade",
     "platform": "github",
     "sourceUrl": "https://github.com/topgrade-rs/topgrade",
-    "sourceVersion": "b7691a05",
+    "sourceVersion": "c3e73744",
     "license": "GPL-3.0",
-    "contentHash": "3fe47d7a20c87c04ec5e461aedc4f8c4e53d32cf1cb6e18a415d94e33759f9b3",
-    "lastHarvestedAt": "2026-12-02T04:33:35.303Z",
+    "contentHash": "3d47e2f27aa778ffffefb3117f1d6a420f8b786b6ebfa6487e57ab7b594f3978",
+    "lastHarvestedAt": "2026-12-03T06:55:27.970Z",
     "learningId": "learn-github-topgrade-rs-topgrade"
   },
   "lucide-icons-lucide": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "c9ef03c6",
+    "sourceVersion": "00ead8d0",
     "license": "Apache-2.0",
-    "contentHash": "237be5be64cef5fd89bc0d08b1c1b30cd0b02e64ae1bcc94dfc7ac1c17d6ff69",
-    "lastHarvestedAt": "2026-12-02T10:39:47.804Z",
+    "contentHash": "d71b127e2ffd100d1a6d5a221b8bd81d62e5c2007c7674339124995bb6e5b764",
+    "lastHarvestedAt": "2026-12-03T06:55:37.883Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {

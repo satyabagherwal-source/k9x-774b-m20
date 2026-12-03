@@ -4,24 +4,24 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "ae665a46",
+  "source_version": "00ead8d0",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-19T16:33:29.656Z",
+  "timestamp": "2026-12-03T06:55:38.234Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `ae665a46`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-19T16:33:29.656Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `00ead8d0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T06:55:38.234Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb/lancedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T16:33:28.516Z  
+> **Harvest Timestamp**: 2026-12-03T06:55:37.005Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 11947 stars
+- **Stars / Engagement**: 12027 stars
 
 ---
 
@@ -77,6 +77,8 @@ export async function withTempDirectory(
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
+import { isAnyArrayBuffer } from "node:util/types";
+
 export type IntoSql =
   | string
   | number
@@ -110,7 +112,7 @@ export function toSQL(value: IntoSql): string {
     return `[${value.map(toSQL).join(", ")}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
-  } else if (value instanceof ArrayBuffer) {
+  } else if (isAnyArrayBuffer(value)) {
     return `X'${Buffer.from(value).toString("hex")}'`;
   } else {
     throw new Error(
@@ -221,22 +223,51 @@ class BackgroundEventLoop:
     A background event loop that can run futures.
 
     Used to bridge sync and async code, without messing with users event loops.
+
+    The loop and its thread are created by the first call to :meth:`run`, not
+    by constructing this object, so importing lancedb does not leave an idle
+    background thread behind.
     """
 
     def __init__(self):
-        self._start()
+        self.loop: asyncio.AbstractEventLoop | None = None
+        self.thread: threading.Thread | None = None
+        self._start_lock = threading.Lock()
 
-    def _start(self):
-        self.loop = asyncio.new_event_loop()
-        self.thread = threading.Thread(
-            target=self.loop.run_forever,
-            name="LanceDBBackgroundEventLoop",
-            daemon=True,
-        )
-        self.thread.start()
+    def _start(self) -> asyncio.AbstractEventLoop:
+        loop = self.loop
+        if loop is not None:
+            return loop
+        with self._start_lock:
+            loop = self.loop
+            if loop is not None:
+                return loop
+            loop = asyncio.new_event_loop()
+            thread = threading.Thread(
+                target=loop.run_forever,
+                name="LanceDBBackgroundEventLoop",
+                daemon=True,
+            )
+            thread.start()
+            # Publish the loop first and the thread last. Callers that reach
+            # _start while this is in progress wait on _start_lock, so they
+            # cannot observe a half-initialized loop/thread pair.
+            self.loop = loop
+            self.thread = thread
+            return loop
+
+    def _reset_after_fork(self):
+        # Threads do not survive fork(). Reset to the unstarted state without
+        # calling into the inherited loop or thread: the thread is gone, and
+        # it may have held _start_lock when the fork happened. A fresh lock
+        # lets the child start a new loop on its first run().
+        self.loop = None
+        self.thread = None
+        self._start_lock = threading.Lock()
 
     def run(self, future):
-        concurrent_future = asyncio.run_coroutine_threadsafe(future, self.loop)
+        loop = self._start()
+        concurrent_future = asyncio.run_coroutine_threadsafe(future, loop)
         try:
             return concurrent_future.result()
         except BaseException:
@@ -268,12 +299,15 @@ _FORK_WARNED = False
 
 
 def _reset_after_fork():
-    # Threads do not survive fork(), so the asyncio loop in LOOP.thread is
-    # dead in the child. Re-initialize the singleton in place so existing
+    # Threads do not survive fork(), so the loop in LOOP.thread is dead in
+    # the child. Reset the singleton in place so existing
     # `from .background_loop import LOOP` references in other modules see
-    # the new state. The Rust-side tokio runtime is reset analogously by a
-    # pthread_atfork hook installed in the _lancedb extension.
-    LOOP._start()
+    # the unstarted state and create a fresh loop on their first run(). Do
+    # not restart it here: the child may never use LanceDB, and the at-fork
+    # handler must not touch the vanished thread or acquire inherited locks.
+    # The Rust-side tokio runtime is reset analogously by a pthread_atfork
+    # hook installed in the _lancedb extension.
+    LOOP._reset_after_fork()
     # The embedding executor's worker threads are dead in the child as well.
     # Replace it with a fresh pool (threads are spawned lazily, so this is
     # cheap); we don't shut down the old one, since joining its dead workers
@@ -545,6 +579,8 @@ def retry_with_exponential_backoff(
     jitter: bool = True,
     max_retries: int = 7,
     max_delay: float = 60,
+    *,
+    do_not_retry: Callable[[Exception], bool] | None = None,
 ):
     """Retry a function with exponential backoff.
 
@@ -568,6 +604,7 @@ def retry_with_exponential_backoff(
         max_retries (int): Maximum number of retries (default is 7).
         max_delay (float): Maximum delay between two attempts, in seconds
             (default is 60).
+        do_not_retry: Optional predicate for additional permanent failures.
 
     Returns:
         function: The decorated function.
@@ -589,7 +626,9 @@ def retry_with_exponential_backoff(
             except Exception as e:  # noqa: PERF203
                 # Don't retry permanent failures (e.g., OpenAI 401 or 404). They
                 # won't be fixed by retrying and would only delay the real error.
-                if _is_non_retryable_error(e):
+                if _is_non_retryable_error(e) or (
+                    do_not_retry is not None and do_not_retry(e)
+                ):
                     raise
 
                 num_retries += 1
@@ -625,15 +664,7 @@ _RETRYABLE_AWS_ERROR_CODES = (
     "TooManyRequests",
     "RequestLimitExceeded",
     "ProvisionedThroughputExceeded",
-    "ModelNotReady",
-    "ModelTimeout",
-)
 
-
-def _get_http_status(error: Exception):
-    """Best-effort extraction of an HTTP status code from an exception.
-
-    Provider SDKs expose it in different ways: ``status_code`` (openai, co
 ```
 
 ### Core Architecture Module: `python/python/lancedb/namespace_utils.py`
@@ -727,9 +758,11 @@ import importlib
 import math
 import os
 import pathlib
+import sys
 import warnings
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
+from enum import Enum
 from functools import singledispatch
 from typing import Tuple, Union, Optional, Any, List
 from urllib.parse import urlparse
@@ -1038,8 +1071,7 @@ def _query_vector_dim(query: Optional[Any]) -> Optional[int]:
             first = query[0].as_py()
             return len(first) if first is not None else None
         return len(query)
-    if isinstance(query, (list, tuple)) and query:
-        
+    if isinstance(query, (
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1247,11 +1279,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5084** (2026-11-18): **fix(python): allow static diagnostic imports in Functions**
-  *Symptoms*: Functions previously rejected every `sys` or `importlib` import even when the source only used a statically visible diagnostic. Allow exactly `sys.stderr`, `sys.version_info`, and `importlib.metadata.version`, with direct imports, `from` imports, and aliases treated identically whether they appear at module level or inside the function or class body.  Every other use of a namespace-access module still fails at decoration. The error now names the rejected operation, such as `sys.modules`, and lists the supported diagnostic operations.  Tests package and execute the artifact offline for each import form, and reject unsupported attributes, submodules, dynamic attribute access, and rebinding. ENT-3918. 
+- **Issue #5370** (2026-12-02): **fix(ci): retry incomplete PyPI metadata after CLI uploads**
+  *Symptoms*: The [0.42.1 CLI publish run](https://github.com/lancedb/lancedb/actions/runs/46743361906/job/143030097235) uploaded all four distributions, then failed verification because the first PyPI metadata response listed only some of the files. The workflow fetched that response once and stopped at the first missing filename. This change gives PyPI time to list every expected file while still rejecting a published checksum mismatch immediately.  This was accomplished with the following changes:  - Fetch release metadata up to eight times, with a 15-second request timeout and 15 seconds between attempts. Report any filenames still missing when retries run out. - Compare every listed distribution against its local SHA-256 on each attempt, even when a different wheel or the source archive is missing.  ### Testing  Five regression tests passed, covering complete metadata, delayed files, persistent omissions, a mismatched digest in a partial listing, and a transient request error. The existing stable publishing checks also passed. 
 
-- **Issue #5073** (2026-11-17): **fix(deps): ignore unmaintained chrono family advisories**
-  *Symptoms*: `cargo deny` fails on main because RUSTSEC-2026-0543 (`chrono`), RUSTSEC-2026-0555 (`chrono-tz`) and RUSTSEC-2026-0542 (`humantime`) mark the chrono family unmaintained. Add exceptions reviewed on 2026-11-17, with the advisory links and the upstream migration constraint; none of the three is a vulnerability and RustSec lists no patched version for any of them (chrono recommends jiff/time).  Dependency paths (from `cargo tree -i` at version fb34b1c7 of main):  - `chrono` 0.4.45: arrow 59 / datafusion 55 and the lance stack, across the workspace. - `chrono-tz` 0.10.4: arrow-array → arrow → datafusion/lance. - `humantime` 2.3.0: lance, object_store (through datafusion), and xet-runtime.  Clearing the advisories requires the arrow/datafusion/lance ecosystem to migrate off chrono; no upstream fix exists to consume. Also remove the RUSTSEC-2026-0441 `pin-utils` ignore, which the current lockfile no longer needs.  Validation on commit 04259a04 (cargo-deny 0.21.0, the version the CI action installs):  - Before: `cargo deny check advisories` failed on the three chrono-family advisories, and warned that the pin-utils ignore was not encountered. - After: `cargo deny check advisories bans licenses sources` passes all four checks, matching the Rust CI deny job. - `git diff --check` passes. 
+- **Issue #5369** (2026-12-02): **fix(python): skip null and empty texts in Gemini text embeddings**
+  *Symptoms*: ## Summary  A table with a `gemini-text` embedding function can contain rows whose source text is null or empty. `GeminiText.generate_embeddings` built a `{"parts": [{"text": None}]}` content entry for each of them and sent it to `embed_content`, so a single missing text could fail the request for the whole batch.  Skip null and empty texts before building the request, as #5233 does for Ollama and #4919 for Bedrock. Embed only the remaining texts and put each embedding back at its original position, so a skipped row gets `None` while the other rows keep their vectors. When every text is null or empty, return `None` for each without calling the API. If the service returns a different number of embeddings than texts sent, raise a `ValueError` instead of misaligning rows.  The optional L2 normalization for truncated `gemini-embedding-001` vectors still runs on the returned embeddings only.  ## Verification  - Added `test_source_embeddings_skip_null_and_empty_texts` to `tests/test_gemini_text_embeddings.py`, using the file's existing `fake_genai` fixture:   - `["a", None, "", "b"]`: only `["a", "b"]` is sent, and the result is `[vec_a, None, None, vec_b]`;   - `[None, ""]`: no request is sent and the result is `[None, None]`. - With `main`'s `gemini_text.py`, the new test fails and the existing 8 tests pass; with this change, all 9 pass. I ran the file against LanceDB 0.42.1 with `main`'s and then the changed `gemini_text.py` copied over the installed module. I did not call the l
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1268,510 +1300,373 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae665a46` (2026-11-19)
-**Commit Message**: docs: mark Blob v2 GA for ordinary tables in Enterprise 1.15.0 (#5094)
+### Incident Patch 1: `3031e7c2` (2026-12-03)
+**Commit Message**: fix(ci): restore PR metadata checks (#5374)
 
-The Quickstart and table guide describe Blob columns as Early access
-without naming a product version. Document general availability for
-ordinary tables starting with LanceDB Enterprise 1.15.0 and make the
-Realtime Engine and MemWAL scope visible in the table guide.
+GitHub's default Actions policy blocks `pull_request_target` in public
+repositories before any jobs start. The same annotation appears on a
+fork PR and a repository branch. [Fork
+run](https://github.com/lancedb/lancedb/actions/runs/47003484815) ·
+[Repository branch
+run](https://github.com/lancedb/lancedb/actions/runs/46997657674)
 
-Xuanwo confirmed Enterprise 1.15.0 as the first edition to document GA
-for ordinary-table Blob v2. Enterprise 1.13.0 and 1.14.0 retain their
-existing status. The Enterprise 1.15.0 edition must carry this wording
-when prepared from its release inputs. Earlier saved editions keep their
-historical guidance.
+`PR Checks` validates the squash-merge title and description on
+`pull_request` with an empty token permission set. Commitlint reports
+failures in the check log. The default-branch `PR Labels` workflow uses
+`pull-requests: write` to append release and language labels after it
+verifies the current open PR and reads its metadata and changed paths
+through the GitHub API. The TypeScript rule covers the current `nodejs/`
+directory.
 
-Refs ENT-3556.
+GitHub activates the `workflow_run` subscriber once the workflow file
+reaches the default branch. Local verification used GitHub data from
+#4918 to exercise fork lookup, label rules, and rejection of stale or
+ambiguous matches with the write stubbed.
 
-**File**: `docs/web/management/table.mdx` (modified, +3/-7)
+**File**: `.github/labeler.yml` (removed, +0/-33)
 ```diff
-@@ -395,16 +395,12 @@ file, up to 64 KiB by default, and larger values are stored outside it.
- 
- ### Blob columns {#multimodal-blob-v2}
- 
--<Badge color="purple">Early access</Badge>
--
- Filter rows by their metadata first. Then read the matching blob bytes in
- Python, or copy the matching rows to another table with Enterprise SQL.
- 
--{/* Draft for Blob v2 GA. Confirm release status before removing Early access.
--
--Blob v2 GA supports standard tables. Tables with Realtime or MemWAL enabled
--are outside the GA support scope.
--*/}
-+Starting with LanceDB Enterprise 1.15.0, Blob v2 is generally available on
-+ordinary tables. Tables with Realtime Engine or MemWAL enabled are outside
-+this support scope.
- 
- #### From image files to a filtered table {#photo-tutorial}
- 
+@@ -1,33 +0,0 @@
+-version: 1
+-appendOnly: true
+-# Labels are applied based on conventional commits standard
+-# https://www.conventionalcommits.org/en/v1.0.0/
+-# These labels are later used in release notes. See .github/release.yml
+-labels:
+-# If the PR title has an ! before the : it will be considered a breaking change
+-# For example, `feat!: add new feature` will be considered a breaking change
+-- label: breaking-change
+-  title: "^[^:]+!:.*"
+-- label: breaking-change
+-  body: "BREAKING CHANGE"
+-- label: enhancement
+-  title: "^feat(\\(.+\\))?!?:.*"
+-- label: bug
+-  title: "^fix(\\(.+\\))?!?:.*"
+-- label: documentation
+-  title: "^docs(\\(.+\\))?!?:.*"
+-- label: performance
+-  title: "^perf(\\(.+\\))?!?:.*"
+-- label: ci
+-  title: "^ci(\\(.+\\))?!?:.*"
+-- label: chore
+-  title: "^(chore|test|build|style)(\\(.+\\))?!?:.*"
+-- label: Python
+-  files:
+-    - "^python\\/.*"
+-- label: Rust
+-  files:
+-    - "^rust\\/.*"
+-- label: typescript
+-  files:
+-    - "^node\\/.*"
+\ No newline at end of file
 ```
 
-**File**: `docs/web/quickstart.mdx` (modified, +2/-2)
+**File**: `.github/workflows/dev.yml` (modified, +10/-57)
 ```diff
-@@ -370,8 +370,8 @@ Store images, audio, or other binary data alongside vectors and metadata, in a c
- For image files and larger payloads, follow the
- [Blob photo tutorial](/management/table#photo-tutorial) to create an ordinary
- Blob table, filter its metadata, save and check an image, and copy matching rows.
--It includes an Embedded path and an Enterprise SQL path. Blob columns are in
--Early access.
-+The tutorial covers LanceDB Embedded and Enterprise SQL. Blob v2 is generally
-+available on ordinary tables starting with LanceDB Enterprise 1.15.0.
+@@ -1,29 +1,17 @@
+ name: PR Checks
  
- ## 8\. Train on your data {#8-train}
+ on:
+-  pull_request_target:
++  pull_request:
+     types: [opened, edited, synchronize, reopened]
  
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+   cancel-in-progress: true
+ 
+-permissions:
+-  contents: read
++permissions: {}
+ 
+ jobs:
+-  labeler:
+-    permissions:
+-      pull-requests: write
+-    name: Label PR
+-    runs-on: ubuntu-latest
+-    steps:
+-      - uses: srvaroa/labeler@9c29ad1ef33d169f9ef33c52722faf47a566bcf3 # v1
+-        env:
+-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+   commitlint:
+-    permissions:
+-      pull-requests: write
+     name: Verify PR title / description conforms to semantic-release
+     runs-on: ubuntu-latest
+     steps:
+@@ -45,46 +33,11 @@ jobs:
+               "body-leading-blank": [0, "always"]
+             }
+           }' > .commitlintrc.js
+-      - run: >
+-          pnpm dlx
+-          --package @commitlint/cli@21.2.2
+-          --package @commitlint/config-conventional@21.2.2
+-          commitlint --extends @commitlint/config-conventional --verbose <<< $COMMIT_MSG
+-        env:
+-          COMMIT_MSG: >
+-            ${{ github.event.pull_request.title }}
+-
+-            ${{ github.event.pull_request.body }}
+-      - if: failure()
+-        uses: actions/github-script@v7
+-        with:
+-          script: |
+-            const message = `**ACTION NEEDED**
+-
+-              Lance follows the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/) for release automation.
+-
+-              The PR title and description are used as the merge commit message.\
+-              Please update your PR title and description to match the specification.
+-
+-              For details on the error please inspect the "PR Title Check" action.
+-              `
+-            // Get list of current comments
+-            const comments = await github.paginate(github.rest.issues.listComments, {
+-              owner: context.repo.owner,
+-              repo: context.repo.repo,
+-              issue_number: context.issue.number
+-            });
+-            // Check if this job already commented
+-            for (const comment of comments) {
+-              if (comment.body === message) {
+-                return // Already commented
+-              }
+-            }
+-            // Post the comment about Conventional Commits
+-            github.rest.issues.createComment({
+-              owner: context.repo.owner,
+-              repo: context.repo.repo,
+-              issue_number: context.issue.number,
+-              body: message
+-            })
+-            core.setFailed(message)
++      - name: Check PR title and description
++        shell: bash
++        run: |
++          jq -er '.pull_request | select(.title != null) | .title + "\n\n" + (.body // "")' "$GITHUB_EVENT_PATH" | \
++            pnpm dlx \
++              --package @commitlint/cli@21.2.2 \
++              --package @commitlint/config-conventional@21.2.2 \
++              commitlint --extends @commitlint/config-conventional --verbose
+```
+
+**File**: `.github/workflows/pr-labels.yml` (added, +94/-0)
+```diff
+@@ -0,0 +1,94 @@
++name: PR Labels
++
++on:
++  workflow_run:
++    workflows: [PR Checks]
++    types: [completed]
++
++permissions: {}
++
++jobs:
++  labeler:
++    name: Label PR
++    if: >-
++      github.event.workflow_run.path == '.github/workflows/dev.yml' &&
++      github.event.workflow_run.event == 'pull_request' &&
++      github.event.workflow_run.repository.id == github.event.repository.id &&
++      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
++    permissions:
++      pull-requests: write
++    runs-on: ubuntu-latest
++    steps:
++      # This workflow runs from the default branch. Read PR metadata only through the API.
++      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
++        with:
++          script: |
++            const run = context.payload.workflow_run;
++            const repository = context.payload.repository;
++            if (!run.head_repository || !run.head_branch || !run.head_sha) {
++              core.info('The triggering run has no PR head.');
++              return;
++            }
++
++            // GitHub can omit pull_requests from the run for fork PRs.
++            const associated = new Set((run.pull_requests ?? []).map(pull => pull.number));
++            const matchesRun = pull => pull.state === 'open' &&
++              pull.base.repo.id === repository.id &&
++              pull.head.repo?.id === run.head_repository.id &&
++              pull.head.ref === run.head_branch &&
++              pull.head.sha === run.head_sha &&
++              (!associated.size || associated.has(pull.number));
++            const pulls = await github.paginate(github.rest.pulls.list, {
++              ...context.repo,
++              state: 'open',
++              head: `${run.head_repository.owner.login}:${run.head_branch}`,
++              per_page: 100,
++            });
++            const matches = pulls.filter(matchesRun);
++            if (matches.length !== 1) {
++              core.info('The triggering run does not identify a unique open PR at its current head.');
++              return;
++            }
++
++            const [pull] = matches;
++            const params = { ...context.repo, pull_number: pull.number };
++            const files = await github.paginate(github.rest.pulls.listFiles, { ...params, per_page: 100 });
++            const { data: current } = await github.rest.pulls.get(params);
++            if (!matchesRun(current) || current.base.ref !== pull.base.ref || current.base.sha !== pull.base.sha) {
++              core.info('The PR head or base changed while reading its files.');
++              return;
++            }
++
++            const labels = new Set();
++            for (const [label, pattern] of [
++              ['breaking-change', /^[^:]+!:/],
++              ['enhancement', /^feat(\(.+\))?!?:/],
++              ['bug', /^fix(\(.+\))?!?:/],
++              ['documentation', /^docs(\(.+\))?!?:/],
++              ['performance', /^perf(\(.+\))?!?:/],
++              ['ci', /^ci(\(.+\))?!?:/],
++              ['chore', /^(chore|test|build|style)(\(.+\))?!?:/],
++            ]) {
++              if (pattern.test(current.title)) labels.add(label);
++            }
++            if (current.body?.includes('BREAKING CHANGE')) labels.add('breaking-change');
++
++            for (const [label, pattern] of [
++              ['Python', /^python\//],
++              ['Rust', /^rust\//],
++              ['typescript', /^node(?:js)?\//],
++            ]) {
++              if (files.some(file => pattern.test(file.filename) || pattern.test(file.previous_filename ?? ''))) {
++                labels.add(label);
++              }
++            }
++
++            const existing = new Set(current.labels.map(label => label.name));
++            const missing = [...labels].filter(label => !existing.has(label));
++            if (missing.length) {
++              await github.rest.issues.addLabels({
++                ...context.repo,
++                issue_number: current.number,
++                labels: missing,
++              });
++            }
 ```
 
 ---
 
-### Incident Patch 2: `4b428101` (2026-11-19)
-**Commit Message**: feat: expose the RTREE index in the Python and TypeScript SDKs (#4942)
+### Incident Patch 2: `03eeb6d1` (2026-12-02)
+**Commit Message**: test(rust): isolate deferred SQL read timeout from submission latency (#5372)
 
-Part of #4554. Supersedes #4555.
+The macOS 15 Rust job on `main` (`c3f005f7`) failed in
+`sql_read_timeout_is_per_query_and_cancels_deferred_execution`. The
+query's 100 ms read timeout expired during Flight submission with `SQL
+query submission timed out`, before result consumption began. [Failing
+job](https://github.com/lancedb/lancedb/actions/runs/46756444853/job/143033346699)
 
-This exposes Lance's R-tree index in the Python and TypeScript SDKs.
-Python gets a `lancedb.index.RTree` config with an optional `page_size`,
-accepted by `create_index(config=...)` on local, async and remote
-tables. TypeScript gets `Index.rtree({ pageSize })` and `RTreeOptions`.
-Both map to the Rust crate's existing `Index::RTree`, so remote tables
-send `index_type: "RTREE"`. The index accelerates `ST_Intersects`,
-`ST_Contains`, `ST_Within`, `ST_Touches`, `ST_Crosses`, `ST_Overlaps`,
-`ST_Covers` and `ST_CoveredBy` filters between a GeoArrow column and a
-constant geometry, in either argument order, including as a prefilter on
-vector search. The scalar index docs page gets an R-tree section.
+Use a blocking task to keep paused Tokio time fixed while the real
+loopback submission completes. Resume the clock before reading results
+so the test still checks the 100 ms result timeout, deferred Flight
+cancellation, and a successful second query with the connection
+defaults. [Related reader
+fixture](https://github.com/lancedb/lancedb/pull/5000)
 
-`geo` is now a default feature of the Python and Node packages. Without
-it, a local table can neither build the index nor evaluate `ST_*`
-filters, and because wheels and npm packages are prebuilt, an opt-in
-Cargo feature would not reach users. pylance already ships with `geo`
-on. It adds pure-Rust crates under licenses that `deny.toml` already
-allows. `Cargo.lock` doesn't change, and the thi
+On Linux, a temporary 300 ms wall-clock delay in the initial Flight
+`DoGet` reproduced the submission timeout on the original path. The
+repaired fixture passed the same result-read and cancellation assertions
+with the delay in place.
 
-**File**: `docs/src/js/classes/Index.md` (modified, +48/-0)
+**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +13/-1)
 ```diff
-@@ -258,3 +258,51 @@ using an underlying bitmap index.
- #### Returns
- 
- [`Index`](Index.md)
+@@ -5668,7 +5668,19 @@ async fn sql_read_timeout_is_per_query_and_cancels_deferred_execution() {
+     let (client, _shutdown) = start_sql_service(service, ClientConfig::default()).await;
+     let mut request = ExecuteQueryRequest::new("SELECT slow get");
+     request.options.read_timeout = Some(Duration::from_millis(100));
+-    let query = client.execute(request).await.unwrap();
 +
-+***
++    // A blocking task keeps Tokio's paused clock from auto-advancing while
++    // Flight submission waits on loopback I/O.
++    tokio::time::pause();
++    let submission_client = client.clone();
++    let query = tokio::task::spawn_blocking(move || {
++        tokio::runtime::Handle::current().block_on(submission_client.execute(request))
++    })
++    .await
++    .unwrap()
++    .unwrap();
++    tokio::time::resume();
 +
-+### rtree()
-+
-+```ts
-+static rtree(options?): Index
-+```
-+
-+Create an RTree index.
-+
-+An RTree index is a scalar index on a GeoArrow geometry column, that is, a
-+column whose Arrow field metadata sets `ARROW:extension:name` to a GeoArrow
-+type such as `geoarrow.point`, `geoarrow.polygon` or `geoarrow.wkb`. It
-+stores the bounding box of each geometry and accelerates spatial filters.
-+
-+The index accelerates `ST_Intersects`, `ST_Contains`, `ST_Within`,
-+`ST_Touches`, `ST_Crosses`, `ST_Overlaps`, `ST_Covers` and `ST_CoveredBy`
-+between the indexed column and a constant geometry, in either argument
-+order, for example
-+`ST_Within(geom, ST_GeomFromText('POLYGON ((...))'))`, as well as
-+`geom IS NULL`. These filters can be combined with other conditions using
-+`AND`.
-+
-+See the R-tree section of https://docs.lancedb.com/indexing/scalar-index
-+for storing geometry, the other spatial functions, and spatial filters on
-+vector search.
-+
-+Remote tables send the `RTREE` index type to the server, which must
-+support it.
-+
-+#### Parameters
-+
-+* **options?**: `Partial`&lt;[`RTreeOptions`](../interfaces/RTreeOptions.md)&gt;
-+
-+#### Returns
-+
-+[`Index`](Index.md)
-+
-+#### Example
-+
-+```ts
-+await table.createIndex("geom", { config: Index.rtree() });
-+await table
-+  .query()
-+  .where("ST_Intersects(geom, ST_GeomFromText('POLYGON ((0 0, 4 0, 0 4, 0 0))'))")
-+  .toArray();
-+```
+     let error = collect_result(&query).await.unwrap_err();
+     assert!(
+         error.to_string().contains("SQL result read timed out"),
 ```
 
-**File**: `docs/src/js/globals.md` (modified, +1/-0)
+---
+
+### Incident Patch 3: `62377738` (2026-12-02)
+**Commit Message**: fix(docs): unblock nightly eval preparation for Firecrawl (#5309)
+
+The nightly Agent Evals workflow stops during documentation preparation
+because the Firecrawl example names a fixed Enterprise edition. Use the
+unversioned integrations URL and regenerate the snippet so the
+development composer accepts the example.
+
+This fixes the preparation error in [run
+46482397051](https://github.com/lancedb/docs/actions/runs/46482397051).
+The public URL currently redirects to the same integrations page.
+
+## Checks completed
+
+- Reproduced the composer failure with the exact three source revisions
+from the failed run.
+- Passed documentation assembly, development composition, and skill
+packaging after the change.
+- Passed Ruff formatting, Ruff lint, and `git diff --check`.
+- Confirmed that the public URL redirects and returns HTTP 200.
+
+The live Firecrawl example and full eval suite were not run. The
+Firecrawl example requires a personal API key and consumes service
+credits.
+
+## Clicktesting
+
+Required tools: Git, GitHub CLI, GNU Make, uv, Node.js 20 or later, and
+npm. Use your own GitHub account with read access to `lancedb/docs` and
+`lancedb/sophon`. No service secrets are required for these
+docu
+
+**File**: `docs/web-tests/py/test_firecrawl.py` (modified, +1/-1)
 ```diff
-@@ -137,6 +137,7 @@
- - [QueryExecutionOptions](interfaces/QueryExecutionOptions.md)
- - [RTEStats](interfaces/RTEStats.md)
- - [RTEWriteSpec](interfaces/RTEWriteSpec.md)
-+- [RTreeOptions](interfaces/RTreeOptions.md)
- - [RefreshColumnOptions](interfaces/RefreshColumnOptions.md)
- - [RefreshColumnResult](interfaces/RefreshColumnResult.md)
- - [RefreshMaterializedViewResult](interfaces/RefreshMaterializedViewResult.md)
+@@ -27,7 +27,7 @@ def test_firecrawl_crawl_and_search() -> None:
+     firecrawl = Firecrawl(api_key=os.environ["FIRECRAWL_API_KEY"])
+ 
+     crawl = firecrawl.crawl(
+-        "https://docs.lancedb.com/enterprise/v1-14-0/integrations",
++        "https://docs.lancedb.com/integrations",
+         limit=10,
+         scrape_options={"formats": ["markdown"], "only_main_content": True},
+         integration="_lancedb",
 ```
 
-**File**: `docs/src/js/interfaces/RTreeOptions.md` (added, +21/-0)
+**File**: `docs/web/snippets/firecrawl.mdx` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,21 @@
-+[**@lancedb/lancedb**](../README.md) • **Docs**
-+
-+***
-+
-+[@lancedb/lancedb](../globals.md) / RTreeOptions
-+
-+# Interface: RTreeOptions
-+
-+Options to create an `RTREE` index
-+
-+## Properties
-+
-+### pageSize?
-+
-+```ts
-+optional pageSize: number;
-+```
-+
-+The maximum number of entries in each R-tree page.
-+
-+Must be at least 2. The default is 4096.
-```
-
-**File**: `docs/web-tests/py/test_indexing.py` (modified, +77/-0)
-```diff
-@@ -561,6 +561,83 @@ def generate_uuids(num_items):
-     assert len(result) == n + len(new_users)
+@@ -2,7 +2,7 @@
  
+ export const PyFirecrawlChunk = "def chunk_markdown(markdown: str, max_chars: int = 1000) -> list[str]:\n    chunks, current = [], \"\"\n    for paragraph in markdown.split(\"\\n\\n\"):\n        if current and len(current) + len(paragraph) > max_chars:\n            chunks.append(current.strip())\n            current = \"\"\n        current += paragraph + \"\\n\\n\"\n    if current.strip():\n        chunks.append(current.strip())\n    return chunks\n";
  
-+def test_scalar_index_rtree(tmp_db):
-+    db = tmp_db
-+
-+    # --8<-- [start:scalar_index_rtree_data]
-+    import pyarrow as pa
-+
-+    point = pa.struct([("x", pa.float64()), ("y", pa.float64())])
-+    schema = pa.schema(
-+        [
-+            pa.field("name", pa.string()),
-+            pa.field(
-+                "location", point, metadata={"ARROW:extension:name": "geoarrow.point"}
-+            ),
-+            pa.field("vector", pa.list_(pa.float32(), 2)),
-+        ]
-+    )
-+    places = [
-+        ("Ferry Building", -122.3937, 37.7955, [0.7, 0.3]),
-+        ("Golden Gate Park", -122.4862, 37.7694, [0.1, 0.9]),
-+        ("Oakland Museum", -122.2638, 37.7987, [1.0, 0.05]),
-+    ]
-+    data = pa.Table.from_pylist(
-+        [
-+            {"name": name, "location": {"x": x, "y": y}, "vector": vector}
-+            for name, x, y, vector in places
-+        ],
-+        schema=schema,
-+    )
-+    table = db.create_table("places", data)
-+    # --8<-- [end:scalar_index_rtree_data]
-+
-+    # --8<-- [start:scalar_index_rtree_create]
-+    from lancedb.index import RTree
-+
-+    table.create_index("location", config=RTree())
-+    # --8<-- [end:scalar_index_rtree_create]
-+
-+    # --8<-- [start:scalar_index_rtree_filter]
-+    san_francisco = (
-+        "ST_GeomFromText('POLYGON ((-122.52 37.70, -122.35 37.70, "
-+        "-122.35 37.83, -122.52 37.83, -122.52 37.70))')"
-+    )
-+    in_san_francisco = f"ST_Within(location, {san_francisco})"
-+
-+    places_in_sf = table.search().where(in_san_francisco).select(["name"]).to_list()
-+    # [{'name': 'Ferry Building'}, {'name': 'Golden Gate Park'}]
-+    # --8<-- [end:scalar_index_rtree_filter]
-+
-+    assert sorted(row["name"] for row in places_in_sf) == [
-+        "Ferry Building",
-+        "Golden Gate Park",
-+    ]
-+
-+    # --8<-- [start:scalar_index_rtree_vector]
-+    # The nearest place overall is in Oakland; the spatial prefilter keeps the
-+    # search inside San Francisco.
-+    nearest_in_sf = (
-+        table.search([1.0, 0.0])
-+        .where(in_san_francisco)
-+        .select(["name", "_distance"])
-+        .limit(1)
-+        .to_list()
-+    )
-+    # [{'name': 'Ferry Building', '_distance': 0.18}]
-+    # --8<-- [end:scalar_index_rtree_vector]
-+
-+    assert nearest_in_sf[0]["name"] == "Ferry Building"
-+    assert nearest_in_sf[0]["_distance"] == pytest.approx(0.18, abs=1e-6)
-+    nearest = table.search([1.0, 0.0]).select(["name", "_distance"]).limit(1)
-+    assert nearest.to_list()[0]["name"] == "Oakland Museum"
-+
-+    # --8<-- [start:scalar_index_rtree_explain]
-+    plan = table.search().where(in_san_francisco).explain_plan(verbose=True)
-+    assert "ScalarIndexQuery" in plan
-+    # --8<-- [end:scalar_index_rtree_explain]
-+
-+
- @pytest.mark.asyncio
- async def test_scalar_index_nested_fields(mem_db_async):
-     db = mem_db_async
-```
-
-**File**: `docs/web/indexing/scalar-index.mdx` (modified, +141/-1)
-```diff
-@@ -20,19 +20,25 @@ import {
-     PyScalarIndexUuidWait as ScalarIndexUuidWait,
-     PyScalarIndexUuidUpsert as ScalarIndexUuidUpsert,
-     PyScalarIndexNestedFields as ScalarIndexNestedFields,
-+    PyScalarIndexRtreeData as ScalarIndexRtreeData,
-+    PyScalarIndexRtreeCreate as ScalarIndexRtreeCreate,
-+    PyScalarIndexRtreeFilter as ScalarIndexRtreeFilter,
-+    PyScalarIndexRtreeVector as ScalarIndexRtreeVector,
-+    PyScalarIndexRtreeExplain as ScalarIndexRtreeExplain,
- } from '/snippets/indexing.mdx';
+-export const PyFirecrawlCrawl = "import os\n\nfrom firecrawl import Firecrawl\n\nfirecrawl = Firecrawl(api_key=os.environ[\"FIRECRAWL_API_KEY\"])\n\ncrawl = firecrawl.crawl(\n    \"https://docs.lancedb.com/enterprise/v1-14-0/integrations\",\n    limit=10,\n    scrape_options={\"formats\": [\"markdown\"], \"only_main_content\": True},\n    integration=\"_lancedb\",\n)\npages = [page for page in crawl.data if page.markdown]\nprint(f\"Crawled {len(pages)} pages\")\n";
++export const PyFirecrawlCrawl = "import os\n\nfrom firecrawl import Firecrawl\n\nfirecrawl = Firecrawl(api_key=os.environ[\"FIRECRAWL_API_KEY\"])\n\ncrawl = firecrawl.crawl(\n    \"https://docs.lancedb.com/integrations\",\n    limit=10,\n    scrape_options={\"formats\": [\"markdown\"], \"only_main_content\": True},\n    integration=\"_lancedb\",\n)\npages = [page for page in crawl.data if page.markdown]\nprint(f\"Crawled {len(pages)} pages\")\n";
  
- Scalar indexes accelerate filters on values such as numbers, categories and
- strings. Use them for selective table queries or metadata filters combined
- with vector and full-text search.
+ export const PyFirecrawlQuery = "results = (\n    table.search(\"How do I query a LanceDB table with SQL?\")\n    .select([\"title\", \"source_url\", \"text\", \"_distance\"])\n    .limit(3)\n    .to_list()\n)\nfor row in results:\n    print(f\"{row['_distance']:.3f}\", row[\"source_url\"])\n";
  
--LanceDB supports five types of scalar indexes:
-+LanceDB supports these scalar index types, among others:
- 
- - `BTREE`: Stores column data in sorted order for binary search. Best for columns with many unique values.
- - `BITMAP`: Uses bitmaps to track value presence. Ideal for columns with few unique values (e.g., categories, tags).
- - `LABEL_LIST`: Special index for `List<T>` and `LargeList<T>` columns of primitive values supporting `array_has_all` and `array_has_any` queries.
- - `FM`: FM-Index over string or binary columns that accelerates substring search via `contains(col, 'needle')`.
- - `NGRAM`: Trigram index over UTF-8 string columns that accelerates substring search via `contains(col, 'needle')`, along with some `LIKE` and regular-expression filters.
-+- `RTREE`: R-tree over GeoArrow geometry columns that accelerates spatial filters such as `ST_Intersects` and `ST_Within`.
- 
- <Tip title="Working with scalar indices">
- Use scalar indexes with:
-@@ -52,6 +58,7 @@ Use scalar indexes with:
- | List of low cardinality of numbers or strings                   | `array_has_any`, `array_has_all`          | `LABEL_LIST` |
- | String or binary (`Utf8`, `LargeUtf8`, `Binary`, `LargeBinary`) | `contains(col, 'needle')`                 | `FM`         |
- | String (`Utf8`, `LargeUtf8`)                                    | `contains(col, 'needle')`, `LIKE`, regex  | `NGRAM`      |
-+| GeoArrow geometry (`geoarrow.point`, `geoarrow.polygon`, `geoarrow.wkb`, ...) | `ST_Intersects`, `ST_Within`, `ST_Contains` and other spatial relationships, `is null` | `RTREE` |
- 
- ## Scalar Index Operations
- 
-@@ -222,6 +229,139 @@ before consolidating their segments. Consolidation rejects these legacy
- row-ID segments. Tables without stable row IDs retain the earlier index format.
- </Note>
- 
-+## R-tree index for geospatial filters {#rtree}
-+
-+The `RTREE` index is a scalar index over a column of GeoArrow geometries. It
-+stores the bounding box of every geometry and accelerates spatial filters, on
-+their own or as the prefilter of a vector search. Use it when queries restrict
-+results to a region, such as the scenes over an area of interest, the places
-+inside a city, or the log records along a route.
-+
-+### Store geometry as GeoArrow {#rtree-geoarrow}
-+
-+A column holds geometry when its Arrow field carries GeoArrow extension
-+metadata: `ARROW:extension:name` names the geometry type, such as
-+`geoarrow.point`, `geoarrow.linestring`, `geoarrow.polygon` or
-+`geoarrow.multipolygon` for native coordinates, or `geoarrow.wkb` for
-+well-known binary. LanceDB keeps that metadata when it stores the column.
-+
-+You can build the field with PyArrow alone. A point is a struct of `x` and `y`
-+coordinates:
-+
-+<CodeGroup>
-+    <CodeBlock filename="Python" language="Python" icon="python">
-+    {ScalarIndexRtreeData}
-+    </CodeBlock>
-+</CodeGroup>
-+
-+Libraries such as [`geoarrow-rust-core`](https://pypi.org/project/geoarrow-rust-core/)
-+(`geoarrow.rust.core`) produce arrays with this metadata already, so a table
-+built from them works the same way.
-+
-+### Create an R-tree index {#rtree-create}
-+
-+Pass the `RTree` config in Python, `Index.rtree()` in TypeScript, or
-+`Index::RTree` in Rust. The optional page size sets the maximum number of
-+entries in each R-tree page; it must be at least 2 and defaults to 4096.
-+
-+<CodeGroup>
-+    <CodeBlock filename="Python" language="Python" icon="python">
-+    {ScalarIndexRtreeCreate}
-+    </CodeBlock>
-+
-+```typescript TypeScript icon="square-js"
-+import { Index } from "@lancedb/lancedb";
-+
-+await table.createIndex("location", { config: Index.rtree() });
-+```
-+
-+```rust Rust icon="rust"
-+use lancedb::index::Index;
-+use lancedb::index::scalar::RTreeIndexBuilder;
-+
-+table
-+    .create_index(&["location"], Index::RTree(RTreeIndexBuilder::default()))
-+    .execute()
-+    .await?;
-+```
-+</CodeGroup>
-+
-+`list_indices()` reports the index type as `"RTree"`, and `index_stats()`
-+reports it as `"RTREE"`. In the Rust crate, building the index on a local
-+table requires the `geo` feature; the Python and TypeScript packages include
-+it. In the embedded library, `optimize()` adds new rows to the index. Rows
-+that are not indexed yet are still filtered, just without the index.
-+
-+### Filter with spatial predicates {#rtree-filter}
-+
-+Spatial predica
-```
-
-**File**: `docs/web/snippets/indexing.mdx` (modified, +10/-0)
-```diff
-@@ -26,6 +26,16 @@ export const PyScalarIndexOptimize = "table.add([{\"vector\": [7, 8], \"book_id\
- 
- export const PyScalarIndexPrefilter = "table = db.open_table(\"book_with_embeddings\")\ntable.search([1.2] * 2).where(\"book_id != 3\").limit(10).to_pandas()\n";
- 
-+export const PyScalarIndexRtreeCreate = "from lancedb.index import RTree\n\ntable.create_index(\"location\", config=RTree())\n";
-+
-+export const PyScalarIndexRtreeData = "import pyarrow as pa\n\npoint = pa.struct([(\"x\", pa.float64()), (\"y\", pa.float64())])\nschema = pa.schema(\n    [\n        pa.field(\"name\", pa.string()),\n        pa.field(\n            \"location\", point, metadata={\"ARROW:extension:name\": \"geoarrow.point\"}\n        ),\n        pa.field(\"vector\", pa.list_(pa.float32(), 2)),\n    ]\n)\nplaces = [\n    (\"Ferry Building\", -122.3937, 37.7955, [0.7, 0.3]),\n    (\"Golden Gate Park\", -122.4862, 37.7694, [0.1, 0.9]),\n    (\"Oakland Museum\", -122.2638, 37.7987, [1.0, 0.05]),\n]\ndata = pa.Table.from_pylist(\n    [\n        {\"name\": name, \"location\": {\"x\": x, \"y\": y}, \"vector\": vector}\n        for name, x, y, vector in places\n    ],\n    schema=schema,\n)\ntable = db.create_table(\"places\", data)\n";
-+
-+export const PyScalarIndexRtreeExplain = "plan = table.search().where(in_san_francisco).explain_plan(verbose=True)\nassert \"ScalarIndexQuery\" in plan\n";
-+
-+export const PyScalarIndexRtreeFilter = "san_francisco = (\n    \"ST_GeomFromText('POLYGON ((-122.52 37.70, -122.35 37.70, \"\n    \"-122.35 37.83, -122.52 37.83, -122.52 37.70))')\"\n)\nin_san_francisco = f\"ST_Within(location, {san_francisco})\"\n\nplaces_in_sf = table.search().where(in_san_francisco).select([\"name\"]).to_list()\n# [{'name': 'Ferry Building'}, {'name': 'Golden Gate Park'}]\n";
-+
-+export const PyScalarIndexRtreeVector = "# The nearest place overall is in Oakland; the spatial prefilter keeps the\n# search inside San Francisco.\nnearest_in_sf = (\n    table.search([1.0, 0.0])\n    .where(in_san_francisco)\n    .select([\"name\", \"_distance\"])\n    .limit(1)\n    .to_list()\n)\n# [{'name': 'Ferry Building', '_distance': 0.18}]\n";
-+
- export const PyScalarIndexUuidData = "def generate_random_names():\n    base_names = [\"Alice\", \"Bob\", \"Carla\", \"David\", \"Eve\", \"Frank\", \"Grace\"]\n    letter = random.choice(string.ascii_uppercase)\n    return f\"{random.choice(base_names)} {letter}.\"\n\ndef generate_uuids(num_items):\n    return [uuid.uuid4().bytes for _ in range(num_items)]\n\n# Generate some UUIDs and random names\nn = 7\nuuids = generate_uuids(n)\nnames = [generate_random_names() for _ in range(n)]\n";
- 
- export const PyScalarIndexUuidTable = "table_name = \"index-on-uuid\"\n\nuuid_array = pa.array(uuids, pa.uuid())\nname_array = pa.array(names, pa.string())\nschema = pa.schema(\n    [\n        pa.field(\"id\", pa.uuid()),\n        pa.field(\"name\", pa.string()),\n    ]\n)\ndata_table = pa.Table.from_arrays([uuid_array, name_array], schema=schema)\ntable = db.create_table(table_name, data=data_table, mode=\"overwrite\")\n";
-```
-
-**File**: `nodejs/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -46,7 +46,7 @@ aws-lc-rs = "=1.18.1"
- napi-build = "2.3.1"
- 
- [features]
--default = ["remote", "lancedb/aws", "lancedb/gcs", "lancedb/azure", "lancedb/dynamodb", "lancedb/oss", "lancedb/huggingface", "lancedb/goosefs", "lancedb/metrics-otel"]
-+default = ["remote", "lancedb/aws", "lancedb/gcs", "lancedb/azure", "lancedb/dynamodb", "lancedb/oss", "lancedb/huggingface", "lancedb/goosefs", "lancedb/metrics-otel", "lancedb/geo"]
- fp16kernels = ["lancedb/fp16kernels"]
- remote = ["lancedb/remote"]
- experimental-functions = ["lancedb/experimental-functions"]
-```
-
-**File**: `nodejs/__test__/remote.test.ts` (modified, +81/-0)
-```diff
-@@ -1435,6 +1435,87 @@ describe("remote connection", () => {
-     expect(createIndexBody?.["custom_stop_words"]).toEqual(["the"]);
-   });
- 
-+  it("sends RTree options to remote tables", async () => {
-+    const createIndexBodies: Record<string, unknown>[] = [];
-+
-+    await withMockDatabase(
-+      (req, res) => {
-+        const path = req.url ?? "";
-+        if (path.endsWith("/describe/")) {
-+          res.writeHead(200, { "Content-Type": "application/json" }).end(
-+            JSON.stringify({
-+              name: "t",
-+              version: 1,
-+              schema: {
-+                fields: [
-+                  {
-+                    name: "geom",
-+                    type: {
-+                      type: "struct",
-+                      fields: [
-+                        {
-+                          name: "x",
-+                          type: { type: "double" },
-+                          nullable: false,
-+                        },
-+                        {
-+                          name: "y",
-+                          type: { type: "double" },
-+                          nullable: false,
-+                        },
-+                      ],
-+                    },
-+                    nullable: true,
-+                    metadata: { "ARROW:extension:name": "geoarrow.point" },
-+                  },
-+                ],
-+              },
-+            }),
-+          );
-+          return;
-+        }
-+
-+        if (path.endsWith("/create_index/")) {
-+          let raw = "";
-+          req.on("data", (chunk) => {
-+            raw += chunk;
-+          });
-+          req.on("end", () => {
-+            createIndexBodies.push(JSON.parse(raw));
-+            res.writeHead(200).end();
-+          });
-+          return;
-+        }
-+
-+        res.writeHead(404).end();
-+      },
-+      async (db) => {
-+        const table = await db.openTable("t");
-+        await table.createIndex("geom", { config: Index.rtree() });
-+        await table.createIndex("geom", {
-+          config: Index.rtree({ pageSize: 1024 }),
-+          name: "geom_rtree",
-+        });
-+      },
-+    );
-+
-+    expect(createIndexBodies).toEqual([
-+      {
-+        column: "geom",
-+        // biome-ignore lint/style/useNamingConvention: server wire format
-+        index_type: "RTREE",
-+      },
-+      {
-+        column: "geom",
-+        // biome-ignore lint/style/useNamingConvention: server wire format
-+        index_type: "RTREE",
-+        name: "geom_rtree",
-+        // biome-ignore lint/style/useNamingConvention: server wire format
-+        page_size: 1024,
-+      },
-+    ]);
-+  });
-+
-   it("diffs and cherry-picks remote branches", async () => {
-     const sampleDiff = {
-       fromBranch: "exp",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5094** (2026-11-19): docs: mark Blob v2 GA for ordinary tables in Enterprise 1.15.0 (@Xuanwo)
-- **PR #5092** (2026-11-19): docs: add sidebar icons for Function failures and catalog pagination (@brendanclement)
-- **PR #5090** (2026-11-18): ci: publish and verify the CLI shell installer (@ChilePiquin)
-- **PR #5087** (2026-11-18): docs: add an ordinary Blob v2 photo tutorial (@Xuanwo)
-- **PR #5086** (2026-11-18): docs: show how to read and copy filtered blob rows (@Xuanwo)
-- **PR #5085** (2026-11-18): docs: add semantic sampling guide (@jackye1995)
+- **PR #5375** (closed): Reject order_by on AsyncHybridQuery to match sync hybrid builder (@theluckystrike)
+- **PR #5374** (2026-12-03): fix(ci): restore PR metadata checks (@Xuanwo)
+- **PR #5373** (2026-12-03): fix(dataloader): skip oversized grouped split sorts (@BubbleCal)
+- **PR #5372** (2026-12-02): test(rust): isolate deferred SQL read timeout from submission latency (@Xuanwo)
+- **PR #5371** (2026-12-02): docs(python): show multiple embedding functions with Pydantic (@Rexon-Pambujya)
+- **PR #5370** (2026-12-02): fix(ci): retry incomplete PyPI metadata after CLI uploads (@ChilePiquin)
 
 ---
 
@@ -1785,45 +1680,6 @@ allows. `Cargo.lock` doesn't change, and the thi
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. docs: mark Blob v2 GA for ordinary tables in Enterprise 1.15.0
-
-**RULE**:
-When implementing operations in `docs/web/management/table.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `ae665a46`: docs: mark Blob v2 GA for ordinary tables in Enterprise 1.15.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/web/management/table.mdx`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-Starting with LanceDB Enterprise 1.15.0, Blob v2 is generally available on
-ordinary tables. Tables with Realtime Engine or MemWAL enabled are outside
-this support scope.
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-<Badge color="purple">Early access</Badge>
-
-{/* Draft for Blob v2 GA. Confirm release status before removing Early access.
-
-Blob v2 GA supports standard tables. Tables with Realtime or MemWAL enabled
-are outside the GA support scope.
-*/}
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae665a46` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `c9ef03c6`  
+> **Source Version**: `00ead8d0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T10:39:46.540Z  
+> **Timestamp**: 2026-12-03T06:55:37.010Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T10:39:46.535Z  
+> **Harvest Timestamp**: 2026-12-03T06:55:37.005Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12025 stars
+- **Stars / Engagement**: 12027 stars
 
 ---
 
@@ -1265,11 +1265,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5350** (2026-12-02): **fix: honor Enterprise query batch size limits**
-  *Symptoms*: Enterprise queries could return Arrow batches larger than the size explicitly requested by the caller. The SDK now slices oversized batches in the final query stream and keeps server-selected batch sizes when the caller omits the limit or passes zero.  The search guide shows how to stream a full table or filtered scan in one query using Python's `search().to_batches()`. It covers older deployments that return buffered Arrow IPC files or enforce a query row cap.  A local Enterprise 1.16.0 probe streamed all 131,073 rows from a pinned snapshot in one query, with batches of at most 37 rows and the first batch available before the Arrow end-of-stream marker. The probe ran with Plan Executor enabled and disabled.  Related to OSS-3133.
+- **Issue #5370** (2026-12-02): **fix(ci): retry incomplete PyPI metadata after CLI uploads**
+  *Symptoms*: The [0.42.1 CLI publish run](https://github.com/lancedb/lancedb/actions/runs/46743361906/job/143030097235) uploaded all four distributions, then failed verification because the first PyPI metadata response listed only some of the files. The workflow fetched that response once and stopped at the first missing filename. This change gives PyPI time to list every expected file while still rejecting a published checksum mismatch immediately.  This was accomplished with the following changes:  - Fetch release metadata up to eight times, with a 15-second request timeout and 15 seconds between attempts. Report any filenames still missing when retries run out. - Compare every listed distribution against its local SHA-256 on each attempt, even when a different wheel or the source archive is missing.  ### Testing  Five regression tests passed, covering complete metadata, delayed files, persistent omissions, a mismatched digest in a partial listing, and a transient request error. The existing stable publishing checks also passed. 
 
-- **Issue #5346** (2026-12-02): **fix(python): skip null texts when reranking with AssetFeed**
-  *Symptoms*: ## Summary  A vector, full-text, or hybrid search can return rows whose reranking text column is  ull. AssetFeedReranker._rerank currently forwards None values inside the JSON documents list to the AssetFeed rerank API, which rejects or misaligns results when null texts are present, still makes an HTTP request when every candidate text is  ull, and counts null rows against MAX_DOCUMENTS = 100.  This aligns AssetFeedReranker with the existing null-filtering pattern in #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), and #5337 (watsonx.ai):  - Filter out rows where esult_set[self.column] is null before self._handle_empty_results(result_set) and MAX_DOCUMENTS validation, so returned AssetFeed result indices select the exact matching rows and keep all original columns. - Return an empty loat32-scored result table without calling the AssetFeed API when all candidate rows have null text. - Document in AssetFeedReranker that rows with null values in column are omitted from the reranked results.  ## Verification  - Added unit tests in python/python/tests/test_assetfeed_reranker.py:   - 	est_nullable_documents (["first document", None, "last document"] and [None, None, None]): verifies only non-null strings are sent, row IDs/scores/_distance/loat32 _relevance_score align cleanly, and all-null inputs skip the HTTP request.   - 	est_null_documents_excluded_before_max_documents_check: verifies 100 valid documents plus 1 null row pass MAX_DOCUMENTS validation after null filtering. - Ran
+- **Issue #5369** (2026-12-02): **fix(python): skip null and empty texts in Gemini text embeddings**
+  *Symptoms*: ## Summary  A table with a `gemini-text` embedding function can contain rows whose source text is null or empty. `GeminiText.generate_embeddings` built a `{"parts": [{"text": None}]}` content entry for each of them and sent it to `embed_content`, so a single missing text could fail the request for the whole batch.  Skip null and empty texts before building the request, as #5233 does for Ollama and #4919 for Bedrock. Embed only the remaining texts and put each embedding back at its original position, so a skipped row gets `None` while the other rows keep their vectors. When every text is null or empty, return `None` for each without calling the API. If the service returns a different number of embeddings than texts sent, raise a `ValueError` instead of misaligning rows.  The optional L2 normalization for truncated `gemini-embedding-001` vectors still runs on the returned embeddings only.  ## Verification  - Added `test_source_embeddings_skip_null_and_empty_texts` to `tests/test_gemini_text_embeddings.py`, using the file's existing `fake_genai` fixture:   - `["a", None, "", "b"]`: only `["a", "b"]` is sent, and the result is `[vec_a, None, None, vec_b]`;   - `[None, ""]`: no request is sent and the result is `[None, None]`. - With `main`'s `gemini_text.py`, the new test fails and the existing 8 tests pass; with this change, all 9 pass. I ran the file against LanceDB 0.42.1 with `main`'s and then the changed `gemini_text.py` copied over the installed module. I did not call the l
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1286,636 +1286,373 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5373da57` (2026-12-02)
-**Commit Message**: fix: explain Flight SQL endpoint errors during function registration (#5342)
+### Incident Patch 1: `3031e7c2` (2026-12-03)
+**Commit Message**: fix(ci): restore PR metadata checks (#5374)
 
-## Summary
+GitHub's default Actions policy blocks `pull_request_target` in public
+repositories before any jobs start. The same annotation appears on a
+fork PR and a repository branch. [Fork
+run](https://github.com/lancedb/lancedb/actions/runs/47003484815) ·
+[Repository branch
+run](https://github.com/lancedb/lancedb/actions/runs/46997657674)
 
-Function registration uses Flight SQL. If the SDK has no usable SQL URI
-or cannot establish a connection, it points to the cluster’s published
-Flight SQL URI and the Public SQL or PrivateLink SQL settings. The
-diagnostic retains the original exception type, cause text, and request
-ID when present.
+`PR Checks` validates the squash-merge title and description on
+`pull_request` with an empty token permission set. Commitlint reports
+failures in the check log. The default-branch `PR Labels` workflow uses
+`pull-requests: write` to append release and language labels after it
+verifies the current open PR and reads its metadata and changed paths
+through the GitHub API. The TypeScript rule covers the current `nodejs/`
+directory.
 
-## Validation
+GitHub activates the `workflow_run` subscriber once the workflow file
+reaches the default branch. Local verification used GitHub data from
+#4918 to exercise fork lookup, label rules, and rejection of stale or
+ambiguous matches with the write stubbed.
 
-- Built main (`0abc7d48`) and the SDK change (`4bfdbb217`) in the same
-isolated Linux VM with the locked Python environment. The final commit
-updates only the test assertion for platform-dependent connection
-errors.
-- Compared 22 calls against a healthy HTTPS REST fixture and Flight
-endpoints. The expected five registration failures gained the hint.
-After accounting for request IDs, all original errors and successful
-results matched.
-- New regression tests on main had two expected failures and three
-passing controls. The SDK change passed 86 tests with 16 skipped across
-registration, Function catalog, SQL, and view creation. Rust formatting
-and Ruff passed.
-- All 50 GitHub checks passed on `7c2dad8bc`, including the [Python
-workflow](https://github.com/lancedb/lancedb/actions/runs/467
+**File**: `.github/labeler.yml` (removed, +0/-33)
+```diff
+@@ -1,33 +0,0 @@
+-version: 1
+-appendOnly: true
+-# Labels are applied based on conventional commits standard
+-# https://www.conventionalcommits.org/en/v1.0.0/
+-# These labels are later used in release notes. See .github/release.yml
+-labels:
+-# If the PR title has an ! before the : it will be considered a breaking change
+-# For example, `feat!: add new feature` will be considered a breaking change
+-- label: breaking-change
+-  title: "^[^:]+!:.*"
+-- label: breaking-change
+-  body: "BREAKING CHANGE"
+-- label: enhancement
+-  title: "^feat(\\(.+\\))?!?:.*"
+-- label: bug
+-  title: "^fix(\\(.+\\))?!?:.*"
+-- label: documentation
+-  title: "^docs(\\(.+\\))?!?:.*"
+-- label: performance
+-  title: "^perf(\\(.+\\))?!?:.*"
+-- label: ci
+-  title: "^ci(\\(.+\\))?!?:.*"
+-- label: chore
+-  title: "^(chore|test|build|style)(\\(.+\\))?!?:.*"
+-- label: Python
+-  files:
+-    - "^python\\/.*"
+-- label: Rust
+-  files:
+-    - "^rust\\/.*"
+-- label: typescript
+-  files:
+-    - "^node\\/.*"
+\ No newline at end of file
+```
 
-**File**: `python/python/tests/test_function_registration_sql.py` (added, +94/-0)
+**File**: `.github/workflows/dev.yml` (modified, +10/-57)
+```diff
+@@ -1,29 +1,17 @@
+ name: PR Checks
+ 
+ on:
+-  pull_request_target:
++  pull_request:
+     types: [opened, edited, synchronize, reopened]
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+   cancel-in-progress: true
+ 
+-permissions:
+-  contents: read
++permissions: {}
+ 
+ jobs:
+-  labeler:
+-    permissions:
+-      pull-requests: write
+-    name: Label PR
+-    runs-on: ubuntu-latest
+-    steps:
+-      - uses: srvaroa/labeler@9c29ad1ef33d169f9ef33c52722faf47a566bcf3 # v1
+-        env:
+-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+   commitlint:
+-    permissions:
+-      pull-requests: write
+     name: Verify PR title / description conforms to semantic-release
+     runs-on: ubuntu-latest
+     steps:
+@@ -45,46 +33,11 @@ jobs:
+               "body-leading-blank": [0, "always"]
+             }
+           }' > .commitlintrc.js
+-      - run: >
+-          pnpm dlx
+-          --package @commitlint/cli@21.2.2
+-          --package @commitlint/config-conventional@21.2.2
+-          commitlint --extends @commitlint/config-conventional --verbose <<< $COMMIT_MSG
+-        env:
+-          COMMIT_MSG: >
+-            ${{ github.event.pull_request.title }}
+-
+-            ${{ github.event.pull_request.body }}
+-      - if: failure()
+-        uses: actions/github-script@v7
+-        with:
+-          script: |
+-            const message = `**ACTION NEEDED**
+-
+-              Lance follows the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/) for release automation.
+-
+-              The PR title and description are used as the merge commit message.\
+-              Please update your PR title and description to match the specification.
+-
+-              For details on the error please inspect the "PR Title Check" action.
+-              `
+-            // Get list of current comments
+-            const comments = await github.paginate(github.rest.issues.listComments, {
+-              owner: context.repo.owner,
+-              repo: context.repo.repo,
+-              issue_number: context.issue.number
+-            });
+-            // Check if this job already commented
+-            for (const comment of comments) {
+-              if (comment.body === message) {
+-                return // Already commented
+-              }
+-            }
+-            // Post the comment about Conventional Commits
+-            github.rest.issues.createComment({
+-              owner: context.repo.owner,
+-              repo: context.repo.repo,
+-              issue_number: context.issue.number,
+-              body: message
+-            })
+-            core.setFailed(message)
++      - name: Check PR title and description
++        shell: bash
++        run: |
++          jq -er '.pull_request | select(.title != null) | .title + "\n\n" + (.body // "")' "$GITHUB_EVENT_PATH" | \
++            pnpm dlx \
++              --package @commitlint/cli@21.2.2 \
++              --package @commitlint/config-conventional@21.2.2 \
++              commitlint --extends @commitlint/config-conventional --verbose
+```
+
+**File**: `.github/workflows/pr-labels.yml` (added, +94/-0)
 ```diff
 @@ -0,0 +1,94 @@
-+# SPDX-License-Identifier: Apache-2.0
-+# SPDX-FileCopyrightText: Copyright The LanceDB Authors
++name: PR Labels
 +
-+import socket
++on:
++  workflow_run:
++    workflows: [PR Checks]
++    types: [completed]
 +
-+import pytest
++permissions: {}
 +
-+import lancedb
-+from lancedb.functions import function
-+from lancedb.remote.errors import SqlError
++jobs:
++  labeler:
++    name: Label PR
++    if: >-
++      github.event.workflow_run.path == '.github/workflows/dev.yml' &&
++      github.event.workflow_run.event == 'pull_request' &&
++      github.event.workflow_run.repository.id == github.event.repository.id &&
++      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
++    permissions:
++      pull-requests: write
++    runs-on: ubuntu-latest
++    steps:
++      # This workflow runs from the default branch. Read PR metadata only through the API.
++      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
++        with:
++          script: |
++            const run = context.payload.workflow_run;
++            const repository = context.payload.repository;
++            if (!run.head_repository || !run.head_branch || !run.head_sha) {
++              core.info('The triggering run has no PR head.');
++              return;
++            }
 +
++            // GitHub can omit pull_requests from the run for fork PRs.
++            const associated = new Set((run.pull_requests ?? []).map(pull => pull.number));
++            const matchesRun = pull => pull.state === 'open' &&
++              pull.base.repo.id === repository.id &&
++              pull.head.repo?.id === run.head_repository.id &&
++              pull.head.ref === run.head_branch &&
++              pull.head.sha === run.head_sha &&
++              (!associated.size || associated.has(pull.number));
++            const pulls = await github.paginate(github.rest.pulls.list, {
++              ...context.repo,
++              state: 'open',
++              head: `${run.head_repository.owner.login}:${run.head_branch}`,
++              per_page: 100,
++            });
++            const matches = pulls.filter(matchesRun);
++            if (matches.length !== 1) {
++              core.info('The triggering run does not identify a unique open PR at its current head.');
++              return;
++            }
 +
-+@function
-+def identity(value: int) -> int:
-+    return value
++            const [pull] = matches;
++            const params = { ...context.repo, pull_number: pull.number };
++            const files = await github.paginate(github.rest.pulls.listFiles, { ...params, per_page: 100 });
++            const { data: current } = await github.rest.pulls.get(params);
++            if (!matchesRun(current) || current.base.ref !== pull.base.ref || current.base.sha !== pull.base.sha) {
++              core.info('The PR head or base changed while reading its files.');
++              return;
++            }
 +
++            const labels = new Set();
++            for (const [label, pattern] of [
++              ['breaking-change', /^[^:]+!:/],
++              ['enhancement', /^feat(\(.+\))?!?:/],
++              ['bug', /^fix(\(.+\))?!?:/],
++              ['documentation', /^docs(\(.+\))?!?:/],
++              ['performance', /^perf(\(.+\))?!?:/],
++              ['ci', /^ci(\(.+\))?!?:/],
++              ['chore', /^(chore|test|build|style)(\(.+\))?!?:/],
++            ]) {
++              if (pattern.test(current.title)) labels.add(label);
++            }
++            if (current.body?.includes('BREAKING CHANGE')) labels.add('breaking-change');
 +
-+@pytest.mark.parametrize("sql_host_override", [None, "grpc://127.0.0.1/bad-path"])
-+def test_function_registration_sql_address(sql_host_override):
-+    db = lancedb.connect(
-+        "db://catalog",
-+        api_key="test-key",
-+        host_override="https://127.0.0.1",
-+        sql_host_override=sql_host_override,
-+    )
-+    with pytest.raises(ValueError) as query_error:
-+        db.execute_query("SELECT 1")
-+    with pytest.raises(ValueError) as registration_error:
-+        db.create_function(identity)
++            for (const [label, pattern] of [
++              ['Python', /^python\//],
++              ['Rust', /^rust\//],
++              ['typescript', /^node(?:js)?\//],
++            ]) {
++              if (files.some(file => pattern.test(file.filename) || pattern.test(file.previous_filename ?? ''))) {
++                labels.add(label);
++              }
++            }
 +
-+    assert type(registration_error.value) is type(query_error.value)
-+    assert registration_error.value.__cause__ is query_error.value.__cause__
-+    assert "Public SQL" not in str(query_error.value)
-+    if sql_host_override is None:
-+        assert "sql_host_override is required" in str(query_error.value)
-+        assert str(registration_error.value).startswith(str(query_error.value))
-+        assert "Public SQL or PrivateLink SQL" in str(registration_error.value)
-+    else:
-+        assert str(registration_error.value) == str(query_error.value)
-+
-+
-+@pytest.mark.asyncio
-+async def test_function_registration_unreachable_sql():
-+    # Hold the port open without listening so another process cannot claim it.
-+    # Depending on the OS, connecting to this port is refused or times out.
-+    connect_error = (
-+        r"(?i)request_id=[0-9a-f-]{36}\): "
-+        r"(?:transport error: [^\n]*(?:refused|deadline has elapsed)"
-+        r"|SQL connection timed out)"
-+    )
-+    with socket.socket() as sql_socket:
-+        sql_socket.bind(("127.0.0.1", 0))
-+        db = await lancedb.connect_async(
-+            "db://catalog",
-+            api_key="test-key",
-+            host_override="https://127.0.0.1",
-+            sql_host_override=f"grpc://127.0.0.1:{sql_socket.getsockname()[1]}",
-+            client_config={"timeout_config": {"connect_timeout": 5}},
-+        )
-+        with pytest.raises(RuntimeError, match=connect_error) as exc:
-+            await db.create_function_async(identity)
-+        assert type(exc.value) is RuntimeError
-+        assert exc.value.__cause__ is None
-+        assert "Public SQL or PrivateLink SQL" in str(exc.value)
-+        with pytest.raises(RuntimeError, match=connect_error) as exc:
-+            await db.execute_query("SELECT 1")
-+        assert "Public SQL" not in str(exc.value)
-+
-+
-+@pytest.mark.parametrize(
-+    ("exception_type", "grpc_code"),
-+    [("FlightUnauthenticatedError", 16), ("FlightUnavailableError", 14)],
-+)
-+def test_function_registration_preserves_flight_status(exception_type, grpc_code):
-+    flight = pytest.importorskip("pyarrow.flight")
-+    error = getattr(flight, exception_type)
-+
-+    class RejectRegistration(flight.FlightServerBase):
-+        def do_get(self, context, ticket):
-+            assert b'CREATE FUNCTION "identity" FROM' in ticket.ticket
-+            raise error("registration rejected by Flight server")
-+
-+    with RejectRegistration("grpc://127.0.0.1:0") as server:
-+        db = lancedb.connect(
-+            "db://catalog",
-+            api_key="test-key",
-+            host_override="https://127.0.0.1",
-+            sql_host_override=f"grpc://127.0.0.1:{server.port}",
-+        )
-+        with pytest.raises(SqlError) as exc:
-+            db.create_function(identity)
-+        assert exc.value.grpc_code == grpc_code
-+        assert "registration rejected by Flight server" in str(exc.value)
-+        assert "Public SQL" not in str(exc.value)
++            const existing = new Set(current.labels.map(label => label.name));
++            const missing = [...labels].filter(label => !existing.has(label));
++            if (missing.length) {
++              await github.rest.issues.addLabels({
++                ...context.repo,
++                issue_number: current.number,
++                labels: missing,
++              });
++            }
 ```
 
-**File**: `rust/lancedb/src/remote/sql.rs` (modified, +45/-13)
+---
+
+### Incident Patch 2: `03eeb6d1` (2026-12-02)
+**Commit Message**: test(rust): isolate deferred SQL read timeout from submission latency (#5372)
+
+The macOS 15 Rust job on `main` (`c3f005f7`) failed in
+`sql_read_timeout_is_per_query_and_cancels_deferred_execution`. The
+query's 100 ms read timeout expired during Flight submission with `SQL
+query submission timed out`, before result consumption began. [Failing
+job](https://github.com/lancedb/lancedb/actions/runs/46756444853/job/143033346699)
+
+Use a blocking task to keep paused Tokio time fixed while the real
+loopback submission completes. Resume the clock before reading results
+so the test still checks the 100 ms result timeout, deferred Flight
+cancellation, and a successful second query with the connection
+defaults. [Related reader
+fixture](https://github.com/lancedb/lancedb/pull/5000)
+
+On Linux, a temporary 300 ms wall-clock delay in the initial Flight
+`DoGet` reproduced the submission timeout on the original path. The
+repaired fixture passed the same result-read and cancellation assertions
+with the delay in place.
+
+**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +13/-1)
 ```diff
-@@ -61,16 +61,27 @@ const MAX_SQL_MESSAGE_SIZE: usize = 1024 * 1024 * 1024;
- const SQL_JOB_ID_METADATA_KEY: &str = "x-lancedb-sql-job-id";
- const TERMINAL_QUERY_RETENTION: Duration = Duration::from_secs(300);
- const ABANDONED_QUERY_RETENTION: Duration = Duration::from_secs(24 * 60 * 60);
-+const FUNCTION_SQL_ENDPOINT_HINT: &str = "\nFunction registration requires Flight SQL. \
-+    If your cluster publishes a Flight SQL endpoint, pass its URI as sql_host_override \
-+    and verify that your client can reach it. If no endpoint is published, check the \
-+    Public SQL or PrivateLink SQL setting for your network.";
- 
- #[derive(Clone)]
- pub(super) struct SqlClient {
-     inner: Arc<SqlClientInner>,
-     queries: Arc<QueryRegistry>,
- }
- 
--pub(super) struct SubmittedQuery {
--    pub(super) query: Query,
--    pub(super) materialized_view_job_handle_supported: bool,
-+struct SubmittedQuery {
-+    query: Query,
-+    materialized_view_job_handle_supported: bool,
-+}
+@@ -5668,7 +5668,19 @@ async fn sql_read_timeout_is_per_query_and_cancels_deferred_execution() {
+     let (client, _shutdown) = start_sql_service(service, ClientConfig::default()).await;
+     let mut request = ExecuteQueryRequest::new("SELECT slow get");
+     request.options.read_timeout = Some(Duration::from_millis(100));
+-    let query = client.execute(request).await.unwrap();
 +
-+#[derive(Clone, Copy)]
-+enum SqlSubmission {
-+    Query,
-+    FunctionRegistration,
-+    MaterializedViewJob,
- }
- 
- #[derive(Clone)]
-@@ -84,6 +95,7 @@ struct SqlClientInner {
-     client: Arc<OnceCell<SqlConnection>>,
-     deadline: Option<tokio::time::Instant>,
-     cancel_on_drop: bool,
-+    endpoint_hint: &'static str,
- }
- 
- struct SqlConnection {
-@@ -222,6 +234,7 @@ impl SqlClient {
-                 client: Arc::new(OnceCell::new()),
-                 deadline: None,
-                 cancel_on_drop: false,
-+                endpoint_hint: "",
-             }),
-             queries: Arc::new(QueryRegistry::new()),
-         }
-@@ -278,17 +291,20 @@ impl SqlClient {
- 
-     pub(super) async fn execute(&self, request: ExecuteQueryRequest) -> Result<Query> {
-         Ok(self
--            .execute_with_materialized_view_job_handle(request, false)
-+            .execute_with_submission(request, SqlSubmission::Query)
-             .await?
-             .query)
-     }
- 
--    pub(super) async fn execute_with_materialized_view_job_handle(
-+    async fn execute_with_submission(
-         &self,
-         request: ExecuteQueryRequest,
--        materialized_view_job_handle: bool,
-+        submission: SqlSubmission,
-     ) -> Result<SubmittedQuery> {
-         let mut client = self.inner.as_ref().clone();
-+        if matches!(submission, SqlSubmission::FunctionRegistration) {
-+            client.endpoint_hint = FUNCTION_SQL_ENDPOINT_HINT;
-+        }
-         client.deadline = request
-             .options
-             .timeout
-@@ -319,7 +335,7 @@ impl SqlClient {
-                 &request.query,
-                 request.parameters,
-                 &request.default_namespace_path,
--                materialized_view_job_handle,
-+                matches!(submission, SqlSubmission::MaterializedViewJob),
-             )
-             .await?;
-             let stream::OpenedSubmission {
-@@ -717,8 +733,11 @@ impl SqlClientInner {
-                 let target = resolve_sql_host_override(
-                     self.host_override.as_deref(),
-                     self.sql_host_override.as_deref(),
-+                    self.endpoint_hint,
-                 )?;
--                let channel = connect_channel(&target, &self.client_config, request_id).await?;
-+                let channel =
-+                    connect_channel(&target, &self.client_config, request_id, self.endpoint_hint)
-+                        .await?;
-                 let client = FlightServiceClient::new(channel.clone())
-                     .max_decoding_message_size(MAX_SQL_MESSAGE_SIZE);
-                 Ok::<_, Error>(SqlConnection { channel, client })
-@@ -1728,27 +1747,33 @@ struct SqlTarget {
- fn resolve_sql_host_override(
-     host_override: Option<&str>,
-     sql_host_override: Option<&str>,
-+    endpoint_hint: &str,
- ) -> Result<SqlTarget> {
-     if let Some(uri) = sql_host_override {
-         return normalize_sql_host_override(uri);
-     }
-     let host_override = host_override.ok_or_else(|| Error::InvalidInput {
--        message: "sql_host_override is required when the SQL service endpoint cannot be derived from host_override".to_string(),
-+        message: format!(
-+            "sql_host_override is required when the SQL service endpoint cannot be derived from host_override{endpoint_hint}"
-+        ),
-     })?;
-     let parsed = url::Url::parse(host_override).map_err(|err| Error::InvalidInput {
-         message: format!("Invalid host_override: {err}"),
-     })?;
-     if parsed.scheme() != "http" {
-         return Err(Error::InvalidInput {
--            message: "sql_host_override is required for TLS or non-HTTP host overrides".to_string(),
-+            message: format!(
-+                "sql_host_override is required for TLS or non-HTTP host overrides{endpoint_hint}"
-+            ),
-         });
-     }
-     validate_endpoint_url(&parsed, "host_override")?;
-     let port = match parsed.port().or(explicit_port(host_override)) {
-         Some(u16::MAX) => {
-             return Err(Error::InvalidInput {
--              
++    // A blocking task keeps Tokio's paused clock from auto-advancing while
++    // Flight submission waits on loopback I/O.
++    tokio::time::pause();
++    let submission_client = client.clone();
++    let query = tokio::task::spawn_blocking(move || {
++        tokio::runtime::Handle::current().block_on(submission_client.execute(request))
++    })
++    .await
++    .unwrap()
++    .unwrap();
++    tokio::time::resume();
++
+     let error = collect_result(&query).await.unwrap_err();
+     assert!(
+         error.to_string().contains("SQL result read timed out"),
 ```
 
-**File**: `rust/lancedb/src/remote/sql/function.rs` (modified, +16/-14)
+---
+
+### Incident Patch 3: `62377738` (2026-12-02)
+**Commit Message**: fix(docs): unblock nightly eval preparation for Firecrawl (#5309)
+
+The nightly Agent Evals workflow stops during documentation preparation
+because the Firecrawl example names a fixed Enterprise edition. Use the
+unversioned integrations URL and regenerate the snippet so the
+development composer accepts the example.
+
+This fixes the preparation error in [run
+46482397051](https://github.com/lancedb/docs/actions/runs/46482397051).
+The public URL currently redirects to the same integrations page.
+
+## Checks completed
+
+- Reproduced the composer failure with the exact three source revisions
+from the failed run.
+- Passed documentation assembly, development composition, and skill
+packaging after the change.
+- Passed Ruff formatting, Ruff lint, and `git diff --check`.
+- Confirmed that the public URL redirects and returns HTTP 200.
+
+The live Firecrawl example and full eval suite were not run. The
+Firecrawl example requires a personal API key and consumes service
+credits.
+
+## Clicktesting
+
+Required tools: Git, GitHub CLI, GNU Make, uv, Node.js 20 or later, and
+npm. Use your own GitHub account with read access to `lancedb/docs` and
+`lancedb/sophon`. No service secrets are required for these
+docu
+
+**File**: `docs/web-tests/py/test_firecrawl.py` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ def test_firecrawl_crawl_and_search() -> None:
+     firecrawl = Firecrawl(api_key=os.environ["FIRECRAWL_API_KEY"])
+ 
+     crawl = firecrawl.crawl(
+-        "https://docs.lancedb.com/enterprise/v1-14-0/integrations",
++        "https://docs.lancedb.com/integrations",
+         limit=10,
+         scrape_options={"formats": ["markdown"], "only_main_content": True},
+         integration="_lancedb",
+```
+
+**File**: `docs/web/snippets/firecrawl.mdx` (modified, +1/-1)
 ```diff
 @@ -2,7 +2,7 @@
- // SPDX-FileCopyrightText: Copyright The LanceDB Authors
  
- use super::{
--    SqlClient,
-+    SqlClient, SqlSubmission,
-     materialized_view::quote_identifier,
-     objects::{definition, description, literal, string_lists, strings},
- };
-@@ -74,19 +74,21 @@ impl SqlClient {
-         })?;
-         body.as_object_mut().unwrap().remove("name");
-         body.as_object_mut().unwrap().remove("exist_ok");
--        self.object_job(
--            ExecuteQueryRequest {
--                query: format!(
--                    "CREATE FUNCTION{if_not_exists} {name} FROM {}",
--                    literal(&body.to_string())
--                ),
--                default_namespace_path: namespace.to_vec(),
--                parameters: None,
--                options: Default::default(),
--            },
--            definition,
--        )
--        .await
-+        let submitted = self
-+            .execute_with_submission(
-+                ExecuteQueryRequest {
-+                    query: format!(
-+                        "CREATE FUNCTION{if_not_exists} {name} FROM {}",
-+                        literal(&body.to_string())
-+                    ),
-+                    default_namespace_path: namespace.to_vec(),
-+                    parameters: None,
-+                    options: Default::default(),
-+                },
-+                SqlSubmission::FunctionRegistration,
-+            )
-+            .await?;
-+        Ok(Self::object_job_from_query(submitted.query, definition))
-     }
-     pub(in crate::remote) async fn describe_function(
-         &self,
-```
-
-**File**: `rust/lancedb/src/remote/sql/materialized_view.rs` (modified, +3/-3)
-```diff
-@@ -7,7 +7,7 @@ use arrow_array::{Array, StringArray};
- use futures::TryStreamExt;
+ export const PyFirecrawlChunk = "def chunk_markdown(markdown: str, max_chars: int = 1000) -> list[str]:\n    chunks, current = [], \"\"\n    for paragraph in markdown.split(\"\\n\\n\"):\n        if current and len(current) + len(paragraph) > max_chars:\n            chunks.append(current.strip())\n            current = \"\"\n        current += paragraph + \"\\n\\n\"\n    if current.strip():\n        chunks.append(current.strip())\n    return chunks\n";
  
- use super::receipt::ReceiptRow;
--use super::{SqlClient, objects::description};
-+use super::{SqlClient, SqlSubmission, objects::description};
- use crate::database::ExecuteQueryRequest;
- use crate::error::{Error, Result};
- use crate::listing::{ListingOptions, ListingPage};
-@@ -37,14 +37,14 @@ impl SqlClient {
-         namespace: Vec<String>,
-     ) -> Result<MaterializedViewJobSubmission> {
-         let submitted = self
--            .execute_with_materialized_view_job_handle(
-+            .execute_with_submission(
-                 ExecuteQueryRequest {
-                     query: statement,
-                     default_namespace_path: namespace,
-                     parameters: None,
-                     options: Default::default(),
-                 },
--                true,
-+                SqlSubmission::MaterializedViewJob,
-             )
-             .await?;
-         if !submitted.materialized_view_job_handle_supported {
-```
-
-**File**: `rust/lancedb/src/remote/sql/objects.rs` (modified, +14/-3)
-```diff
-@@ -210,17 +210,28 @@ impl SqlClient {
-         T: Clone + Serialize + DeserializeOwned + Send + Sync + 'static,
-         F: FnOnce(Vec<RecordBatch>) -> Result<T> + Send + 'static,
-     {
--        let query = Arc::new(self.execute(request).await?);
-+        Ok(Self::object_job_from_query(
-+            self.execute(request).await?,
-+            decode,
-+        ))
-+    }
-+
-+    pub(super) fn object_job_from_query<T, F>(query: crate::sql::Query, decode: F) -> Job<T>
-+    where
-+        T: Clone + Serialize + DeserializeOwned + Send + Sync + 'static,
-+        F: FnOnce(Vec<RecordBatch>) -> Result<T> + Send + 'static,
-+    {
-+        let query = Arc::new(query);
-         let id = query.id();
-         let execution = query.clone();
-         let task = tokio::spawn(async move {
-             let reader = execution.reader().await?;
-             decode(reader.try_collect().await?)
-         });
--        Ok(Job::from_query_task(id, task, move || {
-+        Job::from_query_task(id, task, move || {
-             let query = query.clone();
-             async move { query.cancel().await }
--        }))
-+        })
-     }
- }
+-export const PyFirecrawlCrawl = "import os\n\nfrom firecrawl import Firecrawl\n\nfirecrawl = Firecrawl(api_key=os.environ[\"FIRECRAWL_API_KEY\"])\n\ncrawl = firecrawl.crawl(\n    \"https://docs.lancedb.com/enterprise/v1-14-0/integrations\",\n    limit=10,\n    scrape_options={\"formats\": [\"markdown\"], \"only_main_content\": True},\n    integration=\"_lancedb\",\n)\npages = [page for page in crawl.data if page.markdown]\nprint(f\"Crawled {len(pages)} pages\")\n";
++export const PyFirecrawlCrawl = "import os\n\nfrom firecrawl import Firecrawl\n\nfirecrawl = Firecrawl(api_key=os.environ[\"FIRECRAWL_API_KEY\"])\n\ncrawl = firecrawl.crawl(\n    \"https://docs.lancedb.com/integrations\",\n    limit=10,\n    scrape_options={\"formats\": [\"markdown\"], \"only_main_content\": True},\n    integration=\"_lancedb\",\n)\npages = [page for page in crawl.data if page.markdown]\nprint(f\"Crawled {len(pages)} pages\")\n";
  
-```
-
-**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +3/-3)
-```diff
-@@ -2655,14 +2655,14 @@ fn normalizes_supported_uris() {
- #[test]
- fn derives_plaintext_endpoint_from_host_override() {
-     assert_eq!(
--        resolve_sql_host_override(Some("http://localhost:10024"), None).unwrap(),
-+        resolve_sql_host_override(Some("http://localhost:10024"), None, "").unwrap(),
-         SqlTarget {
-             uri: "http://localhost:10025".to_string(),
-             tls: false,
-         }
-     );
-     assert_eq!(
--        resolve_sql_host_override(Some("http://localhost:80"), None).unwrap(),
-+        resolve_sql_host_override(Some("http://localhost:80"), None, "").unwrap(),
-         SqlTarget {
-             uri: "http://localhost:81".to_string(),
-             tls: false,
-@@ -2675,7 +2675,7 @@ fn rejects_unsafe_or_ambiguous_endpoints() {
-     assert!(normalize_sql_host_override("ftp://localhost").is_err());
-     assert!(normalize_sql_host_override("grpc://user@localhost").is_err());
-     assert!(normalize_sql_host_override("grpc://localhost/path").is_err());
--    assert!(resolve_sql_host_override(Some("https://localhost"), None).is_err());
-+    assert!(resolve_sql_host_override(Some("https://localhost"), None, "").is_err());
- }
+ export const PyFirecrawlQuery = "results = (\n    table.search(\"How do I query a LanceDB table with SQL?\")\n    .select([\"title\", \"source_url\", \"text\", \"_distance\"])\n    .limit(3)\n    .to_list()\n)\nfor row in results:\n    print(f\"{row['_distance']:.3f}\", row[\"source_url\"])\n";
  
- #[test]
-```
-
----
-
-### Incident Patch 2: `108e8183` (2026-12-01)
-**Commit Message**: fix(ci): increase swap for Linux ARM Python wheels (#5333)
-
-Both Linux aarch64 wheel variants intermittently lose the final
-`lancedb-python` rustc process during fat LTO. The affected runners
-reported 31 GiB of RAM and 16 GiB of configured swap, and the logged
-Docker invocation supplies no explicit memory cap. The same runner image
-has also completed wheel builds, so the historical logs leave the source
-of SIGKILL undetermined. [Standard wheel
-failure](https://github.com/lancedb/lancedb/actions/runs/46692473826/job/142804749599)
-· [Free-threaded release
-failure](https://github.com/lancedb/lancedb/actions/runs/46648917509/job/142722631114)
-
-Give the two native ARM wheel builds 32 GiB of swap through their shared
-composite action. This keeps fat LTO and one codegen unit, which
-preserve release wheel size headroom, and keeps the existing manylinux
-platform and ABI tags. Record the build container's memory and swap
-peaks and OOM counters on exit, with kernel and systemd-oomd logs on
-failed native ARM jobs.
-
-**File**: `.github/workflows/build_linux_wheel/action.yml` (modified, +19/-0)
-```diff
-@@ -74,6 +74,17 @@ runs:
-           unzip /tmp/protoc.zip -d /usr/local
-           rm /tmp/protoc.zip
-           /usr/local/bin/protoc --version
-+    - name: Add swap for native Arm wheel builds
-+      if: ${{ inputs.arm-build == 'true' && runner.arch == 'ARM64' }}
-+      shell: bash
-+      run: |
-+        # Give the final fat-LTO rustc process room to spill beyond host RAM.
-+        swap_file="$RUNNER_TEMP/lancedb-swap"
-+        sudo fallocate --length 32G "$swap_file"
-+        sudo chmod 600 "$swap_file"
-+        sudo mkswap "$swap_file"
-+        sudo swapon "$swap_file"
-+        free -h
-     - name: Build Arm Manylinux Wheel
-       if: ${{ inputs.arm-build == 'true' }}
-       uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
-@@ -87,9 +98,17 @@ runs:
-         args: ${{ inputs.args }}
-         before-script-linux: |
-           set -e
-+          # Report peak usage and OOM counters before Docker removes the container.
-+          trap 'grep -H . /sys/fs/cgroup/memory.{max,peak,swap.max,swap.peak,events} 2>/dev/null || true' EXIT
-           yum install -y clang
-           curl -fsSL https://github.com/protocolbuffers/protobuf/releases/download/v${PROTOC_VERSION}/protoc-${PROTOC_VERSION}-linux-aarch_64.zip -o /tmp/protoc.zip
-           echo "${PROTOC_SHA256}  /tmp/protoc.zip" | sha256sum -c -
-           unzip /tmp/protoc.zip -d /usr/local
-           rm /tmp/protoc.zip
-           /usr/local/bin/protoc --version
-+    - name: Report host memory failures
-+      if: ${{ failure() && inputs.arm-build == 'true' && runner.arch == 'ARM64' }}
-+      shell: bash
-+      run: |
-+        sudo journalctl -k -b --no-pager --grep='oom-kill|Out of memory|Killed process' || true
-+        sudo journalctl -u systemd-oomd -b --no-pager --grep='Killed' || true
-```
-
-**File**: `.github/workflows/pypi-publish.yml` (modified, +0/-20)
-```diff
-@@ -79,16 +79,6 @@ jobs:
-         uses: actions/setup-python@v6
-         with:
-           python-version: "3.11"
--      - name: Add swap for Arm fat LTO
--        if: matrix.config.platform == 'aarch64'
--        shell: bash
--        run: |
--          swap_file="$RUNNER_TEMP/lancedb-swap"
--          sudo fallocate --length 16G "$swap_file"
--          sudo chmod 600 "$swap_file"
--          sudo mkswap "$swap_file"
--          sudo swapon "$swap_file"
--          free -h
-       - uses: ./.github/workflows/build_linux_wheel
-         with:
-           python-minor-version: 10
-@@ -194,16 +184,6 @@ jobs:
-         uses: actions/setup-python@v6
-         with:
-           python-version: "3.15t"
--      - name: Add swap for Arm fat LTO
--        if: matrix.config.platform == 'aarch64'
--        shell: bash
--        run: |
--          swap_file="$RUNNER_TEMP/lancedb-swap"
--          sudo fallocate --length 16G "$swap_file"
--          sudo chmod 600 "$swap_file"
--          sudo mkswap "$swap_file"
--          sudo swapon "$swap_file"
--          free -h
-       - uses: ./.github/workflows/build_linux_wheel
-         with:
-           python-minor-version: 15
-```
-
----
-
-### Incident Patch 3: `9b3398e3` (2026-12-02)
-**Commit Message**: fix(python): skip null texts when reranking with AssetFeed (#5346)
-
-## Summary
-
-A vector, full-text, or hybrid search can return rows whose reranking
-text column is
-ull. AssetFeedReranker._rerank currently forwards None values inside the
-JSON documents list to the AssetFeed rerank API, which rejects or
-misaligns results when null texts are present, still makes an HTTP
-request when every candidate text is
-ull, and counts null rows against MAX_DOCUMENTS = 100.
-
-This aligns AssetFeedReranker with the existing null-filtering pattern
-in #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), and #5337
-(watsonx.ai):
-
-- Filter out rows where esult_set[self.column] is null before
-self._handle_empty_results(result_set) and MAX_DOCUMENTS validation, so
-returned AssetFeed result indices select the exact matching rows and
-keep all original columns.
-- Return an empty loat32-scored result table without calling the
-AssetFeed API when all candidate rows have null text.
-- Document in AssetFeedReranker that rows with null values in column are
-omitted from the reranked results.
-
-## Verification
-
-- Added unit tests in python/python/tests/test_assetfeed_reranker.py:
-- est_nullable_documents (["first document",
-
-**File**: `python/python/lancedb/rerankers/assetfeed.py` (modified, +5/-0)
-```diff
-@@ -19,6 +19,8 @@ class AssetFeedReranker(Reranker):
-     Reranks the results using the AssetFeed rerank API.
-     https://assetfeed.com/models/reranker
- 
-+    Rows with null values in ``column`` are omitted from the reranked results.
-+
-     Parameters
-     ----------
-     model_name : str, default "assetfeed/assetfeed-rerank-v1"
-@@ -68,6 +70,9 @@ def _client(self):
-         return session
- 
-     def _rerank(self, result_set: pa.Table, query: str):
-+        if len(result_set) > 0 and result_set[self.column].null_count:
-+            # AssetFeed result indices refer to the documents actually sent.
-+            result_set = result_set.filter(result_set[self.column].is_valid())
-         result_set = self._handle_empty_results(result_set)
-         if len(result_set) == 0:
-             return result_set
-```
-
-**File**: `python/python/tests/test_assetfeed_reranker.py` (modified, +60/-0)
-```diff
-@@ -179,3 +179,63 @@ def test_rerank_hybrid_return_score_all(api):
-     )
-     result = AssetFeedReranker(return_score="all").rerank_hybrid("query", vector, fts)
-     assert {"_distance", "_score", "_relevance_score"} <= set(result.column_names)
-+
-+
-+@pytest.mark.parametrize(
-+    ("texts", "expected_ids"),
-+    [
-+        (["first document", None, "last document"], [2, 0]),
-+        ([None, None, None], []),
-+    ],
-+)
-+def test_nullable_documents(api, texts, expected_ids):
-+    calls, reply = api
-+    reply["results"] = [
-+        {"index": 1, "relevance_score": 0.9},
-+        {"index": 0, "relevance_score": 0.4},
-+    ]
-+    table = pa.table(
-+        {
-+            "id": [0, 1, 2],
-+            "text": pa.array(texts, type=pa.string()),
-+            "_distance": pa.array([0.0, 0.5, 1.0], type=pa.float32()),
-+        }
-+    )
-+    result = AssetFeedReranker(top_n=2, return_score="all").rerank_vector(
-+        "Which document is last?", table
-+    )
-+
-+    assert result["id"].to_pylist() == expected_ids
-+    assert result.schema.field("_relevance_score").type == pa.float32()
-+    assert "_distance" in result.column_names
-+    if expected_ids:
-+        assert result["_relevance_score"].to_pylist() == pytest.approx([0.9, 0.4])
-+        assert calls == [
-+            (
-+                API_URL,
-+                {
-+                    "model": "assetfeed/assetfeed-rerank-v1",
-+                    "query": "Which document is last?",
-+                    "documents": ["first document", "last document"],
-+                    "top_n": 2,
-+                },
-+            )
-+        ]
-+    else:
-+        assert calls == []
-+
-+
-+def test_null_documents_excluded_before_max_documents_check(api):
-+    calls, reply = api
-+    reply["results"] = [{"index": i, "relevance_score": 0.5} for i in range(100)]
-+    texts = [str(i) for i in range(100)] + [None]
-+    table = pa.table(
-+        {
-+            "text": pa.array(texts, type=pa.string()),
-+            "_distance": pa.array([0.0] * 101, type=pa.float32()),
-+        }
-+    )
-+    result = AssetFeedReranker().rerank_vector("query", table)
-+    assert len(result) == 100
-+    assert len(calls) == 1
-+    assert len(calls[0][1]["documents"]) == 100
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5351** (2026-12-02): docs: group ordered takes for training batches (@Xuanwo)
-- **PR #5350** (2026-12-02): fix: honor Enterprise query batch size limits (@Xuanwo)
-- **PR #5349** (2026-12-02): docs(python): document single-commit RecordBatchReader appends (@Xuanwo)
-- **PR #5348** (2026-12-02): docs: clarify Enterprise migration writes and row caches (@Xuanwo)
-- **PR #5347** (2026-12-02): docs: expose checkpoint delta in the table guide (@Xuanwo)
-- **PR #5346** (2026-12-02): fix(python): skip null texts when reranking with AssetFeed (@buildwithpnj)
+- **PR #5375** (closed): Reject order_by on AsyncHybridQuery to match sync hybrid builder (@theluckystrike)
+- **PR #5374** (2026-12-03): fix(ci): restore PR metadata checks (@Xuanwo)
+- **PR #5373** (2026-12-03): fix(dataloader): skip oversized grouped split sorts (@BubbleCal)
+- **PR #5372** (2026-12-02): test(rust): isolate deferred SQL read timeout from submission latency (@Xuanwo)
+- **PR #5371** (2026-12-02): docs(python): show multiple embedding functions with Pydantic (@Rexon-Pambujya)
+- **PR #5370** (2026-12-02): fix(ci): retry incomplete PyPI metadata after CLI uploads (@ChilePiquin)
 
 ---
 
@@ -1929,70 +1666,3 @@ omitted from the reranked results.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. explain Flight SQL endpoint errors during function registration
-
-**RULE**:
-When implementing operations in `python/python/tests/test_function_registration_sql.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `5373da57`: explain Flight SQL endpoint errors during function registration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/tests/test_function_registration_sql.py`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-# SPDX-License-Identifier: Apache-2.0
-# SPDX-FileCopyrightText: Copyright The LanceDB Authors
-
-import socket
-
-import pytest
-
-import lancedb
-from lancedb.functions import function
-from lancedb.remote.errors import SqlError
-
-
-@function
-def identity(value: int) -> int:
-    return value
-
-
-@pytest.mark.parametrize("sql_host_override", [None, "grpc://127.0.0.1/bad-path"])
-def test_function_registration_sql_address(sql_host_override):
-    db = lancedb.connect(
-        "db://catalog",
-        api_key="test-key",
-        host_override="https://127.0.0.1",
-        sql_host_override=sql_host_override,
-    )
-    with pytest.raises(ValueError) as query_error:
-        db.execute_query("SELECT 1")
-    with pytest.raises(ValueError) as registration_error:
-        db.create_function(identity)
-
-    assert type(registration_error.value) is type(query_error.value)
-    assert registration_error.value.__cause__ is query_error.value.__cause__
-    assert "Public SQL" not in str(query_error.value)
-    if sql_host_override is None:
-        assert "sql_host_override is required" in str(query_error.value)
-        assert str(registration_error.value).startswith(str(query_error.value))
-        assert "Public SQ
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5373da57` are properly handled with clean fallback behavior.

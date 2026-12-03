@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T06:44:01.912Z",
-  "total_records": 3209,
+  "last_updated": "2026-12-03T06:56:24.353Z",
+  "total_records": 3211,
   "domains": {
     "A": {
       "total": 31,
@@ -87,7 +87,7 @@
       ]
     },
     "D": {
-      "total": 1170,
+      "total": 1171,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1258,7 +1258,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-lumineresearch-lumine2-learnings-core-invaria",
         "DOM-D-8B3E3DE2",
         "DOM-D-00DDA49A",
-        "DOM-D-A9C40460"
+        "DOM-D-A9C40460",
+        "DOM-D-3EEF0580"
       ]
     },
     "E": {
@@ -2735,7 +2736,7 @@
       ]
     },
     "I": {
-      "total": 189,
+      "total": 190,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2925,7 +2926,8 @@
         "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-core-invariants",
         "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants",
-        "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-lancedb-lancedb-learnings-core-invariants"
       ]
     },
     "J": {
@@ -11964,8 +11966,8 @@
       "title": "Content & Information Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-content-information-intelligence-lancedb-lancedb-core-invariants.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "90fba17c23e1b4518eb0f98cee2588671cb0f561499144f1f29c0d584729d461",
-      "created_at": "2026-11-19T16:33:29.801Z"
+      "content_hash": "43579b9cd03f269faa2d590866e7b43c4aa83868db8b59f544ce0b91b84617d9",
+      "created_at": "2026-12-03T06:55:38.239Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -16000,8 +16002,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "ceab91f666a91b56db5dbc0f78ccb18f2ab7335ac8295c8fe7a789bea1fdb118",
-      "created_at": "2026-12-03T06:44:01.912Z"
+      "content_hash": "4acd5d2f1c5e7091e3c6b79990540a7fb0795335884fb63637f0b633026107c6",
+      "created_at": "2026-12-03T06:56:24.353Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -24176,8 +24178,8 @@
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "repository": "topgrade-rs/topgrade",
-      "content_hash": "f02d07ba605c189bf47b838745d4d09dbbb716969346daee4558e8adffdbf26a",
-      "created_at": "2026-12-02T04:33:35.911Z"
+      "content_hash": "787977f219cee34a400ff68075ea5bc60dc4597d93ba890ab10a6ebcb6f5a1b5",
+      "created_at": "2026-12-03T06:55:28.727Z"
     },
     "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
@@ -24185,8 +24187,8 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-learnings-architecture-intelligence-topgrade-rs-topgrade-le.md",
       "repository": "topgrade-rs-topgrade-learnings",
-      "content_hash": "e618287b830af13b38fe82bee2d721bbef1ba7d6e4153b926b12426b9ba7645f",
-      "created_at": "2026-12-02T04:33:44.531Z"
+      "content_hash": "7b2db5ced97ab9ae0fa81e899799735dfeb001dc6441f96761123b7f778634bc",
+      "created_at": "2026-12-03T06:55:42.274Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants",
@@ -55207,6 +55209,57 @@
       "repository": "sozercan-kaset-learnings",
       "content_hash": "8cd4b27e155b77b496b8d3773ebae57d8e2219279d4d5f88a232830fe6141d87",
       "created_at": "2026-12-03T06:44:00.687Z"
+    },
+    "DOM-D-3EEF0580": {
+      "record_id": "DOM-D-3EEF0580",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): lancedb/lancedb",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  \n> **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  \n> **Source Version**: `00ead8d0`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthes",
+      "content_hash": "c02559fe2cb65a4c50260e74517c966c8d7d2239b26fb7a078421a12276a4c47",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  \n> **Source**: github ([https://github.com/lancedb/la -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  \n> **Source**: github ([https://github.com/lancedb/la",
+      "provenance": {
+        "source_uri": "project://lancedb-lancedb/lancedb-lancedb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T06:55:42.926Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lancedb-lancedb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of lancedb-lancedb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T06:56:20.884Z"
+    },
+    "domain_intelligence-content-information-intelligence-lancedb-lancedb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: lancedb-lancedb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-learnings-content-information-intelligence-lancedb-lancedb-learn.md",
+      "repository": "lancedb-lancedb-learnings",
+      "content_hash": "afcfb0feda9c8161b9a06b5f262fd945199cafe48a6bfc736befb5f9d5de8b4d",
+      "created_at": "2026-12-03T06:56:22.779Z"
     }
   }
 }

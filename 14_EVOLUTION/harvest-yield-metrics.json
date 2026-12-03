@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T06:43:54.182Z",
-  "total_cycles_completed": 14763,
-  "total_learnings_persisted": 14763,
-  "total_rules_promoted": 12932,
+  "last_updated": "2026-12-03T06:55:37.890Z",
+  "total_cycles_completed": 14765,
+  "total_learnings_persisted": 14765,
+  "total_rules_promoted": 12933,
   "history": [
-    {
-      "timestamp": "2026-12-02T12:31:05.827Z",
-      "repository": "Ontos-AI/knowhere",
-      "learningId": "learn-github-ontos-ai-knowhere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T12:41:48.836Z",
-      "repository": "MelnixDev/seo-crawl-audit",
-      "learningId": "learn-github-melnixdev-seo-crawl-audit",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T12:41:52.256Z",
       "repository": "TableProApp/TablePro",
@@ -1403,6 +1389,20 @@
       "repository": "sozercan/kaset",
       "learningId": "learn-github-sozercan-kaset",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T06:55:27.978Z",
+      "repository": "topgrade-rs/topgrade",
+      "learningId": "learn-github-topgrade-rs-topgrade",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T06:55:37.890Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
