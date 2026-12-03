@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T18:14:18.790Z",
+  "last_updated": "2026-12-03T18:26:57.705Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3291,14 +3291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
-      "content_hash": "ac9cca5738b323b5b7701a96d71a0a4be20ea8218fefac5db095ab4331c041df",
-      "verified_at": "2026-12-01T12:03:53.597Z",
+      "content_hash": "47509ce23f11383a48a35aac668143959c8ab0b744b17b9affc90bf905b3f4be",
+      "verified_at": "2026-12-03T18:26:47.312Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:03:53.597Z"
+      "last_updated": "2026-12-03T18:26:47.312Z"
     },
     "moby/buildkit": {
       "repository": "moby/buildkit",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "5432ac8a6110ee5f81770c324d3ece67ed6cc87f31bd22142c650b4ad697cab8",
-      "verified_at": "2026-12-03T10:59:58.985Z",
+      "content_hash": "5f6c944907f234ae7be084f36d67f4a1ba682731ac3ea9f5cef815a7b7a6287b",
+      "verified_at": "2026-12-03T18:26:44.487Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T10:59:58.985Z"
+      "last_updated": "2026-12-03T18:26:44.487Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "06592a93def0ab072aec0dea528f13e75b17b5f5cc72d00b8b3b4402bf60232b",
-      "verified_at": "2026-12-03T13:28:22.734Z",
+      "content_hash": "526df989ae1949758eebcb98c11a8f42640e8a885a5e31eacb46034b4d577caf",
+      "verified_at": "2026-12-03T18:26:55.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T13:28:22.734Z"
+      "last_updated": "2026-12-03T18:26:55.446Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "fcebc869858fd6b03074742a5a5febb42bd8340520db68d195b074a835afa9f6",
-      "verified_at": "2026-12-02T21:30:41.682Z",
+      "content_hash": "11e8bc2bfa9bc2afca754d65f3ea635273b81d46601db133a0fcd6afb52fecb9",
+      "verified_at": "2026-12-03T18:26:57.704Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T21:30:41.682Z"
+      "last_updated": "2026-12-03T18:26:57.704Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "429d1bf9ba8f5532d0ac115701a18dec64105fab9fc4ca48c9fd19ee4c0e468d",
-      "verified_at": "2026-12-02T22:56:56.270Z",
+      "content_hash": "caeb18f5e47251395a7545423675f6ffaaa336f647edf45350691c58efbd12d1",
+      "verified_at": "2026-12-03T18:26:51.716Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T22:56:56.270Z"
+      "last_updated": "2026-12-03T18:26:51.716Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",
@@ -15845,15 +15845,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-comfy-org-z_image_turbo",
-      "content_hash": "221b37bedcd7d08ae617bddb3f4fe3c660e0ad59ffe5b3f3a01bc4fbd3d98289",
-      "verified_at": "2026-12-03T15:46:43.242Z",
+      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
+      "content_hash": "b9a45346f4a99e7862643bf89dabc4bc081ab2f11df6845ae3ac57574b77ae1e",
+      "verified_at": "2026-12-03T18:26:40.120Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:46:43.242Z"
+      "last_updated": "2026-12-03T18:26:40.120Z"
     },
     "unsloth/flint-GGUF": {
       "repository": "unsloth/flint-GGUF",

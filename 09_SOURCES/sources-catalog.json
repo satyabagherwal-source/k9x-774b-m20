@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "0b9d8e92",
+    "sourceVersion": "a67a28ea",
     "license": "CC0-1.0",
-    "contentHash": "ac9cca5738b323b5b7701a96d71a0a4be20ea8218fefac5db095ab4331c041df",
-    "lastHarvestedAt": "2026-12-01T12:03:53.589Z",
+    "contentHash": "47509ce23f11383a48a35aac668143959c8ab0b744b17b9affc90bf905b3f4be",
+    "lastHarvestedAt": "2026-12-03T18:26:47.305Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {
@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "f1d67379",
+    "sourceVersion": "5a62641b",
     "license": "MIT",
-    "contentHash": "1074f37f36f9e7d85251ee3063c65f9b8c60b21364f61575843d31c00957cc59",
-    "lastHarvestedAt": "2026-12-02T15:55:25.117Z",
+    "contentHash": "5f6c944907f234ae7be084f36d67f4a1ba682731ac3ea9f5cef815a7b7a6287b",
+    "lastHarvestedAt": "2026-12-03T18:26:44.480Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "de6aabf6",
+    "sourceVersion": "e426026a",
     "license": "NOASSERTION",
-    "contentHash": "06592a93def0ab072aec0dea528f13e75b17b5f5cc72d00b8b3b4402bf60232b",
-    "lastHarvestedAt": "2026-12-03T13:28:22.726Z",
+    "contentHash": "526df989ae1949758eebcb98c11a8f42640e8a885a5e31eacb46034b4d577caf",
+    "lastHarvestedAt": "2026-12-03T18:26:55.439Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "075c97de",
+    "sourceVersion": "0777e710",
     "license": "Apache-2.0",
-    "contentHash": "fcebc869858fd6b03074742a5a5febb42bd8340520db68d195b074a835afa9f6",
-    "lastHarvestedAt": "2026-12-02T21:30:41.602Z",
+    "contentHash": "11e8bc2bfa9bc2afca754d65f3ea635273b81d46601db133a0fcd6afb52fecb9",
+    "lastHarvestedAt": "2026-12-03T18:26:57.698Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "cb42fab2",
+    "sourceVersion": "ed7638d7",
     "license": "MPL-2.0",
-    "contentHash": "429d1bf9ba8f5532d0ac115701a18dec64105fab9fc4ca48c9fd19ee4c0e468d",
-    "lastHarvestedAt": "2026-12-02T22:56:56.258Z",
+    "contentHash": "caeb18f5e47251395a7545423675f6ffaaa336f647edf45350691c58efbd12d1",
+    "lastHarvestedAt": "2026-12-03T18:26:51.709Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -10545,8 +10545,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
     "sourceVersion": "hf-comfy-org-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "8d64c87636ecca37e76ce7ac5e8847a75717804e9d96c127472bcba5d5dfc413",
-    "lastHarvestedAt": "2026-11-28T21:39:07.154Z",
+    "contentHash": "b9a45346f4a99e7862643bf89dabc4bc081ab2f11df6845ae3ac57574b77ae1e",
+    "lastHarvestedAt": "2026-12-03T18:26:40.113Z",
     "learningId": "learn-huggingface-comfy-org-z-image-turbo"
   },
   "hf-unsloth-flint-gguf": {

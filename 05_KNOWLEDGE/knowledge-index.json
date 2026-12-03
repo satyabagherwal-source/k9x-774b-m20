@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T18:14:25.789Z",
+  "last_updated": "2026-12-03T18:27:04.987Z",
   "total_verified_learnings": 9202,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29894,
+  "total_items": 29902,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "de6aabf6",
-      "content_hash": "2d4546011d6fe6b39529adf4bc1a524b3207480de1b571455ef661b3abf6c6cd",
+      "source_version": "e426026a",
+      "content_hash": "8fee4d1968ca1eaef187650ac17b098625bdfddfb816b09645ea7abc53594139",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T13:28:23.243Z"
+      "persisted_at": "2026-12-03T18:26:55.919Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "de6aabf6",
-      "content_hash": "4bab2b22445e2e03b13d08065f34795dc6d2d61f037290a122d86c4e954b1ec3",
+      "source_version": "e426026a",
+      "content_hash": "2386412770190ea93b8e9f096c90d2dd66a2e726cb9bdde3b6b570bec245af4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:28:23.467Z"
+      "persisted_at": "2026-12-03T18:26:56.179Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114981,10 +114981,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "repository": "dkhamsing/open-source-ios-apps",
-      "source_version": "ea7b5e63",
-      "content_hash": "f472b588f47f157ecce36907048e8ecc75218d398c8c9f3ad093a20417257c69",
+      "source_version": "a67a28ea",
+      "content_hash": "647371a4443ff9fd4d474303a5ea9bcb59812fce34479998b6e989350f5e6f78",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T01:58:47.528Z"
+      "persisted_at": "2026-12-03T18:26:47.804Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dkhamsing-open-source-ios-apps": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dkhamsing-open-source-ios-apps",
@@ -114994,9 +114994,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dkhamsing-open-source-ios-apps-learnings",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "edc43eaca68b3335d7e7bdacf83f393a33e330975a96e0d19b02de257cba6515",
+      "content_hash": "9924112872ce181950c3d0d85dd616e0c2108c3968d826b30d08633bf768a410",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:04:02.619Z"
+      "persisted_at": "2026-12-03T18:27:04.987Z"
     },
     "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change": {
       "item_id": "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change",
@@ -215916,8 +215916,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "cb42fab2",
-      "content_hash": "429d1bf9ba8f5532d0ac115701a18dec64105fab9fc4ca48c9fd19ee4c0e468d",
+      "source_version": "ed7638d7",
+      "content_hash": "caeb18f5e47251395a7545423675f6ffaaa336f647edf45350691c58efbd12d1",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -215975,6 +215975,11 @@
           "number": 11851,
           "title": "Blog post should be available before publishing the release",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12068,
+          "title": "race condition in cross-provider moved with instances",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215982,7 +215987,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T22:56:55.873Z",
+      "verified_at": "2026-12-03T18:26:51.472Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216024,10 +216029,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "cb42fab2",
-      "content_hash": "23676dfb42547f520e157e59fb71d22a5f9dd6ffe7aa9523c1e2aa843b567dbf",
+      "source_version": "ed7638d7",
+      "content_hash": "4c89f2d1609125ffca4590d819083e712a5ca3de06d24b073c6ed19c02c26cdd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T22:56:57.024Z"
+      "persisted_at": "2026-12-03T18:26:52.215Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -216036,10 +216041,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "cb42fab2",
-      "content_hash": "d50b35d3b8ee5514ef02029ec7f5d9335a71e4609a9935b8c758a7db5b02aaa9",
+      "source_version": "ed7638d7",
+      "content_hash": "15e67483c121ce0cae53965e1d9a4c2b0089d7b9d20117da65387915161e38d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:56:57.334Z"
+      "persisted_at": "2026-12-03T18:26:52.414Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -222371,8 +222376,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "de6aabf6",
-      "content_hash": "06592a93def0ab072aec0dea528f13e75b17b5f5cc72d00b8b3b4402bf60232b",
+      "source_version": "e426026a",
+      "content_hash": "526df989ae1949758eebcb98c11a8f42640e8a885a5e31eacb46034b4d577caf",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222700,6 +222705,11 @@
           "number": 12008,
           "title": "adopt mimalloc on linux-musl and tune jemalloc on linux-gnu",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12069,
+          "title": "use compact fixed shard counts for DashMap and DashSet",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222707,7 +222717,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T13:28:22.442Z",
+      "verified_at": "2026-12-03T18:26:55.145Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235758,13 +235768,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "7ade42fc",
-      "content_hash": "5432ac8a6110ee5f81770c324d3ece67ed6cc87f31bd22142c650b4ad697cab8",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "5a62641b",
+      "content_hash": "5f6c944907f234ae7be084f36d67f4a1ba682731ac3ea9f5cef815a7b7a6287b",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -235909,7 +235919,7 @@
         {
           "number": 11974,
           "title": "engine,tui): bound usage replay fingerprints and add lossless journal archive re",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235917,7 +235927,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T10:59:58.667Z",
+      "verified_at": "2026-12-03T18:26:44.245Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235956,37 +235966,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "7ade42fc",
-      "content_hash": "837ca0ed6195bedad7cae21521220eba73f0b10901a5a9ab208d127c12baee77",
+      "source_version": "5a62641b",
+      "content_hash": "1e4fd90c9b56c1ba46027df54b176722da06a147c1fb19e83ca65bd2b76d862b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T10:59:59.516Z"
+      "persisted_at": "2026-12-03T18:26:44.947Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "7ade42fc",
-      "content_hash": "12dd420ac748228869e6592ec270c42806d50f1f73c0b5fe40671758e0c2db0e",
+      "source_version": "5a62641b",
+      "content_hash": "e76d13a148f47992acc32b37373320fe713119ca1143d8c37faf472ffceb44bd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T10:59:59.754Z"
+      "persisted_at": "2026-12-03T18:26:45.145Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "7ade42fc",
-      "content_hash": "46436cf9920c330b4ca029da0491fd018ab7c4bf0569a4ecc99b0228f05679ee",
+      "source_version": "5a62641b",
+      "content_hash": "1b4030574035abc727d09438cb99e9443f341fe2a572f91238947d2955efd512",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:59:59.985Z"
+      "persisted_at": "2026-12-03T18:26:45.349Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -238567,8 +238577,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "075c97de",
-      "content_hash": "fcebc869858fd6b03074742a5a5febb42bd8340520db68d195b074a835afa9f6",
+      "source_version": "0777e710",
+      "content_hash": "11e8bc2bfa9bc2afca754d65f3ea635273b81d46601db133a0fcd6afb52fecb9",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -238666,6 +238676,11 @@
           "number": 11667,
           "title": "[BugFix] Release the routine load job lock when a transaction state change does",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12070,
+          "title": "[BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes t",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238673,7 +238688,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T21:30:41.245Z",
+      "verified_at": "2026-12-03T18:26:57.452Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238715,10 +238730,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "075c97de",
-      "content_hash": "b3dbd7ce7f9150da48d8516b03f0083b5b8a67a8ec3cbb0d0bb5f52408688947",
+      "source_version": "0777e710",
+      "content_hash": "c598792c866546c5b1ff965b406114a07fbacebb2957a2ab921225f933c7109d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T21:30:42.367Z"
+      "persisted_at": "2026-12-03T18:26:58.200Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -238727,10 +238742,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "075c97de",
-      "content_hash": "d621053e2b41d14406a71e0e6ad7f0558191d18d6cf2541308f548fe9c0c8287",
+      "source_version": "0777e710",
+      "content_hash": "13eab1cf8126479f13f9dc4a94e4d31d8ceab639bcf304bf86aac64c4ef4db19",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:30:42.697Z"
+      "persisted_at": "2026-12-03T18:26:58.398Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -245956,9 +245971,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6931f37b15cbc4fb5de2f42052d970e7c17c615a6aff4fbf19aabccd3ebe9fb",
+      "content_hash": "b4c370a7ed92f08519c5422e5f8ea56eaa6ac8d639f3df5497b9ffe1716be17f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T15:55:32.951Z"
+      "persisted_at": "2026-12-03T18:27:02.254Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -245980,9 +245995,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6cc05eaa078b2948f3ba28dba027f48bc73f92be1671766e58047bb00c9e252",
+      "content_hash": "cc21a36be6f7dfcb26100a8d877a02925729c099799a964438086580c8e743cf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T15:55:33.261Z"
+      "persisted_at": "2026-12-03T18:27:02.520Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -245992,9 +246007,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "4df7f68b955656542c0241d77f4354357c4b84a8c0f49dd1b7d1cc397fd91e56",
+      "content_hash": "30480376f1d558de53dc3500c7665fd85303a5d13bcda752daa713f9680046c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:55:33.538Z"
+      "persisted_at": "2026-12-03T18:27:02.704Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -280914,8 +280929,8 @@
       "slug": "dkhamsing-open-source-ios-apps",
       "platform": "github",
       "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-      "source_version": "0b9d8e92",
-      "content_hash": "ac9cca5738b323b5b7701a96d71a0a4be20ea8218fefac5db095ab4331c041df",
+      "source_version": "a67a28ea",
+      "content_hash": "47509ce23f11383a48a35aac668143959c8ab0b744b17b9affc90bf905b3f4be",
       "dossier_path": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "promoted_rules": [
@@ -280943,6 +280958,11 @@
           "number": 11563,
           "title": "Add Antenna by @munggo",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12067,
+          "title": "Add Bracemark by @0xc22b",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280950,7 +280970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T12:03:53.317Z",
+      "verified_at": "2026-12-03T18:26:47.068Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284531,13 +284551,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "7e8c07a3ee3e984b030d1b8b057ceb833079e4d28788bb601533d31d2a1b5dab",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "content_hash": "44e22f23786b145ff05483fb713d04c65a30cbbcb5ea933bcd039537a0c046ce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T15:46:43.551Z"
+      "persisted_at": "2026-12-03T18:26:40.385Z"
     },
     "rule-8978": {
       "learning_id": "rule-8978",
@@ -284599,9 +284619,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "27fb00d4a0121ae28d15d72e1a81d16923a2c13920cbb461b13a0476aac4e458",
+      "content_hash": "99fd901002bd432e3b2534177e9443fc84232ae017510bb03f40c38e61b0e6b9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T15:47:08.356Z"
+      "persisted_at": "2026-12-03T18:27:03.198Z"
     },
     "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn": {
       "item_id": "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn",
@@ -287023,7 +287043,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
       "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "8d64c87636ecca37e76ce7ac5e8847a75717804e9d96c127472bcba5d5dfc413",
+      "content_hash": "b9a45346f4a99e7862643bf89dabc4bc081ab2f11df6845ae3ac57574b77ae1e",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "promoted_rules": [],
@@ -287032,7 +287052,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:39:06.811Z",
+      "verified_at": "2026-12-03T18:26:39.849Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -385560,9 +385580,9 @@
       "title": "Architecture Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "adf65f669d86da7b29ef5891b77ac4749f5063ec4080183cb48665517ad886f7",
+      "content_hash": "6f32735a5b4c862e8686600bd558198923224454453639427828ada345724d46",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T01:58:58.713Z"
+      "persisted_at": "2026-12-03T18:27:04.782Z"
     },
     "rule-11313": {
       "learning_id": "rule-11313",
@@ -410420,26 +410440,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11974,
       "title": "engine,tui): bound usage replay fingerprints and add lossless journal archive re",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "7ade42fc",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "5a62641b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T10:59:58.667Z"
+      "verified_at": "2026-12-03T18:26:44.245Z"
     },
     "candidate_directive-engine-tui-bound-usage-replay-fingerprints-and-add-lossless-journal-archive-re": {
       "item_id": "candidate_directive-engine-tui-bound-usage-replay-fingerprints-and-add-lossless-journal-archive-re",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0Z2E-engine-tui-bound-usage-replay-fingerprints-and-add-lossless-journal-archive-re.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZNID-engine-tui-bound-usage-replay-fingerprints-and-add-lossless-journal-archive-re.md",
       "title": "engine,tui): bound usage replay fingerprints and add lossless journal archive re",
-      "repository": "codewhale-hq-codewhale-learnings",
+      "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "6befa18aadf80f7ab7aa802652761cdefadc1b2cdd476e4d4e28a829bc5fc0b7",
+      "content_hash": "ce86739536e018a61f68b24cb4768a28278b19ad174babd16c6028a3e6f7409f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T11:00:09.739Z"
+      "persisted_at": "2026-12-03T18:27:01.964Z"
     },
     "rule-11975": {
       "learning_id": "rule-11975",
@@ -413736,6 +413756,110 @@
       "content_hash": "964c86fee6f186d45ae500a9d2a5460122a78efe1816c4c1d35ae9e4580fe73f",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T18:14:16.014Z"
+    },
+    "rule-12067": {
+      "learning_id": "rule-12067",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12067,
+      "title": "Add Bracemark by @0xc22b",
+      "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
+      "source_version": "a67a28ea",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:26:47.068Z"
+    },
+    "candidate_directive-add-bracemark-by-0xc22b": {
+      "item_id": "candidate_directive-add-bracemark-by-0xc22b",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZPGY-add-bracemark-by-0xc22b.md",
+      "title": "Add Bracemark by @0xc22b",
+      "repository": "dkhamsing-open-source-ios-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43da9aa02a3b2cf054e28d45841eb0ae5eefc24c5e238352a3d9609505348f27",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T18:27:04.498Z"
+    },
+    "rule-12068": {
+      "learning_id": "rule-12068",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12068,
+      "title": "race condition in cross-provider moved with instances",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "ed7638d7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:26:51.472Z"
+    },
+    "candidate_directive-race-condition-in-cross-provider-moved-with-instances": {
+      "item_id": "candidate_directive-race-condition-in-cross-provider-moved-with-instances",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZFSX-race-condition-in-cross-provider-moved-with-instances.md",
+      "title": "race condition in cross-provider moved with instances",
+      "repository": "opentofu/opentofu",
+      "source_version": "ed7638d7",
+      "content_hash": "2b73acd3584ca2f97c0998b34b606ebf7c9184e1869014ac8a8f42e113f9b47f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T18:26:51.976Z"
+    },
+    "rule-12069": {
+      "learning_id": "rule-12069",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12069,
+      "title": "use compact fixed shard counts for DashMap and DashSet",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "e426026a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:26:55.145Z"
+    },
+    "candidate_directive-use-compact-fixed-shard-counts-for-dashmap-and-dashset": {
+      "item_id": "candidate_directive-use-compact-fixed-shard-counts-for-dashmap-and-dashset",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZIOO-use-compact-fixed-shard-counts-for-dashmap-and-dashset.md",
+      "title": "use compact fixed shard counts for DashMap and DashSet",
+      "repository": "freenet/freenet-core",
+      "source_version": "e426026a",
+      "content_hash": "14944f837efabbe7d5dd3288c37764535f36ca0c3c88ebbbc3a5f6d450d696a7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T18:26:55.711Z"
+    },
+    "rule-12070": {
+      "learning_id": "rule-12070",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12070,
+      "title": "[BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes t",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "0777e710",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:26:57.452Z"
+    },
+    "candidate_directive-bugfix-do-not-rewrite-array_distinct-array_agg-x-when-the-overload-changes-t": {
+      "item_id": "candidate_directive-bugfix-do-not-rewrite-array_distinct-array_agg-x-when-the-overload-changes-t",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZKEX-bugfix-do-not-rewrite-array_distinct-array_agg-x-when-the-overload-changes-t.md",
+      "title": "[BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes t",
+      "repository": "StarRocks/starrocks",
+      "source_version": "0777e710",
+      "content_hash": "775c893e515d733f6c4299cf8f559792cf40e5d41e311b584e6c018943e2072c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T18:26:57.951Z"
     }
   },
   "ai-builder-brain": {

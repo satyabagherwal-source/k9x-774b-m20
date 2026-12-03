@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
   "source_version": "hf-comfy-org-z-image-turbo",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T21:39:07.447Z",
+  "timestamp": "2026-12-03T18:26:40.384Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Comfy-Org/Z-Image-Turbo](https://huggingface.co/Comfy-Org/Z-Image-Turbo) (Revision: `hf-comfy-o`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T21:39:07.447Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T18:26:40.384Z`  
 > **Learning ID**: `learn-huggingface-comfy-org-z-image-turbo`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Comfy-Org/Z-Image-Turbo](https://huggingface.co/Comfy-Org/Z-Image-Turbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T21:39:06.230Z  
+> **Harvest Timestamp**: 2026-12-03T18:26:39.379Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 10793790 downloads | 1068 likes
+- **Stars / Engagement**: 11506060 downloads | 1059 likes
 
 ---
 

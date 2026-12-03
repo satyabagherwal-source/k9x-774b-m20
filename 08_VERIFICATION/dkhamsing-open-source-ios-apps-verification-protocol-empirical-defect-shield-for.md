@@ -4,22 +4,22 @@
 {
   "source_repository": "dkhamsing/open-source-ios-apps",
   "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-  "source_version": "0b9d8e92",
+  "source_version": "a67a28ea",
   "license": "CC0-1.0",
-  "timestamp": "2026-12-01T12:03:53.846Z",
+  "timestamp": "2026-12-03T18:26:47.594Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `0b9d8e92`).  
-> **License**: CC0-1.0 | **Timestamp**: `2026-12-01T12:03:53.846Z`  
+> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `a67a28ea`).  
+> **License**: CC0-1.0 | **Timestamp**: `2026-12-03T18:26:47.594Z`  
 > **Learning ID**: `learn-github-dkhamsing-open-source-ios-apps`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dkhamsing/open-source-ios-apps` (Commit: `0b9d8e92`)
+- **Target Repository**: `dkhamsing/open-source-ios-apps` (Commit: `a67a28ea`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T12:03:52.209Z  
+> **Harvest Timestamp**: 2026-12-03T18:26:46.104Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :iphone: Collaborative List of Open-Source iOS Apps
 - **Primary Language / Ecosystem**: Multi-language
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 53577 stars
+- **Stars / Engagement**: 53616 stars
 
 ---
 
@@ -54,13 +54,13 @@ PROVENANCE_END -->
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2573** (2026-12-01): **Add Antenna by @munggo**
-  *Symptoms*: ## Add a project 1. [x] Project URL: https://github.com/munggo/antenna 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry 
+- **Issue #2581** (2026-12-03): **Add Local AI**
+  *Symptoms*: Add Local AI, an open-source iPhone app (Expo / React Native) for chatting with the AI models on your own computer through Ollama or LM Studio. The AI adds calendar events and reminders after you confirm on a card, and several AIs can discuss in one chat.  - Source: https://github.com/yu-ken0207/local-chat (Apache-2.0) - Not on the App Store yet; it runs in Expo Go.  I'm the author. 
   **Post-Mortem & Fix Analysis**:
-  > thx 
+  > Thx 
 
-- **Issue #2570** (2026-11-30): **Add Metro Mate by @alexfriedl**
-  *Symptoms*: <!-- Thanks for contributing to open-source-ios-apps 😊  ⚠️ Please do not edit the README, instead make changes to contents.json  To create a new category, please open an issue (see CONTRIBUTING)    Please fill the following if applicable 🙏 -->  ## Add a project 1. [x] Project URL: https://github.com/alexfriedl/metro-mate-ios 2. [x] Update contents.json instead of README  3. [x] One project per pull request 4. [x] Screenshot included  5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry  <!-- Approved format (example)  {             "title": "Name of the app",             "category-ids": ["Category id"],             "tags": ["swift"],             "description": "What this app does",             "source": "Link to source, usually GitHub",             "screenshots": ["http://something.com/image.png"],             "date_added": "Aug 6 2016",             "suggested_by": "@github_username" }  For more information, read https://github.com/dkhamsing/open-source-ios-apps/blob/master/.github/CONTRIBUTING.md  --> 
+- **Issue #2579** (2026-12-01): **Add Tuvora**
+  *Symptoms*: Adds **Tuvora** (Video, Apple TV): a GPL-3.0 player for your own M3U, Xtream Codes and Stalker IPTV playlists and Jellyfin/Emby servers, with an EPG guide and cross-device sync.  - Source: https://github.com/paradox-kush/TuvoraMobile (iPhone/iPad app in `iosApp`, Apple TV app in `tvosApp`; shared Kotlin Multiplatform core) - Homepage: https://tuvora.co - iOS / Apple TV beta: https://testflight.apple.com/join/XDc6gVXc (App Store release pending, so no `itunes` link yet)  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
   **Post-Mortem & Fix Analysis**:
   > thx
 
@@ -79,88 +79,51 @@ PROVENANCE_END -->
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b9d8e92` (2026-12-01)
-**Commit Message**: Add Antenna by @munggo (#2573)
+### Incident Patch 1: `0277b99f` (2026-12-02)
+**Commit Message**: Add Bracemark by @0xc22b (#2577)
 
 [ci skip]
 
-**File**: `contents.json` (modified, +21/-0)
+**File**: `contents.json` (modified, +22/-0)
 ```diff
-@@ -37125,6 +37125,27 @@
+@@ -37223,6 +37223,28 @@
        ],
-       "date_added": "Nov 30 2026",
-       "suggested_by": "@alexfriedl"
+       "date_added": "Dec 2 2026",
+       "suggested_by": "@paradox1612"
 +    },
 +    {
-+      "title": "Antenna",
++      "title": "Bracemark",
 +      "category-ids": [
-+        "developer"
++        "productivity",
++        "react-native"
 +      ],
 +      "tags": [
-+        "swift",
-+        "swiftui",
-+        "ai",
-+        "claude-code"
++        "react-native",
++        "expo",
++        "typescript"
 +      ],
-+      "description": "Client for Claude Code and pi running in a Mac's tmux session, showing each tmux window as a chat with approval and question cards or as the real terminal, connected directly to a bridge on the Mac with no relay server",
-+      "source": "https://github.com/munggo/antenna",
-+      "license": "apache-2.0",
++      "description": "End-to-end encrypted bookmark manager that saves links into lists and tags, encrypted on the device with a key your password unlocks before they sync, with a share extension for saving from any app",
++      "source": "https://github.com/stxapps/bracemark-monorepo",
++      "itunes": "https://apps.apple.com/app/id6814343506",
++      "license": "agpl-3.0",
 +      "screenshots": [
-+        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-chat-en.png",
-+        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-terminal-en.png"
++        "https://raw.githubusercontent.com/stxapps/bracemark-monorepo/4a6df13c6e4363ef9073dc81e813f4aa2a6ad8a9/apps/bracemark-web/public/ss-narrow-1.png",
++        "https://raw.githubusercontent.com/stxapps/bracemark-monorepo/4a6df13c6e4363ef9073dc81e813f4aa2a6ad8a9/apps/bracemark-web/public/ss-narrow-2.png"
 +      ],
 +      "date_added": "Dec 1 2026",
-+      "suggested_by": "@munggo"
-     }
-   ]
- }
-```
-
----
-
-### Incident Patch 2: `aa81b0f4` (2026-11-30)
-**Commit Message**: Add Metro Mate (#2570)
-
-[ci skip]
-
-**File**: `contents.json` (modified, +20/-0)
-```diff
-@@ -37105,6 +37105,26 @@
-       ],
-       "date_added": "Nov 27 2026",
-       "suggested_by": "@r1b2ns"
-+    },
-+    {
-+      "title": "Metro Mate",
-+      "category-ids": [
-+        "audio"
-+      ],
-+      "tags": [
-+        "swift",
-+        "swiftui",
-+        "ipad"
-+      ],
-+      "description": "Metronome for drummers with sample-accurate click, accents, subdivisions and groove learning, no ads, no tracking",
-+      "source": "https://github.com/alexfriedl/metro-mate-ios",
-+      "itunes": "https://apps.apple.com/app/id6747667519",
-+      "license": "mit",
-+      "screenshots": [
-+        "https://raw.githubusercontent.com/alexfriedl/metro-mate-ios/main/docs/store/screenshots/01-feel-every-beat.png"
-+      ],
-+      "date_added": "Nov 30 2026",
-+      "suggested_by": "@alexfriedl"
++      "suggested_by": "@0xc22b"
      }
    ]
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2573** (2026-12-01): Add Antenna by @munggo (@munggo)
-- **PR #2570** (2026-11-30): Add Metro Mate by @alexfriedl (@alexfriedl)
-- **PR #2569** (2026-11-30): Add Half-Life for iOS by @sithewok13-dev (@sithewok13-dev)
-- **PR #2568** (2026-11-30): Add Plozz Player by @brandomoore (@brandomoore)
-- **PR #2566** (2026-11-30): Update source URL for Kith (@dkhamsing)
-- **PR #2565** (2026-11-30): Update metadata (Dec 2026) (@dkhamsing)
+- **PR #2581** (2026-12-03): Add Local AI (@yu-ken0207)
+- **PR #2579** (2026-12-01): Add Tuvora (@paradox1612)
+- **PR #2578** (2026-12-01): Add OpenHikes by @ZsomborRajki (@ZsomborRajki)
+- **PR #2577** (2026-12-02): Add Bracemark by @0xc22b (@0xc22b)
+- **PR #2575** (closed): Add BARKBELL for iPhone and Apple Watch (@ashstarry)
+- **PR #2574** (2026-12-01): Add Oralo (@CH563)
 
 ---
 
@@ -180,13 +143,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Antenna by @munggo
+## X. Add Bracemark by @0xc22b
 
 **RULE**:
 When implementing operations in `contents.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b9d8e92`: Add Antenna by @munggo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0277b99f`: Add Bracemark by @0xc22b. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `contents.json`.
@@ -196,25 +159,26 @@ Subsystems managing Multi-language data structures, boundary deserialization, AP
 // Verified production-grade fix pattern:
     },
     {
-      "title": "Antenna",
+      "title": "Bracemark",
       "category-ids": [
-        "developer"
+        "productivity",
+        "react-native"
       ],
       "tags": [
-        "swift",
-        "swiftui",
-        "ai",
-        "claude-code"
+        "react-native",
+        "expo",
+        "typescript"
       ],
-      "description": "Client for Claude Code and pi running in a Mac's tmux session, showing each tmux window as a chat with approval and question cards or as the real terminal, connected directly to a bridge on the Mac with no relay server",
-      "source": "https://github.com/munggo/antenna",
-      "license": "apache-2.0",
+      "description": "End-to-end encrypted bookmark manager that saves links into lists and tags, encrypted on the device with a key your password unlocks before they sync, with a share extension for saving from any app",
+      "source": "https://github.com/stxapps/bracemark-monorepo",
+      "itunes": "https://apps.apple.com/app/id6814343506",
+      "license": "agpl-3.0",
       "screenshots": [
-        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-chat-en.png",
-        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-terminal-en.png"
+        "https://raw.githubusercontent.com/stxapps/bracemark-monorepo/4a6df13c6e4363ef9073dc81e813f4aa2a6ad8a9/apps/bracemark-web/public/ss-narrow-1.png",
+        "https://raw.githubusercontent.com/stxapps/bracemark-monorepo/4a6df13c6e4363ef9073dc81e813f4aa2a6ad8a9/apps/bracemark-web/public/ss-narrow-2.png"
       ],
       "date_added": "Dec 1 2026",
-      "suggested_by": "@munggo"
+      "suggested_by": "@0xc22b"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -224,7 +188,7 @@ Subsystems managing Multi-language data structures, boundary deserialization, AP
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b9d8e92` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0277b99f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

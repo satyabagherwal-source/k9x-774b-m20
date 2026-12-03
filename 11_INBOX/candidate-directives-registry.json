@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T18:14:25.321Z",
+  "last_updated": "2026-12-03T18:27:04.498Z",
   "directives": [
     {
       "id": "CD-001",
@@ -100096,11 +100096,11 @@
       "staged_date": "2026-12-03"
     },
     {
-      "id": "CD-0Z2E",
+      "id": "CD-ZNID",
       "directive_title": "engine,tui): bound usage replay fingerprints and add lossless journal archive re",
-      "source_repo": "codewhale-hq-codewhale-learnings",
+      "source_repo": "hmbown-codewhale-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-0Z2E-engine-tui-bound-usage-replay-fingerprints-and-add-lossless-journal-archive-re.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZNID-engine-tui-bound-usage-replay-fingerprints-and-add-lossless-journal-archive-re.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -102130,6 +102130,68 @@
       "source_repo": "expo-expo",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-504B99--expo-build-properties-expo-add-ios-swif.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-ZPGY",
+      "directive_title": "Add Bracemark by @0xc22b",
+      "source_repo": "dkhamsing-open-source-ios-apps-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZPGY-add-bracemark-by-0xc22b.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZFSX",
+      "directive_title": "race condition in cross-provider moved with instances",
+      "source_repo": "opentofu/opentofu",
+      "source_commit": "ed7638d7",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZFSX-race-condition-in-cross-provider-moved-with-instances.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZIOO",
+      "directive_title": "use compact fixed shard counts for DashMap and DashSet",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "e426026a",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZIOO-use-compact-fixed-shard-counts-for-dashmap-and-dashset.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ZKEX",
+      "directive_title": "[BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes t",
+      "source_repo": "StarRocks/starrocks",
+      "source_commit": "0777e710",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZKEX-bugfix-do-not-rewrite-array_distinct-array_agg-x-when-the-overload-changes-t.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-CD0F13",
+      "directive_title": "engine,tui): bound usage replay fingerprints and add lossless journal archive re",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hmbown-codewhale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CD0F13-engine-tui-bound-usage-replay-fingerprin.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-9D0719",
+      "directive_title": "Add Bracemark by @0xc22b",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dkhamsing-open-source-ios-apps",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9D0719-add-bracemark-by-0xc22b.md",
       "staged_date": "2026-12-03"
     }
   ]

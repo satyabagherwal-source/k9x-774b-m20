@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T18:14:25.588Z",
+  "last_updated": "2026-12-03T18:27:04.782Z",
   "total_records": 3251,
   "domains": {
     "A": {
@@ -10617,8 +10617,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "2d4546011d6fe6b39529adf4bc1a524b3207480de1b571455ef661b3abf6c6cd",
-      "created_at": "2026-12-03T13:28:23.243Z"
+      "content_hash": "8fee4d1968ca1eaef187650ac17b098625bdfddfb816b09645ea7abc53594139",
+      "created_at": "2026-12-03T18:26:55.919Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10776,8 +10776,8 @@
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "f472b588f47f157ecce36907048e8ecc75218d398c8c9f3ad093a20417257c69",
-      "created_at": "2026-11-30T01:58:47.528Z"
+      "content_hash": "647371a4443ff9fd4d474303a5ea9bcb59812fce34479998b6e989350f5e6f78",
+      "created_at": "2026-12-03T18:26:47.804Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants",
@@ -11562,8 +11562,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "23676dfb42547f520e157e59fb71d22a5f9dd6ffe7aa9523c1e2aa843b567dbf",
-      "created_at": "2026-12-02T22:56:57.024Z"
+      "content_hash": "4c89f2d1609125ffca4590d819083e712a5ca3de06d24b073c6ed19c02c26cdd",
+      "created_at": "2026-12-03T18:26:52.215Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -17090,10 +17090,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "837ca0ed6195bedad7cae21521220eba73f0b10901a5a9ab208d127c12baee77",
-      "created_at": "2026-12-03T10:59:59.516Z"
+      "content_hash": "1e4fd90c9b56c1ba46027df54b176722da06a147c1fb19e83ca65bd2b76d862b",
+      "created_at": "2026-12-03T18:26:44.947Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -17812,8 +17812,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "b3dbd7ce7f9150da48d8516b03f0083b5b8a67a8ec3cbb0d0bb5f52408688947",
-      "created_at": "2026-12-02T21:30:42.367Z"
+      "content_hash": "c598792c866546c5b1ff965b406114a07fbacebb2957a2ab921225f933c7109d",
+      "created_at": "2026-12-03T18:26:58.200Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -19583,8 +19583,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "b6931f37b15cbc4fb5de2f42052d970e7c17c615a6aff4fbf19aabccd3ebe9fb",
-      "created_at": "2026-12-02T15:55:32.951Z"
+      "content_hash": "b4c370a7ed92f08519c5422e5f8ea56eaa6ac8d639f3df5497b9ffe1716be17f",
+      "created_at": "2026-12-03T18:27:02.254Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -28863,10 +28863,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "content_hash": "7e8c07a3ee3e984b030d1b8b057ceb833079e4d28788bb601533d31d2a1b5dab",
-      "created_at": "2026-12-03T15:46:43.551Z"
+      "content_hash": "44e22f23786b145ff05483fb713d04c65a30cbbcb5ea933bcd039537a0c046ce",
+      "created_at": "2026-12-03T18:26:40.385Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari",
@@ -28874,8 +28874,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
-      "content_hash": "27fb00d4a0121ae28d15d72e1a81d16923a2c13920cbb461b13a0476aac4e458",
-      "created_at": "2026-12-03T15:47:08.356Z"
+      "content_hash": "99fd901002bd432e3b2534177e9443fc84232ae017510bb03f40c38e61b0e6b9",
+      "created_at": "2026-12-03T18:27:03.198Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv",
@@ -51352,8 +51352,8 @@
       "title": "Architecture Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-learnings-architecture-intelligence-dkhamsing-ope.md",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
-      "content_hash": "adf65f669d86da7b29ef5891b77ac4749f5063ec4080183cb48665517ad886f7",
-      "created_at": "2026-11-30T01:58:58.713Z"
+      "content_hash": "6f32735a5b4c862e8686600bd558198923224454453639427828ada345724d46",
+      "created_at": "2026-12-03T18:27:04.782Z"
     },
     "DOM-H-984C151F": {
       "record_id": "DOM-H-984C151F",

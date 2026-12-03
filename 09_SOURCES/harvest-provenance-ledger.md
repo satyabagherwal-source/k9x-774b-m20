@@ -15793,3 +15793,9 @@ Every entry in this ledger must capture:
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `9142736d` | Multi-dimensional audit evidence | 2026-12-03T18:14:14.292Z |
 | `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `23417f48` | Multi-dimensional audit evidence | 2026-12-03T18:14:15.753Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `c1bba2cd` | Multi-dimensional audit evidence | 2026-12-03T18:14:18.782Z |
+| `learn-huggingface-comfy-org-z-image-turbo` | `https://huggingface.co/Comfy-Org/Z-Image-Turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-03T18:26:40.113Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `5a62641b` | Multi-dimensional audit evidence | 2026-12-03T18:26:44.480Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `a67a28ea` | Multi-dimensional audit evidence | 2026-12-03T18:26:47.305Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `ed7638d7` | Multi-dimensional audit evidence | 2026-12-03T18:26:51.709Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `e426026a` | Multi-dimensional audit evidence | 2026-12-03T18:26:55.439Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `0777e710` | Multi-dimensional audit evidence | 2026-12-03T18:26:57.698Z |

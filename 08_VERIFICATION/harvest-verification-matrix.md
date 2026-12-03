@@ -15760,3 +15760,9 @@
 | `CYCLE-20261203-J769` | `2026-12-03T18:14:14.289Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12065` | Yes (`e3193bbd...`) |
 | `CYCLE-20261203-J8AT` | `2026-12-03T18:14:15.749Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12066` | Yes (`ac02fbbb...`) |
 | `CYCLE-20261203-JAMY` | `2026-12-03T18:14:18.778Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`704cf14d...`) |
+| `CYCLE-20261203-Z6NH` | `2026-12-03T18:26:40.109Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md` | Yes (`b9a45346...`) |
+| `CYCLE-20261203-ZA0T` | `2026-12-03T18:26:44.477Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11974` | Yes (`5f6c9449...`) |
+| `CYCLE-20261203-ZC79` | `2026-12-03T18:26:47.301Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12067` | Yes (`47509ce2...`) |
+| `CYCLE-20261203-ZFLM` | `2026-12-03T18:26:51.706Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12068` | Yes (`caeb18f5...`) |
+| `CYCLE-20261203-ZIH7` | `2026-12-03T18:26:55.435Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12069` | Yes (`526df989...`) |
+| `CYCLE-20261203-ZK7V` | `2026-12-03T18:26:57.691Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12070` | Yes (`11e8bc2b...`) |

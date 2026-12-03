@@ -4,24 +4,24 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "075c97de",
+  "source_version": "0777e710",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T21:30:42.054Z",
+  "timestamp": "2026-12-03T18:26:57.945Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `075c97de`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T21:30:42.054Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `0777e710`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T18:26:57.945Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from StarRocks/starrocks:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T21:30:40.767Z  
+> **Harvest Timestamp**: 2026-12-03T18:26:56.575Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12307 stars
+- **Stars / Engagement**: 12313 stars
 
 ---
 
@@ -922,6 +922,10 @@ public:
     // Advance the stream by 'num_bits' bits
     bool Advance(int num_bits);
 
+    // Advance the stream by 'num_bits' bits in O(1). Returns false and keeps the position
+    // when fewer than 'num_bits' bits are left.
+    bool SkipBits(int64_t num_bits);
+
     // Seek to a specific bit in the buffer
     bool SeekToBit(uint stream_position);
 
@@ -998,11 +1002,7 @@ public:
     bool get_lleb_128(UINT_T* v);
 
 private:
-    /// Returns the number of bytes left in the stream.
-    int _bytes_left() { return _buffer_end - _buffer_pos; }
-
-    /// Maximum byte length of a vlq encoded integer of type T.
-    t
+    /// 
 ```
 
 ### Core Architecture Module: `be/src/base/bit/bit_stream_utils.inline.h`
@@ -1260,6 +1260,16 @@ inline bool BitReader::Advance(int num_bits) {
     return true;
 }
 
+inline bool BitReader::SkipBits(int64_t num_bits) {
+    DCHECK_GE(num_bits, 0);
+    const int64_t target = static_cast<int64_t>(byte_offset_) * 8 + bit_offset_ + num_bits;
+    if (PREDICT_FALSE(target > static_cast<int64_t>(max_bytes_) * 8)) return false;
+    byte_offset_ = static_cast<int>(target / 8);
+    bit_offset_ = static_cast<int>(target % 8);
+    BufferValues();
+    return true;
+}
+
 inline bool BitReader::SeekToBit(uint stream_position) {
     DCHECK_LT(stream_position, max_bytes_ * 8);
     int delta = static_cast<int>(stream_position) - position();
@@ -1309,21 +1319,7 @@ inline bool BitReader::GetVlqInt(uint32_t* v) {
     return false;
 }
 
-inline bool BitReader::GetZigZagVlqInt(int32_t* v) {
-    uint32_t u;
-    if (!GetVlqInt(&u)) return false;
-    u = (u >> 1) ^ (~(u & 1) + 1);
-    *v = static_cast<int32_t>(u);
-    return true;
-}
-
-inline bool BitReader::GetVlqInt(uint64_t* v) {
-    uint64_t tmp = 0;
-
-    for (int i = 0; i < MAX_VLQ_BYTE_LEN_INT64; i++) {
-        uint8_t byte = 0;
-        if (PREDICT_FALSE(!GetAligned<uint8_t>(1, &byte))) {
-    
+inline bool BitReade
 ```
 
 ### Core Architecture Module: `be/src/base/bit/bit_util.h`
@@ -1832,855 +1828,585 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23af3785` (2026-12-02)
-**Commit Message**: [Enhancement] Add the building blocks of the coordinated execution mode for Kafka routine load (#85172)
+### Incident Patch 1: `b48618c9` (2026-12-03)
+**Commit Message**: [BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes the type (#85338)
 
-Signed-off-by: meegoo <[REDACTED_EMAIL]>
-Co-authored-by: mervinsr <[REDACTED_EMAIL]>
-Co-authored-by: meegoo <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: stephen <[REDACTED_EMAIL]>
+Signed-off-by: stephen <[REDACTED_EMAIL]>
+Co-authored-by: stephen <[REDACTED_EMAIL]>
 
-**File**: `docs/en/administration/configuration/FE_parameters/user_query_loading.md` (modified, +9/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/ArrayDistinctAfterAggRule.java` (modified, +13/-0)
 ```diff
-@@ -1495,6 +1495,15 @@ Starting from version 3.3.0, the system defaults to refreshing one partition at
- - Description: Number of daily partitions to keep in the internal `_statistics_.rejected_records` system table. The value is passed to `TableKeeper` (clamped to a minimum of 1) and reconciled into the target table's `partition_live_number` property on every keeper tick. Adjust this value when you need rejected row history beyond the default week (for audit or longer replay windows) or when storage budgets are tight. The value only affects new daily partitions and the keeper's TTL reconciliation; it does not retroactively restore already-dropped partitions.
- - Introduced in: -
- 
-+### `routine_load_max_backoff_interval_second`
-+
-+- Default: 60
-+- Type: Long
-+- Unit: Seconds
-+- Is mutable: Yes
-+- Description: The upper bound of the wait before a Routine Load job in `coordinated` mode retries after consecutive failed rounds. The wait doubles from 1 second with each failure, and is reset when a round succeeds. While the failed rounds all ran out of time, for example while the object storage is slow, the wait is at most 1 second or the job's `max_consume_duration`, whichever is longer, and each such round halves how long the rounds after it consume, until rounds succeed again. The next round starts after this wait or the job's `load_interval`, whichever is longer.
-+- Introduced in: -
-+
- ### `routine_load_task_consume_second`
- 
- - Default: 15
-```
-
-**File**: `docs/en/administration/management/monitoring/metric_details/q-r.md` (modified, +13/-1)
-```diff
-@@ -201,10 +201,22 @@ products: [oss, enterprise, cloud, anywhere]
- - Unit: Count
- - Description: Number of blocks in the result buffer.
- 
-+## `routine_load_round_backoffs`
-+
-+- Unit: Count
-+- Type: Counter
-+- Description: Total number of failed rounds of Routine Load jobs in the `coordinated` execution mode that wait for a backoff before they retry. FE metric.
-+
-+## `routine_load_rounds`
-+
-+- Unit: Count
-+- Type: Counter
-+- Description: Total number of rounds (tasks) of Routine Load jobs that started, by the way they ran. Label `execution_path`: `coordinated` or `classic`. Its rate is the round frequency of the cluster. FE metric.
-+
- ## `routine_load_task_count`
- 
- - Unit: Count
--- Description: Number of currently running Routine Load tasks.
-+- Description: Number of Routine Load tasks that are queued or running on the BE. In the `coordinated` execution mode, each instance of a round on the BE counts as one task until it finishes consuming from Kafka.
- 
- ## `rowset_count_generated_and_in_use`
- 
-```
-
-**File**: `docs/ja/administration/configuration/FE_parameters/user_query_loading.md` (modified, +9/-0)
-```diff
-@@ -1467,6 +1467,15 @@ ADMIN SET FRONTEND CONFIG ("key" = "value");
- - 説明：内部システムテーブル `_statistics_.rejected_records` に保持する日次パーティション数。値は `TableKeeper` に渡され（最小 1 にクランプされます）、各 keeper ティックでターゲットテーブルの `partition_live_number` プロパティに反映されます。拒否された行の履歴をデフォルトの 1 週間より長く保持したい場合（監査または長めの再取り込みウィンドウ用）や、ストレージ予算が厳しい場合にこの値を調整します。この値は新しい日次パーティションと keeper の TTL 調整にのみ影響し、すでに削除されたパーティションを復元することはありません。
- - 導入時期：-
- 
-+### `routine_load_max_backoff_interval_second`
-+
-+- デフォルト：60
-+- タイプ：Long
-+- 単位：Seconds
-+- 変更可能：Yes
-+- 説明：`coordinated` モードのルーチンロードジョブが連続してラウンドに失敗した後、再試行までの待機時間の上限。待機時間は 1 秒から失敗ごとに倍になり、ラウンドが成功するとリセットされます。失敗したラウンドがすべてタイムアウトである間（オブジェクトストレージが遅いときなど）は、待機時間は 1 秒とジョブの `max_consume_duration` のうち長いほう以下になり、タイムアウトしたラウンドごとに以降のラウンドの消費時間が半分になります。これはラウンドが再び成功するまで続きます。次のラウンドは、この待機時間とジョブの `load_interval` のうち長いほうが経過した後に開始されます。
-+- 導入時期：-
-+
- ### `routine_load_task_consume_second`
- 
- - デフォルト：15
-```
-
-**File**: `docs/ja/administration/management/monitoring/metric_details/q-r.md` (modified, +13/-1)
-```diff
-@@ -159,10 +159,22 @@ products: [oss, enterprise, cloud, anywhere]
- - 単位: カウント
- - 説明: 結果バッファ内のブロック数。
- 
-+## `routine_load_round_backoffs`
-+
-+- 単位: カウント
-+- タイプ: Counter
-+- 説明: `coordinated` 実行モードのルーチンロードジョブで、失敗後にバックオフを待ってから再試行したラウンドの累計数。FE メトリクス。
-+
-+## `routine_load_rounds`
-+
-+- 単位: カウント
-+- タイプ: Counter
-+- 説明: 開始したルーチンロードジョブのラウンド（タスク）の累計数。実際の実行方法ごとに集計されます。ラベル `execution_path`: `coordinated` または `classic`。増加率はクラスターのラウンド頻度です。FE メトリクス。
-+
- ## `routine_load_task_count`
- 
- - 単位: カウント
--- 説明: 現在実行中のルーチンロードタスクの数。
-+- 説明: BE 上でキュー待ちまたは実行中のルーチンロードタスクの数。`coordinated` 実行モードでは、BE 上のラウンドの各インスタンスが、Kafka からの消費を終えるまで 1 つのタスクとして数えられます。
- 
- ## `rowset_count_generated_and_in_use`
- 
-```
-
-**File**: `docs/zh/administration/configuration/FE_parameters/user_query_loading.md` (modified, +9/-0)
-```diff
-@@ -1494,6 +1494,15 @@ ADMIN SET FRONTEND CONFIG ("key" = "value");
- - 描述: 内部系统表 `_statistics_.rejected_records` 保留的每日分区数。该值会被传递给 `TableKeeper`（下限为 1），并在每次 keeper 调度时被反写到目标表的 `partition_live_number` 属性。当需要将拒绝行历史保留更久（用于审计或更长时间窗口的回放）或存储预算紧张时，可调整此值。该值只影响新建的每日分区及 keeper 的 TTL 对齐，不会使已被清理的分区恢复。
- - 引入版本: -
- 
-+### `routine_load_max_backoff_interval_second`
-+
-+- 默认值: 60
-+- 类型: Long
-+- 单位: 秒
-+- 是否可变: Yes
-+- 描述: `coordinated` 方式的 Routine Load 作业连续多轮失败后，重试前等待时间的上限。等待时间从 1 秒起随每次失败翻倍，任一轮成功后重新计算。如果失败的轮次都是超时（例如对象存储变慢时），等待时间不超过 1 秒和作业的 `max_consume_duration` 中较长的一个，并且每个超时的轮次会让之后轮次的消费时间减半，直到再有轮次成功。下一轮在这个等待时间和作业的 `load_interval` 中较长的一个过去之后开始。
-+- 引入版本: -
-+
- ### `routine_load_task_consume_second`
- 
- - 默认值: 15
-```
-
-**File**: `docs/zh/administration/management/monitoring/metric_details/q-r.md` (modified, +13/-1)
-```diff
-@@ -201,10 +201,22 @@ products: [oss, enterprise, cloud, anywhere]
- - 单位：计数
- - 描述：结果缓冲区中的块数量。
- 
-+## `routine_load_round_backoffs`
-+
-+- 单位：计数
-+- 类型：Counter
-+- 描述：`coordinated` 执行方式的 Routine Load 作业中，失败后等待退避再重试的轮数累计值。FE 指标。
-+
-+## `routine_load_rounds`
-+
-+- 单位：计数
-+- 类型：Counter
-+- 描述：Routine Load 作业已开始的轮（任务）数累计值，按实际执行方式区分。标签 `execution_path`：`coordinated` 或 `classic`。其增长速率即集群的轮次频率。FE 指标。
-+
- ## `routine_load_task_count`
- 
- - 单位：计数
--- 描述：当前正在运行的Routine Load任务数量。
-+- 描述：BE 上排队或正在运行的 Routine Load 任务数量。`coordinated` 执行方式下，一轮中在该 BE 上的每个实例在完成 Kafka 消费之前计为一个任务。
- 
- ## `rowset_count_generated_and_in_use`
- 
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/common/Config.java` (modified, +10/-0)
-```diff
-@@ -2545,6 +2545,16 @@ public class Config extends ConfigBase {
-     @ConfField(mutable = true)
-     public static long routine_load_task_timeout_second = 60;
- 
-+    /**
-+     * The upper bound of the retry wait of a coordinated routine load job after consecutive failed rounds. The wait
-+     * doubles from 1s with each failure. While the failed rounds all ran out of time, the wait stays within the job's
-+     * max_consume_duration, or 1s if that is shorter. The next round starts after this wait or the job's load_interval,
-+     * whichever is longer.
-+     */
-+    @ConfField(mutable = true, comment = "The upper bound of the retry wait of a coordinated routine load job " +
-+            "after consecutive failed rounds")
-+    public static long routine_load_max_backoff_interval_second = 60;
-+
-     /**
-      * kafka util request timeout
-      */
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/common/util/KafkaUtil.java` (modified, +81/-1)
-```diff
-@@ -42,6 +42,7 @@
- import com.starrocks.common.LoadException;
- import com.starrocks.common.StarRocksException;
- import com.starrocks.common.util.concurrent.lock.BlockingCallValidator;
-+import com.starrocks.proto.PKafkaCommitOffsetProxyRequest;
- import com.starrocks.proto.PKafkaLoadInfo;
- import com.starrocks.proto.PKafkaMetaProxyRequest;
- import com.starrocks.proto.PKafkaOffsetBatchProxyRequest;
-@@ -69,6 +70,7 @@
- import java.util.Map;
- import java.util.concurrent.Future;
- import java.util.concurrent.TimeUnit;
-+import java.util.function.Predicate;
- 
- public class KafkaUtil {
-     private static final Logger LOG = LogManager.getLogger(KafkaUtil.class);
-@@ -101,6 +103,18 @@ public static List<PKafkaOffsetProxyResult> getBatchOffsets(List<PKafkaOffsetPro
-         return PROXY_API.getBatchOffsets(requests);
-     }
- 
-+    /**
-+     * Commits consumer group offsets through the node {@code nodeId}, whose consumer pool most likely holds a
-+     * consumer of the job; another alive node does it when that one is not alive. Only a node whose heartbeat says it
-+     * consumes Kafka scan ranges does it: a node of an older version does not know the request and answers OK without
-+     * committing. {@code offsets} maps a partition to its last consumed offset.
-+     */
-+    public static void commitOffsets(String brokerList, String topic, ImmutableMap<String, String> properties,
-+                                     Map<Integer, Long> offsets, long nodeId, ComputeResource computeResource)
-+            throws StarRocksException {
-+        PROXY_API.commitOffsets(brokerList, topic, properties, offsets, nodeId, computeResource);
-+    }
-+
-     public static PKafkaLoadInfo genPKafkaLoadInfo(String brokerList, String topic,
-                                                    ImmutableMap<String, String> properties,
-                                                    ComputeResource computeResource) {
-@@ -194,7 +208,62 @@ public List<PKafkaOffsetProxyResult> getBatchOffsets(List<PKafkaOffsetProxyReque
-             return result.kafkaOffsetBatchResult.results;
-         }
- 
-+        public void commitOffsets(String brokerList, String topic, ImmutableMap<String, String> properties,
-+                                  Map<Integer, Long> offsets, long nodeId, ComputeResource computeResource)
-+                throws StarRocksException {
-+            PKafkaCommitOffsetProxyRequest commitRequest = new PKafkaCommitOffsetProxyRequest();
-+            commitRequest.kafkaInfo = genPKafkaLoadInfo(brokerList, topic, properties, computeResource);
-+            commitRequest.partitionIds = new ArrayList<>(offsets.keySet());
-+            commitRequest.offsets = new ArrayList<>();
-+            for (int partitionId : commitRequest.partitionIds) {
-+                commitRequest.offsets.add(offsets.get(partitionId));
-+            }
-+            PProxyRequest request = new PProxyRequest();
-+            request.kafkaCommitOffsetRequest = commitRequest;
-+
-+            ComputeNode node = GlobalStateMgr.getCurrentState().getNodeMgr().getClusterInfo()
-+                    .getBackendOrComputeNode(nodeId);
-+            if (!canCommitOffsets(node)) {
-+                sendProxyRequest(request, ProxyAPI::canCommitOffsets);
-+                return;
-+            }
-+            BlockingCallValidator.validateNotUnderLock("kafka");
-+            TNetworkAddress address = new TNetworkAddress(node.getHost(), node.getBrpcPort());
-+            long kafkaTimeoutSecond = Config.routine_load_kafka_timeout_second;
-+            try {
-+                request.timeout = kafkaTimeoutSecond;
-+                PProxyResult result = BackendServiceClient.getInstance().getInfo(address, request)
-+                        .get(kafkaTimeoutSecond, TimeUnit.SECONDS);
-+                TStatusCode code = TStatusCode.findByValue(result.status.statusCode);
-+                if (code != TStatusCode.OK) {
-+                    throw new LoadException(String.format("Failed to commit kafka offsets in BE %s, err: %s",
-+                            address, StringUtils.join(result.status.errorMsgs, ",")));
-+                }
-+            } catch (InterruptedException e) {
-+                Thread.currentThread().interrupt();
-+                throw new LoadException("Got interrupted when committing kafka offsets in BE " + address);
-+            } catch (LoadException e) {
-+                throw e;
-+            } catch (Exception e) {
-+                throw new LoadException(String.format("Failed to commit kafka offsets in BE %s, err: %s",
-+                        address, e.getMessage()));
-+            }
-+        }
-+
-+        // whether the node commits consumer group offsets: alive, and of a version that consumes Kafka scan ranges,
-+        // which came with the commit request
-+        private static boolean canCommitOffsets(ComputeNode node) {
-+            return node != null && node.isAlive() && node.isKafkaScanRangeSupported();
-+        }
-+
-         private PProxyResult sendProxyRequest(PProxyReques
-```
-
----
-
-### Incident Patch 2: `6d3527fb` (2026-12-02)
-**Commit Message**: [BugFix] Make the LoadMgr label lists safe for INSERT registration without the write lock (#85176)
-
-Signed-off-by: meegoo <[REDACTED_EMAIL]>
-Co-authored-by: mervinsr <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: meegoo <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/load/loadv2/LoadMgr.java` (modified, +40/-30)
-```diff
-@@ -96,6 +96,7 @@
- import java.util.Set;
- import java.util.TreeSet;
- import java.util.concurrent.ConcurrentHashMap;
-+import java.util.concurrent.CopyOnWriteArrayList;
- import java.util.concurrent.locks.ReentrantReadWriteLock;
- import java.util.stream.Collectors;
- 
-@@ -208,16 +209,25 @@ private void createLoadJob(LoadJob loadJob) {
-     }
- 
-     protected void addLoadJob(LoadJob loadJob) {
--        idToLoadJob.put(loadJob.getId(), loadJob);
--        long dbId = loadJob.getDbId();
--        if (!dbIdToLabelToLoadJobs.containsKey(dbId)) {
--            dbIdToLabelToLoadJobs.put(loadJob.getDbId(), new ConcurrentHashMap<>());
--        }
--        Map<String, List<LoadJob>> labelToLoadJobs = dbIdToLabelToLoadJobs.get(dbId);
--        if (!labelToLoadJobs.containsKey(loadJob.getLabel())) {
--            labelToLoadJobs.put(loadJob.getLabel(), new ArrayList<>());
--        }
--        labelToLoadJobs.get(loadJob.getLabel()).add(loadJob);
-+        addLoadJobs(loadJob.getDbId(), loadJob.getLabel(), List.of(loadJob));
-+    }
-+
-+    // Adds jobs that all have this database and label. INSERT registration and journal replay get here without the
-+    // write lock, while readers scan the lists under the read lock. Every change to a database's labels runs inside
-+    // compute on its entry, and the lists are copy-on-write, so a scan works on a snapshot of each list.
-+    private void addLoadJobs(long dbId, String label, List<LoadJob> loadJobs) {
-+        dbIdToLabelToLoadJobs.compute(dbId, (id, labelToLoadJobs) -> {
-+            // The jobs go into idToLoadJob first, inside this compute, so a scan that lists a job under its label also
-+            // finds it by its id. The cleanup finds the jobs to remove in idToLoadJob and removes their label entries
-+            // in a computeIfPresent on this database, which waits for this compute, so no label entry stays behind.
-+            for (LoadJob loadJob : loadJobs) {
-+                idToLoadJob.put(loadJob.getId(), loadJob);
-+            }
-+            Map<String, List<LoadJob>> labels = labelToLoadJobs != null ? labelToLoadJobs : new ConcurrentHashMap<>();
-+            // one copy of the label's list for all the jobs
-+            labels.computeIfAbsent(label, k -> new CopyOnWriteArrayList<>()).addAll(loadJobs);
-+            return labels;
-+        });
-     }
- 
-     public void recordFinishedOrCancelledLoadJob(long jobId, EtlJobType jobType, String failMsg, String trackingUrl)
-@@ -399,20 +409,17 @@ private void unprotectedRemoveJobReleatedMeta(LoadJob job) {
-         // 1. remove from idToLoadJob
-         idToLoadJob.remove(job.getId());
- 
--        // 2. remove from dbIdToLabelToLoadJobs
--        Map<String, List<LoadJob>> labelToLoadJobs = dbIdToLabelToLoadJobs.get(dbId);
--        if (labelToLoadJobs != null) {
-+        // 2. remove from dbIdToLabelToLoadJobs, atomically with addLoadJob on this database's entry
-+        dbIdToLabelToLoadJobs.computeIfPresent(dbId, (id, labelToLoadJobs) -> {
-             List<LoadJob> sameLabelJobs = labelToLoadJobs.get(label);
-             if (sameLabelJobs != null) {
-                 sameLabelJobs.remove(job);
-                 if (sameLabelJobs.isEmpty()) {
-                     labelToLoadJobs.remove(label);
+@@ -170,6 +170,19 @@ public List<OptExpression> transform(OptExpression input, OptimizerContext conte
+                     newFn = DecimalV3FunctionAnalyzer.rectifyAggregationFunction(
+                             (AggregateFunction) newFn, oldFn.getArgs()[0], oldFn.getReturnType());
                  }
-             }
--            if (labelToLoadJobs.isEmpty()) {
--                dbIdToLabelToLoadJobs.remove(dbId);
--            }
--        }
-+            return labelToLoadJobs.isEmpty() ? null : labelToLoadJobs;
-+        });
-         // 3. remove spark launcher log
-         if (job instanceof SparkLoadJob) {
-             ((SparkLoadJob) job).clearSparkLauncherLog();
-@@ -891,15 +898,21 @@ public void updateJobPrgress(Long jobId, TReportExecStatusParams params) {
-     public void loadLoadJobsV2JsonFormat(SRMetaBlockReader reader)
-             throws IOException, SRMetaBlockException, SRMetaBlockEOFException {
-         long now = System.currentTimeMillis();
-+        // Adding a job copies its label's list, so the jobs of each label are collected first, in image order, and go
-+        // into the list together.
-+        Map<Long, Map<String, List<LoadJob>>> dbIdToLabelToImageJobs = new HashMap<>();
-         reader.readCollection(LoadJob.class, loadJob -> {
-             // discard expired job right away
-             if (isJobExpired(loadJob, now)) {
-                 LOG.info("discard expired job: {}", loadJob);
-                 return;
-             }
- 
--            putLoadJob(loadJob);
-+            dbIdToLabelToImageJobs.computeIfAbsent(loadJob.getDbId(), k -> new HashMap<>())
-+                    .computeIfAbsent(loadJob.getLabel(), k -> new ArrayList<>()).add(loadJob);
-         });
-+        dbIdToLabelToImageJobs.forEach((dbId, labelToJobs) -> labelToJobs.forEach(
-+                (label, jobs) -> putLoadJobs(dbId, label, jobs)));
-     }
- 
-     public Map<Long, WarehouseLoadStatusInfo> getWarehouseLoadInfo() {
-@@ -911,18 +924,15 @@ public Map<Long, WarehouseLoadStatusInfo> getWarehouseLoadInfo() {
-         }
-     }
- 
--    pr
++                // The lookup above accepts a match reached through an implicit cast, so a non-null
++                // result does not mean array_agg_distinct actually supports this argument. JSON is
++                // implicitly castable to BOOLEAN, and BOOLEAN is the first entry of NUMERIC_TYPES, so a
++                // JSON argument resolves to array_agg_distinct(BOOLEAN) -> ARRAY<BOOLEAN>. Rewriting to
++                // that would leave the aggregation returning ARRAY<BOOLEAN> while the column ref it
++                // replaces still carries ARRAY<JSON>, which the plan validator rejects. Keep
++                // array_distinct(array_agg(x)) instead: it answers correctly for these types.
++                // Checked after the decimal rectification above, which is what aligns the return type
++                // for decimals.
++                if (!newFn.getReturnType().matchesType(oldFn.getReturnType())) {
++                    replaceMap.put(entry.getKey(), entry.getValue());
++                    continue;
++                }
+                 CallOperator newCall = new CallOperator(newFn.getFunctionName().getFunction(), newFn.getReturnType(),
+                         entry.getValue().getArguments(), newFn);
+                 ColumnRefOperator oldCol = entry.getKey();
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/load/loadv2/LoadMgrTest.java` (modified, +422/-0)
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/ArrayDistinctAfterAggTest.java` (modified, +60/-0)
 ```diff
-@@ -39,8 +39,10 @@
- import com.starrocks.common.Config;
- import com.starrocks.common.MetaNotFoundException;
- import com.starrocks.common.jmockit.Deencapsulation;
-+import com.starrocks.persist.metablock.SRMetaBlockID;
- import com.starrocks.persist.metablock.SRMetaBlockReader;
- import com.starrocks.persist.metablock.SRMetaBlockReaderV2;
-+import com.starrocks.persist.metablock.SRMetaBlockWriter;
- import com.starrocks.server.GlobalStateMgr;
- import com.starrocks.server.WarehouseManager;
- import com.starrocks.sql.ast.BrokerDesc;
-@@ -52,10 +54,26 @@
- import org.junit.jupiter.api.Test;
- 
- import java.io.File;
-+import java.lang.management.ManagementFactory;
-+import java.lang.management.ThreadInfo;
-+import java.lang.management.ThreadMXBean;
-+import java.util.ArrayList;
-+import java.util.Arrays;
-+import java.util.Collection;
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
- import java.util.Set;
-+import java.util.concurrent.ConcurrentHashMap;
-+import java.util.concurrent.CopyOnWriteArrayList;
-+import java.util.concurrent.CyclicBarrier;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.Executors;
-+import java.util.concurrent.Future;
-+import java.util.concurrent.FutureTask;
-+import java.util.concurrent.TimeUnit;
-+import java.util.concurrent.locks.LockSupport;
-+import java.util.stream.Collectors;
- 
- public class LoadMgrTest {
-     private LoadMgr loadManager;
-@@ -502,4 +520,408 @@ public void testRemoveLoadJobsByDb(@Mocked GlobalStateMgr globalStateMgr,
-         Assertions.assertFalse(dbIdToLabelToLoadJobs.containsKey(dbId2));
-         Assertions.assertEquals(0, dbIdToLabelToLoadJobs.size());
+@@ -50,4 +50,64 @@ public void testArrayDistinctAfterAggWithPredicate() throws Exception {
+         sqlPlan = getFragmentPlan(sql);
+         assertNotContains(sqlPlan, "array_agg_distinct");
      }
 +
++    /**
++     * array_agg_distinct is registered for numeric, string, date and time only -- see
++     * FunctionSet.registerBuiltinArrayAggDistinctFunction. The rule already handles "no such overload"
++     * by leaving the aggregation alone, but the lookup uses IS_NONSTRICT_SUPERTYPE_OF, which accepts a
++     * match reached through an implicit cast. JSON casts to BOOLEAN, so the lookup returned the BOOLEAN
++     * overload instead of null: the rule then built a CallOperator returning ARRAY<BOOLEAN> while the
++     * ColumnRefOperator it rewrote kept the original ARRAY<JSON>, and the plan failed validation with
++     *
++     *   Invalid plan: ... the type of arg N: array_agg_distinct is defined as ARRAY&lt;JSON&gt;,
++     *   but the actual type is ARRAY&lt;BOOLEAN&gt;
++     *
++     * Declining the rewrite is not merely a way to avoid the crash: array_distinct answers correctly
++     * for JSON. It buckets on the serialized bytes and falls back to JSON's own comparison on a hash
++     * collision, and velocypack normalizes member order and numeric form as parse_json builds a value.
++     */
 +    @Test
-+    public void testGetLoadJobsWhileItsLabelGetsAnotherJob() {
-+        LoadMgr loadMgr = new LoadMgr(null);
-+        loadMgr.addLoadJob(newInsertLoadJob(1L, 100L, "same_label"));
++    public void testSkipRewriteWhenTheOverloadWouldChangeTheResultType() throws Exception {
++        String sql = "select array_distinct(array_agg(v_json)) from tjson group by v_int";
++        String plan = getFragmentPlan(sql);
++        assertNotContains(plan, "array_agg_distinct");
++        assertCContains(plan, "array_agg");
 +
-+        assertScanSurvivesRegistrationToItsLabel(loadMgr, 100L, "same_label");
++        sql = "select array_length(array_distinct(array_agg(v_json))) from tjson group by v_int";
++        plan = getFragmentPlan(sql);
++        assertNotContains(plan, "array_agg_distinct");
++
++        // The predicate path goes through the same rewrite.
++        sql = "select array_distinct(array_agg(v_json)) from tjson group by v_int having "
++                + "array_length(array_distinct(array_agg(v_json))) > 1";
++        plan = getFragmentPlan(sql);
++        assertNotContains(plan, "array_agg_distinct");
++
++        // A type array_agg_distinct really does support still gets the rewrite. Grouping by the JSON
++        // column is not an option here -- JSON cannot be a group-by key at all -- so this control uses
++        // the same shape the tests above it use.
++        sql = "select array_distinct(array_agg(v_int)) from tjson group by v_int";
++        plan = getFragmentPlan(sql);
++        assertCContains(plan, "array_agg_distinct");
 +    }
 +
++    /**
++     * The return-type check guarding the rewrite above must stay narrow: every type
++     * array_agg_distinct is actually registered for resolves to an overload returning the same
++     * ARRAY<T> array_agg returns, so none of them lose the optimization. Type.matchesType is what
++     * keeps this true for the near misses -- it ignores nullability, string length and decimal
++     * precision, and only decimal scale has to agree.
++     */
 +    @Test
-+    public void testGetLoadJobsFromImageWhileItsLabelGetsAnotherJob(@Mocked GlobalStateMgr globalStateMgr)
-+            throws Exception {
-+        LoadMgr source = new LoadMgr(new LoadJobScheduler());
-+        LoadJob job = new InsertLoadJob("same_label", 100L, 1L, System.currentTimeMillis(), "", "", null);
-+        job.id = 1L;
-+        // an unfinished job is saved whatever label_keep_max_second is
-+        job.state = JobState.LOADING;
-+        source.addLoadJob(job);
++    public void testRewriteStillAppliesToEverySupportedArgumentType() throws Exception {
++        String[] columns = {"t1a", "t1b", "t1c", "t1d", "t1e", "t1f", "id_datetime", "id_date", "id_decimal"};
++        for (String column : columns) {
++            String sql = String.format("select array_distinct(array_agg(%s)) from test_all_type group by t1b", column);
++            assertCContains(getFragmentPlan(sql), "array_agg_distinct");
++        }
 +
-+        LoadMgr loaded = deserializeFromFile(serializeToFile(source));
-+        // the label's list is the one that loading the image made
-+        assertJobIds(List.of(1L), loaded.getLoadJobsByDb(100L, "same_label", true));
-+
-+        assertScanSurvivesRegistrationToItsLabel(loaded, 100L, "same_label");
++        String sql = "select array_distinct(array_agg(id_bool)) from test_bool group by t1b";
++        assertCContains(getFragmentPlan(sql), "array_agg_distinct");
 +    }
 +
-+    // Adds a job to the label while getLoadJobs is scanning that label's list, as an INSERT that registers without the
-+    // write lock does. The label has job 1 only. The scan returns what the list held when it reached it.
-+    private static void assertScanSurvivesRegistrationToItsLabel(LoadMgr loadMgr, long dbId, String label) {
-+        LabelReadHookJob scanned = new LabelReadHookJob(1001L, dbId, label);
-+        LoadJob registered = newInsertLoadJob(1002L, dbId, label);
-+        loadMgr.addLoadJob(scanned);
-+        scanned.runAtLabelRead(1, () -> loadMgr.addLoadJob(registered));
-+
-+        assertJobIds(List.of(1L, 1001L), loadMgr.getLoadJobs(label));
-+        Assertions.assertTrue(scanned.ran());
-+        assertJobIds(List.of(1L, 1001L, 1002L), loadMgr.getLoadJobs(label));
-+    }
-+
-+    @Test
-+    public void testAddLoadJobWhileLastJobOfItsDatabaseIsRemovedAtFirstLabelRead() {
-+        // addLoadJob reads the label at least once, so this removal runs
-+        Assertions.assertTrue(addWhileLastOtherJobOfLabelIsRemoved(1));
-+    }
-+
-+    @Test
-+    public void testAddLoadJobWhileLastJobOfItsLabelIsRemovedAtSecondLabelRead() {
-+        // The old addLoadJob read the label again between checking that the label had a list and getting the list, and
-+        // the removal there made it throw NullPointerException. addLoadJob now reads the label once, so the removal does
-+        // not run.
-+        addWhileLastOtherJobOfLabelIsRemoved(2);
-+    }
-+
-+    // Removes the label's only other job at the given read of the label by addLoadJob, which drops the label and the
-+    // database from dbIdToLabelToLoadJobs while the job is being added. Both indexes then hold the added job, and the
-+    // other job only if the removal did not run. Returns whether the removal ran.
-+    private static boolean addWhileLastOtherJobOfLabelIsRemoved(int labelRead) {
-+        LoadMgr loadMgr = new LoadMgr(null);
-+        LoadJob finished = newInsertLoadJob(1L, 100L, "reused_label");
-+        finished.state = JobState.FINISHED;
-+        loadMgr.addLoadJob(finished);
-+
-+        LabelReadHookJob added = new LabelReadHookJob(2L, 100L, "reused_label");
-+        added.runAtLabelRead(labelRead, () -> removeLoadJob(loadMgr, finishe
+ }
+```
+
+**File**: `test/sql/test_json/R/test_json_array_agg_distinct_type` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++-- name: test_json_array_agg_distinct_type
++create table t (k int, g int, j json) duplicate key(k)
++  distributed by hash(k) buckets 1 properties("replication_num"="1");
++-- result:
++-- !result
++insert into t values
++  (1, 1, parse_json('{"a":1}')),
++  (2, 1, parse_json('{"a":1}')),
++  (3, 1, parse_json('{"a":2}')),
++  (4, 2, parse_json('[1,2]')),
++  (5, 2, parse_json('[1,2]')),
++  (6, 3, null),
++  (7, 3, parse_json('{"a":1}')),
++  (8, 4, parse_json('{"b":9}'));
++-- result:
++-- !result
++select g, array_length(d) as cnt,
++       array_contains(d, parse_json('{"a":1}')) as has_a1,
++       array_contains(d, parse_json('{"a":2}')) as has_a2,
++       array_contains(d, parse_json('[1,2]')) as has_arr,
++       array_contains(d, null) as has_null
++from (select g, array_distinct(array_agg(j)) d from t group by g) x order by g;
++-- result:
++1	2	1	1	0	0
++2	1	0	0	1	0
++3	2	1	0	0	1
++4	1	0	0	0	0
++-- !result
++select g, array_distinct(array_agg(j)) from t where g in (2, 4) group by g order by g;
++-- result:
++2	['[1, 2]']
++4	['{"b": 9}']
++-- !result
++select g from t group by g having array_length(array_distinct(array_agg(j))) > 1 order by g;
++-- result:
++1
++3
++-- !result
++function: assert_explain_not_contains('select g, array_distinct(array_agg(j)) from t group by g', 'array_agg_distinct')
++-- result:
++None
++-- !result
++function: assert_explain_contains('select g, array_distinct(array_agg(k)) from t group by g', 'array_agg_distinct')
++-- result:
++None
++-- !result
++select g, array_length(array_distinct(array_agg(k))) as cnt from t group by g order by g;
++-- result:
++1	3
++2	2
++3	2
++4	1
++-- !result
+```
+
+**File**: `test/sql/test_json/T/test_json_array_agg_distinct_type` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++-- name: test_json_array_agg_distinct_type
++-- ArrayDistinctAfterAggRule rewrites array_distinct(array_agg(x)) into array_agg_distinct(x). The
++-- overload lookup uses IS_NONSTRICT_SUPERTYPE_OF, which accepts a match reached through an implicit
++-- cast, so it did not return null for JSON: JSON casts to BOOLEAN and BOOLEAN is the first entry of
++-- NUMERIC_TYPES, so the lookup handed back array_agg_distinct(BOOLEAN) -> ARRAY<BOOLEAN>. The rule
++-- then built that call while the column ref it replaced still carried ARRAY<JSON>, and the query died
++-- in plan validation with "the type of arg N: array_agg_distinct is defined as ARRAY<JSON>, but the
++-- actual type is ARRAY<BOOLEAN>". The rule now declines the rewrite when the overload would change the
++-- result type, which leaves array_distinct(array_agg(x)) in place. That form answers correctly for
++-- JSON: it buckets on the serialized bytes and falls back to JSON's own comparison on a hash
++-- collision, and velocypack normalizes member order and numeric form when parse_json builds a value.
++create table t (k int, g int, j json) duplicate key(k)
++  distributed by hash(k) buckets 1 properties("replication_num"="1");
++insert into t values
++  (1, 1, parse_json('{"a":1}')),
++  (2, 1, parse_json('{"a":1}')),
++  (3, 1, parse_json('{"a":2}')),
++  (4, 2, parse_json('[1,2]')),
++  (5, 2, parse_json('[1,2]')),
++  (6, 3, null),
++  (7, 3, parse_json('{"a":1}')),
++  (8, 4, parse_json('{"b":9}'));
++-- The query that used to fail outright, and it has to deduplicate rather than merely run. array_agg
++-- gives its elements no defined order, so the contents are asserted with array_length and
++-- array_contains instead of by writing the array out.
++select g, array_length(d) as cnt,
++       array_contains(d, parse_json('{"a":1}')) as has_a1,
++       array_contains(d, parse_json('{"a":2}')) as has_a2,
++       array_contains(d, parse_json('[1,2]')) as has_arr,
++       array_contains(d, null) as has_null
++from (select g, array_distinct(array_agg(j)) d from t group by g) x order by g;
++-- A one-element result has no order to depend on, so these two can be written out directly.
++select g, array_distinct(array_agg(j)) from t where g in (2, 4) group by g order by g;
++-- The predicate side goes through the same rewrite as the projection.
++select g from t group by g having array_length(array_distinct(array_agg(j))) > 1 order by g;
++-- This is the plan change the fix makes: for JSON the aggregation keeps array_agg with array_distinct
++-- above it, because no array_agg_distinct overload can return ARRAY<JSON>.
++function: assert_explain_not_contains('select g, array_distinct(array_agg(j)) from t group by g', 'array_agg_distinct')
++-- The guard has to stay narrow: a type array_agg_distinct really is registered for still gets the
++-- rewrite, and still answers the same.
++function: assert_explain_contains('select g, array_distinct(array_agg(k)) from t group by g', 'array_agg_distinct')
++select g, array_length(array_distinct(array_agg(k))) as cnt from t group by g order by g;
 ```
 
 ---
 
-### Incident Patch 3: `3d74ea12` (2026-12-02)
-**Commit Message**: [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (#85287)
+### Incident Patch 2: `0777e710` (2026-12-03)
+**Commit Message**: [BugFix] Keep the first validation when the tablet sink resends a chunk after creating partitions (#85328)
 
-Signed-off-by: tqqq <[REDACTED_EMAIL]>
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
+Signed-off-by: meegoo <[REDACTED_EMAIL]>
+Signed-off-by: Kevin Cai <[REDACTED_EMAIL]>
+Co-authored-by: mervinsr <[REDACTED_EMAIL]>
+Co-authored-by: meegoo <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Kevin Cai <[REDACTED_EMAIL]>
 
-**File**: `docs/en/administration/configuration/FE_parameters/shared_lake_other.md` (modified, +18/-0)
+**File**: `be/src/data_sink/tablet/olap_table_sink.cpp` (modified, +18/-7)
 ```diff
-@@ -1380,6 +1380,24 @@ Use `ADMIN SET FRONTEND CONFIG` for dynamic changes; you do not need to edit eac
- - Description: The amount of time after which a connection to a Hive metastore times out.
- - Introduced in: -
+@@ -785,12 +785,23 @@ Status OlapTableSink::_send_chunk(RuntimeState* state, Chunk* chunk, bool nonblo
+     DCHECK(chunk->num_rows() > 0);
+     size_t num_rows = chunk->num_rows();
+     size_t serialize_size = serde::ProtobufChunkSerde::max_serialized_size(*chunk);
++    // This call resends the chunk of the last call, which returned EAgain to wait for the partitions it requested.
++    // That call already converted and validated the chunk, and the validation rewrote it: _validate_data replaced
++    // the nullable column of each NOT NULL slot with its data column, so the chunk no longer shows which rows held a
++    // NULL there. Validating it again would let those rows through with whatever value lies under the NULL, and log
++    // the errors of the other failed rows twice. Keep the first validation and go on from the partition lookup, as
++    // the blocking path does once the partitions exist.
++    const bool resend = _has_automatic_partition;
  
-+### `hive_partition_stats_rpc_batch_size`
-+
-+- Default: 100
-+- Type: Int
-+- Unit: -
-+- Is mutable: Yes
-+- Description: The maximum number of partitions in one partition column statistics request to the Hive metastore. A request for many partitions can be slow, for example when the metastore is backed by AWS Glue, which serves it one partition at a time, and a request that times out returns nothing. StarRocks therefore fetches the partition column statistics in batches of this size.
-+- Introduced in: -
-+
-+### `hive_partition_stats_rpc_max_split_depth`
-+
-+- Default: 3
-+- Type: Int
-+- Unit: -
-+- Is mutable: Yes
-+- Description: The number of times a batch of the partition column statistics request is split in half and retried after it fails with a transport error, such as a read timeout. Only the failed batch is retried. If the batch still fails, StarRocks stops fetching the remaining batches of the request, and the partitions that were not fetched have no column statistics; a background refresh keeps their cached column statistics. `0` disables the retry.
-+- Introduced in: -
-+
- ### `jdbc_connection_idle_timeout_ms`
- 
- - Default: 600000
-```
-
-**File**: `docs/ja/administration/configuration/FE_parameters/shared_lake_other.md` (modified, +18/-0)
-```diff
-@@ -1420,6 +1420,24 @@ replication 移行では、`lake_compaction_max_tasks = 0` を維持したまま
- - 説明：Hive メタストアへの接続がタイムアウトするまでの時間。
- - 導入時期：-
- 
-+### `hive_partition_stats_rpc_batch_size`
-+
-+- デフォルト：100
-+- タイプ：Int
-+- 単位：-
-+- 変更可能：Yes
-+- 説明：Hive メタストアにパーティション列統計情報を要求する際、1 回のリクエストに含めるパーティションの最大数。多数のパーティションを含むリクエストは遅くなることがあり（例えば AWS Glue はパーティションを 1 つずつ処理します）、タイムアウトしたリクエストは何も返しません。そのため StarRocks はこのサイズごとにパーティション列統計情報を分割して取得します。
-+- 導入時期：-
-+
-+### `hive_partition_stats_rpc_max_split_depth`
-+
-+- デフォルト：3
-+- タイプ：Int
-+- 単位：-
-+- 変更可能：Yes
-+- 説明：パーティション列統計情報リクエストのバッチが転送エラー（読み取りタイムアウトなど）で失敗した後、そのバッチを半分に分割して再試行する最大回数。再試行されるのは失敗したバッチのみです。それでも失敗した場合、StarRocks はそのリクエストの残りのバッチを取得せず、取得できなかったパーティションには列統計情報がありません。バックグラウンド更新では、それらのパーティションのキャッシュ済み列統計情報が保持されます。`0` を指定すると再試行しません。
-+- 導入時期：-
-+
- ### `jdbc_connection_idle_timeout_ms`
- 
- - デフォルト：600000
-```
-
-**File**: `docs/zh/administration/configuration/FE_parameters/shared_lake_other.md` (modified, +18/-0)
-```diff
-@@ -1416,6 +1416,24 @@ ADMIN SET FRONTEND CONFIG ("key" = "value");
- - 描述: 连接 Hive metastore 的超时时长。
- - 引入版本: -
- 
-+### `hive_partition_stats_rpc_batch_size`
-+
-+- 默认值: 100
-+- 类型: Int
-+- 单位: -
-+- 是否可变: Yes
-+- 描述: 向 Hive metastore 请求分区列统计信息时，单次请求包含的最大分区数。一次请求的分区过多时可能很慢（例如 AWS Glue 会逐个分区处理），而超时的请求不会返回任何结果。因此 StarRocks 按该大小分批获取分区列统计信息。
-+- 引入版本: -
-+
-+### `hive_partition_stats_rpc_max_split_depth`
-+
-+- 默认值: 3
-+- 类型: Int
-+- 单位: -
-+- 是否可变: Yes
-+- 描述: 分区列统计信息请求中的某一批因传输错误（例如读超时）失败后，将其对半拆分并重试的最大次数。只重试失败的那一批。如果仍然失败，StarRocks 不再获取该请求剩余的批次，未获取到的分区没有列统计信息；后台刷新时会保留这些分区已缓存的列统计信息。设置为 `0` 表示不重试。
-+- 引入版本: -
-+
- ### `jdbc_connection_idle_timeout_ms`
- 
- - 默认值: 600000
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/common/Config.java` (modified, +9/-0)
-```diff
-@@ -3654,6 +3654,15 @@ public class Config extends ConfigBase {
-     @ConfField(mutable = true)
-     public static boolean enable_refresh_hive_partitions_statistics = true;
- 
-+    @ConfField(mutable = true, comment = "Max number of partitions in one partition column statistics request " +
-+            "to the hive metastore. A request for many partitions can be slow (e.g. AWS Glue serves it one " +
-+            "partition at a time) and time out as a whole, so the partitions are fetched in batches of this size.")
-+    public static int hive_partition_stats_rpc_batch_size = 100;
-+
-+    @ConfField(mutable = true, comment = "How many times a partition column statistics batch that fails with a " +
-+            "transport error (e.g. a read timeout) is split in half and retried. 0 disables the retry.")
-+    public static int hive_partition_stats_rpc_max_split_depth = 3;
-+
-     /**
-      * Enable reuse spark column statistics.
-      */
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/CachingHiveMetastore.java` (modified, +32/-2)
-```diff
-@@ -649,7 +649,7 @@ private void refreshPartitionStatisticsAsync(DatabaseTableName databaseTableName
-                         i, Math.min(i + Config.max_hive_partitions_per_rpc, presentPartitionStatistics.size()));
-                 Map<HivePartitionName, HivePartitionStats> updatedPartitionStats =
-                         loadPartitionsStatistics(partsToFetch);
--                partitionStatsCache.synchronous().putAll(updatedPartitionStats);
-+                putReloadedPartitionStatistics(updatedPartitionStats);
-             }
-         }, partitionStatsCacheExecutor).whenComplete((ignored, throwable) -> {
-             refreshingPartitionStatsTables.remove(databaseTableName);
-@@ -659,6 +659,36 @@ private void refreshPartitionStatisticsAsync(DatabaseTableName databaseTableName
-         });
-     }
- 
-+    /**
-+     * Puts reloaded partition statistics into the cache. When the column statistics of a partition could not be
-+     * fetched, its cached column statistics are kept (with the reloaded common statistics), so a failed refresh
-+     * does not replace good statistics with empty ones. The partition is fetched again on the next refresh.
-+     */
-+    private void putReloadedPartitionStatistics(Map<HivePartitionName, HivePartitionStats> reloaded) {
-+        Map<HivePartitionName, HivePartitionStats> toPut = Maps.newHashMapWithExpectedSize(reloaded.size());
-+        int keptCount = 0;
-+        for (Map.Entry<HivePartitionName, HivePartitionStats> entry : reloaded.entrySet()) {
-+            HivePartitionStats stats = entry.getValue();
-+            if (stats.isColumnStatsFetchFailed()) {
-+                CompletableFuture<HivePartitionStats> cachedFuture = partitionStatsCache.getIfPresent(entry.getKey());
-+                // Only look at an entry that is already loaded; never wait for an in-flight load here.
-+                HivePartitionStats cached = cachedFuture == null || cachedFuture.isCompletedExceptionally() ?
-+                        null : cachedFuture.getNow(null);
-+                if (cached != null && !cached.isColumnStatsFetchFailed() && !cached.getColumnStats().isEmpty()) {
-+                    stats = new HivePartitionStats(stats.getCommonStats(), cached.getColumnStats());
-+                    keptCount++;
+     {
+         SCOPED_TIMER(_ts_profile->prepare_data_timer);
+         {
+             SCOPED_RAW_TIMER(&_convert_batch_ns);
+-            if (!_output_expr_ctxs.empty()) {
++            if (resend) {
++                if (!_output_expr_ctxs.empty()) {
++                    chunk = _output_chunk.get();
 +                }
++            } else if (!_output_expr_ctxs.empty()) {
+                 _output_chunk = std::make_unique<Chunk>();
+                 for (size_t i = 0; i < _output_expr_ctxs.size(); ++i) {
+                     ASSIGN_OR_RETURN(ColumnPtr tmp, _output_expr_ctxs[i]->evaluate(chunk));
+@@ -816,19 +827,19 @@ Status OlapTableSink::_send_chunk(RuntimeState* state, Chunk* chunk, bool nonblo
+             DCHECK_EQ(chunk->get_slot_id_to_index_map().size(), _output_tuple_desc->slots().size());
+         }
+ 
+-        {
+-            SCOPED_TIMER(_ts_profile->alloc_auto_increment_timer);
+-            RETURN_IF_ERROR(_fill_auto_increment_id(chunk));
+-        }
+-
+-        {
++        if (!resend) {
++            {
++                SCOPED_TIMER(_ts_profile->alloc_auto_increment_timer);
++                RETURN_IF_ERROR(_fill_auto_increment_id(chunk));
 +            }
-+            toPut.put(entry.getKey(), stats);
-+        }
-+        partitionStatsCache.synchronous().putAll(toPut);
-+        if (keptCount > 0) {
-+            HivePartitionName name = reloaded.keySet().iterator().next();
-+            LOG.warn("Failed to refresh column statistics of {} partitions on [{}.{}], keep the cached ones",
-+                    keptCount, name.getDatabaseName(), name.getTableName());
-+        }
-+    }
-+
-     private <T> List<HivePartitionName> refreshPartitions(List<HivePartitionName> presentInCache,
-                                                           List<String> partitionNamesInHMS,
-                                                           Function<List<HivePartitionName>, Map<HivePartitionName, T>> reload,
-@@ -694,7 +724,7 @@ public synchronized void refreshPartition(List<HivePartitionName> partitionNames
-             partitionCache.putAll(updatedPartitions);
- 
-             Map<HivePartitionName, HivePartitionStats> updatePartitionStats = loadPartitionsStatistics(partitionNames);
--            partitionStatsCache.synchronous().putAll(updatePartitionStats);
-+            putReloadedPartitionStatistics(updatePartitionStats);
- 
-             if (enableListNameCache && !partitionNames.isEmpty()) {
-                 HivePartitionName firstName = partitionNames.get(0);
+             SCOPED_RAW_TIMER(&_validate_data_ns);
+             if (_flexible_partial_update) {
+                 RETURN_IF_ERROR(_resolve_flexible_column_sets(chunk));
+             }
+             _validate_selection.assign(num_rows, VALID_SEL_OK);
+             _validate_data(state, chunk);
+         }
++        DCHECK_EQ(_validate_selection.size(), num_rows);
+         {
+             uint32_t num_rows_after_validate = SIMD::count_nonzero(_validate_selection);
+             std::vector<int> invalid_row_indexs;
 ```
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/HiveMetaClient.java` (modified, +104/-57)
+**File**: `be/src/data_sink/tablet/olap_table_sink.h` (modified, +2/-0)
 ```diff
-@@ -16,6 +16,7 @@
- 
- import com.google.common.collect.Lists;
- import com.starrocks.common.Config;
-+import com.starrocks.common.Pair;
- import com.starrocks.common.profile.Timer;
- import com.starrocks.common.profile.Tracers;
- import com.starrocks.common.util.concurrent.lock.BlockingCallValidator;
-@@ -41,10 +42,14 @@
- import org.apache.thrift.transport.TTransportException;
- 
- import java.lang.reflect.Method;
-+import java.util.ArrayDeque;
-+import java.util.Deque;
- import java.util.HashMap;
-+import java.util.HashSet;
- import java.util.LinkedList;
- import java.util.List;
- import java.util.Map;
-+import java.util.Set;
- 
- import static com.starrocks.common.profile.Tracers.Module.EXTERNAL;
- import static com.starrocks.connector.hive.HiveConnector.HIVE_METASTORE_CONNECTION_POOL_SIZE;
-@@ -414,83 +419,125 @@ private List<Partition> getPartitionsWithRetry(String dbName, String tableName,
-         }
-     }
- 
-+    /**
-+     * Fetches the partition column statistics in batches of {@code hive_partition_stats_rpc_batch_size}
-+     * partitions, so that one slow request (e.g. AWS Glue serves it one partition at a time) does not time out
-+     * as a whole. A batch that fails with a transport error is split in half and retried, at most
-+     * {@code hive_partition_stats_rpc_max_split_depth} times; the other batches are not fetched again.
-+     * A client that failed is closed, not returned to the pool, and at most one client is in use at a time.
-+     *
-+     * @throws PartitionColumnStatsException when a batch still fails. The fetch stops there; the exception
-+     *                                       carries the statistics fetched so far and the partitions not fetched.
-+     */
-     public Map<String, List<ColumnStatisticsObj>> getPartitionColumnStats(String dbName, String tblName,
-                                                                           List<String> partitionNames, List<String> columnNames) {
-         int size = partitionNames.size();
--        Map<String, List<ColumnStatisticsObj>> partitionStats;
-         Tracers.record(EXTERNAL, "HMS.PARTITIONS.getPartitionColumnStats." + tblName, size + " partitionStats");
-         try (Timer ignored = Tracers.watchScope(EXTERNAL, "HMS.getPartitionColumnStats")) {
-+            Map<String, List<ColumnStatisticsObj>> partitionStats =
-+                    getPartitionColumnStatsInBatches(dbName, tblName, partitionNames, columnNames);
-+            if (partitionStats.size() != partitionNames.size()) {
-+                LOG.warn("Expect to fetch {} partitionStats on [{}.{}], but actually fetched {} partition",
-+                        partitionNames.size(), dbName, tblName, partitionStats.size());
-+            }
-+            return partitionStats;
-+        }
-+    }
-+
-+    private Map<String, List<ColumnStatisticsObj>> getPartitionColumnStatsInBatches(String dbName,
-+                                                                                   String tableName,
-+                                                                                   List<String> partNames,
-+                                                                                   List<String> columnNames) {
-+        int batchSize = Math.max(1, Config.hive_partition_stats_rpc_batch_size);
-+        int maxSplitDepth = Math.max(0, Config.hive_partition_stats_rpc_max_split_depth);
-+        // Each element is a batch of partition names and the number of times it has been split.
-+        Deque<Pair<List<String>, Integer>> pending = new ArrayDeque<>();
-+        for (List<String> batch : Lists.partition(partNames, batchSize)) {
-+            pending.addLast(Pair.create(batch, 0));
-+        }
-+
-+        Map<String, List<ColumnStatisticsObj>> partitionStats = new HashMap<>();
-+        int splitCount = 0;
-+        while (!pending.isEmpty()) {
-+            Pair<List<String>, Integer> batch = pending.pollFirst();
-+            List<String> parts = batch.first;
-+            int depth = batch.second;
-             RecyclableClient client = null;
--            StarRocksConnectorException connectionException = null;
-+            boolean succeeded = false;
-             try {
-                 client = getClient();
--                partitionStats = client.hiveClient.getPartitionColumnStatistics(dbName, tblName, partitionNames, columnNames);
--                if (partitionStats.size() != partitionNames.size()) {
--                    LOG.warn("Expect to fetch {} partitionStats on [{}.{}], but actually fetched {} partition",
--                            partitionNames.size(), dbName, tblName, partitionStats.size());
--                }
-+                partitionStats.putAll(client.hiveClient.getPartitionColumnStatistics(dbName, tableName, parts, columnNames));
-+                succeeded = true;
-             } catch (TTransportException te) {
--                partitionStats = getPartitionColumnStatsWithRetry(dbName, tblName, partitionNames, columnNames, 1);
-+                if (parts.size() > 1 && depth < maxSplitDepth) {
-+      
+@@ -308,6 +308,8 @@ class OlapTableSink : public AsyncDataSink {
+     std::vector<std::vector<std::string>> _partition_not_exist_row_values;
+     bool _enable_automatic_partition = false;
+     bool _dynamic_overwrite = false;
++    // A nonblocking send returned EAgain to wait for the partitions it requested. The next send is the resend of its
++    // chunk, which that send already validated.
+     bool _has_automatic_partition = false;
+     std::atomic<bool> _is_automatic_partition_running = false;
+     Status _automatic_partition_status;
 ```
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/HiveMetastore.java` (modified, +13/-1)
+**File**: `be/test/data_sink/tablet/olap_table_sink_test.cpp` (modified, +209/-0)
 ```diff
-@@ -16,6 +16,7 @@
+@@ -39,6 +39,7 @@
+ #include "compute_env/global_dict/fragment_dict_state.h"
+ #include "compute_env/load_path/base_load_path_mgr.h"
+ #include "exec/exec_env.h"
++#include "exprs/expr_executor.h"
+ #include "runtime/chunk_helper.h"
+ #include "runtime/descriptor_helper.h"
+ #include "runtime/descriptors.h"
+@@ -640,6 +641,214 @@ TEST_F(OlapTableSinkFlexibleTest, prepare_fails_without_column_params) {
+     EXPECT_EQ(nullptr, FlexiblePartialUpdateRegistry::instance()->get(_txn_id));
+ }
  
- import com.google.common.collect.ImmutableList;
- import com.google.common.collect.ImmutableMap;
-+import com.google.common.collect.ImmutableSet;
- import com.starrocks.catalog.Database;
- import com.starrocks.catalog.HiveTable;
- import com.starrocks.catalog.Table;
-@@ -39,6 +40,7 @@
- import java.util.List;
- import java.util.Map;
- import java.util.Optional;
-+import java.util.Set;
- import java.util.function.Function;
- import java.util.stream.Collectors;
- 
-@@ -326,11 +328,20 @@ public Map<String, HivePartitionStats> getPartitionStatistics(Table table, List<
- 
-         ImmutableMap.Builder<String, HivePartitionStats> resultBuilder = ImmutableMap.builder();
-         Map<String, List<ColumnStatisticsObj>> partitionNameToColumnStatsObj;
-+        // Partitions whose column statistics could not be fetched. They degrade to empty column statistics.
-+        Set<String> columnStatsFetchFailed;
-         try {
-             partitionNameToColumnStatsObj = client.getPartitionColumnStats(dbName, tblName, partitionNames, dataColumns);
-+            columnStatsFetchFailed = ImmutableSet.of();
-+        } catch (HiveMetaClient.PartitionColumnStatsException e) {
-+            LOG.warn("Failed to get column statistics of {} partitions on [{}.{}], degrade them to empty statistics",
-+                    e.getUnfetchedPartitions().size(), dbName, tblName);
-+            partitionNameToColumnStatsObj = e.getFetchedStats();
-+            columnStatsFetchFailed = e.getUnfetchedPartitions();
-         } catch (Exception e) {
-             LOG.warn("Failed to get partition column statistics on [{}.{}], degrade to empty statistics", dbName, tblName, e);
-             partitionNameToColumnStatsObj = ImmutableMap.of();
-+            columnStatsFetchFailed = ImmutableSet.copyOf(partitionNames);
-         }
- 
-         Map<String, Map<String, HiveColumnStats>> partitionColumnStats = HiveMetastoreApiConverter
-@@ -340,7 +351,8 @@ public Map<String, HivePartitionStats> getPartitionStatistics(Table table, List<
-             HiveCommonStats commonStats = partitionCommonStats.get(partitionName);
-             Map<String, HiveColumnStats> columnStatistics = partitionColumnStats
-                     .getOrDefault(partitionName, ImmutableMap.of());
--            resultBuilder.put(partitionName, new HivePartitionStats(commonStats, columnStatistics));
-+            resultBuilder.put(partitionName, new HivePartitionStats(commonStats, columnStatistics,
-+                    columnStatsFetchFailed.contains(partitionName)));
-         }
- 
-         return resultBuilder.build();
++// Automatic partition: a chunk with rows whose partition the table lacks makes the nonblocking send request the
++// partition and return EAgain, and OlapTableSinkOperator sends the same chunk again once the partition exists. The
++// first send already validated the chunk, and in doing so replaced the nullable column of each NOT NULL slot with
++// its data column, so the chunk no longer shows which rows held a NULL there.
++class OlapTableSinkAutomaticPartitionTest : public OlapTableSinkTest {
++public:
++    void SetUp() override {
++        OlapTableSinkTest::SetUp();
++        _desc_tbl = _build_automatic_partition_descriptor_table();
++        _data_sink = _build_automatic_partition_data_sink();
++    }
++
++protected:
++    // Output slot index of each column.
++    enum { kK = 0, kP, kV, kS };
++
++    // k BIGINT NOT NULL (the key), p INT NOT NULL (the partition column), v INT NOT NULL, s VARCHAR(3) NULL.
++    static TDescriptorTable _build_automatic_partition_descriptor_table() {
++        TDescriptorTableBuilder dtb;
++        TTupleDescriptorBuilder tuple_builder;
++        tuple_builder.add_slot(
++                TSlotDescriptorBuilder().type(TYPE_BIGINT).column_name("k").column_pos(0).nullable(false).build());
++        tuple_builder.add_slot(
++                TSlotDescriptorBuilder().type(TYPE_INT).column_name("p").column_pos(1).nullable(false).build());
++        tuple_builder.add_slot(
++                TSlotDescriptorBuilder().type(TYPE_INT).column_name("v").column_pos(2).nullable(false).build());
++        tuple_builder.add_slot(TSlotDescriptorBuilder()
++                                       .type(TYPE_VARCHAR)
++                                       .length(3)
++                                       .column_name("s")
++                                       .column_pos(3)
++                                       .nullable(true)
++                                       .build());
++        tuple_builder.build(&dtb);
++        return dtb.desc_tbl();
++    }
++
++    // Range partitioned on p, and no partition yet: FE sends only the shadow partition of automatic partition,
++    // which takes no row.
++    TDataSink _build_automatic_partition_data_sink() {
++        TDataSink data_sink = _build_data_sink();
++        TOlapTableSink& table_sink = data_sink.olap_table_sink;
++        table_sink.keys_type = TKeysType::PRIMARY_KEYS;
++        table_sink.schema.indexes[0].columns = {"k", "p", "v", "s"};
++        TOlapTablePartitionParam& partition = table_sink.partition;
++        partition.distributed_columns = {"k"};
++        partition.__set_partition_columns({"p"});
++        partition.__set_enable_automatic_partition(true);
++        partition.partitions[0].__set_is_shadow_partition(true);
++        return data_sink;
++    }
++
++    static TExprNode _int_literal(int32_t value) {
++        TExprNode node;
++        node.node_type = TExprNodeType::INT_LITERAL;
++        node.num_children = 0;
++        node.type = TypeDescriptor(TYPE_INT).to_thrift();
++        node.__set_is_nullable(false);
++        TIntLiteral literal;
++        literal.value = value;
++        node.__set_int_literal(literal);
++        return node;
++    }
++
++    // The partition FE creates for the request: [0, 100) on p, in the tablet of the shadow partition.
++    TOlapTablePartition _created_partition() const {
++        TOlapTablePartition partition;
++        partition.id = 1;
++        partition.indexes = _data_sink.olap_table_sink.partition.partitions[0].indexes;
++        partition.__set_start_keys({_int_literal(0)});
++        partition.__set_end_keys({_int_literal(100)});
++        return partition;
++    }
++
++    // The chunk the sink is given, every column nullable as the scanner of a load makes them
++    // (FileScanner::materialize). Every row goes to p = 1, which no partition takes yet:
++    //   row 0: (1, 1, 10, "a")
++    //   row 1: (NULL, 1, 20, "b")  a NULL key
++    //   row 2: (3, 1, NULL, "c")   a NULL in NOT NULL v
++    //   row 3: (4, 1, 40, "long")  a string too long for VARCHAR(3)
++    //   row 4: (5, 1, 50, NULL)
++    static ChunkPtr _build_chunk(const std::vector<SlotDescriptor*>& slots) {
++        auto chunk = std::make_shared<Chunk>();
++        auto k = ColumnHelper::create_column(slots[kK]->type(), true);
++        k->append_datum(Datum(int64_t(1)));
++        k->append_nulls(1);
++        for (int64_t v : {3, 4, 5}) {
++            k->append_datum(Datum(v));
++        }
++        chunk->append_column(std::move(k), slots[kK]->id());
++
++        auto p = ColumnHelper::create_column
 ```
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/HivePartitionStats.java` (modified, +13/-0)
+**File**: `test/sql/test_automatic_partition/R/test_automatic_partition_resend` (added, +64/-0)
 ```diff
-@@ -23,6 +23,9 @@ public class HivePartitionStats {
- 
-     private final HiveCommonStats commonStats;
-     private final Map<String, HiveColumnStats> columnStats;
-+    // True when the column statistics could not be fetched from the metastore, as opposed to the partition
-+    // having none. A cache refresh keeps the cached column statistics of such a partition.
-+    private final boolean columnStatsFetchFailed;
- 
-     public static HivePartitionStats empty() {
-         return EMPTY;
-@@ -34,8 +37,14 @@ public static HivePartitionStats fromCommonStats(long rowNums, long totalFileByt
-     }
- 
-     public HivePartitionStats(HiveCommonStats commonStats, Map<String, HiveColumnStats> columnStats) {
-+        this(commonStats, columnStats, false);
-+    }
+@@ -0,0 +1,64 @@
++-- name: test_automatic_partition_resend_keeps_null_filtered
++create database db_${uuid0};
++-- result:
++-- !result
++use db_${uuid0};
++-- result:
++-- !result
++CREATE TABLE t_key (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
++-- result:
++-- !result
++CREATE TABLE t_strict (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
++-- result:
++-- !result
++CREATE TABLE t_val (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
++-- result:
++-- !result
++INSERT INTO t_key VALUES (0, '2026-12-02 00:00:00', 999, 'orig');
++-- result:
++-- !result
++INSERT INTO t_strict VALUES (0, '2026-12-02 00:00:00', 999, 'orig');
++-- result:
++-- !result
++shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n\\N,2026-12-02 00:00:00,20,b\n2,2026-12-02 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "max_filter_ratio:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_key/_stream_load); printf '%s' "$r" | jq -r '.Status'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
++-- result:
++0
++Success
++FINISHED	3	2	1
++-- !result
++select * from t_key order by dt, k1;
++-- result:
++0	2026-12-02 00:00:00	999	orig
++2	2026-12-02 00:00:00	30	c
++1	2026-12-03 00:00:00	10	a
++-- !result
++function: print_query_columns("show partitions from t_key", "PartitionName")
++-- result:
++p20261202
++p20261203
++-- !result
++shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n\\N,2026-12-02 00:00:00,20,b\n2,2026-12-02 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_strict/_stream_load); printf '%s' "$r" | jq -r '.Status, (.Message | contains("data quality issue"))'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
++-- result:
++0
++Fail
++true
++CANCELLED	3	2	1
++-- !result
++select * from t_strict order by dt, k1;
++-- result:
++0	2026-12-02 00:00:00	999	orig
++-- !result
++shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n2,2026-12-03 00:00:00,\\N,b\n3,2026-12-03 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "max_filter_ratio:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_val/_stream_load); printf '%s' "$r" | jq -r '.Status'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
++-- result:
++0
++Success
++FINISHED	3	2	1
++-- !result
++select * from t_val order by dt, k1;
++-- result:
++1	2026-12-03 00:00:00	10	a
++3	2026-12-03 00:00:00	30	c
++-- !result
++drop database db_${uuid0} force;
++-- result:
++-- !result
+```
+
+**File**: `test/sql/test_automatic_partition/T/test_automatic_partition_resend` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++-- name: test_automatic_partition_resend_keeps_null_filtered
++-- A Merge Commit load runs on the pipeline engine and its plan has no output exprs, so the tablet sink validates the
++-- chunk in place. When one chunk holds a row whose partition does not exist yet and a row with a NULL in a NOT NULL
++-- column, the sink requests the partition and gets the same chunk again once it exists: the NULL row must stay
++-- filtered on that second send, not be written with the value under the NULL.
++create database db_${uuid0};
++use db_${uuid0};
++CREATE TABLE t_key (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
++CREATE TABLE t_strict (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
++CREATE TABLE t_val (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
++INSERT INTO t_key VALUES (0, '2026-12-02 00:00:00', 999, 'orig');
++INSERT INTO t_strict VALUES (0, '2026-12-02 00:00:00', 999, 'orig');
 +
-+    public HivePartitionStats(HiveCommonStats commonStats, Map<String, HiveColumnStats> columnStats,
-+                              boolean columnStatsFetchFailed) {
-         this.commonStats = commonStats;
-         this.columnStats = columnStats;
-+        this.columnStatsFetchFailed = columnStatsFetchFailed;
-     }
- 
-     public HiveCommonStats getCommonStats() {
-@@ -46,6 +55,10 @@ public Map<String, HiveColumnStats> getColumnStats() {
-         return columnStats;
-     }
- 
-+    public boolean isColumnStatsFetchFailed() {
-+        return columnStatsFetchFailed;
-+    }
++-- Row 1 needs the new partition p20261203. Row 2 has a NULL key, which would become 0 and overwrite the existing row.
++-- Each load prints its status, then its own state and scan / sink / filtered rows, looked up by the label it returns
++-- once the state is final. The commands sit in { ...; }: SQL-Tester takes a leading name= as a variable to set.
++shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n\\N,2026-12-02 00:00:00,20,b\n2,2026-12-02 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "max_filter_ratio:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_key/_stream_load); printf '%s' "$r" | jq -r '.Status'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
++select * from t_key order by dt, k1;
++function: print_query_columns("show partitions from t_key", "PartitionName")
 +
-     @Override
-     public String toString() {
-         final StringBuffer sb = new StringBuffer("HivePartitionStats{");
++-- The same load with the default max_filter_ratio 0 fails on the data quality check, for the one filtered row, and
++-- leaves the existing row as it was.
++shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n\\N,2026-12-02 00:00:00,20,b\n2,2026-12-02 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_strict/_stream_load); printf '%s' "$r" | jq -r '.Status, (.Message | contains("data quality issue"))'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
++select * from t_strict order by dt, k1;
++
++-- A NULL in the NOT NULL value column, all rows in the new partition p20261203.
++shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n2,2026-12-03 00:00:00,\\N,b\n3,2026-12-03 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "max_filter_ratio:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_val/_stream_load); printf '%s' "$r" | jq -r '.Status'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
++select * from t_val order by dt, k1;
++drop database db_${uuid0} force;
+```
+
+---
+
+### Incident Patch 3: `05a9ed12` (2026-12-03)
+**Commit Message**: [Enhancement] Skip building polygons for GEOGRAPHY ST_Length (#85284)
+
+Signed-off-by: trueeyu <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `be/src/geo/geo_measurements.cpp` (modified, +5/-0)
+```diff
+@@ -241,6 +241,11 @@ StatusOr<long double> spherical_measurement_impl(const WkbGeometry& geometry, Ge
+         return static_cast<long double>(line.length_meters());
+     }
+     case WkbGeometryType::POLYGON: {
++        // A polygon has no length (OGC). spherical_measurement has already validated the whole
++        // geometry, so building the polygon could not fail here and would only be thrown away.
++        if (kind == GeoMeasurementKind::LENGTH) {
++            return 0;
++        }
+         GeoPolygon polygon;
+         if (spherical_polygon(geometry, &polygon) != GEO_PARSE_OK) {
+             return Status::InvalidArgument("Invalid GEOGRAPHY POLYGON");
+```
+
+**File**: `be/test/exprs/geography_functions_test.cpp` (modified, +41/-0)
+```diff
+@@ -3223,6 +3223,47 @@ TEST_F(geographyFunctionsTest, nativeGeographySphericalCallersMatchConstructedVa
+     EXPECT_GT(rejected, 0);
+ }
+ 
++TEST_F(geographyFunctionsTest, nativeGeographyLengthSkipsPolygonComponents) {
++    gflags::FlagSaver restore_flags;
++    FLAGS_s2debug = false;
++    // Each case pairs a geometry with the line-only geometry that has the same length.
++    const std::pair<const char*, const char*> cases[] = {
++            {"POLYGON ((0 0, 2 0, 1 2, 0 0))", "LINESTRING EMPTY"},
++            {"POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0), (2 2, 4 2, 4 4, 2 4, 2 2))", "LINESTRING EMPTY"},
++            {"MULTIPOLYGON (((0 0, 2 0, 1 2, 0 0)), ((10 0, 12 0, 11 2, 10 0)))", "LINESTRING EMPTY"},
++            {"GEOMETRYCOLLECTION (POLYGON ((0 0, 2 0, 1 2, 0 0)), LINESTRING (0 0, 1 1))", "LINESTRING (0 0, 1 1)"},
++            {"GEOMETRYCOLLECTION (MULTIPOLYGON (((0 0, 2 0, 1 2, 0 0)), ((10 0, 12 0, 11 2, 10 0))), "
++             "MULTILINESTRING ((0 0, 1 1), (5 5, 6 7)))",
++             "MULTILINESTRING ((0 0, 1 1), (5 5, 6 7))"},
++    };
++    for (const auto& [text, lines_text] : cases) {
++        SCOPED_TRACE(text);
++        WkbGeometry geometry, lines;
++        ASSERT_TRUE(WkbCodec::parse_wkt(text, &geometry).ok());
++        ASSERT_TRUE(WkbCodec::parse_wkt(lines_text, &lines).ok());
++        auto length = spherical_measurement(geometry, GeoMeasurementKind::LENGTH);
++        ASSERT_TRUE(length.ok()) << length.status();
++        auto expected = spherical_measurement(lines, GeoMeasurementKind::LENGTH);
++        ASSERT_TRUE(expected.ok()) << expected.status();
++        EXPECT_EQ(*expected, *length);
++        // Area still builds the polygon components.
++        auto area = spherical_measurement(geometry, GeoMeasurementKind::AREA);
++        ASSERT_TRUE(area.ok()) << area.status();
++        EXPECT_GT(*area, 0);
++    }
++    // Invalid polygon components are still rejected by the up-front validation, with the same message.
++    for (const auto* text : {"POLYGON ((0 0, 2 2, 0 2, 2 0, 0 0))",
++                             "MULTIPOLYGON (((0 0, 2 0, 1 2, 0 0)), ((10 0, 12 2, 10 2, 12 0, 10 0)))",
++                             "GEOMETRYCOLLECTION (POLYGON ((0 0, 2 2, 0 2, 2 0, 0 0)), LINESTRING (0 0, 1 1))"}) {
++        SCOPED_TRACE(text);
++        WkbGeometry geometry;
++        ASSERT_TRUE(WkbCodec::parse_wkt(text, &geometry).ok());
++        auto length = spherical_measurement(geometry, GeoMeasurementKind::LENGTH);
++        ASSERT_FALSE(length.ok());
++        EXPECT_EQ("Measurement requires a valid GEOGRAPHY", length.status().message());
++    }
++}
++
+ TEST_F(geographyFunctionsTest, nativeGeographySingleRingValidityWrappers) {
+     gflags::FlagSaver restore_flags;
+     FLAGS_s2debug = false;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #85310** (2026-12-02): [BugFix] Compare string literals as unsigned UTF-8 bytes in partition pruning (backport #85288) (@mergify[bot])
-- **PR #85309** (2026-12-02): [BugFix] Compare string literals as unsigned UTF-8 bytes in partition pruning (backport #85288) (@mergify[bot])
-- **PR #85308** (2026-12-02): [BugFix] Compare string literals as unsigned UTF-8 bytes in partition pruning (backport #85288) (@mergify[bot])
-- **PR #85307** (2026-12-02): [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (backport #85287) (@mergify[bot])
-- **PR #85306** (2026-12-02): [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (backport #85287) (@mergify[bot])
-- **PR #85305** (2026-12-02): [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (backport #85287) (@mergify[bot])
+- **PR #85565** (closed): Feature/78128 sse c 4.1.7 (@aleskanderl)
+- **PR #85564** (2026-12-03): [BugFix] Keep the first validation when the tablet sink resends a chunk after creating partitions (backport #85328) (@mergify[bot])
+- **PR #85563** (2026-12-03): [BugFix] Keep the first validation when the tablet sink resends a chunk after creating partitions (backport #85328) (@mergify[bot])
+- **PR #85559** (2026-12-03): [BugFix] Ignore loading tasks of a previous broker load attempt (backport #85133) (backport #85199) (@mergify[bot])
+- **PR #85558** (2026-12-03): [BugFix] Honor the timezone header in merge commit and parallel transaction stream loads (backport #85170) (backport #85191) (@mergify[bot])
+- **PR #85557** (2026-12-03): [BugFix] Grow page builder buffers with the page instead of reserving a full page up front (backport #85167) (backport #85194) (@mergify[bot])
 
 ---
 
@@ -2700,29 +2426,33 @@ Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Enhancement] Add the building blocks of the coordinated execution mode for Kafk
+## X. [BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes t
 
 **RULE**:
-When implementing operations in `docs/en/administration/configuration/FE_parameters/user_query_loading.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/ArrayDistinctAfterAggRule.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23af3785`: [Enhancement] Add the building blocks of the coordinated execution mode for Kafka routine load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b48618c9`: [BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes the type. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/administration/configuration/FE_parameters/user_query_loading.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/ArrayDistinctAfterAggRule.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-### `routine_load_max_backoff_interval_second`
-
-- Default: 60
-- Type: Long
-- Unit: Seconds
-- Is mutable: Yes
-- Description: The upper bound of the wait before a Routine Load job in `coordinated` mode retries after consecutive failed rounds. The wait doubles from 1 second with each failure, and is reset when a round succeeds. While the failed rounds all ran out of time, for example while the object storage is slow, the wait is at most 1 second or the job's `max_consume_duration`, whichever is longer, and each such round halves how long the rounds after it consume, until rounds succeed again. The next round starts after this wait or the job's `load_interval`, whichever is longer.
-- Introduced in: -
-
+                // The lookup above accepts a match reached through an implicit cast, so a non-null
+                // result does not mean array_agg_distinct actually supports this argument. JSON is
+                // implicitly castable to BOOLEAN, and BOOLEAN is the first entry of NUMERIC_TYPES, so a
+                // JSON argument resolves to array_agg_distinct(BOOLEAN) -> ARRAY<BOOLEAN>. Rewriting to
+                // that would leave the aggregation returning ARRAY<BOOLEAN> while the column ref it
+                // replaces still carries ARRAY<JSON>, which the plan validator rejects. Keep
+                // array_distinct(array_agg(x)) instead: it answers correctly for these types.
+                // Checked after the decimal rectification above, which is what aligns the return type
+                // for decimals.
+                if (!newFn.getReturnType().matchesType(oldFn.getReturnType())) {
+                    replaceMap.put(entry.getKey(), entry.getValue());
+                    continue;
+                }
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2732,7 +2462,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23af3785` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b48618c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
