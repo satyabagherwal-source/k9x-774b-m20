@@ -4,24 +4,24 @@
 {
   "source_repository": "agent-of-empires/agent-of-empires",
   "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-  "source_version": "f80442ea",
+  "source_version": "92f5506f",
   "license": "MIT",
-  "timestamp": "2026-11-29T15:29:58.312Z",
+  "timestamp": "2026-12-03T09:40:44.742Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-agent-of-empires-agent-of-empires",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `f80442ea`).  
-> **License**: MIT | **Timestamp**: `2026-11-29T15:29:58.312Z`  
+> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `92f5506f`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T09:40:44.742Z`  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from agent-of-empires/agent-of-empires:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T15:29:56.770Z  
+> **Harvest Timestamp**: 2026-12-03T09:40:42.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5133 stars
+- **Stars / Engagement**: 5289 stars
 
 ---
 
@@ -1282,6 +1282,16 @@ pub struct WorkerStart {
     pub started_at: Timestamp,
 }
 
+fn report_exit(
+    status: std::io::Result<std::process::ExitStatus>,
+    exited: &tokio::sync::watch::Sender<Option<String>>,
+) {
+    let _ = exited.send(Some(match status {
+        Ok(status) => status.to_string(),
+        Err(error) => format!("wait failed: {error}"),
+    }));
+}
+
 /// Authority token for one epoch of one session.
 #[derive(Debug, Clone)]
 pub struct Lease {
@@ -1434,16 +1444,7 @@ impl Lease {
         !self
             .construction
             .retirement_authorized
-            .load(std::sync::atomic::Ordering::Acquire)
-    }
-
-    pub(crate) fn claim_runner_ownership(&self) {
-        self.construction
-            .retirement_authorized
-            .store(true, std::sync::atomic::Ordering::Release);
-    }
-
-    pub(crate) fn retirement(&self) -> &cr
+  
 ```
 
 ### Core Architecture Module: `src/acp/state.rs`
@@ -1762,11 +1763,13 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6240** (2026-11-29): **Nix build of main is failing**
-  *Symptoms*: `nix build .#aoe-with-web` failed, so main does not build under Nix.  Run: https://github.com/agent-of-empires/agent-of-empires/actions/runs/46245624975 Commit: cd806e2e1c360337c9c46f01c15ce7d30046d107  Close this once a `Push to Cachix` run on main succeeds.
+- **Issue #6441** (2026-12-02): **Cleartext passphrase exposure through command-line arguments**
+  *Symptoms*: ### What happened?  ### Description  The --passphrase option allows users to provide the authentication passphrase for the remote web dashboard directly through command-line arguments.  However, providing sensitive information through command-line arguments may expose the passphrase in cleartext through shell history and process inspection mechanisms.  ### Steps to reproduce  Start the remote daemon with a passphrase:  `aoe serve --remote --daemon --passphrase 'ExamplePassword123!'`  Inspect the Bash history:  `history | grep -- '--passphrase'`  When shell history is enabled, the command may be retrieved with the passphrase in cleartext.  Depending on the operating system, process lifetime and permissions, the passphrase may also be exposed through process inspection mechanisms such as ps or /proc/<PID>/cmdline.  ### Security impact  An attacker with sufficient access to the shell history or process information could potentially recover the authentication passphrase used to protect the remote AoE dashboard. If the other required authentication material is also obtained, this could allow unauthorized access to agent sessions and their associated terminals, source code and execution environments.  ### Existing alternative  AoE already supports the AOE_SERVE_PASSPHRASE environment variable. While this avoids passing the secret directly as a command-line argument, environment variables are not inherently secure and may still be exposed through shell history or process environment
 
-- **Issue #6163** (2026-11-29): **test: flaky "edit a queued follow-up before it fires" in queue.spec.ts:56 (Playwright (live))**
-  *Symptoms*: `web/tests/live/acp-stories/queue.spec.ts:56` "edit a queued follow-up before it fires" fails sometimes in `Playwright (live)` and passes on rerun.  ## Evidence  - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46083865949/job/140791555149 (push to `main`, 2026-11-27 23:51 UTC) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/45849802232/job/140081536597 (pull_request, attempt 2, 2026-11-26 18:04 UTC)  Searched: every `Tests` workflow `Playwright (live)` job (all attempts, success and failure) created since 2026-11-27, plus failed runs since 2026-11-26 12:00 UTC.  ``` [chromium] › tests/live/acp-stories/queue.spec.ts:56:1 › edit a queued follow-up before it fires Error: expect(locator).toBeVisible() failed Locator: getByRole('button', { name: /^edited queued text$/ }) Timeout: 5000ms Error: element(s) not found   > 69 |   await expect(page.getByRole("button", { name: /^edited queued text$/ })).toBeVisible({ timeout: 5_000 });     at web/tests/live/acp-stories/queue.spec.ts:69:76 ```  ## Suspected race  Not verified. After `queuedRow.click()`, the test takes `page.locator("textarea:focus")` as the queue editor. If the composer textarea still has focus when that locator resolves, `fill` and `Enter` go to the composer, not the editor, and the queued row is never renamed. The other possibility is that the edit save reaches the daemon but the row does not re-render with the new text within 5s.  Deflake per .tessl/plugins/agent-of-empires/aoe-m
+- **Issue #6358** (2026-12-02): **TUI: project agent selection can re-enable Yolo after opt-out**
+  *Symptoms*: ### What happened?  The TUI new-session dialog can turn Yolo back on after the user explicitly turns it off.  1. Set `[session] yolo_mode_default = true` and launch the new-session dialog without a path. Use two agents whose Yolo option is editable, for example Claude and Codex in terminal view. 2. Turn Yolo off, then select a registered project whose default agent differs from the current agent. 3. Confirm the new session. The form has reverted Yolo to on.  Expected: automatic agent selection preserves the explicit opt-out. Agents that require Always-Yolo should still enforce it; switching back to an agent with an editable Yolo option should restore the opt-out.  #6170 introduced the path from `seed_defaults_for_path` to `select_tool_index`, which calls `reset_yolo` and reapplies the configured default. The submitted `yolo_mode` is then true despite the opt-out.  ### aoe version and OS  `3cb011f0919b444c5aa47e6ae9659aa06442f221`, x86_64 Linux. Traced in the pinned source.  ### AI usage  AI-assisted source analysis and report drafting. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#5538 - feat(plugin): consume agent declarations in host [closed] agent-of-empires/agent-of-empires#6170 - feat(projects): make a project's agent the default for new sessions [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1783,1108 +1786,855 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `06ea9f35` (2026-11-29)
-**Commit Message**: fix(daemon): recognize renamed release binary, report socket overflow (#6115)
+### Incident Patch 1: `4e3210d2` (2026-12-02)
+**Commit Message**: fix(ci): keep the self-merge guard current and pass it outside the self-merge lane (#6455)
 
-* fix(daemon): recognize a renamed release binary and explain socket path overflow
+* fix(ci): re-run the self-merge guard when an approval or CI result lands
 
-command_is_aoe_serve required the executable basename to be `aoe` or
-`agent-of-empires`, so a daemon run as `aoe-darwin-arm64` was classified
-Foreign and startup was reported unconfirmed after 60s. A renamed
-executable is now accepted when its argv is `serve --daemon-child`,
-which daemon_child_args always emits.
+Review events run workflows from the PR's test merge commit, so PRs whose
+merge commit predates the relay fired no relay run and kept no current guard
+result. The rerun workflow now also wakes on CI completion and on a 20-minute
+sweep of open PRs, re-runs the trusted guard job when a review is newer than
+it, posts a trusted result for heads with no guard job, and waits out a newer
+attempt instead of failing on it.
 
-start_daemon now checks the Unix socket path length before spawning, so
-an overlong HOME fails with the path limit error instead of "Daemon
-exited before readiness". The limit check is shared with bind_private.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+* fix(ci): serialize self-merge guard reruns and stamp posted start time
 
-* test(daemon): pin negative renamed-binary cases
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(daemon): require launch evidence for a renamed daemon executable
-
-command_is_aoe_serve is name-only again. A renamed binary such as
-aoe-darwin-arm64 is Verified only when its argv ends in `serve
---daemon-child` and serve.launch records the same PID with an instance id
-the live process carries. Without that evidence it is Indeterminate, so a
-st
-
-**File**: `src/cli/serve.rs` (modified, +184/-31)
-```diff
-@@ -1137,29 +1137,24 @@ enum DaemonProcessIdentity {
-     Indeterminate,
- }
- 
--fn command_is_aoe_serve(command: &[u8]) -> bool {
--    let args: Vec<&[u8]> = if command.contains(&0) {
--        command
--            .split(|byte| *byte == 0)
--            .filter(|arg| !arg.is_empty())
--            .collect()
--    } else {
--        command
--            .split(|byte| byte.is_ascii_whitespace())
--            .filter(|arg| !arg.is_empty())
--            .collect()
--    };
--    let Some(executable) = args.first() else {
--        return false;
--    };
--    let basename = executable
--        .rsplit(|byte| *byte == b'/')
--        .next()
--        .unwrap_or(executable);
--    if !matches!(basename, b"aoe" | b"agent-of-empires") {
--        return false;
--    }
-+/// NUL-separated when the source is `/proc/<pid>/cmdline`, otherwise `ps` output,
-+/// which joins argv with spaces.
-+fn split_argv(command: &[u8]) -> Vec<&[u8]> {
-+    let nul_delimited = command.contains(&0);
-+    command
-+        .split(|byte| {
-+            if nul_delimited {
-+                *byte == 0
-+            } else {
-+                byte.is_ascii_whitespace()
-+            }
-+        })
-+        .filter(|arg| !arg.is_empty())
-+        .collect()
-+}
- 
-+/// Index of the `serve` subcommand once the top-level globals are skipped.
-+fn serve_subcommand_index(args: &[&[u8]]) -> Option<usize> {
-     // The top-level globals declared on `Cli` in `src/cli/definition.rs`, so a
-     // value like `--profile work` is not mistaken for the subcommand.
-     // `parser_knows_every_top_level_global` fails if that list changes.
-@@ -1169,7 +1164,7 @@ fn command_is_aoe_serve(command: &[u8]) -> bool {
-             b"-p" | b"--profile" | b"--daemon-url" => {
-                 index += 2;
-                 if index > args.len() {
--                    return false;
-+                    return None;
-                 }
-             }
-             b"--no-autostart" => index += 1,
-@@ -1180,11 +1175,53 @@ fn command_is_aoe_serve(command: &[u8]) -> bool {
-             {
-                 index += 1;
-             }
--            b"serve" => return true,
--            _ => return false,
-+            b"serve" => return Some(index),
-+            _ => return None,
-         }
-     }
--    false
-+    None
-+}
-+
-+fn command_is_aoe_serve(command: &[u8]) -> bool {
-+    let args = split_argv(command);
-+    let Some(executable) = args.first() else {
-+        return false;
-+    };
-+    let basename = executable
-+        .rsplit(|byte| *byte == b'/')
-+        .next()
-+        .unwrap_or(executable);
-+    matches!(basename, b"aoe" | b"agent-of-empires") && serve_subcommand_index(&args).is_some()
-+}
-+
-+/// Whether `args` is `<any executable> [globals] serve --daemon-child`, the argv
-+/// `daemon_child_args` always emits.
-+fn renamed_daemon_child_argv(args: &[&[u8]]) -> bool {
-+    serve_subcommand_index(args)
-+        .is_some_and(|index| args.get(index + 1) == Some(&&b"--daemon-child"[..]))
-+}
-+
-+/// A renamed release binary (`aoe-darwin-arm64`) has no trustworthy name, so it
-+/// is the daemon only when `serve.launch` records this PID with an instance id
-+/// the live process carries. Absent or mismatched metadata is not evidence.
-+fn renamed_daemon_evidence(launch: Option<&ServeLaunch>, pid: u32, instance_is_live: bool) -> bool {
-+    launch
-+        .is_some_and(|launch| launch.pid == pid && launch.instance_id.is_some() && instance_is_live)
-+}
-+
-+/// `None` when `args` is not a daemon child. Otherwise `Verified` with launch
-+/// evidence, else `Indeterminate`, so a stale PID is never signalled and its
-+/// launch state is never deleted.
-+fn classify_renamed_daemon(pid: u32, args: &[&[u8]]) -> Option<DaemonProcessIdentity> {
-+    renamed_daemon_child_argv(args).then(|| {
-+        let launch = read_serve_launch().ok();
-+        let live = launch.as_ref().is_some_and(|l| instance_is_live(l, pid));
-+        if renamed_daemon_evidence(launch.as_ref(), pid, live) {
-+            DaemonProcessIdentity::Verified
-+        } else {
-+            DaemonProcessIdentity::Indeterminate
-+        }
-+    })
- }
- 
- /// Cross-platform check that `pid` belongs to an `aoe serve` process.
-@@ -1196,7 +1233,8 @@ fn inspect_daemon_process(pid: i32) -> DaemonProcessIdentity {
-     if std::path::Path::new(&proc_path).exists() {
-         return match std::fs::read(&proc_path) {
-             Ok(cmdline) if command_is_aoe_serve(&cmdline) => DaemonProcessIdentity::Verified,
--            Ok(_) => DaemonProcessIdentity::Foreign,
-+            Ok(cmdline) => classify_renamed_daemon(pid as u32, &split_argv(&cmdline))
-+                .unwrap_or(DaemonProcessIdentity::Foreign),
-             Err(_) => DaemonProcessIdentity::Indeterminate,
-         };
-     }
-@@ -1214,14 +1252,36 @@ fn inspect_daemon_process(pid: i32) -> DaemonProcessIdentity {
-             DaemonProcessIdentity::Indeterminate
-         }
-         Ok(Some(out)) if command_is_aoe_serve(&out.stdout) => DaemonProcessIdentity::Verified,
--        Ok(Some(out)) if command_mentions_
-```
-
-**File**: `src/daemon/host_transport.rs` (modified, +21/-0)
-```diff
-@@ -147,6 +147,17 @@ pub(crate) fn local_socket_path() -> anyhow::Result<std::path::PathBuf> {
-         .join("api.sock"))
- }
- 
-+/// `sockaddr_un.sun_path` is 104 bytes on macOS, including the NUL.
-+pub(crate) fn ensure_socket_path_fits(path: &Path) -> anyhow::Result<()> {
-+    use std::os::unix::ffi::OsStrExt;
-+    anyhow::ensure!(
-+        path.as_os_str().as_bytes().len() < 104,
-+        "Daemon Unix socket path is too long: {}",
-+        path.display()
-+    );
-+    Ok(())
-+}
-+
- pub(crate) fn prepare_runtime_directory(parent: &Path) -> anyhow::Result<()> {
-     use std::os::unix::fs::{DirBuilderExt, MetadataExt};
-     match std::fs::DirBuilder::new().mode(0o700).create(parent) {
-@@ -296,6 +307,16 @@ pub fn local_unix_endpoint(
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn socket_path_must_leave_room_for_the_nul() {
-+        for (len, fits) in [(103, true), (104, false)] {
-+            let path = std::path::PathBuf::from("/".repeat(len));
-+            assert_eq!(ensure_socket_path_fits(&path).is_ok(), fits, "{len}");
-+        }
-+        let err = ensure_socket_path_fits(Path::new(&"/a".repeat(60))).unwrap_err();
-+        assert!(err.to_string().contains("too long"), "{err}");
-+    }
-+
-     #[test]
-     fn ancestor_trust_allows_only_owner_or_root_sticky_writes() {
-         const ME: u32 = 1000;
-```
-
-**File**: `src/process/macos.rs` (modified, +58/-45)
-```diff
-@@ -3007,6 +3007,60 @@ pub(super) fn boot_id() -> Option<String> {
-     (!value.is_empty()).then(|| value.to_owned())
- }
- 
-+/// The structured argv of `pid`, with each argument kept whole.
-+pub(super) fn process_argv(pid: u32) -> Option<Vec<Vec<u8>>> {
-+    let mut mib = [
-+        libc::CTL_KERN,
-+        libc::KERN_PROCARGS2,
-+        i32::try_from(pid).ok()?,
-+    ];
-+    let mut length = 0usize;
-+    if unsafe {
-+        libc::sysctl(
-+            mib.as_mut_ptr(),
-+            3,
-+            std::ptr::null_mut(),
-+            &mut length,
-+            std::ptr::null_mut(),
-+            0,
-+        )
-+    } != 0
-+        || length > 256 * 1024
-+    {
-+        return None;
-+    }
-+    let mut bytes = vec![0u8; length];
-+    if unsafe {
-+        libc::sysctl(
-+            mib.as_mut_ptr(),
-+            3,
-+            bytes.as_mut_ptr().cast(),
-+            &mut length,
-+            std::ptr::null_mut(),
-+            0,
-+        )
-+    } != 0
-+    {
-+        return None;
-+    }
-+    bytes.truncate(length);
-+    let count = i32::from_ne_bytes(bytes.get(..4)?.try_into().ok()?);
-+    if !(1..=4096).contains(&count) {
-+        return None;
-+    }
-+    let tail = bytes.get(4..)?;
-+    let executable_end = tail.iter().position(|byte| *byte == 0)?;
-+    let padding = tail.get(executable_end + 1..)?;
-+    let start = padding.iter().position(|byte| *byte != 0)?;
-+    Some(
-+        padding[start..]
-+            .split(|byte| *byte == 0)
-+            .take(count as usize)
-+            .map(<[u8]>::to_vec)
-+            .collect(),
-+    )
-+}
-+
- pub(super) fn foreground_arguments(shell_pid: u32) -> Vec<super::ProcessArguments> {
-     let Some(foreground) = get_foreground_pid(shell_pid) else {
-         return Vec::new();
-@@ -3021,51 +3075,10 @@ pub(super) fn foreground_arguments(shell_pid: u32) -> Vec<super::ProcessArgument
-             if unsafe { libc::getpgid(pid as i32) } != group {
-                 return None;
-             }
--            let mut mib = [libc::CTL_KERN, libc::KERN_PROCARGS2, pid as i32];
--            let mut length = 0usize;
--            if unsafe {
--                libc::sysctl(
--                    mib.as_mut_ptr(),
--                    3,
--                    std::ptr::null_mut(),
--                    &mut length,
--                    std::ptr::null_mut(),
--                    0,
--                )
--            } != 0
--                || length > 256 * 1024
--            {
--                return None;
--            }
--            let mut bytes = vec![0u8; length];
--            if unsafe {
--                libc::sysctl(
--                    mib.as_mut_ptr(),
--                    3,
--                    bytes.as_mut_ptr().cast(),
--                    &mut length,
--                    std::ptr::null_mut(),
--                    0,
--                )
--            } != 0
--            {
--                return None;
--            }
--            bytes.truncate(length);
--            let count = i32::from_ne_bytes(bytes.get(..4)?.try_into().ok()?);
--            if !(1..=4096).contains(&count) {
--                return None;
--            }
--            let tail = bytes.get(4..)?;
--            let executable_end = tail.iter().position(|byte| *byte == 0)?;
--            let padding = tail.get(executable_end + 1..)?;
--            let start = padding.iter().position(|byte| *byte != 0)?;
--            let mut arguments = padding[start..].split(|byte| *byte == 0);
--            let argv: Vec<String> = arguments
--                .by_ref()
--                .take(count as usize)
--                .map(|word| std::str::from_utf8(word).map(str::to_owned))
--                .collect::<Result<_, _>>()
-+            let argv = process_argv(pid)?
-+                .into_iter()
-+                .map(String::from_utf8)
-+                .collect::<Result<Vec<_>, _>>()
-                 .ok()?;
- 
-             Some(super::ProcessArguments {
-```
-
-**File**: `src/process/mod.rs` (modified, +15/-0)
-```diff
-@@ -2228,6 +2228,21 @@ pub(crate) fn foreground_arguments(shell_pid: u32) -> Vec<ProcessArguments> {
-     }
- }
- 
-+/// The structured argv of `pid` on macOS, where `ps` flattens it. Linux callers
-+/// read `/proc/<pid>/cmdline` directly.
-+pub(crate) fn process_argv(pid: u32) -> Option<Vec<Vec<u8>>> {
-+    #[cfg(target_os = "macos")]
-+    {
-+        macos::process_argv(pid)
-+    }
-+
-+    #[cfg(not(target_os = "macos"))]
-+    {
-+        let _ = pid;
-+        None
-+    }
-+}
-+
- /// The parent pid and `argv[0]` of `pid`, or `None` when it cannot be read.
- pub fn parent_and_argv0(pid: u32) -> Option<(u32, String)> {
-     #[cfg(target_os = "linux")]
-```
-
-**File**: `src/server/peer.rs` (modified, +1/-6)
-```diff
-@@ -91,13 +91,8 @@ impl Drop for SocketLease {
- pub(super) async fn bind_private(
-     path: &std::path::Path,
- ) -> anyhow::Result<(OwnerUnixListener, SocketLease)> {
--    use std::os::unix::ffi::OsStrExt;
-     use std::os::unix::fs::{FileTypeExt, MetadataExt, PermissionsExt};
--    anyhow::ensure!(
--        path.as_os_str().as_bytes().len() < 104,
--        "Daemon Unix socket path is too long: {}",
--        path.display()
--    );
-+    crate::daemon::host_transport::ensure_socket_path_fits(path)?;
-     let parent = path
-         .parent()
-         .ok_or_else(|| anyhow::anyhow!("Daemon socket has no directory"))?;
-```
-
----
-
-### Incident Patch 2: `cbd14f34` (2026-11-29)
-**Commit Message**: fix(web): deflake four web tests with causal waits and a stale queue list guard (#6220)
-
-* fix(web): wait for fold correction before measuring opened card
-
-A fold commits before the transcript's ResizeObserver correction runs, so a
-one-shot boundingBox() read could land on a 209px transient. Measure only
-after the card's y is unchanged across two animation frames, then assert once.
+Addresses review on #6455.
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(web): wait for the initial pin before scrolling away in submit-repin spec
+* fix(ci): count only trusted guard results as current
 
-The spec only waited for the transcript to overflow, not for the initial
-stick-to-bottom pin. Under load scrollTop could still be 0, so the
-scrollTop = 0 write fired no scroll event, the pin was never dropped, and
-the later pin made the "not pinned" poll fail. Poll for the pin first.
+Addresses review on #6455.
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(web): keep a local queue edit when an older list response arrives
+* fix(ci): post a guard result when GitHub refuses a re-run for good
 
-A queue list issued before a local edit or removal could resolve after it
-and overwrite the optimistic row with the older server text. Count local
-queue mutations per session and re-list when one landed during a list.
-The live edit spec now waits for the daemon to h
+Addresses review on #6455.
 
-**File**: `web/src/components/__tests__/SuggestionsSetup.test.tsx` (modified, +1/-1)
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(ci): skip posting a guard result when the head moved during the reads
+
+Addresses review on #6455.
+
+Co-Authore
+
+**File**: `.github/scripts/self-merge-guard.cjs` (modified, +232/-44)
 ```diff
-@@ -115,7 +115,7 @@ describe("first-run hint", () => {
-     renderHint();
-     const hint = await screen.findByTestId("suggestions-hint");
-     expect(hint.textContent).toContain("based on your GitHub issues and PRs?");
--    expect(vi.mocked(reportFeatureUse).mock.calls).toEqual([["suggest_tip_shown"]]);
-+    await waitFor(() => expect(vi.mocked(reportFeatureUse).mock.calls).toEqual([["suggest_tip_shown"]]));
-     fireEvent.click(screen.getByTestId("suggestions-hint-open"));
-     expect(screen.getByTestId("suggestions-setup-sheet")).toBeTruthy();
-     expect(vi.mocked(reportFeatureUse).mock.calls).toEqual([
-```
-
-**File**: `web/src/hooks/useAcpSession.test.ts` (modified, +105/-4)
-```diff
-@@ -941,6 +941,8 @@ describe("server queue", () => {
-   let queuePostUncommitted: Promise<void> | null;
-   // Holds a DELETE of one row before it is applied.
-   let queueDeleteHeld: Promise<void> | null;
-+  // Holds a PATCH before it is applied.
-+  let queuePatchHeld: Promise<void> | null;
-   const row = (id: string, text: string, extra: Partial<ServerQueuedPrompt> = {}): ServerQueuedPrompt => ({
-     id,
-     seq: serverQueue.size,
-@@ -961,6 +963,7 @@ describe("server queue", () => {
-     deliveredOnPost = new Set();
-     queuePostUncommitted = null;
-     queueDeleteHeld = null;
-+    queuePatchHeld = null;
-     vi.mocked(reportAcpInteraction).mockClear();
-     vi.mocked(listServerQueue).mockClear();
-     calls = installAcpFakes(({ url, method, body }) => {
-@@ -990,10 +993,13 @@ describe("server queue", () => {
-           return queuePostHeld ? queuePostHeld.then(() => json(saved)) : json(saved);
-         }
-         if (method === "PATCH" && item) {
--          const existing = serverQueue.get(decodeURIComponent(item));
--          if (!existing) return new Response("queued prompt not found", { status: 404 });
--          existing.text = (JSON.parse(body!) as { text: string }).text;
--          return new Response(null, { status: 204 });
-+          const apply = () => {
-+            const existing = serverQueue.get(decodeURIComponent(item));
-+            if (!existing) return new Response("queued prompt not found", { status: 404 });
-+            existing.text = (JSON.parse(body!) as { text: string }).text;
-+            return new Response(null, { status: 204 });
-+          };
-+          return queuePatchHeld ? queuePatchHeld.then(apply) : apply();
-         }
-         if (method === "DELETE" && item && queueDeleteHeld) {
-           return queueDeleteHeld.then(() =>
-@@ -1132,6 +1138,101 @@ describe("server queue", () => {
-     hook.unmount();
-   });
+@@ -1,6 +1,11 @@
+ // Required check for every PR. The `main: review` ruleset lets SELF_MERGER
+-// skip approval as the merging user, whoever wrote the PR, so this check
+-// demands a code-owner approval unless the PR qualifies for the lane.
++// skip approval as the merging user, so the self-merge lane (a SELF_MERGER PR
++// with a fix, test or docs title) needs this check to stand in for review.
++// Outside the lane the check passes and the ordinary code-owner review rule
++// applies, except when SELF_MERGER enqueues the PR, the PR changes CI or the
++// guard, or its file list is truncated: the merge_group run executes the PR's
++// own workflow files and the bypass would let it merge unapproved, so the
++// approval is required. Inside the lane, the check lists what is missing.
+ const fs = require('node:fs');
  
-+  it.each([
-+    ["edit", (acp: ReturnType<typeof useAcpSession>) => acp.editQueuedPrompt("q1", "edited"), ["edited"]],
-+    ["removal", (acp: ReturnType<typeof useAcpSession>) => acp.removeQueuedPrompt("q1"), []],
-+  ])("keeps a local queue %s when a list issued before it resolves after it", async (_name, mutate, expected) => {
-+    const id = "sess-stale-list";
-+    serverQueue.set("q1", row("q1", "original"));
-+    const hook = renderHook(({ polled }: { polled: number }) => useAcpSession(id, "running", null, null, polled), {
-+      wrapper: profileWrapper,
-+      initialProps: { polled: 0 },
-+    });
-+    await flushAsync();
-+    lastSocket().open();
-+    await waitFor(() => expect(hook.result.current.state.queuedPrompts.map((q) => q.text)).toEqual(["original"]));
-+
-+    // The list snapshots the queue when it is issued, then answers after the local mutation.
-+    const snapshot = [...serverQueue.values()].map((r) => ({ ...r }));
-+    const answer = Promise.withResolvers<ServerQueuedPrompt[]>();
-+    vi.mocked(listServerQueue).mockImplementationOnce(() => answer.promise);
-+    vi.mocked(listServerQueue).mockClear();
-+    hook.rerender({ polled: 1 });
-+    await waitFor(() => expect(listServerQueue).toHaveBeenCalledTimes(1));
-+
-+    act(() => mutate(hook.result.current));
-+    await waitFor(() => expect(calls.some((c) => c.method === (expected.length ? "PATCH" : "DELETE"))).toBe(true));
-+    await act(async () => {
-+      answer.resolve(snapshot);
-+      await answer.promise;
-+    });
-+    await flushAsync();
-+
-+    expect(hook.result.current.state.queuedPrompts.map((q) => q.text)).toEqual(expected);
-+    hook.unmount();
-+  });
-+
-+  it.each([
-+    ["edit", (acp: ReturnType<typeof useAcpSession>) => acp.editQueuedPrompt("q1", "edited"), ["edited"]],
-+    ["removal", (acp: ReturnType<typeof useAcpSession>) => acp.removeQueuedPrompt("q1"), []],
-+  ])("re-lists after a pending %s commits when a list resolved before it", async (_name, mutate, expected) => {
-+    const id = "sess-pending-write";
-+    serverQueue.set("q1", row("q1", "original"));
-+    const hook = renderHook(({ polled }: { polled: number }) => useAcpSession(id, "running", null, null, polled), {
-+      wrapper: profileWrapper,
-+      initialProps: { polled: 0 },
-+    });
-+    await flushAsync();
-+    lastSocket().open();
-+    await waitFor(() => expect(hook.result.current.state.queuedPrompts.map((q) => q.text)).toEqual(["original"]));
-+
-+    // The write is held uncommitted while a list that started after its issue resolves with the old rows.
-+    const commit = Promise.withResolvers<void>();
-+    if (expected.length) queuePatchHeld = commit.promise;
-+    else queueDeleteHeld = commit.promise;
-+    act(() => mutate(hook.result.current));
-+    await waitFor(() => expect(calls.some((c) => c.method === (expected.length ? "PATCH" : "DELETE"))).toBe(true));
-+    const snapshot = [...serverQueue.values()].map((r) => ({ ...r }));
-+    vi.mocked(listServerQueue).mockImplementationOnce(async () => snapshot);
-+    vi.mocked(listServerQueue).mockClear();
-+    hook.rerender({ polled: 1 });
-+    await waitFor(() => e
-```
-
-**File**: `web/src/hooks/useAcpSession.ts` (modified, +40/-4)
-```diff
-@@ -24,6 +24,7 @@ import {
-   removeServerQueuedPrompt,
-   reportAcpInteraction,
-   setSessionSnooze,
-+  type ServerQueuedPrompt,
- } from "../lib/api";
- import { classifyResolveResponse, reducer, type Action } from "./acpSession/reducer";
- import { ACP_MAX_RETRIES, useAcpConnection } from "./acpSession/useAcpConnection";
-@@ -251,6 +252,30 @@ function markQueuedEdited(sessionId: string, id: string, text: string): void {
-   queuePosts.get(sessionId)?.edited.set(id, text);
+ const SELF_MERGER = 'Seluj78';
+@@ -14,6 +19,10 @@ const LANE_EXCLUDED_TEAMS = ['@agent-of-empires/protected', '@agent-of-empires/r
+ // configs decide what the required bot reviews look at.
+ const GUARDED_PATHS = ['.github/workflows/self-merge-guard', '.github/scripts/self-merge-guard',
+   '.github/rulesets/', '.github/CODEOWNERS', '.coderabbit.yaml', '.tessl-code-review.yml'];
++const RELAY_NAME = 'Self-merge guard relay';
++const ACTIONS_APP_ID = 15368;
++// Marks results the rerun workflow posts for heads without a guard job.
++const POSTED_ID = 'self-merge-guard-posted';
+ const RERUN_DEADLINE_MS = 4 * 60 * 1000;
+ const RERUN_POLL_MS = 10 * 1000;
+ const DECISIONS = ['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'];
+@@ -50,9 +59,17 @@ function ownersOf(codeowners, path) {
+   return owners;
  }
  
-+// Counts local queue edits and removals, bumped at issue and again when the server call settles.
-+// One monotonic counter, not per session: another session's bump only costs a spare re-list.
-+let queueMutations = 0;
++const inLane = (author, title) => author === SELF_MERGER && LANE_TITLE.test(title);
 +
-+function bumpQueueMutations(): void {
-+  queueMutations += 1;
-+}
-+
-+// In-flight edit and removal requests per session; a list waits only for its own session's,
-+// so it never snapshots uncommitted state and another session's write never delays it.
-+const queueWrites = new Map<string, Set<Promise<unknown>>>();
-+
-+function trackQueueWrite(sessionId: string, write: Promise<unknown>): void {
-+  const tracked: Promise<unknown> = write.finally(() => {
-+    const writes = queueWrites.get(sessionId);
-+    writes?.delete(tracked);
-+    if (!writes?.size) queueWrites.delete(sessionId);
-+    bumpQueueMutations();
-+  });
-+  let writes = queueWrites.get(sessionId);
-+  if (!writes) queueWrites.set(sessionId, (writes = new Set()));
-+  writes.add(tracked);
-+}
-+
- /** Waits before re-listing after a failed queue list; then the next poll change or turn retries. */
- const QUEUE_LIST_RETRY_MS = [2000, 5000, 15000];
- 
-@@ -559,8 +584,17 @@ export function useAcpSession(
-     void (async () => {
-       await migrated;
-       for (const delay of [...QUEUE_LIST_RETRY_MS, null]) {
--        const rows = await listServerQueue(sessionId);
--        if (cancelled) return;
-+        let rows: ServerQueuedPrompt[] | null;
-+        let mutations: number;
-+        do {
-+          mutations = queueMutations;
-+          rows = await listServerQueue(sessionId);
-+          if (cancelled) return;
-+          const pending = queueWrites.get(sessionId);
-+          if (pending?.size) await Promise.allSettled([...pending]);
-+          if (cancelled) return;
-+          // A list that overlapped a local edit or removal would overwrite it; list again.
-+        } while (rows !== null && queueMutations !== mutations);
-         if (rows !== null) {
-           queueListedRef.current = true;
-           dispatch({ kind: "hydrate_server_queue", rows });
-@@ -586,7 +620,8 @@ export function useAcpSession(
-       dispatch({ kind: "dequeue_prompt", id });
-       if (!sessionId) return;
-       markQueuedRemoved(sessionId, [id]);
--      void removeServerQueuedPrompt(sessionId, id);
-+      bumpQueueMutations();
-+      trackQueueWrite(sessionId, removeServerQueuedPrompt(sessionId, id));
-     },
-     [sessionId],
-   );
-@@ -596,7 +631,8 @@ export function useAcpSession(
-       dispatch({ kind: "edit_queued_prompt", id, text });
-       if (!sessionId) return;
-       markQueuedEdited(sessionId, id, text);
--      void editServerQueuedPrompt(sessionId, id, text);
-+      bumpQueueMutations();
-+      trackQueueWrite(sessionId, editServerQueuedPrompt(sessionId, id, text));
-     },
-     [sessionId],
-   );
-```
-
-**File**: `web/src/hooks/useDiffFiles.test.ts` (modified, +25/-0)
-```diff
-@@ -72,6 +72,31 @@ describe("useDiffFiles", () => {
-     expect(mockReportSeen).not.toHaveBeenCalled();
-   });
- 
-+  it("reports diff_panel as soon as the panel opens, without waiting for a poll", async () => {
-+    mockGetFiles.mockResolvedValue(resp());
-+    const { rerender } = renderHook(({ on }) => useDiffFiles("s1", on), { initialProps: { on: false } });
-+    await waitFor(() => expect(mockGetFiles).toHaveBeenCalledTimes(1));
-+    await act(async () => {});
-+    expect(mockReportSeen).not.toHaveBeenCalled();
-+
-+    rerender({ on: true });
-+    await waitFor(() => expect(mockReportSeen.mock.calls).toEqual([["diff_panel"]]));
-+    expect(mockGetFiles).toHaveBeenCalledTimes(2);
-+  });
-+
-+  it("lets a load already in flight report when the panel opens, instead of superseding it", async () => {
-+    let finish: (r: RichDiffFilesResponse) => void = () => {};
-+    mockGetFiles.mockReturnValueOnce(new Promise((r) => (finish = r)));
-+    const { rerender, result } = renderHook(({ on }) => useDiffFiles("s1", on), { initialProps: { on: false } });
-+    await waitFor(() => expect(mockGetFiles).toHaveBeenCalledTimes(1));
-+
-+    rerender({ on: true });
-+    await act(async () => finish(resp()));
-+    await waitFor(() => expect(result.current.revision).toBe(1));
-+    expect(mockGetFiles).toHaveBeenCalledTimes(1);
-+    expect(mockReportSeen.mock.calls).toEqual([["diff_panel"]]);
-+  });
-+
-   it("keeps revision 0 on a null response, but counts an empty list", async () => {
-     mockGetFiles.mockResolvedValue(null);
-     const { result } = renderHook(() => useDiffFiles("s1", true));
-```
-
-**File**: `web/src/hooks/useDiffFiles.ts` (modified, +19/-1)
-```diff
-@@ -31,6 +31,7 @@ export function useDiffFiles(
-   const [revision, setRevision] = useState(0);
-   const lastFingerprintRef = useRef("");
-   const requestIdRef = useRef(0);
-+  const pendingRef = useRef(0);
-   const currentSessionIdRef = useRef(sessionId);
-   const diffPanelSeenForRef = useRef<string | null>(null);
-   const enabledRef = useLatestRef(enabled);
-@@ -41,7 +42,13 @@ export function useDiffFiles(
-     if (capturedSessionId !== currentSessionIdRef.current) return;
-     const reqId = ++requestIdRef.current;
-     const shown = requestedScope;
--    const resp = await getSessionDiffFiles(capturedSessionId, shown);
-+    pendingRef.current += 1;
-+    let resp: Awaited<ReturnType<typeof getSessionDiffFiles>>;
-+    try {
-+      resp = await getSessionDiffFiles(capturedSessionId, shown);
-+    } finally {
-+      pendingRef.current -= 1;
-+    }
-     if (reqId !== requestIdRef.current || capturedSessionId !== currentSessionIdRef.current) return;
-     if (resp) {
-       // Include bases and warning: a base change can leave the file list identical (#3329).
-@@ -96,6 +103,17 @@ export function useDiffFiles(
-     return () => clearTimeout(timer);
-   }, [sessionId, fetchFiles]);
- 
-+  // Opening the panel fetches at once, so diff_panel reports now rather than on the next poll tick.
-+  // A request already in flight reads `enabled` when it lands, so a second one would only supersede it.
-+  const wasEnabledRef = useRef(enabled);
-+  useEffect(() => {
-+    const opened = enabled && !wasEnabledRef.current;
-+    wasEnabledRef.current = enabled;
-+    // Reacts to the panel opening, which no handler in this hook observes.
-+    // eslint-disable-next-line react-you-might-not-need-an-effect/no-event-handler
-+    if (opened && sessionId && pendingRef.current === 0) void fetchFiles();
-+  }, [enabled, sessionId, fetchFiles]);
-+
-   useEffect(() => {
-     if (!enabled || !sessionId) return;
-     const id = setInterval(() => void fetchFiles(), POLL_INTERVAL);
-```
-
-**File**: `web/tests/acp-mobile-jump-to-bottom.spec.ts` (modified, +3/-8)
-```diff
-@@ -7,6 +7,7 @@ import {
-   stopped,
-   waitForComposerConnected,
- } from "./helpers/acpMock";
-+import { waitForInitialPin } from "./helpers/pin";
- 
- // Only a real wheel or touch gesture drops stick-to-bottom, so dispatch one before scrolling.
- async function userScroll(viewport: Locator, top: number) {
-@@ -16,12 +17,6 @@ async function userScroll(viewport: Locator, top: number) {
-   }, top);
- }
- 
--async function waitForInitialPin(viewport: Locator) {
--  await expect
--    .poll(() => viewport.evaluate((el) => el.scrollTop > 0 && el.scrollHeight - el.clientHeight - el.scrollTop <= 1))
--    .toBe(true);
--}
+ // Pure decision over gathered facts; returns the failed conditions.
+ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, unresolvedThreads, files, listedFiles,
+-  changedFiles, codeowners }) {
++  changedFiles, codeowners, enqueuer }) {
++  const lane = inLane(author, title);
++  // The files API stops at 3000 entries; an unseen path could be protected.
++  const truncated = listedFiles < changedFiles;
++  const gatePath = lane ? undefined : files.find(p =>
++    p.startsWith('.github/workflows/') || GUARDED_PATHS.some(g => p.startsWith(g)));
++  if (!lane && enqueuer !== SELF_MERGER && !gatePath && !truncated) return [];
+   const decisions = latestBy(reviews, r => DECISIONS.includes(r.state) && r.user?.type === 'User');
+   const failures = decisions
+     .filter(r => r.state === 'CHANGES_REQUESTED')
+@@ -61,13 +78,13 @@ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, un
+     r.state === 'APPROVED' && r.commit_id === headSha && r.user.login !== author &&
+     writers.has(r.user.login));
+   if (approved) return failures;
 -
- // On a coarse pointer a jump-to-latest button appears while scrolled up.
- test.use({ ...devices["iPhone 13"] });
+-  if (author !== SELF_MERGER) {
+-    return [...failures, `needs a code-owner approval from a writer on head ${headSha}`];
+-  }
+-  if (!LANE_TITLE.test(title)) {
+-    failures.push(`title "${title}" is not a fix, test or docs conventional title`);
++  if (!lane) {
++    return [...failures,
++      ...gatePath ? [`${gatePath} changes CI or the guard and needs a code-owner approval`] : [],
++      ...truncated ? [`only ${listedFiles} of ${changedFiles} changed files could be listed`] : [],
++      `needs a code-owner approval from a writer on head ${headSha}`];
+   }
++
+   for (const bot of BOT_REVIEWERS) {
+     const [latest] = latestBy(reviews, r => r.user?.login === bot && r.commit_id === headSha);
+     if (!['COMMENTED', 'APPROVED'].includes(latest?.state)) {
+@@ -77,8 +94,7 @@ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, un
+   if (unresolvedThreads > 0) {
+     failures.push(`${unresolvedThreads} review thread(s) unresolved`);
+   }
+-  // The files API stops at 3000 entries; an unseen path could be protected.
+-  if (listedFiles < changedFiles) {
++  if (truncated) {
+     failures.push(`only ${listedFiles} of ${changedFiles} changed files could be listed`);
+   }
+   for (const path of files) {
+@@ -121,16 +137,8 @@ async function reviewState(github, context, number) {
+   return { reviewDecision, unresolvedThreads };
+ }
  
-@@ -41,7 +36,7 @@ test.describe("mobile jump-to-bottom", () => {
-     await expect(button).toBeHidden();
- 
-     const readingTop = 240;
--    await waitForInitialPin(viewport);
-+    await waitForInitialPin(viewport, "transcript line 119");
-     await userScroll(viewport, readingTop);
-     await expect(button).toBeVisible();
-     await expect.poll(() => viewport.evaluate((el) => el.scrollTop)).toBe(readingTop);
-@@ -73,7 +68,7 @@ test.describe("mobile jump-to-bottom", () => {
-     const viewport = page.getByTestId("acp-viewport");
-     const button = page.getByTestId("acp-jump-to-bottom");
-     const distanceToBottom = () => viewport.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
--    await waitForInitialPin(viewport);
-+    await waitForInitialPin(viewport, "History 119.");
-     await userScroll(viewport, 0);
-     await expect(button).toBeVisible();
-     await observeFor(page, 300, async () => {
+-// `codeowners` defaults to the trusted base checkout's copy.
+-async function run({ github, context, core, codeowners = fs.readFileSync('.github/CODEOWNERS', 'utf8') }) {
+-  const number = context.eventName === 'merge_group'
+-    ? queuedPr(context.payload.merge_group.head_ref)
+-    : context.payload.pull_request.number;
+-  if (number === null) {
+-    core.setFailed(`Unrecognized merge group ref ${context.payload.merge_group.head_ref}`);
+-    return;
+-  }
+-  // Read live state: a re-run reuses the original event payload.
++// Evaluates PR `number` from live state; a re-run reuses the original payload.
++async function check(github, context, number, codeowners, enqueuer) {
+   const params = { ...context.repo, pull_number: number, per_page: 100 };
+   const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_numbe
 ```
 
-**File**: `web/tests/acp-structured-view.spec.ts` (modified, +30/-4)
+**File**: `.github/scripts/self-merge-guard.test.cjs` (modified, +206/-49)
 ```diff
-@@ -19,6 +19,9 @@ import { iPhone13 } from "./helpers/viewports";
- const composerBox = (page: Page) => page.getByRole("textbox", { name: /Send a message/i });
- const acpViewport = (page: Page) => page.getByTestId("acp-viewport");
- 
-+// A frame is ~16ms at 60fps, so this caps a stability wait near 10s.
-+const MAX_STABLE_FRAMES = 600;
-+
- /** The element's horizontal overflow, in px. */
- const overflowX = (locator: Locator) =>
-   locator.evaluate((el) => (el as HTMLElement).scrollWidth - (el as HTMLElement).clientWidth);
-@@ -504,6 +507,29 @@ test.describe("tool run folding", () => {
-       })
-       .toBe(px);
- 
-+  // Resolves with the locator's y once it is unchanged across two frames. A fold commits before the
-+  // transcript's resize correction runs, so a one-shot read can land on the transient position.
-+  const settledY = (locator: Locator) =>
-+    locator.evaluate(
-+      (el, maxFrames) =>
-+        new Promise<number>((resolve, reject) => {
-+          let last = Number.NaN;
-+          let frames = 0;
-+          const sample = () => {
-+            const y = el.getBoundingClientRect().y;
-+            if (y === last) resolve(y);
-+            else if (++frames > maxFrames)
-+              reject(new Error(`y not stable after ${maxFrames} frames: y=${y}, last=${last}`));
-+            else {
-+              last = y;
-+              requestAnimationFrame(() => requestAnimationFrame(sample));
-+            }
-+          };
-+          sample();
-+        }),
-+      MAX_STABLE_FRAMES,
-+    );
-+
-   // An unfinished turn: the agent is busy, so its trailing run may still grow.
-   const liveTurn = { UserPromptSent: { text: "go", prompt_id: "p-fold" } };
- 
-@@ -767,12 +793,12 @@ test.describe("tool run folding", () => {
-     await expect(page.getByText("3 actions")).toBeVisible();
- 
-     await expect(opened).toContainText("line 1");
--    const after = await opened.boundingBox();
-+    const after = await settledY(opened);
- 
--    expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(1);
-+    expect(Math.abs(after - before!.y)).toBeLessThanOrEqual(1);
-     await expect(page.getByText("After 60.", { exact: true })).toBeVisible({ timeout: 10_000 });
--    const afterText = await opened.boundingBox();
--    expect(Math.abs(afterText!.y - after!.y)).toBeLessThanOrEqual(1);
-+    const afterText = await settledY(opened);
-+    expect(Math.abs(afterText - after)).toBeLessThanOrEqual(1);
-   });
- 
-   // The fold lands while following the bottom. Anchors it left behind must not
+@@ -43,12 +43,17 @@ test('evaluate', () => {
+     { name: 'scoped test passes', facts: { title: 'test(e2e): x' }, failures: 0 },
+     { name: 'docs passes', facts: { title: 'docs: x' }, failures: 0 },
+     { name: 'scoped docs passes', facts: { title: 'docs(cli): x' }, failures: 0 },
+-    { name: 'breaking fix fails', facts: { title: 'fix!: x' }, failures: 1 },
+-    { name: 'breaking scoped test fails', facts: { title: 'test(e2e)!: x' }, failures: 1 },
+-    { name: 'breaking docs fails', facts: { title: 'docs!: x' }, failures: 1 },
+-    { name: 'non-lane type fails', facts: { title: 'feat: x' }, failures: 1 },
+-    { name: 'prefix lookalike fails', facts: { title: 'fixup: x' }, failures: 1 },
+-    { name: 'other lookalikes fail', facts: { title: 'tests: x' }, failures: 1 },
++    { name: 'breaking fix is outside the lane', facts: { title: 'fix!: x', reviews: [] }, failures: 0 },
++    { name: 'breaking scoped test is outside the lane', facts: { title: 'test(e2e)!: x', reviews: [] }, failures: 0 },
++    { name: 'breaking docs is outside the lane', facts: { title: 'docs!: x', reviews: [] }, failures: 0 },
++    { name: 'non-lane type passes', facts: { title: 'feat: x', reviews: [] }, failures: 0 },
++    { name: 'prefix lookalike passes', facts: { title: 'fixup: x', reviews: [] }, failures: 0 },
++    { name: 'other lookalikes pass', facts: { title: 'tests: x', reviews: [] }, failures: 0 },
++    { name: 'non-lane with changes requested and no approval passes',
++      facts: { title: 'feat: x', reviews: [review('carol', 'CHANGES_REQUESTED')], unresolvedThreads: 2, files: ['Cargo.toml'] },
++      failures: 0 },
++    { name: 'lane PR missing a bot review fails with the bot named',
++      facts: { reviews: [bots[0]] }, failures: 1, message: /tessl-reviewer\[bot\] has no standing review/ },
+     { name: 'stale bot review fails', facts: { reviews: [bots[0], review('tessl-reviewer[bot]', 'COMMENTED', old)] }, failures: 1 },
+     { name: 'dismissed bot review fails', facts: { reviews: [bots[0], review('tessl-reviewer[bot]', 'DISMISSED')] }, failures: 1 },
+     { name: 'bot changes requested fails', facts: { reviews: [bots[0], bots[1], review('tessl-reviewer[bot]', 'CHANGES_REQUESTED')] }, failures: 1 },
+@@ -63,29 +68,54 @@ test('evaluate', () => {
+     { name: 'truncated file list fails', facts: { listedFiles: 3000, changedFiles: 3001 }, failures: 1 },
+     { name: 'approval passes a truncated file list',
+       facts: { ...approval, listedFiles: 3000, changedFiles: 3001 }, failures: 0 },
+-    { name: 'approval passes non-lane title, threads and protected paths',
+-      facts: { ...approval, title: 'feat: x', unresolvedThreads: 3, files: ['Cargo.toml'] }, failures: 0 },
+-    { name: 'approval needs the ruleset decision', facts: { ...approval, title: 'feat: x', reviewDecision: 'REVIEW_REQUIRED' }, failures: 3 },
++    { name: 'approval passes threads and protected paths',
++      facts: { ...approval, unresolvedThreads: 3, files: ['Cargo.toml'] }, failures: 0 },
++    { name: 'approval needs the ruleset decision', facts: { ...approval, reviewDecision: 'REVIEW_REQUIRED' }, failures: 2 },
+     { name: 'approval on old head does not count',
+-      facts: { title: 'feat: x', reviewDecision: 'APPROVED', reviews: [...bots, review('alice', 'APPROVED', old)] }, failures: 1 },
++      facts: { reviewDecision: 'APPROVED', reviews: [review('alice', 'APPROVED', old)] }, failures: 2 },
+     { name: 'approval without write does not count',
+-      facts: { title: 'feat: x', reviewDecision: 'APPROVED', reviews: [...bots, review('bob', 'APPROVED')] }, failures: 1 },
++      facts: { reviewDecision: 'APPROVED', reviews: [review('bob', 'APPROVED')] }, failures: 2 },
+     { name: 'later changes requested overrides approval',
+-      facts: { title: 'feat: x', reviews: [...bots, review('alice', 'APPROVED'), review('alice', 'CHANGES_REQUESTED')] }, failures: 2 },
++      facts: { reviews: [...bots, review('alice', 'APPROVED'), review('alice', 'CHANGES_REQUESTED')] }, failures: 1 },
+     { name: 'later comment keeps approval',
+-      facts: { ...approval, title: 'feat: x', reviews: [review('alice', 'APPROVED'), review('alice', 'COMMENTED')] }, failures: 0 },
++      facts: { ...approval, reviews: [review('alice', 'APPROVED'), review('alice', 'COMMENTED')] }, failures: 0 },
+     { name: 'approval still fails on another changes request',
+       facts: { ...approval, reviews: [review('alice', 'APPROVED'), review('carol', 'CHANGES_REQUESTED')] }, failures: 1 },
+-    { name: 'other author needs approval even on a lane PR', facts: { author: 'dave' }, failures: 1 },
++    { name: 'other author passes without approval', facts: { author: 'dave', reviews: [] }, failures: 0 },
+     { name: 'other author passes with approval', facts: { ...approval, author: 'dave' }, failures: 0 },
++    { name: 'self-merger enqueuing a non-lane PR needs approval',
++      facts: { author: 'dave', reviews: [], enqueuer: 'Seluj78' }, failures: 1, message: /code-owner approval/ },
++    {
 ```
 
-**File**: `web/tests/acp-submit-repin.spec.ts` (modified, +2/-0)
+**File**: `.github/workflows/self-merge-guard-relay.yml` (modified, +4/-2)
 ```diff
-@@ -6,6 +6,7 @@ import {
-   stopped,
-   waitForComposerConnected,
- } from "./helpers/acpMock";
-+import { waitForInitialPin } from "./helpers/pin";
+@@ -1,7 +1,9 @@
+ name: Self-merge guard relay
  
- // User story (#3993): on a desktop browser the reader is no longer stuck to the
- // bottom (they scrolled up, or a growing composer dropped the pin). Sending a
-@@ -22,6 +23,7 @@ test("sending a prompt re-pins the transcript and follows the reply", async ({ p
-   const viewport = page.getByTestId("acp-viewport");
-   const isPinned = () => viewport.evaluate((el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 16);
-   await expect.poll(() => viewport.evaluate((el) => el.scrollHeight > el.clientHeight + 40)).toBe(true);
-+  await waitForInitialPin(viewport, "history line 119");
-   await viewport.evaluate((el) => {
-     el.dispatchEvent(new WheelEvent("wheel", { deltaY: -300, bubbles: true }));
-     el.scrollTop = 0;
+-# Review events run the PR's own workflow files, so this job does nothing.
+-# Its completion wakes self-merge-guard-rerun.yml on the default branch.
++# Review events run the workflow files of the PR's test merge commit, so this
++# job does nothing. Its completion wakes self-merge-guard-rerun.yml on the
++# default branch. A merge commit older than this file fires no relay; the
++# rerun workflow's sweep covers that.
+ 
+ on:
+   pull_request_review:
+```
+
+**File**: `.github/workflows/self-merge-guard-rerun.yml` (modified, +25/-4)
+```diff
+@@ -1,26 +1,47 @@
+ name: Self-merge guard rerun
+ 
++# Keeps a current Self-merge guard result on every open PR head; see rerun()
++# in .github/scripts/self-merge-guard.cjs. The sweep covers events that never
++# reach the relay, such as reviews on a PR whose test merge commit predates
++# the relay workflow.
++
+ on:
+   # Default-branch code only; reads no artifacts or PR code.
+   workflow_run: # zizmor: ignore[dangerous-triggers]
+-    workflows: [Self-merge guard relay]
++    workflows: [Self-merge guard relay, CI]
+     types: [completed]
++  schedule:
++    - cron: '*/20 * * * *'
+ 
+ permissions:
+   contents: read
+   actions: write
+-  checks: read
++  checks: write
++  pull-requests: read
+ 
+ jobs:
+   rerun:
+     name: Re-run self-merge guard
++    if: >-
++      github.event_name == 'schedule' ||
++      github.event.workflow_run.event == 'pull_request' ||
++      github.event.workflow_run.event == 'pull_request_review'
++    # One run at a time, so two posts or re-runs cannot race. Job level, so
++    # runs that skip the job never cancel a pending one. The queue keeps one
++    # pending run; the next sweep recovers a dropped one's head.
++    concurrency:
++      group: self-merge-guard-rerun
++      cancel-in-progress: false
+     runs-on: ubuntu-latest
+-    timeout-minutes: 5
++    timeout-minutes: 10
+     steps:
+       - uses: actions/checkout@v7.0.1
+         with:
+           persist-credentials: false
+-          sparse-checkout: .github/scripts
++          sparse-checkout-cone-mode: false
++          sparse-checkout: |
++            /.github/scripts/
++            /.github/CODEOWNERS
+       - uses: actions/github-script@v9.0.0
+         with:
+           script: |
+```
+
+**File**: `.github/workflows/self-merge-guard.yml` (modified, +6/-10)
+```diff
+@@ -1,14 +1,8 @@
+ name: Self-merge guard
+ 
+-# Required check; see .github/scripts/self-merge-guard.cjs. Review changes reach
+-# it through self-merge-guard-relay.yml and self-merge-guard-rerun.yml.
+-# Resolving or reopening a review thread fires no event: re-run this check
+-# after resolving the last one. A queued entry keeps its pass if a thread is
+-# reopened after it entered the queue.
+-#
+-# pull_request_target runs base-branch code, which reads the PR only through
+-# the API. merge_group runs the queued workflow file but loads the script and
+-# CODEOWNERS from the base; a PR touching either already fails at PR level.
++# Required check; rules are in .github/scripts/self-merge-guard.cjs. merge_group
++# runs the queued workflow file but loads the script and CODEOWNERS from the base.
++# Resolving a review thread fires no event: edit the PR or submit a review.
+ 
+ on:
+   pull_request_target: # zizmor: ignore[dangerous-triggers]
+@@ -19,9 +13,11 @@ permissions:
+   contents: read
+   pull-requests: read
+ 
++# A re-run joins this group, so only a first attempt may cancel others;
++# otherwise re-runs of two runs on one head cancel each other.
+ concurrency:
+   group: self-merge-guard-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha }}
+-  cancel-in-progress: true
++  cancel-in-progress: ${{ github.run_attempt == 1 }}
+ 
+ jobs:
+   guard:
+```
+
+**File**: `MAINTAINERS.md` (modified, +8/-2)
+```diff
+@@ -26,8 +26,14 @@ code-owner review. The author or the approver squash-merges it. No PR needs
+ never with `!`) without approval once the `Self-merge guard` check passes:
+ CodeRabbit and Tessl have reviewed the head, no review thread is open, no human
+ has requested changes, and no changed path belongs to the `protected` or
+-`release` team or configures CodeRabbit. Every other PR needs a code-owner approval on its head,
+-whoever merges it. Re-run the check after resolving the last thread. The
++`release` team or configures CodeRabbit. For a PR in that lane the check lists
++what is missing. For every other PR the check passes and says nothing about
++review: the code-owner rule above applies, whoever merges it. Two exceptions
++fail the check at PR level until a code owner approves: a PR that changes
++workflows or the guard (the merge queue runs the PR's own workflow files), and
++a PR whose changed-file list is truncated. A non-lane PR that @Seluj78 enqueues
++passes at PR level, and the merge queue rejects it without that approval. Resolving a thread fires no event, so after resolving the
++last one, edit the PR or submit a review to refresh the check. The
+ rulesets are versioned in [`.github/rulesets/`](.github/rulesets/). Required
+ checks live in `main-ci-and-queue.json` because @Seluj78 bypasses
+ `main-review.json`, so checks there would be bypassed too.
 ```
 
 ---
 
-### Incident Patch 3: `f50b15ce` (2026-11-29)
-**Commit Message**: fix(serve): check the Funnel port before restart and use CLI wording in --status (#6207)
+### Incident Patch 2: `27630916` (2026-12-02)
+**Commit Message**: fix(web): keep streaming code blocks out of highlight cache and document pending-prompt persistence (#6079)
 
-* fix(serve): check the Funnel port before stopping the daemon on restart
+* fix(web): keep streaming code blocks out of highlight cache and document pending-prompt persistence
 
-A restart with a Funnel port the tailnet does not allow stopped the
-running daemon first, then failed in the tunnel pre-flight and left the
-user with no daemon. Run the same port check before the stop, so the
-restart is refused with the existing error and the daemon keeps running.
+Partial code blocks streamed through Markdown previously inserted every chunk into the 64-entry highlightSnippet LRU, evicting cached history blocks.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+- Add an opt-out cache flag to highlightSnippet and pass cache: false from ShikiSyntaxHighlighter while Markdown is streaming (smooth=true), caching once complete.
+- Keep ShikiSyntaxHighlighter and HighlightedBlock fallback state in sync with cache hits so switching A (hit) -> B (hit) -> C (miss) renders B rather than stale A while C loads.
+- Call clearAcpCache() on logout and document the aoe:acp-pending:v1 / aoe:acp-pending-done:v1 localStorage persistence and cross-tab adoption in docs/development/internals/structured-view.md.
 
-* fix(serve): use CLI wording for the Funnel restart hint in --status
+Change-Id: Ib65b8f2b40eb2b0391775a97641013e4d11a678d
 
-`aoe serve --status` printed the TUI screen name ("Restart Remote
-Access") for a lost Funnel. The notice now takes the surface it is
-shown on, so the CLI names `aoe serve`. The `Funnel:` status line had
-no test; it is now built by a small function that one test covers.
+* test(web): keep code unchanged across smooth=true->false transition
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Change-Id: I48cf63b5cad92f2773ac8b5f828a256b708daeec
 
-* fix(serve): bound the restart Funnel preflight with a timeout
+* test(web): cover cached tool themes and sign-out cleanup
 
-The restart preflight awaited `tailscale status --json` with no deadline
-while holding the lifecycle transaction. A hung `tailscale` blocked the
-restart before the stop and every later lifecycle call. The preflight now
-gives up after the
+Exercise the last cached theme while a third theme is loading
 
-**File**: `src/cli/serve.rs` (modified, +60/-10)
+**File**: `docs/development/internals/structured-view.md` (modified, +3/-1)
 ```diff
-@@ -1105,20 +1105,41 @@ pub fn read_serve_funnel() -> crate::server::tunnel::FunnelReach {
-     }
- }
+@@ -155,7 +155,9 @@ cursor includes the maximum stored signed sequence rather than dropping it.
  
--/// The sentence Remote Access and `aoe serve --status` show while the Funnel URL is withdrawn.
--pub fn funnel_notice(reach: crate::server::tunnel::FunnelReach) -> Option<&'static str> {
-+/// Where a Funnel notice is shown, so the restart hint names that surface's own step.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub enum NoticeSurface {
-+    Tui,
-+    Cli,
-+}
-+
-+/// The sentence shown while the Funnel URL is withdrawn, worded for `surface`.
-+pub fn funnel_notice(
-+    reach: crate::server::tunnel::FunnelReach,
-+    surface: NoticeSurface,
-+) -> Option<&'static str> {
-     use crate::server::tunnel::FunnelReach;
--    match reach {
--        FunnelReach::Ours => None,
--        FunnelReach::Lost => Some(
-+    match (reach, surface) {
-+        (FunnelReach::Ours, _) => None,
-+        (FunnelReach::Lost, NoticeSurface::Tui) => Some(
-             "Tailscale Funnel now routes to another server. This dashboard is reachable from this machine only. Restart Remote Access once the other server stops.",
-         ),
--        FunnelReach::Unknown => Some(
-+        (FunnelReach::Lost, NoticeSurface::Cli) => Some(
-+            "Tailscale Funnel now routes to another server. This dashboard is reachable from this machine only. Restart `aoe serve` once the other server stops.",
-+        ),
-+        (FunnelReach::Unknown, _) => Some(
-             "Tailscale isn't answering, so the Funnel link is hidden until it does. This dashboard is reachable from this machine only for now.",
-         ),
-     }
- }
+ ## Persistence and the context primer
  
-+/// The `Funnel:` line of `aoe serve --status`, only for tailscale mode with a notice.
-+fn funnel_status_line(mode: &str, reach: crate::server::tunnel::FunnelReach) -> Option<String> {
-+    if mode != "tailscale" {
-+        return None;
-+    }
-+    funnel_notice(reach, NoticeSurface::Cli).map(|notice| format!("Funnel: {notice}"))
-+}
+-Transcripts persist in a SQLite event log. The web client mirrors each session's reduced state into `localStorage` (7-day expiry, full replay past the origin quota) so a reload hydrates instantly and fetches only the seq delta.
++Transcripts persist in a SQLite event log. The web client mirrors each session's reduced state into `localStorage` (`aoe:acp-state:v1:<sessionId>`, 7-day expiry, full replay past the origin quota) so a reload hydrates instantly and fetches only the seq delta.
 +
- fn read_serve_mode_label() -> Option<&'static str> {
-     let dir = crate::session::get_app_dir().ok()?;
-     let raw = std::fs::read_to_string(dir.join("serve.mode")).ok()?;
-@@ -2495,6 +2516,18 @@ async fn replay_managed_launch(
-         },
-     )?;
-     validate_launch_args(&launch.profile, &args).await?;
-+    // Refuse a disallowed Funnel port before the running Daemon is stopped.
-+    if let Some(port) = args.funnel_port {
-+        use crate::server::tunnel::{preflight_funnel_port, skips_tailscale, tailscale_probe};
-+        let skipped = skips_tailscale(
-+            args.no_tailscale,
-+            args.tunnel_name.as_deref(),
-+            args.tunnel_url.as_deref(),
-+        );
-+        if !skipped && tailscale_probe().await.use_funnel()? {
-+            preflight_funnel_port(port.number()).await?;
-+        }
-+    }
-     retain_rollback_launch(&transaction, &launch, predecessor_passphrase.as_deref())?;
++Unconfirmed queued prompts without attachments are persisted separately per row under `aoe:acp-pending:v1:<sessionId>:<rowId>` (7-day expiry; attachment rows are excluded to protect origin quota), while confirmed or removed rows write a terminal tombstone under `aoe:acp-pending-done:v1:<sessionId>:<rowId>` before deleting the pending entry. When a tab reloads or opens a session, `withStoredPendingRows` and `adoptPendingRows` merge active pending entries from other tabs and drop any legacy transcript copy that another tab already marked done, so edits never resurrect a confirmed or cancelled prompt. `clearAcpCache` removes all three key families (per session on session delete, and globally on logout).
  
-     if announce {
-@@ -2970,10 +3003,8 @@ fn print_local_status() -> Result<()> {
-     } else {
-         println!("URL:    (serve.url missing)");
-     }
--    if mode == "tailscale" {
--        if let Some(notice) = funnel_notice(read_serve_funnel()) {
--            println!("Funnel: {notice}");
--        }
-+    if let Some(line) = funnel_status_line(mode, read_serve_funnel()) {
-+        println!("{line}");
-     }
-     if let Some(p) = log_path {
-         println!("Log:    {}", p.display());
-@@ -3002,6 +3033,25 @@ pub fn cached_serve_mode_label() -> Option<&'static str> {
+ Native ACP HTTP history decodes each existing JSON replay page incrementally, with a fixed-size read buffer and no copy of the entire encoded body. Replay pages and individual events or rows may exceed 16 MiB; the generic daemon response decoder remains size-bounded. The native history decoder retains the 15-second body-read deadline, requires a complete valid document through EOF, and cancels a pending body read if its caller is dropped. Count-based paging and raw/rows cursor metadata are unchanged. This does not change the pre-existing WebSocket message limits.
  
- #[cfg(test)]
- mod tests {
-+    #[test]
-+    fn funnel_status_line_uses_cli_wording() {
-+        use crate::server::tunnel::FunnelReach;
-+        let lost = super::funnel_status_line("tailscale", FunnelReach::Lost).unwrap();
-+        assert!(lost.starts_with("Funnel: "));
-+        assert!(lost.contains("aoe serve"));
-+        assert!(!lost.contains("Remote Access"));
-+
-+        let unknown = super::funnel_status_line("tailscale", FunnelReach::Unknown).unwrap();
-+        assert!(unknown.starts_with("Funnel: Tailscale isn't answering"));
-+
-+        assert_eq!(
-+            super::funnel_status_line("tailscale", FunnelReach::Ours),
-+            None
-+        );
-+        assert_eq!(super::funnel_status_line("local", FunnelReach::Lost), None);
-+        assert_eq!(super::funnel_status_line("tunnel", FunnelReach::Lost), None);
-+    }
-+
-     #[tokio::test(start_paused = true)]
-     async fn daemon_readiness_outcomes() {
-         use std::os::unix::process::ExitStatusExt;
 ```
 
-**File**: `src/server/tunnel.rs` (modified, +94/-21)
+**File**: `web/src/App.tsx` (modified, +1/-0)
 ```diff
-@@ -251,27 +251,7 @@ impl TunnelHandle {
-         );
+@@ -437,6 +437,7 @@ export default function App() {
  
-         // Pre-flight 1.
--        let caps = match check_funnel_capability(program).await {
--            Ok(caps) => {
--                if let Some(allowed) = funnel_port_refusal(&caps, https_port) {
--                    anyhow::bail!(
--                        "this tailnet allows Tailscale Funnel only on {allowed}, not port \
--                         {https_port}. Pass a --funnel-port it allows, change the `funnel` nodeAttr \
--                         at https://login.tailscale.com/admin/acls/file, or pass --no-tailscale to \
--                         use Cloudflare."
--                    );
--                }
--                caps
--            }
--            Err(e) => {
--                debug!(reason = %e, "spawn_tailscale: funnel cap check failed");
--                anyhow::bail!(
--                    "Tailscale Funnel is not enabled for this tailnet. \
--                     Enable it at https://login.tailscale.com/admin/acls/file \
--                     (add `funnel` to nodeAttrs), or pass --no-tailscale to use Cloudflare."
--                );
--            }
--        };
-+        let caps = check_funnel_port(program, https_port).await?;
+   const handleLogout = async () => {
+     await logout();
++    clearAcpCache();
+     setLoginAuthenticated(false);
+   };
  
-         // Held until this start succeeds or its reset ends; the guard owns it, so it's released
-         // after the guard's own `off`. Another aoe daemon can't activate in between.
-@@ -1416,6 +1396,57 @@ fn funnel_preflight_on(
-     ))
+```
+
+**File**: `web/src/components/acp/Markdown.test.tsx` (modified, +67/-4)
+```diff
+@@ -11,8 +11,9 @@ import remarkGfm from "remark-gfm";
+ 
+ import type { FileRefSession } from "../../lib/fileRef";
+ 
+-const { shikiThemeRef } = vi.hoisted(() => ({
++const { shikiThemeRef, renderCodeInPrimitive } = vi.hoisted(() => ({
+   shikiThemeRef: { current: { theme: "vitesse-dark", appearance: "dark" } },
++  renderCodeInPrimitive: { current: null as { language: string; code: string } | null },
+ }));
+ 
+ vi.mock("../../hooks/useShikiTheme", () => ({
+@@ -48,11 +49,16 @@ vi.mock("@assistant-ui/react-markdown", () => ({
+       remarkPlugins: props.remarkPlugins ?? [],
+       components: props.components ?? {},
+     });
++    const SyntaxHighlighter = props.components?.SyntaxHighlighter;
+     return (
+       <div data-testid="markdown-primitive" className={props.className}>
+-        <ReactMarkdown remarkPlugins={props.remarkPlugins as never} components={props.components as never}>
+-          {text}
+-        </ReactMarkdown>
++        {renderCodeInPrimitive.current && SyntaxHighlighter ? (
++          <SyntaxHighlighter {...renderCodeInPrimitive.current} />
++        ) : (
++          <ReactMarkdown remarkPlugins={props.remarkPlugins as never} components={props.components as never}>
++            {text}
++          </ReactMarkdown>
++        )}
+       </div>
+     );
+   },
+@@ -319,6 +325,7 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
+     vi.mocked(peekHighlight).mockReset();
+     vi.mocked(peekHighlight).mockReturnValue(undefined);
+     shikiThemeRef.current = { theme: "vitesse-dark", appearance: "dark" };
++    renderCodeInPrimitive.current = null;
+   });
+ 
+   it("keeps a mount-time cache hit while an uncached theme is pending", async () => {
+@@ -348,6 +355,62 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
+     expect(container.textContent).not.toContain("theme A");
+   });
+ 
++  it("keeps the most recent cached theme (not an older mount-time theme) while a third theme is pending", async () => {
++    vi.mocked(peekHighlight).mockImplementation((_code, opts) => {
++      if (opts?.theme === "vitesse-dark") return '<pre class="shiki">theme A</pre>';
++      if (opts?.theme === "github-dark") return '<pre class="shiki">theme B</pre>';
++      return undefined;
++    });
++    const pending = Promise.withResolvers<string | null>();
++    const started = Promise.withResolvers<void>();
++    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
++      started.resolve();
++      return pending.promise;
++    });
++    const Comp = getSyntaxHighlighter();
++
++    const { container, rerender } = render(<Comp language="rust" code="fn main() {}" />);
++    expect(container.textContent).toContain("theme A");
++
++    shikiThemeRef.current = { theme: "github-dark", appearance: "dark" };
++    rerender(<Comp language="rust" code="fn main() {}" />);
++    expect(container.textContent).toContain("theme B");
++
++    shikiThemeRef.current = { theme: "vitesse-light", appearance: "light" };
++    rerender(<Comp language="rust" code="fn main() {}" />);
++    await started.promise;
++    expect(container.textContent).toContain("theme B");
++    expect(container.textContent).not.toContain("theme A");
++
++    pending.resolve('<pre class="shiki">theme C</pre>');
++    await waitFor(() => {
++      expect(container.textContent).toContain("theme C");
++    });
++  });
++
++  it("skips cache insertion while streaming (smooth=true) and caches once complete", async () => {
++    renderCodeInPrimitive.current = { language: "rust", code: "fn main() {}" };
++    const { rerender } = render(<Markdown text="streaming" smooth />);
++    await waitFor(() => {
++      expect(highlightSnippet).toHaveBeenCalledWith("fn main() {}", {
++        langHint: "rust",
++        theme: "vitesse-dark",
++        appearance: "dark",
++        cache: false,
++      });
++    });
++
++    vi.mocked(highlightSnippet).mockClear();
++    rerender(<Markdown text="done" smooth={false} />);
++    await waitFor(() => {
++      expect(highlightSnippet).toHaveBeenCalledWith("fn main() {}", {
++        langHint: "rust",
++        theme: "vitesse-dark",
++        appearance: "dark",
++      });
++    });
++  });
++
+   it("clears highlighted output when a reused block transitions to unfenced text", async () => {
+     vi.mocked(highlightSnippet).mockResolvedValueOnce('<pre class="shiki">highlighted rust</pre>');
+     const Comp = getSyntaxHighlighter();
+```
+
+**File**: `web/src/components/acp/Markdown.tsx` (modified, +7/-2)
+```diff
+@@ -171,6 +171,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
+   // git treat the file as binary) so field concatenations cannot collide.
+   const inputKey = `${language ?? ""}\u0000${code}`;
+   const shiki = useShikiTheme();
++  const complete = useContext(TableSourceContext)?.complete ?? true;
+   // A cache hit renders highlighted on first paint, so a remounted block never flashes plain text.
+   const cached = useMemo(
+     () =>
+@@ -179,10 +180,13 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
+         : undefined,
+     [language, code, shiki.theme, shiki.appearance],
+   );
+-  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
++  // Kept in sync with cache hits so a later theme switch shows the latest rendered palette.
+   const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
+     cached !== undefined ? { key: inputKey, html: cached } : null,
+   );
++  if (cached !== undefined && (result?.key !== inputKey || result.html !== cached)) {
++    setResult({ key: inputKey, html: cached });
++  }
+   const [wrapped, toggleWrap] = useWrapState();
+ 
+   useEffect(() => {
+@@ -195,6 +199,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
+           langHint: language,
+           theme: shiki.theme,
+           appearance: shiki.appearance,
++          ...(complete ? {} : { cache: false }),
+         });
+         if (cancelled || !out) return;
+         setResult({ key: inputKey, html: out });
+@@ -205,7 +210,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
+     return () => {
+       cancelled = true;
+     };
+-  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached]);
++  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached, complete]);
+ 
+   const html = cached ?? (result && result.key === inputKey ? result.html : null);
+ 
+```
+
+**File**: `web/src/components/acp/ToolCardChrome.tsx` (modified, +4/-1)
+```diff
+@@ -346,10 +346,13 @@ export function HighlightedBlock({
+         : undefined,
+     [ansi, effectiveLang, shown, shiki.theme, shiki.appearance],
+   );
+-  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
++  // Kept in sync with cache hits so a later theme switch shows the latest rendered palette.
+   const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
+     cached !== undefined ? { key: inputKey, html: cached } : null,
+   );
++  if (cached !== undefined && (result?.key !== inputKey || result.html !== cached)) {
++    setResult({ key: inputKey, html: cached });
++  }
+ 
+   useEffect(() => {
+     if (ansi) return;
+```
+
+**File**: `web/src/components/acp/ToolCards.render.test.tsx` (modified, +38/-0)
+```diff
+@@ -1387,6 +1387,44 @@ describe("HighlightedBlock stale-content transitions (#3974)", () => {
+     expect(container.textContent).not.toContain("theme A");
+   });
+ 
++  it("keeps the second cached highlight while a third theme is pending", async () => {
++    const code = "fn main() {}";
++    const highlighted = (theme: string) => `<pre class="shiki" data-theme="${theme}">${code}</pre>`;
++    const cached = new Map([
++      ["dark-plus", highlighted("dark-plus")],
++      ["light-plus", highlighted("light-plus")],
++    ]);
++    vi.mocked(peekHighlight).mockImplementation((_code, { theme }) => cached.get(theme));
++
++    const { container, rerender } = render(readCard("/tmp/a.rs", code));
++    fireEvent.click(container.querySelector("button")!);
++    const renderedTheme = () => container.querySelector("pre.shiki")?.getAttribute("data-theme");
++    expect(renderedTheme()).toBe("dark-plus");
++
++    shikiThemeRef.current = { theme: "light-plus", appearance: "light" };
++    rerender(readCard("/tmp/a.rs", code));
++    expect(renderedTheme()).toBe("light-plus");
++
++    const pending = Promise.withResolvers<string | null>();
++    const started = Promise.withResolvers<void>();
++    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
++      started.resolve();
++      return pending.promise;
++    });
++    shikiThemeRef.current = { theme: "github-dark", appearance: "dark" };
++    rerender(readCard("/tmp/a.rs", code));
++    await started.promise;
++    expect(highlightSnippet).toHaveBeenLastCalledWith(code, {
++      langHint: "rs",
++      theme: "github-dark",
++      appearance: "dark",
++    });
++    expect(renderedTheme()).toBe("light-plus");
++
++    pending.resolve(highlighted("github-dark"));
++    await waitFor(() => expect(renderedTheme()).toBe("github-dark"));
++  });
++
+   it("clears highlighted output when a reused read card's file becomes extensionless", async () => {
+     vi.mocked(highlightSnippet).mockResolvedValueOnce('<pre class="shiki">highlighted rust</pre>');
+ 
+```
+
+**File**: `web/src/lib/snippetHighlighter.test.ts` (modified, +11/-0)
+```diff
+@@ -167,4 +167,15 @@ describe("highlight cache", () => {
+     expect(peekHighlight("fill0", opts)).toBeUndefined();
+     expect(peekHighlight("overflow", opts)).toBeDefined();
+   });
++
++  it("does not insert or evict entries when cache is false (streaming chunks)", async () => {
++    await highlightSnippet("history-block", opts);
++    for (let i = 0; i < 80; i++) {
++      const partial = `const chunk = ${i};`;
++      const html = await highlightSnippet(partial, { ...opts, cache: false });
++      expect(html).toContain(partial);
++      expect(peekHighlight(partial, opts)).toBeUndefined();
++    }
++    expect(peekHighlight("history-block", opts)).toBeDefined();
++  });
+ });
+```
+
+**File**: `web/src/lib/snippetHighlighter.ts` (modified, +6/-2)
+```diff
+@@ -92,6 +92,8 @@ interface SnippetHighlightOpts {
+   langHint: string;
+   theme: string;
+   appearance?: "dark" | "light";
++  /** Insert the result into the shared LRU cache (default true). Pass false for partial streaming chunks. */
++  cache?: boolean;
  }
  
-+/// Refuse a Funnel port the tailnet doesn't allow, or a tailnet without Funnel; returns the caps.
-+pub(crate) async fn check_funnel_port(
-+    program: &std::ffi::OsStr,
-+    https_port: u16,
-+) -> anyhow::Result<Vec<String>> {
-+    match check_funnel_capability(program).await {
-+        Ok(caps) => {
-+            if let Some(allowed) = funnel_port_refusal(&caps, https_port) {
-+                anyhow::bail!(
-+                    "this tailnet allows Tailscale Funnel only on {allowed}, not port \
-+                     {https_port}. Pass a --funnel-port it allows, change the `funnel` nodeAttr \
-+                     at https://login.tailscale.com/admin/acls/file, or pass --no-tailscale to \
-+                     use Cloudflare."
-+                );
-+            }
-+            Ok(caps)
-+        }
-+        Err(e) => {
-+            debug!(reason = %e, "check_funnel_port: funnel cap check failed");
-+            anyhow::bail!(
-+                "Tailscale Funnel is not enabled for this tailnet. \
-+                 Enable it at https://login.tailscale.com/admin/acls/file \
-+                 (add `funnel` to nodeAttrs), or pass --no-tailscale to use Cloudflare."
+ interface ResolvedSnippetHighlighter {
+@@ -144,8 +146,10 @@ export async function highlightSnippet(code: string, opts: SnippetHighlightOpts)
+   if (hit !== undefined) return hit;
+   const highlighter = await getSharedHighlighter({ themes: [resolved.theme], langs: [resolved.langId] });
+   const html = highlighter.codeToHtml(code, { lang: resolved.langId, theme: resolved.theme });
+-  highlightCache.set(resolved.key, html);
+-  if (highlightCache.size > HIGHLIGHT_CACHE_CAP) highlightCache.delete(highlightCache.keys().next().value!);
++  if (opts.cache !== false) {
++    highlightCache.set(resolved.key, html);
++    if (highlightCache.size > HIGHLIGHT_CACHE_CAP) highlightCache.delete(highlightCache.keys().next().value!);
++  }
+   return html;
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `59fc4bd9` (2026-12-02)
+**Commit Message**: security(serve): read the serve passphrase from stdin (#6461)
+
+* fix(serve): add --passphrase-stdin and warn on argv passphrase
+
+Fixes #6441
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* docs(serve): regenerate CLI reference for --passphrase-stdin
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(serve): read passphrase stdin and warn at the CLI edge, before the lifecycle lock
+
+resolve_launch ran under the daemon lifecycle lock, so an idle stdin blocked
+every lifecycle transition, and it is also reached by the TUI, where the argv
+warning was false. Move both into ServeArgs::take_cli_secrets, called once
+from main before lock_for_startup.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(serve): refuse a terminal stdin for --passphrase-stdin and strip one line ending
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* docs(serve): regenerate CLI reference for piped-only --passphrase-stdin
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(serve): keep a bare trailing CR in the stdin passphrase
+
+Only strip CR when it follows the LF line terminator, so a passphrase that
+ends in CR with no newline is read as given.
+
+Co-Authored-By: Claude
+
+**File**: `docs/cli/reference.md` (modified, +2/-1)
+```diff
+@@ -1861,8 +1861,9 @@ Start the aoe daemon: REST/WebSocket API, plus the web dashboard in builds that
+ * `--stop` — Stop a running daemon
+ * `--status` — Print the local daemon's PID, mode, URLs, and log path. With `AOE_DAEMON_URL` set, report the remote daemon's reachability and token state instead. Exits non-zero when no daemon is running. Useful for shell scripts that want to know whether a daemon is up without parsing `ps`.
+ 
+-   `--status` is read-only and incompatible with every flag that would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or the bind config of a fresh daemon (`--no-auth`, `--auth`, `--behind-proxy`, `--read-only`, `--passphrase`, `--port`, `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`, `--allowed-host`, `--allowed-origin`). Clap reports the misuse instead of silently ignoring the extras.
++   `--status` is read-only and incompatible with every flag that would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or the bind config of a fresh daemon (`--no-auth`, `--auth`, `--behind-proxy`, `--read-only`, `--passphrase`, `--passphrase-stdin`, `--port`, `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`, `--allowed-host`, `--allowed-origin`). Clap reports the misuse instead of silently ignoring the extras.
+ * `--passphrase <PASSPHRASE>` — Require a passphrase for login (second-factor auth). Can also be set via AOE_SERVE_PASSPHRASE environment variable
++* `--passphrase-stdin` — Read the passphrase from one line of piped stdin; a terminal is refused. Recommended over --passphrase, which is visible in shell history and process listings
+ * `--open` — Open the dashboard URL in the default browser during Daemon startup. Ignored in a build with no dashboard bundle, under --daemon or --remote, and whenever no browser the user could see is reachable: over SSH without a forwarded display, or on Linux/BSD with no display server. `BROWSER` overrides the check on platforms whose launcher reads it, which excludes macOS
+ * `--restart` — Restart the running managed daemon with its recorded policy. Missing credentials are rejected before stopping it
+ * `--rollback` — Restore the retained managed launch, including a core replaced by the dashboard
+```
+
+**File**: `docs/guides/web-dashboard.md` (modified, +5/-4)
+```diff
+@@ -121,7 +121,8 @@ In `--remote` and `--tailnet` modes the token rotates every four hours. Use `aoe
+ | `--port` | 8080 | Port to listen on |
+ | `--host` | 127.0.0.1 | Bind address; `0.0.0.0` for LAN/VPN access |
+ | `--auth` | `token` | `token` (URL token), `passphrase` (login wall only), `none` (requires `--behind-proxy` or `--tailnet`). `--no-auth` is an alias for `none` |
+-| `--passphrase` | | Passphrase for the login wall, also read from `AOE_SERVE_PASSPHRASE`. Valid with `--auth=token` and `--auth=passphrase` |
++| `--passphrase` | | Passphrase for the login wall, also read from `AOE_SERVE_PASSPHRASE`. Valid with `--auth=token` and `--auth=passphrase`. Visible in shell history and process listings; prefer `--passphrase-stdin` |
++| `--passphrase-stdin` | | Read the passphrase from one line of piped stdin; a terminal is refused. Conflicts with `--passphrase` |
+ | `--behind-proxy` | off | An external proxy terminates TLS: sets `; Secure` cookies and trusts `X-Forwarded-For` and `X-Forwarded-Proto` only from loopback peers. Spawns no tunnel and requires at least one `--allowed-host` |
+ | `--dangerously-allow-plaintext-remote` | off | Accept plain HTTP from non-loopback peers instead of answering `426`; see [Security](#security) |
+ | `--allowed-host` | | Extra `Host` the [DNS-rebinding gate](#dns-rebinding) accepts (repeatable) |
+@@ -133,7 +134,7 @@ In `--remote` and `--tailnet` modes the token rotates every four hours. Use `aoe
+ | `--read-only` | off | View terminals but send no keystrokes |
+ | `--daemon` / `--stop` | off | Fork to the background, or stop a running daemon |
+ 
+-`--auth=none` always requires `--behind-proxy` or `--tailnet`: a loopback TCP peer can be a sandbox container (Docker Desktop, OrbStack and Podman machine forward `host.docker.internal` to host `127.0.0.1`) or another local user, so it cannot be trusted as the owner. `--auth=passphrase` on a non-loopback bind requires `--behind-proxy` or `--tailnet`. Passphrase mode requires `--passphrase` or `AOE_SERVE_PASSPHRASE`; combining a passphrase with `--auth=none` is refused. Public `--remote` tunnels require both token auth and a passphrase and refuse reduced-auth modes. See [Authentication](#authentication).
++`--auth=none` always requires `--behind-proxy` or `--tailnet`: a loopback TCP peer can be a sandbox container (Docker Desktop, OrbStack and Podman machine forward `host.docker.internal` to host `127.0.0.1`) or another local user, so it cannot be trusted as the owner. `--auth=passphrase` on a non-loopback bind requires `--behind-proxy` or `--tailnet`. Passphrase mode requires `--passphrase`, `--passphrase-stdin`, or `AOE_SERVE_PASSPHRASE`; combining a passphrase with `--auth=none` is refused. Public `--remote` tunnels require both token auth and a passphrase and refuse reduced-auth modes. See [Authentication](#authentication).
+ 
+ ### CityHall client mode
+ 
+@@ -185,9 +186,9 @@ AoE refuses to start when port 443 has any Serve or Funnel config, or `tailscale
+ When TLS is terminated by an external proxy (Traefik, nginx, Caddy) forwarding to `aoe serve` on loopback (often through an SSH reverse tunnel), use `--behind-proxy` so cookies carry `; Secure` and the rate limiter keys by the real client IP:
+ 
+ ```bash
+-aoe serve \
++printf '%s\n' "$AOE_PASSPHRASE" | aoe serve \
+   --host 127.0.0.1 --port 42041 \
+-  --auth=passphrase --passphrase "$AOE_PASSPHRASE" \
++  --auth=passphrase --passphrase-stdin \
+   --behind-proxy \
+   --allowed-host aoe.example.com
+ ```
+```
+
+**File**: `src/cli/serve.rs` (modified, +125/-7)
+```diff
+@@ -3,6 +3,7 @@
+ use anyhow::{bail, Context, Result};
+ use clap::{Args, ValueEnum};
+ use std::future::Future;
++use std::io::IsTerminal;
+ use std::path::PathBuf;
+ use std::sync::Mutex;
+ 
+@@ -39,7 +40,7 @@ impl AuthMode {
+ #[derive(Args)]
+ pub struct ServeArgs {
+     /// Serve the private local API without opening TCP or a dashboard.
+-    #[arg(long, conflicts_with_all = ["remote", "tailnet", "behind_proxy", "port", "host", "auth", "no_auth", "open", "passphrase", "allowed_host", "allowed_origin"])]
++    #[arg(long, conflicts_with_all = ["remote", "tailnet", "behind_proxy", "port", "host", "auth", "no_auth", "open", "passphrase", "passphrase_stdin", "allowed_host", "allowed_origin"])]
+     pub core_only: bool,
+ 
+     /// Port to listen on. Falls back to the `AOE_SERVE_PORT` environment
+@@ -173,7 +174,7 @@ pub struct ServeArgs {
+     /// `--status` is read-only and incompatible with every flag that
+     /// would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or
+     /// the bind config of a fresh daemon (`--no-auth`, `--auth`,
+-    /// `--behind-proxy`, `--read-only`, `--passphrase`, `--port`,
++    /// `--behind-proxy`, `--read-only`, `--passphrase`, `--passphrase-stdin`, `--port`,
+     /// `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`,
+     /// `--allowed-host`, `--allowed-origin`).
+     /// Clap reports the misuse instead of silently ignoring the extras.
+@@ -182,7 +183,7 @@ pub struct ServeArgs {
+         conflicts_with_all = [
+             "stop", "daemon", "remote", "tailnet", "restart",
+             "no_auth", "auth", "behind_proxy", "dangerously_allow_plaintext_remote",
+-            "read_only", "cityhall", "passphrase", "port",
++            "read_only", "cityhall", "passphrase", "passphrase_stdin", "port",
+             "tunnel_name", "no_tailscale", "tunnel_url", "funnel_port", "open",
+             "allowed_host", "allowed_origin",
+         ],
+@@ -194,6 +195,12 @@ pub struct ServeArgs {
+     #[arg(long)]
+     pub passphrase: Option<String>,
+ 
++    /// Read the passphrase from one line of piped stdin; a terminal is refused.
++    /// Recommended over --passphrase, which is visible in shell history and
++    /// process listings.
++    #[arg(long, conflicts_with = "passphrase")]
++    pub passphrase_stdin: bool,
++
+     /// Open the dashboard URL in the default browser during Daemon startup.
+     /// Ignored in a build with no dashboard bundle, under --daemon or --remote,
+     /// and whenever no browser the user could see is reachable: over SSH
+@@ -218,7 +225,7 @@ pub struct ServeArgs {
+         conflicts_with_all = [
+             "stop", "status", "daemon", "daemon_child", "core_only", "remote", "tailnet", "rollback",
+             "no_auth", "auth", "behind_proxy", "dangerously_allow_plaintext_remote",
+-            "read_only", "cityhall", "passphrase", "port", "host",
++            "read_only", "cityhall", "passphrase", "passphrase_stdin", "port", "host",
+             "tunnel_name", "no_tailscale", "tunnel_url", "funnel_port", "open",
+             "allowed_host", "allowed_origin",
+         ],
+@@ -229,7 +236,7 @@ pub struct ServeArgs {
+     #[arg(long, conflicts_with_all = [
+         "stop", "status", "restart", "daemon", "daemon_child", "core_only",
+         "remote", "tailnet", "no_auth", "auth", "behind_proxy", "read_only", "cityhall",
+-        "passphrase", "port", "host", "tunnel_name", "no_tailscale",
++        "passphrase", "passphrase_stdin", "port", "host", "tunnel_name", "no_tailscale",
+         "tunnel_url", "funnel_port", "open", "allowed_host", "allowed_origin",
+     ])]
+     pub rollback: bool,
+@@ -242,6 +249,33 @@ enum LaunchMode {
+ }
+ 
+ impl ServeArgs {
++    /// Consume CLI-only secret inputs before any daemon lock is taken.
++    pub fn take_cli_secrets(&mut self) -> Result<()> {
++        if self.passphrase_stdin && std::io::stdin().is_terminal() {
++            bail!(
++                "--passphrase-stdin needs piped input (stdin is a terminal, so the passphrase \
++                 would be echoed); pipe it, e.g. `pass show aoe | aoe serve --passphrase-stdin`, \
++                 or set AOE_SERVE_PASSPHRASE"
 +            );
 +        }
-+    }
-+}
-+
-+/// `check_funnel_port` against the installed `tailscale`, for callers that only need the verdict.
-+pub(crate) async fn preflight_funnel_port(https_port: u16) -> anyhow::Result<()> {
-+    check_funnel_port_within(std::ffi::OsStr::new("tailscale"), https_port, PROBE_TIMEOUT).await
-+}
-+
-+/// `check_funnel_port` that gives up after `deadline`; dropping it kills the `tailscale` child.
-+async fn check_funnel_port_within(
-+    program: &std::ffi::OsStr,
-+    https_port: u16,
-+    deadline: std::time::Duration,
-+) -> anyhow::Result<()> {
-+    tokio::time::timeout(deadline, check_funnel_port(program, https_port))
-+        .await
-+        .map_err(|_| {
-+            anyhow::anyhow!(
-+                "`tailscale` didn't answer within {}s, so aoe couldn't check the Funnel port. \
-+                 The running daemon was left untouched.",
-+                deadline.as_secs_f32()
-+            )
-+        })?
-+        .map(|_| ())
-+}
-+
- const FUNNEL_CAP_PREFIX: &str = "https://tailscale.com/cap/funnel-ports";
- 
- /// Verify this node has the Funnel node-capability set in its ACL, and return its cap keys.
-@@ -3015,6 +3046,48 @@ esac
-         }
-     }
- 
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    async fn the_funnel_port_check_refuses_before_anything_starts() {
-+        use std::os::unix::fs::PermissionsExt;
-+        let dir = tempfile::tempdir().unwrap();
-+        let fake = dir.path().join("tailscale");
-+        let script = |body: &str| {
-+            std::fs::write(&fake, format!("#!/bin/sh\n{body}\n")).unwrap();
-+            std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
-+        };
-+        let status = format!(r#"{{"Self":{{"CapMap":{{"{FUNNEL_CAP_PREFIX}?ports=443":null}}}}}}"#);
-+        script(&format!("echo '{status}'"));
-+        let check = |port| check_funnel_port(fake.as_os_str(), port);
-+        assert_eq!(check(443).await.unwrap().len(), 1);
-+        let refused = check(8443).await.unwrap_err().to_string();
-+        assert!(
-+            refused.contains("allows Tailscale Funnel only on ports 443, not port 8443"),
-+            "{refused}"
-+        );
-+        script("exit 1");
-+        let off = check(443).await.unwrap_err().to_string();
-+        assert!(off.starts_with("Tailscale Funnel is not enabled"), "{off}");
++        if self.take_cli_secrets_from(std::io::stdin().lock())? {
++            eprintln!(
++                "Warning: --passphrase is visible in shell history and process listings. \
++                 Use --passphrase-stdin or AOE_SERVE_PASSPHRASE instead."
++            );
++        }
++        Ok(())
 +    }
 +
-+    #[cfg(unix)]
-+    #[toki
++    /// Returns whether the passphrase came from argv and deserves a warning.
++    fn take_cli_secrets_from(&mut self, input: impl std::io::BufRead) -> Result<bool> {
++        let from_argv = self.passphrase.is_some();
++        if std::mem::take(&mut self.passphrase_stdin) {
++            self.passphrase = Some(read_passphrase_line(input)?);
++        }
++        Ok(from_argv)
++    }
++
+     /// Fresh acquisition uses global service opt-ins; explicit serve and replay retain their mode.
+     fn resolve_launch(&mu
 ```
 
-**File**: `src/tui/dialogs/serve/render.rs` (modified, +8/-3)
+**File**: `src/main.rs` (modified, +4/-1)
 ```diff
-@@ -675,7 +675,7 @@ fn render_active(
-     frame.render_widget(Paragraph::new(Line::from(header_spans)), header_inner);
+@@ -425,7 +425,10 @@ async fn run(
+     let profile = cli.profile.unwrap_or_default();
  
-     let url = active_url.url.as_str();
--    let notice = crate::cli::serve::funnel_notice(*funnel);
-+    let notice = crate::cli::serve::funnel_notice(*funnel, crate::cli::serve::NoticeSurface::Tui);
-     let center = |line: Line<'static>| Paragraph::new(line).alignment(Alignment::Center);
-     let labeled = |label: &'static str, value: String, style: Style| {
-         center(Line::from(vec![
-@@ -1384,7 +1384,8 @@ mod tests {
-             for width in [60, 100] {
-                 let buf = draw_at(&view, width);
-                 let screen = text_in(&buf, buf.area);
--                let notice = crate::cli::serve::funnel_notice(reach);
-+                let notice =
-+                    crate::cli::serve::funnel_notice(reach, crate::cli::serve::NoticeSurface::Tui);
-                 if let Some(notice) = notice {
-                     assert!(screen.contains(notice), "{reach:?} at {width}: {screen}");
-                 }
-@@ -1421,7 +1422,11 @@ mod tests {
-             FunnelReach::Ours,
-             0,
-         ));
--        let notice = crate::cli::serve::funnel_notice(FunnelReach::Unknown).unwrap();
-+        let notice = crate::cli::serve::funnel_notice(
-+            FunnelReach::Unknown,
-+            crate::cli::serve::NoticeSurface::Tui,
-+        )
-+        .unwrap();
-         for width in [60, 100] {
-             let buf = draw_at(&view, width);
-             let screen = text_in(&buf, buf.area);
+     let serve_lock = match &mut cli.command {
+-        Some(Commands::Serve(args)) => cli::serve::lock_for_startup(&profile, args, true).await?,
++        Some(Commands::Serve(args)) => {
++            args.take_cli_secrets()?;
++            cli::serve::lock_for_startup(&profile, args, true).await?
++        }
+         _ => None,
+     };
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6253** (2026-11-29): docs(agents): reviewers check open issues for design direction (@athal7)
-- **PR #6249** (2026-11-29): feat(core): conditional diff base write with a per-target generation (@Seluj78)
-- **PR #6242** (2026-11-29): feat(web): j/k and a focus frame for keyboard session switching (@Seluj78)
-- **PR #6237** (2026-11-29): docs: use cargo nextest run as the local test command (#5798) (@Seluj78)
-- **PR #6236** (2026-11-29): test(server): make the tailscale probe timeout tests load-independent (@njbrake)
-- **PR #6233** (2026-11-29): fix(containers): gate launch_stop test helpers to Linux (@njbrake)
+- **PR #6513** (closed): feat: add full ssh remote interface with local clipboard support (@tidley)
+- **PR #6509** (closed): fix(nix): include linux clipboard runtime helpers (@tidley)
+- **PR #6506** (2026-12-02): fix(web): say how to edit a queued message; 32px queued-row controls (@klubrake)
+- **PR #6503** (2026-12-02): test(server): bound sandboxed create test by events, not a 30 s timeout (@njbrake)
+- **PR #6492** (2026-12-02): test(tmux): compare readiness capture deadlines by instant, not wall clock (@njbrake)
+- **PR #6491** (closed): feat(acp): add Antigravity CLI structured view via native agy acp (@AngerHuman)
 
 ---
 
@@ -2904,94 +2654,70 @@ gives up after the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. daemon): recognize renamed release binary, report socket overflow
+## X. ci): keep the self-merge guard current and pass it outside the self-merge lane
 
 **RULE**:
-When implementing operations in `src/cli/serve.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/self-merge-guard.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `06ea9f35`: daemon): recognize renamed release binary, report socket overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e3210d2`: ci): keep the self-merge guard current and pass it outside the self-merge lane. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/serve.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/self-merge-guard.cjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// NUL-separated when the source is `/proc/<pid>/cmdline`, otherwise `ps` output,
-/// which joins argv with spaces.
-fn split_argv(command: &[u8]) -> Vec<&[u8]> {
-    let nul_delimited = command.contains(&0);
-    command
-        .split(|byte| {
-            if nul_delimited {
-                *byte == 0
-            } else {
-                byte.is_ascii_whitespace()
-            }
-        })
-        .filter(|arg| !arg.is_empty())
-        .collect()
-}
-/// Index of the `serve` subcommand once the top-level globals are skipped.
-fn serve_subcommand_index(args: &[&[u8]]) -> Option<usize> {
-                    return None;
-            b"serve" => return Some(index),
-            _ => return None,
-    None
-}
+// skip approval as the merging user, so the self-merge lane (a SELF_MERGER PR
+// with a fix, test or docs title) needs this check to stand in for review.
+// Outside the lane the check passes and the ordinary code-owner review rule
+// applies, except when SELF_MERGER enqueues the PR, the PR changes CI or the
+// guard, or its file list is truncated: the merge_group run executes the PR's
+// own workflow files and the bypass would let it merge unapproved, so the
+// approval is required. Inside the lane, the check lists what is missing.
+const RELAY_NAME = 'Self-merge guard relay';
+const ACTIONS_APP_ID = 15368;
+// Marks results the rerun workflow posts for heads without a guard job.
+const POSTED_ID = 'self-merge-guard-posted';
+const inLane = (author, title) => author === SELF_MERGER && LANE_TITLE.test(title);
 
-fn command_is_aoe_serve(command: &[u8]) -> bool {
-    let args = split_argv(command);
-    let Some(executable) = args.first() else {
-        return false;
-    };
-    let basename = executable
-        .rsplit(|byte| *byte == b'/')
-        .next()
-        .unwrap_or(executable);
-    matches!(basename, b"aoe" | b"agent-of-empires") && serve_subcommand_index(&args).is_some()
-}
-
-/// Whether `args` is `<any executable> [globals] serve --daemon-child`, the argv
-/// `daemon_child_args` always em
+  changedFiles, codeowners, enqueuer }) {
+  const lane = inLane(author, title);
+  // The files API stops at 3000 entries; an unseen path could be protected.
+  const truncated = listedFiles < changedFiles;
+  const gatePath = lane ? undefined : files.find(p =>
+    p.startsWith('.github/workflows/') || GUARDED_PATHS.some(g => p.startsWith(g)));
+  if (!lane && enqueuer !== SELF_MERGER
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn command_is_aoe_serve(command: &[u8]) -> bool {
-    let args: Vec<&[u8]> = if command.contains(&0) {
-        command
-            .split(|byte| *byte == 0)
-            .filter(|arg| !arg.is_empty())
-            .collect()
-    } else {
-        command
-            .split(|byte| byte.is_ascii_whitespace())
-            .filter(|arg| !arg.is_empty())
-            .collect()
-    };
-    let Some(executable) = args.first() else {
-        return false;
-    };
-    let basename = executable
-        .rsplit(|byte| *byte == b'/')
-        .next()
-        .unwrap_or(executable);
-    if !matches!(basename, b"aoe" | b"agent-of-empires") {
-        return false;
-    }
-                    return false;
-            b"serve" => return true,
-            _ => return false,
-    false
-            Ok(_) => DaemonProcessIdentity::Foreign,
-        Ok(Some(out)) if command_mentions_
+// skip approval as the merging user, whoever wrote the PR, so this check
+// demands a code-owner approval unless the PR qualifies for the lane.
+  changedFiles, codeowners }) {
+
+  if (author !== SELF_MERGER) {
+    return [...failures, `needs a code-owner approval from a writer on head ${headSha}`];
+  }
+  if (!LANE_TITLE.test(title)) {
+    failures.push(`title "${title}" is not a fix, test or docs conventional title`);
+  // The files API stops at 3000 entries; an unseen path could be protected.
+  if (listedFiles < changedFiles) {
+// `codeowners` defaults to the trusted base checkout's copy.
+async function run({ github, context, core, codeowners = fs.readFileSync('.github/CODEOWNERS', 'utf8') }) {
+  const number = context.eventName === 'merge_group'
+    ? queuedPr(context.payload.merge_group.head_ref)
+    : context.payload.pull_request.number;
+  if (number === null) {
+    core.setFailed(`Unrecognized merge group ref ${context.payload.merge_group.head_ref}`);
+    return;
+  }
+  // Read live state: a re-run reuses the original event payload.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `06ea9f35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e3210d2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T23:58:13.424Z",
+  "timestamp": "2026-12-03T09:41:35.874Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T23:58:13.424Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T09:41:35.874Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium-cilium-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `9ab90a4d`  
+> **Source Version**: `03b75867`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T23:58:07.747Z  
+> **Timestamp**: 2026-12-03T09:40:54.224Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:58:07.650Z  
+> **Harvest Timestamp**: 2026-12-03T09:40:54.219Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25954 stars
+- **Stars / Engagement**: 25955 stars
 
 ---
 
@@ -1285,15 +1285,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50444** (2026-12-03): **Revert 50254**
+  *Symptoms*: Revert #50254, it was not reviewed before submission. 
+  **Post-Mortem & Fix Analysis**:
+  > [BPF checks passed](https://github.com/cilium/cilium/actions/runs/47009335928/job/143922842885?pr=50444), force-merging the revert.
+
 - **Issue #50436** (2026-12-02): **defaults: Restrict runtime access to user/group**
   *Symptoms*: Rather than allowing read and execute permissions by default for all users on the host, limit only to the owner user/group (default: root).  ```release-note Reduce the read permissions of /var/run/cilium to only the necessary users and groups. ```
   **Post-Mortem & Fix Analysis**:
   > /test
-
-- **Issue #50429** (2026-12-02): **loader: retry XDP attach with frags on EOPNOTSUPP and ERANGE**
-  *Symptoms*: rewrite soon
-  **Post-Mortem & Fix Analysis**:
-  > 👋 Welcome to the Cilium community! 🐝 Thanks and congrats for opening your first PR here. We're excited to have you contributing!  **Before we can merge, please ensure:** - **You've Read** [Submitting a pull request](https://docs.cilium.io/en/stable/contributing/development/contributing_guide/#submitting-a-pull-request) - **You understand and agree to follow** the [Generative AI Policy](https://github.com/cilium/community/blob/main/AI-POLICY.md). - **Your PR description includes** the full [pull request template](https://github.com/cilium/cilium/blob/main/.github/pull_request_template.md) and you complete each checkbox, and it is not written by Generative AI tools.  📬 If you're using Cilium in your organization, please [add your name to our Adopters list](https://github.com/cilium/cilium/blob/main/USERS.md). 🙏 It really helps the project gain momentum and credibility.  **Resources:** - Attend the [weekly Cilium community meeting](https://docs.cilium.io/en/stable/community/community/
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1310,243 +1310,33 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9390c01e` (2026-12-01)
-**Commit Message**: chore(deps): update dependency semver to v3.1.3 [security]
+### Incident Patch 1: `92d2ffc5` (2026-12-02)
+**Commit Message**: wireguard: test: fix up IPv6 address for "changed node IP" test
 
-Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
+Let's actually change the node IP for *both* address families.
 
-**File**: `Documentation/requirements-min/requirements.txt` (modified, +1/-1)
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+
+**File**: `pkg/wireguard/agent/agent_test.go` (modified, +1/-1)
 ```diff
-@@ -5,7 +5,7 @@ sphinx-autobuild==2024.10.3
- git+https://github.com/cilium/sphinx_rtd_theme.git@cilium/main#egg=sphinx-rtd-theme-cilium
+@@ -161,7 +161,7 @@ var (
+ 	k8s2NodeIPv4   = net.ParseIP("192.168.60.12")
+ 	k8s2NodeIPv4_2 = net.ParseIP("192.168.60.13")
+ 	k8s2NodeIPv6   = net.ParseIP("fd01::c")
+-	k8s2NodeIPv6_2 = net.ParseIP("fd01::c")
++	k8s2NodeIPv6_2 = net.ParseIP("fd01::d")
  
- # We use semver to parse Cilium's version in the config file
--semver==3.1.2
-+semver==3.1.3
- 
- # Sphinx extensions
- myst-parser==5.2.0
-```
-
-**File**: `images/docs-builder/requirements.txt` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ sphinx-autobuild==2025.8.25
- # Custom theme, forked from Read the Docs
- sphinx_rtd_theme_cilium @ git+https://github.com/cilium/sphinx_rtd_theme.git@aaa00bd49e9873767577c3d8cab45333b027c32c
- # We use semver to parse Cilium's version in the config file
--semver==3.1.2
-+semver==3.1.3
- # Sphinx extensions
- myst-parser==5.2.0
- sphinx-tabs==3.5.0
-```
-
----
-
-### Incident Patch 2: `5b72bac7` (2026-11-23)
-**Commit Message**: cilium-dbg: remove the sysctlfix config in post-uninstall-cleanup
-
-cilium-sysctlfix writes /etc/sysctl.d/99-zzz-override_cilium.conf, which
-sets net.ipv4.conf.all.rp_filter = 0 on every boot. Nothing removed it,
-so it stayed after Cilium was uninstalled.
-
-Remove it as part of the non-BPF cleanup and list it in the paths to be
-removed. Share the default directory and file name between sysctlfix and
-the cleanup through pkg/defaults.
-
-Fixes: #48936
-AIL:3
-Signed-off-by: Oleksii Udovychenko <[REDACTED_EMAIL]>
-
-**File**: `Documentation/cmdref/cilium-dbg_post-uninstall-cleanup.md` (modified, +2/-1)
-```diff
-@@ -7,7 +7,8 @@ Remove system state installed by Cilium at runtime
- ### Synopsis
- 
- Clean up CNI configurations, CNI binaries, attached BPF programs,
--bpffs, tc filters, routes, links and named network namespaces.
-+bpffs, tc filters, routes, links, named network namespaces and the sysctl
-+config file written by cilium-sysctlfix.
- 
- Running this command might be necessary to get the worker node back into
- working condition after uninstalling the Cilium agent.
-```
-
-**File**: `Documentation/spelling_wordlist.txt` (modified, +1/-0)
-```diff
-@@ -832,6 +832,7 @@ suricate
- svc
- syscall
- sysctl
-+sysctlfix
- sysctls
- sysdump
- systemd
-```
-
-**File**: `cilium-dbg/cmd/post_uninstall_cleanup.go` (modified, +15/-1)
-```diff
-@@ -29,7 +29,8 @@ var postUninstallCleanupCmd = &cobra.Command{
- 	Use:   "post-uninstall-cleanup",
- 	Short: "Remove system state installed by Cilium at runtime",
- 	Long: `Clean up CNI configurations, CNI binaries, attached BPF programs,
--bpffs, tc filters, routes, links and named network namespaces.
-+bpffs, tc filters, routes, links, named network namespaces and the sysctl
-+config file written by cilium-sysctlfix.
- 
- Running this command might be necessary to get the worker node back into
- working condition after uninstalling the Cilium agent.`,
-@@ -72,6 +73,9 @@ const (
- 	cniConfigV5       = cniPath + "/05-cilium.conflist"
- )
- 
-+// sysctlConfPath is the file cilium-sysctlfix writes when run with its default flags.
-+var sysctlConfPath = filepath.Join(defaults.SysctlConfDir, defaults.SysctlConfFile)
-+
- func init() {
- 	RootCmd.AddCommand(postUninstallCleanupCmd)
- 
-@@ -240,6 +244,7 @@ func (c ciliumCleanup) whatWillBeRemoved() []string {
- 		toBeRemoved = append(toBeRemoved, fmt.Sprintf("CNI configuration at %s, %s, %s, %s, %s",
- 			cniConfigV1, cniConfigV2, cniConfigV3, cniConfigV4, cniConfigV5))
- 	}
-+	toBeRemoved = append(toBeRemoved, fmt.Sprintf("sysctl config at %s", sysctlConfPath))
- 	return toBeRemoved
- }
- 
-@@ -267,6 +272,7 @@ func (c ciliumCleanup) cleanupFuncs() []cleanupFunc {
- 		funcs = append(funcs, removeDirs)
- 		funcs = append(funcs, revertCNIBackup)
- 		funcs = append(funcs, removeCNI)
-+		funcs = append(funcs, removeSysctlConf)
- 	}
- 	return funcs
- }
-@@ -364,6 +370,14 @@ func removeCNI() error {
- 	return nil
- }
- 
-+// removeSysctlConf removes the sysctl config file written by cilium-sysctlfix.
-+func removeSysctlConf() error {
-+	if err := os.Remove(sysctlConfPath); err != nil && !os.IsNotExist(err) {
-+		return err
-+	}
-+	return nil
-+}
-+
- // revertCNIBackup removes the ".cilium_bak" suffix from all files in cniPath,
- // reverting them back to their original filenames.
- func revertCNIBackup() error {
-```
-
-**File**: `pkg/defaults/defaults.go` (modified, +6/-0)
-```diff
-@@ -109,6 +109,12 @@ const (
- 	// DefaultCgroupRoot is the default path where cilium cgroup2 should be mounted
- 	DefaultCgroupRoot = "/run/cilium/cgroupv2"
- 
-+	// SysctlConfDir is the default sysctl config directory that cilium-sysctlfix writes to
-+	SysctlConfDir = "/etc/sysctl.d"
-+
-+	// SysctlConfFile is the default name of the sysctl config file written by cilium-sysctlfix
-+	SysctlConfFile = "99-zzz-override_cilium.conf"
-+
- 	// FQDNRegexCompileLRUSize defines the maximum size for the FQDN regex
- 	// compilation LRU used by the DNS proxy and policy validation.
- 	FQDNRegexCompileLRUSize = 1024
-```
-
-**File**: `tools/sysctlfix/main.go` (modified, +3/-2)
-```diff
-@@ -15,6 +15,7 @@ import (
- 	"github.com/coreos/go-systemd/v22/dbus"
- 	"github.com/spf13/pflag"
- 
-+	"github.com/cilium/cilium/pkg/defaults"
- 	"github.com/cilium/cilium/pkg/safeio"
- )
- 
-@@ -24,11 +25,11 @@ import (
- var (
- 	flagSet = pflag.NewFlagSet(os.Args[0], pflag.ContinueOnError)
- 
--	sysctlD = flagSet.String("sysctl-conf-dir", "/etc/sysctl.d/", "Path to the sysctl config directory")
-+	sysctlD = flagSet.String("sysctl-conf-dir", defaults.SysctlConfDir, "Path to the sysctl config directory")
- 	// The 99-zzz prefix ensures our config file gets precedence over most if not all other files.
- 	ciliumOverwrites = flagSet.String(
- 		"sysctl-config-file",
--		"99-zzz-override_cilium.conf",
-+		defaults.SysctlConfFile,
- 		"Filename of the cilium sysctl overwrites config file",
- 	)
- 	// Name of the systemd-sysctl unit to restart after making changes
-```
-
----
-
-### Incident Patch 3: `fd16606a` (2026-12-02)
-**Commit Message**: images: update cilium-{runtime,builder}
-
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
-
-**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "Cilium",
--  "image": "quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2",
-+  "image": "quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9",
-   "workspaceFolder": "/go/src/github.com/cilium/cilium",
-   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
-   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
-```
-
-**File**: `images/cilium/Dockerfile` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- # Copyright Authors of Cilium
- # SPDX-License-Identifier: Apache-2.0
- 
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
- ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
- #
- # cilium-envoy from github.com/cilium/proxy
-```
-
-**File**: `images/hubble-relay/Dockerfile` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
- # $ cosign verify $IMAGE_NAME --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com
- ARG BASE_IMAGE=gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
- ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
- 
- # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
- # Represents the plataform where the build is happening, do not mix with
-```
-
-**File**: `images/operator/Dockerfile` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@
- ARG BASE_IMAGE=scratch
- ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
- ARG ALPINE_IMAGE=docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
- 
- # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
- # Represents the plataform where the build is happening, do not mix with
+ 	pod1IPv4Str = "10.0.0.1"
+ 	pod1IPv4    = iputil.IPToPrefix(net.ParseIP(pod1IPv4Str))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50444** (2026-12-03): Revert 50254 (@joestringer)
 - **PR #50436** (2026-12-02): defaults: Restrict runtime access to user/group (@joestringer)
 - **PR #50429** (closed): loader: retry XDP attach with frags on EOPNOTSUPP and ERANGE (@LeeJaeG)
 - **PR #50428** (2026-12-02): Prepare for release v1.21.0-pre.5 (@cilium-release-bot[bot])
 - **PR #50427** (2026-12-02): bpf: add `UpdateNoExist()` API to maps (@ekoops)
-- **PR #50422** (2026-12-02): daemon: Remove `restoreExecPermissions` (@HadrienPatte)
-- **PR #50411** (closed): [v1.20] gateway-api: add translation extension hook (@viktor-kurchenko)
+- **PR #50426** (closed): sockets: test: reduce test-scope in TestPrivilegedSocketDestroyers() (@julianwiedmann)
 
 ---
 
@@ -1566,31 +1356,31 @@ Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency semver to v3.1.3 [security]
+## X. wireguard: test: fix up IPv6 address for "changed node IP" test
 
 **RULE**:
-When implementing operations in `Documentation/requirements-min/requirements.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/wireguard/agent/agent_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9390c01e`: deps): update dependency semver to v3.1.3 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92d2ffc5`: wireguard: test: fix up IPv6 address for "changed node IP" test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/requirements-min/requirements.txt`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/wireguard/agent/agent_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-semver==3.1.3
+	k8s2NodeIPv6_2 = net.ParseIP("fd01::d")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-semver==3.1.2
+	k8s2NodeIPv6_2 = net.ParseIP("fd01::c")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9390c01e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92d2ffc5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

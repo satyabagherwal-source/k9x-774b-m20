@@ -15616,3 +15616,7 @@
 | `CYCLE-20261203-DJ6T` | `2026-12-03T09:17:57.221Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11958` | Yes (`881d85ef...`) |
 | `CYCLE-20261203-PLXC` | `2026-12-03T09:27:20.640Z` | `TanStack/query` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11959` | Yes (`c7cc459f...`) |
 | `CYCLE-20261203-PUCH` | `2026-12-03T09:27:31.553Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11960` | Yes (`5d577169...`) |
+| `CYCLE-20261203-6U4F` | `2026-12-03T09:40:44.415Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11961` | Yes (`9ddf9978...`) |
+| `CYCLE-20261203-6VRT` | `2026-12-03T09:40:46.553Z` | `preactjs/preact` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11962` | Yes (`f1a1456f...`) |
+| `CYCLE-20261203-72TQ` | `2026-12-03T09:40:55.694Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11963` | Yes (`23aa7941...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T09:41:35.495Z` | `cilium-cilium` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-A297E217` [Domain K] | Yes (`c287237d...`) |

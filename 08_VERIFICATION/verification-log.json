@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-18XP",
-    "timestamp": "2026-12-01T19:20:55.165Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "3a401754fbb40c45bd2e92841f1ace2a42828f520a38a91a9bbbed855f76a0b7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-CKAZ",
-    "timestamp": "2026-12-01T19:29:43.115Z",
-    "repository": "google-t5/t5-small",
-    "learningId": "learn-huggingface-google-t5-t5-small",
-    "contentHash": "ad0be4999e47c07b74bf246b0c9c7c6e96d315e4979db0f70169d0a5e99bca46",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-CT35",
-    "timestamp": "2026-12-01T19:29:54.497Z",
-    "repository": "liftbridge-io/liftbridge",
-    "learningId": "learn-github-liftbridge-io-liftbridge",
-    "contentHash": "1d28b10325a1fe8197355e7fc2f5cc05d78c6da0f12bc1a8b6eec402cf3b641a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-CUXG",
     "timestamp": "2026-12-01T19:29:56.884Z",
     "repository": "trufflesecurity/trufflehog",
@@ -7490,6 +7445,51 @@
     "repository": "pingcap/autoflow",
     "learningId": "learn-github-pingcap-autoflow",
     "contentHash": "5d5771697eeea4869d628c2280b60ecb192704987cb8c4b4e3257ae008a5843f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-6U4F",
+    "timestamp": "2026-12-03T09:40:44.415Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "9ddf997866abcbf3c798fdf8cbe74a7c95d028397b34fbae40f5a6e57e809d91",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-6VRT",
+    "timestamp": "2026-12-03T09:40:46.553Z",
+    "repository": "preactjs/preact",
+    "learningId": "learn-github-preactjs-preact",
+    "contentHash": "f1a1456f9f8e941a21fb0505543222d4c9114f0e3e6dee762314229d0306be82",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-72TQ",
+    "timestamp": "2026-12-03T09:40:55.694Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "23aa7941e59be2a69bf4fc0268e9af0eb8226a0d07cfeeb9ad2c6ac49f2926c5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

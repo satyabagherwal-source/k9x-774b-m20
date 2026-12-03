@@ -15649,3 +15649,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `44beb79e` | Multi-dimensional audit evidence | 2026-12-03T09:17:57.227Z |
 | `learn-github-tanstack-query` | `https://github.com/TanStack/query` | `72bd5125` | Multi-dimensional audit evidence | 2026-12-03T09:27:20.643Z |
 | `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `c5c06e20` | Multi-dimensional audit evidence | 2026-12-03T09:27:31.557Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `92f5506f` | Multi-dimensional audit evidence | 2026-12-03T09:40:44.420Z |
+| `learn-github-preactjs-preact` | `https://github.com/preactjs/preact` | `05d9e9bf` | Multi-dimensional audit evidence | 2026-12-03T09:40:46.558Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `03b75867` | Multi-dimensional audit evidence | 2026-12-03T09:40:55.698Z |
+| `learn-dom-k-a297e217` | `project://cilium-cilium` | `03b75867` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md` | 2026-12-03T09:41:35.495Z |

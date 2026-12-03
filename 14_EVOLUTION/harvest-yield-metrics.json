@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T09:27:31.562Z",
-  "total_cycles_completed": 14800,
-  "total_learnings_persisted": 14800,
-  "total_rules_promoted": 12965,
+  "last_updated": "2026-12-03T09:40:55.704Z",
+  "total_cycles_completed": 14803,
+  "total_learnings_persisted": 14803,
+  "total_rules_promoted": 12968,
   "history": [
-    {
-      "timestamp": "2026-12-02T16:25:40.380Z",
-      "repository": "nolabs-ai/nono",
-      "learningId": "learn-github-nolabs-ai-nono",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T16:25:42.587Z",
-      "repository": "pixeltable/pixeltable",
-      "learningId": "learn-github-pixeltable-pixeltable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T16:35:21.146Z",
-      "repository": "watchexec/watchexec",
-      "learningId": "learn-github-watchexec-watchexec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T16:35:34.161Z",
       "repository": "risingwavelabs/risingwave",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T09:27:31.562Z",
       "repository": "pingcap/autoflow",
       "learningId": "learn-github-pingcap-autoflow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T09:40:44.426Z",
+      "repository": "agent-of-empires/agent-of-empires",
+      "learningId": "learn-github-agent-of-empires-agent-of-empires",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T09:40:46.564Z",
+      "repository": "preactjs/preact",
+      "learningId": "learn-github-preactjs-preact",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T09:40:55.704Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

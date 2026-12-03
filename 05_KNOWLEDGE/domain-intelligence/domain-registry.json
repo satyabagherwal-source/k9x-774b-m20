@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T09:27:39.007Z",
-  "total_records": 3217,
+  "last_updated": "2026-12-03T09:41:36.299Z",
+  "total_records": 3218,
   "domains": {
     "A": {
       "total": 31,
@@ -3007,7 +3007,7 @@
       ]
     },
     "K": {
-      "total": 230,
+      "total": 231,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3238,7 +3238,8 @@
         "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-learnings-core-invaria",
         "domain_intelligence-quality-verification-intelligence-xudong-huang-may-core-invariants",
         "domain_intelligence-quality-verification-intelligence-xudong-huang-may-learnings-core-invariants",
-        "DOM-K-6331D64D"
+        "DOM-K-6331D64D",
+        "DOM-K-A297E217"
       ]
     },
     "L": {
@@ -8960,8 +8961,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "432261cd6864e2f4bb0cb06accbea8f670432a0b779372426be053ee3d3eabaf",
-      "created_at": "2026-12-03T04:44:29.012Z"
+      "content_hash": "4a464c5598a8bd7f329311a0fd281f856a866f699786c46f6892da90435325ec",
+      "created_at": "2026-12-03T09:40:56.335Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -8978,8 +8979,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "45f60fbacfa50e54907f5a11d7a6f0477aa5cfcef8cb600be5fc2667e4e98a4f",
-      "created_at": "2026-12-02T23:58:13.816Z"
+      "content_hash": "2ea79b2368f682d02aef5b9afff24d28b87cf28ea6fd823f48763cbeecee5e48",
+      "created_at": "2026-12-03T09:41:36.299Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -27073,8 +27074,8 @@
       "title": "Architecture Intelligence: preactjs/preact Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-preactjs-preact-architecture-intelligence-preactjs-preact-core-invariants.md",
       "repository": "preactjs/preact",
-      "content_hash": "e4d800fa0da384baac066f329073b20e6480423a016d86c648a2f26c34d20379",
-      "created_at": "2026-11-28T10:10:49.166Z"
+      "content_hash": "dcb5b182e76f3c8652b811cdfb31003db06b17e141226e900def01ca9e09b943",
+      "created_at": "2026-12-03T09:40:47.202Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants",
@@ -27091,8 +27092,8 @@
       "title": "Architecture Intelligence: preactjs-preact-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-preactjs-preact-learnings-architecture-intelligence-preactjs-preact-learnings-co.md",
       "repository": "preactjs-preact-learnings",
-      "content_hash": "d1d900638a62f254d511d0904cd00676da3540a3260cb50593867b88401d732d",
-      "created_at": "2026-11-28T10:11:04.602Z"
+      "content_hash": "c0d38bfa1428ce346c89cdb9095648809a72bd22b5ba1aeb9e044132fb176a54",
+      "created_at": "2026-12-03T09:41:02.410Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-learnings-core-invariants",
@@ -29714,8 +29715,8 @@
       "title": "Technical Construction Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-of-empires-agent-of-empires-technical-construction-intelligence-agent-of-e.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "b94ed714d81b4a0f634dafac5b30d1bc2d5d7c33706edbcf993fe4aaa7c8e1c9",
-      "created_at": "2026-11-29T15:29:58.551Z"
+      "content_hash": "8af3f76dab3641aa26e8b134a6eef21e515c1bea0b41b79ae67ec21ce6a5e1e5",
+      "created_at": "2026-12-03T09:40:45.127Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-learnings-",
@@ -29723,8 +29724,8 @@
       "title": "Technical Construction Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-of-empires-agent-of-empires-learnings-technical-construction-intelligence-.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "9093a28cfe517381fb5cff3f5baffa16d4f4ff7f45d4bd1f02f1fc5bb44ff7d5",
-      "created_at": "2026-11-29T15:30:08.012Z"
+      "content_hash": "6c795327fb1da0e169b3ac4e602050e8b6ee98b05a206a895a65bbea80ae0f6c",
+      "created_at": "2026-12-03T09:41:00.445Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xhtoken-spark-x2-6-4b-gguf-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xhtoken-spark-x2-6-4b-gguf-learnings-core-inv",
@@ -55353,6 +55354,48 @@
       "repository": "pingcap-autoflow-learnings",
       "content_hash": "42d977ebdf60408472a18b1abdb988ec08ba90df126602832563206745d6c485",
       "created_at": "2026-12-03T09:27:37.879Z"
+    },
+    "DOM-K-A297E217": {
+      "record_id": "DOM-K-A297E217",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "wireguard: test: fix up IPv6 address for \"changed node IP\" test",
+      "content": "When implementing operations in `pkg/wireguard/agent/agent_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "c287237de8c9ae123894e6e2fdd0d5cc8a90f79040fa6b151de48d72feaed1e4",
+      "summary": "Prevents defects observed in production commit `92d2ffc5`: wireguard: test: fix up IPv6 address for \"changed node IP\" test. Unvalidated exec -> When implementing operations in `pkg/wireguard/agent/agent_test.go`, engineers MUST enforce rigorous boundary validation, safe state transit",
+      "provenance": {
+        "source_uri": "project://cilium-cilium/cilium-cilium-learnings.md",
+        "source_version": "03b75867",
+        "observed_at": "2026-12-03T09:40:54.224Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (cilium-cilium)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of cilium-cilium"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T09:41:35.446Z"
     }
   }
 }

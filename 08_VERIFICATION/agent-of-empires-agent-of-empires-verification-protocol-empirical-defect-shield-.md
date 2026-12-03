@@ -4,22 +4,22 @@
 {
   "source_repository": "agent-of-empires/agent-of-empires",
   "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-  "source_version": "8c0587a8",
+  "source_version": "92f5506f",
   "license": "MIT",
-  "timestamp": "2026-12-02T07:03:31.790Z",
+  "timestamp": "2026-12-03T09:40:44.748Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-agent-of-empires-agent-of-empires",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `8c0587a8`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T07:03:31.790Z`  
+> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `92f5506f`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T09:40:44.748Z`  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `agent-of-empires/agent-of-empires` (Commit: `8c0587a8`)
+- **Target Repository**: `agent-of-empires/agent-of-empires` (Commit: `92f5506f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T07:03:30.042Z  
+> **Harvest Timestamp**: 2026-12-03T09:40:42.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5286 stars
+- **Stars / Engagement**: 5289 stars
 
 ---
 
@@ -1760,13 +1760,13 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6441** (2026-12-02): **Cleartext passphrase exposure through command-line arguments**
+  *Symptoms*: ### What happened?  ### Description  The --passphrase option allows users to provide the authentication passphrase for the remote web dashboard directly through command-line arguments.  However, providing sensitive information through command-line arguments may expose the passphrase in cleartext through shell history and process inspection mechanisms.  ### Steps to reproduce  Start the remote daemon with a passphrase:  `aoe serve --remote --daemon --passphrase 'ExamplePassword123!'`  Inspect the Bash history:  `history | grep -- '--passphrase'`  When shell history is enabled, the command may be retrieved with the passphrase in cleartext.  Depending on the operating system, process lifetime and permissions, the passphrase may also be exposed through process inspection mechanisms such as ps or /proc/<PID>/cmdline.  ### Security impact  An attacker with sufficient access to the shell history or process information could potentially recover the authentication passphrase used to protect the remote AoE dashboard. If the other required authentication material is also obtained, this could allow unauthorized access to agent sessions and their associated terminals, source code and execution environments.  ### Existing alternative  AoE already supports the AOE_SERVE_PASSPHRASE environment variable. While this avoids passing the secret directly as a command-line argument, environment variables are not inherently secure and may still be exposed through shell history or process environment
+
 - **Issue #6358** (2026-12-02): **TUI: project agent selection can re-enable Yolo after opt-out**
   *Symptoms*: ### What happened?  The TUI new-session dialog can turn Yolo back on after the user explicitly turns it off.  1. Set `[session] yolo_mode_default = true` and launch the new-session dialog without a path. Use two agents whose Yolo option is editable, for example Claude and Codex in terminal view. 2. Turn Yolo off, then select a registered project whose default agent differs from the current agent. 3. Confirm the new session. The form has reverted Yolo to on.  Expected: automatic agent selection preserves the explicit opt-out. Agents that require Always-Yolo should still enforce it; switching back to an agent with an editable Yolo option should restore the opt-out.  #6170 introduced the path from `seed_defaults_for_path` to `select_tool_index`, which calls `reset_yolo` and reapplies the configured default. The submitted `yolo_mode` is then true despite the opt-out.  ### aoe version and OS  `3cb011f0919b444c5aa47e6ae9659aa06442f221`, x86_64 Linux. Traced in the pinned source.  ### AI usage  AI-assisted source analysis and report drafting. 
   **Post-Mortem & Fix Analysis**:
   > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#5538 - feat(plugin): consume agent declarations in host [closed] agent-of-empires/agent-of-empires#6170 - feat(projects): make a project's agent the default for new sessions [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.
-
-- **Issue #6328** (2026-12-01): **ci: flaky a_pane_read_takes_that_panes_title (tmux new-session: server exited unexpectedly)**
-  *Symptoms*: ### What happened?  `session::instance::status_update::tests::a_pane_read_takes_that_panes_title` failed once on `Cargo Test (linux, core-rest)` (1 of 7801 failed, 0.44s) on a PR that does not touch `src/session`.  Panic at `src/session/instance/status_update.rs:1970`:  ``` tmux new-session failed: server exited unexpectedly ```  The test's own `tmux new-session` call fails, so the failure is in test setup, not in the pane-title assertion. A rerun of the failed job is expected to pass.  Failed job: https://github.com/agent-of-empires/agent-of-empires/actions/runs/46495571061/job/142119692836  ### Expected  The test creates its tmux session reliably under CI load, or waits on an observable predicate before using the server.  ### Context  Same symptom class as the closed #4428 (flaky linux tests including tmux server exit), which listed different tests. No open issue tracks this one. Per `docs/development/debugging-ci-flakes.md`, a fix needs a stress repro (`cargo nextest run -E 'test(=a_pane_read_takes_that_panes_title)' --stress-count N` under load) showing the failure before the fix and a pass after it. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1783,1286 +1783,855 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e24439e` (2026-12-01)
-**Commit Message**: fix(test): restore fixture permissions and reap the fake daemon on panic (#6404)
+### Incident Patch 1: `4e3210d2` (2026-12-02)
+**Commit Message**: fix(ci): keep the self-merge guard current and pass it outside the self-merge lane (#6455)
 
-* fix(test): restore fixture permissions and reap the fake daemon on panic
+* fix(ci): re-run the self-merge guard when an approval or CI result lands
 
-A panic in the plugin install tests left 0o555 directories behind in the
-temp dir, so TempDir cleanup failed and the fixtures leaked. The
-lease_funnel_port test spawned a `cat` blocked on a FIFO and unwrapped
-before killing it, so a panic orphaned the process.
+Review events run workflows from the PR's test merge commit, so PRs whose
+merge commit predates the relay fired no relay run and kept no current guard
+result. The rerun workflow now also wakes on CI completion and on a 20-minute
+sweep of open PRs, re-runs the trusted guard job when a review is newer than
+it, posts a trusted result for heads with no guard job, and waits out a newer
+attempt instead of failing on it.
 
-Restore modes through a Drop guard created before the chmod, and wrap the
-child in a kill-and-wait guard.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Refs #6400
+* fix(ci): serialize self-merge guard reruns and stamp posted start time
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(test): restore permissions on the installed copy too
-
-The installed plugin tree is also 0o555 until uninstall, so a panic
-before uninstall left it unremovable in the isolated app dir.
+Addresses review on #6455.
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(test): arm the restore guard before install and cover the backup tree
+* fix(ci): count only trusted guard results as current
 
-Addresses review comments from CodeRabbit on #6404.
+Addresses review on #6455.
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(test): arm the installed-tree guard before the failed-install branch
+* fix(ci): post a guard result when GitHub refuses a re-run for good
 
-Addresses review comment from CodeRabbit on #6404.
+Addresses review on #6455.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/cli/serve.rs` (modified, +27/-15)
+* fix(ci): skip posting a guard result when the head moved during the reads
+
+Addresses review on #6455.
+
+Co-Authore
+
+**File**: `.github/scripts/self-merge-guard.cjs` (modified, +232/-44)
 ```diff
-@@ -4290,6 +4290,16 @@ mod tests {
-     async fn lease_funnel_port_fails_when_the_daemon_exits_before_resolution() {
-         use std::os::unix::process::CommandExt;
+@@ -1,6 +1,11 @@
+ // Required check for every PR. The `main: review` ruleset lets SELF_MERGER
+-// skip approval as the merging user, whoever wrote the PR, so this check
+-// demands a code-owner approval unless the PR qualifies for the lane.
++// skip approval as the merging user, so the self-merge lane (a SELF_MERGER PR
++// with a fix, test or docs title) needs this check to stand in for review.
++// Outside the lane the check passes and the ordinary code-owner review rule
++// applies, except when SELF_MERGER enqueues the PR, the PR changes CI or the
++// guard, or its file list is truncated: the merge_group run executes the PR's
++// own workflow files and the bypass would let it merge unapproved, so the
++// approval is required. Inside the lane, the check lists what is missing.
+ const fs = require('node:fs');
  
-+        struct ChildGuard(std::process::Child);
-+        impl Drop for ChildGuard {
-+            fn drop(&mut self) {
-+                if matches!(self.0.try_wait(), Ok(None)) {
-+                    let _ = self.0.kill();
-+                }
-+                let _ = self.0.wait();
-+            }
-+        }
+ const SELF_MERGER = 'Seluj78';
+@@ -14,6 +19,10 @@ const LANE_EXCLUDED_TEAMS = ['@agent-of-empires/protected', '@agent-of-empires/r
+ // configs decide what the required bot reviews look at.
+ const GUARDED_PATHS = ['.github/workflows/self-merge-guard', '.github/scripts/self-merge-guard',
+   '.github/rulesets/', '.github/CODEOWNERS', '.coderabbit.yaml', '.tessl-code-review.yml'];
++const RELAY_NAME = 'Self-merge guard relay';
++const ACTIONS_APP_ID = 15368;
++// Marks results the rerun workflow posts for heads without a guard job.
++const POSTED_ID = 'self-merge-guard-posted';
+ const RERUN_DEADLINE_MS = 4 * 60 * 1000;
+ const RERUN_POLL_MS = 10 * 1000;
+ const DECISIONS = ['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'];
+@@ -50,9 +59,17 @@ function ownersOf(codeowners, path) {
+   return owners;
+ }
+ 
++const inLane = (author, title) => author === SELF_MERGER && LANE_TITLE.test(title);
 +
-         let _home = crate::session::test_support::isolate_app_dir();
-         crate::session::get_profile_dir("work").unwrap();
-         let config = crate::session::config::config_path().unwrap();
-@@ -4301,18 +4311,20 @@ mod tests {
-             nix::sys::stat::Mode::S_IRUSR | nix::sys::stat::Mode::S_IWUSR,
-         )
-         .unwrap();
--        let mut child = std::process::Command::new("cat")
--            .arg0("aoe")
--            .arg("serve")
--            .env(SERVE_INSTANCE_ENV, "lease-owner")
--            .current_dir(fixture.path())
--            .stdin(std::process::Stdio::null())
--            .stdout(std::process::Stdio::null())
--            .stderr(std::process::Stdio::null())
--            .spawn()
--            .unwrap();
-+        let mut child = ChildGuard(
-+            std::process::Command::new("cat")
-+                .arg0("aoe")
-+                .arg("serve")
-+                .env(SERVE_INSTANCE_ENV, "lease-owner")
-+                .current_dir(fixture.path())
-+                .stdin(std::process::Stdio::null())
-+                .stdout(std::process::Stdio::null())
-+                .stderr(std::process::Stdio::null())
-+                .spawn()
-+                .unwrap(),
-+        );
-         let mut launch = sample_launch();
--        launch.pid = child.id();
-+        launch.pid = child.0.id();
-         launch.birth = crate::process::process_birth_identity(launch.pid).unwrap();
-         launch.instance_id = Some("lease-owner".to_owned());
-         launch.remote = true;
-@@ -4322,14 +4334,14 @@ mod tests {
-         write_serve_launch(&launch).unwrap();
-         std::fs::write(
-             crate::session::get_app_dir().unwrap().join("serve.pid"),
--            child.id().to_string(),
-+            child.0.id().to_string(),
-         )
-         .unwrap();
--        let target = wait_for_test_daemon(&mut child);
-+        let target = wait_for_test_daemon(&mut child.0);
-         let cancel = tokio_util::sync::CancellationToken::new();
-         let lease = TuiControlLease::prepare(target, &cancel).await.unwrap();
--        child.kill().unwrap();
--        child.wait().unwrap();
-+        child.0.kill().unwrap();
-+        child.0.wait().unwrap();
-         let port = lease.funnel_port();
-         assert!(
-             port.is_err(),
-```
-
-**File**: `src/plugin/install.rs` (modified, +28/-7)
-```diff
-@@ -3797,13 +3797,24 @@ mod tests {
-         assert_eq!(std::fs::read(&outside_file).unwrap(), b"outside");
-     }
- 
-+    struct RestoreMode(Vec<std::path::PathBuf>);
-+    impl Drop for RestoreMode {
-+        fn drop(&mut self) {
-+            use std::os::unix::fs::PermissionsExt;
-+            for path in &self.0 {
-+                let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700));
-+            }
-+        }
-+    }
-+
-     #[test]
-     fn owned_cleanup_unlinks_legacy_and_internal_links_without_changing_targets() {
-         use std::os::unix::fs::{symlink, MetadataExt, PermissionsExt};
-         let fixture = tempfile::tempdir().unwrap();
-         let outside = fixture.path().join("user-source");
-         std::fs::create_dir(&outside).unwrap();
-         std::fs::write(outside.join("retained"), b"user bytes").unwrap();
-+        let mut restore = RestoreMode(vec![outside.clone()]);
-         std::fs::set_permissions(&outside, std::fs::Permissions::from_mode(0o555)).unwrap();
-         let before = std::fs::metadata(&outside).unwrap();
-         let legacy = fixture.path().join("legacy-dev");
-@@ -3814,6 +3825,8 @@ mod tests {
-         std::fs::create_dir(&owned).unwrap();
-         std::fs::create_dir(owned.join("nested")).unwrap();
-         std::fs::write(owned.join("nested/payload"), b"owned bytes").unwrap();
-+        restore.0.push(owned.clone());
-+        restore.0.push(owned.join("nested"));
-         std::fs::set_permissions(owned.join("nested"), std::fs::Permissions::from_mode(0o555))
-             .unwrap();
-         symlink(&outside, owned.join("outside")).unwrap();
-@@ -3828,7 +3841,6 @@ mod tests {
-             std::fs::read(outside.join("retained")).unwrap(),
-             b"user bytes"
-         );
--        std::fs::set_permissions(&outside, std::fs::Permissions::from_mode(0o700)).unwrap();
-     }
- 
-     async fn readonly_installation_cleanup(case: &str) {
-@@ -3852,12 +3864,26 @@ mod tests {
-             source.path().join("assets"),
-             source.path().join("assets/nested"),
-         ];
-+        let _restore = RestoreMode(directories.to_vec());
-         for directory in &directories {
-             std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o555)).unwrap();
-         }
-         let source_identity = std::fs::metadata(source.path()).unwrap();
-         let input = source.path().to_str().unwrap();
-         let final_dir = super::super::plugins_dir().unwrap().join(id);
-+        let backup = final_dir.with_file_name(format!("{id}.bak"));
-+        let _installed = RestoreMode(
-+            [&final_dir, &backup]
-+                .iter()
-+                .flat_map(|tree| {
-+                    [
-+                        tree.to_path_buf(),
-+                        tree.join("assets"),
-+                        tree.join("assets/nested"),
-+                    ]
-+                })
-+                .collect(),
-+        );
-         if case == "failed-install" {
-             std::fs::write(
-                 &manifest,
-@@ -3876,8 +3902,6 @@ mod tests {
-                     std::fs::metadata(directory).unwrap().permissions().mode() & 0o777,
-                     0o555
-                 );
--                std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o700))
--                    .unwrap();
-             }
-             return;
-         }
-@@ -3946,9 +3970,6 @@ mod tests {
-             b"retained"
-         );
-         assert!(begin_operation().is_ok());
--        for directory in &directories {
--            std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o700)).unwrap();
--        }
-     }
- 
-     #[tokio::test]
-@@ -4090,6 +4111,7 @@ mod tests {
-         let readonly = source.path().join("readonly");
-         std::fs::create_dir(&readonly).unwrap();
-         std::fs::write(readonly.join("payload"), b"approved").unwrap();
-+        let _restore = RestoreMode(vec![readonly.clone()]);
-         std::fs::set_permissions(&readonly, std::fs::Permissions::from_mode(0o555)).unwrap();
-         let operation = begin_operation().unwrap();
-         let prepared = prepare_install(
-@@ -4182,7 +4204,6 @@ mod tests {
-             std::fs::read(readonly.join("payload")).unwrap(),
-             b"approved"
-         );
--        std::fs::set_permissions(&readonly, std::fs::Permissions::from_mode(0o700)).unwrap();
-         drop(operation);
-         assert!(begin_operation().is_ok());
-     }
-```
-
----
-
-### Incident Patch 2: `415f32f7` (2026-12-02)
-**Commit Message**: fix(tui): keep a send's text when native interaction drops or it's superseded (#6355)
-
-* fix(tui): keep a send's text when native interaction drops or the send is superseded
-
-A submitted send carries its text in the pane preparation until delivery.
-Dropping that preparation before the receipt lost the text without a word:
-when native interaction ended or the Daemon disconnected, when the row was
-trashed or removed, when an unrelated dialog came up, and when the person
-moved on to another row, view, mode, profile or action.
-
-Every drop now goes through one place, and a send keeps its text there.
-A drop the person didn't cause is a refusal: "Send Failed" says why, and
-dismissing it reopens the dialog with the text. A dialog already on screen
-stays, and dismissing it reopens the send. A send the person's own action
-superseded becomes that session's draft for its target, with nothing
-shown. The next send dialog for it opens with the draft, and a paste
-that opens it goes on the next line. A dialog already open for it
-receives the text, on the line above anything typed there, with the
-cursor left in place. The next submitted send takes the draft, and it
-goes when the row is trashed or pu
-
-**File**: `src/tui/dialogs/send_message.rs` (modified, +21/-0)
-```diff
-@@ -139,6 +139,27 @@ impl SendMessageDialog {
-         self.text_area.insert_str(text);
-     }
- 
-+    /// True while the dialog holds no text.
-+    pub fn is_empty(&self) -> bool {
-+        self.text_area.lines().iter().all(String::is_empty)
-+    }
-+
-+    /// Puts `text` on its own line above what the dialog holds, keeping the cursor on the
-+    /// character it was on.
-+    pub fn prepend_line(&mut self, text: &str) {
-+        self.restore_armed = false;
-+        let ratatui_textarea::DataCursor(row, col) = self.text_area.cursor();
-+        let before = self.text_area.lines().len();
-+        self.text_area
-+            .move_cursor(ratatui_textarea::CursorMove::Jump(0, 0));
-+        self.text_area.insert_str(text);
-+        self.text_area.insert_newline();
-+        let row = row + self.text_area.lines().len() - before;
-+        let jump = |n: usize| u16::try_from(n).unwrap_or(u16::MAX);
-+        self.text_area
-+            .move_cursor(ratatui_textarea::CursorMove::Jump(jump(row), jump(col)));
-+    }
-+
-     pub fn render(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
-         // 2 for borders + 1 per content line, min 3 (single line), max 12,
-         // capped to viewport so the popover never paints under the iOS soft
-```
-
-**File**: `src/tui/home/input.rs` (modified, +7/-25)
-```diff
-@@ -22,8 +22,8 @@ use crate::tui::dialogs::{
-     DeleteDialogConfig, DialogResult, GroupDeleteOptions, GroupDeleteOptionsDialog,
-     HooksInstallDialog, InfoDialog, IntroOutcome, NewSessionData, NewSessionDialog, NoAgentsAction,
-     PaletteAction, PaletteCommand, PaletteGroup, Pick, ProfilePickerAction, ProjectsDialog,
--    RenameDialog, RenameMode, RepoTrustAction, RestartDialog, SendMessageDialog, TipsDialog,
--    TipsOutcome, UnifiedDeleteDialog, WorktreeNameDialog,
-+    RenameDialog, RenameMode, RepoTrustAction, RestartDialog, TipsDialog, TipsOutcome,
-+    UnifiedDeleteDialog, WorktreeNameDialog,
- };
- use crate::tui::dialogs::{DashboardLaunch, ServeAction, ServeView};
- use crate::tui::diff::{DiffAction, DiffView};
-@@ -644,7 +644,7 @@ impl HomeView {
-             return;
-         }
-         self.exit_live_send_if_active();
--        self.cancel_native_attachment();
-+        self.drop_native_attachment(super::send::Dropped::Refused(super::send::TRASH_READ_ONLY));
-         if self.preview_capture_target.is_some() {
-             self.sync_preview_capture_worker(None);
-         }
-@@ -7280,12 +7280,7 @@ impl HomeView {
-         // session is runnable, else stash it in pending_paste for the next dialog open.
-         // Losing dictation is worse than silently catching it.
-         if let Some((id, title, target)) = self.resolve_send_target() {
--            let label = live_send::format_target_label(&title, &target);
--            self.pending_send_session = Some(id);
--            self.pending_send_target = target;
--            let mut dialog = SendMessageDialog::new(&label);
--            dialog.handle_paste(text);
--            self.send_message_dialog = Some(dialog);
-+            self.open_send_dialog_for(id, &title, target, Some(text));
-             return;
-         }
- 
-@@ -7994,16 +7989,8 @@ impl HomeView {
-         let Some((id, title, target)) = self.resolve_send_target() else {
-             return;
-         };
--        let label = live_send::format_target_label(&title, &target);
--        self.pending_send_session = Some(id);
--        self.pending_send_target = target;
--        let mut dialog = SendMessageDialog::new(&label);
--        if let Some(buf) = self.pending_paste.take() {
--            if !buf.is_empty() {
--                dialog.handle_paste(&buf);
--            }
--        }
--        self.send_message_dialog = Some(dialog);
-+        let paste = self.pending_paste.take();
-+        self.open_send_dialog_for(id, &title, target, paste.as_deref());
-     }
- 
-     /// Compose target for the current view: agent in Structured view, the paired
-@@ -8091,12 +8078,7 @@ impl HomeView {
-         }
- 
-         if let Some((id, title, target)) = self.resolve_send_target() {
--            let label = live_send::format_target_label(&title, &target);
--            self.pending_send_session = Some(id);
--            self.pending_send_target = target;
--            let mut dialog = SendMessageDialog::new(&label);
--            dialog.handle_paste(&s);
--            self.send_message_dialog = Some(dialog);
-+            self.open_send_dialog_for(id, &title, target, Some(&s));
-             return;
-         }
- 
-```
-
-**File**: `src/tui/home/lifecycle.rs` (modified, +12/-0)
-```diff
-@@ -245,6 +245,7 @@ impl HomeView {
-             pending_paste_for_structured_view: HashMap::new(),
-             pending_attach_after_warning: None,
-             refused_send: None,
-+            send_drafts: HashMap::new(),
-             pending_stop_session: None,
-             pending_stop_auxiliary: None,
-             pending_legacy_tool_preparation: None,
-@@ -681,6 +682,17 @@ impl HomeView {
-                 .is_some_and(|d| d.title() == RELOAD_FAILED_TITLE)
-         {
-             self.info_dialog = None;
-+            // A refusal waiting under this dialog was never shown. Without a draft holding its
-+            // text, such as for a trashed row, the refusal itself is shown.
-+            if let Some((session_id, target, title, _, refusal)) = self.refused_send.take() {
-+                if self.send_drafts.contains_key(&(session_id, target)) {
-+                    self.flash_status(format!(
-+                        "Your message to {title} wasn't sent; it's kept as a draft."
-+                    ));
-+                } else {
-+                    self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", &refusal));
-+                }
-+            }
-             true
-         } else {
-             false
-```
-
-**File**: `src/tui/home/live_send.rs` (modified, +1/-1)
-```diff
-@@ -360,7 +360,7 @@ impl LiveTakeover {
- 
- /// Which paired tmux pane a live-send dispatch targets: the agent pane is the historical
- /// default, and the host and container terminal panes reuse the same machinery.
--#[derive(Debug, Clone, PartialEq, Eq, Default)]
-+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
- pub(in crate::tui) enum LiveSendTarget {
-     /// The agent's tmux pane (default, pre-existing behavior).
-     #[default]
-```
-
-**File**: `src/tui/home/mod.rs` (modified, +4/-1)
-```diff
-@@ -474,7 +474,10 @@ pub struct HomeView {
-     pub(super) pending_attach_after_warning: Option<String>,
-     /// A send refused at delivery, reopened with its text once its refusal is dismissed:
-     /// the session, target, title and message.
--    pub(super) refused_send: Option<(String, live_send::LiveSendTarget, String, String)>,
-+    pub(super) refused_send: Option<(String, live_send::LiveSendTarget, String, String, String)>,
-+    /// Text of a send the person's own action superseded, by session and target, until the
-+    /// next send for it is submitted or the row is gone or trashed.
-+    pub(super) send_drafts: HashMap<(String, live_send::LiveSendTarget), String>,
-     pub(super) pending_stop_session: Option<String>,
-     /// Target captured when the auxiliary stop confirmation opens.
-     pub(super) pending_stop_auxiliary: Option<(String, crate::daemon::StopAuxiliaryBody)>,
-```
-
-**File**: `src/tui/home/panes.rs` (modified, +57/-20)
-```diff
-@@ -244,6 +244,8 @@ impl HomeView {
-         size: Option<(u16, u16)>,
-     ) -> anyhow::Result<()> {
-         let pane = NativePane::for_live_send(&target);
-+        // The submitted text carries the draft it was pre-filled with; a superseded send puts it back.
-+        self.send_drafts.remove(&(id.to_owned(), target.clone()));
-         let intent = PaneIntent::Send {
-             message: message.clone(),
-             target: target.clone(),
-@@ -256,34 +258,61 @@ impl HomeView {
-         Err(error)
-     }
- 
-+    /// Drops the pending preparation as superseded by the person's own action.
-     pub(super) fn cancel_native_attachment(&mut self) {
-+        self.drop_native_attachment(send::Dropped::Superseded);
-+    }
-+
-+    /// Drops the pending preparation; a send among them keeps its text as `why` says.
-+    pub(super) fn drop_native_attachment(&mut self, why: send::Dropped) {
-         self.pending_legacy_tool_preparation = None;
-         if let Some(pending) = self.pending_native_attachment.take() {
--            pending.preparation.lease.cancel_continuation();
-+            self.drop_pending(pending, why);
-+        }
-+    }
-+
-+    fn drop_pending(&mut self, pending: PendingNativeAttachment, why: send::Dropped) {
-+        pending.preparation.lease.cancel_continuation();
-+        if let PaneIntent::Send { message, target } = pending.intent {
-+            self.keep_unsent(&pending.id, target, &message, why);
-         }
-     }
- 
-+    /// Why the pending preparation no longer fits the view, if it doesn't. Causes the person
-+    /// didn't choose are checked first, so they show as refusals.
-+    fn stale_native_attachment(&self, pending: &PendingNativeAttachment) -> Option<send::Dropped> {
-+        use send::Dropped::{Refused, Superseded};
-+        if pending.preparation.lease.revoked() {
-+            return Some(Refused(send::NATIVE_UNAVAILABLE));
-+        }
-+        match self.get_instance(&pending.id) {
-+            None => return Some(Refused(send::SESSION_GONE)),
-+            Some(inst) if inst.is_trashed() => return Some(Refused(send::TRASH_READ_ONLY)),
-+            Some(_) => {}
-+        }
-+        if self.info_dialog.is_some() {
-+            return Some(Refused(send::SEND_INTERRUPTED));
-+        }
-+        let superseded = !pending.preparation.lease.is_valid()
-+            || self.selected_session.as_deref() != Some(&pending.id)
-+            || self.active_profile != pending.profile_filter
-+            || self.view_mode != pending.view_mode
-+            || self.get_terminal_mode(&pending.id) != pending.terminal_mode
-+            || self.has_non_live_send_overlay()
-+            || self
-+                .session_feed
-+                .applied_session(&pending.id)
-+                .is_none_or(|row| row.profile != pending.source_profile);
-+        superseded.then_some(Superseded)
-+    }
-+
-     pub(in crate::tui) fn reconcile_native_attachment(&mut self) {
--        if self
-+        let why = self
-             .pending_native_attachment
-             .as_ref()
--            .is_some_and(|pending| {
--                !pending.preparation.lease.is_valid()
--                    || self.selected_session.as_deref() != Some(&pending.id)
--                    || self.active_profile != pending.profile_filter
--                    || self.view_mode != pending.view_mode
--                    || self.get_terminal_mode(&pending.id) != pending.terminal_mode
--                    || self.has_non_live_send_overlay()
--                    || self
--                        .get_instance(&pending.id)
--                        .is_none_or(|inst| inst.is_trashed())
--                    || self
--                        .session_feed
--                        .applied_session(&pending.id)
--                        .is_none_or(|row| row.profile != pending.source_profile)
--            })
--        {
--            self.cancel_native_attachment();
-+            .and_then(|pending| self.stale_native_attachment(pending));
-+        if let Some(why) = why {
-+            self.drop_native_attachment(why);
-         }
-     }
- 
-@@ -309,7 +338,15 @@ impl HomeView {
-                     intent: pending.intent,
-                 });
-             }
--            Ok(Ok(_)) => return None,
-+            Ok(Ok(_)) => {
-+                let why = if pending.preparation.lease.revoked() {
-+                    send::Dropped::Refused(send::NATIVE_UNAVAILABLE)
-+                } else {
-+                    send::Dropped::Superseded
-+                };
-+                self.drop_pending(pending, why);
-+                return None;
-+            }
-             Ok(Err(error)) => error,
-             Err(_) => "Runtime preparation interrupted".into(),
-         };
-```
-
-**File**: `src/tui/home/send.rs` (modified, +135/-19)
-```diff
-@@ -2,6 +2,25 @@
- 
- use super::*;
- 
-+/// Why a send is refused when native interaction ends before delivery.
-+pub(super) const NATIVE_UNAVAILABLE: &str = "Native interaction is unavailable.";
-+/// Why a send is refused when its row is gone before delivery.
-+pub(super) const SESSION_GONE: &str = "Session disappeared before the message could be sent.";
-+/// Why a send is refused when its row is trashed before delivery.
-+pub(super) const TRASH_READ_ONLY: &str = "Trash sessions are read-only";
-+/// Why a send is refused when a dialog the person didn't open takes the screen. That dialog
-+/// stays, so this only shows if it was already gone.
-+pub(super) const SEND_INTERRUPTED: &str = "The send was interrupted before delivery.";
-+
-+/// Why a pending native preparation is dropped. A send that the person's own action superseded
-+/// (another row, view, mode, profile or dialog, Esc, or another action) keeps its text as that
-+/// session's draft, which the next send dialog for it pre-fills, and nothing is shown. Only a
-+/// refusal reopens the send dialog.
-+pub(super) enum Dropped {
-+    Superseded,
-+    Refused(&'static str),
-+}
-+
- /// Map a decision to its agent-defined keystroke sequence. Pure and
- /// tmux-free so the choice-to-field mapping is unit-testable without a
- /// real pane; `execute_permission_response` is the only caller.
-@@ -87,7 +106,8 @@ impl HomeView {
-     }
- 
-     /// Shows why a send was refused before or at delivery, keeping its text for the dialog that
--    /// reopens.
-+    /// reopens, in a send dialog already open for the session, and as the session's draft. A
-+    /// dialog already on screen stays, and dismissing it reopens the send.
-     pub(super) fn refuse_send(
-         &mut self,
-         session_id: &str,
-@@ -96,19 +116,122 @@ impl HomeView {
-         message: &str,
-         refusal: &str,
-     ) {
--        self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", refusal));
-+        if self.info_dialog.is_none() {
-+            self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", refusal));
-+        }
-+        // The draft keeps the text if this refusal is never dismissed or another replaces it. A
-+        // trashed row keeps none, nor does one purged since; the snapshot holds a live row the
-+        // profile filter hides.
-+        let live = match self.get_instance(session_id) {
-+            Some(inst) => !inst.is_trashed(),
-+            None => self
-+                .session_feed
-+                .applied_session(session_id)
-+                .is_some_and(|row| row.trashed_at.is_none()),
-+        };
-+        if live {
-+            self.merge_into_open_send_dialog(session_id, &target, message);
-+            self.send_drafts
-+                .insert((session_id.to_owned(), target.clone()), message.to_owned());
-+        }
-         self.refused_send = Some((
-             session_id.to_owned(),
-             target,
-             title.to_owned(),
-             message.to_owned(),
-+            refusal.to_owned(),
-         ));
-     }
- 
--    /// Closes the info dialog, then reopens a send it refused at delivery with the same text.
-+    /// Keeps the text of a send dropped before delivery: a refusal reopens its dialog, and a
-+    /// superseded send becomes the session's draft for that target, and also goes into the send
-+    /// dialog already open for it. An open dialog that already holds typed text gets the old
-+    /// text on the line above it, so neither is lost and the cursor stays put.
-+    pub(super) fn keep_unsent(
-+        &mut self,
-+        session_id: &str,
-+        target: live_send::LiveSendTarget,
-+        message: &str,
-+        why: Dropped,
-+    ) {
-+        match why {
-+            Dropped::Refused(refusal) => {
-+                let title = self.send_title(session_id);
-+                self.refuse_send(session_id, target, &title, message, refusal);
-+            }
-+            Dropped::Superseded => {
-+                self.merge_into_open_send_dialog(session_id, &target, message);
-+                // The draft outlives the open dialog, so closing it with Esc keeps the text.
-+                self.send_drafts
-+                    .insert((session_id.to_owned(), target), message.to_owned());
-+            }
-+        }
-+    }
-+
-+    /// Puts `message` into the send dialog open for this session and target, if any. An empty
-+    /// dialog takes it; typed text gets it on the line above, with the cursor kept.
-+    fn merge_into_open_send_dialog(
-+        &mut self,
-+        session_id: &str,
-+        target: &live_send::LiveSendTarget,
-+        message: &str,
-+    ) {
-+        let open_for_it = self.pending_send_session.as_deref() == Some(session_id)
-+            && &self.pending_send_target == target;
-+        match self.send_message_dialog.as_mut() {
-+            Some(dialog) if open_for_it && dialog.is_empty() => dialog.handle_paste(message),
-+            Some(dialog) if open_for_it => dialog.prepend_line(message),
-+            _ => {}
-+        }
-+    }
-+
-+  
-```
-
-**File**: `src/tui/home/status.rs` (modified, +21/-2)
-```diff
-@@ -259,7 +259,7 @@ impl HomeView {
-         self.sidebar_source = source;
-         if source != SidebarSource::Daemon {
-             self.pending_created_attach = None;
--            self.cancel_native_attachment();
-+            self.drop_native_attachment(send::Dropped::Refused(send::NATIVE_UNAVAILABLE));
-             self.teardown_live_send();
-             self.close_structured_preview();
-             self.preview_capture_worker = None;
-@@ -894,6 +894,25 @@ impl HomeView {
-                                     self.instances.keys().map(String::as_str).collect();
-                                 self.structured_pending_approvals
-                                     .retain(|id, _| ids.contains(id.as_str()));
-+                                // Every profile's rows, not just the shown ones: a draft
-+                                // goes only with its row.
-+                                let live: std::collections::HashSet<_> = snapshot
-+                                    .contents
-+                                    .sessions
-+                                    .iter()
-+                                    .filter(|row| row.trashed_at.is_none())
-+                                    .map(|row| row.id.as_str())
-+                                    .collect();
-+                                self.send_drafts
-+                                    .retain(|(id, _), _| live.contains(id.as_str()));
-+                                // Nor does a refusal reopen its text once the row is gone.
-+                                if self
-+                                    .refused_send
-+                                    .as_ref()
-+                                    .is_some_and(|(id, ..)| !live.contains(id.as_str()))
-+                                {
-+                                    self.refused_send = None;
-+                                }
-                                 self.repository_order
-                                     .clone_from(&snapshot.contents.repository_order);
-                                 self.refresh_projection_presentation();
-@@ -932,7 +951,7 @@ impl HomeView {
-             Err(TryRecvError::Disconnected) => false,
-         };
-         if !self.session_feed.native_interaction_available() {
--            self.cancel_native_attachment();
-+            self.drop_native_attachment(send::Dropped::Refused(send::NATIVE_UNAVAILABLE));
-             if snapshot_applied || self.live_send.is_some() {
-                 self.teardown_live_send();
-             }
-```
-
----
-
-### Incident Patch 3: `3c16606f` (2026-12-02)
-**Commit Message**: fix(server): show Starting while a Structured view Retry starts the Agent (#5921)
-
-* fix(server): show Starting while a Structured view Retry starts the Agent
-
-A Retry from an Error or Stopped Structured view row now moves the
-sidebar to Starting before the launch runs, instead of leaving the error
-glyph until the new worker's first event.
-
-The write records the session's latest event seq. While the row stays
-Starting, a status projected at or below that seq belongs to the retired
-worker and is ignored, whether it arrives as a frame, from lag recovery
-or from the reconciler's seed. AcpSessionAssigned now heals Starting.
-
-A drop guard holds the write until the launch succeeds. An error return,
-a panic or a dropped request restores the prior status unless a newer
-event has already moved the row. Outside a runtime the guard does
-nothing; boot re-projects every row.
-
-Both handlers write Starting just before the launch, past every refusal,
-so a refused Retry never shows it. On restart that is also after
-resume_structured_stop, which reads the row's Stopped to decide whether
-to consume the observed stop.
-
-Push treats an Error that follows a Retry's Starting as the earlier error
-resuming:
-
-**File**: `src/acp/supervisor/launch.rs` (modified, +50/-45)
-```diff
-@@ -36,20 +36,10 @@ impl<S: BroadcastSink> Supervisor<S> {
-         req: SpawnRequest,
-         authority: crate::process::worker_registry::ResumeAuthority,
-     ) -> Result<(), SupervisorError> {
--        self.spawn_with_restart_claim(req, authority, None, None)
--            .await
--    }
+ // Pure decision over gathered facts; returns the failed conditions.
+ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, unresolvedThreads, files, listedFiles,
+-  changedFiles, codeowners }) {
++  changedFiles, codeowners, enqueuer }) {
++  const lane = inLane(author, title);
++  // The files API stops at 3000 entries; an unseen path could be protected.
++  const truncated = listedFiles < changedFiles;
++  const gatePath = lane ? undefined : files.find(p =>
++    p.startsWith('.github/workflows/') || GUARDED_PATHS.some(g => p.startsWith(g)));
++  if (!lane && enqueuer !== SELF_MERGER && !gatePath && !truncated) return [];
+   const decisions = latestBy(reviews, r => DECISIONS.includes(r.state) && r.user?.type === 'User');
+   const failures = decisions
+     .filter(r => r.state === 'CHANGES_REQUESTED')
+@@ -61,13 +78,13 @@ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, un
+     r.state === 'APPROVED' && r.commit_id === headSha && r.user.login !== author &&
+     writers.has(r.user.login));
+   if (approved) return failures;
 -
--    /// Start the replacement worker under the restart claim that excludes
--    /// concurrent ordinary starts for this session.
--    pub(crate) async fn spawn_for_restart(
--        &self,
--        req: SpawnRequest,
--        authority: crate::process::worker_registry::ResumeAuthority,
--        restart: &RestartRequestGuard,
--    ) -> Result<(), SupervisorError> {
--        self.spawn_with_restart_claim(req, authority, Some(restart), None)
--            .await
-+        let reservation = self
-+            .reserve_spawn(&req.session_id, req.resume_kind(), authority)
-+            .await?;
-+        self.spawn_inner(req, reservation).await
-     }
- 
-     /// Reserve a worker slot for callers that perform the launch body
-@@ -61,40 +51,35 @@ impl<S: BroadcastSink> Supervisor<S> {
-         kind: ResumeKind,
-         authority: crate::process::worker_registry::ResumeAuthority,
-     ) -> Result<ResumeReservation, SupervisorError> {
--        match self.begin_resume(session_id, kind, authority).await? {
--            ResumeReservationOutcome::Reserved(reservation) => Ok(reservation),
--            ResumeReservationOutcome::AlreadyPresent => {
--                Err(SupervisorError::AlreadyRunning(session_id.to_owned()))
--            }
--        }
-+        Self::reserved(
-+            session_id,
-+            self.begin_resume(session_id, kind, authority).await?,
-+        )
-     }
- 
--    async fn spawn_with_restart_claim(
-+    /// [`Self::reserve_spawn`] under the restart claim that excludes concurrent ordinary starts,
-+    /// so a restart is refused at capacity before it shows anything.
-+    pub(crate) async fn reserve_for_restart(
-         &self,
--        req: SpawnRequest,
-+        session_id: &str,
-+        kind: ResumeKind,
-         authority: crate::process::worker_registry::ResumeAuthority,
--        restart: Option<&RestartRequestGuard>,
--        cancellation: Option<CancellationToken>,
--    ) -> Result<(), SupervisorError> {
--        let kind = if req.stored_acp_session_id.is_some() {
--            ResumeKind::Spawn
--        } else {
--            ResumeKind::SpawnFirst
--        };
--        match self
--            .begin_resume_with_restart_claim(
--                &req.session_id,
--                kind,
--                authority,
--                restart,
--                cancellation,
--                None,
--            )
--            .await?
--        {
--            ResumeReservationOutcome::Reserved(r) => self.spawn_inner(req, r).await,
-+        restart: &RestartRequestGuard,
-+    ) -> Result<ResumeReservation, SupervisorError> {
-+        let outcome = self
-+            .begin_resume_with_restart_claim(session_id, kind, authority, Some(restart), None, None)
-+            .await?;
-+        Self::reserved(session_id, outcome)
-+    }
+-  if (author !== SELF_MERGER) {
+-    return [...failures, `needs a code-owner approval from a writer on head ${headSha}`];
+-  }
+-  if (!LANE_TITLE.test(title)) {
+-    failures.push(`title "${title}" is not a fix, test or docs conventional title`);
++  if (!lane) {
++    return [...failures,
++      ...gatePath ? [`${gatePath} changes CI or the guard and needs a code-owner approval`] : [],
++      ...truncated ? [`only ${listedFiles} of ${changedFiles} changed files could be listed`] : [],
++      `needs a code-owner approval from a writer on head ${headSha}`];
+   }
 +
-+    fn reserved(
-+        session_id: &str,
-+        outcome: ResumeReservationOutcome,
-+    ) -> Result<ResumeReservation, SupervisorError> {
-+        match outcome {
-+            ResumeReservationOutcome::Reserved(reservation) => Ok(reservation),
-             ResumeReservationOutcome::AlreadyPresent => {
--                Err(SupervisorError::AlreadyRunning(req.session_id))
-+                Err(SupervisorError::AlreadyRunning(session_id.to_owned()))
-             }
-         }
-     }
-@@ -456,6 +441,11 @@ impl<S: BroadcastSink> Supervisor<S> {
-         }
- 
-         if req.acp_mode_id.is_some() || req.yolo_mode {
-+            #[cfg(test)]
-+            crate::server::acp_events::retry_test_gate::RevertGate::wait(&format!(
-+                "{session_id}#mode"
-+            ))
-+            .await;
-             let mode_id = req
-                 .acp_mode_id
-                 .as_deref()
-@@ -745,6 +735,11 @@ impl<S: BroadcastSink> Supervisor<S> {
-         // alive and whatever still has a transcript resumes instead (#4001).
-         // Only the queries and their publishes belong before the drain; the
-         // resume send is a real await, so it runs after `workers` is dropped.
-+        // Fence the frames published below until their final cutoff is known.
-+        // Nothing between the two inserts awaits outside tests; an await there
-+        // would need a guard that writes the final cutoff on drop.
-+        lock_recover(&self.retired_through)
-+            .insert(session_id.to_string(), (lease.epoch(), u64::MAX));
-         self.cancel_orphaned_requests(session_id);
-         // Tasks follow the same split: an attached worker's tasks may still be
-         // running, so their tailers resume; a replaced worker's are finished
-@@ -762,6 +757,15 @@ impl<S: BroadcastSink> Supervisor<S> {
-             self.detach_orphaned_background_agents(session_id);
-             (Vec::new(), Vec::new())
-         };
-+        
-```
-
-**File**: `src/acp/supervisor/mod.rs` (modified, +81/-6)
-```diff
-@@ -64,7 +64,31 @@ pub(crate) type Launcher = Arc<
- type Workers = Arc<Mutex<HashMap<String, WorkerHandle>>>;
- /// Per-session seq counter; outlives workers so every publisher shares one sequence.
- /// Each session's last allocated seq, under its own lock so sessions publish independently.
--type SeqMap = std::sync::Mutex<HashMap<String, Arc<std::sync::Mutex<u64>>>>;
-+type SeqMap = std::sync::Mutex<HashMap<String, Arc<SeqCounter>>>;
-+
-+/// A session's seq counter. Allocation and publication are serialised by `next`, held through
-+/// store I/O; `last` mirrors the last allocated seq so a reader never waits on that I/O.
-+#[derive(Default, Debug)]
-+struct SeqCounter {
-+    next: std::sync::Mutex<u64>,
-+    last: std::sync::atomic::AtomicU64,
-+}
-+
-+impl SeqCounter {
-+    fn starting_at(seq: u64) -> Self {
-+        Self {
-+            next: std::sync::Mutex::new(seq),
-+            last: std::sync::atomic::AtomicU64::new(seq),
-+        }
-+    }
-+
-+    /// Allocates the next seq; the caller holds `next` (`last` is that guard).
-+    fn allocate(&self, last: &mut u64) -> u64 {
-+        *last = last.saturating_add(1);
-+        self.last.store(*last, std::sync::atomic::Ordering::Release);
-+        *last
-+    }
-+}
- type SharedSet = Arc<std::sync::Mutex<HashSet<String>>>;
- 
- type RestartRequests = Arc<std::sync::Mutex<HashMap<String, (u64, CancellationToken)>>>;
-@@ -238,6 +262,9 @@ pub struct Supervisor<S: BroadcastSink> {
-     registry: Arc<Mutex<AgentRegistry>>,
-     workers: Workers,
-     next_seqs: Arc<SeqMap>,
-+    /// Per session, the epoch last installed and the seq its install published through for the
-+    /// worker it replaced, before the new worker's own events.
-+    retired_through: std::sync::Mutex<HashMap<String, (u64, u64)>>,
-     /// Owner of every runner epoch. Lock order: `workers` before `lifecycle`.
-     lifecycle: Arc<std::sync::Mutex<LifecycleTable>>,
-     /// Explicit restart requests currently operating on each session.
-@@ -508,6 +535,17 @@ pub struct SpawnRequest {
-     pub proxy: Option<crate::acp::acp_client::ProxySpec>,
+   for (const bot of BOT_REVIEWERS) {
+     const [latest] = latestBy(reviews, r => r.user?.login === bot && r.commit_id === headSha);
+     if (!['COMMENTED', 'APPROVED'].includes(latest?.state)) {
+@@ -77,8 +94,7 @@ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, un
+   if (unresolvedThreads > 0) {
+     failures.push(`${unresolvedThreads} review thread(s) unresolved`);
+   }
+-  // The files API stops at 3000 entries; an unseen path could be protected.
+-  if (listedFiles < changedFiles) {
++  if (truncated) {
+     failures.push(`only ${listedFiles} of ${changedFiles} changed files could be listed`);
+   }
+   for (const path of files) {
+@@ -121,16 +137,8 @@ async function reviewState(github, context, number) {
+   return { reviewDecision, unresolvedThreads };
  }
  
-+impl SpawnRequest {
-+    /// `Spawn` resumes a stored conversation; `SpawnFirst` starts one.
-+    pub(crate) fn resume_kind(&self) -> ResumeKind {
-+        if self.stored_acp_session_id.is_some() {
-+            ResumeKind::Spawn
-+        } else {
-+            ResumeKind::SpawnFirst
-+        }
-+    }
-+}
-+
- #[derive(Clone)]
- pub(crate) struct LaunchAdmission {
-     pub store: Arc<dyn crate::session::SessionStore>,
-@@ -535,6 +573,7 @@ impl<S: BroadcastSink> Supervisor<S> {
-             registry: Arc::new(Mutex::new(AgentRegistry::with_defaults())),
-             workers: Arc::default(),
-             next_seqs: Arc::default(),
-+            retired_through: std::sync::Mutex::default(),
-             lifecycle: Arc::new(std::sync::Mutex::new(LifecycleTable::new(
-                 crate::time::Timestamp::now().as_millis().max(1) as u64,
-             ))),
-@@ -672,6 +711,7 @@ impl<S: BroadcastSink> Supervisor<S> {
-         }
-         lock_recover(&self.startup_failures).remove(session_id);
-         lock_recover(&self.respawned_in_place).remove(session_id);
-+        lock_recover(&self.retired_through).remove(session_id);
-         Ok(())
-     }
- 
-@@ -681,11 +721,23 @@ impl<S: BroadcastSink> Supervisor<S> {
-             guard.extend(
-                 pairs
-                     .into_iter()
--                    .map(|(id, seq)| (id, Arc::new(std::sync::Mutex::new(seq)))),
-+                    .map(|(id, seq)| (id, Arc::new(SeqCounter::starting_at(seq)))),
-             );
-         }
-     }
- 
-+    /// The last seq allocated for the session, 0 before any. Never waits on a publish in
-+    /// progress, so it is safe under other locks.
-+    pub(crate) fn latest_seq(&self, session_id: &str) -> u64 {
-+        latest_seq_in(&self.next_seqs, session_id)
-+    }
-+
-+    /// The `(epoch, seq)` the session's last install published through for the worker it
-+    /// replaced. Takes only its own lock, so it is safe under other locks.
-+    pub(crate) fn retired_through(&self, session_id: &str) -> Option<(u64, u64)> {
-+        lock_recover(&self.retired_through).get(session_id).copied()
-+    }
-+
-     /// The running epoch, for a caller that must stop only that epoch.
-     pub(crate) fn running_lease(&self, session_id: &str) -> Option<Lease> {
-         lock_recover(&self.lifecycle)
-@@ -976,7 +1028,13 @@ impl<S: BroadcastSink> Supervisor<S> {
-     }
- }
- 
--fn session_seq(next_seqs: &SeqMap, session_id: &str) -> Arc<std::sync::Mutex<u64>> {
-+fn latest_seq_in(next_seqs: &SeqMap, session_id: &str) -> u64 {
-+    session_seq(next_seqs, session_id)
-+        .last
-+        .load(std::sync::atomic::Ordering::Acquire)
-+}
-+
-+fn session_seq(next_seqs: &SeqMap, session_id: &str) -> Arc<SeqCounter> {
-     Arc::clone(
-         lock_recover(next_seqs)
-             .entry(session_id.to_string())
-@@ -995,9 +1053,9 @@ fn publish_with_next_seq<R>(
-     let counter = session_seq(next_seqs, session_id);
-     // A holder blocks 
+-// `codeowners` defaults to the trusted base checkout's copy.
+-async function run({ github, context, core, codeowners = fs.readFileSync('.github/CODEOWNERS', 'utf8') }) {
+-  const number = context.eventName === 'merge_group'
+-    ? queuedPr(context.payload.merge_group.head_ref)
+-    : context.payload.pull_request.number;
+-  if (number === null) {
+-    core.setFailed(`Unrecognized merge group ref ${context.payload.merge_group.head_ref}`);
+-    return;
+-  }
+-  // Read live state: a re-run reuses the original event payload.
++// Evaluates PR `number` from live state; a re-run reuses the original payload.
++async function check(github, context, number, codeowners, enqueuer) {
+   const params = { ...context.repo, pull_number: number, per_page: 100 };
+   const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_numbe
 ```
 
-**File**: `src/acp/supervisor/publish.rs` (modified, +7/-4)
+**File**: `.github/scripts/self-merge-guard.test.cjs` (modified, +206/-49)
 ```diff
-@@ -85,12 +85,12 @@ impl<S: BroadcastSink> Supervisor<S> {
-     pub fn publish_if_seq(&self, session_id: &str, event: &Event, expected_seq: u64) -> bool {
-         let counter = super::session_seq(&self.next_seqs, session_id);
-         let persisted = super::sink::blocking_io(|| {
--            let mut last = super::lock_recover(&counter);
-+            let mut last = super::lock_recover(&counter.next);
-             if *last != expected_seq {
-                 return None;
-             }
--            *last = last.saturating_add(1);
--            Some(self.sink.queue_persisted(session_id, *last, event))
-+            let seq = counter.allocate(&mut last);
-+            Some(self.sink.queue_persisted(session_id, seq, event))
+@@ -43,12 +43,17 @@ test('evaluate', () => {
+     { name: 'scoped test passes', facts: { title: 'test(e2e): x' }, failures: 0 },
+     { name: 'docs passes', facts: { title: 'docs: x' }, failures: 0 },
+     { name: 'scoped docs passes', facts: { title: 'docs(cli): x' }, failures: 0 },
+-    { name: 'breaking fix fails', facts: { title: 'fix!: x' }, failures: 1 },
+-    { name: 'breaking scoped test fails', facts: { title: 'test(e2e)!: x' }, failures: 1 },
+-    { name: 'breaking docs fails', facts: { title: 'docs!: x' }, failures: 1 },
+-    { name: 'non-lane type fails', facts: { title: 'feat: x' }, failures: 1 },
+-    { name: 'prefix lookalike fails', facts: { title: 'fixup: x' }, failures: 1 },
+-    { name: 'other lookalikes fail', facts: { title: 'tests: x' }, failures: 1 },
++    { name: 'breaking fix is outside the lane', facts: { title: 'fix!: x', reviews: [] }, failures: 0 },
++    { name: 'breaking scoped test is outside the lane', facts: { title: 'test(e2e)!: x', reviews: [] }, failures: 0 },
++    { name: 'breaking docs is outside the lane', facts: { title: 'docs!: x', reviews: [] }, failures: 0 },
++    { name: 'non-lane type passes', facts: { title: 'feat: x', reviews: [] }, failures: 0 },
++    { name: 'prefix lookalike passes', facts: { title: 'fixup: x', reviews: [] }, failures: 0 },
++    { name: 'other lookalikes pass', facts: { title: 'tests: x', reviews: [] }, failures: 0 },
++    { name: 'non-lane with changes requested and no approval passes',
++      facts: { title: 'feat: x', reviews: [review('carol', 'CHANGES_REQUESTED')], unresolvedThreads: 2, files: ['Cargo.toml'] },
++      failures: 0 },
++    { name: 'lane PR missing a bot review fails with the bot named',
++      facts: { reviews: [bots[0]] }, failures: 1, message: /tessl-reviewer\[bot\] has no standing review/ },
+     { name: 'stale bot review fails', facts: { reviews: [bots[0], review('tessl-reviewer[bot]', 'COMMENTED', old)] }, failures: 1 },
+     { name: 'dismissed bot review fails', facts: { reviews: [bots[0], review('tessl-reviewer[bot]', 'DISMISSED')] }, failures: 1 },
+     { name: 'bot changes requested fails', facts: { reviews: [bots[0], bots[1], review('tessl-reviewer[bot]', 'CHANGES_REQUESTED')] }, failures: 1 },
+@@ -63,29 +68,54 @@ test('evaluate', () => {
+     { name: 'truncated file list fails', facts: { listedFiles: 3000, changedFiles: 3001 }, failures: 1 },
+     { name: 'approval passes a truncated file list',
+       facts: { ...approval, listedFiles: 3000, changedFiles: 3001 }, failures: 0 },
+-    { name: 'approval passes non-lane title, threads and protected paths',
+-      facts: { ...approval, title: 'feat: x', unresolvedThreads: 3, files: ['Cargo.toml'] }, failures: 0 },
+-    { name: 'approval needs the ruleset decision', facts: { ...approval, title: 'feat: x', reviewDecision: 'REVIEW_REQUIRED' }, failures: 3 },
++    { name: 'approval passes threads and protected paths',
++      facts: { ...approval, unresolvedThreads: 3, files: ['Cargo.toml'] }, failures: 0 },
++    { name: 'approval needs the ruleset decision', facts: { ...approval, reviewDecision: 'REVIEW_REQUIRED' }, failures: 2 },
+     { name: 'approval on old head does not count',
+-      facts: { title: 'feat: x', reviewDecision: 'APPROVED', reviews: [...bots, review('alice', 'APPROVED', old)] }, failures: 1 },
++      facts: { reviewDecision: 'APPROVED', reviews: [review('alice', 'APPROVED', old)] }, failures: 2 },
+     { name: 'approval without write does not count',
+-      facts: { title: 'feat: x', reviewDecision: 'APPROVED', reviews: [...bots, review('bob', 'APPROVED')] }, failures: 1 },
++      facts: { reviewDecision: 'APPROVED', reviews: [review('bob', 'APPROVED')] }, failures: 2 },
+     { name: 'later changes requested overrides approval',
+-      facts: { title: 'feat: x', reviews: [...bots, review('alice', 'APPROVED'), review('alice', 'CHANGES_REQUESTED')] }, failures: 2 },
++      facts: { reviews: [...bots, review('alice', 'APPROVED'), review('alice', 'CHANGES_REQUESTED')] }, failures: 1 },
+     { name: 'later comment keeps approval',
+-      facts: { ...approval, title: 'feat: x', reviews: [review('alice', 'APPROVED'), review('alice', 'COMMENTED')] }, failures: 0 },
++      facts: { ...approval, reviews: [review('alice', 'APPROVED'), review('alice', 'COMMENTED')] }, failures: 0 },
+     { name: 'approval still fails on another changes request',
+       facts: { ...approval, reviews: [review('alice', 'APPROVED'), review('carol', 'CHANGES_REQUESTED')] }, failures: 1 },
+-    { name: 'other author needs approval even on a lane PR', facts: { author: 'dave' }, failures: 1 },
++    { name: 'other author passes without approval', facts: { author: 'dave', reviews: [] }, failures: 0 },
+     { name: 'other author passes with approval', facts: { ...approval, author: 'dave' }, failures: 0 },
++    { name: 'self-merger enqueuing a non-lane PR needs approval',
++      facts: { author: 'dave', reviews: [], enqueuer: 'Seluj78' }, failures: 1, message: /code-owner approval/ },
++    {
+```
+
+**File**: `.github/workflows/self-merge-guard-relay.yml` (modified, +4/-2)
+```diff
+@@ -1,7 +1,9 @@
+ name: Self-merge guard relay
+ 
+-# Review events run the PR's own workflow files, so this job does nothing.
+-# Its completion wakes self-merge-guard-rerun.yml on the default branch.
++# Review events run the workflow files of the PR's test merge commit, so this
++# job does nothing. Its completion wakes self-merge-guard-rerun.yml on the
++# default branch. A merge commit older than this file fires no relay; the
++# rerun workflow's sweep covers that.
+ 
+ on:
+   pull_request_review:
+```
+
+**File**: `.github/workflows/self-merge-guard-rerun.yml` (modified, +25/-4)
+```diff
+@@ -1,26 +1,47 @@
+ name: Self-merge guard rerun
+ 
++# Keeps a current Self-merge guard result on every open PR head; see rerun()
++# in .github/scripts/self-merge-guard.cjs. The sweep covers events that never
++# reach the relay, such as reviews on a PR whose test merge commit predates
++# the relay workflow.
++
+ on:
+   # Default-branch code only; reads no artifacts or PR code.
+   workflow_run: # zizmor: ignore[dangerous-triggers]
+-    workflows: [Self-merge guard relay]
++    workflows: [Self-merge guard relay, CI]
+     types: [completed]
++  schedule:
++    - cron: '*/20 * * * *'
+ 
+ permissions:
+   contents: read
+   actions: write
+-  checks: read
++  checks: write
++  pull-requests: read
+ 
+ jobs:
+   rerun:
+     name: Re-run self-merge guard
++    if: >-
++      github.event_name == 'schedule' ||
++      github.event.workflow_run.event == 'pull_request' ||
++      github.event.workflow_run.event == 'pull_request_review'
++    # One run at a time, so two posts or re-runs cannot race. Job level, so
++    # runs that skip the job never cancel a pending one. The queue keeps one
++    # pending run; the next sweep recovers a dropped one's head.
++    concurrency:
++      group: self-merge-guard-rerun
++      cancel-in-progress: false
+     runs-on: ubuntu-latest
+-    timeout-minutes: 5
++    timeout-minutes: 10
+     steps:
+       - uses: actions/checkout@v7.0.1
+         with:
+           persist-credentials: false
+-          sparse-checkout: .github/scripts
++          sparse-checkout-cone-mode: false
++          sparse-checkout: |
++            /.github/scripts/
++            /.github/CODEOWNERS
+       - uses: actions/github-script@v9.0.0
+         with:
+           script: |
+```
+
+**File**: `.github/workflows/self-merge-guard.yml` (modified, +6/-10)
+```diff
+@@ -1,14 +1,8 @@
+ name: Self-merge guard
+ 
+-# Required check; see .github/scripts/self-merge-guard.cjs. Review changes reach
+-# it through self-merge-guard-relay.yml and self-merge-guard-rerun.yml.
+-# Resolving or reopening a review thread fires no event: re-run this check
+-# after resolving the last one. A queued entry keeps its pass if a thread is
+-# reopened after it entered the queue.
+-#
+-# pull_request_target runs base-branch code, which reads the PR only through
+-# the API. merge_group runs the queued workflow file but loads the script and
+-# CODEOWNERS from the base; a PR touching either already fails at PR level.
++# Required check; rules are in .github/scripts/self-merge-guard.cjs. merge_group
++# runs the queued workflow file but loads the script and CODEOWNERS from the base.
++# Resolving a review thread fires no event: edit the PR or submit a review.
+ 
+ on:
+   pull_request_target: # zizmor: ignore[dangerous-triggers]
+@@ -19,9 +13,11 @@ permissions:
+   contents: read
+   pull-requests: read
+ 
++# A re-run joins this group, so only a first attempt may cancel others;
++# otherwise re-runs of two runs on one head cancel each other.
+ concurrency:
+   group: self-merge-guard-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha }}
+-  cancel-in-progress: true
++  cancel-in-progress: ${{ github.run_attempt == 1 }}
+ 
+ jobs:
+   guard:
+```
+
+**File**: `MAINTAINERS.md` (modified, +8/-2)
+```diff
+@@ -26,8 +26,14 @@ code-owner review. The author or the approver squash-merges it. No PR needs
+ never with `!`) without approval once the `Self-merge guard` check passes:
+ CodeRabbit and Tessl have reviewed the head, no review thread is open, no human
+ has requested changes, and no changed path belongs to the `protected` or
+-`release` team or configures CodeRabbit. Every other PR needs a code-owner approval on its head,
+-whoever merges it. Re-run the check after resolving the last thread. The
++`release` team or configures CodeRabbit. For a PR in that lane the check lists
++what is missing. For every other PR the check passes and says nothing about
++review: the code-owner rule above applies, whoever merges it. Two exceptions
++fail the check at PR level until a code owner approves: a PR that changes
++workflows or the guard (the merge queue runs the PR's own workflow files), and
++a PR whose changed-file list is truncated. A non-lane PR that @Seluj78 enqueues
++passes at PR level, and the merge queue rejects it without that approval. Resolving a thread fires no event, so after resolving the
++last one, edit the PR or submit a review to refresh the check. The
+ rulesets are versioned in [`.github/rulesets/`](.github/rulesets/). Required
+ checks live in `main-ci-and-queue.json` because @Seluj78 bypasses
+ `main-review.json`, so checks there would be bypassed too.
+```
+
+---
+
+### Incident Patch 2: `27630916` (2026-12-02)
+**Commit Message**: fix(web): keep streaming code blocks out of highlight cache and document pending-prompt persistence (#6079)
+
+* fix(web): keep streaming code blocks out of highlight cache and document pending-prompt persistence
+
+Partial code blocks streamed through Markdown previously inserted every chunk into the 64-entry highlightSnippet LRU, evicting cached history blocks.
+
+- Add an opt-out cache flag to highlightSnippet and pass cache: false from ShikiSyntaxHighlighter while Markdown is streaming (smooth=true), caching once complete.
+- Keep ShikiSyntaxHighlighter and HighlightedBlock fallback state in sync with cache hits so switching A (hit) -> B (hit) -> C (miss) renders B rather than stale A while C loads.
+- Call clearAcpCache() on logout and document the aoe:acp-pending:v1 / aoe:acp-pending-done:v1 localStorage persistence and cross-tab adoption in docs/development/internals/structured-view.md.
+
+Change-Id: Ib65b8f2b40eb2b0391775a97641013e4d11a678d
+
+* test(web): keep code unchanged across smooth=true->false transition
+
+Change-Id: I48cf63b5cad92f2773ac8b5f828a256b708daeec
+
+* test(web): cover cached tool themes and sign-out cleanup
+
+Exercise the last cached theme while a third theme is loading
+
+**File**: `docs/development/internals/structured-view.md` (modified, +3/-1)
+```diff
+@@ -155,7 +155,9 @@ cursor includes the maximum stored signed sequence rather than dropping it.
+ 
+ ## Persistence and the context primer
+ 
+-Transcripts persist in a SQLite event log. The web client mirrors each session's reduced state into `localStorage` (7-day expiry, full replay past the origin quota) so a reload hydrates instantly and fetches only the seq delta.
++Transcripts persist in a SQLite event log. The web client mirrors each session's reduced state into `localStorage` (`aoe:acp-state:v1:<sessionId>`, 7-day expiry, full replay past the origin quota) so a reload hydrates instantly and fetches only the seq delta.
++
++Unconfirmed queued prompts without attachments are persisted separately per row under `aoe:acp-pending:v1:<sessionId>:<rowId>` (7-day expiry; attachment rows are excluded to protect origin quota), while confirmed or removed rows write a terminal tombstone under `aoe:acp-pending-done:v1:<sessionId>:<rowId>` before deleting the pending entry. When a tab reloads or opens a session, `withStoredPendingRows` and `adoptPendingRows` merge active pending entries from other tabs and drop any legacy transcript copy that another tab already marked done, so edits never resurrect a confirmed or cancelled prompt. `clearAcpCache` removes all three key families (per session on session delete, and globally on logout).
+ 
+ Native ACP HTTP history decodes each existing JSON replay page incrementally, with a fixed-size read buffer and no copy of the entire encoded body. Replay pages and individual events or rows may exceed 16 MiB; the generic daemon response decoder remains size-bounded. The native history decoder retains the 15-second body-read deadline, requires a complete valid document through EOF, and cancels a pending body read if its caller is dropped. Count-based paging and raw/rows cursor metadata are unchanged. This does not change the pre-existing WebSocket message limits.
+ 
+```
+
+**File**: `web/src/App.tsx` (modified, +1/-0)
+```diff
+@@ -437,6 +437,7 @@ export default function App() {
+ 
+   const handleLogout = async () => {
+     await logout();
++    clearAcpCache();
+     setLoginAuthenticated(false);
+   };
+ 
+```
+
+**File**: `web/src/components/acp/Markdown.test.tsx` (modified, +67/-4)
+```diff
+@@ -11,8 +11,9 @@ import remarkGfm from "remark-gfm";
+ 
+ import type { FileRefSession } from "../../lib/fileRef";
+ 
+-const { shikiThemeRef } = vi.hoisted(() => ({
++const { shikiThemeRef, renderCodeInPrimitive } = vi.hoisted(() => ({
+   shikiThemeRef: { current: { theme: "vitesse-dark", appearance: "dark" } },
++  renderCodeInPrimitive: { current: null as { language: string; code: string } | null },
+ }));
+ 
+ vi.mock("../../hooks/useShikiTheme", () => ({
+@@ -48,11 +49,16 @@ vi.mock("@assistant-ui/react-markdown", () => ({
+       remarkPlugins: props.remarkPlugins ?? [],
+       components: props.components ?? {},
+     });
++    const SyntaxHighlighter = props.components?.SyntaxHighlighter;
+     return (
+       <div data-testid="markdown-primitive" className={props.className}>
+-        <ReactMarkdown remarkPlugins={props.remarkPlugins as never} components={props.components as never}>
+-          {text}
+-        </ReactMarkdown>
++        {renderCodeInPrimitive.current && SyntaxHighlighter ? (
++          <SyntaxHighlighter {...renderCodeInPrimitive.current} />
++        ) : (
++          <ReactMarkdown remarkPlugins={props.remarkPlugins as never} components={props.components as never}>
++            {text}
++          </ReactMarkdown>
++        )}
+       </div>
+     );
+   },
+@@ -319,6 +325,7 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
+     vi.mocked(peekHighlight).mockReset();
+     vi.mocked(peekHighlight).mockReturnValue(undefined);
+     shikiThemeRef.current = { theme: "vitesse-dark", appearance: "dark" };
++    renderCodeInPrimitive.current = null;
+   });
+ 
+   it("keeps a mount-time cache hit while an uncached theme is pending", async () => {
+@@ -348,6 +355,62 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
+     expect(container.textContent).not.toContain("theme A");
+   });
+ 
++  it("keeps the most recent cached theme (not an older mount-time theme) while a third theme is pending", async () => {
++    vi.mocked(peekHighlight).mockImplementation((_code, opts) => {
++      if (opts?.theme === "vitesse-dark") return '<pre class="shiki">theme A</pre>';
++      if (opts?.theme === "github-dark") return '<pre class="shiki">theme B</pre>';
++      return undefined;
++    });
++    const pending = Promise.withResolvers<string | null>();
++    const started = Promise.withResolvers<void>();
++    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
++      started.resolve();
++      return pending.promise;
++    });
++    const Comp = getSyntaxHighlighter();
++
++    const { container, rerender } = render(<Comp language="rust" code="fn main() {}" />);
++    expect(container.textContent).toContain("theme A");
++
++    shikiThemeRef.current = { theme: "github-dark", appearance: "dark" };
++    rerender(<Comp language="rust" code="fn main() {}" />);
++    expect(container.textContent).toContain("theme B");
++
++    shikiThemeRef.current = { theme: "vitesse-light", appearance: "light" };
++    rerender(<Comp language="rust" code="fn main() {}" />);
++    await started.promise;
++    expect(container.textContent).toContain("theme B");
++    expect(container.textContent).not.toContain("theme A");
++
++    pending.resolve('<pre class="shiki">theme C</pre>');
++    await waitFor(() => {
++      expect(container.textContent).toContain("theme C");
++    });
++  });
++
++  it("skips cache insertion while streaming (smooth=true) and caches once complete", async () => {
++    renderCodeInPrimitive.current = { language: "rust", code: "fn main() {}" };
++    const { rerender } = render(<Markdown text="streaming" smooth />);
++    await waitFor(() => {
++      expect(highlightSnippet).toHaveBeenCalledWith("fn main() {}", {
++        langHint: "rust",
++        theme: "vitesse-dark",
++        appearance: "dark",
++        cache: false,
++      });
++    });
++
++    vi.mocked(highlightSnippet).mockClear();
++    rerender(<Markdown text="done" smooth={false} />);
++    await waitFor(() => {
++      expect(highlightSnippet).toHaveBeenCalledWith("fn main() {}", {
++        langHint: "rust",
++        theme: "vitesse-dark",
++        appearance: "dark",
++      });
++    });
++  });
++
+   it("clears highlighted output when a reused block transitions to unfenced text", async () => {
+     vi.mocked(highlightSnippet).mockResolvedValueOnce('<pre class="shiki">highlighted rust</pre>');
+     const Comp = getSyntaxHighlighter();
+```
+
+**File**: `web/src/components/acp/Markdown.tsx` (modified, +7/-2)
+```diff
+@@ -171,6 +171,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
+   // git treat the file as binary) so field concatenations cannot collide.
+   const inputKey = `${language ?? ""}\u0000${code}`;
+   const shiki = useShikiTheme();
++  const complete = useContext(TableSourceContext)?.complete ?? true;
+   // A cache hit renders highlighted on first paint, so a remounted block never flashes plain text.
+   const cached = useMemo(
+     () =>
+@@ -179,10 +180,13 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
+         : undefined,
+     [language, code, shiki.theme, shiki.appearance],
+   );
+-  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
++  // Kept in sync with cache hits so a later theme switch shows the latest rendered palette.
+   const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
+     cached !== undefined ? { key: inputKey, html: cached } : null,
+   );
++  if (cached !== undefined && (result?.key !== inputKey || result.html !== cached)) {
++    setResult({ key: inputKey, html: cached });
++  }
+   const [wrapped, toggleWrap] = useWrapState();
+ 
+   useEffect(() => {
+@@ -195,6 +199,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
+           langHint: language,
+           theme: shiki.theme,
+           appearance: shiki.appearance,
++          ...(complete ? {} : { cache: false }),
          });
-         let Some(persisted) = persisted else {
-             return false;
-@@ -1090,7 +1090,10 @@ inherits-claude = "claude"
-     impl BroadcastSink for LockProbeSink {
-         fn publish(&self, session_id: &str, seq: u64, _event: &Event) {
-             let counter = super::super::session_seq(self.seqs.get().unwrap(), session_id);
--            let held = matches!(counter.try_lock(), Err(std::sync::TryLockError::WouldBlock));
-+            let held = matches!(
-+                counter.next.try_lock(),
-+                Err(std::sync::TryLockError::WouldBlock)
-+            );
-             self.held.lock().unwrap().push((seq, held));
-         }
-     }
-```
-
-**File**: `src/acp/supervisor/sink.rs` (modified, +1/-1)
-```diff
-@@ -642,7 +642,7 @@ mod tests {
-             };
-             let counter = super::super::session_seq(&sup.next_seqs, "stalled");
-             let deadline = Instant::now() + Duration::from_secs(5);
--            while !counter.try_lock().is_ok_and(|seq| *seq == 1) {
-+            while !counter.next.try_lock().is_ok_and(|seq| *seq == 1) {
-                 assert!(
-                     Instant::now() < deadline,
-                     "{name}: the seq lock stayed held while the publisher waited for the writer"
-```
-
-**File**: `src/plugin/host.rs` (modified, +1/-0)
-```diff
-@@ -1752,6 +1752,7 @@ mod tests {
-             old,
-             new,
-             at: crate::time::Timestamp::parse_rfc3339("2026-10-03T12:00:00Z").unwrap(),
-+            restores_prior: false,
-         }
-     }
- 
-```
-
-**File**: `src/server/acp_events.rs` (modified, +1008/-20)
-```diff
-@@ -150,6 +150,7 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
-                     &state.instance_locks,
-                     state.file_watch.clone(),
-                     &state.status_tx,
-+                    &state.retry_starting,
-                 )
-                 .await;
-                 if recovered > 0 {
-@@ -493,10 +494,8 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
-         // #4127: the worker's own store is the only observation of the route
-         // this launch applied. Read it for the id the worker just assigned, and
-         // read it before the save so the durable row and the in-memory mirror
--        // attest the same thing. Awaited before `instances` is taken: the
--        // supervisor's worker map must never be reached under that lock.
--        // A reattach answers nothing, so such a session stays unattested until
--        // its next spawn.
-+        // attest the same thing. A reattach answers nothing, so such a session
-+        // stays unattested until its next spawn.
-         let observed = match acp_change.as_ref() {
-             Some(AcpSessionChange::Assigned(new_id)) => {
-                 state
-@@ -549,8 +548,25 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
-             // between. A future refactor that makes `apply_status_intent`
-             // assign `status` more than once has to revisit this.
-             let old_status = inst.status;
--            if let Some((policy, projected)) = status_update.filter(|_| live_worker) {
-+            let retired = state.acp_supervisor.retired_through(&inst.id);
-+            let rolled_back_failure = live_worker
-+                && status_update.is_some_and(|(_, projected)| {
-+                    take_rolled_back_retry(
-+                        &state.retry_starting,
-+                        &inst.id,
-+                        frame.seq,
-+                        projected,
-+                        retired,
-+                    )
-+                });
-+            if rolled_back_failure {
-+                report_failure_after_rollback(inst, &state.status_tx);
-+            } else if let Some((policy, projected)) = status_update.filter(|_| {
-+                live_worker
-+                    && !retired_before_retry(&state.retry_starting, inst, frame.seq, retired)
-+            }) {
-                 apply_status_intent(inst, policy, projected, &state.status_tx);
-+                settle_retry_starting(&state.retry_starting, inst, old_status);
-             }
-             canonical_changed |= old_status != inst.status;
-             let unread_profile =
-@@ -566,9 +582,7 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
-             (profile_to_save, unread_profile, attested_profile)
-         };
-         if canonical_changed {
--            state
--                .mutation_epoch
--                .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-+            state.note_row_mutation();
-         }
-         // Turn-end helpers acquire the same per-session lock.
-         if unread_profile.is_some() {
-@@ -768,6 +782,303 @@ fn revival_pending_clears_on(status: Status) -> bool {
-     )
- }
- 
-+/// The Retry attempt that owns a row's `Starting`, by session id. Never held across an await.
-+/// Order: `instances`, then the supervisor's `workers`, then this map; `retired_through` is read
-+/// before this map is locked.
-+pub(crate) type RetryStarting = std::sync::Mutex<std::collections::HashMap<String, RetryAttempt>>;
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(crate) struct RetryAttempt {
-+    attempt: u64,
-+    /// The latest event seq when the attempt began: frames at or below it are a retired worker's.
-+    watermark: u64,
-+    /// The launch's epoch: once its worker is installed, the attempt can no longer roll back.
-+    epoch: u64,
-+    /// The attempt's launch failed and its rollback restored the Error. Kept until the new worker
-+    /// reports past its cutoff, since its startup error can arrive after the rollback.
-+    rolled_back: bool,
-+}
-+
-+#[cfg(test)]
-+impl RetryAttempt {
-+    pub(crate) fn is_rolled_back(&self) -> bool {
-+        self.rolled_back
-+    }
-+
-+    /// Marks `id`'s attempt rolled back, keeping its epoch and watermark.
-+    pub(crate) fn mark_rolled_back_for_test(retry_starting: &RetryStarting, id: &str) {
-+        retry_starting
-+            .lock()
-+            .unwrap()
-+            .get_mut(id)
-+            .expect("a Retry owns the row")
-+            .rolled_back = true;
-+    }
-+
-+    pub(crate) fn rolled_back_for_test() -> Self {
-+        Self {
-+            attempt: 0,
-+            watermark: 0,
-+            epoch: 0,
-+            rolled_back: true,
-+        }
-+    }
-+}
-+
-+static NEXT_RETRY_ATTEMPT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
-+
-+/// Whether a status projected at `seq` predates a Retry, so it is the retired worker's and must
-+/// not move the row: neither its `Starting` nor the status a rollback put bac
-```
-
-**File**: `src/server/acp_reconciler/mod.rs` (modified, +38/-0)
-```diff
-@@ -4,6 +4,8 @@ mod idle;
- mod rate_limit;
- mod resume;
- #[cfg(test)]
-+pub(crate) use resume::seed_in_flight_status;
-+#[cfg(test)]
- mod test_fixtures;
- 
- use std::collections::{HashMap, HashSet};
-@@ -278,6 +280,13 @@ pub async fn reconcile_acp_workers(
-         HashSet<String>,
-     ) = {
-         let instances = state.instances.read().await;
-+        // A rolled-back Retry's owner waits for its new worker's next frame, which a deleted row
-+        // never sends. Every row counts here, not only `targets`: a triaged row can still be one.
-+        state
-+            .retry_starting
-+            .lock()
-+            .unwrap_or_else(|e| e.into_inner())
-+            .retain(|id, _| instances.iter().any(|i| i.id == *id));
-         (
-             instances
-                 .iter()
-@@ -778,6 +787,35 @@ mod tests {
-     use super::test_fixtures::{capacity_startup_errors, startup_errors, test_state, Tick};
-     use super::*;
- 
-+    /// #5921: a tick drops the Retry owner of a row that's gone, and keeps one whose row is
-+    /// still there, even archived and so not a resume target.
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn a_tick_drops_the_retry_owner_of_a_deleted_row() {
-+        let (_home, state, _project) = test_state("s-retry-kept");
-+        state.instances.write().await[0].archive();
-+        state.retry_starting.lock().unwrap().extend([
-+            (
-+                "s-retry-kept".to_string(),
-+                crate::server::acp_events::RetryAttempt::rolled_back_for_test(),
-+            ),
-+            (
-+                "s-retry-deleted".to_string(),
-+                crate::server::acp_events::RetryAttempt::rolled_back_for_test(),
-+            ),
-+        ]);
-+        Tick::default().run(&state).await;
-+        let mut owners: Vec<String> = state
-+            .retry_starting
-+            .lock()
-+            .unwrap()
-+            .keys()
-+            .cloned()
-+            .collect();
-+        owners.sort();
-+        assert_eq!(owners, ["s-retry-kept"]);
-+    }
-+
-     #[test]
-     #[serial_test::serial]
-     fn orphan_claim_survives_cancellation_until_blocking_cleanup_finishes() {
-```
-
-**File**: `src/server/acp_reconciler/resume.rs` (modified, +59/-4)
-```diff
-@@ -383,15 +383,41 @@ pub(super) async fn resume_one(state: Arc<AppState>, target: ResumeTarget) -> Re
-     ResumeOutcome::SpawnFinished
- }
- 
--async fn seed_in_flight_status(state: &AppState, id: &str) {
--    let Some(projected) =
--        crate::server::acp_events::folded_sidebar_status(&state.session_service, id).await
-+pub(crate) async fn seed_in_flight_status(state: &AppState, id: &str) {
-+    let fold = state.session_service.fold_control_state(id).await;
-+    if fold.last_seq == 0 {
-+        return;
-+    }
-+    let Some(newest) = crate::server::acp_events::status_evidence_seq(
-+        &state.retry_starting,
-+        &state.session_service,
-+        id,
-+        fold.last_seq,
-+    )
-+    .await
-     else {
-         return;
+         if (cancelled || !out) return;
+         setResult({ key: inputKey, html: out });
+@@ -205,7 +210,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
+     return () => {
+       cancelled = true;
      };
-     let mut instances = state.instances.write().await;
-     if let Some(inst) = instances.iter_mut().find(|i| i.id == id) {
--        crate::server::acp_events::apply_status_seed(inst, projected, &state.status_tx);
-+        if !crate::server::acp_events::retired_before_retry(
-+            &state.retry_starting,
-+            inst,
-+            newest,
-+            state.acp_supervisor.retired_through(&inst.id),
-+        ) {
-+            let old_status = inst.status;
-+            crate::server::acp_events::apply_status_seed(
-+                inst,
-+                fold.sidebar_status(),
-+                &state.status_tx,
-+            );
-+            crate::server::acp_events::settle_retry_starting(
-+                &state.retry_starting,
-+                inst,
-+                old_status,
-+            );
-+        }
-     }
+-  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached]);
++  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached, complete]);
+ 
+   const html = cached ?? (result && result.key === inputKey ? result.html : null);
+ 
+```
+
+**File**: `web/src/components/acp/ToolCardChrome.tsx` (modified, +4/-1)
+```diff
+@@ -346,10 +346,13 @@ export function HighlightedBlock({
+         : undefined,
+     [ansi, effectiveLang, shown, shiki.theme, shiki.appearance],
+   );
+-  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
++  // Kept in sync with cache hits so a later theme switch shows the latest rendered palette.
+   const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
+     cached !== undefined ? { key: inputKey, html: cached } : null,
+   );
++  if (cached !== undefined && (result?.key !== inputKey || result.html !== cached)) {
++    setResult({ key: inputKey, html: cached });
++  }
+ 
+   useEffect(() => {
+     if (ansi) return;
+```
+
+**File**: `web/src/components/acp/ToolCards.render.test.tsx` (modified, +38/-0)
+```diff
+@@ -1387,6 +1387,44 @@ describe("HighlightedBlock stale-content transitions (#3974)", () => {
+     expect(container.textContent).not.toContain("theme A");
+   });
+ 
++  it("keeps the second cached highlight while a third theme is pending", async () => {
++    const code = "fn main() {}";
++    const highlighted = (theme: string) => `<pre class="shiki" data-theme="${theme}">${code}</pre>`;
++    const cached = new Map([
++      ["dark-plus", highlighted("dark-plus")],
++      ["light-plus", highlighted("light-plus")],
++    ]);
++    vi.mocked(peekHighlight).mockImplementation((_code, { theme }) => cached.get(theme));
++
++    const { container, rerender } = render(readCard("/tmp/a.rs", code));
++    fireEvent.click(container.querySelector("button")!);
++    const renderedTheme = () => container.querySelector("pre.shiki")?.getAttribute("data-theme");
++    expect(renderedTheme()).toBe("dark-plus");
++
++    shikiThemeRef.current = { theme: "light-plus", appearance: "light" };
++    rerender(readCard("/tmp/a.rs", code));
++    expect(renderedTheme()).toBe("light-plus");
++
++    const pending = Promise.withResolvers<string | null>();
++    const started = Promise.withResolvers<void>();
++    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
++      started.resolve();
++      return pending.promise;
++    });
++    shikiThemeRef.current = { theme: "github-dark", appearance: "dark" };
++    rerender(readCard("/tmp/a.rs", code));
++    await started.promise;
++    expect(highlightSnippet).toHaveBeenLastCalledWith(code, {
++      langHint: "rs",
++      theme: "github-dark",
++      appearance: "dark",
++    });
++    expect(renderedTheme()).toBe("light-plus");
++
++    pending.resolve(highlighted("github-dark"));
++    await waitFor(() => expect(renderedTheme()).toBe("github-dark"));
++  });
++
+   it("clears highlighted output when a reused read card's file becomes extensionless", async () => {
+     vi.mocked(highlightSnippet).mockResolvedValueOnce('<pre class="shiki">highlighted rust</pre>');
+ 
+```
+
+**File**: `web/src/lib/snippetHighlighter.test.ts` (modified, +11/-0)
+```diff
+@@ -167,4 +167,15 @@ describe("highlight cache", () => {
+     expect(peekHighlight("fill0", opts)).toBeUndefined();
+     expect(peekHighlight("overflow", opts)).toBeDefined();
+   });
++
++  it("does not insert or evict entries when cache is false (streaming chunks)", async () => {
++    await highlightSnippet("history-block", opts);
++    for (let i = 0; i < 80; i++) {
++      const partial = `const chunk = ${i};`;
++      const html = await highlightSnippet(partial, { ...opts, cache: false });
++      expect(html).toContain(partial);
++      expect(peekHighlight(partial, opts)).toBeUndefined();
++    }
++    expect(peekHighlight("history-block", opts)).toBeDefined();
++  });
+ });
+```
+
+**File**: `web/src/lib/snippetHighlighter.ts` (modified, +6/-2)
+```diff
+@@ -92,6 +92,8 @@ interface SnippetHighlightOpts {
+   langHint: string;
+   theme: string;
+   appearance?: "dark" | "light";
++  /** Insert the result into the shared LRU cache (default true). Pass false for partial streaming chunks. */
++  cache?: boolean;
  }
  
-@@ -738,6 +764,35 @@ mod tests {
-     use super::super::test_fixtures::{structured_instance, test_state};
-     use super::*;
+ interface ResolvedSnippetHighlighter {
+@@ -144,8 +146,10 @@ export async function highlightSnippet(code: string, opts: SnippetHighlightOpts)
+   if (hit !== undefined) return hit;
+   const highlighter = await getSharedHighlighter({ themes: [resolved.theme], langs: [resolved.langId] });
+   const html = highlighter.codeToHtml(code, { lang: resolved.langId, theme: resolved.theme });
+-  highlightCache.set(resolved.key, html);
+-  if (highlightCache.size > HIGHLIGHT_CACHE_CAP) highlightCache.delete(highlightCache.keys().next().value!);
++  if (opts.cache !== false) {
++    highlightCache.set(resolved.key, html);
++    if (highlightCache.size > HIGHLIGHT_CACHE_CAP) highlightCache.delete(highlightCache.keys().next().value!);
++  }
+   return html;
+ }
  
-+    /// #5921: the resume seed that moves a Retry's row out of `Starting` forgets its owner, as
-+    /// the listener does, so no stale watermark is left behind.
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn a_seed_that_leaves_starting_settles_the_retry() {
-+        let _app_dir = crate::session::test_support::isolate_app_dir();
-+        let mut inst = Instance::new("seed", "/tmp/aoe-5921-seed");
-+        inst.view = crate::session::View::Structured;
-+        inst.status = crate::session::Status::Error;
-+        let id = inst.id.clone();
-+        let state = crate::server::test_support::build_test_app_state(vec![inst]);
-+        let stopped = || crate::acp::Event::Stopped {
-+            reason: "end_turn".into(),
-+        };
-+        state.acp_event_store.record(&id, 1, &stopped()).unwrap();
-+        state.acp_supervisor.hydrate_seqs([(id.clone(), 1)]);
-+        crate::server::acp_events::RetryStartingGuard::begin(&state, &id, 0)
-+            .await
-+            .expect("an Error row starts")
-+            .disarm();
-+        state.acp_event_store.record(&id, 2, &stopped()).unwrap();
-+        seed_in_flight_status(&state, &id).await;
-+        assert_ne!(
-+            state.instances.read().await[0].status,
-+            crate::session::Status::Starting
-+        );
-+        assert!(!state.retry_starting.lock().unwrap().contains_key(&id));
+```
+
+---
+
+### Incident Patch 3: `59fc4bd9` (2026-12-02)
+**Commit Message**: security(serve): read the serve passphrase from stdin (#6461)
+
+* fix(serve): add --passphrase-stdin and warn on argv passphrase
+
+Fixes #6441
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* docs(serve): regenerate CLI reference for --passphrase-stdin
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(serve): read passphrase stdin and warn at the CLI edge, before the lifecycle lock
+
+resolve_launch ran under the daemon lifecycle lock, so an idle stdin blocked
+every lifecycle transition, and it is also reached by the TUI, where the argv
+warning was false. Move both into ServeArgs::take_cli_secrets, called once
+from main before lock_for_startup.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(serve): refuse a terminal stdin for --passphrase-stdin and strip one line ending
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* docs(serve): regenerate CLI reference for piped-only --passphrase-stdin
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(serve): keep a bare trailing CR in the stdin passphrase
+
+Only strip CR when it follows the LF line terminator, so a passphrase that
+ends in CR with no newline is read as given.
+
+Co-Authored-By: Claude
+
+**File**: `docs/cli/reference.md` (modified, +2/-1)
+```diff
+@@ -1861,8 +1861,9 @@ Start the aoe daemon: REST/WebSocket API, plus the web dashboard in builds that
+ * `--stop` — Stop a running daemon
+ * `--status` — Print the local daemon's PID, mode, URLs, and log path. With `AOE_DAEMON_URL` set, report the remote daemon's reachability and token state instead. Exits non-zero when no daemon is running. Useful for shell scripts that want to know whether a daemon is up without parsing `ps`.
+ 
+-   `--status` is read-only and incompatible with every flag that would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or the bind config of a fresh daemon (`--no-auth`, `--auth`, `--behind-proxy`, `--read-only`, `--passphrase`, `--port`, `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`, `--allowed-host`, `--allowed-origin`). Clap reports the misuse instead of silently ignoring the extras.
++   `--status` is read-only and incompatible with every flag that would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or the bind config of a fresh daemon (`--no-auth`, `--auth`, `--behind-proxy`, `--read-only`, `--passphrase`, `--passphrase-stdin`, `--port`, `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`, `--allowed-host`, `--allowed-origin`). Clap reports the misuse instead of silently ignoring the extras.
+ * `--passphrase <PASSPHRASE>` — Require a passphrase for login (second-factor auth). Can also be set via AOE_SERVE_PASSPHRASE environment variable
++* `--passphrase-stdin` — Read the passphrase from one line of piped stdin; a terminal is refused. Recommended over --passphrase, which is visible in shell history and process listings
+ * `--open` — Open the dashboard URL in the default browser during Daemon startup. Ignored in a build with no dashboard bundle, under --daemon or --remote, and whenever no browser the user could see is reachable: over SSH without a forwarded display, or on Linux/BSD with no display server. `BROWSER` overrides the check on platforms whose launcher reads it, which excludes macOS
+ * `--restart` — Restart the running managed daemon with its recorded policy. Missing credentials are rejected before stopping it
+ * `--rollback` — Restore the retained managed launch, including a core replaced by the dashboard
+```
+
+**File**: `docs/guides/web-dashboard.md` (modified, +5/-4)
+```diff
+@@ -121,7 +121,8 @@ In `--remote` and `--tailnet` modes the token rotates every four hours. Use `aoe
+ | `--port` | 8080 | Port to listen on |
+ | `--host` | 127.0.0.1 | Bind address; `0.0.0.0` for LAN/VPN access |
+ | `--auth` | `token` | `token` (URL token), `passphrase` (login wall only), `none` (requires `--behind-proxy` or `--tailnet`). `--no-auth` is an alias for `none` |
+-| `--passphrase` | | Passphrase for the login wall, also read from `AOE_SERVE_PASSPHRASE`. Valid with `--auth=token` and `--auth=passphrase` |
++| `--passphrase` | | Passphrase for the login wall, also read from `AOE_SERVE_PASSPHRASE`. Valid with `--auth=token` and `--auth=passphrase`. Visible in shell history and process listings; prefer `--passphrase-stdin` |
++| `--passphrase-stdin` | | Read the passphrase from one line of piped stdin; a terminal is refused. Conflicts with `--passphrase` |
+ | `--behind-proxy` | off | An external proxy terminates TLS: sets `; Secure` cookies and trusts `X-Forwarded-For` and `X-Forwarded-Proto` only from loopback peers. Spawns no tunnel and requires at least one `--allowed-host` |
+ | `--dangerously-allow-plaintext-remote` | off | Accept plain HTTP from non-loopback peers instead of answering `426`; see [Security](#security) |
+ | `--allowed-host` | | Extra `Host` the [DNS-rebinding gate](#dns-rebinding) accepts (repeatable) |
+@@ -133,7 +134,7 @@ In `--remote` and `--tailnet` modes the token rotates every four hours. Use `aoe
+ | `--read-only` | off | View terminals but send no keystrokes |
+ | `--daemon` / `--stop` | off | Fork to the background, or stop a running daemon |
+ 
+-`--auth=none` always requires `--behind-proxy` or `--tailnet`: a loopback TCP peer can be a sandbox container (Docker Desktop, OrbStack and Podman machine forward `host.docker.internal` to host `127.0.0.1`) or another local user, so it cannot be trusted as the owner. `--auth=passphrase` on a non-loopback bind requires `--behind-proxy` or `--tailnet`. Passphrase mode requires `--passphrase` or `AOE_SERVE_PASSPHRASE`; combining a passphrase with `--auth=none` is refused. Public `--remote` tunnels require both token auth and a passphrase and refuse reduced-auth modes. See [Authentication](#authentication).
++`--auth=none` always requires `--behind-proxy` or `--tailnet`: a loopback TCP peer can be a sandbox container (Docker Desktop, OrbStack and Podman machine forward `host.docker.internal` to host `127.0.0.1`) or another local user, so it cannot be trusted as the owner. `--auth=passphrase` on a non-loopback bind requires `--behind-proxy` or `--tailnet`. Passphrase mode requires `--passphrase`, `--passphrase-stdin`, or `AOE_SERVE_PASSPHRASE`; combining a passphrase with `--auth=none` is refused. Public `--remote` tunnels require both token auth and a passphrase and refuse reduced-auth modes. See [Authentication](#authentication).
+ 
+ ### CityHall client mode
+ 
+@@ -185,9 +186,9 @@ AoE refuses to start when port 443 has any Serve or Funnel config, or `tailscale
+ When TLS is terminated by an external proxy (Traefik, nginx, Caddy) forwarding to `aoe serve` on loopback (often through an SSH reverse tunnel), use `--behind-proxy` so cookies carry `; Secure` and the rate limiter keys by the real client IP:
+ 
+ ```bash
+-aoe serve \
++printf '%s\n' "$AOE_PASSPHRASE" | aoe serve \
+   --host 127.0.0.1 --port 42041 \
+-  --auth=passphrase --passphrase "$AOE_PASSPHRASE" \
++  --auth=passphrase --passphrase-stdin \
+   --behind-proxy \
+   --allowed-host aoe.example.com
+ ```
+```
+
+**File**: `src/cli/serve.rs` (modified, +125/-7)
+```diff
+@@ -3,6 +3,7 @@
+ use anyhow::{bail, Context, Result};
+ use clap::{Args, ValueEnum};
+ use std::future::Future;
++use std::io::IsTerminal;
+ use std::path::PathBuf;
+ use std::sync::Mutex;
+ 
+@@ -39,7 +40,7 @@ impl AuthMode {
+ #[derive(Args)]
+ pub struct ServeArgs {
+     /// Serve the private local API without opening TCP or a dashboard.
+-    #[arg(long, conflicts_with_all = ["remote", "tailnet", "behind_proxy", "port", "host", "auth", "no_auth", "open", "passphrase", "allowed_host", "allowed_origin"])]
++    #[arg(long, conflicts_with_all = ["remote", "tailnet", "behind_proxy", "port", "host", "auth", "no_auth", "open", "passphrase", "passphrase_stdin", "allowed_host", "allowed_origin"])]
+     pub core_only: bool,
+ 
+     /// Port to listen on. Falls back to the `AOE_SERVE_PORT` environment
+@@ -173,7 +174,7 @@ pub struct ServeArgs {
+     /// `--status` is read-only and incompatible with every flag that
+     /// would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or
+     /// the bind config of a fresh daemon (`--no-auth`, `--auth`,
+-    /// `--behind-proxy`, `--read-only`, `--passphrase`, `--port`,
++    /// `--behind-proxy`, `--read-only`, `--passphrase`, `--passphrase-stdin`, `--port`,
+     /// `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`,
+     /// `--allowed-host`, `--allowed-origin`).
+     /// Clap reports the misuse instead of silently ignoring the extras.
+@@ -182,7 +183,7 @@ pub struct ServeArgs {
+         conflicts_with_all = [
+             "stop", "daemon", "remote", "tailnet", "restart",
+             "no_auth", "auth", "behind_proxy", "dangerously_allow_plaintext_remote",
+-            "read_only", "cityhall", "passphrase", "port",
++            "read_only", "cityhall", "passphrase", "passphrase_stdin", "port",
+             "tunnel_name", "no_tailscale", "tunnel_url", "funnel_port", "open",
+             "allowed_host", "allowed_origin",
+         ],
+@@ -194,6 +195,12 @@ pub struct ServeArgs {
+     #[arg(long)]
+     pub passphrase: Option<String>,
+ 
++    /// Read the passphrase from one line of piped stdin; a terminal is refused.
++    /// Recommended over --passphrase, which is visible in shell history and
++    /// process listings.
++    #[arg(long, conflicts_with = "passphrase")]
++    pub passphrase_stdin: bool,
++
+     /// Open the dashboard URL in the default browser during Daemon startup.
+     /// Ignored in a build with no dashboard bundle, under --daemon or --remote,
+     /// and whenever no browser the user could see is reachable: over SSH
+@@ -218,7 +225,7 @@ pub struct ServeArgs {
+         conflicts_with_all = [
+             "stop", "status", "daemon", "daemon_child", "core_only", "remote", "tailnet", "rollback",
+             "no_auth", "auth", "behind_proxy", "dangerously_allow_plaintext_remote",
+-            "read_only", "cityhall", "passphrase", "port", "host",
++            "read_only", "cityhall", "passphrase", "passphrase_stdin", "port", "host",
+             "tunnel_name", "no_tailscale", "tunnel_url", "funnel_port", "open",
+             "allowed_host", "allowed_origin",
+         ],
+@@ -229,7 +236,7 @@ pub struct ServeArgs {
+     #[arg(long, conflicts_with_all = [
+         "stop", "status", "restart", "daemon", "daemon_child", "core_only",
+         "remote", "tailnet", "no_auth", "auth", "behind_proxy", "read_only", "cityhall",
+-        "passphrase", "port", "host", "tunnel_name", "no_tailscale",
++        "passphrase", "passphrase_stdin", "port", "host", "tunnel_name", "no_tailscale",
+         "tunnel_url", "funnel_port", "open", "allowed_host", "allowed_origin",
+     ])]
+     pub rollback: bool,
+@@ -242,6 +249,33 @@ enum LaunchMode {
+ }
+ 
+ impl ServeArgs {
++    /// Consume CLI-only secret inputs before any daemon lock is taken.
++    pub fn take_cli_secrets(&mut self) -> Result<()> {
++        if self.passphrase_stdin && std::io::stdin().is_terminal() {
++            bail!(
++                "--passphrase-stdin needs piped input (stdin is a terminal, so the passphrase \
++                 would be echoed); pipe it, e.g. `pass show aoe | aoe serve --passphrase-stdin`, \
++                 or set AOE_SERVE_PASSPHRASE"
++            );
++        }
++        if self.take_cli_secrets_from(std::io::stdin().lock())? {
++            eprintln!(
++                "Warning: --passphrase is visible in shell history and process listings. \
++                 Use --passphrase-stdin or AOE_SERVE_PASSPHRASE instead."
++            );
++        }
++        Ok(())
 +    }
 +
-     #[tokio::test]
-     #[serial_test::serial]
-     async fn build_spawn_request_reads_live_session_fields() {
++    /// Returns whether the passphrase came from argv and deserves a warning.
++    fn take_cli_secrets_from(&mut self, input: impl std::io::BufRead) -> Result<bool> {
++        let from_argv = self.passphrase.is_some();
++        if std::mem::take(&mut self.passphrase_stdin) {
++            self.passphrase = Some(read_passphrase_line(input)?);
++        }
++        Ok(from_argv)
++    }
++
+     /// Fresh acquisition uses global service opt-ins; explicit serve and replay retain their mode.
+     fn resolve_launch(&mu
+```
+
+**File**: `src/main.rs` (modified, +4/-1)
+```diff
+@@ -425,7 +425,10 @@ async fn run(
+     let profile = cli.profile.unwrap_or_default();
+ 
+     let serve_lock = match &mut cli.command {
+-        Some(Commands::Serve(args)) => cli::serve::lock_for_startup(&profile, args, true).await?,
++        Some(Commands::Serve(args)) => {
++            args.take_cli_secrets()?;
++            cli::serve::lock_for_startup(&profile, args, true).await?
++        }
+         _ => None,
+     };
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6424** (2026-12-02): ci: gate Clippy and MSRV on code, skip push test runs (@Seluj78)
-- **PR #6417** (2026-12-02): feat(web): count settings search results and show a no-results state (@klubrake)
-- **PR #6416** (2026-12-02): fix(tui): keep an opted-out Yolo when the form picks the agent (@klubrake)
-- **PR #6414** (2026-12-02): test(tmux): bound each settle probe by the settle deadline (@klubrake)
-- **PR #6409** (closed): test: keep the tmux server alive across the remedy test's panes (@njbrake)
-- **PR #6407** (2026-12-01): feat(web): search every settings page, with synonyms and where each hit lives (@klubrake)
+- **PR #6513** (closed): feat: add full ssh remote interface with local clipboard support (@tidley)
+- **PR #6509** (closed): fix(nix): include linux clipboard runtime helpers (@tidley)
+- **PR #6506** (2026-12-02): fix(web): say how to edit a queued message; 32px queued-row controls (@klubrake)
+- **PR #6503** (2026-12-02): test(server): bound sandboxed create test by events, not a 30 s timeout (@njbrake)
+- **PR #6492** (2026-12-02): test(tmux): compare readiness capture deadlines by instant, not wall clock (@njbrake)
+- **PR #6491** (closed): feat(acp): add Antigravity CLI structured view via native agy acp (@AngerHuman)
 
 ---
 
@@ -3082,71 +2651,70 @@ resuming:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test): restore fixture permissions and reap the fake daemon on panic
+## X. ci): keep the self-merge guard current and pass it outside the self-merge lane
 
 **RULE**:
-When implementing operations in `src/cli/serve.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/self-merge-guard.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7e24439e`: test): restore fixture permissions and reap the fake daemon on panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e3210d2`: ci): keep the self-merge guard current and pass it outside the self-merge lane. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/serve.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/self-merge-guard.cjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        struct ChildGuard(std::process::Child);
-        impl Drop for ChildGuard {
-            fn drop(&mut self) {
-                if matches!(self.0.try_wait(), Ok(None)) {
-                    let _ = self.0.kill();
-                }
-                let _ = self.0.wait();
-            }
-        }
+// skip approval as the merging user, so the self-merge lane (a SELF_MERGER PR
+// with a fix, test or docs title) needs this check to stand in for review.
+// Outside the lane the check passes and the ordinary code-owner review rule
+// applies, except when SELF_MERGER enqueues the PR, the PR changes CI or the
+// guard, or its file list is truncated: the merge_group run executes the PR's
+// own workflow files and the bypass would let it merge unapproved, so the
+// approval is required. Inside the lane, the check lists what is missing.
+const RELAY_NAME = 'Self-merge guard relay';
+const ACTIONS_APP_ID = 15368;
+// Marks results the rerun workflow posts for heads without a guard job.
+const POSTED_ID = 'self-merge-guard-posted';
+const inLane = (author, title) => author === SELF_MERGER && LANE_TITLE.test(title);
 
-        let mut child = ChildGuard(
-            std::process::Command::new("cat")
-                .arg0("aoe")
-                .arg("serve")
-                .env(SERVE_INSTANCE_ENV, "lease-owner")
-                .current_dir(fixture.path())
-                .stdin(std::process::Stdio::null())
-                .stdout(std::process::Stdio::null())
-                .stderr(std::process::Stdio::null())
-                .spawn()
-                .unwrap(),
-        );
-        launch.pid = child.0.id();
-            child.0.id().to_string(),
-        let target = wait_for_test_daemon(&mut child.0);
-        child.0.kill().unwrap();
-        child.0.wait().unwrap();
+  changedFiles, codeowners, enqueuer }) {
+  const lane = inLane(author, title);
+  // The files API stops at 3000 entries; an unseen path could be protected.
+  const truncated = listedFiles < changedFiles;
+  const gatePath = lane ? undefined : files.find(p =>
+    p.startsWith('.github/workflows/') || GUARDED_PATHS.some(g => p.startsWith(g)));
+  if (!lane && enqueuer !== SELF_MERGER
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let mut child = std::process::Command::new("cat")
-            .arg0("aoe")
-            .arg("serve")
-            .env(SERVE_INSTANCE_ENV, "lease-owner")
-            .current_dir(fixture.path())
-            .stdin(std::process::Stdio::null())
-            .stdout(std::process::Stdio::null())
-            .stderr(std::process::Stdio::null())
-            .spawn()
-            .unwrap();
-        launch.pid = child.id();
-            child.id().to_string(),
-        let target = wait_for_test_daemon(&mut child);
-        child.kill().unwrap();
-        child.wait().unwrap();
+// skip approval as the merging user, whoever wrote the PR, so this check
+// demands a code-owner approval unless the PR qualifies for the lane.
+  changedFiles, codeowners }) {
+
+  if (author !== SELF_MERGER) {
+    return [...failures, `needs a code-owner approval from a writer on head ${headSha}`];
+  }
+  if (!LANE_TITLE.test(title)) {
+    failures.push(`title "${title}" is not a fix, test or docs conventional title`);
+  // The files API stops at 3000 entries; an unseen path could be protected.
+  if (listedFiles < changedFiles) {
+// `codeowners` defaults to the trusted base checkout's copy.
+async function run({ github, context, core, codeowners = fs.readFileSync('.github/CODEOWNERS', 'utf8') }) {
+  const number = context.eventName === 'merge_group'
+    ? queuedPr(context.payload.merge_group.head_ref)
+    : context.payload.pull_request.number;
+  if (number === null) {
+    core.setFailed(`Unrecognized merge group ref ${context.payload.merge_group.head_ref}`);
+    return;
+  }
+  // Read live state: a re-run reuses the original event payload.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7e24439e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e3210d2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

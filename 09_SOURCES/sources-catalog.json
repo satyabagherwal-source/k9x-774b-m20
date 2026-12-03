@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "28a6f5a5",
+    "sourceVersion": "03b75867",
     "license": "Apache-2.0",
-    "contentHash": "9eb2e762a386d9e65fe53de88dd289f99df464261f1edf0ad40c8e9a34ad65bf",
-    "lastHarvestedAt": "2026-12-03T04:44:28.461Z",
+    "contentHash": "23aa7941e59be2a69bf4fc0268e9af0eb8226a0d07cfeeb9ad2c6ac49f2926c5",
+    "lastHarvestedAt": "2026-12-03T09:40:55.698Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "8c0587a8",
+    "sourceVersion": "92f5506f",
     "license": "MIT",
-    "contentHash": "17a167ce9b7a61b44e33a49c85f6cc29ca6ea5d937ee65b446e0477b4d0320e8",
-    "lastHarvestedAt": "2026-12-02T07:03:31.504Z",
+    "contentHash": "9ddf997866abcbf3c798fdf8cbe74a7c95d028397b34fbae40f5a6e57e809d91",
+    "lastHarvestedAt": "2026-12-03T09:40:44.420Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {
@@ -10073,10 +10073,10 @@
     "repository": "preactjs/preact",
     "platform": "github",
     "sourceUrl": "https://github.com/preactjs/preact",
-    "sourceVersion": "94fbd390",
+    "sourceVersion": "05d9e9bf",
     "license": "MIT",
-    "contentHash": "e0e81bc746a84a25bf1311cd4407564934771199e048078aaa3086fb264fad61",
-    "lastHarvestedAt": "2026-11-28T10:10:48.493Z",
+    "contentHash": "f1a1456f9f8e941a21fb0505543222d4c9114f0e3e6dee762314229d0306be82",
+    "lastHarvestedAt": "2026-12-03T09:40:46.558Z",
     "learningId": "learn-github-preactjs-preact"
   },
   "alyssaxuu-later": {
