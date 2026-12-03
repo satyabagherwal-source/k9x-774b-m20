@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T10:46:23.802Z",
+  "last_updated": "2026-12-03T11:00:13.629Z",
   "total_records": 3225,
   "domains": {
     "A": {
@@ -17064,10 +17064,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "47d3386af34664d149430c5814da98cc1e69b44031e7e54f5ea68238d3a5c25c",
-      "created_at": "2026-12-02T15:55:25.865Z"
+      "content_hash": "837ca0ed6195bedad7cae21521220eba73f0b10901a5a9ab208d127c12baee77",
+      "created_at": "2026-12-03T10:59:59.516Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -17075,8 +17075,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "b984a4d7da126c6949517f03f89eead6e9a6760ef1bd0efcb76b9949b58eec5c",
-      "created_at": "2026-11-29T16:55:33.987Z"
+      "content_hash": "e1cb9720b2bf1c357ab3ce87aab13f8d6e2784186cb0d9389377bd2f3711caf5",
+      "created_at": "2026-12-03T11:00:10.004Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -26691,8 +26691,8 @@
       "title": "Architecture Intelligence: sweetpad-dev/sweetpad Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sweetpad-dev-sweetpad-architecture-intelligence-sweetpad-dev-sweetpad-core-invar.md",
       "repository": "sweetpad-dev/sweetpad",
-      "content_hash": "94810cd83569dc70d8db749ed7888e71022a4270454fee4c3d66ac824a434dac",
-      "created_at": "2026-11-26T10:50:37.917Z"
+      "content_hash": "94bc7f56de92dcfbb9bd65c34792bc3786e22bf3d776528dc00b230f3b5c1f5f",
+      "created_at": "2026-12-03T11:00:05.561Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-mage-vl-cowork-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-mage-vl-cowork-learnings-core-invar",
@@ -26709,8 +26709,8 @@
       "title": "Architecture Intelligence: sweetpad-dev-sweetpad-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sweetpad-dev-sweetpad-learnings-architecture-intelligence-sweetpad-dev-sweetpad-.md",
       "repository": "sweetpad-dev-sweetpad-learnings",
-      "content_hash": "6ed82fca6eaef51ccc37967ff00e4fecf4c7c82395326460d17843d93ada265a",
-      "created_at": "2026-11-26T10:50:50.627Z"
+      "content_hash": "29731171c24a75e6a80ce9b4c686a877795d97f7fac20ef41fbeb37b558b1cdf",
+      "created_at": "2026-12-03T11:00:13.629Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-closure-compiler-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-closure-compiler-core-invariants",
@@ -49581,8 +49581,8 @@
       "title": "Technical Construction Intelligence: DevExpress/testcafe Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-devexpress-testcafe-technical-construction-intelligence-devexpress-testcafe-core.md",
       "repository": "DevExpress/testcafe",
-      "content_hash": "bdaaac26ba34cf3c93454c53ed3c1b6b5371128a0618d60fdd33e2d51910bc71",
-      "created_at": "2026-11-28T12:09:30.432Z"
+      "content_hash": "ceb4f5d33ae1b07d7392be97c41843053c8b0d28e256f36c37d54625ac459915",
+      "created_at": "2026-12-03T11:00:01.703Z"
     },
     "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-learnings-core-invariant",
@@ -49590,8 +49590,8 @@
       "title": "Technical Construction Intelligence: devexpress-testcafe-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-devexpress-testcafe-learnings-technical-construction-intelligence-devexpress-tes.md",
       "repository": "devexpress-testcafe-learnings",
-      "content_hash": "2a163b1e5b9b87b8974fe9f4d0ec3ec4d6aa0e690ecc14c1a72abada2bdba69a",
-      "created_at": "2026-11-28T12:09:37.564Z"
+      "content_hash": "cfb7fe7d8f3655c0514752e37ed92d72b31a755cefdb4786f5bd620334e3b596",
+      "created_at": "2026-12-03T11:00:11.466Z"
     },
     "domain_intelligence-technical-construction-intelligence-gitroomhq-postiz-app-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gitroomhq-postiz-app-core-invariants",

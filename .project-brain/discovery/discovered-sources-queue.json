@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T10:46:19.434Z",
+  "updated_at": "2026-12-03T11:00:13.051Z",
   "stats": {
-    "total_discovered": 13586,
-    "approved_pending_harvest": 12896,
+    "total_discovered": 13602,
+    "approved_pending_harvest": 12912,
     "harvested_count": 0,
     "rejected_count": 690,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12928,
+      "COMMUNITY_AND_EXPERT": 12944,
       "OFFICIAL_DOCUMENTATION": 369,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -294092,6 +294092,358 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
         "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-ED936FC68F31": {
+      "id": "SRC-ED936FC68F31",
+      "url": "https://github.com/codewhale-hq/Codewhale/issues/6842",
+      "title": "https://github.com/codewhale-hq/Codewhale/issues/6842",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:08.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
+      }
+    },
+    "SRC-C85A0A244FA8": {
+      "id": "SRC-C85A0A244FA8",
+      "url": "https://github.com/codewhale-hq/Codewhale/issues/7641",
+      "title": "https://github.com/codewhale-hq/Codewhale/issues/7641",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:09.073Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
+      }
+    },
+    "SRC-518E9459E80A": {
+      "id": "SRC-518E9459E80A",
+      "url": "https://github.com/codewhale-hq/Codewhale/issues/7578",
+      "title": "https://github.com/codewhale-hq/Codewhale/issues/7578",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:09.187Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
+      }
+    },
+    "SRC-0349D6612FD3": {
+      "id": "SRC-0349D6612FD3",
+      "url": "https://github.com/Android-Login-Analysis",
+      "title": "https://github.com/Android-Login-Analysis",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:09.293Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
+      }
+    },
+    "SRC-A29220607D60": {
+      "id": "SRC-A29220607D60",
+      "url": "https://github.com/codewhale-hq/Codewhale/issues/7576",
+      "title": "https://github.com/codewhale-hq/Codewhale/issues/7576",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:09.401Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
+      }
+    },
+    "SRC-BA056F7DF817": {
+      "id": "SRC-BA056F7DF817",
+      "url": "https://github.com/user-attachments/assets/c81f1b32-8616-4df0-bee6-d6173bbeeb4e",
+      "title": "https://github.com/user-attachments/assets/c81f1b32-8616-4df0-bee6-d6173bbeeb4e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:10.908Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
+        "fileName": "devexpress-testcafe-learnings.md"
+      }
+    },
+    "SRC-FEEA1DF35823": {
+      "id": "SRC-FEEA1DF35823",
+      "url": "https://github.com/apple/swift-asn1.git",
+      "title": "https://github.com/apple/swift-asn1.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:12.108Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
+        "fileName": "sweetpad-dev-sweetpad-learnings.md"
+      }
+    },
+    "SRC-3463062AA037": {
+      "id": "SRC-3463062AA037",
+      "url": "https://github.com/apple/swift-certificates.git",
+      "title": "https://github.com/apple/swift-certificates.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:12.209Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
+        "fileName": "sweetpad-dev-sweetpad-learnings.md"
+      }
+    },
+    "SRC-51F90653B2C9": {
+      "id": "SRC-51F90653B2C9",
+      "url": "https://github.com/apple/swift-collections.git",
+      "title": "https://github.com/apple/swift-collections.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:12.326Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
+        "fileName": "sweetpad-dev-sweetpad-learnings.md"
+      }
+    },
+    "SRC-0271682170EE": {
+      "id": "SRC-0271682170EE",
+      "url": "https://github.com/apple/swift-crypto.git",
+      "title": "https://github.com/apple/swift-crypto.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:12.422Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
+        "fileName": "sweetpad-dev-sweetpad-learnings.md"
+      }
+    },
+    "SRC-55E4674060E9": {
+      "id": "SRC-55E4674060E9",
+      "url": "https://github.com/swiftlang/swift-driver.git",
+      "title": "https://github.com/swiftlang/swift-driver.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:12.525Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
+        "fileName": "sweetpad-dev-sweetpad-learnings.md"
+      }
+    },
+    "SRC-6CD7143DA5F9": {
+      "id": "SRC-6CD7143DA5F9",
+      "url": "https://github.com/swiftlang/swift-llbuild.git",
+      "title": "https://github.com/swiftlang/swift-llbuild.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:12.630Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
+        "fileName": "sweetpad-dev-sweetpad-learnings.md"
+      }
+    },
+    "SRC-656B54E66D0B": {
+      "id": "SRC-656B54E66D0B",
+      "url": "https://github.com/swiftlang/swift-package-manager.git",
+      "title": "https://github.com/swiftlang/swift-package-manager.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:12.729Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
+        "fileName": "sweetpad-dev-sweetpad-learnings.md"
+      }
+    },
+    "SRC-B9FEB0B64E44": {
+      "id": "SRC-B9FEB0B64E44",
+      "url": "https://github.com/apple/swift-system.git",
+      "title": "https://github.com/apple/swift-system.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:12.830Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
+        "fileName": "sweetpad-dev-sweetpad-learnings.md"
+      }
+    },
+    "SRC-961A1E76B380": {
+      "id": "SRC-961A1E76B380",
+      "url": "https://github.com/swiftlang/swift-toolchain-sqlite.git",
+      "title": "https://github.com/swiftlang/swift-toolchain-sqlite.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:12.933Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
+        "fileName": "sweetpad-dev-sweetpad-learnings.md"
+      }
+    },
+    "SRC-7B2CAE7E693C": {
+      "id": "SRC-7B2CAE7E693C",
+      "url": "https://github.com/swiftlang/swift-tools-support-core.git",
+      "title": "https://github.com/swiftlang/swift-tools-support-core.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:00:13.051Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
+        "fileName": "sweetpad-dev-sweetpad-learnings.md"
       }
     }
   }

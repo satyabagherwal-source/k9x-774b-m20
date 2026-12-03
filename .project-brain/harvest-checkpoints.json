@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T10:46:11.828Z",
+  "last_updated": "2026-12-03T11:00:05.025Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "1074f37f36f9e7d85251ee3063c65f9b8c60b21364f61575843d31c00957cc59",
-      "verified_at": "2026-12-02T15:55:25.129Z",
+      "content_hash": "5432ac8a6110ee5f81770c324d3ece67ed6cc87f31bd22142c650b4ad697cab8",
+      "verified_at": "2026-12-03T10:59:58.985Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T15:55:25.129Z"
+      "last_updated": "2026-12-03T10:59:58.985Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -15246,14 +15246,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-devexpress-testcafe",
-      "content_hash": "a966b2ed658fbf2ff40ca3c0cf6cbc2951fad35564779fbc9fb2c2fc9ce1e4b3",
-      "verified_at": "2026-11-28T12:09:29.900Z",
+      "content_hash": "d95034d6b43e7ba10a95bc1967046ab0f5f67ad6e46fd9ffc24047e0ecc6b28a",
+      "verified_at": "2026-12-03T11:00:01.186Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T12:09:29.900Z"
+      "last_updated": "2026-12-03T11:00:01.186Z"
     },
     "Planetable/Planet": {
       "repository": "Planetable/Planet",
@@ -15321,14 +15321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sweetpad-dev-sweetpad",
-      "content_hash": "b73e4e1c6129b55855128e342348ceeb774366dd25dea3b67c87454fbcc9c2b7",
-      "verified_at": "2026-11-28T16:35:20.642Z",
+      "content_hash": "9480abe5be7bcecfe9a623c08f55ea904b5c7793717312c5bff51d3115a9e135",
+      "verified_at": "2026-12-03T11:00:05.024Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T16:35:20.642Z"
+      "last_updated": "2026-12-03T11:00:05.024Z"
     },
     "testing-library/dom-testing-library": {
       "repository": "testing-library/dom-testing-library",

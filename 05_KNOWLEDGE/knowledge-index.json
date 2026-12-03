@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T10:46:23.802Z",
+  "last_updated": "2026-12-03T11:00:13.866Z",
   "total_verified_learnings": 9198,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29639,
+  "total_items": 29646,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -235648,13 +235648,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "hmbown-codewhale",
+      "slug": "codewhale-hq-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "f1d67379",
-      "content_hash": "1074f37f36f9e7d85251ee3063c65f9b8c60b21364f61575843d31c00957cc59",
-      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "7ade42fc",
+      "content_hash": "5432ac8a6110ee5f81770c324d3ece67ed6cc87f31bd22142c650b4ad697cab8",
+      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -235795,6 +235795,11 @@
           "number": 11802,
           "title": "require the Fleet denial-stop receipt",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11974,
+          "title": "engine,tui): bound usage replay fingerprints and add lossless journal archive re",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235802,7 +235807,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T15:55:24.749Z",
+      "verified_at": "2026-12-03T10:59:58.667Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235841,37 +235846,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "f1d67379",
-      "content_hash": "47d3386af34664d149430c5814da98cc1e69b44031e7e54f5ea68238d3a5c25c",
+      "source_version": "7ade42fc",
+      "content_hash": "837ca0ed6195bedad7cae21521220eba73f0b10901a5a9ab208d127c12baee77",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T15:55:25.865Z"
+      "persisted_at": "2026-12-03T10:59:59.516Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "f1d67379",
-      "content_hash": "dd301810c5b86c8b49e157e8e5cb47ea3248aabea81410735691c4305636862a",
+      "source_version": "7ade42fc",
+      "content_hash": "12dd420ac748228869e6592ec270c42806d50f1f73c0b5fe40671758e0c2db0e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T15:55:26.173Z"
+      "persisted_at": "2026-12-03T10:59:59.754Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
+      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "f1d67379",
-      "content_hash": "d3adbbc344e94df71dcdaf08063ef0dc180b337075cd4863906354c40d83fa25",
+      "source_version": "7ade42fc",
+      "content_hash": "46436cf9920c330b4ca029da0491fd018ab7c4bf0569a4ecc99b0228f05679ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:55:26.468Z"
+      "persisted_at": "2026-12-03T10:59:59.985Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -235893,9 +235898,9 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "b984a4d7da126c6949517f03f89eead6e9a6760ef1bd0efcb76b9949b58eec5c",
+      "content_hash": "e1cb9720b2bf1c357ab3ce87aab13f8d6e2784186cb0d9389377bd2f3711caf5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T16:55:33.987Z"
+      "persisted_at": "2026-12-03T11:00:10.004Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona",
@@ -235905,9 +235910,9 @@
       "title": "Agent Contract: codewhale-hq-codewhale-learnings Autonomous Specialist Persona",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "f429b933fe8076d4a49b7f0db016f651aeeebc857b3a84619458c62af024526e",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-02T07:55:16.162Z"
+      "content_hash": "9b46f49da8715c81807111da55fc3a9a28980dbd995b50cdd94ce7eb06e70909",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T11:00:10.243Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin",
@@ -235917,9 +235922,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq-codewhale-learnings",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "144b50a3500ee038849d45f32abedbb7f2373aa8a7792b72e4da2c0c07ad8678",
+      "content_hash": "60e4a0865910240a8c835d7e4e4618be2684673aad17f9d7b835dff55d0f72da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:55:16.427Z"
+      "persisted_at": "2026-12-03T11:00:10.454Z"
     },
     "learn-huggingface-bingsu-adetailer": {
       "learning_id": "learn-huggingface-bingsu-adetailer",
@@ -275017,8 +275022,8 @@
       "slug": "sweetpad-dev-sweetpad",
       "platform": "github",
       "source_url": "https://github.com/sweetpad-dev/sweetpad",
-      "source_version": "6d61e2f6",
-      "content_hash": "b73e4e1c6129b55855128e342348ceeb774366dd25dea3b67c87454fbcc9c2b7",
+      "source_version": "729c2afa",
+      "content_hash": "9480abe5be7bcecfe9a623c08f55ea904b5c7793717312c5bff51d3115a9e135",
       "dossier_path": "07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
       "promoted_rules": [
@@ -275041,6 +275046,11 @@
           "number": 11122,
           "title": "Compile CoMaps resources and preserve asset variants on Linux",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11976,
+          "title": "Run Linux project build-tool plugins with libSwiftPM",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275048,7 +275058,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T16:35:20.292Z",
+      "verified_at": "2026-12-03T11:00:04.720Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275090,10 +275100,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sweetpad-dev-sweetpad-architecture-intelligence-sweetpad-dev-sweetpad-core-invar.md",
       "title": "Architecture Intelligence: sweetpad-dev/sweetpad Core Invariants",
       "repository": "sweetpad-dev/sweetpad",
-      "source_version": "685c517e",
-      "content_hash": "94810cd83569dc70d8db749ed7888e71022a4270454fee4c3d66ac824a434dac",
+      "source_version": "729c2afa",
+      "content_hash": "94bc7f56de92dcfbb9bd65c34792bc3786e22bf3d776528dc00b230f3b5c1f5f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T10:50:37.917Z"
+      "persisted_at": "2026-12-03T11:00:05.561Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sweetpad-dev-sweetpad": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sweetpad-dev-sweetpad",
@@ -275102,10 +275112,10 @@
       "relative_path": "08_VERIFICATION/sweetpad-dev-sweetpad-verification-protocol-empirical-defect-shield-for-sweetpad.md",
       "title": "Verification Protocol: Empirical Defect Shield for sweetpad-dev/sweetpad",
       "repository": "sweetpad-dev/sweetpad",
-      "source_version": "6d61e2f6",
-      "content_hash": "aa027dab363df02b0c92c7e9626df8c2df65e895adcdef3ca5b0debc3810cd6f",
+      "source_version": "729c2afa",
+      "content_hash": "4cef062e0944371c2aa5b0676b4f76a35c70b90c9fd18e7081108d5d147b4e99",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T16:35:21.540Z"
+      "persisted_at": "2026-12-03T11:00:05.795Z"
     },
     "rule-8855": {
       "learning_id": "rule-8855",
@@ -275153,9 +275163,9 @@
       "title": "Architecture Intelligence: sweetpad-dev-sweetpad-learnings Core Invariants",
       "repository": "sweetpad-dev-sweetpad-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ed82fca6eaef51ccc37967ff00e4fecf4c7c82395326460d17843d93ada265a",
+      "content_hash": "29731171c24a75e6a80ce9b4c686a877795d97f7fac20ef41fbeb37b558b1cdf",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T10:50:50.627Z"
+      "persisted_at": "2026-12-03T11:00:13.629Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sweetpad-dev-sweetpad-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sweetpad-dev-sweetpad-learning",
@@ -275165,9 +275175,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sweetpad-dev-sweetpad-learnings",
       "repository": "sweetpad-dev-sweetpad-learnings",
       "source_version": "HEAD",
-      "content_hash": "900b43c5cca812af2c203316440c6a14c10b746cd2b57a1822868dbe1d7619dd",
+      "content_hash": "6f1e66a0cb36cb36d62882fb5a60f422d9141712b76fd92c18deb2f9328ae483",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T16:35:30.464Z"
+      "persisted_at": "2026-12-03T11:00:13.866Z"
     },
     "candidate_directive-build-bump-rust-toolchain-pin-to-1-95-0-to-unblock-wasmtime-48": {
       "item_id": "candidate_directive-build-bump-rust-toolchain-pin-to-1-95-0-to-unblock-wasmtime-48",
@@ -377089,14 +377099,19 @@
       "slug": "devexpress-testcafe",
       "platform": "github",
       "source_url": "https://github.com/DevExpress/testcafe",
-      "source_version": "3e933c68",
-      "content_hash": "a966b2ed658fbf2ff40ca3c0cf6cbc2951fad35564779fbc9fb2c2fc9ce1e4b3",
+      "source_version": "60672f45",
+      "content_hash": "d95034d6b43e7ba10a95bc1967046ab0f5f67ad6e46fd9ffc24047e0ecc6b28a",
       "dossier_path": "07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/devexpress-testcafe-learnings.md",
       "promoted_rules": [
         {
           "number": 11099,
           "title": "fixed publishing workflow",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11975,
+          "title": "added permissions for workflows",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -377105,7 +377120,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T12:09:29.582Z",
+      "verified_at": "2026-12-03T11:00:00.876Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -377147,10 +377162,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-devexpress-testcafe-technical-construction-intelligence-devexpress-testcafe-core.md",
       "title": "Technical Construction Intelligence: DevExpress/testcafe Core Invariants",
       "repository": "DevExpress/testcafe",
-      "source_version": "3e933c68",
-      "content_hash": "bdaaac26ba34cf3c93454c53ed3c1b6b5371128a0618d60fdd33e2d51910bc71",
+      "source_version": "60672f45",
+      "content_hash": "ceb4f5d33ae1b07d7392be97c41843053c8b0d28e256f36c37d54625ac459915",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T12:09:30.432Z"
+      "persisted_at": "2026-12-03T11:00:01.703Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-devexpress-testcafe": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-devexpress-testcafe",
@@ -377159,10 +377174,10 @@
       "relative_path": "08_VERIFICATION/devexpress-testcafe-verification-protocol-empirical-defect-shield-for-devexpress.md",
       "title": "Verification Protocol: Empirical Defect Shield for DevExpress/testcafe",
       "repository": "DevExpress/testcafe",
-      "source_version": "3e933c68",
-      "content_hash": "ca7b08ab7b0bee6588f18314d856f67635914d8a205a9a1eea37d982e44553e3",
+      "source_version": "60672f45",
+      "content_hash": "bf365fb8a92c7986d75487b60ad5e62664ac963f4551d9856697cce51d454c8b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T12:09:30.721Z"
+      "persisted_at": "2026-12-03T11:00:01.940Z"
     },
     "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-learnings-core-invariant",
@@ -377172,9 +377187,9 @@
       "title": "Technical Construction Intelligence: devexpress-testcafe-learnings Core Invariants",
       "repository": "devexpress-testcafe-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a163b1e5b9b87b8974fe9f4d0ec3ec4d6aa0e690ecc14c1a72abada2bdba69a",
+      "content_hash": "cfb7fe7d8f3655c0514752e37ed92d72b31a755cefdb4786f5bd620334e3b596",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T12:09:37.564Z"
+      "persisted_at": "2026-12-03T11:00:11.466Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-devexpress-testcafe-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-devexpress-testcafe-learnings",
@@ -377184,9 +377199,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for devexpress-testcafe-learnings",
       "repository": "devexpress-testcafe-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd5e30ddf091de9c65b875c360365c3169fb83a2597198e4e4962f7c915776f4",
+      "content_hash": "d5a166922c476d4e8638287901046fcc55057a9c3c0fbe234b7cfc45762a138f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T12:09:37.795Z"
+      "persisted_at": "2026-12-03T11:00:11.721Z"
     },
     "rule-11100": {
       "learning_id": "rule-11100",
@@ -409969,6 +409984,96 @@
       "content_hash": "885ca8fdc6fe1cdb1913b201797087800dadfcdb513a165eac102e77b5b04d80",
       "domain_letter": "K",
       "persisted_at": "2026-12-03T10:46:20.244Z"
+    },
+    "rule-11974": {
+      "learning_id": "rule-11974",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11974,
+      "title": "engine,tui): bound usage replay fingerprints and add lossless journal archive re",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "7ade42fc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T10:59:58.667Z"
+    },
+    "candidate_directive-engine-tui-bound-usage-replay-fingerprints-and-add-lossless-journal-archive-re": {
+      "item_id": "candidate_directive-engine-tui-bound-usage-replay-fingerprints-and-add-lossless-journal-archive-re",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0Z2E-engine-tui-bound-usage-replay-fingerprints-and-add-lossless-journal-archive-re.md",
+      "title": "engine,tui): bound usage replay fingerprints and add lossless journal archive re",
+      "repository": "codewhale-hq-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6befa18aadf80f7ab7aa802652761cdefadc1b2cdd476e4d4e28a829bc5fc0b7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T11:00:09.739Z"
+    },
+    "rule-11975": {
+      "learning_id": "rule-11975",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11975,
+      "title": "added permissions for workflows",
+      "source_url": "https://github.com/DevExpress/testcafe",
+      "source_version": "60672f45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T11:00:00.876Z"
+    },
+    "candidate_directive-added-permissions-for-workflows": {
+      "item_id": "candidate_directive-added-permissions-for-workflows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0SOE-added-permissions-for-workflows.md",
+      "title": "added permissions for workflows",
+      "repository": "DevExpress/testcafe",
+      "source_version": "60672f45",
+      "content_hash": "fd7a2a04df38073b5fd70de16b48b85b0b966ea7faec7b0729e60ce552d5ccf2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T11:00:01.455Z"
+    },
+    "rule-11976": {
+      "learning_id": "rule-11976",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11976,
+      "title": "Run Linux project build-tool plugins with libSwiftPM",
+      "source_url": "https://github.com/sweetpad-dev/sweetpad",
+      "source_version": "729c2afa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T11:00:04.720Z"
+    },
+    "candidate_directive-run-linux-project-build-tool-plugins-with-libswiftpm": {
+      "item_id": "candidate_directive-run-linux-project-build-tool-plugins-with-libswiftpm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-11VD-run-linux-project-build-tool-plugins-with-libswiftpm.md",
+      "title": "Run Linux project build-tool plugins with libSwiftPM",
+      "repository": "sweetpad-dev-sweetpad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e12cbfa046b66dfc6448c5cfa9dbf2e5fd9751472bc1771f9e5a540401305e49",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T11:00:13.369Z"
+    },
+    "candidate_directive-build-added-permissions-for-workflows": {
+      "item_id": "candidate_directive-build-added-permissions-for-workflows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-107K-build-added-permissions-for-workflows.md",
+      "title": "build: added permissions for workflows",
+      "repository": "devexpress-testcafe-learnings",
+      "source_version": "HEAD",
+      "content_hash": "595890d0561a1255bd35ad63e9cc3ef79d4ec5d941d3a53372bb918bae4156a0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T11:00:11.216Z"
     }
   },
   "ai-builder-brain": {

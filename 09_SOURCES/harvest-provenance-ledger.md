@@ -15665,3 +15665,6 @@ Every entry in this ledger must capture:
 | `learn-dom-k-879496b6` | `project://tailscale-tailscale` | `08caf267` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md` | 2026-12-03T10:20:38.793Z |
 | `learn-github-cypress-io-cypress` | `https://github.com/cypress-io/cypress` | `8a2b43e3` | Multi-dimensional audit evidence | 2026-12-03T10:30:01.855Z |
 | `learn-github-webdriverio-webdriverio` | `https://github.com/webdriverio/webdriverio` | `ef46c800` | Multi-dimensional audit evidence | 2026-12-03T10:46:11.819Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `7ade42fc` | Multi-dimensional audit evidence | 2026-12-03T10:59:58.976Z |
+| `learn-github-devexpress-testcafe` | `https://github.com/DevExpress/testcafe` | `60672f45` | Multi-dimensional audit evidence | 2026-12-03T11:00:01.178Z |
+| `learn-github-sweetpad-dev-sweetpad` | `https://github.com/sweetpad-dev/sweetpad` | `729c2afa` | Multi-dimensional audit evidence | 2026-12-03T11:00:05.015Z |

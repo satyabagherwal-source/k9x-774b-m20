@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T10:46:11.825Z",
-  "total_cycles_completed": 14814,
-  "total_learnings_persisted": 14814,
-  "total_rules_promoted": 12978,
+  "last_updated": "2026-12-03T11:00:05.021Z",
+  "total_cycles_completed": 14817,
+  "total_learnings_persisted": 14817,
+  "total_rules_promoted": 12981,
   "history": [
-    {
-      "timestamp": "2026-12-02T17:48:43.350Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T17:48:47.148Z",
-      "repository": "typedb/typedb",
-      "learningId": "learn-github-typedb-typedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T17:58:34.495Z",
-      "repository": "infracost/infracost",
-      "learningId": "learn-github-infracost-infracost",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T18:08:01.800Z",
       "repository": "Kuddev/pebrel",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T10:46:11.825Z",
       "repository": "webdriverio/webdriverio",
       "learningId": "learn-github-webdriverio-webdriverio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T10:59:58.982Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T11:00:01.184Z",
+      "repository": "DevExpress/testcafe",
+      "learningId": "learn-github-devexpress-testcafe",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T11:00:05.021Z",
+      "repository": "sweetpad-dev/sweetpad",
+      "learningId": "learn-github-sweetpad-dev-sweetpad",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

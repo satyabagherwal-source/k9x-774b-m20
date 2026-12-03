@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md`  
 > **Source**: github ([https://github.com/sweetpad-dev/sweetpad](https://github.com/sweetpad-dev/sweetpad))  
-> **Source Version**: `6d61e2f6`  
+> **Source Version**: `729c2afa`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T16:35:19.055Z  
+> **Timestamp**: 2026-12-03T11:00:03.622Z  
 > **Learning ID**: `learn-github-sweetpad-dev-sweetpad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sweetpad-dev/sweetpad](https://github.com/sweetpad-dev/sweetpad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T16:35:19.048Z  
+> **Harvest Timestamp**: 2026-12-03T11:00:03.617Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: xcodebuild for humans and agents: build, run, debug, and test iOS, macOS, tvOS, watchOS, and visionOS apps from your terminal.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 1941 stars
+- **Stars / Engagement**: 1942 stars
 
 ---
 
@@ -374,11 +374,11 @@ public typealias GenCoreDataFrameworkManagedObject = NSManagedObject
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #370** (2026-11-28): **Match Xcode App Intents input options, output flags, and parameter summaries**
-  *Symptoms*: Fixes #369.  The Linux App Intents extractor rejected `@Parameter(inputOptions:)`, wrote incorrect `outputFlags`, and dropped plain `parameterSummary` declarations. This PR includes Brandon Elliott’s two original commits from #369 and extends their Xcode fixtures to cover string collections and summaries with omitted text.  - Encode explicitly supplied keyboard, capitalization, and Boolean options for `String`, `[String]`, and `Set<String>`. Omitted options produce no metadata entry. - Match Xcode’s output flags. `OpensIntent` sets `1`, `ShowsSnippetView` sets `2`, and `ProvidesDialog` sets `4`. `ReturnsValue` adds no bit. - Preserve repeated interpolations and the order of inline and trailing parameters. `Summary()` omits the text field, while `Summary("")` emits an empty format string. `When`, `Switch`, and custom localization tables now produce explicit errors.  ## Verification  The original #369 probe app built from the same Swift source on Linux and with Xcode 27.2 (`27B52`). The two bundles matched on `extract.actionsdata` for all 11 actions and 24 parameters, and on `version.json`. The comparison keeps each input-option key paired with its value when Xcode changes dictionary order.  The Rust workspace suite passed 2,348 tests with one ignored. All 16 App Intents tests passed on Linux, along with 35 Python CI tests and five SDK and registration checks. Formatting and workspace Clippy with `-D warnings` passed.  ## Interactive snippets and SDK coverage  The follow-up fix
+- **Issue #385** (2026-12-01): **Number Xcode 26 file content types as Xcode does on macOS 26**
+  *Symptoms*: Xcode takes a file entity's `constantIndex` from the build Mac's `UTType` table, and macOS 27 inserts `.markdown` at 50. Main's CI builds with Xcode 26.6 on macOS 26, where every later constant sits one lower than in the #383 table, which came from Xcode 26.6 on macOS 27. The Xcode 26 column now follows macOS 26, regen records the build macOS, and the replay refuses a `ContentTypesProbe` capture from the wrong macOS. Lowering the local capture's later indices by one reproduces CI's fingerprint exactly.
 
-- **Issue #369** (2026-11-28): **App Intents metadata: inputOptions rejected, outputFlags bits swapped, parameterSummary dropped**
-  *Symptoms*: PRs here are limited to collaborators, so filing this as an issue. A fix with tests is on a fork branch, two commits on current `main` (685c517e), ready to cherry-pick: https://github.com/Brandon168/sweetpad/compare/sweetpad-dev:sweetpad:main...Brandon168:sweetpad:fix/appintents-input-options  The App Intents registration extractor rejects or misencodes a few common declarations, compared with Xcode 27.2 (27B52) output:  1. **`inputOptions` is rejected.** Any `@Parameter` that passes `inputOptions:` (a documented `String` parameter option) stops    extraction with `unsupported App Intents parameter option 'inputOptions'`. Xcode writes one `typeSpecificMetadata` entry    per argument the source passes and omits arguments left at their defaults:    - `LNValueTypeMetadataKeyStringKeyboardType`: asciiCapable 0, numbersAndPunctuation 1, URL 2, numberPad 3, default 4    - `LNValueTypeMetadataKeyStringCapitalizationType`: none 0, words 1, sentences 2, allCharacters 3    - `LNValueTypeMetadataKeyString{Multiline,Autocorrect,SmartQuotes,SmartDashes}`: 0 or 1 2. **`outputFlags` bits.** ProvidesDialog and ShowsSnippetView were swapped and OpensIntent was ignored. Xcode writes    OpensIntent = 1, ShowsSnippetView = 2, ProvidesDialog = 4 (ReturnsValue sets no bit). The existing Files probe returns both    dialog and snippet, so its 6 hid the swap; `some IntentResult & ReturnsValue<String> & ProvidesDialog` came out as 2    instead of 4. 3. **`parameterSummary` is dropped.** Xcode writes a
+- **Issue #383** (2026-12-01): **Check App Intents file content types against each Xcode's own table**
+  *Symptoms*: Xcode numbers file entity content types from its own table, not `UTCoreTypes.h`. That table swaps `.markdown` and `.propertyList`, registers `.internetShortcut` as `com.microsoft.internet-shortcut`, and fails the build on `.jpegxl`. Xcode 26.6 also fails on eight more constants. The extractor now uses each Xcode's index from new probes and rejects what that Xcode rejects, and the SDK check compares `UTType` members from the symbol graph. Xcode 26 writes enums in hash order, so the comparisons sort them. All App Intents checks pass locally with Xcode 26.6 and 27.2, and the 26.5 fingerprints are recorded.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -395,22 +395,423 @@ public typealias GenCoreDataFrameworkManagedObject = NSManagedObject
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89f52f8f` (2026-11-28)
-**Commit Message**: Compile CoMaps resources and preserve asset variants on Linux (#368)
+### Incident Patch 1: `5c187862` (2026-11-30)
+**Commit Message**: Run Linux project build-tool plugins with libSwiftPM (#376)
 
-Build the pinned CoMaps app and widget resources on Linux. Preserve UIKit control state, adaptive layout, safe-area constraints, image direction, PDF masks and custom symbol artwork.
+* Run Linux project build-tool plugins with libSwiftPM
 
-Compare Linux catalogs and nibs against Xcode in UIKit and CoreUI. Require fixtures for all 146 observed Interface Builder combinations and 17 asset selectors.
+* Install Python in the Swift plugin regression container
 
-The initial CoMaps compatibility probes draw on Casper van Elteren’s comaps-ios-linux patch.
-
-**File**: `.github/workflows/sweetpad-lib.yaml` (modified, +52/-0)
+**File**: `.github/workflows/linux-arm64-package.yaml` (modified, +14/-6)
 ```diff
-@@ -62,6 +62,58 @@ jobs:
-         run: cargo test --workspace --lib -- --test-threads=1
-       - name: Python regression checks
-         run: python3 -B -m unittest discover -s sweetpad-lib/ci -p 'test_*.py'
-+      - name: Check out the CoMaps interface files and asset catalog
+@@ -34,7 +34,7 @@ permissions:
+   contents: read
+ jobs:
+   swift-helpers:
+-    name: ${{ matrix.arch }} Swift Build and macro plugin
++    name: ${{ matrix.arch }} Swift helpers
+     strategy:
+       fail-fast: false
+       matrix:
+@@ -51,7 +51,7 @@ jobs:
+         uses: actions/cache@v4
+         with:
+           path: swift-helpers
+-          key: swift-helpers-${{ matrix.arch }}-${{ hashFiles('sweetpad-lib/ci/build-swift-helpers.sh', 'sweetpad-lib/ci/swift-helpers-NOTICE.md', 'sweetpad-lib/ci/swift-build-*.patch', 'sweetpad-lib/ci/swift-llbuild-*.patch', 'sweetpad-lib/ci/swift-build-Package.resolved', 'sweetpad-lib/ci/linux-toolchain.json', 'sweetpad-cli/macros/**') }}
++          key: swift-helpers-${{ matrix.arch }}-${{ hashFiles('sweetpad-lib/ci/build-swift-helpers.sh', 'sweetpad-lib/ci/swift-helpers-NOTICE.md', 'sweetpad-lib/ci/swift-build-*.patch', 'sweetpad-lib/ci/swift-llbuild-*.patch', 'sweetpad-lib/ci/swift-build-Package.resolved', 'sweetpad-lib/ci/linux-toolchain.json', 'sweetpad-cli/macros/**', 'sweetpad-cli/plugin-host/**') }}
+       - name: Read the pinned Swift
+         id: swift
+         run: echo "version=$(jq -r .swift sweetpad-lib/ci/linux-toolchain.json)" >> "$GITHUB_OUTPUT"
+@@ -67,13 +67,21 @@ jobs:
+             bash /src/sweetpad-lib/ci/build-swift-helpers.sh /src/swift-helpers
+             chown -R "$(stat -c %u:%g /src)" /src/swift-helpers
+           '
++      - name: Test project plugins with the pinned Linux toolchain
++        run: |
++          docker run --rm --platform linux/${{ matrix.docker_arch }} -v "$PWD:/src:ro" "swift:${{ steps.swift.outputs.version }}-bookworm" bash -euc '
++            apt-get update -qq
++            DEBIAN_FRONTEND=noninteractive apt-get install -yqq --no-install-recommends python3
++            python3 /src/sweetpad-cli/plugin-host/Tests/check.py /src/swift-helpers/libexec/sweetpad/sweetpad-plugin-host
++          '
+       - name: Check the helpers start with no Swift installed
+         run: |
+           docker run --rm --platform linux/${{ matrix.docker_arch }} -v "$PWD/swift-helpers:/helpers:ro" debian:12 bash -euc '
+             apt-get update -qq
+-            DEBIAN_FRONTEND=noninteractive apt-get install -yqq libsqlite3-0 libstdc++6 libcap2 libselinux1
++            DEBIAN_FRONTEND=noninteractive apt-get install -yqq libsqlite3-0 libcurl4 libstdc++6 libcap2 libselinux1
+             /helpers/libexec/sweetpad/bwrap --version
+             ! command -v swift
++            /helpers/libexec/sweetpad/sweetpad-plugin-host --version
+             /helpers/libexec/sweetpad/swbuild --version
+             /helpers/libexec/sweetpad/sweetpad-macros --help > /dev/null
+           '
+@@ -211,7 +219,7 @@ jobs:
+             -v "$PWD/sweetpad-cli/ci:/validation/sweetpad-cli/ci:ro" \
+             -v "$RUNNER_TEMP/package-smoke:/reports" ubuntu:24.04 bash -euc '
+               apt-get update -qq
+-              DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0
++              DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0 libcurl4
+               python3 /validation/sweetpad-cli/ci/check-linux-package.py --archive "$(find /artifacts -maxdepth 1 -name "*.tar.gz")" --out /reports/install
+             '
+       - name: Check Debian install, upgrade and removal
+@@ -285,10 +293,10 @@ jobs:
+             -v "$RUNNER_TEMP/helpers:/reports" "$IMAGE" bash -euc '
+               if command -v apt-get >/dev/null; then
+                 apt-get update -qq
+-                DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0 libstdc++6
++                DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0 libcurl4 libstdc++6
+               else
+                 pacman -Syu --noconfirm
+-                pacman -S --needed --noconfirm python sqlite gcc-libs
++                pacman -S --needed --noconfirm python sqlite curl gcc-libs
+               fi
+               python3 /validation/check-linux-helpers.py --archive "$(find /artifacts -maxdepth 1 -name "*.tar.gz")" --out /reports/run
+             '
+```
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -2267,6 +2267,7 @@ name = "sweetpad-lib"
+ version = "0.1.31"
+ dependencies = [
+  "libc",
++ "serde",
+  "serde_json",
+  "unicode-normalization",
+ ]
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -19,6 +19,7 @@ sweetpad-lib = { path = "sweetpad-lib" }
+ sweetpad-core = { path = "sweetpad-core" }
+ # JSON is a well-known standard format, not worth reinventing; hand-rolled
+ # parsing is reserved for Apple's project-domain formats (DOCS.md §3.1).
++serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ # Interface Builder stores control characters in Base64-encoded XML strings.
+ # minreq's proxy support already depends on this standard-format decoder.
+@@ -89,7 +90,6 @@ libc = "0.2"
+ clap = { version = "4", features = ["derive", "env"] }
+ clap_complete = "4"
+ dialoguer = { version = "0.11", default-features = false, features = ["fuzzy-select"] }
+-serde = { version = "1", features = ["derive"] }
+ toml = "0.8"
+ # The format-preserving TOML editor `toml` itself parses with (already in the
+ # tree), for the one config write: `feedback off|on` keeps the rest of the
+```
+
+**File**: `sweetpad-cli/ci/check-linux-helpers.py` (modified, +3/-1)
+```diff
+@@ -67,6 +67,8 @@ def run(name, args, success=True):
+ 
+     alive = run("swbuild-is-alive", [libexec / "swbuild", "isAlive"])
+     assert "yes" in alive.stdout, alive.stdout
++    swift_version = json.loads((libexec / "sweetpad-swift-build.json").read_text())["swift"]
++    assert run("plugin-host", [libexec / "sweetpad-plugin-host", "--version"]).stdout.strip() == swift_version
+     capability = plugin_capability(libexec / "sweetpad-macros", env)
+     assert capability["protocolVersion"] >= 7, capability
+     # LLVM's multicall binary runs as the tool its argv[0] names.
+@@ -83,7 +85,7 @@ def run(name, args, success=True):
+         host = dict(line.rstrip("\n").split("=", 1) for line in source if "=" in line)
+     report = {"passed": True, "host": host.get("PRETTY_NAME", "").strip('"'), "machine": os.uname().machine,
+               "swiftInstalled": False, "pluginProtocolVersion": capability["protocolVersion"],
+-              "checks": ["helper linkage", "swbuild starts its service", "macro plugin handshake",
++              "checks": ["helper linkage", "swbuild starts its service", "pinned SwiftPM plugin host", "macro plugin handshake",
+                          "LLD and dsymutil start", "doctor finds packaged helpers"]}
+     (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+     print(json.dumps(report, indent=2))
+```
+
+**File**: `sweetpad-cli/ci/check-linux-sdk-install.py` (modified, +15/-4)
+```diff
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Build the iOS sample and watchOS test fixture with the packaged CLI and a fresh home.
++"""Build the iOS app, project plugin and watchOS test fixtures with the packaged CLI and a fresh home.
+ 
+ Bubblewrap exposes no developer home, source checkout, signing files, or app
+ build cache. The private SDK and the public compiler are prerequisites; Swift
+@@ -24,6 +24,8 @@ def check(args):
+     work.mkdir()
+     fixture = Path(__file__).resolve().parent.parent / "fixtures/watch-link"
+     shutil.copytree(fixture, work / "WatchLink", ignore=shutil.ignore_patterns(".build", "xcuserdata"))
++    generator = Path(__file__).resolve().parents[2] / "sweetpad-lib/ci/fixture-build-tool-plugin"
++    shutil.copytree(generator, work / "PluginApp", ignore=shutil.ignore_patterns(".build", "xcuserdata"))
+     with tarfile.open(args.archive) as source:
+         source.extractall(unpacked, filter="data")
+     manifest = json.loads((unpacked / "manifest.json").read_text())
+@@ -66,19 +68,27 @@ def check(args):
+ sweetpad test build --project /work/WatchLink/WatchLink.xcodeproj --scheme WatchProbe \
+   --destination 'generic/platform=watchOS Simulator,arch=arm64' --json --non-interactive -- \
+   -derivedDataPath /work/WatchDerivedData CODE_SIGNING_ALLOWED=NO OTHER_LDFLAGS=-lz > /work/watch-build.json
++sweetpad build --project /work/PluginApp/PluginApp.xcodeproj --scheme PluginApp \
++  --destination 'generic/platform=iOS Simulator,arch=arm64' --json --non-interactive -- \
++  -derivedDataPath /work/PluginDerivedData CODE_SIGNING_ALLOWED=NO > /work/plugin-build.json
+ '''
+     result = subprocess.run([*command, "/bin/bash", "-c", script], capture_output=True, text=True, timeout=600)
+     (out / "sandbox.stdout").write_text(result.stdout)
+     (out / "sandbox.stderr").write_text(result.stderr)
+     if result.returncode:
+-        for name in ("build.json", "watch-build.json"):
++        for name in ("build.json", "watch-build.json", "plugin-build.json"):
+             envelope = work / name
+             if envelope.exists():
+                 print(envelope.read_text())
+         print(result.stderr)
+         result.check_returncode()
+     build = json.loads((work / "build.json").read_text())
+     assert build["ok"] and build["data"]["built"]
++    generated = json.loads((work / "plugin-build.json").read_text())
++    assert generated["ok"] and generated["data"]["built"], generated
++    app = work / Path(generated["data"]["productPath"]).relative_to("/work")
++    assert (app / "PluginInputs.txt").read_text() == "App.swift"
++    assert any((work / "PluginDerivedData").rglob("Objects-normal/arm64/Generated.o"))
+     product = work / Path(build["data"]["productPath"]).relative_to("/work")
+     executable = product / "LinuxApp"
+     assert executable.is_file()
+@@ -103,12 +113,13 @@ def check(args):
+               "developerHomeVisible": False, "networkAvailable": False, "appBuildCacheReused": False,
+               "toolchainsReadOnly": True, "sdkReadOnly": True, "signingMaterialAvailable": False,
+               "installedBinarySha256": manifest["files"]["sweetpad"], "packagedSwiftHelpers": True,
+-              "watchSimulatorBinaries": watch_binaries, "product": str(product), "executableDescription": description,
++              "watchSimulatorBinaries": watch_binaries, "projectPluginProduct": str(app),
++              "product": str(product), "executableDescription": description,
+               "scope": "Fresh app build from the installed release artifact; compiler and SDK installation are explicit prerequisites."}
+     (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+     print(json.dumps(report, indent=2))
+     if not args.keep_build_cache:
+-        for build_dir in ["DerivedData", "WatchDerivedData"]:
++        for build_dir in ["DerivedData", "WatchDerivedData", "PluginDerivedData"]:
+             for relative in ["Build/Intermediates.noindex", "ModuleCache.noindex", "SDKStatCaches.noindex", "Index.noindex"]:
+                 shutil.rmtree(work / build_dir / relative, ignore_errors=True)
+ 
+```
+
+**File**: `sweetpad-cli/ci/linux-release-README.md` (modified, +3/-3)
+```diff
+@@ -35,8 +35,8 @@ sweetpad --version
+ ```
+ 
+ Installation requires no compiler, root access, or Sweetpad installation script.
+-Swift Build, the macro plugin and an LLVM linker for Apple platforms are in `libexec/sweetpad`. The CLI looks for them beside itself and in `../libexec/sweetpad`,
+-so copy the folder along with the executable. They need the host's SQLite library (`libsqlite3-0` on Ubuntu and Debian).
++Swift Build, the macro plugin, the SwiftPM build-tool plugin host and the LLVM linker are in `libexec/sweetpad`. The CLI looks for them beside itself and in `../libexec/sweetpad`,
++so copy the folder along with the executable. The helpers use the host's SQLite and libcurl libraries.
+ The CLI materializes its embedded setup files in its content-addressed user cache when needed.
+ 
+ ## Package managers and containers
+@@ -53,7 +53,7 @@ mise use -g packslip:github.com/sweetpad-dev/sweetpad/tools/cli
+ ```
+ 
+ GHCR supplies a multi-platform CLI image at `ghcr.io/sweetpad-dev/sweetpad`.
+-It contains the static executable, Swift Build, the macro plugin and the LLVM linker in `/usr/local/libexec/sweetpad`, CA certificates, and license notices.
++It contains the static CLI, the Swift helpers and LLVM linker in `/usr/local/libexec/sweetpad`, CA certificates, and license notices.
+ Docker builds can copy `/usr/local/bin/sweetpad` and `/usr/local/libexec/sweetpad` into their own image.
+ The image has no Swift or Apple SDK; supply both in the build environment.
+ 
+```
+
+**File**: `sweetpad-cli/ci/package-linux.py` (modified, +3/-3)
+```diff
+@@ -51,12 +51,12 @@ def validate_static(path):
+                     raise ValueError("release CLI must be static: DT_NEEDED is present")
+ 
+ 
+-HELPERS = ("swbuild", "SWBBuildServiceBundle", "sweetpad-macros")
++HELPERS = ("swbuild", "SWBBuildServiceBundle", "sweetpad-macros", "sweetpad-plugin-host")
+ # What the helpers may load from the host. Everything else comes from
+ # libexec/sweetpad, through a RUNPATH of $ORIGIN alone.
+ SYSTEM_LIBRARIES = {"libc.so.6", "libm.so.6", "libdl.so.2", "libpthread.so.0", "librt.so.1", "libutil.so.1",
+                     "ld-linux-aarch64.so.1", "ld-linux-x86-64.so.2", "libstdc++.so.6", "libgcc_s.so.1",
+-                    "libsqlite3.so.0"}
++                    "libsqlite3.so.0", "libcurl.so.4"}
+ 
+ 
+ # Debian 12, the oldest host the package supports: glibc 2.36 and GCC 12's
+@@ -259,7 +259,7 @@ def debian_depends(repo=REPO):
+     packages `sweetpad setup` would install, so that apt installs them and
+     setup finds them ready."""
+     hosts = json.loads((repo / "sweetpad-lib/ci/linux-toolchain.json").read_text())["hostPackages"]
+-    depends = ["ca-certificates", "libc6 (>= 2.36)", "libgcc-s1", "libstdc++6", "libsqlite3-0"]
++    depends = ["ca-certificates", "libc6 (>= 2.36)", "libgcc-s1", "libstdc++6", "libsqlite3-0", "libcurl4 | libcurl4t64"]
+     depends += [name for name in hosts["apt"] if name not in depends]
+     return depends
+ 
+```
+
+**File**: `sweetpad-cli/plugin-host/Package.resolved` (added, +104/-0)
+```diff
+@@ -0,0 +1,104 @@
++{
++  "originHash" : "69a11d756de04b2ac243ee339a0a5b2525a4849f09d4f88a469d63dd42d3644c",
++  "pins" : [
++    {
++      "identity" : "swift-argument-parser",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-argument-parser.git",
++      "state" : {
++        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
++        "version" : "1.8.2"
++      }
++    },
++    {
++      "identity" : "swift-asn1",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-asn1.git",
++      "state" : {
++        "revision" : "97fd57437fc94cfa6b62f2b8f84c50f433534e17",
++        "version" : "1.7.5"
++      }
++    },
++    {
++      "identity" : "swift-certificates",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-certificates.git",
++      "state" : {
++        "branch" : "1.10.1",
++        "revision" : "386001a92200c70fd06217b3ccad58d7226edb84"
++      }
++    },
++    {
++      "identity" : "swift-collections",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-collections.git",
++      "state" : {
++        "branch" : "1.1.6",
++        "revision" : "c11818f3cae0780656baa430b49e7f163f08dffd"
++      }
++    },
++    {
++      "identity" : "swift-crypto",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-crypto.git",
++      "state" : {
++        "branch" : "3.12.5",
++        "revision" : "d79c573e1b400d670ed12c0cb29d33f2c0f5ab70"
++      }
++    },
++    {
++      "identity" : "swift-driver",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-driver.git",
++      "state" : {
++        "branch" : "release/6.4.x",
++        "revision" : "174567a5681a9a949bcd52f821deb8fa65105434"
++      }
++    },
++    {
++      "identity" : "swift-llbuild",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-llbuild.git",
++      "state" : {
++        "branch" : "release/6.4.x",
++        "revision" : "ab6421207b9e4971c94e97c5832a3d8a4cae9092"
++      }
++    },
++    {
++      "identity" : "swift-package-manager",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-package-manager.git",
++      "state" : {
++        "revision" : "8054c59f07a9c8cc8e67b3ec57870710c7154854"
++      }
++    },
++    {
++      "identity" : "swift-system",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-system.git",
++      "state" : {
++        "branch" : "1.5.0",
++        "revision" : "61e4ca4b81b9e09e2ec863b00c340eb13497dac6"
++      }
++    },
++    {
++      "identity" : "swift-toolchain-sqlite",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-toolchain-sqlite.git",
++      "state" : {
++        "branch" : "1.0.9",
++        "revision" : "c0ecc1e0fd1b4fbc38db1efa6113bc12c2a4e559"
++      }
++    },
++    {
++      "identity" : "swift-tools-support-core",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-tools-support-core.git",
++      "state" : {
++        "branch" : "release/6.4.x",
++        "revision" : "0496a15648b286a259356c534f3f26a57bbf48a5"
++      }
++    }
++  ],
++  "version" : 3
++}
+```
+
+---
+
+### Incident Patch 2: `923d531e` (2026-11-30)
+**Commit Message**: Run focused actool and ibtool fixtures in pull requests (#375)
+
+**File**: `.github/workflows/resource-tools.yaml` (added, +106/-0)
+```diff
+@@ -0,0 +1,106 @@
++name: Resource tools
++
++on:
++  pull_request:
++    paths: &resource_paths
++      - ".github/workflows/resource-tools.yaml"
++      - "sweetpad-cli/fixtures/actool/**"
++      - "sweetpad-cli/fixtures/ibtool/**"
++      - "sweetpad-cli/fixtures/resource_tools/**"
++      - "sweetpad-cli/src/cli/actool/**"
++      - "sweetpad-cli/src/cli/ibtool/**"
++      - "sweetpad-cli/src/cli/bom.rs"
++      - "sweetpad-cli/src/cli/keyed_archive.rs"
++      - "sweetpad-cli/src/cli/xml_plist.rs"
++      - "sweetpad-cli/src/bin/sweetpad.rs"
++      - "sweetpad-lib/src/bplist.rs"
++      - "sweetpad-lib/src/pbxproj.rs"
++      - "sweetpad-lib/src/xcode_hash.rs"
++      - "sweetpad-lib/src/xcscheme.rs"
++      - "sweetpad-cli/Cargo.toml"
++      - "sweetpad-lib/Cargo.toml"
++      - "Cargo.toml"
++      - "Cargo.lock"
++      - "rust-toolchain.toml"
++  push:
++    branches: [main]
++    paths: *resource_paths
++  workflow_dispatch:
++    inputs:
++      full_comaps:
++        description: Also run the pinned CoMaps resource sweep
++        type: boolean
++        default: false
++
++permissions:
++  contents: read
++
++jobs:
++  compile:
++    name: actool and ibtool · ${{ matrix.os }}
++    strategy:
++      fail-fast: false
++      matrix:
++        os: ${{ fromJSON(inputs.full_comaps && '["ubuntu-24.04", "ubuntu-24.04-arm"]' || '["ubuntu-24.04"]') }}
++    runs-on: ${{ matrix.os }}
++    env:
++      CARGO_INCREMENTAL: "0"
++      CARGO_PROFILE_DEV_DEBUG: "0"
++    steps:
++      - uses: actions/checkout@v7
++      - run: sudo apt-get update -qq && sudo apt-get install -y libssl-dev pkg-config
++      - uses: Swatinem/rust-cache@v2
++      - run: cargo build --locked -p sweetpad-cli --bin sweetpad
++      - name: Check out the pinned CoMaps resources
++        if: inputs.full_comaps
 +        uses: actions/checkout@v7
 +        with:
 +          repository: comaps/comaps
@@ -424,1416 +825,604 @@ The initial CoMaps compatibility probes draw on Casper van Elteren’s comaps-io
 +            /iphone/Maps/**/Contents.json
 +            /iphone/Maps/Images.xcassets/
 +            /iphone/Maps/CoMapsWidgetExtension/Assets.xcassets/
-+      - name: Require fixture coverage for every CoMaps resource combination
-+        if: matrix.os == 'ubuntu-24.04'
++      - name: Check fixture coverage against CoMaps
++        if: inputs.full_comaps && matrix.os == 'ubuntu-24.04'
 +        run: python3 sweetpad-cli/fixtures/resource_gaps.py .build/comaps-source/iphone/Maps --require-covered
-+      - name: Compile CoMaps and the resource regression fixtures on Linux
-+        run: |
-+          cargo build -p sweetpad-cli --bin sweetpad
-+          python3 sweetpad-cli/fixtures/comaps/compile.py target/debug/sweetpad .build/comaps-source "$RUNNER_TEMP/comaps-resources"
-+      - name: Export Linux-built resources for UIKit
++      - name: Compile resources on Linux
++        run: >-
++          python3 sweetpad-cli/fixtures/resource_tools/compile.py target/debug/sweetpad "$RUNNER_TEMP/resources"
++          ${{ inputs.full_comaps && '--comaps .build/comaps-source' || '' }}
++      - uses: actions/upload-artifact@v7
 +        if: matrix.os == 'ubuntu-24.04'
-+        uses: actions/upload-artifact@v7
 +        with:
-+          name: comaps-resources
-+          path: ${{ runner.temp }}/comaps-resources
++          name: linux-resources
++          path: ${{ runner.temp }}/resources
 +          if-no-files-found: error
 +          retention-days: 1
-+  comaps-runtime:
-+    name: CoMaps and resource variants · iPhone simulator
-+    needs: linux
++
++  uikit:
++    name: actool and ibtool · UIKit
++    needs: compile
 +    runs-on: macos-latest
 +    timeout-minutes: 25
 +    steps:
 +      - uses: actions/checkout@v7
 +      - uses: actions/download-artifact@v8
 +        with:
-+          name: comaps-resources
-+          path: ${{ runner.temp }}/comaps-resources
-+      - name: Compare Linux resources with Xcode and load both in UIKit
-+        run: |
-+          xcodebuild -version
-+          python3 sweetpad-cli/fixtures/comaps/simulator.py "$RUNNER_TEMP/comaps-resources" --reference-output "$RUNNER_TEMP/comaps-xcode"
++          name: linux-resources
++          path: ${{ runner.temp }}/resources
++      - name: Compare Linux resources with Xcode on an iPhone simulator
++        run: >-
++          python3 sweetpad-cli/fixtures/resource_tools/simulator.py "$RUNNER_TEMP/resources"
++          --reference-output "$RUNNER_TEMP/xcode-resources" ${{ inputs.full_comaps && '--comaps' || '' }}
 +      - name: Save Xcode catalogs for a failed comparison
 +        if: failure()
 +        uses: actions/upload-artifact@v7
 +        with:
-+          name: comaps-xcode
-+          path: ${{ runner.temp }}/comaps-xcode
++          name: xcode-resources
++          path: ${{ runner.temp }}/xcode-resources
 +          if-no-files-found: ignore
 +          retention-days: 1
+```
+
+**File**: `.github/workflows/sweetpad-lib.yaml` (modified, +0/-52)
+```diff
+@@ -62,58 +62,6 @@ jobs:
+         run: cargo test --workspace --lib -- --test-threads=1
+       - name: Python regression checks
+         run: python3 -B -m unittest discover -s sweetpad-lib/ci -p 'test_*.py'
+-      - name: Check out the CoMaps interface files and asset catalog
+-        uses: actions/checkout@v7
+-        with:
+-          repository: comaps/comaps
+-          ref: 27ea5a9b92b266abe6d1b690e02ad5c89bf95217
+-          path: .build/comaps-source
+-          persist-credentials: false
+-          sparse-checkout-cone-mode: false
+-          sparse-checkout: |
+-            /iphone/Maps/**/*.xib
+-            /iphone/Maps/**/*.storyboard
+-            /iphone/Maps/**/Contents.json
+-            /iphone/Maps/Images.xcassets/
+-            /iphone/Maps/CoMapsWidgetExtension/Assets.xcassets/
+-      - name: Require fixture coverage for every CoMaps resource combination
+-        if: matrix.os == 'ubuntu-24.04'
+-        run: python3 sweetpad-cli/fixtures/resource_gaps.py .build/comaps-source/iphone/Maps --require-covered
+-      - name: Compile CoMaps and the resource regression fixtures on Linux
+-        run: |
+-          cargo build -p sweetpad-cli --bin sweetpad
+-          python3 sweetpad-cli/fixtures/comaps/compile.py target/debug/sweetpad .build/comaps-source "$RUNNER_TEMP/comaps-resources"
+-      - name: Export Linux-built resources for UIKit
+-        if: matrix.os == 'ubuntu-24.04'
+-        uses: actions/upload-artifact@v7
+-        with:
+-          name: comaps-resources
+-          path: ${{ runner.temp }}/comaps-resources
+-          if-no-files-found: error
+-          retention-days: 1
+-  comaps-runtime:
+-    name: CoMaps and resource variants · iPhone simulator
+-    needs: linux
+-    runs-on: macos-latest
+-    timeout-minutes: 25
+-    steps:
+-      - uses: actions/checkout@v7
+-      - uses: actions/download-artifact@v8
+-        with:
+-          name: comaps-resources
+-          path: ${{ runner.temp }}/comaps-resources
+-      - name: Compare Linux resources with Xcode and load both in UIKit
+-        run: |
+-          xcodebuild -version
+-          python3 sweetpad-cli/fixtures/comaps/simulator.py "$RUNNER_TEMP/comaps-resources" --reference-output "$RUNNER_TEMP/comaps-xcode"
+-      - name: Save Xcode catalogs for a failed comparison
+-        if: failure()
+-        uses: actions/upload-artifact@v7
+-        with:
+-          name: comaps-xcode
+-          path: ${{ runner.temp }}/comaps-xcode
+-          if-no-files-found: ignore
+-          retention-days: 1
    check:
      name: fmt · clippy · test
      runs-on: macos-latest
 ```
 
-**File**: `Cargo.lock` (modified, +54/-26)
+**File**: `sweetpad-cli/fixtures/actool/AssetCalls.swift` (added, +9/-0)
 ```diff
-@@ -2,6 +2,12 @@
- # It is not intended for manual editing.
- version = 4
- 
-+[[package]]
-+name = "ab_glyph_rasterizer"
-+version = "0.1.10"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "366ffbaa4442f4684d91e2cd7c5ea7c4ed8add41959a31447066e279e432b618"
+@@ -0,0 +1,9 @@
++import SwiftUI
++import UIKit
 +
- [[package]]
- name = "adler2"
- version = "2.0.1"
-@@ -692,9 +698,9 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
- 
- [[package]]
- name = "font-types"
--version = "0.12.6"
-+version = "0.12.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6c92d9081c7ab3bd83ef1eecdfad090f3d966e3ce74106779664114cfe1a6274"
-+checksum = "835ae9d781464a79026cde387f9cbc650c9a4909d7cf7e658b127e3c35d2f35d"
- dependencies = [
-  "bytemuck",
- ]
-@@ -910,10 +916,11 @@ dependencies = [
- 
- [[package]]
- name = "hayro"
--version = "0.8.0"
-+version = "0.9.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4675ff5acd7ca41c0c34ccd2a3a154f5c86d8b5ec92bef0a114bfb194969e2af"
-+checksum = "34d3977ae664ab6eea015be3024379c83c6a3580f67d51be6884f1992bf683ba"
- dependencies = [
-+ "ab_glyph_rasterizer",
-  "bytemuck",
-  "fearless_simd 1.1.0",
-  "hayro-interpret",
-@@ -926,68 +933,82 @@ dependencies = [
- 
- [[package]]
- name = "hayro-ccitt"
--version = "0.4.0"
-+version = "0.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2866f0d976e76497480b853d5e258dab6e4b89ecfe991124e08f15dfa8fd03ad"
-+checksum = "adbed896e99325bc312778bb9c9c289d795d51c12775c44dd5e4352f679c7e46"
- 
- [[package]]
- name = "hayro-cmap"
--version = "0.1.0"
-+version = "0.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "24d285dc30731c8485de5fa732fbdf2b3affdf01e4da7c2135022ca6fa664bf6"
-+checksum = "a14afde3344be69225fec4f6f44f6a219a3a492f9d8301eb25ef608fe4b7014c"
- dependencies = [
-  "hayro-postscript",
- ]
- 
-+[[package]]
-+name = "hayro-font"
-+version = "0.5.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "8ac7f0c78172573e9bd6eeb17f62c63f4d378b2a2d127c3ee9c2c7cc6fbdf78b"
-+dependencies = [
-+ "bitflags",
-+ "hayro-cmap",
-+ "hayro-syntax",
-+ "kurbo",
-+ "phf",
-+ "rustc-hash",
-+ "siphasher",
-+ "skrifa 0.49.0",
-+]
-+
- [[package]]
- name = "hayro-interpret"
--version = "0.8.0"
-+version = "0.9.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ac9df074ff163a63864cec9b0bf640ccbff8abf4e44481df7369ce0ac172ffbe"
-+checksum = "166477622df4b770a0fc5889a9e4b48c7ff8595d6ec019bf71b4297b97b55fb6"
- dependencies = [
-  "bitflags",
-  "hayro-cmap",
-+ "hayro-font",
-  "hayro-syntax",
-  "kurbo",
-  "moxcms",
-- "phf",
-  "rustc-hash",
-  "siphasher",
-- "skrifa 0.46.2",
-  "smallvec",
-- "yoke",
- ]
- 
- [[package]]
- name = "hayro-jbig2"
--version = "0.3.1"
-+version = "0.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "000e025850f4592ddcaee85640db70704151f2bafd43b6f431aa5b6a2c6a35a9"
-+checksum = "eb5c7f3a4eb551c2bb7fa16e268f728d4bc2a5c9b090554b8dc0ee2503fb5840"
- dependencies = [
-  "fearless_simd 1.1.0",
-  "hayro-ccitt",
- ]
- 
- [[package]]
- name = "hayro-jpeg2000"
--version = "0.4.1"
-+version = "0.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "122c5f834c37a2260b9c851bb8be685cf539b2a8b94b704a931ef7d2525d5835"
-+checksum = "6e5e5f2b3de970707fc22fd956d8f44211602939d5e4588603afa919cb7b3740"
- dependencies = [
-  "fearless_simd 1.1.0",
- ]
- 
- [[package]]
- name = "hayro-postscript"
--version = "0.1.0"
-+version = "0.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "885c5ef0654933139a9b9546fc2c69e18d37f38aa2520f079092b1be18f1fcaa"
-+checksum = "bc2d80da85f31c3fdc0366431f44cfd645a9da1e242ed1f4a61f213d9765660f"
- 
- [[package]]
- name = "hayro-syntax"
--version = "0.8.0"
-+version = "0.9.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6cdc818d8d265dcb42081d488f7599df4f73fb79e9d347ecedcd3c23809d2026"
-+checksum = "a6ced8279487b029813f6cc05399099fa34df6fa23d8f7b0d41d972c49d5b30d"
- dependencies = [
-  "flate2",
-  "hayro-ccitt",
-@@ -1724,13 +1745,16 @@ dependencies = [
- 
- [[package]]
- name = "read-fonts"
--version = "0.43.3"
-+version = "0.46.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "005c8acf251756c478b0bf402885bfd88a1476020c4c7e6060edc1aa68da38ea"
-+checksum = "bdaa4fffe9ff3ca2c353fa9729792805b9b3e324695ff5a081f860612e81b330"
- dependencies = [
-  "bytemuck",
-+ "foldhash",
-  "font-types",
-  "once_cell",
-+ "smallvec",
-+ "yoke",
- ]
- 
- [[package]]
-@@ -2109,12 +2133,15 @@ dependencies = [
- 
- [[package]]
- name = "skrifa"
--version = "0.46.2"
-+version = "0.49.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d4febebda507fb889c545a37a135517769d1391941013561292897961d1887d6"
-+checksum = "a7459fb60888ad9a5f367dd293fa2fb9df142cb451aa6bfd6cd66a7d6a9b739d"
- dependencies = [
-  "bytemuck",
-- "read-fonts 0.43.3",
-+ "once_cell",
-+ "read-fonts 0.46.0",
-+ "smallvec",
-+ "yoke",
- ]
- 
- [[pack
-```
-
-**File**: `Cargo.toml` (modified, +3/-1)
-```diff
-@@ -44,9 +44,11 @@ moxcms = "0.8.1"
- # the usvg and roxmltree it re-exports, and svgtypes, which usvg parses
- # with). Both are pure Rust; PDF and SVG are standard formats too large to
- # hand-roll.
--hayro = { version = "0.8", default-features = false }
-+hayro = { version = "0.9", default-features = false }
- resvg = { version = "0.48", default-features = false }
- svgtypes = "0.16"
-+# Keep the original precision when measuring SF Symbols' Bézier control points.
-+kurbo = "0.13"
- # The codesign stand-in signs with an identity exported from Keychain Access:
- # RSA signatures, and the Triple DES and AES that a .p12 file's contents are
- # encrypted with. The signature formats around them are Apple's, and
-```
-
-**File**: `sweetpad-cli/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -34,6 +34,7 @@ moxcms.workspace = true
- hayro.workspace = true
- resvg.workspace = true
- svgtypes.workspace = true
-+kurbo.workspace = true
- rsa.workspace = true
- des.workspace = true
- aes.workspace = true
-```
-
-**File**: `sweetpad-cli/fixtures/actool/expected/back-deployed-sha256.json` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+{
-+  "extensions": "a8bbcd75e97087d521c01f979c533dbffa7b411baa2b84ea9488689c98edf1a9",
-+  "no-extensions": "038a6770b0d0d6768d225c8461a4e7ded243e24cc96f464bf1a8248538ba67d7",
-+  "swiftui": "cafdee11310f05491f146db8b83f7489fe14e9c8d24339cd94e17daff31f89ad"
++@MainActor func useGeneratedResources() {
++    _ = UIImage(resource: .routeMarker)
++    _ = Image(.routeMarker)
++    _ = UIColor(resource: .mapAccent)
++    _ = Color(.mapAccent)
 +}
 ```
 
-**File**: `sweetpad-cli/fixtures/actool/regen.py` (modified, +14/-3)
+**File**: `sweetpad-cli/fixtures/comaps/CoMapsPDFs.swift` (renamed, +5/-36)
 ```diff
-@@ -7,6 +7,8 @@
-     python3 -I sweetpad-cli/fixtures/actool/regen.py
- """
+@@ -1,27 +1,6 @@
+ import UIKit
  
-+import hashlib
-+import itertools
- import json
- import os
- import shutil
-@@ -92,19 +94,25 @@ def main():
-     try:
-         catalog = os.path.join(work, "Probe.xcassets")
-         build(spec, catalog)
--        for mode, flags in MODES.items():
--            out = os.path.join(work, mode)
-+        back_deployed = {}
-+        for target, (mode, flags) in itertools.product(["18.2", "15.6"], MODES.items()):
-+            out = os.path.join(work, f"{target}-{mode}")
-             os.makedirs(out)
-             subprocess.run(
-                 ["xcrun", "actool", catalog, "--compile", out, "--output-format", "human-readable-text",
-                  "--notices", "--warnings", "--output-partial-info-plist", os.path.join(out, "partial.plist"),
-                  "--app-icon", "AppIcon", "--accent-color", "AccentColor", "--platform", "iphonesimulator",
--                 "--minimum-deployment-target", "18.2", "--target-device", "iphone", "--target-device", "ipad",
-+                 "--minimum-deployment-target", target, "--target-device", "iphone", "--target-device", "ipad",
-                  "--bundle-identifier", "dev.sweetpad.Probe", *flags,
-                  "--generate-swift-asset-symbols", os.path.join(out, "Symbols.swift"),
-                  "--generate-objc-asset-symbols", os.path.join(out, "Symbols.h"),
-                  "--generate-asset-symbol-index", os.path.join(out, "Symbols-Index.plist")],
-                 check=True, stdout=subprocess.DEVNULL)
-+            if target == "15.6":
-+                # The same large catalog exercises namespace collisions and thinnable assets in both APIs.
-+                with open(os.path.join(out, "Symbols.swift"), "rb") as f:
-+                    back_deployed[mode] = hashlib.sha256(f.read()).hexdigest()
-+                continue
-             shutil.copy(os.path.join(out, "Symbols.swift"), os.path.join(expected, f"{mode}.swift"))
-             if mode != "extensions":
-                 # The header and the index don't change with the mode.
-@@ -120,6 +128,9 @@ def main():
-             with open(os.path.join(expected, "index.json"), "w") as f:
-                 json.dump(index, f, indent=1, ensure_ascii=False)
-                 f.write("\n")
-+        with open(os.path.join(expected, "back-deployed-sha256.json"), "w") as f:
-+            json.dump(back_deployed, f, indent=2)
-+            f.write("\n")
-     finally:
-         shutil.rmtree(work)
+-private struct AlphaRaster {
+-    let width: Int
+-    let height: Int
+-    let pixels: [UInt8]
+-
+-    @MainActor init(_ name: String, in bundle: Bundle, traits: UITraitCollection) {
+-        guard let image = UIImage(named: name, in: bundle, compatibleWith: traits),
+-              let raster = image.cgImage, image.scale == traits.displayScale else {
+-            fatalError("Missing \(name) at \(traits.displayScale)x in \(bundle.bundleURL.lastPathComponent)")
+-        }
+-        width = raster.width
+-        height = raster.height
+-        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+-                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+-        context.setBlendMode(.copy)
+-        context.draw(raster, in: CGRect(x: 0, y: 0, width: width, height: height))
+-        let rgba = context.data!.assumingMemoryBound(to: UInt8.self)
+-        pixels = (0..<(width * height)).map { rgba[$0 * 4 + 3] }
+-    }
+-
+-    subscript(x: Int, y: Int) -> UInt8 { pixels[y * width + x] }
+-
++private extension AlphaRaster {
+     func checkInterior(against reference: AlphaRaster, name: String, scale: Int) {
+         precondition(width == reference.width && height == reference.height, "\(name) has different dimensions at \(scale)x")
+         precondition(pixels.contains { $0 > 0 } && reference.pixels.contains { $0 > 0 },
+@@ -43,25 +22,14 @@ private struct AlphaRaster {
+ }
  
+ @available(iOS 17.0, *)
+-@MainActor func checkPDFMasks(linuxMasks: Bundle, xcodeMasks: Bundle, xcodeCoMaps: Bundle) {
++@MainActor func checkCoMapsPDFs(xcode: Bundle) {
+     let list = Bundle.main.url(forResource: "CoMapsPDFs", withExtension: "json")!
+     let names = try! JSONDecoder().decode([String].self, from: Data(contentsOf: list))
+     for scale in 1...3 {
+-        let traits = UITraitCollection {
+-            $0.displayScale = CGFloat(scale)
+-            $0.layoutDirection = .leftToRight
+-            $0.userInterfaceStyle = .light
+-        }
+-        for bundle in [xcodeMasks, linuxMasks] {
+-            let mask = AlphaRaster("AlphaCutout", in: bundle, traits: traits)
+-            precondition(mask.width == 16 * scale && mask.height == 12 * scale, "Wrong AlphaCutout dimensions at \(scale)x")
+-            precondition(mask[0, 0] == 0 && mask[3 * scale, 3 * scale] == 255 && mask[6 * scale, 6 * scale] == 0,
+-                         "Lost the AlphaCutout mask at \(scale)x in \(bundle.bundleURL.lastPathComponent)")
+-            precondition(abs(Int(mask[8 * scale, 6 * scale]) - 128) <= 1, "Wrong partial alpha in \(bundle)")
+-        }
++        let traits = pdfTraits(scale: scale)
+         for name in names {
+             autoreleasepool {
+-                let reference = AlphaRaster(name, in: xcodeCoMaps, traits: traits)
++                let reference = AlphaRaster(name, in: xcode, traits: traits)
+                 let linux = AlphaRaster(name, in: .main, traits: traits)
+                 linux.checkInterior(against: reference, name: name, scale: scale)
+                 if name == "ic_booking_plus" || name == "ic_booking_minus" {
+@@ -76,4 +44,5 @@ private struct AlphaRaster {
+             }
+         }
+     }
++    print("Compared \(names.count) CoMaps PDF masks at 1x, 2x and 3x")
+ }
 ```
 
-**File**: `sweetpad-cli/fixtures/actool/resources/CoMapsSlots.xcassets/Contents.json` (added, +6/-0)
+**File**: `sweetpad-cli/fixtures/comaps/CustomSymbols.swift` (modified, +0/-62)
 ```diff
-@@ -0,0 +1,6 @@
-+{
-+  "info": {
-+    "author": "xcode",
-+    "version": 1
-+  }
-+}
+@@ -15,68 +15,6 @@ private struct SymbolCatalog: Decodable {
+     let cached: Set<CachedMaster>
+ }
+ 
+-private struct SymbolPixels {
+-    let width: Int
+-    let height: Int
+-    let rgba: [UInt8]
+-
+-    @MainActor init(_ image: UIImage, scale: CGFloat) {
+-        let bounds = CGRect(x: 0, y: 0, width: ceil(image.size.width) + 4, height: ceil(image.size.height) + 4)
+-        let view = UIImageView(frame: bounds)
+-        view.contentMode = .center
+-        view.tintColor = UIColor(red: 0.85, green: 0.09, blue: 0.67, alpha: 1)
+-        view.image = image
+-        width = Int(bounds.width * scale)
+-        height = Int(bounds.height * scale)
+-        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+-                                space: CGColorSpace(name: CGColorSpace.sRGB)!,
+-                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+-        context.scaleBy(x: scale, y: scale)
+-        view.layer.render(in: context)
+-        rgba = Array(UnsafeBufferPointer(start: context.data!.assumingMemoryBound(to: UInt8.self), count: width * height * 4))
+-    }
+-
+-    func difference(from reference: Self, cached: Bool, fractional: Bool, generated: Bool) -> String? {
+-        guard width == reference.width && height == reference.height else { return "raster dimensions differ" }
+-        guard stride(from: 3, to: reference.rgba.count, by: 4).contains(where: { reference.rgba[$0] != 0 }) else {
+-            return "empty Xcode symbol"
+-        }
+-        if rgba == reference.rgba { return nil }
+-        let offsets = [-width - 1, -width, -width + 1, -1, 0, 1, width - 1, width, width + 1]
+-        var ink = 0, difference = 0
+-        for y in 0..<height {
+-            for x in 0..<width {
+-                let i = (y * width + x) * 4
+-                ink += Int(reference.rgba[i + 3])
+-                var worst = 0
+-                for channel in 0..<4 {
+-                    let j = i + channel
+-                    let value = Int(rgba[j]), expected = Int(reference.rgba[j])
+-                    let delta = abs(value - expected)
+-                    worst = max(worst, delta)
+-                    if delta <= 2 { continue }
+-                    // Xcode 26 also bakes an intermediate vector that Xcode 27 leaves to UIKit.
+-                    // Comparing the two Apple catalogs gives a maximum of 21 levels at its contours.
+-                    guard (cached || (generated && delta <= 21)),
+-                          x > 0 && y > 0 && x + 1 < width && y + 1 < height,
+-                          offsets.contains(where: { reference.rgba[j + $0 * 4] != reference.rgba[j] }) else {
+-                        return "pixel (\(x), \(y)) channel \(channel): expected \(expected), got \(value)"
+-                    }
+-                }
+-                difference += worst
+-            }
+-        }
+-        // A fractional point size also resizes the cached raster. Bound the total
+-        // error against visible ink so a missing stroke cannot pass in a large frame.
+-        // The largest difference between Apple's baked and interpolated weights was 2.499% of ink.
+-        let divisor = cached && fractional ? 8 : (generated ? 40 : 50)
+-        guard difference * divisor <= ink else {
+-            return "difference of \(difference) channel levels over \(ink) alpha levels"
+-        }
+-        return nil
+-    }
+-}
+-
+ @available(iOS 17.0, *)
+ @MainActor func checkCustomSymbols(xcode: Bundle, linuxWidget: Bundle, xcodeWidget: Bundle) {
+     let url = Bundle.main.url(forResource: "CoMapsSymbols", withExtension: "json")!
 ```
 
-**File**: `sweetpad-cli/fixtures/actool/resources/CoMapsSlots.xcassets/MapAccent.colorset/Contents.json` (added, +38/-0)
+**File**: `sweetpad-cli/fixtures/comaps/ImageDirection.swift` (removed, +0/-66)
 ```diff
-@@ -0,0 +1,38 @@
-+{
-+  "info": {
-+    "author": "xcode",
-+    "version": 1
-+  },
-+  "colors": [
-+    {
-+      "color": {
-+        "color-space": "srgb",
-+        "components": {
-+          "red": "0.216",
-+          "green": "0.396",
-+          "blue": "0.247",
-+          "alpha": "1.000"
-+        }
-+      },
-+      "idiom": "universal"
-+    },
-+    {
-+      "color": {
-+        "color-space": "srgb",
-+        "components": {
-+          "red": "0.396",
-+          "green": "0.580",
-+          "blue": "0.392",
-+          "alpha": "1.000"
-+        }
-+      },
-+      "idiom": "universal",
-+      "appearances": [
-+        {
-+          "appearance": "luminosity",
-+          "value": "dark"
-+        }
-+      ]
-+    }
-+  ]
-+}
+@@ -1,66 +0,0 @@
+-import UIKit
+-
+-@available(iOS 17.0, *)
+-@MainActor func checkImageDirections(linux: Bundle, xcode: Bundle, on controller: UIViewController) {
+-    let side = 64
+-    func mask(_ name: String, in bundle: Bundle, rtl: Bool, scale: CGFloat = 1) -> [UInt8] {
+-        controller.traitOverrides.layoutDirection = rtl ? .rightToLeft : .leftToRight
+-        let box = UIView(frame: CGRect(x: 0, y: 0, width: side, height: side))
+-        box.semanticContentAttribute = rtl ? .forceRightToLeft : .forceLeftToRight
+-        controller.view.addSubview(box)
+-        defer { box.removeFromSuperview() }
+-        let view = UIImageView(frame: box.bounds)
+-        view.semanticContentAttribute = box.semanticContentAttribute
+-        view.tintColor = .black
+-        box.addSubview(view)
+-        view.traitOverrides.displayScale = scale
+-        view.traitOverrides.userInterfaceStyle = .light
+-        view.updateTraitsIfNeeded()
+-        precondition(view.traitCollection.displayScale == scale,
+-                     "\(name) source scale \(scale), image view scale \(view.traitCollection.displayScale)")
+-        let traits = view.traitCollection.modifyingTraits {
+-            $0.layoutDirection = rtl ? .rightToLeft : .leftToRight
+-            $0.displayScale = scale
+-            $0.userInterfaceStyle = .light
+-        }
+-        guard let image = UIImage(named: name, in: bundle, compatibleWith: traits) else {
+-            fatalError("Missing \(name) in \(bundle.bundleURL.lastPathComponent)")
+-        }
+-        view.image = image
+-        box.layoutIfNeeded()
+-        precondition(view.effectiveUserInterfaceLayoutDirection == (rtl ? .rightToLeft : .leftToRight))
+-        let context = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
+-                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+-        context.clear(box.bounds)
+-        box.layer.render(in: context)
+-        let pixels = context.data!.assumingMemoryBound(to: UInt8.self)
+-        let alpha = (0..<(side * side)).map { pixels[$0 * 4 + 3] }
+-        precondition(alpha.contains(0) && alpha.contains { $0 > 0 }, "\(name) rendered an empty or solid mask")
+-        return alpha
+-    }
+-    func mirror(_ alpha: [UInt8]) -> [UInt8] {
+-        alpha.indices.map { alpha[($0 / side) * side + side - 1 - $0 % side] }
+-    }
+-    func checkMirror(_ name: String, in bundle: Bundle, scale: CGFloat) {
+-        let ltr = mask(name, in: bundle, rtl: false, scale: scale)
+-        let rtl = mask(name, in: bundle, rtl: true, scale: scale)
+-        precondition(ltr != rtl && mirror(ltr) == rtl, "\(name) failed to mirror at \(scale)x in \(bundle.bundleURL.lastPathComponent)")
+-    }
+-    for name in ["ic_24px_manager", "ic_menu_question", "ic_search_mode_list"] {
+-        for scale: CGFloat in [1, 2, 3] { checkMirror(name, in: .main, scale: scale) }
+-    }
+-    let explicitRight = mask("Pair", in: xcode, rtl: true)
+-    for bundle in [xcode, linux] {
+-        let fixed = mask("Neutral", in: bundle, rtl: false)
+-        precondition(fixed != mirror(fixed) && mask("Neutral", in: bundle, rtl: true) == fixed)
+-        for name in ["Forward", "Vector", "Preserved"] {
+-            for scale: CGFloat in [1, 2, 3] { checkMirror(name, in: bundle, scale: scale) }
+-        }
+-        checkMirror("Reverse", in: bundle, scale: 1)
+-        precondition(mask("Forward", in: bundle, rtl: false) == fixed, "Wrong LTR source orientation in \(bundle)")
+-        precondition(mask("Reverse", in: bundle, rtl: true) == fixed, "Wrong RTL source orientation in \(bundle)")
+-        precondition(mask("Pair", in: bundle, rtl: false) == fixed, "Wrong explicit LTR artwork in \(bundle)")
+-        precondition(explicitRight != fixed && explicitRight != mirror(fixed))
+-        precondition(mask("Pair", in: bundle, rtl: true) == explicitRight, "Wrong explicit RTL artwork in \(bundle)")
+-    }
+-}
+```
+
+**File**: `sweetpad-cli/fixtures/comaps/NavigationControl.swift` (modified, +1/-31)
+```diff
+@@ -35,36 +35,6 @@ private final class NavigationControl: UIView {
+           let width = speed.constraints.first(where: { $0.firstAttribute == .width && $0.secondItem == nil }) else {
+         fatalError("Missing CoMaps speed panel or width constraint in \(nib)")
+     }
+-    precondition(width.priority == .defaultHigh && width.isActive)
+     precondition(view.extendButton?.image(for: .normal) != nil, "Missing CoMaps menu icon in \(nib)")
+-    let host = UIViewController()
+-    parent.addChild(host)
+-    host.view.frame = CGRect(x: 0, y: 0, width: 768, height: 200)
+-    parent.view.addSubview(host.view)
+-    host.didMove(toParent: parent)
+-    defer {
+-        host.willMove(toParent: nil)
+-        host.view.removeFromSuperview()
+-        host.removeFromParent()
+-    }
+-    host.view.addSubview(view)
+-    NSLayoutConstraint.activate([
+-        view.leadingAnchor.constraint(equalTo: host.view.leadingAnchor),
+-        view.trailingAnchor.constraint(equalTo: host.view.trailingAnchor),
+-        view.topAnchor.constraint(equalTo: host.view.topAnchor),
+-    ])
+-    func check(_ horizontal: UIUserInterfaceSizeClass, _ vertical: UIUserInterfaceSizeClass, _ points: CGFloat) {
+-        host.traitOverrides.horizontalSizeClass = horizontal
+-        host.traitOverrides.verticalSizeClass = vertical
+-        speed.updateTraitsIfNeeded()
+-        host.view.layoutIfNeeded()
+-        precondition(speed.traitCollection.horizontalSizeClass == horizontal && speed.traitCollection.verticalSizeClass == vertical)
+-        precondition(width.constant == points && speed.bounds.width == points,
+-                     "\(nib) \(horizontal.rawValue)/\(vertical.rawValue): expected \(points), got constant \(width.constant), width \(speed.bounds.width)")
+-    }
+-    check(.regular, .compact, 128)
+-    check(.compact, .compact, 72)
+-    check(.compact, .regular, 88)
+-    check(.regular, .regular, 88)
+-    check(.regular, .compact, 128)
++    checkWidthVariants(width, of: speed, in: view, on: parent, nib: nib)
+ }
+```
+
+**File**: `sweetpad-cli/fixtures/comaps/PickerApp.swift` (modified, +22/-53)
+```diff
+@@ -17,60 +17,29 @@ extension UIView {
+     }
+ }
+ 
+-@main final class App: UIResponder, UIApplicationDelegate {
+-    func application(_ application: UIApplication, configurationForConnecting session: UISceneSession,
+-                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+-        let config = UISceneConfiguration(name: nil, sessionRole: session.role)
+-        config.delegateClass = Scene.self
+-        return config
++@available(iOS 17.0, *)
++@MainActor func checkCoMapsResources(on controller: UIViewController) {
++    let objects = UINib(nibName: "TimeSelector", bundle: .main).instantiate(withOwner: nil)
++    guard let cell = objects.first as? TimeSelectorCell,
++          let open = cell.openTimePicker, let close = cell.closeTimePicker else {
++        fatalError("TimeSelector.nib did not connect both date-picker outlets")
+     }
+-}
+-
+-final class Scene: UIResponder, UIWindowSceneDelegate {
+-    var window: UIWindow?
++    precondition(open !== close && [open, close].allSatisfy {
++        $0.datePickerMode == .time && $0.minuteInterval == 5 &&
++        $0.preferredDatePickerStyle == .wheels && $0.locale?.identifier == "ru"
++    }, "Date-picker settings differ from the XIB")
++    open.sendActions(for: .valueChanged)
++    close.sendActions(for: .valueChanged)
++    precondition(cell.actions == ["open", "close"], "Date pickers called the wrong actions")
++    checkCoMapsImages()
+ 
+-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+-        guard let scene = scene as? UIWindowScene else { return }
+-        let window = UIWindow(windowScene: scene)
+-        let controller = UIViewController()
+-        window.rootViewController = controller
+-        self.window = window
+-        window.makeKeyAndVisible()
+-        DispatchQueue.main.async {
+-            let objects = UINib(nibName: "TimeSelector", bundle: .main).instantiate(withOwner: nil)
+-            guard let cell = objects.first as? TimeSelectorCell,
+-                  let open = cell.openTimePicker, let close = cell.closeTimePicker else {
+-                fatalError("TimeSelector.nib did not connect both date-picker outlets")
+-            }
+-            precondition(open !== close && [open, close].allSatisfy {
+-                $0.datePickerMode == .time && $0.minuteInterval == 5 &&
+-                $0.preferredDatePickerStyle == .wheels && $0.locale?.identifier == "ru"
+-            }, "Date-picker settings differ from the XIB")
+-            open.sendActions(for: .valueChanged)
+-            close.sendActions(for: .valueChanged)
+-            precondition(cell.actions == ["open", "close"], "Date pickers called the wrong actions")
+-            checkCoMapsImages()
+-            guard #available(iOS 17.0, *) else { fatalError("Trait override checks need an iOS 17 or newer simulator") }
+-            func variants(_ name: String) -> Bundle {
+-                guard let url = Bundle.main.url(forResource: name, withExtension: "bundle"),
+-                      let bundle = Bundle(url: url) else { fatalError("Missing \(name) bundle") }
+-                return bundle
+-            }
+-            let xcode = variants("XcodeVariants"), linux = variants("LinuxVariants")
+-            for bundle in [xcode, linux] {
+-                checkResourceVariants(in: bundle)
+-            }
+-            for nib in ["XcodeNavigation", "LinuxNavigation"] { checkNavigationControl(nib, on: controller) }
+-            checkImageDirections(linux: linux, xcode: xcode, on: controller)
+-            checkCoMapsGaps(linux: variants("LinuxSlots"), xcode: variants("XcodeSlots"), on: controller)
+-            checkCoMapsAppearances(xcode: variants("XcodeCoMaps"))
+-            checkPDFMasks(linuxMasks: variants("LinuxPDFMasks"), xcodeMasks: variants("XcodePDFMasks"),
+-                          xcodeCoMaps: variants("XcodeCoMaps"))
+-            checkCustomSymbols(xcode: variants("XcodeCoMaps"), linuxWidget: variants("LinuxWidget"),
+-                               xcodeWidget: variants("XcodeWidget"))
+-            print("CoMaps resources and variant bundles passed")
+-            fflush(stdout)
+-            exit(0)
+-        }
++    for nib in ["XcodeNavigation", "LinuxNavigation"] { checkNavigationControl(nib, on: controller) }
++    for name in ["ic_24px_manager", "ic_menu_question", "ic_search_mode_list"] {
++        for scale: CGFloat in [1, 2, 3] { checkMirror(name, in: .main, scale: scale, on: controller) }
+     }
++    let xcode = resourceBundle("XcodeCoMaps")
++    checkCoMapsAppearances(xcode: xcode)
++    checkCoMapsPDFs(xcode: xcode)
++    checkCustomSymbols(xcode: xcode, linuxWidget: resourceBundle("LinuxWidget"), xcodeWidget: resourceBundle("XcodeWidget"))
++    print("CoMaps corpus passed")
+ }
 ```
 
 ---
 
-### Incident Patch 2: `b2294bab` (2026-11-28)
-**Commit Message**: Match Xcode App Intents registration on Linux (#370)
+### Incident Patch 3: `2853b14d` (2026-11-30)
+**Commit Message**: Limit build-tool plugin inputs to Xcode target members (#374)
 
-Fixes #369.
+Closes #373.
 
-Match Xcode’s registration for string input options, plain parameter
-summaries, interactive snippets, and results that open another intent
-with a snippet view or dialog. Compare complete native registrations
-on Linux and check SDK declarations on upgrades.
-
-Co-authored-by: Brandon Elliott <[REDACTED_EMAIL]>
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/appintents-registration.yaml` (added, +77/-0)
+**File**: `sweetpad-cli/src/cli/swbuild/project_plugins.rs` (modified, +95/-9)
 ```diff
-@@ -0,0 +1,77 @@
-+name: App Intents SDK and registration
-+
-+on:
-+  pull_request:
-+    paths: &paths
-+      - 'sweetpad-cli/src/**'
-+      - 'sweetpad-cli/fixtures/appintents/**'
-+      - 'sweetpad-core/**'
-+      - 'sweetpad-lib/src/**'
-+      - 'sweetpad-lib/ci/bundle_comparison.py'
-+      - 'Cargo.*'
-+      - 'rust-toolchain.toml'
-+      - '.github/workflows/appintents-registration.yaml'
-+  push:
-+    branches: [main]
-+    paths: *paths
-+  schedule:
-+    - cron: '25 6 * * 1'
-+  workflow_dispatch:
-+
-+permissions:
-+  contents: read
-+
-+concurrency:
-+  group: appintents-registration-${{ github.ref }}
-+  cancel-in-progress: true
-+
-+jobs:
-+  sdk:
-+    name: Classify the public iOS SDK
-+    runs-on: macos-26
-+    steps:
-+      - uses: actions/checkout@v7
-+      - &select-xcode
-+        name: Select the newest stable installed Xcode
-+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1
-+        with:
-+          xcode-version: latest-stable
-+      - run: xcodebuild -version
-+      - run: python3 -B -I sweetpad-cli/fixtures/appintents/sdk_coverage.py --export-signatures "$RUNNER_TEMP/sdk-inventory"
-+      - uses: actions/upload-artifact@v7
-+        if: ${{ !cancelled() }}
-+        with:
-+          name: appintents-sdk-inventory
-+          path: ${{ runner.temp }}/sdk-inventory
-+          if-no-files-found: error
-+
-+  native:
-+    name: Capture registration with Xcode
-+    runs-on: macos-26
-+    steps:
-+      - uses: actions/checkout@v7
-+      - *select-xcode
-+      - uses: Swatinem/rust-cache@v2
-+      - run: cargo build --locked -p sweetpad-cli --bin sweetpad
-+      - run: command -v xcodegen || brew install xcodegen
-+      - run: python3 -B -I sweetpad-cli/fixtures/appintents/regen.py --export-registration "$RUNNER_TEMP/registrations"
-+      - uses: actions/upload-artifact@v7
-+        with:
-+          name: appintents-registrations
-+          path: ${{ runner.temp }}/registrations
-+          if-no-files-found: error
-+
-+  linux:
-+    name: Compare complete registrations on Linux
-+    needs: native
-+    runs-on: ubuntu-24.04
-+    steps:
-+      - uses: actions/checkout@v7
-+      - uses: Swatinem/rust-cache@v2
-+      - uses: actions/download-artifact@v8
-+        with:
-+          name: appintents-registrations
-+          path: ${{ runner.temp }}/registrations
-+      - run: cargo build --locked -p sweetpad-cli --bin sweetpad
-+      - run: python3 -B -I sweetpad-cli/fixtures/appintents/verify_registration.py "$RUNNER_TEMP/registrations"
-+      - run: python3 -B -m unittest discover -s sweetpad-cli/fixtures/appintents -p 'test_*.py'
-```
-
-**File**: `sweetpad-cli/fixtures/appintents/InputOptionsProbe.actions.json` (added, +1286/-0)
-```diff
-@@ -0,0 +1,1286 @@
-+{
-+  "InputOptionsProbeIntent": {
-+    "assistantDefinedSchemaTraits": [],
-+    "assistantDefinedSchemas": [],
-+    "authenticationPolicy": 0,
-+    "availabilityAnnotations": {
-+      "LNPlatformNameWildcard": {
-+        "introducedVersion": "*"
-+      }
-+    },
-+    "effectiveBundleIdentifiers": [],
-+    "fullyQualifiedTypeName": "InputOptionsProbe.InputOptionsProbeIntent",
-+    "identifier": "InputOptionsProbeIntent",
-+    "isAuthPolExplicit": false,
-+    "isDiscoverable": true,
-+    "mangledTypeName": "17InputOptionsProbe0abC6IntentV",
-+    "mangledTypeNameByBundleIdentifier": {},
-+    "mangledTypeNameByBundleIdentifierV2": {},
-+    "mangledTypeNameV2": "17InputOptionsProbe0abC6IntentV",
-+    "openAppWhenRun": false,
-+    "outputFlags": 0,
-+    "parameters": [
-+      {
-+        "capabilities": 0,
-+        "dynamicOptionsSupport": 0,
-+        "inputConnectionBehavior": 0,
-+        "isInput": false,
-+        "isOptional": true,
-+        "name": "allOff",
-+        "resolvableInputTypes": [
-+          {
-+            "kindValue": 0,
-+            "valueType": {
-+              "primitive": {
-+                "wrapper": {
-+                  "typeIdentifier": 2
-+                }
-+              }
-+            }
-+          },
-+          {
-+            "kindValue": 0,
-+            "valueType": {
-+              "array": {
-+                "wrapper": {
-+                  "capabilities": 3,
-+                  "memberValueType": {
-+                    "primitive": {
-+                      "wrapper": {
-+                        "typeIdentifier": 2
-+                      }
-+                    }
-+                  }
-+                }
-+              }
-+            }
-+          },
-+          {
-+            "kindValue": 0,
-+            "valueType": {
-+              "primitive": {
-+                "wrapper": {
-+                  "typeIdentifier": 0
-+                }
-+              }
-+            }
-+          }
-+        ],
-+        "title": {
-+          "alternatives": [],
-+          "key": "All off"
-+        },
-+        "typeSpecificMetadata": [
-+          "LNValueTypeMetadataKeyStringAutocorrect",
-+          {
-+            "int": {
-+              "wrapper": 0
-+            }
-+          },
-+          "LNValueTypeMetadataKeyStringCapitalizationType",
-+          {
-+            "int": {
-+              "wrapper": 0
-+            }
-+          },
-+          "LNValueTypeMetadataKeyStringSmartQuotes",
-+          {
-+            "int": {
-+              "wrapper": 0
-+            }
-+          },
-+          "LNValueTypeMetadataKeyStringKeyboardType",
-+          {
-+            "int": {
-+              "wrapper": 4
-+            }
-+          },
-+          "LNValueTypeMetadataKeyStringMultiline",
-+          {
-+            "int": {
-+              "wrapper": 0
-+            }
-+          },
-+          "LNValueTypeMetadataKeyStringSmartDashes",
-+          {
-+            "int": {
-+              "wrapper": 0
-+            }
-+          }
-+        ],
-+        "valueType": {
-+          "primitive": {
-+            "wrapper": {
-+              "typeIdentifier": 0
-+            }
-+          }
-+        }
-+      },
-+      {
-+        "capabilities": 0,
-+        "dynamicOptionsSupport": 0,
-+        "inputConnectionBehavior": 0,
-+        "isInput": false,
-+        "isOptional": true,
-+        "name": "allOn",
-+        "resolvableInputTypes": [
-+          {
-+            "kindValue": 0,
-+            "valueType": {
-+              "primitive": {
-+                "wrapper": {
-+                  "typeIdentifier": 2
-+                }
-+              }
-+            }
-+          },
-+          {
-+            "kindValue": 0,
-+            "valueType": {
-+              "array": {
-+                "wrapper": {
-+                  "capabilities": 3,
-+                  "memberValueType": {
-+                    "primitive": {
-+                      "wrapper": {
-+                        "typeIdentifier": 2
-+                      }
-+                    }
-+                  }
-+                }
-+              }
-+            }
-+          },
-+          {
-+            "kindValue": 0,
-+            "valueType": {
-+              "primitive": {
-+                "wrapper": {
-+                  "typeIdentifier": 0
-+                }
-+              }
-+            }
-+          }
-+        ],
-+        "title": {
-+          "alternatives": [],
-+          "key": "All on"
-+        },
-+        "typeSpecificMetadata": [
-+          "LNValueTypeMetadataKeyStringSmartQuotes",
-+          {
-+            "int": {
-+              "wrapper": 1
-+            }
-+          },
-+          "LNValueTypeMetadataKeyStringAutocorrect",
-+          {
-+            "int": {
-+              "wrapper": 1
-+            }
-+          },
-+          "LNValueTypeMetadataKeyStringCapitalizationType",
-+          {
-+            "int": {
-+              "wrapper": 3
-+            }
-+          },
-+          "LNValueTypeMetadataKeyStringKeyboardType",
-+          {
-+            "int": {
-+              "wrapper": 0
-+         
-```
-
-**File**: `sweetpad-cli/fixtures/appintents/InputOptionsProbe.swift` (added, +55/-0)
-```diff
-@@ -0,0 +1,55 @@
-+// Every String.IntentInputOptions argument, explicit and defaulted.
-+import AppIntents
-+
-+struct InputOptionsProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "Input options probe"
-+  static let openAppWhenRun: Bool = false
-+
-+  @Parameter(title: "All off", inputOptions: String.IntentInputOptions(keyboardType: .default, capitalizationType: .none, multiline: false, autocorrect: false, smartQuotes: false, smartDashes: false))
-+  var allOff: String?
-+  @Parameter(title: "All on", inputOptions: String.IntentInputOptions(keyboardType: .asciiCapable, capitalizationType: .allCharacters, multiline: true, autocorrect: true, smartQuotes: true, smartDashes: true))
-+  var allOn: String?
-+  @Parameter(title: "Empty", inputOptions: String.IntentInputOptions())
-+  var empty: String?
-+  @Parameter(title: "Punct", inputOptions: String.IntentInputOptions(keyboardType: .numbersAndPunctuation, capitalizationType: .words))
-+  var punct: String?
-+  @Parameter(title: "URL", inputOptions: String.IntentInputOptions(keyboardType: .URL, capitalizationType: .sentences))
-+  var url: String?
-+  @Parameter(title: "Number pad", inputOptions: String.IntentInputOptions(keyboardType: .numberPad))
-+  var numberPad: String?
-+  @Parameter(title: "Smart quotes only", inputOptions: String.IntentInputOptions(smartQuotes: false))
-+  var quotes: String?
-+  @Parameter(title: "Smart dashes only", inputOptions: String.IntentInputOptions(smartDashes: false))
-+  var dashes: String?
-+  @Parameter(title: "Autocorrect only", inputOptions: String.IntentInputOptions(autocorrect: false))
-+  var autocorrect: String?
-+  @Parameter(title: "With default", default: "hi", inputOptions: String.IntentInputOptions(multiline: true))
-+  var withDefault: String
-+  @Parameter(title: "Options and dialog", description: "Described", inputOptions: String.IntentInputOptions(keyboardType: .numberPad, autocorrect: false), requestValueDialog: "Which?")
-+  var dialog: String
-+
-+  @Parameter(title: "Explicit defaults", inputOptions: String.IntentInputOptions(keyboardType: .asciiCapable, capitalizationType: .sentences, multiline: false, autocorrect: true, smartQuotes: true, smartDashes: true))
-+  var explicitDefaults: String?
-+
-+  @Parameter(title: "Words", inputOptions: .init(keyboardType: .URL, multiline: true))
-+  var words: [String]
-+  @Parameter(title: "Optional words", inputOptions: .init(autocorrect: false))
-+  var optionalWords: [String]?
-+  @Parameter(title: "Distinct words", inputOptions: .init(smartQuotes: true))
-+  var distinctWords: Set<String>
-+  @Parameter(title: "User's summary", inputOptions: nil)
-+  var parameterSummary: String?
-+
-+  @MainActor
-+  func perform() async throws -> some IntentResult { .result() }
-+}
-+
-+struct ParameterTitleProbe: AppIntent {
-+  static let title: LocalizedStringResource = "Parameter titles"
-+
-+  @Parameter(title: "User's choice", inputOptions: nil) var ordinary: String?
-+  @Parameter(title: "Custom label", description: "Extra detail", default: "ready", inputOptions: .init(multiline: true))
-+  var parameterSummary: String
-+
-+  func perform() async throws -> some IntentResult { .result() }
-+}
-```
-
-**File**: `sweetpad-cli/fixtures/appintents/OutputProbe.actions.json` (added, +866/-0)
-```diff
-@@ -0,0 +1,866 @@
-+{
-+  "AllOutputsProbeIntent": {
-+    "assistantDefinedSchemaTraits": [],
-+    "assistantDefinedSchemas": [],
-+    "authenticationPolicy": 0,
-+    "availabilityAnnotations": {
-+      "LNPlatformNameWildcard": {
-+        "introducedVersion": "*"
-+      }
-+    },
-+    "effectiveBundleIdentifiers": [],
-+    "fullyQualifiedTypeName": "OutputProbe.AllOutputsProbeIntent",
-+    "identifier": "AllOutputsProbeIntent",
-+    "isAuthPolExplicit": false,
-+    "isDiscoverable": true,
-+    "mangledTypeName": "11OutputProbe010AllOutputsB6IntentV",
-+    "mangledTypeNameByBundleIdentifier": {},
-+    "mangledTypeNameByBundleIdentifierV2": {},
-+    "mangledTypeNameV2": "11OutputProbe010AllOutputsB6IntentV",
-+    "openAppWhenRun": false,
-+    "outputFlags": 7,
-+    "outputType": {
-+      "primitive": {
-+        "wrapper": {
-+          "typeIdentifier": 0
-+        }
-+      }
-+    },
-+    "parameters": [],
-+    "presentationStyle": 0,
-+    "requiredCapabilities": [],
-+    "supportedModes": 1,
-+    "systemProtocolMetadata": [],
-+    "systemProtocolMetadataV2": [],
-+    "systemProtocols": [],
-+    "title": {
-+      "alternatives": [],
-+      "key": "All outputs"
-+    },
-+    "typeSpecificMetadata": [],
-+    "visibilityMetadata": {
-+      "assistantOnly": false,
-+      "isDiscoverable": true
-+    }
-+  },
-+  "DialogOnlyProbeIntent": {
-+    "assistantDefinedSchemaTraits": [],
-+    "assistantDefinedSchemas": [],
-+    "authenticationPolicy": 0,
-+    "availabilityAnnotations": {
-+      "LNPlatformNameWildcard": {
-+        "introducedVersion": "*"
-+      }
-+    },
-+    "effectiveBundleIdentifiers": [],
-+    "fullyQualifiedTypeName": "OutputProbe.DialogOnlyProbeIntent",
-+    "identifier": "DialogOnlyProbeIntent",
-+    "isAuthPolExplicit": false,
-+    "isDiscoverable": true,
-+    "mangledTypeName": "11OutputProbe010DialogOnlyB6IntentV",
-+    "mangledTypeNameByBundleIdentifier": {},
-+    "mangledTypeNameByBundleIdentifierV2": {},
-+    "mangledTypeNameV2": "11OutputProbe010DialogOnlyB6IntentV",
-+    "openAppWhenRun": false,
-+    "outputFlags": 4,
-+    "parameters": [],
-+    "presentationStyle": 0,
-+    "requiredCapabilities": [],
-+    "supportedModes": 1,
-+    "systemProtocolMetadata": [],
-+    "systemProtocolMetadataV2": [],
-+    "systemProtocols": [],
-+    "title": {
-+      "alternatives": [],
-+      "key": "Dialog only"
-+    },
-+    "typeSpecificMetadata": [],
-+    "visibilityMetadata": {
-+      "assistantOnly": false,
-+      "isDiscoverable": true
-+    }
-+  },
-+  "EmptySummaryTextProbeIntent": {
-+    "actionConfiguration": {
-+      "actionSummary": {
-+        "wrapper": {
-+          "otherParameterIdentifiers": [],
-+          "summaryString": {
-+            "formatString": "",
-+            "parameterIdentifiers": []
-+          }
-+        }
-+      }
-+    },
-+    "assistantDefinedSchemaTraits": [],
-+    "assistantDefinedSchemas": [],
-+    "authenticationPolicy": 0,
-+    "availabilityAnnotations": {
-+      "LNPlatformNameWildcard": {
-+        "introducedVersion": "*"
-+      }
-+    },
-+    "effectiveBundleIdentifiers": [],
-+    "fullyQualifiedTypeName": "OutputProbe.EmptySummaryTextProbeIntent",
-+    "identifier": "EmptySummaryTextProbeIntent",
-+    "isAuthPolExplicit": false,
-+    "isDiscoverable": true,
-+    "mangledTypeName": "11OutputProbe016EmptySummaryTextB6IntentV",
-+    "mangledTypeNameByBundleIdentifier": {},
-+    "mangledTypeNameByBundleIdentifierV2": {},
-+    "mangledTypeNameV2": "11OutputProbe016EmptySummaryTextB6IntentV",
-+    "openAppWhenRun": false,
-+    "outputFlags": 0,
-+    "parameters": [],
-+    "presentationStyle": 0,
-+    "requiredCapabilities": [],
-+    "supportedModes": 1,
-+    "systemProtocolMetadata": [],
-+    "systemProtocolMetadataV2": [],
-+    "systemProtocols": [],
-+    "title": {
-+      "alternatives": [],
-+      "key": "Empty summary text"
-+    },
-+    "typeSpecificMetadata": [],
-+    "visibilityMetadata": {
-+      "assistantOnly": false,
-+      "isDiscoverable": true
-+    }
-+  },
-+  "NoSummaryTextProbeIntent": {
-+    "actionConfiguration": {
-+      "actionSummary": {
-+        "wrapper": {
-+          "otherParameterIdentifiers": []
-+        }
-+      }
-+    },
-+    "assistantDefinedSchemaTraits": [],
-+    "assistantDefinedSchemas": [],
-+    "authenticationPolicy": 0,
-+    "availabilityAnnotations": {
-+      "LNPlatformNameWildcard": {
-+        "introducedVersion": "*"
-+      }
-+    },
-+    "effectiveBundleIdentifiers": [],
-+    "fullyQualifiedTypeName": "OutputProbe.NoSummaryTextProbeIntent",
-+    "identifier": "NoSummaryTextProbeIntent",
-+    "isAuthPolExplicit": false,
-+    "isDiscoverable": true,
-+    "mangledTypeName": "11OutputProbe013NoSummaryTextB6IntentV",
-+    "mangledTypeNameByBundleIdentifier": {},
-+    "mangledTypeNameByBundleIdentifierV2": {},
-+    "mangledTypeNameV2": "11OutputProbe013NoSummaryTextB6IntentV",
-+    "openAppWhenRun": false,
-+    "outputFlags": 4,
-+    "outputType": {
-+      "primitive": {
-+        "wrapper": {
-+          "typeIdentifier": 0
-+        }
-+      }
-+    }
-```
-
-**File**: `sweetpad-cli/fixtures/appintents/OutputProbe.swift` (added, +85/-0)
-```diff
-@@ -0,0 +1,85 @@
-+// Output flags and parameter summaries.
-+import AppIntents
-+import SwiftUI
-+
-+struct DialogOnlyProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "Dialog only"
-+  func perform() async throws -> some IntentResult & ProvidesDialog { .result(dialog: "Done") }
-+}
-+
-+struct SnippetOnlyProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "Snippet only"
-+  @MainActor
-+  func perform() async throws -> some IntentResult & ShowsSnippetView { .result(view: Text("Done")) }
-+}
-+
-+struct ValueSnippetProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "Value and snippet"
-+  @MainActor
-+  func perform() async throws -> some IntentResult & ReturnsValue<String> & ShowsSnippetView { .result(value: "v", view: Text("Done")) }
-+}
-+
-+struct OpensProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "Opens"
-+  func perform() async throws -> some IntentResult & OpensIntent { .result(opensIntent: DialogOnlyProbeIntent()) }
-+}
-+
-+struct AllOutputsProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "All outputs"
-+  @MainActor
-+  func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView & OpensIntent {
-+    .result(value: "v", opensIntent: DialogOnlyProbeIntent(), dialog: "Done", view: Text("Done"))
-+  }
-+}
-+
-+struct SummaryTwoProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "Summary two"
-+  @Parameter(title: "First") var first: String
-+  @Parameter(title: "Second") var second: Int
-+  @Parameter(title: "Third", default: false) var third: Bool
-+  static var parameterSummary: some ParameterSummary {
-+    Summary("Send \(\.$second) to \(\.$first), then \(\.$second) again") { \.$third }
-+  }
-+  func perform() async throws -> some IntentResult { .result() }
-+}
-+
-+struct SummaryBuilderProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "Summary builder"
-+  @Parameter(title: "First") var first: String
-+  @Parameter(title: "Second") var second: Int
-+  @Parameter(title: "Third", default: false) var third: Bool
-+  static var parameterSummary: some ParameterSummary {
-+    Summary("Just text") {
-+      \.$third
-+      \.$first
-+    }
-+  }
-+  func perform() async throws -> some IntentResult { .result() }
-+}
-+
-+struct NoSummaryTextProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "No summary text"
-+  static var parameterSummary: some ParameterSummary { Summary() }
-+  func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-+    .result(value: "ok", dialog: "Done")
-+  }
-+}
-+
-+struct EmptySummaryTextProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "Empty summary text"
-+  static var parameterSummary: some ParameterSummary { Summary("") }
-+  func perform() async throws -> some IntentResult { .result() }
-+}
-+
-+struct SummaryParametersOnlyProbeIntent: AppIntent {
-+  static let title: LocalizedStringResource = "Summary parameters only"
-+  @Parameter(title: "First") var first: String
-+  @Parameter(title: "Second") var second: Int
-+  static var parameterSummary: some ParameterSummary {
-+    Summary {
-+      \.$second
-+      \.$first
-+    }
-+  }
-+  func perform() async throws -> some IntentResult { .result() }
-+}
-```
-
-**File**: `sweetpad-cli/fixtures/appintents/OutputProbe.swiftconstvalues` (added, +2007/-0)
-```diff
-@@ -0,0 +1,2007 @@
-+[
-+  {
-+    "allConformances": [
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "AppIntents.AppIntent"
-+      },
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "AppIntents.PersistentlyIdentifiable"
-+      },
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "AppIntents._SupportsAppDependencies"
-+      },
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "Swift.Sendable"
-+      },
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "Swift.SendableMetatype"
-+      },
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "Swift.BitwiseCopyable"
-+      }
-+    ],
-+    "associatedTypeAliases": [
-+      {
-+        "opaqueTypeProtocolRequirements": [
-+          "AppIntents.ProvidesDialog"
-+        ],
-+        "opaqueTypeSameTypeRequirements": [],
-+        "substitutedMangledTypeName": "11OutputProbe010DialogOnlyB6IntentV7performQryYaKFQOy_Qo_",
-+        "substitutedTypeName": "some AppIntents.ProvidesDialog",
-+        "typeAliasName": "PerformResult"
-+      },
-+      {
-+        "opaqueTypeProtocolRequirements": [
-+          "AppIntents.ParameterSummary"
-+        ],
-+        "opaqueTypeSameTypeRequirements": [],
-+        "substitutedMangledTypeName": "10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOy11OutputProbe010DialogOnlygC0V_Qo_",
-+        "substitutedTypeName": "some AppIntents.ParameterSummary",
-+        "typeAliasName": "SummaryContent"
-+      }
-+    ],
-+    "conformances": [
-+      "AppIntents.AppIntent",
-+      "AppIntents.PersistentlyIdentifiable",
-+      "AppIntents._SupportsAppDependencies",
-+      "Swift.Sendable",
-+      "Swift.SendableMetatype",
-+      "Swift.BitwiseCopyable"
-+    ],
-+    "file": "OutputProbe.swift",
-+    "kind": "struct",
-+    "line": 5,
-+    "mangledTypeName": "11OutputProbe010DialogOnlyB6IntentV",
-+    "properties": [
-+      {
-+        "file": "OutputProbe.swift",
-+        "isComputed": "false",
-+        "isStatic": "true",
-+        "label": "title",
-+        "line": 6,
-+        "mangledTypeName": "n/a - deprecated",
-+        "type": "Foundation.LocalizedStringResource",
-+        "value": "Dialog only",
-+        "valueKind": "RawLiteral"
-+      }
-+    ],
-+    "typeName": "OutputProbe.DialogOnlyProbeIntent"
-+  },
-+  {
-+    "allConformances": [
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "AppIntents.AppIntent"
-+      },
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "AppIntents.PersistentlyIdentifiable"
-+      },
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "AppIntents._SupportsAppDependencies"
-+      },
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "Swift.Sendable"
-+      },
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "Swift.SendableMetatype"
-+      },
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "Swift.BitwiseCopyable"
-+      }
-+    ],
-+    "associatedTypeAliases": [
-+      {
-+        "opaqueTypeProtocolRequirements": [
-+          "AppIntents.ShowsSnippetView"
-+        ],
-+        "opaqueTypeSameTypeRequirements": [],
-+        "substitutedMangledTypeName": "11OutputProbe011SnippetOnlyB6IntentV7performQryYaKFQOy_Qo_",
-+        "substitutedTypeName": "some AppIntents.ShowsSnippetView",
-+        "typeAliasName": "PerformResult"
-+      },
-+      {
-+        "opaqueTypeProtocolRequirements": [
-+          "AppIntents.ParameterSummary"
-+        ],
-+        "opaqueTypeSameTypeRequirements": [],
-+        "substitutedMangledTypeName": "10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOy11OutputProbe011SnippetOnlygC0V_Qo_",
-+        "substitutedTypeName": "some AppIntents.ParameterSummary",
-+        "typeAliasName": "SummaryContent"
-+      }
-+    ],
-+    "conformances": [
-+      "AppIntents.AppIntent",
-+      "AppIntents.PersistentlyIdentifiable",
-+      "AppIntents._SupportsAppDependencies",
-+      "Swift.Sendable",
-+      "Swift.SendableMetatype",
-+      "Swift.BitwiseCopyable"
-+    ],
-+    "file": "OutputProbe.swift",
-+    "kind": "struct",
-+    "line": 10,
-+    "mangledTypeName": "11OutputProbe011SnippetOnlyB6IntentV",
-+    "properties": [
-+      {
-+        "file": "OutputProbe.swift",
-+        "isComputed": "false",
-+        "isStatic": "true",
-+        "label": "title",
-+        "line": 11,
-+        "mangledTypeName": "n/a - deprecated",
-+        "type": "Foundation.LocalizedStringResource",
-+        "value": "Snippet only",
-+        "valueKind": "RawLiteral"
-+      }
-+    ],
-+    "typeName": "OutputProbe.SnippetOnlyProbeIntent"
-+  },
-+  {
-+    "allConformances": [
-+      {
-+        "conformanceDefiningModule": "OutputProbe",
-+        "protocolName": "AppIntents.AppIntent"
-+      },
-+      {
-+        
-```
-
-**File**: `sweetpad-cli/fixtures/appintents/README.md` (modified, +56/-8)
-```diff
-@@ -1,23 +1,71 @@
- # App Intents compiler captures
+@@ -62,8 +62,7 @@ pub(super) fn prepare(
+     Ok(())
+ }
  
- The Swift files are synthetic probes owned by this repository.
--`regen.py` builds both probes with Xcode through the local sweetpad binary.
-+`regen.py` builds the probes with Xcode through the local sweetpad binary.
- It requires macOS, Xcode, and XcodeGen.
+-/// Link the project tree so plugins can read their normal configuration files.
+-/// Only members of this target enter the proxy target's manifest.
++/// Link the project tree so plugins can read configuration at its usual path.
+ fn inputs(target: &PluginTarget, packages: &[Package], root: &Path) -> std::io::Result<String> {
+     const EXTRA: &str = "SweetPadPluginInputs";
+     fs::create_dir_all(root)?;
+@@ -95,7 +94,6 @@ fn inputs(target: &PluginTarget, packages: &[Package], root: &Path) -> std::io::
+             fs::remove_file(entry.path())?;
+         }
+     }
+-    let mut used = BTreeSet::new();
+     let relative = |(index, file): (usize, &PathBuf)| -> std::io::Result<String> {
+         if let Ok(path) = file.strip_prefix(&target.directory)
+             && path.components().all(|c| matches!(c, Component::Normal(_)))
+@@ -120,12 +118,6 @@ fn inputs(target: &PluginTarget, packages: &[Package], root: &Path) -> std::io::
+         .map(relative)
+         .collect::<Result<Vec<_>, _>>()?;
+     let (sources, resources) = paths.split_at(target.sources.len());
+-    for path in &paths {
+-        if let Some(top) = path.split('/').next() {
+-            used.insert(top.to_owned());
+-        }
+-    }
+-    let exclude = entries.difference(&used).cloned().collect::<Vec<_>>();
+     let mut sources = sources.to_vec();
+     if sources.is_empty() {
+         fs::create_dir_all(root.join(EXTRA))?;
+@@ -135,6 +127,15 @@ fn inputs(target: &PluginTarget, packages: &[Package], root: &Path) -> std::io::
+         }
+         sources.push(placeholder);
+     }
++    // A previous build may have staged different external inputs or an empty source.
++    if root.join(EXTRA).is_dir() {
++        entries.insert(EXTRA.to_owned());
++    }
++    let exclude = excluded_paths(
++        root,
++        entries,
++        sources.iter().chain(resources).map(Path::new),
++    )?;
+     // A SwiftPM target cannot mix Swift and Clang sources. Its plugin still
+     // receives the non-Swift inputs through the target's file list.
+     let mut resources = resources.to_vec();
+@@ -156,6 +157,33 @@ fn inputs(target: &PluginTarget, packages: &[Package], root: &Path) -> std::io::
+     Ok(target.manifest(packages, &sources, &resources, &exclude))
+ }
  
- ```sh
- cargo build -p sweetpad-cli --bin sweetpad
- DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer python3 -I sweetpad-cli/fixtures/appintents/regen.py
- ```
- 
--The current captures use Xcode 27.2 (`27B52`).
-+The checked-in Swift compiler captures use Xcode 27.2 (`27B52`).
- The generator normalizes source paths to file names.
--The tests normalize the generator identity and the order of resolver sets.
-+The tests normalize the generator identity, the order of resolver sets,
-+and the order of `typeSpecificMetadata` pairs, which Xcode writes in hash order.
- The language-model test compares decoded phrases and negative examples.
- It ignores native phrase order and generation timestamps.
- 
- Registration covers basic intents, primitive parameters, enums, entities,
--queries, widget configuration, authentication policies, and App Shortcuts.
--Assistant schemas, explicit supported modes, custom parameter options,
--and dependency metadata currently stop extraction with an error.
--Localized shortcut phrase models and availability-specific metadata need more coverage.
--These captures establish format compatibility, not device registration or Siri behavior.
-+queries, widget configuration, authentication policies, App Shortcuts,
-+`String.IntentInputOptions`, output flags, and plain parameter summaries.
-+The input options probe covers scalar strings, arrays, and sets. The summary
-+probes cover omitted text, an explicit empty string, interpolation, and a
-+trailing list of parameters. The `*.actions.json` files hold the probe actions.
-+Assistant schemas, explicit supported modes, other custom parameter options,
-+conditional summaries, summaries with a localization table, and dependency
-+metadata currently stop extraction with an error.
-+Localized shortcut phrase models and availability beyond the platform annotations
-+in the snippet probe need more coverage. Device registration and Siri interaction
-+require separate runtime tests.
-+
-+## SDK upgrade checks
-+
-+The iOS 27.2 checklist links each parameter option, result protocol, and summary
-+form to its evidence. It also lists the two result compositions involving
-+`OpensIntent`. The iOS 26.5 and 27.2 inventories record the public overloads
-+within each family. Xcode 26.6 uses an earlier enum and entity schema and infers
-+an instance parameter named `parameterSummary` from its name and type. Xcode
-+27.2 emits the explicit wrapper options for that property.
-+[SDK coverage and remaining gaps](sdk-27.2.md)
-+
-+On a Mac with XcodeGen, run the following from the repository root. Use an empty
-+capture directory for each Xcode version. Set `DEVELOPER_DIR` to select Xcode.
-+
-+```sh
-+cargo build --locked -p sweetpad-cli --bin sweetpad
-+python3 -B -I sweetpad-cli/fixtures/appintents/sdk_coverage.py
-+python3 -B -I sweetpad-cli/fixtures/appintents/regen.py --export-registration .build/intent-captures
-+```
-+
-+Copy the capture directory to Linux, build the CLI with the same Cargo command,
-+and run the replay. CI transfers the synthetic compiler inputs and registrations
-+between its macOS and Linux jobs.
-+
-+```sh
-+python3 -B -I sweetpad-cli/fixtures/appintents/verify_registration.py .build/intent-captures
-+```
-+
-+The replay compares every field in `extract.actionsdata` and `version.json`
-+for each supported probe. It checks the two generator identities separately
-+and preserves the pairing of keys and values in unordered metadata. It also
-+checks native controls and the named diagnostics for unsupported declarations.
-+The SDK-specific fingerprints cover both documents for all seven native probes,
-+including the negative cases. The replay checks the Xcode build identifier
-+literally before computing fingerprints that can be compared across builds.
-+
-+On an SDK upgrade, inspect new declarations, overloads and registration changes.
-+Add evidence to the versioned checklist, regenerate the affected fixtures, then
-+run `sdk_coverage.py --update-signatures` and replay the fresh captures with
-+`verify_registration.py CAPTURES --update-registrations` to record the reviewed
-+baselines. The workflow performs read-only checks on PRs and weekly.
-```
-
-**File**: `sweetpad-cli/fixtures/appintents/ResultProtocols.actionsdata` (added, +721/-0)
-```diff
-@@ -0,0 +1,721 @@
-+{
-+  "actions": {
-+    "ConfirmProbe": {
-+      "assistantDefinedSchemaTraits": [],
-+      "assistantDefinedSchemas": [],
-+      "authenticationPolicy": 0,
-+      "availabilityAnnotations": {
-+        "LNPlatformNameWildcard": {
-+          "introducedVersion": "*"
++/// SwiftPM also reports unhandled files to build-tool plugins, even with explicit
++/// sources. Exclude siblings along each member's path, leaving directory resources whole.
++fn excluded_paths<'a>(
++    root: &Path,
++    entries: BTreeSet<String>,
++    members: impl Iterator<Item = &'a Path>,
++) -> std::io::Result<Vec<String>> {
++    let members: BTreeSet<_> = members.collect();
++    let parents: BTreeSet<_> = members.iter().flat_map(|p| p.ancestors().skip(1)).collect();
++    let mut pending: Vec<_> = entries.into_iter().map(PathBuf::from).collect();
++    let mut exclude = Vec::new();
++    while let Some(path) = pending.pop() {
++        if members.contains(path.as_path()) {
++            continue;
 +        }
-+      },
-+      "effectiveBundleIdentifiers": [],
-+      "fullyQualifiedTypeName": "ResultProtocols.ConfirmProbe",
-+      "identifier": "ConfirmProbe",
-+      "isAuthPolExplicit": false,
-+      "isDiscoverable": true,
-+      "mangledTypeName": "15ResultProtocols12ConfirmProbeV",
-+      "mangledTypeNameByBundleIdentifier": {},
-+      "mangledTypeNameByBundleIdentifierV2": {},
-+      "mangledTypeNameV2": "15ResultProtocols12ConfirmProbeV",
-+      "openAppWhenRun": false,
-+      "outputFlags": 0,
-+      "parameters": [
-+        {
-+          "capabilities": 0,
-+          "dynamicOptionsSupport": 0,
-+          "inputConnectionBehavior": 0,
-+          "isInput": false,
-+          "isOptional": true,
-+          "name": "text",
-+          "resolvableInputTypes": [
-+            {
-+              "kindValue": 0,
-+              "valueType": {
-+                "array": {
-+                  "wrapper": {
-+                    "capabilities": 3,
-+                    "memberValueType": {
-+                      "primitive": {
-+                        "wrapper": {
-+                          "typeIdentifier": 2
-+                        }
-+                      }
-+                    }
-+                  }
-+                }
-+              }
-+            },
-+            {
-+              "kindValue": 0,
-+              "valueType": {
-+                "primitive": {
-+                  "wrapper": {
-+                    "typeIdentifier": 0
-+                  }
-+                }
-+              }
-+            },
-+            {
-+              "kindValue": 0,
-+              "valueType": {
-+                "primitive": {
-+                  "wrapper": {
-+                    "typeIdentifier": 2
-+                  }
-+                }
-+              }
++        if parents.contains(path.as_path()) {
++            for entry in fs::read_dir(root.join(&path))? {
++                pending.push(path.join(entry?.file_name()));
 +            }
-+          ],
-+          "title": {
-+            "alternatives": [],
-+            "key": "Text"
-+          },
-+          "typeSpecificMetadata": [],
-+          "valueType": {
-+            "primitive": {
-+              "wrapper": {
-+                "typeIdentifier": 0
-+              }
-+            }
-+          }
++        } else {
++            exclude.push(path.to_string_lossy().into_owned());
 +        }
-+      ],
-+      "presentationStyle": 0,
-+      "requiredCapabilities": [],
-+      "supportedModes": 1,
-+      "systemProtocolMetadata": [],
-+      "systemProtocolMetadataV2": [],
-+      "systemProtocols": [],
-+      "title": {
-+        "alternatives": [],
-+        "key": "Confirm"
-+      },
-+      "typeSpecificMetadata": [],
-+      "visibilityMetadata": {
-+        "assistantOnly": false,
-+        "isDiscoverable": true
-+      }
-+    },
-+    "ConfirmationSnippet": {
-+      "assistantDefinedSchemaTraits": [],
-+      "assistantDefinedSchemas": [],
-+      "authenticationPolicy": 0,
-+      "availabilityAnnotations": {
-+        "LNPlatformNameIOS": {
-+          "introducedVersion": "26.0"
-+        },
-+        "LNPlatformNameMACOS": {
-+          "introducedVersion": "26.0"
-+        },
-+        "LNPlatformNameTVOS": {
-+          "introducedVersion": "26.0"
-+        },
-+        "LNPlatformNameVISIONOS": {
-+          "introducedVersion": "26.0"
-+        },
-+        "LNPlatformNameWATCHOS": {
-+          "introducedVersion": "26.0"
-+        },
-+        "LNPlatformNameWildcard": {
-+          "introducedVersion": "*"
++    }
++    exclude.sort_unstable();
++    Ok(exclude)
++}
++
+ fn link(source: &Path, dest: &Path) -> std::io::Result<()> {
+     if let Ok(old) = fs::read_link(dest) {
+         if old == source {
+@@ -165,3 +193,61 @@ fn link(source: &Path, dest: &Path) -> std::io::Result<()> {
+     }
+     symlink(source, dest)
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::cli::testdir::TempDir;
++
++    #[test]
++    fn proxy_excludes_nonmembers_in_shared_directories() {
++        let temp = TempDir::new("sweetpad-plugin-members");
++        let project = temp.join("Project");
++        let proxy = temp.join("Proxy");
++        for file in [
++            "Shared/App/Member.swift",
++            "Shared/App/AppOnly.swift",
++            "Shared/Tests/Test.swift",
++            "Shared/Tests/.swiftlint.yml",
++            "Shared/Other/Other.swift",
++            "Shared/Assets.bundle/Contents.txt",
++        ] {
++            let path = project.join(file);
++            fs::create_dir_all(path.parent().unwrap()).unwrap();
++            fs::write(path, file).unwrap();
 +        }
-+      },
-+      "effectiveBundleIdentifiers": [],
-+      "fullyQualifiedTypeName": "ResultProtocols.ConfirmationSnippet",
-+      "identifier": "ConfirmationSnippet",
-+      "isAuthPolExplicit": false,
-+      "isDiscoverable": false,
-+      "mangledTypeName": "15ResultProtocols19ConfirmationSnippetV",
-+      "mangledTypeNameByBundleIdentifier": {},
-+      "mangledTypeNameByBundleIdentifierV2": {},
-+      "mangledTypeNameV2": "15ResultProtocols19ConfirmationSnippetV",
-+      "openAppWhenRun": false,
-+      "outputFlags": 2,
-+      "parameters": [],
-+      "presentationStyle": 0,
-+      "requiredCapabilities": [],
-+      "supportedModes": 1,
-+      "systemProtocolMetadata": [
-+        "com.apple.link.systemProtocol.Snippet",
-+        {
-+          "empty": {}
-+        }
-+      ],
-+      "systemProtocolMetadataV2": [
-+        "com.apple.link.systemProtocol.Snippet",
-+        {
-+          "empty": {}
-+        }
-+      ],
-+      "systemProtocols": [
-+        "com.apple.link.systemProtocol.Snippet"
-+      ],
-+      "title": {
-+        "alternatives": [],
-+        "key": "Confirmation snippet"
-+      },
-+      "typeSpecificMetadata": [],
-+      "visibilityMetadata": {
-+        "assistantOnly": false,
-+        "isDiscoverable": false
-+      }
-+    },
-+    "ConnectionProbe": {
-+      "assistantDefinedSchemaTraits": [],
-+      "assistantDefinedSchemas": [],
-+      "authenticationPolicy": 0,
-+      "availabilityAnnotations": {
-+        "LNPlatformNameWildcard": {
-+       
++        let sources = ["Shared/App/Member.swift", "Shared/Tests/Test.swift"];
++        let resources = ["Shared/Assets.bundle"];
++        let mut target = PluginTarget {
++            guid: "T".into(),
++            name: "Tests".into(),
++            sources: Vec::new(),
++            resources: resources.map(|p| project.join(p)).to_vec(),
++            directory: project,
++            development_region: "en".into(),
++            plugins: vec![],
++        };
++        // The proxy already contains the placeholder from a build with no sources.
++        inputs(&target, &[], &proxy).unwrap();
++        target.sources = sources.map(|p
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #370** (2026-11-28): Match Xcode App Intents input options, output flags, and parameter summaries (@hyzyla)
-- **PR #368** (2026-11-28): Compile CoMaps resources and preserve asset variants on Linux (@hyzyla)
-- **PR #367** (2026-11-25): Fix App Clip signing on Linux and verify it end to end (@hyzyla)
-- **PR #366** (2026-11-22): Fix Linux watchOS linking, setup races, and CLI failure output (@hyzyla)
-- **PR #365** (2026-11-21): Address 104 Dependabot alerts across SweetPad dependencies (@hyzyla)
-- **PR #364** (2026-11-21): Set up Linux builds with sweetpad's own SDK import and LLVM linker (@hyzyla)
+- **PR #385** (2026-12-01): Number Xcode 26 file content types as Xcode does on macOS 26 (@hyzyla)
+- **PR #383** (2026-12-01): Check App Intents file content types against each Xcode's own table (@hyzyla)
+- **PR #382** (2026-12-01): Point the deprecation probe at an intent both SDKs have (@hyzyla)
+- **PR #381** (2026-12-01): Run macOS CI once per push to main and only fmt and clippy on PRs (@hyzyla)
+- **PR #380** (2026-12-01): Compile the CancellableIntent probe only against the iOS 27 SDK (@hyzyla)
+- **PR #379** (2026-12-01): Match Xcode for the remaining App Intents protocols (@hyzyla)
 
 ---
 
@@ -1853,51 +1442,44 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Compile CoMaps resources and preserve asset variants on Linux
+## X. Run Linux project build-tool plugins with libSwiftPM
 
 **RULE**:
-When implementing operations in `.github/workflows/sweetpad-lib.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sweetpad-dev/sweetpad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/linux-arm64-package.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sweetpad-dev/sweetpad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `89f52f8f`: Compile CoMaps resources and preserve asset variants on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c187862`: Run Linux project build-tool plugins with libSwiftPM. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/sweetpad-lib.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/linux-arm64-package.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - name: Check out the CoMaps interface files and asset catalog
-        uses: actions/checkout@v7
-        with:
-          repository: comaps/comaps
-          ref: 27ea5a9b92b266abe6d1b690e02ad5c89bf95217
-          path: .build/comaps-source
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /iphone/Maps/**/*.xib
-            /iphone/Maps/**/*.storyboard
-            /iphone/Maps/**/Contents.json
-            /iphone/Maps/Images.xcassets/
-            /iphone/Maps/CoMapsWidgetExtension/Assets.xcassets/
-      - name: Require fixture coverage for every CoMaps resource combination
-        if: matrix.os == 'ubuntu-24.04'
-        run: python3 sweetpad-cli/fixtures/resource_gaps.py .build/comaps-source/iphone/Maps --require-covered
-      - name: Compile CoMaps and the resource regression fixtures on Linux
+    name: ${{ matrix.arch }} Swift helpers
+          key: swift-helpers-${{ matrix.arch }}-${{ hashFiles('sweetpad-lib/ci/build-swift-helpers.sh', 'sweetpad-lib/ci/swift-helpers-NOTICE.md', 'sweetpad-lib/ci/swift-build-*.patch', 'sweetpad-lib/ci/swift-llbuild-*.patch', 'sweetpad-lib/ci/swift-build-Package.resolved', 'sweetpad-lib/ci/linux-toolchain.json', 'sweetpad-cli/macros/**', 'sweetpad-cli/plugin-host/**') }}
+      - name: Test project plugins with the pinned Linux toolchain
         run: |
-          cargo build -p sweetpad-cli --bin sweetpad
-          python3 sweetpad-cli/fixtures/comaps/compile.py target/debug/sweetpad .build/comaps-source "$RUNNER_TEMP/comaps-resources"
-      - name: Export Linux-built resources for UIKit
-        if: matrix.os == 'ubuntu-24.04'
-        uses: actions/upl
+          docker run --rm --platform linux/${{ matrix.docker_arch }} -v "$PWD:/src:ro" "swift:${{ steps.swift.outputs.version }}-bookworm" bash -euc '
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -yqq --no-install-recommends python3
+            python3 /src/sweetpad-cli/plugin-host/Tests/check.py /src/swift-helpers/libexec/sweetpad/sweetpad-plugin-host
+          '
+            DEBIAN_FRONTEND=noninteractive apt-get install -yqq libsqlite3-0 libcurl4 libstdc++6 libcap2 libselinux1
+            /helpers/libexec/sweetpad/sweetpad-plugin-host --version
+              DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    name: ${{ matrix.arch }} Swift Build and macro plugin
+          key: swift-helpers-${{ matrix.arch }}-${{ hashFiles('sweetpad-lib/ci/build-swift-helpers.sh', 'sweetpad-lib/ci/swift-helpers-NOTICE.md', 'sweetpad-lib/ci/swift-build-*.patch', 'sweetpad-lib/ci/swift-llbuild-*.patch', 'sweetpad-lib/ci/swift-build-Package.resolved', 'sweetpad-lib/ci/linux-toolchain.json', 'sweetpad-cli/macros/**') }}
+            DEBIAN_FRONTEND=noninteractive apt-get install -yqq libsqlite3-0 libstdc++6 libcap2 libselinux1
+              DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0
+                DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0 libstdc++6
+                pacman -S --needed --noconfirm python sqlite gcc-libs
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89f52f8f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c187862` are properly handled with clean fallback behavior.

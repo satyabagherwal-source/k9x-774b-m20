@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T10:46:24.048Z",
+  "last_updated": "2026-12-03T11:00:14.075Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T10:30:11.120Z",
@@ -48,7 +48,7 @@
       "staged_for_review": 1
     },
     "codewhale-hq-codewhale-learnings.md": {
-      "processed_at": "2026-12-02T07:55:15.043Z",
+      "processed_at": "2026-12-03T11:00:08.723Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1208,7 +1208,7 @@
       "staged_for_review": 1
     },
     "devexpress-testcafe-learnings.md": {
-      "processed_at": "2026-11-28T12:09:35.461Z",
+      "processed_at": "2026-12-03T11:00:10.724Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1863,7 +1863,7 @@
       "staged_for_review": 0
     },
     "sweetpad-dev-sweetpad-learnings.md": {
-      "processed_at": "2026-11-28T16:35:29.394Z",
+      "processed_at": "2026-12-03T11:00:11.969Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4303,7 +4303,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7248,
+  "total_dossiers_evaluated": 7251,
   "total_canonical_promoted": 692,
-  "total_staged_for_review": 5481
+  "total_staged_for_review": 5484
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T10:50:50.313Z",
+  "timestamp": "2026-12-03T11:00:13.213Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sweetpad-dev-sweetpad-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sweetpad-dev-sweetpad-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T10:50:50.313Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T11:00:13.213Z`  
 > **Learning ID**: `LEARN-EVO-sweetpad-dev-sweetpad-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sweetpad-dev-sweetpad-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md`  
 > **Source**: github ([https://github.com/sweetpad-dev/sweetpad](https://github.com/sweetpad-dev/sweetpad))  
-> **Source Version**: `685c517e`  
+> **Source Version**: `729c2afa`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T10:50:36.368Z  
+> **Timestamp**: 2026-12-03T11:00:03.622Z  
 > **Learning ID**: `learn-github-sweetpad-dev-sweetpad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sweetpad-dev/sweetpad](https://github.com/sweetpad-dev/sweetpad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T10:50:36.364Z  
+> **Harvest Timestamp**: 2026-12-03T11:00:03.617Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: xcodebuild for humans and agents: build, run, debug, and test iOS, macOS, tvOS, watchOS, and visionOS apps from your terminal.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 1938 stars
+- **Stars / Engagement**: 1942 stars
 
 ---
 
@@ -402,11 +402,11 @@ public typealias GenCoreDataFrameworkManagedObject = NSManagedObject
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #367** (2026-11-25): **Fix App Clip signing on Linux and verify it end to end**
-  *Symptoms*: Linux could produce a correctly signed IPA whose host was missing the entitlement that identifies its App Clip. It also accepted a device Clip that omitted its parent application identifier. Xcode rejected the same Clip.  The Linux signer now takes the host association from the selected provisioning profile during build and export. Archive and re-export also check that the Clip names exactly its containing app.  The delivery fixture includes a host, an embedded Clip, and a standalone UI test that exercises the prebuilt Linux and Xcode products. [Instructions for reproducing the checks](https://github.com/sweetpad-dev/sweetpad/blob/1c2e74210453b1c55d457bf3019361cd5fa3280e/sweetpad-lib/ci/fixture-delivery/README.md#app-clips)  ## Verification  - Built on Linux arm64 and with Xcode. Both hosts launched on an iPhone 17 Pro simulator. Each installed Clip displayed the fresh HTTPS URL supplied by XCTest, and its installed binaries matched the originals. - Compared both Release device archives and the Linux development IPA. The host and Clip entitlements matched Xcode. Apple's tools verified the signatures, and the checker matched the signing certificates to the profiles and the archive dSYMs to the executables. - Re-exported an older ad hoc archive and verified that it gained the host association. Both engines rejected a new archive missing the Clip's parent entitlement, and Linux rejected re-exporting an older archive with the same defect. - Workspace library tests passed (1,616 p
+- **Issue #385** (2026-12-01): **Number Xcode 26 file content types as Xcode does on macOS 26**
+  *Symptoms*: Xcode takes a file entity's `constantIndex` from the build Mac's `UTType` table, and macOS 27 inserts `.markdown` at 50. Main's CI builds with Xcode 26.6 on macOS 26, where every later constant sits one lower than in the #383 table, which came from Xcode 26.6 on macOS 27. The Xcode 26 column now follows macOS 26, regen records the build macOS, and the replay refuses a `ContentTypesProbe` capture from the wrong macOS. Lowering the local capture's later indices by one reproduces CI's fingerprint exactly.
 
-- **Issue #366** (2026-11-22): **Fix Linux watchOS linking, setup races, and CLI failure output**
-  *Symptoms*: ## Changes  - Fix watchOS Simulator links for dynamic SwiftPM frameworks by letting Swift Build select the linker flag for each compiler driver. Add a watchOS test project and check its framework and XCTest Mach-O binaries in the opt-in private-SDK Linux package job. - Create owner-only cache directories under umask 0002, including when the build-settings catalog writes first. Verify bundled hot-reload client bytes before reuse. - Write one-shot JSON errors to stdout so redirection captures both outcomes. Failed test runs return exit 3 and include the same error and available test report in JSON and the final NDJSON event. NDJSON retains its compact stderr diagnostic. - Serialize Swift installation and archive access across setup processes. Verify the compiler in staging before publishing the installation.  ## Verification  The macOS CLI and shared-library suites passed 1,802 tests with one ignored. Clippy and formatting passed. In the arm64 Linux VM, the packaged CLI built an iOS device app and linked the watchOS Simulator dynamic framework and XCTest bundle using an imported Apple SDK. Two concurrent setup processes shared one download, and a waiting process recovered when the downloader was interrupted. 
+- **Issue #383** (2026-12-01): **Check App Intents file content types against each Xcode's own table**
+  *Symptoms*: Xcode numbers file entity content types from its own table, not `UTCoreTypes.h`. That table swaps `.markdown` and `.propertyList`, registers `.internetShortcut` as `com.microsoft.internet-shortcut`, and fails the build on `.jpegxl`. Xcode 26.6 also fails on eight more constants. The extractor now uses each Xcode's index from new probes and rejects what that Xcode rejects, and the SDK check compares `UTType` members from the symbol graph. Xcode 26 writes enums in hash order, so the comparisons sort them. All App Intents checks pass locally with Xcode 26.6 and 27.2, and the 26.5 fingerprints are recorded.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -423,459 +423,1034 @@ public typealias GenCoreDataFrameworkManagedObject = NSManagedObject
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `685c517e` (2026-11-25)
-**Commit Message**: Fix App Clip signing on Linux and verify it end to end (#367)
+### Incident Patch 1: `5c187862` (2026-11-30)
+**Commit Message**: Run Linux project build-tool plugins with libSwiftPM (#376)
 
-**File**: `sweetpad-cli/PLAN_LINUX.md` (modified, +8/-1)
+* Run Linux project build-tool plugins with libSwiftPM
+
+* Install Python in the Swift plugin regression container
+
+**File**: `.github/workflows/linux-arm64-package.yaml` (modified, +14/-6)
 ```diff
-@@ -1110,7 +1110,14 @@ Clippy with `-D warnings`, formatting and diff checks also pass.
- - [x] App extensions and widgets: an `embeddedBinaryValidationUtility`
-       stand-in makes Xcode's checks (bundle ID prefix, matching versions);
-       a widget built here registers in the simulator
--- [ ] App Clips
-+- [x] App Clips. The [delivery fixture](../sweetpad-lib/ci/fixture-delivery/README.md#app-clips)
-+      builds a host with an embedded Clip on Linux and with Xcode. Both hosts
-+      launch on an iPhone simulator, and each installed Clip displays a fresh
-+      HTTPS invocation URL in XCTest. The Release device archives and Linux
-+      development IPA match on host/Clip entitlements and bundle metadata.
-+      Apple's tools verify both signatures, their provisioning profiles, and
-+      both archive dSYMs. Both engines reject a signed Clip missing its parent
-+      entitlement.
- - [x] Test targets: `test build` adds the selected test plan's targets, or
-       the scheme's testables, as `build-for-testing` does, and leaves the
-       testing frameworks out of the host app like Xcode 27. The bundle passes
+@@ -34,7 +34,7 @@ permissions:
+   contents: read
+ jobs:
+   swift-helpers:
+-    name: ${{ matrix.arch }} Swift Build and macro plugin
++    name: ${{ matrix.arch }} Swift helpers
+     strategy:
+       fail-fast: false
+       matrix:
+@@ -51,7 +51,7 @@ jobs:
+         uses: actions/cache@v4
+         with:
+           path: swift-helpers
+-          key: swift-helpers-${{ matrix.arch }}-${{ hashFiles('sweetpad-lib/ci/build-swift-helpers.sh', 'sweetpad-lib/ci/swift-helpers-NOTICE.md', 'sweetpad-lib/ci/swift-build-*.patch', 'sweetpad-lib/ci/swift-llbuild-*.patch', 'sweetpad-lib/ci/swift-build-Package.resolved', 'sweetpad-lib/ci/linux-toolchain.json', 'sweetpad-cli/macros/**') }}
++          key: swift-helpers-${{ matrix.arch }}-${{ hashFiles('sweetpad-lib/ci/build-swift-helpers.sh', 'sweetpad-lib/ci/swift-helpers-NOTICE.md', 'sweetpad-lib/ci/swift-build-*.patch', 'sweetpad-lib/ci/swift-llbuild-*.patch', 'sweetpad-lib/ci/swift-build-Package.resolved', 'sweetpad-lib/ci/linux-toolchain.json', 'sweetpad-cli/macros/**', 'sweetpad-cli/plugin-host/**') }}
+       - name: Read the pinned Swift
+         id: swift
+         run: echo "version=$(jq -r .swift sweetpad-lib/ci/linux-toolchain.json)" >> "$GITHUB_OUTPUT"
+@@ -67,13 +67,21 @@ jobs:
+             bash /src/sweetpad-lib/ci/build-swift-helpers.sh /src/swift-helpers
+             chown -R "$(stat -c %u:%g /src)" /src/swift-helpers
+           '
++      - name: Test project plugins with the pinned Linux toolchain
++        run: |
++          docker run --rm --platform linux/${{ matrix.docker_arch }} -v "$PWD:/src:ro" "swift:${{ steps.swift.outputs.version }}-bookworm" bash -euc '
++            apt-get update -qq
++            DEBIAN_FRONTEND=noninteractive apt-get install -yqq --no-install-recommends python3
++            python3 /src/sweetpad-cli/plugin-host/Tests/check.py /src/swift-helpers/libexec/sweetpad/sweetpad-plugin-host
++          '
+       - name: Check the helpers start with no Swift installed
+         run: |
+           docker run --rm --platform linux/${{ matrix.docker_arch }} -v "$PWD/swift-helpers:/helpers:ro" debian:12 bash -euc '
+             apt-get update -qq
+-            DEBIAN_FRONTEND=noninteractive apt-get install -yqq libsqlite3-0 libstdc++6 libcap2 libselinux1
++            DEBIAN_FRONTEND=noninteractive apt-get install -yqq libsqlite3-0 libcurl4 libstdc++6 libcap2 libselinux1
+             /helpers/libexec/sweetpad/bwrap --version
+             ! command -v swift
++            /helpers/libexec/sweetpad/sweetpad-plugin-host --version
+             /helpers/libexec/sweetpad/swbuild --version
+             /helpers/libexec/sweetpad/sweetpad-macros --help > /dev/null
+           '
+@@ -211,7 +219,7 @@ jobs:
+             -v "$PWD/sweetpad-cli/ci:/validation/sweetpad-cli/ci:ro" \
+             -v "$RUNNER_TEMP/package-smoke:/reports" ubuntu:24.04 bash -euc '
+               apt-get update -qq
+-              DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0
++              DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0 libcurl4
+               python3 /validation/sweetpad-cli/ci/check-linux-package.py --archive "$(find /artifacts -maxdepth 1 -name "*.tar.gz")" --out /reports/install
+             '
+       - name: Check Debian install, upgrade and removal
+@@ -285,10 +293,10 @@ jobs:
+             -v "$RUNNER_TEMP/helpers:/reports" "$IMAGE" bash -euc '
+               if command -v apt-get >/dev/null; then
+                 apt-get update -qq
+-                DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0 libstdc++6
++                DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0 libcurl4 libstdc++6
+               else
+                 pacman -Syu --noconfirm
+-                pacman -S --needed --noconfirm python sqlite gcc-libs
++                pacman -S --needed --noconfirm python sqlite curl gcc-libs
+               fi
+               python3 /validation/check-linux-helpers.py --archive "$(find /artifacts -maxdepth 1 -name "*.tar.gz")" --out /reports/run
+             '
 ```
 
-**File**: `sweetpad-cli/src/cli/codesign/provisioning.rs` (modified, +36/-7)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -153,13 +153,7 @@ pub(super) fn answer(
+@@ -2267,6 +2267,7 @@ name = "sweetpad-lib"
+ version = "0.1.31"
+ dependencies = [
+  "libc",
++ "serde",
+  "serde_json",
+  "unicode-normalization",
+ ]
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -19,6 +19,7 @@ sweetpad-lib = { path = "sweetpad-lib" }
+ sweetpad-core = { path = "sweetpad-core" }
+ # JSON is a well-known standard format, not worth reinventing; hand-rolled
+ # parsing is reserved for Apple's project-domain formats (DOCS.md §3.1).
++serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ # Interface Builder stores control characters in Base64-encoded XML strings.
+ # minreq's proxy support already depends on this standard-format decoder.
+@@ -89,7 +90,6 @@ libc = "0.2"
+ clap = { version = "4", features = ["derive", "env"] }
+ clap_complete = "4"
+ dialoguer = { version = "0.11", default-features = false, features = ["fuzzy-select"] }
+-serde = { version = "1", features = ["derive"] }
+ toml = "0.8"
+ # The format-preserving TOML editor `toml` itself parses with (already in the
+ # tree), for the one config write: `feedback off|on` keeps the rest of the
+```
+
+**File**: `sweetpad-cli/ci/check-linux-helpers.py` (modified, +3/-1)
+```diff
+@@ -67,6 +67,8 @@ def run(name, args, success=True):
+ 
+     alive = run("swbuild-is-alive", [libexec / "swbuild", "isAlive"])
+     assert "yes" in alive.stdout, alive.stdout
++    swift_version = json.loads((libexec / "sweetpad-swift-build.json").read_text())["swift"]
++    assert run("plugin-host", [libexec / "sweetpad-plugin-host", "--version"]).stdout.strip() == swift_version
+     capability = plugin_capability(libexec / "sweetpad-macros", env)
+     assert capability["protocolVersion"] >= 7, capability
+     # LLVM's multicall binary runs as the tool its argv[0] names.
+@@ -83,7 +85,7 @@ def run(name, args, success=True):
+         host = dict(line.rstrip("\n").split("=", 1) for line in source if "=" in line)
+     report = {"passed": True, "host": host.get("PRETTY_NAME", "").strip('"'), "machine": os.uname().machine,
+               "swiftInstalled": False, "pluginProtocolVersion": capability["protocolVersion"],
+-              "checks": ["helper linkage", "swbuild starts its service", "macro plugin handshake",
++              "checks": ["helper linkage", "swbuild starts its service", "pinned SwiftPM plugin host", "macro plugin handshake",
+                          "LLD and dsymutil start", "doctor finds packaged helpers"]}
+     (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+     print(json.dumps(report, indent=2))
+```
+
+**File**: `sweetpad-cli/ci/check-linux-sdk-install.py` (modified, +15/-4)
+```diff
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Build the iOS sample and watchOS test fixture with the packaged CLI and a fresh home.
++"""Build the iOS app, project plugin and watchOS test fixtures with the packaged CLI and a fresh home.
+ 
+ Bubblewrap exposes no developer home, source checkout, signing files, or app
+ build cache. The private SDK and the public compiler are prerequisites; Swift
+@@ -24,6 +24,8 @@ def check(args):
+     work.mkdir()
+     fixture = Path(__file__).resolve().parent.parent / "fixtures/watch-link"
+     shutil.copytree(fixture, work / "WatchLink", ignore=shutil.ignore_patterns(".build", "xcuserdata"))
++    generator = Path(__file__).resolve().parents[2] / "sweetpad-lib/ci/fixture-build-tool-plugin"
++    shutil.copytree(generator, work / "PluginApp", ignore=shutil.ignore_patterns(".build", "xcuserdata"))
+     with tarfile.open(args.archive) as source:
+         source.extractall(unpacked, filter="data")
+     manifest = json.loads((unpacked / "manifest.json").read_text())
+@@ -66,19 +68,27 @@ def check(args):
+ sweetpad test build --project /work/WatchLink/WatchLink.xcodeproj --scheme WatchProbe \
+   --destination 'generic/platform=watchOS Simulator,arch=arm64' --json --non-interactive -- \
+   -derivedDataPath /work/WatchDerivedData CODE_SIGNING_ALLOWED=NO OTHER_LDFLAGS=-lz > /work/watch-build.json
++sweetpad build --project /work/PluginApp/PluginApp.xcodeproj --scheme PluginApp \
++  --destination 'generic/platform=iOS Simulator,arch=arm64' --json --non-interactive -- \
++  -derivedDataPath /work/PluginDerivedData CODE_SIGNING_ALLOWED=NO > /work/plugin-build.json
+ '''
+     result = subprocess.run([*command, "/bin/bash", "-c", script], capture_output=True, text=True, timeout=600)
+     (out / "sandbox.stdout").write_text(result.stdout)
+     (out / "sandbox.stderr").write_text(result.stderr)
+     if result.returncode:
+-        for name in ("build.json", "watch-build.json"):
++        for name in ("build.json", "watch-build.json", "plugin-build.json"):
+             envelope = work / name
+             if envelope.exists():
+                 print(envelope.read_text())
+         print(result.stderr)
+         result.check_returncode()
+     build = json.loads((work / "build.json").read_text())
+     assert build["ok"] and build["data"]["built"]
++    generated = json.loads((work / "plugin-build.json").read_text())
++    assert generated["ok"] and generated["data"]["built"], generated
++    app = work / Path(generated["data"]["productPath"]).relative_to("/work")
++    assert (app / "PluginInputs.txt").read_text() == "App.swift"
++    assert any((work / "PluginDerivedData").rglob("Objects-normal/arm64/Generated.o"))
+     product = work / Path(build["data"]["productPath"]).relative_to("/work")
+     executable = product / "LinuxApp"
+     assert executable.is_file()
+@@ -103,12 +113,13 @@ def check(args):
+               "developerHomeVisible": False, "networkAvailable": False, "appBuildCacheReused": False,
+               "toolchainsReadOnly": True, "sdkReadOnly": True, "signingMaterialAvailable": False,
+               "installedBinarySha256": manifest["files"]["sweetpad"], "packagedSwiftHelpers": True,
+-              "watchSimulatorBinaries": watch_binaries, "product": str(product), "executableDescription": description,
++              "watchSimulatorBinaries": watch_binaries, "projectPluginProduct": str(app),
++              "product": str(product), "executableDescription": description,
+               "scope": "Fresh app build from the installed release artifact; compiler and SDK installation are explicit prerequisites."}
+     (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+     print(json.dumps(report, indent=2))
+     if not args.keep_build_cache:
+-        for build_dir in ["DerivedData", "WatchDerivedData"]:
++        for build_dir in ["DerivedData", "WatchDerivedData", "PluginDerivedData"]:
+             for relative in ["Build/Intermediates.noindex", "ModuleCache.noindex", "SDKStatCaches.noindex", "Index.noindex"]:
+                 shutil.rmtree(work / build_dir / relative, ignore_errors=True)
+ 
+```
+
+**File**: `sweetpad-cli/ci/linux-release-README.md` (modified, +3/-3)
+```diff
+@@ -35,8 +35,8 @@ sweetpad --version
+ ```
+ 
+ Installation requires no compiler, root access, or Sweetpad installation script.
+-Swift Build, the macro plugin and an LLVM linker for Apple platforms are in `libexec/sweetpad`. The CLI looks for them beside itself and in `../libexec/sweetpad`,
+-so copy the folder along with the executable. They need the host's SQLite library (`libsqlite3-0` on Ubuntu and Debian).
++Swift Build, the macro plugin, the SwiftPM build-tool plugin host and the LLVM linker are in `libexec/sweetpad`. The CLI looks for them beside itself and in `../libexec/sweetpad`,
++so copy the folder along with the executable. The helpers use the host's SQLite and libcurl libraries.
+ The CLI materializes its embedded setup files in its content-addressed user cache when needed.
+ 
+ ## Package managers and containers
+@@ -53,7 +53,7 @@ mise use -g packslip:github.com/sweetpad-dev/sweetpad/tools/cli
+ ```
+ 
+ GHCR supplies a multi-platform CLI image at `ghcr.io/sweetpad-dev/sweetpad`.
+-It contains the static executable, Swift Build, the macro plugin and the LLVM linker in `/usr/local/libexec/sweetpad`, CA certificates, and license notices.
++It contains the static CLI, the Swift helpers and LLVM linker in `/usr/local/libexec/sweetpad`, CA certificates, and license notices.
+ Docker builds can copy `/usr/local/bin/sweetpad` and `/usr/local/libexec/sweetpad` into their own image.
+ The image has no Swift or Apple SDK; supply both in the build environment.
+ 
+```
+
+**File**: `sweetpad-cli/ci/package-linux.py` (modified, +3/-3)
+```diff
+@@ -51,12 +51,12 @@ def validate_static(path):
+                     raise ValueError("release CLI must be static: DT_NEEDED is present")
+ 
+ 
+-HELPERS = ("swbuild", "SWBBuildServiceBundle", "sweetpad-macros")
++HELPERS = ("swbuild", "SWBBuildServiceBundle", "sweetpad-macros", "sweetpad-plugin-host")
+ # What the helpers may load from the host. Everything else comes from
+ # libexec/sweetpad, through a RUNPATH of $ORIGIN alone.
+ SYSTEM_LIBRARIES = {"libc.so.6", "libm.so.6", "libdl.so.2", "libpthread.so.0", "librt.so.1", "libutil.so.1",
+                     "ld-linux-aarch64.so.1", "ld-linux-x86-64.so.2", "libstdc++.so.6", "libgcc_s.so.1",
+-                    "libsqlite3.so.0"}
++                    "libsqlite3.so.0", "libcurl.so.4"}
+ 
+ 
+ # Debian 12, the oldest host the package supports: glibc 2.36 and GCC 12's
+@@ -259,7 +259,7 @@ def debian_depends(repo=REPO):
+     packages `sweetpad setup` would install, so that apt installs them and
+     setup finds them ready."""
+     hosts = json.loads((repo / "sweetpad-lib/ci/linux-toolchain.json").read_text())["hostPackages"]
+-    depends = ["ca-certificates", "libc6 (>= 2.36)", "libgcc-s1", "libstdc++6", "libsqlite3-0"]
++    depends = ["ca-certificates", "libc6 (>= 2.36)", "libgcc-s1", "libstdc++6", "libsqlite3-0", "libcurl4 | libcurl4t64"]
+     depends += [name for name in hosts["apt"] if name not in depends]
+     return depends
+ 
+```
+
+**File**: `sweetpad-cli/plugin-host/Package.resolved` (added, +104/-0)
+```diff
+@@ -0,0 +1,104 @@
++{
++  "originHash" : "69a11d756de04b2ac243ee339a0a5b2525a4849f09d4f88a469d63dd42d3644c",
++  "pins" : [
++    {
++      "identity" : "swift-argument-parser",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-argument-parser.git",
++      "state" : {
++        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
++        "version" : "1.8.2"
++      }
++    },
++    {
++      "identity" : "swift-asn1",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-asn1.git",
++      "state" : {
++        "revision" : "97fd57437fc94cfa6b62f2b8f84c50f433534e17",
++        "version" : "1.7.5"
++      }
++    },
++    {
++      "identity" : "swift-certificates",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-certificates.git",
++      "state" : {
++        "branch" : "1.10.1",
++        "revision" : "386001a92200c70fd06217b3ccad58d7226edb84"
++      }
++    },
++    {
++      "identity" : "swift-collections",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-collections.git",
++      "state" : {
++        "branch" : "1.1.6",
++        "revision" : "c11818f3cae0780656baa430b49e7f163f08dffd"
++      }
++    },
++    {
++      "identity" : "swift-crypto",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-crypto.git",
++      "state" : {
++        "branch" : "3.12.5",
++        "revision" : "d79c573e1b400d670ed12c0cb29d33f2c0f5ab70"
++      }
++    },
++    {
++      "identity" : "swift-driver",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-driver.git",
++      "state" : {
++        "branch" : "release/6.4.x",
++        "revision" : "174567a5681a9a949bcd52f821deb8fa65105434"
++      }
++    },
++    {
++      "identity" : "swift-llbuild",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-llbuild.git",
++      "state" : {
++        "branch" : "release/6.4.x",
++        "revision" : "ab6421207b9e4971c94e97c5832a3d8a4cae9092"
++      }
++    },
++    {
++      "identity" : "swift-package-manager",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-package-manager.git",
++      "state" : {
++        "revision" : "8054c59f07a9c8cc8e67b3ec57870710c7154854"
++      }
++    },
++    {
++      "identity" : "swift-system",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-system.git",
++      "state" : {
++        "branch" : "1.5.0",
++        "revision" : "61e4ca4b81b9e09e2ec863b00c340eb13497dac6"
++      }
++    },
++    {
++      "identity" : "swift-toolchain-sqlite",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-toolchain-sqlite.git",
++      "state" : {
++        "branch" : "1.0.9",
++        "revision" : "c0ecc1e0fd1b4fbc38db1efa6113bc12c2a4e559"
++      }
++    },
++    {
++      "identity" : "swift-tools-support-core",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-tools-support-core.git",
++      "state" : {
++        "branch" : "release/6.4.x",
++        "revision" : "0496a15648b286a259356c534f3f26a57bbf48a5"
++      }
++    }
++  ],
++  "version" : 3
++}
+```
+
+---
+
+### Incident Patch 2: `923d531e` (2026-11-30)
+**Commit Message**: Run focused actool and ibtool fixtures in pull requests (#375)
+
+**File**: `.github/workflows/resource-tools.yaml` (added, +106/-0)
+```diff
+@@ -0,0 +1,106 @@
++name: Resource tools
++
++on:
++  pull_request:
++    paths: &resource_paths
++      - ".github/workflows/resource-tools.yaml"
++      - "sweetpad-cli/fixtures/actool/**"
++      - "sweetpad-cli/fixtures/ibtool/**"
++      - "sweetpad-cli/fixtures/resource_tools/**"
++      - "sweetpad-cli/src/cli/actool/**"
++      - "sweetpad-cli/src/cli/ibtool/**"
++      - "sweetpad-cli/src/cli/bom.rs"
++      - "sweetpad-cli/src/cli/keyed_archive.rs"
++      - "sweetpad-cli/src/cli/xml_plist.rs"
++      - "sweetpad-cli/src/bin/sweetpad.rs"
++      - "sweetpad-lib/src/bplist.rs"
++      - "sweetpad-lib/src/pbxproj.rs"
++      - "sweetpad-lib/src/xcode_hash.rs"
++      - "sweetpad-lib/src/xcscheme.rs"
++      - "sweetpad-cli/Cargo.toml"
++      - "sweetpad-lib/Cargo.toml"
++      - "Cargo.toml"
++      - "Cargo.lock"
++      - "rust-toolchain.toml"
++  push:
++    branches: [main]
++    paths: *resource_paths
++  workflow_dispatch:
++    inputs:
++      full_comaps:
++        description: Also run the pinned CoMaps resource sweep
++        type: boolean
++        default: false
++
++permissions:
++  contents: read
++
++jobs:
++  compile:
++    name: actool and ibtool · ${{ matrix.os }}
++    strategy:
++      fail-fast: false
++      matrix:
++        os: ${{ fromJSON(inputs.full_comaps && '["ubuntu-24.04", "ubuntu-24.04-arm"]' || '["ubuntu-24.04"]') }}
++    runs-on: ${{ matrix.os }}
++    env:
++      CARGO_INCREMENTAL: "0"
++      CARGO_PROFILE_DEV_DEBUG: "0"
++    steps:
++      - uses: actions/checkout@v7
++      - run: sudo apt-get update -qq && sudo apt-get install -y libssl-dev pkg-config
++      - uses: Swatinem/rust-cache@v2
++      - run: cargo build --locked -p sweetpad-cli --bin sweetpad
++      - name: Check out the pinned CoMaps resources
++        if: inputs.full_comaps
++        uses: actions/checkout@v7
++        with:
++          repository: comaps/comaps
++          ref: 27ea5a9b92b266abe6d1b690e02ad5c89bf95217
++          path: .build/comaps-source
++          persist-credentials: false
++          sparse-checkout-cone-mode: false
++          sparse-checkout: |
++            /iphone/Maps/**/*.xib
++            /iphone/Maps/**/*.storyboard
++            /iphone/Maps/**/Contents.json
++            /iphone/Maps/Images.xcassets/
++            /iphone/Maps/CoMapsWidgetExtension/Assets.xcassets/
++      - name: Check fixture coverage against CoMaps
++        if: inputs.full_comaps && matrix.os == 'ubuntu-24.04'
++        run: python3 sweetpad-cli/fixtures/resource_gaps.py .build/comaps-source/iphone/Maps --require-covered
++      - name: Compile resources on Linux
++        run: >-
++          python3 sweetpad-cli/fixtures/resource_tools/compile.py target/debug/sweetpad "$RUNNER_TEMP/resources"
++          ${{ inputs.full_comaps && '--comaps .build/comaps-source' || '' }}
++      - uses: actions/upload-artifact@v7
++        if: matrix.os == 'ubuntu-24.04'
++        with:
++          name: linux-resources
++          path: ${{ runner.temp }}/resources
++          if-no-files-found: error
++          retention-days: 1
++
++  uikit:
++    name: actool and ibtool · UIKit
++    needs: compile
++    runs-on: macos-latest
++    timeout-minutes: 25
++    steps:
++      - uses: actions/checkout@v7
++      - uses: actions/download-artifact@v8
++        with:
++          name: linux-resources
++          path: ${{ runner.temp }}/resources
++      - name: Compare Linux resources with Xcode on an iPhone simulator
++        run: >-
++          python3 sweetpad-cli/fixtures/resource_tools/simulator.py "$RUNNER_TEMP/resources"
++          --reference-output "$RUNNER_TEMP/xcode-resources" ${{ inputs.full_comaps && '--comaps' || '' }}
++      - name: Save Xcode catalogs for a failed comparison
++        if: failure()
++        uses: actions/upload-artifact@v7
++        with:
++          name: xcode-resources
++          path: ${{ runner.temp }}/xcode-resources
++          if-no-files-found: ignore
++          retention-days: 1
+```
+
+**File**: `.github/workflows/sweetpad-lib.yaml` (modified, +0/-52)
+```diff
+@@ -62,58 +62,6 @@ jobs:
+         run: cargo test --workspace --lib -- --test-threads=1
+       - name: Python regression checks
+         run: python3 -B -m unittest discover -s sweetpad-lib/ci -p 'test_*.py'
+-      - name: Check out the CoMaps interface files and asset catalog
+-        uses: actions/checkout@v7
+-        with:
+-          repository: comaps/comaps
+-          ref: 27ea5a9b92b266abe6d1b690e02ad5c89bf95217
+-          path: .build/comaps-source
+-          persist-credentials: false
+-          sparse-checkout-cone-mode: false
+-          sparse-checkout: |
+-            /iphone/Maps/**/*.xib
+-            /iphone/Maps/**/*.storyboard
+-            /iphone/Maps/**/Contents.json
+-            /iphone/Maps/Images.xcassets/
+-            /iphone/Maps/CoMapsWidgetExtension/Assets.xcassets/
+-      - name: Require fixture coverage for every CoMaps resource combination
+-        if: matrix.os == 'ubuntu-24.04'
+-        run: python3 sweetpad-cli/fixtures/resource_gaps.py .build/comaps-source/iphone/Maps --require-covered
+-      - name: Compile CoMaps and the resource regression fixtures on Linux
+-        run: |
+-          cargo build -p sweetpad-cli --bin sweetpad
+-          python3 sweetpad-cli/fixtures/comaps/compile.py target/debug/sweetpad .build/comaps-source "$RUNNER_TEMP/comaps-resources"
+-      - name: Export Linux-built resources for UIKit
+-        if: matrix.os == 'ubuntu-24.04'
+-        uses: actions/upload-artifact@v7
+-        with:
+-          name: comaps-resources
+-          path: ${{ runner.temp }}/comaps-resources
+-          if-no-files-found: error
+-          retention-days: 1
+-  comaps-runtime:
+-    name: CoMaps and resource variants · iPhone simulator
+-    needs: linux
+-    runs-on: macos-latest
+-    timeout-minutes: 25
+-    steps:
+-      - uses: actions/checkout@v7
+-      - uses: actions/download-artifact@v8
+-        with:
+-          name: comaps-resources
+-          path: ${{ runner.temp }}/comaps-resources
+-      - name: Compare Linux resources with Xcode and load both in UIKit
+-        run: |
+-          xcodebuild -version
+-          python3 sweetpad-cli/fixtures/comaps/simulator.py "$RUNNER_TEMP/comaps-resources" --reference-output "$RUNNER_TEMP/comaps-xcode"
+-      - name: Save Xcode catalogs for a failed comparison
+-        if: failure()
+-        uses: actions/upload-artifact@v7
+-        with:
+-          name: comaps-xcode
+-          path: ${{ runner.temp }}/comaps-xcode
+-          if-no-files-found: ignore
+-          retention-days: 1
+   check:
+     name: fmt · clippy · test
+     runs-on: macos-latest
+```
+
+**File**: `sweetpad-cli/fixtures/actool/AssetCalls.swift` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++import SwiftUI
++import UIKit
++
++@MainActor func useGeneratedResources() {
++    _ = UIImage(resource: .routeMarker)
++    _ = Image(.routeMarker)
++    _ = UIColor(resource: .mapAccent)
++    _ = Color(.mapAccent)
++}
+```
+
+**File**: `sweetpad-cli/fixtures/comaps/CoMapsPDFs.swift` (renamed, +5/-36)
+```diff
+@@ -1,27 +1,6 @@
+ import UIKit
+ 
+-private struct AlphaRaster {
+-    let width: Int
+-    let height: Int
+-    let pixels: [UInt8]
+-
+-    @MainActor init(_ name: String, in bundle: Bundle, traits: UITraitCollection) {
+-        guard let image = UIImage(named: name, in: bundle, compatibleWith: traits),
+-              let raster = image.cgImage, image.scale == traits.displayScale else {
+-            fatalError("Missing \(name) at \(traits.displayScale)x in \(bundle.bundleURL.lastPathComponent)")
+-        }
+-        width = raster.width
+-        height = raster.height
+-        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+-                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+-        context.setBlendMode(.copy)
+-        context.draw(raster, in: CGRect(x: 0, y: 0, width: width, height: height))
+-        let rgba = context.data!.assumingMemoryBound(to: UInt8.self)
+-        pixels = (0..<(width * height)).map { rgba[$0 * 4 + 3] }
+-    }
+-
+-    subscript(x: Int, y: Int) -> UInt8 { pixels[y * width + x] }
+-
++private extension AlphaRaster {
+     func checkInterior(against reference: AlphaRaster, name: String, scale: Int) {
+         precondition(width == reference.width && height == reference.height, "\(name) has different dimensions at \(scale)x")
+         precondition(pixels.contains { $0 > 0 } && reference.pixels.contains { $0 > 0 },
+@@ -43,25 +22,14 @@ private struct AlphaRaster {
+ }
+ 
+ @available(iOS 17.0, *)
+-@MainActor func checkPDFMasks(linuxMasks: Bundle, xcodeMasks: Bundle, xcodeCoMaps: Bundle) {
++@MainActor func checkCoMapsPDFs(xcode: Bundle) {
+     let list = Bundle.main.url(forResource: "CoMapsPDFs", withExtension: "json")!
+     let names = try! JSONDecoder().decode([String].self, from: Data(contentsOf: list))
+     for scale in 1...3 {
+-        let traits = UITraitCollection {
+-            $0.displayScale = CGFloat(scale)
+-            $0.layoutDirection = .leftToRight
+-            $0.userInterfaceStyle = .light
+-        }
+-        for bundle in [xcodeMasks, linuxMasks] {
+-            let mask = AlphaRaster("AlphaCutout", in: bundle, traits: traits)
+-            precondition(mask.width == 16 * scale && mask.height == 12 * scale, "Wrong AlphaCutout dimensions at \(scale)x")
+-            precondition(mask[0, 0] == 0 && mask[3 * scale, 3 * scale] == 255 && mask[6 * scale, 6 * scale] == 0,
+-                         "Lost the AlphaCutout mask at \(scale)x in \(bundle.bundleURL.lastPathComponent)")
+-            precondition(abs(Int(mask[8 * scale, 6 * scale]) - 128) <= 1, "Wrong partial alpha in \(bundle)")
+-        }
++        let traits = pdfTraits(scale: scale)
+         for name in names {
+             autoreleasepool {
+-                let reference = AlphaRaster(name, in: xcodeCoMaps, traits: traits)
++                let reference = AlphaRaster(name, in: xcode, traits: traits)
+                 let linux = AlphaRaster(name, in: .main, traits: traits)
+                 linux.checkInterior(against: reference, name: name, scale: scale)
+                 if name == "ic_booking_plus" || name == "ic_booking_minus" {
+@@ -76,4 +44,5 @@ private struct AlphaRaster {
+             }
+         }
      }
-     merge(&mut entitlements, project);
-     if let Some(profile) = &profile {
--        for key in ["aps-environment", "com.apple.developer.aps-environment"] {
--            if plist::get(&entitlements, key).is_some()
--                && let Some(value) = plist::get(&profile.entitlements, key)
--            {
--                plist::set(&mut entitlements, key, value.clone());
++    print("Compared \(names.count) CoMaps PDF masks at 1x, 2x and 3x")
+ }
+```
+
+**File**: `sweetpad-cli/fixtures/comaps/CustomSymbols.swift` (modified, +0/-62)
+```diff
+@@ -15,68 +15,6 @@ private struct SymbolCatalog: Decodable {
+     let cached: Set<CachedMaster>
+ }
+ 
+-private struct SymbolPixels {
+-    let width: Int
+-    let height: Int
+-    let rgba: [UInt8]
+-
+-    @MainActor init(_ image: UIImage, scale: CGFloat) {
+-        let bounds = CGRect(x: 0, y: 0, width: ceil(image.size.width) + 4, height: ceil(image.size.height) + 4)
+-        let view = UIImageView(frame: bounds)
+-        view.contentMode = .center
+-        view.tintColor = UIColor(red: 0.85, green: 0.09, blue: 0.67, alpha: 1)
+-        view.image = image
+-        width = Int(bounds.width * scale)
+-        height = Int(bounds.height * scale)
+-        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+-                                space: CGColorSpace(name: CGColorSpace.sRGB)!,
+-                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+-        context.scaleBy(x: scale, y: scale)
+-        view.layer.render(in: context)
+-        rgba = Array(UnsafeBufferPointer(start: context.data!.assumingMemoryBound(to: UInt8.self), count: width * height * 4))
+-    }
+-
+-    func difference(from reference: Self, cached: Bool, fractional: Bool, generated: Bool) -> String? {
+-        guard width == reference.width && height == reference.height else { return "raster dimensions differ" }
+-        guard stride(from: 3, to: reference.rgba.count, by: 4).contains(where: { reference.rgba[$0] != 0 }) else {
+-            return "empty Xcode symbol"
+-        }
+-        if rgba == reference.rgba { return nil }
+-        let offsets = [-width - 1, -width, -width + 1, -1, 0, 1, width - 1, width, width + 1]
+-        var ink = 0, difference = 0
+-        for y in 0..<height {
+-            for x in 0..<width {
+-                let i = (y * width + x) * 4
+-                ink += Int(reference.rgba[i + 3])
+-                var worst = 0
+-                for channel in 0..<4 {
+-                    let j = i + channel
+-                    let value = Int(rgba[j]), expected = Int(reference.rgba[j])
+-                    let delta = abs(value - expected)
+-                    worst = max(worst, delta)
+-                    if delta <= 2 { continue }
+-                    // Xcode 26 also bakes an intermediate vector that Xcode 27 leaves to UIKit.
+-                    // Comparing the two Apple catalogs gives a maximum of 21 levels at its contours.
+-                    guard (cached || (generated && delta <= 21)),
+-                          x > 0 && y > 0 && x + 1 < width && y + 1 < height,
+-                          offsets.contains(where: { reference.rgba[j + $0 * 4] != reference.rgba[j] }) else {
+-                        return "pixel (\(x), \(y)) channel \(channel): expected \(expected), got \(value)"
+-                    }
+-                }
+-                difference += worst
 -            }
 -        }
-+        profile.apply_capabilities(&mut entitlements, mac);
+-        // A fractional point size also resizes the cached raster. Bound the total
+-        // error against visible ink so a missing stroke cannot pass in a large frame.
+-        // The largest difference between Apple's baked and interpolated weights was 2.499% of ink.
+-        let divisor = cached && fractional ? 8 : (generated ? 40 : 50)
+-        guard difference * divisor <= ink else {
+-            return "difference of \(difference) channel levels over \(ink) alpha levels"
+-        }
+-        return nil
+-    }
+-}
+-
+ @available(iOS 17.0, *)
+ @MainActor func checkCustomSymbols(xcode: Bundle, linuxWidget: Bundle, xcodeWidget: Bundle) {
+     let url = Bundle.main.url(forResource: "CoMapsSymbols", withExtension: "json")!
+```
+
+**File**: `sweetpad-cli/fixtures/comaps/ImageDirection.swift` (removed, +0/-66)
+```diff
+@@ -1,66 +0,0 @@
+-import UIKit
+-
+-@available(iOS 17.0, *)
+-@MainActor func checkImageDirections(linux: Bundle, xcode: Bundle, on controller: UIViewController) {
+-    let side = 64
+-    func mask(_ name: String, in bundle: Bundle, rtl: Bool, scale: CGFloat = 1) -> [UInt8] {
+-        controller.traitOverrides.layoutDirection = rtl ? .rightToLeft : .leftToRight
+-        let box = UIView(frame: CGRect(x: 0, y: 0, width: side, height: side))
+-        box.semanticContentAttribute = rtl ? .forceRightToLeft : .forceLeftToRight
+-        controller.view.addSubview(box)
+-        defer { box.removeFromSuperview() }
+-        let view = UIImageView(frame: box.bounds)
+-        view.semanticContentAttribute = box.semanticContentAttribute
+-        view.tintColor = .black
+-        box.addSubview(view)
+-        view.traitOverrides.displayScale = scale
+-        view.traitOverrides.userInterfaceStyle = .light
+-        view.updateTraitsIfNeeded()
+-        precondition(view.traitCollection.displayScale == scale,
+-                     "\(name) source scale \(scale), image view scale \(view.traitCollection.displayScale)")
+-        let traits = view.traitCollection.modifyingTraits {
+-            $0.layoutDirection = rtl ? .rightToLeft : .leftToRight
+-            $0.displayScale = scale
+-            $0.userInterfaceStyle = .light
+-        }
+-        guard let image = UIImage(named: name, in: bundle, compatibleWith: traits) else {
+-            fatalError("Missing \(name) in \(bundle.bundleURL.lastPathComponent)")
+-        }
+-        view.image = image
+-        box.layoutIfNeeded()
+-        precondition(view.effectiveUserInterfaceLayoutDirection == (rtl ? .rightToLeft : .leftToRight))
+-        let context = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
+-                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+-        context.clear(box.bounds)
+-        box.layer.render(in: context)
+-        let pixels = context.data!.assumingMemoryBound(to: UInt8.self)
+-        let alpha = (0..<(side * side)).map { pixels[$0 * 4 + 3] }
+-        precondition(alpha.contains(0) && alpha.contains { $0 > 0 }, "\(name) rendered an empty or solid mask")
+-        return alpha
+-    }
+-    func mirror(_ alpha: [UInt8]) -> [UInt8] {
+-        alpha.indices.map { alpha[($0 / side) * side + side - 1 - $0 % side] }
+-    }
+-    func checkMirror(_ name: String, in bundle: Bundle, scale: CGFloat) {
+-        let ltr = mask(name, in: bundle, rtl: false, scale: scale)
+-        let rtl = mask(name, in: bundle, rtl: true, scale: scale)
+-        precondition(ltr != rtl && mirror(ltr) == rtl, "\(name) failed to mirror at \(scale)x in \(bundle.bundleURL.lastPathComponent)")
+-    }
+-    for name in ["ic_24px_manager", "ic_menu_question", "ic_search_mode_list"] {
+-        for scale: CGFloat in [1, 2, 3] { checkMirror(name, in: .main, scale: scale) }
+-    }
+-    let explicitRight = mask("Pair", in: xcode, rtl: true)
+-    for bundle in [xcode, linux] {
+-        let fixed = mask("Neutral", in: bundle, rtl: false)
+-        precondition(fixed != mirror(fixed) && mask("Neutral", in: bundle, rtl: true) == fixed)
+-        for name in ["Forward", "Vector", "Preserved"] {
+-            for scale: CGFloat in [1, 2, 3] { checkMirror(name, in: bundle, scale: scale) }
+-        }
+-        checkMirror("Reverse", in: bundle, scale: 1)
+-        precondition(mask("Forward", in: bundle, rtl: false) == fixed, "Wrong LTR source orientation in \(bundle)")
+-        precondition(mask("Reverse", in: bundle, rtl: true) == fixed, "Wrong RTL source orientation in \(bundle)")
+-        precondition(mask("Pair", in: bundle, rtl: false) == fixed, "Wrong explicit LTR artwork in \(bundle)")
+-        precondition(explicitRight != fixed && explicitRight != mirror(fixed))
+-        precondition(mask("Pair", in: bundle, rtl: true) == explicitRight, "Wrong explicit RTL artwork in \(bundle)")
+-    }
+-}
+```
+
+**File**: `sweetpad-cli/fixtures/comaps/NavigationControl.swift` (modified, +1/-31)
+```diff
+@@ -35,36 +35,6 @@ private final class NavigationControl: UIView {
+           let width = speed.constraints.first(where: { $0.firstAttribute == .width && $0.secondItem == nil }) else {
+         fatalError("Missing CoMaps speed panel or width constraint in \(nib)")
      }
-     if !mac || profile.is_some() {
-         plist::set(
-@@ -485,6 +479,21 @@ pub(super) fn check_entitlements(
+-    precondition(width.priority == .defaultHigh && width.isActive)
+     precondition(view.extendButton?.image(for: .normal) != nil, "Missing CoMaps menu icon in \(nib)")
+-    let host = UIViewController()
+-    parent.addChild(host)
+-    host.view.frame = CGRect(x: 0, y: 0, width: 768, height: 200)
+-    parent.view.addSubview(host.view)
+-    host.didMove(toParent: parent)
+-    defer {
+-        host.willMove(toParent: nil)
+-        host.view.removeFromSuperview()
+-        host.removeFromParent()
+-    }
+-    host.view.addSubview(view)
+-    NSLayoutConstraint.activate([
+-        view.leadingAnchor.constraint(equalTo: host.view.leadingAnchor),
+-        view.trailingAnchor.constraint(equalTo: host.view.trailingAnchor),
+-        view.topAnchor.constraint(equalTo: host.view.topAnchor),
+-    ])
+-    func check(_ horizontal: UIUserInterfaceSizeClass, _ vertical: UIUserInterfaceSizeClass, _ points: CGFloat) {
+-        host.traitOverrides.horizontalSizeClass = horizontal
+-        host.traitOverrides.verticalSizeClass = vertical
+-        speed.updateTraitsIfNeeded()
+-        host.view.layoutIfNeeded()
+-        precondition(speed.traitCollection.horizontalSizeClass == horizontal && speed.traitCollection.verticalSizeClass == vertical)
+-        precondition(width.constant == points && speed.bounds.width == points,
+-                     "\(nib) \(horizontal.rawValue)/\(vertical.rawValue): expected \(points), got constant \(width.constant), width \(speed.bounds.width)")
+-    }
+-    check(.regular, .compact, 128)
+-    check(.compact, .compact, 72)
+-    check(.compact, .regular, 88)
+-    check(.regular, .regular, 88)
+-    check(.regular, .compact, 128)
++    checkWidthVariants(width, of: speed, in: view, on: parent, nib: nib)
+ }
+```
+
+**File**: `sweetpad-cli/fixtures/comaps/PickerApp.swift` (modified, +22/-53)
+```diff
+@@ -17,60 +17,29 @@ extension UIView {
+     }
+ }
+ 
+-@main final class App: UIResponder, UIApplicationDelegate {
+-    func application(_ application: UIApplication, configurationForConnecting session: UISceneSession,
+-                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+-        let config = UISceneConfiguration(name: nil, sessionRole: session.role)
+-        config.delegateClass = Scene.self
+-        return config
++@available(iOS 17.0, *)
++@MainActor func checkCoMapsResources(on controller: UIViewController) {
++    let objects = UINib(nibName: "TimeSelector", bundle: .main).instantiate(withOwner: nil)
++    guard let cell = objects.first as? TimeSelectorCell,
++          let open = cell.openTimePicker, let close = cell.closeTimePicker else {
++        fatalError("TimeSelector.nib did not connect both date-picker outlets")
+     }
+-}
+-
+-final class Scene: UIResponder, UIWindowSceneDelegate {
+-    var window: UIWindow?
++    precondition(open !== close && [open, close].allSatisfy {
++        $0.datePickerMode == .time && $0.minuteInterval == 5 &&
++        $0.preferredDatePickerStyle == .wheels && $0.locale?.identifier == "ru"
++    }, "Date-picker settings differ from the XIB")
++    open.sendActions(for: .valueChanged)
++    close.sendActions(for: .valueChanged)
++    precondition(cell.actions == ["open", "close"], "Date pickers called the wrong actions")
++    checkCoMapsImages()
+ 
+-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+-        guard let scene = scene as? UIWindowScene else { return }
+-        let window = UIWindow(windowScene: scene)
+-        let controller = UIViewController()
+-        window.rootViewController = controller
+-        self.window = window
+-        window.makeKeyAndVisible()
+-        DispatchQueue.main.async {
+-            let objects = UINib(nibName: "TimeSelector", bundle: .main).instantiate(withOwner: nil)
+-            guard let cell = objects.first as? TimeSelectorCell,
+-                  let open = cell.openTimePicker, let close = cell.closeTimePicker else {
+-                fatalError("TimeSelector.nib did not connect both date-picker outlets")
+-            }
+-            precondition(open !== close && [open, close].allSatisfy {
+-                $0.datePickerMode == .time && $0.minuteInterval == 5 &&
+-                $0.preferredDatePickerStyle == .wheels && $0.locale?.identifier == "ru"
+-            }, "Date-picker settings differ from the XIB")
+-            open.sendActions(for: .valueChanged)
+-            close.sendActions(for: .valueChanged)
+-            precondition(cell.actions == ["open", "close"], "Date pickers called the wrong actions")
+-            checkCoMapsImages()
+-            guard #available(iOS 17.0, *) else { fatalError("Trait override checks need an iOS 17 or newer simulator") }
+-            func variants(_ name: String) -> Bundle {
+-                guard let url = Bundle.main.url(forResource: name, withExtension: "bundle"),
+-                      let bundle = Bundle(url: url) else { fatalError("Missing \(name) bundle") }
+-                return bundle
+-            }
+-            let xcode = variants("XcodeVariants"), linux = variants("LinuxVariants")
+-            for bundle in [xcode, linux] {
+-                checkResourceVariants(in: bundle)
+-            }
+-            for nib in ["XcodeNavigation", "LinuxNavigation"] { checkNavigationControl(nib, on: controller) }
+-            checkImageDirections(linux: linux, xcode: xcode, on: controller)
+-            checkCoMapsGaps(linux: variants("LinuxSlots"), xcode: variants("XcodeSlots"), on: controller)
+-            checkCoMapsAppearances(xcode: variants("XcodeCoMaps"))
+-            checkPDFMasks(linuxMasks: variants("LinuxPDFMasks"), xcodeMasks: variants("XcodePDFMasks"),
+-                          xcodeCoMaps: variants("XcodeCoMaps"))
+-            checkCustomSymbols(xcode: variants("XcodeCoMaps"), linuxWidget: variants("LinuxWidget"),
+-                               xcodeWidget: variants("XcodeWidget"))
+-            print("CoMaps resources and variant bundles passed")
+-            fflush(stdout)
+-            exit(0)
+-        }
++    for nib in ["XcodeNavigation", "LinuxNavigation"] { checkNavigationControl(nib, on: controller) }
++    for name in ["ic_24px_manager", "ic_menu_question", "ic_search_mode_list"] {
++        for scale: CGFloat in [1, 2, 3] { checkMirror(name, in: .main, scale: scale, on: controller) }
+     }
++    let xcode = resourceBundle("XcodeCoMaps")
++    checkCoMapsAppearances(xcode: xcode)
++    checkCoMapsPDFs(xcode: xcode)
++    checkCustomSymbols(xcode: xcode, linuxWidget: resourceBundle("LinuxWidget"), xcodeWidget: resourceBundle("XcodeWidget"))
++    print("CoMaps corpus passed")
+ }
+```
+
+---
+
+### Incident Patch 3: `2853b14d` (2026-11-30)
+**Commit Message**: Limit build-tool plugin inputs to Xcode target members (#374)
+
+Closes #373.
+
+**File**: `sweetpad-cli/src/cli/swbuild/project_plugins.rs` (modified, +95/-9)
+```diff
+@@ -62,8 +62,7 @@ pub(super) fn prepare(
      Ok(())
  }
  
-+/// A signed App Clip identifies exactly one full app, including its App ID prefix.
-+pub(crate) fn check_clip_parent(entitlements: &Plist, host_id: &str) -> Result<(), String> {
-+    let key = "com.apple.developer.parent-application-identifiers";
-+    if let Some(Plist::Array(parents)) = plist::get(entitlements, key)
-+        && let [Plist::String(parent)] = parents.as_slice()
-+        && parent == host_id
-+    {
-+        return Ok(());
-+    }
-+    Err(format!(
-+        "The {key} entitlement of an App Clip must match the application-identifier entitlement \
-+         ('{host_id}') of its containing parent app."
-+    ))
-+}
-+
- /// Whether a profile has to grant entitlement `key`.
- fn provisioned(key: &str) -> bool {
-     (key.starts_with("com.apple.developer.") && key != "com.apple.developer.team-identifier")
-@@ -636,6 +645,26 @@ impl Profile {
- }
- 
- impl Profile {
-+    /// Xcode takes the requested push environment from the profile. It also
-+    /// signs an iOS host with its registered App Clip association, even when
-+    /// the project has no entitlements file or this build embeds no Clip.
-+    pub(super) fn apply_capabilities(&self, entitlements: &mut Plist, mac: bool) {
-+        for key in ["aps-environment", "com.apple.developer.aps-environment"] {
-+            if plist::get(entitlements, key).is_some()
-+                && let Some(value) = plist::get(&self.entitlements, key)
-+            {
-+                plist::set(entitlements, key, value.clone());
-+            }
-+        }
-+        let clips = "com.apple.developer.associated-appclip-app-identifiers";
-+        if !mac
-+            && plist::get(entitlements, clips).is_none()
-+            && let Some(value) = plist::get(&self.entitlements, clips)
-+        {
-+            plist::set(entitlements, clips, value.clone());
-+        }
-+    }
-+
-     /// The application identifier it allows, with its team: exact, or a
-     /// prefix ending in `*`. A macOS profile names it with Apple's prefix.
-     pub fn application_identifier(&self) -> Option<&str> {
-```
-
-**File**: `sweetpad-cli/src/cli/codesign/resign.rs` (modified, +9/-14)
-```diff
-@@ -127,12 +127,9 @@ pub(super) fn plan_with(
-     let app = &request.app;
-     let info = read_info(app)?;
-     let mac = app.join("Contents").is_dir();
-+    let default_platform = if mac { "macosx" } else { "iphoneos" };
-     let platform =
--        provisioning::platform(plist::string(&info, "DTPlatformName").unwrap_or(if mac {
--            "macosx"
--        } else {
--            "iphoneos"
--        }));
-+        provisioning::platform(plist::string(&info, "DTPlatformName").unwrap_or(default_platform));
-     let archived = archived(app)?;
-     let team = match (
-         &request.team,
-@@ -162,7 +159,7 @@ pub(super) fn plan_with(
-         if is_provisioned(&path) {
-             let id = bundle_id(&path)?;
-             let bundle = bundle.insert(id);
--            let archived = archived_entitlements(&path)?;
-+            let archived = signed_entitlements(&path)?;
-             // A Developer ID app embeds a profile only for what Apple grants
-             // through one, or when ExportOptions names one.
-             let provisioned = request.method != Method::DeveloperId
-@@ -184,6 +181,9 @@ pub(super) fn plan_with(
-             } else {
-                 unprovisioned(archived, &team)
-             };
-+            if path.parent() == Some(app.join("AppClips").as_path()) {
-+                provisioning::check_clip_parent(&signed, &format!("{team}.{}", bundle_id(app)?))?;
-+            }
-             let icloud = "com.apple.developer.icloud-container-environment";
-             if let Some(environment) = &request.icloud_environment
-                 && plist::get(&signed, icloud).is_some()
-@@ -387,7 +387,8 @@ fn archived(bundle: &Path) -> Result<Option<blobs::Existing>, String> {
-     Ok(layout.signature(&slice.data).and_then(blobs::read_existing))
- }
- 
--fn archived_entitlements(bundle: &Path) -> Result<Plist, String> {
-+/// The entitlements in the code signature of a bundle's main executable.
-+pub(crate) fn signed_entitlements(bundle: &Path) -> Result<Plist, String> {
-     match archived(bundle)?.and_then(|e| e.entitlements) {
-         Some(xml) => plist::parse(&xml),
-         None => Ok(Plist::Dict(Vec::new())),
-@@ -523,13 +524,7 @@ pub(super) fn transform(
-         let allow = granted("get-task-allow").unwrap_or(Plist::Bool(false));
-         plist::set(&mut entitlements, "get-task-allow", allow);
+-/// Link the project tree so plugins can read their normal configuration files.
+-/// Only members of this target enter the proxy target's manifest.
++/// Link the project tree so plugins can read configuration at its usual path.
+ fn inputs(target: &PluginTarget, packages: &[Package], root: &Path) -> std::io::Result<String> {
+     const EXTRA: &str = "SweetPadPluginInputs";
+     fs::create_dir_all(root)?;
+@@ -95,7 +94,6 @@ fn inputs(target: &PluginTarget, packages: &[Package], root: &Path) -> std::io::
+             fs::remove_file(entry.path())?;
+         }
      }
--    for key in ["aps-environment", "com.apple.developer.aps-environment"] {
--        if plist::get(&entitlements, key).is_some()
--            && let Some(value) = granted(key)
--        {
--            plist::set(&mut entitlements, key, value);
+-    let mut used = BTreeSet::new();
+     let relative = |(index, file): (usize, &PathBuf)| -> std::io::Result<String> {
+         if let Ok(path) = file.strip_prefix(&target.directory)
+             && path.components().all(|c| matches!(c, Component::Normal(_)))
+@@ -120,12 +118,6 @@ fn inputs(target: &PluginTarget, packages: &[Package], root: &Path) -> std::io::
+         .map(relative)
+         .collect::<Result<Vec<_>, _>>()?;
+     let (sources, resources) = paths.split_at(target.sources.len());
+-    for path in &paths {
+-        if let Some(top) = path.split('/').next() {
+-            used.insert(top.to_owned());
 -        }
 -    }
-+    profile.apply_capabilities(&mut entitlements, mac);
-     if let Some(value) = granted("beta-reports-active") {
-         plist::set(&mut entitlements, "beta-reports-active", value);
+-    let exclude = entries.difference(&used).cloned().collect::<Vec<_>>();
+     let mut sources = sources.to_vec();
+     if sources.is_empty() {
+         fs::create_dir_all(root.join(EXTRA))?;
+@@ -135,6 +127,15 @@ fn inputs(target: &PluginTarget, packages: &[Package], root: &Path) -> std::io::
+         }
+         sources.push(placeholder);
      }
-```
-
-**File**: `sweetpad-cli/src/cli/codesign/tests.rs` (modified, +47/-0)
-```diff
-@@ -1336,6 +1336,53 @@ fn an_export_refuses_a_profile_of_another_kind_or_a_missing_one() {
-     assert!(teams.contains("names no team"), "{teams}");
- }
- 
-+#[test]
-+fn a_signed_app_clip_must_name_exactly_its_host() {
-+    let host = "TESTTEAM01.dev.sweetpad.app";
-+    let parent = Plist::String(host.into());
-+    let other = Plist::String("TESTTEAM01.dev.sweetpad.other".into());
-+    let check = |parents| {
-+        let rights = Plist::Dict(vec![(
-+            "com.apple.developer.parent-application-identifiers".into(),
-+            Plist::Array(parents),
-+        )]);
-+        provisioning::check_clip_parent(&rights, host)
-+    };
-+    assert!(check(vec![parent.clone()]).is_ok());
-+    assert!(check(vec![other.clone()]).is_err());
-+    assert!(check(vec![parent, other]).is_err());
-+    assert!(provisioning::check_clip_parent(&Plist::Dict(vec![]), host).is_err());
-+}
-+
-+#[test]
-+fn export_restores_the_profiles_app_clip_association_to_an_ad_hoc_archive() {
-+    let mut profile =
-+        provisioning::find_named(kind_profiles(), "Sweetpad Kinds app-store").unwrap();
-+    let key = "com.apple.developer.associated-appclip-app-identifiers";
-+    let clip = Plist::Array(vec![Plist::String(
-+        "TESTTEAM01.dev.sweetpad.kinds.app.Clip".into(),
-+    )]);
-+    plist::set(&mut profile.entitlements, key, clip.clone());
-+    let export = |archived| {
-+        resign::transform(
-+            archived,
-+            &profile,
-+            "TESTTEAM01",
-+            "dev.sweetpad.kinds.app",
-+            false,
-+            resign::Method::AppStoreConnect,
-+        )
-+    };
-+    let signed = export(Plist::Dict(vec![])).unwrap();
-+    assert_eq!(plist::get(&signed, key), Some(&clip));
-+
-+    let other = Plist::Array(vec![Plist::String(
-+        "TESTTEAM01.dev.sweetpad.other.Clip".into(),
-+    )]);
-+    let mismatch = export(Plist::Dict(vec![(key.into(), other)])).unwrap_err();
-+    assert!(mismatch.contains(key), "{mismatch}");
-+}
-+
- #[test]
- #[allow(clippy::too_many_lines)] // one table of entitlements per method
- fn export_entitlements_move_to_the_profile_and_team() {
-```
-
-**File**: `sweetpad-cli/src/cli/darwin_tools/embedded_binary.rs` (modified, +18/-7)
-```diff
-@@ -2,17 +2,17 @@
- //! Info.plist> [-signing-cert <name>]`, which Swift Build runs on each app
- //! extension, App Clip or watch app it embeds in an app.
- //!
--//! It makes the checks of Xcode's that hold without signing: an error when
--//! the embedded bundle's identifier doesn't start with the app's, and a
--//! warning when its `CFBundleVersion`, or else its
--//! `CFBundleShortVersionString`, differs from the app's or is missing. The messages are
--//! Xcode's, on stderr, where Swift Build reads them.
-+//! Checks the embedded bundle's identifier and versions against its host.
-+//! A device App Clip must also name its host in its signed entitlements.
- 
- use std::path::{Path, PathBuf};
- use std::process::ExitCode;
- 
- use sweetpad_lib::derived_data::plist_strings;
- 
-+use crate::cli::codesign::{provisioning::check_clip_parent, resign::signed_entitlements};
-+use crate::cli::property_list as plist;
-+
- pub(super) fn main(args: &[String]) -> ExitCode {
-     match validate(args) {
-         Ok(warnings) => {
-@@ -36,7 +36,6 @@ fn validate(args: &[String]) -> Result<Vec<String>, String> {
-     while let Some(arg) = it.next() {
-         match arg.as_str() {
-             "-info-plist-path" => host_plist = Some(PathBuf::from(super::value(arg, &mut it)?)),
--            // Nothing is signed during the build here.
-             "-signing-cert" => {
-                 super::value(arg, &mut it)?;
-             }
-@@ -54,7 +53,19 @@ fn validate(args: &[String]) -> Result<Vec<String>, String> {
-         ));
-     }
-     let own = plist_strings(&info_plist(&embedded));
--    Ok(check(&own, &host)?.into_iter().collect())
-+    let warning = check(&own, &host)?;
-+    if embedded
-+        .parent()
-+        .is_some_and(|dir| dir.ends_with("AppClips"))
-+        && own
-+            .iter()
-+            .any(|(k, v)| k == "DTPlatformName" && v == "iphoneos")
-+        && let Some(app) = host_plist.parent()
-+        && let Some(host_id) = plist::string(&signed_entitlements(app)?, "application-identifier")
-+    {
-+        check_clip_parent(&signed_entitlements(&embedded)?, host_id)?;
++    // A previous build may have staged different external inputs or an empty source.
++    if root.join(EXTRA).is_dir() {
++        entries.insert(EXTRA.to_owned());
 +    }
-+    Ok(warning.into_iter().collect())
++    let exclude = excluded_paths(
++        root,
++        entries,
++        sources.iter().chain(resources).map(Path::new),
++    )?;
+     // A SwiftPM target cannot mix Swift and Clang sources. Its plugin still
+     // receives the non-Swift inputs through the target's file list.
+     let mut resources = resources.to_vec();
+@@ -156,6 +157,33 @@ fn inputs(target: &PluginTarget, packages: &[Package], root: &Path) -> std::io::
+     Ok(target.manifest(packages, &sources, &resources, &exclude))
  }
  
- /// A bundle's Info.plist: at its root on iOS, in `Contents` on macOS.
-```
-
-**File**: `sweetpad-docs/docs/cli/linux/reference.md` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ sidebar_label: Support and configuration
- 
- | Operation | On Linux |
- | --- | --- |
--| Build iOS apps, extensions, and widgets | Supported. |
-+| Build iOS apps, extensions, widgets, and App Clips | Supported. App Clips embed in their host and can be exported in a development-signed IPA. |
- | Build macOS apps | Supported. Running them needs a Mac. |
- | Build tvOS, watchOS, and visionOS simulator targets | Builds and links. Running them and device signing are untested. |
- | Build Mac Catalyst targets | Untested. |
-```
-
-**File**: `sweetpad-lib/ci/check-app-clip.py` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+#!/usr/bin/env python3
-+"""Compare the delivery fixture's prebuilt App Clip products on a Mac with Xcode."""
-+import argparse
-+import hashlib
-+import json
-+import os
-+from pathlib import Path
-+import plistlib
-+import subprocess
-+import tempfile
++/// SwiftPM also reports unhandled files to build-tool plugins, even with explicit
++/// sources. Exclude siblings along each member's path, leaving directory resources whole.
++fn excluded_paths<'a>(
++    root: &Path,
++    entries: BTreeSet<String>,
++    members: impl Iterator<Item = &'a Path>,
++) -> std::io::Result<Vec<String>> {
++    let members: BTreeSet<_> = members.collect();
++    let parents: BTreeSet<_> = members.iter().flat_map(|p| p.ancestors().skip(1)).collect();
++    let mut pending: Vec<_> = entries.into_iter().map(PathBuf::from).collect();
++    let mut exclude = Vec::new();
++    while let Some(path) = pending.pop() {
++        if members.contains(path.as_path()) {
++            continue;
++        }
++        if parents.contains(path.as_path()) {
++            for entry in fs::read_dir(root.join(&path))? {
++                pending.push(path.join(entry?.file_name()));
++            }
++        } else {
++            exclude.push(path.to_string_lossy().into_owned());
++        }
++    }
++    exclude.sort_unstable();
++    Ok(exclude)
++}
 +
+ fn link(source: &Path, dest: &Path) -> std::io::Result<()> {
+     if let Ok(old) = fs::read_link(dest) {
+         if old == source {
+@@ -165,3 +193,61 @@ fn link(source: &Path, dest: &Path) -> std::io::Result<()> {
+     }
+     symlink(source, dest)
+ }
 +
-+FIXTURE = Path(__file__).resolve().parent / "fixture-delivery"
-+PARENT = "com.apple.developer.parent-application-identifiers"
-+CLIPS = "com.apple.developer.associated-appclip-app-identifiers"
-+ON_DEMAND = "com.apple.developer.on-demand-install-capable"
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::cli::testdir::TempDir;
 +
-+
-+def run(*command, timeout=240):
-+    result = subprocess.run(command, capture_output=True, timeout=timeout)
-+    if result.returncode:
-+        raise RuntimeError(f"{command[0]} failed: {(result.stderr + result.stdout).decode(errors='replace')}")
-+    return result.stdout
-+
-+
-+def equal(what, actual, expected):
-+    if actual != expected:
-+        raise ValueError(f"{what}: expected {expected!r}, got {actual!r}")
-+
-+
-+def inspect(app, simulator):
-+    clip = app / "AppClips/DeliveryClip.app"
-+    equal("embedded Clips", list(clip.parent.glob("*.app")), [clip])
-+    metadata, rights = {}, {}
-+    for role, bundle in [("host", app), ("clip", clip)]:
-+        run("codesign", "--verify", "--deep", "--strict", bundle)
-+        info = plistlib.loads((bundle / "Info.plist").read_bytes())
-+        metadata[role] = {key: info[key] for key in (
-+            "CFBundleIdentifier", "CFBundleExecutable", "CFBundleVersion",
-+            "CFBundleShortVersionString", "MinimumOSVersion", "UIDeviceFamily", "DTPlatformName")}
-+        equal(f"{role} platform", info["DTPlatformName"], "iphonesimulator" if simulator else "iphoneos")
-+        if role == "clip":
-+            metadata[role]["NSAppClip"] = info["NSAppClip"]
-+        if simulator:
-+            # Simulator entitlements live in the Mach-O, outside the ad hoc signature.
-+            with tempfile.TemporaryDirectory() as temp:
-+                output = Path(temp) / "simulated.plist"
-+                run("xcrun", "segedit", bundle / info["CFBundleExecutable"],
-+                    "-extract", "__TEXT", "__entitlements", output)
-+                rights[role] = plistlib.loads(output.read_bytes().rstrip(b"\0"))
-+        else:
-+            rights[role] = plistlib.loads(run("codesign", "-d", "--entitlements", "-", "--xml", bundle))
-+            profile = plistlib.loads(run("security", "cms", "-D", "-i", bundle / "embedded.mobileprovision"))
-+            with tempfile.TemporaryDirectory() as temp:
-+                run("codesign", "-d", f"--extract-certificates={temp}/signer", bundle)
-+                signer = (Path(temp) / "signer0").read_bytes()
-+                if signer not in profile["DeveloperCertificates"]:
-+                    raise ValueError(f"{role} signing certificate is missing from its profile")
-+            association = (CLIPS,) if role == "host" else (PARENT, ON_DEMAND)
-+            for key in ("application-identifier", "get-task-allow", *association):
-+                equal(f"{role} signed/profile {key}", rights[role][key], profile["Entitlements"][key])
-+            equal(f"{role} development signature", rights[role]["get-task-allow"], True)
-+
-+    equal("Clip bundle ID", metadata["clip"]["CFBundleIdentifier"], metadata["host"]["CFBundleIdentifier"] + ".Clip")
-+    equal("Clip parent", rights["clip"][PARENT], [rights["host"]["application-identifier"]])
-+    equal("on-demand capability", rights["clip"][ON_DEMAND], True)
-+    if not simulator:
-+        equal("host association", rights["host"][CLIPS], [rights["clip"]["application-identifier"]])
-+    return {"info": metadata, "entitlements": rights}
-+
-+
-+def binary_hashes(app):
-+    info = plistlib.loads((app / "Info.plist").read_bytes())
-+    executable = app / info["CFBundleExecutable"]
-+    binaries = [executable]
-+    # When Xcode emits a debug launcher, the Swift code lives in this dylib.
-+    debug_dylib = app / (executable.name + ".debug.dylib")
-+    if debug_dylib.is_file():
-+        binaries.append(debug_dylib)
-+    return {binary.name: hashlib.sha256(binary.read_bytes()).hexdigest() for binary in binaries}
-+
-+
-+def install_on_simulator(udid, bundle):
-+    # CoreSimulator's install service cannot read some Linux VM mounts.
-+    with tempfile.TemporaryDirectory() as temp:
-+        local = Path(temp) / bundle.name
-+        run("ditto", bundle, local)
-+        run("xcrun", "simctl", "install", udid, local)
-+
-+
-+def simulator_check(args):
-+    reference = inspect(args.xcode, True)
-+    equal("Linux simulator product", inspect(args.linux, True), reference)
-+    host_id = reference["info"]["host"]["CFBundleIdentifier"]
-+    equal("UI test fixture identifier", host_id, "dev.example.delivery")
-+    clip_id = reference["info"]["clip"]["CFBundleIdentifier"]
-+    simctl = ("xcrun", "simctl")
-+    report = {}
-+    for label, app in [("xcode", args.xcode), ("linux", args.linux)]:
-+        install_on_simulator(args.simulator, app)
-+        try:
-+            run(*simctl, "launch", args.simulator, host_i
-```
-
-**File**: `sweetpad-lib/ci/fixture-delivery/Delivery.xcodeproj/project.pbxproj` (modified, +317/-0)
-```diff
-@@ -11,6 +11,7 @@
- 		1767D6861271A76B6A685D67 /* DeliveryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE2857443B0F2678AE8E2E6B /* DeliveryApp.swift */; };
- 		18C3B4B68C4C7D49A656C636 /* DeliveryWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D6DB43B64FE333E4423ACF10 /* DeliveryWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
- 		28C8A9B24024AA01EC1CDF56 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 787770103BFE1EEC0AA281B9 /* Assets.xcassets */; };
-+		2D7E245A315DDE12EEA0B7A6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 787770103BFE1EEC0AA281B9 /* Assets.xcassets */; };
- 		2F0659BA97AEEEBAB7F5C789 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 787770103BFE1EEC0AA281B9 /* Assets.xcassets */; };
- 		2F920C745BA412A0F4BB88A6 /* DeliveryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1745C2A8762C8B9CEB4608 /* DeliveryWidget.swift */; };
- 		4094B33B25AE89A0F9757B40 /* DeliveryKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2BB7D8BE893070FB3A27298D /* DeliveryKit.framework */; };
-@@ -20,13 +21,18 @@
- 		4E148B05AA156DC2E01D5BC8 /* DeliveryKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 2BB7D8BE893070FB3A27298D /* DeliveryKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
- 		4EBB519487E625CF30EF27AE /* DeliveryKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC3F738A7B82970DE911D9B1 /* DeliveryKit.swift */; };
- 		51055E2CE488DC2FE207355C /* DeliveryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE2857443B0F2678AE8E2E6B /* DeliveryApp.swift */; };
-+		5CD49DD94BDFF656F7C7DF31 /* DeliveryClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = B145D1CDAFEBF029DFF75E31 /* DeliveryClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-+		5D76E5D70A6BB0C40D615233 /* DeliveryClipInvocationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC607C42011920F61BB35F5A /* DeliveryClipInvocationTests.swift */; };
- 		61D1F00500B2972D9A98135E /* Stickers.xcstickers in Resources */ = {isa = PBXBuildFile; fileRef = 9D33BFE8597B90CB36E4C97C /* Stickers.xcstickers */; };
- 		7F95D6040E32E6B70F1374E6 /* DeliveryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1745C2A8762C8B9CEB4608 /* DeliveryWidget.swift */; };
- 		8A1EF9D22F9303B250D0D749 /* DeliveryKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B66A42A93FB081CD43CD1B60 /* DeliveryKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
- 		8D39D4D04B38808627D960BC /* DeliveryWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 5979151531102AEB88B7E8F6 /* DeliveryWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-+		A4162E428FDBCEA3F0023984 /* DeliveryClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF5AF1040C832FE730AE8C7 /* DeliveryClipApp.swift */; };
- 		B76280CEC8B62D45615F35A0 /* DeliveryWatchExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AF48D7A1CAEC2F21D8A38498 /* DeliveryWatchExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-+		BFD831851B8A12D17915EF27 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 787770103BFE1EEC0AA281B9 /* Assets.xcassets */; };
- 		C7EF64F40FDDEE294F27BD85 /* DeliveryKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B66A42A93FB081CD43CD1B60 /* DeliveryKit.framework */; };
- 		E561AFCF774A6AB4057C2100 /* DeliveryStickers.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D1287DA92E32BB492EB4CB25 /* DeliveryStickers.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-+		FAD9FE1625C7E81AB3D33C84 /* DeliveryClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF5AF1040C832FE730AE8C7 /* DeliveryClipApp.swift */; };
- /* End PBXBuildFile section */
- 
- /* Begin PBXContainerItemProxy section */
-@@ -37,6 +43,13 @@
- 			remoteGlobalIDString = EAC9D63AA5CE8D3638F64DBC;
- 			remoteInfo = "DeliveryKit-macOS";
- 		};
-+		08F1056EC823BCF23D0346EB /* PBXContainerItemProxy */ = {
-+			isa = PBXContainerItemProxy;
-+			containerPortal = 21C744D40939B74039A1F09A /* Project object */;
-+			proxyType = 1;
-+			remoteGlobalIDString = 803F0E1FDD05666ADCEA3BB6;
-+			remoteInfo = DeliveryClip;
-+		};
- 		18953895144B34320B1DA4EA /* PBXContainerItemProxy */ = {
- 			isa = PBXContainerItemProxy;
- 			containerPortal = 21C744D40939B74039A1F09A /* Project object */;
-@@ -82,6 +95,17 @@
- /* End PBXContainerItemProxy section */
- 
- /* Begin PBXCopyFilesBuildPhase section */
-+		0CA75BE903753F11072AD79F /* Embed App Clips */ = {
-+			isa = PBXCopyFilesBuildPhase;
-+			buildActionMask = 2147483647;
-+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
-+			dstSubfolderSpec = 16;
-+			files = (
-+				5CD49DD94BDFF656F7C7DF31 /* DeliveryClip.app in Embed App Clips */,
-+			);
-+			name = "Embed App Clip
++    #[test]
++    fn proxy_excludes_nonmembers_in_shared_directories() {
++        let temp = TempDir::new("sweetpad-plugin-members");
++        let project = temp.join("Project");
++        let proxy = temp.join("Proxy");
++        for file in [
++            "Shared/App/Member.swift",
++            "Shared/App/AppOnly.swift",
++            "Shared/Tests/Test.swift",
++            "Shared/Tests/.swiftlint.yml",
++            "Shared/Other/Other.swift",
++            "Shared/Assets.bundle/Contents.txt",
++        ] {
++            let path = project.join(file);
++            fs::create_dir_all(path.parent().unwrap()).unwrap();
++            fs::write(path, file).unwrap();
++        }
++        let sources = ["Shared/App/Member.swift", "Shared/Tests/Test.swift"];
++        let resources = ["Shared/Assets.bundle"];
++        let mut target = PluginTarget {
++            guid: "T".into(),
++            name: "Tests".into(),
++            sources: Vec::new(),
++            resources: resources.map(|p| project.join(p)).to_vec(),
++            directory: project,
++            development_region: "en".into(),
++            plugins: vec![],
++        };
++        // The proxy already contains the placeholder from a build with no sources.
++        inputs(&target, &[], &proxy).unwrap();
++        target.sources = sources.map(|p
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #367** (2026-11-25): Fix App Clip signing on Linux and verify it end to end (@hyzyla)
-- **PR #366** (2026-11-22): Fix Linux watchOS linking, setup races, and CLI failure output (@hyzyla)
-- **PR #365** (2026-11-21): Address 104 Dependabot alerts across SweetPad dependencies (@hyzyla)
-- **PR #364** (2026-11-21): Set up Linux builds with sweetpad's own SDK import and LLVM linker (@hyzyla)
-- **PR #362** (2026-11-15): Close most of the open Linux backlog (@hyzyla)
-- **PR #361** (2026-11-15): Fix six Linux backlog items (@hyzyla)
+- **PR #385** (2026-12-01): Number Xcode 26 file content types as Xcode does on macOS 26 (@hyzyla)
+- **PR #383** (2026-12-01): Check App Intents file content types against each Xcode's own table (@hyzyla)
+- **PR #382** (2026-12-01): Point the deprecation probe at an intent both SDKs have (@hyzyla)
+- **PR #381** (2026-12-01): Run macOS CI once per push to main and only fmt and clippy on PRs (@hyzyla)
+- **PR #380** (2026-12-01): Compile the CancellableIntent probe only against the iOS 27 SDK (@hyzyla)
+- **PR #379** (2026-12-01): Match Xcode for the remaining App Intents protocols (@hyzyla)
 
 ---
 
@@ -895,38 +1470,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. App Clip signing on Linux and verify it end to end
+## X. Run Linux project build-tool plugins with libSwiftPM
 
 **RULE**:
-When implementing operations in `sweetpad-cli/PLAN_LINUX.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sweetpad-dev/sweetpad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/linux-arm64-package.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sweetpad-dev/sweetpad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `685c517e`: App Clip signing on Linux and verify it end to end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c187862`: Run Linux project build-tool plugins with libSwiftPM. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sweetpad-cli/PLAN_LINUX.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/linux-arm64-package.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [x] App Clips. The [delivery fixture](../sweetpad-lib/ci/fixture-delivery/README.md#app-clips)
-      builds a host with an embedded Clip on Linux and with Xcode. Both hosts
-      launch on an iPhone simulator, and each installed Clip displays a fresh
-      HTTPS invocation URL in XCTest. The Release device archives and Linux
-      development IPA match on host/Clip entitlements and bundle metadata.
-      Apple's tools verify both signatures, their provisioning profiles, and
-      both archive dSYMs. Both engines reject a signed Clip missing its parent
-      entitlement.
+    name: ${{ matrix.arch }} Swift helpers
+          key: swift-helpers-${{ matrix.arch }}-${{ hashFiles('sweetpad-lib/ci/build-swift-helpers.sh', 'sweetpad-lib/ci/swift-helpers-NOTICE.md', 'sweetpad-lib/ci/swift-build-*.patch', 'sweetpad-lib/ci/swift-llbuild-*.patch', 'sweetpad-lib/ci/swift-build-Package.resolved', 'sweetpad-lib/ci/linux-toolchain.json', 'sweetpad-cli/macros/**', 'sweetpad-cli/plugin-host/**') }}
+      - name: Test project plugins with the pinned Linux toolchain
+        run: |
+          docker run --rm --platform linux/${{ matrix.docker_arch }} -v "$PWD:/src:ro" "swift:${{ steps.swift.outputs.version }}-bookworm" bash -euc '
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -yqq --no-install-recommends python3
+            python3 /src/sweetpad-cli/plugin-host/Tests/check.py /src/swift-helpers/libexec/sweetpad/sweetpad-plugin-host
+          '
+            DEBIAN_FRONTEND=noninteractive apt-get install -yqq libsqlite3-0 libcurl4 libstdc++6 libcap2 libselinux1
+            /helpers/libexec/sweetpad/sweetpad-plugin-host --version
+              DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- [ ] App Clips
+    name: ${{ matrix.arch }} Swift Build and macro plugin
+          key: swift-helpers-${{ matrix.arch }}-${{ hashFiles('sweetpad-lib/ci/build-swift-helpers.sh', 'sweetpad-lib/ci/swift-helpers-NOTICE.md', 'sweetpad-lib/ci/swift-build-*.patch', 'sweetpad-lib/ci/swift-llbuild-*.patch', 'sweetpad-lib/ci/swift-build-Package.resolved', 'sweetpad-lib/ci/linux-toolchain.json', 'sweetpad-cli/macros/**') }}
+            DEBIAN_FRONTEND=noninteractive apt-get install -yqq libsqlite3-0 libstdc++6 libcap2 libselinux1
+              DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0
+                DEBIAN_FRONTEND=noninteractive apt-get install -yqq python3 ca-certificates libsqlite3-0 libstdc++6
+                pacman -S --needed --noconfirm python sqlite gcc-libs
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `685c517e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c187862` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T10:46:22.326Z",
+  "last_updated": "2026-12-03T11:00:13.369Z",
   "directives": [
     {
       "id": "CD-001",
@@ -100093,6 +100093,68 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6278D2-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-0Z2E",
+      "directive_title": "engine,tui): bound usage replay fingerprints and add lossless journal archive re",
+      "source_repo": "codewhale-hq-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0Z2E-engine-tui-bound-usage-replay-fingerprints-and-add-lossless-journal-archive-re.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-0SOE",
+      "directive_title": "added permissions for workflows",
+      "source_repo": "DevExpress/testcafe",
+      "source_commit": "60672f45",
+      "staged_file": "11_INBOX/candidate-directives/CD-0SOE-added-permissions-for-workflows.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-11VD",
+      "directive_title": "Run Linux project build-tool plugins with libSwiftPM",
+      "source_repo": "sweetpad-dev-sweetpad-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-11VD-run-linux-project-build-tool-plugins-with-libswiftpm.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-446C6D",
+      "directive_title": "engine,tui): bound usage replay fingerprints and add lossless journal archive re",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "codewhale-hq-codewhale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-446C6D-engine-tui-bound-usage-replay-fingerprin.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-107K",
+      "directive_title": "build: added permissions for workflows",
+      "source_repo": "devexpress-testcafe-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-107K-build-added-permissions-for-workflows.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-C799C5",
+      "directive_title": "Run Linux project build-tool plugins with libSwiftPM",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sweetpad-dev-sweetpad",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C799C5-run-linux-project-build-tool-plugins-wit.md",
       "staged_date": "2026-12-03"
     }
   ]

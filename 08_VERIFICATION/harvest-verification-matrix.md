@@ -15632,3 +15632,6 @@
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T10:20:38.793Z` | `tailscale-tailscale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-879496B6` [Domain K] | Yes (`f36d8792...`) |
 | `CYCLE-20261203-Y83F` | `2026-12-03T10:30:01.851Z` | `cypress-io/cypress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11972` | Yes (`ab81016b...`) |
 | `CYCLE-20261203-J0IT` | `2026-12-03T10:46:11.813Z` | `webdriverio/webdriverio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11973` | Yes (`d188c041...`) |
+| `CYCLE-20261203-0QRE` | `2026-12-03T10:59:58.970Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11974` | Yes (`5432ac8a...`) |
+| `CYCLE-20261203-0SGL` | `2026-12-03T11:00:01.173Z` | `DevExpress/testcafe` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11975` | Yes (`d95034d6...`) |
+| `CYCLE-20261203-0VF6` | `2026-12-03T11:00:05.010Z` | `sweetpad-dev/sweetpad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11976` | Yes (`9480abe5...`) |

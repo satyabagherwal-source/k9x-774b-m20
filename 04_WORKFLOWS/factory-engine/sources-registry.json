@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T10:46:18.230Z",
-    "lastVerified": "2026-12-03T10:46:18.230Z",
+    "lastChecked": "2026-12-03T11:00:08.545Z",
+    "lastVerified": "2026-12-03T11:00:08.545Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -96,9 +96,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-03T05:44:48.460Z",
+    "lastChecked": "2026-12-03T11:00:03.303Z",
     "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-03T05:44:48.460Z"
+    "lastVerified": "2026-12-03T11:00:03.303Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -293,8 +293,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T10:07:37.896Z",
-    "lastVerified": "2026-12-03T10:07:37.896Z",
+    "lastChecked": "2026-12-03T11:00:08.214Z",
+    "lastVerified": "2026-12-03T11:00:08.214Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -3168,9 +3168,9 @@
   "tensorchord-pgvecto.rs": {
     "name": "pgvecto.rs",
     "officialUrl": "https://github.com/tensorchord/pgvecto.rs",
-    "lastChecked": "2026-12-02T14:23:48.906Z",
+    "lastChecked": "2026-12-03T11:00:05.757Z",
     "revisionIdentifier": "2b290b34",
-    "lastVerified": "2026-12-02T14:23:48.906Z"
+    "lastVerified": "2026-12-03T11:00:05.757Z"
   },
   "hf-ibm-granite-granite-docling-v2-500m": {
     "name": "ibm-granite/granite-docling-v2-500m",
@@ -4107,9 +4107,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-12-02T15:55:24.258Z",
+    "lastChecked": "2026-12-03T11:00:00.750Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-12-02T15:55:24.258Z"
+    "lastVerified": "2026-12-03T11:00:00.750Z"
   },
   "helixdb-helix-db": {
     "name": "HelixDB/helix-db",
@@ -7789,14 +7789,14 @@
     "officialUrl": "https://github.com/codewhale-hq/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T07:55:06.286Z",
-    "lastVerified": "2026-12-02T07:55:06.286Z",
+    "lastChecked": "2026-12-03T10:59:57.402Z",
+    "lastVerified": "2026-12-03T10:59:57.402Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "332575ab6614b3adac96f5a3095052ce253e24cc9329a23379c4dad4c7c56e6e",
+    "contentHash": "5432ac8a6110ee5f81770c324d3ece67ed6cc87f31bd22142c650b4ad697cab8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 21,
+    "recentFixesCount": 26,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11221,5 +11221,39 @@
     "lastChecked": "2026-12-03T10:46:08.217Z",
     "revisionIdentifier": "8a8ecf52",
     "lastVerified": "2026-12-03T10:46:08.217Z"
+  },
+  "devexpress-testcafe": {
+    "name": "DevExpress/testcafe",
+    "officialUrl": "https://github.com/DevExpress/testcafe",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-03T10:59:59.721Z",
+    "lastVerified": "2026-12-03T10:59:59.721Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-devexpress-testcafe",
+    "contentHash": "d95034d6b43e7ba10a95bc1967046ab0f5f67ad6e46fd9ffc24047e0ecc6b28a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sweetpad-dev-sweetpad": {
+    "name": "sweetpad-dev/sweetpad",
+    "officialUrl": "https://github.com/sweetpad-dev/sweetpad",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-03T11:00:03.617Z",
+    "lastVerified": "2026-12-03T11:00:03.617Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sweetpad-dev-sweetpad",
+    "contentHash": "9480abe5be7bcecfe9a623c08f55ea904b5c7793717312c5bff51d3115a9e135",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }
