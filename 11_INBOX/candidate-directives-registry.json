@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T07:55:06.041Z",
+  "last_updated": "2026-12-03T08:06:42.088Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-GNIW",
+      "id": "CD-TWGX",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-GNIW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TWGX-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -99413,6 +99413,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-TL1T",
+      "directive_title": "BigQuery CDC in create, edit and status views",
+      "source_repo": "PeerDB-io/peerdb",
+      "source_commit": "7259ca8e",
+      "staged_file": "11_INBOX/candidate-directives/CD-TL1T-bigquery-cdc-in-create-edit-and-status-views.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-TQO1",
+      "directive_title": "scan imports in Svelte components with `#snippet`",
+      "source_repo": "vitejs/vite",
+      "source_commit": "c126c33a",
+      "staged_file": "11_INBOX/candidate-directives/CD-TQO1-scan-imports-in-svelte-components-with-snippet.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-TU6E",
+      "directive_title": "scanner): scan imports in Svelte components with `#snippet`",
+      "source_repo": "vitejs-vite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TU6E-scanner-scan-imports-in-svelte-components-with-snippet.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-TVBL",
+      "directive_title": "ui): BigQuery CDC in create, edit and status views",
+      "source_repo": "peerdb-io-peerdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TVBL-ui-bigquery-cdc-in-create-edit-and-status-views.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8B146E",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8B146E-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-03"
     }
   ]
 }

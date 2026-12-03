@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T07:55:06.269Z",
+  "last_updated": "2026-12-03T08:06:42.416Z",
   "total_records": 3214,
   "domains": {
     "A": {
@@ -9947,8 +9947,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "1d50b7ffcd2bcc8db6bfbb449afd708509b360de8ee588c4f89405b9f2d10f18",
-      "created_at": "2026-12-03T06:04:25.743Z"
+      "content_hash": "5178231c5cbe74d650f7a7a08573bb426e0355136ffe717541ef21c20080e35f",
+      "created_at": "2026-12-03T08:06:42.416Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -30752,8 +30752,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "42bcc4026709f9e5c9fe1b96cdcd5713904377dc46350897722a538c08ba7be8",
-      "created_at": "2026-12-02T13:34:22.069Z"
+      "content_hash": "66914e6c613ed88f182161ef4e3b5f786dee6660cd99bf7ffff3d8fbe8396e85",
+      "created_at": "2026-12-03T08:06:27.598Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -30761,8 +30761,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "0ab83f285fcbfb40e86cee18e57825e71776491b01902a08382e0fa4017eb60b",
-      "created_at": "2026-12-02T13:34:26.073Z"
+      "content_hash": "8075b9853f4e488b429261a40c49c8b1f5db1762c6d38a7514dee444ff78a6f0",
+      "created_at": "2026-12-03T08:06:40.912Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -44092,8 +44092,8 @@
       "title": "Architecture Intelligence: vitejs/vite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitejs-vite-architecture-intelligence-vitejs-vite-core-invariants.md",
       "repository": "vitejs/vite",
-      "content_hash": "962ebbb99372b708df226740b338df2a58d32dd137ab5cfa39a77f6e22ba6472",
-      "created_at": "2026-11-28T07:40:10.362Z"
+      "content_hash": "5524e339a4f0f8eed4a10fc483db013a0ec23e67d14eaec2b6a44ba86fb09ec1",
+      "created_at": "2026-12-03T08:06:34.925Z"
     },
     "domain_intelligence-architecture-intelligence-vitejs-vite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vitejs-vite-learnings-core-invariants",
@@ -44101,8 +44101,8 @@
       "title": "Architecture Intelligence: vitejs-vite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitejs-vite-learnings-architecture-intelligence-vitejs-vite-learnings-core-invar.md",
       "repository": "vitejs-vite-learnings",
-      "content_hash": "581385a13350ac61b4b5d8e62cab49ce465ac196da4671292481285053f576de",
-      "created_at": "2026-11-28T07:40:48.203Z"
+      "content_hash": "5c4f25e4a75a9fe977be5caed9d8b931f42ba4ce1807eb09a56992bf62805976",
+      "created_at": "2026-12-03T08:06:39.440Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prism-ml-ternary-bonsai-2-5-27b-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prism-ml-ternary-bonsai-2-5-27b-gguf-core-invari",

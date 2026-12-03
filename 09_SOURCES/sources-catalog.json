@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "e576a024",
+    "sourceVersion": "7259ca8e",
     "license": "AGPL-3.0",
-    "contentHash": "505649a3941b8d638f9dce3eb0dbc9fce7d9e2cdce3786824cc581d71203d113",
-    "lastHarvestedAt": "2026-12-02T13:34:21.556Z",
+    "contentHash": "aab29a79225c005d092d13cf27941bcdab96cfff0922bebd28af9b2861aa8627",
+    "lastHarvestedAt": "2026-12-03T08:06:26.897Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -9993,10 +9993,10 @@
     "repository": "vitejs/vite",
     "platform": "github",
     "sourceUrl": "https://github.com/vitejs/vite",
-    "sourceVersion": "7d0c054f",
+    "sourceVersion": "c126c33a",
     "license": "MIT",
-    "contentHash": "f62662534e33e0709bfa3b46983b99a060fdf877a18f014a0fb21182d05f8e7b",
-    "lastHarvestedAt": "2026-11-28T07:40:10.109Z",
+    "contentHash": "b437c23f8228f8a87bcffe113ad6c1862fdf0e4efc8e4ffdb4e35adcdc416f49",
+    "lastHarvestedAt": "2026-12-03T08:06:34.191Z",
     "learningId": "learn-github-vitejs-vite"
   },
   "keyboardkit-keyboardkit": {

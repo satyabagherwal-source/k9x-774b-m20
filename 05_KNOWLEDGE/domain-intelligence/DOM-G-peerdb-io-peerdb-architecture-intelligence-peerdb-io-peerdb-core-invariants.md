@@ -4,24 +4,24 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "e576a024",
+  "source_version": "7259ca8e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-02T13:34:21.832Z",
+  "timestamp": "2026-12-03T08:06:27.282Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `e576a024`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T13:34:21.832Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `7259ca8e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-03T08:06:27.282Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from PeerDB-io/peerdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:34:20.064Z  
+> **Harvest Timestamp**: 2026-12-03T08:06:21.939Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3329 stars
+- **Stars / Engagement**: 3330 stars
 
 ---
 
@@ -1893,627 +1893,618 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e576a024` (2026-12-02)
-**Commit Message**: Move the wal_level check to flow/pkg/postgres (#5181)
+### Incident Patch 1: `7259ca8e` (2026-12-02)
+**Commit Message**: feat(ui): BigQuery CDC in create, edit and status views (#4875)
 
-Follow-up to #5179. As suggested in review there, the Postgres 19
-`wal_level` check moves to `flow/pkg/postgres` so it can be reused.
+## Summary
+The backend already supports BigQuery as a CDC source (query CDC path,
+`EVENTS` and `QUERY` methods, ClickHouse destination only), but the UI
+still treated BigQuery sources as snapshot-only. This wires CDC through
+the UI.
 
-- `CheckWalLevel(ctx, conn)` runs the version, recovery and `wal_level`
-/ `effective_wal_level` queries and applies the rule from #5179. Error
-messages are unchanged.
-- `CheckReplicationPermissions` calls it. The unit test moves with the
-logic.
+- **Create form**
+  - BigQuery sources are no longer forced to initial-copy-only.
+- New replication method select (Events / Query) and generic query CDC
+knobs: pull sync parallelism (4), safety lag (60s), max query window
+(24h), and an optional sync cron schedule.
+- Per-table events function (APPENDS/CHANGES) or TIMESTAMP watermark
+column.
+- Destination dropdown limited to ClickHouse, plus pre-flight validation
+in `CDCCheck`.
+- Snapshot-only mirrors clear `bigqueryCdcConfig` so they stay off the
+query CDC path.
+  - `adjustedSettings` no longer mutates the shared settings objects.
+- **Edit page**: query CDC knobs, including the sync cron, are editable
+while the mirror is paused; added tables carry the BigQuery fields.
+- **Status**: BigQuery config rows in the overview, a new "Query CDC"
+tab with per-table replication state, and the sync history graph and CDC
+Syncs table are hidden for BigQ
 
-No behaviour change. `TestPG_CH_WalLevelReplica` still covers it end to
-end.
-
-
-[DBI-1391](https://linear.app/clickhouse/issue/DBI-1391/investigate-postgres-19-logical-replication-validation-and)
-
-**File**: `flow/connectors/postgres/validate.go` (modified, +1/-27)
+**File**: `flow/cmd/validate_mirror.go` (modified, +26/-0)
 ```diff
-@@ -142,17 +142,7 @@ func (c *PostgresConnector) CheckReplicationPermissions(ctx context.Context, use
- 		return fmt.Errorf("failed to check if Postgres is in recovery: %w", err)
+@@ -114,6 +114,10 @@ func (h *FlowRequestHandler) validateCDCMirrorImpl(
+ 		return nil, apiErr
  	}
  
--	var walLevel string
--	if err := c.conn.QueryRow(ctx, "SHOW wal_level").Scan(&walLevel); err != nil {
--		return err
--	}
--	var effectiveWalLevel string
--	if serverVersion >= shared.POSTGRES_19 && inRecovery {
--		if err := c.conn.QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel); err != nil {
--			return err
--		}
--	}
--	if err := checkWalLevel(serverVersion, inRecovery, walLevel, effectiveWalLevel); err != nil {
-+	if err := pkg_pg.CheckWalLevel(ctx, c.conn); err != nil {
- 		return err
++	if apiErr := h.checkBigQueryCDCDestination(ctx, connectionConfigs); apiErr != nil {
++		return nil, apiErr
++	}
++
+ 	if apiErr := h.checkSourcePeerReuse(ctx, connectionConfigs); apiErr != nil {
+ 		return nil, apiErr
  	}
- 
-@@ -209,22 +199,6 @@ func (c *PostgresConnector) CheckReplicationPermissions(ctx context.Context, use
- 	return nil
+@@ -197,6 +201,28 @@ func (h *FlowRequestHandler) validateCDCMirrorImpl(
+ 	return &protos.ValidateCDCMirrorResponse{}, nil
  }
  
--// From PG19 a primary with wal_level=replica enables logical decoding on the first logical slot,
--// and a standby can decode only once its primary has.
--func checkWalLevel(serverVersion shared.PGVersion, inRecovery bool, walLevel string, effectiveWalLevel string) error {
--	pg19AndAbove := serverVersion >= shared.POSTGRES_19
--	switch {
--	case !pg19AndAbove && walLevel != "logical":
--		return errors.New("wal_level is not logical")
--	case pg19AndAbove && inRecovery && effectiveWalLevel != "logical":
--		return fmt.Errorf("effective_wal_level is %q on the standby, logical decoding must be enabled on the primary", effectiveWalLevel)
--	case pg19AndAbove && walLevel != "replica" && walLevel != "logical":
--		return fmt.Errorf("wal_level is %q, must be replica or logical", walLevel)
--	default:
--		return nil
--	}
--}
--
- func (c *PostgresConnector) CheckReplicationConnectivity(ctx context.Context, env map[string]string) error {
- 	// Check if we can create a replication connection
- 	conn, _, err := c.CreateReplConn(ctx, env)
-```
-
-**File**: `flow/connectors/postgres/validate_test.go` (modified, +0/-55)
-```diff
-@@ -44,58 +44,3 @@ func TestValidateMirrorDestinationRequiresPG15(t *testing.T) {
- 		}, nil))
- 	})
- }
--
--func TestCheckWalLevel(t *testing.T) {
--	t.Parallel()
--	const pg18 shared.PGVersion = 180000
--
--	for _, tc := range []struct {
--		name              string
--		walLevel          string
--		effectiveWalLevel string
--		expectedErr       string
--		version           shared.PGVersion
--		inRecovery        bool
--	}{
--		{name: "pg17 primary logical", version: shared.POSTGRES_17, walLevel: "logical"},
--		{name: "pg17 primary replica", version: shared.POSTGRES_17, walLevel: "replica", expectedErr: "wal_level is not logical"},
--		{name: "pg18 primary replica", version: pg18, walLevel: "replica", expectedErr: "wal_level is not logical"},
--		{name: "pg18 standby logical", version: pg18, inRecovery: true, walLevel: "logical"},
--		{name: "pg18 standby replica", version: pg18, inRecovery: true, walLevel: "replica", expectedErr: "wal_level is not logical"},
--		{name: "pg19 primary logical", version: shared.POSTGRES_19, walLevel: "logical"},
--		{name: "pg19 primary replica", version: shared.POSTGRES_19, walLevel: "replica"},
--		{
--			name: "pg19 primary minimal", version: shared.POSTGRES_19, walLevel: "minimal",
--			expectedErr: `wal_level is "minimal", must be replica or logical`,
--		},
--		{
--			name: "pg19 standby effective logical", version: shared.POSTGRES_19, inRecovery: true,
--			walLevel: "replica", effectiveWalLevel: "logical",
--		},
--		{
--			name: "pg19 standby effective replica", version: shared.POSTGRES_19, inRecovery: true,
--			walLevel: "logical", effectiveWalLevel: "replica",
--			expectedErr: `effective_wal_level is "replica" on the standby, logical decoding must be enabled on the primary`,
--		},
--		{name: "pg20 primary replica", version: 200000, walLevel: "replica"},
--		{
--			name: "pg20 primary unknown level", version: 200000, walLevel: "future",
--			expectedErr: `wal_level is "future", must be replica or logical`,
--		},
--		{
--			name: "pg20 standby unknown level", version: 200000, inRecovery: true,
--			walLevel: "future", effectiveWalLevel: "logical",
--			expectedErr: `wal_level is "future", must be replica or logical`,
--		},
--	} {
--		t.Run(tc.name, func(t *testing.T) {
--			t.Parallel()
--			err := checkWalLevel(tc.version, tc.inRecovery, tc.walLevel, tc.effectiveWalLevel)
--			if tc.expectedErr == "" {
--				require.NoError(t, err)
--			} else {
--				require.EqualError(t, err, tc.expectedErr)
--			}
--		})
--	}
--}
-```
-
-**File**: `flow/pkg/postgres/validation.go` (modified, +42/-0)
-```diff
-@@ -2,6 +2,7 @@ package postgres
- 
- import (
- 	"context"
-+	"errors"
- 	"fmt"
- 	"regexp"
- 
-@@ -26,3 +27,44 @@ func CheckUnsupportedDatabase(ctx context.Context, conn *pgx.Conn) error {
- 
- 	return nil
- }
-+
-+const postgres19 = 190000
-+
-+// CheckWalLevel checks that the server's WAL level allows logical decoding.
-+// From PG19 a primary with wal_level=replica enables logical decoding on the first logical slot,
-+// and a standby can decode only once its primary has.
-+func CheckWalLevel(ctx context.Context, conn *pgx.Conn) error {
-+	var serverVersion int32
-+	if err := conn.QueryRow(ctx, "SELECT current_setting('server_version_num')::INTEGER").Scan(&serverVersion); err != nil {
-+		return fmt.Errorf("failed to get server version: %w", err)
-+	}
-+	var inRecovery bool
-+	if err := conn.QueryRow(ctx, "SELECT pg_is_in_recovery()").Scan(&inRecovery); err != nil {
-+		return fmt.Errorf("failed to check if Postgres is in recovery: %w", err)
-+	}
-+	var walLevel string
-+	if err := conn.QueryRow(ctx, "SHOW wal_level").Scan(&walLevel); err != nil {
-+		return err
-+	}
-+	var effectiveWalLevel string
-+	if serverVersion >= postgres19 && inRecovery {
-+		if err := conn.QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel); err != nil {
-+			return err
-+		}
-+	}
-+	return checkWalLevel(serverVersion, inRecovery, walLevel, effectiveWalLevel)
-+}
-+
-+func checkWalLevel(serverVersion int32, inRecovery bool, walLevel string, effectiveWalLevel string) error {
-+	pg19AndAbove := serverVersion >= postgres19
-+	switch {
-+	case !pg19AndAbove && walLevel != "logical":
-+		return errors.New("wal_level is not logical")
-+	case pg19AndAbove && inRecovery && effectiveWalLevel != "logical":
-+		return fmt.Errorf("effective_wal_level is %q on the standby, logical decoding must be enabled on the primary", effectiveWalLevel)
-+	case pg19AndAbove && walLevel != "replica" && walLevel != "logical":
-+		return fmt.Errorf("wal_level is %q, must be replica or logical", walLevel)
-+	default:
++// checkBigQueryCDCDestination rejects BigQuery CDC mirrors whose destination is not ClickHouse:
++// BigQuery has no streaming PullRecords, so only the query CDC sync path (ClickHouse) can consume it.
++// Snapshot-only mirrors never reach the CDC path and are unaffected (do_initial_snapshot=false with
++// initial_snapshot_only=true is already rejected earlier in validateCDCMirrorImpl).
++func (h *FlowRequestHandler) checkBigQueryCDCDestination(
++	ctx context.Context, cfg *protos.FlowConnectionConfigsCore,
++) APIError {
++	if cfg.GetBigqueryCdcConfig() == nil || cfg.InitialSnapshotOnly {
 +		return nil
 +	}
-+}
-```
-
-**File**: `flow/pkg/postgres/validation_test.go` (modified, +59/-0)
-```diff
-@@ -4,6 +4,7 @@ import (
- 	"testing"
- 
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- )
- 
- func TestIsYugabyteVersion(t *testing.T) {
-@@ -45,3 +46,61 @@ func TestIsYugabyteVersion(t *testing.T) {
- 		})
- 	}
- }
 +
-+func TestCheckWalLevel(t *testing.T) {
-+	t.Parallel()
-+	const (
-+		pg17 int32 = 170000
-+		pg18 int32 = 180000
-+	)
-+
-+	for _, tc := range []struct {
-+		name              string
-+		walLevel          string
-+		effectiveWalLevel string
-+		expectedErr       string
-+		version           int32
-+		inRecovery        bool
-+	}{
-+		{name: "pg17 primary logical", version: pg17, walLevel: "logical"},
-+		{name: "pg17 primary replica", version: pg17, walLevel: "replica", expectedErr: "wal_level is not logical"},
-+		{name: "pg18 primary replica", version: pg18, walLevel: "replica", expectedErr: "wal_level is not logical"},
-+		{name: "pg18 standby logical", version: pg18, inRecovery: true, walLevel: "logical"},
-+		{name: "pg18 standby replica", version: pg18, inRecovery: true, walLevel: "replica", expectedErr: "wal_level is not logical"},
-+		{name: "pg19 primary logical", version: postgres19, walLevel: "logical"},
-+		{name: "pg19 primary replica", version: postgres19, walLevel: "replica"},
-+		{
-+			name: "pg19 primary minimal", version: postgres19, walLevel: "minimal",
-+			expectedErr: `wal_level is "minimal", must be replica or logical`,
-+		},
-+		{
-+			name: "pg19 standby effective logical", version: postgres19, inRecovery: true,
-+			walLevel: "replica", effectiveWalLevel: "logical",
-+		},
-+		{
-+			name: "pg19 standby effective replica", version: postgres19, inRecovery: true,
-+			walLevel: "logical", effectiveWalLevel: "replica",
-+			expectedErr: `effective_wal_level is "replica" on the standby, logical decoding must be enabled on the primary`,
-+		},
-+		{name: "pg20 primary replica", version: 200000, walLevel: "replica"},
-+		{
-+			name: "pg20 primary unknown level", version: 200000, walLevel: "future",
-+			expectedErr: `wal_level is "future", must be replica or logical`,
-+		},
-+		{
-+			name: "pg20 standby unknown level", version: 200000, inRecovery: true,
-+			walLevel: "future", effectiveWalLevel: "logical",
-+			expectedErr: `wal_level is "future", must be replica or logical`,
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			t.Parallel()
-+			err := checkWalLevel(tc.version, tc.inRecovery, tc.walLevel, tc.effectiveWalLevel)
-+			if tc.expectedErr == "" {
-+				require.NoError(t, err)
-+			} else {
-+				require.EqualError(t, err, tc.expectedErr)
-+			}
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `a5314a73` (2026-12-02)
-**Commit Message**: Accept wal_level=replica on Postgres 19 sources (#5179)
-
-From Postgres 19, a primary with `wal_level=replica` turns on logical
-decoding when the first logical slot is created. Mirror validation still
-required `logical`, so it rejected these sources.
-
-- PG18 and earlier: unchanged, `wal_level` must be `logical`.
-- PG19+ primary: `replica` or `logical` is accepted, `minimal` is
-rejected.
-- PG19+ read replica: requires `effective_wal_level = logical`, i.e.
-logical decoding must already be on at the primary. This is the [same
-rule Postgres
-applies](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/backend/replication/logical/logical.c#L168-L173)
-when creating a slot on a standby.
-
-Tests: a unit test for the decision logic, and an e2e test that starts
-its own Postgres with `wal_level=replica` from the CI matrix image. On
-PG19 it runs a mirror through snapshot and CDC; on older versions it
-expects the rejection. Fails without the fix.
-
-
-[DBI-1391](https://linear.app/clickhouse/issue/DBI-1391/investigate-postgres-19-logical-replication-validation-and)
-
----------
-
-Co-authored-by: Amogh Bharadwaj <[REDACTED_EMAIL]>
-
-**File**: `flow/connectors/postgres/validate.go` (modified, +36/-13)
-```diff
-@@ -132,18 +132,32 @@ func (c *PostgresConnector) CheckReplicationPermissions(ctx context.Context, use
- 		return fmt.Errorf("check replication permissions: conn is nil")
- 	}
- 
--	// check wal_level
-+	serverVersion, err := shared.GetMajorVersion(ctx, c.conn)
++	dstType, err := connectors.LoadPeerType(ctx, h.pool, cfg.DestinationName)
 +	if err != nil {
-+		return fmt.Errorf("failed to get server version: %w", err)
++		return NewInternalApiError(fmt.Errorf("failed to load destination peer %s: %w", cfg.DestinationName, err))
 +	}
-+
-+	inRecovery, err := c.IsInRecovery(ctx)
-+	if err != nil {
-+		return fmt.Errorf("failed to check if Postgres is in recovery: %w", err)
++	if dstType != protos.DBType_CLICKHOUSE {
++		return NewInvalidArgumentApiError(
++			fmt.Errorf("BigQuery CDC requires a ClickHouse destination, but %s is %s", cfg.DestinationName, dstType))
 +	}
-+
- 	var walLevel string
- 	if err := c.conn.QueryRow(ctx, "SHOW wal_level").Scan(&walLevel); err != nil {
- 		return err
- 	}
--
--	if walLevel != "logical" {
--		return fmt.Errorf("wal_level is not logical")
-+	var effectiveWalLevel string
-+	if serverVersion >= shared.POSTGRES_19 && inRecovery {
-+		if err := c.conn.QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel); err != nil {
-+			return err
-+		}
-+	}
-+	if err := checkWalLevel(serverVersion, inRecovery, walLevel, effectiveWalLevel); err != nil {
-+		return err
- 	}
- 
- 	var replicationRes bool
--	err := c.conn.QueryRow(ctx, "SELECT rolreplication FROM pg_roles WHERE rolname = $1", username).Scan(&replicationRes)
-+	err = c.conn.QueryRow(ctx, "SELECT rolreplication FROM pg_roles WHERE rolname = $1", username).Scan(&replicationRes)
- 	if err != nil {
- 		if errors.Is(err, pgx.ErrNoRows) {
- 			c.logger.Warn("No rows in pg_roles for user. Skipping rolereplication check",
-@@ -176,14 +190,7 @@ func (c *PostgresConnector) CheckReplicationPermissions(ctx context.Context, use
- 		return fmt.Errorf("max_wal_senders must be at least 2")
- 	}
- 
--	serverVersion, err := shared.GetMajorVersion(ctx, c.conn)
--	if err != nil {
--		return fmt.Errorf("failed to get server version: %w", err)
--	}
--
--	if recoveryRes, err := c.IsInRecovery(ctx); err != nil {
--		return fmt.Errorf("failed to check if Postgres is in recovery: %w", err)
--	} else if recoveryRes {
-+	if inRecovery {
- 		if serverVersion < shared.POSTGRES_16 {
- 			return fmt.Errorf("cannot create replication slots on a standby server with version <16")
- 		}
-@@ -202,6 +209,22 @@ func (c *PostgresConnector) CheckReplicationPermissions(ctx context.Context, use
- 	return nil
- }
- 
-+// From PG19 a primary with wal_level=replica enables logical decoding on the first logical slot,
-+// and a standby can decode only once its primary has.
-+func checkWalLevel(serverVersion shared.PGVersion, inRecovery bool, walLevel string, effectiveWalLevel string) error {
-+	pg19AndAbove := serverVersion >= shared.POSTGRES_19
-+	switch {
-+	case !pg19AndAbove && walLevel != "logical":
-+		return errors.New("wal_level is not logical")
-+	case pg19AndAbove && inRecovery && effectiveWalLevel != "logical":
-+		return fmt.Errorf("effective_wal_level is %q on the standby, logical decoding must be enabled on the primary", effectiveWalLevel)
-+	case pg19AndAbove && walLevel != "replica" && walLevel != "logical":
-+		return fmt.Errorf("wal_level is %q, must be replica or logical", walLevel)
-+	default:
-+		return nil
-+	}
++	return nil
 +}
 +
- func (c *PostgresConnector) CheckReplicationConnectivity(ctx context.Context, env map[string]string) error {
- 	// Check if we can create a replication connection
- 	conn, _, err := c.CreateReplConn(ctx, env)
+ // checkQRepTableConfig validates the per-table settings of a standalone QRep mirror, which replicates a
+ // single table, with the rules checkTableMappings applies to each of a CDC mirror's table mappings.
+ func (h *FlowRequestHandler) checkQRepTableConfig(ctx context.Context, cfg *protos.QRepConfig) APIError {
 ```
 
-**File**: `flow/connectors/postgres/validate_test.go` (modified, +55/-0)
+**File**: `ui/app/mirrors/[mirrorId]/ViewMirror.tsx` (modified, +11/-1)
 ```diff
-@@ -44,3 +44,58 @@ func TestValidateMirrorDestinationRequiresPG15(t *testing.T) {
- 		}, nil))
- 	})
- }
-+
-+func TestCheckWalLevel(t *testing.T) {
-+	t.Parallel()
-+	const pg18 shared.PGVersion = 180000
-+
-+	for _, tc := range []struct {
-+		name              string
-+		walLevel          string
-+		effectiveWalLevel string
-+		expectedErr       string
-+		version           shared.PGVersion
-+		inRecovery        bool
-+	}{
-+		{name: "pg17 primary logical", version: shared.POSTGRES_17, walLevel: "logical"},
-+		{name: "pg17 primary replica", version: shared.POSTGRES_17, walLevel: "replica", expectedErr: "wal_level is not logical"},
-+		{name: "pg18 primary replica", version: pg18, walLevel: "replica", expectedErr: "wal_level is not logical"},
-+		{name: "pg18 standby logical", version: pg18, inRecovery: true, walLevel: "logical"},
-+		{name: "pg18 standby replica", version: pg18, inRecovery: true, walLevel: "replica", expectedErr: "wal_level is not logical"},
-+		{name: "pg19 primary logical", version: shared.POSTGRES_19, walLevel: "logical"},
-+		{name: "pg19 primary replica", version: shared.POSTGRES_19, walLevel: "replica"},
-+		{
-+			name: "pg19 primary minimal", version: shared.POSTGRES_19, walLevel: "minimal",
-+			expectedErr: `wal_level is "minimal", must be replica or logical`,
-+		},
-+		{
-+			name: "pg19 standby effective logical", version: shared.POSTGRES_19, inRecovery: true,
-+			walLevel: "replica", effectiveWalLevel: "logical",
-+		},
-+		{
-+			name: "pg19 standby effective replica", version: shared.POSTGRES_19, inRecovery: true,
-+			walLevel: "logical", effectiveWalLevel: "replica",
-+			expectedErr: `effective_wal_level is "replica" on the standby, logical decoding must be enabled on the primary`,
-+		},
-+		{name: "pg20 primary replica", version: 200000, walLevel: "replica"},
-+		{
-+			name: "pg20 primary unknown level", version: 200000, walLevel: "future",
-+			expectedErr: `wal_level is "future", must be replica or logical`,
-+		},
-+		{
-+			name: "pg20 standby unknown level", version: 200000, inRecovery: true,
-+			walLevel: "future", effectiveWalLevel: "logical",
-+			expectedErr: `wal_level is "future", must be replica or logical`,
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			t.Parallel()
-+			err := checkWalLevel(tc.version, tc.inRecovery, tc.walLevel, tc.effectiveWalLevel)
-+			if tc.expectedErr == "" {
-+				require.NoError(t, err)
-+			} else {
-+				require.EqualError(t, err, tc.expectedErr)
-+			}
-+		})
-+	}
-+}
+@@ -1,4 +1,5 @@
+ 'use client';
++import { IsBigQueryPeer } from '@/app/mirrors/create/handlers';
+ import { FormatStatus } from '@/app/utils/flowstatus';
+ import MirrorActions from '@/components/MirrorActionsDropdown';
+ import { FlowStatus } from '@/grpc_generated/flow';
+@@ -60,7 +61,16 @@ export default function ViewMirror({
+           />
+         </div>
+         <CDCMirror
+-          syncStatusChild={<SyncStatus flowJobName={mirrorId} />}
++          syncStatusChild={
++            <SyncStatus
++              flowJobName={mirrorId}
++              // BigQuery sources have no per-batch CDC sync history to show
++              hideSyncHistory={
++                !!mirrorState.cdcStatus &&
++                IsBigQueryPeer(dBTypeFromJSON(mirrorState.cdcStatus.sourceType))
++              }
++            />
++          }
+           status={mirrorState}
+         />
+       </LayoutMain>
 ```
 
-**File**: `flow/e2e/pg.go` (modified, +65/-0)
+**File**: `ui/app/mirrors/[mirrorId]/cdc.tsx` (modified, +9/-0)
 ```diff
-@@ -3,6 +3,8 @@ package e2e
- import (
- 	"context"
- 	"fmt"
-+	"os"
-+	"strconv"
- 	"strings"
- 	"sync"
- 	"testing"
-@@ -11,6 +13,8 @@ import (
- 	tp "github.com/Shopify/toxiproxy/v2/client"
- 	"github.com/jackc/pgx/v5"
- 	"github.com/stretchr/testify/require"
-+	"github.com/testcontainers/testcontainers-go"
-+	"github.com/testcontainers/testcontainers-go/wait"
+@@ -8,6 +8,7 @@ import { ProgressCircle } from '@/lib/ProgressCircle';
+ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@radix-ui/react-tabs';
+ import styled from 'styled-components';
+ import CdcDetails from './cdcDetails';
++import QueryCdcStateTable from './queryCdcState';
+ import { SnapshotStatusTable } from './snapshot';
+ import { TabListStyle, TabsRootStyle } from './styles/tab.styles';
  
- 	"github.com/PeerDB-io/peerdb/flow/connectors"
- 	connpostgres "github.com/PeerDB-io/peerdb/flow/connectors/postgres"
-@@ -128,6 +132,67 @@ func SetupPostgres(t *testing.T, suffix string) (*PostgresSource, error) {
- 	return &PostgresSource{PostgresConnector: connector}, nil
- }
+@@ -30,6 +31,8 @@ export function CDCMirror({ status, syncStatusChild }: CDCMirrorStatusProps) {
+     setSelectedTab(index);
+   };
  
-+// SetupPostgresTestContainerSource starts an isolated Postgres for tests that need server settings
-+// the shared source can't have, and registers a peer for it. CI and Tilt pass POSTGRES_IMAGE so it
-+// runs the same version as the shared source.
-+func SetupPostgresTestContainerSource(t *testing.T, suffix string, serverArgs ...string) (*PostgresSource, *protos.Peer) {
-+	t.Helper()
-+	image := os.Getenv("POSTGRES_IMAGE")
-+	require.NotEmpty(t, image, "POSTGRES_IMAGE must be set")
++  const isQueryCdc = !!status.cdcStatus?.config?.bigqueryCdcConfig;
 +
-+	// These throwaway servers run alongside every other container on the machine, so keep their
-+	// resource usage low. serverArgs come last, so a test can override any of these.
-+	cmd := append([]string{
-+		"postgres",
-+		"-c", "shared_buffers=16MB",
-+		"-c", "max_connections=30",
-+		"-c", "fsync=off",
-+		"-c", "autovacuum=off",
-+	}, serverArgs...)
-+
-+	config := internal.GetAncillaryPostgresConfigFromEnv()
-+	ctr, err := testcontainers.GenericContainer(t.Context(), testcontainers.GenericContainerRequest{
-+		ContainerRequest: testcontainers.ContainerRequest{
-+			Image: image,
-+			Env: map[string]string{
-+				"POSTGRES_USER":     config.User,
-+				"POSTGRES_PASSWORD": config.Password,
-+				"POSTGRES_DB":       config.Database,
-+			},
-+			Cmd:          cmd,
-+			ExposedPorts: []string{"5432/tcp"},
-+			// the entrypoint starts a temporary server for initdb before the real one
-+			WaitingFor: wait.ForLog("database system is ready to accept connections").
-+				WithOccurrence(2).WithStartupTimeout(3 * time.Minute),
-+		},
-+		Started: true,
-+	})
-+	testcontainers.CleanupContainer(t, ctr, testcontainers.StopTimeout(30*time.Second))
-+	require.NoError(t, err)
-+	mappedPort, err := ctr.MappedPort(t.Context(), "5432/tcp")
-+	require.NoError(t, err)
-+	port, err := strconv.ParseUint(mappedPort.Port(), 10, 32)
-+	require.NoError(t, err)
-+
-+	// keep the env host: host.docker.internal reaches the published port from both the test
-+	// process and the flow containers
-+	config.Port = uint32(port)
-+	config.RequireTls = false
-+	config.RootCa = nil
-+
-+	connector, err := connpostgres.NewPostgresConnector(t.Context(), nil, config)
-+	require.NoError(t, err)
-+	require.NoError(t, setupPostgresSchema(t, connector.Conn(), suffix))
-+
-+	peer := &protos.Peer{
-+		Name:   "pg_tc_" + suffix,
-+		Type:   protos.DBType_POSTGRES,
-+		Config: &protos.Peer_PostgresConfig{PostgresConfig: config},
-+	}
-+	CreatePeer(t, peer)
-+	return &PostgresSource{PostgresConnector: connector}, peer
-+}
-+
- func (s *PostgresSource) Connector() connectors.Connector {
- 	return s.PostgresConnector
+   let snapshot = null;
+   if (status.cdcStatus?.snapshotStatus) {
+     snapshot = (
+@@ -60,6 +63,7 @@ export function CDCMirror({ status, syncStatusChild }: CDCMirrorStatusProps) {
+         </StyledTabTrigger>
+         <StyledTabTrigger value='1'>Sync Status</StyledTabTrigger>
+         <StyledTabTrigger value='2'>Initial Copy</StyledTabTrigger>
++        {isQueryCdc && <StyledTabTrigger value='3'>Query CDC</StyledTabTrigger>}
+       </TabsList>
+       <TabsContent className='TabsContent' value='0'>
+         <CdcDetails
+@@ -74,6 +78,11 @@ export function CDCMirror({ status, syncStatusChild }: CDCMirrorStatusProps) {
+       <TabsContent className='TabsContent' value='2'>
+         {snapshot}
+       </TabsContent>
++      {isQueryCdc && (
++        <TabsContent className='TabsContent' value='3'>
++          <QueryCdcStateTable flowJobName={status.flowJobName} />
++        </TabsContent>
++      )}
+     </Tabs>
+   );
  }
 ```
 
-**File**: `flow/e2e/postgres_clickhouse/clickhouse_test.go` (modified, +68/-0)
+**File**: `ui/app/mirrors/[mirrorId]/configValues.ts` (modified, +42/-1)
 ```diff
-@@ -3,12 +3,20 @@
- package postgres_clickhouse
- 
- import (
-+	"context"
-+	"fmt"
- 	"strings"
- 	"testing"
- 
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/status"
+@@ -1,9 +1,50 @@
+-import { FlowConnectionConfigs } from '@/grpc_generated/flow';
++import {
++  BigQueryReplicationMethod,
++  bigQueryReplicationMethodFromJSON,
++  FlowConnectionConfigs,
++} from '@/grpc_generated/flow';
 +
- 	e2e "github.com/PeerDB-io/peerdb/flow/e2e"
- 	"github.com/PeerDB-io/peerdb/flow/e2eshared"
-+	"github.com/PeerDB-io/peerdb/flow/generated/protos"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	"github.com/PeerDB-io/peerdb/flow/shared"
- )
++function bigqueryCdcValues(mirrorConfig: FlowConnectionConfigs | undefined) {
++  const bigqueryCdc = mirrorConfig?.bigqueryCdcConfig;
++  if (!bigqueryCdc) {
++    return [];
++  }
++  const queryCdc = bigqueryCdc.queryCdc;
++  const orDefault = (value: number | undefined, unit: string) =>
++    value ? `${value} ${unit}` : 'Default';
++  return [
++    {
++      value:
++        bigQueryReplicationMethodFromJSON(bigqueryCdc.replicationMethod) ===
++        BigQueryReplicationMethod.BIGQUERY_REPLICATION_METHOD_QUERY
++          ? 'Query'
++          : 'Events',
++      label: 'BigQuery Replication Method',
++    },
++    {
++      value: orDefault(queryCdc?.pullSyncParallelism, 'table(s)'),
++      label: 'Pull Sync Parallelism',
++    },
++    {
++      value: orDefault(queryCdc?.safetyLagSeconds, 'seconds'),
++      label: 'Safety Lag',
++    },
++    {
++      value: orDefault(queryCdc?.maxQueryWindowSeconds, 'seconds'),
++      label: 'Max Query Window',
++    },
++    {
++      value: queryCdc?.syncCron || 'Sync interval',
++      label: 'Sync Schedule',
++    },
++  ];
++}
  
- func TestPeerFlowE2ETestSuitePG_CH(t *testing.T) {
-@@ -28,3 +36,63 @@ func TestPeerFlowE2ETestSuitePG_CH_Cluster(t *testing.T) {
- 		return source, suffix, err
- 	}))
+ export default function MirrorValues(
+   mirrorConfig: FlowConnectionConfigs | undefined
+ ) {
+   return [
++    ...bigqueryCdcValues(mirrorConfig),
+     {
+       value: `${mirrorConfig?.maxBatchSize} rows`,
+       label: 'Pull Batch Size',
+```
+
+**File**: `ui/app/mirrors/[mirrorId]/edit/EditMirror.tsx` (modified, +105/-1)
+```diff
+@@ -4,8 +4,10 @@ import { TableMapRow } from '@/app/dto/MirrorsDTO';
+ import { notifyErr } from '@/app/utils/notify';
+ import ThemedToastContainer from '@/components/ThemedToastContainer';
+ import {
++  bigQueryReplicationMethodFromJSON,
+   CDCFlowConfigUpdate,
+   FlowStatus,
++  QueryCdcConfig,
+   TableMapping,
+ } from '@/grpc_generated/flow';
+ import {
+@@ -105,10 +107,47 @@ function configFromState(res: MirrorStatusResponse): CDCFlowConfigUpdate {
+       res.cdcStatus?.config?.snapshotNumTablesInParallel ||
+       defaultSnapshotNumTablesInParallel,
+     skipInitialSnapshotForTableAdditions: false,
+-    queryCdc: undefined,
++    // undefined leaves query CDC settings untouched (and is a no-op for mirrors without query CDC)
++    queryCdc: res.cdcStatus?.config?.bigqueryCdcConfig
++      ? {
++          pullSyncParallelism:
++            res.cdcStatus.config.bigqueryCdcConfig.queryCdc
++              ?.pullSyncParallelism ?? 0,
++          safetyLagSeconds:
++            res.cdcStatus.config.bigqueryCdcConfig.queryCdc?.safetyLagSeconds ??
++            0,
++          maxQueryWindowSeconds:
++            res.cdcStatus.config.bigqueryCdcConfig.queryCdc
++              ?.maxQueryWindowSeconds ?? 0,
++          syncCron:
++            res.cdcStatus.config.bigqueryCdcConfig.queryCdc?.syncCron ?? '',
++        }
++      : undefined,
+   };
  }
+ 
++const queryCdcFields: {
++  label: string;
++  key: Exclude<keyof QueryCdcConfig, 'syncCron'>;
++  tips: string;
++}[] = [
++  {
++    label: 'Pull Sync Parallelism',
++    key: 'pullSyncParallelism',
++    tips: 'Tables queried and staged at once. 0 uses the default.',
++  },
++  {
++    label: 'Safety Lag (Seconds)',
++    key: 'safetyLagSeconds',
++    tips: 'How far behind the source clock each poll window ends. 0 uses the default.',
++  },
++  {
++    label: 'Max Query Window (Seconds)',
++    key: 'maxQueryWindowSeconds',
++    tips: 'Longest time span of one poll query. 0 uses the default.',
++  },
++];
 +
-+// From PG19 a primary with wal_level=replica enables logical decoding when the first logical
-+// slot is created, so mirrors are accepted. Earlier versions must keep rejecting it.
-+func TestPG_CH_WalLevelReplica(t *testing.T) {
-+	t.Parallel()
-+	ctx := t.Context()
-+	suffix := "pgwal_" + strings.ToLower(common.RandomString(8))
-+	source, peer := e2e.SetupPostgresTestContainerSource(t, suffix, "-c", "wal_level=replica")
-+	s := e2e.SetupClickHouseSuite(t, false, func(*testing.T) (*e2e.PostgresSource, string, error) {
-+		return source, suffix, nil
-+	})(t)
-+	t.Cleanup(func() { s.Teardown(context.Background()) })
+ export default function EditMirror({
+   mirrorId,
+   mirrorStatePromise,
+@@ -323,6 +362,64 @@ export default function EditMirror({
+         }
+       />
+ 
++      {config.queryCdc &&
++        queryCdcFields.map(({ label, key, tips }) => (
++          <RowWithTextField
++            key={`query-cdc-${key}`}
++            label={<Label>{label}</Label>}
++            action={
++              <div style={fieldStyle} title={tips}>
++                <TextField
++                  variant='simple'
++                  type={'number'}
++                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
++                    setConfig({
++                      ...config,
++                      queryCdc: {
++                        ...config.queryCdc!,
++                        [key]: e.target.valueAsNumber,
++                      },
++                    })
++                  }
++                  value={
++                    Number.isNaN(config.queryCdc![key])
++                      ? ''
++                      : config.queryCdc![key]
++                  }
++                />
++              </div>
++            }
++          />
++        ))}
 +
-+	srcTable := e2e.AttachSchema(s, "wal_replica")
-+	require.NoError(t, source.Exec(ctx, fmt.Sprintf("CREATE TABLE %s (id INT PRIMARY KEY, val TEXT)", srcTable)))
-+	require.NoError(t, source.Exec(ctx, fmt.Sprintf("INSERT INTO %s VALUES (1, 'snapshot')", srcTable)))
++      {config.queryCdc && (
++        <RowWithTextField
++          key='query-cdc-syncCron'
++          label={<Label>{'Sync Schedule (Cron)'}</Label>}
++          action={
++            <div
++              style={fieldStyle}
++              title='5-field cron expression, e.g. "0 * * * *", in UTC unless prefixed with CRON_TZ=<zone>. Overrides the sync interval when set; empty polls every sync interval.'
++            >
++              <TextField
++                variant='simple'
++                placeholder='0 * * * *'
++                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
++                  setConfig({
++                    ...config,
++                    queryCdc: {
++                      ...config.queryCdc!,
++                      syncCron: e.target.value.trim(),
++                    },
++                  })
++                }
++                value={config.queryCdc.syncCron}
++              />
++            </div>
++          }
++        />
++      )}
 +
-+	connectionGen := e2e.FlowConnectionGenerationConfig{
-+		FlowJobName:      e2e.AddSuffix(s, "wal_replica"),
-+		TableNameMapping: map[string]string{srcTable: "wal_replica"},
-+		Destination:      s.Peer().Name,
-+	}
-+	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
-+	flowConnConfig.SourceName = peer.Name
-+	flowConnConfig.DoInitialSnapshot = true
+       <RowWithTextField
+         key={6}
+         label={<Label>{'Settings override'} </Label>}
+@@ -374,6 +471,13 @@ export default function EditMirror({
+         sourcePeerName={mirrorState.cdcStatus?.config?.sourceName ?? ''}
+         sourceType={mirrorState.cdcStatus?.sourceType}
+         peerType={mirrorState.cdcStatus?.destinationType}
++        bigqueryReplicationMethod={
++          mirrorState.cdcStatus?.config?.bigqueryCdcConfig
++            ? bigQueryReplicationMethodFromJSON(
++                mirrorState.cdcStatus.config.bigqueryCdcConfig.replicationMethod
++              )
++            : undefined
++        }
+         rows={rows}
+         setRows={setRows}
+         alreadySelectedTablesMapping={alreadySelectedTablesMapping}
+```
+
+**File**: `ui/app/mirrors/[mirrorId]/queryCdcState.tsx` (added, +144/-0)
+```diff
+@@ -0,0 +1,144 @@
++'use client';
++import TimeLabel from '@/components/TimeComponent';
++import {
++  GetQueryCDCReplicationStateResponse,
++  QueryCDCReplicationState,
++} from '@/grpc_generated/route';
++import { Button } from '@/lib/Button';
++import { Icon } from '@/lib/Icon';
++import { Label } from '@/lib/Label';
++import { SearchField } from '@/lib/SearchField';
++import { Table, TableCell, TableRow } from '@/lib/Table';
++import moment from 'moment';
++import { useEffect, useMemo, useState } from 'react';
++import { RowDataFormatter } from './rowsDisplay';
 +
-+	version, err := source.MajorVersion(ctx)
-+	require.NoError(t, err)
-+	client, err := e2e.NewApiClient()
-+	require.NoError(t, err)
-+	_, err = client.ValidateCDCMirror(ctx, &protos.CreateCDCFlowRequest{ConnectionConfigs: flowConnConfig})
-+	if version < shared.POSTGRES_19 {
-+		st, ok := status.FromError(err)
-+		require.True(t, ok)
-+		require.Equal(t, codes.FailedPrecondition, st.Code())
-+		require.Equal(t, "failed to validate source connector "+peer.Name+
-+			": failed to check replication permissions: wal_level is not logical", st.Message())
-+		return
-+	}
-+	require.NoError(t, err)
++function timeCell(time?: Date | string) {
++  return time ? (
++    <TimeLabel timeVal={moment(time).format('YYYY-MM-DD HH:mm:ss')} />
++  ) : (
++    'N/A'
++  );
++}
 +
-+	var effectiveWalLevel string
-+	require.NoError(t, source.Conn().QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel))
-+	require.Equal(t, "replica", effectiveWalLevel)
++export default function QueryCdcStateTable({
++  flowJobName,
++}: {
++  flowJobName: string;
++}) {
++  const [tables, setTables] = useState<QueryCDCReplicationState[]>();
++  const [error, setError] = useState<string>();
++  const [searchQuery, setSearchQuery] = useState('');
 +
-+	tc := e2e.NewTemporalClient(t)
-+	env := e2e.ExecutePeerflow(t, tc, flowConnConfig)
-+	e2e.SetupCDCFlowStatusQuery(t, env, flowConnConfig)
-+	e2e.EnvWaitForEqualTablesWithNames(env, s, "snapshot", "wal_replica", "wal_replica", "id,val")
++  const [refreshKey, setRefreshKey] = useState(0);
 +
-+	// creating the slot switched logical decoding on
-+	require.NoError(t, source.Conn().QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel))
-+	require.Equal(t, "logical", effectiveWalLevel)
++  useEffect(() => {
++    let cancelled = false;
++    fetch(
++      `/api/v1/mirrors/cdc/query_cdc_replication_state/${encodeURIComponent(flowJobName)}`,
++      { cache: 'no-store' }
++    )
++      .then(async (res) => {
++        if (!res.ok) {
++          throw new Error(res.statusText);
++        }
++        const body: GetQueryCDCReplicationStateResponse = await res.json();
++        if (!cancelled) {
++          setTables(body.tables ?? []);
++          setError(undefined);
++        }
++      })
++      .catch((err: any) => {
++        if (!cancelled) {
++          setError(err.message ?? 'Failed to load replication state');
++        }
++      });
++    return () => {
++      cancelled = true;
++    };
++  }, [flowJobName, refreshKey]);
 +
-+	e2e.EnvNoError(t, env, source.Exec(ctx, fmt.Sprintf("INSERT INTO %s VALUES (2, 'cdc')", srcTable)))
-+	e2e.EnvWaitForEqualTablesWithNames(env, s, "cdc", "wal_replica", "wal_replica", "id,val")
++  const shownTables = useMemo(() => {
++    const query = searchQuery.toLowerCase();
++    return (tables ?? [])
++      .filter((t) => t.sourceTableIdentifier.toLowerCase().includes(query))
++      .sort((a, b) =>
++        a.sourceTableIdentifier.localeCompare(b.sourceTableIdentifier)
++      );
++  }, [tables, searchQuery]);
 +
-+	env.Cancel(ctx)
-+	e2e.RequireEnvCanceled(t, env)
++  return (
++    <Table
++      title={<Label variant='headline'>Query CDC state</Label>}
++      toolbar={{
++        left: (
++          <Button
++            variant='normalBorderless'
++            onClick={() => setRefreshKey((k) => k + 1)}
++          >
++            <Icon name='refresh' />
++          </Button>
++        ),
++        right: (
++          <SearchField
++            placeholder='Search by table name'
++            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
++              setSearchQuery(e.target.value)
++            }
++          />
++        ),
++      }}
++      header={
++        <TableRow>
++          {[
++            'Source Table',
++            'Cursor',
++            'Last Attempt',
++            'Last Synced',
++            'Synced Batch',
++            'Last Normalized',
++            'Normalized Batch',
++            'Inserts',
++            'Updates',
++            'Deletes',
++          ].map((header) => (
++            <TableCell key={header} as='th'>
++              {header}
++            </TableCell>
++          ))}
++        </TableRow>
++      }
++    >
++      {error ? (
++        <TableRow>
++          <TableCell>
++            <Label colorName='lowContrast'>{error}</Label>
++          </TableCell>
++        </TableRow>
++      ) : (
++        shownTables.map((t) => (
++          <TableRow key={t.sourceTableIdentifier}>
++            <TableCell>
++              <Label>{t.sourceTableIdentifier}</Label>
++            </TableCell>
++            <TableCell>
++              <Label>{t.cursorText || 'N/A'}</Label>
++            </TableCell>
++            <TableCell>{timeCell(t.lastAttemptAt)}</TableCell>
++            <TableCell>{timeCell(t.lastSyncedAt)}</TableCell>
++            <TableCell>
++              <Label>{t.syncedBatchId}</Label>
++            </TableCell>
++            <TableCell>{timeCell(t.lastNormalizedAt)}</TableCell>
++            <TableCell>
++              <Label>{t.normalizedBatchId}</Label>
++            </TableCell>
++            <TableCell>{RowDataFormatter(t.insertsCount)}</TableCell>
++            <TableCell>{RowDataFormatter(t.updatesCount)}</TableCell>
++            <TableCell>{RowDataFormatter(t.deletesCount)}</TableCell>
++          </TableRow>
++        ))
++      )}
++    </Table>
++  );
 +}
 ```
 
-**File**: `flow/shared/postgres.go` (modified, +1/-0)
+**File**: `ui/app/mirrors/[mirrorId]/syncStatus.tsx` (modified, +25/-17)
 ```diff
-@@ -28,6 +28,7 @@ const (
- 	POSTGRES_15 PGVersion = 150000
- 	POSTGRES_16 PGVersion = 160000
- 	POSTGRES_17 PGVersion = 170000
-+	POSTGRES_19 PGVersion = 190000
- )
+@@ -10,9 +10,13 @@ import TableStats from './tableStats';
  
- // ConnectPostgres creates a connection with timestamp decoding in UTC.
+ type SyncStatusProps = {
+   flowJobName: string;
++  hideSyncHistory?: boolean;
+ };
+ 
+-export default function SyncStatus({ flowJobName }: SyncStatusProps) {
++export default function SyncStatus({
++  flowJobName,
++  hideSyncHistory,
++}: SyncStatusProps) {
+   const {
+     data: tableStats,
+     error,
+@@ -30,22 +34,26 @@ export default function SyncStatus({ flowJobName }: SyncStatusProps) {
+     tableStats?.tablesData && (
+       <div>
+         <RowsDisplay totalRowsData={tableStats.totalData} />
+-        <div
+-          style={{
+-            marginBlock: '2.5rem',
+-            display: 'grid',
+-            gridTemplateColumns: 'repeat(auto-fit, minmax(480px, 1fr))',
+-            gap: '2rem',
+-          }}
+-        >
+-          <div style={{ minWidth: 0 }}>
+-            <CdcGraph mirrorName={flowJobName} />
+-          </div>
+-          <div style={{ minWidth: 0 }}>
+-            <LagGraph mirrorName={flowJobName} />
+-          </div>
+-        </div>
+-        <SyncStatusTable mirrorName={flowJobName} />
++        {!hideSyncHistory && (
++          <>
++            <div
++              style={{
++                marginBlock: '2.5rem',
++                display: 'grid',
++                gridTemplateColumns: 'repeat(auto-fit, minmax(480px, 1fr))',
++                gap: '2rem',
++              }}
++            >
++              <div style={{ minWidth: 0 }}>
++                <CdcGraph mirrorName={flowJobName} />
++              </div>
++              <div style={{ minWidth: 0 }}>
++                <LagGraph mirrorName={flowJobName} />
++              </div>
++            </div>
++            <SyncStatusTable mirrorName={flowJobName} />
++          </>
++        )}
+         <TableStats tableSyncs={tableStats.tablesData} />
+       </div>
+     )
+```
+
+**File**: `ui/app/mirrors/create/CreateMirrors.tsx` (modified, +22/-10)
+```diff
+@@ -27,6 +27,8 @@ import {
+   handleCreateCDC,
+   handleCreateQRep,
+   handleValidateCDC,
++  IsBigQueryPeer,
++  IsClickHousePeer,
+ } from './handlers';
+ import { cdcSettings } from './helpers/cdc';
+ import {
+@@ -87,6 +89,12 @@ export default function CreateMirrors({ peersPromise }: CreateMirrorsProps) {
+   const [qrepQuery, setQrepQuery] = useState<string>(QRepQueryTemplate);
+   const [nameValidityMessage, setNameValidityMessage] = useState<string>('');
+ 
++  // BigQuery CDC has no streaming pull, so only the ClickHouse query CDC sync path can consume it
++  const bigqueryCdcNeedsClickHouse =
++    mirrorType === MirrorType.CDC &&
++    IsBigQueryPeer(sourceType) &&
++    !cdcConfig.initialSnapshotOnly;
++
+   const setSourcePeer = useCallback((peer: SingleValue<PeerListItem>) => {
+     if (!peer) return;
+     setQrepConfig((curr) => ({
+@@ -99,13 +107,13 @@ export default function CreateMirrors({ peersPromise }: CreateMirrorsProps) {
+     }));
+     setSourceType(peer.type);
+ 
+-    const typeDefaults = cdcSourceDefaults[peer.type];
+-    if (typeDefaults) {
+-      setCdcConfig((curr) => ({
+-        ...curr,
+-        ...typeDefaults,
+-      }));
+-    }
++    // bigqueryCdcConfig presence is what marks a mirror as BigQuery CDC, so drop it
++    // when moving to another source type
++    setCdcConfig((curr) => ({
++      ...curr,
++      bigqueryCdcConfig: undefined,
++      ...cdcSourceDefaults[peer.type],
++    }));
+   }, []);
+ 
+   const setDestinationPeer = useCallback((peer: SingleValue<PeerListItem>) => {
+@@ -214,9 +222,13 @@ export default function CreateMirrors({ peersPromise }: CreateMirrorsProps) {
+                         peerEnd === 'src' ? setSourcePeer : setDestinationPeer
+                       }
+                       options={
+-                        (peerEnd === 'src'
+-                          ? peers.sourceItems
+-                          : peers.destinationItems) ?? []
++                        peerEnd === 'src'
++                          ? (peers.sourceItems ?? [])
++                          : (peers.destinationItems ?? []).filter(
++                              (peer) =>
++                                !bigqueryCdcNeedsClickHouse ||
++                                IsClickHousePeer(peer.type)
++                            )
+                       }
+                       getOptionValue={getPeerValue}
+                       formatOptionLabel={getPeerLabel}
 ```
 
 #### Recent Merged Pull Requests:
@@ -2542,53 +2533,56 @@ Co-authored-by: Amogh Bharadwaj <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Move the wal_level check to flow/pkg/postgres
+## X. ui): BigQuery CDC in create, edit and status views
 
 **RULE**:
-When implementing operations in `flow/connectors/postgres/validate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/cmd/validate_mirror.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e576a024`: Move the wal_level check to flow/pkg/postgres. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7259ca8e`: ui): BigQuery CDC in create, edit and status views. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/validate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/cmd/validate_mirror.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if err := pkg_pg.CheckWalLevel(ctx, c.conn); err != nil {
+	if apiErr := h.checkBigQueryCDCDestination(ctx, connectionConfigs); apiErr != nil {
+		return nil, apiErr
+	}
+
+// checkBigQueryCDCDestination rejects BigQuery CDC mirrors whose destination is not ClickHouse:
+// BigQuery has no streaming PullRecords, so only the query CDC sync path (ClickHouse) can consume it.
+// Snapshot-only mirrors never reach the CDC path and are unaffected (do_initial_snapshot=false with
+// initial_snapshot_only=true is already rejected earlier in validateCDCMirrorImpl).
+func (h *FlowRequestHandler) checkBigQueryCDCDestination(
+	ctx context.Context, cfg *protos.FlowConnectionConfigsCore,
+) APIError {
+	if cfg.GetBigqueryCdcConfig() == nil || cfg.InitialSnapshotOnly {
+		return nil
+	}
+
+	dstType, err := connectors.LoadPeerType(ctx, h.pool, cfg.DestinationName)
+	if err != nil {
+		return NewInternalApiError(fmt.Errorf("failed to load destination peer %s: %w", cfg.DestinationName, err))
+	}
+	if dstType != protos.DBType_CLICKHOUSE {
+		return NewInvalidArgumentApiError(
+			fmt.Errorf("BigQuery CDC requires a ClickHouse destination, but %s is %s", cfg.DestinationName, dstType))
+	}
+	return nil
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	var walLevel string
-	if err := c.conn.QueryRow(ctx, "SHOW wal_level").Scan(&walLevel); err != nil {
-		return err
-	}
-	var effectiveWalLevel string
-	if serverVersion >= shared.POSTGRES_19 && inRecovery {
-		if err := c.conn.QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel); err != nil {
-			return err
-		}
-	}
-	if err := checkWalLevel(serverVersion, inRecovery, walLevel, effectiveWalLevel); err != nil {
-// From PG19 a primary with wal_level=replica enables logical decoding on the first logical slot,
-// and a standby can decode only once its primary has.
-func checkWalLevel(serverVersion shared.PGVersion, inRecovery bool, walLevel string, effectiveWalLevel string) error {
-	pg19AndAbove := serverVersion >= shared.POSTGRES_19
-	switch {
-	case !pg19AndAbove && walLevel != "logical":
-		return errors.New("wal_level is not logical")
-	case pg19AndAbove && inRecovery && effectiveWalLevel != "logical":
-		return fmt.Errorf("effective_wal_level is %q on the standby, logical decoding must be enabled on the primary", effectiveWalLevel)
-	case pg19AndAbove && walLevel != "replica" && walLevel != "logical":
-		return fmt.Errorf("wal_level is %q, must be replica or logical", walLevel)
-	defa
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e576a024` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7259ca8e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

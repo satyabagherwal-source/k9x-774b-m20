@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T07:54:31.181Z",
-  "total_cycles_completed": 14783,
-  "total_learnings_persisted": 14783,
-  "total_rules_promoted": 12951,
+  "last_updated": "2026-12-03T08:06:34.198Z",
+  "total_cycles_completed": 14785,
+  "total_learnings_persisted": 14785,
+  "total_rules_promoted": 12953,
   "history": [
-    {
-      "timestamp": "2026-12-02T14:35:02.396Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T14:38:46.676Z",
-      "repository": "LibreChat-AI/LibreChat",
-      "learningId": "learn-github-librechat-ai-librechat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T14:47:37.714Z",
       "repository": "Automattic/harper",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T07:54:31.181Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T08:06:26.904Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T08:06:34.198Z",
+      "repository": "vitejs/vite",
+      "learningId": "learn-github-vitejs-vite",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

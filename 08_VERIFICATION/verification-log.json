@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-XX44",
-    "timestamp": "2026-12-01T18:22:20.644Z",
-    "repository": "neuron-core/neuron-ai",
-    "learningId": "learn-github-neuron-core-neuron-ai",
-    "contentHash": "603e19d56b3ddd6316d372143ee5a2398da7b940788d2f9e55b735c7f42b1f1a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-AZOG",
-    "timestamp": "2026-12-01T18:32:30.496Z",
-    "repository": "Cloudflare/clef-flash",
-    "learningId": "learn-huggingface-cloudflare-clef-flash",
-    "contentHash": "58b04db353a98432fc824912a47f8fc080cb6af28fa1d630a6e66c87b19e0ba3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-B595",
     "timestamp": "2026-12-01T18:32:37.721Z",
     "repository": "aws-amplify/amplify-js",
@@ -7490,6 +7460,36 @@
     "repository": "infiniflow/infinity",
     "learningId": "learn-github-infiniflow-infinity",
     "contentHash": "8b87f158c296289b74438836587b7c851b22705151c50b43ede1a390af65bbce",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-TKR0",
+    "timestamp": "2026-12-03T08:06:26.892Z",
+    "repository": "PeerDB-io/peerdb",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "aab29a79225c005d092d13cf27941bcdab96cfff0922bebd28af9b2861aa8627",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-TQDM",
+    "timestamp": "2026-12-03T08:06:34.186Z",
+    "repository": "vitejs/vite",
+    "learningId": "learn-github-vitejs-vite",
+    "contentHash": "b437c23f8228f8a87bcffe113ad6c1862fdf0e4efc8e4ffdb4e35adcdc416f49",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

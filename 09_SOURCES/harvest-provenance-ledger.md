@@ -15632,3 +15632,5 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `467b8673` | Multi-dimensional audit evidence | 2026-12-03T07:54:29.774Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `62e00ca0` | Multi-dimensional audit evidence | 2026-12-03T07:54:31.176Z |
 | `learn-dom-k-6331d64d` | `project://solidjs-solid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/solidjs-solid-learnings.md` | 2026-12-03T07:55:04.391Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `7259ca8e` | Multi-dimensional audit evidence | 2026-12-03T08:06:26.897Z |
+| `learn-github-vitejs-vite` | `https://github.com/vitejs/vite` | `c126c33a` | Multi-dimensional audit evidence | 2026-12-03T08:06:34.191Z |
