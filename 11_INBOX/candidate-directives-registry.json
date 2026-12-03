@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T08:54:54.905Z",
+  "last_updated": "2026-12-03T09:06:07.111Z",
   "directives": [
     {
       "id": "CD-001",
@@ -99590,6 +99590,66 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D5140C-bump-version-number.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-Y9KL",
+      "directive_title": "scrolling when hidden",
+      "source_repo": "zenbu-labs-terminal-browser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y9KL-scrolling-when-hidden.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YAEA",
+      "directive_title": "panic on re-exported string literal export names",
+      "source_repo": "parcel-bundler-parcel-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YAEA-panic-on-re-exported-string-literal-export-names.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YB9F",
+      "directive_title": "Bump 3.1.3 to build 33",
+      "source_repo": "rafsoh-dimeapp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YB9F-bump-3-1-3-to-build-33.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-9CCC94",
+      "directive_title": "scrolling when hidden",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zenbu-labs-terminal-browser",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9CCC94-scrolling-when-hidden.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-3085C7",
+      "directive_title": "panic on re-exported string literal export names",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "parcel-bundler-parcel",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3085C7-panic-on-re-exported-string-literal-expo.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-0A6B8B",
+      "directive_title": "Bump 3.1.3 to build 33",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rafsoh-dimeapp",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0A6B8B-bump-3-1-3-to-build-33.md",
       "staged_date": "2026-12-03"
     }
   ]

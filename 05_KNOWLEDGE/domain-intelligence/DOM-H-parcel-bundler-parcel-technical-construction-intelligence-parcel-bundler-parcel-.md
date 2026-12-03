@@ -4,24 +4,24 @@
 {
   "source_repository": "parcel-bundler/parcel",
   "source_url": "https://github.com/parcel-bundler/parcel",
-  "source_version": "346bc724",
+  "source_version": "8965c1fd",
   "license": "MIT",
-  "timestamp": "2026-11-28T09:05:05.254Z",
+  "timestamp": "2026-12-03T09:05:58.021Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-parcel-bundler-parcel",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [parcel-bundler/parcel](https://github.com/parcel-bundler/parcel) (Revision: `346bc724`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T09:05:05.254Z`  
+> **Provenance**: Harvested from [parcel-bundler/parcel](https://github.com/parcel-bundler/parcel) (Revision: `8965c1fd`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T09:05:58.021Z`  
 > **Learning ID**: `learn-github-parcel-bundler-parcel`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from parcel-bundler/parcel:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/parcel-bundler-parcel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/parcel-bundler/parcel](https://github.com/parcel-bundler/parcel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T09:04:55.674Z  
+> **Harvest Timestamp**: 2026-12-03T09:05:56.339Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The zero configuration build tool for the web. 📦🚀
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 44032 stars
+- **Stars / Engagement**: 44039 stars
 
 ---
 
@@ -83,7 +83,7 @@ pub struct Asset {
   pub symbols: AssetSymbols,
 }
 
-#[derive(Hash, PartialEq, Eq, Clone, Debug)]
+#[derive(PartialEq, Eq, Clone, Debug)]
 pub struct AssetKey {
   pub loc: SourceLocation,
   pub ty: AssetType,
@@ -91,6 +91,18 @@ pub struct AssetKey {
   pub pipeline: Option<hstr::Atom>,
   pub bundle_behavior: BundleBehavior,
   pub unique_key: Option<Arc<str>>,
+}
+
+impl std::hash::Hash for AssetKey {
+  fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+    // The target is left out: hashing one is far more expensive than the rest of the key, and
+    // very few assets differ only by target, so it is left to the equality check.
+    self.loc.hash(state);
+    self.ty.hash(state);
+    self.pipeline.hash(state);
+    self.bundle_behavior.hash(state);
+    self.unique_key.hash(state);
+  }
 }
 
 impl Asset {
@@ -383,21 +395,7 @@ bitflags! {
     const IS_HTML_ATTR = 1 << 10;
     const IS_HTML_TAG = 1 << 11;
     const IS_ESM = 1 << 12;
-    const AUTOMATIC_JSX_RUNTIME = 1 << 13;
-    /// The module contains top-level await, so it evaluates asynchronously.
-    const HAS_TOP_LEVEL_AWAIT = 1 << 14;
-  }
-}
-
-impl_bitflags_serde!(AssetFlags);
-
-#[derive(Debug, Clone, Default, Serialize)]
-pub struct AssetSymbols {
-  pub used_namespace: bool,
-  pub imports: Vec<ImportedSymbol>,
-  pub exports: Vec<LocalSymbol>,
-  pub indirect: Vec<IndirectSymbol>,
-  pub star: Vec<StarSymbol>,
+    const A
 ```
 
 ### Core Architecture Module: `crates/core/src/asset_graph.rs`
@@ -409,14 +407,16 @@ use std::{
 };
 
 use fixedbitset::FixedBitSet;
+use rayon::prelude::*;
+use rustc_hash::FxHashSet;
 use serde::Serialize;
 
 use crate::{
-  Asset, AssetFlags, AssetKey, AssetRequest, AssetRequestKey, AssetType, BundleBehavior, CodeFrame,
-  Dependency, DependencyFlags, DependencyResolution, Diagnostic, DiagnosticList,
-  DiagnosticSeverity, Entry, Environment, EnvironmentFlags, FileContent, ImportType,
-  InvalidationMap, LogLevel, ParcelOptions, PathId, Priority, SourceLocation, SymbolName,
-  SymbolResolution,
+  Asset, AssetFlags, AssetIds, AssetKey, AssetRequest, AssetRequestKey, AssetType, BuildMode,
+  BundleBehavior, CodeFrame, Dependency, DependencyFlags, DependencyResolution, Diagnostic,
+  DiagnosticList, DiagnosticSeverity, Entry, Environment, EnvironmentFlags, FileContent,
+  ImportType, InvalidationMap, LogLevel, ParcelOptions, PathId, Priority, SourceLocation,
+  SpecifierType, SymbolName, SymbolResolution,
   config::ParcelConfig,
   request::{RequestResult, TransformQueue},
 };
@@ -469,6 +469,10 @@ pub struct AssetNode {
   pub pending_symbols: Vec<SymbolName>,
   pub requested: bool,
   pub asset: Option<AssetIndex>,
+  /// Whether the build loads the asset: it is an entry, has side effects or is loaded
+  /// asynchronously, or symbols are resolved through it. An asset transformed for an earlier
+  /// build may no longer be, e.g. when the only exports that used it aren't requested anymore.
+  pub loaded: bool,
 }
 
 impl AssetNode {
@@ -482,6 +486,7 @@ impl AssetNode {
       pending_symbols,
       requested,
       asset: None,
+      loaded: false,
     }
   }
 
@@ -541,6 +546,7 @@ impl AssetNode {
       pending_symbols: Vec::new(),
       requested: true,
       asset: Some(asset_index),
+      loaded: true,
     }
   }
 }
@@ -550,6 +556,9 @@ pub struct AssetGraph<'a> {
   pub asset_nodes: Cow<'a, [AssetNode]>,
   pub assets: Cow<'a, [Asset]>,
   pub entries: Cow<'a, [Entry]>,
+  /// Each asset's id in packaged output, kept by `AssetGraphBuilder` so that ids stay the same
+  /// across incremental builds.
+  pub asset_ids: Cow<'a, AssetIds>,
 }
 
 #[derive(Debug, Clone)]
@@ -572,6 +581,9 @@ pub struct AssetGraphBuilder {
   /// The asset graph nodes, monotonically growing across builds.
   asset_nodes: Vec<AssetNode>,
   assets: Vec<Asset>,
+  /// The id of each asset in `assets` as of the last successful build. Never changed once
+  /// assigned (see `AssetIds`).
+  asset_ids: AssetIds,
   assets_by_key: HashMap<AssetKey, AssetIndex>,
   /// Deduplication map: stable request identity (everything but content) → slot index
   /// in `asset_nodes`.
@@ -596,6 +608,7 @@ impl AssetGraphBuilder {
     AssetGraphBuilder {
       asset_nodes: Vec::new(),
       assets: Vec::new(),
+      asset_ids: AssetIds::default(),
       assets_by_key: HashMap::new(),
       nodes_by_request: HashMap::new(),
       invalidation_map: InvalidationMap::default(),
@@ -614,7 +627,7 @@ impl AssetGraphBuilder {
     changed: &[PathId],
     created: &[PathId],
     deleted: &[PathId],
-  ) -> HashSet<AssetNodeIndex> {
+  ) -> FxHashSet<AssetNodeIndex> {
     let affected = self.invalidation_map.invalidate(changed, created, deleted);
 
     for node_index in &affected {
@@ -696,24 +709,344 @@ impl AssetGraphBuilder {
     let mut missing_symbols = Vec::new();
     // Importers whose symbols resolve to a different asset or name than in the previous build.
     // When the graph is derived more than once, a difference in any derivation is recorded,
-    // which may over-report but never misses a change from the previous build.
-    let mut resolutions_changed = FixedBitSet::new();
-    loop {
-      while let Some(request_result) = queue.receive() {
-        match request_result {
-          RequestResult::Transform(transform_result) => {
-            // Discard results that were superseded while in flight: if the node's request
-            // was replaced with new content after this transform was queued, a newer
-            // transform for the same node is pending and this result is stale.
-            if !self.asset_nodes[transform_result.index.index()]
-              .is_current_request(&transform_result.req)
-            {
-              continue;
-            }
+    // which may over-report but never misses a change from 
+```
 
-            // Always record invalidations, even when the transform errored.
-            self
-              .inva
+### Core Architecture Module: `crates/core/src/asset_ids.rs`
+```
+use rustc_hash::FxHashMap;
+
+use crate::AssetIndex;
+
+/// The shortest id an asset gets.
+const MIN_LEN: u8 = 4;
+/// Enough base62 digits for any `u64`, so two distinct hashes always differ by this length.
+const MAX_LEN: u8 = 11;
+
+pub(super) const ALPHABET: &[u8; 62] =
+  b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const PREFIX_SPACE: u64 = 62u64.pow(4);
+
+// Two base62 digits in output order.
+static PAIRS: [[u8; 2]; 62 * 62] = {
+  let mut pairs = [[0; 2]; 62 * 62];
+  let mut i = 0;
+  while i < pairs.len() {
+    pairs[i] = [ALPHABET[i % 62], ALPHABET[i / 62]];
+    i += 1;
+  }
+  pairs
+};
+
+/// Each asset's id in packaged output: a short base62 prefix (least significant digit first) of
+/// its stable hash (`Asset::id_u64`), which every reference to the asset repeats.
+#[derive(Debug, Clone, Default)]
+pub struct AssetIds {
+  /// Every id, concatenated.
+  strings: String,
+  /// Each asset's id within `strings`, by asset index.
+  end: Vec<usize>,
+}
+
+impl AssetIds {
+  /// The number of assets with an id. Assets are indexed in the order they were added.
+  pub fn len(&self) -> usize {
+    self.end.len()
+  }
+
+  pub fn is_empty(&self) -> bool {
+    self.end.is_empty()
+  }
+
+  /// The id of an asset, which must have one.
+  pub fn get(&self, asset: AssetIndex) -> &str {
+    let start = if asset.index() > 0 {
+      self.end[asset.index() - 1]
+    } else {
+      0
+    };
+    let end = self.end[asset.index()];
+    &self.strings[start..end]
+  }
+
+  pub fn assign_short(&mut self, hashes: Vec<u64>) {
+    let (strings, end) = short_ids(&hashes);
+    self.strings = strings;
+    self.end = end;
+  }
+
+  /// Assigns full ids to the next assets. Only used in development.
+  pub fn extend(&mut self, hashes: Vec<u64>) {
+    if hashes.is_empty() {
+      return;
+    }
+
+    self.strings.reserve(hashes.len() * MAX_LEN as usize);
+    for hash in hashes {
+      let encoded = full_id(hash);
+      // SAFETY: alphabet is ascii.
+      self
+        .strings
+        .push_str(unsafe { std::str::from_utf8_unchecked(&encoded) });
+      self.end.push(self.strings.len());
+    }
+  }
+}
+
+/// Encodes an id as eleven ASCII base62 digits, least significant digit first.
+fn full_id(mut id: u64) -> [u8; MAX_LEN as usize] {
+  std::array::from_fn(|_| {
+    let digit = ALPHABET[(id % 62) as usize];
+    id /= 62;
+    digit
+  })
+}
+
+/// The shortest distinguishing little-endian base62 prefix of each id, with a minimum of four
+/// digits. Equal ids get the same prefix. The ranges are in input order, and adding an id
+/// only lengthens existing ids that share its prefix.
+fn short_ids(ids: &[u64]) -> (String, Vec<usize>) {
+  let mut candidates = collision_candidates(&ids);
+  let extra = extend_prefixes(&mut candidates);
+  let mut strings = Vec::with_capacity(4 * ids.len() + extra);
+  let mut end = Vec::with_capacity(ids.len());
+  // Write the fixed-width part in runs, then append the extra digits at each collision.
+  let mut start = 0;
+  for Candidate { index, len, .. } in candidates {
+    if len == MIN_LEN {
+      continue;
+    }
+    append_prefixes(&ids[start..=index], &mut strings, &mut end);
+    let mut suffix = ids[index] / PREFIX_SPACE;
+    for _ in MIN_LEN..len {
+      strings.push(ALPHABET[(suffix % 62) as usize]);
+      suffix /= 62;
+    }
+    end[index] = strings.len();
+    start = index + 1;
+  }
+  append_prefixes(&ids[start..], &mut strings, &mut end);
+  (
+    // SAFETY: The alphabet is ASCII.
+    unsafe { String::from_utf8_unchecked(strings) },
+    end,
+  )
+}
+
+fn prefix_bytes(id: u64) -> [u8; 4] {
+  let prefix = (id % PREFIX_SPACE) as usize;
+  let [a, b] = PAIRS[prefix % (62 * 62)];
+  let [c, d] = PAIRS[prefix / (62 * 62)];
+  [a, b, c, d]
+}
+
+fn append_prefixes(ids: &[u64], strings: &mut Vec<u8>, end: &mut Vec<usize>) {
+  let start = strings.len();
+  end.extend((0..ids.len()).map(|i| start + 4 * i + 4));
+  strings.extend(ids.iter().flat_map(|&id| prefix_bytes(id)));
+}
+
+struct Candidate {
+  index: usize,
+  prefix: u64,
+  suffix: u64,
+  len: u8,
+}
+
+fn collision_candidates(ids: &[u64]) -> Vec<Candidate> {
+  // Fold the four-digit prefix space into a smaller bitmap for small graphs. Unrelated prefixes
+  // can land in the same bucket, but only a bucket hit needs an exact comparison.
+  let words = ids
+    .len()
+    .min((PREFIX_SPACE as usize).div_ceil(64))
+    .next_power_of_two();
+  let mut bits = vec![0u64; 2 * words];
+  let (seen, repeated) = bits.split_at_mut(words);
+  let bucket = |id: u64| {
+    let prefix = (id % PREFIX_SPACE) as usize;
+    ((prefix >> 6) & (words - 1), 1u64 << (prefix & 63))
+  };
+  let mut hits = 0;
+  for &id in ids {
+    let (word, bit) = bucket(id);
+    if seen[word] & bit != 0 {
+      repeated[word] |= bit;
+      hits += 1;
+    }
+    seen[word] |= bit;
+  }
+
+  if hits == 0 {
+    return Vec::new();
+  }
+  // Each hit accounts for itself and at most one earlier id in its bucket.
+  let mut candidates = Vec::with_capacity((2 * hits).min(ids.len()));
+  for (index, &id) in ids.iter().enumerate() {
+    let (word, bit) = bucket(id);
+    if repeated[word] & bit != 0 {
+      candidates.push(Candidate {
+        index,
+        prefix: id % PREFIX_SPACE,
+        suffix: id / PREFIX_SPACE,
+        len: 4,
+      });
+    }
+  }
+  candidates
+}
+
+// Check one more digit only for prefixes shared by distinct ids. A representative suffix
+// always fits in fewer than 64 bits once the first four digits have been stripped.
+fn extend_prefixes(candidates: &mut [Candidate]) -> usize {
+  const AMBIGUOUS: u64 = u64::MAX;
+  let mut witnesses = FxHashMap::with_capacity_and_hasher(candidates.len(), Default::default());
+  let mut extra = 0;
+  for len in MIN_LEN..MAX_LEN {
+    witnesses.clear();
+    for candidate in candidates.iter().filter(|c| c.len == len) {
+      let witness = witnesses
+        .entry(candidate.prefix)
+        .or_insert(candidate.suffix);
+      if *witness != candidate.suffix {
+        *witness = AMBIGUOUS;
+      }
+    }
+    let mut extended = 0;
+    for candidate in candidates.iter_mut().filter(|c| c.len == len) {
+      if witnesses[&candidate.prefix] == AMBIGUOUS {
+        candidate.len += 1;
+        if candidate.len < MAX_LEN {
+          candidate.prefix = candidate.prefix * 62 + candidate.suffix % 62;
+          candidate.suffix /= 62;
+        }
+        extended += 1;
+      }
+    }
+    if extended == 0 {
+      break;
+    }
+    extra += extended;
+  }
+  extra
+}
+
+#[cfg(test)]
+mod test {
+  use super::{full_id, short_ids};
+
+  #[test]
+  fn short_ids_match_pairwise_prefix_comparison() {
+    const ALPHABET: &[u8; 62] = b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    let mut ids = vec![0, u64::MAX, 0, u64::MAX, 1, 1 + (1 << 18)];
+    // Force every possible distinguishing length, including eleven digits, with
+    // duplicates on both sides of the collision and zero padding at the high end.
+    for len in 4..=10 {
+      let step = 62u64.pow(len);
+      ids.extend([step, u64::MAX - step, step, u64::MAX - step]);
+    }
+    for i in 0..128u64 {
+      let hash = xxhash_rust::xxh3::xxh3_64(&i.to_le_bytes());
+      ids.push(hash);
+      ids.push(hash / 62u64.pow(6) * 62u64.pow(6));
+    }
+
+    let encoded: Vec<String> = ids
+      .iter()
+      .copied()
+      .map(|mut id| {
+        (0..11)
+          .map(|_| {
+            let digit = ALPHABET[(id % 62) as usize];
+            id /= 62;
+            char::from(digit)
+          })
+          .collect()
+      })
+      .collect();
+
+    for (&id, expected) in ids.iter().zip(&encoded) {
+      assert_eq!(full_id(id).as_slice(), expected.as_bytes());
+    }
+
+    for size in [0, 1, 2, 6, ids.len()] {
+      let (strings, end) = short_ids(&ids[..size]);
+      assert_eq!(end.len(), size);
+      let mut offset = 0;
+      for (id, end) in encoded[..size].iter().zip(&end) {
+        let len = (4..=11)
+          .find(|&len| {
+            encoded[..size]
+              .iter()
+              .all(|other| other == id || other[..len] != id[..len])
+          })
+          .unwrap();
+        assert_eq!(*end, offset + len);
+        assert_eq!(&strings[offset..*end], &id[..len]);
+        offset += len;
+      }
+      assert_eq!(strings.len(), offset);
+    }
+  }
+
+  #[test]
+  fn short_ids_extend_shared_prefixes() {
+    let base = 5 + 7 * 62 + 11 * 62u64.pow(2) + 13 * 62u64.pow(3);
+    let ids = [
+      base,
+      // Shares 4 digits with `base`.
+      base + 62u64.pow(4),
+      // Shares 5 digits with `base`.
+      base + 62u64.pow(5),
+      1,
+      // A duplicate asset.
+      1,
+    ];
+    let (string, end) = short_ids(&ids);
+    let mut offset = 0;
+    let short: Vec<&str> = end
+      .into_iter()
+      .map(|end| {
+        let res = &string[offset..end];
+        offset = end;
+        res
+      })
+      .collect();
+    assert_eq!(short, ["57bd00", "57bd1", "57bd01", "1000", "1000"]);
+  }
+
+  #[test]
+  fn short_ids_dont_depend_on_order() {
+    let ids: Vec<u64> = (0..2000u64)
+      .map(|i| i.wrapping_mul(0x9e3779b97f4a7c15) % 62u64.pow(5))
+      .collect();
+    let (string, end) = short_ids(&ids);
+    let mut offset = 0;
+    let short: Vec<&str> = end
+      .into_iter()
+      .map(|end| {
+        let res = &string[offset..end];
+        offset = end;
+        res
+      })
+      .collect();
+    let reversed: Vec<u64> = ids.iter().rev().copied().collect();
+    let (string, end) = short_ids(&reversed);
+    let mut offset = 0;
+    let mut reversed_short: Vec<&str> = end
+      .into_iter()
+      .map(|end| {
+        let res = &string[offset..end];
+        offset = end;
+        res
+      })
+      .collect();
+    reversed_short.reverse();
+    assert_eq!(short, reversed_short);
+    let unique: std::collections::HashSet<_> = short.iter().collect();
+    assert_eq!(unique.len(), ids.len());
+  }
+}
+
 ```
 
 ### Core Architecture Module: `crates/core/src/bundle.rs`
@@ -1157,10 +1490,10 @@ pub struct BundleGraph<'a> {
   bundle_indices: OnceLock<HashMap<u64, u32>>,
   /// Each bundle's `context_closure`, computed on first use. Indexed by bundle index.
   context_closures: OnceLock<Vec<OnceLock<Box<[usize]>>>>,
-  /// Each asset's `Asset::id_u64` relative to the project root the cache was created for, computed
-  /// on first use. Indexed by asset index.
-  asset_ids: OnceLock<(PathId, Box<[OnceLock<u64>]>)>,
   bundle_environments: OnceLock<BundleEnvironments>,
+  /// Assets that something outside the one bundle containing them may refer to by id (see
+  /// `is_bundle_private`), computed on first use.
+  externally_referenced: OnceLock<FixedBitSet>,
 }
 
 impl<'a> BundleGraph<'a> {
@@ -1181,32 +1514,81 @@ impl<'a> BundleGraph<'a> {
       asset_bundle_targets: OnceLock::new(),
       bundle_indices: OnceLock::new(),
       context_closures: OnceLock::new(),
-      asset_ids: OnceLock::new(),
       bundle_environments: OnceLock::new(),
+      externally_referenced: OnceLock::new(),
     }
   }
 
-  /// The asset's stable id (`Asset::id`), cached since packaging needs it for every reference.
-  pub fn asset_id(&self, asset: AssetIndex) -> String {
-    format!("{:016x}", self.asset_id_u64(asset))
+  /// Whether nothing outside the one bundle that contains `asset` refers to it by id: no other
+  /// bundle contains it or depends on it (directly, or through an import symbol resolved to it),
+  /// no runtime runs it as an entry, no loader or internalized import requires it, and it doesn't
+  /// evaluate asynchronously (the async module evaluator requires modules by id). Packagers may
+  /// then refer to it by an index local to the bundle.
+  pub fn is_bundle_private(&self, asset: AssetIndex) -> bool {
+    !self
+      .externally_referenced
+      .get_or_init(|| self.compute_externally_referenced())
+      .contains(asset.index())
   }
 
-  /// The asset's stable id as a number (`Asset::id_u64`), cached.
-  pub fn asset_id_u64(&self, asset: AssetIndex) -> u64 {
-    let compute = || self.asset_graph.asset(asset).id_u64(&self.project_root);
-    let (root, ids) = self.asset_ids.get_or_init(|| {
-      (
-        self.project_root,
-        (0..self.asset_graph.assets.len())
-          .map(|_| OnceLock::new())
-          .collect(),
-      )
-    });
-    match ids.get(asset.index()) {
-      Some(id) if *root == self.project_root => *id.get_or_init(compute),
-      // The project root was reassigned, or the asset was added after the cache was sized.
-      _ => compute(),
+  fn compute_externally_referenced(&self) -> FixedBitSet {
+    const NONE: u32 = u32::MAX;
+    let len = self.asset_graph.assets.len();
+    let mut referenced = FixedBitSet::with_capacity(len);
+    // The bundle containing each asset, if exactly one does.
+    let mut owners = vec![NONE; len];
+    for (bundle_index, bundle) in self.bundles.iter().enumerate() {
+      let bundle_index = bundle_index as u32;
+      for asset in &bundle.assets {
+        let owner = &mut owners[asset.index()];
+        if *owner == NONE {
+          *owner = bundle_index;
+        } else if *owner != bundle_index {
+          referenced.insert(asset.index());
+        }
+      }
+      for entry in bundle.entry_assets.iter().chain(&bundle.main_entry_asset) {
+        referenced.insert(entry.index());
+      }
     }
+
+    for (bundle_index, bundle) in self.bundles.iter().enumerate() {
+      let bundle_index = bundle_index as u32;
+      let reference = |referenced: &mut FixedBitSet, target: AssetIndex| {
+        if owners[target.index()] != bundle_index {
+          referenced.insert(target.index());
+        }
+      };
+      for &asset_index in &bundle.assets {
+        let asset = self.asset_graph.asset(asset_index);
+        for dependency_index in 0..asset.dependencies.len() {
+          match self.dependency_resolution(asset_index, dependency_index) {
+            BundleGraphDependencyResolution::Asset(target) => reference(&mut referenced, target),
+            BundleGraphDependencyResolution::Bundle { asset_index, .. }
+            | BundleGraphDependencyResolution::Internalized(asset_index) => {
+              referenced.insert(asset_index.index())
+            }
+            _ => {}
+          }
+        }
+        // Importers require the asset an imported symbol resolves to, skipping re-exports.
+        for import in &asset.symbols.imports {
+          if let Some(target) = import.resolved.asset_index() {
+            reference(&mut referenced, target);
+          }
+        }
+      }
+    }
+
+    if let Some(async_assets) = self.async_assets() {
+      referenced.union_with(async_assets);
+    }
+    referenced
+  }
+
+  /// The asset's id in packaged output (see `AssetIds`).
+  pub fn asset_id(&self, asset: AssetIndex) -> &str {
+    self.asset_graph.asset_ids.get(asset)
   }
 
   /// The media query gating every asset in a CSS bundle, if any. Any media
@@ -1257,52 +1639,7 @@ impl<'a> BundleGraph<'a> {
     }
 
     let dep = &self.asset_graph.asset(asset_index).dependencies[dependency_index];
-    match &dep.resolution {
-      DependencyResolution::None => BundleGraphDependencyResolution::None,
-      DependencyResolution::Deferred(_) => BundleGraphDependencyResolution::Deferred,
-      DependencyResolution::External => BundleGraphDependencyResolution::External,
-      DependencyResolution::Excluded => BundleGraphDependencyResolution::Excluded,
-      DependencyResolution::Asset(asset_node_index) => {
-        match self.asset_graph.asset_nodes[asset_node_index.index()].asset {
-          Some(asset_index) => BundleGraphDependencyResolution::Asset(asset_index),
-          None => BundleGraphDependencyResolution::Deferred,
-        }
-      }
-    }
-  }
-
-  /// Iterates over `(referencing asset, resolved bundle index)` pairs for dependencies that
-  /// resolve to a bundle (inline bundles and URL references).
-  pub fn bundle_dependencies(&self) -> impl Iterator<Item = (AssetIndex, usize)> + '_ {
-    self.dependency_resolutions.iter().filter_map(|(id, res)| {
-      if let BundleGraphDependencyResolution::Bundle { bundle_index, .. } = res {
-        Some((id.asset, *bundle_index as usize))
-      } else {
-        None
-      }
-    })
-  }
-
-  /// Bundles that dependencies of `bundle`'s assets resolve to (URL, lazy, isolated and inline
-  /// references), in dependency order. May contain duplicates.
-  pub fn bundle_dependency_targets<'b>(
-    &'b self,
-    bundle: &'b Bundle,
-  ) -> impl Iterator<Item = usize> + 'b {
-    // Only the bundler's resolutions point at bundles, so index them once rather than looking up
-    // every dependency of every asset.
-    let targets = self.asset_bundle_targets.get_or_init(|| {
-      let mut targets: Vec<Vec<(usize, u32)>> = vec![Vec::new(); self.asset_graph.assets.len()];
-      for (id, resolution) in &self.dependency_resolutions {
-        if let BundleGraphDependencyResolution::Bundle { bundle_index, .. } = resolution {
-          targets[id.asset.index()].push((id.dependency, *bundle_index));
-        }
-      }
-      targets
-        .into_iter()
-        .map(|mut asset_targets| {
-          asset_targets.sort_unstable();
-       
+    match &dep.resolution
 ```
 
 ### Core Architecture Module: `crates/core/src/bundler.rs`
@@ -2445,258 +2782,17 @@ impl<'a> PluginContext<'a> {
 
 ```
 
-### Core Architecture Module: `crates/core/src/dependency.rs`
-```
-use std::{
-  borrow::Cow,
-  hash::{DefaultHasher, Hash, Hasher},
-  sync::Arc,
-};
-
-use crate::{AssetNodeIndex, AssetType, BundleBehavior, Content, SourceUrl, SymbolName, Target};
-use crate::{SourceLocation, impl_bitflags_serde};
-use bitflags::bitflags;
-use serde::{Deserialize, Serialize};
-
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Dependency {
-  pub specifier: Box<str>,
-  /// How the specifier is interpreted during resolution.
-  pub specifier_type: SpecifierType,
-  /// When the dependency is loaded.
-  pub priority: Priority,
-  /// Which bundle the resolved asset is placed into.
-  pub bundle_behavior: BundleBehavior,
-  /// How the resolved asset is evaluated (i.e. the value it exports).
-  pub import_type: ImportType,
-  pub flags: DependencyFlags,
-  /// Non-zero for a lazy import requested together with the importing asset's
-  /// other imports of the same group, as in `Promise.all([import('a'), import('b')])`:
-  /// one loading event. Targets only ever reached this way, from the same
-  /// groups, become one loading root. Zero for every other dependency.
-  #[serde(default)]
-  pub concurrent_group: u32,
-  pub target: Arc<Target>,
-  #[serde(default)]
-  pub loc: Option<SourceLocation>,
-  #[serde(default)]
-  pub placeholder: Option<Box<str>>,
-  pub resolve_from: Option<SourceUrl>,
-  pub range: Option<Box<str>>,
-  pub conditions: ExportsCondition,
-  /// Package `exports` conditions with no [`ExportsCondition`] flag, e.g. ones a plugin asks for
-  /// by name. Almost always empty, which costs no allocation.
-  pub custom_conditions: Box<[String]>,
-  pub resolution: DependencyResolution,
-}
-
-impl Dependency {
-  /// Whether this is a static `import`/`export ... from` of a JS module, which the importer
-  /// evaluates before its own body runs.
-  pub fn is_static_import(&self) -> bool {
-    self.specifier_type == SpecifierType::Esm
-      && self.priority == Priority::Sync
-      && self.import_type == ImportType::JavaScript
-      && self.bundle_behavior == BundleBehavior::None
-  }
-
-  /// Whether the query of a URL specifier is part of the URL rather than of the asset, e.g.
-  /// `?tab=api` in `<a href="page.html?tab=api">`. A query usually selects how an asset is
-  /// transformed, but a bundle that needs a stable name is named after its file alone, so
-  /// references with different queries can't each have their own bundle. Resolution drops the
-  /// query instead, and references to the bundle append it like the fragment.
-  pub fn url_keeps_query(&self) -> bool {
-    self.specifier_type == SpecifierType::Url
-      && self.flags.contains(DependencyFlags::NEEDS_STABLE_NAME)
-  }
-
-  /// What references to the resolved bundle append to its URL: the fragment of a URL specifier
-  /// including its `#`, e.g. `#icon` in `sprite.svg#icon`, which resolution drops, preceded by
-  /// the query when [`Self::url_keeps_query`].
-  pub fn url_suffix(&self) -> Option<&str> {
-    if self.specifier_type != SpecifierType::Url {
-      return None;
-    }
-    url_suffix(&self.specifier, self.url_keeps_query())
-  }
-
-  /// The element id a URL specifier's fragment names, e.g. `icon` in `sprite.svg#icon`. None
-  /// without a fragment, or for one that isn't an id, like an SVG view specification
-  /// (`#svgView(viewBox(0,0,10,10))`).
-  pub fn fragment_id(&self) -> Option<Cow<'_, str>> {
-    if self.specifier_type != SpecifierType::Url {
-      return None;
-    }
-    let fragment = url_suffix(&self.specifier, false)?.strip_prefix('#')?;
-    if fragment.is_empty() || fragment.contains('(') {
-      return None;
-    }
-    percent_encoding::percent_decode_str(fragment)
-      .decode_utf8()
-      .ok()
-  }
-
-  /// The symbols an importer requests from the SVG document this URL dependency references, used
-  /// as `reference` describes.
-  pub fn url_reference_symbols(&self, reference: UrlReference) -> Vec<SymbolName> {
-    let id = self
-      .fragment_id()
-      .map(|id| SymbolName::Name(id.as_ref().into()));
-    match (reference, id) {
-      (UrlReference::Element, Some(id)) => vec![id],
-      (UrlReference::Document, Some(id)) => vec![SymbolName::Document, id],
-      (_, None) => vec![SymbolName::Document],
-    }
-  }
-
-  pub fn set_placeholder(&mut self) -> &str {
-    let mut hasher = DefaultHasher::new();
-    self.specifier.hash(&mut hasher);
-    self.specifier_type.hash(&mut hasher);
-    self.flags.hash(&mut hasher);
-    self.priority.hash(&mut hasher);
-    self.target.output_format.hash(&mut hasher);
-    self.target.source_type.hash(&mut hasher);
-    self.bundle_behavior.hash(&mut hasher);
-    self.import_type.hash(&mut hasher);
-    self.placeholder = Some(format!("{:x}", hasher.finish()).into_boxed_str());
-    self.placeholder.as_ref().unwrap()
-  }
-}
-
-/// How an importer uses the document a URL dependency references. SVG documents export their
-/// element ids and the rendered document ([`SymbolName::Document`]) as symbols, so importers
-/// request what they use and the SVG packager removes the rest. An importer that may use anything,
-/// e.g. `new URL()` in JS, imports the namespace to keep the whole document. One that imports
-/// nothing, e.g. `<link rel="preload">`, leaves the symbols to the files that use the document.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum UrlReference {
-  /// The document is rendered or navigated to, e.g. by `<img src>`. A fragment names a view of
-  /// it, such as a `<view>` element or one styled by `:target`.
-  Document,
-  /// Only the element the fragment names is used, e.g. by `<use href="sprite.svg#icon">` or
-  /// `fill="url(paint.svg#gradient)"`. Without a fragment, that is the root element.
-  Element,
-}
-
-/// The suffix of a URL specifier that references to its bundle append: the fragment, preceded by
-/// the query if `keep_query`. See [`Dependency::url_suffix`].
-pub fn url_suffix(specifier: &str, keep_query: bool) -> Option<&str> {
-  let fragment = specifier.find('#');
-  // A `?` inside the fragment doesn't start a query.
-  let query = specifier[..fragment.unwrap_or(specifier.len())].find('?');
-  let start = if keep_query {
-    query.or(fragment)
-  } else {
-    fragment
-  };
-  start.map(|index| &specifier[index..])
-}
-
-#[derive(Clone, Copy, Default, PartialEq, Eq, Hash, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum SpecifierType {
-  #[default]
-  Esm,
-  Commonjs,
-  Url,
-  Custom,
-}
-
-#[derive(Clone, Copy, Default, PartialEq, Eq, Hash, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Priority {
-  #[default]
-  Sync,
-  Parallel,
-  Lazy,
-}
-
-bitflags! {
-  #[derive(Debug, Clone, Copy, Hash)]
-  pub struct DependencyFlags: u8 {
-    const ENTRY    = 1 << 0;
-    const OPTIONAL = 1 << 1;
-    const NEEDS_STABLE_NAME = 1 << 2;
-    const IS_WEBWORKER = 1 << 3;
-    const SIDE_EFFECTS = 1 << 4;
-    const MACRO = 1 << 5;
-    const REACT_LAZY = 1 << 6;
-    /// Resolve this dependency from node_modules even when the target normally externalizes it.
-    /// This only applies to the current dependency edge. The resolved asset retains the original
-    /// target so its dependencies continue to follow the target's normal externalization policy.
-    const FORCE_BUNDLE = 1 << 7;
-  }
-}
-
-impl_bitflags_serde!(DependencyFlags);
-
-/// Describes how a dependency is evaluated. This can be changed via import attributes.
-///
-/// NOTE: This does NOT change how a module is _transformed_, only what the import evaluates to.
-/// For example, importing a JS file with {type: 'text'} evaluates to a string of the compiled
-/// bundle contents, not the original source code. If you want the original source code, you can
-/// configure a named pipeline in `.parcelrc` to remove all transformers.
-#[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq, Hash)]
-pub enum ImportType {
-  /// Evaluate the imported module as JavaScript, resolving to its exports.
-  /// This is also used in the case of JSON or other serialization formats.
-  JavaScript,
-  /// Resolve to a CSSStyleSheet object.
-  /// https://html.spec.whatwg.org/multipage/webappapis.html#creating-a-css-module-script
-  StyleSheet,
-  /// Resolve to a URL string.
-  /// If the dependency has BundleBehavior::Inline, this resolves to a data URL, otherwise a bundle URL.
-  Url,
-  /// Resolve to a string of a bundle's content.
-  /// https://github.com/tc39/proposal-import-text
-  Text,
-  /// Resolve to a Uint8Array of a bundle's content.
-  /// https://github.com/tc39/proposal-import-bytes
-  Bytes,
-}
-
-bitflags::bitflags! {
-  /// A package.json "exports" field.
-  #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-  pub struct ExportsCondition: u32 {
-    /// The "import" condition. True when the package was referenced using the ESM `import` syntax.
-    const IMPORT = 1 << 0;
-    /// The "require" condition. True when the package was referenced using the CommonJS `require` function.
-    const REQUIRE = 1 << 1;
-    /// The "module" condition. True when the package was referenced from either the ESM `import` syntax or the CommonJS `require` function/
-    const MODULE = 1 << 2;
-    /// The "node" condition. True when the module will run in a Node environment.
-    const NODE = 1 << 3;
-    /// The "browser" condition. True when the module will run in a browser environment.
-    const BROWSER = 1 << 4;
-    /// The "worker" condition. True when the module will run in a web worker or service worker environment.
-    const WORKER = 1 << 5;
-    /// The "worklet" condition. True when the module will run in a worklet environment.
-    const WORKLET = 1 << 6;
-    /// The "electron" condition. True when the module will run in an Electron environment.
-    const ELECTRON = 1 << 7;
-    /// The "development" condition. True when the module will run in a development environment.
-    const DEVELOPMENT = 1 << 8;
-    /// The "production" condition. True when the module will run in a production environment.
-    const PRODUCTION = 1 << 9;
-    /// The "types" condition. True when loading TypeScript types.
-    const TYPES = 1 << 10;
-    /// The "default" c
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10400** (2026-11-18): **Add config and options to native plugin init, and support multiple diagnostics**
-  *Symptoms*: Adds support for passing the path of the `.parcelrc` containing the plugin's configuration, as well as the parcel options, to native plugin init. This enables resolving file paths relative to the config, as well as reading referenced files (which will invalidate the build automatically when updated).  Also adds support for native plugins to return multiple diagnostics, as well as adding multiple code frames and hints to an individual diagnostic.
+- **Issue #10404** (2026-11-29): **Fix panic on re-exported string literal export names**
+  *Symptoms*: # ↪️ Pull Request  Closes #10383.  Re-exporting a string literal export name from another module (`export { "a b" } from './m.js'`, ES2022 arbitrary module namespace names) crashed the JS transformer with `internal error: entered unreachable code` at `crates/js/src/transformer/utils.rs:122`.  `Collect::visit_named_export` called `match_export_name_ident(&named.orig)` for every named export specifier. That helper assumes `orig` is an `Ident`, which is only guaranteed when the export has no `from` source. With a source, `orig` can be a `Str`.  The fix reads `orig` with `match_export_name` when the export has a source (the name is only used as the imported specifier there), and keeps the `Ident` path for `export {foo};`, including the `import {foo} from "x"; export {foo};` re-export case. `modules.rs` already only calls `match_export_name_ident` when `src` is `None`, so it is unchanged.  This targets `v3`. The `v2` branch has the same call in `packages/transformers/js/core/src/collect.rs` (and `hoist.rs` handles re-exports separately), so 2.x would need its own change; I have not touched `v2` here.  ## 💻 Examples  ```js // index.js export { "a b" } from './other'; export { "a b" as c } from './other'; export { foo as "x y" } from './other';  // other.js const value = 'value'; export { value as "a b" }; export const foo = 'foo'; ```  Before: the build aborts with the panic above. After: the entry exports `{"a b": "value", c: "value", "x y": "foo"}` in both development and produc
 
-- **Issue #10399** (2026-11-17): **Add markdown transformer, html includes and macros, and custom namer rules**
-  *Symptoms*: This adds the features needed to build static sites, like documentation sites and blogs, with plain Parcel and no extra plugins. The Parcel website uses all of them.  ### Markdown - New `@parcel/transformer-markdown`, included in the default config. Built using the same Rust markdown parser already used for MDX. - Options:   - `layout`: wraps each page in an HTML layout (see below).   - `gfm`: GitHub Flavored Markdown.   - `toc`: builds a table of contents into a `toc` slot.   - `anchors`: makes each heading a link to itself.   - `title` / `description`: inserts `<title>` and `<meta name="description">` from the first `<h1>` and the first paragraph.  ### HTML - **Includes:** `<parcel:include src="header.html">` inserts the compiled contents of another file. URLs inside it resolve relative to the included file. Its children fill `<parcel:slot>` placeholders in the included file, matched with a `parcel:slot="name"` attribute. Slots that receive nothing show their fallback content. - **Layouts:** `<parcel:layout src="layout.html">` wraps a page in a layout and fills the layout's slots. The page's `<head>` contents merge into the layout's, and so do attributes on `<html>` and `<body>`. Layouts can be nested. - **HTML Macros:** `<parcel:macro src="file.js#export">` calls a JavaScript function at build time with the element's content and attributes, and replaces the element with the HTML string it returns. That output is then processed like any other HTML in the page. - **Custom el
+- **Issue #10403** (2026-11-29): **v3: Reduce bundle sizes**
+  *Symptoms*: Reduces Parcel 3 bundle sizes in a number of ways, up to 38% on some benchmarks. These optimizations often produce smaller bundles with brotli compression than bundlers with scope hoisting.  * **Inner module tree shaking** – tracks exports to imports within a module so that if the imported module is side effect free, it can be skipped when the export that uses it is unused. Currently only supported for function exports. * **Short asset ids** – 4 character  base 62 ids for modules in optimized bundles, expanded when there are hash collisions. * **Numeric ids for modules only used in one bundle** – Only some modules need to be exported from a bundle so they can be used by other bundles. Other modules are only needed locally. These get numeric ids which compress much better with brotli than the public base 62 strings. In addition, since a module's dependencies are usually adjacent to a module, the require calls are written as relative indices, so `r(1)` refers to the module after this one. This improves repetition. * **Inlined ESM helpers** – helpers for exports and CJS interop are inlined into the bundle so they can be called directly rather than required in every module. * **Tree shake ESM interop** – When an ESM module imports another ESM module, we can eliminate the code to define and read the `__esModule` flag. * **Runtime only in context roots** – the bundle runtime is only added to context roots rather than every bundle. Async bundles reuse the existing runtime on 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2713,269 +2809,176 @@ bitflags::bitflags! {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `346bc724` (2026-11-25)
-**Commit Message**: Fix CSS source maps with multiple assets with the same file path
+### Incident Patch 1: `6323bc8b` (2026-11-29)
+**Commit Message**: Fix panic on re-exported string literal export names (#10404)
 
-**File**: `crates/css/src/packager.rs` (modified, +65/-41)
+**File**: `crates/js/src/transformer/collect.rs` (modified, +72/-12)
 ```diff
-@@ -55,28 +55,72 @@ impl CssContent {
-   ) -> Result<Arc<dyn Content>, DiagnosticList> {
-     let mut asset_index_to_stylesheet_index: HashMap<AssetIndex, usize> = HashMap::new();
-     let mut stylesheets = Vec::new();
-+    let contents: Vec<(AssetIndex, &Asset, &CssContent, bool)> = bundle
-+      .assets
-+      .iter()
-+      .map(|asset_index| {
-+        let asset = bundle_graph.asset_graph.asset(*asset_index);
-+        let Some(content) = asset.content.downcast_ref::<CssContent>() else {
-+          unreachable!("expected a CSS asset")
-+        };
-+        let has_input_map = content.stylesheet.source_map(0).is_some();
-+        (*asset_index, asset, content, has_input_map)
-+      })
-+      .collect();
-+
-+    // Rule locations index into the assembled sheet's sources, and the printer writes
-+    // that index into the map as is, unless the sheet has an input map, which it looks
-+    // up by the same index and remaps through. SourceMap::add_source dedupes, and
-+    // several assets can share a file (e.g. conditional imports of one file), so the
-+    // first slots follow the map's sources one to one, and sheets without an input map
-+    // point at their file's slot. Sheets with an input map each take a slot after
-+    // those; the printer adds the sources their maps reach as it encounters them.
-     let mut source_map = SourceMap::new("/");
-+    let mut sources = Vec::new();
-+    let mut source_indices: Vec<u32> = contents
-+      .iter()
-+      .map(|(_, _, content, _)| {
-+        let path = &content.stylesheet.sources[0];
-+        let index = source_map.add_source(crate::map_source(path));
-+        if index as usize == sources.len() {
-+          sources.push(path.clone());
-+        }
-+        index
-+      })
-+      .collect();
-+    let mut source_map_urls = vec![None; sources.len()];
-+    for ((_, _, content, has_input_map), source_index) in contents.iter().zip(&mut source_indices) {
-+      if *has_input_map {
-+        *source_index = sources.len() as u32;
-+        sources.push(content.stylesheet.sources[0].clone());
-+        source_map_urls.push(content.stylesheet.source_map_urls[0].clone());
-+      }
-+    }
+@@ -547,18 +547,22 @@ impl Visit for Collect {
+             Some(exported) => match_export_name(exported),
+             None => match_export_name(&named.orig),
+           };
+-          let orig = match_export_name_ident(&named.orig);
+-          let is_reexport = if source.is_none() {
+-            // import {foo} from "xyz";
+-            // export {foo};
+-            self.imports.get(&id!(orig))
+-          } else {
+-            None
+-          };
+-          let (source, specifier) = if let Some(reexport) = is_reexport {
+-            (Some(reexport.source.clone()), reexport.specifier.clone())
+-          } else {
+-            (source, orig.sym.clone())
++          let (source, specifier) = match source {
++            // export {foo} from "xyz";
++            // export {"a b"} from "xyz";
++            // `orig` can be a string literal here, so read it as an export name.
++            Some(source) => (Some(source), match_export_name(&named.orig).0),
++            None => {
++              // Without a source, `orig` is always an Ident.
++              let orig = match_export_name_ident(&named.orig);
++              if let Some(reexport) = self.imports.get(&id!(orig)) {
++                // import {foo} from "xyz";
++                // export {foo};
++                (Some(reexport.source.clone()), reexport.specifier.clone())
++              } else {
++                (None, orig.sym.clone())
++              }
++            }
+           };
+           self.exports.insert(
+             exported.0.clone(),
+@@ -1548,6 +1552,32 @@ mod tests {
+       .collect()
+   }
  
--    for asset_index in &bundle.assets {
--      let asset = &bundle_graph.asset_graph.asset(*asset_index);
--      if let Some(content) = asset.content.downcast_ref::<CssContent>() {
--        asset_index_to_stylesheet_index.insert(*asset_index, stylesheets.len());
--        let source_index = stylesheets.len() as u32;
--        stylesheets.push(StyleSheetWrapper {
--          asset_index: *asset_index,
--          stylesheet: content.stylesheet.clone(),
--          parent_stylesheet_index: 0,
--          parent_dep_index: 0,
--          has_parent: false,
--          loc: lightningcss::rules::Location {
--            source_index,
--            line: asset.loc.start.line,
--            column: asset.loc.start.column + 1,
--          },
--        });
-+    for ((asset_index, asset, content, has_input_map), source_index) in
-+      contents.into_iter().zip(source_indices)
-+    {
-+      asset_index_to_stylesheet_index.insert(asset_index, stylesheets.len());
-+      // Rule locations are relative to the sheet, so offset them by where the asset starts
-+      // in its file (e.g. an inline <style>). An input map (e.g. from a macro's addAsset)
-+      // already maps the sheet's own positions to the file, so they must stay unshifted.
-+      let (line, column) = if has_input_map {
-+        (0, 1)
-       } else {
--        unreachable!("expected a CSS asset")
--      }
-+        (asset.loc.start.line, asset.loc.start.column + 1)
-+      };
-+      stylesheets.push(StyleSheetWrapper {
-+        asset_index,
-+        stylesheet: content.stylesheet.clone(),
-+        parent_stylesheet_index: 0,
-+        parent_dep_index: 0,
-+        has_parent: false,
-+        loc: lightningcss::rules::Location {
-+          source_index,
-+          line,
-+          column,
-+        },
-+      });
-     }
- 
-     let mut visited: Vec<bool> = vec![false; stylesheets.len()];
-@@ -174,33 +218,13 @@ impl CssContent {
-     let dest = rules;
- 
-     let mut stylesheet = StyleSheet::new(
--      stylesheets
--        .iter()
--        .flat_map(|s| s.stylesheet.sources.clone())
--        .collect(),
-+      sources,
-       CssRuleList(dest),
-       ParserOptions {
-         ..Default::default()
-       },
-     );
--
--    stylesheet.source_map_urls = stylesheets
--      .iter()
--      .flat_map(|s| s.stylesheet.source_map_urls.clone())
--      .collect();
--
--    // Rule locations index into the assembled sheet's sources, so the map needs
--    // them in the same order. Sources reached through input maps are added as
--    // the printer encounters them.
--    if bundle.target.source_map.is_some() {
--      source_map.add_sources(
--        stylesheet
--          .sources
--          .iter()
--          .map(|s| crate::map_source(s))
--          .collect(),
--      );
--    }
-+    stylesheet.source_map_urls = source_map_urls;
- 
-     let targets = Targets {
-       browsers: if bundle
-```
-
-**File**: `crates/parcel/tests/fixtures/css/import-condition-combined/expected/dep_dep_a.css` (modified, +1/-1)
-```diff
-@@ -1,2 +1,2 @@
- @media print{.dep{color:red}}@supports (display:grid){.dep{color:red}}.a{color:#000}
--/*# sourceMappingURL=qmvzarql.css.map */
-+/*# sourceMappingURL=7474niir.css.map */
-```
-
-**File**: `crates/parcel/tests/source_maps.rs` (modified, +102/-0)
-```diff
-@@ -261,6 +261,108 @@ fn css_source_map_maps_to_original_code() {
-   );
- }
- 
-+const CONDITIONAL_INDEX: &str = r#"@import "./shared.css" screen;
-+@import "./shared.css" print;
-+.index-token { color: red }
-+"#;
-+
-+const CONDITIONAL_SHARED: &str = r#".shared-token { color: pink }
-+"#;
-+
-+#[test]
-+fn dev_css_source_map_shares_source_across_assets() {
-+  assert_shared_source_css_source_map(BuildMode::Development, Some(false));
-+}
-+
-+#[test]
-+fn prod_css_source_map_shares_source_across_assets() {
-+  assert_shared_source_css_source_map(BuildMode::Production, Some(true));
-+}
-+
-+/// Each conditional import of shared.css is its own asset, so several assets share a
-+/// source. The map lists it once, and every mapping must still point at a source it has.
-+fn assert_shared_source_css_source_map(mode: BuildMode, minify: Option<bool>) {
-+  let bundles = build_outputs(
-+    "shared-source-css",
-+    &[
-+      ("index.css", CONDITIONAL_INDEX),
-+      ("shared.css", CONDITIONAL_SHARED),
-+    ],
-+    "index.css",
-+    AssetType::Css,
-+    mode,
-+    minify,
-+  );
-+  let (_, json) = bundles
-+    .iter()
-+    .find(|(code, _)| code.contains(".index-token"))
-+    .expect("CSS bundle");
-+  let map = SourceMap::from_json("/", json).unwrap();
-+  assert_eq!(map.get_sources().len(), 2, "{json}");
-+  for mapping in map.get_mappings() {
-+    if let Some(original) = mapping.original {
-+      assert!(
-+        map.get_source(original.source).is_ok(),
-+        "mapping points at missing source {}: {json}",
-+        original.source,
++  /// The (exported, source, imported) triples a module re-exports from its dependencies.
++  fn reexported_symbols(code: &str) -> Vec<(String, String, String)> {
++    let (_, symbols) = run_with_transformation(code, |context, module| {
++      let mut collect = Collect::new(
++        context.unresolved_mark,
++        Mark::fresh(Mark::root()),
++        false,
++        true,
 +      );
++      module.visit_with(&mut collect);
++      let sources: Vec<JsWord> = vec!["a".into(), "b".into()];
++      collect.into_symbols(|source| sources.iter().position(|s| s == source).unwrap() as u32)
++    });
++    symbols
++      .indirect
++      .iter()
++      .map(|symbol| {
++        (
++          symbol.exported.as_str().to_string(),
++          ["a", "b"][symbol.dep_index as usize].to_string(),
++          symbol.imported.as_str().to_string(),
++        )
++      })
++      .collect()
++  }
++
+   fn pairs(pairs: &[(&str, &str)]) -> Vec<(String, String)> {
+     pairs
+       .iter()
+@@ -1706,6 +1736,28 @@ mod tests {
+     }
+   }
+ 
++  #[test]
++  fn reexport_string_literal_name() {
++    let triples = |items: &[(&str, &str, &str)]| -> Vec<(String, String, String)> {
++      items
++        .iter()
++        .map(|(e, s, i)| (e.to_string(), s.to_string(), i.to_string()))
++        .collect()
++    };
++    assert_eq!(
++      reexported_symbols("export { \"a b\" } from 'a';"),
++      triples(&[("a b", "a", "a b")])
++    );
++    assert_eq!(
++      reexported_symbols("export { \"a b\" as c, \"d\" as \"e f\" } from 'a';"),
++      triples(&[("c", "a", "a b"), ("e f", "a", "d")])
++    );
++    assert_eq!(
++      reexported_symbols("export { foo as \"x y\" } from 'b';"),
++      triples(&[("x y", "b", "foo")])
++    );
++  }
++
+   /// The exports each owned import is owned by, by imported name.
+   fn import_owners(code: &str) -> Vec<(String, Vec<String>)> {
+     let (_, symbols) = run_with_transformation(code, |context, module| {
+@@ -2003,6 +2055,14 @@ mod tests {
+     );
+   }
+ 
++  #[test]
++  fn reexport_of_import() {
++    assert_eq!(
++      reexported_symbols("import { foo } from 'a'; export { foo as bar };"),
++      vec![("bar".to_string(), "a".to_string(), "foo".to_string())]
++    );
++  }
++
+   #[test]
+   fn this_in_a_function_is_not_a_self_reference() {
+     assert_eq!(
+```
+
+**File**: `crates/parcel/tests/fixtures/esm/js-export-string-name/index.js` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++export { "a b" } from './other';
++export { "a b" as c } from './other';
++export { foo as "x y" } from './other';
+```
+
+**File**: `crates/parcel/tests/fixtures/esm/js-export-string-name/other.js` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++const value = 'value';
++export { value as "a b" };
++export const foo = 'foo';
+```
+
+**File**: `crates/parcel/tests/fixtures/esm/js-export-string-name/test.json` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++[
++  {
++    "description": "should re-export string literal export names",
++    "input": "index.js",
++    "output": {
++      "a b": "value",
++      "c": "value",
++      "x y": "foo"
++    }
++  },
++  {
++    "description": "should re-export string literal export names with scope hoisting",
++    "input": "index.js",
++    "options": {
++      "mode": "production"
++    },
++    "output": {
++      "a b": "value",
++      "c": "value",
++      "x y": "foo"
 +    }
 +  }
-+  assert_token_maps_to(
-+    &bundles,
-+    ".index-token",
-+    ".index-token",
-+    "index.css",
-+    CONDITIONAL_INDEX,
-+  );
-+  assert_token_maps_to(
-+    &bundles,
-+    ".shared-token",
-+    ".shared-token",
-+    "shared.css",
-+    CONDITIONAL_SHARED,
-+  );
-+}
-+
-+const MACRO_INDEX: &str = r#"import { css } from "./macro.mjs" with { type: "macro" };
-+output = css(".first-macro-token { color: red }") +
-+  css(".second-macro-token { color: pink }");
-+"#;
-+
-+const MACRO_CSS: &str = r#"export function css(v) {
-+  this.addAsset({ type: "css", content: v });
-+  return "foo";
-+}
-+"#;
-+
-+#[test]
-+fn dev_macro_css_source_map_maps_to_macro_call() {
-+  assert_macro_css_source_map(BuildMode::Development, Some(false));
-+}
-+
-+#[test]
-+fn prod_macro_css_source_map_maps_to_macro_call() {
-+  assert_macro_css_source_map(BuildMode::Production, Some(true));
-+}
-+
-+/// CSS a macro emits carries an input map pointing at the macro call, so each rule maps there.
-+fn assert_macro_css_source_map(mode: BuildMode, minify: Option<bool>) {
-+  let bundles = build_outputs(
-+    "macro-css",
-+    &[("index.mjs", MACRO_INDEX), ("macro.mjs", MACRO_CSS)],
-+    "index.mjs",
-+    AssetType::Css,
-+    mode,
-+    minify,
-+  );
-+  for (token, call) in [
-+    (".first-macro-token", "css(\".first"),
-+    (".second-macro-token", "css(\".second"),
-+  ] {
-+    assert_token_maps_to(&bundles, token, call, "index.mjs", MACRO_INDEX);
-+  }
-+}
-+
- #[test]
- fn dev_babel_source_map_maps_through_input_map() {
-   assert_babel_source_map(BuildMode::Development, Some(false));
++]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #10404** (2026-11-29): Fix panic on re-exported string literal export names (@O1sumitkumar)
+- **PR #10403** (2026-11-29): v3: Reduce bundle sizes (@devongovett)
+- **PR #10401** (closed): Add an opt-out for generated import maps (@Mubelotix)
 - **PR #10400** (2026-11-18): Add config and options to native plugin init, and support multiple diagnostics (@devongovett)
 - **PR #10399** (2026-11-17): Add markdown transformer, html includes and macros, and custom namer rules (@devongovett)
 - **PR #10393** (2026-11-11): Improve v3 performance (@devongovett)
-- **PR #10384** (closed): Bump ghcr.io/devcontainers/features/node from 1.7.1 to 2.1.1 (@dependabot[bot])
-- **PR #10382** (closed): Preload compiled module scripts (@adityareddy-dev)
-- **PR #10337** (closed): core: normalize codeFrame.code on thrown build errors (@Souptik96)
 
 ---
 
@@ -2995,85 +2998,68 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CSS source maps with multiple assets with the same file path
+## X. panic on re-exported string literal export names
 
 **RULE**:
-When implementing operations in `crates/css/src/packager.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in parcel-bundler/parcel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/js/src/transformer/collect.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in parcel-bundler/parcel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `346bc724`: CSS source maps with multiple assets with the same file path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6323bc8b`: panic on re-exported string literal export names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/css/src/packager.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/js/src/transformer/collect.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let contents: Vec<(AssetIndex, &Asset, &CssContent, bool)> = bundle
-      .assets
-      .iter()
-      .map(|asset_index| {
-        let asset = bundle_graph.asset_graph.asset(*asset_index);
-        let Some(content) = asset.content.downcast_ref::<CssContent>() else {
-          unreachable!("expected a CSS asset")
-        };
-        let has_input_map = content.stylesheet.source_map(0).is_some();
-        (*asset_index, asset, content, has_input_map)
-      })
-      .collect();
-
-    // Rule locations index into the assembled sheet's sources, and the printer writes
-    // that index into the map as is, unless the sheet has an input map, which it looks
-    // up by the same index and remaps through. SourceMap::add_source dedupes, and
-    // several assets can share a file (e.g. conditional imports of one file), so the
-    // first slots follow the map's sources one to one, and sheets without an input map
-    // point at their file's slot. Sheets with an input map each take a slot after
-    // those; the printer adds the sources their maps reach as it encounters them.
-    let mut sources = Vec::new();
-    let mut source_indices: Vec<u32> = contents
-      .iter()
-      .map(|(_, _, cont
+          let (source, specifier) = match source {
+            // export {foo} from "xyz";
+            // export {"a b"} from "xyz";
+            // `orig` can be a string literal here, so read it as an export name.
+            Some(source) => (Some(source), match_export_name(&named.orig).0),
+            None => {
+              // Without a source, `orig` is always an Ident.
+              let orig = match_export_name_ident(&named.orig);
+              if let Some(reexport) = self.imports.get(&id!(orig)) {
+                // import {foo} from "xyz";
+                // export {foo};
+                (Some(reexport.source.clone()), reexport.specifier.clone())
+              } else {
+                (None, orig.sym.clone())
+              }
+            }
+  /// The (exported, source, imported) triples a module re-exports from its dependencies.
+  fn reexported_symbols(code: &str) -> Vec<(String, String, String)> {
+    let (_, symbols) = run_with_transformation(code, |context, module| {
+      let mut collect = Collect::new(
+        context.unresolved_mark,
+        Mark::fresh(Mark::root()),
+        false,
+        true,
+      );
+      module.visit_with(&mut collect);
+      let sources: Vec<JsWo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    for asset_index in &bundle.assets {
-      let asset = &bundle_graph.asset_graph.asset(*asset_index);
-      if let Some(content) = asset.content.downcast_ref::<CssContent>() {
-        asset_index_to_stylesheet_index.insert(*asset_index, stylesheets.len());
-        let source_index = stylesheets.len() as u32;
-        stylesheets.push(StyleSheetWrapper {
-          asset_index: *asset_index,
-          stylesheet: content.stylesheet.clone(),
-          parent_stylesheet_index: 0,
-          parent_dep_index: 0,
-          has_parent: false,
-          loc: lightningcss::rules::Location {
-            source_index,
-            line: asset.loc.start.line,
-            column: asset.loc.start.column + 1,
-          },
-        });
-        unreachable!("expected a CSS asset")
-      }
-      stylesheets
-        .iter()
-        .flat_map(|s| s.stylesheet.sources.clone())
-        .collect(),
-
-    stylesheet.source_map_urls = stylesheets
-      .iter()
-      .flat_map(|s| s.stylesheet.source_map_urls.clone())
-      .collect();
-
-    // Rule locations index into the assembled sheet's sources, so the map needs
-    // them in the same order. Sources reached through input maps are added as
-    // the prin
+          let orig = match_export_name_ident(&named.orig);
+          let is_reexport = if source.is_none() {
+            // import {foo} from "xyz";
+            // export {foo};
+            self.imports.get(&id!(orig))
+          } else {
+            None
+          };
+          let (source, specifier) = if let Some(reexport) = is_reexport {
+            (Some(reexport.source.clone()), reexport.specifier.clone())
+          } else {
+            (source, orig.sym.clone())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `346bc724` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6323bc8b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

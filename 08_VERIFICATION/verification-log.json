@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-0VGU",
-    "timestamp": "2026-12-01T18:52:38.094Z",
-    "repository": "google/electra-base-discriminator",
-    "learningId": "learn-huggingface-google-electra-base-discriminator",
-    "contentHash": "de181df9b4e908f4e939e1cbb6d30cbd2fe4e074640024ef19bf9d14cd44ff7b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-10Y8",
-    "timestamp": "2026-12-01T18:52:45.200Z",
-    "repository": "keybase/client",
-    "learningId": "learn-github-keybase-client",
-    "contentHash": "93cc87dfa90de11f05df6367685592af40e2159cd055af5e000d8d69cff9e1b0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-14NL",
-    "timestamp": "2026-12-01T18:52:50.001Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "68778fc6a4c0e59db7dcc17b04467693c2aebc4cfbe82727a8d1f5cedede6c64",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-16WB",
     "timestamp": "2026-12-01T18:52:52.907Z",
     "repository": "doobidoo/mcp-memory-service",
@@ -7490,6 +7445,51 @@
     "repository": "dosco/deeporg",
     "learningId": "learn-github-dosco-deeporg",
     "contentHash": "05be444a7d004dc735403d86137d66d14fe520a8e99941661baac124e74841c2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-Y1M7",
+    "timestamp": "2026-12-03T09:05:54.607Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "03d5061b0dbcf0a2f051066e40c25159caa94e8411d615310c663a59c56e3839",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-Y411",
+    "timestamp": "2026-12-03T09:05:57.733Z",
+    "repository": "parcel-bundler/parcel",
+    "learningId": "learn-github-parcel-bundler-parcel",
+    "contentHash": "a47d718db65396099a70ea3052800990a9de0857cf38baed24054cd97e32a463",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-Y6D8",
+    "timestamp": "2026-12-03T09:06:00.764Z",
+    "repository": "rafsoh/dimeApp",
+    "learningId": "learn-github-rafsoh-dimeapp",
+    "contentHash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

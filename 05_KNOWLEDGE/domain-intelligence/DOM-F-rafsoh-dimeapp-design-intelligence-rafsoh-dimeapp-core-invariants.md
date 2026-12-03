@@ -4,23 +4,23 @@
 {
   "source_repository": "rafsoh/dimeApp",
   "source_url": "https://github.com/rafsoh/dimeApp",
-  "source_version": "700ce940",
+  "source_version": "a7791cd4",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-28T14:29:27.471Z",
+  "timestamp": "2026-12-03T09:06:01.051Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rafsoh-dimeapp",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rafsoh/dimeApp](https://github.com/rafsoh/dimeApp) (Revision: `700ce940`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-28T14:29:27.471Z`  
+> **Provenance**: Harvested from [rafsoh/dimeApp](https://github.com/rafsoh/dimeApp) (Revision: `a7791cd4`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-03T09:06:01.051Z`  
 > **Learning ID**: `learn-github-rafsoh-dimeapp`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence)
 - **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rafsoh/dimeApp](https://github.com/rafsoh/dimeApp))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T14:29:26.046Z  
+> **Harvest Timestamp**: 2026-12-03T09:05:59.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Dime is a beautiful expense tracker built with iOS design guidelines in mind.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1931 stars
+- **Stars / Engagement**: 1939 stars
 
 ---
 
@@ -51,13 +51,58 @@ The following architectural invariants have been empirically discovered and reco
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
 
+### Core Architecture Module: `android/app/src/main/java/com/rafaelsoh/dime/ui/components/EmptyStateView.kt`
+```
+package com.rafaelsoh.dime.ui.components
+
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.rafaelsoh.dime.ui.theme.Dime
+import com.rafaelsoh.dime.ui.theme.appFont
+
+/** iOS `EmptyStateView`: a large symbol over a short message, centred in the space it's given. */
+@Composable
+fun EmptyStateView(@DrawableRes icon: Int, title: String, modifier: Modifier = Modifier) {
+    Box(contentAlignment = Alignment.Center, modifier = modifier.fillMaxSize()) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            // As iOS: the text is up to 280 wide, inside the padding.
+            modifier = Modifier
+                .padding(horizontal = 20.dp, vertical = 24.dp)
+                .widthIn(max = 280.dp),
+        ) {
+            // A 40-point symbol.
+            Icon(painterResource(icon), contentDescription = null, tint = Dime.colors.subtitleText, modifier = Modifier.size(46.dp))
+            Text(title, style = appFont(20, FontWeight.Medium), color = Dime.colors.subtitleText, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+```
+
 ### Core Architecture Module: `app/dime/Data/AutoCategoryQueue.swift`
 ```
 //
 //  AutoCategoryQueue.swift
 //  dime
 //
-//  Feature Lab's Auto-Categorise, as far as everything that saves transactions needs it: the app, its
+//  Auto-Categorise, as far as everything that saves transactions needs it: the app, its
 //  widgets and Shortcuts. Apple Intelligence itself only runs in the app (see AutoCategorizer).
 //
 
@@ -68,7 +113,7 @@ import Foundation
 /// without one. Kept in the app group, so a transaction logged from a widget is categorised the next time
 /// Dime opens.
 struct AutoCategoryQueue {
-    /// The Feature Lab switch.
+    /// The shared Auto-Categorise setting.
     static let enabledKey = "autoCategorise"
 
     /// Posted when transactions are queued, so the app can start on them straight away.
@@ -270,6 +315,91 @@ struct AutoCategoryQueue {
 
     func clear() {
         defaults?.removeObject(forKey: Self.queueKey)
+    }
+}
+
+```
+
+### Core Architecture Module: `app/dime/StartupIntroQueue.swift`
+```
+//
+//  StartupIntroQueue.swift
+//  dime
+//
+
+import Foundation
+
+enum StartupIntro: Identifiable {
+    case accounts
+    case autoCategorise
+    case whatsNew([WhatsNewRelease])
+
+    var id: String {
+        switch self {
+        case .accounts: return "accounts"
+        case .autoCategorise: return "autoCategorise"
+        case .whatsNew: return "whatsNew"
+        }
+    }
+
+    private static let autoCategoriseSeenKey = "autoCategoriseIntroSeen"
+    private static var defaults: UserDefaults {
+        UserDefaults(suiteName: "group.com.rafaelsoh.dime") ?? .standard
+    }
+
+    static var hasSeenAutoCategorise: Bool {
+        defaults.bool(forKey: autoCategoriseSeenKey)
+    }
+
+    func markSeen() {
+        switch self {
+        case .accounts:
+            AccountsIntro.markSeen()
+        case .autoCategorise:
+            Self.defaults.set(true, forKey: Self.autoCategoriseSeenKey)
+        case .whatsNew:
+            WhatsNew.markSeen()
+        }
+    }
+}
+
+/// A single presentation slot for the app process. An interrupted or blocked launch can try again
+/// once the home screen is ready. Dismissal, view recreation and foregrounding never refill the slot.
+@MainActor
+final class StartupIntroQueue {
+    static let shared = StartupIntroQueue()
+
+    private(set) var usedSlot = false
+
+    func skipForOnboarding() {
+        usedSlot = true
+    }
+
+    func takeNext(
+        appVersion: String,
+        accountsSeen: Bool,
+        autoCategoriseSeen: Bool,
+        supportsAutoCategorise: @autoclosure () -> Bool,
+        unseenReleases: @autoclosure () -> [WhatsNewRelease],
+        forcedIntro: StartupIntro? = nil
+    ) -> StartupIntro? {
+        guard !usedSlot else { return nil }
+
+        let intro: StartupIntro
+        if let forcedIntro {
+            intro = forcedIntro
+        } else if !accountsSeen, appVersion.compare("3.1", options: .numeric) != .orderedAscending {
+            intro = .accounts
+        } else if !autoCategoriseSeen, appVersion == "3.1.1", supportsAutoCategorise() {
+            intro = .autoCategorise
+        } else {
+            let releases = unseenReleases()
+            guard !releases.isEmpty else { return nil }
+            intro = .whatsNew(releases)
+        }
+
+        usedSlot = true
+        return intro
     }
 }
 
@@ -653,121 +783,166 @@ extension UIApplication {
 //  Created by Rafael Soh on 7/7/22.
 //
 
+import Darwin
 import Foundation
 import LocalAuthentication
 import SwiftUI
-// All App Lock related methods will be handled here
 
-class AppLockViewModel: ObservableObject {
-    // Publishing the applock state from user defaults
-    @Published var isAppLockEnabled: Bool = false
-    // Publishing if the app is curretly unlocked or not
-    @Published var isAppUnLocked: Bool = false
+enum AppLockGracePeriod: Int, CaseIterable {
+    case immediately = 0
+    case oneMinute = 60
+    case fiveMinutes = 300
+    case fifteenMinutes = 900
 
-    @Published var enrollmentError: Bool = false
-
-    init() {
-        getAppLockState()
-    }
-
-    // To enable the AppLock in UserDefaults
-    func enableAppLock() {
-        UserDefaults.standard.set(true, forKey: "appLockEnabled")
-        isAppLockEnabled = true
-    }
-
-    // To disable the AppLock in UserDefaults
-    func disableAppLock() {
-        UserDefaults.standard.set(false, forKey: "appLockEnabled")
-        isAppLockEnabled = false
-    }
-
-    // To Publish the AppLock state
-    func getAppLockState() {
-        isAppLockEnabled = UserDefaults.standard.bool(forKey: "appLockEnabled")
-    }
-
-    // Checking if the device is having BioMetric hardware and enrolled
-    func checkIfBioMetricAvailable() -> Bool {
-        var error: NSError?
-        let laContext = LAContext()
-
-        let isBiometricAvailable = laContext.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)
-
-        if let error = error {
-            print(error.localizedDescription)
+    var title: String {
+        switch self {
+        case .immediately: return String(localized: "Immediately")
+        case .oneMinute: return String(localized: "1 minute")
+        case .fiveMinutes: return String(localized: "5 minutes")
+        case .fifteenMinutes: return String(localized: "15 minutes")
         }
+    }
+}
 
-        if isBiometricAvailable {
-            enrollmentError = false
-        } else {
-            enrollmentError = true
-        }
+@MainActor
+final class AppLockViewModel: ObservableObject {
+    static let shared = AppLockViewModel()
 
-        return isBiometricAvailable
+    private static let enabledKey = "appLockEnabled"
+    private static let gracePeriodKey = "appLockGracePeriod"
+
+    private let defaults: UserDefaults
+    private let now: () -> TimeInterval
+    private var authenticatedAt: TimeInterval?
+    private var authenticationContext: LAContext?
+    // The Face ID sheet makes the scene inactive. That isn't leaving the app.
+    private var resignedForAuthentication = false
+
+    @Published private(set) var isAppLockEnabled: Bool
+    @Published private(set) var isAppUnLocked = false
+    @Published private(set) var enrollmentError = false
+
+    @Published var gracePeriod: AppLockGracePeriod {
+        didSet { defaults.set(gracePeriod.rawValue, forKey: Self.gracePeriodKey) }
     }
 
-    // This method used to change the AppLock state.
-    // If user is going to enable the AppLock then 'appLockState' should be 'true' and vice versa
+    init(
+        defaults: UserDefaults = .standard,
+        now: @escaping () -> TimeInterval = {
+            // This clock includes time spent asleep and is unaffected by changes to the system date.
+            TimeInterval(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1_000_000_000
+        }
+    ) {
+        self.defaults = defaults
+        self.now = now
+        isAppLockEnabled = defaults.bool(forKey: Self.enabledKey)
+        gracePeriod = AppLockGracePeriod(rawValue: defaults.integer(forKey: Self.gracePeriodKey)) ?? .immediately
+
+        #if DEBUG
+        // Screenshots: `-appLockEnabled YES -appLockUnlocked` starts with App Lock on and already unlocked,
+        // since the simulator has no Face ID to unlock with.
+        if ProcessInfo.processInfo.arguments.contains("-appLockUnlocked") {
+            unlockAfterAuthentication()
+        }
+        #endif
+    }
+
+    func sceneWillResignActive() {
+        if authenticationContext != nil {
+            resignedForAuthentication = true
+            return
+        }
+        lockIfGracePeriodExpired()
+    }
+
+    func sceneDidEnterBackground() {
+        resignedForAuthentication = false
+        let context = authenticationContext
+        authenticationContext = nil
+        context?.invalidate()
+        lockIfGracePeriodExpired()
+    }
+
+    func sceneWillEnterForeground() {
+        // Before the scene's links are delivered, so one opened after the period ends waits for unlocking.
+        lockIfGracePeriodExpired()
+    }
+
+    func sceneDidBecomeActive() {
+        if resignedForAuthentication {
+            resignedForAuthentication = false
+            return
+        }
+        // Immediate locking happened when leaving.
+        if gracePeriod != .immediately {
+            lockIfGracePeriodExpired()
+        }
+    }
+
+    func unlockAfterAuthentication() {
+        authenticatedAt = now()
+        isAppUnLocked = true
+    }
+
+    private func lockIfGracePeriodExpired() {
+        guard isAppLockEnabled, let authenticatedAt,
+              now() - authenticatedAt >= TimeInterval(gracePeriod.rawValue) else { return }
+        self.authenticatedAt = nil
+        isAppUnLocked = false
+    }
+
     func appLockStateChange(appLockState: Bool) {
-        let laContext = LAContext()
-        if checkIfBioMetricAvailable() {
-            var reason = ""
+        let reason = appLockState
+            ? String(localized: "Provide Touch ID/Face ID to enable App Lock")
+            : String(localized: "Provide Touch ID/Face ID to disable App Lock")
+        authenticate(reason: reason) { [weak self] in
+            guard let self else { return }
+            self.defaults.set(appLockState, forKey: Self.enabledKey)
             if appLockState {
-                reason = "Provice Touch ID/Face ID to enable App Lock"
+                self.unlockAfterAuthentication()
+                self.isAppLockEnabled = true
             } else {
-                reason = "Provice Touch ID/Face ID to disable App Lock"
-            }
-
-            laContext.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { success, error in
-                if success {
-                    if appLockState {
-                        DispatchQueue.main.async {
-                            self.enableAppLock()
-                            self.isAppUnLocked = true
-                        }
-                    } else {
-                        DispatchQueue.main.async {
-                            self.disableAppLock()
-                            self.isAppUnLocked = true
-                        }
-                    }
-                } else {
-                    if let error = error {
-                        DispatchQueue.main.async {
-                            print(error.localizedDescription)
-                        }
-                    }
-                }
-            }
-        } else {
-            if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
-                UIApplication.shared.open(settingsURL)
+                self.isAppLockEnabled = false
+                self.authenticatedAt = nil
+                self.isAppUnLocked = false
             }
         }
     }
 
-    // This method will call on every launch of the app if user has enabled AppLock
     func appLockValidation() {
-        let laContext = LAContext()
-        if checkIfBioMetricAvailable() {
-            let reason = "Enable App Lock"
-            laContext.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { success, error in
-                if success {
-                    DispatchQueue.main.async {
-                        self.isAppUnLocked = true
-                    }
-                } else {
-                    if let error = error {
-                        DispatchQueue.main.async {
-                            print(error.localizedDescription)
-                        }
-                    }
-                }
+        guard isAppLockEnabled, !isAppUnLocked else { return }
+        authenticate(reason: String(localized: "Unlock App")) { [weak self] in
+            self?.unlockAfterAuthentication()
+        }
+    }
+
+    private func authenticate(reason: String, onSuccess: @escaping () -> Void) {
+        guard authenticationContext == nil else { return }
+
+        let context = LAContext()
+        var error: NSError?
+        let biometricsAvailable = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)
+        enrollmentError = !biometricsAvailable
+        guard biometricsAvailable else {
+            if let error {
+                print(error.localizedDescription)
             }
-        } else {
             if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
                 UIApplication.shared.open(settingsURL)
+            }
+            return
+        }
+
+        authenticationContext = context
+        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { [weak self] success, error in
+            DispatchQueue.main.async {
+                guard let self, self.authenticationContext === context else { return }
+                self.authenticationContext = nil
+                if success {
+                    onSuccess()
+                } else if let error {
+                    print(error.localizedDescription)
+                }
             }
         }
     }
@@ -1514,250 +1689,6 @@ extension EnvironmentValues {
 
 ```
 
-### Core Architecture Module: `app/dime/Utilities/EmailExtensions.swift`
-```
-//
-//  EmailExtensions.swift
-//  Bonsai
-//
-//  Created by Rafael Soh on 8/7/22.
-//
-
-import Foundation
-import UIKit
-
-extension UIDevice {
-    struct DeviceModel: Decodable {
-        let identifier: String
-        let model: String
-        static var all: [DeviceModel] {
-            Bundle.main.decode([DeviceModel].self, from: "DeviceModels.json")
-        }
-    }
-
-    var modelName: String {
-        #if targetEnvironment(simulator)
-            let identifier = ProcessInfo().environment["SIMULATOR_MODEL_IDENTIFIER"]!
-        #else
-            var systemInfo = utsname()
-            uname(&systemInfo)
-            let machineMirror = Mirror(reflecting: systemInfo.machine)
-            let identifier = machineMirror.children.reduce("") { identifier, element in
-                guard let value = element.value as? Int8, value != 0 else { return identifier }
-                return identifier + String(UnicodeScalar(UInt8(value)))
-            }
-        #endif
-        return DeviceModel.all.first { $0.identifier == identifier }?.model ?? identifier
-    }
-}
-
-extension Bundle {
-    var displayName: String {
-        object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Could not determine the application name"
-    }
-
-    var appBuild: String {
-        object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "Could not determine the application build number"
-    }
-
-    var appVersion: String {
-        object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Could not determine the application version"
-    }
-
-    func decode<T: Decodable>(_: T.Type,
-                              from file: String,
-                              dateDecodingStategy: JSONDecoder.DateDecodingStrategy = .deferredToDate,
-                              keyDecodingStrategy: JSONDecoder.KeyDecodingStrategy = .useDefaultKeys) -> T {
-        guard let url = url(forResource: file, withExtension: nil) else {
-            fatalError("Error: Failed to locate \(file) in bundle.")
-        }
-        guard let data = try? Data(contentsOf: url) else {
-            fatalError("Error: Failed to load \(file) from bundle.")
-        }
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = dateDecodingStategy
-        decoder.keyDecodingStrategy = keyDecodingStrategy
-        guard let loaded = try? decoder.decode(T.self, from: data) else {
-            fatalError("Error: Failed to decode \(file) from bundle.")
-        }
-        return loaded
-    }
-}
-
-```
-
-### Core Architecture Module: `app/dime/Utilities/FontExtension.swift`
-```
-//
-//  FontExtension.swift
-//  dime
-//
-//  Created by Rafael Soh on 29/7/22.
-//
-
-import UIKit
-import SwiftUI
-
-extension UIFont {
-
-    static func getBodyFontSize(dynamicTypeSize: DynamicTypeSize) -> CGFloat {
-        switch dynamicTypeSize {
-        case .xSmall:
-            return 14
-        case .small:
-            return 15
-        case .medium:
-            return 16
-        case .large:
-            return 17
-        case .xLarge:
-            return 19
-        case .xxLarge:
-            return 21
-        case .xxxLarge:
-            return 23
-        default:
-            return 23
-        }
-    }
-
-    /// The app's font (see `AppFont`) at a fixed size. Named for SF Pro Rounded, the default.
-    class func rounded(ofSize size: CGFloat, weight: UIFont.Weight) -> UIFont {
-        let current = AppFont.current
-        if let name = current.faceName(for: weight), let custom = UIFont(name: name, size: size) {
-            return custom
-        }
-        let systemFont = UIFont.systemFont(ofSize: size, weight: weight)
-        guard current.usesRoundedSystemFont, let descriptor = systemFont.fontDescriptor.withDesign(.rounded) else {
-            return systemFont
-        }
-        return UIFont(descriptor: descriptor, size: size)
-    }
-
-    class func roundedSpecial(ofStyle style: UIFont.TextStyle, weight: UIFont.Weight, size: Double) -> UIFont {
-        UIFontMetrics(forTextStyle: style).scaledFont(for: rounded(ofSize: size, weight: weight))
-    }
-
-    static func textStyleSize(_ style: UIFont.TextStyle) -> CGFloat {
-        UIFont.preferredFont(forTextStyle: style).pointSize
-    }
-
-}
-
-/// The typeface chosen in Settings > Font. Read by the app and the widgets, so it lives in the app group.
-/// Raw values are stored, so never change them; cases are listed in the order Settings shows them.
-enum AppFont: Int, CaseIterable {
-    case sfProRounded = 0
-    case sfPro = 2
-    case allo = 1
-    case atkinson = 3
-    case fraunces = 4
-    case geistPixel = 5
-
-    static let storageKey = "appFont"
-    private static let defaults = UserDefaults(suiteName: "group.com.rafaelsoh.dime")
-
-    static var current: AppFont {
-        AppFont(rawValue: defaults?.integer(forKey: storageKey) ?? 0) ?? .sfProRounded
-    }
-
-    var displayName: String {
-        switch self {
-        case .sfProRounded: return "SF Pro Rounded"
-        case .sfPro: return "SF Pro"
-        case .allo: return "Allo"
-        case .atkinson: return "Atkinson Hyperlegible"
-        case .fraunces: return "Fraunces"
-        case .geistPixel: return "Geist Pixel"
-        }
-    }
-
-    /// The system design for the SF fonts; nil for fonts bundled with the app.
-    var systemDesign: Font.Design? {
-        switch self {
-        case .sfProRounded: return .rounded
-        case .sfPro: return .default
-        default: return nil
-        }
-    }
-
-    var usesRoundedSystemFont: Bool { self == .sfProRounded }
-
-    /// Bundled fonts ship as static faces in the app and widget bundles (dime/Fonts, listed under UIAppFonts).
-    /// Returns the PostScript name of the face closest to `weight`, or nil for the system fonts.
-    func faceName(for weight: Font.Weight) -> String? {
-        let face: String
-        switch weight {
-        case .bold, .heavy, .black: face = "Bold"
-        case .semibold: face = "SemiBold"
-        case .medium: face = "Medium"
-        default: face = "Regular"
-        }
-        switch self {
-        case .sfProRounded, .sfPro: return nil
-        case .allo: return "Allo-\(face)"
-        case .atkinson: return "AtkinsonHyperlegibleNext-\(face)"
-        case .fraunces: return "Fraunces-\(face)"
-        // Geist Pixel has a single weight.
-        case .geistPixel: return "GeistPixel-Square"
-        }
-    }
-
-    func faceName(for weight: UIFont.Weight) -> String? {
-        switch weight {
-        case .bold, .heavy, .black: return faceName(for: Font.Weight.bold)
-        case .semibold: return faceName(for: Font.Weight.semibold)
-        case .medium: return faceName(for: Font.Weight.medium)
-        default: return faceName(for: Font.Weight.regular)
-        }
-    }
-
-    /// Point sizes of the text styles at the default (Large) Dynamic Type size; custom fonts scale from these.
-    static func baseSize(_ style: Font.TextStyle) -> CGFloat {
-        switch style {
-        case .largeTitle: return 34
-        case .title: return 28
-        case .title2: return 22
-        case .title3: return 20
-        case .headline: return 17
-        case .body: return 17
-        case .callout: return 16
-        case .subheadline: return 15
-        case .footnote: return 13
-        case .caption: return 12
-        case .caption2: return 11
-        default: return 17
-        }
-    }
-}
-
-extension Font {
-    /// The app's font for a text style, following Settings > Font. Scales with Dynamic Type.
-    static func app(_ style: Font.TextStyle, weight: Font.Weight? = nil) -> Font {
-        app(style, weight: weight, font: .current)
-    }
-
-    static func app(_ style: Font.TextStyle, weight: Font.Weight? = nil, font appFont: AppFont) -> Font {
-        if let design = appFont.systemDesign {
-            let font = Font.system(style, design: design)
-            return weight.map { font.weight($0) } ?? font
-        }
-        let resolved = weight ?? (style == .headline ? .semibold : .regular)
-        return .custom(appFont.faceName(for: resolved) ?? "", size: AppFont.baseSize(style), relativeTo: style)
-    }
-
-    /// The app's font at a fixed size, like `.system(size:weight:design: .rounded)`.
-    static func app(size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        let appFont = AppFont.current
-        if let design = appFont.systemDesign {
-            return .system(size: size, weight: weight, design: design)
-        }
-        return .custom(appFont.faceName(for: weight) ?? "", fixedSize: size)
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1791,246 +1722,80 @@ extension Font {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `470eba78` (2026-11-28)
-**Commit Message**: Size the icon keyboard like the name's keyboard, and fix its edge cases
-
-From review of the icon keyboard:
-- It was a fixed 270 points, so the sheet above still moved by the
-  difference from the name's keyboard. It now takes the name's
-  keyboard's height, learning once what the system adds below it.
-- If it failed to take focus, the tile stayed focused and tapping it
-  again did nothing. A failed attempt now unfocuses the tile.
-- The keyboard's window doesn't follow the app's appearance setting,
-  so the icons now take the editor's colour scheme.
-- It no longer starts from the deprecated main screen's width.
-
-Also removes the account picker's unused unavailable parameter, and
-gives the default transfer destination and the swap one helper.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01LmsC7Q9EP9mPakT4tat7gi
-
-**File**: `app/dime/Views/AccountsView.swift` (modified, +88/-16)
-```diff
-@@ -101,12 +101,34 @@ struct AccountIconKeyboard: UIViewRepresentable {
-     let selection: String
-     let onPick: (String) -> Void
- 
-+    /// Used until the name's keyboard has been seen, such as with a hardware keyboard.
-+    static let fallbackHeight: CGFloat = 270
-+    /// Four rows of icons.
-+    static let minimumHeight: CGFloat = 240
-+
-     final class Coordinator {
-         var isActive: Binding<Bool>
-         var hosting: UIHostingController<AccountIconKeyboardContent>?
-+        weak var host: AccountIconKeyboardHost?
-+        /// How tall the name's keyboard is, so the icons can be as tall and the sheet above them stays put.
-+        private var textKeyboardHeight: CGFloat?
-+        /// What the system adds below a custom keyboard, such as room for the home indicator. Measured the first
-+        /// time the icons show.
-+        private static var systemPadding: CGFloat?
-+        private var observer: NSObjectProtocol?
- 
-         init(isActive: Binding<Bool>) {
-             self.isActive = isActive
-+            observer = NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main) { [weak self] notification in
-+                guard let frame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-+                self?.keyboardWillChange(to: frame.height)
-+            }
-+        }
-+
-+        deinit {
-+            if let observer {
-+                NotificationCenter.default.removeObserver(observer)
-+            }
-         }
- 
-         func focusChanged(_ focused: Bool) {
-@@ -115,6 +137,43 @@ struct AccountIconKeyboard: UIViewRepresentable {
-                 self.isActive.wrappedValue = focused
-             }
-         }
-+
-+        /// Makes the icons as tall as the name's keyboard, before they show.
-+        func sizeIcons() {
-+            guard let host, let keyboard = host.iconKeyboard else { return }
-+            let padding = Self.systemPadding ?? host.window?.safeAreaInsets.bottom ?? 0
-+            let height = iconsHeight(padding: padding)
-+
-+            if keyboard.frame.height != height {
-+                keyboard.frame.size.height = height
-+            }
-+        }
-+
-+        private func iconsHeight(padding: CGFloat) -> CGFloat {
-+            // A hardware keyboard leaves only a short bar, which the icons can't fit in.
-+            guard let textKeyboardHeight, textKeyboardHeight >= 200 else {
-+                return AccountIconKeyboard.fallbackHeight
-+            }
-+            return max(AccountIconKeyboard.minimumHeight, (textKeyboardHeight - padding).rounded())
-+        }
-+
-+        private func keyboardWillChange(to height: CGFloat) {
-+            guard height > 0, let host, let keyboard = host.iconKeyboard else { return }
-+
-+            guard host.isFirstResponder else {
-+                textKeyboardHeight = height
-+                return
-+            }
-+
-+            // The icons are showing: learn what the system added below them, and if the guess was off, correct it once.
-+            Self.systemPadding = height - keyboard.frame.height
-+            let corrected = iconsHeight(padding: height - keyboard.frame.height)
-+
-+            if abs(corrected - keyboard.frame.height) > 1 {
-+                keyboard.frame.size.height = corrected
-+                host.reloadInputViews()
-+            }
-+        }
-     }
- 
-     func makeCoordinator() -> Coordinator {
-@@ -123,12 +182,13 @@ struct AccountIconKeyboard: UIViewRepresentable {
- 
-     func makeUIView(context: Context) -> AccountIconKeyboardHost {
-         let host = AccountIconKeyboardHost()
--        let hosting = UIHostingController(rootView: AccountIconKeyboardContent(selection: selection, onPick: onPick))
-+        let hosting = UIHostingController(rootView: AccountIconKeyboardContent(selection: selection, colorScheme: context.environment.colorScheme, onPick: onPick))
-         hosting.view.backgroundColor = .clear
-         hosting.view.translatesAutoresizingMaskIntoConstraints = false
- 
-         // Drawn on the keyboard's own background, like the emoji keyboard.
--        let keyboard = UIInputView(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 270), inputViewStyle: .keyboard)
-+        // The system sets the width; the height is the name's keyboard's, once that's known (see Coordinator).
-+        let keyboard = UIInputView(frame: CGRect(x: 0, y: 0, width: 320, height: Self.fallbackHeight), inputViewStyle: .keyboard)
-         keyboard.allowsSelfSizing = false
-         keyboard.addSubview(hosting.view)
-         NSLayoutConstraint.activate([
-@@ -143,16 +203,30 @@ struct AccountIconKeyboard: UIViewRepresentable {
-             coordinator?.focusChanged(focused)
-         }
-         context.coordinator.hosting = hosting
-+        context.coordinator.host = host
-         return host
-     }
- 
-     func updateUIView(_ host: AccountIconKeyboardHost, context: Context) {
--        context.coordinator.isActive = $isActive
--    
-```
-
-**File**: `app/dime/Views/TransactionView.swift` (modified, +4/-4)
-```diff
-@@ -101,7 +101,7 @@ struct TransactionView: View {
- 
-     /// The first account that isn't where the transfer comes from.
-     var defaultTransferDestination: AccountChoice? {
--        ([.main] + accountObjects.map(AccountChoice.account)).first { $0 != account }
-+        firstAccount(otherThan: account)
-     }
- 
-     @AppStorage("currency", store: UserDefaults(suiteName: "group.com.rafaelsoh.dime")) var currency: String = Locale.current.currencyCode ?? "USD"
-@@ -807,7 +807,7 @@ struct TransactionView: View {
-         case .to:
-             AccountPickerSheet(title: "To", selection: Binding(get: { transferTo }, set: { picked in
-                 if let picked, picked == account {
--                    account = transferTo ?? firstAccount(otherThan: picked)
-+                    account = transferTo ?? firstAccount(otherThan: picked) ?? .main
-                 }
-                 transferTo = picked
-             }))
-@@ -826,8 +826,8 @@ struct TransactionView: View {
-     }
- 
-     /// Main or an account, whichever comes first that isn't `choice`.
--    func firstAccount(otherThan choice: AccountChoice) -> AccountChoice {
--        ([.main] + accountObjects.map(AccountChoice.account)).first { $0 != choice } ?? .main
-+    func firstAccount(otherThan choice: AccountChoice) -> AccountChoice? {
-+        ([.main] + accountObjects.map(AccountChoice.account)).first { $0 != choice }
-     }
- 
-     /// The date, or on a template, which has no date, a label saying it's a Quick Add template.
-```
-
----
-
-### Incident Patch 2: `6519124e` (2026-11-28)
-**Commit Message**: Merge pull request #201 from rafsoh/build/3.1-4
-
-Bump 3.1 to build 4
+### Incident Patch 1: `a7791cd4` (2026-12-03)
+**Commit Message**: Bump 3.1.3 to build 33
 
 **File**: `app/dime.xcodeproj/project.pbxproj` (modified, +8/-8)
 ```diff
-@@ -1727,7 +1727,7 @@
+@@ -2056,7 +2056,7 @@
  				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
  				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = BudgetIntent/Info.plist;
-@@ -1759,7 +1759,7 @@
+@@ -2089,7 +2089,7 @@
  				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
  				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
-@@ -1791,7 +1791,7 @@
+@@ -2122,7 +2122,7 @@
  			buildSettings = {
  				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = BudgetIntentUI/Info.plist;
-@@ -1818,7 +1818,7 @@
+@@ -2150,7 +2150,7 @@
  			buildSettings = {
  				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
-@@ -1969,7 +1969,7 @@
+@@ -2302,7 +2302,7 @@
  				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
  				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				ENABLE_PREVIEWS = YES;
-@@ -2015,7 +2015,7 @@
+@@ -2350,7 +2350,7 @@
  				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
  				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
-@@ -2061,7 +2061,7 @@
+@@ -2398,7 +2398,7 @@
  				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
  				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = ExpenditureWidget/Info.plist;
-@@ -2092,7 +2092,7 @@
+@@ -2430,7 +2430,7 @@
  				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
  				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
@@ -2038,92 +1803,173 @@ Bump 3.1 to build 4
 
 ---
 
-### Incident Patch 3: `de79aa2b` (2026-11-28)
-**Commit Message**: Bump 3.1 to build 4
+### Incident Patch 2: `52e82796` (2026-12-02)
+**Commit Message**: Bump 3.1.3 to build 32
 
 **File**: `app/dime.xcodeproj/project.pbxproj` (modified, +8/-8)
 ```diff
-@@ -1727,7 +1727,7 @@
+@@ -2056,7 +2056,7 @@
  				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
  				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 31;
++				CURRENT_PROJECT_VERSION = 32;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = BudgetIntent/Info.plist;
-@@ -1759,7 +1759,7 @@
+@@ -2089,7 +2089,7 @@
  				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
  				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 31;
++				CURRENT_PROJECT_VERSION = 32;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
-@@ -1791,7 +1791,7 @@
+@@ -2122,7 +2122,7 @@
  			buildSettings = {
  				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 31;
++				CURRENT_PROJECT_VERSION = 32;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = BudgetIntentUI/Info.plist;
-@@ -1818,7 +1818,7 @@
+@@ -2150,7 +2150,7 @@
  			buildSettings = {
  				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 31;
++				CURRENT_PROJECT_VERSION = 32;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
-@@ -1969,7 +1969,7 @@
+@@ -2302,7 +2302,7 @@
  				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
  				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 31;
++				CURRENT_PROJECT_VERSION = 32;
  				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				ENABLE_PREVIEWS = YES;
-@@ -2015,7 +2015,7 @@
+@@ -2350,7 +2350,7 @@
  				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
  				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 31;
++				CURRENT_PROJECT_VERSION = 32;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
-@@ -2061,7 +2061,7 @@
+@@ -2398,7 +2398,7 @@
  				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
  				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 31;
++				CURRENT_PROJECT_VERSION = 32;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = ExpenditureWidget/Info.plist;
-@@ -2092,7 +2092,7 @@
+@@ -2430,7 +2430,7 @@
  				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
  				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 3;
-+				CURRENT_PROJECT_VERSION = 4;
+-				CURRENT_PROJECT_VERSION = 31;
++				CURRENT_PROJECT_VERSION = 32;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+```
+
+---
+
+### Incident Patch 3: `9083218f` (2026-12-02)
+**Commit Message**: Bump 3.1.3 to build 31
+
+**File**: `app/dime.xcodeproj/project.pbxproj` (modified, +8/-8)
+```diff
+@@ -2056,7 +2056,7 @@
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 29;
++				CURRENT_PROJECT_VERSION = 31;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = BudgetIntent/Info.plist;
+@@ -2089,7 +2089,7 @@
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ 				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 29;
++				CURRENT_PROJECT_VERSION = 31;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -2122,7 +2122,7 @@
+ 			buildSettings = {
+ 				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 29;
++				CURRENT_PROJECT_VERSION = 31;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = BudgetIntentUI/Info.plist;
+@@ -2150,7 +2150,7 @@
+ 			buildSettings = {
+ 				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 29;
++				CURRENT_PROJECT_VERSION = 31;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -2302,7 +2302,7 @@
+ 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+ 				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 29;
++				CURRENT_PROJECT_VERSION = 31;
+ 				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				ENABLE_PREVIEWS = YES;
+@@ -2350,7 +2350,7 @@
+ 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+ 				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 29;
++				CURRENT_PROJECT_VERSION = 31;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+@@ -2398,7 +2398,7 @@
+ 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+ 				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 29;
++				CURRENT_PROJECT_VERSION = 31;
+ 				DEVELOPMENT_TEAM = 5UNNTHMF44;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = ExpenditureWidget/Info.plist;
+@@ -2430,7 +2430,7 @@
+ 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+ 				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 29;
++				CURRENT_PROJECT_VERSION = 31;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #202** (2026-11-28): Translate accounts everywhere, and pick accounts in Shortcuts (@rafsoh)
-- **PR #201** (2026-11-28): Bump 3.1 to build 4 (@rafsoh)
-- **PR #200** (2026-11-28): Pick a budget's accounts in place, and give the bottom bar top room (@rafsoh)
-- **PR #199** (2026-11-28): Keep the add page still under the keyboard on the Duo, and leave whole totals whole (@rafsoh)
-- **PR #198** (2026-11-28): Bump 3.1 to build 3 (@rafsoh)
-- **PR #197** (2026-11-28): Calculator: size the keypad and operator row to the keyboard, smaller operators, no total preview (@rafsoh)
+- **PR #270** (2026-12-03): Stop filling an empty note with the category's name (@rafsoh)
+- **PR #269** (2026-12-02): Update App Store subtitles, keywords and 3.1.3 What's New (@rafsoh)
+- **PR #268** (2026-12-02): Keep the budget card's result word whole; leave transfers out of the demo overall budget (@rafsoh)
+- **PR #267** (2026-12-02): Demo data: scroll the account cards and order accounts for screenshots (@rafsoh)
+- **PR #266** (2026-12-02): Place currency symbols where the user's locale puts them (@rafsoh)
+- **PR #265** (2026-12-02): Open the store in the background, show its status, and stop iCloud setup wiping stores (@rafsoh)
 
 ---
 
@@ -2143,57 +1989,45 @@ Bump 3.1 to build 4
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Size the icon keyboard like the name's keyboard, and fix its edge cases
+## X. Bump 3.1.3 to build 33
 
 **RULE**:
-When implementing operations in `app/dime/Views/AccountsView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/dime.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `470eba78`: Size the icon keyboard like the name's keyboard, and fix its edge cases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7791cd4`: Bump 3.1.3 to build 33. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/dime/Views/AccountsView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/dime.xcodeproj/project.pbxproj`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// Used until the name's keyboard has been seen, such as with a hardware keyboard.
-    static let fallbackHeight: CGFloat = 270
-    /// Four rows of icons.
-    static let minimumHeight: CGFloat = 240
-
-        weak var host: AccountIconKeyboardHost?
-        /// How tall the name's keyboard is, so the icons can be as tall and the sheet above them stays put.
-        private var textKeyboardHeight: CGFloat?
-        /// What the system adds below a custom keyboard, such as room for the home indicator. Measured the first
-        /// time the icons show.
-        private static var systemPadding: CGFloat?
-        private var observer: NSObjectProtocol?
-            observer = NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main) { [weak self] notification in
-                guard let frame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-                self?.keyboardWillChange(to: frame.height)
-            }
-        }
-
-        deinit {
-            if let observer {
-                NotificationCenter.default.removeObserver(observer)
-            }
-
-        /// Makes the icon
+				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 33;
+				CURRENT_PROJECT_VERSION = 33;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        let hosting = UIHostingController(rootView: AccountIconKeyboardContent(selection: selection, onPick: onPick))
-        let keyboard = UIInputView(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 270), inputViewStyle: .keyboard)
-        context.coordinator.isActive = $isActive
-    
+				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 32;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `470eba78` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7791cd4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

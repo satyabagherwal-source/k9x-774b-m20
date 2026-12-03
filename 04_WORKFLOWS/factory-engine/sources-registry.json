@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T08:54:50.979Z",
-    "lastVerified": "2026-12-03T08:54:50.979Z",
+    "lastChecked": "2026-12-03T09:06:04.261Z",
+    "lastVerified": "2026-12-03T09:06:04.261Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T08:06:25.941Z",
+    "lastChecked": "2026-12-03T09:06:03.782Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T08:06:25.941Z"
+    "lastVerified": "2026-12-03T09:06:03.782Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1536,9 +1536,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-03T04:15:31.223Z",
+    "lastChecked": "2026-12-03T09:05:59.127Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-03T04:15:31.223Z"
+    "lastVerified": "2026-12-03T09:05:59.127Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2671,9 +2671,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-12-02T12:51:40.978Z",
+    "lastChecked": "2026-12-03T09:06:01.339Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-12-02T12:51:40.978Z"
+    "lastVerified": "2026-12-03T09:06:01.339Z"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -3599,9 +3599,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-12-02T14:14:02.748Z",
+    "lastChecked": "2026-12-03T09:05:56.320Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-12-02T14:14:02.748Z"
+    "lastVerified": "2026-12-03T09:05:56.320Z"
   },
   "parthsarthi03-raptor": {
     "name": "raptor",
@@ -7439,14 +7439,14 @@
     "officialUrl": "https://github.com/zenbu-labs/terminal-browser",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T06:24:33.511Z",
-    "lastVerified": "2026-12-02T06:24:33.511Z",
+    "lastChecked": "2026-12-03T09:05:52.995Z",
+    "lastVerified": "2026-12-03T09:05:52.995Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "e7f5df136e666e433f1e9195cb109f99ccd0c540ad88daff8e8c82e15db05993",
+    "contentHash": "03d5061b0dbcf0a2f051066e40c25159caa94e8411d615310c663a59c56e3839",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10947,5 +10947,39 @@
     "lastChecked": "2026-12-03T08:54:40.984Z",
     "revisionIdentifier": "7e58c7d7",
     "lastVerified": "2026-12-03T08:54:40.984Z"
+  },
+  "parcel-bundler-parcel": {
+    "name": "parcel-bundler/parcel",
+    "officialUrl": "https://github.com/parcel-bundler/parcel",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-03T09:05:56.339Z",
+    "lastVerified": "2026-12-03T09:05:56.339Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-parcel-bundler-parcel",
+    "contentHash": "a47d718db65396099a70ea3052800990a9de0857cf38baed24054cd97e32a463",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rafsoh-dimeapp": {
+    "name": "rafsoh/dimeApp",
+    "officialUrl": "https://github.com/rafsoh/dimeApp",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-03T09:05:59.355Z",
+    "lastVerified": "2026-12-03T09:05:59.355Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rafsoh-dimeapp",
+    "contentHash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

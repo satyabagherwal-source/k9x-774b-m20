@@ -15639,3 +15639,6 @@ Every entry in this ledger must capture:
 | `learn-github-rollup-rollup` | `https://github.com/rollup/rollup` | `db34bb08` | Multi-dimensional audit evidence | 2026-12-03T08:41:40.547Z |
 | `learn-github-str4d-rage` | `https://github.com/str4d/rage` | `39ca692d` | Multi-dimensional audit evidence | 2026-12-03T08:41:42.909Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `9b1e6882` | Multi-dimensional audit evidence | 2026-12-03T08:41:44.268Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `10d324b3` | Multi-dimensional audit evidence | 2026-12-03T09:05:54.613Z |
+| `learn-github-parcel-bundler-parcel` | `https://github.com/parcel-bundler/parcel` | `8965c1fd` | Multi-dimensional audit evidence | 2026-12-03T09:05:57.739Z |
+| `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `a7791cd4` | Multi-dimensional audit evidence | 2026-12-03T09:06:00.769Z |

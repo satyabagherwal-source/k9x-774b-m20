@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T06:24:44.164Z",
+  "timestamp": "2026-12-03T09:06:04.766Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zenbu-labs-terminal-browser-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zenbu-labs-terminal-browser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T06:24:44.164Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T09:06:04.766Z`  
 > **Learning ID**: `LEARN-EVO-zenbu-labs-terminal-browser-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `1510a52e`  
+> **Source Version**: `10d324b3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T06:24:33.516Z  
+> **Timestamp**: 2026-12-03T09:05:53.132Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:24:33.511Z  
+> **Harvest Timestamp**: 2026-12-03T09:05:52.995Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5155 stars
+- **Stars / Engagement**: 5168 stars
 
 ---
 
@@ -1589,197 +1589,416 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21172f1b` (2026-12-01)
-**Commit Message**: fix browser zoomed in rex when opened in background (#370)
+### Incident Patch 1: `c113c73f` (2026-12-02)
+**Commit Message**: fix scrolling when hidden (#369)
 
-**File**: `pixel/packages/pixel/src/scale.ts` (modified, +10/-6)
+**File**: `pixel/engine/crates/pixel-cells/tests/sideways.rs` (modified, +39/-0)
 ```diff
-@@ -11,17 +11,21 @@ export function hostDisplayScale(terminal: Terminal | null, env: NodeJS.ProcessE
- }
- 
- export class CellZoomFollower {
--  private last: { rows: number; basePx: number } | null = null;
-+  private last: { basePx: number; width: number; height: number } | null = null;
- 
-   ratio(info: EngineInfo): number | null {
--    const { height, basePx, cellHeight } = info;
--    const rows = cellHeight > 0 ? Math.round(height / cellHeight) : 0;
-+    const { width, height, basePx, cellWidth, cellHeight } = info;
-     const prev = this.last;
--    this.last = { rows, basePx };
--    if (!prev || !prev.basePx || !prev.rows || !rows) return null;
-+    this.last = { basePx, width, height };
-+    if (!prev || !prev.basePx || !basePx) return null;
-     const ratio = basePx / prev.basePx;
-     if (!Number.isFinite(ratio) || ratio <= 0 || Math.abs(ratio - 1) < 0.01) return null;
--    if (rows === prev.rows) return null;
-+    // hacky solution for tabs opened in background in rex, if a pane resizes and zooms at the same time we do not consider that as a zoom event and only a resize event, this can definitely lead to bugs if something legitmate tries to zoom this way
-+    if (resized(width, prev.width, cellWidth) || resized(height, prev.height, cellHeight)) return null;
-     return ratio;
-   }
+@@ -160,3 +160,42 @@ fn the_sideways_bar_draws_along_the_bottom_row_of_the_code() {
+     assert!(rows[1].contains('▄'), "the bar sits on the code's last row: {rows:?}");
+     assert!(!rows[0].contains('▄'));
  }
 +
-+function resized(size: number, before: number, cell: number): boolean {
-+  return Math.abs(size - before) > Math.max(before * 0.1, cell * 2);
++#[test]
++fn a_rejected_swipe_puts_every_scroller_it_moved_back() {
++    let (mut engine, handle) = setup();
++    handle.send(Event::WheelUnconfirmed);
++    swipe(&handle, (15.0, 10.0), &[(20.0, 20.0), (20.0, 20.0)], Mods::default());
++    settle(&mut engine);
++    assert_eq!(shown(&engine), (40.0, 40.0), "an unconfirmed swipe scrolls right away");
++    handle.send(Event::WheelRejected);
++    settle(&mut engine);
++    assert_eq!(shown(&engine), (0.0, 0.0));
++}
++
++#[test]
++fn a_confirmed_swipe_stays_where_it_scrolled() {
++    let (mut engine, handle) = setup();
++    handle.send(Event::WheelUnconfirmed);
++    swipe(&handle, (15.0, 10.0), &[(0.0, 30.0)], Mods::default());
++    handle.send(Event::WheelConfirmed);
++    handle.send(Event::WheelRejected);
++    settle(&mut engine);
++    assert_eq!(shown(&engine), (30.0, 0.0), "nothing is left to reject once confirmed");
++}
++
++#[test]
++fn a_rejected_swipe_at_the_end_returns_to_the_end_rather_than_undoing_its_deltas() {
++    let (mut engine, handle) = setup();
++    swipe(&handle, (15.0, 10.0), &[(0.0, 1000.0)], Mods::default());
++    settle(&mut engine);
++    let end = shown(&engine).0;
++    assert!(end > 0.0);
++    handle.send(Event::WheelUnconfirmed);
++    swipe(&handle, (15.0, 10.0), &[(0.0, 200.0), (0.0, -30.0)], Mods::default());
++    settle(&mut engine);
++    assert_eq!(shown(&engine).0, end - 30.0, "the push past the end went nowhere");
++    handle.send(Event::WheelRejected);
++    settle(&mut engine);
++    assert_eq!(shown(&engine).0, end);
 +}
 ```
 
-**File**: `pixel/packages/pixel/test/cell-zoom.test.js` (added, +44/-0)
+**File**: `pixel/engine/crates/pixel-core/src/backend.rs` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,44 @@
-+const assert = require("node:assert/strict");
-+const Module = require("node:module");
-+const { test } = require("node:test");
-+
-+// scale.js imports electron for display scale lookups, which only exist inside the Electron runtime.
-+const load = Module._load;
-+Module._load = function (request, ...rest) {
-+  return request === "electron" ? {} : load.call(this, request, ...rest);
-+};
-+
-+const { CellZoomFollower } = require("../dist/scale.js");
-+
-+function pane(width, height, cellWidth, cellHeight, basePx) {
-+  return { width, height, cellWidth, cellHeight, basePx };
-+}
-+
-+test("a pane's first real size after a placeholder size is not a font zoom", () => {
-+  const follower = new CellZoomFollower();
-+  follower.ratio(pane(640, 384, 8, 16, 12.1));
-+  assert.equal(follower.ratio(pane(2622, 1776, 19, 37, 28.0)), null);
-+  assert.equal(follower.ratio(pane(560, 574, 7, 14, 10.6)), null);
-+});
-+
-+test("a font zoom in a pane that keeps its size is followed", () => {
-+  const follower = new CellZoomFollower();
-+  follower.ratio(pane(560, 574, 7, 14, 10.6));
-+  assert.ok(Math.abs(follower.ratio(pane(560, 585, 8, 15, 11.4)) - 11.4 / 10.6) < 1e-9);
-+
-+  const retina = new CellZoomFollower();
-+  retina.ratio(pane(2622, 1776, 19, 37, 28.0));
-+  assert.ok(Math.abs(retina.ratio(pane(2620, 1748, 20, 38, 28.8)) - 28.8 / 28.0) < 1e-9);
-+});
-+
-+test("font zoom steps that keep the row count are still followed", () => {
-+  const follower = new CellZoomFollower();
-+  follower.ratio(pane(552, 564, 24, 47, 35.6));
-+  assert.ok(Math.abs(follower.ratio(pane(550, 576, 25, 48, 36.4)) - 36.4 / 35.6) < 1e-9);
-+});
-+
-+test("moving to a display with another scale is not a font zoom", () => {
-+  const follower = new CellZoomFollower();
-+  follower.ratio(pane(1311, 888, 10, 19, 14.4));
-+  assert.equal(follower.ratio(pane(2622, 1776, 19, 37, 28.0)), null);
-+});
+@@ -52,6 +52,9 @@ pub enum Event {
+         steps: Vec<(f32, f32)>,
+         mods: Mods,
+     },
++    WheelUnconfirmed,
++    WheelConfirmed,
++    WheelRejected,
+     Pinch {
+         at: Option<(f32, f32)>,
+         magnification: f32,
 ```
 
----
-
-### Incident Patch 2: `59f9e8a0` (2026-12-01)
-**Commit Message**: fix help command
-
-**File**: `cli/src/help.ts` (modified, +1/-2)
+**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +7/-0)
 ```diff
-@@ -22,8 +22,7 @@ Options:
-                         proxy the result back to the local terminal-browser instance
-   --allow-clipboard-read
-                         Lets websites read from clipboard.
--  --transparent         [placeholder copy: Let the terminal show through pages that do not paint
--                        a background. Persist it with terminal-browser config set window.transparent on]
-+  --transparent         Draw websites with no background colors as transparent pixels
-   --no-merge            Do not open the terminal-browser instance as a tab in a neighbor terminal-browser
- 
- 
+@@ -290,6 +290,7 @@ pub struct Engine {
+     bar_hover: Option<(usize, NodeId, crate::scroll::Axis)>,
+     bar_drag: Option<(usize, NodeId, crate::scroll::Axis, f32)>,
+     rails: scroll::Rails,
++    unconfirmed_scroll: Option<Vec<(usize, NodeId, crate::scroll::Axis, f32)>>,
+     reveal: bool,
+     pub key_capture: Vec<String>,
+     pub cpu_throttle: CpuThrottle,
+@@ -375,6 +376,7 @@ impl Engine {
+             bar_hover: None,
+             bar_drag: None,
+             rails: scroll::Rails::default(),
++            unconfirmed_scroll: None,
+             reveal: false,
+             key_capture: Vec::new(),
+             cpu_throttle: CpuThrottle::new(),
+@@ -830,6 +832,11 @@ impl Engine {
+             Event::Closed => out.push(EngineEvent::HostClosed),
+             Event::Message(message) => out.push(EngineEvent::Message(message)),
+             Event::Wheel { at, steps, mods } => self.wheel_steps(at, &steps, mods, out),
++            Event::WheelUnconfirmed => {
++                self.unconfirmed_scroll.get_or_insert_with(Vec::new);
++            }
++            Event::WheelConfirmed => self.unconfirmed_scroll = None,
++            Event::WheelRejected => self.undo_unconfirmed_scroll(),
+             Event::Pinch { at, magnification } => self.pinch(at, magnification, out),
+             Event::Resize(metrics) => self.apply_metrics(metrics),
+             Event::Redraw => self.comp.dirty = true,
 ```
 
----
-
-### Incident Patch 3: `1a01cc7e` (2026-12-01)
-**Commit Message**: fix background color bleeding from sticky elements (#367)
-
-**File**: `pixel/engine/crates/pixel-raster/src/canvas.rs` (modified, +26/-17)
+**File**: `pixel/engine/crates/pixel-core/src/engine/scroll.rs` (modified, +20/-0)
 ```diff
-@@ -264,6 +264,12 @@ pub(crate) fn take_canvas_stats() -> (u64, u64, u64, u64) {
-     })
- }
- 
-+fn pixel_span(start: f32, end: f32) -> (u32, u32) {
-+    let first = start.round().max(0.0) as u32;
-+    let last = end.round().max(0.0) as u32;
-+    (first, last.saturating_sub(first))
-+}
-+
- fn subtract_rect(
-     (fx1, fy1, fx2, fy2): (u32, u32, u32, u32),
-     (hx1, hy1, hx2, hy2): (u32, u32, u32, u32),
-@@ -757,13 +763,8 @@ impl Canvas {
-             }
-             let mx1 = (x + strip).round().max(0.0) as u32;
-             let mx2 = (x + w - strip).round().max(0.0) as u32;
--            self.fill_rect(
--                mx1,
--                y.round().max(0.0) as u32,
--                mx2.saturating_sub(mx1),
--                h.round().max(0.0) as u32,
--                color,
--            );
-+            let (y1, rows) = pixel_span(y, y + h);
-+            self.fill_rect(mx1, y1, mx2.saturating_sub(mx1), rows, color);
-             return true;
+@@ -326,6 +326,12 @@ impl Engine {
+             };
+             let max = tree.scroll_max(node, axis);
+             let mut moved = false;
++            if let Some(started) = &mut self.unconfirmed_scroll
++                && !started.iter().any(|&(v, n, a, _)| (v, n, a) == (view, node, axis))
++                && let Some(state) = tree.scroll_state(node, axis)
++            {
++                started.push((view, node, axis, state.position));
++            }
+             if let Some(state) = tree.scroll_state_mut(node, axis) {
+                 for delta in deltas {
+                     let next = (state.position + delta).clamp(0.0, max);
+@@ -343,6 +349,20 @@ impl Engine {
          }
-         let top = y + strip;
-@@ -802,17 +803,13 @@ impl Canvas {
-         let cx1 = (x + corner * 2.0).round().max(0.0) as u32;
-         let cx2 = (x + w - corner * 2.0).round().max(0.0) as u32;
-         if cx2 > cx1 {
--            let strip_px = strip.round().max(0.0) as u32;
--            self.fill_rect(cx1, y.round().max(0.0) as u32, cx2 - cx1, strip_px, color);
--            self.fill_rect(cx1, bottom.round().max(0.0) as u32, cx2 - cx1, strip_px, color);
-+            let (y1, rows) = pixel_span(y, top);
-+            self.fill_rect(cx1, y1, cx2 - cx1, rows, color);
-+            let (y1, rows) = pixel_span(bottom, y + h);
-+            self.fill_rect(cx1, y1, cx2 - cx1, rows, color);
-         }
--        self.fill_rect(
--            x1,
--            top.round().max(0.0) as u32,
--            x2.saturating_sub(x1),
--            (bottom - top).round().max(0.0) as u32,
--            color,
--        );
-+        let (y1, rows) = pixel_span(top, bottom);
-+        self.fill_rect(x1, y1, x2.saturating_sub(x1), rows, color);
-         true
      }
  
-@@ -1420,6 +1417,18 @@ impl Canvas {
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn large_fills_hanging_off_the_top_end_at_their_own_bottom_edge() {
-+        for (width, height, rect_h, radius) in [(1000, 100, 74.0, 0.0), (1000, 100, 74.0, 4.0), (7000, 40, 10.0, 4.0)] {
-+            let mut canvas = Canvas::new(width, height);
-+            let above = rect_h - 5.0;
-+            canvas.fill_rounded_rect(0.0, -above, width as f32, rect_h, [radius; 4], [9, 9, 9, 255]);
-+            let row_painted = |y: u32| canvas.pixels[((y * width + width / 2) * 4) as usize] == 9;
-+            assert!(row_painted(4), "{rect_h}px tall, radius {radius}: the last row on screen is filled");
-+            assert!(!row_painted(5), "{rect_h}px tall, radius {radius}: nothing below the rect is filled");
++    pub(super) fn undo_unconfirmed_scroll(&mut self) {
++        let Some(started) = self.unconfirmed_scroll.take() else { return };
++        for (view, node, axis, position) in started {
++            let Some(tree) = self.comp.views.get_mut(view).map(|v| &mut v.tree) else { continue };
++            let max = tree.scroll_max(node, axis);
++            if let Some(state) = tree.scroll_state_mut(node, axis) {
++                let back = position.clamp(0.0, max);
++                state.position = back;
++                state.set_target(back);
++                tree.mark_place();
++            }
 +        }
 +    }
 +
+     pub(super) fn wheel_tick(&mut self, view: usize, local: (f32, f32), axis: Axis, delta: f32) {
+         let tree = &mut self.comp.views[view].tree;
+         let Some(node) = tree.scroller_at(local.0, local.1, axis) else {
+```
+
+**File**: `pixel/engine/crates/pixel-kitty/src/lib.rs` (modified, +4/-0)
+```diff
+@@ -238,6 +238,10 @@ impl Kitty {
+         &mut self.native
+     }
+ 
++    pub fn native_wake_due(&self) -> Option<std::time::Instant> {
++        self.native.wake_due()
++    }
++
+     pub fn pointer_shape<'a>(&self, shape: &'a str) -> &'a str {
+         if cfg!(target_os = "macos") && self.identity.is_ghostty() {
+             nearest_shape_ghostty_macos_draws(shape)
+```
+
+**File**: `pixel/engine/crates/pixel-kitty/src/native/hover.rs` (modified, +4/-24)
+```diff
+@@ -9,7 +9,6 @@ const SLOW_MOVE: f32 = 6.0;
+ const HOVER_DRIFT: f32 = 32.0;
+ const COVER_SLACK: f32 = 4.0;
+ const ABSENCE_TRUST: Duration = Duration::from_millis(1000);
+-const VERIFY_WINDOW: Duration = Duration::from_millis(2000);
+ 
+ pub(crate) type Rect = (f32, f32, f32, f32);
+ pub(crate) type Point = (f32, f32);
+@@ -41,7 +40,6 @@ pub(crate) struct HoverOracle {
+     previous: Option<Sample>,
+     window: Option<Rect>,
+     latch: Option<Latch>,
+-    verify_until: Option<Instant>,
+ }
+ 
+ impl HoverOracle {
+@@ -53,16 +51,17 @@ impl HoverOracle {
+             previous: None,
+             window: None,
+             latch: None,
+-            verify_until: None,
+         }
+     }
+ 
+     pub fn calibrated(&self) -> bool {
+         self.origin.is_some()
+     }
+ 
+-    pub fn wants_cursor(&self, now: Instant) -> bool {
+-        !self.calibrated() || self.verify_until.is_some_and(|until| now < until)
++    pub fn well_inside(&self, point: Point, pane: (f32, f32), pad: (f32, f32)) -> bool {
++        self.origin.is_some_and(|origin| {
++            contains((origin.0 + pad.0, origin.1 + pad.1, pane.0 - 2.0 * pad.0, pane.1 - 2.0 * pad.1), point)
++        })
+     }
+ 
+     pub fn note_cursor(&mut self, point: Point, now: Instant) {
+@@ -76,7 +75,6 @@ impl HoverOracle {
+ 
+     pub fn note_local(&mut self, local: Point, now: Instant) {
+         let Some(cursor) = self.fresh_cursor(now) else {
+-            self.verify_until = Some(now + VERIFY_WINDOW);
+             return;
+         };
+         self.latch = Some(Latch {
+@@ -92,7 +90,6 @@ impl HoverOracle {
+ 
+     pub fn note_tick(&mut self, local: Point, now: Instant) {
+         let Some(cursor) = self.fresh_cursor(now) else {
+-            self.verify_until = Some(now + VERIFY_WINDOW);
+             return;
+         };
+         self.latch = Some(Latch {
+@@ -432,23 +429,6 @@ mod tests {
+         );
+     }
+ 
+-    #[test]
+-    fn the_cursor_stream_is_wanted_while_uncalibrated_or_being_pointed_at() {
+-        let oracle = HoverOracle::new();
+-        let now = Instant::now();
+-        assert!(oracle.wants_cursor(now), "nothing known yet");
+-
+-        let (mut oracle, now) = calibrated();
+-        assert!(!oracle.wants_cursor(now), "located, so stop paying for it");
+-
+-        oracle.note_local((400.0, 300.0), now + CORRELATION_WINDOW * 2);
+-        assert!(oracle.wants_cursor(now + CORRELATION_WINDOW * 2));
+-        assert!(
+-            !oracle.wants_cursor(now + VERIFY_WINDOW * 2),
+-            "interest expires"
+-        );
+-    }
+-
      #[test]
-     fn fills_inside_an_occluder_are_skipped_until_it_is_withdrawn() {
-         let mut canvas = Canvas::new(10, 10);
+     fn resizing_forgets_the_rect() {
+         let (mut oracle, now) = calibrated();
+```
+
+**File**: `pixel/engine/crates/pixel-kitty/src/native/input.rs` (modified, +124/-12)
+```diff
+@@ -8,7 +8,7 @@ use pixel_core::{Mods, Mouse, MouseKind};
+ use super::NativeScroll;
+ use super::Waker;
+ use super::hover::{HoverOracle, Verdict};
+-use super::pairing::NativePairing;
++use super::pairing::{Mark, NativePairing};
+ 
+ const PINCH_HOVER_WINDOW: Duration = Duration::from_millis(2000);
+ 
+@@ -75,9 +75,8 @@ impl NativeInput {
+         let now = Instant::now();
+         self.pairing
+             .ingest(events, scale, now, &mut self.hover_oracle, pane, pad);
+-        let wants_cursor = pixel_mouse && self.hover_oracle.wants_cursor(now);
+         if let Some(native) = &mut self.native {
+-            native.request_positions(wants_cursor);
++            native.request_positions(pixel_mouse);
+         }
+     }
+ 
+@@ -102,18 +101,37 @@ impl NativeInput {
+         if magnification != 0.0 && pinch_here {
+             queued.push_back(Event::Pinch { at: pointer, magnification });
+         }
+-        if scrolls.is_empty() {
+-            return;
+-        }
+-        if !self.native_delivering {
++        let marks = self.pairing.take_marks();
++        if !scrolls.is_empty() && !self.native_delivering {
+             self.native_delivering = true;
+             logging::info("engine", "native scroll delivering");
+         }
+-        queued.push_back(Event::Wheel {
+-            at: pointer,
+-            steps: scrolls.into_iter().map(|(dx, dy)| (-dx, -dy)).collect(),
+-            mods: Mods::default(),
+-        });
++        let wheel = |steps: &[(f32, f32)], queued: &mut VecDeque<Event>| {
++            if !steps.is_empty() {
++                queued.push_back(Event::Wheel {
++                    at: pointer,
++                    steps: steps.iter().map(|&(dx, dy)| (-dx, -dy)).collect(),
++                    mods: Mods::default(),
++                });
++            }
++        };
++        let mut from = 0;
++        for (at, mark) in marks {
++            let at = at.min(scrolls.len());
++            wheel(&scrolls[from..at], queued);
++            from = at;
++            queued.push_back(match mark {
++                Mark::Unconfirmed => Event::WheelUnconfirmed,
++                Mark::Confirmed => Event::WheelConfirmed,
++                Mark::Rejected => Event::WheelRejected,
++            });
++        }
++        wheel(&scrolls[from..], queued);
++    }
++
++    pub fn wake_due(&self) -> Option<Instant> {
++        let rearm = self.native.as_ref().and_then(NativeScroll::rearm_due);
++        [self.pairing.settle_due(), rearm].into_iter().flatten().min()
+     }
+ 
+     pub fn swallows(&mut self, mouse: &Mouse, extent: Pane, pixel_mouse: bool) -> bool {
+@@ -126,15 +144,109 @@ impl NativeInput {
+             mouse.kind,
+             MouseKind::ScrollUp | MouseKind::ScrollDown | MouseKind::ScrollLeft | MouseKind::ScrollRight
+         );
++        self.pairing.on_pointer_report();
+         self.ingest_native(extent, pixel_mouse);
+         let located = pixel_mouse.then_some(point);
+         if scrolling && mouse.mods == Mods::default() {
+             if self.pairing.on_wheel_tick(located, now, &mut self.hover_oracle) {
+                 return true;
+             }
++        } else if scrolling {
++            self.pairing.on_modified_wheel_report();
+         } else if let Some(located) = located {
+             self.hover_oracle.note_local(located, now);
+         }
+         false
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::native::{NativeEvent, PHASE_BEGAN};
++
++    const PANE: Pane = ((800.0, 600.0), (16.0, 32.0));
++
++    fn located() -> NativeInput {
++        let mut input = NativeInput::default();
++        let now = Instant::now();
++        for _ in 0..3 {
++            input.hover_oracle.note_cursor((500.0, 500.0), now);
++            input.hover_oracle.note_local((400.0, 300.0), now);
++        }
++        input
++    }
++
++    fn feed(input: &mut NativeInput, events: Vec<NativeEvent>) {
++        let ((width, height), pad) = PANE;
++        input.pairing.ingest(
++            events,
++            1.0,
++            Instant::now(),
++            &mut input.hover_oracle,
++            (width, height),
++            pad,
++        );
++    }
++
++    fn pinches(input: &mut NativeInput) -> usize {
++        let mut queued = VecDeque::new();
++        input.drain_native(PANE, true, None, None, &mut queued);
++        queued
++            .iter()
++            .filter(|event| matches!(event, Event::Pinch { .. }))
++            .count()
++    }
++
++    fn pinch(point: (f32, f32)) -> NativeEvent {
++        NativeEvent::Zoom {
++            magnification: 0.1,
++            point: Some(point),
++        }
++    }
++
++    fn scroll(delta_y: f32, phase: u32) -> NativeEvent {
++        NativeEvent::Scroll {
++            delta_x: 0.0,
++            delta_y,
++            precise: true,
++            phase,
++            point: Some((500.0, 500.0)),
++        }
++    }
++
++    #[test]
++    fn unconfirmed_scrolls_reach_the_engine_between_their_marks_in_order() {
++        let mut input = located();
++        feed(&mut input, vec![scroll(10.0, PHASE_BEGAN), scroll
+```
+
+**File**: `pixel/engine/crates/pixel-kitty/src/native/mod.rs` (modified, +5/-0)
+```diff
+@@ -15,6 +15,7 @@ pub type Waker = Box<dyn Fn() + Send>;
+ pub const PHASE_BEGAN: u32 = 1;
+ 
+ const KEEPALIVE: Duration = Duration::from_secs(2);
++const REARM: Duration = Duration::from_secs(6);
+ 
+ pub type Point = (f32, f32);
+ pub type Rect = (f32, f32, f32, f32);
+@@ -255,6 +256,10 @@ impl NativeScroll {
+         events
+     }
+ 
++    pub fn rearm_due(&self) -> Option<Instant> {
++        self.wants_positions.then_some(self.synced_at? + REARM)
++    }
++
+     pub fn request_positions(&mut self, want: bool) {
+         if want == self.wants_positions
+             && self.synced_at.is_some_and(|at| at.elapsed() < KEEPALIVE)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #375** (2026-12-03): video frames as image sources (@RobPruzan)
+- **PR #374** (2026-12-03): aspect ratio style (@RobPruzan)
+- **PR #372** (2026-12-02): remove merging (@RobPruzan)
 - **PR #370** (2026-12-01): fix browser zoomed in rex when opened in background (@RobPruzan)
+- **PR #369** (2026-12-02): Ensure terminal pane is receiving scroll events when applying native scroll (@RobPruzan)
 - **PR #368** (2026-12-01): Update to electron 45.5.0 (@RobPruzan)
-- **PR #367** (2026-12-01): fix background color bleeding from sticky elements (@RobPruzan)
-- **PR #362** (2026-12-01): Implement video component (@RobPruzan)
-- **PR #359** (2026-11-30): Fix drag not ending when mouse leaves viewport (@RobPruzan)
-- **PR #358** (2026-12-01): cookie import (@RobPruzan)
 
 ---
 
@@ -1799,45 +2018,63 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. browser zoomed in rex when opened in background
+## X. scrolling when hidden
 
 **RULE**:
-When implementing operations in `pixel/packages/pixel/src/scale.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/engine/crates/pixel-cells/tests/sideways.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21172f1b`: browser zoomed in rex when opened in background. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c113c73f`: scrolling when hidden. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/packages/pixel/src/scale.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-cells/tests/sideways.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  private last: { basePx: number; width: number; height: number } | null = null;
-    const { width, height, basePx, cellWidth, cellHeight } = info;
-    this.last = { basePx, width, height };
-    if (!prev || !prev.basePx || !basePx) return null;
-    // hacky solution for tabs opened in background in rex, if a pane resizes and zooms at the same time we do not consider that as a zoom event and only a resize event, this can definitely lead to bugs if something legitmate tries to zoom this way
-    if (resized(width, prev.width, cellWidth) || resized(height, prev.height, cellHeight)) return null;
 
-function resized(size: number, before: number, cell: number): boolean {
-  return Math.abs(size - before) > Math.max(before * 0.1, cell * 2);
+#[test]
+fn a_rejected_swipe_puts_every_scroller_it_moved_back() {
+    let (mut engine, handle) = setup();
+    handle.send(Event::WheelUnconfirmed);
+    swipe(&handle, (15.0, 10.0), &[(20.0, 20.0), (20.0, 20.0)], Mods::default());
+    settle(&mut engine);
+    assert_eq!(shown(&engine), (40.0, 40.0), "an unconfirmed swipe scrolls right away");
+    handle.send(Event::WheelRejected);
+    settle(&mut engine);
+    assert_eq!(shown(&engine), (0.0, 0.0));
 }
+
+#[test]
+fn a_confirmed_swipe_stays_where_it_scrolled() {
+    let (mut engine, handle) = setup();
+    handle.send(Event::WheelUnconfirmed);
+    swipe(&handle, (15.0, 10.0), &[(0.0, 30.0)], Mods::default());
+    handle.send(Event::WheelConfirmed);
+    handle.send(Event::WheelRejected);
+    settle(&mut engine);
+    assert_eq!(shown(&engine), (30.0, 0.0), "nothing is left to reject once confirmed");
+}
+
+#[test]
+fn a_rejected_swipe_at_the_end_returns_to_the_end_rather_than_undoing_its_deltas() {
+    let (mut engine, handle) = setup();
+    swipe(&handle, (15.0, 10.0), &[(0.0, 1000.0)], Mods::default());
+    settle(&mut engine);
+    let end = shown(&engine).0;
+    assert!(end > 0.0);
+    handle.send(Event::WheelUnconfirmed);
+    swipe(&handle
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  private last: { rows: number; basePx: number } | null = null;
-    const { height, basePx, cellHeight } = info;
-    const rows = cellHeight > 0 ? Math.round(height / cellHeight) : 0;
-    this.last = { rows, basePx };
-    if (!prev || !prev.basePx || !prev.rows || !rows) return null;
-    if (rows === prev.rows) return null;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21172f1b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c113c73f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

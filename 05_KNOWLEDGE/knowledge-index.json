@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T08:54:55.384Z",
+  "last_updated": "2026-12-03T09:06:07.587Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29573,
+  "total_items": 29579,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -232742,8 +232742,8 @@
       "slug": "zenbu-labs-terminal-browser",
       "platform": "github",
       "source_url": "https://github.com/zenbu-labs/terminal-browser",
-      "source_version": "1510a52e",
-      "content_hash": "e7f5df136e666e433f1e9195cb109f99ccd0c540ad88daff8e8c82e15db05993",
+      "source_version": "10d324b3",
+      "content_hash": "03d5061b0dbcf0a2f051066e40c25159caa94e8411d615310c663a59c56e3839",
       "dossier_path": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "promoted_rules": [
@@ -232806,6 +232806,11 @@
           "number": 11720,
           "title": "browser zoomed in rex when opened in background",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11953,
+          "title": "scrolling when hidden",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232813,7 +232818,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:24:34.516Z",
+      "verified_at": "2026-12-03T09:05:54.313Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232855,10 +232860,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "1510a52e",
-      "content_hash": "63e090eb20195337c15810b135b4cbd26b19c9f45437147719f7075571541552",
+      "source_version": "10d324b3",
+      "content_hash": "98e7a1b7f0098c2dd448351689f1db87cf1360bd87d1cd15a0d03bc7a4d47f14",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T06:24:35.250Z"
+      "persisted_at": "2026-12-03T09:05:55.140Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser",
@@ -232867,10 +232872,10 @@
       "relative_path": "08_VERIFICATION/zenbu-labs-terminal-browser-verification-protocol-empirical-defect-shield-for-ze.md",
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs/terminal-browser",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "1510a52e",
-      "content_hash": "40430234115edb200c64395b3d068b27b4a4b2b816385151cfcc94f69720eace",
+      "source_version": "10d324b3",
+      "content_hash": "3c5a3f39e8799357aae3c4644e1064f9131a39e27a50a1321336478809f9428a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:24:35.451Z"
+      "persisted_at": "2026-12-03T09:05:55.373Z"
     },
     "learn-github-okteto-okteto": {
       "learning_id": "learn-github-okteto-okteto",
@@ -233714,9 +233719,9 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e72e8d20c3c6542ddf4b7d0b68764a2911b3ccf21e31c7fa1aaccbbad3bb9fb",
+      "content_hash": "7080c8e7f1903715c2506e402c97d03b12c477d1a8ea361fe60df7cd6b7dc573",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T06:24:44.521Z"
+      "persisted_at": "2026-12-03T09:06:05.161Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le",
@@ -233726,9 +233731,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs-terminal-browser-learnings",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "afa96e36855fb63e706748875904817bfd8816740ea1bb93ebcdbace16f2cd55",
+      "content_hash": "2a484c0e9b51f1a66a8e41902a455222286788220a23ea3d8ad9fa8ed519d104",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:24:44.719Z"
+      "persisted_at": "2026-12-03T09:06:05.402Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva",
@@ -319293,8 +319298,8 @@
       "slug": "rafsoh-dimeapp",
       "platform": "github",
       "source_url": "https://github.com/rafsoh/dimeApp",
-      "source_version": "700ce940",
-      "content_hash": "91f76c07d48cd0f99d907ab766b541d8a51c2b85be13bea25901f2a4933ea0ea",
+      "source_version": "a7791cd4",
+      "content_hash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
       "dossier_path": "07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
       "promoted_rules": [
@@ -319322,6 +319327,11 @@
           "number": 11108,
           "title": "Size the icon keyboard like the name's keyboard, and fix its edge cases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11955,
+          "title": "Bump 3.1.3 to build 33",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -319329,7 +319339,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T14:29:26.968Z",
+      "verified_at": "2026-12-03T09:06:00.479Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319435,10 +319445,10 @@
       "relative_path": "08_VERIFICATION/rafsoh-dimeapp-verification-protocol-empirical-defect-shield-for-rafsoh-dimeapp.md",
       "title": "Verification Protocol: Empirical Defect Shield for rafsoh/dimeApp",
       "repository": "rafsoh/dimeApp",
-      "source_version": "700ce940",
-      "content_hash": "36b0e3aa5fd36f46adb57822714c7aa20f7e4bb8c7a1f0e9ad4ca12cbf2b6b7d",
+      "source_version": "a7791cd4",
+      "content_hash": "285ecb03338e07cbafe0883172e79b3ed3e14fe26332495c0ab643635d73fee3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T14:29:27.853Z"
+      "persisted_at": "2026-12-03T09:06:01.523Z"
     },
     "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -319460,9 +319470,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rafsoh-dimeapp-learnings",
       "repository": "rafsoh-dimeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "24803bb59c63d760bd7554abdfc8356d5b905ed0ba898674cbc8095e704d84f7",
+      "content_hash": "ba5e356bc9c93e1ccc830e7c8bf3bbc08b01e751be8a3e61e2c4299a40885968",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T14:29:44.050Z"
+      "persisted_at": "2026-12-03T09:06:07.587Z"
     },
     "learn-github-parcel-bundler-parcel": {
       "learning_id": "learn-github-parcel-bundler-parcel",
@@ -319472,8 +319482,8 @@
       "slug": "parcel-bundler-parcel",
       "platform": "github",
       "source_url": "https://github.com/parcel-bundler/parcel",
-      "source_version": "346bc724",
-      "content_hash": "d86f038f2f3acf4e39a7fe1de316c102c022ceee1117e40a9fab545d5a8e3265",
+      "source_version": "8965c1fd",
+      "content_hash": "a47d718db65396099a70ea3052800990a9de0857cf38baed24054cd97e32a463",
       "dossier_path": "07_PROJECT_LEARNING/parcel-bundler-parcel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/parcel-bundler-parcel-learnings.md",
       "promoted_rules": [
@@ -319501,6 +319511,11 @@
           "number": 11073,
           "title": "CSS source maps with multiple assets with the same file path",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11954,
+          "title": "panic on re-exported string literal export names",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -319508,7 +319523,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T09:05:04.717Z",
+      "verified_at": "2026-12-03T09:05:57.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319602,10 +319617,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parcel-bundler-parcel-technical-construction-intelligence-parcel-bundler-parcel-.md",
       "title": "Technical Construction Intelligence: parcel-bundler/parcel Core Invariants",
       "repository": "parcel-bundler/parcel",
-      "source_version": "346bc724",
-      "content_hash": "ac5be2c3ff99ca34ee36c1272dfae1e5ec1e46e2bf0491fa39120d8bc93212b2",
+      "source_version": "8965c1fd",
+      "content_hash": "1ff3ff5f5d4751dc1521c61d43eb8d840654eb93f8f2e97979a6fb58a35ed956",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:05:05.467Z"
+      "persisted_at": "2026-12-03T09:05:58.282Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-parcel-bundler-parcel": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-parcel-bundler-parcel",
@@ -319614,10 +319629,10 @@
       "relative_path": "08_VERIFICATION/parcel-bundler-parcel-verification-protocol-empirical-defect-shield-for-parcel-b.md",
       "title": "Verification Protocol: Empirical Defect Shield for parcel-bundler/parcel",
       "repository": "parcel-bundler/parcel",
-      "source_version": "346bc724",
-      "content_hash": "38cadb3ef40ebb7b9098bbc6f9e642f5d4730c82a0eeb461f7db253907dc3866",
+      "source_version": "8965c1fd",
+      "content_hash": "ee21e2f0a34753c58bc0166698577aafb37f8566fe65832f7dc9e9d460dfc86d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T09:05:05.677Z"
+      "persisted_at": "2026-12-03T09:05:58.516Z"
     },
     "rule-9672": {
       "learning_id": "rule-9672",
@@ -319729,9 +319744,9 @@
       "title": "Technical Construction Intelligence: parcel-bundler-parcel-learnings Core Invariants",
       "repository": "parcel-bundler-parcel-learnings",
       "source_version": "HEAD",
-      "content_hash": "20aa6cc10cd4d5d9597a9004825b8f7d4c6f5b20173949e969438a1530df39dc",
+      "content_hash": "8210c6e2cb0192b07f4d7b42689fb8d6736ffeb33b406209c28812ce660c7200",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:08:26.012Z"
+      "persisted_at": "2026-12-03T09:06:06.238Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-parcel-bundler-parcel-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-parcel-bundler-parcel-learning",
@@ -319741,9 +319756,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for parcel-bundler-parcel-learnings",
       "repository": "parcel-bundler-parcel-learnings",
       "source_version": "HEAD",
-      "content_hash": "09f3f47267f5ea5fd53108f0187c18930d6997f5cec8b6b0a35a2ef3dcc92cd8",
+      "content_hash": "563c36044f0b7935809ce2bc6b3582b6b69ac92d457b640217854db6483725b2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T09:08:26.209Z"
+      "persisted_at": "2026-12-03T09:06:06.469Z"
     },
     "rule-9675": {
       "learning_id": "rule-9675",
@@ -339253,10 +339268,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "repository": "rafsoh/dimeApp",
-      "source_version": "700ce940",
-      "content_hash": "2da161ea62d76d3bc8978def0ab3e3be4d6f3fdae7884c079a6560b57778d278",
+      "source_version": "a7791cd4",
+      "content_hash": "bfb0f58950c6eecc32356df64ced7c30c106f5234324474b9cdfc2d0c6b2ec7d",
       "domain_letter": "F",
-      "persisted_at": "2026-11-28T14:29:27.668Z"
+      "persisted_at": "2026-12-03T09:06:01.292Z"
     },
     "candidate_directive-plugins-a-harness-package-json-inside-a-native-plugin-root-is-part-of-that-bun": {
       "item_id": "candidate_directive-plugins-a-harness-package-json-inside-a-native-plugin-root-is-part-of-that-bun",
@@ -339278,9 +339293,9 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "repository": "rafsoh-dimeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "1dc613b828fee9f0f91345bd20bd696977227c51291f86c05ab21fcf13f9df5b",
+      "content_hash": "633286d6b1d92c97f397b1d3248a224ea38ad0e2de0525fd5f200c61106a88e9",
       "domain_letter": "F",
-      "persisted_at": "2026-11-28T14:29:43.872Z"
+      "persisted_at": "2026-12-03T09:06:07.342Z"
     },
     "rule-10138": {
       "learning_id": "rule-10138",
@@ -409021,6 +409036,84 @@
       "content_hash": "7bdda4af9ee2042a4ad40bf4c3c997f0bf759213f30c8d81b0f82b63efba6e44",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T08:41:52.350Z"
+    },
+    "rule-11953": {
+      "learning_id": "rule-11953",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11953,
+      "title": "scrolling when hidden",
+      "source_url": "https://github.com/zenbu-labs/terminal-browser",
+      "source_version": "10d324b3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T09:05:54.313Z"
+    },
+    "candidate_directive-scrolling-when-hidden": {
+      "item_id": "candidate_directive-scrolling-when-hidden",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y9KL-scrolling-when-hidden.md",
+      "title": "scrolling when hidden",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c23a8c1514a06175c8554963e90a8029514b2ae2cc893056d21689a4031579dd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T09:06:04.921Z"
+    },
+    "rule-11954": {
+      "learning_id": "rule-11954",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11954,
+      "title": "panic on re-exported string literal export names",
+      "source_url": "https://github.com/parcel-bundler/parcel",
+      "source_version": "8965c1fd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T09:05:57.442Z"
+    },
+    "candidate_directive-panic-on-re-exported-string-literal-export-names": {
+      "item_id": "candidate_directive-panic-on-re-exported-string-literal-export-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YAEA-panic-on-re-exported-string-literal-export-names.md",
+      "title": "panic on re-exported string literal export names",
+      "repository": "parcel-bundler-parcel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbb144195aba0f4425ac0710cd9a6a3f2eba8da7c829f8956529e99f4df97346",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T09:06:05.990Z"
+    },
+    "rule-11955": {
+      "learning_id": "rule-11955",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11955,
+      "title": "Bump 3.1.3 to build 33",
+      "source_url": "https://github.com/rafsoh/dimeApp",
+      "source_version": "a7791cd4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T09:06:00.479Z"
+    },
+    "candidate_directive-bump-3-1-3-to-build-33": {
+      "item_id": "candidate_directive-bump-3-1-3-to-build-33",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YB9F-bump-3-1-3-to-build-33.md",
+      "title": "Bump 3.1.3 to build 33",
+      "repository": "rafsoh-dimeapp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ba61778e46fe0c36245c3d3fae21ce81475625c94ee8461810f22d252fba2d69",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-03T09:06:07.111Z"
     }
   },
   "ai-builder-brain": {

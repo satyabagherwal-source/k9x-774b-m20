@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "1510a52e",
+    "sourceVersion": "10d324b3",
     "license": "MIT",
-    "contentHash": "e7f5df136e666e433f1e9195cb109f99ccd0c540ad88daff8e8c82e15db05993",
-    "lastHarvestedAt": "2026-12-02T06:24:34.774Z",
+    "contentHash": "03d5061b0dbcf0a2f051066e40c25159caa94e8411d615310c663a59c56e3839",
+    "lastHarvestedAt": "2026-12-03T09:05:54.613Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
@@ -10023,10 +10023,10 @@
     "repository": "rafsoh/dimeApp",
     "platform": "github",
     "sourceUrl": "https://github.com/rafsoh/dimeApp",
-    "sourceVersion": "700ce940",
+    "sourceVersion": "a7791cd4",
     "license": "GPL-3.0",
-    "contentHash": "91f76c07d48cd0f99d907ab766b541d8a51c2b85be13bea25901f2a4933ea0ea",
-    "lastHarvestedAt": "2026-11-28T14:29:27.209Z",
+    "contentHash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
+    "lastHarvestedAt": "2026-12-03T09:06:00.769Z",
     "learningId": "learn-github-rafsoh-dimeapp"
   },
   "exyte-chat": {
@@ -10043,10 +10043,10 @@
     "repository": "parcel-bundler/parcel",
     "platform": "github",
     "sourceUrl": "https://github.com/parcel-bundler/parcel",
-    "sourceVersion": "346bc724",
+    "sourceVersion": "8965c1fd",
     "license": "MIT",
-    "contentHash": "d86f038f2f3acf4e39a7fe1de316c102c022ceee1117e40a9fab545d5a8e3265",
-    "lastHarvestedAt": "2026-11-28T09:05:05.002Z",
+    "contentHash": "a47d718db65396099a70ea3052800990a9de0857cf38baed24054cd97e32a463",
+    "lastHarvestedAt": "2026-12-03T09:05:57.739Z",
     "learningId": "learn-github-parcel-bundler-parcel"
   },
   "tanstack-query": {

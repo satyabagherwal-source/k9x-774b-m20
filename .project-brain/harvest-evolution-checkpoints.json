@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T08:54:55.586Z",
+  "last_updated": "2026-12-03T09:06:07.787Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T04:54:20.853Z",
@@ -1148,7 +1148,7 @@
       "staged_for_review": 1
     },
     "parcel-bundler-parcel-learnings.md": {
-      "processed_at": "2026-11-28T09:08:25.446Z",
+      "processed_at": "2026-12-03T09:06:05.645Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1353,7 +1353,7 @@
       "staged_for_review": 1
     },
     "zenbu-labs-terminal-browser-learnings.md": {
-      "processed_at": "2026-12-02T06:24:43.886Z",
+      "processed_at": "2026-12-03T09:06:04.447Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3643,7 +3643,7 @@
       "staged_for_review": 1
     },
     "rafsoh-dimeapp-learnings.md": {
-      "processed_at": "2026-11-28T14:29:43.300Z",
+      "processed_at": "2026-12-03T09:06:06.710Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4293,7 +4293,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7221,
+  "total_dossiers_evaluated": 7224,
   "total_canonical_promoted": 690,
-  "total_staged_for_review": 5456
+  "total_staged_for_review": 5459
 }

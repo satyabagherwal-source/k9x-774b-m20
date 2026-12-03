@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T08:41:44.277Z",
+  "last_updated": "2026-12-03T09:06:00.778Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "e7f5df136e666e433f1e9195cb109f99ccd0c540ad88daff8e8c82e15db05993",
-      "verified_at": "2026-12-02T06:24:34.782Z",
+      "content_hash": "03d5061b0dbcf0a2f051066e40c25159caa94e8411d615310c663a59c56e3839",
+      "verified_at": "2026-12-03T09:05:54.621Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:24:34.782Z"
+      "last_updated": "2026-12-03T09:05:54.621Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",
@@ -15081,14 +15081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rafsoh-dimeapp",
-      "content_hash": "91f76c07d48cd0f99d907ab766b541d8a51c2b85be13bea25901f2a4933ea0ea",
-      "verified_at": "2026-11-28T14:29:27.216Z",
+      "content_hash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
+      "verified_at": "2026-12-03T09:06:00.777Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T14:29:27.216Z"
+      "last_updated": "2026-12-03T09:06:00.777Z"
     },
     "exyte/Chat": {
       "repository": "exyte/Chat",
@@ -15111,14 +15111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-parcel-bundler-parcel",
-      "content_hash": "d86f038f2f3acf4e39a7fe1de316c102c022ceee1117e40a9fab545d5a8e3265",
-      "verified_at": "2026-11-28T09:05:05.010Z",
+      "content_hash": "a47d718db65396099a70ea3052800990a9de0857cf38baed24054cd97e32a463",
+      "verified_at": "2026-12-03T09:05:57.748Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T09:05:05.010Z"
+      "last_updated": "2026-12-03T09:05:57.748Z"
     },
     "TanStack/query": {
       "repository": "TanStack/query",

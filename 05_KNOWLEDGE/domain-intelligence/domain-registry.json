@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T08:54:55.148Z",
+  "last_updated": "2026-12-03T09:06:07.342Z",
   "total_records": 3215,
   "domains": {
     "A": {
@@ -16267,8 +16267,8 @@
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "63e090eb20195337c15810b135b4cbd26b19c9f45437147719f7075571541552",
-      "created_at": "2026-12-02T06:24:35.250Z"
+      "content_hash": "98e7a1b7f0098c2dd448351689f1db87cf1360bd87d1cd15a0d03bc7a4d47f14",
+      "created_at": "2026-12-03T09:05:55.140Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants",
@@ -16303,8 +16303,8 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-learnings-architecture-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "4e72e8d20c3c6542ddf4b7d0b68764a2911b3ccf21e31c7fa1aaccbbad3bb9fb",
-      "created_at": "2026-12-02T06:24:44.521Z"
+      "content_hash": "7080c8e7f1903715c2506e402c97d03b12c477d1a8ea361fe60df7cd6b7dc573",
+      "created_at": "2026-12-03T09:06:05.161Z"
     },
     "DOM-D-2F30EB65": {
       "record_id": "DOM-D-2F30EB65",
@@ -37953,8 +37953,8 @@
       "title": "Technical Construction Intelligence: parcel-bundler/parcel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parcel-bundler-parcel-technical-construction-intelligence-parcel-bundler-parcel-.md",
       "repository": "parcel-bundler/parcel",
-      "content_hash": "ac5be2c3ff99ca34ee36c1272dfae1e5ec1e46e2bf0491fa39120d8bc93212b2",
-      "created_at": "2026-11-28T09:05:05.467Z"
+      "content_hash": "1ff3ff5f5d4751dc1521c61d43eb8d840654eb93f8f2e97979a6fb58a35ed956",
+      "created_at": "2026-12-03T09:05:58.282Z"
     },
     "domain_intelligence-quality-verification-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xevrion-hatchzip-core-invariants",
@@ -38048,8 +38048,8 @@
       "title": "Technical Construction Intelligence: parcel-bundler-parcel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parcel-bundler-parcel-learnings-technical-construction-intelligence-parcel-bundl.md",
       "repository": "parcel-bundler-parcel-learnings",
-      "content_hash": "20aa6cc10cd4d5d9597a9004825b8f7d4c6f5b20173949e969438a1530df39dc",
-      "created_at": "2026-11-28T09:08:26.012Z"
+      "content_hash": "8210c6e2cb0192b07f4d7b42689fb8d6736ffeb33b406209c28812ce660c7200",
+      "created_at": "2026-12-03T09:06:06.238Z"
     },
     "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants",
@@ -41995,8 +41995,8 @@
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "repository": "rafsoh/dimeApp",
-      "content_hash": "2da161ea62d76d3bc8978def0ab3e3be4d6f3fdae7884c079a6560b57778d278",
-      "created_at": "2026-11-28T14:29:27.668Z"
+      "content_hash": "bfb0f58950c6eecc32356df64ced7c30c106f5234324474b9cdfc2d0c6b2ec7d",
+      "created_at": "2026-12-03T09:06:01.292Z"
     },
     "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -42004,8 +42004,8 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-learnings-design-intelligence-rafsoh-dimeapp-learnings-core-invar.md",
       "repository": "rafsoh-dimeapp-learnings",
-      "content_hash": "1dc613b828fee9f0f91345bd20bd696977227c51291f86c05ab21fcf13f9df5b",
-      "created_at": "2026-11-28T14:29:43.872Z"
+      "content_hash": "633286d6b1d92c97f397b1d3248a224ea38ad0e2de0525fd5f200c61106a88e9",
+      "created_at": "2026-12-03T09:06:07.342Z"
     },
     "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants",
