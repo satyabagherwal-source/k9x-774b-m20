@@ -15566,3 +15566,5 @@
 | `CYCLE-20261203-DNYZ` | `2026-12-03T05:34:06.491Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`a8ab84d3...`) |
 | `CYCLE-20261203-RDHH` | `2026-12-03T05:44:46.085Z` | `rdfjs/N3.js` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11923` | Yes (`eabc2959...`) |
 | `CYCLE-20261203-RL96` | `2026-12-03T05:44:56.154Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11924` | Yes (`d1fa81f3...`) |
+| `CYCLE-20261203-3Z8B` | `2026-12-03T05:54:34.139Z` | `RDFLib/rdflib` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md` | Yes (`b8747437...`) |
+| `CYCLE-20261203-43HI` | `2026-12-03T05:54:39.654Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md` | Yes (`7313f7cd...`) |

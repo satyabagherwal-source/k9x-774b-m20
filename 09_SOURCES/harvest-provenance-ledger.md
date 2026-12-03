@@ -15599,3 +15599,5 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d142eb6f` | Multi-dimensional audit evidence | 2026-12-03T05:34:06.495Z |
 | `learn-github-rdfjs-n3-js` | `https://github.com/rdfjs/N3.js` | `50e869d7` | Multi-dimensional audit evidence | 2026-12-03T05:44:46.090Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `07b09828` | Multi-dimensional audit evidence | 2026-12-03T05:44:56.159Z |
+| `learn-github-rdflib-rdflib` | `https://github.com/RDFLib/rdflib` | `3b32b155` | Multi-dimensional audit evidence | 2026-12-03T05:54:34.144Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `6d5517ad` | Multi-dimensional audit evidence | 2026-12-03T05:54:39.659Z |

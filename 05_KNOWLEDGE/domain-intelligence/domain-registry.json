@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T05:45:07.429Z",
-  "total_records": 3202,
+  "last_updated": "2026-12-03T05:54:48.667Z",
+  "total_records": 3204,
   "domains": {
     "A": {
       "total": 31,
@@ -1412,7 +1412,7 @@
       ]
     },
     "G": {
-      "total": 527,
+      "total": 529,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1940,7 +1940,9 @@
         "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-core-invariants",
         "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-core-invariants",
-        "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-learnings-core-invarian"
+        "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-learnings-core-invarian",
+        "domain_intelligence-architecture-intelligence-rdflib-rdflib-core-invariants",
+        "domain_intelligence-architecture-intelligence-rdflib-rdflib-learnings-core-invariants"
       ]
     },
     "H": {
@@ -18852,8 +18854,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "a600657546639f537f495e4a4f34f62d1e6212bb4e86d8a94fa1c27606f73298",
-      "created_at": "2026-12-03T03:55:21.986Z"
+      "content_hash": "5e0d3ef5abb13d24d0f7a031b1c1c3c3410ce26f61e78564c294bbd43760ead8",
+      "created_at": "2026-12-03T05:54:48.667Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -32541,8 +32543,8 @@
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "317fa3338508942e7ef0057671c4fc608cea5faecad106f03b57a567f42a5275",
-      "created_at": "2026-12-02T11:01:31.886Z"
+      "content_hash": "5f2d195466d42ecafc880059284a8fffdf43b2d8a0d9102ed007f9075d50619a",
+      "created_at": "2026-12-03T05:54:40.209Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -32550,8 +32552,8 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-learnings-architecture-intelligence-karmada-io-karmada-learni.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "3c05bd758f3f6d1264ab20ec640d03c2469b1e0bce748b6a94e7e3545cd74cf6",
-      "created_at": "2026-12-02T11:03:12.207Z"
+      "content_hash": "f4876345ade732277b09e6b35e6d8de44deaf4444c567e4388199c6f2da08bb8",
+      "created_at": "2026-12-03T05:54:46.700Z"
     },
     "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-": {
       "record_id": "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-",
@@ -55104,6 +55106,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-03T05:04:22.328Z"
+    },
+    "domain_intelligence-architecture-intelligence-rdflib-rdflib-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-rdflib-rdflib-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: RDFLib/rdflib Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rdflib-rdflib-architecture-intelligence-rdflib-rdflib-core-invariants.md",
+      "repository": "RDFLib/rdflib",
+      "content_hash": "8be24fe657e53fcdf197f5a73d91d178eedbd7715404c029f5a8f3a05f24d116",
+      "created_at": "2026-12-03T05:54:34.730Z"
+    },
+    "domain_intelligence-architecture-intelligence-rdflib-rdflib-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-rdflib-rdflib-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: rdflib-rdflib-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rdflib-rdflib-learnings-architecture-intelligence-rdflib-rdflib-learnings-core-i.md",
+      "repository": "rdflib-rdflib-learnings",
+      "content_hash": "06a4b09013df34b15d7fbdc93af53ecac88d64b23a0e2155bc4256953763191d",
+      "created_at": "2026-12-03T05:54:45.018Z"
     }
   }
 }

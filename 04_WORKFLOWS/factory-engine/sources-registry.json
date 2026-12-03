@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T05:45:00.010Z",
-    "lastVerified": "2026-12-03T05:45:00.010Z",
+    "lastChecked": "2026-12-03T05:54:43.316Z",
+    "lastVerified": "2026-12-03T05:54:43.316Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T05:15:22.023Z",
-    "lastVerified": "2026-12-03T05:15:22.023Z",
+    "lastChecked": "2026-12-03T05:54:42.462Z",
+    "lastVerified": "2026-12-03T05:54:42.462Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -177,9 +177,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-03T01:16:17.462Z",
+    "lastChecked": "2026-12-03T05:54:37.418Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-03T01:16:17.462Z"
+    "lastVerified": "2026-12-03T05:54:37.418Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -1407,9 +1407,9 @@
   "valeriansaliou-sonic": {
     "name": "sonic",
     "officialUrl": "https://github.com/valeriansaliou/sonic",
-    "lastChecked": "2026-12-02T09:28:37.020Z",
+    "lastChecked": "2026-12-03T05:54:39.917Z",
     "revisionIdentifier": "f16560b6",
-    "lastVerified": "2026-12-02T09:28:37.020Z"
+    "lastVerified": "2026-12-03T05:54:39.917Z"
   },
   "googleworkspace-cli": {
     "name": "cli",
@@ -2589,13 +2589,13 @@
     "officialUrl": "https://github.com/karmada-io/karmada",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T11:01:29.923Z",
-    "lastVerified": "2026-12-02T11:01:29.923Z",
+    "lastChecked": "2026-12-03T05:54:39.024Z",
+    "lastVerified": "2026-12-03T05:54:39.024Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "53e6615524d2a8440c39271e172e58c11175c40a8357c7b6c9dd5832fdd8c507",
-    "promotedRulesCount": 1,
+    "contentHash": "7313f7cdcc082984b653f9ec58092ad9738ce945e0a56ad0195d5d51c6fd45f5",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -6437,9 +6437,9 @@
   "alexpasmantier-television": {
     "name": "television",
     "officialUrl": "https://github.com/alexpasmantier/television",
-    "lastChecked": "2026-12-02T03:34:37.017Z",
+    "lastChecked": "2026-12-03T05:54:27.282Z",
     "revisionIdentifier": "d91ab5b6",
-    "lastVerified": "2026-12-02T03:34:37.017Z"
+    "lastVerified": "2026-12-03T05:54:27.282Z"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
     "name": "lilylilith/QI_2.1_AnyAngle",
@@ -10543,5 +10543,29 @@
     "lastChecked": "2026-12-03T05:44:43.446Z",
     "revisionIdentifier": "0ced68b2",
     "lastVerified": "2026-12-03T05:44:43.446Z"
+  },
+  "rdflib-rdflib": {
+    "name": "RDFLib/rdflib",
+    "officialUrl": "https://github.com/RDFLib/rdflib",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-03T05:54:33.370Z",
+    "lastVerified": "2026-12-03T05:54:33.370Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rdflib-rdflib",
+    "contentHash": "b8747437831a8dd33b54bbe1e57d75c58561076370f43cc9fcb57304b96bbb60",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "elai950-alerttoast": {
+    "name": "AlertToast",
+    "officialUrl": "https://github.com/elai950/AlertToast",
+    "lastChecked": "2026-12-03T05:54:32.292Z",
+    "revisionIdentifier": "76a1c179",
+    "lastVerified": "2026-12-03T05:54:32.292Z"
   }
 }

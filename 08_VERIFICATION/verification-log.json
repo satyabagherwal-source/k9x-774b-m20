@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-SX33",
-    "timestamp": "2026-12-01T15:58:29.247Z",
-    "repository": "CaviraOSS/LongMemory",
-    "learningId": "learn-github-caviraoss-longmemory",
-    "contentHash": "36bdb441773ae94807aee4d30fbdafac7811383cfa2be8099993912aaae9fe29",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-53OU",
-    "timestamp": "2026-12-01T16:07:57.678Z",
-    "repository": "inclusionAI/Ming-Image-0.1-Design",
-    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
-    "contentHash": "595265037166310f185d1ffaa50734b45af0fded6f04f33bb9998e9289b3130a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-5F7R",
     "timestamp": "2026-12-01T16:08:12.615Z",
     "repository": "crate/crate",
@@ -7492,6 +7462,36 @@
     "contentHash": "d1fa81f3b548ff363a6317bab6bfc92b3f2156c43effcd4845c5e8f1f04238ee",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-3Z8B",
+    "timestamp": "2026-12-03T05:54:34.139Z",
+    "repository": "RDFLib/rdflib",
+    "learningId": "learn-github-rdflib-rdflib",
+    "contentHash": "b8747437831a8dd33b54bbe1e57d75c58561076370f43cc9fcb57304b96bbb60",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-43HI",
+    "timestamp": "2026-12-03T05:54:39.654Z",
+    "repository": "karmada-io/karmada",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "7313f7cdcc082984b653f9ec58092ad9738ce945e0a56ad0195d5d51c6fd45f5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

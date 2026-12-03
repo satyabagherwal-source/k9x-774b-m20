@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "996d44a1",
+    "sourceVersion": "6d5517ad",
     "license": "Apache-2.0",
-    "contentHash": "53e6615524d2a8440c39271e172e58c11175c40a8357c7b6c9dd5832fdd8c507",
-    "lastHarvestedAt": "2026-12-02T11:01:31.363Z",
+    "contentHash": "7313f7cdcc082984b653f9ec58092ad9738ce945e0a56ad0195d5d51c6fd45f5",
+    "lastHarvestedAt": "2026-12-03T05:54:39.659Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -9733,10 +9733,10 @@
     "repository": "RDFLib/rdflib",
     "platform": "github",
     "sourceUrl": "https://github.com/RDFLib/rdflib",
-    "sourceVersion": "372709db",
+    "sourceVersion": "3b32b155",
     "license": "BSD-3-Clause",
-    "contentHash": "9eab1b785351206260804d0525f8fff0181f82626eaf26fa31a8160e9f1ee4af",
-    "lastHarvestedAt": "2026-11-28T05:24:47.687Z",
+    "contentHash": "b8747437831a8dd33b54bbe1e57d75c58561076370f43cc9fcb57304b96bbb60",
+    "lastHarvestedAt": "2026-12-03T05:54:34.144Z",
     "learningId": "learn-github-rdflib-rdflib"
   },
   "kartiklabhshetwar-better-shot": {

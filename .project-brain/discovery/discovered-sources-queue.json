@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T05:45:05.226Z",
+  "updated_at": "2026-12-03T05:54:44.348Z",
   "stats": {
-    "total_discovered": 13425,
-    "approved_pending_harvest": 12758,
+    "total_discovered": 13427,
+    "approved_pending_harvest": 12760,
     "harvested_count": 0,
     "rejected_count": 667,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 12779,
       "OFFICIAL_DOCUMENTATION": 362,
-      "STANDARDS_AND_SPECIFICATIONS": 179,
+      "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 83,
       "LEGAL_AND_REGULATORY": 2,
@@ -290711,6 +290711,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
         "fileName": "t8y2-dbx-learnings.md"
+      }
+    },
+    "SRC-B928DAC40FC5": {
+      "id": "SRC-B928DAC40FC5",
+      "url": "https://www.w3.org/TR/rdf11-concepts",
+      "title": "https://www.w3.org/TR/rdf11-concepts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T05:54:44.244Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
+        "fileName": "rdflib-rdflib-learnings.md"
+      }
+    },
+    "SRC-5F9985873D9B": {
+      "id": "SRC-5F9985873D9B",
+      "url": "https://www.w3.org/TR/json-ld11-api",
+      "title": "https://www.w3.org/TR/json-ld11-api",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T05:54:44.348Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
+        "fileName": "rdflib-rdflib-learnings.md"
       }
     }
   }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T05:25:06.091Z",
+  "timestamp": "2026-12-03T05:54:44.633Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rdflib-rdflib-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rdflib-rdflib-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T05:25:06.091Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T05:54:44.633Z`  
 > **Learning ID**: `LEARN-EVO-rdflib-rdflib-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md`  
 > **Source**: github ([https://github.com/RDFLib/rdflib](https://github.com/RDFLib/rdflib))  
-> **Source Version**: `372709db`  
+> **Source Version**: `3b32b155`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T05:24:46.526Z  
+> **Timestamp**: 2026-12-03T05:54:33.490Z  
 > **Learning ID**: `learn-github-rdflib-rdflib`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RDFLib/rdflib](https://github.com/RDFLib/rdflib))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T05:24:46.521Z  
+> **Harvest Timestamp**: 2026-12-03T05:54:33.370Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1762,199 +1762,332 @@ except Exception as e:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `372709db` (2026-11-27)
-**Commit Message**: build(deps-dev): bump ruff from 0.17.5 to 0.17.6 (#3748)
+### Incident Patch 1: `1c636bf1` (2026-11-29)
+**Commit Message**: fix!: give every literal a datatype, so "a" is "a"^^xsd:string (#3757)
 
-Bumps [ruff](https://github.com/astral-sh/ruff) from 0.17.5 to 0.17.6.
-- [Release notes](https://github.com/astral-sh/ruff/releases)
-- [Changelog](https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/astral-sh/ruff/compare/0.17.5...0.17.6)
+Literal left the datatype of a simple or a language-tagged literal None,
+the RDF 1.0 model, so Literal("a") and Literal("a", datatype=XSD.string)
+were different terms: they compared unequal, hashed apart, and a graph
+held both. A SPARQL triple pattern or sameTerm, and code that compares
+terms, such as pySHACL's sh:in check, did not match a simple literal
+against the same string typed xsd:string by a JSON-LD context or by a
+store such as Oxigraph.
 
----
-updated-dependencies:
-- dependency-name: ruff
-  dependency-version: 0.17.6
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-...
+Every RDF 1.1 literal has a datatype (RDF 1.1 Concepts and Abstract
+Syntax, section 3.3): rdf:langString if and only if it has a language
+tag, and otherwise the one it is given; a simple literal is syntactic
+sugar for an xsd:string literal. Literal now sets these datatypes, so
+Literal.datatype is never None. A language tag with a datatype other
+than rdf:langString raises TypeError. A datatype given when copying a
+literal replaces its language tag, and a language tag its datatype.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+The serializers write simple and language-tagged literals as before,
+through Literal._written_datatype, which is None for an implied
+datatype. A literal given xsd:string explicitly is now wr
 
-**File**: `pyproject.toml` (modified, +1/-1)
+**File**: `docs/upgrade7to8.md` (modified, +64/-0)
 ```diff
-@@ -71,7 +71,7 @@ docs = [
-     "mkdocstrings[python]>=1.0.6",
-     "httpx2>=2.15.1,<3",
- ]
--lint = ["ruff==0.17.5"]
-+lint = ["ruff==0.17.6"]
- 
- [tool.uv]
- # Install the tests and lint groups too, so `uv run pytest`, `uv run ruff` and
+@@ -74,3 +74,67 @@ N-Triples, N-Quads, RDF/XML, TriX, HexT, Patch and SPARQL results change.
+   RDFLib 8 reads such data back as `INF` and `NaN`, but can't find or remove
+   it by value. To migrate such a store, export its data with RDFLib 8 and load
+   it into a new store.
++
++## Literals always have a datatype
++
++Every RDF 1.1 literal has a datatype ([RDF 1.1 Concepts and Abstract Syntax,
++§3.3](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal)), and
++[`Literal.datatype`][rdflib.term.Literal.datatype] is no longer `None`:
++
++- A literal with a language tag has the datatype `rdf:langString`.
++- A literal without a datatype or a language tag has the datatype
++  `xsd:string`: a simple literal is syntactic sugar for an `xsd:string`
++  literal.
++
++So `Literal("a")` and `Literal("a", datatype=XSD.string)` are now the same
++literal: they are equal, have the same hash, and a graph holds one triple for
++`"a"` and `"a"^^xsd:string`. In SPARQL, the triple pattern `?s ?p "a"`,
++`sameTerm`, `DISTINCT` and `GROUP BY` treat them as one. RDFLib 7 kept them
++apart, so data whose JSON-LD context or store typed a string `xsd:string` did
++not match a simple literal in a query or in a SHACL `sh:in` list.
++
++What changes for code:
++
++- Code that tests `literal.datatype is None` to find a string must test
++  `literal.datatype == XSD.string`, or `literal.language` for a
++  language-tagged one. Code that tests `if literal.datatype:` before
++  `elif literal.language:` now always takes the first branch; test the
++  language first.
++- Code that writes literals, such as a serializer plugin, leaves out an
++  implied datatype: `rdf:langString` when the literal has a language tag, and
++  `xsd:string`.
++- `ill_typed` is `False` for simple and language-tagged literals, as for any
++  `xsd:string` literal, where it was `None`.
++- A language tag together with a datatype other than `rdf:langString` raises
++  `TypeError`; `Literal("a", lang="en", datatype=RDF.langString)` is accepted.
++- `Literal(literal, datatype=...)` no longer keeps the language tag of
++  `literal`, and `Literal(literal, lang=...)` no longer keeps its datatype, as a
++  literal has only the datatype its language tag implies. So the SPARQL cast
++  `xsd:string("a"@en)` gives `"a"`.
++- A simple or language-tagged literal pickles as before, so pickles and
++  persistent stores that index literals by their pickle, such as the BerkeleyDB
++  store, find it under the same key. A literal stored with an explicit
++  `^^xsd:string` by RDFLib 7 has a different key, so RDFLib 8 can't find or
++  remove it by value, and a store that holds both `"a"` and `"a"^^xsd:string`
++  holds the same triple twice. To migrate such a store, export its data with
++  RDFLib 8 and load it into a new store.
++
++Output is unchanged for simple and language-tagged literals, including their
++order. A literal given the datatype `xsd:string` explicitly is now written as a
++simple literal, `"a"` rather than `"a"^^xsd:string`, by `n3()`, `repr()` and
++the N-Triples, N-Quads, Turtle, N3, TriG, RDF/XML, TriX, JSON-LD and SPARQL
++results serializers, as canonical N-Triples requires; no `xsd:` prefix is
++declared for it. The SPARQL stores send it the same way, so an endpoint that
++still keeps `"a"` and `"a"^^xsd:string` apart no longer matches data it holds
++as `"a"^^xsd:string`.
++
++The JSON-LD serializer writes an `xsd:string` literal without `@type`, as RDF
++to Object Conversion does ([JSON-LD 1.1 Processing Algorithms and API,
++§8.5.2](https://www.w3.org/TR/json-ld11-api/#rdf-to-object-conversion)). So it
++no longer uses a context term with `"@type": "xsd:string"` for it, and writes
++the property's IRI instead, unless the context has a term for it without a
++type. JSON-LD compaction, as in pyld, chooses the same.
++
++In SPARQL, `STRLANG` accepts an `xsd:string` literal. The W3C tests
++`strlang03-rdf11`, `distinct-2` and `distinct-9`, which were updated for
++RDF 1.1, pass.
 ```
 
-**File**: `uv.lock` (modified, +22/-22)
+**File**: `rdflib/plugins/serializers/hext.py` (modified, +5/-6)
 ```diff
-@@ -1398,7 +1398,7 @@ docs = [
-     { name = "typing-extensions", specifier = ">=4.11.0,<5.0.0" },
-     { name = "zensical", specifier = ">=0.0.51" },
- ]
--lint = [{ name = "ruff", specifier = "==0.17.5" }]
-+lint = [{ name = "ruff", specifier = "==0.17.6" }]
- tests = [
-     { name = "coverage", extras = ["toml"], specifier = ">=7.10.6,<8.0.0" },
-     { name = "pytest", specifier = ">=7.1.3,<10.0.0" },
-@@ -1439,27 +1439,27 @@ wheels = [
+@@ -139,13 +139,12 @@ def _hex_line(self, triple, context_str: bytes | str):
+                 # datatype = "http://www.w3.org/1999/02/22-rdf-syntax-ns#blankNode"
+                 datatype = self.str_local_id
+             elif isinstance(triple[2], Literal):
+-                if triple[2].datatype is not None:
+-                    datatype = f"{triple[2].datatype}"
++                if triple[2].language is not None:  # rdf:langString
++                    datatype = self.lang_str
++                elif triple[2].datatype == XSD.string:
++                    datatype = self.xsd_string
+                 else:
+-                    if triple[2].language is not None:  # language
+-                        datatype = self.lang_str
+-                    else:
+-                        datatype = self.xsd_string
++                    datatype = f"{triple[2].datatype}"
+             else:
+                 return None  # can't handle non URI, BN or Literal Object (QuotedGraph)
  
- [[package]]
- name = "ruff"
--version = "0.17.5"
--source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/86/cc/7b71512eb8b49926efb887cc66c74dd993642943c29eba51a877f6b85692/ruff-0.17.5.tar.gz", hash = "sha256:625e57d80cd43352d12ea81690f3eac46cddc8c0f35026d137fb0f157f94592e", size = 5368382, upload-time = "2026-11-12T17:54:55.04Z" }
--wheels = [
--    { url = "https://files.pythonhosted.org/packages/d4/f2/61df414cb4338617290a9023ad09486e207fb9a6d09357a7be34f2e369a4/ruff-0.17.5-py3-none-linux_armv6l.whl", hash = "sha256:d511dd302982e46a285528942fa6557d57730edc4bdb9def95e86a2603d77396", size = 10231309, upload-time = "2026-11-12T17:54:09.314Z" },
--    { url = "https://files.pythonhosted.org/packages/d1/72/8ed970f3361f7c8d3f8e1b3b1af27cf086bc4b3a6b62ec20e21a1aaaaff5/ruff-0.17.5-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:b72fbc232e328bdbb9cdddf4f1aedcd61bd1aa64d75fc012114b4add0bd7f26b", size = 10250018, upload-time = "2026-11-12T17:54:11.983Z" },
--    { url = "https://files.pythonhosted.org/packages/dc/4b/8b10f6c9d0a18413301ae8dd2af9d180a81bb738b1b731d944a37404c523/ruff-0.17.5-py3-none-macosx_11_0_arm64.whl", hash = "sha256:6f0db748508f04a04e3fbebcc636a5c8b3bd76274f8ed28f497c44d75c2ea2d7", size = 9504737, upload-time = "2026-11-12T17:54:14.567Z" },
--    { url = "https://files.pythonhosted.org/packages/b7/ea/1b3afa3943239dede7a0755ea139bdb51879f0f3f96f92894081d5c7d2e5/ruff-0.17.5-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:6f6a7b138edf9cc402ca736a59d9525e6d766e5395760b72e7e146e6251ac963", size = 10168006, upload-time = "2026-11-12T17:54:17.195Z" },
--    { url = "https://files.pythonhosted.org/packages/31/08/ee641daa45f83792f91274b65796cb011f1065f588911bfa3909ad9e31e7/ruff-0.17.5-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:e52622ecf3a0df9d03e796fe3eed4aa085adda65520db7e0619cbd2192a97342", size = 10043751, upload-time = "2026-11-12T17:54:19.815Z" },
--    { url = "https://files.pythonhosted.org/packages/f8/cf/1c59fdb42d0b5671ad5b160636fab4005ee28db72cb06aef6e3f3c04f377/ruff-0.17.5-py3-none-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:54c0f67d1be11b55d12c184a819fc229f5eee3ef45c16c4fcad41258e83b4882", size = 10690562, upload-time = "2026-11-12T17:54:22.789Z" },
--    { url = "https://files.pythonhosted.org/packages/49/c5/578074716173fb0c1591e9648a9f85c469888d9530cb35b89b757dc1208b/ruff-0.17.5-py3-none-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:dd0dfe7c6fe5a447fce467c58e69893be1d9a7e4378f5b9906432da33d94a97f", size = 11338465, upload-time = "2026-11-12T17:54:25.523Z" },
--    { url = "https://files.pythonhosted.org/packages/aa/b9/d6428bcf5ed88f4dc1d6e3417ee350236ed36e7a35f9477b727c00e437bf/ruff-0.17.5-py3-none-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:ec4ecf40fb4d6e1265b009dbe551727920926fc0f769070c452d6d84b422a74d", size = 10895501, upload-time = "2026-11-12T17:54:28.441Z" },
--    { url = "https://files.pythonhosted.org/packages/f2/8a/1e29c0c3785ae7e5cd0d54ee8717a08867ef71545796340be4c653c57e24/ruff-0.17.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:40ca8afaac309b41a5b2e09e4e7beb1f824826b93c25697c4d74f573324fba4e", size = 10613231, upload-time = "2026-11-12T17:54:30.862Z" },
--    { url = "https://files.pythonhosted.org/packages/32/b6/88944350c14bb90651014d678ad554e233ae2a79c14ad52101845f93d15b/ruff-0.17.5-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:8e85601bd6d9b6c3e3b95c0e0dccdbac1d23c6bcef006d187fbcddaf8225a5df", size = 10562789, upload-time = "2026-11-12T17:54:33.869Z" },
--    { url = "https://files.pythonhosted.org/packages/6f/fd/2792e955b0bf54295cdcdddc4bb3f380c0790d7e60e789f528a9e6e48a31/ruff-0.17.5-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:f93d2b7d449ed9545304f6923699ca20d13c675b69f258481709a08ae61076db", size = 10069824, upload-time = "2026-11-12T17:54:36.663Z" },
--    { url = "https://files.pythonhosted.org/packages/07/9c/d7cad341b4c19237948a6dd1fcea1c9c39c9d08b70f22f0e157d1236ebd6/ruff-0.17.5-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:0e5c125c5b31dc8efc948d41357496a4c4a312977565ccba740030efdff83580", size = 10038961, upload-time = "2026-11-12T17:54:39.452Z" },
--    { url = "https://files.pythonhosted.org/packages/cc/a1/9cd0d4c371ddc70267d3bd557e718e2bdfb94c25e49d25605edfabb764bd/ruff-0.17.5-py3-none-musllinux_1_2_i686.whl", hash = "sha256:50dfc3c6b3ebd0a932f11dfd579bd42234b0b7137e68940eb6abdbfdb9d69697", size = 10385012, upload-time = "2026-11-12T17:54:
+```
+
+**File**: `rdflib/plugins/serializers/jsonld.py` (modified, +14/-3)
+```diff
+@@ -66,6 +66,17 @@
+ _MAX_INTEROPERABLE_INTEGER = 2**53 - 1
+ 
+ 
++def _written_datatype(o: Literal) -> str | None:
++    """Return the datatype JSON-LD writes for a literal, if any.
++
++    RDF to Object Conversion (JSON-LD 1.1 Processing Algorithms and API,
++    section 8.5.2) gives a language-tagged string an `@language` and an
++    `xsd:string` literal no `@type`; only other datatypes are written.
++    """
++    dt = o._written_datatype
++    return None if dt is None else str(dt)
++
++
+ class JsonLDSerializer(Serializer):
+     """JSON-LD RDF graph serializer."""
+ 
+@@ -376,7 +387,7 @@ def add_to_node(
+ 
+         collection = None
+         if isinstance(o, Literal):
+-            datatype = str(o.datatype) if o.datatype else None
++            datatype = _written_datatype(o)
+             language = o.language
+             term = context.find_term(str(p), datatype, language=language)
+         else:
+@@ -569,7 +580,7 @@ def type_coerce(self, o: Identifier, coerce_type: str):
+                 return o
+         elif coerce_type == VOCAB and isinstance(o, URIRef):
+             return self.context.to_symbol(o)
+-        elif isinstance(o, Literal) and str(o.datatype) == coerce_type:
++        elif isinstance(o, Literal) and _written_datatype(o) == coerce_type:
+             return o
+         else:
+             return None
+@@ -598,7 +609,7 @@ def to_raw_value(
+                 v = o.toPython()
+             else:
+                 v = str(o)
+-            if o.datatype:
++            if _written_datatype(o):
+                 if native and self.context.active:
+                     return v
+                 return {
+```
+
+**File**: `rdflib/plugins/serializers/nt.py` (modified, +4/-4)
+```diff
+@@ -98,12 +98,12 @@ def _quoteLiteral(l_: Literal) -> str:  # noqa: N802
+     encoded = _quote_encode(l_)
+ 
+     if l_.language:
+-        if l_.datatype:
+-            raise Exception("Literal has datatype AND language!")
+         return "%s@%s" % (encoded, l_.language)
+-    elif l_.datatype:
+-        return "%s^^<%s>" % (encoded, l_.datatype)
++    elif l_._written_datatype:
++        return "%s^^<%s>" % (encoded, l_._written_datatype)
+     else:
++        # An xsd:string literal is written as a simple literal (N-Triples
++        # 1.1, section 4, canonical N-Triples).
+         return "%s" % encoded
+ 
+ 
+```
+
+**File**: `rdflib/plugins/serializers/origturtle.py` (modified, +2/-2)
+```diff
+@@ -302,8 +302,8 @@ def preprocess_triple(self, triple: _TripleType) -> None:
+                     continue
+             # Don't use generated prefixes for subjects and objects
+             self.get_pname(node, gen_prefix=(i == VERB))
+-            if isinstance(node, Literal) and node.datatype:
+-                self.get_pname(node.datatype, gen_prefix=_GEN_QNAME_FOR_DT)
++            if isinstance(node, Literal) and node._written_datatype:
++                self.get_pname(node._written_datatype, gen_prefix=_GEN_QNAME_FOR_DT)
+         p = triple[1]
+         if isinstance(p, BNode):  # hmm - when is P ever a bnode?
+             self._references[p] += 1
+```
+
+**File**: `rdflib/plugins/serializers/rdfxml.py` (modified, +4/-4)
+```diff
+@@ -155,8 +155,8 @@ def predicate(
+             if object.language:
+                 attributes += ' xml:lang="%s"' % object.language
+ 
+-            if object.datatype:
+-                attributes += ' rdf:datatype="%s"' % object.datatype
++            if object._written_datatype:
++                attributes += ' rdf:datatype="%s"' % object._written_datatype
+ 
+             write(
+                 "%s<%s%s>%s</%s>\n"
+@@ -350,8 +350,8 @@ def predicate(
+                 writer.text("")
+                 writer.stream.write(object)
+             else:
+-                if object.datatype:
+-                    writer.attribute(RDFVOC.datatype, object.datatype)
++                if object._written_datatype:
++                    writer.attribute(RDFVOC.datatype, object._written_datatype)
+                 writer.text(object)
+ 
+         elif (
+```
+
+**File**: `rdflib/plugins/serializers/trix.py` (modified, +6/-6)
+```diff
+@@ -73,17 +73,17 @@ def _writeTriple(self, triple):  # noqa: N802
+             elif isinstance(component, BNode):
+                 self.writer.element(TRIXNS["id"], content=str(component))
+             elif isinstance(component, Literal):
+-                if component.datatype:
++                if component.language:
+                     self.writer.element(
+-                        TRIXNS["typedLiteral"],
++                        TRIXNS["plainLiteral"],
+                         content=str(component),
+-                        attributes={TRIXNS["datatype"]: str(component.datatype)},
++                        attributes={XMLNS["lang"]: str(component.language)},
+                     )
+-                elif component.language:
++                elif component._written_datatype:
+                     self.writer.element(
+-                        TRIXNS["plainLiteral"],
++                        TRIXNS["typedLiteral"],
+                         content=str(component),
+-                        attributes={XMLNS["lang"]: str(component.language)},
++                        attributes={TRIXNS["datatype"]: str(component.datatype)},
+                     )
+                 else:
+                     self.writer.element(TRIXNS["plainLiteral"], content=str(component))
+```
+
+**File**: `rdflib/plugins/serializers/turtle.py` (modified, +2/-2)
+```diff
+@@ -154,8 +154,8 @@ def preprocess_triple(self, triple: _TripleType) -> None:
+                     continue
+             # Don't use generated prefixes for subjects and objects
+             self.get_pname(node, gen_prefix=(i == VERB))
+-            if isinstance(node, Literal) and node.datatype:
+-                self.get_pname(node.datatype, gen_prefix=_GEN_QNAME_FOR_DT)
++            if isinstance(node, Literal) and node._written_datatype:
++                self.get_pname(node._written_datatype, gen_prefix=_GEN_QNAME_FOR_DT)
+         p = triple[1]
+         if isinstance(p, BNode):  # hmm - when is P ever a bnode?
+             self._references[p] += 1
 ```
 
 ---
 
-### Incident Patch 2: `e71f5030` (2026-11-27)
-**Commit Message**: build(deps-dev): bump httpx2 from 2.16.0 to 2.16.2 (#3751)
+### Incident Patch 2: `3b32b155` (2026-12-03)
+**Commit Message**: fix(ntriples): allow optional whitespace between terms per W3C RDF 1.1 (#3763)
 
-Bumps [httpx2](https://github.com/pydantic/httpx2) from 2.16.0 to 2.16.2.
-- [Release notes](https://github.com/pydantic/httpx2/releases)
-- [Changelog](https://github.com/pydantic/httpx2/blob/main/src/httpx2/CHANGELOG.md)
-- [Commits](https://github.com/pydantic/httpx2/compare/v2.16.0...v2.16.2)
+Per W3C RDF 1.1 N-Triples Section 7 (Grammar), whitespace between
+subject, predicate, and object terms is optional when the terminals
+cannot be misrecognized as a single token (matching NQuadsParser in
+rdflib/plugins/parsers/nquads.py).
 
----
-updated-dependencies:
-- dependency-name: httpx2
-  dependency-version: 2.16.2
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-...
+Use r_wspace instead of r_wspaces in W3CNTriplesParser.parseline and
+remove the xfail marker for the official W3C #minimal_whitespace test.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Signed-off-by: Yan Chen <[REDACTED_EMAIL]>
+Co-authored-by: Yan Chen <[REDACTED_EMAIL]>
 
-**File**: `uv.lock` (modified, +6/-6)
+**File**: `rdflib/plugins/parsers/ntriples.py` (modified, +2/-2)
 ```diff
-@@ -405,20 +405,20 @@ wheels = [
+@@ -246,10 +246,10 @@ def parseline(self, bnode_context: _BNodeContextType | None = None) -> None:
+             return  # The line is empty or a comment
  
- [[package]]
- name = "httpcore2"
--version = "2.16.0"
-+version = "2.16.2"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "h11" },
-     { name = "truststore" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/c0/61/afa9d6b7452f9eca73f73d45324eb0bb52f098fd5e6049bf6b8263be9b4e/httpcore2-2.16.0.tar.gz", hash = "sha256:c72cd0413563b17e1cd8354677dff887466f8ec2551679759e93126534428643", size = 69886, upload-time = "2026-10-21T07:09:45.31Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz", hash = "sha256:6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2", size = 70064, upload-time = "2026-11-16T10:12:19.491Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/af/c2/ce417c397afa5181f0e3c6ff01a4d01639414e1adef08730d97571297151/httpcore2-2.16.0-py3-none-any.whl", hash = "sha256:5c4358319f2602d984ad93182c9fee5160f22e9da7babdda870a5e7c4e2dc34f", size = 85070, upload-time = "2026-10-21T07:09:42.802Z" },
-+    { url = "https://files.pythonhosted.org/packages/2a/e8/009c347feac27f8960605aa98d55ed263b5870dd4fd80b82fd1d00d5716c/httpcore2-2.16.2-py3-none-any.whl", hash = "sha256:16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a", size = 85551, upload-time = "2026-11-16T10:12:16.674Z" },
- ]
+         subject = self.subject(bnode_context)
+-        self.eat(r_wspaces)
++        self.eat(r_wspace)
  
- [[package]]
- name = "httpx2"
--version = "2.16.0"
-+version = "2.16.2"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "anyio", marker = "sys_platform != 'emscripten'" },
-@@ -428,9 +428,9 @@ dependencies = [
-     { name = "truststore", marker = "sys_platform != 'emscripten'" },
-     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/43/73/5ca2cedf5e4e50423d1c258877865a6b62793633b561c58499f8aeb33b7e/httpx2-2.16.0.tar.gz", hash = "sha256:0d54c98128e8f2ff7fbbde0fca8c359e5f032edeaaaac443cdb7f31f685bcd7f", size = 103116, upload-time = "2026-10-21T07:09:46.348Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz", hash = "sha256:748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574", size = 103370, upload-time = "2026-11-16T10:12:20.49Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/7b/3d/2e4bc4fd1ef9770871669adb348d612a6e4786b303a23f9935b81c48dd60/httpx2-2.16.0-py3-none-any.whl", hash = "sha256:fd2c5d7909e8d86fe92d53020c310ca0e4e431b838c207c5754b9bbf0308d49a", size = 97880, upload-time = "2026-10-21T07:09:44.01Z" },
-+    { url = "https://files.pythonhosted.org/packages/77/de/8c4306a3d6aa2495111986addf33a9e561eff4c47552e4c4b9251160d0ad/httpx2-2.16.2-py3-none-any.whl", hash = "sha256:f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5", size = 97893, upload-time = "2026-11-16T10:12:18.192Z" },
- ]
+         predicate = self.predicate()
+-        self.eat(r_wspaces)
++        self.eat(r_wspace)
  
- [[package]]
+         object_ = self.object(bnode_context)
+         self.eat(r_tail)
 ```
 
----
-
-### Incident Patch 3: `23798f42` (2026-11-27)
-**Commit Message**: build(deps-dev): bump pip-tools from 7.6.2 to 7.7.0 (#3749)
-
-Bumps [pip-tools](https://github.com/pypa/pip-tools) from 7.6.2 to 7.7.0.
-- [Release notes](https://github.com/pypa/pip-tools/releases)
-- [Changelog](https://github.com/pypa/pip-tools/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/pypa/pip-tools/compare/v7.6.2...v7.7.0)
-
----
-updated-dependencies:
-- dependency-name: pip-tools
-  dependency-version: 7.7.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `uv.lock` (modified, +6/-6)
+**File**: `test/test_w3c_spec/test_nt_w3c.py` (modified, +0/-3)
 ```diff
-@@ -1086,16 +1086,16 @@ wheels = [
+@@ -78,9 +78,6 @@ def check_entry(entry: ManifestEntry) -> None:
+     f"{REMOTE_BASE_IRI}#nt-syntax-bad-esc-04": pytest.mark.xfail(
+         reason="accepts badly escaped literal"
+     ),
+-    f"{REMOTE_BASE_IRI}#minimal_whitespace": pytest.mark.xfail(
+-        reason="Not parsing valid N-Triples syntax."
+-    ),
+ }
  
- [[package]]
- name = "pip"
--version = "26.2.1"
-+version = "26.3"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/ae/15/4500e320e6b101ec3b719ae85b697d9940b6cda672bc555bd6016fc60c6f/pip-26.2.1.tar.gz", hash = "sha256:f6ad667e89a1fe78046c8f13232b247200f5258d7828f3f7883d660878e0813f", size = 1848877, upload-time = "2026-08-04T22:51:14.148Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/53/c7/f8d9e2e0e7c1ed8a22a10eeb3b5bf7860bc07d8446c7a978a882c5c8214b/pip-26.3.tar.gz", hash = "sha256:6c36ae7da8695be67e3cd9f7d87919667ced53f57ce2ede75d89b5912ed2bc4c", size = 1934348, upload-time = "2026-11-02T20:34:27.738Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/f3/6e/1736e5b4ae2b778ef2f81c47d797de9f891d4d8acb047a24ca37a60294dd/pip-26.2.1-py3-none-any.whl", hash = "sha256:71138adf1f4ca900cdb7d289c21b7494329f2332b6d85f0e1c42108c0384ed3e", size = 1816632, upload-time = "2026-08-04T22:51:12.472Z" },
-+    { url = "https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl", hash = "sha256:f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13", size = 1950951, upload-time = "2026-11-02T20:34:25.728Z" },
- ]
  
- [[package]]
- name = "pip-tools"
--version = "7.6.2"
-+version = "7.7.0"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "build" },
-@@ -1105,9 +1105,9 @@ dependencies = [
-     { name = "setuptools" },
-     { name = "wheel" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/e4/42/59882c1f9fc3ec7529a467dd56cc8d38071ed0b7885119a872c29d57a253/pip_tools-7.6.2.tar.gz", hash = "sha256:04dbe0e25f3b60fbdeee17d0590dac7fe20039876aa410a946fc54dc926c09ba", size = 194365, upload-time = "2026-10-07T04:41:09.104Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/8f/8f/53ebc1c4a2f9bc9c8a8dbc8d6c4ae3b5a07f7ac2bee78ee237c2c4e05de3/pip_tools-7.7.0.tar.gz", hash = "sha256:210a8939ee5ad30734731a804a57dae35ba1fe0541175a289798e95948c624b9", size = 195871, upload-time = "2026-11-16T04:49:49.831Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/4b/68/f3bd09c53ed3159bb1349e1d5859ad1ea7755b8e4cd50174290e9e8cbb47/pip_tools-7.6.2-py3-none-any.whl", hash = "sha256:f37eb4b736859c2c30230e50977312c61918b7ef931071ff7811fd067715c25f", size = 76310, upload-time = "2026-10-07T04:41:07.05Z" },
-+    { url = "https://files.pythonhosted.org/packages/a0/ba/90bd38b91614d3d4fa59582dd3da1fc3d3c735a781df1ba0a700bb6b2603/pip_tools-7.7.0-py3-none-any.whl", hash = "sha256:4cee2e99ae34b37f81ae4b0947911ad462e41f07fc164e084b8f83af3f1efdad", size = 75279, upload-time = "2026-11-16T04:49:48.298Z" },
- ]
- 
- [[package]]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3763** (2026-12-03): fix(ntriples): allow optional whitespace between terms per W3C RDF 1.1 (@xgbtxy)
+- **PR #3757** (2026-11-29): fix!: give every literal a datatype, so "a" is "a"^^xsd:string (@jdsika)
 - **PR #3751** (2026-11-27): build(deps-dev): bump httpx2 from 2.16.0 to 2.16.2 (@dependabot[bot])
 - **PR #3750** (2026-11-27): build(deps): bump berkeleydb from 18.1.18 to 18.1.19 (@dependabot[bot])
 - **PR #3749** (2026-11-27): build(deps-dev): bump pip-tools from 7.6.2 to 7.7.0 (@dependabot[bot])
 - **PR #3748** (2026-11-27): build(deps-dev): bump ruff from 0.17.5 to 0.17.6 (@dependabot[bot])
-- **PR #3747** (2026-11-27): build(deps-dev): bump zensical from 0.1.1 to 0.1.3 (@dependabot[bot])
-- **PR #3742** (2026-11-22): fix: avoid binding genid when creating a dataset graph (@mvanhorn)
 
 ---
 
@@ -1974,31 +2107,55 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-dev): bump ruff from 0.17.5 to 0.17.6
+## X. fix!: give every literal a datatype, so "a" is "a"^^xsd:string
 
 **RULE**:
-When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RDFLib/rdflib. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/upgrade7to8.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RDFLib/rdflib. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `372709db`: build(deps-dev): bump ruff from 0.17.5 to 0.17.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c636bf1`: fix!: give every literal a datatype, so "a" is "a"^^xsd:string. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/upgrade7to8.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-lint = ["ruff==0.17.6"]
+
+## Literals always have a datatype
+
+Every RDF 1.1 literal has a datatype ([RDF 1.1 Concepts and Abstract Syntax,
+§3.3](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal)), and
+[`Literal.datatype`][rdflib.term.Literal.datatype] is no longer `None`:
+
+- A literal with a language tag has the datatype `rdf:langString`.
+- A literal without a datatype or a language tag has the datatype
+  `xsd:string`: a simple literal is syntactic sugar for an `xsd:string`
+  literal.
+
+So `Literal("a")` and `Literal("a", datatype=XSD.string)` are now the same
+literal: they are equal, have the same hash, and a graph holds one triple for
+`"a"` and `"a"^^xsd:string`. In SPARQL, the triple pattern `?s ?p "a"`,
+`sameTerm`, `DISTINCT` and `GROUP BY` treat them as one. RDFLib 7 kept them
+apart, so data whose JSON-LD context or store typed a string `xsd:string` did
+not match a simple literal in a query or in a SHACL `sh:in` list.
+
+What changes for code:
+
+- Code that tests `literal.datatype is None` to find a string must test
+  `literal.datatype == XSD.string`, or `literal.language` for a
+  language-tagged one. Code that tests `if literal.datatype:` before
+  `elif literal.language:` now always takes the 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-lint = ["ruff==0.17.5"]
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `372709db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c636bf1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
