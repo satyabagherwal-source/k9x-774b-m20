@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T05:44:53.501Z",
+    "lastChecked": "2026-12-03T06:24:31.745Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T05:44:53.501Z"
+    "lastVerified": "2026-12-03T06:24:31.745Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T06:14:56.242Z",
-    "lastVerified": "2026-12-03T06:14:56.242Z",
+    "lastChecked": "2026-12-03T06:24:37.099Z",
+    "lastVerified": "2026-12-03T06:24:37.099Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -441,9 +441,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-03T01:47:48.367Z",
+    "lastChecked": "2026-12-03T06:24:26.924Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-03T01:47:48.367Z"
+    "lastVerified": "2026-12-03T06:24:26.924Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -1628,14 +1628,14 @@
     "officialUrl": "https://github.com/alibaba/zvec",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-02T10:06:00.478Z",
-    "lastVerified": "2026-12-02T10:06:00.478Z",
+    "lastChecked": "2026-12-03T06:24:32.225Z",
+    "lastVerified": "2026-12-03T06:24:32.225Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "34d4bfce40829418d26d5ff95c56f3b706ebd25164ae14ac3207d646cfba92da",
+    "contentHash": "fa8ca2c3e2b8755186360405f8e020e5e38dc1eee1f430d51d709f5837f1ac25",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2784,9 +2784,9 @@
   "openkruise-kruise": {
     "name": "kruise",
     "officialUrl": "https://github.com/openkruise/kruise",
-    "lastChecked": "2026-12-02T11:45:39.199Z",
+    "lastChecked": "2026-12-03T06:24:24.319Z",
     "revisionIdentifier": "4a40f56a",
-    "lastVerified": "2026-12-02T11:45:39.199Z"
+    "lastVerified": "2026-12-03T06:24:24.319Z"
   },
   "pingcap-autoflow": {
     "name": "autoflow",
@@ -6655,9 +6655,9 @@
   "pauljuliusmartinez-jless": {
     "name": "jless",
     "officialUrl": "https://github.com/PaulJuliusMartinez/jless",
-    "lastChecked": "2026-12-02T04:02:27.480Z",
+    "lastChecked": "2026-12-03T06:24:16.754Z",
     "revisionIdentifier": "e6cdef71",
-    "lastVerified": "2026-12-02T04:02:27.480Z"
+    "lastVerified": "2026-12-03T06:24:16.754Z"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
     "name": "mudler/locate-anything.cpp-gguf",
@@ -10618,5 +10618,29 @@
     "lastChecked": "2026-12-03T06:14:46.395Z",
     "revisionIdentifier": "27b7e1d2",
     "lastVerified": "2026-12-03T06:14:46.395Z"
+  },
+  "digitalbazaar-pyld": {
+    "name": "digitalbazaar/pyld",
+    "officialUrl": "https://github.com/digitalbazaar/pyld",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-03T06:24:23.396Z",
+    "lastVerified": "2026-12-03T06:24:23.396Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-digitalbazaar-pyld",
+    "contentHash": "666ac3b02ffb448b022555e7d846ab335cbf31f24988692fc34cc1e9103b6b20",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "iziz-libphonenumber-ios": {
+    "name": "libPhoneNumber-iOS",
+    "officialUrl": "https://github.com/iziz/libPhoneNumber-iOS",
+    "lastChecked": "2026-12-03T06:24:21.752Z",
+    "revisionIdentifier": "01c4c4f5",
+    "lastVerified": "2026-12-03T06:24:21.752Z"
   }
 }

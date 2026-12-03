@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-KPGS",
-    "timestamp": "2026-12-01T16:20:05.740Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "ebfa05162588492e45b463e0b3b7dacab2819d0dfebdfdf23a0bfe0b55f04a3f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-WRUW",
-    "timestamp": "2026-12-01T16:29:28.712Z",
-    "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
-    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-    "contentHash": "283c6726f8817eaedd70dcaa28a6c1f89f15ed4bf8ef8530f8a773ee04eabb59",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-X36S",
     "timestamp": "2026-12-01T16:29:43.396Z",
     "repository": "nolabs-ai/nono",
@@ -7490,6 +7460,36 @@
     "repository": "kgateway-dev/kgateway",
     "learningId": "learn-github-kgateway-dev-kgateway",
     "contentHash": "5cebdf2512333e9bc4e5dc1d076a7c3797923ff5567ddf6c60f60e7f4e7e873d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-6CZF",
+    "timestamp": "2026-12-03T06:24:24.891Z",
+    "repository": "digitalbazaar/pyld",
+    "learningId": "learn-github-digitalbazaar-pyld",
+    "contentHash": "666ac3b02ffb448b022555e7d846ab335cbf31f24988692fc34cc1e9103b6b20",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-6JP9",
+    "timestamp": "2026-12-03T06:24:33.597Z",
+    "repository": "alibaba/zvec",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "fa8ca2c3e2b8755186360405f8e020e5e38dc1eee1f430d51d709f5837f1ac25",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

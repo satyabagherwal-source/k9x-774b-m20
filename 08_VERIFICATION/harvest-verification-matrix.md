@@ -15570,3 +15570,5 @@
 | `CYCLE-20261203-43HI` | `2026-12-03T05:54:39.654Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md` | Yes (`7313f7cd...`) |
 | `CYCLE-20261203-GGV3` | `2026-12-03T06:04:16.863Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11925` | Yes (`8c811aee...`) |
 | `CYCLE-20261203-GIBQ` | `2026-12-03T06:04:18.758Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11926` | Yes (`5cebdf25...`) |
+| `CYCLE-20261203-6CZF` | `2026-12-03T06:24:24.891Z` | `digitalbazaar/pyld` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11927` | Yes (`666ac3b0...`) |
+| `CYCLE-20261203-6JP9` | `2026-12-03T06:24:33.597Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11928` | Yes (`fa8ca2c3...`) |

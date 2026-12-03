@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T06:04:18.772Z",
+  "last_updated": "2026-12-03T06:24:33.611Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "34d4bfce40829418d26d5ff95c56f3b706ebd25164ae14ac3207d646cfba92da",
-      "verified_at": "2026-12-02T10:06:01.874Z",
+      "content_hash": "fa8ca2c3e2b8755186360405f8e020e5e38dc1eee1f430d51d709f5837f1ac25",
+      "verified_at": "2026-12-03T06:24:33.611Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:06:01.874Z"
+      "last_updated": "2026-12-03T06:24:33.611Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -14736,14 +14736,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-digitalbazaar-pyld",
-      "content_hash": "f66177b3b2c92419008804d11e94d467ca2bbed013fd640d86b6d835a46e6377",
-      "verified_at": "2026-11-24T21:01:24.347Z",
+      "content_hash": "666ac3b02ffb448b022555e7d846ab335cbf31f24988692fc34cc1e9103b6b20",
+      "verified_at": "2026-12-03T06:24:24.904Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-24T21:01:24.347Z"
+      "last_updated": "2026-12-03T06:24:24.904Z"
     },
     "aheze/Popovers": {
       "repository": "aheze/Popovers",

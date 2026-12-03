@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T06:15:00.224Z",
+  "last_updated": "2026-12-03T06:24:42.906Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-U9A8",
+      "id": "CD-6QVU",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-U9A8-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6QVU-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -98913,6 +98913,55 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-71F931-bump-version-number.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-6P5P",
+      "directive_title": "build(deps-dev): bump typer from 0.28.0 to 0.29.1",
+      "source_repo": "digitalbazaar-pyld-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6P5P-build-deps-dev-bump-typer-from-0-28-0-to-0-29-1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-6PZL",
+      "directive_title": "preserve cross-platform index layouts and IVF query parameters",
+      "source_repo": "alibaba-zvec-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6PZL-preserve-cross-platform-index-layouts-and-ivf-query-parameters.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-32A053",
+      "directive_title": "build(deps-dev): bump typer from 0.28.0 to 0.29.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "digitalbazaar-pyld",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-32A053-build-deps-dev-bump-typer-from-0-28-0-to.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-5C69F5",
+      "directive_title": "preserve cross-platform index layouts and IVF query parameters",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "alibaba-zvec",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5C69F5-preserve-cross-platform-index-layouts-an.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-762BB5",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-762BB5-bump-version-number.md",
       "staged_date": "2026-12-03"
     }
   ]

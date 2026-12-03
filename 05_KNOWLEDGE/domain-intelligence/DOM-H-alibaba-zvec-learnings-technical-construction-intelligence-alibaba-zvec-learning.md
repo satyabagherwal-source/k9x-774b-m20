@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T13:36:58.555Z",
+  "timestamp": "2026-12-03T06:24:41.591Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-alibaba-zvec-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [alibaba-zvec-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T13:36:58.555Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T06:24:41.591Z`  
 > **Learning ID**: `LEARN-EVO-alibaba-zvec-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba-zvec-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `2b1e274d`  
+> **Source Version**: `dafc8db7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T13:36:52.582Z  
+> **Timestamp**: 2026-12-03T06:24:32.230Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T13:36:52.577Z  
+> **Harvest Timestamp**: 2026-12-03T06:24:32.225Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16298 stars
+- **Stars / Engagement**: 16319 stars
 
 ---
 
@@ -1124,894 +1124,733 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b1e274d` (2026-11-27)
-**Commit Message**: fix(diskann): separate read workspace from the page cache budget (#936)
+### Incident Patch 1: `ed158e2b` (2026-12-03)
+**Commit Message**: fix: preserve cross-platform index layouts and IVF query parameters (#827)
 
-**File**: `src/ailego/buffer/block_eviction_queue.cc` (modified, +25/-8)
+**File**: `src/ailego/buffer/vector_page_table.cc` (modified, +204/-116)
 ```diff
-@@ -1540,7 +1540,11 @@ size_t BlockEvictionQueue::cleanup_dead_entries(size_t max_attempts) {
- bool BlockEvictionQueue::add_single_block(const BlockType &block,
-                                           int queue_index) {
-   if (queue_index < 0 || queue_index >= static_cast<int>(kQueueCount)) {
--    LOG_ERROR("invalid eviction priority: %d", queue_index);
-+    try {
-+      LOG_ERROR("invalid eviction priority: %d", queue_index);
-+    } catch (...) {
-+      // A diagnostic must not interrupt the caller's queue recovery.
-+    }
-     return false;
-   }
-   BlockType queued = block;
-@@ -1552,7 +1556,8 @@ bool BlockEvictionQueue::add_single_block(const BlockType &block,
-   if (!ok) {
-     approximate_queue_sizes_[queue_index].fetch_sub(1,
-                                                     std::memory_order_relaxed);
--    LOG_DEBUG("Eviction queue enqueue rejected under allocation pressure.");
-+    // Queue admission failed under memory pressure. Return that failure
-+    // without allocating again to log it.
-     return false;
-   }
-   return true;
-@@ -1833,7 +1838,11 @@ MemoryLimitPool::PageAllocation MemoryLimitPool::acquire_slab_buffer(
-   AlignedSlabMapping mapping = reserve_aligned_slab(page_size);
-   if (mapping.base == nullptr) {
-     release_fixed(page_size, &metadata_used_size_, Backing::kPending);
--    LOG_ERROR("MemoryLimitPool: failed to reserve an aligned slab");
-+    try {
-+      LOG_ERROR("MemoryLimitPool: failed to reserve an aligned slab");
-+    } catch (...) {
-+      // The caller must still cancel its payload reservation.
-+    }
-     return {nullptr, true};
-   }
-   ReclaimableSlab *slab = new (mapping.base) ReclaimableSlab(
-@@ -2384,6 +2393,16 @@ bool MemoryLimitPool::try_acquire_buffer(size_t buffer_size, char *&buffer,
-     return false;
-   }
+@@ -93,6 +93,26 @@ const size_t kVectorPageSize = MemoryHelper::PageSize();
+ namespace {
+ constexpr size_t kBlockingAioBatchSize = VecBufferPool::kWritebackBatchPages;
  
-+  bool backing_reserved = false;
-+  bool attempted_backing = true;
-+  const auto rollback = ScopeGuard::Make([&] {
-+    if (buffer) return;
-+    if (backing_reserved) {
-+      cancel_buffer_reservation(buffer_size, attempted_backing);
-+    } else {
-+      release_buffer(nullptr, buffer_size);
-+    }
-+  });
-   if (cacheable) {
-     buffer = pop_reusable_buffer(pick_shard(), buffer_size);
-     if (buffer) {
-@@ -2397,21 +2416,19 @@ bool MemoryLimitPool::try_acquire_buffer(size_t buffer_size, char *&buffer,
-     // size, all currently visible free buffers were already checked above.
-     trim_free_buffers(buffer_size);
-     if (!try_reserve_committed(buffer_size, Backing::kPending)) {
--      release_buffer(nullptr, buffer_size);
-       high_watermark_hits_.fetch_add(1, std::memory_order_relaxed);
-       return false;
++size_t CachePageCount(size_t end) {
++  return end == 0 ? 0 : 1 + (end - 1) / kVectorPageSize;
++}
++
++size_t CacheReadBytes(size_t end, size_t offset, size_t capacity) {
++  return offset < end ? std::min(capacity, end - offset) : 0;
++}
++
++bool CompleteCacheRead(char *buffer, size_t capacity, size_t required,
++                       ssize_t received) {
++  if (required == 0 || received < 0 ||
++      static_cast<size_t>(received) < required) {
++    return false;
++  }
++  if (required < capacity) {
++    std::memset(buffer + required, 0, capacity - required);
++  }
++  return true;
++}
++
+ // Writable metadata owns anonymous mappings, not malloc storage that can
+ // remain resident after free. Refund only backing that was actually unmapped.
+ void ReleaseWritableMapping(void *data, size_t bytes,
+@@ -1212,8 +1232,8 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
+     throw std::runtime_error("Backing file changed while opening: " + filename);
+   }
+ #endif
+-  file_size_ = st.st_size;
+-  initial_file_size_ = file_size_;
++  initial_file_size_.store(st.st_size, std::memory_order_relaxed);
++  file_size_.store(st.st_size, std::memory_order_release);
+ #if defined(__linux__) && !defined(__ANDROID__)
+   // Select the process-wide backend; thread-local contexts are created lazily.
+   io_backend_type_ = direct_io_enabled_ ? IOBackend::Instance().available()
+@@ -1268,8 +1288,8 @@ int VecBufferPool::init() {
      }
    }
-+  backing_reserved = true;
-   const auto allocation =
-       cacheable ? acquire_slab_buffer()
-                 : PageAllocation{static_cast<char *>(ailego_aligned_malloc(
-                                      buffer_size, kMinimumPageBytes)),
-                                  true};
-+  attempted_backing = allocation.attempted_backing;
-   buffer = allocation.buffer;
--  if (!buffer) {
--    cancel_buffer_reservation(buffer_size, allocation.attempted_backing);
--    return false;
--  }
-+  if (!buffer) return false;
-   if (!cacheable) process_rss_.finish_reservation(buffer_size, true);
-   alloc_from_slab_.fetch_add(1, std::memory_order_relaxed);
-   return true;
-```
-
-**File**: `src/ailego/buffer/vector_page_table.cc` (modified, +54/-43)
-```diff
-@@ -21,6 +21,7 @@
- #include <cstring>
- #include <iterator>
- #include <thread>
-+#include <utility>
- #include <ailego/pattern/defer.h>
- #include <ailego/pattern/scope_guard.h>
- #include <ailego/utility/memory_helper.h>
-@@ -713,12 +714,12 @@ char *VectorPageTable::publish_claimed_block(block_id_t block_id, char *buffer,
-   assert(buffer != nullptr);
-   Entry &entry = entry_at(block_id);
-   if (entry.ref_count.load(std::memory_order_acquire) != kLoadingRefCount) {
-+    MemoryLimitPool::get_instance().release_buffer(buffer, kVectorPageSize);
+ 
+-  const size_t block_num =
+-      file_size_ == 0 ? 0 : (file_size_ - 1) / kVectorPageSize + 1;
++  const size_t physical_end = file_size();
++  const size_t block_num = CachePageCount(physical_end);
+   if (block_num > VectorPageTable::kMaxEntries) {
      LOG_ERROR(
-         "publish_claimed_block: block_id=%zu is not owned by a loader, "
-         "state=%d",
-         static_cast<size_t>(block_id),
-         entry.ref_count.load(std::memory_order_relaxed));
--    MemoryLimitPool::get_instance().release_buffer(buffer, kVectorPageSize);
-     return nullptr;
+         "VecBufferPool::init: file[%s] needs %zu entries, exceeding "
+@@ -1349,7 +1369,7 @@ int VecBufferPool::init() {
+     LOG_ERROR(
+         "VecBufferPool::init: page_table_ init failed for file[%s], "
+         "file_size=%zu, block_num=%zu, required_metadata=%zu",
+-        file_name_.c_str(), file_size_, block_num,
++        file_name_.c_str(), physical_end, block_num,
+         metadata_bytes_for_page_count(block_num, writable_));
+     return -1;
    }
+@@ -1380,7 +1400,7 @@ int VecBufferPool::init() {
+   }
+ #endif
+   LOG_DEBUG("entry num: %zu, file_size: %zu", page_table_.entry_num(),
+-            file_size_);
++            physical_end);
  
-@@ -2190,15 +2191,17 @@ VecBufferPool::ReadPageClaim VecBufferPool::claim_read_page(block_id_t id,
-   const auto claim = page_table_.try_claim_block_load(id);
-   if (claim != VectorPageTable::LoadClaimResult::kClaimed)
-     return ReadPageClaim::kJoin;
-+  bool claimed = false;
-+  const auto rollback = ScopeGuard::Make([&] {
-+    if (!claimed) cancel_read_page(id, std::exchange(buffer, nullptr));
-+  });
-   auto &memory = MemoryLimitPool::get_instance();
-   if (!memory.try_acquire_buffer(kVectorPageSize, buffer)) {
-     BlockEvictionQueue::get_instance().batch_recycle(1);
-     (void)memory.try_acquire_buffer(kVectorPageSize, buffer);
-   }
--  if (!buffer) {
--    (void)page_table_.cancel_block_load(id);
--    return ReadPageClaim::kBypass;
--  }
-+  if (!buffer) return ReadPageClaim::kBypass;
-+  claimed = true;
-   miss_count_.fetch_add(1, std::memory_order_relaxed);
-   return ReadPageClaim::kClaimed;
- }
-@@ -2214,10 +2217,7 @@ void VecBufferPool::complete_read_page(block_id_t id, char *buffer,
-   std::memcpy(buffer, data, kVectorPageSize);
-   char *page =
-       page_table_.publish_claimed_block(id, buffer, id * kVectorPageSize);
--  if (page)
--    page_table_.release_block(id);
--  else
--    cancel_read_page(id, buffer);
-+  if (page) page_table_.release_block(id);
+   initialized_ = true;
+   if (writable_) {
+@@ -1568,7 +1588,7 @@ char *VecBufferPool::acquire_writeback_block(block_id_t page_id, bool *failed) {
  }
  
- bool VecBufferPool::acquire_pages_impl(const block_id_t *page_ids, size_t count,
-@@ -2227,20 +2227,20 @@ bool VecBufferPool::acquire_pages_impl(const block_id_t *page_ids, size_t count,
-   if (!page_ids || !pages) return false;
- 
-   std::fill_n(pages, count, nullptr);
-+  bool acquired_all = false;
-+  const auto release_on_failure = ScopeGuard::Make([&] {
-+    if (acquired_all) return;
-+    for (size_t i = 0; i < count; ++i) {
-+      if (std::exchange(pages[i], nullptr))
-+        page_table_.release_block(page_ids[i]);
-+    }
-+  });
-   std::array<block_id_t, kBlockingAioBatchSize> miss_batch{};
-   size_t miss_count = 0;
- 
-   // Pin hits before I/O so eviction cannot reclaim them before delivery.
-   for (size_t i = 0; i < count; ++i) {
--    if (page_ids[i] >= page_table_.entry_num()) {
--      for (size_t j = 0; j < i; ++j) {
--        if (pages[j]) {
--          page_table_.release_block(page_ids[j]);
--          pages[j] = nullptr;
--        }
--      }
--      return false;
--    }
-+    if (page_ids[i] >= page_table_.entry_num()) return false;
-     pages[i] = try_acquire_buffer(page_ids[i]);
-     if (!pages[i]) {
-       miss_batch[miss_count++] = page_ids[i];
-@@ -2265,16 +2265,9 @@ bool VecBufferPool::acquire_pages_impl(const block_id_t *page_ids, size_t count,
-     // leave the page in kLoadingRefCount while scanning the global queue.
-     pages[i] = acquire_buffer(page_ids[i], retry, /*record_reuse=*/false,
-                               allocation_failed);
--    if (!pages[i]) {
--      for (size_t j = 0; j < count; ++j) {
--        if (pages[j]) {
--          page_table_.release_block(page_ids[j]);
--          pages[j] = nullptr;
--        }
--      }
--      return false;
--    }
-+    if (!pages[i]) return false;
-   }
-+  acquired_all = true;
-   return true;
- }
- 
-@@ -3409,14 +3402,24 @@ VecBufferPool::PrepareResult VecBufferPool::prepare_pages_if_fits(
-           VectorPageTable::LoadClaimResult::kClaimed)
-         continue;
-       char *buffer = nullptr;
--      if (!budget.try_acquire_buffer(kVectorPageSize, buffer)) {
--        (void)page_table_.cancel_block_load(id);
-+      bool owns_claim = true;
-+      const auto rollback = ScopeGuard::Make([&] {
-+        if (owns_claim) cancel_read_page(id, buffer);
-+      });
-+      bool acquired = false;
-+      try {
-+        acquired = budget.try_acquire_buffer(kVectorPageSize, buffer);
-+      } catch (const std::bad_alloc &) {
-+        // Optional preparation can fall back to foreground reads.
-+      }
-+      if (!acquired) {
-         result.status = PrepareStatus::kPressure;
-         break;
+ void VecBufferPool::register_metadata_range(size_t offset, size_t length) {
+-  assert(length > 0 && offset <= file_size_ && length <= file_size_ - offset);
++  assert(length > 0 && CacheReadBytes(file_size(), offset, length) == length);
+   const size_t end = offset + length;
+   if (offset % kVectorPageSize == 0 && end % kVectorPageSize == 0) {
+     return;
+@@ -1629,7 +1649,9 @@ int VecBufferPool::writeback_page(size_t offset, size_t length,
+   // Never grow the physical file past its recorded size: an index written
+   // with a smaller format page size ends inside the final host page, and a
+   // full-page writeback must not push the physical EOF beyond it.
+-  const size_t end = std::min(offset + length, file_size_);
++  const size_t physical_end = std::min(offset + length, file_size());
++  const size_t end =
++      std::min(physical_end, committed_end_.load(std::memory_order_acquire));
+   const auto write = [&](int fd, size_t begin, size_t limit) {
+     if (begin >= limit) return 0;
+     const size_t size = limit - begin;
+@@ -1664,7 +1686,9 @@ int VecBufferPool::writeback_page(size_t offset, size_t length,
        }
-       std::memcpy(buffer, scratch.data() + (id - first) * kVectorPageSize,
-                   kVectorPageSize);
-       page_table_.promote_evict_priority(id, priority);
-+      owns_claim = false;
-       if (!page_table_.publish_claimed_block(id, buffer,
-                           
-```
-
-**File**: `src/ailego/io/iouring_loader.cc` (modified, +171/-1)
-```diff
-@@ -26,6 +26,7 @@
- #include <ailego/io/iouring_loader.h>
- #include <ailego/pattern/scope_guard.h>
- #include <zvec/ailego/buffer/block_eviction_queue.h>
-+#include <zvec/ailego/buffer/budgeted_buffer.h>
- #include <zvec/ailego/buffer/budgeted_mapped_buffer.h>
- #include <zvec/ailego/logger/logger.h>
- 
-@@ -36,6 +37,18 @@ namespace ailego {
- // returning EAGAIN/EBUSY (100 us sleep per retry, about one second total).
- static constexpr size_t kIoUringDrainRetries = 10000;
- 
-+struct IoUringRing::AsyncReads {
-+  MemoryReservation memory;
-+  struct Slot {
-+    IoUringRead request;
-+    size_t offset;
-+    bool seen{false};
-+  };
-+  OptionalBudgetedVector<Slot> slots;
-+  size_t submitted{0};
-+  size_t completed{0};
-+};
-+
- IoUringRing::IoUringRing() = default;
- 
- int IoUringRing::enter(unsigned submit, unsigned minimum, unsigned flags) {
-@@ -44,6 +57,160 @@ int IoUringRing::enter(unsigned submit, unsigned minimum, unsigned flags) {
-                                   minimum, flags, nullptr, size_t{0}));
+     }
+   }
+-  return write(fd_, offset, end);
++  // A directory can end inside a host page even though the backing file
++  // was rounded up. Use buffered I/O for the partial write.
++  return write(end < physical_end ? meta_fd_ : fd_, offset, end);
  }
  
-+bool IoUringRing::has_pending_reads() const {
-+  return async_reads_ != nullptr;
-+}
-+
-+int IoUringRing::submit_reads(int fd, const IoUringRead *reads, size_t count) {
-+  if (async_reads_ || !is_valid() || !reads || count == 0 ||
-+      count > std::min<size_t>(sq_entries_, kIoUringMaxBatch))
-+    return -1;
-+  try {
-+    MemoryReservation memory;
-+    std::unique_ptr<AsyncReads> state;
-+    memory.add_for_allocation<false>(
-+        sizeof(AsyncReads), [&] { state = std::make_unique<AsyncReads>(); });
-+    state->memory.swap(memory);
-+    state->slots.reserve(count);
-+    size_t bytes = 0;
-+    for (size_t i = 0; i < count; ++i) {
-+      const auto &read = reads[i];
-+      if (!read.buf || !read.len || read.offset % 512 || read.len % 512 ||
-+          reinterpret_cast<uintptr_t>(read.buf) % 512 ||
-+          read.len > std::numeric_limits<uint32_t>::max() ||
-+          read.expected_len > read.len)
-+        return -1;
-+      const size_t size =
-+          (read.len + kIoUringStagingAlign - 1) & ~(kIoUringStagingAlign - 1);
-+      if (bytes > SIZE_MAX - size) return -1;
-+      state->slots.push_back({read, bytes, false});
-+      bytes += size;
-+    }
-+    if (!ensure_staging(bytes)) return -1;
-+    const unsigned tail = __atomic_load_n(sq_tail_, __ATOMIC_ACQUIRE);
-+    const unsigned mask = *sq_ring_mask_;
-+    for (size_t i = 0; i < count; ++i) {
-+      auto *sqe = &sqes_[sq_array_[(tail + i) & mask]];
-+      io_uring_prep_read(sqe, fd, staging_ + state->slots[i].offset,
-+                         static_cast<uint32_t>(reads[i].len), reads[i].offset);
-+      sqe->user_data = i;
-+    }
-+    async_reads_ = std::move(state);
-+    __atomic_store_n(sq_tail_, tail + static_cast<unsigned>(count),
-+                     __ATOMIC_RELEASE);
-+    size_t retries = 0;
-+    while (async_reads_->submitted < count) {
-+      const unsigned remaining = count - async_reads_->submitted;
-+      const int ret = enter(remaining, 0, 0);
-+      if (ret > 0 && static_cast<unsigned>(ret) <= remaining) {
-+        async_reads_->submitted += ret;
-+        retries = 0;
-+        continue;
-+      }
-+      if ((ret == 0 || errno == EINTR || errno == EAGAIN || errno == EBUSY) &&
-+          retries++ < 8)
-+        continue;
-+      // Remove the unsubmitted suffix before retiring accepted requests.
-+      __atomic_store_n(sq_tail_, tail + async_reads_->submitted,
-+                       __ATOMIC_RELEASE);
-+      if (ret > 0) {
-+        abandon_staging();
-+        async_reads_.reset();
-+        teardown();
-+      } else {
-+        cancel_reads();
-+      }
-+      return -1;
-+    }
-+    return 0;
-+  } catch (const std::bad_alloc &) {
-+    return -1;
-+  }
-+}
-+
-+int IoUringRing::reap_reads(size_t minimum, uint32_t *indices, size_t capacity,
-+                            bool deliver) {
-+  if (!async_reads_ || (capacity && !indices)) return -1;
-+  auto &state = *async_reads_;
-+  minimum = std::min({minimum, capacity, state.submitted - state.completed});
-+  size_t count = 0;
-+  for (;;) {
-+    unsigned head = __atomic_load_n(cq_head_, __ATOMIC_ACQUIRE);
-+    const unsigned tail = __atomic_load_n(cq_tail_, __ATOMIC_ACQUIRE);
-+    while (head != tail && count < capacity) {
-+      const auto event = cqes_[head & *cq_ring_mask_];
-+      const size_t id = event.user_data;
-+      if (id >= state.submitted || state.slots[id].seen) {
-+        abandon_staging();
-+        async_reads_.reset();
-+        teardown();
-+        return -1;
-+      }
-+      auto &slot = state.slots[id];
-+      slot.seen = true;
-+      ++state.completed;
-+      ++head;
-+      __atomic_store_n(cq_head_, head, __ATOMIC_RELEASE);
-+      const auto &request = slot.request;
-+      const size_t expected =
-+          request.expected_len ? request.expected_len : request.len;
-+      if (deliver &&
-+          (event.res < 0 || static_cast<size_t>(event.res) != expected)) {
-+        cancel_reads();
-+        return -1;
-+      }
-+      if (deliver) {
-+        std::memcpy(request.buf, staging_ + slot.offset, 
+ bool VecBufferPool::flush_shared_page(block_id_t page_id) {
+@@ -1699,14 +1723,22 @@ bool VecBufferPool::flush_writeback_batch(std::vector<block_id_t> &page_ids,
+   std::sort(page_ids.begin(), page_ids.end());
+   page_ids.erase(std::unique(page_ids.begin(), page_ids.end()), page_ids.end());
+ 
+-  if (!has_unaligned_metadata_.load(std::memory_order_acquire)) {
++  const size_t writeback_end = committed_end_.load(std::memory_order_acquire);
++  const size_t physical_end = file_size();
++  if (writeback_end >= physical_end &&
++      !has_unaligned_metadata_.load(std::memory_order_acquire)) {
+     return flush_whole_pages(page_ids.data(), page_ids.size(), staging);
+   }
+-  // Keep shared pages out of both contiguous pwrite runs and io_uring batches.
++  // Keep pages shared with metadata or the uncommitted tail out of whole-page
++  // writes, including contiguous runs and io_uring batches.
+   bool all_ok = true;
+   siz
 ```
 
-**File**: `src/ailego/io/iouring_loader.h` (modified, +13/-0)
+**File**: `src/ailego/io/file.cc` (modified, +96/-30)
 ```diff
-@@ -31,6 +31,7 @@
- #include <cstddef>
- #include <cstdint>
- #include <cstdlib>
-+#include <memory>
- #include <vector>
- #include <ailego/io/iouring_def.h>
- #include <zvec/ailego/buffer/process_rss_budget.h>
-@@ -140,6 +141,14 @@ class IoUringRing {
-     return execute(fd, read_reqs.data(), read_reqs.size());
+@@ -35,13 +35,32 @@ namespace ailego {
+ 
+ namespace {
+ 
++size_t FileMappingOffsetAlignment() {
++#if defined(_WIN32)
++  static const size_t granularity = [] {
++    SYSTEM_INFO info{};
++    ::GetSystemInfo(&info);
++    return info.dwAllocationGranularity;
++  }();
++  return granularity;
++#else
++  return MemoryLimitPool::page_buffer_size();
++#endif
++}
++
++size_t MappedPageBytes(size_t bytes, size_t prefix) {
++  const size_t page = MemoryLimitPool::page_buffer_size();
++  if (!bytes ||
++      bytes > (std::numeric_limits<size_t>::max)() - prefix - (page - 1)) {
++    return 0;
++  }
++  return ((prefix + bytes + page - 1) / page) * page;
++}
++
+ size_t ReserveMappedPages(size_t bytes, size_t page_offset = 0) {
+-  if (bytes == 0) return 0;
++  const size_t rounded = MappedPageBytes(bytes, page_offset);
++  if (!rounded) return 0;
+   auto &pool = MemoryLimitPool::get_instance();
+-  const size_t page = pool.page_buffer_size();
+-  if (bytes > (std::numeric_limits<size_t>::max)() - page_offset - (page - 1))
+-    return 0;
+-  const size_t rounded = ((page_offset + bytes + page - 1) / page) * page;
+   return pool.try_reserve_materialization(rounded) ? rounded : 0;
+ }
+ 
+@@ -67,6 +86,21 @@ void FinishMappedPages(size_t bytes, bool materialized) {
+ 
+ }  // namespace
+ 
++size_t File::MemoryMapFootprint(size_t offset, size_t len) {
++  return MappedPageBytes(len, offset % FileMappingOffsetAlignment());
++}
++
++bool File::TryMemoryUnmapFile(void *addr, size_t len, size_t offset) {
++  const size_t alignment = FileMappingOffsetAlignment();
++  const size_t excess = offset % alignment;
++  if (!addr || !len ||
++      reinterpret_cast<uintptr_t>(addr) % alignment != excess ||
++      len > (std::numeric_limits<size_t>::max)() - excess) {
++    return false;
++  }
++  return TryMemoryUnmap(static_cast<char *>(addr) - excess, len + excess);
++}
++
+ #if !defined(_WIN64) && !defined(_WIN32)
+ 
+ File::Identity File::Identify(NativeHandle handle) {
+@@ -380,6 +414,18 @@ ssize_t File::offset() const {
+ }
+ 
+ void *File::MemoryMap(NativeHandle handle, ssize_t off, size_t len, int opts) {
++  if (off < 0 || len == 0) {
++    errno = EINVAL;
++    return nullptr;
++  }
++  // A file can have been written on a machine with a smaller page size.
++  // Keep the logical offset independent of the OS mapping boundary.
++  const size_t excess = static_cast<size_t>(off) % FileMappingOffsetAlignment();
++  if (len > std::numeric_limits<size_t>::max() - excess ||
++      ((opts & File::MMAP_HUGE_PAGE) && excess != 0)) {
++    errno = EINVAL;
++    return nullptr;
++  }
+   int prot =
+       ((opts & File::MMAP_READONLY) ? PROT_READ : PROT_READ | PROT_WRITE);
+   int flags = (opts & File::MMAP_SHARED) ? MAP_SHARED : MAP_PRIVATE;
+@@ -388,7 +434,7 @@ void *File::MemoryMap(NativeHandle handle, ssize_t off, size_t len, int opts) {
+   // Populating the mapping is optional. Keep lazy access available when
+   // process pressure leaves no room to fault in the whole extent.
+   const size_t populate =
+-      (opts & File::MMAP_POPULATE) ? ReserveMappedPages(len) : 0;
++      (opts & File::MMAP_POPULATE) ? ReserveMappedPages(len + excess) : 0;
+   if (populate) {
+     flags |= MAP_POPULATE;
+   }
+@@ -400,11 +446,12 @@ void *File::MemoryMap(NativeHandle handle, ssize_t off, size_t len, int opts) {
+   }
+ #endif
+ 
+-  void *addr = mmap(nullptr, len, prot, flags, handle, off);
++  void *base = mmap(nullptr, len + excess, prot, flags, handle, off - excess);
+ #if defined(MAP_POPULATE)
+-  FinishMappedPages(populate, addr != MAP_FAILED);
++  FinishMappedPages(populate, base != MAP_FAILED);
+ #endif
+-  ailego_null_if_false(addr != MAP_FAILED);
++  ailego_null_if_false(base != MAP_FAILED);
++  void *addr = static_cast<char *>(base) + excess;
+ 
+   const bool locked = (opts & File::MMAP_LOCKED) && MemoryLock(addr, len);
+   if (!locked && (opts & File::MMAP_WARMUP)) {
+@@ -450,12 +497,33 @@ void *File::MemoryMap(size_t len, int opts) {
+ 
+ void *File::MemoryRemap(void *oldptr, size_t oldsize, void *newptr,
+                         size_t newsize) {
++#if defined(__linux__) || defined(__linux) || defined(__NetBSD__)
++  const size_t page_size = getpagesize();
++  const size_t excess = reinterpret_cast<uintptr_t>(oldptr) % page_size;
++  if (!oldptr || oldsize == 0 || newsize == 0 ||
++      oldsize > std::numeric_limits<size_t>::max() - excess ||
++      newsize > std::numeric_limits<size_t>::max() - excess ||
++      (newptr && reinterpret_cast<uintptr_t>(newptr) % page_size != excess)) {
++    errno = EINVAL;
++    return nullptr;
++  }
++  void *oldbase = static_cast<char *>(oldptr) - excess;
++  void *newbase = newptr ? static_cast<char *>(newptr) - excess : nullptr;
++  void *base;
+ #if defined(__linux) || defined(__linux__)
+-  return newptr ? mremap(oldptr, oldsize, newsize, MREMAP_FIXED, newptr)
+-                : mremap(oldptr, oldsize, newsize, MREMAP_MAYMOVE);
++  if (newbase == oldbase) {
++    base = mremap(oldbase, oldsize + excess, newsize + excess, 0);
++  } else if (newbase) {
++    base = mremap(oldbase, oldsize + excess
+```
+
+**File**: `src/core/algorithm/hnsw/hnsw_algorithm.cc` (modified, +286/-93)
+```diff
+@@ -54,20 +54,39 @@ int HnswAlgorithm<EntityType>::add_node(node_id_t id, level_t level,
+                      ctx);
    }
  
-+  // One bounded batch may remain in flight while the caller computes.
-+  // Requests are copied and the kernel only sees charged ring-owned staging.
-+  // Destinations must remain alive until completion or cancel_reads().
-+  int submit_reads(int fd, const IoUringRead *reads, size_t count);
-+  int get_completed_reads(size_t minimum, uint32_t *indices, size_t capacity);
-+  void cancel_reads();
-+  bool has_pending_reads() const;
-+
-   // Execute a batch of aligned writes via io_uring. The call blocks until all
-   // accepted requests have completed, but the requests execute concurrently
-   // in the kernel. A quarantined write can still modify the file after return.
-@@ -156,6 +165,10 @@ class IoUringRing {
-   bool release_staging();
-   int execute_impl(int fd, const IoUringRead *read_reqs,
-                    const IoUringWrite *write_reqs, size_t count);
-+  struct AsyncReads;
-+  std::unique_ptr<AsyncReads> async_reads_;
-+  int reap_reads(size_t minimum, uint32_t *indices, size_t capacity,
-+                 bool deliver);
-   int enter(unsigned submit, unsigned minimum, unsigned flags);
-   int (*enter_override_)(int, unsigned, unsigned, unsigned){nullptr};
+-  // add neighbors from down level to top level, to avoid upper level visible
+-  // to knn_search but the under layer level not ready
+-  for (cur_level = 0; cur_level <= level; ++cur_level) {
+-    add_neighbors(id, cur_level, ctx->level_topk(cur_level), ctx);
+-    ctx->level_topk(cur_level).clear();
++  // Keep the selected candidates until every reverse link is handled. The
++  // queue node is reserved before the vector/key becomes visible.
++  auto &slot = ctx->insertion_slot();
++  if (slot.empty()) {
++    const int ready = ctx->prepare_insertion(level, true);
++    if (ready != 0) return ready;
++  } else {
++    ctx->level_topk(level);
+   }
+-
+-  if (ailego_unlikely(level > cur_max_level)) {
+-    spin_lock_.lock();
+-    entity_.update_ep_and_level(id, level);
+-    spin_lock_.unlock();
++  auto &insertion = slot.front();
++  insertion.id = id;
++  insertion.level = 0;
++  insertion.max_level = level;
++  insertion.may_promote = level > cur_max_level;
++  insertion.forward_done = false;
++  insertion.reverse_index = 0;
++  ctx->swap_build_candidates(insertion.candidates);
++  AILEGO_DEFER([&] {
++    if (!slot.empty()) {
++      for (auto &heap : insertion.candidates) heap.clear();
++      ctx->swap_build_candidates(insertion.candidates);
++    }
++  });
++  const int ret =
++      ctx->error() ? IndexError_Runtime : finish_insertion(insertion, ctx);
++  if (insertion.replayable &&
++      (ret == IndexError_NoMemory || ret == IndexError_ReadData)) {
++    std::lock_guard<std::mutex> lock(pending_mutex_);
++    pending_insertions_.splice(pending_insertions_.end(), slot);
++    pending_neighbors_.store(true, std::memory_order_release);
++    return 0;
+   }
+-
+-  return 0;
++  return ret;
+ }
  
+ template <typename EntityType>
+@@ -213,27 +232,50 @@ void HnswAlgorithm<EntityType>::select_entry_point(level_t level,
+ }
+ 
+ template <typename EntityType>
+-void HnswAlgorithm<EntityType>::add_neighbors(node_id_t id, level_t level,
+-                                              TopkHeap &topk_heap,
+-                                              HnswContext *ctx) {
+-  if (ailego_unlikely(topk_heap.size() == 0)) {
+-    return;
+-  }
+-
+-  HnswDistCalculator &dc = ctx->dist_calculator();
+-
+-  {
+-    std::lock_guard<std::mutex> node_lock(lock_pool_[id & kLockMask]);
+-    update_neighbors(dc, id, level, topk_heap, ctx);
++int HnswAlgorithm<EntityType>::finish_insertion(
++    HnswContext::PendingInsertion &insertion, HnswContext *ctx) {
++  auto &dc = ctx->dist_calculator();
++  const auto id = insertion.id;
++  // Publish each lower level before working on the level above it.
++  for (; insertion.level <= insertion.max_level; ++insertion.level) {
++    const auto level = insertion.level;
++    auto &heap = insertion.candidates[level];
++    if (heap.empty()) continue;
++    if (!insertion.forward_done) {
++      std::lock_guard<std::mutex> node_lock(lock_pool_[id & kLockMask]);
++      try {
++        const int ret = update_neighbors(dc, id, level, heap, ctx);
++        if (ret != 0) return ret;
++      } catch (const std::bad_alloc &) {
++        return IndexError_NoMemory;
++      }
++      insertion.forward_done = true;
++    }
++    while (insertion.reverse_index < heap.size()) {
++      const auto &edge = heap[insertion.reverse_index];
++      ctx->update_heap().clear();
++      int ret;
++      try {
++        ret = reverse_update_neighbors(dc, edge.first, level, id, edge.second,
++                                       ctx->update_heap(), ctx);
++      } catch (const std::bad_alloc &) {
++        // The candidate pair is still owned by this insertion.
++        return IndexError_NoMemory;
++      }
++      if (ret != 0) return ret;
++      ++insertion.reverse_index;
++    }
++    insertion.forward_done = false;
++    insertion.reverse_index = 0;
+   }
+ 
+-  // reverse update neighbors
+-  for (size_t i = 0; i < topk_heap.size(); ++i) {
+-    reverse_update_neighbors(dc, topk_heap[i].first, level, id,
+-                             topk_heap[i].second, ctx->update_heap(), ctx);
++  if (insertion.may_promote) {
++    std::lock_guard<ailego::SpinMutex> lock(spin_lock_);
++    if (insertion.max_level > entity_.cur_max_level()) {
++      entity_.update_ep_and_level(id, insertion.max_level);
++    }
+   }
+-
+-  return;
++  return 0;
+ }
+ 
+ // ============================================================================
+@@ -258,7 +300,8 @@ void fast_search_neighbors(const EntityType &entity, HeapType &pool,
+                            Visit visit, HnswDistCalculator &dc,
+                            HnswContext *ctx, node_id_t entry_point,
+                            dist_t entry_dist, uint32_t prefetch_lines,
+-                           uint32_t prefetch_offset) {
++                           uint32_t prefetch_offset, std::mutex *node_locks,
++                           uint32_t lock_mask) {
+   const uint32_t max_deg = entity.max_degree(0);  // level 0 only
+ 
+   visit.set_visited(
 ```
 
-**File**: `src/core/algorithm/diskann/diskann_context.cc` (modified, +191/-48)
+**File**: `src/core/algorithm/hnsw/hnsw_algorithm.h` (modified, +34/-9)
 ```diff
-@@ -16,6 +16,7 @@
+@@ -14,6 +14,7 @@
+ #pragma once
+ 
+ #include <stdint.h>
++#include <atomic>
  #include <chrono>
- #include <new>
- #include "diskann_params.h"
-+#include "diskann_result_payloads.h"
- #include "diskann_util.h"
+ #include <type_traits>
+ #include <vector>
+@@ -33,11 +34,20 @@ class HnswAlgorithmBase {
  
- namespace zvec {
-@@ -29,20 +30,182 @@ DiskAnnContext::DiskAnnContext(const IndexMeta &meta,
-       dc_(entity.get(), meta, measure, data_quantizer),
-       entity_{entity} {}
+   virtual ~HnswAlgorithmBase() = default;
  
-+DiskAnnContext::SearchResults::SearchResults(DiskAnnContext &context)
-+    : context_(context) {
-+  context_.clear_scratch();
-+  context_.staged_results_ = this;
-+}
-+
-+DiskAnnContext::SearchResults::~SearchResults() {
-+  context_.staged_results_ = nullptr;
-+  if (committed_) {
-+    context_.release_result_scratch();
-+  } else {
-+    context_.clear_scratch(/*discard_slots=*/true);
++  bool has_pending_neighbors() const {
++    return pending_neighbors_.load(std::memory_order_acquire);
 +  }
-+}
 +
-+void DiskAnnContext::SearchResults::commit() {
-+  const auto publish = [](auto &current, auto &staged) {
-+    // Grow before publishing any document. Swap individual lists so a caller
-+    // that holds result(i) across searches can still use that reference.
-+    current.resize(staged.size());
-+    for (size_t i = 0; i < staged.size(); ++i) current[i].swap(staged[i]);
-+  };
-+  if (context_.group_by_search()) {
-+    publish(context_.group_results_, group_results_);
-+    for (auto &result : context_.results_) result.clear();
-+  } else {
-+    publish(context_.results_, results_);
-+    for (auto &result : context_.group_results_) result.clear();
-+  }
-+  committed_ = true;
-+}
++  using MakeBuildContext = std::function<IndexContext::Pointer()>;
++  virtual int flush_neighbors(const MakeBuildContext &make_context) = 0;
+   virtual int cleanup() = 0;
+   virtual int add_node(node_id_t id, level_t level, HnswContext *ctx) = 0;
+   virtual int search(HnswContext *ctx) const = 0;
+   virtual int init() = 0;
+   virtual uint32_t get_random_level() const = 0;
 +
-+void DiskAnnContext::clear_scratch(bool discard_slots) {
-+  const size_t capacity = candidate_vectors_.capacity();
-+  release_result_scratch(
-+      discard_slots ||
-+      (capacity &&
-+       (capacity / 2 > topk_ ||
-+        ailego::MemoryLimitPool::get_instance().under_process_rss_pressure())));
-+  best_list_nodes_.clear();
-+  expanded_nodes_.clear();
-+  visit_filter_.clear();
-+  error_code_ = 0;
-+}
++ protected:
++  std::atomic<bool> pending_neighbors_{false};
+ };
+ 
+ //! hnsw graph algorithm implement, templated on EntityType
+@@ -47,8 +57,9 @@ class HnswAlgorithm : public HnswAlgorithmBase {
+   using MemBlockType = typename EntityType::MemoryBlock;
+ 
+   //! Constructor
+-  explicit HnswAlgorithm(EntityType &entity)
++  explicit HnswAlgorithm(EntityType &entity, bool read_only = false)
+       : entity_(entity),
++        read_only_(read_only),
+         mt_(std::chrono::system_clock::now().time_since_epoch().count()),
+         lock_pool_(kLockCnt) {}
+ 
+@@ -66,6 +77,8 @@ class HnswAlgorithm : public HnswAlgorithmBase {
+   //! return 0 on success, or errCode in failure
+   int add_node(node_id_t id, level_t level, HnswContext *ctx) override;
+ 
++  int flush_neighbors(const MakeBuildContext &make_context) override;
 +
-+void DiskAnnContext::release_result_scratch(bool discard_slots) {
-+  release_candidates();
-+  topk_heap_.clear();
-+  // Keep small allocations for reuse when the context returns to the pool.
-+  constexpr size_t kRetainedEntries = 256;
-+  auto &entries = topk_heap_.mutable_container();
-+  if (entries.capacity() > kRetainedEntries) {
-+    std::decay_t<decltype(entries)>{}.swap(entries);
-+  }
-+  if (discard_slots || candidate_vectors_.capacity() > kRetainedEntries) {
-+    decltype(candidate_vectors_){}.swap(candidate_vectors_);
-+  }
-+  group_topk_heaps_.clear();
-+}
+   //! do knn search in graph
+   //! return 0 on success, or errCode in failure. results saved in ctx
+   int search(HnswContext *ctx) const override;
+@@ -109,9 +122,8 @@ class HnswAlgorithm : public HnswAlgorithmBase {
+   void select_entry_point(level_t level, node_id_t *entry_point, dist_t *dist,
+                           HnswContext *ctx) const;
+ 
+-  //! update node id neighbors from topkHeap, and reverse link is also updated
+-  void add_neighbors(node_id_t id, level_t level, TopkHeap &topk_heap,
+-                     HnswContext *ctx);
++  int finish_insertion(HnswContext::PendingInsertion &insertion,
++                       HnswContext *ctx);
+ 
+   //! Dispatch the prepared level-0 pool and visit-filter view to the concrete
+   //! mmap/contiguous or page-pinned BufferStorage search kernel.
+@@ -124,16 +136,22 @@ class HnswAlgorithm : public HnswAlgorithmBase {
+   void search_neighbors(level_t level, node_id_t *entry_point, dist_t *dist,
+                         TopkHeap &topk, HnswContext *ctx) const;
+ 
++  using NeighborList = HnswContext::NeighborList;
++  using NeighborKey = HnswContext::NeighborKey;
++  int write_neighbors(level_t level, node_id_t id, const NeighborList &list,
++                      HnswContext *ctx);
++  void retain_neighbors(NeighborKey key, HnswContext *ctx);
 +
-+void DiskAnnContext::prepare_vector_candidates() {
-+  // Prepay at most one sector of small result vectors. Under RSS pressure,
-+  // or if the batch does not fit, allocate each slot only when needed.
-+  const size_t bytes_per_slot = size_t{element_size_} + 1;
-+  const size_t count =
-+      std::min<size_t>(topk_, DiskAnnUtil::kSectorSize / bytes_per_slot);
-+  auto &pool = ailego::MemoryLimitPool::get_instance();
-+  if (count < 2 || element_size_ <= std::string{}.capacity() ||
-+      pool.under_process_rss_pressure())
-+    return;
+   //! Update the node's neighbors
+-  void update_neighbors(HnswDistCalculator &dc, node_id_t id, level_t level,
+-                        TopkHeap &topk_heap, HnswContext *ctx);
++  int update_neighbors(HnswDistCalculator &dc, node_id_t id, level_t level,
++                       TopkHeap &topk_heap, HnswContext *ctx);
+ 
+   //! Checking linkId could be id's new neighbor, and add as neighbor if true
+   //! @dc         distance calculator
+   //! @updateHeap temporary heap in updating neighbors
+-  void reverse_update_neighbors(HnswDistCalculator &dc, node_id_t id,
+-                                level_t level, node_id_t link_id, dist_t dist,
+-                                TopkHeap &update_heap, HnswContext *ctx);
++  int reverse_update_neighbors(HnswDistCalculator &dc, node_id_t id,
++                               level_t level, node_id_t link_id, dist_t dist,
++                               TopkHeap &update_heap, HnswContext *ctx);
+ 
+   //! expand neighbors until group nums are reached
+   void expand_neighbors_by_group(HnswContext *ctx) const;
+@@ -151,7 +169,14 @@ class HnswAlgorithm : public HnswAlgorithmBase {
+                                                                : 1U << 8};
+   static constexpr uint32_t kLockMask{kLockCnt - 1U};
+ 
++  // A failed adjacency write follows publication of the node and key. Keep
++  // the complete desired list so later pruning and writeback see that update.
++  std::mutex pending_mutex_;
++  HnswContext::PendingNeighbors pending_lists_;
++  std::list<HnswContext::PendingInsertion> pending_insertions_;
 +
-+  const size_t maximum = 2 * count * bytes_per_slot;
-+  if (!pool.try_reserve_process_backing(maximum)) return;
-+  size_t bytes = 0;
-+  try {
-+    candidate_vectors_.resize(count);
-+    for (auto &candidate : candidate_vectors_) {
-+      candidate.bytes.resize(element_size_);
-+      const size_t allocated = candidate.bytes.capacity() + 1;
-+      if (allocated > maximum - bytes) throw std::bad_alloc();
-+      bytes += allocated;
-+    }
-+  } catch (const std::bad_alloc &) {
-+    candidate_vectors_.clear();
-+    pool.finish_process_backing(maximum, false);
-+    return;
-+  }
-+  const auto stamp = pool.finish_reserved_process_backing(maximum, bytes);
-+  for (auto &candidate : candidate_vectors_) {
-+    candidate.memory.adopt(candidate.bytes.capacity() + 1, stamp);
-+  }
-+}
-+
-+void DiskAnnContext::emplace_vector_candidate(diskann_id_t id, float score,
-+                                              const void *src) {
-+  if (topk_heap_.full() && !(score < topk_heap_.front().second.dist_)) return;
-+  diskann_id_t slot =
-+      topk_heap_.full() ? topk_heap_.front().second.vector_slot_ : kInvalidId;
-+  if (slot == kInvalidId) {
-+    if (candidate_vectors_.empty()) prepare_vector_candidates();
-+    slot = candidate_slots_used_;
-+    if (slot == candidate_vectors_.size()) {
-+      auto &candidate = candidate_vectors_.emplace_back();
-+      candidate.memory.resize(candidate.bytes, element_size_);
-+    }
-+    ++candidate_slots_used_;
-+  }
-+  std::memcpy(candidate_vectors_[slot].bytes.data(), src, element_size_);
-+  topk_heap_.emplace(id, VectorInfo(score, slot));
-+}
-+
-+void DiskAnnContext::topk_to_result(uint32_t idx) {
-+  using Builder = TopkResultBuilder<DiskAnnContext, TopkHeap>;
-+  if (!use_vector_candidates()) {
-+    Builder::topk_to_result(idx);
-+    return;
-+  }
-+  auto release = ailego::ScopeGuard::Make([&] { release_candidates(); });
-+  candidate_vectors_.resize(candidate_slots_used_);
-+  Builder::topk_to_single_result(
-+      idx, [&](IndexDocumentList &docs, TopkHeap &heap, uint32_t size) {
-+        uint32_t accepted = 0;
-+        while (acc
+   EntityType &entity_;
++  const bool read_only_;
+   mutable std::mt19937 mt_{};
+   std::vector<double> level_probas_{};
+ 
 ```
 
-**File**: `src/core/algorithm/diskann/diskann_context.h` (modified, +101/-45)
+**File**: `src/core/algorithm/hnsw/hnsw_build_dumper.cc` (modified, +20/-13)
 ```diff
-@@ -13,6 +13,7 @@
+@@ -35,6 +35,7 @@ int HnswBuildDumper::cleanup() {
+ }
+ 
+ int HnswBuildDumper::create(const std::string &path) {
++  if (file_lock_) return IndexError_Duplicate;
+   // HnswT<type>S<sequence> uses at most 27 bytes plus its terminator, even
+   // with a uint64_t sequence. IndexVersion and IndexMeta are shorter.
+   constexpr size_t entry_size = sizeof(IndexFormat::SegmentMeta) + 32;
+@@ -46,10 +47,15 @@ int HnswBuildDumper::create(const std::string &path) {
+   if (segment_count_ == 0) return IndexError_InvalidArgument;
+   if (segment_count_ > max_capacity / entry_size) return IndexError_Overflow;
+   metadata_remaining_ = segment_count_ * entry_size;
+-  opened_ = true;
+-  int ret = mapping_.create(path, metadata_remaining_);
++  int ret = mapping_.create_exclusive(path, metadata_remaining_);
+   if (ret != 0) return ret;
+-  if (!file_.open(path.c_str(), false, false)) return IndexError_OpenFile;
++  file_lock_.emplace(mapping_.file_.native_handle());
++  ret = file_lock_->try_lock();
++  if (ret != 0) {
++    file_lock_.reset();
++    mapping_.close();
++    return ret;
++  }
+   const char *version = IndexVersion::Details();
+   const size_t bytes = std::strlen(version);
+   if (write(version, bytes) != bytes) return IndexError_WriteData;
+@@ -58,30 +64,31 @@ int HnswBuildDumper::create(const std::string &path) {
+ }
+ 
+ int HnswBuildDumper::close() {
+-  int ret = 0;
+-  if (opened_) {
+-    mapping_.refresh(0);
+-    ret = mapping_.flush();
+-    mapping_.close();
+-    file_.close();
+-    opened_ = false;
+-  }
++  if (!file_lock_) return 0;
++  mapping_.refresh(0);
++  const int ret = mapping_.flush_locked();
++  file_lock_.reset();
++  mapping_.close();
++  pending_ = 0;
+   return ret;
+ }
+ 
+ size_t HnswBuildDumper::write(const void *data, size_t bytes) {
++  if (!file_lock_) return 0;
+   const size_t result =
+-      file_.write(mapping_.index_size() + pending_, data, bytes);
++      mapping_.file_.write(mapping_.index_size() + pending_, data, bytes);
+   pending_ += result;
+   return result;
+ }
+ 
+ int HnswBuildDumper::append(const std::string &id, size_t data_size,
+                             size_t padding_size, uint32_t crc) {
++  if (!file_lock_) return IndexError_Uninitialized;
+   if (pending_ != data_size + padding_size) return IndexError_InvalidFormat;
+   const size_t metadata_size = sizeof(IndexFormat::SegmentMeta) + id.size() + 1;
+   if (metadata_size > metadata_remaining_) return IndexError_IndexFull;
+-  int ret = mapping_.append(id, pending_);
++  // The file lock covers the streamed payload and its directory publication.
++  int ret = mapping_.append_impl(id, pending_, /*holds_file_lock=*/true);
+   if (ret != 0) return ret;
+   metadata_remaining_ -= metadata_size;
+   auto segment = mapping_.map(id, false, false);
+```
+
+**File**: `src/core/algorithm/hnsw/hnsw_build_dumper.h` (modified, +3/-3)
+```diff
+@@ -13,9 +13,10 @@
  // limitations under the License.
  #pragma once
  
-+#include <zvec/ailego/buffer/budgeted_buffer.h>
- #include <zvec/core/framework/index_context.h>
- #include "utility/topk_result_builder.h"
- #include "diskann_dist_calculator.h"
-@@ -62,7 +63,8 @@ class DiskAnnContext : public IndexContext,
-   //! Create a lightweight context for reading vectors by id.
-   static Pointer create_fetch_context(const IndexMeta &meta,
-                                       const IndexMetric::Pointer &measure,
--                                      const DiskAnnEntity::Pointer &entity);
-+                                      const DiskAnnEntity::Pointer &entity,
-+                                      int *status = nullptr);
+-#include <zvec/ailego/io/file.h>
++#include <optional>
+ #include <zvec/core/framework/index_dumper.h>
+ #include <zvec/core/framework/index_mapping.h>
++#include "core/framework/index_file_write_lock.h"
  
-  public:
-   //! Init
-@@ -75,14 +77,37 @@ class DiskAnnContext : public IndexContext,
-                      const DiskAnnEntity::Pointer &entity, uint32_t magic_num,
-                      const turbo::Quantizer::Pointer &data_quantizer = nullptr);
+ namespace zvec::core {
  
-+  class SearchResults {
-+   public:
-+    explicit SearchResults(DiskAnnContext &context);
-+    ~SearchResults();
-+    SearchResults(const SearchResults &) = delete;
-+    SearchResults &operator=(const SearchResults &) = delete;
-+
-+    void commit();
-+
-+   private:
-+    friend class DiskAnnContext;
-+    DiskAnnContext &context_;
-+    std::vector<IndexDocumentList> results_;
-+    std::vector<IndexGroupDocumentList> group_results_;
-+    bool committed_{false};
-+  };
-+
-+  void swap_results(DiskAnnContext &other) noexcept {
-+    results_.swap(other.results_);
-+    group_results_.swap(other.group_results_);
-+  }
-+
-   //! Retrieve search result
-   const IndexDocumentList &result() const override {
--    return results_[0];
-+    return result(0);
-   }
+@@ -39,11 +40,10 @@ class HnswBuildDumper final : public IndexDumper {
  
-   //! Retrieve search result
-   const IndexDocumentList &result(size_t idx) const override {
--    return results_[idx];
-+    static const IndexDocumentList empty;
-+    return idx < results_.size() ? results_[idx] : empty;
-   }
- 
-   //! Retrieve result object for output
-@@ -93,12 +118,13 @@ class DiskAnnContext : public IndexContext,
- 
-   //! Retrieve search group result with index
-   const IndexGroupDocumentList &group_result() const override {
--    return group_results_[0];
-+    return group_result(0);
-   }
- 
-   //! Retrieve search group result with index
-   const IndexGroupDocumentList &group_result(size_t idx) const override {
--    return group_results_[idx];
-+    static const IndexGroupDocumentList empty;
-+    return idx < group_results_.size() ? group_results_[idx] : empty;
-   }
- 
-   IndexGroupDocumentList *mutable_group_result() override {
-@@ -143,7 +169,8 @@ class DiskAnnContext : public IndexContext,
-   //! Set topk of search result
-   void set_topk(uint32_t val) override {
-     topk_ = val;
--    topk_heap_.limit(val);
-+    topk_heap_.clear();
-+    topk_heap_.limit_on_demand(val);
-   }
- 
-   void set_list_size(uint32_t list_size) {
-@@ -154,6 +181,10 @@ class DiskAnnContext : public IndexContext,
-     fetch_vector_ = v;
-   }
- 
-+  bool fetch_vector() const override {
-+    return fetch_vector_;
-+  }
-+
-   //! Get topk
-   inline uint32_t topk() const override {
-     return topk_;
-@@ -186,12 +217,14 @@ class DiskAnnContext : public IndexContext,
-     return coord_buffer_;
-   }
- 
-+  int ensure_sector_buffer(size_t sectors);
-+
-   inline void *sector_buffer() {
--    return sector_buffer_;
-+    return sector_buffer_.data();
-   }
- 
-   inline size_t sector_buffer_size() const {
--    return sector_buffer_size_;
-+    return sector_buffer_.size();
-   }
- 
-   inline IOContext &io_ctx() {
-@@ -204,43 +237,39 @@ class DiskAnnContext : public IndexContext,
- 
-   inline void resize_results(size_t size) {
-     if (group_by_search()) {
--      group_results_.resize(size);
-+      mutable_group_results().resize(size);
-     } else {
--      results_.resize(size);
-+      mutable_results().resize(size);
-     }
-   }
- 
-   inline bool error() const {
--    return has_error_;
-+    return error_code_ != 0;
-   }
- 
-   inline void set_error(bool err) {
--    has_error_ = err;
-+    error_code_ = err ? IndexError_Runtime : 0;
-   }
- 
--  inline void clear() {
--    for (auto &it : results_) {
--      it.clear();
--    }
--    for (auto &it : group_results_) {
--      it.clear();
--    }
-+  int error_code() const {
-+    return error_code_;
-+  }
- 
--    best_list_nodes_.clear();
--    expanded_nodes_.clear();
--    visit_filter_.clear();
--    group_topk_heaps_.clear();
--    has_error_ = false;
-+  void set_error_code(int status) {
-+    error_code_ = status;
-+  }
-+
-+  inline void clear() {
-+    clear_scratch();
-+    for (auto &it : results_) it.clear();
-+    for (auto &it : group_results_) it.clear();
-   }
- 
-   //! Preserve query-time options when replacing an incompatible pooled
--  //! context. Search scratch space and previous results are intentionally not
--  //! copied.
-+  //! context. Search scratch space is always owned by the original context.
-   void copy_query_options_from(const DiskAnnContext &rhs) {
-     copy_common_query_options_from(rhs);
--    
-```
-
-**File**: `src/core/algorithm/diskann/diskann_dist_calculator.h` (modified, +61/-8)
-```diff
-@@ -15,12 +15,16 @@
- 
- #include <memory>
- #include <vector>
-+#include <ailego/pattern/scope_guard.h>
- #include <turbo/quantizer/quantizer.h>
- #include <zvec/ailego/utility/float_helper.h>
- #include <zvec/core/framework/index_context.h>
- #include <zvec/core/framework/index_factory.h>
- #include <zvec/core/framework/index_meta.h>
- #include "diskann_entity.h"
-+#include "diskann_pq_read_batch.h"
-+#include "diskann_resident_pq_batch.h"
-+#include "diskann_visit_filter.h"
- 
- namespace zvec {
- namespace core {
-@@ -118,29 +122,74 @@ class DistCalculator {
-     return dist(vec);
-   }
- 
--  inline void bind_quantizer(const turbo::Quantizer *quantizer,
--                             const uint8_t *codes, uint32_t code_size) {
-+  void bind_quantizer(const turbo::Quantizer *quantizer, const uint8_t *codes,
-+                      uint32_t code_size,
-+                      IndexStorage::Segment::Pointer paged_codes = nullptr,
-+                      ailego::VecBufferPool *pool = nullptr) {
-     quantizer_ = quantizer;
-     quant_codes_ = codes;
-     quant_code_size_ = code_size;
-+    paged_codes_ = std::move(paged_codes);
-+    pq_pool_ = pool;
-   }
- 
--  int quantize_query(const void *query_rotated) {
-+  int quantize_query(const void *query_rotated) try {
-     if (!quantizer_ || !query_rotated) return IndexError_InvalidArgument;
-     quant_query_scratch_.resize(quantizer_->quantized_query_vector_length());
-     quantizer_->quantize_query(query_rotated, quant_query_scratch_.data());
-     quant_dist_impl_ = quantizer_->distance(quant_query_scratch_.data(),
-                                             quantizer_->quantized_query_meta());
-     return quant_dist_impl_.valid() ? 0 : IndexError_Unsupported;
-+  } catch (const std::bad_alloc &) {
-+    return IndexError_NoMemory;
-   }
- 
--  void quantized_dist(const diskann_id_t *ids, uint32_t n, float *dists) {
-+  int quantized_dist(const diskann_id_t *ids, uint32_t n, float *dists) try {
-+    if (n == 0) return 0;
-+    auto release =
-+        ailego::ScopeGuard::Make([&] { resident_pq_batch_.release(); });
-     quant_dp_list_.resize(n);
-     for (uint32_t i = 0; i < n; ++i) {
--      quant_dp_list_[i] =
--          quant_codes_ + static_cast<size_t>(ids[i]) * quant_code_size_;
-+      if (entity_ && ids[i] >= entity_->doc_cnt())
-+        return IndexError_InvalidFormat;
-+      if (!paged_codes_) {
-+        if (!quant_codes_) return IndexError_NoReady;
-+        quant_dp_list_[i] =
-+            quant_codes_ + static_cast<size_t>(ids[i]) * quant_code_size_;
-+      }
-+    }
-+    if (paged_codes_ &&
-+        !(pq_pool_ && pq_pool_->cache_enabled() &&
-+          resident_pq_batch_.read(*pq_pool_, *paged_codes_, ids, n,
-+                                  quant_code_size_, quant_dp_list_, true))) {
-+      const int status =
-+          ReadPagedQuantizedCodes(*paged_codes_, ids, n, quant_code_size_,
-+                                  quant_code_scratch_, quant_dp_list_.data());
-+      if (status != 0) return status;
-     }
-     quant_dist_impl_.batch(quant_dp_list_.data(), n, dists);
-+    return 0;
-+  } catch (const std::bad_alloc &) {
-+    return IndexError_NoMemory;
-+  }
-+
-+  int quantized_dist_unvisited(const diskann_id_t *ids, uint32_t n,
-+                               DiskAnnSearchVisitFilter &visited,
-+                               DiskAnnReadVector<diskann_id_t> &unvisited,
-+                               DiskAnnReadVector<float> &distances) try {
-+    unvisited.clear();
-+    for (uint32_t i = 0; i < n; ++i) {
-+      if (entity_ && ids[i] >= entity_->doc_cnt())
-+        return IndexError_InvalidFormat;
-+      if (!visited.visited(ids[i])) {
-+        visited.set_visited(ids[i]);
-+        unvisited.push_back(ids[i]);
-+      }
-+    }
-+    distances.resize(unvisited.size());
-+    return quantized_dist(unvisited.data(), unvisited.size(), distances.data());
-+  } catch (const std::bad_alloc &) {
-+    return IndexError_NoMemory;
-   }
- 
-   inline void clear() {
-@@ -248,8 +297,12 @@ class DistCalculator {
- 
-   turbo::DistanceImpl quant_dist_impl_{};
- 
--  std::vector<const void *> quant_dp_list_;
--  std::vector<uint8_t> quant_query_scratch_;
-+  DiskAnnReadVector<const void *> quant_dp_list_;
-+  DiskAnnReadVector<uint8_t> quant_query_scratch_;
-+  DiskAnnReadVector<uint8_t> quant_code_scratch_;
-+  IndexStorage::Segment::Pointer paged_codes_;
-+  ailego::VecBufferPool *pq_pool_{nullptr};
-+  ResidentPqBatch resident_pq_batch_;
+  private:
+   IndexMapping mapping_;
+-  ailego::File file_;
++  std::optional<IndexFileWriteLock> file_lock_;
+   const size_t segment_count_;
+   size_t metadata_remaining_{0};
+   size_t pending_{0};
+-  bool opened_{false};
  };
  
- }  // namespace core
+ }  // namespace zvec::core
 ```
 
-**File**: `src/core/algorithm/diskann/diskann_entity.h` (modified, +20/-2)
+**File**: `src/core/algorithm/hnsw/hnsw_chunk.cc` (modified, +31/-10)
 ```diff
-@@ -15,6 +15,7 @@
- 
- #include <utility>
- #include <zvec/core/framework/index_framework.h>
-+#include "diskann_read_memory.h"
+@@ -20,6 +20,7 @@
+ #include <zvec/core/framework/index_error.h>
+ #include <zvec/core/framework/index_helper.h>
+ #include <zvec/core/framework/index_streamer.h>
++#include "../streamer_layout.h"
  
  namespace zvec {
  namespace core {
-@@ -28,9 +29,11 @@ constexpr diskann_key_t kInvalidKey = static_cast<diskann_key_t>(-1);
+@@ -56,6 +57,7 @@ int ChunkBroker::dump_meta(const IndexDumper::Pointer &dumper,
  
- struct VectorInfo {
-   float dist_;
-+  diskann_id_t vector_slot_{kInvalidId};
-   std::string vec_;
+ int ChunkBroker::init_storage(uint32_t chunk_size) {
+   chunk_meta_.clear();
++  StoreStreamerLayout(page_mask_ + 1, chunk_meta_.reserved);
+   chunk_meta_.chunk_size = chunk_size;
+   chunk_meta_.create_time = ailego::Realtime::Seconds();
+   stats_.set_create_time(chunk_meta_.create_time);
+@@ -101,6 +103,11 @@ int ChunkBroker::load_storage(uint32_t &chunk_size) {
+     return IndexError_InvalidFormat;
+   }
+   std::memcpy(static_cast<void *>(&chunk_meta_), data_block.data(), size);
++  if (!LoadStreamerLayout(chunk_meta_.reserved, chunk_meta_segment_->capacity(),
++                          &page_mask_)) {
++    LOG_ERROR("Invalid or unsupported streamer layout");
++    return IndexError_InvalidFormat;
++  }
+   if (chunk_meta_.chunk_size != chunk_size) {
+     LOG_WARN(
+         "chunk_size mismatch: config=%u, index=%zu. "
+@@ -149,29 +156,42 @@ int ChunkBroker::open(IndexStorage::Pointer stg, uint32_t &chunk_size,
  
-   VectorInfo() = default;
-+  VectorInfo(float dist, diskann_id_t slot) : dist_{dist}, vector_slot_{slot} {}
-   VectorInfo(float dist, const std::string &vec) : dist_{dist}, vec_{vec} {}
-   VectorInfo(float dist, std::string &&vec)
-       : dist_{dist}, vec_{std::move(vec)} {}
-@@ -51,8 +54,10 @@ struct KeyValueVectorHeapComparer {
+   const std::string segment_id =
+       make_segment_id(CHUNK_TYPE_META, kDefaultChunkSeqId);
+-  chunk_meta_segment_ = stg_->get(segment_id);
+-  if (!chunk_meta_segment_) {
+-    LOG_DEBUG("Create new index");
+-    return init_storage(chunk_size);
++  int ret;
++  if (!stg_->has(segment_id)) {
++    ret = init_storage(chunk_size);
++  } else {
++    chunk_meta_segment_ = stg_->get(segment_id);
++    ret = chunk_meta_segment_ ? load_storage(chunk_size) : IndexError_ReadData;
+   }
+-
+-  return load_storage(chunk_size);
++  if (ret != 0) {
++    // An existing but unreadable segment is not an empty index. In particular,
++    // do not create it again, or flush incomplete state during error cleanup.
++    chunk_meta_segment_.reset();
++    stg_.reset();
++    chunk_meta_.clear();
++  }
++  return ret;
+ }
  
- /*! Key Value Vector Heap
-  */
--using TopkHeap = ailego::Heap<std::pair<diskann_id_t, VectorInfo>,
--                              KeyValueVectorHeapComparer>;
-+using TopkHeap =
-+    ailego::Heap<std::pair<diskann_id_t, VectorInfo>,
-+                 KeyValueVectorHeapComparer,
-+                 DiskAnnReadVector<std::pair<diskann_id_t, VectorInfo>>>;
+ int ChunkBroker::close() {
+   // A loaded, unmodified index must not acquire a new timestamp on close.
+   // Storage can still be dirty for a newly created index with no vectors.
+-  int ret = stg_ && (dirty_ || stg_->is_dirty()) ? flush(0UL) : 0;
+-
++  const int ret = stg_ && chunk_meta_segment_ && (dirty_ || stg_->is_dirty())
++                      ? flush(0UL)
++                      : 0;
++  if (ret != 0) return ret;
++  chunk_meta_segment_.reset();
+   stg_.reset();
+   check_crc_ = false;
+   dirty_ = false;
  
- struct DiskAnnMetaHeader {
-  public:
-@@ -173,6 +178,19 @@ class DiskAnnEntity {
-   //! Get primary key of the node id
-   virtual diskann_key_t get_key(diskann_id_t id) const = 0;
+-  return ret;
++  return 0;
+ }
  
-+  virtual int read_key(diskann_id_t id, diskann_key_t *key) const {
-+    if (!key || id >= doc_cnt()) return IndexError_InvalidArgument;
-+    *key = get_key(id);
-+    return 0;
+ int ChunkBroker::flush(uint64_t checkpoint) {
+-  ailego_assert_with(chunk_meta_segment_, "invalid meta segment");
++  if (!stg_ || !chunk_meta_segment_) {
++    return IndexError_Uninitialized;
++  }
+ 
+   chunk_meta_.update_time = ailego::Realtime::Seconds();
+   stats_.set_update_time(chunk_meta_.update_time);
+@@ -180,6 +200,7 @@ int ChunkBroker::flush(uint64_t checkpoint) {
+       chunk_meta_segment_->write(0UL, &chunk_meta_, sizeof(HnswChunkMeta));
+   if (ailego_unlikely(size != sizeof(HnswChunkMeta))) {
+     LOG_ERROR("Storage write data failed, wsize=%zu", size);
++    return IndexError_WriteData;
+   }
+ 
+   stg_->refresh(checkpoint);
+```
+
+**File**: `src/core/algorithm/hnsw/hnsw_chunk.h` (modified, +10/-1)
+```diff
+@@ -56,6 +56,15 @@ class ChunkBroker {
+ 
+   int flush(uint64_t checkpoint);
+ 
++  // Use the writer's alignment for logical chunk addressing and growth.
++  size_t align_size(size_t size) const {
++    return (size + page_mask_) & ~page_mask_;
 +  }
 +
-+  virtual int find_id(diskann_key_t key, diskann_id_t *id) const {
-+    if (!id) return IndexError_InvalidArgument;
-+    *id = get_id(key);
-+    return 0;
++  size_t layout_page_size() const {
++    return page_mask_ + 1;
 +  }
 +
-+
-  public:
-   uint64_t max_node_size() const {
-     return meta_header_.max_node_size;
+   int dump_meta(const IndexDumper::Pointer &dumper, size_t node_chunks,
+                 size_t node_chunk_size, size_t max_index_size) const;
+ 
+@@ -103,7 +112,7 @@ class ChunkBroker {
+   //!
+   //! Typical call sequence:
+   //!   1. open(stg, chunk_size, check_crc)
+-  //!   2. init_chunk_params(max_index_size, huge_page)
++  //!   2. init_chunk_params(max_index_size)
+   //!   3. set_max_chunks_size(max_index_size_)           // <- must be here
+   //!   4. alloc_chunk(...)
+   void set_max_chunks_size(size_t max_chunks_size) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #936** (2026-11-27): fix(diskann): separate read workspace from the page cache budget (@iaojnh)
-- **PR #935** (2026-11-26): fix(pq): normalize inner-product scores and thresholds (@JalinWang)
-- **PR #932** (2026-11-25): perf(vamana): pass query parameters directly and compact neighbor candidates (@JalinWang)
-- **PR #931** (2026-11-24): perf(flat): skip key tables for contiguous identity layouts (@luoxiaojian)
-- **PR #930** (2026-11-24): perf(turbo): fold four UINT4 distance sums in AVX-512 lanes (@luoxiaojian)
-- **PR #929** (2026-11-26): perf(fts): reduce embedded Jieba startup time and memory use (@egolearner)
+- **PR #956** (closed): ci(release): use Trusted Publishing for PyPI and TestPyPI wheels (@Cuiyus)
+- **PR #955** (closed): perf(index): share sealed IS NULL bitmaps (@iaojnh)
+- **PR #953** (closed): perf(index): merge inverted postings from serialized bytes (@iaojnh)
+- **PR #951** (2026-12-03): perf(turbo): share optimized AVX-512 FHT rotation with RaBitQ (@luoxiaojian)
+- **PR #947** (2026-12-02): fix(core): fix invalid centroids in rotated INT8 IVF training (@JalinWang)
+- **PR #945** (2026-12-03): perf(db): compact small RocksDB files and resolve merges on seal (@zhourrr)
 
 ---
 
@@ -2031,62 +1870,72 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. diskann): separate read workspace from the page cache budget
+## X. preserve cross-platform index layouts and IVF query parameters
 
 **RULE**:
-When implementing operations in `src/ailego/buffer/block_eviction_queue.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/ailego/buffer/vector_page_table.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b1e274d`: diskann): separate read workspace from the page cache budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed158e2b`: preserve cross-platform index layouts and IVF query parameters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ailego/buffer/block_eviction_queue.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ailego/buffer/vector_page_table.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    try {
-      LOG_ERROR("invalid eviction priority: %d", queue_index);
-    } catch (...) {
-      // A diagnostic must not interrupt the caller's queue recovery.
-    }
-    // Queue admission failed under memory pressure. Return that failure
-    // without allocating again to log it.
-    try {
-      LOG_ERROR("MemoryLimitPool: failed to reserve an aligned slab");
-    } catch (...) {
-      // The caller must still cancel its payload reservation.
-    }
-  bool backing_reserved = false;
-  bool attempted_backing = true;
-  const auto rollback = ScopeGuard::Make([&] {
-    if (buffer) return;
-    if (backing_reserved) {
-      cancel_buffer_reservation(buffer_size, attempted_backing);
-    } else {
-      release_buffer(nullptr, buffer_size);
-    }
-  });
-  backing_reserved = true;
-  attempted_backing = allocation.attempted_backing;
-  if (!buffer) return false;
+size_t CachePageCount(size_t end) {
+  return end == 0 ? 0 : 1 + (end - 1) / kVectorPageSize;
+}
+
+size_t CacheReadBytes(size_t end, size_t offset, size_t capacity) {
+  return offset < end ? std::min(capacity, end - offset) : 0;
+}
+
+bool CompleteCacheRead(char *buffer, size_t capacity, size_t required,
+                       ssize_t received) {
+  if (required == 0 || received < 0 ||
+      static_cast<size_t>(received) < required) {
+    return false;
+  }
+  if (required < capacity) {
+    std::memset(buffer + required, 0, capacity - required);
+  }
+  return true;
+}
+
+  initial_file_size_.store(st.st_size, std::memory_order_relaxed);
+  file_size_.store(st.st_size, std::memory_order_release);
+  const size_t physical_end = file_size();
+  const size_t block_num = CachePageCount(physical_end);
+        file_name_.c_str(), physical_end, block_num,
+            physical_end);
+  assert(length > 0 && CacheReadBytes(file_size(), offset, length) == length);
+  const size_t physical_end = std::min(offset + length, file_size());
+  const size_t end =
+      std::min(physical_end, committed_end_.load(std::memory_order_acquire));
+  // A directory can end inside a host page even though the backing file
+  // was
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    LOG_ERROR("invalid eviction priority: %d", queue_index);
-    LOG_DEBUG("Eviction queue enqueue rejected under allocation pressure.");
-    LOG_ERROR("MemoryLimitPool: failed to reserve an aligned slab");
-      release_buffer(nullptr, buffer_size);
-  if (!buffer) {
-    cancel_buffer_reservation(buffer_size, allocation.attempted_backing);
-    return false;
-  }
+  file_size_ = st.st_size;
+  initial_file_size_ = file_size_;
+  const size_t block_num =
+      file_size_ == 0 ? 0 : (file_size_ - 1) / kVectorPageSize + 1;
+        file_name_.c_str(), file_size_, block_num,
+            file_size_);
+  assert(length > 0 && offset <= file_size_ && length <= file_size_ - offset);
+  const size_t end = std::min(offset + length, file_size_);
+  return write(fd_, offset, end);
+  if (!has_unaligned_metadata_.load(std::memory_order_acquire)) {
+  // Keep shared pages out of both contiguous pwrite runs and io_uring batches.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b1e274d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed158e2b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

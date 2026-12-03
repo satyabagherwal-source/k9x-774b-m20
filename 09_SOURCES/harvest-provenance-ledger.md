@@ -15603,3 +15603,5 @@ Every entry in this ledger must capture:
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `6d5517ad` | Multi-dimensional audit evidence | 2026-12-03T05:54:39.659Z |
 | `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `0952ccb2` | Multi-dimensional audit evidence | 2026-12-03T06:04:16.868Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `6ddad44c` | Multi-dimensional audit evidence | 2026-12-03T06:04:18.763Z |
+| `learn-github-digitalbazaar-pyld` | `https://github.com/digitalbazaar/pyld` | `d1aa2def` | Multi-dimensional audit evidence | 2026-12-03T06:24:24.896Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `dafc8db7` | Multi-dimensional audit evidence | 2026-12-03T06:24:33.602Z |

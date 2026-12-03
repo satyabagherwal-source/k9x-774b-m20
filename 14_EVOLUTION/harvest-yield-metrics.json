@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T06:04:18.769Z",
-  "total_cycles_completed": 14757,
-  "total_learnings_persisted": 14757,
-  "total_rules_promoted": 12928,
+  "last_updated": "2026-12-03T06:24:33.608Z",
+  "total_cycles_completed": 14759,
+  "total_learnings_persisted": 14759,
+  "total_rules_promoted": 12930,
   "history": [
-    {
-      "timestamp": "2026-12-02T12:22:06.534Z",
-      "repository": "tencent/Hy-Memory-30B-A3B",
-      "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T12:22:10.020Z",
-      "repository": "erkamyaman/rust-anything",
-      "learningId": "learn-github-erkamyaman-rust-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T12:22:21.528Z",
       "repository": "crate/crate",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T06:04:18.769Z",
       "repository": "kgateway-dev/kgateway",
       "learningId": "learn-github-kgateway-dev-kgateway",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T06:24:24.902Z",
+      "repository": "digitalbazaar/pyld",
+      "learningId": "learn-github-digitalbazaar-pyld",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T06:24:33.608Z",
+      "repository": "alibaba/zvec",
+      "learningId": "learn-github-alibaba-zvec",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

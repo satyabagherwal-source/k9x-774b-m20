@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T06:15:01.049Z",
+  "last_updated": "2026-12-03T06:24:43.592Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T04:54:20.853Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-03T06:14:59.729Z",
+      "processed_at": "2026-12-03T06:24:42.465Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -968,9 +968,9 @@
       "staged_for_review": 1
     },
     "digitalbazaar-pyld-learnings.md": {
-      "processed_at": "2026-11-24T21:02:06.295Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-03T06:24:37.303Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "openyurtio-openyurt-learnings.md": {
       "processed_at": "2026-11-25T00:17:27.783Z",
@@ -2153,7 +2153,7 @@
       "staged_for_review": 1
     },
     "alibaba-zvec-learnings.md": {
-      "processed_at": "2026-11-27T13:36:58.401Z",
+      "processed_at": "2026-12-03T06:24:41.384Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4293,7 +4293,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7179,
+  "total_dossiers_evaluated": 7182,
   "total_canonical_promoted": 687,
-  "total_staged_for_review": 5417
+  "total_staged_for_review": 5420
 }

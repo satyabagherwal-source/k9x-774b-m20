@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "82298e52",
+    "sourceVersion": "dafc8db7",
     "license": "Apache-2.0",
-    "contentHash": "34d4bfce40829418d26d5ff95c56f3b706ebd25164ae14ac3207d646cfba92da",
-    "lastHarvestedAt": "2026-12-02T10:06:01.866Z",
+    "contentHash": "fa8ca2c3e2b8755186360405f8e020e5e38dc1eee1f430d51d709f5837f1ac25",
+    "lastHarvestedAt": "2026-12-03T06:24:33.602Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -9793,10 +9793,10 @@
     "repository": "digitalbazaar/pyld",
     "platform": "github",
     "sourceUrl": "https://github.com/digitalbazaar/pyld",
-    "sourceVersion": "c9a68bc3",
+    "sourceVersion": "d1aa2def",
     "license": "BSD-3-Clause",
-    "contentHash": "f66177b3b2c92419008804d11e94d467ca2bbed013fd640d86b6d835a46e6377",
-    "lastHarvestedAt": "2026-11-24T21:01:24.329Z",
+    "contentHash": "666ac3b02ffb448b022555e7d846ab335cbf31f24988692fc34cc1e9103b6b20",
+    "lastHarvestedAt": "2026-12-03T06:24:24.896Z",
     "learningId": "learn-github-digitalbazaar-pyld"
   },
   "aheze-popovers": {
