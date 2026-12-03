@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T03:12:49.163Z",
+  "last_updated": "2026-12-03T03:22:42.390Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29426,
+  "total_items": 29431,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "20786ed7",
-      "content_hash": "7aa18de7785796d92264046e8df295b48ee8af1c3c84001cfe0cb9f362847926",
+      "source_version": "8e9f0456",
+      "content_hash": "7f7da074fb44ab3d236bf0e76f73606db1f8c23d2e4a50f0c2ab1555a6856064",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:37:22.782Z"
+      "persisted_at": "2026-12-03T03:22:34.256Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "20786ed7",
-      "content_hash": "047ab0f9d238bf17ec32260484a539ab312c29cd93e901124d27d0468d930e00",
+      "source_version": "8e9f0456",
+      "content_hash": "c0edd57facdec66fd7933a15cbe1617d60e6bf7d3053d59ddbbf786a505951cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:37:23.351Z"
+      "persisted_at": "2026-12-03T03:22:34.584Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccd821f1d8a5c666a9bd9c017d7fbb989217237cd0b395c8ceea7bcdc721f5fd",
+      "content_hash": "008e86180450bf0a74c1b025a20bf1a654a5ef63ff939f1fc33dd00df44541e0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:37:29.202Z"
+      "persisted_at": "2026-12-03T03:22:40.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a28b045b191313b2262ac5c7563194e525980974f5bbccbbd9b46d16fa68fc7",
+      "content_hash": "08ea2cc2b4f537801b9f87281d0aaa8250cd5f4e8e0a28ab03742b0aec32ab58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:37:29.786Z"
+      "persisted_at": "2026-12-03T03:22:41.044Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -220447,9 +220447,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "6811992d452bef5c358cf647c5acfed732bee2afbab57309367530703dffeb01",
+      "content_hash": "142b55f3acf96b40e558a484e51d0e02b058137d1ddbe0f1f45f7b166a297b1a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T02:28:26.702Z"
+      "persisted_at": "2026-12-03T03:22:42.128Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220459,9 +220459,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3371eca707cab06c167a79d3e01c986af2caf512970d3e63eb76d50035c129b9",
+      "content_hash": "091be97b1d2650630dbeefd6b9389bfb968143dfdd02295f66626d89fb316ace",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:28:26.904Z"
+      "persisted_at": "2026-12-03T03:22:42.390Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -222261,8 +222261,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "20786ed7",
-      "content_hash": "536e92167153438d91e19ade4718945ea03e69b834dcbdb50d6185185442d373",
+      "source_version": "8e9f0456",
+      "content_hash": "b7f64a553016028b002135d5ed9f71e5a71f727702cdd68c6795119979659865",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222575,6 +222575,11 @@
           "number": 11849,
           "title": "compute elapsed_ms from local monotonic start times",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11901,
+          "title": "prevent ObservedAddress location drift while connected",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222582,7 +222587,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T22:37:21.748Z",
+      "verified_at": "2026-12-03T03:22:33.244Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224291,8 +224296,8 @@
       "slug": "nats-io-nats-server",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats-server",
-      "source_version": "eb880abb",
-      "content_hash": "999e8ddc276b001fc4b6f7fc3cfcc4f5e596ea680c950896c96300524c6b41c6",
+      "source_version": "3cd35429",
+      "content_hash": "4f03539368f304da4fe80926ee34c62fdb9f054024191d0f4f366fdb2c679daf",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "promoted_rules": [
@@ -224360,6 +224365,11 @@
           "number": 11578,
           "title": "replicate stale pending ACK cleanup to consumer followers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11900,
+          "title": "[FIXED] Message scheduling, consumer state & NRG startup fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224367,7 +224377,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:42:13.962Z",
+      "verified_at": "2026-12-03T03:22:29.862Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224409,10 +224419,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "repository": "nats-io/nats-server",
-      "source_version": "eb880abb",
-      "content_hash": "088af9303f1316557ee64cab508ed1035bbd587dbbfd3d3a029dca54ecc43e35",
+      "source_version": "3cd35429",
+      "content_hash": "459f68891228f44dd711881fb13095397df2895e37a9bbc61200d172b31c27e1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:42:14.705Z"
+      "persisted_at": "2026-12-03T03:22:30.812Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server",
@@ -224421,10 +224431,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-server-verification-protocol-empirical-defect-shield-for-nats-io-na.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats-server",
       "repository": "nats-io/nats-server",
-      "source_version": "eb880abb",
-      "content_hash": "84b789fab47ba27653466884625464a63dd754738e7c9fb4407bae1edc1d0545",
+      "source_version": "3cd35429",
+      "content_hash": "bdcc82cb4742d41192453e28c9696bd4c2c7f47f8d700ee0345f7068ff1b8476",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:42:14.914Z"
+      "persisted_at": "2026-12-03T03:22:31.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in",
@@ -224458,9 +224468,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "e246aace45e18f3d12c22b073bb369119e3419ed3c3c14447e990b082200c052",
+      "content_hash": "ddf8ebc8370d34f6ff6a3527ca8ab635ea4d6232d173acb20617898fa51969de",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:42:19.285Z"
+      "persisted_at": "2026-12-03T03:22:39.354Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings",
@@ -224470,9 +224480,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats-server-learnings",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "b129c4cb827aea9369d718d0922307a9736a1d23eab84632181f3570a4339a51",
+      "content_hash": "0e1a5af01cc3982ea6e8eca04b88cda4e22971a86e22fc3443914321ea4b631b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:42:19.494Z"
+      "persisted_at": "2026-12-03T03:22:39.623Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b-instruct": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
@@ -355090,13 +355100,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QWA4-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OO3V-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e0e22d5649837fb6d80ec667b17e979844c5102ab3205c45b8afa062781f744",
+      "content_hash": "c929f1afdb13ea6df375cab61434433b29547a4d880424dbc724bf6a7ad50010",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T02:28:26.476Z"
+      "persisted_at": "2026-12-03T03:22:41.804Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -406883,6 +406893,70 @@
       "content_hash": "2982dc2ce446ff99f21a22f70c02c5e84253c84791369f9762940ae91f95c881",
       "domain_letter": "I",
       "persisted_at": "2026-12-03T03:12:48.548Z"
+    },
+    "rule-11900": {
+      "learning_id": "rule-11900",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11900,
+      "title": "[FIXED] Message scheduling, consumer state & NRG startup fixes",
+      "source_url": "https://github.com/nats-io/nats-server",
+      "source_version": "3cd35429",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:22:29.862Z"
+    },
+    "candidate_directive-fixed-message-scheduling-consumer-state-nrg-startup-fixes": {
+      "item_id": "candidate_directive-fixed-message-scheduling-consumer-state-nrg-startup-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OLYT-fixed-message-scheduling-consumer-state-nrg-startup-fixes.md",
+      "title": "[FIXED] Message scheduling, consumer state & NRG startup fixes",
+      "repository": "nats-io-nats-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7710b9e9b67ce1145b3250a5099be4dc3f8648136f020b9194cdee8017df96c5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T03:22:39.036Z"
+    },
+    "rule-11901": {
+      "learning_id": "rule-11901",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11901,
+      "title": "prevent ObservedAddress location drift while connected",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "8e9f0456",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:22:33.244Z"
+    },
+    "candidate_directive-prevent-observedaddress-location-drift-while-connected": {
+      "item_id": "candidate_directive-prevent-observedaddress-location-drift-while-connected",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OHZT-prevent-observedaddress-location-drift-while-connected.md",
+      "title": "prevent ObservedAddress location drift while connected",
+      "repository": "freenet/freenet-core",
+      "source_version": "8e9f0456",
+      "content_hash": "8e6374f8fd794bd122b6cae08c7f8979aa10315d64c0eb018a9c6cbe3301e6d6",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-03T03:22:33.888Z"
+    },
+    "candidate_directive-ring-prevent-observedaddress-location-drift-while-connected": {
+      "item_id": "candidate_directive-ring-prevent-observedaddress-location-drift-while-connected",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ON2W-ring-prevent-observedaddress-location-drift-while-connected.md",
+      "title": "ring): prevent ObservedAddress location drift while connected",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "92dce0d701bc575a85827460be1499c22f51b5e5e75f1b0955c036fe6d2543d8",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-03T03:22:40.478Z"
     }
   },
   "ai-builder-brain": {

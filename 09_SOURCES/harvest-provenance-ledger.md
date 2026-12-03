@@ -15567,3 +15567,5 @@ Every entry in this ledger must capture:
 | `learn-github-cheeriojs-dom-serializer` | `https://github.com/cheeriojs/dom-serializer` | `b3d9f9c8` | Multi-dimensional audit evidence | 2026-12-03T03:12:27.543Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `967b2d84` | Multi-dimensional audit evidence | 2026-12-03T03:12:35.239Z |
 | `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `4517b22a` | Multi-dimensional audit evidence | 2026-12-03T03:12:37.348Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `3cd35429` | Multi-dimensional audit evidence | 2026-12-03T03:22:30.203Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `8e9f0456` | Multi-dimensional audit evidence | 2026-12-03T03:22:33.549Z |

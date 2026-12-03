@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-G4VP",
-    "timestamp": "2026-12-01T14:24:33.973Z",
-    "repository": "apple/LensVLM-9B",
-    "learningId": "learn-huggingface-apple-lensvlm-9b",
-    "contentHash": "aee7b35447c140c3c4f4f96781a80eccecdc31eb7f81bfb1ddfa008324413b5d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-GBMQ",
-    "timestamp": "2026-12-01T14:24:42.722Z",
-    "repository": "streetwriters/notesnook",
-    "learningId": "learn-github-streetwriters-notesnook",
-    "contentHash": "a3a0f3dec5a7754f2beaf5169fa3bd3a8622c8417b8105cd1cc45cf49667f2bd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-GFOV",
     "timestamp": "2026-12-01T14:24:47.983Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7460,36 @@
     "repository": "meilisearch/meilisearch",
     "learningId": "learn-github-meilisearch-meilisearch",
     "contentHash": "2ca2e4610caa6dec7a20ebfb3d32debfecf50386cd5e08044294542366aad1f1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-OF5I",
+    "timestamp": "2026-12-03T03:22:30.198Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "4f03539368f304da4fe80926ee34c62fdb9f054024191d0f4f366fdb2c679daf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-OHQG",
+    "timestamp": "2026-12-03T03:22:33.544Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "b7f64a553016028b002135d5ed9f71e5a71f727702cdd68c6795119979659865",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

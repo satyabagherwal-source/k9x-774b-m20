@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T03:12:48.078Z",
+  "updated_at": "2026-12-03T03:22:40.001Z",
   "stats": {
-    "total_discovered": 13335,
-    "approved_pending_harvest": 12670,
+    "total_discovered": 13339,
+    "approved_pending_harvest": 12674,
     "harvested_count": 0,
     "rejected_count": 665,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12694,
+      "COMMUNITY_AND_EXPERT": 12698,
       "OFFICIAL_DOCUMENTATION": 357,
       "STANDARDS_AND_SPECIFICATIONS": 179,
       "ENGINEERING_BLOGS": 7,
@@ -288745,6 +288745,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
         "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-1F171261BC0F": {
+      "id": "SRC-1F171261BC0F",
+      "url": "https://github.com/nats-io/nats-server/pull/8055",
+      "title": "https://github.com/nats-io/nats-server/pull/8055",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:22:38.187Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
+        "fileName": "nats-io-nats-server-learnings.md"
+      }
+    },
+    "SRC-5F0906168AF4": {
+      "id": "SRC-5F0906168AF4",
+      "url": "https://github.com/nats-io/nats-server/pull/8570",
+      "title": "https://github.com/nats-io/nats-server/pull/8570",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:22:38.349Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
+        "fileName": "nats-io-nats-server-learnings.md"
+      }
+    },
+    "SRC-AFA7234734A2": {
+      "id": "SRC-AFA7234734A2",
+      "url": "https://github.com/nats-io/nats-server/issues/8965",
+      "title": "https://github.com/nats-io/nats-server/issues/8965",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:22:38.485Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
+        "fileName": "nats-io-nats-server-learnings.md"
+      }
+    },
+    "SRC-0906E05FF76D": {
+      "id": "SRC-0906E05FF76D",
+      "url": "https://github.com/freenet/freenet-core/actions/runs/46988306784",
+      "title": "https://github.com/freenet/freenet-core/actions/runs/46988306784",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:22:40.001Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T03:12:48.851Z",
+  "last_updated": "2026-12-03T03:22:42.128Z",
   "total_records": 3199,
   "domains": {
     "A": {
@@ -10565,8 +10565,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "7aa18de7785796d92264046e8df295b48ee8af1c3c84001cfe0cb9f362847926",
-      "created_at": "2026-12-02T22:37:22.782Z"
+      "content_hash": "7f7da074fb44ab3d236bf0e76f73606db1f8c23d2e4a50f0c2ab1555a6856064",
+      "created_at": "2026-12-03T03:22:34.256Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10643,8 +10643,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "ccd821f1d8a5c666a9bd9c017d7fbb989217237cd0b395c8ceea7bcdc721f5fd",
-      "created_at": "2026-12-02T22:37:29.202Z"
+      "content_hash": "008e86180450bf0a74c1b025a20bf1a654a5ef63ff939f1fc33dd00df44541e0",
+      "created_at": "2026-12-03T03:22:40.777Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -12590,8 +12590,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "6811992d452bef5c358cf647c5acfed732bee2afbab57309367530703dffeb01",
-      "created_at": "2026-12-03T02:28:26.702Z"
+      "content_hash": "142b55f3acf96b40e558a484e51d0e02b058137d1ddbe0f1f45f7b166a297b1a",
+      "created_at": "2026-12-03T03:22:42.128Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -13613,8 +13613,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "088af9303f1316557ee64cab508ed1035bbd587dbbfd3d3a029dca54ecc43e35",
-      "created_at": "2026-12-01T13:42:14.705Z"
+      "content_hash": "459f68891228f44dd711881fb13095397df2895e37a9bbc61200d172b31c27e1",
+      "created_at": "2026-12-03T03:22:30.812Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -13724,8 +13724,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "e246aace45e18f3d12c22b073bb369119e3419ed3c3c14447e990b082200c052",
-      "created_at": "2026-12-01T13:42:19.285Z"
+      "content_hash": "ddf8ebc8370d34f6ff6a3527ca8ab635ea4d6232d173acb20617898fa51969de",
+      "created_at": "2026-12-03T03:22:39.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",

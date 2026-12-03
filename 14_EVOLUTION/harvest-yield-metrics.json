@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T03:12:37.355Z",
-  "total_cycles_completed": 14722,
-  "total_learnings_persisted": 14722,
-  "total_rules_promoted": 12899,
+  "last_updated": "2026-12-03T03:22:33.555Z",
+  "total_cycles_completed": 14724,
+  "total_learnings_persisted": 14724,
+  "total_rules_promoted": 12901,
   "history": [
-    {
-      "timestamp": "2026-12-02T09:53:28.439Z",
-      "repository": "vllm-sr/d3",
-      "learningId": "learn-huggingface-vllm-sr-d3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T09:53:33.275Z",
-      "repository": "darrylmorley/whatcable",
-      "learningId": "learn-github-darrylmorley-whatcable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T10:05:50.064Z",
       "repository": "apache/arrow",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T03:12:37.355Z",
       "repository": "meilisearch/meilisearch",
       "learningId": "learn-github-meilisearch-meilisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T03:22:30.209Z",
+      "repository": "nats-io/nats-server",
+      "learningId": "learn-github-nats-io-nats-server",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T03:22:33.555Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

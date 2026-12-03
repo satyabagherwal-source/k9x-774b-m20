@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "20786ed7",
+    "sourceVersion": "8e9f0456",
     "license": "NOASSERTION",
-    "contentHash": "536e92167153438d91e19ade4718945ea03e69b834dcbdb50d6185185442d373",
-    "lastHarvestedAt": "2026-12-02T22:37:22.103Z",
+    "contentHash": "b7f64a553016028b002135d5ed9f71e5a71f727702cdd68c6795119979659865",
+    "lastHarvestedAt": "2026-12-03T03:22:33.549Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "eb880abb",
+    "sourceVersion": "3cd35429",
     "license": "Apache-2.0",
-    "contentHash": "999e8ddc276b001fc4b6f7fc3cfcc4f5e596ea680c950896c96300524c6b41c6",
-    "lastHarvestedAt": "2026-12-01T13:42:14.214Z",
+    "contentHash": "4f03539368f304da4fe80926ee34c62fdb9f054024191d0f4f366fdb2c679daf",
+    "lastHarvestedAt": "2026-12-03T03:22:30.203Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {
