@@ -15594,3 +15594,8 @@
 | `CYCLE-20261203-RHRJ` | `2026-12-03T07:36:50.095Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11943` | Yes (`160c65ab...`) |
 | `CYCLE-20261203-2NFW` | `2026-12-03T07:45:30.668Z` | `sveltejs/svelte` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`5609d5aa...`) |
 | `CYCLE-20261203-2TK4` | `2026-12-03T07:45:38.596Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`87943501...`) |
+| `CYCLE-20261203-DY0G` | `2026-12-03T07:54:17.584Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11944` | Yes (`30bf2a56...`) |
+| `CYCLE-20261203-E06O` | `2026-12-03T07:54:20.400Z` | `solidjs/solid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11945` | Yes (`ba089996...`) |
+| `CYCLE-20261203-E7EX` | `2026-12-03T07:54:29.769Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11946` | Yes (`57b3a732...`) |
+| `CYCLE-20261203-E8HX` | `2026-12-03T07:54:31.173Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11947` | Yes (`8b87f158...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T07:55:04.391Z` | `solidjs-solid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-6331D64D` [Domain K] | Yes (`ff5f3c1a...`) |

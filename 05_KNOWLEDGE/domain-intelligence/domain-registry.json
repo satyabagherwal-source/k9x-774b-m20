@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T07:45:46.111Z",
-  "total_records": 3213,
+  "last_updated": "2026-12-03T07:55:06.269Z",
+  "total_records": 3214,
   "domains": {
     "A": {
       "total": 31,
@@ -3004,7 +3004,7 @@
       ]
     },
     "K": {
-      "total": 229,
+      "total": 230,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3234,7 +3234,8 @@
         "domain_intelligence-quality-verification-intelligence-rook-rook-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-learnings-core-invaria",
         "domain_intelligence-quality-verification-intelligence-xudong-huang-may-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-xudong-huang-may-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-xudong-huang-may-learnings-core-invariants",
+        "DOM-K-6331D64D"
       ]
     },
     "L": {
@@ -8983,8 +8984,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "bf7638edab7a8503125868c4a3bf276d106d8b05ca7639942b549779354bea55",
-      "created_at": "2026-11-27T04:09:59.939Z"
+      "content_hash": "f91f62a7b6f2fa867014308e0cbc2d842fc4fb37ecfc15347b6c37274f145786",
+      "created_at": "2026-12-03T07:54:35.754Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -10579,8 +10580,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "7f7da074fb44ab3d236bf0e76f73606db1f8c23d2e4a50f0c2ab1555a6856064",
-      "created_at": "2026-12-03T03:22:34.256Z"
+      "content_hash": "a1bea83d9ccead0fc87dc64daf1d27cd59ca26ed550f2ede9eb5c6ecd8feb6b0",
+      "created_at": "2026-12-03T07:54:30.304Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10657,8 +10658,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "008e86180450bf0a74c1b025a20bf1a654a5ef63ff939f1fc33dd00df44541e0",
-      "created_at": "2026-12-03T03:22:40.777Z"
+      "content_hash": "5196aa747091529d3f282661f94dab3dd5b7a1aab113fc2b85f29141c1b8de9c",
+      "created_at": "2026-12-03T07:55:06.269Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -15086,8 +15087,8 @@
       "title": "Technical Construction Intelligence: zvec-ai/zvec-grep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-technical-construction-intelligence-zvec-ai-zvec-grep-core-inv.md",
       "repository": "zvec-ai/zvec-grep",
-      "content_hash": "2109dad3e6b28a19bb826b6460cfafad02d4ef83c4e6ab0ff8a8bb1239ec5f46",
-      "created_at": "2026-11-26T05:38:33.476Z"
+      "content_hash": "fcedcd3740a9187724027c3ed4c29bafb049c94fce28b21bdfcfc5ce48c01142",
+      "created_at": "2026-12-03T07:54:18.139Z"
     },
     "domain_intelligence-architecture-intelligence-openbmb-minicpm-ocr-1-0-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openbmb-minicpm-ocr-1-0-core-invariants",
@@ -34934,8 +34935,8 @@
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "66be3d46c840c945b5aa0c9a33b9f98ab6d56da9de13935fc1324c8b216d3c1c",
-      "created_at": "2026-12-02T11:55:28.656Z"
+      "content_hash": "b1f2db06a0da67b046ae2bf860f74a46b0b00bb719f661f7b35a19403c8ae5c1",
+      "created_at": "2026-12-03T07:54:31.743Z"
     },
     "DOM-D-2BF9F19D": {
       "record_id": "DOM-D-2BF9F19D",
@@ -37846,8 +37847,8 @@
       "title": "Quality & Verification Intelligence: solidjs/solid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-solidjs-solid-quality-verification-intelligence-solidjs-solid-core-invariants.md",
       "repository": "solidjs/solid",
-      "content_hash": "eb00bee6a00ff33e659ebf756b06064a3ea1eac54c469afaed3e6225e99d92c8",
-      "created_at": "2026-11-28T07:30:46.249Z"
+      "content_hash": "bfe7743002b915afae9b548038e21b6747fa014e77afffb823cc25a5b2b6a043",
+      "created_at": "2026-12-03T07:54:20.918Z"
     },
     "DOM-K-B3BE81E5": {
       "record_id": "DOM-K-B3BE81E5",
@@ -37897,8 +37898,8 @@
       "title": "Quality & Verification Intelligence: solidjs-solid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-solidjs-solid-learnings-quality-verification-intelligence-solidjs-solid-learning.md",
       "repository": "solidjs-solid-learnings",
-      "content_hash": "a75a2b8676d64a1b2b282c59683711b3a1d426e247ef4011bdbf7b24c5f9fd26",
-      "created_at": "2026-11-28T07:31:25.124Z"
+      "content_hash": "f328a143c585dc5e5b6cd9488863b95837e57d34c90cddbaf32aa8be80dffcac",
+      "created_at": "2026-12-03T07:55:05.112Z"
     },
     "domain_intelligence-quality-verification-intelligence-webpack-webpack-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-webpack-webpack-core-invariants",
@@ -55280,6 +55281,48 @@
       "repository": "scrapinghub-dateparser-learnings",
       "content_hash": "00d240210b33a8b4e734178b04bda16f2f9809eb2e501c6fcf919030ce536ed2",
       "created_at": "2026-12-03T07:27:13.151Z"
+    },
+    "DOM-K-6331D64D": {
+      "record_id": "DOM-K-6331D64D",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "`docs/RULES-FUNDAMENTALS.md:101`: action-refresh-ispending-loop-4349testts1 answered-then-reasked-released-read",
+      "content": "action-refresh-ispending-loop-4349.test.ts×1 answered-then-reasked-released-reader.test.ts×1 answered-then-reasked-same-tick.test.ts×2 async-reads-ahead-second-write.test.ts×1 derived-store-derive-settle.test.ts×2 derived-store-first-landing-verdict.test.ts×1 first-load-superseded-answer-4569.test.ts×1 latest-first-one-pass-4402.test.ts×2 latest-ispending-refetch-loop.test.ts×1 loading-on-held-filter-refresh-4379.test.ts×1 midflight-memo-over-reask-4504.test.ts×1 optimistic-question-change-4336.test.ts×2 refresh-overlapping-poll-5094.test.ts×1 settle-diamond-revisit.test.ts×1 staged-error-netted-write.test.ts×1 staged-error-through-async-memo-4640.test.ts×1 two-sources-answered-reasked-4495.test.ts×2 verdict-memo-flight-no-reask.test.ts×9 verdict-probe-committed-4648.test.ts×2",
+      "content_hash": "ff5f3c1a50fe98230c2ebbd292442f36f17548225580163abd5df8ab2b56e36b",
+      "summary": "boundaries.ts×2 async.ts×6 constants.ts×1 core.ts×10 effect.ts×1 lanes.ts×1 scheduler.ts×1 seat.ts×4 types.ts×4 verdict.ts×17 deferred.ts×2  -> action-refresh-ispending-loop-4349.test.ts×1 answered-then-reasked-released-reader.test.ts×1 answered-then-reasked-same-tick.test.ts×2 async",
+      "provenance": {
+        "source_uri": "project://solidjs-solid/solidjs-solid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "F-9",
+        "author_or_entity": "AI-Builder-Brain Project Learning (solidjs-solid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of solidjs-solid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T07:55:04.352Z"
     }
   }
 }

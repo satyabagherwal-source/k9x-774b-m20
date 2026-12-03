@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T03:22:40.326Z",
+  "timestamp": "2026-12-03T07:55:05.875Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T03:22:40.326Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T07:55:05.875Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `8e9f0456`  
+> **Source Version**: `467b8673`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T03:22:32.108Z  
+> **Timestamp**: 2026-12-03T07:54:28.602Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:22:32.101Z  
+> **Harvest Timestamp**: 2026-12-03T07:54:28.597Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1766,17 +1766,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6528** (2026-12-03): **fix(hosting): raise idle-TTL to 7d, require 6h co-host stability, add 15d netcheck window**
-  *Symptoms*: Hardens proactive idle-contract TTL eviction (#6463) against transient-peer churn and short human lulls, surfaces idle-TTL evictions on the local node dashboard, and extends nightly `netcheck` retention probes across the new 7-day idle-TTL boundary.  ### Changes  - **Raise `IDLE_CONTRACT_TTL` from 24 hours to 7 days (`crates/core/src/ring/hosting/cache.rs`):**   - Clears normal human lulls (weekends, short trips, low-traffic read-only sites) while still letting long-lived relay peers and gateways shed genuinely dormant zero-subscriber contracts. - **Require 6-hour continuous connection age for closer co-hosts (`crates/core/src/ring/connection.rs`, `connection_manager.rs`, `ring.rs`, `hosting.rs`, `hosting/cache.rs`):**   - Keeps `MIN_CLOSER_CO_HOSTS_FOR_IDLE_EVICTION = 2` (appropriate for peers with 25 to 64 small-world connections) and adds `MIN_CO_HOST_CONNECTION_AGE_FOR_IDLE_EVICTION = 6h`.   - Tracks connection establishment on `ConnectionManager::hosting_time_source` (`Connection::connected_at_hosting`) so production and `NodeConfig::hosting_time_source_override` simulations stay in lockstep while keeping `Connection::connected_at` / `duration_ms()` untouched for disconnect telemetry.   - Preserves accumulated connection age on idempotent same-`(location, addr, pub_key)` re-adds (using exact `Location::cmp`), while resetting age on relocation, key rotation, or disconnect/reconnect. - **Local node dashboard observability (`crates/core/src/node/network_status.rs`, `ring.rs
+- **Issue #6544** (2026-12-03): **perf(tracing): cap non_blocking log writer ring buffers**
+  *Symptoms*: ## Summary Reduce baseline resident memory by ~7.65 MiB at node startup by replacing the default 128,000-slot `tracing_appender::non_blocking()` ring buffers with explicitly bounded power-of-two buffers.  `tracing_appender::non_blocking()` defaults to `DEFAULT_BUFFERED_LINES_LIMIT = 128_000`, which eagerly allocates a ~3.9 MiB `crossbeam_channel::bounded` slot array per appender (~7.8 MiB combined for the main and error log writers) even on an idle desktop peer.  ## Changes - Add `MAIN_LOG_BUFFERED_LINES_LIMIT = 4_096` (~128 KiB) and `ERROR_LOG_BUFFERED_LINES_LIMIT = 1_024` (~32 KiB) in `crates/core/src/tracing/tracer.rs`. - Add `build_non_blocking_writer` using `NonBlockingBuilder` with explicit `buffered_lines_limit`, `lossy(true)` (preserving non-blocking overflow drop behavior so slow disk I/O never stalls event-loop threads), and descriptive worker thread names (`freenet-log-main` and `freenet-log-error`). - Add tests covering compile-time power-of-two bounds, deterministic lossy overflow/flush behavior on a gated sink, and a comment/literal-stripped source pin forbidding regression to `tracing_appender::non_blocking()` or `NonBlocking::new()`.  ## Verification - `cargo fmt --all -- --check` - `cargo clippy --locked -p freenet --lib -- -D warnings` - `cargo clippy --locked -p freenet --lib --tests -- -D warnings` - `cargo test --locked -p freenet --lib -- tracing::tracer::` (47 passed, 0 failed)  [AI-assisted - Gemini]
   **Post-Mortem & Fix Analysis**:
-  > ### Consolidated Multi-Perspective Review Summary  - **Reviewed HEAD SHA:** `36a380838cdd7b6818d99618fa7fee01acbd6205` - **Risk tier:** Full (ring/connection-manager state, hosting eviction policy, clock domains, background task registration, nightly CI workflow / netcheck retention windows) - **Blind lenses run:**   - Round 1: `codex review --base origin/main` + 3 blind `research` subagents (Ring & Hosting, Dashboard & Netcheck, Testing & Rules)   - Verification passes on updated commits (`a58ecdc34`, final `36a380838`): fresh `codex review --base origin/main` + independent blind `research` verifiers on every code update until zero blocking findings remained on `36a380838`.  #### Key Findings Caught and Addressed  - **Netcheck window math across 7d idle-TTL (`crates/netcheck/src/manifest.rs`, `emit.rs`, `scenarios/put_get.rs`):**   - Caught that `7d -> 14d` (`168h 0m`) did not clear `IDLE_CONTRACT_TTL` (`168h`) + `IDLE_QUORUM_CONFIRMATION_WINDOW` (`6m`) + sweep cadence (`60s`). Widene
-  > <!-- claude-rule-review --> ### Rule Review: No blocking issues, 2 INFO notes  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, ring.md **Files reviewed:** 20  #### Warnings None.  - **Background tasks:** `interest_sweep` and `orphan_stream_gc` are now registered with `BackgroundTaskMonitor`. `start_sweep_task` and `start_gc_task` return their `JoinHandle`s, and no other callers exist in `crates`. This follows the code-style rule on fire-and-forget spawns. - **Regression tests:** this is a `fix:` PR and it has them. They cover the 7d TTL boundary, a transient closer co-host held below `MIN_CO_HOST_CONNECTION_AGE_FOR_IDLE_EVICTION` (checked 1s before and exactly at the threshold), and `connected_peer_locations_and_keys_min_age`. The `connection_manager` tests cover self-exclusion, dedup, relocation, idempotent re-add, reconnect, key rotation and the mock-clock override. The netcheck window bounds, the pruning horizon and a drift guard are also tested. - **St
+  > <!-- claude-rule-review --> I've finished reading the diff and rules, and I'm writing up the findings now.  ### Rule Review: No issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 1 (`crates/core/src/tracing/tracer.rs`)  No rule violations detected.  - **Production code:** `build_non_blocking_writer` and the two named limits (`MAIN_LOG_BUFFERED_LINES_LIMIT`, `ERROR_LOG_BUFFERED_LINES_LIMIT`) replace the default 128k-slot appenders. The new constants carry comments explaining the numbers, as the thresholds rule asks. The change adds no `.unwrap()`, spawns, retry loops or `biased;` selects. Both appenders stay `lossy(true)`, so a slow disk drops lines instead of blocking the caller. - **Tests:** I read this as a `perf:` PR, so the regression-test requirement for `fix:` PRs doesn't apply. The new tests cover the edge cases the testing rules ask for:   - Exact-capacity writes drop nothing.   - Overflow drops exactly the excess lines.   - The writ
+  > ## Consolidated Light-Tier Blind Review Summary  - **Reviewed HEAD SHA**: `859727d142c67e054f4e8acd1862b80de3b27714` - **Risk tier**: `Light` (self-contained single-file change in `crates/core/src/tracing/tracer.rs` capping non-blocking log channel ring buffers while preserving `lossy(true)`) - **Blind lenses run** (2 rounds, with a fresh pass on `859727d142c67e054f4e8acd1862b80de3b27714`):   1. Blind `research` subagent: Code, Capacity & Behavior lens   2. Blind `research` subagent: Testing, Source Pin & Rules lens  ### Findings Caught and Addressed  **Round 1 (initial HEAD `801337a74` -> fixed in `859727d14`)**: - **Blocking**:   1. `non_blocking_writer_enforces_buffer_limit_and_stays_lossy` had a 100 ms full-channel shutdown race with `WorkerGuard::drop`'s `send_timeout(Msg::Shutdown, 100ms)` under CPU load -> notified the condvar on writes, waited for `written_lines >= 2` before dropping `worker_guard`, and waited on the condvar for the final flush.   2. `appenders_must_use_bounded
 
-- **Issue #6527** (2026-12-03): **perf(config): add desktop memory profile for non-gateway peers**
-  *Symptoms*: ## Summary  Background desktop peers (`!is_gateway && !ws_api.hosted_mode`) previously sized every resident memory budget and the WASM executor pool from full host RAM and CPU core count, identical to a dedicated gateway or hosted server. On a 60 GiB, 20-thread laptop, a background peer configured a 4 GiB compiled-module cache, 1 GiB redb page cache, 16 contract executors (up to 4 GiB of retired-instance Store arenas), 1.5 GiB of summary/delta caches, a 7.5 GiB hosting resident-overhead budget, and a 3.75 GiB QUIC buffer budget.  This PR introduces a per-node `MemoryProfile` (`Desktop` vs `Server`) on `Config` (no process-global state, so multi-node simulations with gateways and desktop peers stay isolated):  - **Resident memory cap (`512 MiB`)** for `MemoryProfile::Desktop` (never raising a smaller host or cgroup limit), wired into:   - Compiled-WASM contract and delegate module cache defaults (`64 MiB` + `16 MiB` delegate)   - `redb` page cache (`16 MiB` via `ReDb::new_with_memory_limit`)   - Wasmtime per-executor `Store` arena budget (`RuntimeConfig.store_arena_budget_bytes`, `2 * 24 MiB` + `16 MiB` delegate)   - Pool-shared and standalone summary/delta fast-path caches (`64 MiB` combined)   - Hosting resident-overhead budget recomputation (`64 MiB` in `Ring::sweep_get_subscription_cache`)   - `InterestManager` delta cache (`4 MiB`), `DelegateParkCtx` (`16 MiB`), `DelegateContextStore` (`1.25 MiB`), and `OutboundPayloadBudget` (`64 MiB`) - **Executor pool cap (`DESKTOP_MAX
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No blocking issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md, transport.md, contracts.md, ring.md **Files reviewed:** 25  The PR adds a `MemoryProfile` (Desktop or Server) to `Config` and `NodeConfig`. It threads that profile through the caches, the redb page cache, the Wasmtime store arena, the QUIC memory and connection limits, the executor pool size, and the hosting budget. I found nothing that blocks merge. I read the whole diff but could not see the PR description, so I did not check it for the required sections.  - **Production `.unwrap()`:** none added. The diff replaces `Runtime::build(...).unwrap()` with `?` in `Executor<Runtime>::from_config`. - **Spawns, `biased;`, retry loops, push-before-send:** the diff touches none of these. - **Edge-case tests:** coverage is good.   - Boundary tests for the Desktop memory limits cover 0, exactly at the cap, and below the cap.   - Pool size is tested at 1, 2, `None` 
-  > ## ⚠️ Extended Benchmark Regressions Detected  Some extended benchmarks show performance regressions.  **Note**: Extended benchmarks include high-latency and packet-loss scenarios which have higher variance than standard CI benchmarks.  [View full results](https://github.com/freenet/freenet-core/actions/runs/46988306784)  [View full benchmark summary](https://github.com/freenet/freenet-core/actions/runs/46988306784)
+- **Issue #6534** (2026-12-03): **fix(quic): refresh pipe progress on chunk arrival (#5643)**
+  *Symptoms*: Fixes #5643  ### Summary Improves QUIC cut-through stream piping reliability across slow or asymmetric paths by fixing three issues in `QuicPath` and `pipe_stream_with`:  1. **Refresh `last_step` on chunk arrival / clean EOF before leaving source wait** (`crates/core/src/transport/quic/path.rs`, `bounded.rs`): `send_stream_chunks_with` previously exited `waiting_on_source(false)` without calling `source_wait.step()`. After waiting for a slow upstream chunk (e.g. 4 s inside a 5 s gap), `SendProgress::time_left()` offered the pacer only the tiny remaining slice (`< 1 s`), causing spurious mid-stream `Failed(Paced)` drops, and when `source_gap > gap` a chunk arriving past `gap` could wake `bounded_send` against a stale pre-wait timestamp. Calling `source_wait.step()` before `waiting_on_source(false)` on non-empty chunks (and clean EOF when `delivered == total_len`) refreshes the gap for writing while preventing adversarial empty chunks from resetting inactivity. 2. **Use `first_chunk_gap` before opening the outbound QUIC stream** (`crates/core/src/transport/quic/path/bounded.rs`, `path.rs`, `quic_send.rs`): before chunk #1 opens the outbound stream, the downstream receiver is not running its inter-fragment `receiver_gap` timer. `pipe_stream_with` now sets `first_chunk_gap = inbound_handle.fragment_gap_limit()` for the pre-open wait while keeping `source_gap = fragment_gap_limit.min(receiver_gap)` once the stream is open. 3. **Attribute stalled pre-open timeouts to `SourceStallTi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1793,1107 +1790,554 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e9f0456` (2026-12-03)
-**Commit Message**: fix(ring): prevent ObservedAddress location drift while connected (#6526)
+### Incident Patch 1: `ca35867b` (2026-12-03)
+**Commit Message**: fix(get): scale relay GET timeout by HTL and bound FetchCode waits (#6531)
 
-**File**: `crates/core/src/node/network_status.rs` (modified, +17/-0)
+**File**: `.claude/rules/operations.md` (modified, +10/-2)
 ```diff
-@@ -2146,6 +2146,9 @@ pub fn record_nat_attempt(success: bool) {
+@@ -75,8 +75,16 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
+     used by the client (claim and assembly), the relay's claim arm and the
+     test hook: every assembly failure (a cancellation does not record which
+     side ended it) and a claim timeout blame the hop; a claim waiter dropped
+-    on this node does not. The relay's failures after a successful claim
+-    label nothing, as before #5657.
++    on this node does not. Exception on GET relays (#5829): GET relays bound
++    their forward and post-header resolution by an HTL-scaled `relay_deadline`
++    (`relay_get_round_trip_timeout`, 12 s..=57 s, 5 s per hop, 3 s below
++    `OPERATION_TTL`, with `GET_RELAY_MIN_FORWARD_BUDGET = 5 s` and
++    `FETCH_CODE_TIMEOUT = 10 s`). When a relay claim or `FetchCode` wait was
++    shortened below `GET_RELAY_MIN_FORWARD_BUDGET` or capped by
++    `relay_deadline`, skipped because the relay budget expired, or cancelled
++    by `relay_deadline` during relay-side assembly, the peer is not blamed.
++    The relay's failures after a successful claim label nothing, as before
++    #5657.
+   → Never treat local evidence or later evidence as proof. This node's own
+     (possibly stale) copy, a local completion, or a terminal with no recorded
+     hop proves nothing about a remote peer. "The contract exists now" is not
+```
+
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +1660/-45)
+```diff
+@@ -64,11 +64,96 @@ use crate::router::{RouteEvent, RouteOutcome};
+ use crate::tracing::{GetTerminalOutcome, StreamAbortCause};
+ use crate::transport::StreamId;
+ use crate::transport::peer_connection::streaming::StreamError;
++use crate::util::time_source::TimeSource;
  
- /// Set this node's ring location.
- pub fn set_own_location(location: f64) {
-+    if simulated_node() {
-+        return;
-+    }
-     if let Some(status) = status_cell() {
-         if let Ok(mut s) = status.write() {
-             s.own_location = Some(location);
-@@ -3260,6 +3263,20 @@ mod tests {
-         assert_eq!(external_address(), Some(real));
-     }
+ use super::{GetCodeHashStreamingPayload, GetMsg, GetMsgResult, GetStreamingPayload};
+ use crate::operations::orphan_streams::{OrphanStreamError, STREAM_CLAIM_TIMEOUT};
+ use crate::operations::put::reconstruct_and_verify_container;
  
-+    /// A simulated node's ring location stays out of the process singleton too.
-+    #[test]
-+    fn simulated_node_own_location_is_not_recorded() {
-+        let _lock = lock_global_state_for_test();
-+        let _scope = ScopedStatus::new();
-+        init(31340, HashSet::new(), "test".to_string());
-+        set_own_location(0.25);
-+        crate::ring::topology_registry::set_current_network_name("status-isolation-loc");
-+        set_own_location(0.75);
-+        crate::ring::topology_registry::clear_current_network_name();
-+        let snapshot = get_snapshot().expect("status initialized");
-+        assert_eq!(snapshot.own_location, Some(0.25));
-+    }
++/// Wait budget for a relay GET forwarded with `htl == 0`: the downstream peer
++/// does not forward further, so this covers one link round trip, local store
++/// lookup, response serialization, and any single-hop code-hash resolution
++/// (#5829).
++const GET_RELAY_TERMINAL_BUDGET: std::time::Duration = std::time::Duration::from_secs(12);
 +
-     /// A simulated node's join attempts, first ring connection and reaching
-     /// min_connections stay out of the process singleton too.
-     #[test]
-```
-
-**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +1/-1)
-```diff
-@@ -1212,7 +1212,7 @@ async fn drive_client_connect(
-                     ObservedAddrOutcome::Ignored => tracing::info!(
-                         tx = %tx,
-                         observed_address = %address,
--                        "connect driver: ignoring ObservedAddress (invalid, private overwrite, or remote peer/gateway address)"
-+                        "connect driver: ignoring ObservedAddress (invalid/unroutable, remote peer/gateway, non-global downgrade, or connected/configured drift guard)"
-                     ),
-                 }
-             }
-```
-
-**File**: `crates/core/src/ring/connection_manager.rs` (modified, +793/-147)
-```diff
-@@ -6,6 +6,8 @@
- //! 1. `location_for_peer`
- //! 2. `connections_by_location`
- //! 3. `pending_reservations`
-+//! 4. `own_addr` (nested under `connections_by_location` in `apply_observed_address`
-+//!    and `prune_connection` -> `forget_pruned_peer`; never acquires any lock above)
- //!
- //! Acquiring locks in any other order risks an ABBA deadlock. This ordering was established
- //! after a deadlock introduced in PR #3091 (fixed in PR #3095), where
-@@ -494,13 +496,88 @@ impl PeerHealthTracker {
- /// Result of [`ConnectionManager::apply_observed_address`].
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(crate) enum ObservedAddrOutcome {
--    /// A private observation was refused because a public address is held.
-+    /// Observation was refused (invalid/remote address, private or CGNAT
-+    /// downgrade against a public address, or a differing location while live
-+    /// ring connections exist or location/address is statically configured).
-     Ignored,
-     /// `own_addr` was replaced. `location_changed` is false when the ring
--    /// location was left as it was (configured, or already set).
-+    /// location was left as it was (configured, or same-prefix rebind).
-     Applied { location_changed: bool },
- }
- 
-+/// Provenance of [`ConnectionManager::own_addr`].
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum OwnAddrState {
-+    /// No address known yet.
-+    Unset,
-+    /// Local listener fallback installed by [`ConnectionManager::try_set_own_addr`]
-+    /// before any peer observation arrived.
-+    Fallback(SocketAddr),
-+    /// Learned from peer `ObservedAddress` (or test-only setters).
-+    Observed(SocketAddr),
-+    /// Statically configured in [`NodeConfig::own_addr`] (gateways and static
-+    /// nodes). Never overwritten by peer observations.
-+    Configured(SocketAddr),
++/// Extra wait granted per remaining hop of a relayed GET, and the margin by
++/// which each relay's downstream wait undercuts its upstream's wait (#5829).
++/// At default `max_hops_to_live = 10` (`forwarded_htl = 0..=9`), hop budgets
++/// span 12 s ..= 57 s (5 s margin per hop, 3 s below the originator's 60 s
++/// `OPERATION_TTL`), leaving 42-57 s on typical 2-4 hop cold transfers while
++/// ensuring any silent hop times out and bubbles `NotFound` upstream before
++/// its upstream's own timeout fires.
++const GET_RELAY_PER_HOP_BUDGET: std::time::Duration = std::time::Duration::from_secs(5);
++
++/// Minimum margin below `OPERATION_TTL` that every relay hop must preserve so
++/// even the top relay hop times out before the originator (#5829).
++const GET_RELAY_ORIGINATOR_MARGIN: std::time::Duration = std::time::Duration::from_secs(3);
++
++/// Minimum margin a relay must preserve above its downstream hop's own
++/// `relay_get_round_trip_timeout` when forwarding `new_htl >= 1` (#5829).
++/// Strictly smaller than `GET_RELAY_PER_HOP_BUDGET` (5 s) so normal local
++/// lookup latency (< 3 s) never drops `new_htl` on ordinary forwards, while
++/// any local dwell or earlier retry that eats into the per-hop margin clamps
++/// `new_htl` so the downstream relay still finishes before our `relay_deadline`.
++const GET_RELAY_HOP_MARGIN: std::time::Duration = std::time::Duration::from_secs(2);
++
++/// Minimum remaining relay budget required to dispatch a downstream forward or
++/// terminal consult (#5829). Strictly below `GET_RELAY_TERMINAL_BUDGET` (12 s)
++/// so an `htl == 1` relay still forwards cleanly after nonzero wall-clock local
++/// `GetQuery` dwell (and can still consult on a fast `NotFound`), while a severe
++/// stall that leaves `< 5 s` skips forwarding instead of sending a doomed
++/// request or blaming a healthy neighbor.
++const GET_RELAY_MIN_FORWARD_BUDGET: std::time::Duration = std::time::Duration::from_secs(5);
++
++/// Single-hop timeout for `GetMsg::FetchCode` -> `CodeResponse` /
++/// `CodeResponseStreaming` header + first-fragment claim (#5829). `FetchCode`
++/// targets a single neighbor that just answered a GET with a code hash, so
++/// waiting a full 60 s `OPERATION_TTL` stalls the relay and triggers an
++/// upstream timeout cascade.
++const FETCH_CODE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
++
++/// How long a GET relay that forwards `GetMsg::Request` carrying `forwarded_htl`
++/// waits for the downstream response and any relay-side resolution (#5829).
++///
++/// Mirrors `put::op_ctx_task::probe_round_trip_timeout` (#5839):
++/// - Strictly decreasing along the forward path up to the `OPERATION_TTL` cap:
++///   a relay receiving `htl` forwards `new_htl = htl - 1` and budgets
++///   `T(new_htl)`, which is [`GET_RELAY_PER_HOP_BUDGET`] (5 s) shorter than
++///   its upstream's `T(htl)`.
++/// - Clamped to `max_hops_to_live.saturating_sub(1)` and capped at
++///   `OPERATION_TTL.saturating_sub(GET_RELAY_ORIGINATOR_MARGIN)` (57 s) so a
++///   wire-supplied HTL or custom high `max_hops_to_live` can never stretch a
++///   relay wait past the originator's `OPERATION_TTL` (60 s).
++fn relay_get_round_trip_timeout(
++    forwarded_htl: usize,
++    max_hops_to_live: usize,
++) -> std::time::Duration {
++    let max_forwarded_htl = max_hops_to_live.saturating_sub(1);
++    let hops = u32::try_from(forwarded_htl.min(max_forwarded_htl)).unwrap_or(u32::MAX);
++    let max_relay_budget = OPERATION_TTL.saturating_sub(GET_RELAY_ORIGINATOR_MARGIN);
++    GET_RELAY_TERMINAL_BUDGET
++        .saturating_add(GET_RELAY_PER_HOP_BUDGET.saturating_mul(hops))
++        .min(max_relay_budget)
 +}
 +
-+impl OwnAddrState {
-+    fn addr(self) -> Option<SocketAddr> {
-+        match self {
-+            Self::Unset => None,
-+            Self::Fallback(addr) | Self::Observed(addr) | Self::Configured(addr) => Some(addr),
-+        }
-+    }
-+}
-+
-+/// Returns true for RFC 6598 Shared Address Space (`100.64.0.0/10`, used by
-+/// ISP CGNAT and Tailscale), including unnormalized IPv4-mapped IPv6 forms.
-+fn is_ipv4_cgnat(ip: &std::net::IpAddr) -> bool {
-+    let v4 = match ip {
-+        std::net::IpAddr::V4(v4) => Some(*v4),
-+        std::net::IpAddr::V6(v6) => v6.to_ipv4_mapped(),
-+    };
-+    v4.is_some_and(|v4| {
-+        let [a, b, ..] = v4.octets();
-+        a == 100 && (b & 0b1100_0000) == 64
-+    })
-+}
-+
-+/// Non-global addresses for `ObservedAddress` tiering: RFC 1918 / loopback /
-+/// link-local / ULA (`crate::server::is_private_ip`) plus RFC 6598 CGNAT
-+/// (`100.64.0.0/10`). Kept local so `server::is_private_ip` (shared with the
-+/// HTTP/WS API allowlist) is not widened.
-+fn is_non_global_observed_ip(ip: &std::net::IpAddr) -> bool {
-+    crate::server::is_private_ip(ip) || is_ipv4_cgnat(ip)
-+}
-+
-+/// Rejects non-unicast and unroutable/reserved addresses in `ObservedAddress`
-+/// after IPv4-mapped IPv6 normalization. TEST-NET (`192.0.2.0/24`,
-+/// `198.51.100.0/24`, `203.0.113.0/24`) and `2001:db8::/32` remain permitted
-+/// because unit and simulation tests use them as mock public addresses.
-+fn is_invalid_observed_addr(addr: &SocketAddr) -> bool {
-+    if addr.port() == 0 || addr.ip().is_unspecified() || addr.ip().is_multicast() {
-+        return true;
-+    }
-+    match addr.ip() {
-+        std::net::IpAddr::V4(v4) => {
-+            let [a, b, c, _] = v4.octets();
-+            v4.is_broadcast()
-+                || a == 0 // 0.0.0.0/8 ("this network")
-+                || a >= 240 // 240.0.0.0/4 (reserved Class E + broadcast)
-+                || (a == 192 && b == 0 && c == 0) // 192.0.0.0/24 (IETF protocol assignments)
-+                || (a == 198 && (b & 0xfe) == 18) // 198.18.0.0/15 (benchmarking)
-+        }
-+        std::net::IpAddr::V6(v6) => {
-+            let segs = v6.segments();
-+            // Reject 0000:0000:0000::/48 except ::1 (prevents deprecated ::a.b.c.d
-+            // or ::2 from being accepted as public and hashing ports in Location::deterministic_loc).
-+            (!v6.is_loopback() && segs[0] == 0 && segs[1] == 0 && segs[2] == 0)
-+                || (segs[0] == 0x0100 && segs[1] == 0 && segs[2] == 0 && segs[3] == 0) // 100::/64 discard-only
-+                || (segs[0] & 0xffc0) == 0xfec0 // fec0::/10 deprecated site-local
-+        }
-+    }
-+}
-+
- #[derive(Clone)]
- pub(crate) struct ConnectionManager {
-     /// Pending connection reservations, keyed by socket address.
-@@ -521,8 +598,9 @@ pub(crate) struct ConnectionManager {
-     /// Interim connections ongoing handshake or successfully open connections
-     /// Is important to keep track of this so no more connections are accepted prematurely.
-     own_location: Arc<AtomicU64>,
--    /// Our own socket address, set once we know it (e.g., from gateway observation).
--    own_addr: Arc<Mutex<Option<SocketAddr>>>,
-+    /// Our own socket address and i
++/// Largest `new_htl` a relay with `remaining` budget can safely forward so
++/// the downstream hop's `relay_get_round_trip_timeout(new_htl - 1, _)` stays
++/// at least [`GET_RELAY_HOP_MARGIN`] (2 s) below `remaining` (#5829).
++///
++/// - When `remaining < GET_RELAY_TERMINAL_BUDGET + GET_RELAY_HOP_MARGIN` (14 s),
++///   returns `0` so the downstream hop checks locally instead of starting a 12 s
++///   forward that could outlive our remaining deadline.
++/// - Otherwise returns `1 + (remaining - 14 s) /
 ```
 
----
-
-### Incident Patch 2: `bd3bc555` (2026-12-03)
-**Commit Message**: perf(config): add desktop memory profile for non-gateway peers (#6527)
-
-**File**: `.claude/rules/ring.md` (modified, +6/-4)
+**File**: `crates/core/src/operations/route_attempt.rs` (modified, +20/-0)
 ```diff
-@@ -54,14 +54,16 @@ WHEN accepting a new connection (should_accept):
-      DEFAULT_MIN_CONNECTIONS). Two-tier routing needs enough long links left
-      after the 2-slot base-lattice reserve; below the network's own
-      minimum-degree target a node can't sustain the structure. The gate reads
--     the built max (NetworkApiConfig::connection_limit().max: 64 by default
-+     the built max (Config::connection_limit().max: 64 by default
-      for regular peers, 200 for gateways, lowered to the QUIC connection cap
--     while the node may carry QUIC data, but never below
-+     while the node may carry QUIC data, where non-gateway/non-hosted desktop
-+     peers cap effective QUIC memory at 2 GiB / 80 connections, but never below
-      min-number-of-connections), NOT the live connection count. On defaults
-      that is at least 25, so production peers are active. The exception: an
-      operator who set min-number-of-connections below 25 on a host under about
--     530 MiB (QUIC cap 24) runs below the floor with data on, and the lattice
--     turns itself off there. Otherwise the floor's job is to keep the sparse
-+     530 MiB (QUIC cap 24; Desktop never raises a smaller host limit) runs below
-+     the floor with data on, and the lattice turns itself off there. Otherwise
-+     the floor's job is to keep the sparse
-      simulation suite (configs top out at max=16) at its pre-lattice baseline;
-      production-scale sim tests (max=64 or gateway max=200) exercise the
-      lattice.
-```
-
-**File**: `crates/core/src/config.rs` (modified, +696/-137)
-```diff
-@@ -54,7 +54,7 @@ const LEGACY_DEFAULT_MAX_CONNECTIONS: usize = 200;
- 
- /// Memory assumed for sizing the QUIC windows when the OS query fails: 1 GiB,
- /// the same fallback the caches use.
--const QUIC_FALLBACK_TOTAL_RAM: usize = 1024 * 1024 * 1024;
-+pub(crate) const QUIC_FALLBACK_TOTAL_RAM: usize = 1024 * 1024 * 1024;
- /// Default minimum number of connections for the peer.
- pub const DEFAULT_MIN_CONNECTIONS: usize = crate::ring::Ring::DEFAULT_MIN_CONNECTIONS;
- /// Default threshold for randomizing potential peers for new connections.
-@@ -235,11 +235,13 @@ pub struct ConfigArgs {
- 
-     /// Fraction (0.0 to 1.0) of this node's memory limit that hosted contracts
-     /// may hold in RAM (mainly the summaries neighbours send so the node can
--    /// keep each hosted contract up to date). The limit is physical RAM, or a
--    /// smaller cgroup / systemd `MemoryMax` limit when one applies; the budget
--    /// is never below 64 MiB. Past it, the node stops hosting its
--    /// least-demanded contracts. A separate axis from `--max-hosting-storage`,
--    /// which bounds state bytes on disk. Default: 0.125.
-+    /// keep each hosted contract up to date). For gateways and hosted-mode
-+    /// nodes, the limit is physical RAM (or a smaller cgroup / systemd
-+    /// `MemoryMax` limit); for desktop peers, the effective limit is capped at
-+    /// 512 MiB. The budget is never below 64 MiB. Past it, the node stops
-+    /// hosting its least-demanded contracts. A separate axis from
-+    /// `--max-hosting-storage`, which bounds state bytes on disk. Default:
-+    /// 0.125.
-     // Internal (#5647): before #5647 this was a share of LIVE spare memory added
-     // to current RSS, applied to a count-based estimate; a persisted
-     // non-default value now means a share of the whole limit. The 1/8 default
-@@ -287,8 +289,10 @@ pub struct ConfigArgs {
-     /// cache gets a quarter of this on top, so the combined ceiling is about
-     /// 1.25 times the value you set. When a cache would exceed its budget on
-     /// insert, least-recently-used modules are dropped until it fits. When
--    /// unset, the default scales with system RAM: total RAM / 8, clamped to
--    /// between 64 MiB and 4 GiB.
-+    /// unset, desktop peers (when neither `--is-gateway` nor `--hosted-mode`
-+    /// is set) cap effective RAM scaling at 512 MiB (yielding 64 MiB), while
-+    /// gateways and hosted-mode nodes scale with full system/cgroup RAM: total
-+    /// RAM / 8, clamped to between 64 MiB and 4 GiB.
-     // Internal (#4441): the delegate fraction is
-     // `DELEGATE_MODULE_CACHE_BUDGET_DIVISOR`, currently 1/4. Bounding by bytes
-     // rather than entry count is what stops a node hosting many contracts from
-@@ -1228,25 +1232,47 @@ impl ConfigArgs {
-                 .get_or_insert(cfg.per_user_inactive_ttl_secs);
-             self.inactive_user_sweep_interval_secs
-                 .get_or_insert(cfg.inactive_user_sweep_interval_secs);
--            // #4864 upgrade migration: an existing node whose config.toml was
--            // auto-written on a >12 GiB box carries the OLD auto-derived clamp
--            // `module-cache-budget-bytes = 1610612736` (1.5 GiB, the previous
--            // MAX_DEFAULT_MODULE_CACHE_BUDGET_BYTES, which only ever appeared as
--            // an auto-derived value on boxes with >12 GiB RAM). A plain
--            // get_or_insert would merge that stale 1.5 GiB back and pin the node
--            // to it forever, so the exact large gateways this change targets
--            // would NEVER see the new 4 GiB default. That exact value is the only
--            // distinguishable "this was auto-derived, not operator-chosen" signal
--            // we have, so treat it as auto: skip the merge, leave self None, and
--            // let build() RE-DERIVE it via default_module_cache_budget_bytes()
--            // below (yielding 4 GiB on a large box). CLI/env explicit values are
--            // parsed into `self` BEFORE this file merge, so they still win. Any
--            // OTHER persisted value is an explicit operator choice and is
--            // preserved unchanged. Accepted, release-notes-worthy edge: an
--            // operator who EXPLICITLY set exactly 1.5 GiB is indistinguishable
--            // from the old auto-default and will be re-derived.
-+            // #4864 and desktop-memory-profile upgrade migration:
-+            // 1. An existing node whose config.toml was auto-written on a >12 GiB
-+            //    box carries the old 1.5 GiB clamp (1_610_612_736).
-+            // 2. An existing non-gateway, non-hosted desktop peer whose config.toml
-+            //    was auto-written before desktop memory profiles carries the old
-+            //    full-RAM auto-derived default (`default_module_cache_budget_bytes()`).
-+            //    Omitting the key in config.toml also deserializes to that serde
-+            //    default before merge.
-+            // 3. A desktop peer (or `freenet local` run) promoted to a gateway or
-+ 
-```
-
-**File**: `crates/core/src/contract.rs` (modified, +9/-1)
-```diff
-@@ -3930,7 +3930,15 @@ where
-     // the send is a non-blocking `unbounded_send`.
-     let (delegate_resume_tx, mut delegate_resume_rx) =
-         tokio::sync::mpsc::unbounded_channel::<delegate_park::DelegateResume>();
--    let mut park_ctx = delegate_park::DelegateParkCtx::new(delegate_resume_tx);
-+    let park_memory_limit = contract_handler
-+        .executor()
-+        .memory_profile()
-+        .effective_memory_limit(
-+            crate::wasm_runtime::read_total_ram_bytes()
-+                .unwrap_or(delegate_park::PARKED_FALLBACK_TOTAL_RAM_BYTES),
-+        );
-+    let mut park_ctx =
-+        delegate_park::DelegateParkCtx::with_memory_limit(delegate_resume_tx, park_memory_limit);
-     // Resumes taken off `delegate_resume_rx` but not yet run, because the
-     // per-iteration budget ran out. Held here rather than left in the channel
-     // so the TTL backstop below can SEE them: a park whose answer is already in
-```
-
-**File**: `crates/core/src/contract/delegate_park.rs` (modified, +32/-6)
-```diff
-@@ -261,7 +261,7 @@ const MIN_PARKED_BYTES: usize = MAX_PARKED_BYTES / 8;
- 
- /// RAM assumed when the host's real figure cannot be read — the same
- /// conservative 1 GiB every sibling budget falls back to.
--const PARKED_FALLBACK_TOTAL_RAM_BYTES: usize = 1024 * 1024 * 1024;
-+pub(super) const PARKED_FALLBACK_TOTAL_RAM_BYTES: usize = 1024 * 1024 * 1024;
- 
- /// Fraction of node memory the park registry may pin. Matches the shape of
- /// every sibling budget (`budget_for_ram`, `summary_budget_for`, ...), which is
-@@ -1856,18 +1856,27 @@ pub(super) struct RefusalCounts {
- }
- 
- impl DelegateParkCtx {
-+    #[cfg(test)]
-     pub(super) fn new(resume_tx: tokio::sync::mpsc::UnboundedSender<DelegateResume>) -> Self {
--        // Read once, at construction: the budget is a property of the host, and
--        // re-reading it per admission would make the cap wobble under memory
--        // pressure exactly when it most needs to be stable.
-         let host_ram =
-             crate::wasm_runtime::read_total_ram_bytes().unwrap_or(PARKED_FALLBACK_TOTAL_RAM_BYTES);
--        let budget = parked_budget_for(host_ram);
-+        Self::with_memory_limit(resume_tx, host_ram)
-+    }
-+
-+    /// Construct a park context sized against an explicit `memory_limit` in
-+    /// bytes so desktop peers apply their [`crate::config::MemoryProfile`] cap.
-+    pub(super) fn with_memory_limit(
-+        resume_tx: tokio::sync::mpsc::UnboundedSender<DelegateResume>,
-+        memory_limit: usize,
-+    ) -> Self {
-+        // Sized once at construction: re-reading per admission would make the
-+        // cap wobble under memory pressure exactly when it needs to be stable.
-+        let budget = parked_budget_for(memory_limit);
-         Self {
-             parked: HashMap::new(),
-             parked_bytes: 0,
-             budget,
--            host_ram,
-+            host_ram: memory_limit,
-             next_epoch: 0,
-             refused: RefusalCounts::default(),
-             resume_tx,
-@@ -4941,4 +4950,21 @@ mod tests {
-             "two owed upserts on one contract need two outcomes"
-         );
-     }
-+
-+    #[test]
-+    fn with_memory_limit_applies_desktop_park_budget() {
-+        let (tx, _rx) = tokio::sync::mpsc::unbounded_channel();
-+        let desktop = DelegateParkCtx::with_memory_limit(
-+            tx.clone(),
-+            crate::config::DESKTOP_MEMORY_LIMIT_BYTES,
-+        );
-+        assert_eq!(
-+            desktop.budget,
-+            parked_budget_for(crate::config::DESKTOP_MEMORY_LIMIT_BYTES)
-+        );
-+        assert_eq!(desktop.budget, 16 * 1024 * 1024);
-+
-+        let server = DelegateParkCtx::with_memory_limit(tx, 64 * 1024 * 1024 * 1024);
-+        assert_eq!(server.budget, 64 * 1024 * 1024);
-+    }
- }
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +94/-29)
-```diff
-@@ -1032,6 +1032,13 @@ pub(crate) enum UpsertOutcome {
- }
- 
- pub(crate) trait ContractExecutor: Send + 'static {
-+    /// Resident memory profile of the node owning this executor. Production
-+    /// `RuntimePool` returns `self.config.memory_profile()`; test/mock
-+    /// executors default to `Server`.
-+    fn memory_profile(&self) -> crate::config::MemoryProfile {
-+        crate::config::MemoryProfile::Server
-+    }
-+
-     /// Look up the full ContractKey from a ContractInstanceId.
-     /// Returns None if the contract is not known to this node.
-     fn lookup_key(&self, instance_id: &ContractInstanceId) -> Option<ContractKey>;
-@@ -1715,39 +1722,16 @@ pub(crate) fn delta_budget_for(total_ram: usize, pool_size: usize) -> usize {
-     compose_against_envelope(ram_scaled, DELTA_CACHE_ENVELOPE_SHARE, total_ram, pool_size)
- }
- 
--/// Byte budget of the ONE summary cache a `RuntimePool` of `pool_size`
--/// executors shares: the per-executor budget times the pool, i.e. exactly the
--/// summary term of [`declared_cache_ceiling`]. The declared ceiling does not
--/// grow, but resident memory can now actually reach it (before, only one
--/// executor's slice ever filled).
--pub(crate) fn pool_summary_cache_budget_bytes(pool_size: usize) -> usize {
--    pool_summary_budget_for(live_total_ram_bytes(), pool_size)
--}
--
--/// ONE executor's summary budget for a pool of `pool_size`: the largest single
--/// entry the pool-shared summary cache admits (`with_max_entry_bytes`), so the
--/// bigger aggregate does not admit a value a per-executor cache would refuse.
--pub(crate) fn per_executor_summary_cache_budget_bytes(pool_size: usize) -> usize {
--    summary_budget_for(live_total_ram_bytes(), pool_size.max(1))
--}
--
--/// Delta twin of [`per_executor_summary_cache_budget_bytes`].
--pub(crate) fn per_executor_delta_cache_budget_bytes(pool_size: usize) -> usize {
--    delta_budget_for(live_total_ram_bytes(), pool_size.max(1))
--}
--
--/// Pure sizing math behind [`pool_summary_cache_budget_bytes`].
-+/// Pure sizing math for the ONE summary cache a `RuntimePool` of `pool_size`
-+/// executors shares: the per-executor budget times the pool, i.e. the summary
-+/// term of `declared_cache_ceiling`.
- pub(crate) fn pool_summary_budget_for(total_ram: usize, pool_size: usize) -> usize {
-     let pool_size = pool_size.max(1);
-     summary_budget_for(total_ram, pool_size).saturating_mul(pool_size)
- }
- 
--/// Delta twin of [`pool_summary_cache_budget_bytes`].
--pub(crate) fn pool_delta_cache_budget_bytes(pool_size: usize) -> usize {
--    pool_delta_budget_for(live_total_ram_bytes(), pool_size)
--}
--
--/// Pure sizing math behind [`pool_delta_cache_budget_bytes`].
-+/// Pure sizing math for the ONE delta cache a `RuntimePool` of `pool_size`
-+/// executors shares.
- pub(crate) fn pool_delta_budget_for(total_ram: usize, pool_size: usize) -> usize {
-     let pool_size = pool_size.max(1);
-     delta_budget_for(total_ram, pool_size).saturating_mul(pool_size)
-@@ -1973,7 +1957,7 @@ pub(crate) fn declared_cache_ceiling_terms(
- 
- /// Fallback total-RAM estimate (1 GiB) when the OS query fails — mirrors the
- /// module cache's `FALLBACK_TOTAL_RAM_BYTES`, yielding a mid-range budget.
--const SUMMARY_CACHE_FALLBACK_TOTAL_RAM_BYTES: usize = 1024 * 1024 * 1024;
-+pub(crate) const SUMMARY_CACHE_FALLBACK_TOTAL_RAM_BYTES: usize = 1024 * 1024 * 1024;
- 
- /// Fraction of the memory the node may use that ALL summary and delta caches
- /// together may declare. An eighth leaves the other seven eighths for the module
-@@ -2036,6 +2020,9 @@ pub struct Executor<R = Runtime, S: StateStorage = Storage> {
-     /// registrations, and is refused for a client with no user token. Set by the
-     /// constructors that read the node config.
-     hosted_mode: bool,
-+    /// Resident memory profile of the node owning this executor (`Desktop` vs
-+    /// `Server`), set by constructors that read `Config`.
-+    memory_profile: crate::config::MemoryProfile,
-     /// Tracks contracts that are being initialized and operations queued for them
-     init_tracker: ContractInitTracker,
- 
-@@ -2139,6 +2126,7 @@ where
-             subscriber_summaries: HashMap::default(),
-             delegate_origin_ids: HashMap::default(),
-             hosted_mode: false,
-+            memory_profile: crate::config::MemoryProfile::Server,
-             init_tracker: ContractInitTracker::new(),
-             op_manager,
-             shared_notifications: None,
-@@ -2265,6 +2253,15 @@ where
-     > {
-         const MAX_MEM_CACHE: u32 = 10_000_000;
- 
-+        #[cfg(feature = "redb")]
-+        let db = Storage::new_with_memory_limit(
-+            &config.db_dir(),
-+            config.effective_memory_limit_bytes(
-+                crate::contract::storages::redb::PAGE_CACHE_FALLBACK_TOTAL_RAM_BYTES,
-+            ),
-+        )
-+        .await?;
-+        #[cfg(all(feature = "sqlite", not(feature = "redb")))]
-         let db = Storage::new(&config.db_dir()).await?;
-         let state_store = StateStore::new(db.clone(), MAX_MEM_CACHE).unwr
-```
-
-**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +77/-1)
-```diff
-@@ -275,6 +275,10 @@ fn synthetic_key(instance_id: ContractInstanceId) -> ContractKey {
- // ============================================================================
- 
- impl ContractExecutor for Executor<Runtime> {
-+    fn memory_profile(&self) -> crate::config::MemoryProfile {
-+        self.memory_profile
-+    }
-+
-     fn lookup_key(&self, instance_id: &ContractInstanceId) -> Option<ContractKey> {
-         self.bridged_lookup_key(instance_id)
-     }
-@@ -464,10 +468,43 @@ impl Executor<Runtime> {
-     ) -> anyhow::Result<Self> {
-         let (contract_store, delegate_store, secret_store, state_store) =
-             Self::get_stores(&config).await?;
--        let mut rt = Runtime::build(contract_store, delegate_store, secret_store, false).unwrap();
-+        let store_arena_budget = crate::wasm_runtime::store_arena_budget_for(
-+            config.effective_memory_limit_bytes(
-+                crate::wasm_runtime::STORE_ARENA_FALLBACK_TOTAL_RAM_BYTES,
-+            ),
-+            1,
-+        );
-+        let runtime_config = RuntimeConfig {
-+            module_cache_budget_bytes: config.module_cache_budget_bytes,
-+            store_arena_budget_bytes: Some(store_arena_budget),
-+            delegate_context_memory_limit_bytes: Some(config.effective_memory_limit_bytes(
-+                crate::wasm_runtime::DELEGATE_CONTEXT_FALLBACK_TOTAL_RAM_BYTES,
-+            )),
-+            ..RuntimeConfig::default()
-+        };
-+        let mut rt = Runtime::build_with_config(
-+            contract_store,
-+            delegate_store,
-+            secret_store,
-+            false,
-+            runtime_config,
-+        )?;
-         // Backs the read-only `local_contract_state` delegate host function.
-         rt.set_state_store_db(state_store.storage());
-         let hosted_mode = config.ws_api.hosted_mode;
-+        let memory_profile = config.memory_profile();
-+        let effective_ram =
-+            config.effective_memory_limit_bytes(super::SUMMARY_CACHE_FALLBACK_TOTAL_RAM_BYTES);
-+        let (summary_gauges, delta_gauges) = match op_manager.as_ref() {
-+            Some(om) => {
-+                let metrics = om.ring.contract_exec_metrics();
-+                (
-+                    Some(metrics.summary_cache_gauges().clone()),
-+                    Some(metrics.delta_cache_gauges().clone()),
-+                )
-+            }
-+            None => (None, None),
-+        };
-         let mut executor = Executor::new(
-             state_store,
-             move || {
-@@ -481,7 +518,20 @@ impl Executor<Runtime> {
-             op_manager,
-         )
-         .await?;
-+        executor.set_shared_fast_path_caches(
-+            super::new_summary_cache(
-+                super::summary_budget_for(effective_ram, 1),
-+                super::summary_budget_for(effective_ram, 1),
-+                summary_gauges,
-+            ),
-+            super::new_delta_cache(
-+                super::delta_budget_for(effective_ram, 1),
-+                super::delta_budget_for(effective_ram, 1),
-+                delta_gauges,
-+            ),
-+        );
-         executor.hosted_mode = hosted_mode;
-+        executor.memory_profile = memory_profile;
-         Ok(executor)
+@@ -853,6 +853,22 @@ pub(crate) mod driver_test_support {
+         store_delays().insert(id.to_string(), delay);
      }
  
-@@ -506,6 +556,7 @@ impl Executor<Runtime> {
-         inherited_origins: crate::wasm_runtime::SharedInheritedOrigins,
-         shared_backend: Option<BackendEngine>,
-         shared_stores: SharedStores,
-+        pool_size: NonZeroUsize,
-     ) -> anyhow::Result<Self> {
-         let db = shared_state_store.storage();
-         // Pool executors all share ONE contract instance index (#4218), so a
-@@ -546,9 +597,16 @@ impl Executor<Runtime> {
-                 config.max_hosting_disk,
-             )
-         });
-+        let store_arena_budget = crate::wasm_runtime::store_arena_budget_for(
-+            config.effective_memory_limit_bytes(
-+                crate::wasm_runtime::STORE_ARENA_FALLBACK_TOTAL_RAM_BYTES,
-+            ),
-+            pool_size.get(),
-+        );
-         let runtime_config = RuntimeConfig {
-             offload_compilation: production_offload_compilation(),
-             module_cache_budget_bytes: config.module_cache_budget_bytes,
-+            store_arena_budget_bytes: Some(store_arena_budget),
-             // Relocate the wasmtime compile cache onto the data-dir mount and
-             // pin its soft-size limit (#4683) so it lives on the mount whose
-             // free space sizes the disk budget and is measurable as freenet's
-@@ -607,6 +665,7 @@ impl Executor<Runtime> {
-         )
-         .await?;
-         executor.hosted_mode = config.ws_api.hosted_mode;
-+        executor.memory_profile = config.memory_profile();
-         Ok(executor)
-     }
- 
-@@ -1547,6 +1606,23 @@ mod executor_pin_tests {
-             body.contains("module_cache_budget_bytes: config.module_cache_budget_bytes"),
-             "must thread the operator-configured byte budget into the runtime config"
-         );
-+        let live_code = crate::contract::source_pin_util::strip_comments(bo
-```
-
-**File**: `crates/core/src/contract/executor/runtime/pool.rs` (modified, +31/-9)
-```diff
-@@ -282,6 +282,10 @@ struct ExecutorFactory {
-     shared_delta_cache: super::SharedDeltaCache,
-     /// Sender for delegate notifications (cloned into each executor and replacements).
-     delegate_notification_tx: super::DelegateNotificationSender,
-+    /// Actual pool size this factory builds executors for, so replacement
-+    /// executors divide the Store arena envelope by the same divisor as the
-+    /// initial pool workers.
-+    pool_size: NonZeroUsize,
- }
- 
- impl ExecutorFactory {
-@@ -320,6 +324,7 @@ impl ExecutorFactory {
-             self.shared_inherited_origins.clone(),
-             Some(self.shared_backend_engine.clone()),
-             stores,
-+            self.pool_size,
-         )
-         .await?;
-         executor.set_shared_notifications(
-@@ -814,7 +819,12 @@ impl RuntimePool {
-         }));
-         // Shared delegate-context cache so a prompt round-trip routed to a
-         // different pool executor still finds its `ctx.write()` blob.
--        let shared_delegate_contexts = crate::wasm_runtime::new_delegate_context_cache();
-+        let shared_delegate_contexts =
-+            crate::wasm_runtime::new_delegate_context_cache_with_memory_limit(
-+                config.effective_memory_limit_bytes(
-+                    crate::wasm_runtime::DELEGATE_CONTEXT_FALLBACK_TOTAL_RAM_BYTES,
-+                ),
-+            );
-         // One created-delegate count for this node, shared by every executor:
-         // the limit it enforces is per node, so a delegate created via one
-         // executor must draw down the same budget every other executor checks.
-@@ -841,14 +851,16 @@ impl RuntimePool {
-         // aggregate could hold it. Occupancy is published into the node's
-         // contract-exec metrics (`router_snapshot`).
-         let exec_metrics = op_manager.ring.contract_exec_metrics();
-+        let effective_ram =
-+            config.effective_memory_limit_bytes(super::SUMMARY_CACHE_FALLBACK_TOTAL_RAM_BYTES);
-         let shared_summary_cache = super::new_summary_cache(
--            super::pool_summary_cache_budget_bytes(pool_size_usize),
--            super::per_executor_summary_cache_budget_bytes(pool_size_usize),
-+            super::pool_summary_budget_for(effective_ram, pool_size_usize),
-+            super::summary_budget_for(effective_ram, pool_size_usize),
-             Some(exec_metrics.summary_cache_gauges().clone()),
-         );
-         let shared_delta_cache = super::new_delta_cache(
--            super::pool_delta_cache_budget_bytes(pool_size_usize),
--            super::per_executor_delta_cache_budget_bytes(pool_size_usize),
-+            super::pool_delta_budget_for(effective_ram, pool_size_usize),
-+            super::delta_budget_for(effective_ram, pool_size_usize),
-             Some(exec_metrics.delta_cache_gauges().clone()),
-         );
- 
-@@ -867,6 +879,7 @@ impl RuntimePool {
-             shared_inherited_origins.clone(),
-             None, // No shared backend yet — this executor creates the engine
-             shared_stores.clone(),
-+            pool_size,
-         )
-         .await?;
-         let shared_backend_engine = first_executor.runtime.clone_backend_engine();
-@@ -894,6 +907,7 @@ impl RuntimePool {
-                 shared_inherited_origins.clone(),
-                 Some(shared_backend_engine.clone()),
-                 shared_stores.clone(),
-+                pool_size,
-             )
-             .await?;
- 
-@@ -986,6 +1000,7 @@ impl RuntimePool {
-             shared_summary_cache: shared_summary_cache.clone(),
-             shared_delta_cache: shared_delta_cache.clone(),
-             delegate_notification_tx: delegate_notification_tx.clone(),
-+            pool_size,
-         };
-         let delegate_runner = Arc::new(PooledDelegateRunner {
-             executor: tokio::sync::Mutex::new(factory.create_delegate_executor().await?),
-@@ -1251,6 +1266,10 @@ impl RuntimePool {
- }
- 
- impl ContractExecutor for RuntimePool {
-+    fn memory_profile(&self) -> crate::config::MemoryProfile {
-+        self.config.memory_profile()
++    fn get_delays() -> &'static dashmap::DashMap<String, std::time::Duration> {
++        static DELAYS: std::sync::OnceLock<dashmap::DashMap<String, std::time::Duration>> =
++            std::sync::OnceLock::new();
++        DELAYS.get_or_init(dashmap::DashMap::new)
 +    }
 +
-     /// Forward the pending-reclamation registration to the ring's retry
-     /// queue. See `Ring::pending_reclamation_add` and the
-     /// `pending_reclamation` field docs on `HostingManager`. Called by
-@@ -2677,18 +2696,21 @@ mod tests {
-         let delta_budget =
-             super::super::lock_fast_path_cache(&pool.delegate_runner.factory.shared_delta_cache)
-                 .byte_budget();
-+        let effective_ram = pool
-+            .config
-+            .effective_memory_limit_bytes(super::super::SUMMARY_CACHE_FALLBACK_TOTAL_RAM_BYTES);
-         assert_eq!(
-             summary_budget,
--            super::super::pool_summary_cache_budget_bytes(POOL)
-+            super::super::pool_summary_budget_for(effective_ram, POOL)
-         );
-         assert_eq!(
-             delta_budget,
--            super::super::pool_delta_cache_budget_bytes(POOL)
-+            super::super::pool_delta_budget_for(effective_ram, POOL)
-         );
-         // The 
-```
-
-**File**: `crates/core/src/contract/handler.rs` (modified, +11/-10)
-```diff
-@@ -98,12 +98,17 @@ impl ContractHandler for NetworkContractHandler {
-     where
-         Self: Sized + 'static,
-     {
--        // One shared source (`config::runtime_pool_size`) so the per-worker cache
--        // budgets, which must divide by this to stay within the node's memory
--        // limit, can never disagree with the pool actually created (#5268).
--        let pool_size = crate::config::runtime_pool_size();
--
--        tracing::info!(pool_size = %pool_size, "Creating RuntimePool");
-+        // One shared source (`Config::runtime_pool_size`) so desktop peers use
-+        // the smaller desktop pool cap while gateways/hosted servers keep full
-+        // parallelism, and per-worker Store arenas divide by the exact same
-+        // pool size (#5268).
-+        let pool_size = config.runtime_pool_size();
-+
-+        tracing::info!(
-+            pool_size = %pool_size,
-+            memory_profile = ?config.memory_profile(),
-+            "Creating RuntimePool"
-+        );
- 
-         let executor = RuntimePool::new(config.clone(), op_manager.clone(), pool_size).await?;
- 
-@@ -128,10 +133,6 @@ impl ContractHandler for NetworkContractHandler {
-             config.hosting_disk_pct,
-             config.max_hosting_disk,
-         );
--        // Share of the memory limit hosted contracts may hold in RAM (#5647).
--        op_manager
--            .ring
--            .configure_resident_overhead_mem_share(config.hosting_mem_share);
-         // Hydrate broken-invariants flags from the same backing store so a
-         // node that previously detected a non-idempotent contract doesn't
-         // re-engage its broadcast storm after restart.
-```
-
----
-
-### Incident Patch 3: `7d7605b3` (2026-12-03)
-**Commit Message**: fix(hosting): raise idle-TTL to 7d, require 6h co-host stability, add 15d netcheck window (#6528)
-
-**File**: `.github/workflows/netcheck-nightly.yml` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ name: Netcheck (Nightly)
- #           WebSocket API, records the PUTs in the retention manifest that
- #           lives there, and hands the run over as an artifact.
- #   get     (GitHub-hosted) boots a fresh ephemeral peer that joins through
--#           gw2 and GETs this run's contracts plus the 24h/48h/7d retention
-+#           gw2 and GETs this run's contracts plus the 24h/48h/7d/15d retention
- #           targets named in the handoff.
- #   publish (self-hosted) sends the report to the collector on the gateway
- #           host's loopback.
-```
-
-**File**: `crates/core/src/node/background_task_monitor.rs` (modified, +21/-0)
-```diff
-@@ -193,6 +193,27 @@ impl BackgroundTaskMonitor {
-         self.inner.lock().iter().map(|task| task.name).collect()
-     }
- 
-+    /// Abort every background task registered with this monitor (including any
-+    /// registered via a [`LateRegistrar`]). Used by paused-time unit tests so
-+    /// advancing virtual time by days does not trigger burst ticks or background
-+    /// maintenance prunes on detached tasks.
-+    #[cfg(test)]
-+    pub fn abort_all(&self) {
-+        let tasks = std::mem::take(&mut *self.inner.lock());
-+        for task in tasks {
-+            task.handle.abort();
-+        }
-+        let aborts = {
-+            let mut late = self.late.aborts.lock();
-+            late.0 = true;
-+            std::mem::take(&mut late.1)
-+        };
-+        for abort in aborts {
-+            abort.abort();
-+        }
-+        self.late.pending.lock().clear();
++    /// The stub of node `id` takes `delay` to answer a local `GetQuery`.
++    pub(crate) fn slow_gets(id: &str, delay: std::time::Duration) {
++        get_delays().insert(id.to_string(), delay);
 +    }
 +
-     /// Whether `wait_for_any_exit` has drained this monitor, so a new
-     /// registration would not be monitored.
-     #[cfg_attr(not(test), allow(dead_code))]
-```
-
-**File**: `crates/core/src/node/network_status.rs` (modified, +4/-0)
-```diff
-@@ -2583,6 +2583,10 @@ pub struct HostingSnapshot {
-     /// active at decision time (#5325); may overlap with
-     /// `budget_evictions_total`.
-     pub resident_overhead_evictions_total: u64,
-+    /// Monotonic count of proactive idle-TTL evictions: zero-subscriber
-+    /// contracts idle for at least 7 days with at least 2 stable (>= 6h
-+    /// connected) strictly closer co-hosts confirmed across a heartbeat window.
-+    pub idle_ttl_evictions_total: u64,
- }
- 
- /// One hosted contract's demand-driven eviction row for the dashboard.
-```
-
-**File**: `crates/core/src/node/op_state_manager.rs` (modified, +8/-2)
-```diff
-@@ -930,7 +930,10 @@ impl OpManager {
-         ));
- 
-         // Start background sweep task for interest expiration
--        crate::ring::interest::InterestManager::start_sweep_task(interest_manager.clone());
-+        task_monitor.register(
-+            "interest_sweep",
-+            crate::ring::interest::InterestManager::start_sweep_task(interest_manager.clone()),
-+        );
- 
-         // Extract streaming config from NodeConfig
-         let streaming_threshold = config.config.network_api.streaming_threshold;
-@@ -942,7 +945,10 @@ impl OpManager {
- 
-         // Create orphan stream registry and start GC task
-         let orphan_stream_registry = Arc::new(OrphanStreamRegistry::new());
--        OrphanStreamRegistry::start_gc_task(orphan_stream_registry.clone());
-+        task_monitor.register(
-+            "orphan_stream_gc",
-+            OrphanStreamRegistry::start_gc_task(orphan_stream_registry.clone()),
-+        );
- 
-         // Bounded periodic UPDATE-propagation summary emitter (#4281). The
-         // background task drains the per-contract counters and logs a single
-```
-
-**File**: `crates/core/src/operations/orphan_streams.rs` (modified, +2/-2)
-```diff
-@@ -531,10 +531,10 @@ impl OrphanStreamRegistry {
-     /// that were never claimed. Should be called once after the registry is created.
-     ///
-     /// The task runs every 5 seconds and removes streams older than `ORPHAN_STREAM_TIMEOUT`.
--    pub fn start_gc_task(registry: std::sync::Arc<Self>) {
-+    pub fn start_gc_task(registry: std::sync::Arc<Self>) -> tokio::task::JoinHandle<()> {
-         use crate::config::GlobalExecutor;
- 
--        GlobalExecutor::spawn(Self::gc_task(registry));
-+        GlobalExecutor::spawn(Self::gc_task(registry))
-     }
- 
-     /// Background task to periodically garbage collect expired orphan streams.
-```
-
-**File**: `crates/core/src/ring.rs` (modified, +224/-5)
-```diff
-@@ -5784,6 +5784,7 @@ impl Ring {
-             resident_overhead_budget_bytes: stats.resident_overhead_budget_bytes,
-             resident_overhead_bytes: stats.resident_overhead_bytes,
-             resident_overhead_evictions_total: stats.resident_overhead_evictions_total,
-+            idle_ttl_evictions_total: stats.idle_ttl_evictions_total,
-         }
-     }
- 
-@@ -6348,7 +6349,11 @@ impl Ring {
-                 let Some(op_manager) = self.upgrade_op_manager() else {
-                     return std::collections::HashSet::new();
-                 };
--                let connected_peers = self.connection_manager.connected_peer_locations_and_keys();
-+                let connected_peers = self
-+                    .connection_manager
-+                    .connected_peer_locations_and_keys_min_age(
-+                        hosting::MIN_CO_HOST_CONNECTION_AGE_FOR_IDLE_EVICTION,
-+                    );
-                 op_manager
-                     .neighbor_hosting
-                     .contracts_with_closer_co_host_quorum(
-@@ -11804,6 +11809,16 @@ mod cost_pressure_seam_tests {
-     /// A real `OpManager` whose ring has been attached the production way
-     /// (`Ring::attach_op_manager`), for the #5647/#5781 wiring tests.
-     async fn attached_op_manager(id: &str) -> std::sync::Arc<crate::node::OpManager> {
-+        let (op_manager, _task_monitor) = attached_op_manager_with_monitor(id).await;
-+        op_manager
++    /// Clear any configured `GetQuery` delay on node `id`.
++    pub(crate) fn clear_slow_gets(id: &str) {
++        get_delays().remove(id);
 +    }
 +
-+    async fn attached_op_manager_with_monitor(
-+        id: &str,
-+    ) -> (
-+        std::sync::Arc<crate::node::OpManager>,
-+        crate::node::background_task_monitor::BackgroundTaskMonitor,
-+    ) {
-         let config_args = crate::config::ConfigArgs {
-             id: Some(id.to_string()),
-             mode: Some(crate::contract::OperationMode::Local),
-@@ -11832,6 +11847,17 @@ mod cost_pressure_seam_tests {
-             .expect("build OpManager"),
-         );
-         op_manager.ring.attach_op_manager(&op_manager);
-+        (op_manager, task_monitor)
-+    }
-+
-+    /// Variant of [`attached_op_manager`] for `#[tokio::test(start_paused = true)]`
-+    /// tests that advance virtual time by days: aborts all spawned background
-+    /// tasks immediately (before any yield) so detached periodic loops cannot
-+    /// burst-tick, mutate `GlobalRng`, or prune synthetic test connections.
-+    async fn attached_op_manager_quiet(id: &str) -> std::sync::Arc<crate::node::OpManager> {
-+        let (op_manager, task_monitor) = attached_op_manager_with_monitor(id).await;
-+        op_manager.ring.trigger_shutdown();
-+        task_monitor.abort_all();
-         op_manager
-     }
- 
-@@ -11997,7 +12023,7 @@ mod cost_pressure_seam_tests {
-         use crate::ring::Location;
-         use crate::transport::TransportPublicKey;
- 
--        let op_manager = attached_op_manager("idle-ttl-sweep-e2e").await;
-+        let op_manager = attached_op_manager_quiet("idle-ttl-sweep-e2e").await;
-         let key_shed = wiring_key(101);
-         let key_farther_only = wiring_key(102);
-         let key_one_closer = wiring_key(103);
-@@ -12089,13 +12115,25 @@ mod cost_pressure_seam_tests {
-                     .add_connection(loc, addr, pk, false)
-             );
-         }
--        // Verify connected_peer_locations_and_keys excludes self and deduplicates.
-+        // Verify connected_peer_locations_and_keys_min_age returns all 5 peers
-+        // at min_age=0 and filters out newly connected peers until min_age
-+        // elapses (self-exclusion and deduplication are tested directly in
-+        // `connection_manager::tests`).
-         let snap = op_manager
-             .ring
-             .connection_manager
--            .connected_peer_locations_and_keys();
-+            .connected_peer_locations_and_keys_min_age(Duration::ZERO);
-         assert_eq!(snap.len(), 5);
--        assert!(snap.iter().all(|(_, pk)| pk != own_pk.as_ref()));
-+        assert!(
-+            op_manager
-+                .ring
-+                .connection_manager
-+                .connected_peer_locations_and_keys_min_age(
-+                    crate::ring::hosting::MIN_CO_HOST_CONNECTION_AGE_FOR_IDLE_EVICTION,
-+                )
-+                .is_empty(),
-+            "freshly connected peers must not satisfy MIN_CO_HOST_CONNECTION_AGE_FOR_IDLE_EVICTION"
-+        );
- 
-         let _ = op_manager.neighbor_hosting.handle_message(
-             &pk_c1,
-@@ -12180,6 +12218,187 @@ mod cost_pressure_seam_tests {
-                 .idle_ttl_evictions_total,
-             1
-         );
-+        assert_eq!(
-+            op_manager
-+                .ring
-+                .dashboard_hosting_snapshot()
-+                .idle_ttl_evictions_total,
-+            1,
-+            "local dashboard HostingSnapshot must surface idle_ttl_evictions_total"
-+        );
-+    }
-+
-+    #[tokio::test(start_paused = true)]
-+    async fn sweep_expired_hosting_ignores_transient_closer_co_hosts_below_min_connection_age() {
-+        use std::net::{IpAddr, Ipv4Addr, SocketAddr};
-+        us
-```
-
-**File**: `crates/core/src/ring/connection.rs` (modified, +14/-1)
-```diff
-@@ -5,9 +5,14 @@ use super::PeerKeyLocation;
- #[derive(Clone, Debug)]
- pub struct Connection {
-     pub(crate) location: PeerKeyLocation,
--    /// Timestamp when this connection was established.
-+    /// Timestamp when this connection was established (tokio clock).
-     /// Used to calculate connection duration for disconnect events.
-     pub(crate) connected_at: Instant,
-+    /// Timestamp when this connection was established on the hosting clock
-+    /// (`ConnectionManager::hosting_time_source`). Matches `connected_at` in
-+    /// production and advances in lockstep with `HostingManager` under
-+    /// `NodeConfig::hosting_time_source_override` simulations.
-+    pub(crate) connected_at_hosting: Instant,
-     /// The peer's per-address wire-byte totals `(sent, received)` when this
-     /// connection joined the ring, so the disconnect event can report this
-     /// connection's bytes rather than the address's lifetime totals (which
-@@ -21,14 +26,22 @@ pub struct Connection {
- 
- impl Connection {
-     /// Creates a new connection with the current timestamp.
-+    #[cfg(test)]
-     pub fn new(location: PeerKeyLocation) -> Self {
-+        let now = Instant::now();
-+        Self::new_with_hosting_now(location, now)
-+    }
-+
-+    /// Creates a new connection with an explicit hosting-clock timestamp.
-+    pub(crate) fn new_with_hosting_now(location: PeerKeyLocation, hosting_now: Instant) -> Self {
-         let bytes_at_connect = location
-             .socket_addr()
-             .and_then(|addr| crate::transport::TRANSPORT_METRICS.connection_peer_bytes(addr))
-             .unwrap_or((0, 0));
-         Self {
-             location,
-             connected_at: Instant::now(),
-+            connected_at_hosting: hosting_now,
-             bytes_at_connect,
-         }
-     }
-```
-
-**File**: `crates/core/src/ring/connection_manager.rs` (modified, +222/-14)
-```diff
-@@ -514,6 +514,10 @@ pub(crate) struct ConnectionManager {
-     pub(super) location_for_peer: Arc<RwLock<BTreeMap<SocketAddr, Location>>>,
-     pub(super) topology_manager: Arc<RwLock<TopologyManager>>,
-     connections_by_location: Arc<RwLock<BTreeMap<Location, Vec<Connection>>>>,
-+    /// Clock used to stamp and evaluate connection age for idle-TTL co-host
-+    /// stability. Matches `HostingManager`'s time source (real tokio clock in
-+    /// production, or `NodeConfig::hosting_time_source_override` in simulations).
-+    hosting_time_source: crate::util::time_source::DynTimeSource,
-     /// Interim connections ongoing handshake or successfully open connections
-     /// Is important to keep track of this so no more connections are accepted prematurely.
-     own_location: Arc<AtomicU64>,
-@@ -848,6 +852,9 @@ impl ConnectionManager {
-         cm.code_hash_first_floor_override = config.code_hash_first_floor_override;
-         cm.plumtree_floor_override = config.plumtree_floor_override;
-         cm.stream_delta_floor_override = config.stream_delta_floor_override;
-+        if let Some(ts) = &config.hosting_time_source_override {
-+            cm.hosting_time_source = ts.clone();
-+        }
-         cm
-     }
- 
-@@ -873,6 +880,7 @@ impl ConnectionManager {
- 
-         Self {
-             connections_by_location: Arc::new(RwLock::new(BTreeMap::new())),
-+            hosting_time_source: Arc::new(crate::util::time_source::InstantTimeSrc::new()),
-             location_for_peer: Arc::new(RwLock::new(BTreeMap::new())),
-             pending_reservations: Arc::new(RwLock::new(BTreeMap::new())),
-             topology_manager,
-@@ -2948,7 +2956,7 @@ impl ConnectionManager {
-             // removal before the count-check is what makes the ceiling hold on the
-             // relocation path too — otherwise a `previous_location`-Some insert
-             // skipped the cap entirely and could overshoot under concurrent adds.
--            let mut removed_established = false;
-+            let mut removed_established: Option<(Location, Connection)> = None;
-             if let Some(prev_loc) = previous_location {
-                 tracing::debug!(
-                     addr = %addr,
-@@ -2961,8 +2969,8 @@ impl ConnectionManager {
-                         .iter()
-                         .position(|c| c.location.socket_addr() == Some(addr))
-                     {
--                        prev_list.swap_remove(pos);
--                        removed_established = true;
-+                        let prev_conn = prev_list.swap_remove(pos);
-+                        removed_established = Some((prev_loc, prev_conn));
+     /// The provenance of every store the stub of node `id` was asked for, in order.
+     pub(crate) fn put_origins(id: &str) -> Vec<crate::contract::PutOrigin> {
+         put_origin_log()
+@@ -1119,6 +1135,10 @@ pub(crate) mod driver_test_support {
+                             .await;
                      }
-                     if prev_list.is_empty() {
-                         cbl.remove(&prev_loc);
-@@ -2974,7 +2982,7 @@ impl ConnectionManager {
-             // not already an established ring connection) must respect the cap; a
-             // true relocation (net-zero) does not change the count and is exempt.
-             let current: usize = cbl.values().map(|conns| conns.len()).sum();
--            if !removed_established && current >= self.max_connections {
-+            if removed_established.is_none() && current >= self.max_connections {
-                 // Admit a strictly-closer per-side nearest (tighten OR fill) within
-                 // the over-cap ceiling; the over-max prune sheds a non-lattice long
-                 // link next tick and the superseded former-nearest demotes into the
-@@ -3008,9 +3016,24 @@ impl ConnectionManager {
-                 }
-             }
+                     ContractHandlerEvent::GetQuery { instance_id, .. } => {
++                        let delay = get_delays().get(&node_id).map(|d| *d);
++                        if let Some(delay) = delay {
++                            tokio::time::sleep(delay).await;
++                        }
+                         let stored = handler_store
+                             .lock()
+                             .clone()
+```
+
+**File**: `docs/architecture/transport/design/streaming-infrastructure.md` (modified, +1/-1)
+```diff
+@@ -240,7 +240,7 @@ registration could each miss the other and strand the stream until
  
--            cbl.entry(loc)
--                .or_default()
--                .push(Connection::new(PeerKeyLocation::new(pub_key, addr)));
-+            let mut conn = Connection::new_with_hosting_now(
-+                PeerKeyLocation::new(pub_key, addr),
-+                self.hosting_time_source.now(),
+ **Key Constants:**
+ - `ORPHAN_STREAM_TIMEOUT`: 60 seconds - unclaimed streams are garbage collected
+-- `STREAM_CLAIM_TIMEOUT`: 60 seconds - timeout when waiting for stream
++- `STREAM_CLAIM_TIMEOUT`: 60 seconds - ceiling when waiting for a stream (GET relays and `FetchCode` cap individual claim waits to their remaining HTL-scaled `relay_deadline` or `FETCH_CODE_TIMEOUT`, #5829)
+ 
+ Both are 60s: on resource-constrained CI runners stream fragments can be delayed
+ significantly (concurrent WASM compilation, transport-level rate limiting, Docker
+```
+
+**File**: `docs/architecture/transport/rules-reference.md` (modified, +1/-1)
+```diff
+@@ -150,7 +150,7 @@ every take and after every sleep, and on every poll of the cwnd wait: at
+ PACED_WAIT_DEADLINE (5 s) the stream fails, stream-scoped, with its flight
+ released, and the fragment is not sent. The deadline also applies to the
+ first fragment, which the receiver does not time (its 5 s timer starts when
+-fragment #1 arrives; before that it waits up to STREAM_CLAIM_TIMEOUT, 60 s).
++fragment #1 arrives; before that it waits up to STREAM_CLAIM_TIMEOUT, 60 s, or less on GET relays/FetchCode capped by relay_deadline, #5829).
+ That is deliberate admission control: a stream that cannot get one slot in
+ 5 s fails fast and the operation retries elsewhere. The overload drop-off
+ has the same shape as 0.2.147 (the receiver's timeout) but fails fast.
+```
+
+---
+
+### Incident Patch 2: `02ef8c64` (2026-12-03)
+**Commit Message**: test(connect): fix intermittent failure in the relay dedup test (#6533)
+
+**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +18/-4)
+```diff
+@@ -6223,10 +6223,24 @@ mod driver_timing_tests {
+             fwd_msg,
+             NetMessage::V1(NetMessageV1::Connect(ConnectMsg::Request { .. }))
+         ));
+-        assert!(
+-            op_execution.try_recv().is_err(),
+-            "concurrent same-upstream retransmit must drop silently, not emit Rejected"
+-        );
++        // The winner may also accept the joiner itself (a random decision),
++        // which sends one `Response` upstream. Anything else is the duplicate
++        // leaking through.
++        for _ in 0..20 {
++            tokio::task::yield_now().await;
++        }
++        let mut responses = 0;
++        while let Ok((_, msg, target)) = op_execution.try_recv() {
++            assert!(
++                matches!(
++                    msg,
++                    NetMessage::V1(NetMessageV1::Connect(ConnectMsg::Response { .. }))
++                ) && target == Some(upstream),
++                "concurrent same-upstream retransmit must drop silently, got {msg:?}"
 +            );
-+            // Preserve accumulated connection age and byte baseline on an
-+            // idempotent re-add of the exact same (location, addr, pub_key)
-+            // peer (using exact `Location::cmp` to match BTreeMap / Distance),
-+            // while resetting age on a true ring relocation or peer key change.
-+            if let Some((prev_loc, prev_conn)) = removed_established {
-+                if prev_loc.cmp(&loc) == std::cmp::Ordering::Equal
-+                    && prev_conn.location.pub_key() == conn.location.pub_key()
-+                {
-+                    conn.connected_at = prev_conn.connected_at;
-+                    conn.connected_at_hosting = prev_conn.connected_at_hosting;
-+                    conn.bytes_at_connect = prev_conn.bytes_at_connect;
-+                }
-+            }
-+            cbl.entry(loc).or_default().push(conn);
++            responses += 1;
++        }
++        assert!(responses <= 1, "the joiner was accepted twice");
  
-             // Count AFTER the insert, still under the same write guard. Because the
-             // count-check above and this insert are now atomic, the ceiling holds
-@@ -3196,7 +3219,18 @@ impl ConnectionManager {
-             .write()
-             .entry(loc)
-             .or_
+         drop(reply_tx);
+         for _ in 0..50 {
+```
+
+---
+
+### Incident Patch 3: `467b8673` (2026-12-03)
+**Commit Message**: fix(secrets): refuse to overwrite a secret blob that does not authenticate (#6367)
+
+**File**: `crates/core/src/node/resource_metrics.rs` (modified, +6/-0)
+```diff
+@@ -77,6 +77,9 @@ pub(crate) struct ResourceUtilization {
+     pub secrets_kek_mismatch: bool,
+     /// Cumulative delegate secret changes refused because of that mismatch.
+     pub secret_writes_refused_kek_mismatch: u64,
++    /// Cumulative secret writes refused because the blob already at the key
++    /// does not authenticate (#6323); the data is kept, so it is not lost.
++    pub secret_overwrites_refused_unauthenticated: u64,
+ }
+ 
+ impl ResourceUtilization {
+@@ -117,6 +120,8 @@ fn sample_from(
+         secret_delegates_with_failures: secret_failures.delegates_affected(),
+         secrets_kek_mismatch: crate::wasm_runtime::kek_mismatch_detected(),
+         secret_writes_refused_kek_mismatch: crate::wasm_runtime::refused_under_kek_mismatch(),
++        secret_overwrites_refused_unauthenticated:
++            crate::wasm_runtime::refused_unauthenticated_overwrites(),
+     }
+ }
+ 
+@@ -290,6 +295,7 @@ mod tests {
+             "secret_delegates_with_failures",
+             "secrets_kek_mismatch",
+             "secret_writes_refused_kek_mismatch",
++            "secret_overwrites_refused_unauthenticated",
+         ] {
+             assert!(obj.contains_key(key), "telemetry value missing key `{key}`");
+         }
+```
+
+**File**: `crates/core/src/tracing/telemetry.rs` (modified, +1/-0)
+```diff
+@@ -6742,6 +6742,7 @@ mod tests {
+             "secret_delegates_with_failures",
+             "secrets_kek_mismatch",
+             "secret_writes_refused_kek_mismatch",
++            "secret_overwrites_refused_unauthenticated",
+         ] {
+             assert!(obj.contains_key(key), "event_data missing key `{key}`");
+         }
+```
+
+**File**: `crates/core/src/wasm_runtime.rs` (modified, +1/-1)
+```diff
+@@ -25,8 +25,8 @@ pub(crate) use secrets_store::kek_check::kek_mismatch_detected;
+ #[cfg(test)]
+ pub(crate) use secrets_store::read_failures::FailureKind;
+ pub(crate) use secrets_store::read_failures::{SECRET_READ_FAILURES, SecretReadFailures};
+-pub(crate) use secrets_store::refused_under_kek_mismatch;
+ pub(crate) use secrets_store::sweep::create_owner_only;
++pub(crate) use secrets_store::{refused_unauthenticated_overwrites, refused_under_kek_mismatch};
+ pub(crate) mod simulation_runtime;
+ mod state_store;
+ #[cfg(all(test, feature = "wasmtime-backend"))]
+```
+
+**File**: `crates/core/src/wasm_runtime/native_api.rs` (modified, +224/-2)
+```diff
+@@ -2656,7 +2656,17 @@ pub(super) mod delegate_secrets {
+                 error_codes::ERR_STORAGE_FAILED
+             }
+             Err(e) => {
+-                tracing::error!("delegate set_secret failed: {e}");
++                // A refusal to replace a blob that does not authenticate
++                // (#6323) is already counted and logged, rate-limited, by the
++                // store; the guest sees the ordinary storage-failure code.
++                if !matches!(
++                    e.deref(),
++                    crate::wasm_runtime::RuntimeInnerError::SecretStoreError(
++                        SecretStoreError::ExistingBlobUnauthenticated(_)
++                    )
++                ) {
++                    tracing::error!("delegate set_secret failed: {e}");
++                }
+                 error_codes::ERR_STORAGE_FAILED
+             }
+         }
+@@ -3605,7 +3615,7 @@ mod secret_read_memo_tests {
+     use super::*;
+     use crate::contract::storages::Storage;
+     use crate::util::tests::get_temp_dir;
+-    use freenet_stdlib::prelude::CodeHash;
++    use freenet_stdlib::prelude::{CodeHash, Delegate, DelegateCode, Parameters};
+     use zeroize::Zeroizing;
+ 
+     /// Real stores on a temp dir, mirroring `delegate_api::tests::TestEnv`.
+@@ -3928,6 +3938,218 @@ mod secret_read_memo_tests {
+         assert_eq!((failures.auth_total(), failures.io_total()), (1, 0));
+     }
+ 
++    /// Run `run` as a guest would: with a real instance registered in the
++    /// process-global maps under a private id, `mem` as its linear memory
++    /// (pointer 0 is its first byte), and `f`'s stores behind the env.
++    fn as_guest<R>(f: &mut Fixture, id: i64, mem: &[u8], run: impl FnOnce() -> R) -> R {
++        use crate::wasm_runtime::runtime::{InstanceInfo, Key};
++        let dk = delegate_key();
++        // SAFETY: the env is moved into `DELEGATE_ENV` and removed again below,
++        // before `f` can be dropped by the caller.
++        let env = unsafe { env_of(f) };
++        MEM_ADDR.insert(
++            id,
++            InstanceInfo::new(mem.as_ptr() as i64, mem.len(), Key::Delegate(dk)),
++        );
++        DELEGATE_ENV.insert(id, DelegateEnvSlot::new(env));
++        CURRENT_DELEGATE_INSTANCE.with(|c| c.set(id));
++        let out = run();
++        CURRENT_DELEGATE_INSTANCE.with(|c| c.set(-1));
++        DELEGATE_ENV.remove(&id);
++        MEM_ADDR.remove(&id);
++        out
++    }
++
++    fn blob_path(f: &Fixture, id: &SecretsId) -> std::path::PathBuf {
++        f.secret_store
++            .scope_dir(&delegate_key(), &SecretScope::Local)
++            .join(id.encode())
++    }
++
++    /// Flip the last byte, so the header and length stay valid and only the
++    /// AEAD check rejects it. Returns the corrupted bytes.
++    fn corrupt(path: &std::path::Path) -> Vec<u8> {
++        let mut bytes = std::fs::read(path).unwrap();
++        let last = bytes.len() - 1;
++        bytes[last] ^= 0xff;
++        std::fs::write(path, &bytes).unwrap();
++        bytes
++    }
++
++    fn put(f: &mut Fixture, key: &[u8], value: &[u8]) {
++        f.secret_store
++            .store_secret(
++                &delegate_key(),
++                &SecretsId::new(key.to_vec()),
++                SecretScope::Local,
++                Zeroizing::new(value.to_vec()),
++            )
++            .unwrap();
++    }
++
++    /// Guest memory laid out as `key | value`.
++    fn kv_mem(key: &[u8], value: &[u8]) -> Vec<u8> {
++        [key, value].concat()
++    }
++
++    fn host_set(key: &[u8], value: &[u8]) -> i32 {
++        delegate_secrets::set_secret(0, key.len() as i32, key.len() as i64, value.len() as i32)
++    }
++
++    /// #6323 headline, through the host function a delegate calls: a set over
++    /// a blob that does not authenticate is refused with the ordinary
++    /// storage-failure code even though the key was never read in this call,
++    /// the bytes on disk are untouched, a read still reports "absent" without
++    /// failing the call, and the refusal is counted. Fails if the guard in
++    /// `SecretsStore::store_secret` is removed.
++    #[tokio::test]
++    async fn set_secret_host_fn_refuses_to_overwrite_an_undecryptable_blob() {
++        let mut f = fixture().await;
++        put(&mut f, b"vault-index", b"real data");
++        let path = blob_path(&f, &SecretsId::new(b"vault-index".to_vec()));
++        let corrupted = corrupt(&path);
++
++        let before = crate::wasm_runtime::secrets_store::refused_unauthenticated_overwrites();
++        let mem = kv_mem(b"vault-index", b"fresh empty index");
++        let (set, len, poisoned) = as_guest(&mut f, 0x6323_0001, &mem, || {
++            let set = host_set(b"vault-index", b"fresh empty index");
++            let len = delegate_secrets::get_secret_len(0, 11);
++            let poisoned = DELEGATE_ENV
++                .get(&0x6323_0001)
++                .map(|e| e.secret_reads_poisoned())
++                .unwrap_or(true);
++            (set, len, poisoned)
++        });
++
++        assert_eq!(set, error_codes:
+```
+
+**File**: `crates/core/src/wasm_runtime/secrets_store.rs` (modified, +2/-0)
+```diff
+@@ -59,8 +59,10 @@ pub use sweep::{
+     spawn_inactive_user_sweep, stamp_user_last_seen, wall_clock_unix_secs,
+ };
+ 
++#[allow(unused_imports)]
+ pub use store::{
+     ExportScopeError, ExportSecretEntry, MigrationReport, SecretStoreError, SecretsStore,
++    refused_unauthenticated_overwrites,
+ };
+ 
+ #[allow(unused_imports)]
+```
+
+**File**: `crates/core/src/wasm_runtime/secrets_store/store.rs` (modified, +126/-21)
+```diff
+@@ -113,6 +113,14 @@ pub enum SecretStoreError {
+     MissingCipher,
+     #[error("missing secret: {0}")]
+     MissingSecret(SecretsId),
++    /// A write was REFUSED because a blob already exists at the key and does
++    /// not authenticate (corruption, or a KEK or key mismatch), or could not
++    /// be read to find out (#6323). Reads of such a blob report the secret as
++    /// absent, so a delegate that initialises state on "absent" would
++    /// otherwise replace data that may still be recoverable. `remove_secret`
++    /// is the recovery path and is never refused for this reason.
++    #[error("refusing to overwrite an existing secret that does not authenticate: {0}")]
++    ExistingBlobUnauthenticated(SecretsId),
+     /// A Local-scope write or remove was REFUSED because the node KEK does not
+     /// match `secrets_dir/kek_check` (#6368): the secrets on disk were written
+     /// under a different KEK. Restore the right KEK, or run
+@@ -650,6 +658,14 @@ impl SecretsStore {
+     /// `secrets_index` table, blob layout). `SecretScope::User` writes under
+     /// `…/users/<user_id>/`, encrypts with a DEK derived solely from the
+     /// caller's `dek_secret`, and tracks the index in a SEPARATE ReDb table.
++    ///
++    /// # Errors
++    ///
++    /// Besides I/O, quota and index errors: [`SecretStoreError::KekMismatch`]
++    /// for any Local write while the node KEK is mismatched (#6368), and
++    /// [`SecretStoreError::ExistingBlobUnauthenticated`] when a blob already at
++    /// the key cannot be read or does not authenticate (#6323). Neither touches
++    /// the disk.
+     pub fn store_secret(
+         &mut self,
+         delegate: &DelegateKey,
+@@ -679,6 +695,22 @@ impl SecretsStore {
+         let scope_path = self.scope_dir(delegate, &scope);
+         let secret_file_path = scope_path.join(key.encode());
+         let secret_key = *key.hash();
++
++        // #6323: never replace a blob we cannot authenticate. A read of it
++        // reports "absent", so the writer may be acting on a belief the disk
++        // contradicts. Enforced here, per key and statelessly, so it holds even
++        // when the key was never read in this call. Checked before anything is
++        // written, snapshotted or counted. Only a file that does not exist is
++        // free to create; an unreadable one is refused too, since its contents
++        // are unknown. `remove_secret` is the way out.
++        match self.get_secret_in(delegate, key, &scope) {
++            Ok(_) | Err(SecretStoreError::MissingSecret(_)) => {}
++            Err(e) => {
++                note_refused_unauthenticated_overwrite(delegate, key, &e);
++                return Err(SecretStoreError::ExistingBlobUnauthenticated(key.clone()).into());
++            }
++        }
++
+         // DEK selection. Local: `cipher_for` derives via HKDF from the node
+         // KEK and caches on first call (a prior `register_delegate` has already
+         // pre-warmed the cache with that same derived DEK — never with the
+@@ -836,7 +868,9 @@ impl SecretsStore {
+         // (`active_plaintext_matches`): the snapshot would be a second,
+         // differently-nonced ciphertext for a value we already hold, so it
+         // buys no recovery and cannot be deduped away later. The check is
+-        // fail-safe — any doubt about what is on disk means we snapshot.
++        // fail-safe — any doubt about what is on disk means we snapshot. (A
++        // blob that does not authenticate or cannot be read never reaches here:
++        // the guard at the top refuses the write, #6323.)
+         let needs_snapshot = take_snapshots
+             && secret_file_path.exists()
+             && !self.active_plaintext_matches(&encryption, &secret_file_path, plaintext.as_slice());
+@@ -1267,7 +1301,18 @@ impl SecretsStore {
+         key: &SecretsId,
+         scope: SecretScope<'_>,
+     ) -> Result<Zeroizing<Vec<u8>>, SecretStoreError> {
+-        let secret_path = self.scope_dir(delegate, &scope).join(key.encode());
++        self.get_secret_in(delegate, key, &scope)
++    }
++
++    /// [`get_secret`](Self::get_secret) over a borrowed scope, so a caller that
++    /// still needs the scope afterwards (`store_secret`) can read first.
++    fn get_secret_in(
++        &self,
++        delegate: &DelegateKey,
++        key: &SecretsId,
++        scope: &SecretScope<'_>,
++    ) -> Result<Zeroizing<Vec<u8>>, SecretStoreError> {
++        let secret_path = self.scope_dir(delegate, scope).join(key.encode());
+         // Only a file that does not exist is a missing secret. Any other read
+         // failure (EIO, EACCES, EMFILE) must not look like absence: a delegate
+         // that acts on "missing" can overwrite real data after a transient
+@@ -1278,7 +1323,7 @@ impl SecretsStore {
+             _ => SecretStoreError::IO(e),
+         })?;
+ 
+-        match &scope {
++        match scope {
+             SecretScope::Local => {
+                 // Read path derives DEK on demand without caching (requires
+              
+```
+
+**File**: `docs/secrets-at-rest.md` (modified, +9/-4)
+```diff
+@@ -123,7 +123,10 @@ read one at a time.
+ | does not verify | unreadable entries, none fail | unverified |
+ 
+ Unverified changes nothing (as before #6368). An I/O error on the check file
+-never stops the node.
++never stops the node. Independently of all states, a write over a single secret
++blob that does not authenticate is always refused (#6323) and counted in
++`secret_overwrites_refused_unauthenticated`; once the KEK is confirmed right,
++`remove_secret` clears that one secret.
+ 
+ On a mismatch the node still runs, but every change to Local-scope delegate
+ secrets (write, remove, import, snapshot restore) is refused with a storage
+@@ -247,9 +250,11 @@ A snapshot is taken only when a write actually **changes** the secret's
+ plaintext. Re-writing a byte-identical value is a no-op for history: the
+ snapshot would be a second copy of a value already on disk, and since
+ every write draws a fresh AEAD nonce, that copy is a distinct ciphertext
+-no deduplication can reclaim later. Any uncertainty about the current
+-on-disk value (unreadable file, unexpected size, a blob that does not
+-decrypt) falls back to taking the snapshot.
++no deduplication can reclaim later. An existing blob that cannot be read or
++does not authenticate never gets this far: the write is refused before any
++snapshot is taken (#6323), and the blob stays where it is. For a blob that
++does authenticate, any remaining uncertainty in the unchanged-check
++(unexpected size, for instance) falls back to taking the snapshot.
+ 
+ Retained history per secret is bounded on three axes:
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6528** (2026-12-03): fix(hosting): raise idle-TTL to 7d, require 6h co-host stability, add 15d netcheck window (@sanity)
-- **PR #6527** (2026-12-03): perf(config): add desktop memory profile for non-gateway peers (@sanity)
-- **PR #6526** (2026-12-03): fix(ring): prevent ObservedAddress location drift while connected (@sanity)
-- **PR #6525** (2026-12-03): build(deps): move to zip 9.8.1 (@sanity)
-- **PR #6523** (2026-12-02): build(deps): batch safe dependency updates (@sanity)
-- **PR #6521** (2026-12-02): fix(telemetry): compute elapsed_ms from local monotonic start times (@sanity)
+- **PR #6544** (2026-12-03): perf(tracing): cap non_blocking log writer ring buffers (@sanity)
+- **PR #6534** (2026-12-03): fix(quic): refresh pipe progress on chunk arrival (#5643) (@sanity)
+- **PR #6533** (2026-12-03): test(connect): fix intermittent failure in the relay dedup test (@sanity)
+- **PR #6532** (2026-12-03): perf(wasm): park wasm-epoch-ticker thread when no guest is executing (@sanity)
+- **PR #6531** (2026-12-03): fix(get): scale relay GET timeout by HTL and bound FetchCode waits (@sanity)
+- **PR #6530** (2026-12-03): feat(secrets): detect a mismatched node KEK, with a confirmed reset (@sanity)
 
 ---
 
@@ -2913,47 +2357,41 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ring): prevent ObservedAddress location drift while connected
+## X. get): scale relay GET timeout by HTL and bound FetchCode waits
 
 **RULE**:
-When implementing operations in `crates/core/src/node/network_status.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e9f0456`: ring): prevent ObservedAddress location drift while connected. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ca35867b`: get): scale relay GET timeout by HTL and bound FetchCode waits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node/network_status.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    if simulated_node() {
-        return;
-    }
-    /// A simulated node's ring location stays out of the process singleton too.
-    #[test]
-    fn simulated_node_own_location_is_not_recorded() {
-        let _lock = lock_global_state_for_test();
-        let _scope = ScopedStatus::new();
-        init(31340, HashSet::new(), "test".to_string());
-        set_own_location(0.25);
-        crate::ring::topology_registry::set_current_network_name("status-isolation-loc");
-        set_own_location(0.75);
-        crate::ring::topology_registry::clear_current_network_name();
-        let snapshot = get_snapshot().expect("status initialized");
-        assert_eq!(snapshot.own_location, Some(0.25));
-    }
-
+    on this node does not. Exception on GET relays (#5829): GET relays bound
+    their forward and post-header resolution by an HTL-scaled `relay_deadline`
+    (`relay_get_round_trip_timeout`, 12 s..=57 s, 5 s per hop, 3 s below
+    `OPERATION_TTL`, with `GET_RELAY_MIN_FORWARD_BUDGET = 5 s` and
+    `FETCH_CODE_TIMEOUT = 10 s`). When a relay claim or `FetchCode` wait was
+    shortened below `GET_RELAY_MIN_FORWARD_BUDGET` or capped by
+    `relay_deadline`, skipped because the relay budget expired, or cancelled
+    by `relay_deadline` during relay-side assembly, the peer is not blamed.
+    The relay's failures after a successful claim label nothing, as before
+    #5657.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    on this node does not. The relay's failures after a successful claim
+    label nothing, as before #5657.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e9f0456` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ca35867b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T03:55:18.596Z",
+  "timestamp": "2026-12-03T07:54:35.355Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zvec-ai-zvec-grep-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zvec-ai-zvec-grep-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T03:55:18.596Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T07:54:35.355Z`  
 > **Learning ID**: `LEARN-EVO-zvec-ai-zvec-grep-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source**: github ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
-> **Source Version**: `92e9b797`  
+> **Source Version**: `ebe0f56f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T05:33:46.429Z  
+> **Timestamp**: 2026-12-03T07:54:16.401Z  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:33:46.424Z  
+> **Harvest Timestamp**: 2026-12-03T07:54:16.227Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1152,563 +1152,704 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `587240d3` (2026-12-01)
-**Commit Message**: fix(index): stop failing a file for records that name nothing (#465)
+### Incident Patch 1: `f579ea50` (2026-12-02)
+**Commit Message**: fix(search): deduplicate nested code entities in ranked results (#461)
 
-* fix(graph): stop nameless references from failing a file's graph write
+* fix(search): keep nested code entities from sharing result slots
 
-`ID or reference name is empty` rejects the whole file rather than the one
-edge, so two spellings that produce a zero-width name cost every entity of
-the file: `--graph` marked bitcoin's `src/bitcoin-cli.cpp` failed, with 0
-entities indexed.
+* fix(search): preserve enclosing evidence within the result cutoff
 
-Error recovery leaves a zero-width `type_identifier` where an initializer
-spells no type (`const std::optional<std::string>& rpcwallet = {}`), and a
-zero-width `identifier` where a declaration's declarator would be (a class
-head carrying an export macro, e.g. `class LEVELDB_EXPORT Iterator { … }`,
-keeps its body's statements in recovery). Both read as the type or the name
-and queue a reference spelled `""`.
+* refactor(search): isolate literal symbol detection
 
-Neither spelling names anything, so neither reports one: the construction
-stays unreported and the declarator binds no name.
+* fix(search): preserve nested match evidence and ranking
 
-* test(engine): pin the empty-reference-name fixtures for R1
+Match exact symbols against each query route. Keep the best covered source location for short previews and recompute file diversity after nested hits are removed. Exercise the public search paths and retain the storage outline and symbol checks.
 
-The four R1 constructions from INDEX_FAILURES_DIAGNOSIS.md get an
-end-to-end fixture: each one indexes a single-file workspace with graph
-collection enabled and asserts the file does not fail. The text-only
-contro
+* fix(search): preserve the strongest covered method score
 
-**File**: `rust/crates/zg-engine/src/api/index.rs` (modified, +3/-0)
+* fix(search): keep explicitly named methods during nested selection
+
+* fix(search): recover covered methods when merging query groups
+
+**File**: `rust/crates/zg-engine/src/api/context.rs` (modified, +62/-0)
 ```diff
-@@ -776,6 +776,8 @@ pub mod result {
-         pub entities_created: usize,
-         pub duration_micros: u64,
-         pub timings: Vec<TimingEntry>,
-+        /// Bounded samples of paths whose content holds no indexable text,
-+        /// covering both scan-time rejects and preparation-time decode failures.
-         pub skipped: Vec<SkippedFile>,
-         /// Full skip counts, independent of the bounded diagnostic samples.
-         #[serde(default)]
-@@ -796,6 +798,7 @@ pub mod result {
-         Empty,
-         TooLarge,
-         Unsupported,
-+        /// The bytes hold binary content rather than text.
-         Binary,
+@@ -353,6 +353,9 @@ pub mod result {
+         pub path_overrides: Vec<String>,
+         pub path_factor: f64,
+         pub static_score: f64,
++        /// Strongest covered child's static score, when it raises the enclosing result's score.
++        #[serde(default, skip_serializing_if = "Option::is_none")]
++        pub nested_score: Option<f64>,
+         pub file_count_at_selection: u32,
+         pub diversity_factor: f64,
+         pub score: f64,
+@@ -692,6 +695,35 @@ pub mod result {
      }
  
-```
-
-**File**: `rust/crates/zg-engine/src/domain/entity.rs` (modified, +3/-1)
-```diff
-@@ -213,7 +213,9 @@ fn validate_fragment_range(content: &Content, range: Range) -> EngineResult<()>
-     }
- }
- 
--fn content_has_value(content: &Content) -> bool {
-+/// Whether content names something a search can return: text with no
-+/// non-whitespace character and images with no bytes are not indexable.
-+pub(crate) fn content_has_value(content: &Content) -> bool {
-     match content {
-         Content::Text(text) | Content::Code(text) => !text.trim().is_empty(),
-         Content::Image(image) => !image.data().is_empty(),
-```
-
-**File**: `rust/crates/zg-engine/src/domain/mod.rs` (modified, +1/-0)
-```diff
-@@ -20,6 +20,7 @@ pub(crate) use entity::Entity;
- pub(crate) use entity::EntityFragment;
- pub(crate) use entity::EntityId;
- pub(crate) use entity::FragmentId;
-+pub(crate) use entity::content_has_value;
- 
- // Glob rules.
- pub use glob::GlobRule;
-```
-
-**File**: `rust/crates/zg-engine/src/domain/source/file.rs` (modified, +25/-5)
-```diff
-@@ -65,9 +65,12 @@ impl FileRecord {
-         snapshot: &FileSnapshot,
-         index_status: &FileIndexStatus,
-     ) -> EngineResult<()> {
--        if index_status.is_indexed() && snapshot.content_hash.is_none() {
-+        // A skip answers for the bytes it inspected just as a published file
-+        // does: without a hash every later scan would see a different file.
-+        let answers_for_bytes = index_status.is_indexed() || index_status.is_skipped();
-+        if answers_for_bytes && snapshot.content_hash.is_none() {
-             return Err(EngineError::invalid_argument(format!(
--                "indexed files must have a content hash: {}",
-+                "indexed and skipped files must have a content hash: {}",
-                 relative_path.display()
-             )));
-         }
-@@ -108,6 +111,10 @@ pub(crate) enum FileIndexStatus {
-         indexed_epoch_ms: u64,
-         entity_count: u64,
-     },
-+    /// The path was read and its bytes carry no indexable text. Keeping the
-+    /// snapshot makes the decision answer for later status scans and diffs,
-+    /// which otherwise count the path as new on every run.
-+    Skipped,
-     Deleting,
-     Failed {
-         error: String,
-@@ -119,26 +126,39 @@ impl FileIndexStatus {
-         self.indexed_epoch_ms().is_some()
-     }
- 
-+    pub(crate) const fn is_skipped(&self) -> bool {
-+        matches!(self, Self::Skipped)
-+    }
-+
-+    /// Whether a pass still owes this path work, as opposed to a file that is
-+    /// published or one that was read and left out for good.
-+    pub(crate) const fn needs_indexing(&self) -> bool {
-+        matches!(
-+            self,
-+            Self::NotIndexed | Self::Deleting | Self::Failed { .. }
-+        )
-+    }
-+
-     pub(crate) const fn indexed_epoch_ms(&self) -> Option<u64> {
-         match self {
-             Self::Indexed {
-                 indexed_epoch_ms, ..
-             } => Some(*indexed_epoch_ms),
--            Self::NotIndexed | Self::Deleting | Self::Failed { .. } => None,
-+            Self::NotIndexed | Self::Skipped | Self::Deleting | Self::Failed { .. } => None,
-         }
-     }
- 
-     pub(crate) const fn entity_count(&self) -> u64 {
-         match self {
-             Self::Indexed { entity_count, .. } => *entity_count,
--            Self::NotIndexed | Self::Deleting | Self::Failed { .. } => 0,
-+            Self::NotIndexed | Self::Skipped | Self::Deleting | Self::Failed { .. } => 0,
-         }
-     }
- 
-     pub(crate) fn error(&self) -> Option<&str> {
-         match self {
-             Self::Failed { error } => Some(error),
--            Self::NotIndexed | Self::Indexed { .. } | Self::Deleting => None,
-+            Self::NotIndexed | Self::Indexed { .. } | Self::Skipped | Self::Deleting => None,
-         }
-     }
- }
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/code.rs` (modified, +198/-0)
-```diff
-@@ -31,6 +31,16 @@ use super::{
- const DEFAULT_CODE_CHUNK_CHARS: usize = 3_600;
- const DEFAULT_CODE_CHUNK_OVERLAP_CHARS: usize = 540;
- const COMPONENT_CODE_FORMATS: [FileFormat; 2] = [FileFormat::Vue, FileFormat::Svelte];
-+/// Deepest nesting the walk and the graph scans follow before a file answers as
-+/// plain text.
-+///
-+/// Every pass below recurses once per level of the syntax tree, so the bound is
-+/// set for the smallest stack the pass runs on — a daemon's blocking worker
-+/// (2 MiB) rather than the CLI's main thread (8 MiB) — with room to spare.
-+/// Sources written by hand nest an order of magnitude less; the depth shows up
-+/// in generated code, where the alternative is an abort that takes the whole
-+/// index down instead of one file's graph.
-+const MAX_TREE_DEPTH: usize = 256;
- 
- pub(super) fn extract_for_indexing(
-     source: &TextSource,
-@@ -107,6 +117,14 @@ fn extract_code(
-     let Some(tree) = parser.parse(&source.text, None) else {
-         return Ok(fallback_output(source, max_chars, overlap_chars));
-     };
-+    // The scan and the walk that follow recurse once per level of this tree,
-+    // and a generated file can nest deeper than the stack the pass runs on. The
-+    // depth is read without recursion, before either pass starts, so a tree
-+    // neither of them can bound answers as plain text in both graph settings:
-+    // the file stays searchable and no abort ends the whole index.
-+    if tree_depth(&tree) > MAX_TREE_DEPTH {
-+        return Ok(fallback_output(source, max_chars, overlap_chars));
-+    }
-     let bytes = source.text.as_bytes();
-     let mut entities = Vec::new();
-     // The walk buffers containment edges and name references; the post-walk
-@@ -159,6 +177,33 @@ fn extract_code(
-     ))
- }
- 
-+/// Deepest nesting one parsed tree holds, read with a cursor rather than a
-+/// recursive descent: the measurement decides whether the recursive passes
-+/// below can run, so it must hold for any depth the parser produced.
-+fn tree_depth(tree: &tree_sitter::Tree) -> usize {
-+    let mut cursor = tree.walk();
-+    let mut depth = 0;
-+    let mut deepest = 0;
-+    loop {
-+        if cursor.goto_first_child() {
-+            depth += 1;
-+            deepest = deepest.max(depth);
-+            continue;
+     impl ContentRange {
++        pub(crate) fn byte_interval(&self) -> Option<(u64, u64)> {
++            let (start, end) = match *self {
++                Self::Text {
++                    start_byte_offset,
++                    end_byte_offset,
++                    ..
++                } => (
++                    start_byte_offset.try_into().ok()?,
++                    end_byte_offset.try_into().ok()?,
++                ),
++                Self::Byte {
++                    start_offset,
++                    end_offset,
++                } => (start_offset, end_offset),
++                Self::File | Self::Pdf { .. } => return None,
++            };
++            (start < end).then_some((start, end))
 +        }
-+        // A leaf: take the next sibling, or climb until one exists. Reaching
-+        // the root without one ends the traversal.
-+        loop {
-+            if cursor.goto_next_sibling() {
-+                break;
-+            }
-+            if !cursor.goto_parent() {
-+                return deepest;
-+            }
-+            depth -= 1;
++
++        /// Tests containment in either direction for ranges from the same file.
++        pub(crate) fn is_nested_with(&self, other: &Self) -> bool {
++            let (Some((start, end)), Some((other_start, other_end))) =
++                (self.byte_interval(), other.byte_interval())
++            else {
++                return false;
++            };
++            (start <= other_start && other_end <= end) || (other_start <= start && end <= other_end)
++        }
++
+         /// Starting byte in decoded text, assembled PDF text, or binary content.
+         #[must_use]
+         pub fn start_byte_offset(&self) -> Option<usize> {
+@@ -876,6 +908,36 @@ mod tests {
+ 
+     use super::result;
+ 
++    #[test]
++    fn nested_source_uses_nonempty_byte_offsets() {
++        let text: result::ContentRange = TextRange::from_coordinates(10, 20, 1, 1, 10, 20)
++            .expect("source coordinates")
++            .into();
++        for (start_offset, end_offset, nested) in [
++            (5, 25, true),
++            (10, 20, true),
++            (10, 15, true),
++            (15, 20, true),
++            (5, 15, false),
++            (20, 25, false),
++            (15, 15, false),
++        ] {
++            let bytes = result::ContentRange::Byte {
++                start_offset,
++                end_offset,
++            };
++            assert_eq!(text.is_nested_with(&bytes), nested);
++            assert_eq!(bytes.is_nested_with(&text), nested);
++        }
++        assert!(!result::ContentRange::File.is_nested_with(&text));
++        let pdf = result::ContentRange::Pdf {
++            pages: vec![1],
++            start_byte_offset: 10,
++            end_byte_offset: 20,
++        };
++        assert!(!pdf.is_nested_with(&text));
++    }
++
+     #[test]
+     fn pdf_boxes_preserve_blocks_and_pages_without_duplicate_or_missing_bounds() {
+         use crate::domain::{PdfBlock, PdfSourceMap, PdfSourcePart};
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/context.rs` (modified, +262/-129)
+```diff
+@@ -1,7 +1,7 @@
+ use super::storage::SearchStorage;
+ use crate::pipelines::freshness::file_freshness_status;
+ 
+-use std::{collections::HashSet, path::Path};
++use std::path::Path;
+ 
+ use crate::{
+     EngineError,
+@@ -16,7 +16,7 @@ use crate::{
+             MatchedBy,
+         },
+     },
+-    domain::{Content, Range, Workspace},
++    domain::{Content, EntityMetadata, Range, Workspace},
+ };
+ 
+ use super::pipeline::{
+@@ -166,6 +166,7 @@ pub(crate) async fn context_from_index(
+                     limit: Some(limit),
+                     trace: options.trace,
+                     prefer_symbol: options.prefer_symbol,
++                    retain_covered_hits: groups.len() > 1,
+                     filter: options.filter.clone(),
+                 },
+                 storage,
+@@ -175,7 +176,7 @@ pub(crate) async fn context_from_index(
+         );
+     }
+ 
+-    build_context_result(root, workspace, request, &groups, searches)
++    build_context_result(root, workspace, request, &groups, searches, limit)
+ }
+ 
+ fn build_context_result(
+@@ -184,21 +185,26 @@ fn build_context_result(
+     request: &NormalizedContextRequest,
+     groups: &[NormalizedContextGroup],
+     mut searches: Vec<SearchPlanResult>,
++    group_limit: usize,
+ ) -> Result<ContextResult, EngineError> {
+     let group_items = searches
+         .iter()
+         .zip(groups)
+-        .map(|(search, group)| search_plan_to_context_items(search, workspace.source_root(), group))
++        .map(|(search, group)| {
++            search
++                .hits
++                .iter()
++                .map(|hit| context_item_from_hit(hit, workspace.source_root(), group))
++                .collect::<Result<Vec<_>, _>>()
++        })
+         .collect::<Result<Vec<_>, _>>()?;
+-    let coverage_groups = groups
+-        .iter()
+-        .filter(|group| group.role == ContextQueryGroupRole::Primary)
+-        .map(|group| group.id.clone())
+-        .collect::<Vec<_>>();
+-    let items = select_and_rank_context_items(
+-        group_items.iter().flatten().cloned().collect(),
+-        &coverage_groups,
+-    );
++    let items = merge_group_items(
++        &group_items,
++        &searches,
++        groups,
++        workspace.source_root(),
++        group_limit,
++    )?;
+     let timings = searches
+         .iter()
+         .flat_map(|search| search.timings.iter().cloned())
+@@ -279,53 +285,124 @@ fn context_group_limit(limit: Option<usize>, group_count: usize) -> usize {
+     })
+ }
+ 
+-fn search_plan_to_context_items(
+-    result: &SearchPlanResult,
++fn context_item_from_hit(
++    hit: &SearchHit,
+     workspace_root: &Path,
+     group: &NormalizedContextGroup,
++) -> Result<ContextItem, EngineError> {
++    let target = context_item_target(hit)?;
++    Ok(ContextItem {
++        kind: ContextItemKind::IndexedEntity,
++        rank: hit.rank,
++        absolute_path: workspace_root.join(hit.file.relative_path()),
++        relative_path: hit.file.relative_path().to_path_buf(),
++        range: ContentRange::from_entity(&hit.entity),
++        excerpt_range: target.excerpt_range,
++        content_range: target.content_range,
++        match_ranges: Vec::new(),
++        content: target.content,
++        outline: crate::extraction::code_outline(
++            hit.file.relative_path().as_ref(),
++            hit.entity.content(),
++            hit.entity.metadata(),
++        ),
++        content_windows: Vec::new(),
++        pdf_boxes: crate::api::context::result::PdfBox::from_entity(&hit.entity),
++        content_role: Some(target.content_role),
++        status: file_freshness_status(workspace_root, &hit.file),
++        score: Some(hit.score),
++        matched_by: hit.matched_by,
++        metadata: hit.entity.metadata().cloned(),
++        entity_id: Some(hit.entity.id().as_str().to_owned()),
++        container: None,
++        trace: hit.trace.clone(),
++        query_groups: vec![ContextQueryGroupMatch {
++            id: group.id.clone(),
++            query: group.query.clone(),
++            role: group.role,
++            rank: hit.rank,
++            matched_by: hit.matched_by,
++        }],
++        selection_reason: None,
++        coverage_group: None,
++    })
++}
++
++/// A group can omit a shortlisted method because its class contains it. If
++/// another group displaces that class, reconsider the group's original methods.
++fn merge_group_items(
++    group_items: &[Vec<ContextItem>],
++    searches: &[SearchPlanResult],
++    groups: &[NormalizedContextGroup],
++    workspace_root: &Path,
++    group_limit: usize,
+ ) -> Result<Vec<ContextItem>, EngineError> {
+-    result
+-        .hits
++    let coverage_groups = groups
+         .iter()
+-        .map(|hit| {
+-            let target = context_item_target(hit)?;
+-            Ok(ContextItem {
+-                kind: ContextItemKind::IndexedEntity,
+-                rank: hit.rank,
+-                absolute_path: workspace_root.join(hit.file.relative_path()),
+-                relative_path: hit.file.relative_path().to_path_buf(),
+-                range: Con
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/context/fragment_tests.rs` (modified, +2/-0)
+```diff
+@@ -42,6 +42,8 @@ fn hit_with_fragment(source: &str, start: usize, end: usize) -> SearchHit {
+         )
+         .expect("file"),
+         evidence: vec![SearchEvidence { fragment }],
++        nested_excerpt: None,
++        covered_hits: Vec::new(),
+         rank: 1,
+         score: 1.0,
+         matched_by: MatchedBy::Fts,
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/pipeline.rs` (modified, +22/-4)
+```diff
+@@ -13,8 +13,8 @@ use crate::{
+     api::context::{
+         options::{ContextRoute as SearchRoute, ContextRouteMode as SearchRouteMode, QueryFilter},
+         result::{
+-            MatchedBy, SearchFinalTrace, SearchFusionTrace, SearchHitTrace, SearchRecallTrace,
+-            TimingEntry,
++            ContentRange, MatchedBy, SearchFinalTrace, SearchFusionTrace, SearchHitTrace,
++            SearchRecallTrace, TimingEntry,
+         },
+         stage_trace::StageTrace,
+     },
+@@ -44,11 +44,21 @@ const RECALL_MIN_TARGET_CANDIDATES: usize = 50;
+ pub(crate) struct SearchPlan {
+     pub routes: Vec<SearchRoute>,
+     pub limit: Option<usize>,
++    pub retain_covered_hits: bool,
+     pub trace: bool,
+     pub prefer_symbol: bool,
+     pub filter: QueryFilter,
+ }
+ 
++impl SearchPlan {
++    fn group_selection(&self) -> super::ranking::GroupSelection {
++        super::ranking::GroupSelection {
++            limit: self.limit.unwrap_or(DEFAULT_LIMIT),
++            retain_covered_hits: self.retain_covered_hits,
 +        }
 +    }
 +}
 +
- /// Turns the walked entities into what retrieval indexes and the resolver
- /// stores: their fragments in walk order, the gaps between them, and the
- /// partitioned graph. Both consume the same walk, which is why the entity set
-@@ -2195,6 +2240,82 @@ mod tests {
-         );
-     }
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub(crate) struct ResolvedSearchRoute {
+     pub id: String,
+@@ -66,6 +76,10 @@ pub(crate) struct SearchHit {
+     pub entity: Entity,
+     pub file: FileRecord,
+     pub evidence: Vec<SearchEvidence>,
++    /// Source coordinates of a nested result represented by this hit.
++    pub nested_excerpt: Option<ContentRange>,
++    /// Shortlisted descendants to reconsider if another group displaces this hit.
++    pub covered_hits: Vec<SearchHit>,
+     pub rank: usize,
+     pub score: f64,
+     pub matched_by: MatchedBy,
+@@ -200,7 +214,8 @@ async fn search_with_stage_trace(
+     let plan_started = Instant::now();
+     let routes = resolve_routes(&plan.routes)?;
+     validate_modified_range(&plan)?;
+-    let limit = plan.limit.unwrap_or(DEFAULT_LIMIT);
++    let selection = plan.group_selection();
++    let limit = selection.limit;
+     let plan_duration = plan_started.elapsed();
  
-+    #[test]
-+    fn empty_brace_initializer_queues_no_nameless_construction() {
-+        // `const Wallet& wallet = {}` spells no type at its initializer, yet
-+        // error recovery keeps a zero-width `type_identifier` there. Reading
-+        // that empty text as a type name queues a reference spelled `""`, and
-+        // the graph write then rejects the file as a whole with
-+        // "ID or reference name is empty".
-+        use crate::domain::GraphEdgeKind;
-+
-+        let source = test_source(
-+            FileFormat::Cpp,
-+            "empty_initializer.cpp",
-+            concat!(
-+                "struct Wallet {\n",
-+                "    int id;\n",
-+                "};\n",
-+                "int run(const Wallet& wallet = {}, int limit = 0) { return limit; }\n",
-+            ),
-+        );
-+        let graph = extract_for_indexing(&source, ChunkOptions::default())
-+            .expect("extraction")
-+            .graph
-+            .expect("code sources carry a graph");
-+        let nameless: Vec<&str> = graph
-+            .pending
-+            .iter()
-+            .filter(|reference| reference.ref_kind == GraphEdgeKind::Calls)
-+            .map(|reference| reference.ref_name.as_str())
-+            .filter(|name| name.trim().is_empty())
-+            .collect();
-+        assert!(
-+            nameless.is_empty(),
-+            "an empty brace initializer must queue no nameless call reference"
-+        );
-+    }
-+
-+    #[test]
-+    fn recovery_declarator_binds_no_nameless_name() {
-+        // An export macro between `class` and the class name leaves the body's
-+        // statements in error recovery, and a call through a function pointer
-+        // inside a nested type then leaves a zero-width declarator behind. A
-+        // `declares` reference spelled `""` fails the whole file's graph write
-+        // with "ID or reference name is empty".
-+        use crate::domain::GraphEdgeKind;
-+
-+        let source = test_source(
-+            FileFormat::Cpp,
-+            "recovered_declarator.cpp",
-+            concat!(
-+   
+     let filter_started = Instant::now();
+@@ -274,7 +289,7 @@ async fn search_with_stage_trace(
+         &routes,
+         &plan.filter,
+         maximum_rrf,
+-        limit,
++        selection,
+         observation.as_mut(),
+     );
+     let ranking_duration = ranking_started.elapsed();
+@@ -669,6 +684,8 @@ fn candidate_to_hit(
+         entity: stored.entity,
+         file: stored.file,
+         evidence: loaded_evidence,
++        nested_excerpt: None,
++        covered_hits: Vec::new(),
+         rank: candidate.rank,
+         score: candidate.score,
+         matched_by,
+@@ -2587,6 +2604,7 @@ mod tests {
+         SearchPlan {
+             routes,
+             limit: Some(10),
++            retain_covered_hits: false,
+             trace: true,
+             prefer_symbol: false,
+             filter: QueryFilter::default(),
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/graph.rs` (modified, +22/-0)
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/ranking/README.md` (modified, +29/-4)
 ```diff
-@@ -806,6 +806,13 @@ impl WalkContext {
-         line: usize,
-         column: usize,
-     ) {
-+        // A specifier that spells nothing (`require("")`) names no target, and
-+        // a reference spelled `""` fails the whole file's graph write with
-+        // "ID or reference name is empty". Every import form funnels through
-+        // this wrapper, so the guard sits here rather than at each caller.
-+        if module_path.trim().is_empty() {
-+            return;
-+        }
-         self.add_name_edge(NameEdge {
-             ref_kind: GraphEdgeKind::Imports,
-             owner_index: FILE_SCOPE_INDEX,
-@@ -943,6 +950,21 @@ mod tests {
-         assert_eq!(context.name_edges().len(), 5);
-     }
+@@ -3,9 +3,9 @@
+ The shared indexed-search engine uses RRF fusion to assign result positions for
+ direct, server, and MCP queries. With `--prefer-symbol`, hits from an exact-symbol
+ recall route win RRF ties, then entity ID breaks any remaining ties.
+-Non-code entities keep their fusion positions
+-among loaded hits and their raw RRF scores. Positions occupied by code within
+-the result limit are filled by ranking all recalled, loaded `ContentKind::Code`
++Non-code entities keep their fusion order and raw RRF scores. They keep their
++positions while distinct code candidates are available. Positions occupied by
++code within the result limit are filled by ranking all recalled, loaded `ContentKind::Code`
+ entities, including those below the cutoff and those without symbol metadata.
+ The engine skips rule ranking when the visible results contain no code.
  
-+    #[test]
-+    fn an_empty_import_specifier_records_no_reference() {
-+        // `require("")` spells no module, and a reference spelled `""` fails
-+        // the whole file's graph write with "ID or reference name is empty".
-+        // Every import form funnels through the wrapper, so it drops the
-+        // reference instead of naming nothing.
-+        let mut context = WalkContext::new();
-+        context.add_import_edge("", Some("require(\"\")"), 1, 0);
-+        context.add_import_edge("   ", Some("require(\"   \")"), 2, 0);
-+        assert!(context.name_edges().is_empty());
-+        // A specifier that names a module still records its reference.
-+        context.add_import_edge("./utils.js", Some("require('./utils.js')"), 3, 0);
-+        assert_eq!(context.name_edges().len(), 1);
-+    }
+@@ -54,6 +54,30 @@ in package `demo`, `Widget.Value()` can anchor methods of that type. Matching
+ `demo.Widget.Value()` requires package metadata that the Go extractor does
+ not currently record.
+ 
++If a class and its method both earn a result slot, the enclosing symbol covers
++both source spans. Its short preview can show the matched method while its full
++preview shows the entire class. When a route's entire query names a method,
++the selector keeps that method. For example, `Parser::parse` matches the method
++in `impl<'a> Parser<'a>`, `example.store.Cache.put` includes the Java package,
++and `Coordinates.update()` includes the empty call parentheses. Literal names
++such as `#decrypt` and `~Widget` are also supported.
++The selector fills the freed slots from the remaining pool and skips symbols
++whose source contains or is contained by an existing selection in the same file.
++For final ranking, an enclosing symbol uses the highest static score among
++itself and the shortlisted symbols it contains. The file diversity factor
++applies once to that score using only retained hits. A selected method keeps
++its own score when it suppresses its enclosing class.
++Sibling methods can still appear together. Once distinct code hits run out,
++subsequent documents can move up, and the result can be shorter than the limit.
++Across query groups, group coverage and global rank determine which of two
++nested group results appears in the merged list. If that merge drops a class,
++methods it covered in its group's original shortlist can fill the group's
++remaining slots. For example, if one group keeps `Cache.get` and another
++keeps `Cache` over `Cache.put`, the merged list can return both methods.
++When one slot remains, a method that adds new source takes precedence over
++another match for a method already shown.
++Each group's own results and stage trace still describe its original selection.
 +
-     #[test]
-     fn buffers_call_import_and_inheritance_references() {
-         let mut context = WalkContext::new();
+ Before selection, a file's representative definition can gain up to 0.15 from
+ at most two additional definitions. Support must have name or path evidence,
+ distinct scoped names and non-overlapping source ranges. Values and unknown
+@@ -67,7 +91,8 @@ Trace preserves the original `fusion` rank and score for all hits. For code hits
+ `ranking` records the policy identifier, query features, name match/bonus,
+ definition bonus, path roles/exemptions, static score, positive `path_bonus`,
+ `file_support_bonus`, `file_support_count`, selected file count, diversity factor,
+-and group-local final rank.
++and group-local final rank. When a covered child raises the enclosing hit's
++score, `nested_score` records the child's static score before file diversity.
+ `path_overrides` lists roles exempted by query/scope, including those not present
+ on a particular hit. Without trace, detailed explanation strings are not built.
+ Serialized traces may omit `ranking`. Within a ranking trace, omitted
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/graph/collector.rs` (modified, +20/-5)
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/ranking/mod.rs` (modified, +267/-79)
 ```diff
-@@ -438,15 +438,21 @@ fn visit_for_calls(
- /// The plain type a brace construction builds and where it is written:
- /// `X{}` names `X` at that spelling. A template or qualified spelling names a
- /// type the bare-name resolution cannot place, so it stays unreported.
-+///
-+/// An initializer that spells no type, `const Wallet& wallet = {}`, leaves a
-+/// zero-width `type_identifier` behind in error recovery. Its text names
-+/// nothing, and a reference spelled `""` fails the whole file's graph write,
-+/// so the spelling must read non-empty.
- fn constructed_type_name(node: Node<'_>, source: &[u8]) -> Option<(String, tree_sitter::Point)> {
-     let spelled = node.child_by_field_name("type")?;
-     if spelled.kind() != "type_identifier" {
-         return None;
-     }
--    Some((
--        node_text(spelled, source).to_owned(),
--        spelled.start_position(),
--    ))
-+    let name = node_text(spelled, source);
-+    if name.trim().is_empty() {
-+        return None;
-+    }
-+    Some((name.to_owned(), spelled.start_position()))
+@@ -3,21 +3,33 @@ mod paths;
+ mod query;
+ mod support;
+ 
+-use std::{cmp::Ordering, collections::HashMap};
++use std::{
++    cmp::{Ordering, Reverse},
++    collections::HashMap,
++};
+ 
+ use super::{
+     pipeline::{ResolvedSearchRoute, SearchHit},
+     stage_trace::StageTraceCollector,
+ };
+ use crate::{
+-    api::context::{options::QueryFilter, result::SearchRankingTrace},
+-    domain::{ContentKind, EntityMetadata, FileId, SymbolType},
++    api::context::{
++        options::QueryFilter,
++        result::{ContentRange, SearchRankingTrace},
++    },
++    domain::{ContentKind, EntityMetadata, FileId, Range, SymbolType},
+ };
+ use paths::Roles;
+ use query::QueryFeatures;
+ 
+ const FILE_DECAY: f64 = 0.50;
+ 
++#[derive(Clone, Copy)]
++pub(super) struct GroupSelection {
++    pub limit: usize,
++    pub retain_covered_hits: bool,
++}
++
+ /// Internal policy values also provide a fixed-pool ablation seam for tests.
+ #[derive(Clone, Copy)]
+ struct Policy {
+@@ -55,9 +67,13 @@ impl Policy {
+ 
+ struct Scored {
+     hit: SearchHit,
++    file_count_at_selection: u32,
+     base: f64,
+     static_score: f64,
+-    independent_anchor: bool,
++    nested_score: Option<f64>,
++    anchored_function: bool,
++    /// Number of same-file selections applied to this candidate's score in this pass.
++    decay_count: u32,
+     symbol_match: &'static str,
+     symbol_bonus: f64,
+     definition_bonus: f64,
+@@ -68,21 +84,61 @@ struct Scored {
+     overrides: Roles,
  }
  
- /// Where a call node stands relative to building a value: a `new X()` site, a
-@@ -2303,7 +2309,16 @@ fn peel_declarator_name(node: Node<'_>, source: &[u8]) -> Option<String> {
-             // A `typedef` spells its new name with the type grammar's own
-             // identifier (`typedef Iter<Element> iterator`).
-             "identifier" | "field_identifier" | "type_identifier" => {
--                return Some(node_text(current, source).to_owned());
-+                let name = node_text(current, source);
-+                // A declaration the parser recovered (`class MACRO Name { … }`
-+                // keeps its body's statements in recovery) can leave a
-+                // zero-width identifier where the declarator would be: it
-+                // binds no name, and a reference spelled `""` fails the whole
-+                // file's graph write.
-+                if name.trim().is_empty() {
-+                    return None;
-+                }
-+                return Some(name.to_owned());
++impl Scored {
++    fn selection_base(&self) -> f64 {
++        self.nested_score.unwrap_or(self.static_score)
++    }
++
++    fn reset_selection(&mut self) {
++        self.decay_count = 0;
++        self.hit.score = self.selection_base();
++    }
++
++    fn into_ranked_hit(mut self, rank: usize, query: &QueryFeatures, policy: Policy) -> SearchHit {
++        let factor = 1.0 / diversity_divisor(self.decay_count);
++        self.hit.score = self.selection_base() * factor;
++        self.hit.rank = rank;
++        if let Some(trace) = self.hit.trace.as_mut() {
++            trace.ranking = Some(SearchRankingTrace {
++                policy: policy.name.to_owned(),
++                query_features: query.describe(),
++                normalized_base: self.base,
++                symbol_match: self.symbol_match.to_owned(),
++                symbol_bonus: self.symbol_bonus,
++                definition_bonus: self.definition_bonus,
++                path_bonus: self.path_bonus,
++                file_support_bonus: self.support_bonus,
++                file_support_count: self.support_count,
++                path_roles: self.roles.names(),
++                path_overrides: self.overrides.names(),
++                path_factor: self.roles.factor(self.overrides),
++                static_score: self.static_score,
++                nested_score: self.nested_score,
++                file_count_at_selection: self.file_count_at_selection,
++                diversity_factor: factor,
++                score: self.hit.score,
++                rank,
++            });
++        }
++        self.hit
++    }
++}
++
+ /// Rank without widening recall, inspecting source files, or loading a model.
+ pub(super) fn rank(
+     hits: Vec<SearchHit>,
+     routes: &[ResolvedSearchRoute],
+     filter: &QueryFilter,
+     maximum_rrf: f64,
+-    limit: usize,
++    selection: GroupSelection,
+     observation: Option<&mut StageTraceCollector>,
+ ) -> Vec<SearchHit> {
+     rank_with_policy(
+         hits,
+         routes,
+         filter,
+         maximum_rrf,
+-        limit,
++        selection,
+         Policy::CURRENT,
+         observation,
+     )
+@@ -93,11 +149,11 @@ fn rank_with_policy(
+     routes: &[ResolvedSearchRoute],
+     filter: &QueryFilter,
+     maximum_rrf: f64,
+-    limit: usize,
++    selection: GroupSelection,
+     policy: Policy,
+     observation: Option<&mut StageTraceCollector>,
+ ) -> Vec<SearchHit> {
+-    let result_count = limit.min(hits.len());
++    let result_count = selection.limit.min(hits.len());
+     let is_code = |hit: &SearchHit| hit.entity.content().kind() == ContentKind::Code;
+     // Stage diagnostics also report static ranks below the result cutoff.
+     let slot_count = if observation.is_some() {
+@@ -125,22 +181,21 @@ fn rank_with_policy(
+                 observation.static_rank(&item.hit, rank);
              }
-             "pointer_declarator"
-             | "reference_declarator"
+         }
+-        ranked_code = select(scored, &query, &code_ranks[..visible], policy);
++        ranked_code = select(scored, &query, &code_ranks[..visible], policy, selection);
+     }
+     let mut ranked_code = ranked_code.into_iter().peekable();
+     let mut documents = hits.into_iter();
+     (1..=result_count)
+-        .map(|rank| {
++        .map_while(|rank| {
+             let mut hit = ranked_code
+                 .next_if(|hit| hit.rank == rank)
+-                .or_else(|| documents.next())
+-                .expect("each result position has a loaded hit");
++                .or_else(|| documents.next())?;
+             hit.rank = rank;
+             if let Some(trace) = &mut hit.trace {
+                 tra
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/mod.rs` (modified, +1/-1)
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/ranking/query.rs` (modified, +67/-1)
 ```diff
-@@ -14,7 +14,7 @@ mod spi;
- mod text;
+@@ -2,7 +2,7 @@
+ use std::{borrow::Cow, collections::HashSet};
  
- pub(crate) use preparation::{
--    ExtractionOperation, ExtractionPort, ExtractionRequest, ExtractionService,
-+    ExtractionError, ExtractionOperation, ExtractionPort, ExtractionRequest, ExtractionService,
- };
+ use super::Policy;
+-use crate::domain::{CodeMetadata, FileFormat, SymbolType};
++use crate::domain::{CodeMetadata, FileFormat, Language, SymbolType};
  
- pub(crate) use code::code_outline;
-```
-
----
-
-### Incident Patch 2: `bc9779ec` (2026-12-01)
-**Commit Message**: docs: add README review guidance and trim Rust documentation history (#464)
-
-* docs: request human approval for README changes
-
-* docs: move the README review requirement to root AGENTS.md
-
-* docs: trim implementation history from Rust READMEs
-
-* docs: clarify README scope and execution mode consistency
-
-* docs: require justification for differences between execution modes
-
-**File**: `AGENTS.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+# README guidance
+ #[derive(Default)]
+ // These independent features may all apply at once.
+@@ -20,6 +20,7 @@ pub(super) struct QueryFeatures {
+     pub(super) generated: bool,
+     requested_kind: Option<SymbolType>,
+     pure_symbol: bool,
++    whole_queries: Vec<String>,
+     implementations: bool,
+ }
+ 
+@@ -33,6 +34,7 @@ impl QueryFeatures {
+         let mut features = Self::from_text(&queries.join("\n"));
+         for query in queries {
+             features.collect_anchors(query);
++            features.whole_queries.push(normalize_literal(query));
+         }
+         features
+     }
+@@ -85,6 +87,7 @@ impl QueryFeatures {
+                         || name.contains(['_', ':', '.'])
+                         || name.chars().any(char::is_uppercase)
+                 }),
++            whole_queries: Vec::new(),
+             query_tokens: identifiers
+                 .iter()
+                 .flat_map(|s| tokens(s))
+@@ -158,6 +161,44 @@ impl QueryFeatures {
+         features
+     }
+ 
++    /// Match an entire route against the symbol's declaration or call-site spelling.
++    pub(super) fn directly_names_symbol(&self, code: &CodeMetadata) -> bool {
++        let Some(name) = code.symbol_name.as_deref().filter(|name| !name.is_empty()) else {
++            return false;
++        };
++        let matches = |spelling: &str| {
++            self.whole_queries.iter().any(|query| {
++                query == spelling
++                    || (code.symbol_type == Some(SymbolType::Function)
++                        && query.strip_suffix("()") == Some(spelling))
++            })
++        };
++        let name = name.replace('.', "::");
++        if matches(&name) {
++            return true;
++        }
++        let qualified = if let Some(scope) = code.declaring_scope() {
++            let scope = scope.replace('.', "::");
++            if code.language == Some(Language::Rust) && scope.contains('<') {
++                let owner = rust_scope_without_arguments(&scope);
++                if !owner.is_empty() && matches(&format!("{owner}::{name}")) {
++                    return true;
++                }
++            }
++            let qualified = format!("{scope}::{name}");
++            if matches(&qualified) {
++                return true;
++            }
++            qualified
++        } else {
++            name
++        };
++        code.package
++            .as_deref()
++            .filter(|p| !p.is_empty())
++            .is_some_and(|package| matches(&format!("{}::{qualified}", package.replace('.', "::"))))
++    }
 +
-+Write READMEs for both humans and agents. Include only what readers need to understand or use the project. Omit details that are already clear from the surrounding text or examples.
+     #[cfg(test)]
+     pub(super) fn symbol_bonus(&self, code: &CodeMetadata) -> (&'static str, f64, f64) {
+         self.symbol_bonus_with(code, Policy::CURRENT)
+@@ -611,6 +652,31 @@ fn related(a: &str, b: &str) -> bool {
+         && long.chars().count() - short.chars().count() <= 3
+ }
+ 
++// An impl scope can contain nested type arguments, e.g. `Cache<Vec<T>>`.
++fn rust_scope_without_arguments(scope: &str) -> String {
++    let mut depth = 0_usize;
++    let mut owner = String::new();
++    for (offset, ch) in scope.char_indices() {
++        match ch {
++            '<' => depth += 1,
++            // A function pointer can appear inside a type argument.
++            '>' if !scope[..offset].ends_with('-') => depth = depth.saturating_sub(1),
++            _ if depth == 0 => owner.push(ch),
++            _ => {}
++        }
++    }
++    owner
++}
 +
-+If you change any README, show the human reviewer the README diff and call out any documented behavior, command, or prerequisite you removed or changed. Ask them to read the diff and explicitly confirm before merge that they read and approve the README changes.
++fn normalize_literal(query: &str) -> String {
++    let query = query.trim();
++    query
++        .strip_prefix('`')
++        .and_then(|quoted| quoted.strip_suffix('`'))
++        .unwrap_or(query)
++        .replace('.', "::")
++}
 +
-+# Direct and server modes
-+
-+Keep direct and server modes consistent. Allow their behavior to differ only when there is a sound reason, and explain why the difference is necessary.
+ fn identifiers(query: &str) -> Vec<String> {
+     let mut result = identifiers_in(query).collect::<Vec<_>>();
+     result.sort();
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/README.md` (modified, +12/-34)
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/ranking/replay.rs` (modified, +4/-1)
 ```diff
-@@ -24,28 +24,16 @@ headings in the middle of a line are supported.
- Markdown owns ATX/Setext recognition and code-fence handling. Its `TextSourceMap`
- converts section offsets to source `TextRange` values, retains the existing line
- and byte-column conventions, and shares its line index with heading recognition.
--The adapter retains `MarkdownMetadata` and uses the existing metadata budget and
--`text_fragments` implementation. Long sections
--remain complete entities with multiple retrieval fragments. The persisted
--metadata shape and extraction routing do not change in this refactor.
--
--A future LaTeX adapter can recognize sectioning commands and feed the same
--splitter without converting the source to Markdown. DOCX or PDF adapters can
--supply extracted text and headings from their document structure. Such offsets
--refer to that extracted text, **not** to bytes in the original binary file.
--Those adapters must supply original-document location mapping when constructing
--entities. They can opt into the shared source-map module or retain their own
--mapping implementation; persisting page, paragraph, or slide locations requires
--a separate domain change.
--The splitter deliberately returns text offsets rather than claiming a source
--`Range`. It does not infer headings, perform OCR, or impose sectioning on sheets
--and slides that need different semantic entities.
-+Long sections remain complete entities with multiple retrieval fragments.
-+
-+For converted documents, section offsets refer to the extracted UTF-8 text.
-+The adapter maps those offsets to original document locations when constructing
-+entities and defines how to store and return those locations in search results.
- 
- New formats should share the engine extraction path across server and direct
- execution, and update structural-enrichment eligibility when appropriate.
- Supporting converted documents in indexed search also requires an explicit
--decision about direct lexical search over their extracted text. This refactor
--adds no new file-format support and needs no index migration.
-+decision about direct lexical search over their extracted text.
- 
- ## Optional source mapping
- 
-@@ -79,30 +67,20 @@ provide their own `SourceMap` implementation.
- An entity selection can be mapped again using entity-relative fragment offsets.
- Selecting a fragment through its entity must produce the same text, original
- document interval, and source parts as selecting it directly from the full map.
--The segment implementation is available for future converted-format adapters;
--ordinary Markdown uses only `TextSourceMap` and pays no per-segment cost.
- 
- ### Compatibility with PDF extraction
- 
--The PDF work in PR #386 can keep its existing sequence: assemble transient
--Markdown and `PdfSourceMap`, call `markdown::extract`, then use the returned
--`Range::Text` coordinates to slice its own map into `Range::Pdf`. Markdown's
--entry point and text-range output remain unchanged, including the unstructured
--fallback. There is no mandatory source-map field on `TextSource` or entities.
--
--The generic module does not replace `PdfSourceMap`, its whitespace-only coverage
--rule, page/block validation, serialization, or search behavior. Both PRs remain
--independent. An optional later adapter could implement the trait by delegating
--to PDF's existing `slice`; sharing its internals or migrating stored mappings
--would be separate changes with PDF-specific regression coverage. New converted
--formats must separately define how locations are persisted and returned by
--server/direct search; this extraction-only interface does not supply that path.
-+The PDF adapter builds transient Markdown and a `PdfSourceMap`. Only whitespace
-+separators may lack a source location. The adapter runs
-+`markdown::extract` and uses each entity's text range to slice the map and
-+resolve its PDF pages and blocks. See [PDF extraction](pdf/README.md) for
-+coordinate conventions and failure handling.
- 
- ## Verification
- 
- The generic splitter tests use supplied heading positions, including inline
- commands and arbitrary depths, without a Markdown parser. Markdown compatibility
--snapshots were captured from the original extractor and cover LF/CRLF, Unicode,
-+snapshots cover LF/CRLF, Unicode,
- hierarchy, repeated headings, fences, fallback, retrieval ranges, entity IDs,
- metadata, and embedding inputs. Transport tests compare Markdown previews in
- direct and server modes, including full entities spanning multiple fragments.
-```
-
-**File**: `rust/micro-bench/model/README.md` (modified, +3/-4)
-```diff
-@@ -222,7 +222,7 @@ baseline profile and adequate resource sampling. Unavailable metrics stay N/A.
- Schema 5 uses new result directories. Do not rewrite or resume historical v3/v4
- datasets under this protocol. Execution diagnostics and batching profile fields
- are additive to schema 5; older schema 5 records without them remain readable.
--The new policy/source fingerprint still requires a fresh experiment directory.
-+Use a fresh experiment directory when the policy or source fingerprint changes.
- 
- ## Single-table output
- 
-@@ -289,9 +289,8 @@ including admission. `session_initializations` counts
- native Session creations; `pool_fallbacks` counts successful whole-pool GPU-to-CPU
- transitions. Neither should increase during a steady measured phase.
- 
--Historical main records without execution diagnostics remain readable. Intermediate
--PR reports use their archived source snapshot or the harness at their recorded
--commit; the current harness validates only the final execution format.
-+To validate archived reports with an older execution format, use the harness
-+from the recorded commit.
- 
- ## Optional mixed MiniLM regression
- 
-```
-
-**File**: `rust/npm/README.md` (modified, +5/-7)
-```diff
-@@ -216,10 +216,9 @@ CPU/GPU CI validates its specific driver/runtime environments, not every older
- driver. See NVIDIA's [minor-version compatibility caveats](https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html)
- and [cubin compatibility rules](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility).
- 
--The primary GGUF CUDA plugin remains directly under `lib/`; there is no new
--`lib/cuda13/` directory. Explicit CPU execution uses a selective CPU-plugin
--loader rather than scanning that directory for every backend, and ignores
--`GGML_BACKEND_PATH`. Optional GPU registration is separate from CPU initialization.
-+The primary GGUF CUDA plugin lives directly under `lib/`. Explicit CPU execution
-+loads only CPU plugins and ignores `GGML_BACKEND_PATH`. Optional GPU registration
-+is separate from CPU initialization.
- Before scoring CPU variants, a device-independent ggml timer call resolves the
- core import. This keeps `ggml-base.dll` loaded for the process lifetime on
- Windows, including when temporary scoring handles are released; it does not
-@@ -244,9 +243,8 @@ package retains the cross-platform `bin/zg.exe` native entry point so npm's
- Windows shim and Unix symlink both enter the executable directly.
- 
- Self-contained native packages (macOS, Linux ARM64 and deliberate CPU-only
--builds) retain schema-1 checksums. The installer supports native schemas 1 and 3;
--the unpublished schema-2 format with mandatory CUDA npm dependencies is not
--supported. Plugin component checksums still use their own schema 1.
-+builds) use schema-1 checksums. The installer supports native schemas 1 and 3.
-+Plugin component checksums use their own schema 1.
- 
- The published meta package supports Node.js 14.14 and newer for installation
- only, not for CLI execution. Online plugin transport requires npm 7+ and
-```
-
-**File**: `rust/npm/compliance/README.md` (modified, +3/-3)
-```diff
-@@ -15,9 +15,9 @@ either or both of the following:
- CUDA components can carry their own inputs under
- `<target>/<component-suffix>/LICENSES/` and `SBOM.spdx.json`, for example
- `linux-x64-gnu/ort-cuda-part1/` or `win32-x64-msvc/ggml-cuda13/`.
--Any supplied SBOM should describe that package's actual payload (including fragment
--provenance and the original library where relevant), not an unchanged SBOM for
--the former monolithic package. See `platforms.json` for all component names.
-+Each SBOM should describe the payload of its own package, including fragment
-+provenance and the original library where relevant. See
-+[`platforms.json`](../platforms.json) for component names.
- 
- When preparing these documents, account for redistributed Rust dependencies,
- native SDKs, model runtimes, dictionary data, and their transitive components.
+@@ -114,7 +114,10 @@ fn replay_rule_ablation() {
+                 &routes,
+                 &QueryFilter::default(),
+                 2.0 / 61.0,
+-                10,
++                GroupSelection {
++                    limit: 10,
++                    retain_covered_hits: false,
++                },
+                 policy,
+                 None,
+             );
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #483** (closed): Index nested code entities with source-mapped fragments and evidence-based deduplication (@egolearner)
 - **PR #478** (2026-12-01): feat(models): add ModelScope fallback for PP-S (@feihongxu0824)
+- **PR #469** (2026-12-02): feat(benchmarks): add AACR code-review retrieval diagnostics (@zhanglei1949)
 - **PR #468** (2026-12-02): chore(rust): upgrade llama.cpp to released 0.1.162 SDK (@feihongxu0824)
 - **PR #466** (2026-11-26): fix(ci): cache the PDFium SDK alongside Cargo build artifacts (@egolearner)
 - **PR #465** (2026-12-01): fix(index): stop failing a file for records that name nothing (@lnfjpt)
-- **PR #464** (2026-12-01): docs: add README review guidance and trim Rust documentation history (@egolearner)
-- **PR #460** (2026-12-02): ci(bench): default SWE-QA E2E to Qwen4 Max (@Cuiyus)
 
 ---
 
@@ -1728,23 +1869,48 @@ contro
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. index): stop failing a file for records that name nothing
+## X. search): deduplicate nested code entities in ranked results
 
 **RULE**:
-When implementing operations in `rust/crates/zg-engine/src/api/index.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/zg-engine/src/api/context.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `587240d3`: index): stop failing a file for records that name nothing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f579ea50`: search): deduplicate nested code entities in ranked results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/api/index.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/api/context.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        /// Bounded samples of paths whose content holds no indexable text,
-        /// covering both scan-time rejects and preparation-time decode failures.
-        /// The bytes hold binary content rather than text.
+        /// Strongest covered child's static score, when it raises the enclosing result's score.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub nested_score: Option<f64>,
+        pub(crate) fn byte_interval(&self) -> Option<(u64, u64)> {
+            let (start, end) = match *self {
+                Self::Text {
+                    start_byte_offset,
+                    end_byte_offset,
+                    ..
+                } => (
+                    start_byte_offset.try_into().ok()?,
+                    end_byte_offset.try_into().ok()?,
+                ),
+                Self::Byte {
+                    start_offset,
+                    end_offset,
+                } => (start_offset, end_offset),
+                Self::File | Self::Pdf { .. } => return None,
+            };
+            (start < end).then_some((start, end))
+        }
+
+        /// Tests containment in either direction for ranges from the same file.
+        pub(crate) fn is_nested_with(&self, other: &Self) -> bool {
+            let (Some((start, end)), Some((other_start, other_end))) =
+                (self.byte_interval(), other.byte_interval())
+            else {
+                return
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1754,7 +1920,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `587240d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f579ea50` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

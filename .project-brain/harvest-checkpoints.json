@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T07:45:38.608Z",
+  "last_updated": "2026-12-03T07:54:31.184Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "b7f64a553016028b002135d5ed9f71e5a71f727702cdd68c6795119979659865",
-      "verified_at": "2026-12-03T03:22:33.559Z",
+      "content_hash": "57b3a732b2fa040c7016c23292c76852bb6496f72629788ae7020a3b85aa66a4",
+      "verified_at": "2026-12-03T07:54:29.782Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T03:22:33.559Z"
+      "last_updated": "2026-12-03T07:54:29.782Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "9bbd09e046b36b451dfdf230e1616a26d83cfc8418a08c29288aab936a217203",
-      "verified_at": "2026-12-02T05:33:47.770Z",
+      "content_hash": "30bf2a563b536d9d8854aa482db860e25d2283a20b13215e07fd39eda7c6a43a",
+      "verified_at": "2026-12-03T07:54:17.596Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T05:33:47.770Z"
+      "last_updated": "2026-12-03T07:54:17.596Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "c42dc7cf724559ed4d0fec222a91dcbaf5d8fe9bb80ee4b220c04ba25e5f8905",
-      "verified_at": "2026-12-02T11:55:28.151Z",
+      "content_hash": "8b87f158c296289b74438836587b7c851b22705151c50b43ede1a390af65bbce",
+      "verified_at": "2026-12-03T07:54:31.184Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:55:28.151Z"
+      "last_updated": "2026-12-03T07:54:31.184Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -15006,14 +15006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-solidjs-solid",
-      "content_hash": "10e7e8af7169f9a809a349d85096fe77fa4b5e88e29303e09b070380658ab794",
-      "verified_at": "2026-11-28T07:30:45.729Z",
+      "content_hash": "ba089996097986c99fce2455170e83e19e723ed3d3ddedf622290834f28928fc",
+      "verified_at": "2026-12-03T07:54:20.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T07:30:45.729Z"
+      "last_updated": "2026-12-03T07:54:20.411Z"
     },
     "zekunyan/TTGTagCollectionView": {
       "repository": "zekunyan/TTGTagCollectionView",

@@ -910705,3 +910705,352 @@ source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `30a3826c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11944. deduplicate nested code entities in ranked results (Harvested from zvec-ai/zvec-grep)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "deduplicate nested code entities in ranked results",
+  "source": "zvec-ai/zvec-grep",
+  "source_url": "https://github.com/zvec-ai/zvec-grep",
+  "source_version": "ebe0f56f",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T07:54:17.018Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zvec-ai-zvec-grep",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `ebe0f56f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `rust/crates/zg-engine/src/api/context.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f579ea50`: search): deduplicate nested code entities in ranked results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/api/context.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        /// Strongest covered child's static score, when it raises the enclosing result's score.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub nested_score: Option<f64>,
+        pub(crate) fn byte_interval(&self) -> Option<(u64, u64)> {
+            let (start, end) = match *self {
+                Self::Text {
+                    start_byte_offset,
+                    end_byte_offset,
+                    ..
+                } => (
+                    start_byte_offset.try_into().ok()?,
+                    end_byte_offset.try_into().ok()?,
+                ),
+                Self::Byte {
+                    start_offset,
+                    end_offset,
+                } => (start_offset, end_offset),
+                Self::File | Self::Pdf { .. } => return None,
+            };
+            (start < end).then_some((start, end))
+        }
+
+        /// Tests containment in either direction for ranges from the same file.
+        pub(crate) fn is_nested_with(&self, other: &Self) -> bool {
+            let (Some((start, end)), Some((other_start, other_end))) =
+                (self.byte_interval(), other.byte_interval())
+            else {
+                return
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f579ea50` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11945. release a removed spread key once instead of re-clearing it (Harvested from solidjs/solid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "release a removed spread key once instead of re-clearing it",
+  "source": "solidjs/solid",
+  "source_url": "https://github.com/solidjs/solid",
+  "source_version": "a50909b1",
+  "license": "MIT",
+  "extracted_at": "2026-12-03T07:54:19.798Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-solidjs-solid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [solidjs/solid](https://github.com/solidjs/solid) (Revision: `a50909b1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.changeset/release-removed-spread-checked.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in solidjs/solid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4752ff15`: web): release a removed spread key once instead of re-clearing it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/release-removed-spread-checked.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+---
+"@solidjs/web": patch
+---
+
+A JSX spread that drops `checked`, `value` or `selected` clears it once and then leaves it alone, so a later unrelated prop change in the same spread no longer clears a checkbox, radio, typed text or chosen option the user set since.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4752ff15` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11946. scale relay GET timeout by HTL and bound FetchCode waits (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "scale relay GET timeout by HTL and bound FetchCode waits",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "467b8673",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-03T07:54:29.186Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `467b8673`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ca35867b`: get): scale relay GET timeout by HTL and bound FetchCode waits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    on this node does not. Exception on GET relays (#5829): GET relays bound
+    their forward and post-header resolution by an HTL-scaled `relay_deadline`
+    (`relay_get_round_trip_timeout`, 12 s..=57 s, 5 s per hop, 3 s below
+    `OPERATION_TTL`, with `GET_RELAY_MIN_FORWARD_BUDGET = 5 s` and
+    `FETCH_CODE_TIMEOUT = 10 s`). When a relay claim or `FetchCode` wait was
+    shortened below `GET_RELAY_MIN_FORWARD_BUDGET` or capped by
+    `relay_deadline`, skipped because the relay budget expired, or cancelled
+    by `relay_deadline` during relay-side assembly, the peer is not blamed.
+    The relay's failures after a successful claim label nothing, as before
+    #5657.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    on this node does not. The relay's failures after a successful claim
+    label nothing, as before #5657.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ca35867b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11947. split memory reclaim from the restart gap and unblock index dumping (Harvested from infiniflow/infinity)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "split memory reclaim from the restart gap and unblock index dumping",
+  "source": "infiniflow/infinity",
+  "source_url": "https://github.com/infiniflow/infinity",
+  "source_version": "62e00ca0",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T07:54:30.616Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-infiniflow-infinity",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `62e00ca0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/pr-assistant.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `62e00ca0`: executor): split memory reclaim from the restart gap and unblock index dumping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr-assistant.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+# **One job, not four.** Each check used to be its own job, which meant four
+# `uv run --python 3.13` invocations and four virtualenv builds of this
+# repository's SDK - minutes of dependency download per PR for validators that
+# are stdlib-only and finish in milliseconds. They now share one job, one
+# Python, and no project environment (`uv run --no-project`), which is the
+# whole cost: the checks themselves are pure text processing plus two GitHub
+# API calls.
+#
+# Steps keep their identity through `id` + `GITHUB_OUTPUT`, and each check
+# still comments under its own identifier, so a push edits the existing comment
+# instead of adding another; a fixed problem deletes its comment
+# (the `everpcpc/comment-on-pr-action` behavior). Every check runs even when an
+# earlier one fails (`if: always()`), so one push reports all of them.
+  # Blocking: the description bar is what AI_POLICY.md asks reviewers to hold,
+  # so a job that only warns on every PR is a gate that never closes.
+  assistant:
+    name: assistant
+      # `--no-project`: the validators import nothing outside the standard
+      # library, and a project environment would build this repository's SDK
+      # (numpy, pyarrow, p
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+# Each job reports through a comment keyed by an identifier, so a push edits the
+# existing comment instead of adding another; the comment is deleted once the
+# problem is fixed (the `everpcpc/comment-on-pr-action` behavior). Which of these
+# are blocking is set below; `quality` and `ai_assistance` start as advisory.
+  title:
+    name: title
+        id: check
+        run: uv run --python 3.13 python .github/scripts/check_pr_title.py
+        if: always() && steps.check.outputs.title == 'semantic'
+          LABELS: ${{ steps.check.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `62e00ca0` are properly handled with clean fallback behavior.

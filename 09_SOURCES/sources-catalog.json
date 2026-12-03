@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "8e9f0456",
+    "sourceVersion": "467b8673",
     "license": "NOASSERTION",
-    "contentHash": "b7f64a553016028b002135d5ed9f71e5a71f727702cdd68c6795119979659865",
-    "lastHarvestedAt": "2026-12-03T03:22:33.549Z",
+    "contentHash": "57b3a732b2fa040c7016c23292c76852bb6496f72629788ae7020a3b85aa66a4",
+    "lastHarvestedAt": "2026-12-03T07:54:29.774Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "92e9b797",
+    "sourceVersion": "ebe0f56f",
     "license": "Apache-2.0",
-    "contentHash": "9bbd09e046b36b451dfdf230e1616a26d83cfc8418a08c29288aab936a217203",
-    "lastHarvestedAt": "2026-12-02T05:33:47.762Z",
+    "contentHash": "30bf2a563b536d9d8854aa482db860e25d2283a20b13215e07fd39eda7c6a43a",
+    "lastHarvestedAt": "2026-12-03T07:54:17.588Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "d2cd0dad",
+    "sourceVersion": "62e00ca0",
     "license": "Apache-2.0",
-    "contentHash": "c42dc7cf724559ed4d0fec222a91dcbaf5d8fe9bb80ee4b220c04ba25e5f8905",
-    "lastHarvestedAt": "2026-12-02T11:55:28.142Z",
+    "contentHash": "8b87f158c296289b74438836587b7c851b22705151c50b43ede1a390af65bbce",
+    "lastHarvestedAt": "2026-12-03T07:54:31.176Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -9973,10 +9973,10 @@
     "repository": "solidjs/solid",
     "platform": "github",
     "sourceUrl": "https://github.com/solidjs/solid",
-    "sourceVersion": "510bb8d0",
+    "sourceVersion": "a50909b1",
     "license": "MIT",
-    "contentHash": "10e7e8af7169f9a809a349d85096fe77fa4b5e88e29303e09b070380658ab794",
-    "lastHarvestedAt": "2026-11-28T07:30:45.720Z",
+    "contentHash": "ba089996097986c99fce2455170e83e19e723ed3d3ddedf622290834f28928fc",
+    "lastHarvestedAt": "2026-12-03T07:54:20.403Z",
     "learningId": "learn-github-solidjs-solid"
   },
   "zekunyan-ttgtagcollectionview": {

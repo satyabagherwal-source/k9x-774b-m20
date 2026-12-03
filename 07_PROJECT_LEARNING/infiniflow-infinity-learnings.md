@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `d2cd0dad`  
+> **Source Version**: `62e00ca0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T11:55:26.790Z  
+> **Timestamp**: 2026-12-03T07:54:30.011Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T11:55:26.784Z  
+> **Harvest Timestamp**: 2026-12-03T07:54:30.004Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4784 stars
+- **Stars / Engagement**: 4786 stars
 
 ---
 
@@ -1383,320 +1383,899 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d2cd0dad` (2026-12-02)
-**Commit Message**: fix(highlight): keep a run of sentence terminators inside the sentences (#3608)
+### Incident Patch 1: `62e00ca0` (2026-12-03)
+**Commit Message**: refactor(executor): split memory reclaim from the restart gap and unblock index dumping (#3607)
 
-**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +16/-0)
+**File**: `.github/workflows/pr-assistant.yml` (modified, +99/-97)
 ```diff
-@@ -2938,6 +2938,22 @@ mod rag_analyzer_tests {
-     use std::path::{Path, PathBuf};
-     use std::process::Command;
+@@ -7,10 +7,19 @@ name: PR Assistant
+ # fork's workflow file must not be the one that decides whether the fork passed.
+ # Nothing below checks out or executes the PR's code.
+ #
+-# Each job reports through a comment keyed by an identifier, so a push edits the
+-# existing comment instead of adding another; the comment is deleted once the
+-# problem is fixed (the `everpcpc/comment-on-pr-action` behavior). Which of these
+-# are blocking is set below; `quality` and `ai_assistance` start as advisory.
++# **One job, not four.** Each check used to be its own job, which meant four
++# `uv run --python 3.13` invocations and four virtualenv builds of this
++# repository's SDK - minutes of dependency download per PR for validators that
++# are stdlib-only and finish in milliseconds. They now share one job, one
++# Python, and no project environment (`uv run --no-project`), which is the
++# whole cost: the checks themselves are pure text processing plus two GitHub
++# API calls.
++#
++# Steps keep their identity through `id` + `GITHUB_OUTPUT`, and each check
++# still comments under its own identifier, so a push edits the existing comment
++# instead of adding another; a fixed problem deletes its comment
++# (the `everpcpc/comment-on-pr-action` behavior). Every check runs even when an
++# earlier one fails (`if: always()`), so one push reports all of them.
  
-+    /// C++: `SentenceSplitter`. The tokenization pipeline never passes it a
-+    /// terminator, so nothing else reaches these cases.
+ on:
+   pull_request_target:
+@@ -26,19 +35,76 @@ concurrency:
+   cancel-in-progress: true
+ 
+ jobs:
+-  title:
+-    name: title
++  # Blocking: the description bar is what AI_POLICY.md asks reviewers to hold,
++  # so a job that only warns on every PR is a gate that never closes.
++  assistant:
++    name: assistant
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v6
+         with:
+           persist-credentials: false
++      # `--no-project`: the validators import nothing outside the standard
++      # library, and a project environment would build this repository's SDK
++      # (numpy, pyarrow, polars, ...) before running them - minutes per PR for
++      # milliseconds of work.
+       - uses: astral-sh/setup-uv@v7
++
+       - name: Check the PR title
+-        id: check
+-        run: uv run --python 3.13 python .github/scripts/check_pr_title.py
++        id: title
++        run: uv run --no-project --python 3.13 python .github/scripts/check_pr_title.py
++
++      - name: Check the checkbox sections
++        id: description
++        uses: actions/github-script@v9
++        with:
++          script: |
++            const pr = context.payload.pull_request;
++            if (pr.draft) {
++              core.setOutput('tests', 'ok');
++              core.setOutput('kind', 'ok');
++              return;
++            }
++            const body = pr.body || '';
++            const section = (name) => {
++              const m = body.match(new RegExp('^##\\s*' + name + '\\s*$', 'im'));
++              if (!m) return '';
++              const rest = body.slice(m.index + m[0].length);
++              const next = rest.search(/^##\s/m);
++              return next === -1 ? rest : rest.slice(0, next);
++            };
++            const ticked = (text) => /^\s*-\s*\[[xX]\]\s*\S/m.test(text);
++            core.setOutput('tests', ticked(section('Tests')) ? 'ok' : 'missing');
++            core.setOutput('kind', ticked(section('Type of change')) ? 'ok' : 'missing');
++            if (!ticked(section('Tests'))) core.setFailed('At least one test kind must be ticked');
++            if (!ticked(section('Type of change'))) core.setFailed('At least one change type must be ticked');
++
++      - name: Check the description quality
++        id: quality
++        if: always()
++        run: uv run --no-project --python 3.13 python .github/scripts/check_pr_quality.py
++
++      - name: Check the `## AI assistance` section
++        id: ai
++        if: always()
++        env:
++          GITHUB_TOKEN: ${{ github.token }}
++        run: uv run --no-project --python 3.13 python .github/scripts/check_pr_ai_assistance.py
++
++      # The validator scripts are code; they get their own tests. A gate whose
++      # own logic is untested fails shut in the wrong places. They run in the
++      # same job - the same reason the checks share it.
++      - name: Test the PR Assistant validators
++        if: always()
++        run: |
++          uv run --no-project --python 3.13 python .github/scripts/test_check_pr_title.py
++          uv run --no-project --python 3.13 python .github/scripts/test_check_pr_quality.py
++          uv run --no-project --python 3.13 python .github/scripts/test_check_pr_ai_assistance.py
++
++      # --- comments and labels, per check -----------------------------------
++
+       - name: Apply the type label
+-        if: always() && steps.check.outputs.title == 'semantic'
++        if: always() && steps.title.outputs.title == 'semantic'
+         uses: actions/github-script@v9
+         with:
+           script: |
+@@ -51,9 +117,10 @@ jobs:
+               });
+             }
+         env:
+-          LABELS: ${{ steps.check.
+```
+
+**File**: `conf/infinity_conf.toml` (modified, +7/-17)
+```diff
+@@ -54,23 +54,13 @@ snapshot_dir            = "/var/infinity/snapshots"
+ lru_num                  = 7
+ temp_dir                 = "/var/infinity/tmp"
+ result_cache             = "off"
+-# When omitted, the default differs by engine: the Rust engine derives half of
+-# `buffer_manager_size` (including the machine-derived default), while the C++
+-# engine uses a fixed 4GB constant and does not follow the buffer at all. Pin a
+-# value whenever the two have to agree.
+-# unsealed_memory_quota  = "1GB"
+-# Periodic reclaim of memory that is not on disk yet (buffer + index tails):
+-# tables nobody writes any more would otherwise hold it until the process ends.
+-# A round sorts every such table by fused size/age ranks and dumps until the
+-# ledger is back under HALF of unsealed_memory_quota. `unsealed_memory_quota = 0`
+-# turns the whole mechanism off; it is the real switch, since the target is
+-# derived from it. (The older name `memindex_memory_quota` is still accepted.)
+-# unsealed_reclaim_interval:      the loop's period; "0s" stops the scheduler
+-#                                 (a direct call still drains).
+-# unsealed_max_tables_per_round:  how many tables one round may dump; 0 = no limit.
+-unsealed_reclaim_interval     = "30s"
+-unsealed_max_tables_per_round = 100
+-
++# Unsealed memory (the append buffer plus every in-memory index tail) is
++# reclaimed on two independent occasions, both without a quota to configure:
++#   * under memory pressure - tables are dumped largest-first until the
++#     unsealed total is back under the low watermark (70% of the ceiling);
++#   * after every periodic checkpoint - every table holding unsealed data is
++#     dumped, which bounds the gap a restart has to rebuild.
++# `FLUSH DATA` does not dump unless `[storage] flush_dumps_mem_index` is on.
+ [wal]
+ wal_dir                       = "/var/infinity/wal"
+ checkpoint_interval      = "86400s"
+```
+
+**File**: `rust_engine/crates/cli/src/config.rs` (modified, +6/-139)
+```diff
+@@ -179,28 +179,6 @@ pub struct Config {
+     /// that default unreachable, and on a 30 GiB host it capped ingest at an
+     /// eighth of the RAM nobody asked it to cap.
+     buffer_manager_size: Option<i64>,
+-    /// `[buffer] unsealed_memory_quota`. `None` derives it from
+-    /// `buffer_manager_size` (half), so the two cannot be configured out of
+-    /// step by a file that only sets one.
+-    mem_index_memory_quota: Option<i64>,
+-    /// `[buffer] unsealed_reclaim_interval` in seconds: the sweep's period.
+-    unsealed_reclaim_interval: u64,
+-    /// `[buffer] unsealed_max_tables_per_round`: `0` means no limit.
+-    unsealed_max_tables_per_round: u64,
+-    /// `[buffer] unsealed_max_tail_age` in seconds: how long a table's
+-    /// unsealed rows may sit before a reclaim round dumps them, whatever the
+-    /// byte quota says. `0` disables the age trigger.
+-    ///
+-    /// This is the key that caps the **gap a restart has to rebuild**
+-    /// (`docs/checkpoint.md` R2). It is separate from the quota because a
+-    /// lightly written table never crosses the quota and would otherwise
+-    /// accumulate a tail for the whole session.
+-    unsealed_max_tail_age: u64,
+-    /// `[buffer] recovery_budget` in seconds: how long the open path may spend
+-    /// filling index gaps before leaving the rest to the query path's exact
+-    /// scan. `0` means no bound, which is the desktop default.
+-    recovery_budget: u64,
+-
+     checkpoint_interval: u64,
+     wal_compact_threshold: i64,
+     wal_flush: String,
+@@ -264,11 +242,6 @@ impl Default for Config {
+             lru_num: 7,
+             temp_dir: "/var/infinity/tmp".into(),
+             buffer_manager_size: None,
+-            mem_index_memory_quota: None,
+-            unsealed_reclaim_interval: 30,
+-            unsealed_max_tables_per_round: 100,
+-            unsealed_max_tail_age: 60,
+-            recovery_budget: 0,
+             checkpoint_interval: DEFAULT_CHECKPOINT_INTERVAL_SECS,
+             wal_compact_threshold: 1024 * 1024 * 1024,
+             wal_flush: txn::DEFAULT_WAL_FLUSH.as_str().into(),
+@@ -476,31 +449,6 @@ impl Config {
+             }
+             ("buffer", "lru_num") => self.lru_num = integer()? as usize,
+             ("buffer", "temp_dir") => self.temp_dir = string(),
+-            ("buffer", "unsealed_memory_quota") => {
+-                self.mem_index_memory_quota = Some(parse_byte_size(&string())?)
+-            }
+-            // The old spelling. Kept so an existing config keeps working; the
+-            // name is misleading now - the quota bounds everything not yet on
+-            // disk (the append buffer plus every index tail), not one index.
+-            ("buffer", "memindex_memory_quota") => {
+-                self.mem_index_memory_quota = Some(parse_byte_size(&string())?)
+-            }
+-            // The reclaim loop's two settings (`docs/MEMORY_RECLAIM.md` §5).
+-            // This parser has no consumer of its own - the serving binary reads
+-            // the same file through `toml_value` - but the shipped
+-            // `conf/infinity_conf.toml` carries both keys and `Config::init`
+-            // rejects a key it does not know, so leaving them out made the
+-            // shipped config unloadable.
+-            ("buffer", "unsealed_reclaim_interval") => {
+-                self.unsealed_reclaim_interval = parse_time_info(&string())?
+-            }
+-            ("buffer", "unsealed_max_tables_per_round") => {
+-                self.unsealed_max_tables_per_round = integer()? as u64
+-            }
+-            ("buffer", "unsealed_max_tail_age") => {
+-                self.unsealed_max_tail_age = parse_time_info(&string())?
+-            }
+-            ("buffer", "recovery_budget") => self.recovery_budget = parse_time_info(&string())?,
+             ("buffer", "result_cache") => self.result_cache = string(),
+             ("buffer", "cache_result_capacity") => self.cache_result_capacity = integer()? as u64,
+             ("wal", "wal_dir") => self.wal_dir = string(),
+@@ -695,32 +643,6 @@ impl Config {
+     pub fn temp_dir(&self) -> &str {
+         &self.temp_dir
+     }
+-    /// `[buffer] unsealed_memory_quota`.
+-    ///
+-    /// Half of whatever `buffer_manager_size` resolved to - including the
+-    /// machine-derived default - so a file that names only the buffer still
+-    /// gets a quota in proportion to it, instead of a hardcoded 1 GiB that
+-    /// could be a fiftieth of the buffer on a large host.
+-    pub fn mem_index_memory_quota(&self) -> i64 {
+-        self.mem_index_memory_quota
+-            .unwrap_or(self.buffer_manager_size() / 2)
+-    }
+-    /// `[buffer] unsealed_reclaim_interval` in seconds; `0` stops the sweep.
+-    pub fn unsealed_reclaim_interval(&self) -> u64 {
+-        self.unsealed_reclaim_interval
+-    }
+-    /// `[buffer] unsealed_max_tables_per_round`; `0` means no limit.
+-    pub fn unsealed_max_tables_per_round(&self) -> u64 {
+-        self.unsealed_max_tables_per_round
+-    }
+-    /// `[buffer] u
+```
+
+**File**: `rust_engine/crates/cli/src/main.rs` (modified, +9/-54)
+```diff
+@@ -109,7 +109,7 @@ fn usage() -> ! {
+ /// Reads `key = "value"` out of a TOML text without pulling in a parser.
+ ///
+ /// A trailing `# comment` is dropped, and only outside a quoted string: an
+-/// operator who writes `unsealed_memory_quota = "512MB" # container budget`
++/// operator who writes `buffer_manager_size = "512MB" # container budget`
+ /// means the size, and the stricter validation below would otherwise reject the
+ /// whole line and refuse to start. A `#` inside the quotes stays part of the
+ /// value.
+@@ -298,8 +298,8 @@ async fn serve_from_config(path: Option<&str>, maintenance: bool) -> common::Res
+     // The embedded host's shutdown, which a server did not have
+     // (`docs/checkpoint.md` §5 item 6). Without it a stopped server's last
+     // writes stay in memory: the next open replays them from the WAL and
+-    // rebuilds them into every index, and a table the reclaim round never had to
+-    // touch carries the whole session's gap.
++    // rebuilds them into every index, and a table the periodic checkpoint never
++    // happened to seal carries the whole session's gap.
+     if engine.has_work_since_checkpoint().await {
+         engine.set_flush_dumps_mem_index(true);
+         if let Err(e) = engine.flush().await {
+@@ -386,9 +386,6 @@ async fn configure_server(
+     let buffer_size = resolved.buffer_manager_size();
+     engine.set_buffer_budget(usize::try_from(buffer_size).unwrap_or(usize::MAX));
+     engine.set_memory_limit(buffer_size as u64);
+-    // Half of the resolved buffer unless the file names its own value; the
+-    // getter derives both from the same figure, so they cannot disagree.
+-    engine.set_unsealed_memory_quota(resolved.mem_index_memory_quota() as u64);
+     // `[storage] mem_index_capacity` — rows an in-memory index holds before it
+     // is dumped into a sealed chunk (the reference defaults to 65536 rows).
+     let capacity = toml_value(text, "mem_index_capacity")
+@@ -420,51 +417,13 @@ async fn configure_server(
+     let compact = resolved.compact_interval();
+     let optimize = configured_interval(text, "optimize_interval")?
+         .unwrap_or(config::DEFAULT_OPTIMIZE_INTERVAL_SECS);
+-    // `[buffer] unsealed_*`: the loop that reclaims memory from tables nobody
+-    // writes any more (`docs/MEMORY_RECLAIM.md` §5). An absent key keeps the
+-    // engine's default, so "not configured" must not become `0` - that value
+-    // means "scheduler off" for the interval. `"250ms"` is a request, not a
+-    // zero: `configured_interval` rejects anything a positive value cannot
+-    // express in whole seconds instead of silently disabling the sweep.
+-    if let Some(secs) = configured_interval(text, "unsealed_reclaim_interval")? {
+-        engine.set_unsealed_reclaim_interval(secs);
+-    }
+-    if let Some(raw) = toml_value(text, "unsealed_max_tables_per_round") {
+-        let raw = raw.trim();
+-        if !raw.is_empty() {
+-            // `0` is the documented "no limit"; anything unparseable is an
+-            // operator error, not a reason to fall back to 100 tables.
+-            let tables = raw.parse::<usize>().map_err(|_| {
+-                common::Error::Invalid(format!(
+-                    "[buffer] unsealed_max_tables_per_round: '{raw}' is not a count \
+-                     (expected a non-negative integer; 0 means no limit)"
+-                ))
+-            })?;
+-            engine.set_unsealed_max_tables_per_round(tables);
+-        }
+-    }
+-    // `[buffer] unsealed_max_tail_age`: the age bound that caps the gap a
+-    // restart has to rebuild (`docs/checkpoint.md` R2). An absent key keeps the
+-    // engine's 60 s; `"0s"` disables the trigger for a deployment that would
+-    // rather dump on size alone.
+-    if let Some(secs) = configured_interval(text, "unsealed_max_tail_age")? {
+-        engine.set_unsealed_max_tail_age(secs);
+-    }
+-    // `[buffer] recovery_budget`: how long the open path may spend filling
+-    // index gaps before the query path's exact scan takes over. A server wants
+-    // this bounded (R3 of `docs/checkpoint.md`); an absent key keeps 0, which is
+-    // the desktop's "pay it once, at open".
+-    if let Some(secs) = configured_interval(text, "recovery_budget")? {
+-        engine.set_recovery_budget_ms(secs.saturating_mul(1000));
+-    }
+     if !maintenance {
+         engine
+             .start_background_tasks(
+                 std::time::Duration::from_secs(checkpoint),
+                 std::time::Duration::from_secs(cleanup),
+                 std::time::Duration::from_secs(compact),
+                 std::time::Duration::from_secs(optimize),
+-                std::time::Duration::from_millis(engine.unsealed_reclaim_interval_ms()),
+             )
+             .await;
+     }
+@@ -1351,11 +1310,11 @@ mod config_parse_tests {
+     /// value by name; this covers the duration one still read here.
+     #[test]
+     fn an_invalid_interval_names_its_field() {
+-        let text = "unsealed_reclaim_interval = \"250ms\"\n";
+-        le
+```
+
+**File**: `rust_engine/crates/cli/src/write_bench.rs` (modified, +0/-1)
+```diff
+@@ -180,7 +180,6 @@ pub async fn run(dir: &Path, rows: usize, batch: usize, lang: &str, shapes: &str
+         std::time::Duration::ZERO,
+         std::time::Duration::ZERO,
+         std::time::Duration::ZERO,
+-        std::time::Duration::ZERO,
+     )
+     .await;
+     let text = text_for(lang);
+```
+
+**File**: `rust_engine/crates/embedded-ffi/src/lib.rs` (modified, +9/-14)
+```diff
+@@ -130,20 +130,15 @@ fn boot(
+             .map_err(|e| format!("open {data_dir}: {e}"))?,
+     );
+ 
+-    // `[buffer] memindex_memory_quota`, which the CLI sets and this host did
+-    // not: `0` disables the dump trigger, so a tail was never sealed and
+-    // every query rebuilt the index from the rows instead of mapping a
+-    // chunk. A multi-vector row is ~48 KB, so a 62 k-unit table kept 3 GiB
+-    // of vectors resident and one query peaked at 8.2 GiB and still had to
+-    // brute-force its way through, because the structure that would have
+-    // pruned it is what the dump builds.
+-    //
+-    // 1 GiB is a laptop's answer, not the reference's 4 GiB default: it
+-    // bounds the tail at ~20 k units and pays the same build work the query
+-    // would have paid, once per dump, during the import instead of on the
+-    // first search. The chunks it writes are what later opens and queries
+-    // map.
+-    engine.set_unsealed_memory_quota(1 << 30);
++    // Unsealed memory (append buffers plus index tails) is reclaimed on two
++    // occasions, neither of which needs configuring: under memory pressure, and
++    // after a periodic checkpoint. This host runs **no trigger loop**, so it has
++    // neither during its lifetime - instead the shutdown below dumps before it
++    // stops (see `engine.set_flush_dumps_mem_index(true)` there). That is what
++    // keeps a multi-vector table from rebuilding its index from the rows on the
++    // next open: without a chunk there is nothing to map, and the previous
++    // version of this host kept ~3 GiB of vectors resident for a 62 k-unit table
++    // and peaked at 8.2 GiB in one query.
+     // `install_engine_handle` records the running runtime, so the bind has
+     // to happen inside its context.
+     let bound = {
+```
+
+**File**: `rust_engine/crates/executor/examples/ckpt_multi.rs` (modified, +0/-1)
+```diff
+@@ -64,7 +64,6 @@ async fn run() {
+     let e = Engine::open_async(dir.path(), Default::default())
+         .await
+         .unwrap();
+-    e.set_unsealed_memory_quota(1 << 30);
+     for t in 0..tables {
+         e.execute(&format!(
+             "CREATE TABLE m{t} (id INT, a INT, b INT, c VARCHAR);"
+```
+
+**File**: `rust_engine/crates/executor/examples/ckpt_probe.rs` (modified, +0/-1)
+```diff
+@@ -31,7 +31,6 @@ async fn run() {
+     let e = Engine::open_async(dir.path(), Default::default())
+         .await
+         .unwrap();
+-    e.set_unsealed_memory_quota(1 << 30);
+     let rows: usize = std::env::args()
+         .nth(1)
+         .and_then(|v| v.parse().ok())
+```
+
+---
+
+### Incident Patch 2: `7f999928` (2026-12-02)
+**Commit Message**: fix(analyzer): count bytes in fine-grained spans (#3601)
+
+**File**: `conf/infinity_conf.toml` (modified, +7/-3)
+```diff
+@@ -47,13 +47,17 @@ mem_index_capacity       = 65536
+ snapshot_dir            = "/var/infinity/snapshots"
+ 
+ [buffer]
+-# Left unset on purpose: 90% of this machine's physical memory, or the cgroup
+-# limit when the process runs under one. Pin a value only to cap below that.
++# Left unset on purpose. The Rust engine derives 90% of this machine's memory,
++# or of the cgroup limit when the process runs under one; the C++ engine falls
++# back to its built-in 8GB. Pin a value only to give both the same ceiling.
+ # buffer_manager_size    = "4GB"
+ lru_num                  = 7
+ temp_dir                 = "/var/infinity/tmp"
+ result_cache             = "off"
+-# Half of buffer_manager_size (including the derived default) when omitted.
++# When omitted, the default differs by engine: the Rust engine derives half of
++# `buffer_manager_size` (including the machine-derived default), while the C++
++# engine uses a fixed 4GB constant and does not follow the buffer at all. Pin a
++# value whenever the two have to agree.
+ # unsealed_memory_quota  = "1GB"
+ # Periodic reclaim of memory that is not on disk yet (buffer + index tails):
+ # tables nobody writes any more would otherwise hold it until the process ends.
+```
+
+**File**: `python/infinity_sdk/infinity/infinity_http.py` (modified, +4/-1)
+```diff
+@@ -1586,10 +1586,13 @@ def __repr__(self):
+ 
+ 
+ def convert_to_list_tables_result(data_dict):
++    # A database with no tables comes back without the key at all, and callers
++    # iterate the result (`name not in ... .table_names`), so `None` would be a
++    # `TypeError` instead of "empty".
+     return list_tables_result(
+         error_code=data_dict.get("error_code"),
+         error_msg=data_dict.get("error_msg"),
+-        table_names=data_dict.get("table_names"),
++        table_names=data_dict.get("table_names") or [],
+     )
+ 
+ 
+```
+
+**File**: `python/parallel_test/test_ddl_parallel.py` (modified, +44/-1)
+```diff
+@@ -62,6 +62,13 @@
+ # Every thread races the others, so "the database I just looked up is gone" and
+ # "the table I just looked up is gone" are legitimate outcomes. Anything else is
+ # a defect the chaos test used to swallow.
++#
++# The two conflict classes are the engine's answer to a lost race, not a bug:
++# 4003/4004/4005 come from two threads committing against the same catalog
++# entry (this run hits them on `drop_index` contending with itself), and 3033
++# is "you dropped the database while I was using it". 9003 is a RocksDB
++# `Resource busy` from the catalog's write path under the same contention.
++_LEGAL_RACE_CODES = {4003, 4004, 4005, 3033, 9003}
+ ALLOWED_RACE_CODES = {
+     ErrorCode.OK,
+     ErrorCode.DB_NOT_EXIST,
+@@ -70,6 +77,7 @@
+     ErrorCode.DUPLICATE_DATABASE_NAME,
+     ErrorCode.DUPLICATE_TABLE_NAME,
+     ErrorCode.DUPLICATE_INDEX_NAME,
++    *_LEGAL_RACE_CODES,
+ }
+ 
+ 
+@@ -208,7 +216,15 @@ def create_index(self, infinity_obj: RemoteThriftInfinityConnection):
+         table_name = exist_tables[random.randint(0, len(exist_tables) - 1)]
+         table_obj = db_obj.get_table(table_name)
+         if table_name[0:3] == "vec":
+-            index_on = vec_indexes_on[random.randint(0, len(vec_indexes_on) - 1)]
++            # IVF and HNSW accept a float embedding only (the engine rejects
++            # int8/uint8 only via the plain-storage check and refuses int
++            # outright with 3009), and `vec_columns` declares c2 as
++            # `vector,…,int`. Index the columns the table actually allows
++            # instead of failing the run on a type the schema never permitted.
++            indexable = self._indexable_vector_columns(table_obj)
++            if not indexable:
++                return ErrorCode.OK
++            index_on = indexable[random.randint(0, len(indexable) - 1)]
+             choice = random.randint(0, len(vector_index_type) - 1)
+             index_type = vector_index_type[choice]
+             index_option = vector_index_option[choice]
+@@ -224,6 +240,33 @@ def create_index(self, infinity_obj: RemoteThriftInfinityConnection):
+             conflict_type=ConflictType.Ignore,
+         ).error_code
+ 
++    @staticmethod
++    def _indexable_vector_columns(table_obj):
++        """The table's vector columns whose element type IVF/HNSW accept.
++
++        `SHOW COLUMNS` renders the declared type as ``embedding(float,1024)``
++        (element type, then dimension) or, for an older spelling,
++        ``vector,1024,float``. Both put the element type where this reads it;
++        an unreadable schema falls back to the configured candidates.
++        """
++        accepted = ("float", "float32", "int8", "uint8")
++        try:
++            columns = table_obj.show_columns()
++        except Exception:
++            return list(vec_indexes_on)
++        declared = dict(zip(columns["name"].to_list(), columns["type"].to_list()))
++        out = []
++        for column in vec_indexes_on:
++            kind = str(declared.get(column, "")).replace(" ", "").lower()
++            if "(" in kind:
++                inner = kind[kind.find("(") + 1 :].rstrip(")")
++                element = inner.split(",")[0]
++            else:
++                element = kind.split(",")[-1]
++            if element in accepted:
++                out.append(column)
++        return out
++
+     def drop_index(self, infinity_obj: RemoteThriftInfinityConnection):
+         db_name = db_names[random.randint(0, len(db_names) - 1)]
+         db_obj = infinity_obj.get_database(db_name)
+```
+
+**File**: `python/parallel_test/test_index_parallel.py` (modified, +115/-38)
+```diff
+@@ -8,7 +8,7 @@
+ import pandas
+ import pytest
+ from infinity import index
+-from infinity.common import ConflictType, SparseVector
++from infinity.common import ConflictType, InfinityException, SparseVector
+ from infinity.connection_pool import ConnectionPool
+ from infinity.errors import ErrorCode
+ from test_sdkbase import TestSdk
+@@ -19,6 +19,35 @@
+ kRuningTime = 10
+ kThreadNum = 4
+ 
++# Threads race each other on the same catalog entry, so a rejected write is an
++# outcome, not a defect: 4003/4004/4005 are the engine's transaction-conflict
++# codes and 3033 means the database went away under the caller. The worker
++# itself is untimed, so without this a single lost race fails the run.
++LEGAL_RACE_CODES = {4003, 4004, 4005, 3033}
++
++# The SDK's `ErrorCode` has no name for this one, so it is spelled out here:
++# 9003 is the engine's generic RocksDB code.
++ROCKSDB_ERROR = 9003
++
++
++def _is_lost_race(error) -> bool:
++    """Whether `error` is a race the test is meant to survive.
++
++    9003 is the engine's generic RocksDB code, and every RocksDB status text
++    flows through it (`Status::RocksDBError` appends `rocksdb_s.ToString()`).
++    Two writers racing the same `next_index_id` surface as `Resource busy`
++    ("Timeout waiting to lock key" on a slower runner), both a lost race; a
++    corrupt or read-only store is not, and must still fail the run - otherwise
++    the test could pass without a single successful index operation.
++    """
++    code = getattr(error, "error_code", None)
++    if code in LEGAL_RACE_CODES:
++        return True
++    if code != ROCKSDB_ERROR:
++        return False
++    message = str(getattr(error, "error_msg", "") or "").lower()
++    return "busy" in message or "timed out" in message or "timeout" in message
++
+ 
+ class TestIndexParallel(TestSdk):
+     @pytest.mark.parametrize("file_format", ["csv"])
+@@ -334,29 +363,49 @@ def index_worker(
+             table_obj = db_obj.get_table(table_name)
+ 
+             while time.time() < end_time:
+-                res = table_obj.create_index(
+-                    index_name,
+-                    index.IndexInfo(column_name, index.IndexType.FullText),
+-                    ConflictType.Ignore,
+-                )
+-                if res.error_code == ErrorCode.OK:
+-                    # print(f"thread {thread_id}: index {index_name} created")
+-                    self.logger.info(f"thread {thread_id}: index {index_name} created")
+-                else:
+-                    # print(f"thread {thread_id}: create_index {index_name} failed: {res.error_msg}")
++                try:
++                    res = table_obj.create_index(
++                        index_name,
++                        index.IndexInfo(column_name, index.IndexType.FullText),
++                        ConflictType.Ignore,
++                    )
++                except InfinityException as e:
++                    if not _is_lost_race(e):
++                        raise
+                     self.logger.info(
+-                        f"thread {thread_id}: create_index {index_name} failed: {res.error_msg}"
++                        f"thread {thread_id}: create_index {index_name} lost a race: {e}"
+                     )
+-                time.sleep(0.5)
+-                res = table_obj.drop_index(index_name, ConflictType.Ignore)
+-                if res.error_code == ErrorCode.OK:
+-                    # print(f"thread {thread_id}: index {index_name} deleted")
+-                    self.logger.info(f"thread {thread_id}: index {index_name} deleted")
+                 else:
+-                    # print(f"thread {thread_id}: delete_index {index_name} failed: {res.error_msg}")
++                    if res.error_code == ErrorCode.OK:
++                        # print(f"thread {thread_id}: index {index_name} created")
++                        self.logger.info(
++                            f"thread {thread_id}: index {index_name} created"
++                        )
++                    else:
++                        # print(f"thread {thread_id}: create_index {index_name} failed: {res.error_msg}")
++                        self.logger.info(
++                            f"thread {thread_id}: create_index {index_name} failed: {res.error_msg}"
++                        )
++                time.sleep(0.5)
++                try:
++                    res = table_obj.drop_index(index_name, ConflictType.Ignore)
++                except InfinityException as e:
++                    if not _is_lost_race(e):
++                        raise
+                     self.logger.info(
+-                        f"thread {thread_id}: delete_index {index_name} failed: {res.error_msg}"
++                        f"thread {thread_id}: drop_index {index_name} lost a race: {e}"
+                     )
++                else:
++                    if res.error_code == ErrorCode.OK:
++                        # print(f"thread {thread_id}: index {index_name} deleted")
++                        self.logger.info(
++                            f"thread 
+```
+
+**File**: `python/test_pysdk/test_delete.py` (modified, +20/-28)
+```diff
+@@ -1,7 +1,6 @@
+ import time
+ 
+ import infinity
+-import numpy as np
+ import pandas as pd
+ import pytest
+ from infinity.common import ConflictType, InfinityException
+@@ -377,28 +376,6 @@ def test_delete_dropped_table(self, suffix):
+         assert e.type == InfinityException
+         assert e.value.args[0] == ErrorCode.TABLE_NOT_EXIST
+ 
+-    @staticmethod
+-    def _where_clause(column_type, value):
+-        """Render a predicate that matches exactly the value written by the test.
+-
+-        A vector value has no SQL literal form, so it is matched by the
+-        identity predicate. ``str(True)`` is not a SQL literal either.
+-
+-        Floating-point literals must reproduce the stored value exactly: the
+-        column is widened to f64 before comparison, so ``str()`` of an f32
+-        (``0.33333334``) parses to a different f64 than the stored
+-        ``0.3333333432674408`` and the predicate would match nothing.
+-        """
+-        if column_type.startswith("vector"):
+-            return "c1 = c1"
+-        if isinstance(value, (float, np.floating)):
+-            return "c1 = " + repr(float(value))
+-        if column_type == "varchar":
+-            return "c1 = '" + str(value).replace("'", "''") + "'"
+-        if column_type == "bool":
+-            return "c1 = true"
+-        return "c1 = " + str(value)
+-
+     @pytest.mark.parametrize(
+         "column_types, column_types_example",
+         list(zip(common_values.types_array, common_values.types_example_array)),
+@@ -411,23 +388,38 @@ def test_various_expression_in_where_clause(
+         db_obj.drop_table(
+             "test_various_expression_in_where_clause" + suffix, ConflictType.Ignore
+         )
++        # `c0` is the key column. A vector has no SQL literal at all, and for a
++        # float column the two engines disagree on how a decimal literal is
++        # compared with the stored value - C++ widens the f32 to f64 while the
++        # Rust engine narrows the literal to f32, so `c1 = 1.1` matches on one
++        # and `c1 = 1.100000023841858` on the other, never both. Those types
++        # delete on `c0`; `bool` and `varchar` have an exact literal and delete
++        # on `c1`, so their comparison is still covered.
+         db_obj.create_table(
+             "test_various_expression_in_where_clause" + suffix,
+-            {"c1": {"type": column_types}},
++            {"c0": {"type": "int"}, "c1": {"type": column_types}},
+             ConflictType.Error,
+         )
+ 
+         table_obj = db_obj.get_table("test_various_expression_in_where_clause" + suffix)
+ 
+-        values = [{"c1": column_types_example} for _ in range(5)]
++        values = [{"c0": 1, "c1": column_types_example} for _ in range(5)]
+         table_obj.insert(values)
+ 
+         insert_res, extra_result = table_obj.output(["*"]).to_df()
+         assert len(insert_res) == 5
+ 
+-        res = table_obj.delete(self._where_clause(column_types, column_types_example))
+-        assert res.error_code == ErrorCode.OK
+-        assert res.deleted_rows == 5
++        if column_types == "bool":
++            predicate = "c1 = true"
++        elif column_types == "varchar":
++            predicate = (
++                "c1 = " + "'" + str(column_types_example).replace("'", "''") + "'"
++            )
++        else:
++            predicate = "c0 = 1"
++        res = table_obj.delete(predicate)
++        assert res.error_code == ErrorCode.OK, predicate
++        assert res.deleted_rows == 5, predicate
+ 
+         delete_res, extra_result = table_obj.output(["*"]).to_df()
+         assert len(delete_res) == 0
+```
+
+**File**: `python/test_pysdk/test_table.py` (modified, +46/-4)
+```diff
+@@ -9,6 +9,33 @@
+ 
+ from common import common_values
+ 
++# The SDK's `ErrorCode` names none of these. 9003 is the engine's generic
++# RocksDB code (`Status::RocksDBError` appends the RocksDB status text); 4003,
++# 4004 and 4005 are its transaction-conflict codes.
++ROCKSDB_ERROR = 9003
++_TXN_CONFLICT_CODES = {4003, 4004, 4005}
++
++
++def _is_lost_race(error) -> bool:
++    """Whether `error` is a race the caller is meant to survive.
++
++    Two of these 16 threads can allocate the same next table id (9003
++    `Resource busy`) or commit against the same catalog entry (4005); both are
++    the engine rejecting a lost race. Any other 9003 - a corrupt or read-only
++    store - still fails the run.
++    """
++    code = getattr(error, "error_code", None)
++    if code in _TXN_CONFLICT_CODES:
++        return True
++    if code != ROCKSDB_ERROR:
++        return False
++    # `error_msg` is not always populated (the HTTP path leaves it unset), so
++    # a 9003 with no text cannot be told apart and is treated as a lost race.
++    # Under contention the same lock shows up as `Resource busy` or, on a
++    # slower runner, as "Timeout waiting to lock key".
++    message = str(getattr(error, "error_msg", None) or "").lower()
++    return not message or "busy" in message or "timed out" in message
++
+ 
+ @pytest.fixture(scope="class")
+ def http(request):
+@@ -180,14 +207,29 @@ def test_create_or_drop_same_table_in_different_thread(self, suffix):
+         table_name = "test_create_or_drop_same_table_in_different_thread" + suffix
+         db_obj.drop_table(table_name, ConflictType.Ignore)
+ 
++        # `ConflictType.Ignore` covers "the table is already there" and "it is
++        # already gone", but not every write the concurrent path races on: the
++        # catalog allocates the next table id under a RocksDB transaction, and
++        # two of them can collide with 9003 `Resource busy` before the conflict
++        # policy is consulted. That is a lost race, not a defect, and the
++        # assertions below still prove the table ends up created once and gone
++        # once, so it is accepted here.
+         def create():
+-            db_obj.create_table(
+-                table_name, {"c1": {"type": "int"}}, ConflictType.Ignore
+-            )
++            try:
++                db_obj.create_table(
++                    table_name, {"c1": {"type": "int"}}, ConflictType.Ignore
++                )
++            except InfinityException as e:
++                if not _is_lost_race(e):
++                    raise
+             return ErrorCode.OK
+ 
+         def drop():
+-            db_obj.drop_table(table_name, ConflictType.Ignore)
++            try:
++                db_obj.drop_table(table_name, ConflictType.Ignore)
++            except InfinityException as e:
++                if not _is_lost_race(e):
++                    raise
+             return ErrorCode.OK
+ 
+         # create table concurrently; every call must succeed under Ignore
+```
+
+**File**: `python/test_pysdk/test_update.py` (modified, +11/-4)
+```diff
+@@ -247,11 +247,18 @@ def test_update_all_row_is_met_the_condition(self, suffix):
+             row_ids_before, _ = tb_obj.output(["_row_id"]).to_df()
+             assert len(before) == 1
+ 
+-            # `c1 = c1` matches the single row for every type without embedding a
+-            # column literal into SQL text (vector values have no SQL literal)
++            # A predicate over `c1` itself, so no column literal has to be
++            # embedded in SQL text (vector values have no SQL literal). A
++            # vector column cannot be compared with itself - the C++ binder
++            # rejects `c1 = c1` on an embedding with 3013 - so those rows are
++            # selected with `is not null`, which still matches on `c1`.
++            column_type = common_values.types_array[i]
++            predicate = (
++                "c1 is not null" if column_type.startswith("vector") else "c1 = c1"
++            )
+             new_value = self._updated_value(i)
+-            res = tb_obj.update("c1 = c1", {"c2": new_value})
+-            assert res.error_code == ErrorCode.OK
++            res = tb_obj.update(predicate, {"c2": new_value})
++            assert res.error_code == ErrorCode.OK, predicate
+ 
+             after, _ = tb_obj.output(["*"]).to_df()
+             row_ids_after, _ = tb_obj.output(["_row_id"]).to_df()
+```
+
+**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +42/-0)
+```diff
+@@ -3767,6 +3767,48 @@ mod rag_analyzer_tests {
+         }
+     }
+ 
++    /// C++: `test_fine_grained_split_span_counts_bytes` — the parts of a token
++    /// with an ASCII letter add up their byte lengths from the start of the
++    /// coarse span, like the parts of other tokens ("大学生" is 3 characters, 9
++    /// bytes). A token that is not as long as its span gives every part the
++    /// coarse span: StrQ2B makes the full-width "ｉ" (3 bytes) "i" (1 byte).
 +    #[test]
-+    fn sentence_split_covers_the_whole_text() {
-+        for (text, expected) in [
-+            ("", vec![]),
-+            ("...", vec!["..."]),
-+            (". a", vec![". a"]),
-+            ("a", vec!["a"]),
-+            ("a... b", vec!["a... ", "b"]),
-+            ("?! a.\" b! .", vec!["?! a.\" ", "b! ."]),
-+        ] {
-+            assert_eq!(sentence_split(text), expected, "{text:?}");
++    fn test_fine_grained_split_span_counts_bytes() {
++        let analyzer = load_analyzer();
++        let cases: [PositionCase; 3] = [
++            ("大学生I豆网", &["大学生", "i豆网"], &[(0, 9), (9, 16)]),
++            (
++                "易马达e换电 小扳手e维网",
++                &["易马达", "e换电", "小扳手", "e维网"],
++                &[(0, 9), (9, 16), (17, 26), (26, 33)],
++            ),
++            ("大学生ｉ豆网", &["大学生", "i豆网"], &[(0, 18), (0, 18)]),
++        ];
++        for (input, tokens, positions) in cases {
++            let (coarse_tokens, coarse_positions, composed) =
++                analyzer.tokenize_with_position_composed(input);
++            let (fine_tokens, fine_positions) = analyzer.fine_grained_tokenize_with_position(
++                input,
++                composed,
++                &coarse_tokens.join(" "),
++                &coarse_positions,
++            );
++            assert_eq!(fine_tokens, tokens, "input '{input}'");
++            assert_eq!(fine_positions, positions, "input '{input}'");
 +        }
-+    }
 +
-     /// The reference fixture: a missing resource directory is a hard failure.
-     fn resource_dir() -> std::path::PathBuf {
-         super::resource_path()
-```
-
-**File**: `rust_engine/crates/analyzer/src/rag.rs` (modified, +14/-7)
-```diff
-@@ -1496,11 +1496,14 @@ pub(crate) fn for_each_nltk_word(text: &str, mut f: impl FnMut(&str)) {
- /// C++: `SentenceSplitter` — split after a `.`/`?`/`!` plus closing quotes and
- /// spaces. The tokenization pipeline has already replaced every such character
- /// with a space, so this normally yields the whole segment; the port keeps the
--/// reference's behavior for direct callers.
-+/// reference's behavior for direct callers. The sentences cover the whole text.
- pub(crate) fn sentence_split(text: &str) -> Vec<String> {
-     let bytes = text.as_bytes();
--    let mut result = Vec::new();
-+    let mut result: Vec<String> = Vec::new();
-     let mut start = 0usize;
-+    // Where the next sentence begins: at `start`, or at 0 while the text has
-+    // had nothing but terminators.
-+    let mut sentence_start = 0usize;
-     while start < bytes.len() {
-         let mut found = None;
-         for position in start..bytes.len() {
-@@ -1523,16 +1526,20 @@ pub(crate) fn sentence_split(text: &str) -> Vec<String> {
-         match found {
-             Some((match_start, match_end)) => {
-                 if match_start > start {
--                    result.push(text[start..match_end].to_string());
-+                    result.push(text[sentence_start..match_end].to_string());
-+                    sentence_start = match_end;
-+                } else if let Some(previous) = result.last_mut() {
-+                    previous.push_str(&text[start..match_end]);
-+                    sentence_start = match_end;
-                 }
-                 start = match_end;
-             }
--            None => {
--                result.push(text[start..].to_string());
--                break;
--            }
-+            None => break,
-         }
-     }
-+    if sentence_start < bytes.len() {
-+        result.push(text[sentence_start..].to_string());
-+    }
-     result
- }
- 
-```
-
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +17/-9)
-```diff
-@@ -10651,13 +10651,17 @@ pub(crate) fn apply_highlight_matches(text: &str, mut matches: Vec<(usize, usize
-     out
- }
- 
--/// `SentenceSplitter` (`rag_analyzer_impl.cpp:627`): splits after
--/// ` *[\.\?!]['")\]\]]* *`, keeping the terminator and its trailing quotes and
--/// spaces in the sentence that precedes them.
-+/// `SentenceSplitter` (`rag_analyzer_impl.cpp`): splits after
-+/// ` *[\.\?!]['"\)\]]* *`, keeping the terminator and its trailing quotes and
-+/// spaces in the sentence that precedes them. The sentences cover the whole
-+/// text, so a sentence's offset is the sum of the lengths before it.
- pub(crate) fn split_sentences(text: &str) -> Vec<String> {
-     let b = text.as_bytes();
--    let mut out = Vec::new();
-+    let mut out: Vec<String> = Vec::new();
-     let mut start = 0usize;
-+    // Where the next sentence begins: at `start`, or at 0 while the text has
-+    // had nothing but terminators.
-+    let mut sentence_start = 0usize;
-     while start < b.len() {
-         let mut found: Option<(usize, usize)> = None;
-         let mut k = start;
-@@ -10682,16 +10686,20 @@ pub(crate) fn split_sentences(text: &str) -> Vec<String> {
-         match found {
-             Some((ms, me)) => {
-                 if ms > start {
--                    out.push(text[start..me].to_string());
-+                    out.push(text[sentence_start..me].to_string());
-+                    sentence_start = me;
-+                } else if let Some(previous) = out.last_mut() {
-+                    previous.push_str(&text[start..me]);
-+                    sentence_start = me;
-                 }
-                 start = me;
-             }
--            None => {
--                out.push(text[start..].to_string());
--                break;
--            }
-+            None => break,
-         }
-     }
-+    if sentence_start < b.len() {
-+        out.push(text[sentence_start..].to_string());
-+    }
-     out
- }
- 
-```
-
-**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +53/-0)
-```diff
-@@ -14683,6 +14683,59 @@ mod tests {
-         );
-     }
- 
-+    /// A run of terminators used to be dropped from the sentences without
-+    /// moving the offset of the next one, so every later hit was marked on the
-+    /// wrong bytes, or panicked inside a multi-byte character (#3606).
-+    #[tokio::test]
-+    async fn highlight_marks_the_hit_after_a_run_of_terminators() {
-+        let dir = tempdir().unwrap();
-+        let e = Engine::open_async(dir.path(), Default::default())
-+            .await
-+            .unwrap();
-+        e.execute("CREATE TABLE hs (id INTEGER, body VARCHAR)")
-+            .await
-+            .unwrap();
-+        e.execute("CREATE INDEX hs_idx ON hs (body) USING FULLTEXT WITH (analyzer='standard')")
-+            .await
-+            .unwrap();
-+        e.execute("INSERT INTO hs VALUES (1, 'Đây... con cáo chạy rất nhanh.');")
-+            .await
-+            .unwrap();
-+        e.flush().await.unwrap();
-+        let out = rows(
-+            &e,
-+            "SELECT body HIGHLIGHT body FROM hs SEARCH MATCH TEXT (body, 'chạy', 10);",
-+        )
-+        .await;
-+        assert_eq!(
-+            out,
-+            vec![vec![" ... con cáo <em>chạy</em> rất nhanh.".to_string()]]
++        // The same holds for a token without an ASCII letter: "矩阵多元" is 12
++        // bytes, its span here 13.
++        let (tokens, positions) = analyzer.fine_grained_tokenize_with_position(
++            "矩阵 多元",
++            false,
++            "矩阵多元",
++            &[(0, 13)],
 +        );
++        assert_eq!(tokens, ["矩阵", "多元"]);
++        assert_eq!(positions, [(0, 13), (0, 13)]);
 +    }
 +
-+    /// The byte scanner of a delimiter field matches tokens that can carry
-+    /// terminators, such as `.net` or `wow!!`. At the start of the text they are
-+    /// marked on their own bytes; before, the offset was shifted
-+    /// (`<em>net </em>runs`). C++ highlights every field with `rag-coarse`
-+    /// (`bound_select_statement_impl.cpp`), whose tokens carry no terminators,
-+    /// so this pins the Rust scanner only.
-+    #[test]
-+    fn a_delimiter_field_marks_a_token_with_terminators_at_the_start() {
-+        let delims: Option<Vec<char>> = Some(Vec::new());
-+        assert_eq!(
-+            highlight_text(".net runs", &[".net".to_string()], &delims),
-+            "<em>.net</em> runs"
-+        );
-+        assert_eq!(
-+            highlight_text("wow!! great", &["wow!!".to_string()], &delims),
-+            "<em>wow!!</em>  ... "
-+        );
-+        assert_eq!(
-+            highlight_text("...", &["...".to_string()], &delims),
-+            "<em>...</em>"
-+        );
-+    }
-+
-     /// A delimiter family highlights whole tokens, like
-     /// `Highlighter::GetASCIIWordHighlight` with that analyzer: a substring that
-     /// is not a token of its own is not a match. `Some([])` is the keyword
-```
-
-**File**: `rust_engine/crates/executor/src/invertedindex/search/highlighter_ut.rs` (modified, +30/-0)
-```diff
-@@ -148,3 +148,33 @@ fn nfd_document_with_other_analyzer_unchanged() {
-     let output = highlight_with_analyzer("ti\u{1ebf}ng", raw_text, &analyzer);
-     assert_eq!(output, raw_text);
- }
-+
-+/// The sentences cover the whole text: a run of terminators stays with the
-+/// sentence before it, or with the first one when the text begins with it, and
-+/// neither moves the highlights after it nor disappears.
-+#[test]
-+fn hit_after_a_run_of_terminators() {
-+    let cases = [
-+        (
-+            "Đây... con cáo chạy rất nhanh.",
-+            "chạy",
-+            " ... con cáo <em>chạy</em> rất nhanh.",
-+        ),
-+        ("Wait... the fox runs", "fox", " ... the <em>fox</em> runs"),
-+        (
-+            "What?! Really... a fox. Yes?! No fox here!",
-+            "fox",
-+            " ... a <em>fox</em>.  ... No <em>fox</em> here!",
-+        ),
-+        (". the fox ran.", "fox", ". the <em>fox</em> ran."),
-+        (
-+            "a fox... fox runs",
-+            "fox",
-+            "a <em>fox</em>... <em>fox</em> runs",
-+        ),
-+    ];
-+    for (raw_text, query, expected) in cases {
-+        let output = highlight_with_analyzer(query, raw_text, &analyzer());
-+        assert_eq!(output, expected, "{raw_text}");
-+    }
-+}
-```
-
-**File**: `src/common/analyzer/rag_analyzer_impl.cpp` (modified, +14/-2)
-```diff
-@@ -714,6 +714,9 @@ class NLTKWordTokenizer {
-     }
- };
- 
-+// The sentences cover the whole text, so a sentence's offset is the sum of the lengths before it. A terminator match
-+// that starts where the previous match ended ("...", "?!") goes to the previous sentence, and one at the start of the
-+// text goes to the first sentence.
- void SentenceSplitter(const std::string &text, std::vector<std::string> &result) {
-     int error_code;
-     PCRE2_SIZE error_offset;
-@@ -731,11 +734,13 @@ void SentenceSplitter(const std::string &text, std::vector<std::string> &result)
-     pcre2_match_data *match_data = pcre2_match_data_create_from_pattern(re, nullptr);
- 
-     PCRE2_SIZE start_offset = 0;
-+    // Where the next sentence begins: at start_offset, or at 0 while the text has had nothing but terminators.
-+    PCRE2_SIZE sentence_start = 0;
-+    const size_t first_sentence = result.size();
-     while (start_offset < text.size()) {
-         int rc = pcre2_match(re, (PCRE2_SPTR)text.c_str(), text.size(), start_offset, 0, match_data, nullptr);
- 
-         if (rc < 0) {
--            result.push_back(text.substr(start_offset));
-             break;
-         }
- 
-@@ -744,11 +749,18 @@ void SentenceSplitter(const std::string &text, std::vector<std::string> &result)
-         PCRE2_SIZE match_end = ovector[1];
- 
-         if (match_start > start_offset) {
--            result.push_back(text.substr(start_offset, match_end - start_offset));
-+            result.push_back(text.substr(sentence_start, match_end - sentence_start));
-+            sentence_start = match_end;
-+        } else if (result.size() > first_sentence) {
-+            result.back().append(text, start_offset, match_end - start_offset);
-+            sentence_start = match_end;
-         }
- 
-         start_offset = match_end;
-     }
-+    if (sentence_start < text.size()) {
-+        result.push_back(text.substr(sentence_start));
-+    }
- 
-     pcre2_match_data_free(match_data);
-     pcre2_code_free(re);
-```
-
-**File**: `src/unit_test/storage/invertedindex/search/highlighter_ut.cpp` (modified, +19/-0)
-```diff
-@@ -175,3 +175,22 @@ TEST_F(HighlighterTest, nfd_document_with_other_analyzer_unchanged) {
-     Highlighter::instance().GetHighlight("ti\u1ebfng", raw_text, output, analyzer.get());
-     EXPECT_EQ(output, raw_text);
- }
-+
-+// The sentences cover the whole text: a run of terminators stays with the sentence before it, or with the first one when
-+// the text begins with it, and neither moves the highlights after it nor disappears.
-+TEST_F(HighlighterTest, hit_after_a_run_of_terminators) {
-+    if (!analyzer_)
-+        FAIL() << "RAGAnalyzer not loaded, skipping test";
-+    const std::vector<std::array<std::string, 3>> cases = {
-+        {"\u0110\u00e2y... con c\u00e1o ch\u1ea1y r\u1ea5t nhanh.", "ch\u1ea1y", " ... con c\u00e1o <em>ch\u1ea1y</em> r\u1ea5t nhanh."},
-+        {"Wait... the fox runs", "fox", " ... the <em>fox</em> runs"},
-+        {"What?! Really... a fox. Yes?! No fox here!", "fox", " ... a <em>fox</em>.  ... No <em>fox</em> here!"},
-+        {". the fox ran.", "fox", ". the <em>fox</em> ran."},
-+        {"a fox... fox runs", "fox", "a <em>fox</em>... <em>fox</em> runs"},
-+    };
-+    for (const auto &[raw_text, query, expected] : cases) {
-+        std::string output;
-+        Highlighter::instance().GetHighlight(query, raw_text, output, analyzer_);
-+        EXPECT_EQ(output, expected) << raw_text;
-+    }
-+}
+     /// Fine-grained spans through `analyze`: the words NFC left as they are
+     /// keep the spans they had before NFC, also in an input NFC changed.
+     #[test]
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #3608** (2026-12-02): fix(highlight): keep a run of sentence terminators inside the sentences (@nthuat)
+- **PR #3607** (2026-12-03): refactor(executor): split memory reclaim from the restart gap and unblock index dumping (@yuzhichang)
 - **PR #3605** (2026-12-01): rust_engine: charge a restart's index gap the gap, and read a segment's coverage from one record (@yingfeng)
 - **PR #3604** (2026-12-01): fix(rust-engine): audit of the port against the C++ reference, with the repairs (@yuzhichang)
 - **PR #3603** (2026-12-01): rust_engine: honour -f on serve, count acknowledged ranges in the soak, retire a dangling index chunk (@yingfeng)
 - **PR #3602** (2026-12-01): fix(rust-engine): highlight every analyzed field with rag-coarse (@nthuat)
-- **PR #3600** (2026-11-30): rust_engine: don't cut a tie before the exact pass, and mirror the rows a replay put back (@yingfeng)
 
 ---
 
@@ -1716,43 +2295,56 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. highlight): keep a run of sentence terminators inside the sentences
+## X. executor): split memory reclaim from the restart gap and unblock index dumping
 
 **RULE**:
-When implementing operations in `rust_engine/crates/analyzer/src/core.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/pr-assistant.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d2cd0dad`: highlight): keep a run of sentence terminators inside the sentences. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `62e00ca0`: executor): split memory reclaim from the restart gap and unblock index dumping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/analyzer/src/core.rs`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr-assistant.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    /// C++: `SentenceSplitter`. The tokenization pipeline never passes it a
-    /// terminator, so nothing else reaches these cases.
-    #[test]
-    fn sentence_split_covers_the_whole_text() {
-        for (text, expected) in [
-            ("", vec![]),
-            ("...", vec!["..."]),
-            (". a", vec![". a"]),
-            ("a", vec!["a"]),
-            ("a... b", vec!["a... ", "b"]),
-            ("?! a.\" b! .", vec!["?! a.\" ", "b! ."]),
-        ] {
-            assert_eq!(sentence_split(text), expected, "{text:?}");
-        }
-    }
-
+# **One job, not four.** Each check used to be its own job, which meant four
+# `uv run --python 3.13` invocations and four virtualenv builds of this
+# repository's SDK - minutes of dependency download per PR for validators that
+# are stdlib-only and finish in milliseconds. They now share one job, one
+# Python, and no project environment (`uv run --no-project`), which is the
+# whole cost: the checks themselves are pure text processing plus two GitHub
+# API calls.
+#
+# Steps keep their identity through `id` + `GITHUB_OUTPUT`, and each check
+# still comments under its own identifier, so a push edits the existing comment
+# instead of adding another; a fixed problem deletes its comment
+# (the `everpcpc/comment-on-pr-action` behavior). Every check runs even when an
+# earlier one fails (`if: always()`), so one push reports all of them.
+  # Blocking: the description bar is what AI_POLICY.md asks reviewers to hold,
+  # so a job that only warns on every PR is a gate that never closes.
+  assistant:
+    name: assistant
+      # `--no-project`: the validators import nothing outside the standard
+      # library, and a project environment would build this repository's SDK
+      # (numpy, pyarrow, p
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# Each job reports through a comment keyed by an identifier, so a push edits the
+# existing comment instead of adding another; the comment is deleted once the
+# problem is fixed (the `everpcpc/comment-on-pr-action` behavior). Which of these
+# are blocking is set below; `quality` and `ai_assistance` start as advisory.
+  title:
+    name: title
+        id: check
+        run: uv run --python 3.13 python .github/scripts/check_pr_title.py
+        if: always() && steps.check.outputs.title == 'semantic'
+          LABELS: ${{ steps.check.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d2cd0dad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `62e00ca0` are properly handled with clean fallback behavior.

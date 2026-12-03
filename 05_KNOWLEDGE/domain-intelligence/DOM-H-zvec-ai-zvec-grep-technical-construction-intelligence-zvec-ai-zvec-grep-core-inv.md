@@ -4,24 +4,24 @@
 {
   "source_repository": "zvec-ai/zvec-grep",
   "source_url": "https://github.com/zvec-ai/zvec-grep",
-  "source_version": "bdcb14a4",
+  "source_version": "ebe0f56f",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T05:38:33.290Z",
+  "timestamp": "2026-12-03T07:54:17.857Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zvec-ai-zvec-grep",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `bdcb14a4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T05:38:33.290Z`  
+> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `ebe0f56f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T07:54:17.857Z`  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zvec-ai/zvec-grep:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T05:38:31.880Z  
+> **Harvest Timestamp**: 2026-12-03T07:54:16.227Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local-first search across your workspace, built for humans and AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4382 stars
+- **Stars / Engagement**: 4398 stars
 
 ---
 
@@ -108,6 +108,7 @@ from zg_bench.settings import (
     OPENCODE_QWEN_ENABLE_THINKING,
     OPENCODE_QWEN_REASONING_EFFORT,
     OPENCODE_QWEN_TEMPERATURE,
+    SWE_QA_QWEN_MODELS,
 )
 
 SCORE_KEYS = ("correctness", "completeness", "relevance", "clarity", "coherence")
@@ -129,12 +130,15 @@ MODEL_REQUEST_SPECS = {
         reasoning_effort=OPENCODE_GLM_REASONING_EFFORT,
         max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
     ),
-    "qwen3.8-max": ModelRequestSpec(
-        temperature=OPENCODE_QWEN_TEMPERATURE,
-        enable_thinking=OPENCODE_QWEN_ENABLE_THINKING,
-        reasoning_effort=OPENCODE_QWEN_REASONING_EFFORT,
-        max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
-    ),
+    **{
+        model: ModelRequestSpec(
+            temperature=OPENCODE_QWEN_TEMPERATURE,
+            enable_thinking=OPENCODE_QWEN_ENABLE_THINKING,
+            reasoning_effort=OPENCODE_QWEN_REASONING_EFFORT,
+            max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
+        )
+        for model in SWE_QA_QWEN_MODELS
+    },
 }
 JUDGE_MODELS = tuple(MODEL_REQUEST_SPECS)
 
@@ -203,6 +207,7 @@ from zg_bench.metrics.usage import (
 )
 from zg_bench.settings import (
     BENCHMARK_SEED,
+    DEFAULT_SWE_QA_MODEL,
 )
 
 DEFAULT_JUDGE_CONCURRENCY = 3
@@ -221,14 +226,14 @@ def judge_temperature(model: str) -> float:
     return model_request_spec(model).temperature
 
 
-def judge_generation_metadata(model: str = "glm-5.2") -> dict[str, Any]:
+def judge_generation_metadata(model: str = DEFAULT_SWE_QA_MODEL) -> dict[str, Any]:
     spec = model_request_spec(model)
     return {
         "enable_thinking": spec.enable_thinking,
         "reasoning_effort": spec.reasoning_effort,
         "max_tokens": spec.max_tokens,
         # The rubric prompt requests JSON; no API-enforced format is enabled.
-        # Parsing and retries enforce valid scores for both supported models.
+        # Parsing and retries enforce valid scores for each supported model.
         "response_format": None,
     }
 
@@ -363,7 +368,7 @@ def judge_candidate(
     reference: str,
     candidate: str,
     attempts: int,
-    model: str = "glm-5.2",
+    model: str = DEFAULT_SWE_QA_MODEL,
 ) -> dict[str, Any]:
     generation = judge_generation_metadata(model)
     prompt = _judge_prompt(question=question, reference=reference, candidate=candidate)
@@ -416,7 +421,7 @@ def judge_task_trials(
     api_base: str,
     attempts: int,
     concurrency: int,
-    model: str = "glm-5.2",
+    model: str = DEFAULT_SWE_QA_MODEL,
 ) -> dict[str, list[dict[str, Any]]]:
     work_items = [
         (profile_name, trial)
@@ -467,8 +472,7 @@ def judge_task_trials(
                         key: trial[key]
                         for key in (
                             *SESSION_USAGE_METRICS,
-                            "session_usage",
-                            "usage_coll
+                          
 ```
 
 ### Core Architecture Module: `benchmarks/swe-qa-bench/zg_bench/engines/opencode/__init__.py`
@@ -593,9 +597,8 @@ from ..settings import (
     OPENCODE_CUSTOM_GLM_MODEL,
     OPENCODE_CUSTOM_GLM_MODEL_ID,
     OPENCODE_CUSTOM_QWEN_BASE_URL,
-    OPENCODE_CUSTOM_QWEN_MODEL,
-    OPENCODE_CUSTOM_QWEN_MODEL_ID,
     OPENCODE_DASHSCOPE_BASE_URL,
+    SWE_QA_QWEN_MODELS,
     ZVEC_GREP_API_KEY_ENV_VARS,
     ZVEC_GREP_EMBEDDING,
     ZVEC_GREP_EMBEDDING_ENDPOINT,
@@ -608,7 +611,6 @@ CLAUDE_CODE_CREDENTIAL_ENV_VARS = (
 )
 
 _GLM_REQUEST = model_request_spec("glm-5.2")
-_QWEN_REQUEST = model_request_spec("qwen3.8-max")
 
 
 @dataclass(frozen=True)
@@ -653,6 +655,27 @@ class ResolvedOpenCodeModel:
     configuration: OpenCodeModel
     credential_name: str | None
     api_key: str | None
+
+
+def _custom_qwen_model(model_id: str, display_name: str) -> AgentModelSupport:
+    request = model_request_spec(model_id)
+    return AgentModelSupport(
+        "opencode",
+        f"custom-openai/{model_id}",
+        opencode=OpenCodeModel(
+            provider="custom-openai",
+            model_id=model_id,
+            base_url=OPENCODE_CUSTOM_QWEN_BASE_URL,
+            credential_env_vars=("GLM_API_KEY", "OPENAI_API_KEY"),
+            base_url_env_vars=("GLM_BASE_URL", "OPENAI_BASE_URL"),
+            temperature=request.temperature,
+            enable_thinking=request.enable_thinking,
+            reasoning_effort=request.reasoning_effort,
+            output_limit=request.max_tokens,
+            display_name=display_name,
+            interleaved=True,
+        ),
+    )
 
 
 AGENT_MODEL_SUPPORT: tuple[AgentModelSupport, ...] = (
@@ -708,22 +731,9 @@ AGENT_MODEL_SUPPORT: tuple[AgentModelSupport, ...] = (
             enable_thinking=False,
         ),
     ),
-    AgentModelSupport(
-        "opencode",
-        OPENCODE_CUSTOM_QWEN_MODEL,
-        opencode=OpenCodeModel(
-            provider="custom-openai",
-            model_id=OPENCODE_CUSTOM_QWEN_MODEL_ID,
-            base_url=OPENCODE_CUSTOM_QWEN_BASE_URL,
-            credential_env_vars=("GLM_API_KEY", "OPENAI_API_KEY"),
-            base_url_env_vars=("GLM_BASE_URL", "OPENAI_BASE_URL"),
-            temperature=_QWEN_REQUEST.temperature,
-            enable_thinking=_QWEN_REQUEST.enable_thinking,
-            reasoning_effort=_QWEN_REQUEST.reasoning_effort,
-            output_limit=_QWEN_REQUEST.max_tokens,
-            display_name="Qwen 3.8 Max",
-            interleaved=True,
-        ),
+    *(
+        _custom_qwen_model(model_id, display_name)
+        for model_id, display_name in SWE_QA_QWEN_MODELS.items()
     ),
 )
 
@@ -847,9 +857,7 @@ def execution_environment(*, agent: str, model: str) -> dict[str, str]:
         environment["OPENAI_BASE_URL"] = provider.base_url
         if provider.provider == "custom-openai":
             # Harbor only needs the normalized variable, not its source alias.
-            environment.pop("GLM_API_KEY", None)
-    return environment
-
+            environment.pop("G
 ```
 
 ### Core Architecture Module: `benchmarks/swe-qa-bench/zg_bench/reports/render.py`
@@ -1132,239 +1140,704 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26ea3034` (2026-11-25)
-**Commit Message**: fix(daemon): drain buffered watcher changes before returning from indexing (#456)
+### Incident Patch 1: `f579ea50` (2026-12-02)
+**Commit Message**: fix(search): deduplicate nested code entities in ranked results (#461)
 
-**File**: `rust/crates/zg-daemon/src/workspace_runtime.rs` (modified, +6/-4)
-```diff
-@@ -404,11 +404,13 @@ impl WorkspaceRuntimeManager {
-                 .await;
-             if let Err(error) = self.ensure_watching(Arc::clone(&runtime)).await {
-                 warn!(%error, "index completed with pending watcher configuration");
-+            } else if let Err(error) = self.flush_watcher(&runtime).await {
-+                warn!(%error, "could not flush pending workspace changes after indexing");
-             }
--            self.inner
--                .scheduler
--                .wait_for_root_idle(&runtime.canonical_root)
--                .await;
-+            // A filesystem event buffered during a rebuild can still be waiting for
-+            // debounce after the manual writer exits. Apply the admitted watch jobs
-+            // and their status invalidations before the next readiness inspection.
-+            runtime.settle_jobs(&self.inner.scheduler, None).await;
-         }
-         Ok(RuntimeIndexSubmission {
-             job: completed.job,
-```
+* fix(search): keep nested code entities from sharing result slots
 
-**File**: `rust/crates/zg-daemon/src/workspace_runtime/tests/freshness.rs` (modified, +80/-10)
+* fix(search): preserve enclosing evidence within the result cutoff
+
+* refactor(search): isolate literal symbol detection
+
+* fix(search): preserve nested match evidence and ranking
+
+Match exact symbols against each query route. Keep the best covered source location for short previews and recompute file diversity after nested hits are removed. Exercise the public search paths and retain the storage outline and symbol checks.
+
+* fix(search): preserve the strongest covered method score
+
+* fix(search): keep explicitly named methods during nested selection
+
+* fix(search): recover covered methods when merging query groups
+
+**File**: `rust/crates/zg-engine/src/api/context.rs` (modified, +62/-0)
 ```diff
-@@ -1366,17 +1366,9 @@ impl WorkspaceWatcherFactoryPort for BufferedWatcherFactory {
+@@ -353,6 +353,9 @@ pub mod result {
+         pub path_overrides: Vec<String>,
+         pub path_factor: f64,
+         pub static_score: f64,
++        /// Strongest covered child's static score, when it raises the enclosing result's score.
++        #[serde(default, skip_serializing_if = "Option::is_none")]
++        pub nested_score: Option<f64>,
+         pub file_count_at_selection: u32,
+         pub diversity_factor: f64,
+         pub score: f64,
+@@ -692,6 +695,35 @@ pub mod result {
      }
- }
  
--#[tokio::test]
--async fn waiting_for_existing_job_flushes_events_buffered_during_that_job() {
--    let workspace = tempdir().expect("workspace");
--    let root = workspace.path().canonicalize().expect("root");
--    let (started, mut jobs) = mpsc::unbounded_channel();
--    let executor = Arc::new(GatedExecutor {
--        started,
--        release: tokio::sync::Semaphore::new(1),
--    });
-+fn buffered_watcher() -> (Arc<BufferedWatcher>, mpsc::UnboundedReceiver<()>) {
-     let (sender, receiver) = mpsc::channel(8);
--    let (flushed, mut barriers) = mpsc::unbounded_channel();
-+    let (flushed, barriers) = mpsc::unbounded_channel();
-     let watcher = Arc::new(BufferedWatcher {
-         session: ManualWatchSession {
-             receiver: Arc::new(tokio::sync::Mutex::new(receiver)),
-@@ -1386,6 +1378,84 @@ async fn waiting_for_existing_job_flushes_events_buffered_during_that_job() {
-         pending: AtomicBool::new(false),
-         flushed,
-     });
-+    (watcher, barriers)
-+}
-+
-+#[tokio::test]
-+async fn waited_rebuild_drains_buffered_workspace_changes_before_returning() {
-+    let workspace = tempdir().expect("workspace");
-+    let root = workspace.path().canonicalize().expect("root");
-+    let engine = empty_search_engine(&root).await;
-+    let (started, mut jobs) = mpsc::unbounded_channel();
-+    let executor = Arc::new(GatedExecutor {
-+        started,
-+        release: tokio::sync::Semaphore::new(0),
-+    });
-+    let (watcher, _barriers) = buffered_watcher();
-+    let manager = WorkspaceRuntimeManager::new(
-+        executor.clone(),
-+        Arc::new(BufferedWatcherFactory(watcher.clone())),
-+        SchedulerConfig::default(),
-+    );
-+    let options = IndexOptions {
-+        root: Some(root.clone()),
-+        rebuild: true,
-+        ..IndexOptions::default()
-+    };
-+    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
-+    manager
-+        .ensure_watching(Arc::clone(&runtime))
-+        .await
-+        .expect("watcher");
-+    let mut rebuild = tokio::spawn({
-+        let manager = manager.clone();
-+        async move { manager.submit_index(options, true).await }
-+    });
-+    assert!(jobs.recv().await.expect("manual job").rebuild);
-+    watcher.pending.store(true, Ordering::Release);
-+    executor.release.add_permits(1);
-+
-+    tokio::select! {
-+        job = jobs.recv() => assert_eq!(
-+            job.expect("watch job").changes,
-+            [IndexChange::Upsert("during-index.txt".into())]
-+        ),
-+        _ = &mut rebuild => panic!("rebuild returned with a buffered workspace change"),
-+    }
-+    assert!(!rebuild.is_finished());
-+    executor.release.add_permits(1);
-+    rebuild.await.expect("wait task").expect("rebuilt");
-+    let snapshot = manager.runtime_snapshot(&root);
-+    assert_eq!(snapshot.indexed_revision, snapshot.dirty_revision);
-+    let info = manager
-+        .info(
-+            &engine,
-+            InfoOptions {
-+                root: Some(root),
-+                include_status: true,
-+                include_counts: false,
-+            },
-+        )
-+        .await
-+        .expect("immediate status");
-+    assert_eq!(
-+        info.index_status(),
-+        zg_engine::api::info::result::IndexStatus::Ready
-+    );
-+    manager.shutdown_all().await.expect("shutdown");
-+    engine.close();
-+}
-+
-+#[tokio::test]
-+async fn waiting_for_existing_job_flushes_events_buffered_during_that_job() {
-+    let workspace = tempdir().expect("workspace");
-+    let root = workspace.path().canonicalize().expect("root");
-+    let (started, mut jobs) = mpsc::unbounded_channel();
-+    let executor = Arc::new(GatedExecutor {
-+        started,
-+        release: tokio::sync::Semaphore::new(1),
-+    });
-+    let (watcher, mut barriers) = buffered_watcher();
-     let manager = WorkspaceRuntimeManager::new(
-         executor.clone(),
-         Arc::new(BufferedWatcherFactory(watcher.clone())),
-```
-
----
-
-### Incident Patch 2: `3db41018` (2026-11-25)
-**Commit Message**: fix: serialize workspace status inspections (#451)
-
-**File**: `rust/crates/zg-daemon/src/workspace_runtime.rs` (modified, +4/-1)
-```diff
-@@ -69,6 +69,7 @@ struct WorkspaceRuntime {
-     index_template: Mutex<IndexOptions>,
-     pending_watcher_configuration: Mutex<Option<(uuid::Uuid, IndexOptions)>>,
-     index_status: Mutex<CachedIndexStatus>,
-+    status_inspection: tokio::sync::Mutex<()>,
-     watcher: tokio::sync::Mutex<Option<WatcherHandle>>,
-     watcher_active: AtomicBool,
-     dirty_revision: AtomicU64,
-@@ -578,6 +579,7 @@ impl WorkspaceRuntimeManager {
-                 ..IndexOptions::default()
-             },
-         )?;
-+        let _inspection = runtime.status_inspection.lock().await;
-         let epoch = lock(&runtime.index_status).invalidate();
-         let observed_job = self
-             .job_for_root(&runtime.canonical_root)
-@@ -592,7 +594,7 @@ impl WorkspaceRuntimeManager {
-         let current_job = self.job_for_root(&info.root).map(|job| (job.id, job.state));
-         let busy = current_job
-             .is_some_and(|(_, state)| matches!(state, JobState::Queued | JobState::Running));
--        // Never restore ready after a watcher notification, job submission or concurrent scan.
-+        // Never restore ready after a watcher notification or job transition.
-         if busy || current_job != observed_job || !runtime.record_status(epoch, &info, current_job)
-         {
-             info.status = None;
-@@ -707,6 +709,7 @@ impl WorkspaceRuntimeManager {
-                 index_template: Mutex::new(template),
-                 pending_watcher_configuration: Mutex::new(None),
-                 index_status: Mutex::new(CachedIndexStatus::default()),
-+                status_inspection: tokio::sync::Mutex::new(()),
-                 watcher: tokio::sync::Mutex::new(None),
-                 watcher_active: AtomicBool::new(false),
-                 dirty_revision: AtomicU64::new(1),
-```
-
-**File**: `rust/crates/zg-daemon/src/workspace_runtime/tests/freshness.rs` (modified, +39/-0)
-```diff
-@@ -131,6 +131,45 @@ async fn explicit_counts_are_forwarded_without_entering_runtime_status_cache() {
-     engine.close();
- }
- 
-+#[test]
-+fn overlapping_status_requests_both_return_ready() {
-+    let runtime = tokio::runtime::Builder::new_current_thread()
-+        .enable_all()
-+        .max_blocking_threads(1)
-+        .build()
-+        .expect("runtime");
-+    runtime.block_on(async {
-+        let workspace = tempdir().expect("workspace");
-+        let root = workspace.path().canonicalize().expect("root");
-+        let engine = empty_search_engine(&root).await;
-+        let (manager, _sender) = fixture(Arc::new(RecordingExecutor::default()));
-+        let options = InfoOptions {
-+            root: Some(root),
-+            include_status: true,
-+            include_counts: false,
-+        };
-+
-+        let (release, wait) = std::sync::mpsc::channel();
-+        let blocker = tokio::task::spawn_blocking(move || wait.recv());
-+        let mut first = std::pin::pin!(manager.info(&engine, options.clone()));
-+        let mut second = std::pin::pin!(manager.info(&engine, options));
-+        assert!(futures::poll!(&mut first).is_pending());
-+        assert!(futures::poll!(&mut second).is_pending());
-+        release.send(()).expect("release blocking thread");
-+        blocker.await.expect("blocking task").expect("released");
-+
-+        let (first, second) = tokio::join!(first, second);
-+        for result in [first, second] {
-+            assert_eq!(
-+                result.expect("status inspection").index_status(),
-+                zg_engine::api::info::result::IndexStatus::Ready,
-+            );
+     impl ContentRange {
++        pub(crate) fn byte_interval(&self) -> Option<(u64, u64)> {
++            let (start, end) = match *self {
++                Self::Text {
++                    start_byte_offset,
++                    end_byte_offset,
++                    ..
++                } => (
++                    start_byte_offset.try_into().ok()?,
++                    end_byte_offset.try_into().ok()?,
++                ),
++                Self::Byte {
++                    start_offset,
++                    end_offset,
++                } => (start_offset, end_offset),
++                Self::File | Self::Pdf { .. } => return None,
++            };
++            (start < end).then_some((start, end))
 +        }
-+        manager.shutdown_all().await.expect("shutdown");
-+        engine.close();
-+    });
++
++        /// Tests containment in either direction for ranges from the same file.
++        pub(crate) fn is_nested_with(&self, other: &Self) -> bool {
++            let (Some((start, end)), Some((other_start, other_end))) =
++                (self.byte_interval(), other.byte_interval())
++            else {
++                return false;
++            };
++            (start <= other_start && other_end <= end) || (other_start <= start && end <= other_end)
++        }
++
+         /// Starting byte in decoded text, assembled PDF text, or binary content.
+         #[must_use]
+         pub fn start_byte_offset(&self) -> Option<usize> {
+@@ -876,6 +908,36 @@ mod tests {
+ 
+     use super::result;
+ 
++    #[test]
++    fn nested_source_uses_nonempty_byte_offsets() {
++        let text: result::ContentRange = TextRange::from_coordinates(10, 20, 1, 1, 10, 20)
++            .expect("source coordinates")
++            .into();
++        for (start_offset, end_offset, nested) in [
++            (5, 25, true),
++            (10, 20, true),
++            (10, 15, true),
++            (15, 20, true),
++            (5, 15, false),
++            (20, 25, false),
++            (15, 15, false),
++        ] {
++            let bytes = result::ContentRange::Byte {
++                start_offset,
++                end_offset,
++            };
++            assert_eq!(text.is_nested_with(&bytes), nested);
++            assert_eq!(bytes.is_nested_with(&text), nested);
++        }
++        assert!(!result::ContentRange::File.is_nested_with(&text));
++        let pdf = result::ContentRange::Pdf {
++            pages: vec![1],
++            start_byte_offset: 10,
++            end_byte_offset: 20,
++        };
++        assert!(!pdf.is_nested_with(&text));
++    }
++
+     #[test]
+     fn pdf_boxes_preserve_blocks_and_pages_without_duplicate_or_missing_bounds() {
+         use crate::domain::{PdfBlock, PdfSourceMap, PdfSourcePart};
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/context.rs` (modified, +262/-129)
+```diff
+@@ -1,7 +1,7 @@
+ use super::storage::SearchStorage;
+ use crate::pipelines::freshness::file_freshness_status;
+ 
+-use std::{collections::HashSet, path::Path};
++use std::path::Path;
+ 
+ use crate::{
+     EngineError,
+@@ -16,7 +16,7 @@ use crate::{
+             MatchedBy,
+         },
+     },
+-    domain::{Content, Range, Workspace},
++    domain::{Content, EntityMetadata, Range, Workspace},
+ };
+ 
+ use super::pipeline::{
+@@ -166,6 +166,7 @@ pub(crate) async fn context_from_index(
+                     limit: Some(limit),
+                     trace: options.trace,
+                     prefer_symbol: options.prefer_symbol,
++                    retain_covered_hits: groups.len() > 1,
+                     filter: options.filter.clone(),
+                 },
+                 storage,
+@@ -175,7 +176,7 @@ pub(crate) async fn context_from_index(
+         );
+     }
+ 
+-    build_context_result(root, workspace, request, &groups, searches)
++    build_context_result(root, workspace, request, &groups, searches, limit)
+ }
+ 
+ fn build_context_result(
+@@ -184,21 +185,26 @@ fn build_context_result(
+     request: &NormalizedContextRequest,
+     groups: &[NormalizedContextGroup],
+     mut searches: Vec<SearchPlanResult>,
++    group_limit: usize,
+ ) -> Result<ContextResult, EngineError> {
+     let group_items = searches
+         .iter()
+         .zip(groups)
+-        .map(|(search, group)| search_plan_to_context_items(search, workspace.source_root(), group))
++        .map(|(search, group)| {
++            search
++                .hits
++                .iter()
++                .map(|hit| context_item_from_hit(hit, workspace.source_root(), group))
++                .collect::<Result<Vec<_>, _>>()
++        })
+         .collect::<Result<Vec<_>, _>>()?;
+-    let coverage_groups = groups
+-        .iter()
+-        .filter(|group| group.role == ContextQueryGroupRole::Primary)
+-        .map(|group| group.id.clone())
+-        .collect::<Vec<_>>();
+-    let items = select_and_rank_context_items(
+-        group_items.iter().flatten().cloned().collect(),
+-        &coverage_groups,
+-    );
++    let items = merge_group_items(
++        &group_items,
++        &searches,
++        groups,
++        workspace.source_root(),
++        group_limit,
++    )?;
+     let timings = searches
+         .iter()
+         .flat_map(|search| search.timings.iter().cloned())
+@@ -279,53 +285,124 @@ fn context_group_limit(limit: Option<usize>, group_count: usize) -> usize {
+     })
+ }
+ 
+-fn search_plan_to_context_items(
+-    result: &SearchPlanResult,
++fn context_item_from_hit(
++    hit: &SearchHit,
+     workspace_root: &Path,
+     group: &NormalizedContextGroup,
++) -> Result<ContextItem, EngineError> {
++    let target = context_item_target(hit)?;
++    Ok(ContextItem {
++        kind: ContextItemKind::IndexedEntity,
++        rank: hit.rank,
++        absolute_path: workspace_root.join(hit.file.relative_path()),
++        relative_path: hit.file.relative_path().to_path_buf(),
++        range: ContentRange::from_entity(&hit.entity),
++        excerpt_range: target.excerpt_range,
++        content_range: target.content_range,
++        match_ranges: Vec::new(),
++        content: target.content,
++        outline: crate::extraction::code_outline(
++            hit.file.relative_path().as_ref(),
++            hit.entity.content(),
++            hit.entity.metadata(),
++        ),
++        content_windows: Vec::new(),
++        pdf_boxes: crate::api::context::result::PdfBox::from_entity(&hit.entity),
++        content_role: Some(target.content_role),
++        status: file_freshness_status(workspace_root, &hit.file),
++        score: Some(hit.score),
++        matched_by: hit.matched_by,
++        metadata: hit.entity.metadata().cloned(),
++        entity_id: Some(hit.entity.id().as_str().to_owned()),
++        container: None,
++        trace: hit.trace.clone(),
++        query_groups: vec![ContextQueryGroupMatch {
++            id: group.id.clone(),
++            query: group.query.clone(),
++            role: group.role,
++            rank: hit.rank,
++            matched_by: hit.matched_by,
++        }],
++        selection_reason: None,
++        coverage_group: None,
++    })
 +}
 +
- #[tokio::test]
- async fn watcher_does_not_recreate_a_deleted_workspace_index() {
-     let workspace = tempdir().expect("workspace");
++/// A group can omit a shortlisted method because its class contains it. If
++/// another group displaces that class, reconsider the group's original methods.
++fn merge_group_items(
++    group_items: &[Vec<ContextItem>],
++    searches: &[SearchPlanResult],
++    groups: &[NormalizedContextGroup],
++    workspace_root: &Path,
++    group_limit: usize,
+ ) -> Result<Vec<ContextItem>, EngineError> {
+-    result
+-        .hits
++    let coverage_groups = groups
+         .iter()
+-        .map(|hit| {
+-            let target = context_item_target(hit)?;
+-            Ok(ContextItem {
+-                kind: ContextItemKind::IndexedEntity,
+-                rank: hit.rank,
+-                absolute_path: workspace_root.join(hit.file.relative_path()),
+-                relative_path: hit.file.relative_path().to_path_buf(),
+-                range: Con
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/context/fragment_tests.rs` (modified, +2/-0)
+```diff
+@@ -42,6 +42,8 @@ fn hit_with_fragment(source: &str, start: usize, end: usize) -> SearchHit {
+         )
+         .expect("file"),
+         evidence: vec![SearchEvidence { fragment }],
++        nested_excerpt: None,
++        covered_hits: Vec::new(),
+         rank: 1,
+         score: 1.0,
+         matched_by: MatchedBy::Fts,
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/pipeline.rs` (modified, +22/-4)
+```diff
+@@ -13,8 +13,8 @@ use crate::{
+     api::context::{
+         options::{ContextRoute as SearchRoute, ContextRouteMode as SearchRouteMode, QueryFilter},
+         result::{
+-            MatchedBy, SearchFinalTrace, SearchFusionTrace, SearchHitTrace, SearchRecallTrace,
+-            TimingEntry,
++            ContentRange, MatchedBy, SearchFinalTrace, SearchFusionTrace, SearchHitTrace,
++            SearchRecallTrace, TimingEntry,
+         },
+         stage_trace::StageTrace,
+     },
+@@ -44,11 +44,21 @@ const RECALL_MIN_TARGET_CANDIDATES: usize = 50;
+ pub(crate) struct SearchPlan {
+     pub routes: Vec<SearchRoute>,
+     pub limit: Option<usize>,
++    pub retain_covered_hits: bool,
+     pub trace: bool,
+     pub prefer_symbol: bool,
+     pub filter: QueryFilter,
+ }
+ 
++impl SearchPlan {
++    fn group_selection(&self) -> super::ranking::GroupSelection {
++        super::ranking::GroupSelection {
++            limit: self.limit.unwrap_or(DEFAULT_LIMIT),
++            retain_covered_hits: self.retain_covered_hits,
++        }
++    }
++}
++
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub(crate) struct ResolvedSearchRoute {
+     pub id: String,
+@@ -66,6 +76,10 @@ pub(crate) struct SearchHit {
+     pub entity: Entity,
+     pub file: FileRecord,
+     pub evidence: Vec<SearchEvidence>,
++    /// Source coordinates of a nested result represented by this hit.
++    pub nested_excerpt: Option<ContentRange>,
++    /// Shortlisted descendants to reconsider if another group displaces this hit.
++    pub covered_hits: Vec<SearchHit>,
+     pub rank: usize,
+     pub score: f64,
+     pub matched_by: MatchedBy,
+@@ -200,7 +214,8 @@ async fn search_with_stage_trace(
+     let plan_started = Instant::now();
+     let routes = resolve_routes(&plan.routes)?;
+     validate_modified_range(&plan)?;
+-    let limit = plan.limit.unwrap_or(DEFAULT_LIMIT);
++    let selection = plan.group_selection();
++    let limit = selection.limit;
+     let plan_duration = plan_started.elapsed();
+ 
+     let filter_started = Instant::now();
+@@ -274,7 +289,7 @@ async fn search_with_stage_trace(
+         &routes,
+         &plan.filter,
+         maximum_rrf,
+-        limit,
++        selection,
+         observation.as_mut(),
+     );
+     let ranking_duration = ranking_started.elapsed();
+@@ -669,6 +684,8 @@ fn candidate_to_hit(
+         entity: stored.entity,
+         file: stored.file,
+         evidence: loaded_evidence,
++        nested_excerpt: None,
++        covered_hits: Vec::new(),
+         rank: candidate.rank,
+         score: candidate.score,
+         matched_by,
+@@ -2587,6 +2604,7 @@ mod tests {
+         SearchPlan {
+             routes,
+             limit: Some(10),
++            retain_covered_hits: false,
+             trace: true,
+             prefer_symbol: false,
+             filter: QueryFilter::default(),
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/ranking/README.md` (modified, +29/-4)
+```diff
+@@ -3,9 +3,9 @@
+ The shared indexed-search engine uses RRF fusion to assign result positions for
+ direct, server, and MCP queries. With `--prefer-symbol`, hits from an exact-symbol
+ recall route win RRF ties, then entity ID breaks any remaining ties.
+-Non-code entities keep their fusion positions
+-among loaded hits and their raw RRF scores. Positions occupied by code within
+-the result limit are filled by ranking all recalled, loaded `ContentKind::Code`
++Non-code entities keep their fusion order and raw RRF scores. They keep their
++positions while distinct code candidates are available. Positions occupied by
++code within the result limit are filled by ranking all recalled, loaded `ContentKind::Code`
+ entities, including those below the cutoff and those without symbol metadata.
+ The engine skips rule ranking when the visible results contain no code.
+ 
+@@ -54,6 +54,30 @@ in package `demo`, `Widget.Value()` can anchor methods of that type. Matching
+ `demo.Widget.Value()` requires package metadata that the Go extractor does
+ not currently record.
+ 
++If a class and its method both earn a result slot, the enclosing symbol covers
++both source spans. Its short preview can show the matched method while its full
++preview shows the entire class. When a route's entire query names a method,
++the selector keeps that method. For example, `Parser::parse` matches the method
++in `impl<'a> Parser<'a>`, `example.store.Cache.put` includes the Java package,
++and `Coordinates.update()` includes the empty call parentheses. Literal names
++such as `#decrypt` and `~Widget` are also supported.
++The selector fills the freed slots from the remaining pool and skips symbols
++whose source contains or is contained by an existing selection in the same file.
++For final ranking, an enclosing symbol uses the highest static score among
++itself and the shortlisted symbols it contains. The file diversity factor
++applies once to that score using only retained hits. A selected method keeps
++its own score when it suppresses its enclosing class.
++Sibling methods can still appear together. Once distinct code hits run out,
++subsequent documents can move up, and the result can be shorter than the limit.
++Across query groups, group coverage and global rank determine which of two
++nested group results appears in the merged list. If that merge drops a class,
++methods it covered in its group's original shortlist can fill the group's
++remaining slots. For example, if one group keeps `Cache.get` and another
++keeps `Cache` over `Cache.put`, the merged list can return both methods.
++When one slot remains, a method that adds new source takes precedence over
++another match for a method already shown.
++Each group's own results and stage trace still describe its original selection.
++
+ Before selection, a file's representative definition can gain up to 0.15 from
+ at most two additional definitions. Support must have name or path evidence,
+ distinct scoped names and non-overlapping source ranges. Values and unknown
+@@ -67,7 +91,8 @@ Trace preserves the original `fusion` rank and score for all hits. For code hits
+ `ranking` records the policy identifier, query features, name match/bonus,
+ definition bonus, path roles/exemptions, static score, positive `path_bonus`,
+ `file_support_bonus`, `file_support_count`, selected file count, diversity factor,
+-and group-local final rank.
++and group-local final rank. When a covered child raises the enclosing hit's
++score, `nested_score` records the child's static score before file diversity.
+ `path_overrides` lists roles exempted by query/scope, including those not present
+ on a particular hit. Without trace, detailed explanation strings are not built.
+ Serialized traces may omit `ranking`. Within a ranking trace, omitted
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/ranking/mod.rs` (modified, +267/-79)
+```diff
+@@ -3,21 +3,33 @@ mod paths;
+ mod query;
+ mod support;
+ 
+-use std::{cmp::Ordering, collections::HashMap};
++use std::{
++    cmp::{Ordering, Reverse},
++    collections::HashMap,
++};
+ 
+ use super::{
+     pipeline::{ResolvedSearchRoute, SearchHit},
+     stage_trace::StageTraceCollector,
+ };
+ use crate::{
+-    api::context::{options::QueryFilter, result::SearchRankingTrace},
+-    domain::{ContentKind, EntityMetadata, FileId, SymbolType},
++    api::context::{
++        options::QueryFilter,
++        result::{ContentRange, SearchRankingTrace},
++    },
++    domain::{ContentKind, EntityMetadata, FileId, Range, SymbolType},
+ };
+ use paths::Roles;
+ use query::QueryFeatures;
+ 
+ const FILE_DECAY: f64 = 0.50;
+ 
++#[derive(Clone, Copy)]
++pub(super) struct GroupSelection {
++    pub limit: usize,
++    pub retain_covered_hits: bool,
++}
++
+ /// Internal policy values also provide a fixed-pool ablation seam for tests.
+ #[derive(Clone, Copy)]
+ struct Policy {
+@@ -55,9 +67,13 @@ impl Policy {
+ 
+ struct Scored {
+     hit: SearchHit,
++    file_count_at_selection: u32,
+     base: f64,
+     static_score: f64,
+-    independent_anchor: bool,
++    nested_score: Option<f64>,
++    anchored_function: bool,
++    /// Number of same-file selections applied to this candidate's score in this pass.
++    decay_count: u32,
+     symbol_match: &'static str,
+     symbol_bonus: f64,
+     definition_bonus: f64,
+@@ -68,21 +84,61 @@ struct Scored {
+     overrides: Roles,
+ }
+ 
++impl Scored {
++    fn selection_base(&self) -> f64 {
++        self.nested_score.unwrap_or(self.static_score)
++    }
++
++    fn reset_selection(&mut self) {
++        self.decay_count = 0;
++        self.hit.score = self.selection_base();
++    }
++
++    fn into_ranked_hit(mut self, rank: usize, query: &QueryFeatures, policy: Policy) -> SearchHit {
++        let factor = 1.0 / diversity_divisor(self.decay_count);
++        self.hit.score = self.selection_base() * factor;
++        self.hit.rank = rank;
++        if let Some(trace) = self.hit.trace.as_mut() {
++            trace.ranking = Some(SearchRankingTrace {
++                policy: policy.name.to_owned(),
++                query_features: query.describe(),
++                normalized_base: self.base,
++                symbol_match: self.symbol_match.to_owned(),
++                symbol_bonus: self.symbol_bonus,
++                definition_bonus: self.definition_bonus,
++                path_bonus: self.path_bonus,
++                file_support_bonus: self.support_bonus,
++                file_support_count: self.support_count,
++                path_roles: self.roles.names(),
++                path_overrides: self.overrides.names(),
++                path_factor: self.roles.factor(self.overrides),
++                static_score: self.static_score,
++                nested_score: self.nested_score,
++                file_count_at_selection: self.file_count_at_selection,
++                diversity_factor: factor,
++                score: self.hit.score,
++                rank,
++            });
++        }
++        self.hit
++    }
++}
++
+ /// Rank without widening recall, inspecting source files, or loading a model.
+ pub(super) fn rank(
+     hits: Vec<SearchHit>,
+     routes: &[ResolvedSearchRoute],
+     filter: &QueryFilter,
+     maximum_rrf: f64,
+-    limit: usize,
++    selection: GroupSelection,
+     observation: Option<&mut StageTraceCollector>,
+ ) -> Vec<SearchHit> {
+     rank_with_policy(
+         hits,
+         routes,
+         filter,
+         maximum_rrf,
+-        limit,
++        selection,
+         Policy::CURRENT,
+         observation,
+     )
+@@ -93,11 +149,11 @@ fn rank_with_policy(
+     routes: &[ResolvedSearchRoute],
+     filter: &QueryFilter,
+     maximum_rrf: f64,
+-    limit: usize,
++    selection: GroupSelection,
+     policy: Policy,
+     observation: Option<&mut StageTraceCollector>,
+ ) -> Vec<SearchHit> {
+-    let result_count = limit.min(hits.len());
++    let result_count = selection.limit.min(hits.len());
+     let is_code = |hit: &SearchHit| hit.entity.content().kind() == ContentKind::Code;
+     // Stage diagnostics also report static ranks below the result cutoff.
+     let slot_count = if observation.is_some() {
+@@ -125,22 +181,21 @@ fn rank_with_policy(
+                 observation.static_rank(&item.hit, rank);
+             }
+         }
+-        ranked_code = select(scored, &query, &code_ranks[..visible], policy);
++        ranked_code = select(scored, &query, &code_ranks[..visible], policy, selection);
+     }
+     let mut ranked_code = ranked_code.into_iter().peekable();
+     let mut documents = hits.into_iter();
+     (1..=result_count)
+-        .map(|rank| {
++        .map_while(|rank| {
+             let mut hit = ranked_code
+                 .next_if(|hit| hit.rank == rank)
+-                .or_else(|| documents.next())
+-                .expect("each result position has a loaded hit");
++                .or_else(|| documents.next())?;
+             hit.rank = rank;
+             if let Some(trace) = &mut hit.trace {
+                 tra
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/ranking/query.rs` (modified, +67/-1)
+```diff
+@@ -2,7 +2,7 @@
+ use std::{borrow::Cow, collections::HashSet};
+ 
+ use super::Policy;
+-use crate::domain::{CodeMetadata, FileFormat, SymbolType};
++use crate::domain::{CodeMetadata, FileFormat, Language, SymbolType};
+ 
+ #[derive(Default)]
+ // These independent features may all apply at once.
+@@ -20,6 +20,7 @@ pub(super) struct QueryFeatures {
+     pub(super) generated: bool,
+     requested_kind: Option<SymbolType>,
+     pure_symbol: bool,
++    whole_queries: Vec<String>,
+     implementations: bool,
+ }
+ 
+@@ -33,6 +34,7 @@ impl QueryFeatures {
+         let mut features = Self::from_text(&queries.join("\n"));
+         for query in queries {
+             features.collect_anchors(query);
++            features.whole_queries.push(normalize_literal(query));
+         }
+         features
+     }
+@@ -85,6 +87,7 @@ impl QueryFeatures {
+                         || name.contains(['_', ':', '.'])
+                         || name.chars().any(char::is_uppercase)
+                 }),
++            whole_queries: Vec::new(),
+             query_tokens: identifiers
+                 .iter()
+                 .flat_map(|s| tokens(s))
+@@ -158,6 +161,44 @@ impl QueryFeatures {
+         features
+     }
+ 
++    /// Match an entire route against the symbol's declaration or call-site spelling.
++    pub(super) fn directly_names_symbol(&self, code: &CodeMetadata) -> bool {
++        let Some(name) = code.symbol_name.as_deref().filter(|name| !name.is_empty()) else {
++            return false;
++        };
++        let matches = |spelling: &str| {
++            self.whole_queries.iter().any(|query| {
++                query == spelling
++                    || (code.symbol_type == Some(SymbolType::Function)
++                        && query.strip_suffix("()") == Some(spelling))
++            })
++        };
++        let name = name.replace('.', "::");
++        if matches(&name) {
++            return true;
++        }
++        let qualified = if let Some(scope) = code.declaring_scope() {
++            let scope = scope.replace('.', "::");
++            if code.language == Some(Language::Rust) && scope.contains('<') {
++                let owner = rust_scope_without_arguments(&scope);
++                if !owner.is_empty() && matches(&format!("{owner}::{name}")) {
++                    return true;
++                }
++            }
++            let qualified = format!("{scope}::{name}");
++            if matches(&qualified) {
++                return true;
++            }
++            qualified
++        } else {
++            name
++        };
++        code.package
++            .as_deref()
++            .filter(|p| !p.is_empty())
++            .is_some_and(|package| matches(&format!("{}::{qualified}", package.replace('.', "::"))))
++    }
++
+     #[cfg(test)]
+     pub(super) fn symbol_bonus(&self, code: &CodeMetadata) -> (&'static str, f64, f64) {
+         self.symbol_bonus_with(code, Policy::CURRENT)
+@@ -611,6 +652,31 @@ fn related(a: &str, b: &str) -> bool {
+         && long.chars().count() - short.chars().count() <= 3
+ }
+ 
++// An impl scope can contain nested type arguments, e.g. `Cache<Vec<T>>`.
++fn rust_scope_without_arguments(scope: &str) -> String {
++    let mut depth = 0_usize;
++    let mut owner = String::new();
++    for (offset, ch) in scope.char_indices() {
++        match ch {
++            '<' => depth += 1,
++            // A function pointer can appear inside a type argument.
++            '>' if !scope[..offset].ends_with('-') => depth = depth.saturating_sub(1),
++            _ if depth == 0 => owner.push(ch),
++            _ => {}
++        }
++    }
++    owner
++}
++
++fn normalize_literal(query: &str) -> String {
++    let query = query.trim();
++    query
++        .strip_prefix('`')
++        .and_then(|quoted| quoted.strip_suffix('`'))
++        .unwrap_or(query)
++        .replace('.', "::")
++}
++
+ fn identifiers(query: &str) -> Vec<String> {
+     let mut result = identifiers_in(query).collect::<Vec<_>>();
+     result.sort();
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexed_search/ranking/replay.rs` (modified, +4/-1)
+```diff
+@@ -114,7 +114,10 @@ fn replay_rule_ablation() {
+                 &routes,
+                 &QueryFilter::default(),
+                 2.0 / 61.0,
+-                10,
++                GroupSelection {
++                    limit: 10,
++                    retain_covered_hits: false,
++                },
+                 policy,
+                 None,
+             );
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #459** (closed): Add Blink Code 16M as a local embedding model (@egolearner)
-- **PR #458** (closed): feat(models): add Blink Multilingual 64M and compare retrieval budgets (@egolearner)
-- **PR #457** (2026-11-24): feat(models): add qwen3.7-text-embedding-flash to the catalog (@qrmd0)
-- **PR #456** (2026-11-25): fix(daemon): drain buffered watcher changes before returning from indexing (@egolearner)
-- **PR #451** (2026-11-25): fix: serialize workspace status inspections (@iyuzhang)
-- **PR #449** (2026-11-23): fix(ci): support Cargo 1.100 CUDA fallback metadata (@feihongxu0824)
+- **PR #483** (closed): Index nested code entities with source-mapped fragments and evidence-based deduplication (@egolearner)
+- **PR #478** (2026-12-01): feat(models): add ModelScope fallback for PP-S (@feihongxu0824)
+- **PR #469** (2026-12-02): feat(benchmarks): add AACR code-review retrieval diagnostics (@zhanglei1949)
+- **PR #468** (2026-12-02): chore(rust): upgrade llama.cpp to released 0.1.162 SDK (@feihongxu0824)
+- **PR #466** (2026-11-26): fix(ci): cache the PDFium SDK alongside Cargo build artifacts (@egolearner)
+- **PR #465** (2026-12-01): fix(index): stop failing a file for records that name nothing (@lnfjpt)
 
 ---
 
@@ -1384,39 +1857,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. daemon): drain buffered watcher changes before returning from indexing
+## X. search): deduplicate nested code entities in ranked results
 
 **RULE**:
-When implementing operations in `rust/crates/zg-daemon/src/workspace_runtime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/zg-engine/src/api/context.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26ea3034`: daemon): drain buffered watcher changes before returning from indexing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f579ea50`: search): deduplicate nested code entities in ranked results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-daemon/src/workspace_runtime.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/api/context.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            } else if let Err(error) = self.flush_watcher(&runtime).await {
-                warn!(%error, "could not flush pending workspace changes after indexing");
-            // A filesystem event buffered during a rebuild can still be waiting for
-            // debounce after the manual writer exits. Apply the admitted watch jobs
-            // and their status invalidations before the next readiness inspection.
-            runtime.settle_jobs(&self.inner.scheduler, None).await;
+        /// Strongest covered child's static score, when it raises the enclosing result's score.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub nested_score: Option<f64>,
+        pub(crate) fn byte_interval(&self) -> Option<(u64, u64)> {
+            let (start, end) = match *self {
+                Self::Text {
+                    start_byte_offset,
+                    end_byte_offset,
+                    ..
+                } => (
+                    start_byte_offset.try_into().ok()?,
+                    end_byte_offset.try_into().ok()?,
+                ),
+                Self::Byte {
+                    start_offset,
+                    end_offset,
+                } => (start_offset, end_offset),
+                Self::File | Self::Pdf { .. } => return None,
+            };
+            (start < end).then_some((start, end))
+        }
+
+        /// Tests containment in either direction for ranges from the same file.
+        pub(crate) fn is_nested_with(&self, other: &Self) -> bool {
+            let (Some((start, end)), Some((other_start, other_end))) =
+                (self.byte_interval(), other.byte_interval())
+            else {
+                return
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            self.inner
-                .scheduler
-                .wait_for_root_idle(&runtime.canonical_root)
-                .await;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26ea3034` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f579ea50` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

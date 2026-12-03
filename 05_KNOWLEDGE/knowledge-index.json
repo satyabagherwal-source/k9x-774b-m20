@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T07:45:46.111Z",
+  "last_updated": "2026-12-03T07:55:06.562Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29548,
+  "total_items": 29559,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf7638edab7a8503125868c4a3bf276d106d8b05ca7639942b549779354bea55",
+      "content_hash": "f91f62a7b6f2fa867014308e0cbc2d842fc4fb37ecfc15347b6c37274f145786",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T04:09:59.939Z"
+      "persisted_at": "2026-12-03T07:54:35.754Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d937f300ef54a182ba0aae9d630439198c26c75dc456e7865e83b6876b6b05c4",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-03T03:55:19.417Z"
+      "content_hash": "40d23c993dfa025b6d09b410cb0f848b69804092a548f792225bf7e7d5b2b373",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T07:54:36.017Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c095228113c957873c5f2bff4cc085bdb224a13cd1663bc05d2972c5b5e44dd1",
+      "content_hash": "ff53c96fea6320a0fe0cd1205f39b7b13ae914e2df6b6de167ce50729f705f10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:55:19.690Z"
+      "persisted_at": "2026-12-03T07:54:36.257Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "8e9f0456",
-      "content_hash": "7f7da074fb44ab3d236bf0e76f73606db1f8c23d2e4a50f0c2ab1555a6856064",
+      "source_version": "467b8673",
+      "content_hash": "a1bea83d9ccead0fc87dc64daf1d27cd59ca26ed550f2ede9eb5c6ecd8feb6b0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:22:34.256Z"
+      "persisted_at": "2026-12-03T07:54:30.304Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "8e9f0456",
-      "content_hash": "c0edd57facdec66fd7933a15cbe1617d60e6bf7d3053d59ddbbf786a505951cd",
+      "source_version": "467b8673",
+      "content_hash": "577951ddfd1d9380fbbd19f48c9df09a037835431d52287b668b407920a6a038",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:22:34.584Z"
+      "persisted_at": "2026-12-03T07:54:30.531Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "008e86180450bf0a74c1b025a20bf1a654a5ef63ff939f1fc33dd00df44541e0",
+      "content_hash": "5196aa747091529d3f282661f94dab3dd5b7a1aab113fc2b85f29141c1b8de9c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:22:40.777Z"
+      "persisted_at": "2026-12-03T07:55:06.269Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "08ea2cc2b4f537801b9f87281d0aaa8250cd5f4e8e0a28ab03742b0aec32ab58",
+      "content_hash": "2f54e094ee0d3bef29d59b01b92792e6270c9fc81650eeb4b4954e814c060eb1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:22:41.044Z"
+      "persisted_at": "2026-12-03T07:55:06.562Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -219935,8 +219935,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "d2cd0dad",
-      "content_hash": "c42dc7cf724559ed4d0fec222a91dcbaf5d8fe9bb80ee4b220c04ba25e5f8905",
+      "source_version": "62e00ca0",
+      "content_hash": "8b87f158c296289b74438836587b7c851b22705151c50b43ede1a390af65bbce",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -220019,6 +220019,11 @@
           "number": 11772,
           "title": "keep a run of sentence terminators inside the sentences",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11947,
+          "title": "split memory reclaim from the restart gap and unblock index dumping",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220026,7 +220031,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T11:55:27.855Z",
+      "verified_at": "2026-12-03T07:54:30.935Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220080,10 +220085,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "d2cd0dad",
-      "content_hash": "2311c66ec924c6660b8b83cf11db7223330b210cc498903ded54c7f98f4e96c1",
+      "source_version": "62e00ca0",
+      "content_hash": "27cf1d60088f04d1607394485dc296e8310eed5e2f65eb2a0e5c9e5af4f5fb66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T11:55:28.886Z"
+      "persisted_at": "2026-12-03T07:54:31.947Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -222311,8 +222316,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "8e9f0456",
-      "content_hash": "b7f64a553016028b002135d5ed9f71e5a71f727702cdd68c6795119979659865",
+      "source_version": "467b8673",
+      "content_hash": "57b3a732b2fa040c7016c23292c76852bb6496f72629788ae7020a3b85aa66a4",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222630,6 +222635,11 @@
           "number": 11901,
           "title": "prevent ObservedAddress location drift while connected",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11946,
+          "title": "scale relay GET timeout by HTL and bound FetchCode waits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222637,7 +222647,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T03:22:33.244Z",
+      "verified_at": "2026-12-03T07:54:29.501Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229297,8 +229307,8 @@
       "slug": "zvec-ai-zvec-grep",
       "platform": "github",
       "source_url": "https://github.com/zvec-ai/zvec-grep",
-      "source_version": "92e9b797",
-      "content_hash": "9bbd09e046b36b451dfdf230e1616a26d83cfc8418a08c29288aab936a217203",
+      "source_version": "ebe0f56f",
+      "content_hash": "30bf2a563b536d9d8854aa482db860e25d2283a20b13215e07fd39eda7c6a43a",
       "dossier_path": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "promoted_rules": [
@@ -229351,6 +229361,11 @@
           "number": 11710,
           "title": "stop failing a file for records that name nothing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11944,
+          "title": "deduplicate nested code entities in ranked results",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229358,7 +229373,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T05:33:47.490Z",
+      "verified_at": "2026-12-03T07:54:17.334Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229400,10 +229415,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-technical-construction-intelligence-zvec-ai-zvec-grep-core-inv.md",
       "title": "Technical Construction Intelligence: zvec-ai/zvec-grep Core Invariants",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "bdcb14a4",
-      "content_hash": "2109dad3e6b28a19bb826b6460cfafad02d4ef83c4e6ab0ff8a8bb1239ec5f46",
+      "source_version": "ebe0f56f",
+      "content_hash": "fcedcd3740a9187724027c3ed4c29bafb049c94fce28b21bdfcfc5ce48c01142",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T05:38:33.476Z"
+      "persisted_at": "2026-12-03T07:54:18.139Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona",
@@ -229412,10 +229427,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zvec-ai-zvec-grep-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona.md",
       "title": "Agent Contract: zvec-ai/zvec-grep Autonomous Specialist Persona",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "92e9b797",
-      "content_hash": "a6bac0178a858b2858573b799919a4c298138f06238b818e397e224ab3236784",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-02T05:33:48.468Z"
+      "source_version": "ebe0f56f",
+      "content_hash": "8aa1e4967d38ea78dca9b1ca768618f79027995689cc719df2920ab8f9921ad7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T07:54:18.348Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep",
@@ -229424,10 +229439,10 @@
       "relative_path": "08_VERIFICATION/zvec-ai-zvec-grep-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai/zvec-grep",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "92e9b797",
-      "content_hash": "2bc742c9e65c5659910ee6245a7444fa19e3b7d3eb0627ae4d48d087fbb576b9",
+      "source_version": "ebe0f56f",
+      "content_hash": "4426054c2c4f864ec6b5d04eb989d88cf6bb78292477663a61a49ef168899a7f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:33:48.671Z"
+      "persisted_at": "2026-12-03T07:54:18.534Z"
     },
     "learn-huggingface-openbmb-minicpm-ocr-1-0": {
       "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
@@ -275633,8 +275648,8 @@
       "slug": "solidjs-solid",
       "platform": "github",
       "source_url": "https://github.com/solidjs/solid",
-      "source_version": "510bb8d0",
-      "content_hash": "10e7e8af7169f9a809a349d85096fe77fa4b5e88e29303e09b070380658ab794",
+      "source_version": "a50909b1",
+      "content_hash": "ba089996097986c99fce2455170e83e19e723ed3d3ddedf622290834f28928fc",
       "dossier_path": "07_PROJECT_LEARNING/solidjs-solid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/solidjs-solid-learnings.md",
       "promoted_rules": [
@@ -275657,6 +275672,11 @@
           "number": 11060,
           "title": "keyed reconcile keeps a matched row's proxy when nothing has subscribe",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11945,
+          "title": "release a removed spread key once instead of re-clearing it",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275664,7 +275684,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T07:30:45.419Z",
+      "verified_at": "2026-12-03T07:54:20.117Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275718,10 +275738,10 @@
       "relative_path": "08_VERIFICATION/solidjs-solid-verification-protocol-empirical-defect-shield-for-solidjs-solid.md",
       "title": "Verification Protocol: Empirical Defect Shield for solidjs/solid",
       "repository": "solidjs/solid",
-      "source_version": "510bb8d0",
-      "content_hash": "1e450acf15c95dae688f8320ed51eb5797d77fb3b968d6ec2d076586bbec3f36",
+      "source_version": "a50909b1",
+      "content_hash": "f706105827116d771e95eb39a2206526eab45ebdfc391658df4b2ff7ee8c3aa3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:30:46.479Z"
+      "persisted_at": "2026-12-03T07:54:21.120Z"
     },
     "learn-github-software-mansion-react-native-screens": {
       "learning_id": "learn-github-software-mansion-react-native-screens",
@@ -275872,9 +275892,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for solidjs-solid-learnings",
       "repository": "solidjs-solid-learnings",
       "source_version": "HEAD",
-      "content_hash": "6acdcee2f4fcd401b7573e4ccfafe10c55117f81087b6b3873de22ee11dfc8d5",
+      "content_hash": "7d1a86b9b5fbf86c2e9289520e49b12fd841345480c236d0a93f28d7c7a7063a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:31:25.441Z"
+      "persisted_at": "2026-12-03T07:55:05.407Z"
     },
     "candidate_directive-ios-follow-the-gesture-in-interactive-fade-and-fade_from_bottom-pops": {
       "item_id": "candidate_directive-ios-follow-the-gesture-in-interactive-fade-and-fade_from_bottom-pops",
@@ -307944,10 +307964,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "d2cd0dad",
-      "content_hash": "66be3d46c840c945b5aa0c9a33b9f98ab6d56da9de13935fc1324c8b216d3c1c",
+      "source_version": "62e00ca0",
+      "content_hash": "b1f2db06a0da67b046ae2bf860f74a46b0b00bb719f661f7b35a19403c8ae5c1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:55:28.656Z"
+      "persisted_at": "2026-12-03T07:54:31.743Z"
     },
     "rule-9426": {
       "learning_id": "rule-9426",
@@ -318954,10 +318974,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-solidjs-solid-quality-verification-intelligence-solidjs-solid-core-invariants.md",
       "title": "Quality & Verification Intelligence: solidjs/solid Core Invariants",
       "repository": "solidjs/solid",
-      "source_version": "510bb8d0",
-      "content_hash": "eb00bee6a00ff33e659ebf756b06064a3ea1eac54c469afaed3e6225e99d92c8",
+      "source_version": "a50909b1",
+      "content_hash": "bfe7743002b915afae9b548038e21b6747fa014e77afffb823cc25a5b2b6a043",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:30:46.249Z"
+      "persisted_at": "2026-12-03T07:54:20.918Z"
     },
     "rule-9661": {
       "learning_id": "rule-9661",
@@ -319017,9 +319037,9 @@
       "title": "Quality & Verification Intelligence: solidjs-solid-learnings Core Invariants",
       "repository": "solidjs-solid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a75a2b8676d64a1b2b282c59683711b3a1d426e247ef4011bdbf7b24c5f9fd26",
+      "content_hash": "f328a143c585dc5e5b6cd9488863b95837e57d34c90cddbaf32aa8be80dffcac",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:31:25.124Z"
+      "persisted_at": "2026-12-03T07:55:05.112Z"
     },
     "candidate_directive-site-give-the-homepage-watch-section-a-plain-heading": {
       "item_id": "candidate_directive-site-give-the-homepage-watch-section-a-plain-heading",
@@ -408658,6 +408678,146 @@
       "content_hash": "3982853c67ee63d25be550962db62c3334f221b061a5fefaad42caffe14a1cc9",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T07:45:42.893Z"
+    },
+    "rule-11944": {
+      "learning_id": "rule-11944",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11944,
+      "title": "deduplicate nested code entities in ranked results",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "ebe0f56f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:54:17.334Z"
+    },
+    "candidate_directive-deduplicate-nested-code-entities-in-ranked-results": {
+      "item_id": "candidate_directive-deduplicate-nested-code-entities-in-ranked-results",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DY80-deduplicate-nested-code-entities-in-ranked-results.md",
+      "title": "deduplicate nested code entities in ranked results",
+      "repository": "zvec-ai/zvec-grep",
+      "source_version": "ebe0f56f",
+      "content_hash": "00774f4ada602b47935bb0a054d6eb4d551919c4cbfbea9a5e03954ffb8264a0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T07:54:17.863Z"
+    },
+    "rule-11945": {
+      "learning_id": "rule-11945",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11945,
+      "title": "release a removed spread key once instead of re-clearing it",
+      "source_url": "https://github.com/solidjs/solid",
+      "source_version": "a50909b1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:54:20.117Z"
+    },
+    "candidate_directive-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
+      "item_id": "candidate_directive-release-a-removed-spread-key-once-instead-of-re-clearing-it",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E0E6-release-a-removed-spread-key-once-instead-of-re-clearing-it.md",
+      "title": "release a removed spread key once instead of re-clearing it",
+      "repository": "solidjs/solid",
+      "source_version": "a50909b1",
+      "content_hash": "16d0d71093f8f378338b55387c3516d34f32bef8f0d4472ac9dcff53b71d725e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T07:54:20.676Z"
+    },
+    "rule-11946": {
+      "learning_id": "rule-11946",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11946,
+      "title": "scale relay GET timeout by HTL and bound FetchCode waits",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "467b8673",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:54:29.501Z"
+    },
+    "candidate_directive-scale-relay-get-timeout-by-htl-and-bound-fetchcode-waits": {
+      "item_id": "candidate_directive-scale-relay-get-timeout-by-htl-and-bound-fetchcode-waits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E7N7-scale-relay-get-timeout-by-htl-and-bound-fetchcode-waits.md",
+      "title": "scale relay GET timeout by HTL and bound FetchCode waits",
+      "repository": "freenet/freenet-core",
+      "source_version": "467b8673",
+      "content_hash": "cdcf651e5a43828ca389397d074bf12ea0566a04824be510a048424831da3445",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T07:54:30.075Z"
+    },
+    "rule-11947": {
+      "learning_id": "rule-11947",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11947,
+      "title": "split memory reclaim from the restart gap and unblock index dumping",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "62e00ca0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:54:30.935Z"
+    },
+    "candidate_directive-split-memory-reclaim-from-the-restart-gap-and-unblock-index-dumping": {
+      "item_id": "candidate_directive-split-memory-reclaim-from-the-restart-gap-and-unblock-index-dumping",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E8PC-split-memory-reclaim-from-the-restart-gap-and-unblock-index-dumping.md",
+      "title": "split memory reclaim from the restart gap and unblock index dumping",
+      "repository": "infiniflow/infinity",
+      "source_version": "62e00ca0",
+      "content_hash": "35b595be5f8e16833eac47be67412927df54ce31a168cb60a077f5eec507a496",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T07:54:31.447Z"
+    },
+    "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results": {
+      "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EBTD-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "title": "search): deduplicate nested code entities in ranked results",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7b113768fd57bc9cbf71e4b4562b275510fde47c3a971317079fbb31398fa3d1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T07:54:35.480Z"
+    },
+    "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
+      "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EYGJ-web-release-a-removed-spread-key-once-instead-of-re-clearing-it.md",
+      "title": "web): release a removed spread key once instead of re-clearing it",
+      "repository": "solidjs-solid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "170b4f45ae5c26e501968cb769fa60c2610c1824ed36774848af8e64fbba3de8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T07:55:04.833Z"
+    },
+    "candidate_directive-get-scale-relay-get-timeout-by-htl-and-bound-fetchcode-waits": {
+      "item_id": "candidate_directive-get-scale-relay-get-timeout-by-htl-and-bound-fetchcode-waits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EZE4-get-scale-relay-get-timeout-by-htl-and-bound-fetchcode-waits.md",
+      "title": "get): scale relay GET timeout by HTL and bound FetchCode waits",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a66db92a3f1ca87402156594887e3b5be960e87bdc2052f61303dab74bdb5238",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T07:55:06.041Z"
     }
   },
   "ai-builder-brain": {
