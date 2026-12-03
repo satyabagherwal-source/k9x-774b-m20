@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T05:04:24.982Z",
+  "last_updated": "2026-12-03T05:15:34.663Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29471,
+  "total_items": 29477,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112413,10 +112413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "ebb46e10",
-      "content_hash": "7ecccdf57a00d4f5ff5dd78db301cb03366cbe1c06adb4e5af0d14599aa53ca5",
+      "source_version": "945494e3",
+      "content_hash": "161b27b2ad26d66d15687b6ef510d8720093ad9712c41a492e6004ffbedf4392",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T00:30:31.962Z"
+      "persisted_at": "2026-12-03T05:15:24.776Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "ebb46e10",
-      "content_hash": "9c71f0a2ca1ee599cc9e44dd8a13647d80b21db3c847569b39911de7cb0021e1",
+      "source_version": "945494e3",
+      "content_hash": "50b8c2dc8bc8bcea36aeb49acea88acf11927b619aacab133d0307553bd15bd0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:30:32.186Z"
+      "persisted_at": "2026-12-03T05:15:25.098Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -213033,8 +213033,8 @@
       "slug": "clockworklabs-spacetimedb",
       "platform": "github",
       "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-      "source_version": "68321132",
-      "content_hash": "a7bd90702063db146fd35fc29ed09d28dcacd42323270241374b50dfe3187334",
+      "source_version": "1b8162dc",
+      "content_hash": "c60cc2a1ab1880f092d0bc8aea1ccc0dfb6c541f6a380e8ed3d94637042a1c78",
       "dossier_path": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "promoted_rules": [
@@ -213097,6 +213097,11 @@
           "number": 11737,
           "title": "report ColList heap usage in bytes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11918,
+          "title": "databases failing to load on missing `st_view_param`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213104,7 +213109,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T08:33:44.912Z",
+      "verified_at": "2026-12-03T05:15:25.620Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213146,10 +213151,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-architecture-intelligence-clockworklabs-spacetimedb-co.md",
       "title": "Architecture Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "6f92a362",
-      "content_hash": "5518403b688aa6e8f4949417f824d403a2bf449f5c8ff5b49a7057c37760a100",
+      "source_version": "1b8162dc",
+      "content_hash": "494724ed335478d4581b982531ea86d081564a5f4178c0254152d27669083a07",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T12:53:35.627Z"
+      "persisted_at": "2026-12-03T05:15:26.682Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clockworklabs-spacetimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clockworklabs-spacetimedb",
@@ -213158,10 +213163,10 @@
       "relative_path": "08_VERIFICATION/clockworklabs-spacetimedb-verification-protocol-empirical-defect-shield-for-cloc.md",
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs/SpacetimeDB",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "68321132",
-      "content_hash": "6f7212175ea82ae54d25f26610e91826736b0b6d021af69d7fdf09d75e1d73fc",
+      "source_version": "1b8162dc",
+      "content_hash": "1ce77520fb43b8b8741a106d8778e54b9561fe8212c9f2332db975e6b095cad3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:33:45.966Z"
+      "persisted_at": "2026-12-03T05:15:26.996Z"
     },
     "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness": {
       "item_id": "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness",
@@ -225885,8 +225890,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "ebb46e10",
-      "content_hash": "db9440f22f1cf18793e6dba01c155798860db7c5cc0c25d4c626c39b88ea9e15",
+      "source_version": "945494e3",
+      "content_hash": "5c7eb5659ae61b9972b50c816eeb52de3eaa23f7581c0a8b028bf6373a3ac938",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -226124,6 +226129,11 @@
           "number": 11865,
           "title": "net/memnet: accept tcp4 and tcp6 in Listener.Dial",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11917,
+          "title": "cmd/tailscaled: skip logtail initialization on --cleanup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226131,7 +226141,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T00:30:31.176Z",
+      "verified_at": "2026-12-03T05:15:23.661Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226222,9 +226232,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9af6d6eecf058e869ffaf37c395171ed0c41358e5d908fdd8061e6d8cf2f43e",
+      "content_hash": "3b9d78146c157ae8ee8a5b7d7bd9df1f7150cbc81cc04a21145a815a0794ee34",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T00:30:40.968Z"
+      "persisted_at": "2026-12-03T05:15:32.690Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -226234,9 +226244,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "d09b225da049611e81a7580355b4ee7a10514b4ed9ad74385aae3160d580f5c5",
+      "content_hash": "cbcefd615781318d5a10751aed08e7580f3af818fbaaaa372325963f20e8bd74",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:30:41.214Z"
+      "persisted_at": "2026-12-03T05:15:33.018Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -256189,8 +256199,8 @@
       "slug": "nats-io-nats.go",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats.go",
-      "source_version": "8ea77b69",
-      "content_hash": "f45022e03f259ce3249e6d484eb76105bde14e15c50ac0973b2e0dd4122f16a3",
+      "source_version": "8779dd6f",
+      "content_hash": "9d5848a8327446d4629b592af53ec3d30dd600ee8ee6b73d583b4b78f5b1b563",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "promoted_rules": [
@@ -256243,6 +256253,11 @@
           "number": 11756,
           "title": "[FIXED] Deadlock when objResult.Close is called while Read is blocked",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11916,
+          "title": "[FIXED] Widen balance bound in TestLookupHostResultIsRandomized",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256250,7 +256265,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T10:18:22.335Z",
+      "verified_at": "2026-12-03T05:15:21.061Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256292,10 +256307,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "repository": "nats-io/nats.go",
-      "source_version": "8ea77b69",
-      "content_hash": "81067f0d3a444363bf0d3d3b6d11d369dea4af7534fc7d909ae3515a6f64e6c2",
+      "source_version": "8779dd6f",
+      "content_hash": "a56335359277557ee455cea4c18fbc725fc34760dda621eb09b082ddbff5eda9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T10:18:23.463Z"
+      "persisted_at": "2026-12-03T05:15:22.240Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go",
@@ -256304,10 +256319,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-go-verification-protocol-empirical-defect-shield-for-nats-io-nats-g.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats.go",
       "repository": "nats-io/nats.go",
-      "source_version": "8ea77b69",
-      "content_hash": "9af14fa80eb175a9550f0a033d6359eb121b48f996995e151ac97b4c09d32f23",
+      "source_version": "8779dd6f",
+      "content_hash": "3a7456b9c4488ef4cd5f65bd44adbb79e2524f2e1d80dc9f821fbd4f3ccf25df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:18:23.814Z"
+      "persisted_at": "2026-12-03T05:15:22.570Z"
     },
     "rule-8635": {
       "learning_id": "rule-8635",
@@ -256355,9 +256370,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e3441222a07cafb38f33bbd112afab7ad78afe8ffb5f5b0dbcb02157aa63af7",
+      "content_hash": "b81bba68d81ae04da75323707d26a8884e5846f971a1e9eb4a3dccb125dda565",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T10:20:31.402Z"
+      "persisted_at": "2026-12-03T05:15:31.197Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings",
@@ -256367,9 +256382,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats.go-learnings",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7c802ffe61620cdbcdc8c9d706b62d54da4096f9adf11facbd909b1574163c4",
+      "content_hash": "b302e7feae74155f58cb1fa15d47970e8aa9eaaa9e94b8c655041153d59d915d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:20:31.717Z"
+      "persisted_at": "2026-12-03T05:15:31.503Z"
     },
     "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py": {
       "item_id": "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py",
@@ -287241,9 +287256,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs-spacetimedb-learnings",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5e23b0febbd2a4804e5942bd6b5e94ce712a6c7fe327f1432c25043d6517542",
+      "content_hash": "bc6cdc1d58c5909a1b949e0737a5180ec93a61dccd54204cb3f53bd8e5d6ba8c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:53:40.076Z"
+      "persisted_at": "2026-12-03T05:15:34.663Z"
     },
     "learn-huggingface-ornith-ai-ornith-1-5-122b": {
       "learning_id": "learn-huggingface-ornith-ai-ornith-1-5-122b",
@@ -306402,9 +306417,9 @@
       "title": "Architecture Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bd39ad2e2c995e633c3b14ebcfa3d31949aa80f36556dba24feaba715b1964c",
+      "content_hash": "bfa6e2adb66623fcd15b19cce69a65ec8a4673d82cde4eacbe4036ffd78c6ebb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T12:53:39.857Z"
+      "persisted_at": "2026-12-03T05:15:34.341Z"
     },
     "rule-9388": {
       "learning_id": "rule-9388",
@@ -407533,6 +407548,84 @@
       "content_hash": "d033a83d567ebafff1cea47a641d28ecbd842f92b4d6877600793bf3902e5c1a",
       "domain_letter": "K",
       "persisted_at": "2026-12-03T05:03:53.276Z"
+    },
+    "rule-11916": {
+      "learning_id": "rule-11916",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11916,
+      "title": "[FIXED] Widen balance bound in TestLookupHostResultIsRandomized",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "8779dd6f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T05:15:21.061Z"
+    },
+    "candidate_directive-fixed-widen-balance-bound-in-testlookuphostresultisrandomized": {
+      "item_id": "candidate_directive-fixed-widen-balance-bound-in-testlookuphostresultisrandomized",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PR4Y-fixed-widen-balance-bound-in-testlookuphostresultisrandomized.md",
+      "title": "[FIXED] Widen balance bound in TestLookupHostResultIsRandomized",
+      "repository": "nats-io-nats.go-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ed6e929a2c490195a021f320317fac7a3c7bd60e750921966a37207ab2ddb2e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T05:15:30.851Z"
+    },
+    "rule-11917": {
+      "learning_id": "rule-11917",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11917,
+      "title": "cmd/tailscaled: skip logtail initialization on --cleanup",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "945494e3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T05:15:23.661Z"
+    },
+    "candidate_directive-cmd-tailscaled-skip-logtail-initialization-on-cleanup": {
+      "item_id": "candidate_directive-cmd-tailscaled-skip-logtail-initialization-on-cleanup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PSB9-cmd-tailscaled-skip-logtail-initialization-on-cleanup.md",
+      "title": "cmd/tailscaled: skip logtail initialization on --cleanup",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "14b3118db23cc8288d14e4bf476f035df56f2d4aa582cf59d6424ee31efa445b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T05:15:32.374Z"
+    },
+    "rule-11918": {
+      "learning_id": "rule-11918",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11918,
+      "title": "databases failing to load on missing `st_view_param`",
+      "source_url": "https://github.com/clockworklabs/SpacetimeDB",
+      "source_version": "1b8162dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T05:15:25.620Z"
+    },
+    "candidate_directive-databases-failing-to-load-on-missing-st_view_param": {
+      "item_id": "candidate_directive-databases-failing-to-load-on-missing-st_view_param",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PTL3-databases-failing-to-load-on-missing-st_view_param.md",
+      "title": "databases failing to load on missing `st_view_param`",
+      "repository": "clockworklabs-spacetimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "319fbc1501e08757412ead7b866b41e0eac7152d7f21b31240453e7a53563e26",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T05:15:34.024Z"
     }
   },
   "ai-builder-brain": {

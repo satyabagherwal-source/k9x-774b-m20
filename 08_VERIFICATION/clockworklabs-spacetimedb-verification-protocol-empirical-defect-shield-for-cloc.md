@@ -4,22 +4,22 @@
 {
   "source_repository": "clockworklabs/SpacetimeDB",
   "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-  "source_version": "68321132",
+  "source_version": "1b8162dc",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T08:33:45.494Z",
+  "timestamp": "2026-12-03T05:15:26.359Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clockworklabs-spacetimedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `68321132`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T08:33:45.494Z`  
+> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `1b8162dc`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T05:15:26.359Z`  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `clockworklabs/SpacetimeDB` (Commit: `68321132`)
+- **Target Repository**: `clockworklabs/SpacetimeDB` (Commit: `1b8162dc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T08:33:42.847Z  
+> **Harvest Timestamp**: 2026-12-03T05:15:24.234Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -841,89 +841,121 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `68321132` (2026-12-01)
-**Commit Message**: fix(primitives): report ColList heap usage in bytes (#6638)
+### Incident Patch 1: `4e54dcd3` (2026-12-03)
+**Commit Message**: Fix databases failing to load on missing `st_view_param` (#6751)
 
 # Description of Changes
 
-`MemoryUsage::heap_usage` reports heap memory in bytes, but the
-`ColList` implementation returned the element capacity of its backing
-`ColListVec`. Heap-backed lists were accounted at roughly a quarter of
-their real footprint and the two-slot length/capacity header was not
-counted at all. `ColList` is used as a hash key for index column sets,
-so the wrong figure feeds memory accounting for those structures.
+https://github.com/clockworklabs/SpacetimeDB/pull/6324 made schema
+reconstruction read `st_view_param` for every view. Parameterized views
+create this table when their parameter rows replay. Zero-argument views
+write no parameter rows, so recovery from an older snapshot can reach
+that lookup before the table exists, preventing database startup.
 
-The implementation now returns the full allocation size, `(capacity + 2)
-* size_of::<u16>()`, matching the `[u16; capacity + 2]` layout in
-`ColListVec::layout`. Inline lists still report zero.
-
-No issue is linked. The defect was found by reading
-`crates/primitives/src/col_list.rs`.
+Treat the missing table as an empty parameter list, preserving other
+errors.
 
 # API and ABI breaking changes
 
-None. `heap_usage` keeps its signature and now measures bytes as its
-trait contract requires. No public API, on-disk format, or wire format
-changes.
+N/A
 
 # Rollback safety impact
 
-n/a. The change only corrects an observability metric. It introduces no
-new writes to ControlDB tables, reducers, or persistent formats.
+N/A
 
 # Expected complexity level and risk
 
-1. One trait implementation and o
+1
 
-**File**: `crates/primitives/src/col_list.rs` (modified, +23/-1)
+# Testing
+
+Added a new smoketest fixture for a database that fails to load before
+this server change, but succeeds with it.
+
+**File**: `crates/datastore/src/locking_tx_datastore/state_view.rs` (modified, +11/-4)
 ```diff
-@@ -283,7 +283,11 @@ impl spacetimedb_memory_usage::MemoryUsage for ColList {
-     fn heap_usage(&self) -> usize {
-         match self.as_inline() {
-             Ok(_) => 0,
--            Err(heap) => heap.capacity() as usize,
-+            Err(heap) => {
-+                // `ColListVec` allocates a u16 length, a u16 capacity and `capacity` elements.
-+                // `MemoryUsage` measures bytes, so count allocation slots rather than elements.
-+                (usize::from(heap.capacity()) + 2) * size_of::<u16>()
-+            }
-         }
-     }
+@@ -281,10 +281,17 @@ pub trait StateView {
+                     let row = StViewRow::try_from(row?)?;
+ 
+                     // Look up the view's parameters, in position order.
+-                    let mut params = self
+-                        .iter_by_col_eq(ST_VIEW_PARAM_ID, StViewParamFields::ViewId, &row.view_id.into())?
+-                        .map(|row| StViewParamRow::try_from(row?))
+-                        .collect::<Result<Vec<_>>>()?;
++                    let mut params =
++                        match self.iter_by_col_eq(ST_VIEW_PARAM_ID, StViewParamFields::ViewId, &row.view_id.into()) {
++                            Ok(iter) => iter
++                                .map(|row| StViewParamRow::try_from(row?))
++                                .collect::<Result<Vec<_>>>()?,
++                            // Recovery creates this table when it loads parameter definitions.
++                            // Zero-argument views have none, so the table may not exist yet.
++                            // A missing table has no loaded parameters, so an empty list is correct.
++                            Err(DatastoreError::Table(TableError::IdNotFound(..))) => Vec::new(),
++                            Err(e) => return Err(e),
++                        };
+                     params.sort_by_key(|param| param.param_pos);
+ 
+                     Ok(ViewDefInfo {
+```
+
+**File**: `crates/smoketests/fixtures/README.md` (modified, +11/-0)
+```diff
+@@ -96,3 +96,14 @@ rsync -am \
+   --exclude='*' \
+   "$TMP/data/" "$FIXTURE/"
+ ```
++
++## `missing-view-param`
++
++This fixture covers a zero-argument view recovered from a snapshot without
++`st_view_param` (table 13), where recovery reconstructs the view before creating
++that empty system table.
++
++Parameterized views create `st_view_param` when their parameter rows are replayed.
++Zero-argument views write no parameter rows, so the table can still be absent when
++schema reconstruction reads it. The unfixed server fails to load with
++`Table with ID 13 not found in st_table`; the smoketest asserts that it now loads.
+```
+
+**File**: `crates/smoketests/tests/standalone/views.rs` (modified, +21/-0)
+```diff
+@@ -65,6 +65,27 @@ fn stale_view_backing_table_test() -> Smoketest {
+     test
  }
-@@ -742,6 +746,24 @@ mod tests {
-         list.iter().any(|y| y == *x)
-     }
  
-+    #[test]
-+    #[cfg(feature = "memory-usage")]
-+    fn heap_usage_counts_allocation_bytes() {
-+        use spacetimedb_memory_usage::MemoryUsage;
++#[test]
++fn test_load_view_without_parameter_table() {
++    require_local_server!();
 +
-+        let mut list = ColList::new(ColId(0));
-+        assert!(list.is_inline());
-+        assert_eq!(list.heap_usage(), 0);
++    let test = Smoketest::builder()
++        .data_dir_fixture(
++            workspace_root().join("crates/smoketests/fixtures/missing-view-param"),
++            STALE_VIEW_BACKING_TABLE_FIXTURE_IDENTITY,
++        )
++        .autopublish(false)
++        .build();
 +
-+        // A column at the inline cutoff forces a heap allocation with capacity 2 * (1 + 1).
-+        list.push(ColId(ColList::FIRST_HEAP_COL_U16));
-+        assert!(!list.is_inline());
-+        assert_eq!(list.len(), 2);
++    test.new_identity().unwrap();
++    test.assert_sql(
++        "SELECT table_name FROM st_table WHERE table_name = 'answer'",
++        r#" table_name
++------------
++ "answer""#,
++    );
++}
 +
-+        // The allocation is `[u16; capacity + 2]`: a length, a capacity and 4 element slots.
-+        assert_eq!(list.heap_usage(), 12);
-+    }
-+
-     proptest! {
-         #![proptest_config(ProptestConfig::with_cases(if cfg!(miri) { 8 } else { 2048 }))]
- 
+ #[test]
+ fn test_repair_stale_sender_scoped_view_backing_table_on_startup() {
+     require_local_server!();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6751** (2026-12-03): Fix databases failing to load on missing `st_view_param` (@joshua-spacetime)
 - **PR #6741** (closed): [DO NOT MERGE] Test staging runners (Linux vm48 / Windows vm38) (@bfops)
 - **PR #6726** (2026-11-30): Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (@tamaro-skaljic)
 - **PR #6714** (2026-11-30): Bump versions to 2.17.0 (@rekhoff)
 - **PR #6710** (closed): Let pnpm run the bun package's install script in the bun-ts template (@krisajenkins)
 - **PR #6709** (2026-12-01): Stop 'spacetime init' copying a broken generate script into TypeScript projects (@krisajenkins)
-- **PR #6707** (closed): Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (@tamaro-skaljic)
 
 ---
 
@@ -943,53 +975,44 @@ new writes to ControlDB tables, reducers, or persistent formats.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. primitives): report ColList heap usage in bytes
+## X. databases failing to load on missing `st_view_param`
 
 **RULE**:
-When implementing operations in `crates/primitives/src/col_list.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/datastore/src/locking_tx_datastore/state_view.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `68321132`: primitives): report ColList heap usage in bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e54dcd3`: databases failing to load on missing `st_view_param`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/primitives/src/col_list.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/datastore/src/locking_tx_datastore/state_view.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            Err(heap) => {
-                // `ColListVec` allocates a u16 length, a u16 capacity and `capacity` elements.
-                // `MemoryUsage` measures bytes, so count allocation slots rather than elements.
-                (usize::from(heap.capacity()) + 2) * size_of::<u16>()
-            }
-    #[test]
-    #[cfg(feature = "memory-usage")]
-    fn heap_usage_counts_allocation_bytes() {
-        use spacetimedb_memory_usage::MemoryUsage;
-
-        let mut list = ColList::new(ColId(0));
-        assert!(list.is_inline());
-        assert_eq!(list.heap_usage(), 0);
-
-        // A column at the inline cutoff forces a heap allocation with capacity 2 * (1 + 1).
-        list.push(ColId(ColList::FIRST_HEAP_COL_U16));
-        assert!(!list.is_inline());
-        assert_eq!(list.len(), 2);
-
-        // The allocation is `[u16; capacity + 2]`: a length, a capacity and 4 element slots.
-        assert_eq!(list.heap_usage(), 12);
-    }
-
+                    let mut params =
+                        match self.iter_by_col_eq(ST_VIEW_PARAM_ID, StViewParamFields::ViewId, &row.view_id.into()) {
+                            Ok(iter) => iter
+                                .map(|row| StViewParamRow::try_from(row?))
+                                .collect::<Result<Vec<_>>>()?,
+                            // Recovery creates this table when it loads parameter definitions.
+                            // Zero-argument views have none, so the table may not exist yet.
+                            // A missing table has no loaded parameters, so an empty list is correct.
+                            Err(DatastoreError::Table(TableError::IdNotFound(..))) => Vec::new(),
+                            Err(e) => return Err(e),
+                        };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            Err(heap) => heap.capacity() as usize,
+                    let mut params = self
+                        .iter_by_col_eq(ST_VIEW_PARAM_ID, StViewParamFields::ViewId, &row.view_id.into())?
+                        .map(|row| StViewParamRow::try_from(row?))
+                        .collect::<Result<Vec<_>>>()?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `68321132` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e54dcd3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

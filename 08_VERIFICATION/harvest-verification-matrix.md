@@ -15556,3 +15556,6 @@
 | `CYCLE-20261203-ALUQ` | `2026-12-03T05:03:44.162Z` | `urllib3/urllib3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11915` | Yes (`20d408c0...`) |
 | `CYCLE-20261203-APGL` | `2026-12-03T05:03:48.837Z` | `authzed/spicedb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/authzed-spicedb-learnings.md` | Yes (`95b112b8...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T05:04:22.366Z` | `authzed-spicedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-00DDA49A` [Domain D] | Yes (`5b699ff9...`) |
+| `CYCLE-20261203-PJVO` | `2026-12-03T05:15:21.444Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11916` | Yes (`9d5848a8...`) |
+| `CYCLE-20261203-PLVH` | `2026-12-03T05:15:24.029Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11917` | Yes (`5c7eb565...`) |
+| `CYCLE-20261203-PNDS` | `2026-12-03T05:15:25.984Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11918` | Yes (`c60cc2a1...`) |

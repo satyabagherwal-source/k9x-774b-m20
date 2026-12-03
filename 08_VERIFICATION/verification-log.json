@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-0K5M",
-    "timestamp": "2026-12-01T15:36:26.122Z",
-    "repository": "Comfy-Org/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-    "contentHash": "f68ad8025d3f07485180f20a2d123237b18580d38231f81e9d24425dc4159992",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-0RIJ",
-    "timestamp": "2026-12-01T15:36:35.659Z",
-    "repository": "openreplay/openreplay",
-    "learningId": "learn-github-openreplay-openreplay",
-    "contentHash": "0b019d4e999c5dc00015be6b47c9c95a3f7a95454dfa9e6f3c6a4a4dcd80acf9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-0V77",
-    "timestamp": "2026-12-01T15:36:40.435Z",
-    "repository": "authzed/spicedb",
-    "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "38ce66ee15bc48e0eaa151e267edb0e9fee762e96c6b0400fa017453a8265338",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-FA25",
     "timestamp": "2026-12-01T15:47:52.877Z",
     "repository": "akhilaaa3/Jev-Omni",
@@ -7492,6 +7447,51 @@
     "contentHash": "95b112b852d663e5bcf89d92a8d6f36dbb518454eaf64ac2b36f3b264bbd972e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-PJVO",
+    "timestamp": "2026-12-03T05:15:21.444Z",
+    "repository": "nats-io/nats.go",
+    "learningId": "learn-github-nats-io-nats-go",
+    "contentHash": "9d5848a8327446d4629b592af53ec3d30dd600ee8ee6b73d583b4b78f5b1b563",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-PLVH",
+    "timestamp": "2026-12-03T05:15:24.029Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "5c7eb5659ae61b9972b50c816eeb52de3eaa23f7581c0a8b028bf6373a3ac938",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-PNDS",
+    "timestamp": "2026-12-03T05:15:25.984Z",
+    "repository": "clockworklabs/SpacetimeDB",
+    "learningId": "learn-github-clockworklabs-spacetimedb",
+    "contentHash": "c60cc2a1ab1880f092d0bc8aea1ccc0dfb6c541f6a380e8ed3d94637042a1c78",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T05:04:23.266Z",
+  "updated_at": "2026-12-03T05:15:33.584Z",
   "stats": {
-    "total_discovered": 13408,
-    "approved_pending_harvest": 12742,
+    "total_discovered": 13409,
+    "approved_pending_harvest": 12743,
     "harvested_count": 0,
     "rejected_count": 666,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12762,
+      "COMMUNITY_AND_EXPERT": 12763,
       "OFFICIAL_DOCUMENTATION": 362,
       "STANDARDS_AND_SPECIFICATIONS": 179,
       "ENGINEERING_BLOGS": 7,
@@ -290344,6 +290344,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
         "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-F960B1B31BD1": {
+      "id": "SRC-F960B1B31BD1",
+      "url": "https://github.com/clockworklabs/SpacetimeDB/pull/6324",
+      "title": "https://github.com/clockworklabs/SpacetimeDB/pull/6324",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T05:15:33.584Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
+        "fileName": "clockworklabs-spacetimedb-learnings.md"
       }
     }
   }

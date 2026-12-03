@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T05:03:48.851Z",
+  "last_updated": "2026-12-03T05:15:26.002Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3981,14 +3981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-go",
-      "content_hash": "f45022e03f259ce3249e6d484eb76105bde14e15c50ac0973b2e0dd4122f16a3",
-      "verified_at": "2026-12-02T10:18:22.739Z",
+      "content_hash": "9d5848a8327446d4629b592af53ec3d30dd600ee8ee6b73d583b4b78f5b1b563",
+      "verified_at": "2026-12-03T05:15:21.464Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:18:22.739Z"
+      "last_updated": "2026-12-03T05:15:21.464Z"
     },
     "ChrispyBacon-dev/DockFlare": {
       "repository": "ChrispyBacon-dev/DockFlare",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "db9440f22f1cf18793e6dba01c155798860db7c5cc0c25d4c626c39b88ea9e15",
-      "verified_at": "2026-12-03T00:30:31.462Z",
+      "content_hash": "5c7eb5659ae61b9972b50c816eeb52de3eaa23f7581c0a8b028bf6373a3ac938",
+      "verified_at": "2026-12-03T05:15:24.047Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T00:30:31.462Z"
+      "last_updated": "2026-12-03T05:15:24.047Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "a7bd90702063db146fd35fc29ed09d28dcacd42323270241374b50dfe3187334",
-      "verified_at": "2026-12-02T08:33:45.221Z",
+      "content_hash": "c60cc2a1ab1880f092d0bc8aea1ccc0dfb6c541f6a380e8ed3d94637042a1c78",
+      "verified_at": "2026-12-03T05:15:26.001Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:33:45.221Z"
+      "last_updated": "2026-12-03T05:15:26.001Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",

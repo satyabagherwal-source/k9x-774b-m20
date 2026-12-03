@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T05:03:48.847Z",
-  "total_cycles_completed": 14743,
-  "total_learnings_persisted": 14743,
-  "total_rules_promoted": 12916,
+  "last_updated": "2026-12-03T05:15:25.998Z",
+  "total_cycles_completed": 14746,
+  "total_learnings_persisted": 14746,
+  "total_rules_promoted": 12919,
   "history": [
-    {
-      "timestamp": "2026-12-02T11:19:05.392Z",
-      "repository": "vercel-labs/agent-desktop",
-      "learningId": "learn-github-vercel-labs-agent-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T11:19:18.310Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T11:34:28.629Z",
-      "repository": "OpenMOSS-Team/MOSS-Image-Base",
-      "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T11:34:39.590Z",
       "repository": "litmuschaos/litmus",
@@ -1403,6 +1382,27 @@
       "repository": "authzed/spicedb",
       "learningId": "learn-github-authzed-spicedb",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T05:15:21.460Z",
+      "repository": "nats-io/nats.go",
+      "learningId": "learn-github-nats-io-nats-go",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T05:15:24.043Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T05:15:25.998Z",
+      "repository": "clockworklabs/SpacetimeDB",
+      "learningId": "learn-github-clockworklabs-spacetimedb",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

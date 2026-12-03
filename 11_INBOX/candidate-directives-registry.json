@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T05:04:24.458Z",
+  "last_updated": "2026-12-03T05:15:34.024Z",
   "directives": [
     {
       "id": "CD-001",
@@ -98571,6 +98571,66 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-886109-bump-version-number.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-PR4Y",
+      "directive_title": "[FIXED] Widen balance bound in TestLookupHostResultIsRandomized",
+      "source_repo": "nats-io-nats.go-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PR4Y-fixed-widen-balance-bound-in-testlookuphostresultisrandomized.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-PSB9",
+      "directive_title": "cmd/tailscaled: skip logtail initialization on --cleanup",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PSB9-cmd-tailscaled-skip-logtail-initialization-on-cleanup.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-PTL3",
+      "directive_title": "databases failing to load on missing `st_view_param`",
+      "source_repo": "clockworklabs-spacetimedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PTL3-databases-failing-to-load-on-missing-st_view_param.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-D1B43C",
+      "directive_title": "[FIXED] Widen balance bound in TestLookupHostResultIsRandomized",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nats-io-nats.go",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D1B43C--fixed-widen-balance-bound-in-testlookup.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-3FD2E1",
+      "directive_title": "cmd/tailscaled: skip logtail initialization on --cleanup",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3FD2E1-cmd-tailscaled-skip-logtail-initializati.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-9A85E4",
+      "directive_title": "databases failing to load on missing `st_view_param`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "clockworklabs-spacetimedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9A85E4-databases-failing-to-load-on-missing-st-.md",
       "staged_date": "2026-12-03"
     }
   ]

@@ -15589,3 +15589,6 @@ Every entry in this ledger must capture:
 | `learn-github-urllib3-urllib3` | `https://github.com/urllib3/urllib3` | `90afd7d8` | Multi-dimensional audit evidence | 2026-12-03T05:03:44.168Z |
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `69c91998` | Multi-dimensional audit evidence | 2026-12-03T05:03:48.842Z |
 | `learn-dom-d-00dda49a` | `project://authzed-spicedb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md` | 2026-12-03T05:04:22.366Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `8779dd6f` | Multi-dimensional audit evidence | 2026-12-03T05:15:21.451Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `945494e3` | Multi-dimensional audit evidence | 2026-12-03T05:15:24.034Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `1b8162dc` | Multi-dimensional audit evidence | 2026-12-03T05:15:25.990Z |

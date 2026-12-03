@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T05:04:24.723Z",
+  "last_updated": "2026-12-03T05:15:34.341Z",
   "total_records": 3202,
   "domains": {
     "A": {
@@ -9089,8 +9089,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "7ecccdf57a00d4f5ff5dd78db301cb03366cbe1c06adb4e5af0d14599aa53ca5",
-      "created_at": "2026-12-03T00:30:31.962Z"
+      "content_hash": "161b27b2ad26d66d15687b6ef510d8720093ad9712c41a492e6004ffbedf4392",
+      "created_at": "2026-12-03T05:15:24.776Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -10979,8 +10979,8 @@
       "title": "Architecture Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-architecture-intelligence-clockworklabs-spacetimedb-co.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "5518403b688aa6e8f4949417f824d403a2bf449f5c8ff5b49a7057c37760a100",
-      "created_at": "2026-12-01T12:53:35.627Z"
+      "content_hash": "494724ed335478d4581b982531ea86d081564a5f4178c0254152d27669083a07",
+      "created_at": "2026-12-03T05:15:26.682Z"
     },
     "domain_intelligence-architecture-intelligence-grpc-grpc-rust-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-grpc-grpc-rust-learnings-core-invariants",
@@ -14116,8 +14116,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "d9af6d6eecf058e869ffaf37c395171ed0c41358e5d908fdd8061e6d8cf2f43e",
-      "created_at": "2026-12-03T00:30:40.968Z"
+      "content_hash": "3b9d78146c157ae8ee8a5b7d7bd9df1f7150cbc81cc04a21145a815a0794ee34",
+      "created_at": "2026-12-03T05:15:32.690Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -22850,8 +22850,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "81067f0d3a444363bf0d3d3b6d11d369dea4af7534fc7d909ae3515a6f64e6c2",
-      "created_at": "2026-12-02T10:18:23.463Z"
+      "content_hash": "a56335359277557ee455cea4c18fbc725fc34760dda621eb09b082ddbff5eda9",
+      "created_at": "2026-12-03T05:15:22.240Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -22859,8 +22859,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "5e3441222a07cafb38f33bbd112afab7ad78afe8ffb5f5b0dbcb02157aa63af7",
-      "created_at": "2026-12-02T10:20:31.402Z"
+      "content_hash": "b81bba68d81ae04da75323707d26a8884e5846f971a1e9eb4a3dccb125dda565",
+      "created_at": "2026-12-03T05:15:31.197Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",
@@ -34473,8 +34473,8 @@
       "title": "Architecture Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-learnings-architecture-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "2bd39ad2e2c995e633c3b14ebcfa3d31949aa80f36556dba24feaba715b1964c",
-      "created_at": "2026-12-01T12:53:39.857Z"
+      "content_hash": "bfa6e2adb66623fcd15b19cce69a65ec8a4673d82cde4eacbe4036ffd78c6ebb",
+      "created_at": "2026-12-03T05:15:34.341Z"
     },
     "domain_intelligence-design-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-mrkai77-loop-core-invariants",
