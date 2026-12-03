@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T15:36:50.098Z",
+  "last_updated": "2026-12-03T15:47:12.555Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29819,
+  "total_items": 29825,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -66187,14 +66187,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 3992,
       "title": "Bump crates with security advisories",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "869b8d64",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "3d7d6ae0",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T17:41:24.295Z"
+      "verified_at": "2026-12-03T15:46:55.729Z"
     },
     "rule-3993": {
       "learning_id": "rule-3993",
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "1300ae47",
-      "content_hash": "53d95bd00187c60d4886e7f73de68ba0e8994d10368d613a0e997a4320768896",
+      "source_version": "96386940",
+      "content_hash": "385ef89b0554736304270f687c9e4c488545a253360518ae8bbb6f1b355e4c50",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:08:33.843Z"
+      "persisted_at": "2026-12-03T15:47:03.199Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "d142eb6f",
-      "content_hash": "8abf3775beb9d0f015e0e4d1fc8eb53a9c692db2d9c99e95233d73a46fab50c2",
+      "source_version": "3d7d6ae0",
+      "content_hash": "d138cb9c9f96372259b66816e017ed34f3ede5036ebb0df65fe091dab81038f2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T07:45:39.159Z"
+      "persisted_at": "2026-12-03T15:46:56.663Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "d142eb6f",
-      "content_hash": "639bd34944035d249c99e52af33871cfc036be7d5fd1139d2397d7df34e63e41",
+      "source_version": "3d7d6ae0",
+      "content_hash": "00d77900f3ec10518310854a5f4b9f4125baa1097b3d2e86ae011a75e12477fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:45:39.364Z"
+      "persisted_at": "2026-12-03T15:46:56.916Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -216783,13 +216783,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "d142eb6f",
-      "content_hash": "87943501a464cef5abe0730ab8d7bf751337c3d52a687b1ea00ea7076d8e86e5",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "3d7d6ae0",
+      "content_hash": "09930ba5988b6146c65108275a810695cccb8a470549c2c31746c144ef05d81c",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216972,7 +216972,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:45:38.351Z",
+      "verified_at": "2026-12-03T15:46:55.729Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221634,8 +221634,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "1300ae47",
-      "content_hash": "1465e15e57f0c33deebd8a2bcafd206157876f8b95799ac701746c94e69d7eb5",
+      "source_version": "96386940",
+      "content_hash": "53ef0b2d875160d7b4a4a7d7d8316ae88f8653d84def4c08a20b36483aa73a2f",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221988,6 +221988,11 @@
           "number": 11799,
           "title": "add --mask-values; bump jsonschema to 0.64",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12042,
+          "title": "docs(viz gallery): give the three native-language pages #5154's drawer fix [skip",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221995,7 +222000,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T15:08:32.826Z",
+      "verified_at": "2026-12-03T15:47:01.980Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223317,10 +223322,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "6a6e0645",
-      "content_hash": "cae64dbeefd37b7b22ec2c284243760e96208ad73628f7f503cc9bee2c9a1cab",
+      "source_version": "96386940",
+      "content_hash": "eeeda71becf9b69b4e667bb6e066a9d9d065672f1880dd87f4ef9d4a078cbc8d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T14:23:58.319Z"
+      "persisted_at": "2026-12-03T15:47:02.943Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -284404,7 +284409,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/z_image_turbo",
       "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "755019594ec388f440d7df05756775851b244727eeada693ca50f401e6ca5899",
+      "content_hash": "221b37bedcd7d08ae617bddb3f4fe3c660e0ad59ffe5b3f3a01bc4fbd3d98289",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "promoted_rules": [],
@@ -284413,7 +284418,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T19:13:15.402Z",
+      "verified_at": "2026-12-03T15:46:42.833Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284426,13 +284431,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "e1386644b0e20fcb052f4e4e5b8dce1d0c5a9e62e291bee40d47dbd8f00e87da",
+      "source_version": "hf-comfy-org-z_image_turbo",
+      "content_hash": "7e8c07a3ee3e984b030d1b8b057ceb833079e4d28788bb601533d31d2a1b5dab",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T21:39:07.448Z"
+      "persisted_at": "2026-12-03T15:46:43.551Z"
     },
     "rule-8978": {
       "learning_id": "rule-8978",
@@ -284494,9 +284499,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "a5e156903e82e7daad6e14f1856bc5070e1587ea20b00c09768682d8edb923d2",
+      "content_hash": "27fb00d4a0121ae28d15d72e1a81d16923a2c13920cbb461b13a0476aac4e458",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T21:39:26.835Z"
+      "persisted_at": "2026-12-03T15:47:08.356Z"
     },
     "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn": {
       "item_id": "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn",
@@ -314218,8 +314223,8 @@
       "slug": "kianuni-erosion-cn",
       "platform": "github",
       "source_url": "https://github.com/Kianuni/Erosion-CN",
-      "source_version": "094df45d",
-      "content_hash": "ce887e46e49efcd39562e6fda0adde9d84d7cc9ba4958bf5de6b46f913f979a3",
+      "source_version": "73e53927",
+      "content_hash": "32b3a235eb7a4e4e9092bda912175e1d5c404b2bd1285f218498da3c27f16814",
       "dossier_path": "07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
       "promoted_rules": [
@@ -314232,6 +314237,11 @@
           "number": 10562,
           "title": "Release v1.0.7: expand built-in Splash Ad Blocker paths and iOS Bundle ID mappin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12041,
+          "title": "Update Lokey feature highlights and Frost Pack v0.9.7 references",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -314239,7 +314249,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T23:59:17.244Z",
+      "verified_at": "2026-12-03T15:46:50.337Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -314305,10 +314315,10 @@
       "relative_path": "08_VERIFICATION/kianuni-erosion-cn-verification-protocol-empirical-defect-shield-for-kianuni-ero.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kianuni/Erosion-CN",
       "repository": "Kianuni/Erosion-CN",
-      "source_version": "094df45d",
-      "content_hash": "ceefe5e08d0f629a5660b61674ef4c93a5e9ec3642ee48cab4e1ab09cba47e15",
+      "source_version": "73e53927",
+      "content_hash": "b23ef43be38dc797eae8209c6fbd04d0bd89d052bf90bbac2575b2ff0688ebc2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T23:59:18.366Z"
+      "persisted_at": "2026-12-03T15:46:51.511Z"
     },
     "rule-9556": {
       "learning_id": "rule-9556",
@@ -314432,9 +314442,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kianuni-erosion-cn-learnings",
       "repository": "kianuni-erosion-cn-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f42a040e97702b2a4e385da98c30ea5557c39fd5088e18ee0ce2cd525ab5508",
+      "content_hash": "8cfc759e9be965356f912ed5f4e3de06ea30358f38a2b33f8c16bc7671632fb4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T00:00:05.780Z"
+      "persisted_at": "2026-12-03T15:47:12.555Z"
     },
     "domain_intelligence-architecture-intelligence-joreilly-confetti-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-joreilly-confetti-learnings-core-invariants",
@@ -335131,13 +335141,13 @@
       "item_id": "candidate_directive-bump-crates-with-security-advisories",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HGJG-bump-crates-with-security-advisories.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9RSI-bump-crates-with-security-advisories.md",
       "title": "Bump crates with security advisories",
-      "repository": "provablehq-snarkos-learnings",
-      "source_version": "HEAD",
-      "content_hash": "a852b711d431023b1dc861907ecd397b79f2df73fa22f87df2ccf71860d939a5",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "3d7d6ae0",
+      "content_hash": "b02097ffae2f0f21eb384b3b1e2c4ec6e7ad5f3149d7ac0479210a0d36f3699c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T17:41:33.056Z"
+      "persisted_at": "2026-12-03T15:46:56.376Z"
     },
     "rule-10034": {
       "learning_id": "rule-10034",
@@ -346351,8 +346361,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "6e984161",
-      "content_hash": "7bf409dea15a29e9ad03005c5157b280bcf010deff6f3b58ab5c7ab8328cee21",
+      "source_version": "15664af6",
+      "content_hash": "d8e0c2b6c85181d777551e626dd37b861fdf46198e1380fa7fd7a6ffdbca786e",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -346390,6 +346400,11 @@
           "number": 11784,
           "title": "cas,cli): prevent concurrent compaction & stale-root-RMW dangling pointers + DST",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12040,
+          "title": "Merge-Train Batch #12: Linux CI fixes, private registries, bindeps/profiles, con",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -346397,7 +346412,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T13:24:22.060Z",
+      "verified_at": "2026-12-03T15:46:48.503Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -346439,10 +346454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "repository": "indexable-inc/blaze",
-      "source_version": "6e984161",
-      "content_hash": "fd6b50437324d88063515db31edcbec3b73285eae1a61a465dd8fbe974ed8c27",
+      "source_version": "15664af6",
+      "content_hash": "ee09771d1ab3a6d8635128250abf479d7419a4033148d7fd095e2e6fb0eec9e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:24:22.826Z"
+      "persisted_at": "2026-12-03T15:46:49.536Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze",
@@ -346451,10 +346466,10 @@
       "relative_path": "12_DECISIONS/ADR-indexable-inc-blaze-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-b.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "6e984161",
-      "content_hash": "f9f1e1cc1cd656c3763506492d85984e7d7cf94afbbcd70cc2ecc02e9ce714c6",
+      "source_version": "15664af6",
+      "content_hash": "2a13892b1211e49065617750e709d9776582a80a22b85a438fa3ef3ee0242b72",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:24:23.055Z"
+      "persisted_at": "2026-12-03T15:46:49.898Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze",
@@ -346502,9 +346517,9 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "be039afaa326743cecd98b22978a86c928e6af0b5c545bff73bd94c4d6bea228",
+      "content_hash": "c34e752504240f401e6d4f0be54e994f40f7bb065af6f2c790e98b81a8a79351",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:24:32.621Z"
+      "persisted_at": "2026-12-03T15:47:07.201Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings",
@@ -346514,9 +346529,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "044f983fc2f5ee8d51f8a211a1e4a423b679d83ed602be33ebecfb8332f87ff0",
+      "content_hash": "593f212da2cdadb0ad554801d4f33c5c6b5fa5e1a9e9278b33014c96ff520f97",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:24:32.829Z"
+      "persisted_at": "2026-12-03T15:47:07.511Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings",
@@ -346526,9 +346541,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fdfd7890d62abec8443e6fd6618e41ba850aff81581a8fbe07377ed1d729740",
+      "content_hash": "4665c2755417f53a50b34a79ea96972535fc6760da6e3ecc3086cdb53d4e8fdb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:24:33.017Z"
+      "persisted_at": "2026-12-03T15:47:07.741Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -356902,10 +356917,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-architecture-intelligence-kianuni-erosion-cn-core-invariants.md",
       "title": "Architecture Intelligence: Kianuni/Erosion-CN Core Invariants",
       "repository": "Kianuni/Erosion-CN",
-      "source_version": "094df45d",
-      "content_hash": "b22a410492571da757386718c4c0d19a06caed7c26153155ce85adaf67faef33",
+      "source_version": "73e53927",
+      "content_hash": "1ab38e8a4db4cbc6b0ee0b1ceba22eb2f0d5d8380450ad3a46de6a1dccc9d053",
       "domain_letter": "G",
-      "persisted_at": "2026-11-25T23:59:18.129Z"
+      "persisted_at": "2026-12-03T15:46:51.255Z"
     },
     "rule-10563": {
       "learning_id": "rule-10563",
@@ -356941,9 +356956,9 @@
       "title": "Architecture Intelligence: kianuni-erosion-cn-learnings Core Invariants",
       "repository": "kianuni-erosion-cn-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9a5195d365eb4bf274f92b1247fd6884c676942cf836cd257e585ea6bacbd80",
+      "content_hash": "b5cd3705b318073764cc7af18e45717bc1b87eb14f8d98489d7e2f6748b91a0e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T00:00:05.521Z"
+      "persisted_at": "2026-12-03T15:47:12.303Z"
     },
     "rule-10564": {
       "learning_id": "rule-10564",
@@ -412616,6 +412631,84 @@
       "content_hash": "ec1d28f65bc4920bdf0c3f624455833bff2ed0307cbec08328844c89d5754f07",
       "domain_letter": "I",
       "persisted_at": "2026-12-03T15:36:49.819Z"
+    },
+    "rule-12040": {
+      "learning_id": "rule-12040",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12040,
+      "title": "Merge-Train Batch #12: Linux CI fixes, private registries, bindeps/profiles, con",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "15664af6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T15:46:48.503Z"
+    },
+    "candidate_directive-merge-train-batch-12-linux-ci-fixes-private-registries-bindeps-profiles-con": {
+      "item_id": "candidate_directive-merge-train-batch-12-linux-ci-fixes-private-registries-bindeps-profiles-con",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9ZXG-merge-train-batch-12-linux-ci-fixes-private-registries-bindeps-profiles-con.md",
+      "title": "Merge-Train Batch #12: Linux CI fixes, private registries, bindeps/profiles, con",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bb8c563b35e8acc143b1ea1fee19622bc350cf3606db1e4bbeda71cee1e2c97a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T15:47:06.924Z"
+    },
+    "rule-12041": {
+      "learning_id": "rule-12041",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12041,
+      "title": "Update Lokey feature highlights and Frost Pack v0.9.7 references",
+      "source_url": "https://github.com/Kianuni/Erosion-CN",
+      "source_version": "73e53927",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T15:46:50.337Z"
+    },
+    "candidate_directive-update-lokey-feature-highlights-and-frost-pack-v0-9-7-references": {
+      "item_id": "candidate_directive-update-lokey-feature-highlights-and-frost-pack-v0-9-7-references",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A3TL-update-lokey-feature-highlights-and-frost-pack-v0-9-7-references.md",
+      "title": "Update Lokey feature highlights and Frost Pack v0.9.7 references",
+      "repository": "kianuni-erosion-cn-learnings",
+      "source_version": "HEAD",
+      "content_hash": "13158df4fd211daa0bf69651236c35f1b260b18beb1b5eac80fca6b6e3a318dd",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T15:47:11.967Z"
+    },
+    "rule-12042": {
+      "learning_id": "rule-12042",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12042,
+      "title": "docs(viz gallery): give the three native-language pages #5154's drawer fix [skip",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "96386940",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T15:47:01.980Z"
+    },
+    "candidate_directive-docs-viz-gallery-give-the-three-native-language-pages-5154-s-drawer-fix-skip": {
+      "item_id": "candidate_directive-docs-viz-gallery-give-the-three-native-language-pages-5154-s-drawer-fix-skip",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9WNL-docs-viz-gallery-give-the-three-native-language-pages-5154-s-drawer-fix-skip.md",
+      "title": "docs(viz gallery): give the three native-language pages #5154's drawer fix [skip",
+      "repository": "dathere/qsv",
+      "source_version": "96386940",
+      "content_hash": "868295f29ca0c73525c11fd469c617ec496bdb462aabcd273600f7b719b8ed8d",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T15:47:02.679Z"
     }
   },
   "ai-builder-brain": {

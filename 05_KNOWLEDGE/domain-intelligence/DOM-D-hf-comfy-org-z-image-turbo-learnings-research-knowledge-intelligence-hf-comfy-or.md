@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T21:39:26.711Z",
+  "timestamp": "2026-12-03T15:47:08.223Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-comfy-org-z-image-turbo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-comfy-org-z-image-turbo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T21:39:26.711Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T15:47:08.223Z`  
 > **Learning ID**: `LEARN-EVO-hf-comfy-org-z-image-turbo-learnings`
 
 

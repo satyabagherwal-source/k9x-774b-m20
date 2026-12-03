@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T15:36:49.154Z",
+  "updated_at": "2026-12-03T15:47:11.592Z",
   "stats": {
-    "total_discovered": 13900,
-    "approved_pending_harvest": 13199,
+    "total_discovered": 13919,
+    "approved_pending_harvest": 13218,
     "harvested_count": 0,
     "rejected_count": 701,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13228,
+      "COMMUNITY_AND_EXPERT": 13247,
       "OFFICIAL_DOCUMENTATION": 382,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -300923,6 +300923,424 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
         "fileName": "checkmarx-kics-learnings.md"
+      }
+    },
+    "SRC-F781BF65980E": {
+      "id": "SRC-F781BF65980E",
+      "url": "https://github.com/raine/draftmux",
+      "title": "https://github.com/raine/draftmux",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:06.412Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
+        "fileName": "indexable-inc-blaze-learnings.md"
+      }
+    },
+    "SRC-F00F19C6445E": {
+      "id": "SRC-F00F19C6445E",
+      "url": "https://github.com/raine/aven",
+      "title": "https://github.com/raine/aven",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:06.532Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
+        "fileName": "indexable-inc-blaze-learnings.md"
+      }
+    },
+    "SRC-515FF2F16F8A": {
+      "id": "SRC-515FF2F16F8A",
+      "url": "https://github.com/user-attachments/assets/cb7ce40c-a2b1-4e14-8fab-87e991861967",
+      "title": "https://github.com/user-attachments/assets/cb7ce40c-a2b1-4e14-8fab-87e991861967",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:09.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-C7577012327B": {
+      "id": "SRC-C7577012327B",
+      "url": "https://github.com/user-attachments/assets/f0abb69b-8ad3-46ca-a45c-85a9c40ce93e",
+      "title": "https://github.com/user-attachments/assets/f0abb69b-8ad3-46ca-a45c-85a9c40ce93e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:09.682Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-ED5784808BCB": {
+      "id": "SRC-ED5784808BCB",
+      "url": "https://github.com/user-attachments/assets/86521897-6066-467c-8d52-d0f4ffee7c1f",
+      "title": "https://github.com/user-attachments/assets/86521897-6066-467c-8d52-d0f4ffee7c1f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:09.795Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-9A073160277C": {
+      "id": "SRC-9A073160277C",
+      "url": "https://github.com/user-attachments/assets/0e22b004-9680-49c3-abcb-76476bf876a0",
+      "title": "https://github.com/user-attachments/assets/0e22b004-9680-49c3-abcb-76476bf876a0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:09.908Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-96C1C68CC299": {
+      "id": "SRC-96C1C68CC299",
+      "url": "https://github.com/Kianuni/Erosion-CN/releases",
+      "title": "https://github.com/Kianuni/Erosion-CN/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:10.021Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-5BCD92208333": {
+      "id": "SRC-5BCD92208333",
+      "url": "https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture",
+      "title": "https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:10.133Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-75DE138C435E": {
+      "id": "SRC-75DE138C435E",
+      "url": "https://lokeyink.com/",
+      "title": "https://lokeyink.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:10.247Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-CC1AD3F846A6": {
+      "id": "SRC-CC1AD3F846A6",
+      "url": "https://apps.apple.com/app/lokey/id6837653938",
+      "title": "https://apps.apple.com/app/lokey/id6837653938",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:10.379Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-486F8E6FC5FC": {
+      "id": "SRC-486F8E6FC5FC",
+      "url": "https://github.com/Kianuni/Lokey-Audit",
+      "title": "https://github.com/Kianuni/Lokey-Audit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:10.503Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-3331A2A96FDA": {
+      "id": "SRC-3331A2A96FDA",
+      "url": "https://github.com/Kianuni/lokey-frost-pack",
+      "title": "https://github.com/Kianuni/lokey-frost-pack",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:10.617Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-922DC39DC04F": {
+      "id": "SRC-922DC39DC04F",
+      "url": "https://github.com/Kianuni/AppleLens",
+      "title": "https://github.com/Kianuni/AppleLens",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:10.732Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-D3D24FC443DD": {
+      "id": "SRC-D3D24FC443DD",
+      "url": "https://github.com/forcequitOS/worse_query",
+      "title": "https://github.com/forcequitOS/worse_query",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:10.895Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-B9A0889B7060": {
+      "id": "SRC-B9A0889B7060",
+      "url": "https://kianuni.github.io/Lokey-Audit",
+      "title": "https://kianuni.github.io/Lokey-Audit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:11.028Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-CFA2F49F9ECE": {
+      "id": "SRC-CFA2F49F9ECE",
+      "url": "https://img.shields.io/github/v/release/Kianuni/Erosion-CN?style=flat-square&color=CF7D46&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC",
+      "title": "https://img.shields.io/github/v/release/Kianuni/Erosion-CN?style=flat-square&color=CF7D46&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:11.205Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-31372C6376D7": {
+      "id": "SRC-31372C6376D7",
+      "url": "https://img.shields.io/github/downloads/Kianuni/Erosion-CN/total?style=flat-square&color=10B981&label=IPA+%E4%B8%8B%E8%BD%BD%E9%87%8F",
+      "title": "https://img.shields.io/github/downloads/Kianuni/Erosion-CN/total?style=flat-square&color=10B981&label=IPA+%E4%B8%8B%E8%BD%BD%E9%87%8F",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:11.336Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-C30E772B4AA0": {
+      "id": "SRC-C30E772B4AA0",
+      "url": "https://img.shields.io/github/v/release/Kianuni/Erosion-CN?style=flat-square&color=CF7D46&label=Latest+Release",
+      "title": "https://img.shields.io/github/v/release/Kianuni/Erosion-CN?style=flat-square&color=CF7D46&label=Latest+Release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:11.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-57F8E2AAC3FD": {
+      "id": "SRC-57F8E2AAC3FD",
+      "url": "https://img.shields.io/github/downloads/Kianuni/Erosion-CN/total?style=flat-square&color=10B981&label=IPA+Downloads",
+      "title": "https://img.shields.io/github/downloads/Kianuni/Erosion-CN/total?style=flat-square&color=10B981&label=IPA+Downloads",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:47:11.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
       }
     }
   }

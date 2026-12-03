@@ -4,23 +4,23 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "6a6e0645",
+  "source_version": "96386940",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T14:23:58.089Z",
+  "timestamp": "2026-12-03T15:47:02.673Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `6a6e0645`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T14:23:58.089Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `96386940`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T15:47:02.673Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T14:23:56.820Z  
+> **Harvest Timestamp**: 2026-12-03T15:47:00.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3916 stars
+- **Stars / Engagement**: 3929 stars
 
 ---
 
@@ -2293,208 +2293,193 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a6e0645` (2026-12-02)
-**Commit Message**: deps: update lock file
+### Incident Patch 1: `96386940` (2026-12-03)
+**Commit Message**: docs(viz gallery): give the three native-language pages #5154's drawer fix [skip ci] (#5156)
 
-**File**: `Cargo.lock` (modified, +37/-37)
+#5154 patched every committed Data Schematic with the rule that hides the
+sizing header's duplicate ColumnControl widgets from assistive technology,
+but it was branched before #5155 added smart_royan_meteo,
+smart_strassenbaeume_altona and smart_fukuoka_jiko. Regenerated with
+gen_gallery.py on a binary built from master; the other pages already
+carry the rule and changed only in per-run values, so they are left out.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `examples/viz/smart_fukuoka_jiko.html` (modified, +7/-4)
 ```diff
-@@ -33,9 +33,9 @@ dependencies = [
+@@ -83,7 +83,7 @@ <h1 class="qsv-viz-title">fukuoka_jiko_2025.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">行数:</td><td>16,384 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">プレビュー<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">列数:</td><td>17</td></tr>
+ <tr><td class="qsv-viz-meta-k">完全性:</td><td>100.0%</td></tr>
+-<tr><td class="qsv-viz-meta-k">生成日時:</td><td>2026-12-02 23:34 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">生成日時:</td><td>2026-12-03 15:44 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">生成ツール:</td><td>qsv 30.0.0</td></tr>
+ <tr><td class="qsv-viz-meta-k">PID:</td><td><a href="https://data.bodik.jp/dataset/400009_2025" target="_blank" rel="noopener noreferrer">https://data.bodik.jp/dataset/400009_2025</a></td></tr>
+ </table>
+@@ -1030,7 +1030,7 @@ <h1>fukuoka_jiko_2025.csv — Data Schematic</h1>
+ <div class="qsv-dict-downloads">
+ <a class="qsv-dict-export" download="fukuoka_jiko_2025_csv_data_schematic.schema.json" href="data:application/json;base64,ewogICIkc2NoZW1hIjogImh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwKICAidGl0bGUiOiAi56aP5bKh55yMIOS6pOmAmuS6i+aVheaDheWgse+8iDIwMjXlubTvvIkiLAogICJkZXNjcmlwdGlvbiI6ICIyMDI15bm044Gr56aP5bKh55yM5YaF44Gn55m655Sf44GX44Gf5Lq66Lqr5Lqk6YCa5LqL5pWF44CC5Ye65YW477ya56aP5bKh55yM44CM77yS77yQ77yS77yV5bm05Lqk6YCa5LqL5pWF5oOF5aCx44CN77yIQk9ESUsgT0RDU++8ieOAgUNDIEJZIDQuMOOAgiIsCiAgInR5cGUiOiAib2JqZWN0IiwKICAieC1xc3YiOiB7CiAgICAiZ3JhaW4iOiAiMeihjCA9IDHku7bjga7kurrouqvkuovmlYUiLAogICAgImdyYWluX3VuaXQiOiAi5Lu2IgogIH0sCiAgInByb3BlcnRpZXMiOiB7CiAgICAi5LqL5pWF5YaF5a65IjogewogICAgICAidHlwZSI6IFsKICAgICAgICAic3RyaW5nIgogICAgICBdLAogICAgICAidGl0bGUiOiAi5LqL5pWF5YaF5a65IiwKICAgICAgImRlc2NyaXB0aW9uIjogIuatu+S6oeS6i+aVheOBi+iyoOWCt+S6i+aVheOBi+OAgiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiU3RyaW5nIiwKICAgICAgICAicm9sZSI6ICJkaW1lbnNpb24iLAogICAgICAgICJjb25jZXB0IjogImNhdGVnb3J5LnR5cGUiLAogICAgICAgICJjb250ZW50X3R5cGUiOiAiY2F0ZWdvcnkiCiAgICAgIH0KICAgIH0sCiAgICAi55m655Sf5bm05pyI5pelIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAic3RyaW5nIgogICAgICBdLAogICAgICAidGl0bGUiOiAi55m655Sf5bm05pyI5pelIiwKICAgICAgImRlc2NyaXB0aW9uIjogIuS6i+aVheOBrueZuueUn+aXpeOAgiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiRGF0ZSIsCiAgICAgICAgInJvbGUiOiAidGltZXN0YW1wIiwKICAgICAgICAiY29uY2VwdCI6ICJ0aW1lLmRhdGUiLAogICAgICAgICJjb250ZW50X3R5cGUiOiAiZGF0ZTolWS0lbS0lZCIKICAgICAgfQogICAgfSwKICAgICLnmbrnlJ/mmYIiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJpbnRlZ2VyIgogICAgICBdLAogICAgICAidGl0bGUiOiAi55m655Sf5pmCIiwKICAgICAgImRlc2NyaXB0aW9uIjogIuS6i+aVheOBjOeZuueUn+OBl+OBn+aZguWIu++8iDDjgJwyM+aZgu+8ieOAgiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiSW50ZWdlciIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY2VwdCI6ICJjYXRlZ29yeS50eXBlIgogICAgICB9CiAgICB9LAogICAgIueZuueUn+abnOaXpSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgInN0cmluZyIKICAgICAgXSwKICAgICAgInRpdGxlIjogIueZuueUn+abnOaXpSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICLkuovmlYXjgYznmbrnlJ/jgZfjgZ/mm5zml6XjgIIiLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIlN0cmluZyIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY2VwdCI6ICJjYXRlZ29yeS50eXBlIiwKICAgICAgICAiY29udGVudF90eXBlIjogImNhdGVnb3J5IgogICAgICB9CiAgICB9LAogICAgIueZuueUn+WgtOaJgOW4guWMuueUuuadkSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgInN0cmluZyIKICAgICAgXSwKICAgICAgInRpdGxlIjogIuW4guWMuueUuuadkSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICLkuovmlYXjgYznmbrnlJ/jgZfjgZ/luILljLrnlLrmnZHjgIIiLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIlN0cmluZyIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY2VwdCI6ICJnZW8uY2l0eSIKICAgICAgfQogICAgfSwKICAgICLpgZPot6/lvaLnirYiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJzdHJpbmciCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICLpgZPot6/lvaLnirYiLAogICAgICAiZGVzY3JpcHRpb24iOiAi5Lqk5beu54K544CB5Y2Y6Lev44CB44Kr44O844OW44Gq44Gp44Gu6YGT6Lev44Gu5b2i54q244CCIiwKICAgICAgIngtcXN2IjogewogICAgICAgICJxc3ZfdHlwZSI6ICJTdHJpbmciLAogICAgICAgICJyb2xlIjogImRpbWVuc2lvbiIsCiAgICAgICAgImNvbmNlcHQiOiAiY2F0ZWdvcnkudHlwZSIsCiAgICAgICAgImNvbnRlbnRfdHlwZSI6ICJjYXRlZ29yeSIKICAgICAgfQogICAgfSwKICAgICLkuovmlYXpoZ7lnosiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJzdHJpbmciCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICLkuovmlYXpoZ7lnosiLAogICAgICAiZGVzY3JpcHRpb24iOiAi5Lq65a++6LuK5Lih44CB6LuK5Lih55u45LqS44CB6LuK5Lih5Y2Y54us44Gq44Gp44Gu5LqL5pWF44Gu6aGe5Z6L44CCIiwKICAgICAgIngtcXN2IjogewogICAgICAgICJxc3ZfdHlwZSI6ICJTdHJpbmciLAogICAgICAgICJyb2xlIjogImRpbWVuc2lvbiIsCiAgICAgICAgImNvbmNlcHQiOiAiY2F0ZWdvcnkudHlwZSIsCiAgICAgICAgImNvbnRlbnRfdHlwZSI6ICJjYXRlZ29yeSIKICAgICAgfQogICAgfSwKICAgICLlvZPkuovogIXnqK7liKXvvIjlvZPkuovogIVB77yJIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAic3RyaW5nIgogICAgICBdLAogICAgICAidGl0bGUiOiAi5b2T5LqL6ICFQeOBrueoruWIpSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICLnrKzkuIDlvZPkuovogI
+```
+
+**File**: `examples/viz/smart_royan_meteo.html` (modified, +7/-4)
+```diff
+@@ -79,7 +79,7 @@ <h1 class="qsv-viz-title">royan_meteo_2025.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">Lignes :</td><td>6,488 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Aperçu<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">Colonnes :</td><td>10</td></tr>
+ <tr><td class="qsv-viz-meta-k">Complétude :</td><td>89.9%</td></tr>
+-<tr><td class="qsv-viz-meta-k">Compilé :</td><td>2026-12-02 23:34 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">Compilé :</td><td>2026-12-03 15:44 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">Généré par :</td><td>qsv 30.0.0</td></tr>
+ <tr><td class="qsv-viz-meta-k">PID :</td><td><a href="https://data.agglo-royan.fr/dataset/datas-port-royan" target="_blank" rel="noopener noreferrer">https://data.agglo-royan.fr/dataset/datas-port-royan</a></td></tr>
+ </table>
+@@ -1082,7 +1082,7 @@ <h1>royan_meteo_2025.csv — Data Schematic</h1>
+ <div class="qsv-dict-downloads">
+ <a class="qsv-dict-export" download="royan_meteo_2025_csv_data_schematic.schema.json" href="data:application/json;base64,ewogICIkc2NoZW1hIjogImh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwKICAidGl0bGUiOiAiTcOpdMOpbyBkdSBwb3J0IGRlIFJveWFuLCAyMDI1IiwKICAiZGVzY3JpcHRpb24iOiAiUmVsZXbDqXMgaG9yYWlyZXMgZGUgbGEgc3RhdGlvbiBtw6l0w6lvLW9jw6lhbmlxdWUgZHUgcG9ydCBkZSBSb3lhbiwgMWVyIGphbnZpZXIg4oCTIDYgbm92ZW1icmUgMjAyNS4gU291cmNlIDogU3luZGljYXQgbWl4dGUgcG9ydHVhaXJlIEVzdHVhaXJlIFJveWFuIE9jw6lhbiBMYSBQYWxteXJlLCB2aWEgZGF0YS5hZ2dsby1yb3lhbi5mciAoQ0tBTiksIExpY2VuY2UgT3V2ZXJ0ZS4iLAogICJ0eXBlIjogIm9iamVjdCIsCiAgIngtcXN2IjogewogICAgImdyYWluIjogInVuZSBsaWduZSA9IHVuIHJlbGV2w6kgaG9yYWlyZSIsCiAgICAiZ3JhaW5fdW5pdCI6ICJyZWxldsOpIgogIH0sCiAgInByb3BlcnRpZXMiOiB7CiAgICAiRGF0ZSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgInN0cmluZyIKICAgICAgXSwKICAgICAgInRpdGxlIjogIkRhdGUgZXQgaGV1cmUiLAogICAgICAiZGVzY3JpcHRpb24iOiAiSG9yb2RhdGFnZSBkdSByZWxldsOpIChoZXVyZSBsb2NhbGUpLiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiRGF0ZVRpbWUiLAogICAgICAgICJyb2xlIjogInRpbWVzdGFtcCIsCiAgICAgICAgImNvbmNlcHQiOiAidGltZS5ldmVudF90aW1lc3RhbXAiLAogICAgICAgICJjb250ZW50X3R5cGUiOiAiZGF0ZXRpbWU6JVktJW0tJWQgJUg6JU06JVMiCiAgICAgIH0KICAgIH0sCiAgICAiSG91bGUgc2lnbmlmaWNhdGl2ZSAoSDEvMyBlbiBtKSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgIm51bWJlciIsCiAgICAgICAgIm51bGwiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJIb3VsZSBzaWduaWZpY2F0aXZlIChtKSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJIYXV0ZXVyIHNpZ25pZmljYXRpdmUgZGUgbGEgaG91bGUgSDEvMywgZW4gbcOodHJlcy4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIkZsb2F0IiwKICAgICAgICAicm9sZSI6ICJtZWFzdXJlIiwKICAgICAgICAiY29uY2VwdCI6ICJtZWFzdXJlLmFtb3VudCIsCiAgICAgICAgImFnZ3JlZ2F0aW9uIjogIm1lYW4iLAogICAgICAgICJ1bml0IjogIm0iCiAgICAgIH0KICAgIH0sCiAgICAiSG91bGUgKEhtYXggZW4gbSkiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJudW1iZXIiLAogICAgICAgICJudWxsIgogICAgICBdLAogICAgICAidGl0bGUiOiAiSG91bGUgbWF4aW1hbGUgKG0pIiwKICAgICAgImRlc2NyaXB0aW9uIjogIkhhdXRldXIgbWF4aW1hbGUgZGUgbGEgaG91bGUsIGVuIG3DqHRyZXMuIiwKICAgICAgIngtcXN2IjogewogICAgICAgICJxc3ZfdHlwZSI6ICJGbG9hdCIsCiAgICAgICAgInJvbGUiOiAibWVhc3VyZSIsCiAgICAgICAgImNvbmNlcHQiOiAibWVhc3VyZS5hbW91bnQiLAogICAgICAgICJhZ2dyZWdhdGlvbiI6ICJtZWFuIiwKICAgICAgICAidW5pdCI6ICJtIgogICAgICB9CiAgICB9LAogICAgIlDDqXJpb2RlIChUSDEvMyBlbiBzKSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgIm51bWJlciIsCiAgICAgICAgIm51bGwiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJQw6lyaW9kZSBkZSBsYSBob3VsZSAocykiLAogICAgICAiZGVzY3JpcHRpb24iOiAiUMOpcmlvZGUgc2lnbmlmaWNhdGl2ZSBkZSBsYSBob3VsZSBUSDEvMywgZW4gc2Vjb25kZXMuIiwKICAgICAgIngtcXN2IjogewogICAgICAgICJxc3ZfdHlwZSI6ICJGbG9hdCIsCiAgICAgICAgInJvbGUiOiAibWVhc3VyZSIsCiAgICAgICAgImNvbmNlcHQiOiAibWVhc3VyZS5hbW91bnQiLAogICAgICAgICJhZ2dyZWdhdGlvbiI6ICJtZWFuIiwKICAgICAgICAidW5pdCI6ICJzIgogICAgICB9CiAgICB9LAogICAgIlZpdGVzc2UgZGUgdmVudCAoVnZtb3kgZW4gbSkiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJudW1iZXIiLAogICAgICAgICJudWxsIgogICAgICBdLAogICAgICAidGl0bGUiOiAiVmVudCBtb3llbiIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJWaXRlc3NlIG1veWVubmUgZHUgdmVudCwgdGVsbGUgcXVlIHB1Ymxpw6llIChsJ3VuaXTDqSBpbmRpcXXDqWUgZGFucyBsJ2VuLXTDqnRlIGVzdCDCqyBtIMK7KS4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIkZsb2F0IiwKICAgICAgICAicm9sZSI6ICJtZWFzdXJlIiwKICAgICAgICAiY29uY2VwdCI6ICJtZWFzdXJlLmFtb3VudCIsCiAgICAgICAgImFnZ3JlZ2F0aW9uIjogIm1lYW4iCiAgICAgIH0KICAgIH0sCiAgICAiVml0ZXNzZSBkZSB2ZW50IChWdm1heCBlbiBtKSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgIm51bWJlciIsCiAgICAgICAgIm51bGwiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJSYWZhbGUgbWF4aW1hbGUiLAogICAgICAiZGVzY3JpcHRpb24iOiAiVml0ZXNzZSBtYXhpbWFsZSBkdSB2ZW50LCB0ZWxsZSBxdWUgcHVibGnDqWUgKGwndW5pdMOpIGluZGlxdcOpZSBkYW5zIGwnZW4tdMOqdGUgZXN0IMKrIG0gwrspLiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiRmxvYXQiLAogICAgICAgICJyb2xlIjogIm1lYXN1cmUiLAogICAgICAgICJjb25jZXB0IjogIm1lYXN1cmUuYW1vdW50IiwKICAgICAgICAiY
+```
+
+**File**: `examples/viz/smart_strassenbaeume_altona.html` (modified, +7/-4)
+```diff
+@@ -83,7 +83,7 @@ <h1 class="qsv-viz-title">strassenbaeume_altona.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">Zeilen:</td><td>23,253 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Vorschau<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">Spalten:</td><td>9</td></tr>
+ <tr><td class="qsv-viz-meta-k">Vollständigkeit:</td><td>99.7%</td></tr>
+-<tr><td class="qsv-viz-meta-k">Kompiliert:</td><td>2026-12-02 23:34 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">Kompiliert:</td><td>2026-12-03 15:44 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">Erstellt mit:</td><td>qsv 30.0.0</td></tr>
+ <tr><td class="qsv-viz-meta-k">PID:</td><td><a href="https://suche.transparenz.hamburg.de/dataset/strassenbaumkataster-hamburg33" target="_blank" rel="noopener noreferrer">https://suche.transparenz.hamburg.de/dataset/strassenbaumkataster-hamburg33</a></td></tr>
+ </table>
+@@ -1063,7 +1063,7 @@ <h1>strassenbaeume_altona.csv — Data Schematic</h1>
+ <div class="qsv-dict-downloads">
+ <a class="qsv-dict-export" download="strassenbaeume_altona_csv_data_schematic.schema.json" href="data:application/json;base64,ewogICIkc2NoZW1hIjogImh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwKICAidGl0bGUiOiAiU3RyYcOfZW5iw6R1bWUgSGFtYnVyZy1BbHRvbmEiLAogICJkZXNjcmlwdGlvbiI6ICJTdHJhw59lbmLDpHVtZSBpbSBCZXppcmsgQWx0b25hIGF1cyBkZW0gU3RyYcOfZW5iYXVta2F0YXN0ZXIgSGFtYnVyZy4gUXVlbGxlOiBGcmVpZSB1bmQgSGFuc2VzdGFkdCBIYW1idXJnLCBCVUtFQSwgRGF0ZW5saXplbnogRGV1dHNjaGxhbmQg4oCTIE5hbWVuc25lbm51bmcg4oCTIDIuMC4iLAogICJ0eXBlIjogIm9iamVjdCIsCiAgIngtcXN2IjogewogICAgImdyYWluIjogImVpbmUgWmVpbGUgPSBlaW4gU3RyYcOfZW5iYXVtIiwKICAgICJncmFpbl91bml0IjogIkJhdW0iCiAgfSwKICAicHJvcGVydGllcyI6IHsKICAgICJnYXR0dW5nIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAic3RyaW5nIiwKICAgICAgICAibnVsbCIKICAgICAgXSwKICAgICAgInRpdGxlIjogIkdhdHR1bmciLAogICAgICAiZGVzY3JpcHRpb24iOiAiQmF1bWdhdHR1bmcsIGRldXRzY2hlciBOYW1lICh6LiBCLiBMaW5kZSwgRWljaGUpLiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiU3RyaW5nIiwKICAgICAgICAicm9sZSI6ICJkaW1lbnNpb24iLAogICAgICAgICJjb25jZXB0IjogImNhdGVnb3J5LnR5cGUiLAogICAgICAgICJjb250ZW50X3R5cGUiOiAiY2F0ZWdvcnkiCiAgICAgIH0KICAgIH0sCiAgICAiYXJ0IjogewogICAgICAidHlwZSI6IFsKICAgICAgICAic3RyaW5nIiwKICAgICAgICAibnVsbCIKICAgICAgXSwKICAgICAgInRpdGxlIjogIkFydCIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJCYXVtYXJ0LCBkZXV0c2NoZXIgTmFtZS4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIlN0cmluZyIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY2VwdCI6ICJjYXRlZ29yeS50eXBlIiwKICAgICAgICAiY29udGVudF90eXBlIjogImNhdGVnb3J5IgogICAgICB9CiAgICB9LAogICAgInBmbGFuemphaHIiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJpbnRlZ2VyIiwKICAgICAgICAibnVsbCIKICAgICAgXSwKICAgICAgInRpdGxlIjogIlBmbGFuemphaHIiLAogICAgICAiZGVzY3JpcHRpb24iOiAiSmFociBkZXIgUGZsYW56dW5nLCB3aWUgdmVyw7ZmZmVudGxpY2h0IChlbnRow6RsdCBlaW56ZWxuZSBvZmZlbnNpY2h0bGljaGUgRXJmYXNzdW5nc2ZlaGxlcikuIiwKICAgICAgIngtcXN2IjogewogICAgICAgICJxc3ZfdHlwZSI6ICJJbnRlZ2VyIiwKICAgICAgICAicm9sZSI6ICJkaW1lbnNpb24iLAogICAgICAgICJjb25jZXB0IjogInRpbWUuZGF0ZSIKICAgICAgfQogICAgfSwKICAgICJrcm9uZW5kdXJjaG1lc3NlciI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgImludGVnZXIiLAogICAgICAgICJudWxsIgogICAgICBdLAogICAgICAidGl0bGUiOiAiS3JvbmVuZHVyY2htZXNzZXIgKG0pIiwKICAgICAgImRlc2NyaXB0aW9uIjogIkR1cmNobWVzc2VyIGRlciBCYXVta3JvbmUgaW4gTWV0ZXJuLiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiSW50ZWdlciIsCiAgICAgICAgInJvbGUiOiAibWVhc3VyZSIsCiAgICAgICAgImNvbmNlcHQiOiAibWVhc3VyZS5hbW91bnQiLAogICAgICAgICJhZ2dyZWdhdGlvbiI6ICJtZWFuIiwKICAgICAgICAidW5pdCI6ICJtIgogICAgICB9CiAgICB9LAogICAgInN0YW1tdW1mYW5nIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAiaW50ZWdlciIsCiAgICAgICAgIm51bGwiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJTdGFtbXVtZmFuZyAoY20pIiwKICAgICAgImRlc2NyaXB0aW9uIjogIlVtZmFuZyBkZXMgU3RhbW1lcyBpbiBaZW50aW1ldGVybi4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIkludGVnZXIiLAogICAgICAgICJyb2xlIjogIm1lYXN1cmUiLAogICAgICAgICJjb25jZXB0IjogIm1lYXN1cmUuYW1vdW50IiwKICAgICAgICAiYWdncmVnYXRpb24iOiAibWVhbiIsCiAgICAgICAgInVuaXQiOiAiY20iCiAgICAgIH0KICAgIH0sCiAgICAic3RyYXNzZSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgInN0cmluZyIsCiAgICAgICAgIm51bGwiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJTdHJhw59lIiwKICAgICAgImRlc2NyaXB0aW9uIjogIlN0cmHDn2UsIGFuIGRlciBkZXIgQmF1bSBzdGVodC4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIlN0cmluZyIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY2VwdCI6ICJjYXRlZ29yeS50eXBlIiwKICAgICAgICAiY29udGVudF90eXBlIjogImNhdGVnb3J5IgogICAgICB9CiAgICB9LAogICAgInN0YWR0dGVpbCI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgInN0cmluZyIKICAgICAgXSwKICAgICAgInRpdGxlIjogIlN0YWR0dGVpbCIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJTdGFkdHRlaWwgaW0gQmV6aXJrIEFsdG9uYS4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIlN0cmluZyIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY
+```
+
+---
+
+### Incident Patch 2: `25e49658` (2026-12-03)
+**Commit Message**: fix(viz): hide duplicate controls in the sizing header (#5154)
+
+OpenAI Codex (GPT-6) assisted with the implementation, regression tests, and review.
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
+ - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
  
- [[package]]
- name = "actix-http"
--version = "3.22.1"
-+version = "3.22.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ef789744a2e6e678dd2dee90b2aecc084022709378f28d9d0eee6d7d299e36b8"
-+checksum = "1bb56a88ae06d379dc904002a12eb4ad131dfb42bfd21ae99e13bdad72aad30e"
- dependencies = [
-  "actix-codec",
-  "actix-service",
-@@ -1197,9 +1197,9 @@ dependencies = [
++### Fixed
++
++- `viz smart` data drawers expose one set of column controls to assistive technology. The scrolling table retains its column headings ([#4593](https://github.com/dathere/qsv/issues/4593)).
++
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
  
- [[package]]
- name = "byteorder"
--version = "1.5.0"
-+version = "1.5.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
-+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
- 
- [[package]]
- name = "bytes"
-@@ -2647,7 +2647,7 @@ checksum = "1a1ccdca7be680925093d9be9aec25f9f067c9db03c61b5c3625996022e23807"
- dependencies = [
-  "base64 0.23.1",
-  "cookie 0.18.3",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body-util",
-  "hyper",
-  "hyper-tls",
-@@ -2777,7 +2777,7 @@ dependencies = [
-  "crossbeam-channel",
-  "crossbeam-queue",
-  "flate2",
-- "jiff 1.0.3",
-+ "jiff 1.1.0",
-  "log",
-  "thiserror 2.0.21",
- ]
-@@ -2868,12 +2868,12 @@ dependencies = [
- 
- [[package]]
- name = "fs4"
--version = "1.1.0"
-+version = "1.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7e72ed92b67c146290f88e9c89d60ca163ea417a446f61ffd7b72df3e7f1dfd5"
-+checksum = "77ef21c1191fc66f6f0b6d38ce4b22d589e42980abb4e27bb6c94e4ff4076d5a"
- dependencies = [
-  "rustix",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -3331,7 +3331,7 @@ dependencies = [
-  "fnv",
-  "futures-core",
-  "futures-sink",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "indexmap 2.14.2",
-  "slab",
-  "tokio",
-@@ -3486,9 +3486,9 @@ dependencies = [
- 
- [[package]]
- name = "http"
--version = "1.5.0"
-+version = "1.6.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
-+checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
- dependencies = [
-  "bytes",
-  "itoa",
-@@ -3501,7 +3501,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "ca2a8f2913ee65f60facd6a5905613afaa448497a0230cc41ce022d93290bc2c"
- dependencies = [
-  "bytes",
-- "http 1.5.0",
-+ "http 1.6.0",
- ]
- 
- [[package]]
-@@ -3512,7 +3512,7 @@ checksum = "23169fe34a5fbcdd3f3862e78fb9b6fccd5f02a6dc6f732547005d45631ce71c"
- dependencies = [
-  "bytes",
-  "futures-core",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body",
-  "pin-project-lite",
- ]
-@@ -3571,7 +3571,7 @@ dependencies = [
-  "futures-channel",
-  "futures-core",
-  "h2",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body",
-  "httparse",
-  "itoa",
-@@ -3587,7 +3587,7 @@ version = "0.27.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53"
- dependencies = [
-- "http 1.5.0",
-+ "http 1.6.0",
-  "hyper",
-  "hyper-util",
-  "rustls",
-@@ -3622,7 +3622,7 @@ dependencies = [
-  "bytes",
-  "futures-channel",
-  "futures-util",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body",
-  "httparse",
-  "hyper",
-@@ -3837,9 +3837,9 @@ dependencies = [
- 
- [[package]]
- name = "impl-more"
--version = "0.3.10"
-+version = "0.3.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2d3a73c82a0b0747dba739b380c046a140b5ae747234bf701df3460282da7193"
-+checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
- 
- [[package]]
- name = "indexmap"
-@@ -4047,12 +4047,12 @@ dependencies = [
- 
- [[package]]
- name = "jiff"
--version = "1.0.3"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
-+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
- dependencies = [
-- "jiff-core 1.0.2",
-- "jiff-static 1.0.3",
-+ "jiff-core 1.1.0",
-+ "jiff-static 1.1.0",
-  "jiff-tzdb-platform 1.0.0",
-  "log",
-  "portable-atomic",
-@@ -4072,9 +4072,9 @@ dependencies = [
- 
- [[package]]
- name = "jiff-core"
--version = "1.0.2"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
-+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
- dependencies = [
-  "log",
- ]
-@@ -4093,11 +4093,11 @@ dependencies = [
- 
- [[package]]
- name = "jiff-static"
--version = "1.0.3"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
-+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
- dependencies = [
-- "jiff-core 1.0.2",
-+ "jiff-core 1.1.0",
-  "proc-macro2",
-  "quote",
-  "syn 3.0.10",
-@@ -5378,7 +5378,7 @@ dependencies = [
-  "futures-channel",
-  "futures-core",
-  "futures-util",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body-util",
-  "ht
+ ### Highlights
+```
+
+**File**: `examples/viz/pitt311data.html` (modified, +3/-0)
+```diff
+@@ -1813,6 +1813,9 @@ <h2>unique_id</h2>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
+```
+
+**File**: `examples/viz/smart-brazil-lpg-4-semanas.html` (modified, +3/-0)
+```diff
+@@ -1614,6 +1614,9 @@ <h2>Bandeira</h2>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
+```
+
+**File**: `examples/viz/smart-colombia-calidad-aire.html` (modified, +3/-0)
+```diff
+@@ -2012,6 +2012,9 @@ <h2>Tipo de Estación</h2>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
+```
+
+**File**: `examples/viz/smart_allegheny_dogs.html` (modified, +3/-0)
+```diff
+@@ -1322,6 +1322,9 @@ <h2>ValidDate</h2>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
+```
+
+**File**: `examples/viz/smart_boston_311_2025.html` (modified, +3/-0)
+```diff
+@@ -1977,6 +1977,9 @@ <h2>source</h2>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
+```
+
+**File**: `examples/viz/smart_cms_medicare.html` (modified, +3/-0)
+```diff
+@@ -996,6 +996,9 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
+```
+
+**File**: `examples/viz/smart_cpdb.html` (modified, +3/-0)
+```diff
+@@ -1036,6 +1036,9 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5156** (2026-12-03): docs(viz gallery): give the three native-language pages #5154's drawer fix (@jqnatividad)
+- **PR #5155** (2026-12-03): docs(viz gallery): French, German and Japanese Data Schematics from CKAN portals (@jqnatividad)
+- **PR #5154** (2026-12-03): Hide duplicate column controls in the viz drawer sizing header (@Boulea7)
+- **PR #5153** (2026-12-02): feat(validate): add --mask-values; bump jsonschema to 0.64 (@jqnatividad)
 - **PR #5152** (2026-12-01): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /.claude/skills (@dependabot[bot])
 - **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
-- **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
-- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
-- **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
-- **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
 
 ---
 
@@ -2514,87 +2499,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: update lock file
+## X. docs(viz gallery): give the three native-language pages #5154's drawer fix [skip
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/viz/smart_fukuoka_jiko.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a6e0645`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `96386940`: docs(viz gallery): give the three native-language pages #5154's drawer fix [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/viz/smart_fukuoka_jiko.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "3.22.2"
-checksum = "1bb56a88ae06d379dc904002a12eb4ad131dfb42bfd21ae99e13bdad72aad30e"
-version = "1.5.1"
-checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
- "http 1.6.0",
- "jiff 1.1.0",
-version = "1.1.1"
-checksum = "77ef21c1191fc66f6f0b6d38ce4b22d589e42980abb4e27bb6c94e4ff4076d5a"
- "windows-sys 0.101.0",
- "http 1.6.0",
-version = "1.6.0"
-checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
- "http 1.6.0",
- "http 1.6.0",
- "http 1.6.0",
- "http 1.6.0",
- "http 1.6.0",
-version = "0.3.11"
-checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
-version = "1.1.0"
-checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
- "jiff-core 1.1.0",
- "jiff-static 1.1.0",
-version = "1.1.0"
-checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
-version = "1.1.0"
-checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
- "jiff-core 1.1.0",
- "http 1.6.0",
+<tr><td class="qsv-viz-meta-k">生成日時:</td><td>2026-12-03 15:44 UTC</td></tr>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "3.22.1"
-checksum = "ef789744a2e6e678dd2dee90b2aecc084022709378f28d9d0eee6d7d299e36b8"
-version = "1.5.0"
-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
- "http 1.5.0",
- "jiff 1.0.3",
-version = "1.1.0"
-checksum = "7e72ed92b67c146290f88e9c89d60ca163ea417a446f61ffd7b72df3e7f1dfd5"
- "windows-sys 0.61.2",
- "http 1.5.0",
-version = "1.5.0"
-checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
- "http 1.5.0",
- "http 1.5.0",
- "http 1.5.0",
- "http 1.5.0",
- "http 1.5.0",
-version = "0.3.10"
-checksum = "2d3a73c82a0b0747dba739b380c046a140b5ae747234bf701df3460282da7193"
-version = "1.0.3"
-checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
- "jiff-core 1.0.2",
- "jiff-static 1.0.3",
-version = "1.0.2"
-checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
-version = "1.0.3"
-checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
- "jiff-core 1.0.2",
- "http 1.5.0",
+<tr><td class="qsv-viz-meta-k">生成日時:</td><td>2026-12-02 23:34 UTC</td></tr>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a6e0645` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `96386940` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

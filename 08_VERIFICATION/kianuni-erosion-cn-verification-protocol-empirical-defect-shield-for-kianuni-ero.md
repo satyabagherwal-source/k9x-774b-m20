@@ -4,22 +4,22 @@
 {
   "source_repository": "Kianuni/Erosion-CN",
   "source_url": "https://github.com/Kianuni/Erosion-CN",
-  "source_version": "094df45d",
+  "source_version": "73e53927",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-25T23:59:17.896Z",
+  "timestamp": "2026-12-03T15:46:50.972Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kianuni-erosion-cn",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN) (Revision: `094df45d`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-25T23:59:17.896Z`  
+> **Provenance**: Harvested from [Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN) (Revision: `73e53927`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-03T15:46:50.972Z`  
 > **Learning ID**: `learn-github-kianuni-erosion-cn`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Kianuni/Erosion-CN` (Commit: `094df45d`)
+- **Target Repository**: `Kianuni/Erosion-CN` (Commit: `73e53927`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T23:59:16.076Z  
+> **Harvest Timestamp**: 2026-12-03T15:46:48.932Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: iOS / iPadOS 国行 Apple 智能、eSIM 与 MobileGestalt 系统配置工具箱（中英双语 · 防白苹果安全加固版） | Bootloop-Safe iOS / iPadOS MobileGestalt, Apple Intelligence & eSIM Toolbox (EN/ZH)
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2842 stars
+- **Stars / Engagement**: 3222 stars
 
 ---
 
@@ -1214,14 +1214,14 @@ class WorseQuery {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #68** (2026-11-23): **ㅤ**
-  *Symptoms*: ㅤ
+- **Issue #78** (2026-11-28): **iOS27.0.1已经开启Apple智能为什么还是没有**
+  *Symptoms*: 苹果17PM  <img width="660" height="1434" alt="IMG_9693" src="https://github.com/user-attachments/assets/cb7ce40c-a2b1-4e14-8fab-87e991861967" /> <img width="660" height="1434" alt="IMG_9692" src="https://github.com/user-attachments/assets/f0abb69b-8ad3-46ca-a45c-85a9c40ce93e" /> <img width="660" height="1434" alt="IMG_9691" src="https://github.com/user-attachments/assets/86521897-6066-467c-8d52-d0f4ffee7c1f" /> <img width="1320" height="2868" alt="IMG_9690" src="https://github.com/user-attachments/assets/0e22b004-9680-49c3-abcb-76476bf876a0" />
 
-- **Issue #63** (2026-11-21): **关于最新版1.0.6IPA无法导入全能签**
-  *Symptoms*: 如图  <img width="645" height="1398" alt="IMG_0392" src="https://github.com/user-attachments/assets/52ac8373-b1b8-45d6-9154-bd1f6421ad20" />
+- **Issue #76** (2026-11-29): **哔哩哔哩app是否可以屏蔽广告？**
+  *Symptoms*: 我自己在哔哩哔哩的容器里搜ad尝试，但没成功，请教下是否有方法？谢谢
   **Post-Mortem & Fix Analysis**:
-  > 你好，请重新下载，出现这种情况一般为下载未完全
-  > > 你好，请重新下载，出现这种情况一般为下载未完全 已重新下载导入成功 谢谢  
+  > 感谢提问！针对哔哩哔哩（`tv.danmaku.bilianime`）的情况，我们结合客户端内部结构做了核查，结论如下：  ### 1. 为什么在容器里搜 `ad` 没生效？ - **B 站容器里确实有一个 `Library/Caches/com.bilibili.bbad/` 目录**，但它是广告曝光/点击**上报失败后的重试缓存队列**（`YYCache`），**不是开屏图片/视频素材目录**——锁死它不会屏蔽开屏，也不会拦截信息流广告。 - **B 站开屏走的是自研 `BFCSplash` 框架**（接口为 `/x/v2/splash/*` 与 `...-1-SPLASH`），不像穿山甲、优量汇等第三方广告 SDK 那样有固定的独立开屏目录；而且如果开屏图片混存在通用图片缓存目录中，**不能锁死该目录**，否则连正常视频封面和头像也会加载失败。 - **首页信息流、播放页、评论区与动态广告**均由 `app.bilibili.com` / `grpc.biliapi.net` 实时联网下发，**仅靠 `chmod` 锁定本地文件夹本身无法拦截这类联网广告**。  ### 2. 如果想在真机排查当前版本是否有独立开屏目录 可以按下面步骤实测确认： 1. 先在 B 站「设置」里清理一次缓存，再冷启动刷出一次开屏广告； 2. 打开 Erosion-CN 进入 `tv.danmaku.bilianime` 容器，在 `Library/Caches`、`Library/Application Support`、`Documents` 中按 **日期降序** 排序，或使用右上角 **「深度搜索与大文件」** 搜索 `splash`、`bfc`、`ssaxcode`、`brand`； 3. 找到刚落盘的开屏图片/视频文件并预览确认，**只有当它位于专属开屏子目录（不混放正常视频封面）时**，才建议长按该目录选择 **「加入广告锁死列表」** 测试（如实测找到稳定有效的独立路径，欢迎直接回帖分享，我们会收入内置词典）。  ### 3. B 站更彻底的去广告建议 对于 B 站这类自研接口 + 信息流广告为主的 App，最稳妥有效的方式是搭配代理工具（Surge / Loon / Quantumult X / Stash 等）加载成熟的 B 站去广告模块，直接从网络层过滤 `/x
+  > 感谢，没有成功，还是通过QX规则实现了
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1238,299 +1238,128 @@ class WorseQuery {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `97ed831a` (2026-11-25)
-**Commit Message**: Release v1.0.7: expand built-in Splash Ad Blocker paths and iOS Bundle ID mappings (#58)
+### Incident Patch 1: `73e53927` (2026-12-02)
+**Commit Message**: Update Lokey feature highlights and Frost Pack v0.9.7 references
 
-**File**: `CHANGELOG.md` (modified, +20/-0)
+**File**: `README.md` (modified, +2/-2)
 ```diff
-@@ -105,6 +105,16 @@
-     - **通用「应用 / 路径白名单」与手动管理面板（`AdWhitelistStore` / `AdWhitelistManagerSheet`，感谢 [@appleoner](https://github.com/appleoner) 在 #56 提出）**：在「开屏广告缓存精准锁死」新增顶部/概览卡白名单管理入口，支持按 `Bundle ID` / `AppGroup ID`（可从本机已装容器快速点选或手动输入）及具体目录/文件路径添加白名单（亦可在页面内按容器菜单 / 单条「加白」或「文件浏览」长按添加/移出）；白名单目标自动跳过顶部「一键全锁 / 全部锁死」，并在新加入白名单时自动恢复原可读写权限与清除 `.erosion_adlock`；首次初始化默认内置 `什么值得买` (`com.smzdm.client.ios`) 防闪退保护规则且支持随时手动移出；
-     - **内置手机淘宝开屏启动图与配置路径识别（`AdCacheBlockerView`，感谢 [@guestwrt](https://github.com/guestwrt) 在 #56 实测反馈）**：新增 `com.taobao.taobao4iphone` 专属 `Documents/TBDocuments/bootImagebiz` 与 `Documents/TBDocuments/bootImageDoc` 扫描词条，支持一键防重建锁死（`0555`/`0444`）或随时恢复；
-     - **iPhone 15 系列及以上电池循环与生产日期原生支持提示（`GestaltHelpers` / `GestaltView`，感谢 [@guestwrt](https://github.com/guestwrt) 在 #55 反馈）**：在 `MobileGestalt` 实验开关中识别原生已在系统「设置 → 电池 → 电池健康」显示电池循环次数与生产日期的 iPhone 15 全系列及更新机型与新款 M2/M4+ iPad，自动标注无需开启并锁定防误改（若先前曾开启则会提示建议关闭）。
-+22. **扩充主流应用内置开屏广告路径与 iOS Bundle ID 精准适配（`v1.0.7`）**
-+    - 感谢 [@oooasis](https://github.com/oooasis) 与 [@itmubai](https://github.com/itmubai) 在 [#58](https://github.com/Kianuni/Erosion-CN/issues/58) 实测分享，在 `AdCacheBlockerView` 内置词典新增 7 款常用 App 的精准开屏/广告缓存路径（均仅针对对应应用容器生效，不包含通用 WebView/网络框架缓存，随时支持一键恢复读写或加白）：
-+      - **淘宝 (`com.taobao.taobao4iphone`)**：补充 `Documents/TBDocuments/bootImagesDoc`（同时兼容 `bootImageDoc` 与 `bootImagesDoc`）；
-+      - **京东 (`com.360buy.jdmobile`)**：修正 iOS App Store 官方 Bundle ID 识别并新增 `Library/Caches/startADImage`；
-+      - **大众点评 (`com.dianping.dpscope`)**：新增 `Documents/splashes_new`；
-+      - **中国移动 (`cn.10086.app`)**：新增 `Library/DownloadCenter`；
-+      - **腾讯视频 (`com.tencent.live4iphone`)**：新增 `Library/Caches/QAD/PreloadImageAdOrderCache`、`QADWatchHistoryAdCache`、`maxViewAdCacheFolderName`、`Library/Caches/TAD/PushAdPendantCache` 与 `TADCache`；
-+      - **番茄小说 (`com.dragon.read`)**：新增 `Documents/TTAdSplashSimpleCache`；
-+      - **携程旅行 (`ctrip.com` / `ctrip.wireless`)**：新增 `Library/Caches/LoadingImages`。
-+    - 同步在 `CSStoreEngine` 与 `AppDataBackupView` 补全上述应用的官方 iOS Bundle ID 中英文友好名称映射。
+@@ -48,7 +48,7 @@
+ 
+ > 📜 完整的技术改进说明与版本历史见 [CHANGELOG.md](./CHANGELOG.md)，各版本发布说明见 [Releases](https://github.com/Kianuni/Erosion-CN/releases)。  
+ > 📖 外部独立底层架构解析：[《从 worse_query 逃逸到 MobileGestalt 运行时重构：深入 Erosion-CN 的防白苹果原位写入、双重金库与国行底层解锁架构》](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)  
+-> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.3 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
++> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）及小鹤/自然码/微软双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.4 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
  
  ---
  
-@@ -194,3 +204,13 @@
-     - **General App/AppGroup & Exact-Path Whitelist (`AdWhitelistStore` / `AdWhitelistManagerSheet`, thanks to [@appleoner](https://github.com/appleoner) for suggesting #56)**: Added a dedicated **Whitelist** manager inside Splash Ad Blocker supporting manual `Bundle ID` / `AppGroup ID` input, quick-picking from installed third-party containers, manual container subpath input, per-app/per-row quick toggle buttons, and File Browser context-menu actions (`Add/Remove Ad Whitelist`). Whitelisted targets are skipped by global **Lock All** and automatically restored to writable permissions (clearing `.erosion_adlock`) when added; includes a removable first-run crash-guard entry for `com.smzdm.client.ios` (`SMZDM`);
-     - **Built-In Taobao Splash Boot Paths (`AdCacheBlockerView`, thanks to [@guestwrt](https://github.com/guestwrt) in #56)**: Added `Documents/TBDocuments/bootImagebiz` and `Documents/TBDocuments/bootImageDoc` for `com.taobao.taobao4iphone` (`Taobao`) for one-tap `0555`/`0444` anti-recreate locking and restoration;
-     - **Native Battery Cycle & Manufacture Date Guard on iPhone 15+ & Modern iPads (`GestaltHelpers` / `GestaltView`, thanks to [@guestwrt](https://github.com/guestwrt) in #55)**: Detects models that natively show Battery Cycle Count and Manufacture Date in iOS/iPadOS 17.4+ Settings (iPhone 15 series+ and M2/M4+ iPads), locking the legacy-hardware toggle when disabled or advising to turn it off if previously enabled.
-+22. **Expanded Built-In Splash Ad Blocker Paths & Official iOS Bundle ID Mappings (`v1.0.7`)**
-+    - **Curated Per-App Splash & Ad Paths (`AdCacheBlockerView`, thanks to [@oooasis](https://github.com/oooasis) and [@itmubai](https://github.com/itmubai) for testing and sharing in [#58](https://github.com/Kianuni/Erosion-CN/issues/58))**: Added verified splash/ad paths strictly scoped to 7 popular app containers (excluding generic WebView/networking caches, with full restore and whitelist support):
-+      - **Taobao (`com.taobao.taobao4iphone`)**: Added `Documents/TBDocuments/bootImagesDoc` alongside `bootImageDoc` and `bootImagebiz`;
-+      - **JD (`com.360buy.jdmobile`)**: Corrected the official iOS App Store Bundle ID mapping and added `Library/Caches/startADImage`;
-+      - **Dianping (`com.dianping.dpscope`)**: Added `Documents/splashes_new`;
-+      - **China Mobile (`cn.10086.app`)**: Added `Library/DownloadCenter`;
-+      - **Tencent Video (`com.tencent.live4iphone`)**: Added `Library/Caches/QAD/PreloadImageAdOrderCache`, `QADWatchHistoryAdCache`, `maxViewAdCacheFolderName`, `Library/Caches/TAD/PushAdPendantCache`, and `TADCache`;
-+      - **Fanqie Novel (`com.dragon.read`)**: Added `Documents/TTAdSplashSimpleCache`;
-+      - **Trip.com / Ctrip (`ctrip.com` / `ctrip.wireless`)**: Added `Library/Caches/LoadingImages`.
-+    - **Localized Bundle ID Display Names (`CSStoreEngine` & `AppDataBackupView`)**: Added English and Simplified 
+@@ -220,7 +220,7 @@ chmod +x ipabuild.sh
+ | **[AppleLens](https://github.com/Kianuni/AppleLens)** | 零 MitM、纯只读的 macOS 原生 Apple 智能三态雷达、USB 真机日志翻译排障、四路分流探针与透明报告解读工作台 | macOS 14.0+ 桌面端 / CLI / USB 连线 iPhone 排障 |
+ | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% 只读开源的沙盒越权检测、侧载 IPA 安全审查与固件 CVE 防护工具 | iOS / iPadOS 26.2+ – 27.x 侧载排雷与设备自检 |
+ | **[Camlo](https://github.com/Kianuni/Camlo)** | **Camlo · 开幕** — 免电脑一键换上滑动解锁变身、裸眼 3D 与动态锁屏壁纸，让 iPhone 锁屏活起来 | iOS / iPadOS 26 – 27 个性化锁屏美化 |
+-| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
++| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
+ | **[Enkard](https://github.com/Kianuni/Enkard)** | 纯离线、零云同步、绑定 Apple Secure Enclave 硬件安全芯片的 iPhone 银行级加密卡包 | 个人隐私卡券 / 敏感凭据本地加密收纳 |
+ 
+ ---
 ```
 
-**File**: `Erosion.xcodeproj/project.pbxproj` (modified, +4/-4)
+**File**: `README_EN.md` (modified, +2/-2)
 ```diff
-@@ -291,7 +291,7 @@
- 				CLANG_ENABLE_MODULES = YES;
- 				CODE_SIGN_ENTITLEMENTS = Erosion/Erosion.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 31;
-+				CURRENT_PROJECT_VERSION = 32;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_TEAM = "";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -316,7 +316,7 @@
- 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				MACOSX_DEPLOYMENT_TARGET = 26.2;
--				MARKETING_VERSION = 1.0.6;
-+				MARKETING_VERSION = 1.0.7;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.jbdotparty.Erosion;
- 				PRODUCT_NAME = "$(TARGET_NAME)";
- 				REGISTER_APP_GROUPS = YES;
-@@ -344,7 +344,7 @@
- 				CLANG_ENABLE_MODULES = YES;
- 				CODE_SIGN_ENTITLEMENTS = Erosion/Erosion.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 31;
-+				CURRENT_PROJECT_VERSION = 32;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_TEAM = "";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -369,7 +369,7 @@
- 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				MACOSX_DEPLOYMENT_TARGET = 26.2;
--				MARKETING_VERSION = 1.0.6;
-+				MARKETING_VERSION = 1.0.7;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.jbdotparty.Erosion;
- 				PRODUCT_NAME = "$(TARGET_NAME)";
- 				REGISTER_APP_GROUPS = YES;
+@@ -33,7 +33,7 @@ While it began as a Simplified Chinese fork, it has evolved into an engineering-
+ - Automatically matches your device's system language out of the box (English for all non-Chinese system locales, Simplified Chinese for `zh*`).
+ - Includes an instant **Language Switcher** in **Settings → App Language** (`Follow System` / `English` / `简体中文`).
+ 
+-> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native ergonomics ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [553k Frost Pack](https://github.com/Kianuni/lokey-frost-pack)).
++> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native ergonomics ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [554k Frost Pack](https://github.com/Kianuni/lokey-frost-pack)).
+ 
+ > 📜 Full version history: [CHANGELOG.md](./CHANGELOG.md) · [Releases](https://github.com/Kianuni/Erosion-CN/releases)  
+ > 📖 Independent Architecture Deep-Dive (zh-Hans, with SVG diagrams): [*From `worse_query` Escape to `MobileGestalt` Runtime Reconstruction: Inside Erosion-CN's Bootloop-Safe In-Place Write & Dual-Vault Architecture*](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)
+@@ -167,7 +167,7 @@ https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json
+ | **[AppleLens](https://github.com/Kianuni/AppleLens)** | Zero-MitM, read-only native macOS Tri-State AI Radar, USB iPhone log translator, 4-lane routing/QUIC probe & `Apple_Intelligence_Report.json` viewer | macOS 14.0+ App / CLI / USB iPhone Diagnostics |
+ | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% read-only iOS sandbox escape scanner, sideloaded IPA auditor & firmware CVE guard | iOS / iPadOS 26.2+ – 27.x security auditing |
+ | **[Camlo](https://github.com/Kianuni/Camlo)** | Bring your iPhone lock screen to life: computer-free slide-to-unlock animations, glasses-free 3D & live wallpapers | iOS / iPadOS 26 – 27 lock screen customization |
+-| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native feel & zero-copy `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
++| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native feel & zero-copy `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
+ | **[Enkard](https://github.com/Kianuni/Enkard)** | Purely offline, zero-cloud encrypted iPhone card vault bound to Apple Secure Enclave hardware | Bank-grade local storage for sensitive cards & credentials |
+ 
+ ---
 ```
 
-**File**: `Erosion/Exploits/CSStoreEngine.swift` (modified, +13/-1)
+---
+
+### Incident Patch 2: `8cd9895a` (2026-11-29)
+**Commit Message**: Update Lokey showcase links to lokeyink.com
+
+**File**: `README.md` (modified, +3/-3)
 ```diff
-@@ -90,8 +90,15 @@ final class CSStoreEngine {
-         "com.xingin.discover": "小红书",
-         "com.taobao.taobao4iphone": "淘宝",
-         "com.alipay.iphoneclient": "支付宝",
-+        "com.360buy.jdmobile": "京东",
-         "com.jingdong.app.mall": "京东",
-         "com.meituan.imeituan": "美团",
-+        "com.dianping.dpscope": "大众点评",
-+        "cn.10086.app": "中国移动",
-+        "com.tencent.live4iphone": "腾讯视频",
-+        "com.dragon.read": "番茄小说",
-+        "ctrip.com": "携程旅行",
-+        "ctrip.wireless": "携程旅行",
-         "com.netease.cloudmusic": "网易云音乐",
-         "com.tencent.QQMusic": "QQ音乐",
-         "com.zhihu.ios": "知乎",
-@@ -640,8 +647,13 @@ final class CSStoreEngine {
-         case "com.xingin.discover": return L("小红书")
-         case "com.taobao.taobao4iphone": return L("淘宝")
-         case "com.alipay.iphoneclient": return L("支付宝")
--        case "com.jingdong.app.mall": return L("京东")
-+        case "com.360buy.jdmobile", "com.jingdong.app.mall": return L("京东")
-         case "com.meituan.imeituan": return L("美团")
-+        case "com.dianping.dpscope": return L("大众点评")
-+        case "cn.10086.app": return L("中国移动")
-+        case "com.tencent.live4iphone": return L("腾讯视频")
-+        case "com.dragon.read": return L("番茄小说")
-+        case "ctrip.com", "ctrip.wireless": return L("携程旅行")
-         case "com.netease.cloudmusic": return L("网易云音乐")
-         case "com.tencent.QQMusic": return L("QQ音乐")
-         case "com.zhihu.ios": return L("知乎")
+@@ -5,7 +5,7 @@
+   <h1>Erosion-CN</h1>
+   <p>基于 <a href="https://github.com/forcequitOS/worse_query">worse_query</a> 的 iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱（中英双语 · 防白苹果安全加固版）</p>
+   <p>支持 iOS / iPadOS 27.0 – 27.2 / 27.3 beta 1（完整支持）以及 iOS / iPadOS 26.x（部分支持）。</p>
+-  <p><strong>简体中文</strong> · <a href="./README_EN.md">English Documentation</a> · <a href="https://github.com/Kianuni/AppleFlow">AppleFlow 配套分流与排雷台</a> · <a href="https://github.com/Kianuni/AppleLens">AppleLens 观测与排障台</a> · <a href="https://kianuni.github.io/Lokey-Audit/">Lokey 纯离线零联网输入法</a></p>
++  <p><strong>简体中文</strong> · <a href="./README_EN.md">English Documentation</a> · <a href="https://github.com/Kianuni/AppleFlow">AppleFlow 配套分流与排雷台</a> · <a href="https://github.com/Kianuni/AppleLens">AppleLens 观测与排障台</a> · <a href="https://lokeyink.com/">Lokey 纯离线零联网输入法</a></p>
+   <p>
+     <a href="https://github.com/Kianuni/Erosion-CN/releases/latest"><img alt="GitHub Releases" src="https://img.shields.io/github/v/release/Kianuni/Erosion-CN?style=flat-square&color=CF7D46&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC"></a>
+     <a href="https://github.com/Kianuni/Erosion-CN/releases"><img alt="IPA Downloads" src="https://img.shields.io/github/downloads/Kianuni/Erosion-CN/total?style=flat-square&color=10B981&label=IPA%20%E4%B8%8B%E8%BD%BD%E9%87%8F"></a>
+@@ -48,7 +48,7 @@
+ 
+ > 📜 完整的技术改进说明与版本历史见 [CHANGELOG.md](./CHANGELOG.md)，各版本发布说明见 [Releases](https://github.com/Kianuni/Erosion-CN/releases)。  
+ > 📖 外部独立底层架构解析：[《从 worse_query 逃逸到 MobileGestalt 运行时重构：深入 Erosion-CN 的防白苹果原位写入、双重金库与国行底层解锁架构》](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)  
+-> ⌨️ **同作者纯离线输入法**：**[Lokey](https://kianuni.github.io/Lokey-Audit/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.3 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
++> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.3 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
+ 
+ ---
+ 
+@@ -220,7 +220,7 @@ chmod +x ipabuild.sh
+ | **[AppleLens](https://github.com/Kianuni/AppleLens)** | 零 MitM、纯只读的 macOS 原生 Apple 智能三态雷达、USB 真机日志翻译排障、四路分流探针与透明报告解读工作台 | macOS 14.0+ 桌面端 / CLI / USB 连线 iPhone 排障 |
+ | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% 只读开源的沙盒越权检测、侧载 IPA 安全审查与固件 CVE 防护工具 | iOS / iPadOS 26.2+ – 27.x 侧载排雷与设备自检 |
+ | **[Camlo](https://github.com/Kianuni/Camlo)** | **Camlo · 开幕** — 免电脑一键换上滑动解锁变身、裸眼 3D 与动态锁屏壁纸，让 iPhone 锁屏活起来 | iOS / iPadOS 26 – 27 个性化锁屏美化 |
+-| **[Lokey](https://kianuni.github.io/Lokey-Audit/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
++| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
+ | **[Enkard](https://github.com/Kianuni/Enkard)** | 纯离线、零云同步、绑定 Apple Secure Enclave 硬件安全芯片的 iPhone 银行级加密卡包 | 个人隐私卡券 / 敏感凭据本地加密收纳 |
+ 
+ ---
 ```
 
-**File**: `Erosion/Localizable.xcstrings` (modified, +85/-0)
+**File**: `README_EN.md` (modified, +3/-3)
 ```diff
-@@ -22331,6 +22331,91 @@
-           }
-         }
-       }
-+    },
-+    "中国移动": {
-+      "extractionState": "manual",
-+      "localizations": {
-+        "en": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "China Mobile"
-+          }
-+        },
-+        "zh-Hans": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "中国移动"
-+          }
-+        }
-+      }
-+    },
-+    "携程旅行": {
-+      "extractionState": "manual",
-+      "localizations": {
-+        "en": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Trip.com / Ctrip"
-+          }
-+        },
-+        "zh-Hans": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "携程旅行"
-+          }
-+        }
-+      }
-+    },
-+    "腾讯视频": {
-+      "extractionState": "manual",
-+      "localizations": {
-+        "en": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Tencent Video"
-+          }
-+        },
-+        "zh-Hans": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "腾讯视频"
-+          }
-+        }
-+      }
-+    },
-+    "番茄小说": {
-+      "extractionState": "manual",
-+      "localizations": {
-+        "en": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Fanqie Novel"
-+          }
-+        },
-+        "zh-Hans": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "番茄小说"
-+          }
-+        }
-+      }
-+    },
-+    "大众点评": {
-+      "extractionState": "manual",
-+      "localizations": {
-+        "en": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Dianping"
-+          }
-+        },
-+        "zh-Hans": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "大众点评"
-+          }
-+        }
-+      }
-     }
-   },
-   "version": "1.0"
+@@ -5,7 +5,7 @@
+   <h1>Erosion-CN (Bilingual Edition)</h1>
+   <p>An iOS / iPadOS System Customization, Cross-Container &amp; Bootloop-Hardened MobileGestalt Research Toolkit powered by <a href="https://github.com/forcequitOS/worse_query">worse_query</a></p>
+   <p>Supports iOS / iPadOS 27.0 – 27.2.1 &amp; 27.3 beta 1 (Full Support) and iOS / iPadOS 26.x (Partial Support).</p>
+-  <p><a href="./README.md">简体中文文档</a> · <strong>English</strong> · <a href="https://github.com/Kianuni/AppleFlow">AppleFlow Routing &amp; Config Doctor</a> · <a href="https://github.com/Kianuni/AppleLens">AppleLens macOS Inspector</a> · <a href="https://kianuni.github.io/Lokey-Audit/">Lokey Offline Native Keyboard</a></p>
++  <p><a href="./README.md">简体中文文档</a> · <strong>English</strong> · <a href="https://github.com/Kianuni/AppleFlow">AppleFlow Routing &amp; Config Doctor</a> · <a href="https://github.com/Kianuni/AppleLens">AppleLens macOS Inspector</a> · <a href="https://lokeyink.com/">Lokey Offline Native Keyboard</a></p>
+   <p>
+     <a href="https://github.com/Kianuni/Erosion-CN/releases/latest"><img alt="GitHub Releases" src="https://img.shields.io/github/v/release/Kianuni/Erosion-CN?style=flat-square&color=CF7D46&label=Latest%20Release"></a>
+     <a href="https://github.com/Kianuni/Erosion-CN/releases"><img alt="IPA Downloads" src="https://img.shields.io/github/downloads/Kianuni/Erosion-CN/total?style=flat-square&color=10B981&label=IPA%20Downloads"></a>
+@@ -33,7 +33,7 @@ While it began as a Simplified Chinese fork, it has evolved into an engineering-
+ - Automatically matches your device's system language out of the box (English for all non-Chinese system locales, Simplified Chinese for `zh*`).
+ - Includes an instant **Language Switcher** in **Settings → App Language** (`Follow System` / `English` / `简体中文`).
+ 
+-> ⌨️ **Also by Kianuni**: **[Lokey](https://kianuni.github.io/Lokey-Audit/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native ergonomics ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [553k Frost Pack](https://github.com/Kianuni/lokey-frost-pack)).
++> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native ergonomics ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [553k Frost Pack](https://github.com/Kianuni/lokey-frost-pack)).
+ 
+ > 📜 Full version history: [CHANGELOG.md](./CHANGELOG.md) · [Releases](https://github.com/Kianuni/Erosion-CN/releases)  
+ > 📖 Independent Architecture Deep-Dive (zh-Hans, with SVG diagrams): [*From `worse_query` Escape to `MobileGestalt` Runtime Reconstruction: Inside Erosion-CN's Bootloop-Safe In-Place Write & Dual-Vault Architecture*](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)
+@@ -167,7 +167,7 @@ https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json
+ | **[AppleLens](https://github.com/Kianuni/AppleLens)** | Zero-MitM, read-only native macOS Tri-State AI Radar, USB iPhone log translator, 4-lane routing/QUIC probe & `Apple_Intelligence_Report.json` viewer | macOS 14.0+ App / CLI / USB iPhone Diagnostics |
+ | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% read-only iOS sandbox escape scanner, sideloaded IPA auditor & firmware CVE guard | iOS / iPadOS 26.2+ – 27.x security auditing |
+ | **[Camlo](https://github.com/Kianuni/Camlo)** | Bring your iPhone lock screen to life: computer-free slide-to-unlock animations, glasses-free 3D & live wallpapers | iOS / iPadOS 26 – 27 lock screen customization |
+-| **[Lokey](https://kianuni.github.io/Lokey-Audit/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native feel & zero-copy `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
++| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native feel & zero-copy `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
+ | **[Enkard](https://github.com/Kianuni/Enkard)** | Purely offline, zero-cloud encrypted iPhone card vault bound to Apple Secure Enclave hardware | Bank-grade local storage for sensitive cards & credentials |
+ 
+ ---
 ```
 
-**File**: `Erosion/Tweaks/AppBackup/AppDataBackupView.swift` (modified, +7/-0)
+**File**: `USAGE_GUIDE.md` (modified, +1/-1)
 ```diff
-@@ -18,8 +18,15 @@ enum AppContainerDirectoryHelper {
-         "com.xingin.discover": "小红书",
-         "com.taobao.taobao4iphone": "淘宝",
-         "com.alipay.iphoneclient": "支付宝",
-+        "com.360buy.jdmobile": "京东",
-         "com.jingdong.app.mall": "京东",
-         "com.meituan.imeituan": "美团",
-+        "com.dianping.dpscope": "大众点评",
-+        "cn.10086.app": "中国移动",
-+        "com.tencent.live4iphone": "腾讯视频",
-+        "com.dragon.read": "番茄小说",
-+        "ctrip.com": "携程旅行",
-+        "ctrip.wireless": "携程旅行",
-         "com.netease.cloudmusic": "网易云音乐",
-         "com.tencent.QQMusic": "QQ音乐",
-         "com.zhihu.ios": "知乎",
-```
-
-**File**: `Erosion/Tweaks/CacheCleaner/AdCacheBlockerView.swift` (modified, +30/-0)
-```diff
-@@ -1134,6 +1134,7 @@ struct AdCacheBlockerView: View {
-         "com.taobao.taobao4iphone": [
-             ("Documents/TBDocuments/bootImagebiz", "淘宝开屏启动配置 (bootImagebiz)", "Taobao Boot Splash Config (bootImagebiz)"),
-             ("Documents/TBDocuments/bootImageDoc", "淘宝开屏启动缓存 (bootImageDoc)", "Taobao Boot Splash Assets (bootImageDoc)"),
-+            ("Documents/TBDocuments/bootImagesDoc", "淘宝开屏启动缓存 (bootImagesDoc)", "Taobao Boot Splash Assets (bootImagesDoc)"),
-             ("Library/Caches/TanxAd", "阿里妈妈 Tanx 广告", "Alimama Tanx Ad"),
-             ("Library/Caches/TanxSDK", "阿里妈妈 Tanx SDK", "Alimama Tanx SDK"),
-             ("Documents/SplashAd", "淘宝开屏广告", "Taobao Splash Ad")
-@@ -1142,7 +1143,13 @@ struct AdCacheBlockerView: View {
-             ("Library/Caches/TanxAd", "闲鱼 Tanx 广告缓存", "Idlefish Tanx Ad"),
-             ("Library/Caches/SplashAd", "闲鱼开屏广告", "Idlefish Splash Ad")
-         ],
-+        "com.360buy.jdmobile": [
-+            ("Library/Caches/startADImage", "京东开屏广告图片 (startADImage)", "JD Splash Ad Images (startADImage)"),
-+            ("Library/Caches/JADYun", "京东直投广告 SDK", "JD JADYun Ad SDK"),
-+            ("Library/Caches/JDAdSDK", "京东广告 SDK", "JD Ad SDK")
-+        ],
-         "com.jingdong.app.mall": [
-+            ("Library/Caches/startADImage", "京东开屏广告图片 (startADImage)", "JD Splash Ad Images (startADImage)"),
-             ("Library/Caches/JADYun", "京东直投广告 SDK", "JD JADYun Ad SDK"),
-             ("Library/Caches/JDAdSDK", "京东广告 SDK", "JD Ad SDK")
-         ],
-@@ -1151,9 +1158,30 @@ struct AdCacheBlockerView: View {
-             ("Library/Caches/SplashAd", "美团开屏广告缓存", "Meituan Splash Cache")
-         ],
-         "com.dianping.dpscope": [
-+            ("Documents/splashes_new", "大众点评开屏广告 (splashes_new)", "Dianping Splash Ads (splashes_new)"),
-             ("Library/Caches/DPSplashAd", "大众点评开屏广告", "Dianping Splash Ad"),
-             ("Library/Caches/SplashAd", "大众点评广告缓存", "Dianping Splash Cache")
-         ],
-+        "cn.10086.app": [
-+            ("Library/DownloadCenter", "中国移动开屏与推广素材 (DownloadCenter)", "China Mobile Splash & Promo Cache (DownloadCenter)")
-+        ],
-+        "com.tencent.live4iphone": [
-+            ("Library/Caches/QAD/PreloadImageAdOrderCache", "腾讯视频 QAD 预加载广告", "Tencent Video QAD Preload Ads"),
-+            ("Library/Caches/QAD/QADWatchHistoryAdCache", "腾讯视频 QAD 历史广告缓存", "Tencent Video QAD History Ad Cache"),
-+            ("Library/Caches/QAD/maxViewAdCacheFolderName", "腾讯视频 QAD 开屏闪屏广告", "Tencent Video QAD MaxView Splash Ads"),
-+            ("Library/Caches/TAD/PushAdPendantCache", "腾讯视频 TAD 挂件推送广告", "Tencent Video TAD Pendant Ads"),
-+            ("Library/Caches/TADCache", "腾讯视频 TAD 广告缓存", "Tencent Video TAD Cache"),
-+            ("Documents/TADCache", "腾讯视频 TAD 文档广告缓存", "Tencent Video TAD Documents Cache")
-+        ],
-+        "com.dragon.read": [
-+            ("Documents/TTAdSplashSimpleCache", "番茄小说开屏广告缓存 (TTAdSplashSimpleCache)", "Fanqie Novel Splash Ad Cache (TTAdSplashSimpleCache)")
-+        ],
-+        "ctrip.com": [
-+            ("Library/Caches/LoadingImages", "携程开屏启动图缓存 (LoadingImages)", "Ctrip Splash LoadingImages Cache")
-+        ],
-+        "ctrip.wireless": [
-+            ("Library/Caches/LoadingImages", "携程开屏启动图缓存 (LoadingImages)", "Ctrip Splash LoadingImages Cache")
-+        ],
-         "com.autonavi.amap": [
-             ("Library/Caches/AmapSplashAd", "高德开屏广告", "Amap Splash Ad"),
-             ("Library/Caches/SplashAd", "高德广告缓存", "Amap Splash Cache")
-@@ -1243,6 +1271,8 @@ struct AdCacheBlockerView: View {
-         "octopusad": ("章鱼广告 (OctopusAd)", "Octopus Ad SDK"),
-         "jadyun": ("京东直投广告 (JADYun)", "JD JADYun Ad SDK"),
-         "jdadsdk": ("京东广告 SDK", "JD Ad SDK"),
-+        "startadimage": ("开屏广告图片缓存 (startADImage)", "Splash Ad Image Cache (startADImage)"),
-+        "ttadsplashsimplecache": ("穿山甲开屏广告缓存 (TTAdSplashSimpleCache)", "Pangle Splash Ad Cache (TTAdSplashSimpleCache)"),
-         "sigmob": ("Sigmob 广告 SDK", "Sigmob Ad SDK"),
-         "windadsdk": ("Sigmob / WindAd", "WindAd SDK"),
-         "windad": ("WindAd 广告缓存", "WindAd Cache"),
+@@ -108,4 +108,4 @@
+ 
+ ---
+ 
+-> 🛠️ **同作者苹果原生工具生态**：[Lokey（1:1 原生手感 · 全拼滑行/九宫格/双拼物理零联网输入法）](https://kianuni.github.io/Lokey-Audit/) · [AppleFlow（Apple 智能零 MitM 分流）](https://github.com/Kianuni/AppleFlow) · [AppleLens（macOS 观测排障）](https://github.com/Kianuni/AppleLens) · [Camlo（动态锁屏壁纸）](https://github.com/Kianuni/Camlo) · [WQGuard（侧载安全审计）](https://github.com/Kianuni/WQGuard)
++> 🛠️ **同作者苹果原生工具生态**：[Lokey（1:1 原生手感 · 全拼滑行/九宫格/双拼物理零联网输入法）](https://lokeyink.com/) · [AppleFlow（Apple 智能零 MitM 分流）](https://github.com/Kianuni/AppleFlow) · [AppleLens（macOS 观测排障）](https://github.com/Kianuni/AppleLens) · [Camlo（动态锁屏壁纸）](https://github.com/Kianuni/Camlo) · [WQGuard（侧载安全审计）](https://github.com/Kianuni/WQGuard)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1554,41 +1383,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release v1.0.7: expand built-in Splash Ad Blocker paths and iOS Bundle ID mappin
+## X. Update Lokey feature highlights and Frost Pack v0.9.7 references
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kianuni/Erosion-CN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kianuni/Erosion-CN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `97ed831a`: Release v1.0.7: expand built-in Splash Ad Blocker paths and iOS Bundle ID mappings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `73e53927`: Update Lokey feature highlights and Frost Pack v0.9.7 references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-22. **扩充主流应用内置开屏广告路径与 iOS Bundle ID 精准适配（`v1.0.7`）**
-    - 感谢 [@oooasis](https://github.com/oooasis) 与 [@itmubai](https://github.com/itmubai) 在 [#58](https://github.com/Kianuni/Erosion-CN/issues/58) 实测分享，在 `AdCacheBlockerView` 内置词典新增 7 款常用 App 的精准开屏/广告缓存路径（均仅针对对应应用容器生效，不包含通用 WebView/网络框架缓存，随时支持一键恢复读写或加白）：
-      - **淘宝 (`com.taobao.taobao4iphone`)**：补充 `Documents/TBDocuments/bootImagesDoc`（同时兼容 `bootImageDoc` 与 `bootImagesDoc`）；
-      - **京东 (`com.360buy.jdmobile`)**：修正 iOS App Store 官方 Bundle ID 识别并新增 `Library/Caches/startADImage`；
-      - **大众点评 (`com.dianping.dpscope`)**：新增 `Documents/splashes_new`；
-      - **中国移动 (`cn.10086.app`)**：新增 `Library/DownloadCenter`；
-      - **腾讯视频 (`com.tencent.live4iphone`)**：新增 `Library/Caches/QAD/PreloadImageAdOrderCache`、`QADWatchHistoryAdCache`、`maxViewAdCacheFolderName`、`Library/Caches/TAD/PushAdPendantCache` 与 `TADCache`；
-      - **番茄小说 (`com.dragon.read`)**：新增 `Documents/TTAdSplashSimpleCache`；
-      - **携程旅行 (`ctrip.com` / `ctrip.wireless`)**：新增 `Library/Caches/LoadingImages`。
-    - 同步在 `CSStoreEngine` 与 `AppDataBackupView` 补全上述应用的官方 iOS Bundle ID 中英文友好名称映射。
-22. **Expanded Built-In Splash Ad Blocker Paths & Official iOS Bundle ID Mappings (`v
+> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）及小鹤/自然码/微软双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.4 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
+| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.3 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
+| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `97ed831a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `73e53927` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

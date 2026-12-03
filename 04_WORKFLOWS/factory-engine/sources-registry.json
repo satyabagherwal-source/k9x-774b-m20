@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T15:36:11.734Z",
-    "lastVerified": "2026-12-03T15:36:11.734Z",
+    "lastChecked": "2026-12-03T15:47:06.058Z",
+    "lastVerified": "2026-12-03T15:47:06.058Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -108,22 +108,21 @@
     "lastVerified": "2026-12-03T03:01:46.044Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T15:00:47.685Z",
-    "lastVerified": "2026-12-03T15:00:47.685Z",
+    "lastChecked": "2026-12-03T15:47:00.844Z",
+    "lastVerified": "2026-12-03T15:47:00.844Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "1465e15e57f0c33deebd8a2bcafd206157876f8b95799ac701746c94e69d7eb5",
+    "contentHash": "53ef0b2d875160d7b4a4a7d7d8316ae88f8653d84def4c08a20b36483aa73a2f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1300ae47"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -2175,22 +2174,21 @@
     "lastVerified": "2026-12-03T04:54:06.171Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T10:46:13.509Z",
-    "lastVerified": "2026-12-03T10:46:13.509Z",
+    "lastChecked": "2026-12-03T15:46:55.004Z",
+    "lastVerified": "2026-12-03T15:46:55.004Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "a8ab84d363ae9ce5c0e86d86eeabe09ee61d13f7b024060cfa342727dc780120",
+    "contentHash": "09930ba5988b6146c65108275a810695cccb8a470549c2c31746c144ef05d81c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d142eb6f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -4716,9 +4714,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-02T19:02:03.784Z",
+    "lastChecked": "2026-12-03T15:46:52.299Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-02T19:02:03.784Z"
+    "lastVerified": "2026-12-03T15:46:52.299Z"
   },
   "gary23w-f-ck_data_brokers": {
     "name": "gary23w/f-ck_data_brokers",
@@ -5715,9 +5713,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-02T20:27:10.043Z",
+    "lastChecked": "2026-12-03T15:46:47.124Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-02T20:27:10.043Z"
+    "lastVerified": "2026-12-03T15:46:47.124Z"
   },
   "yugabyte-yugabyte-db": {
     "name": "yugabyte/yugabyte-db",
@@ -8892,14 +8890,14 @@
     "officialUrl": "https://github.com/indexable-inc/blaze",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T13:24:20.928Z",
-    "lastVerified": "2026-12-02T13:24:20.928Z",
+    "lastChecked": "2026-12-03T15:46:47.366Z",
+    "lastVerified": "2026-12-03T15:46:47.366Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "7bf409dea15a29e9ad03005c5157b280bcf010deff6f3b58ab5c7ab8328cee21",
+    "contentHash": "d8e0c2b6c85181d777551e626dd37b861fdf46198e1380fa7fd7a6ffdbca786e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11991,6 +11989,40 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yazinsai-openoats",
     "contentHash": "46afb2ed22d954635a17b03e36eeb4a6ea7273ce815e1590fea498cdb9e98b58",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-z_image_turbo": {
+    "name": "Comfy-Org/Z-Image-Turbo",
+    "officialUrl": "https://huggingface.co/Comfy-Org/z_image_turbo",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T15:46:42.341Z",
+    "lastVerified": "2026-12-03T15:46:42.341Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-z_image_turbo",
+    "contentHash": "221b37bedcd7d08ae617bddb3f4fe3c660e0ad59ffe5b3f3a01bc4fbd3d98289",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kianuni-erosion-cn": {
+    "name": "Kianuni/Erosion-CN",
+    "officialUrl": "https://github.com/Kianuni/Erosion-CN",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-03T15:46:48.932Z",
+    "lastVerified": "2026-12-03T15:46:48.932Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kianuni-erosion-cn",
+    "contentHash": "32b3a235eb7a4e4e9092bda912175e1d5c404b2bd1285f218498da3c27f16814",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,

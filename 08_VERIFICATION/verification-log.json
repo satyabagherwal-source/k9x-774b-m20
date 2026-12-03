@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-L7X4",
-    "timestamp": "2026-12-02T01:40:21.976Z",
-    "repository": "openai-community/gpt2",
-    "learningId": "learn-huggingface-openai-community-gpt2",
-    "contentHash": "2e7a4c2c31fac3af35670e3459c052d3539c2c249b7267ea96f62c6eba794219",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-L9F4",
-    "timestamp": "2026-12-02T01:40:23.920Z",
-    "repository": "nezhahq/nezha",
-    "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "27106da10acd9bb64e2643b8dab42c4e196fda93627e1d0e77fffa68655f46e7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-LM1E",
-    "timestamp": "2026-12-02T01:40:40.274Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a26c53cbf3511aa02d8c7ea7c7494eaa9512edf5f933ad072206cea12a194162",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-LM1W",
-    "timestamp": "2026-12-02T01:40:40.292Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "9418f6ceec389e9447dd199b24e68a9c38d1bd6f0f9d0da0354230bc45f1e567",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-YDF7",
-    "timestamp": "2026-12-02T01:50:35.635Z",
-    "repository": "Qwen/Qwen3-VL-8B-Instruct",
-    "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-    "contentHash": "7cc7a986df1d41eb74192c09495066d7906bc10a8e4586e6398e964354f9b126",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-YEYU",
     "timestamp": "2026-12-02T01:50:37.638Z",
     "repository": "u-root/u-root",
@@ -7490,6 +7415,81 @@
     "repository": "slatedb/slatedb",
     "learningId": "learn-github-slatedb-slatedb",
     "contentHash": "37919053adf4aff5f5cd547f7c13e0c9bc8fae5d85f52bb8c87c9dc10e64e501",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-9HNG",
+    "timestamp": "2026-12-03T15:46:43.228Z",
+    "repository": "Comfy-Org/Z-Image-Turbo",
+    "learningId": "learn-huggingface-comfy-org-z_image_turbo",
+    "contentHash": "221b37bedcd7d08ae617bddb3f4fe3c660e0ad59ffe5b3f3a01bc4fbd3d98289",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-9LZ5",
+    "timestamp": "2026-12-03T15:46:48.833Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "d8e0c2b6c85181d777551e626dd37b861fdf46198e1380fa7fd7a6ffdbca786e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-9NDG",
+    "timestamp": "2026-12-03T15:46:50.644Z",
+    "repository": "Kianuni/Erosion-CN",
+    "learningId": "learn-github-kianuni-erosion-cn",
+    "contentHash": "32b3a235eb7a4e4e9092bda912175e1d5c404b2bd1285f218498da3c27f16814",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-9RJ0",
+    "timestamp": "2026-12-03T15:46:56.028Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "09930ba5988b6146c65108275a810695cccb8a470549c2c31746c144ef05d81c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-9WEH",
+    "timestamp": "2026-12-03T15:47:02.345Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "53ef0b2d875160d7b4a4a7d7d8316ae88f8653d84def4c08a20b36483aa73a2f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

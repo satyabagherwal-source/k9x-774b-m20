@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T15:36:08.191Z",
+  "last_updated": "2026-12-03T15:47:02.360Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "87943501a464cef5abe0730ab8d7bf751337c3d52a687b1ea00ea7076d8e86e5",
-      "verified_at": "2026-12-03T07:45:38.607Z",
+      "content_hash": "09930ba5988b6146c65108275a810695cccb8a470549c2c31746c144ef05d81c",
+      "verified_at": "2026-12-03T15:46:56.041Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:45:38.607Z"
+      "last_updated": "2026-12-03T15:46:56.041Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "1465e15e57f0c33deebd8a2bcafd206157876f8b95799ac701746c94e69d7eb5",
-      "verified_at": "2026-12-02T15:08:33.119Z",
+      "content_hash": "53ef0b2d875160d7b4a4a7d7d8316ae88f8653d84def4c08a20b36483aa73a2f",
+      "verified_at": "2026-12-03T15:47:02.359Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T15:08:33.119Z"
+      "last_updated": "2026-12-03T15:47:02.359Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -15845,15 +15845,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
-      "content_hash": "8d64c87636ecca37e76ce7ac5e8847a75717804e9d96c127472bcba5d5dfc413",
-      "verified_at": "2026-11-28T21:39:07.163Z",
+      "learning_id": "learn-huggingface-comfy-org-z_image_turbo",
+      "content_hash": "221b37bedcd7d08ae617bddb3f4fe3c660e0ad59ffe5b3f3a01bc4fbd3d98289",
+      "verified_at": "2026-12-03T15:46:43.242Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:39:07.163Z"
+      "last_updated": "2026-12-03T15:46:43.242Z"
     },
     "unsloth/flint-GGUF": {
       "repository": "unsloth/flint-GGUF",
@@ -19611,14 +19611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kianuni-erosion-cn",
-      "content_hash": "ce887e46e49efcd39562e6fda0adde9d84d7cc9ba4958bf5de6b46f913f979a3",
-      "verified_at": "2026-11-25T23:59:17.571Z",
+      "content_hash": "32b3a235eb7a4e4e9092bda912175e1d5c404b2bd1285f218498da3c27f16814",
+      "verified_at": "2026-12-03T15:46:50.658Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T23:59:17.571Z"
+      "last_updated": "2026-12-03T15:46:50.658Z"
     },
     "tencent/Hy4": {
       "repository": "tencent/Hy4",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "7bf409dea15a29e9ad03005c5157b280bcf010deff6f3b58ab5c7ab8328cee21",
-      "verified_at": "2026-12-02T13:24:22.334Z",
+      "content_hash": "d8e0c2b6c85181d777551e626dd37b861fdf46198e1380fa7fd7a6ffdbca786e",
+      "verified_at": "2026-12-03T15:46:48.847Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T13:24:22.334Z"
+      "last_updated": "2026-12-03T15:46:48.847Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",

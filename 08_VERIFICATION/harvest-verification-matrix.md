@@ -15711,3 +15711,8 @@
 | `CYCLE-20261203-VS34` | `2026-12-03T15:36:03.568Z` | `Checkmarx/kics` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12038` | Yes (`24be4cff...`) |
 | `CYCLE-20261203-VVN4` | `2026-12-03T15:36:08.176Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12039` | Yes (`37919053...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T15:36:47.979Z` | `checkmarx-kics` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-64AEA0A4` [Domain F] | Yes (`2dc18d41...`) |
+| `CYCLE-20261203-9HNG` | `2026-12-03T15:46:43.228Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md` | Yes (`221b37be...`) |
+| `CYCLE-20261203-9LZ5` | `2026-12-03T15:46:48.833Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12040` | Yes (`d8e0c2b6...`) |
+| `CYCLE-20261203-9NDG` | `2026-12-03T15:46:50.644Z` | `Kianuni/Erosion-CN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12041` | Yes (`32b3a235...`) |
+| `CYCLE-20261203-9RJ0` | `2026-12-03T15:46:56.028Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`09930ba5...`) |
+| `CYCLE-20261203-9WEH` | `2026-12-03T15:47:02.345Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12042` | Yes (`53ef0b2d...`) |

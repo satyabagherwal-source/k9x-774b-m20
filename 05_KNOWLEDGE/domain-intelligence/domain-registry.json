@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T15:36:49.819Z",
+  "last_updated": "2026-12-03T15:47:12.303Z",
   "total_records": 3242,
   "domains": {
     "A": {
@@ -9346,10 +9346,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "8abf3775beb9d0f015e0e4d1fc8eb53a9c692db2d9c99e95233d73a46fab50c2",
-      "created_at": "2026-12-03T07:45:39.159Z"
+      "content_hash": "d138cb9c9f96372259b66816e017ed34f3ede5036ebb0df65fe091dab81038f2",
+      "created_at": "2026-12-03T15:46:56.663Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -13299,8 +13299,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "cae64dbeefd37b7b22ec2c284243760e96208ad73628f7f503cc9bee2c9a1cab",
-      "created_at": "2026-12-02T14:23:58.319Z"
+      "content_hash": "eeeda71becf9b69b4e667bb6e066a9d9d065672f1880dd87f4ef9d4a078cbc8d",
+      "created_at": "2026-12-03T15:47:02.943Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -28854,10 +28854,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "content_hash": "e1386644b0e20fcb052f4e4e5b8dce1d0c5a9e62e291bee40d47dbd8f00e87da",
-      "created_at": "2026-11-28T21:39:07.448Z"
+      "content_hash": "7e8c07a3ee3e984b030d1b8b057ceb833079e4d28788bb601533d31d2a1b5dab",
+      "created_at": "2026-12-03T15:46:43.551Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari",
@@ -28865,8 +28865,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
-      "content_hash": "a5e156903e82e7daad6e14f1856bc5070e1587ea20b00c09768682d8edb923d2",
-      "created_at": "2026-11-28T21:39:26.835Z"
+      "content_hash": "27fb00d4a0121ae28d15d72e1a81d16923a2c13920cbb461b13a0476aac4e458",
+      "created_at": "2026-12-03T15:47:08.356Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv",
@@ -43459,8 +43459,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "fd6b50437324d88063515db31edcbec3b73285eae1a61a465dd8fbe974ed8c27",
-      "created_at": "2026-12-02T13:24:22.826Z"
+      "content_hash": "ee09771d1ab3a6d8635128250abf479d7419a4033148d7fd095e2e6fb0eec9e3",
+      "created_at": "2026-12-03T15:46:49.536Z"
     },
     "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants",
@@ -43468,8 +43468,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-learnings-quality-verification-intelligence-indexable-inc-bl.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "be039afaa326743cecd98b22978a86c928e6af0b5c545bff73bd94c4d6bea228",
-      "created_at": "2026-12-02T13:24:32.621Z"
+      "content_hash": "c34e752504240f401e6d4f0be54e994f40f7bb065af6f2c790e98b81a8a79351",
+      "created_at": "2026-12-03T15:47:07.201Z"
     },
     "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants",
@@ -45911,8 +45911,8 @@
       "title": "Architecture Intelligence: Kianuni/Erosion-CN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-architecture-intelligence-kianuni-erosion-cn-core-invariants.md",
       "repository": "Kianuni/Erosion-CN",
-      "content_hash": "b22a410492571da757386718c4c0d19a06caed7c26153155ce85adaf67faef33",
-      "created_at": "2026-11-25T23:59:18.129Z"
+      "content_hash": "1ab38e8a4db4cbc6b0ee0b1ceba22eb2f0d5d8380450ad3a46de6a1dccc9d053",
+      "created_at": "2026-12-03T15:46:51.255Z"
     },
     "DOM-D-760DF4AB": {
       "record_id": "DOM-D-760DF4AB",
@@ -45962,8 +45962,8 @@
       "title": "Architecture Intelligence: kianuni-erosion-cn-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-learnings-architecture-intelligence-kianuni-erosion-cn-learni.md",
       "repository": "kianuni-erosion-cn-learnings",
-      "content_hash": "b9a5195d365eb4bf274f92b1247fd6884c676942cf836cd257e585ea6bacbd80",
-      "created_at": "2026-11-26T00:00:05.521Z"
+      "content_hash": "b5cd3705b318073764cc7af18e45717bc1b87eb14f8d98489d7e2f6748b91a0e",
+      "created_at": "2026-12-03T15:47:12.303Z"
     },
     "domain_intelligence-content-information-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-databendlabs-databend-core-invariants",

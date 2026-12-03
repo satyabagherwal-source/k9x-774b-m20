@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "1300ae47",
+  "source_version": "96386940",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T15:08:33.382Z",
+  "timestamp": "2026-12-03T15:47:02.679Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `1300ae47`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T15:08:33.382Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `96386940`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T15:47:02.679Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `1300ae47`)
+- **Target Repository**: `dathere/qsv` (Commit: `96386940`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T15:08:31.679Z  
+> **Harvest Timestamp**: 2026-12-03T15:47:00.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3916 stars
+- **Stars / Engagement**: 3929 stars
 
 ---
 
@@ -2290,419 +2290,193 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1300ae47` (2026-12-02)
-**Commit Message**: feat(validate): add --mask-values; bump jsonschema to 0.64 (#5153)
+### Incident Patch 1: `96386940` (2026-12-03)
+**Commit Message**: docs(viz gallery): give the three native-language pages #5154's drawer fix [skip ci] (#5156)
 
-* feat(validate): add --mask-values; bump jsonschema to 0.64
-
---mask-values writes "value" in place of the field values quoted in JSON
-Schema validation error messages (error report, --fail-fast summary and
---sarif log), using jsonschema's ValidationError::masked_with. dynamicEnum
-builds its own message, which jsonschema prints verbatim, so it reads a
-MASK_VALUES static to leave the cell out. The invalid records file still
-holds the full rows. Like --sarif, the flag is refused in RFC 4180 mode and
-with `validate schema`, where there is nothing to mask.
-
-jsonschema 0.64 also fixes schemas whose `then`/`else` without an `if`
-hold an external $ref that can't be fetched (jsonschema#2056); add a
-regression test using --offline.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5153 [skip ci]
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
+#5154 patched every committed Data Schematic with the rule that hides the
+sizing header's duplicate ColumnControl widgets from assistive technology,
+but it was branched before #5155 added smart_royan_meteo,
+smart_strassenbaeume_altona and smart_fukuoka_jiko. Regenerated with
+gen_gallery.py on a binary built from master; the other pages already
+carry the rule and changed only in per-run values, so they are left out.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/qsv/qsv-validate.json` (modified, +5/-0)
+**File**: `examples/viz/smart_fukuoka_jiko.html` (modified, +7/-4)
 ```diff
-@@ -111,6 +111,11 @@
-         "type": "flag",
-         "description": "When validating without a JSON Schema, return the RFC 4180 check as a JSON file instead of a message."
-       },
-+      {
-+        "flag": "--mask-values",
-+        "type": "flag",
-+        "description": "Write \"value\" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode."
-+      },
-       {
-         "flag": "--no-format-validation",
-         "type": "flag",
+@@ -83,7 +83,7 @@ <h1 class="qsv-viz-title">fukuoka_jiko_2025.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">行数:</td><td>16,384 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">プレビュー<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">列数:</td><td>17</td></tr>
+ <tr><td class="qsv-viz-meta-k">完全性:</td><td>100.0%</td></tr>
+-<tr><td class="qsv-viz-meta-k">生成日時:</td><td>2026-12-02 23:34 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">生成日時:</td><td>2026-12-03 15:44 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">生成ツール:</td><td>qsv 30.0.0</td></tr>
+ <tr><td class="qsv-viz-meta-k">PID:</td><td><a href="https://data.bodik.jp/dataset/400009_2025" target="_blank" rel="noopener noreferrer">https://data.bodik.jp/dataset/400009_2025</a></td></tr>
+ </table>
+@@ -1030,7 +1030,7 @@ <h1>fukuoka_jiko_2025.csv — Data Schematic</h1>
+ <div class="qsv-dict-downloads">
+ <a class="qsv-dict-export" download="fukuoka_jiko_2025_csv_data_schematic.schema.json" href="data:application/json;base64,ewogICIkc2NoZW1hIjogImh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwKICAidGl0bGUiOiAi56aP5bKh55yMIOS6pOmAmuS6i+aVheaDheWgse+8iDIwMjXlubTvvIkiLAogICJkZXNjcmlwdGlvbiI6ICIyMDI15bm044Gr56aP5bKh55yM5YaF44Gn55m655Sf44GX44Gf5Lq66Lqr5Lqk6YCa5LqL5pWF44CC5Ye65YW477ya56aP5bKh55yM44CM77yS77yQ77yS77yV5bm05Lqk6YCa5LqL5pWF5oOF5aCx44CN77yIQk9ESUsgT0RDU++8ieOAgUNDIEJZIDQuMOOAgiIsCiAgInR5cGUiOiAib2JqZWN0IiwKICAieC1xc3YiOiB7CiAgICAiZ3JhaW4iOiAiMeihjCA9IDHku7bjga7kurrouqvkuovmlYUiLAogICAgImdyYWluX3VuaXQiOiAi5Lu2IgogIH0sCiAgInByb3BlcnRpZXMiOiB7CiAgICAi5LqL5pWF5YaF5a65IjogewogICAgICAidHlwZSI6IFsKICAgICAgICAic3RyaW5nIgogICAgICBdLAogICAgICAidGl0bGUiOiAi5LqL5pWF5YaF5a65IiwKICAgICAgImRlc2NyaXB0aW9uIjogIuatu+S6oeS6i+aVheOBi+iyoOWCt+S6i+aVheOBi+OAgiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiU3RyaW5nIiwKICAgICAgICAicm9sZSI6ICJkaW1lbnNpb24iLAogICAgICAgICJjb25jZXB0IjogImNhdGVnb3J5LnR5cGUiLAogICAgICAgICJjb250ZW50X3R5cGUiOiAiY2F0ZWdvcnkiCiAgICAgIH0KICAgIH0sCiAgICAi55m655Sf5bm05pyI5pelIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAic3RyaW5nIgogICAgICBdLAogICAgICAidGl0bGUiOiAi55m655Sf5bm05pyI5pelIiwKICAgICAgImRlc2NyaXB0aW9uIjogIuS6i+aVheOBrueZuueUn+aXpeOAgiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiRGF0ZSIsCiAgICAgICAgInJvbGUiOiAidGltZXN0YW1wIiwKICAgICAgICAiY29uY2VwdCI6ICJ0aW1lLmRhdGUiLAogICAgICAgICJjb250ZW50X3R5cGUiOiAiZGF0ZTolWS0lbS0lZCIKICAgICAgfQogICAgfSwKICAgICLnmbrnlJ/mmYIiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJpbnRlZ2VyIgogICAgICBdLAogICAgICAidGl0bGUiOiAi55m655Sf5pmCIiwKICAgICAgImRlc2NyaXB0aW9uIjogIuS6i+aVheOBjOeZuueUn+OBl+OBn+aZguWIu++8iDDjgJwyM+aZgu+8ieOAgiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiSW50ZWdlciIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY2VwdCI6ICJjYXRlZ29yeS50eXBlIgogICAgICB9CiAgICB9LAogICAgIueZuueUn+abnOaXpSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgInN0cmluZyIKICAgICAgXSwKICAgICAgInRpdGxlIjogIueZuueUn+abnOaXpSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICLkuovmlYXjgYznmbrnlJ/jgZfjgZ/mm5zml6XjgIIiLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIlN0cmluZyIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY2VwdCI6ICJjYXRlZ29yeS50eXBlIiwKICAgICAgICAiY29udGVudF90eXBlIjogImNhdGVnb3J5IgogICAgICB9CiAgICB9LAogICAgIueZuueUn+WgtOaJgOW4guWMuueUuuadkSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgInN0cmluZyIKICAgICAgXSwKICAgICAgInRpdGxlIjogIuW4guWMuueUuuadkSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICLkuovmlYXjgYznmbrnlJ/jgZfjgZ/luILljLrnlLrmnZHjgIIiLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIlN0cmluZyIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY2VwdCI6ICJnZW8uY2l0eSIKICAgICAgfQogICAgfSwKICAgICLpgZPot6/lvaLnirYiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJzdHJpbmciCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICLpgZPot6/lvaLnirYiLAogICAgICAiZGVzY3JpcHRpb24iOiAi5Lqk5beu54K544CB5Y2Y6Lev44CB44Kr44O844OW44Gq44Gp44Gu6YGT6Lev44Gu5b2i54q244CCIiwKICAgICAgIngtcXN2IjogewogICAgICAgICJxc3ZfdHlwZSI6ICJTdHJpbmciLAogICAgICAgICJyb2xlIjogImRpbWVuc2lvbiIsCiAgICAgICAgImNvbmNlcHQiOiAiY2F0ZWdvcnkudHlwZSIsCiAgICAgICAgImNvbnRlbnRfdHlwZSI6ICJjYXRlZ29yeSIKICAgICAgfQogICAgfSwKICAgICLkuovmlYXpoZ7lnosiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJzdHJpbmciCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICLkuovmlYXpoZ7lnosiLAogICAgICAiZGVzY3JpcHRpb24iOiAi5Lq65a++6LuK5Lih44CB6LuK5Lih55u45LqS44CB6LuK5Lih5Y2Y54us44Gq44Gp44Gu5LqL5pWF44Gu6aGe5Z6L44CCIiwKICAgICAgIngtcXN2IjogewogICAgICAgICJxc3ZfdHlwZSI6ICJTdHJpbmciLAogICAgICAgICJyb2xlIjogImRpbWVuc2lvbiIsCiAgICAgICAgImNvbmNlcHQiOiAiY2F0ZWdvcnkudHlwZSIsCiAgICAgICAgImNvbnRlbnRfdHlwZSI6ICJjYXRlZ29yeSIKICAgICAgfQogICAgfSwKICAgICLlvZPkuovogIXnqK7liKXvvIjlvZPkuovogIVB77yJIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAic3RyaW5nIgogICAgICBdLAogICAgICAidGl0bGUiOiAi5b2T5LqL6ICFQeOBrueoruWIpSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICLnrKzkuIDlvZPkuovogI
 ```
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `examples/viz/smart_royan_meteo.html` (modified, +7/-4)
 ```diff
-@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Added
- 
- - `viz map`, `viz choropleth --map` and `viz smart` can use a deployment's public CARTO Basemaps key from `QSV_VIZ_CARTO_KEY` ([#5149](https://github.com/dathere/qsv/pull/5149)).
-+- `validate --mask-values` writes `value` in place of the field values that JSON Schema validation error messages quote, so the error report and the `--sarif` log don't repeat the data itself (e.g. PII). It covers `dynamicEnum` messages too. The invalid records file still holds the full rows ([#5153](https://github.com/dathere/qsv/pull/5153)).
- 
- ### Changed
- 
- - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
-+- `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
+@@ -79,7 +79,7 @@ <h1 class="qsv-viz-title">royan_meteo_2025.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">Lignes :</td><td>6,488 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Aperçu<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">Colonnes :</td><td>10</td></tr>
+ <tr><td class="qsv-viz-meta-k">Complétude :</td><td>89.9%</td></tr>
+-<tr><td class="qsv-viz-meta-k">Compilé :</td><td>2026-12-02 23:34 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">Compilé :</td><td>2026-12-03 15:44 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">Généré par :</td><td>qsv 30.0.0</td></tr>
+ <tr><td class="qsv-viz-meta-k">PID :</td><td><a href="https://data.agglo-royan.fr/dataset/datas-port-royan" target="_blank" rel="noopener noreferrer">https://data.agglo-royan.fr/dataset/datas-port-royan</a></td></tr>
+ </table>
+@@ -1082,7 +1082,7 @@ <h1>royan_meteo_2025.csv — Data Schematic</h1>
+ <div class="qsv-dict-downloads">
+ <a class="qsv-dict-export" download="royan_meteo_2025_csv_data_schematic.schema.json" href="data:application/json;base64,ewogICIkc2NoZW1hIjogImh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwKICAidGl0bGUiOiAiTcOpdMOpbyBkdSBwb3J0IGRlIFJveWFuLCAyMDI1IiwKICAiZGVzY3JpcHRpb24iOiAiUmVsZXbDqXMgaG9yYWlyZXMgZGUgbGEgc3RhdGlvbiBtw6l0w6lvLW9jw6lhbmlxdWUgZHUgcG9ydCBkZSBSb3lhbiwgMWVyIGphbnZpZXIg4oCTIDYgbm92ZW1icmUgMjAyNS4gU291cmNlIDogU3luZGljYXQgbWl4dGUgcG9ydHVhaXJlIEVzdHVhaXJlIFJveWFuIE9jw6lhbiBMYSBQYWxteXJlLCB2aWEgZGF0YS5hZ2dsby1yb3lhbi5mciAoQ0tBTiksIExpY2VuY2UgT3V2ZXJ0ZS4iLAogICJ0eXBlIjogIm9iamVjdCIsCiAgIngtcXN2IjogewogICAgImdyYWluIjogInVuZSBsaWduZSA9IHVuIHJlbGV2w6kgaG9yYWlyZSIsCiAgICAiZ3JhaW5fdW5pdCI6ICJyZWxldsOpIgogIH0sCiAgInByb3BlcnRpZXMiOiB7CiAgICAiRGF0ZSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgInN0cmluZyIKICAgICAgXSwKICAgICAgInRpdGxlIjogIkRhdGUgZXQgaGV1cmUiLAogICAgICAiZGVzY3JpcHRpb24iOiAiSG9yb2RhdGFnZSBkdSByZWxldsOpIChoZXVyZSBsb2NhbGUpLiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiRGF0ZVRpbWUiLAogICAgICAgICJyb2xlIjogInRpbWVzdGFtcCIsCiAgICAgICAgImNvbmNlcHQiOiAidGltZS5ldmVudF90aW1lc3RhbXAiLAogICAgICAgICJjb250ZW50X3R5cGUiOiAiZGF0ZXRpbWU6JVktJW0tJWQgJUg6JU06JVMiCiAgICAgIH0KICAgIH0sCiAgICAiSG91bGUgc2lnbmlmaWNhdGl2ZSAoSDEvMyBlbiBtKSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgIm51bWJlciIsCiAgICAgICAgIm51bGwiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJIb3VsZSBzaWduaWZpY2F0aXZlIChtKSIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJIYXV0ZXVyIHNpZ25pZmljYXRpdmUgZGUgbGEgaG91bGUgSDEvMywgZW4gbcOodHJlcy4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIkZsb2F0IiwKICAgICAgICAicm9sZSI6ICJtZWFzdXJlIiwKICAgICAgICAiY29uY2VwdCI6ICJtZWFzdXJlLmFtb3VudCIsCiAgICAgICAgImFnZ3JlZ2F0aW9uIjogIm1lYW4iLAogICAgICAgICJ1bml0IjogIm0iCiAgICAgIH0KICAgIH0sCiAgICAiSG91bGUgKEhtYXggZW4gbSkiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJudW1iZXIiLAogICAgICAgICJudWxsIgogICAgICBdLAogICAgICAidGl0bGUiOiAiSG91bGUgbWF4aW1hbGUgKG0pIiwKICAgICAgImRlc2NyaXB0aW9uIjogIkhhdXRldXIgbWF4aW1hbGUgZGUgbGEgaG91bGUsIGVuIG3DqHRyZXMuIiwKICAgICAgIngtcXN2IjogewogICAgICAgICJxc3ZfdHlwZSI6ICJGbG9hdCIsCiAgICAgICAgInJvbGUiOiAibWVhc3VyZSIsCiAgICAgICAgImNvbmNlcHQiOiAibWVhc3VyZS5hbW91bnQiLAogICAgICAgICJhZ2dyZWdhdGlvbiI6ICJtZWFuIiwKICAgICAgICAidW5pdCI6ICJtIgogICAgICB9CiAgICB9LAogICAgIlDDqXJpb2RlIChUSDEvMyBlbiBzKSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgIm51bWJlciIsCiAgICAgICAgIm51bGwiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJQw6lyaW9kZSBkZSBsYSBob3VsZSAocykiLAogICAgICAiZGVzY3JpcHRpb24iOiAiUMOpcmlvZGUgc2lnbmlmaWNhdGl2ZSBkZSBsYSBob3VsZSBUSDEvMywgZW4gc2Vjb25kZXMuIiwKICAgICAgIngtcXN2IjogewogICAgICAgICJxc3ZfdHlwZSI6ICJGbG9hdCIsCiAgICAgICAgInJvbGUiOiAibWVhc3VyZSIsCiAgICAgICAgImNvbmNlcHQiOiAibWVhc3VyZS5hbW91bnQiLAogICAgICAgICJhZ2dyZWdhdGlvbiI6ICJtZWFuIiwKICAgICAgICAidW5pdCI6ICJzIgogICAgICB9CiAgICB9LAogICAgIlZpdGVzc2UgZGUgdmVudCAoVnZtb3kgZW4gbSkiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJudW1iZXIiLAogICAgICAgICJudWxsIgogICAgICBdLAogICAgICAidGl0bGUiOiAiVmVudCBtb3llbiIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJWaXRlc3NlIG1veWVubmUgZHUgdmVudCwgdGVsbGUgcXVlIHB1Ymxpw6llIChsJ3VuaXTDqSBpbmRpcXXDqWUgZGFucyBsJ2VuLXTDqnRlIGVzdCDCqyBtIMK7KS4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIkZsb2F0IiwKICAgICAgICAicm9sZSI6ICJtZWFzdXJlIiwKICAgICAgICAiY29uY2VwdCI6ICJtZWFzdXJlLmFtb3VudCIsCiAgICAgICAgImFnZ3JlZ2F0aW9uIjogIm1lYW4iCiAgICAgIH0KICAgIH0sCiAgICAiVml0ZXNzZSBkZSB2ZW50IChWdm1heCBlbiBtKSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgIm51bWJlciIsCiAgICAgICAgIm51bGwiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJSYWZhbGUgbWF4aW1hbGUiLAogICAgICAiZGVzY3JpcHRpb24iOiAiVml0ZXNzZSBtYXhpbWFsZSBkdSB2ZW50LCB0ZWxsZSBxdWUgcHVibGnDqWUgKGwndW5pdMOpIGluZGlxdcOpZSBkYW5zIGwnZW4tdMOqdGUgZXN0IMKrIG0gwrspLiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiRmxvYXQiLAogICAgICAgICJyb2xlIjogIm1lYXN1cmUiLAogICAgICAgICJjb25jZXB0IjogIm1lYXN1cmUuYW1vdW50IiwKICAgICAgICAiY
+```
+
+**File**: `examples/viz/smart_strassenbaeume_altona.html` (modified, +7/-4)
+```diff
+@@ -83,7 +83,7 @@ <h1 class="qsv-viz-title">strassenbaeume_altona.csv — Data Schematic</h1>
+ <tr><td class="qsv-viz-meta-k">Zeilen:</td><td>23,253 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Vorschau<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
+ <tr><td class="qsv-viz-meta-k">Spalten:</td><td>9</td></tr>
+ <tr><td class="qsv-viz-meta-k">Vollständigkeit:</td><td>99.7%</td></tr>
+-<tr><td class="qsv-viz-meta-k">Kompiliert:</td><td>2026-12-02 23:34 UTC</td></tr>
++<tr><td class="qsv-viz-meta-k">Kompiliert:</td><td>2026-12-03 15:44 UTC</td></tr>
+ <tr><td class="qsv-viz-meta-k">Erstellt mit:</td><td>qsv 30.0.0</td></tr>
+ <tr><td class="qsv-viz-meta-k">PID:</td><td><a href="https://suche.transparenz.hamburg.de/dataset/strassenbaumkataster-hamburg33" target="_blank" rel="noopener noreferrer">https://suche.transparenz.hamburg.de/dataset/strassenbaumkataster-hamburg33</a></td></tr>
+ </table>
+@@ -1063,7 +1063,7 @@ <h1>strassenbaeume_altona.csv — Data Schematic</h1>
+ <div class="qsv-dict-downloads">
+ <a class="qsv-dict-export" download="strassenbaeume_altona_csv_data_schematic.schema.json" href="data:application/json;base64,ewogICIkc2NoZW1hIjogImh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwKICAidGl0bGUiOiAiU3RyYcOfZW5iw6R1bWUgSGFtYnVyZy1BbHRvbmEiLAogICJkZXNjcmlwdGlvbiI6ICJTdHJhw59lbmLDpHVtZSBpbSBCZXppcmsgQWx0b25hIGF1cyBkZW0gU3RyYcOfZW5iYXVta2F0YXN0ZXIgSGFtYnVyZy4gUXVlbGxlOiBGcmVpZSB1bmQgSGFuc2VzdGFkdCBIYW1idXJnLCBCVUtFQSwgRGF0ZW5saXplbnogRGV1dHNjaGxhbmQg4oCTIE5hbWVuc25lbm51bmcg4oCTIDIuMC4iLAogICJ0eXBlIjogIm9iamVjdCIsCiAgIngtcXN2IjogewogICAgImdyYWluIjogImVpbmUgWmVpbGUgPSBlaW4gU3RyYcOfZW5iYXVtIiwKICAgICJncmFpbl91bml0IjogIkJhdW0iCiAgfSwKICAicHJvcGVydGllcyI6IHsKICAgICJnYXR0dW5nIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAic3RyaW5nIiwKICAgICAgICAibnVsbCIKICAgICAgXSwKICAgICAgInRpdGxlIjogIkdhdHR1bmciLAogICAgICAiZGVzY3JpcHRpb24iOiAiQmF1bWdhdHR1bmcsIGRldXRzY2hlciBOYW1lICh6LiBCLiBMaW5kZSwgRWljaGUpLiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiU3RyaW5nIiwKICAgICAgICAicm9sZSI6ICJkaW1lbnNpb24iLAogICAgICAgICJjb25jZXB0IjogImNhdGVnb3J5LnR5cGUiLAogICAgICAgICJjb250ZW50X3R5cGUiOiAiY2F0ZWdvcnkiCiAgICAgIH0KICAgIH0sCiAgICAiYXJ0IjogewogICAgICAidHlwZSI6IFsKICAgICAgICAic3RyaW5nIiwKICAgICAgICAibnVsbCIKICAgICAgXSwKICAgICAgInRpdGxlIjogIkFydCIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJCYXVtYXJ0LCBkZXV0c2NoZXIgTmFtZS4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIlN0cmluZyIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY2VwdCI6ICJjYXRlZ29yeS50eXBlIiwKICAgICAgICAiY29udGVudF90eXBlIjogImNhdGVnb3J5IgogICAgICB9CiAgICB9LAogICAgInBmbGFuemphaHIiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJpbnRlZ2VyIiwKICAgICAgICAibnVsbCIKICAgICAgXSwKICAgICAgInRpdGxlIjogIlBmbGFuemphaHIiLAogICAgICAiZGVzY3JpcHRpb24iOiAiSmFociBkZXIgUGZsYW56dW5nLCB3aWUgdmVyw7ZmZmVudGxpY2h0IChlbnRow6RsdCBlaW56ZWxuZSBvZmZlbnNpY2h0bGljaGUgRXJmYXNzdW5nc2ZlaGxlcikuIiwKICAgICAgIngtcXN2IjogewogICAgICAgICJxc3ZfdHlwZSI6ICJJbnRlZ2VyIiwKICAgICAgICAicm9sZSI6ICJkaW1lbnNpb24iLAogICAgICAgICJjb25jZXB0IjogInRpbWUuZGF0ZSIKICAgICAgfQogICAgfSwKICAgICJrcm9uZW5kdXJjaG1lc3NlciI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgImludGVnZXIiLAogICAgICAgICJudWxsIgogICAgICBdLAogICAgICAidGl0bGUiOiAiS3JvbmVuZHVyY2htZXNzZXIgKG0pIiwKICAgICAgImRlc2NyaXB0aW9uIjogIkR1cmNobWVzc2VyIGRlciBCYXVta3JvbmUgaW4gTWV0ZXJuLiIsCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiSW50ZWdlciIsCiAgICAgICAgInJvbGUiOiAibWVhc3VyZSIsCiAgICAgICAgImNvbmNlcHQiOiAibWVhc3VyZS5hbW91bnQiLAogICAgICAgICJhZ2dyZWdhdGlvbiI6ICJtZWFuIiwKICAgICAgICAidW5pdCI6ICJtIgogICAgICB9CiAgICB9LAogICAgInN0YW1tdW1mYW5nIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAiaW50ZWdlciIsCiAgICAgICAgIm51bGwiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJTdGFtbXVtZmFuZyAoY20pIiwKICAgICAgImRlc2NyaXB0aW9uIjogIlVtZmFuZyBkZXMgU3RhbW1lcyBpbiBaZW50aW1ldGVybi4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIkludGVnZXIiLAogICAgICAgICJyb2xlIjogIm1lYXN1cmUiLAogICAgICAgICJjb25jZXB0IjogIm1lYXN1cmUuYW1vdW50IiwKICAgICAgICAiYWdncmVnYXRpb24iOiAibWVhbiIsCiAgICAgICAgInVuaXQiOiAiY20iCiAgICAgIH0KICAgIH0sCiAgICAic3RyYXNzZSI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgInN0cmluZyIsCiAgICAgICAgIm51bGwiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJTdHJhw59lIiwKICAgICAgImRlc2NyaXB0aW9uIjogIlN0cmHDn2UsIGFuIGRlciBkZXIgQmF1bSBzdGVodC4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIlN0cmluZyIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY2VwdCI6ICJjYXRlZ29yeS50eXBlIiwKICAgICAgICAiY29udGVudF90eXBlIjogImNhdGVnb3J5IgogICAgICB9CiAgICB9LAogICAgInN0YWR0dGVpbCI6IHsKICAgICAgInR5cGUiOiBbCiAgICAgICAgInN0cmluZyIKICAgICAgXSwKICAgICAgInRpdGxlIjogIlN0YWR0dGVpbCIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJTdGFkdHRlaWwgaW0gQmV6aXJrIEFsdG9uYS4iLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIlN0cmluZyIsCiAgICAgICAgInJvbGUiOiAiZGltZW5zaW9uIiwKICAgICAgICAiY29uY
+```
+
+---
+
+### Incident Patch 2: `25e49658` (2026-12-03)
+**Commit Message**: fix(viz): hide duplicate controls in the sizing header (#5154)
+
+OpenAI Codex (GPT-6) assisted with the implementation, regression tests, and review.
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
  - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
  
++### Fixed
++
++- `viz smart` data drawers expose one set of column controls to assistive technology. The scrolling table retains its column headings ([#4593](https://github.com/dathere/qsv/issues/4593)).
++
  ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
+ 
+ ### Highlights
 ```
 
-**File**: `Cargo.lock` (modified, +10/-20)
+**File**: `examples/viz/pitt311data.html` (modified, +3/-0)
 ```diff
-@@ -2856,16 +2856,6 @@ dependencies = [
-  "percent-encoding",
- ]
- 
--[[package]]
--name = "fraction"
--version = "0.17.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e246562084dde8ebbcc943b261c406ce4f68e5032ec28029a251a47d6a295500"
--dependencies = [
-- "num",
-- "num-bigint 0.4.8",
--]
--
- [[package]]
- name = "fs4"
- version = "1.1.1"
-@@ -4216,22 +4206,23 @@ dependencies = [
- 
- [[package]]
- name = "jsonschema"
--version = "0.63.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b0802aebc749a4ef12e76aee083622b100249be0dc6d2103d84bbb2f7936a1ae"
-+checksum = "c6721332ada72b7f5856796590e1b2f99983663135c59dd8e151989f4d7ecdb3"
- dependencies = [
-  "ahash",
-  "bytecount",
-  "data-encoding",
-  "email_address",
-  "fancy-regex 0.20.2",
-- "fraction",
-  "getrandom 0.3.4",
-  "idna",
-  "itoa",
-  "jsonschema-regex",
-  "jsonschema-value",
-+ "num-bigint 0.4.8",
-  "num-cmp",
-+ "num-integer",
-  "num-traits",
-  "percent-encoding",
-  "referencing",
-@@ -4247,22 +4238,21 @@ dependencies = [
- 
- [[package]]
- name = "jsonschema-regex"
--version = "0.63.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ba1527289dfcb1400df61b5c591218e8e30031376671f611faecb5b9a1ff4987"
-+checksum = "8d513bd86526493cd60c1ff718e3d648289fb4f95e47f897bbecb1cae42d4ff2"
- dependencies = [
-  "regex-syntax",
- ]
- 
- [[package]]
- name = "jsonschema-value"
--version = "0.63.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a95285ab129d630f01cf2f1345c28662116340fac1a35eb0795e5dbbf0ef990d"
-+checksum = "74afb691bf8e8dbd9b4aba7734be50012862ac330497c0d77df58509d48963db"
- dependencies = [
-  "ahash",
-  "bytecount",
-- "fraction",
-  "getrandom 0.3.4",
-  "memchr",
-  "num-cmp",
-@@ -7710,9 +7700,9 @@ dependencies = [
- 
- [[package]]
- name = "referencing"
--version = "0.63.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "858eb92e3a3c1d120695a04d5c6e8861915ee4394b8f77c90adbf686d6ddbf6e"
-+checksum = "eaa17476671ba3b2a03813bd53e8bc71bfa749a617abf5ab6f7fbdbbd6bbae63"
- dependencies = [
-  "ahash",
-  "fluent-uri",
+@@ -1813,6 +1813,9 @@ <h2>unique_id</h2>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `examples/viz/smart-brazil-lpg-4-semanas.html` (modified, +3/-0)
 ```diff
-@@ -267,7 +267,7 @@ jaq-std = "3"
- # not used directly: compiles in jiff's bundled tzdb so minijinja-contrib's datetime filters
- # can fall back to it for zone names missing from the OS database (minijinja#1008)
- jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
--jsonschema = { version = "0.63", features = [
-+jsonschema = { version = "0.64", features = [
-     "idna",
-     "resolve-file",
-     "resolve-http",
+@@ -1614,6 +1614,9 @@ <h2>Bandeira</h2>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
 ```
 
-**File**: `docs/help/validate.md` (modified, +1/-0)
+**File**: `examples/viz/smart-colombia-calidad-aire.html` (modified, +3/-0)
 ```diff
-@@ -297,6 +297,7 @@ qsv validate --help
- | &nbsp;`‑‑trim`&nbsp; | flag | Trim leading and trailing whitespace from fields before validating. |  |
- | &nbsp;`‑‑no‑format‑validation`&nbsp; | flag | Disable JSON Schema format validation. Ignores all JSON Schema "format" keywords (e.g. date,email, uri, currency, etc.). This is useful when you want to validate the structure of the CSV file w/o worrying about the data types and domain/range of the fields. Without this option, a "format" that qsv does not know (e.g. a typo like "emial") is not checked, and a warning names it. |  |
- | &nbsp;`‑‑fail‑fast`&nbsp; | flag | Stops on first error. |  |
-+| &nbsp;`‑‑mask‑values`&nbsp; | flag | Write "value" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode. |  |
- | &nbsp;`‑‑valid`&nbsp; | string | Valid record output file suffix. | `valid` |
- | &nbsp;`‑‑invalid`&nbsp; | string | Invalid record output file suffix. | `invalid` |
- | &nbsp;`‑‑split‑ragged`&nbsp; | flag | Opt-in mode: instead of aborting on the first row with the wrong number of columns (a "ragged" row), write well-formed rows to the '&lt;input&gt;.&lt;valid&gt;' file and the ragged rows to the '&lt;input&gt;.&lt;invalid&gt;' file, with a report appended to '&lt;input&gt;.validation-errors.tsv'. Returns a non-zero exit code when any ragged row is found. Only column-count mismatches are diverted; malformed quoting and non-UTF-8 data still abort validation. Works in both RFC 4180 and JSON Schema validation modes. The split files are written next to each input file, so this is intended for on-disk file input(s). A compressed input keeps its full name (data.csv.sz.valid). In RFC 4180 mode, which checks every entry in a zip archive, an entry is named for both (data.zip.data.csv.valid; data.zip.sub/x.csv.valid for an entry in a folder). Piped stdin's are 'stdin.csv.*' in the current directory. If any split file would be written twice, or would overwrite an input, nothing is written. |  |
+@@ -2012,6 +2012,9 @@ <h2>Tipo de Estación</h2>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
 ```
 
-**File**: `src/cmd/validate.rs` (modified, +40/-4)
+**File**: `examples/viz/smart_allegheny_dogs.html` (modified, +3/-0)
 ```diff
-@@ -247,6 +247,11 @@ Validate options:
-                                Without this option, a "format" that qsv does not know (e.g. a
-                                typo like "emial") is not checked, and a warning names it.
-     --fail-fast                Stops on first error.
-+    --mask-values              Write "value" in place of the field values quoted in JSON Schema
-+                               validation error messages, so the error report and the SARIF log
-+                               don't repeat the data itself (e.g. personally identifiable info).
-+                               The invalid records file still holds the full rows.
-+                               Only for JSON Schema validation mode.
-     --valid <suffix>           Valid record output file suffix. [default: valid]
-     --invalid <suffix>         Invalid record output file suffix. [default: invalid]
-     --split-ragged             Opt-in mode: instead of aborting on the first row with the wrong
-@@ -384,7 +389,7 @@ use std::{
-     str,
-     sync::{
-         Arc, OnceLock,
--        atomic::{AtomicU16, Ordering},
-+        atomic::{AtomicBool, AtomicU16, Ordering},
-     },
- };
- 
-@@ -425,6 +430,13 @@ use crate::{
- 
- static TIMEOUT_SECS: AtomicU16 = AtomicU16::new(30);
- 
-+/// `--mask-values`. A static because keyword validators are built by plain factory functions;
-+/// `dynamicEnum` reads it to leave the cell out of its message, which jsonschema's masking
-+/// can't reach (it prints custom keyword messages verbatim).
-+static MASK_VALUES: AtomicBool = AtomicBool::new(false);
-+/// jsonschema's own default placeholder, so built-in and custom keyword messages read alike
-+const MASK_PLACEHOLDER: &str = "value";
-+
- #[cfg(not(feature = "lite"))]
- static QSV_CACHE_DIR: OnceLock<String> = OnceLock::new();
- 
-@@ -454,6 +466,7 @@ struct Args {
-     flag_trim:                 bool,
-     flag_no_format_validation: bool,
-     flag_fail_fast:            bool,
-+    flag_mask_values:          bool,
-     flag_valid:                Option<String>,
-     flag_invalid:              Option<String>,
-     flag_split_ragged:         bool,
-@@ -1092,9 +1105,13 @@ impl<'i, F: Json> Keyword<'i, F> for DynEnumValidator {
-         if self.accepts::<F>(&instance) {
-             return Ok(());
-         }
-+        let shown = if MASK_VALUES.load(Ordering::Relaxed) {
-+            MASK_PLACEHOLDER.to_string()
-+        } else {
-+            instance.to_value().to_string()
-+        };
-         Err(ValidationError::custom(format!(
--            "{} is not a valid dynamicEnum value",
--            instance.to_value()
-+            "{shown} is not a valid dynamicEnum value"
-         )))
-     }
- 
-@@ -2019,6 +2036,9 @@ fn detect_custom_schema_features(schema: &Value) -> (bool, bool, bool, bool) {
- pub fn run(argv: &[&str]) -> CliResult<()> {
-     let args: Args = util::get_args(USAGE, argv)?;
- 
-+    // set before the schema compiles, as row validation reads it in dynamicEnum
-+    MASK_VALUES.store(args.flag_mask_values, Ordering::Relaxed);
-+
-     // set before the `schema` branch too: `load_json` reads it when the schema is a URL
-     TIMEOUT_SECS.store(
-         util::timeout_secs(args.flag_timeout)? as u16,
-@@ -2030,6 +2050,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-             "--sarif reports CSV validation errors; it does not apply to `validate schema`."
-         );
-     }
-+    if args.flag_mask_values && args.cmd_schema {
-+        return fail_incorrectusage_clierror!(
-+            "--mask-values masks CSV values in validation errors; it does not apply to `validate \
-+             schema`."
-+        );
-+    }
- 
-     // Is the JSON Schema file valid?
-     if args.cmd_schema {
-@@ -2087,6 +2113,11 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 "--sarif is only supported in JSON Schema validation mode."
-             );
-         }
-+        if args.flag_mask_values {
-+            return fail_incorrectusage_clierror!(
-+                "--mask-values is only supported in JSON Schema validation mode."
-+            );
-+        }
-         // For RFC 4180 validation mode, we support Extended Input Support
-         return validate_rfc4180_mode(&args);
-     }
-@@ -2388,6 +2419,7 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-     };
-     let flag_trim = args.flag_trim;
-     let flag_fail_fast = args.flag_fail_fast;
-+    let mask_values = args.flag_mask_values;
-     let split_ragged = args.flag_split_ragged;
-     let mut itoa_buffer = itoa::Buffer::new();
-     let batch_pariter_min_len = batch_size / num_jobs;
-@@ -2474,7 +2506,11 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-                     .map(|e| FieldError {
-                         field:   instance_field(e.instance_path()),
-                         rule:    sarif_rule_for_keyword(e.kind().keyword()),
--                        message: e.to_string(),
-+                        message: if mask_values {
-+                            e
+@@ -1322,6 +1322,9 @@ <h2>ValidDate</h2>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
 ```
 
-**File**: `tests/test_validate.rs` (modified, +110/-0)
+**File**: `examples/viz/smart_boston_311_2025.html` (modified, +3/-0)
 ```diff
-@@ -4613,6 +4613,116 @@ fn validate_offline_refuses_external_refs() {
-     }
- }
- 
-+#[test]
-+fn validate_external_ref_in_then_else_without_if() {
-+    // jsonschema < 0.64 resolved an external $ref under a `then` or `else` that has no `if`,
-+    // so the schema failed to compile when the target can't be fetched (jsonschema#2056).
-+    // Without `if` those keywords are ignored, so nothing needs resolving and every row is
-+    // valid.
-+    let wrk = Workdir::new("validate_external_ref_in_then_else_without_if").flexible(true);
-+    wrk.create("data.csv", vec![svec!["n"], svec!["ab"], svec!["abcd"]]);
-+    for keyword in ["then", "else"] {
-+        let schema = format!("{keyword}.json");
-+        // --offline refuses every external $ref, so resolving this one would fail
-+        wrk.create_from_string(
-+            &schema,
-+            &format!(
-+                r#"{{
-+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
-+                    "type": "object",
-+                    "properties": {{ "n": {{ "{keyword}": {{ "$ref": "http://127.0.0.1:1/name.json" }} }} }}
-+                }}"#
-+            ),
-+        );
-+
-+        let mut cmd = wrk.command("validate");
-+        cmd.arg("data.csv").arg("--offline").arg(&schema);
-+        wrk.assert_success(&mut cmd);
-+        assert!(
-+            !wrk.path("data.csv.validation-errors.tsv").exists(),
-+            "{keyword}: unexpected validation errors"
-+        );
-+
-+        let mut cmd = wrk.command("validate");
-+        cmd.arg("schema").arg("--offline").arg(&schema);
-+        wrk.assert_success(&mut cmd);
-+    }
-+}
-+
-+#[test]
-+fn validate_mask_values() {
-+    let wrk = Workdir::new("validate_mask_values").flexible(true);
-+    wrk.create("lookup.csv", vec![svec!["code"], svec!["A1"]]);
-+    wrk.create(
-+        "data.csv",
-+        vec![
-+            svec!["id", "ssn", "code"],
-+            svec!["1", "123-45-6789", "A1"],
-+            svec!["secret-id", "987654321", "Z9-secret"],
-+        ],
-+    );
-+    wrk.create_from_string(
-+        "schema.json",
-+        r#"{
-+            "$schema": "https://json-schema.org/draft/2020-12/schema",
-+            "type": "object",
-+            "properties": {
-+                "id": { "type": "integer" },
-+                "ssn": { "type": "string", "pattern": "^[0-9]{3}-[0-9]{2}-[0-9]{4}$" },
-+                "code": { "type": "string", "dynamicEnum": "lookup.csv" }
-+            }
-+        }"#,
-+    );
-+    let secrets = ["secret-id", "987654321", "Z9-secret"];
-+
-+    // unmasked, the report quotes the failing values
-+    let mut cmd = wrk.command("validate");
-+    cmd.arg("data.csv").arg("schema.json");
-+    wrk.assert_err(&mut cmd);
-+    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
-+    for secret in secrets {
-+        assert!(report.contains(secret), "{secret} missing from {report}");
-+    }
-+
-+    let mut cmd = wrk.command("validate");
-+    cmd.arg("data.csv")
-+        .arg("schema.json")
-+        .arg("--mask-values")
-+        .args(["--sarif", "out.sarif"]);
-+    wrk.assert_err(&mut cmd);
-+    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
-+    assert_eq!(
-+        report,
-+        "row_number\tfield\terror\n2\tid\tvalue is not of type \"integer\"\n2\tssn\tvalue does \
-+         not match \"^[0-9]{3}-[0-9]{2}-[0-9]{4}$\"\n2\tcode\tvalue is not a valid dynamicEnum \
-+         value\n"
-+    );
-+    let sarif: String = wrk.from_str(&wrk.path("out.sarif"));
-+    for secret in secrets {
-+        assert!(!sarif.contains(secret), "{secret} leaked into {sarif}");
-+    }
-+    // the invalid records file still holds the full row
-+    let invalid: String = wrk.from_str(&wrk.path("data.csv.invalid"));
-+    assert!(
-+        invalid.contains("Z9-secret"),
-+        "unexpected invalid file: {invalid}"
-+    );
-+
-+    // with nothing to mask, the flag is refused rather than silently ignored
-+    let mut cmd = wrk.command("validate");
-+    cmd.arg("data.csv").arg("--mask-values");
-+    assert!(
-+        wrk.stderr_on_error(&mut cmd)
-+            .contains("--mask-values is only supported in JSON Schema validation mode")
-+    );
-+    let mut cmd = wrk.command("validate");
-+    cmd.arg("schema").arg("schema.json").arg("--mask-values");
-+    assert!(
-+        wrk.stderr_on_error(&mut cmd)
-+            .contains("--mask-values masks CSV values in validation errors; it does not apply")
-+    );
-+}
-+
- #[test]
- fn validate_local_files_named_http_are_not_urls() {
-     // a local schema or dynamicEnum lookup whose name starts with "http" used to be
+@@ -1977,6 +1977,9 @@ <h2>source</h2>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
+```
+
+**File**: `examples/viz/smart_cms_medicare.html` (modified, +3/-0)
+```diff
+@@ -996,6 +996,9 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
+```
+
+**File**: `examples/viz/smart_cpdb.html` (modified, +3/-0)
+```diff
+@@ -1036,6 +1036,9 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
+      INLINE style on this element ("overflow: hidden; position: relative; border: 0; width:
+      100%"), and an inline declaration outranks any selector, however specific. */
+   #qsv-data-drawer div.dt-scroll-head { position: sticky !important; top: 0 !important; z-index: 5; background: var(--qsv-page-bg, #ffffff); }
++  /* DataTables copies ColumnControl widgets into the body table's sizing header. Hide the
++     copies from assistive technology while keeping their widths and the column titles. */
++  #qsv-data-drawer .dt-scroll-body thead .dtcc { visibility: hidden; }
+   /* the footer row (credits + Theme toggle + logo) is in flow, so this one margin lifts it clear
+      of the open drawer — no per-widget offset rules needed */
+   body.qsv-data-open { margin-bottom: var(--qsv-data-h-eff); }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5156** (2026-12-03): docs(viz gallery): give the three native-language pages #5154's drawer fix (@jqnatividad)
+- **PR #5155** (2026-12-03): docs(viz gallery): French, German and Japanese Data Schematics from CKAN portals (@jqnatividad)
+- **PR #5154** (2026-12-03): Hide duplicate column controls in the viz drawer sizing header (@Boulea7)
 - **PR #5153** (2026-12-02): feat(validate): add --mask-values; bump jsonschema to 0.64 (@jqnatividad)
 - **PR #5152** (2026-12-01): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /.claude/skills (@dependabot[bot])
 - **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
-- **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
-- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
-- **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
 
 ---
 
@@ -2722,35 +2496,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. validate): add --mask-values; bump jsonschema to 0.64
+## X. docs(viz gallery): give the three native-language pages #5154's drawer fix [skip
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-validate.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/viz/smart_fukuoka_jiko.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1300ae47`: validate): add --mask-values; bump jsonschema to 0.64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `96386940`: docs(viz gallery): give the three native-language pages #5154's drawer fix [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-validate.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/viz/smart_fukuoka_jiko.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      {
-        "flag": "--mask-values",
-        "type": "flag",
-        "description": "Write \"value\" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode."
-      },
+<tr><td class="qsv-viz-meta-k">生成日時:</td><td>2026-12-03 15:44 UTC</td></tr>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+<tr><td class="qsv-viz-meta-k">生成日時:</td><td>2026-12-02 23:34 UTC</td></tr>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1300ae47` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `96386940` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

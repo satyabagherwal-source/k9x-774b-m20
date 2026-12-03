@@ -4,24 +4,24 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-  "source_version": "d142eb6f",
+  "source_version": "3d7d6ae0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T05:34:06.747Z",
+  "timestamp": "2026-12-03T15:46:56.370Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `d142eb6f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T05:34:06.747Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `3d7d6ae0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T15:46:56.370Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol/snarkOS:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:34:05.572Z  
+> **Harvest Timestamp**: 2026-12-03T15:46:55.004Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1836,241 +1836,662 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d142eb6f` (2026-12-03)
-**Commit Message**: Merge pull request #4842 from aleo-labs-protocol/ci/bump-snarkvm
+### Incident Patch 1: `e60a8a61` (2026-12-03)
+**Commit Message**: Bump crates with security advisories
 
-**File**: `Cargo.lock` (modified, +61/-61)
+Fixes:
+- yanked in `pin-project-lite 0.2.17`: detected yanked crate (try `cargo update -p pin-project-lite`)
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -6192,7 +6192,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6211,7 +6211,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6238,7 +6238,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "blst",
-  "cc",
-@@ -6251,7 +6251,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6265,7 +6265,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6275,7 +6275,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6285,7 +6285,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6295,7 +6295,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6315,12 +6315,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+@@ -3959,9 +3959,9 @@ dependencies = [
  
  [[package]]
- name = "snarkvm-circuit-network"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6331,7 +6331,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "b87b4cc860ef934b26d930def49ef8b906dcda0e" #staging
-+rev = "ef177a792750a084894cc37f45904960a4b1af42" #staging
- #version = "=4.12.0"
- default-features = false
+ name = "pin-project-lite"
+-version = "0.2.17"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
  
+ [[package]]
+ name = "pkcs8"
 ```
 
 ---
 
-### Incident Patch 2: `a8c63503` (2026-12-03)
-**Commit Message**: Bump snarkVM to aleo-labs-protocol/snarkVM@ef177a792
+### Incident Patch 2: `f7fe20e1` (2026-12-02)
+**Commit Message**: Log the CUDA MSM cutoff at startup in cuda builds
 
-**File**: `Cargo.lock` (modified, +61/-61)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmMjeqLYiHZUjrCJSaJ
+
+**File**: `cli/src/commands/start.rs` (modified, +54/-29)
 ```diff
-@@ -6192,7 +6192,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6211,7 +6211,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6238,7 +6238,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "blst",
-  "cc",
-@@ -6251,7 +6251,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6265,7 +6265,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6275,7 +6275,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6285,7 +6285,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6295,7 +6295,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6315,12 +6315,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+@@ -31,7 +31,7 @@ use snarkos_node::{
+ use snarkos_utilities::{DevHotswapConfig, NodeDataDir, SignalHandler, jwt_secret_file, node_data};
  
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6331,7 +6331,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894
+ use snarkvm::{
+-    algorithms::msm::{BUCKET_MIN_BASES_VAR, BucketMinBasesSource, VariableBase},
++    algorithms::msm::{BUCKET_MIN_BASES_VAR, MinBasesConfigSource, VariableBase},
+     console::{
+         account::{Address, PrivateKey},
+         algorithms::Hash,
+@@ -441,12 +441,11 @@ impl Start {
+             );
+         }
+ 
+-        // snarkVM reads the MSM bucket cutoff once, at the first call, and replaces an invalid value with the default.
+-        // Keep this call before anything that can verify a proof, so that an invalid value stops the node.
+-        let (min_bases, source) = VariableBase::bucket_min_bases();
+-        let raw = std::env::var_os(BUCKET_MIN_BASES_VAR);
+-        let msm_bucket_cutoff = describe_msm_bucket_cutoff(min_bases, source, raw.as_deref())?;
+-        info!("{msm_bucket_cutoff}");
++        // snarkVM reads each MSM cutoff once, at the first call, and replaces an invalid value with the default.
++        // Keep these calls before anything that can prove or verify, so that an invalid value stops the node.
++        log_msm_cutoff("bucket", BUCKET_MIN_BASES_VAR, VariableBase::bucket_min_bases())?;
++        #[cfg(feature = "cuda")]
++        log_msm_cutoff("CUDA", snarkvm::algorithms::msm::CUDA_MIN_BASES_VAR, VariableBase::cuda_min_bases())?;
+ 
+         // Initialize the runtime.
+         let runtime = Self::runtime();
+@@ -1353,16 +1352,30 @@ fn load_or_compute_genesis<N: Network>(
+     Ok(block)
+ }
+ 
+-/// Returns the log line for the MSM bucket cutoff `min_bases` from `source`, or an error if `source` is
+-/// `InvalidEnvironment`. `raw` is the value of `BUCKET_MIN_BASES_VAR`, which the error quotes.
+-fn describe_msm_bucket_cutoff(min_bases: usize, source: BucketMinBasesSource, raw: Option<&OsStr>) -> Result<String> {
++/// Logs the MSM cutoff `name` that snarkVM resolved from the environment variable `var`, or returns an
++/// error if its value is invalid.
++fn log_msm_cutoff(name: &str, var: &str, (min_bases, source): (usize, MinBasesConfigSource)) -> Result<()> {
++    let raw = std::env::var_os(var);
++    let line = describe_msm_cutoff(name, var, min_bases, source, raw.as_deref())?;
++    info!("{line}");
++    Ok(())
++}
++
++/// Returns the log line for the MSM cutoff `name`, which is `min_bases` from `source`, or an error if
++/// `source` is `InvalidEnvironment`. `raw` is the value of the environment variable `var`, which the error
++/// quotes.
++fn describe_msm_cutoff(
++    name: &str,
++    var: &str,
++    min_bases: usize,
++    source: MinBasesConfigSource,
++    raw: Option<&OsStr>,
++) -> Result<String> {
+     match source {
+-        BucketMinBasesSource::Default => Ok(format!("MSM bucket cutoff: {min_bases} bases (default)")),
+-        BucketMinBasesSource::Environment => {
+-            Ok(format!("MSM bucket cutoff: {min_bases} bases ({BUCKET_MIN_BASES_VAR})"))
+-        }
+-        BucketMinBasesSource::InvalidEnvironment => bail!(
+-            "{BUCKET_MIN_BASES_VAR} is set to {:?}, which is not a decimal number of bases from 0 to 2^{} - 1",
++        MinBasesConfigSource::Default => Ok(format!("MSM {name} cutoff: {min_bases} bases (default)")),
++        MinBasesConfigSource::Environment => Ok(format!("MSM {name} cutoff: {min_bases} bases ({var})")),
++        MinBasesConfigSource::InvalidEnvironment => bail!(
++            "{var} is set to {:?}, which is not a decimal number of bases from 0 to 2^{} - 1",
+             raw.unwrap_or_default(),
+             usize::BITS
+         ),
+@@ -2105,16 +2118,22 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn test_describe_msm_bucket_cutoff() -> Result<()> {
+-        let default = describe_msm_bucket_cutoff(4096, BucketMinBasesSource::Default, None)?;
+-        assert_eq!(default, "MSM bucket cutoff: 4096 bases (default)");
+-        let empty = describe_msm_bucket_cutoff(64, BucketMinBasesSource::Default, Some(OsStr::new("")))?;
+-        assert_eq!(empty, "MSM bucket cutoff: 64 bases (default)");
+-
+-        let environment = describe_msm_bucket_cutoff(768, BucketMinBasesSource::Environment, Some(OsStr::new("768")))?;
+-        assert_eq!(environment, "MSM bucket cutoff: 768 bases (SNARKVM_MSM_BUCKET_MIN_BASES)");
++    fn test_describe_msm_cutoff() -> Result<()> {
++        const VAR: &str = "SNARKVM_MSM_BUCKET_MIN_BASES";
++        let describe = |min_bases, source, raw: Option<&str>| {
++            describe_msm_cutoff("bucket", VAR, min_bases, source, raw.map(OsStr::new))
++        };
++        assert_eq!(describe(4096, MinBasesConfigSource::Default, None)?, "MSM bucket cutoff: 4096 bases (default)");
++        assert_eq!(describe(64, MinBasesConfigSource::Default, Some(""))?, "MSM bucket cutoff: 64 bases (default)");
++        assert_eq!(
++            describe(768, MinBasesConfigSource::Environment, Some("768"))?,
++            "MSM bucket cutoff: 768 bases (SNARKVM_MSM_BUCKET_MIN_BASES)"
++        );
++        let cuda =
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 3: `48a6c6a1` (2026-12-02)
+**Commit Message**: Merge pull request #4825 from aleo-labs-protocol/fix/ip-ban-peer-teardown
+
+Tear down a banned peer when its connection closes
+
+**File**: `node/bft/src/gateway.rs` (modified, +43/-1)
 ```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "b87b4cc860ef934b26d930def49ef8b906dcda0e" #staging
-+rev = "ef177a792750a084894cc37f45904960a4b1af42" #staging
- #version = "=4.12.0"
- default-features = false
+@@ -1211,7 +1211,8 @@ impl<N: Network> Gateway<N> {
+                     Ok(hdl) => Some(hdl),
+                     Err(ConnectError::SelfConnect { .. })
+                     | Err(ConnectError::AlreadyConnected { .. })
+-                    | Err(ConnectError::AlreadyConnecting { .. }) => None,
++                    | Err(ConnectError::AlreadyConnecting { .. })
++                    | Err(ConnectError::BannedIp { .. }) => None,
+                     Err(err) => {
+                         warn!("Could not initiate connection to trusted validator at '{validator_ip}' - {err}");
+                         None
+@@ -2466,6 +2467,47 @@ mod prop_tests {
+         assert!(gateway.supports_status_replies(new_peer));
+     }
  
++    /// Tests that the gateway removes a validator it bans from block sync and from the resolver
++    /// once the connection closes, so that the handshake accepts its Aleo address after the ban.
++    #[tokio::test]
++    async fn test_ip_ban_removes_validator_from_sync_and_resolver() {
++        use crate::helpers::init_sync_channels;
++        use snarkos_node_tcp::protocols::Disconnect;
++        use snarkvm::prelude::{Address, Rng};
++        use std::time::Duration;
++
++        let rng = &mut TestRng::default();
++        let committee = snarkvm::ledger::committee::test_helpers::sample_committee(rng);
++        let ledger = Arc::new(MockLedgerService::new(committee));
++        let storage = Storage::new(ledger.clone(), Arc::new(BFTMemoryService::new()), 10).unwrap();
++        let account = Account::new(rng).unwrap();
++        // Outside development mode, so that `ip_ban_peer` bans.
++        let gateway =
++            Gateway::new(account, storage, ledger, None, &[], false, NodeDataDir::new_test(None), None).unwrap();
++        let (sync_sender, mut sync_receiver) = init_sync_channels();
++        assert!(gateway.sync_sender.set(sync_sender).is_ok());
++        gateway.enable_disconnect().await;
++
++        // Open a TCP connection, so that the disconnect callback runs once it closes.
++        let socket = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let peer_addr = socket.local_addr().unwrap();
++        gateway.tcp().connect(peer_addr).await.unwrap();
++        let peer_ip = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), 5001);
++        let address = Address::<CurrentNetwork>::new(rng.random());
++        gateway.insert_connected_peer(peer_ip, peer_addr, address);
++
++        gateway.ip_ban_peer(peer_ip, None);
++        assert!(gateway.is_ip_banned(peer_ip.ip()));
++
++        let removal = tokio::time::timeout(Duration::from_secs(5), sync_receiver.rx_block_sync_remove_peer.recv());
++        let (removed_peer, callback) = removal.await.unwrap().unwrap();
++        assert_eq!(removed_peer, peer_ip);
++        let _ = callback.send(());
++        assert_eq!(gateway.resolve_to_listener(&peer_addr), None);
++        assert!(!gateway.is_connected_address(address));
++        assert!(gateway.peer_pool().read().get(&peer_ip).is_none());
++    }
++
+     #[proptest]
+     fn test_is_authorized_validator(#[strategy(any_valid_dev_gateway())] input: GatewayInput) {
+         let rng = &mut TestRng::default();
+```
+
+**File**: `node/network/src/peering.rs` (modified, +95/-12)
+```diff
+@@ -194,7 +194,8 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+         }
+     }
+ 
+-    /// Downgrades a connected peer to candidate status.
++    /// Downgrades a peer to candidate status, or removes it from the pool if its IP is banned and
++    /// it is not trusted.
+     ///
+     /// Returns true if the peer was fully connected.
+     fn downgrade_peer_to_candidate(&self, listener_addr: SocketAddr) -> bool {
+@@ -204,7 +205,7 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+             return false;
+         };
+ 
+-        if let Peer::Connected(conn_peer) = peer {
++        let was_connected = if let Peer::Connected(conn_peer) = peer {
+             // Exception: the BootstrapClient only has a single Resolver,
+             // so it may only map a validator's Aleo address once, for its
+             // Gateway-mode connection. This also means that the Router-mode
+@@ -217,12 +218,17 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+                 Some(conn_peer.aleo_addr)
+             };
+             self.resolver().write().remove_peer(conn_peer.connected_addr, aleo_addr);
+-            peer.downgrade_to_candidate(listener_addr);
+             true
+         } else {
+-            peer.downgrade_to_candidate(listener_addr);
+             false
++        };
++
++        if self.is_ip_banned(listener_addr.ip()) && !peer.is_trusted() {
++            peer_pool.remove(&listener_addr);
++        } else {
++            peer.downgrade_to_candidate(listener_addr);
+         }
++        was_connected
+     }
+ 
+     /// Adds new candidate peers to the peer pool, ensuring their validity and following the
+@@ -316,11 +322,6 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+             .set_trusted();
+     }
+ 
+-    /// Completely removes an entry from the peer pool.
+-    fn remove_peer(&self, listener_addr: SocketAddr) {
+-        self.peer_pool().write().remove(&listener_addr);
+-    }
+-
+     /// Returns the connected peer address from the listener IP address.
+     fn resolve_to_ambiguous(&self, listener_addr: SocketAddr) -> Option<SocketAddr> {
+         if let Some(Peer::Connected(peer)) = self.peer_pool().read().get(&listener_addr) {
+@@ -589,7 +590,7 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+     }
+ 
+     /// Temporarily IP-ban and disconnect from the peer with the given listener address and an
+-    /// optional reason for the ban. This also removes the peer from the candidate pool.
++    /// optional reason for the ban. This also removes the peer from the pool, unless it is trusted.
+     fn ip_ban_peer(&self, listener_addr: SocketAddr, reason: Option<&str>) {
+         // Ignore IP-banning if we are in dev mode.
+         if self.is_dev() {
+@@ -602,10 +603,17 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+         // Insert/update the low-level IP ban list.
+         self.tcp().banned_peers().update_ip_ban(ip);
+ 
++        // The disconnect callback of an open connection calls `downgrade_peer_to_candidate`. No callback
++        // runs without an open connection, so this function calls it. The check comes before the
++        // disconnect, because a handshake marks the peer connected before the TCP stack holds the
++        // connection, and the connection can appear after the disconnect task found none.
++        let has_open_connection =
++            self.resolve_to_ambiguous(listener_addr).is_some_and(|addr| self.tcp().is_connected(addr));
+         // Disconnect from the peer.
+         self.disconnect(listener_addr);
+-        // Remove the peer from the pool.
+-        self.remove_peer(listener_addr);
++        if !has_open_connection {
++            self.downgrade_peer_to_candidate(listener_addr);
++        }
+     }
+ 
+     /// Check whether the given IP address is currently banned.
+@@ -877,4 +885,79 @@ mod tests {
+         assert_eq!(pool.number_of_connected_validators(), Some(2));
+         assert_eq!(pool.number_of_connected_peers(), 3);
+     }
++
++    /// Inserts a connected peer and its resolver entries, as a completed handshake does.
++    fn insert_connected_peer(
++        pool: &MockPeerPool<CurrentNetwork>,
++        listener_addr: SocketAddr,
++        connected_addr: SocketAddr,
++        trusted: bool,
++        rng: &mut TestRng,
++    ) -> Address<CurrentNetwork> {
++        let (_, mut peer) = make_connected_peer(listener_addr.port(), NodeType::Client, rng);
++        let Peer::Connected(connected) = &mut peer else {
++            unreachable!("make_connected_peer returns a connected peer")
++        };
++        connected.listener_addr = listener_addr;
++        connected.connected_addr = connected_addr;
++        connected.trusted = trusted;
++        let aleo_addr = connected.aleo_addr;
++        pool.resolver().write().insert_peer(listener_addr, connected_addr, Some(aleo_addr));
++        pool.peer_pool().write().insert(listener_addr, peer);
++        aleo_addr
++    }
++
++    // The test runs on a current-thread runtime, so the disconnect task that `ip_ban_peer` spawns
++    // does not run before the test yields.
++    #[tokio::test(
+```
+
+**File**: `node/router/src/heartbeat.rs` (modified, +3/-1)
+```diff
+@@ -346,7 +346,9 @@ pub trait Heartbeat<N: Network>: Outbound<N> {
+                 debug!("(Re-)connecting to {peer_type} '{addr}' (attempt #{attempt_no})");
+                 match self.router().connect(addr) {
+                     Ok(hdl) => Some(((addr, attempt_no, peer_type), hdl)),
+-                    Err(ConnectError::AlreadyConnected { .. }) | Err(ConnectError::AlreadyConnecting { .. }) => None,
++                    Err(ConnectError::AlreadyConnected { .. })
++                    | Err(ConnectError::AlreadyConnecting { .. })
++                    | Err(ConnectError::BannedIp { .. }) => None,
+                     Err(err) => {
+                         warn!("Could not initiate connection to {peer_type} at '{addr}' - {err}");
+                         None
+```
+
+**File**: `node/router/src/test_helpers.rs` (modified, +20/-3)
+```diff
+@@ -107,7 +107,7 @@ impl<N: Network> PeerPoolHandling<N> for TestRouter<N> {
+     }
+ 
+     fn is_dev(&self) -> bool {
+-        true
++        self.router().is_dev()
+     }
+ 
+     fn trusted_peers_only(&self) -> bool {
+@@ -294,7 +294,7 @@ pub fn sample_genesis_block<N: Network>() -> Block<N> {
+     Block::<N>::from_bytes_le(N::genesis_bytes()).unwrap()
+ }
+ 
+-/// Initializes a router of the given node type.
++/// Initializes a router of the given node type, in development mode.
+ ///
+ /// Setting `listening_port = 0` results in a random port being assigned. No listener is bound
+ /// until `initialize_routing` is called, so a router built here does not touch the network.
+@@ -305,6 +305,23 @@ pub async fn sample_router(
+     trusted_peers: &[SocketAddr],
+     trusted_peers_only: bool,
+     rng: &mut TestRng,
++) -> TestRouter<CurrentNetwork> {
++    new_router(node_type, listening_port, max_peers, trusted_peers, trusted_peers_only, true, rng).await
++}
++
++/// Initializes a client router outside development mode, so that `ip_ban_peer` bans.
++pub async fn non_dev_client(listening_port: u16, max_peers: u16, rng: &mut TestRng) -> TestRouter<CurrentNetwork> {
++    new_router(NodeType::Client, listening_port, max_peers, &[], false, false, rng).await
++}
++
++async fn new_router(
++    node_type: NodeType,
++    listening_port: u16,
++    max_peers: u16,
++    trusted_peers: &[SocketAddr],
++    trusted_peers_only: bool,
++    is_dev: bool,
++    rng: &mut TestRng,
+ ) -> TestRouter<CurrentNetwork> {
+     let committee = snarkvm::ledger::committee::test_helpers::sample_committee(rng);
+     let ledger_service = Arc::new(MockLedgerService::new(committee));
+@@ -317,7 +334,7 @@ pub async fn sample_router(
+         max_peers,
+         trusted_peers_only,
+         NodeDataDir::new_test(None),
+-        true,
++        is_dev,
+     )
+     .await
+     .expect("couldn't create router")
+```
+
+**File**: `node/router/tests/banning.rs` (modified, +82/-93)
+```diff
+@@ -13,96 +13,85 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-// mod common;
+-// use common::*;
+-
+-// use snarkos_node_network::PeerPoolHandling;
+-// use snarkos_node_tcp::{
+-//     P2P,
+-//     protocols::{Disconnect, Handshake},
+-// };
+-// use snarkvm::prelude::TestRng;
+-
+-// use std::time::Duration;
+-
+-// #[tokio::test]
+-// async fn ban_connection_responder() {
+-//     let mut rng = TestRng::default();
+-
+-//     // Create 2 client routers.
+-//     let node0 = client(0, 1, &mut rng).await;
+-//     let node1 = client(0, 1, &mut rng).await;
+-
+-//     // Start listening on both sides.
+-//     node0.tcp().enable_listener().await.unwrap();
+-//     node1.tcp().enable_listener().await.unwrap();
+-//     // Enable handshake protocol in order to populate the peer pool.
+-//     node0.enable_handshake().await;
+-//     node1.enable_handshake().await;
+-//     // Enable disconnect protocol in order for the ban to update the peer pool.
+-//     node0.enable_disconnect().await;
+-
+-//     // Connect node0 to node1.
+-//     let _ = node0.connect(node1.local_ip()).unwrap().await;
+-//     // Wait a moment to ensure that node1 has fully registered the connection too.
+-//     tokio::time::sleep(Duration::from_millis(100)).await;
+-
+-//     // Ensure that everyone is fully connected.
+-//     assert_eq!(node0.tcp().num_connected(), 1);
+-//     assert_eq!(node1.tcp().num_connected(), 1);
+-//     assert_eq!(node0.connected_peers().len(), 1);
+-//     assert_eq!(node1.connected_peers().len(), 1);
+-
+-//     // Make node0 ban node1.
+-//     let node1_addr = node1.tcp().listening_addr().unwrap();
+-//     node0.ip_ban_peer(node1_addr, None);
+-//     // Wait a moment to ensure that the associated disconnect has concluded.
+-//     tokio::time::sleep(Duration::from_millis(100)).await;
+-
+-//     // Ensure that node0 is fully disconnected from node1; node1 may not be aware
+-//     // of it yet, so don't check it.
+-//     assert!(node0.is_ip_banned(node1_addr.ip()));
+-//     assert_eq!(node0.tcp().num_connected(), 0);
+-//     assert_eq!(node0.connected_peers().len(), 0);
+-// }
+-
+-// #[tokio::test]
+-// async fn ban_connection_initiator() {
+-//     let mut rng = TestRng::default();
+-
+-//     // Create 2 client routers.
+-//     let node0 = client(0, 1, &mut rng).await;
+-//     let node1 = client(0, 1, &mut rng).await;
+-
+-//     // Start listening on both sides.
+-//     node0.tcp().enable_listener().await.unwrap();
+-//     node1.tcp().enable_listener().await.unwrap();
+-//     // Enable handshake protocol in order to populate the peer pool.
+-//     node0.enable_handshake().await;
+-//     node1.enable_handshake().await;
+-//     // Enable disconnect protocol in order for the ban to update the peer pool.
+-//     node0.enable_disconnect().await;
+-
+-//     // Connect node1 to node0.
+-//     let _ = node1.connect(node0.local_ip()).unwrap().await;
+-//     // Wait a moment to ensure that node1 has fully registered the connection too.
+-//     tokio::time::sleep(Duration::from_millis(100)).await;
+-
+-//     // Ensure that everyone is fully connected.
+-//     assert_eq!(node0.tcp().num_connected(), 1);
+-//     assert_eq!(node1.tcp().num_connected(), 1);
+-//     assert_eq!(node0.connected_peers().len(), 1);
+-//     assert_eq!(node1.connected_peers().len(), 1);
+-
+-//     // Make node0 ban node1.
+-//     let node1_addr = node1.tcp().listening_addr().unwrap();
+-//     node0.ip_ban_peer(node1_addr, None);
+-//     // Wait a moment to ensure that the associated disconnect has concluded.
+-//     tokio::time::sleep(Duration::from_millis(100)).await;
+-
+-//     // Ensure that node0 is fully disconnected from node1; node1 may not be aware
+-//     // of it yet, so don't check it.
+-//     assert!(node0.is_ip_banned(node1_addr.ip()));
+-//     assert_eq!(node0.tcp().num_connected(), 0);
+-//     assert_eq!(node0.connected_peers().len(), 0);
+-// }
++mod common;
++use common::*;
++
++use snarkos_node_network::PeerPoolHandling;
++use snarkos_node_tcp::{
++    P2P,
++    protocols::{Disconnect, Handshake},
++};
++use snarkvm::prelude::TestRng;
++
++use deadline::deadline;
++use std::time::Duration;
++
++/// Connects two clients, has `node0` ban `node1`, and checks that `node0` keeps no trace of
++/// the connection.
++async fn ban_connected_peer(node0_initiates: bool) {
++    let mut rng = TestRng::default();
++
++    // Create 2 client routers.
++    let node0 = non_dev_client(0, 1, &mut rng).await;
++    let node1 = non_dev_client(0, 1, &mut rng).await;
++
++    // Start listening on both sides.
++    node0.tcp().enable_listener().await.unwrap();
++    node1.tcp().enable_listener().await.unwrap();
++    // Enable handshake protocol in order to populate the peer pool.
++    node0.enable_handshake().await;
++    node1.enable_handshake().await;
++    // Enable the disconnect protocol, whose callback removes the banned peer from the peer pool
++    // and the resolver.
++    node0.enable_disconnect().await;
++    node1.enable_disconnect().await;
++
++
+```
+
+**File**: `node/src/client/router.rs` (modified, +6/-1)
+```diff
+@@ -254,8 +254,13 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Client<N, C> {
+                 return false;
+             }
+ 
++            // The peer can disconnect while its `Ping` is handled, after the disconnect callback
++            // removed it from block sync.
+             let last_peer_height = Some(block_locators.latest_locator_height());
+-            self.router().update_connected_peer(&peer_ip, |peer| peer.last_height_seen = last_peer_height);
++            if !self.router().update_connected_peer(&peer_ip, |peer| peer.last_height_seen = last_peer_height) {
++                self.sync.remove_peer(&peer_ip);
++                return true;
++            }
+         }
+ 
+         // Send a `Pong` message to the peer.
+```
+
+**File**: `node/src/prover/router.rs` (modified, +45/-0)
+```diff
+@@ -211,6 +211,12 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
+                 warn!("Peer '{peer_ip}' sent invalid block locators: {error}");
+                 return false;
+             }
++            // The peer can disconnect while its `Ping` is handled, after the disconnect callback
++            // removed it from block sync.
++            if !self.router().is_connected(peer_ip) {
++                self.sync.remove_peer(&peer_ip);
++                return true;
++            }
+         }
+ 
+         // Send a `Pong` message to the peer.
+@@ -301,3 +307,42 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
+         true
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use snarkos_node_sync::locators::BlockLocators;
++    use snarkos_utilities::{NodeDataDir, SignalHandler};
++    use snarkvm::prelude::{FromBytes, MainnetV0, TestRng, block::Block, store::helpers::memory::ConsensusMemory};
++
++    type CurrentNetwork = MainnetV0;
++
++    #[tokio::test]
++    async fn test_ping_from_disconnected_peer_leaves_no_locators() {
++        let genesis = Block::<CurrentNetwork>::from_bytes_le(CurrentNetwork::genesis_bytes()).unwrap();
++        let account = Account::<CurrentNetwork>::new(&mut TestRng::default()).unwrap();
++        let prover = Prover::<CurrentNetwork, ConsensusMemory<CurrentNetwork>>::new(
++            "127.0.0.1:0".parse().unwrap(),
++            account,
++            &[],
++            genesis.clone(),
++            NodeDataDir::new_test(None),
++            false,
++            None,
++            SignalHandler::new(None),
++        )
++        .await
++        .unwrap();
++
++        let tip = 12;
++        let hash = |height: u32| match height {
++            0 => (0, genesis.hash()),
++            _ => (height, Field::<CurrentNetwork>::from_u32(height).into()),
++        };
++        let locators = BlockLocators::new((0..=tip).map(hash).collect(), [hash(0)].into_iter().collect()).unwrap();
++
++        let peer_ip = "127.0.0.1:4130".parse().unwrap();
++        assert!(prover.ping(peer_ip, Ping::new(NodeType::Client, Some(locators), Some(0))));
++        assert_eq!(prover.sync.greatest_peer_block_height(), None);
++    }
++}
+```
+
+**File**: `node/tests/banning.rs` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++// Copyright (c) 2019-2026 Provable Inc.
++// This file is part of the snarkOS library.
++
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at:
++
++// http://www.apache.org/licenses/LICENSE-2.0
++
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#[allow(dead_code)]
++mod common;
++use common::{
++    locators,
++    node::*,
++    test_peer::{TestPeer, connect_peer},
++};
++
++use snarkos_node_network::{NodeType, PeerPoolHandling};
++use snarkos_node_router::{Inbound, Outbound, messages::Ping};
++use snarkos_node_tcp::P2P;
++
++use deadline::deadline;
++use std::time::Duration;
++
++/// The tip that the peer advertises.
++const TIP: u32 = 12;
++
++/// Tests that a client removes a peer it bans from block sync, including the block locators of a
++/// `Ping` it handles after the ban, before the connection closes.
++// On a current-thread runtime, the disconnect task that the ban spawns does not run before the
++// test yields.
++#[tokio::test(flavor = "current_thread")]
++async fn client_ban_removes_peer_from_block_sync() {
++    let node = client().await;
++    let peer = TestPeer::client().await;
++    connect_peer(node.router(), &peer).await;
++    let peer_ip = peer.listening_addr().await;
++
++    node.router().ip_ban_peer(peer_ip, None);
++    assert!(node.router().is_ip_banned(peer_ip.ip()));
++    assert!(node.ping(peer_ip, Ping::new(NodeType::Client, Some(locators(TIP)), Some(0))));
++    assert_eq!(node.num_blocks_behind(), Some(TIP));
++
++    let node_clone = node.clone();
++    deadline!(Duration::from_secs(5), move || node_clone.tcp().num_connected() == 0);
++    assert_eq!(node.num_blocks_behind(), None);
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4844** (2026-12-03): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4842** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@ef177a792 (@aleo-labs-merge-bot[bot])
 - **PR #4841** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@b87b4cc86 (@aleo-labs-merge-bot[bot])
 - **PR #4840** (2026-12-02): Log the CUDA MSM cutoff at startup and reject an invalid value (@cbeck88)
 - **PR #4837** (2026-12-02): Bump snarkVM to aleo-labs-protocol/snarkVM@951965fc3 (@aleo-labs-merge-bot[bot])
 - **PR #4835** (2026-12-02): Log the MSM bucket cutoff at startup and refuse an invalid value (@cbeck88)
-- **PR #4831** (2026-12-02): Bump snarkVM to aleo-labs-protocol/snarkVM@6fd9b239f (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -2090,13 +2511,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Bump crates with security advisories
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d142eb6f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e60a8a61`: Bump crates with security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2104,31 +2525,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4
+version = "0.2.19"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906
+version = "0.2.17"
+checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d142eb6f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e60a8a61` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

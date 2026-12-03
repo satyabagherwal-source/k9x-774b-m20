@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T15:36:49.547Z",
+  "last_updated": "2026-12-03T15:47:11.967Z",
   "directives": [
     {
       "id": "CD-001",
@@ -48759,14 +48759,14 @@
       "staged_date": "2026-11-23"
     },
     {
-      "id": "CD-HGJG",
+      "id": "CD-9RSI",
       "directive_title": "Bump crates with security advisories",
-      "source_repo": "provablehq-snarkos-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-HGJG-bump-crates-with-security-advisories.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-01",
+      "source_repo": "aleo-labs-protocol/snarkOS",
+      "source_commit": "3d7d6ae0",
+      "staged_file": "11_INBOX/candidate-directives/CD-9RSI-bump-crates-with-security-advisories.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
       "domain_letter": "G"
     },
     {
@@ -101547,6 +101547,57 @@
       "source_repo": "checkmarx-kics",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6B7083-docs-queries-update-queries-catalog.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-9ZXG",
+      "directive_title": "Merge-Train Batch #12: Linux CI fixes, private registries, bindeps/profiles, con",
+      "source_repo": "indexable-inc-blaze-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9ZXG-merge-train-batch-12-linux-ci-fixes-private-registries-bindeps-profiles-con.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-A3TL",
+      "directive_title": "Update Lokey feature highlights and Frost Pack v0.9.7 references",
+      "source_repo": "kianuni-erosion-cn-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A3TL-update-lokey-feature-highlights-and-frost-pack-v0-9-7-references.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-9WNL",
+      "directive_title": "docs(viz gallery): give the three native-language pages #5154's drawer fix [skip",
+      "source_repo": "dathere/qsv",
+      "source_commit": "96386940",
+      "staged_file": "11_INBOX/candidate-directives/CD-9WNL-docs-viz-gallery-give-the-three-native-language-pages-5154-s-drawer-fix-skip.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-45C45A",
+      "directive_title": "Merge-Train Batch #12: Linux CI fixes, private registries, bindeps/profiles, con",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "indexable-inc-blaze",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-45C45A-merge-train-batch-12-linux-ci-fixes-priv.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-ED0DB9",
+      "directive_title": "Update Lokey feature highlights and Frost Pack v0.9.7 references",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kianuni-erosion-cn",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-ED0DB9-update-lokey-feature-highlights-and-fros.md",
       "staged_date": "2026-12-03"
     }
   ]

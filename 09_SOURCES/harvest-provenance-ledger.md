@@ -15744,3 +15744,8 @@ Every entry in this ledger must capture:
 | `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `021a21ff` | Multi-dimensional audit evidence | 2026-12-03T15:36:03.573Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `cbb3636e` | Multi-dimensional audit evidence | 2026-12-03T15:36:08.182Z |
 | `learn-dom-f-64aea0a4` | `project://checkmarx-kics` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md` | 2026-12-03T15:36:47.979Z |
+| `learn-huggingface-comfy-org-z_image_turbo` | `https://huggingface.co/Comfy-Org/z_image_turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-03T15:46:43.233Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `15664af6` | Multi-dimensional audit evidence | 2026-12-03T15:46:48.838Z |
+| `learn-github-kianuni-erosion-cn` | `https://github.com/Kianuni/Erosion-CN` | `73e53927` | Multi-dimensional audit evidence | 2026-12-03T15:46:50.649Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `3d7d6ae0` | Multi-dimensional audit evidence | 2026-12-03T15:46:56.032Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `96386940` | Multi-dimensional audit evidence | 2026-12-03T15:47:02.349Z |
