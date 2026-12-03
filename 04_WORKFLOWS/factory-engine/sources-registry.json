@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T09:06:04.261Z",
-    "lastVerified": "2026-12-03T09:06:04.261Z",
+    "lastChecked": "2026-12-03T09:18:01.139Z",
+    "lastVerified": "2026-12-03T09:18:01.139Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,22 +289,21 @@
     "lastVerified": "2026-12-03T03:22:29.553Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T08:21:21.826Z",
-    "lastVerified": "2026-12-03T08:21:21.826Z",
+    "lastChecked": "2026-12-03T09:17:55.507Z",
+    "lastVerified": "2026-12-03T09:17:55.507Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "8e78c95ddfdb940f19263f8dcf211a529cad3b00f6e2dcfdd245ec27210cab76",
+    "contentHash": "881d85ef54493e4890b15a553c09bb28edd10d35f4462f51f1dd76eb73d8b3f5",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "be17b607"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1606,22 +1605,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zama-ai-tfhe-rs": {
-    "name": "tfhe-rs",
+    "name": "zama-ai/tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T04:25:09.044Z",
-    "lastVerified": "2026-12-03T04:25:09.044Z",
+    "lastChecked": "2026-12-03T09:17:50.525Z",
+    "lastVerified": "2026-12-03T09:17:50.525Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "5b441ad3fbf3bdb98faf6b53e9ff0c3586422a1f6740899e2508511c70130f8a",
-    "promotedRulesCount": 1,
+    "contentHash": "466a27a09259a022d3226478234b4a1fe8d17dcf0fafeb3b21ff1e03122660a2",
+    "promotedRulesCount": 0,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "5c16aa7c"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -2727,9 +2725,9 @@
   "pinecone-io-examples": {
     "name": "examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-02T13:01:21.131Z",
+    "lastChecked": "2026-12-03T09:17:47.756Z",
     "revisionIdentifier": "db002421",
-    "lastVerified": "2026-12-02T13:01:21.131Z"
+    "lastVerified": "2026-12-03T09:17:47.756Z"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -3642,22 +3640,21 @@
     "lastVerified": "2026-12-01T19:29:44.811Z"
   },
   "liftbridge-io-liftbridge": {
-    "name": "liftbridge",
+    "name": "liftbridge-io/liftbridge",
     "officialUrl": "https://github.com/liftbridge-io/liftbridge",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T14:23:43.993Z",
-    "lastVerified": "2026-12-02T14:23:43.993Z",
+    "lastChecked": "2026-12-03T09:17:47.939Z",
+    "lastVerified": "2026-12-03T09:17:47.939Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-liftbridge-io-liftbridge",
-    "contentHash": "1d28b10325a1fe8197355e7fc2f5cc05d78c6da0f12bc1a8b6eec402cf3b641a",
+    "contentHash": "dba6cc6206026a9f10a136bbd9c4c0946bcdd0ad48716fa85bb0c56c4ccbb68c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "cdfc7a01"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "llphant-llphant": {
     "name": "LLPhant",
@@ -7478,9 +7475,9 @@
   "killercup-cargo-edit": {
     "name": "cargo-edit",
     "officialUrl": "https://github.com/killercup/cargo-edit",
-    "lastChecked": "2026-12-02T06:35:00.003Z",
+    "lastChecked": "2026-12-03T09:17:35.008Z",
     "revisionIdentifier": "5cf6c0ba",
-    "lastVerified": "2026-12-02T06:35:00.003Z"
+    "lastVerified": "2026-12-03T09:17:35.008Z"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
     "name": "Qwen/Qwen-Image-2.1-Turbo",
@@ -10978,6 +10975,40 @@
     "contentHash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
     "promotedRulesCount": 1,
     "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tanstack-router": {
+    "name": "TanStack/router",
+    "officialUrl": "https://github.com/TanStack/router",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-03T09:17:42.328Z",
+    "lastVerified": "2026-12-03T09:17:42.328Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tanstack-router",
+    "contentHash": "015b4cdb97449e89cb6375ead71aad7037c197c071f4008510848e1c61a96082",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "keyboardkit-keyboardkit": {
+    "name": "KeyboardKit/KeyboardKit",
+    "officialUrl": "https://github.com/KeyboardKit/KeyboardKit",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-03T09:17:46.110Z",
+    "lastVerified": "2026-12-03T09:17:46.110Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-keyboardkit-keyboardkit",
+    "contentHash": "5dd3873e62db22fadc88c6d602603042fc49279d29cabcbce275b4ddfdb6ce76",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

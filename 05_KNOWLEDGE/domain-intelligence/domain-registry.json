@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T09:06:07.342Z",
+  "last_updated": "2026-12-03T09:18:06.734Z",
   "total_records": 3215,
   "domains": {
     "A": {
@@ -11064,8 +11064,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "61c5377e9c5b286af193a7ef3627b4377b053cc38c42925098ef83ff4068ccc6",
-      "created_at": "2026-12-02T23:37:47.836Z"
+      "content_hash": "d9ee4ac03a0e88d7e492f33dcfe7e4a6c25d77e7dbc1c7d84a9d8efc8c912f00",
+      "created_at": "2026-12-03T09:17:51.893Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -16294,8 +16294,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "c089a81d2ab1261f2af16943fd289292b4f9fc8da14362582d2d15910106bcc4",
-      "created_at": "2026-12-03T03:33:04.465Z"
+      "content_hash": "af0e2a22c7899607bb65dd88834fbcb6cc41b5e3676608b1187d9b814ca097da",
+      "created_at": "2026-12-03T09:17:57.988Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -26367,8 +26367,8 @@
       "title": "Architecture Intelligence: KeyboardKit/KeyboardKit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keyboardkit-keyboardkit-architecture-intelligence-keyboardkit-keyboardkit-core-i.md",
       "repository": "KeyboardKit/KeyboardKit",
-      "content_hash": "203bcf1ee7388ac9e6bb9fb37129812007ca9b7b02bfe2cb37f021495f972122",
-      "created_at": "2026-11-23T22:56:21.518Z"
+      "content_hash": "7b397f562dbdc4fd95562fbb60c360f8d5808056d851568a68bc1580c88f6ba0",
+      "created_at": "2026-12-03T09:17:48.096Z"
     },
     "domain_intelligence-architecture-intelligence-openkruise-kruise-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openkruise-kruise-core-invariants",
@@ -26436,8 +26436,8 @@
       "title": "Architecture Intelligence: keyboardkit-keyboardkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keyboardkit-keyboardkit-learnings-architecture-intelligence-keyboardkit-keyboard.md",
       "repository": "keyboardkit-keyboardkit-learnings",
-      "content_hash": "b5c4602438c9bb7f2e5c28d9b79fc9ec7ee6fd0de3683e5b89776ee512c7b6f4",
-      "created_at": "2026-11-23T22:56:26.898Z"
+      "content_hash": "e14a070b2908471d4a78037daf372351d4690a7fab6093acde28b008ba522b55",
+      "created_at": "2026-12-03T09:18:05.297Z"
     },
     "domain_intelligence-architecture-intelligence-openkruise-kruise-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openkruise-kruise-learnings-core-invariants",
@@ -49458,8 +49458,8 @@
       "title": "Technical Construction Intelligence: TanStack/router Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-router-technical-construction-intelligence-tanstack-router-core-invaria.md",
       "repository": "TanStack/router",
-      "content_hash": "1a32382d7d5c0d098e5dc3712fdffc03b07c64776d3077e95b0532491330cc7b",
-      "created_at": "2026-11-28T09:33:31.968Z"
+      "content_hash": "076939c8e103ace5ba7a4bdfc42ba8efeb439a98e844b01d6a2fe3fa9634bef4",
+      "created_at": "2026-12-03T09:17:53.590Z"
     },
     "DOM-B-67232C2A": {
       "record_id": "DOM-B-67232C2A",
@@ -49510,8 +49510,8 @@
       "title": "Technical Construction Intelligence: tanstack-router-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-router-learnings-technical-construction-intelligence-tanstack-router-le.md",
       "repository": "tanstack-router-learnings",
-      "content_hash": "833f92572dd1d1c191aa0e16d29a29018d78cb712c4ac2dbd3517d4b8188c679",
-      "created_at": "2026-11-28T09:34:18.673Z"
+      "content_hash": "cdd428b179d8f690585bfde925a4827a09774f1a9c7e12ed0ffccd5ba8d168e8",
+      "created_at": "2026-12-03T09:18:02.574Z"
     },
     "DOM-K-287B8757": {
       "record_id": "DOM-K-287B8757",
@@ -50322,8 +50322,8 @@
       "title": "Technical Construction Intelligence: liftbridge-io/liftbridge Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-technical-construction-intelligence-liftbridge-io-liftb.md",
       "repository": "liftbridge-io/liftbridge",
-      "content_hash": "e27d4c607077e76e883a45ba64849cf67a6484037ca94837c39d815694bf8133",
-      "created_at": "2026-12-01T19:29:55.006Z"
+      "content_hash": "ce5195cc98e67aa49b734b0403e6a71287f29a0b6e0e1d5aefa769a454b26893",
+      "created_at": "2026-12-03T09:17:50.509Z"
     },
     "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva",
@@ -50331,8 +50331,8 @@
       "title": "Technical Construction Intelligence: liftbridge-io-liftbridge-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-learnings-technical-construction-intelligence-liftbridg.md",
       "repository": "liftbridge-io-liftbridge-learnings",
-      "content_hash": "b45999feb12d70d9d799a8679678e5cf2336a1a656ee1d1d7bf162ab00d3e3c8",
-      "created_at": "2026-12-01T19:30:01.558Z"
+      "content_hash": "58c48f2c8b56321466b32e27c76696c9713bd52fcbe7502198bb2f114e1e96fd",
+      "created_at": "2026-12-03T09:18:06.734Z"
     },
     "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants",

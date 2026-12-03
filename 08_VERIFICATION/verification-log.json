@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-16WB",
-    "timestamp": "2026-12-01T18:52:52.907Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "2e04f3bab2eb35b37182a3f910ad5a0579f6aaffa76c0dab9798e9937325594c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-E1F3",
-    "timestamp": "2026-12-01T19:02:52.335Z",
-    "repository": "google-bert/bert-base-uncased",
-    "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-    "contentHash": "db6478cae115e0a8ac487cbbbc3f63f32fa88c3e30ea58b86ef363fa3ebd9994",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-EA3E",
-    "timestamp": "2026-12-01T19:03:03.578Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "f450dd557a6a69ab0f9369205e4892c789ac10b0a530b7e05714a19614847845",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-P5YM",
-    "timestamp": "2026-12-01T19:11:31.438Z",
-    "repository": "BAAI/bge-m3",
-    "learningId": "learn-huggingface-baai-bge-m3",
-    "contentHash": "037a8376f0bca68172eda15e0fdd3f7724d5fca87f6975b00bd940e67bec6ba6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-PH81",
-    "timestamp": "2026-12-01T19:11:46.033Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "422acbd0ca9eed22a25b057a0578593d72c7de4bf900a1bd47de04cd980342d7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-0YUB",
     "timestamp": "2026-12-01T19:20:42.083Z",
     "repository": "Qwen/Qwen3-0.6B",
@@ -7490,6 +7415,81 @@
     "repository": "rafsoh/dimeApp",
     "learningId": "learn-github-rafsoh-dimeapp",
     "contentHash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-DBHG",
+    "timestamp": "2026-12-03T09:17:47.236Z",
+    "repository": "KeyboardKit/KeyboardKit",
+    "learningId": "learn-github-keyboardkit-keyboardkit",
+    "contentHash": "5dd3873e62db22fadc88c6d602603042fc49279d29cabcbce275b4ddfdb6ce76",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-DDF7",
+    "timestamp": "2026-12-03T09:17:49.747Z",
+    "repository": "liftbridge-io/liftbridge",
+    "learningId": "learn-github-liftbridge-io-liftbridge",
+    "contentHash": "dba6cc6206026a9f10a136bbd9c4c0946bcdd0ad48716fa85bb0c56c4ccbb68c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-DES7",
+    "timestamp": "2026-12-03T09:17:51.511Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "466a27a09259a022d3226478234b4a1fe8d17dcf0fafeb3b21ff1e03122660a2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-DFSN",
+    "timestamp": "2026-12-03T09:17:52.823Z",
+    "repository": "TanStack/router",
+    "learningId": "learn-github-tanstack-router",
+    "contentHash": "015b4cdb97449e89cb6375ead71aad7037c197c071f4008510848e1c61a96082",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-DJ6T",
+    "timestamp": "2026-12-03T09:17:57.221Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "881d85ef54493e4890b15a553c09bb28edd10d35f4462f51f1dd76eb73d8b3f5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

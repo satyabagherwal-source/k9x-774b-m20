@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T09:06:00.778Z",
+  "last_updated": "2026-12-03T09:17:57.238Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "8e78c95ddfdb940f19263f8dcf211a529cad3b00f6e2dcfdd245ec27210cab76",
-      "verified_at": "2026-12-03T03:33:03.900Z",
+      "content_hash": "881d85ef54493e4890b15a553c09bb28edd10d35f4462f51f1dd76eb73d8b3f5",
+      "verified_at": "2026-12-03T09:17:57.237Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T03:33:03.900Z"
+      "last_updated": "2026-12-03T09:17:57.237Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "5b441ad3fbf3bdb98faf6b53e9ff0c3586422a1f6740899e2508511c70130f8a",
-      "verified_at": "2026-12-02T23:37:47.325Z",
+      "content_hash": "466a27a09259a022d3226478234b4a1fe8d17dcf0fafeb3b21ff1e03122660a2",
+      "verified_at": "2026-12-03T09:17:51.528Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T23:37:47.325Z"
+      "last_updated": "2026-12-03T09:17:51.528Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -5841,14 +5841,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-liftbridge-io-liftbridge",
-      "content_hash": "1d28b10325a1fe8197355e7fc2f5cc05d78c6da0f12bc1a8b6eec402cf3b641a",
-      "verified_at": "2026-12-01T19:29:54.509Z",
+      "content_hash": "dba6cc6206026a9f10a136bbd9c4c0946bcdd0ad48716fa85bb0c56c4ccbb68c",
+      "verified_at": "2026-12-03T09:17:49.764Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T19:29:54.509Z"
+      "last_updated": "2026-12-03T09:17:49.764Z"
     },
     "erikgrinaker/toydb": {
       "repository": "erikgrinaker/toydb",
@@ -15051,14 +15051,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-keyboardkit-keyboardkit",
-      "content_hash": "52f037a8af0022ba0ce7aff23ee34f8ed26dc4f864b3a720d498fc62ea05fb90",
-      "verified_at": "2026-11-23T22:56:21.074Z",
+      "content_hash": "5dd3873e62db22fadc88c6d602603042fc49279d29cabcbce275b4ddfdb6ce76",
+      "verified_at": "2026-12-03T09:17:47.341Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-23T22:56:21.074Z"
+      "last_updated": "2026-12-03T09:17:47.341Z"
     },
     "evanw/esbuild": {
       "repository": "evanw/esbuild",
@@ -17106,14 +17106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tanstack-router",
-      "content_hash": "11ecc7dfe8eff21d4a8d3e201d70b925496545b66b6a4ac17bf0338e2bb14a3c",
-      "verified_at": "2026-11-28T09:33:31.537Z",
+      "content_hash": "015b4cdb97449e89cb6375ead71aad7037c197c071f4008510848e1c61a96082",
+      "verified_at": "2026-12-03T09:17:52.840Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T09:33:31.537Z"
+      "last_updated": "2026-12-03T09:17:52.840Z"
     },
     "tencent/Hy-SimulMT-30B-A3B-FP8": {
       "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",

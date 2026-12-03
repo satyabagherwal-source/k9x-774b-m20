@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T19:30:01.169Z",
+  "timestamp": "2026-12-03T09:18:06.201Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-liftbridge-io-liftbridge-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [liftbridge-io-liftbridge-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T19:30:01.169Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T09:18:06.201Z`  
 > **Learning ID**: `LEARN-EVO-liftbridge-io-liftbridge-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 87%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from liftbridge-io-liftbridge-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md`  
 > **Source**: github ([https://github.com/liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge))  
-> **Source Version**: `cdfc7a01`  
+> **Source Version**: `f11b4395`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T19:29:53.283Z  
+> **Timestamp**: 2026-12-03T09:17:47.946Z  
 > **Learning ID**: `learn-github-liftbridge-io-liftbridge`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T19:29:53.279Z  
+> **Harvest Timestamp**: 2026-12-03T09:17:47.939Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1814,14 +1814,11 @@ func createStream(ctx context.Context, client lift.Client, cfg config, prefix, r
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #563** (2026-12-03): **A server that lost its data dir rejoins with its old ISR membership and leadership**
+  *Symptoms*: A server whose data directory is lost (disk replaced, volume recreated) and that comes back with the same server ID is treated as the member it used to be. The cluster still counts it in partition ISRs, and as the leader where it led, even though it has none of that data.  **What happens (traced by reading; to be confirmed with a test):**  - **Fencing doesn't apply to it.** With no Raft state at startup, `startupRaftIndex` is 0 (`server/raft.go`, `createRaftNode`).   - So `mustFence` never fences it: a restarted leader with other replicas is supposed to fence any epoch it may have led before, and this one doesn't.   - The node then receives the metadata log from the leader. Entries are applied live, not as recovery: a past `ChangeLeader` naming it runs `becomeLeader` on an empty log.   - Snapshot installs do raise the index (`server/recovery.go`), but only for the epochs in the snapshot. - **Partitions:**   - Until the cluster notices, the node stays in every ISR it was in, so it can be elected leader of a partition it has no data for. Followers then truncate to its empty log, which loses committed messages.   - If it was the recorded leader, it leads with an empty log right away. - **Metadata Raft:** Raft assumes a voter keeps its term, vote and log. A wiped voter that rejoins with the same ID has forgotten whom it voted for, so it can vote twice in one term. - **Joining:** a node only sends a join request when it has no Raft state (`setupMetadataRaft`), and `AddVoter` for a
+
 - **Issue #536** (2026-12-01): **FetchMetadata blocks until the caller's deadline while a cluster member is down**
   *Symptoms*: While a cluster member is down but still in the Raft configuration, `FetchMetadata` blocks until the caller's deadline and then fails with `DeadlineExceeded`, instead of answering with the brokers that replied.  Seen with the docker dev-cluster (3 nodes): after `docker kill` of server-1, `FetchMetadata` (30 s client deadline) on server-2 and server-3 took 30 s each and returned `DeadlineExceeded`; about a minute later it answered in under 20 ms.  Cause: `fetchBrokerInfo` (server/metadata.go) surveys the cluster and waits for one reply per Raft peer, dead ones included. It uses `ensureTimeout(ctx, defaultFetchBrokerInfoTimeout)`, which only applies the 3 s default when the caller has no deadline; with a caller deadline it waits for all of it. When the wait ends, the returned error is the caller's deadline, so the partial broker list is never sent. This has been the behavior since the metadata API was written (2018).  Suggested fix: cap the survey at `min(caller deadline, defaultFetchBrokerInfoTimeout)` and return the brokers that replied (plus this node). Clients that refresh metadata to fail over (go client: #541-related) depend on this answering quickly while a node is down.  
-
-- **Issue #538** (2026-12-01): **Publishes to a dead broker keep failing with EOF; PublishAsync handler fires twice**
-  *Symptoms*: When a broker dies, publishes hashed to it (`stream:partition`) fail for a long time: in a 3-node test (RF 3, AckPolicy ALL), after `kill -9` of the partition leader, every publish routed to that broker returned `EOF` for 97 seconds with no acks, including from a client that had connected only to surviving nodes.  From reading `brokers.go` and `client.go` (same in v2 and the new v3 module): - `dispatchAcks` gives up after 5 redials (`brokers.go`), and the dead broker's client stays in the hashring, so publishes keep going to it. - When `publishAsync` exits on `EOF`, it returns without `removeAckContext`, so a `PublishAsync` caller gets `EOF` and later its handler fires again with `ErrAckTimeout`.  Related: liftbridge-io/liftbridge#541 (metadata refresh fails while any broker is unreachable). Suggested: drop unreachable brokers from the hashring until they come back and fall back to another broker on `Unavailable`/`EOF`, and remove the ack context when publish fails. 
-  **Post-Mortem & Fix Analysis**:
-  > Partly fixed by #557: a `PublishAsync` that returns an error no longer fires its handler later (regression test: `TestPublishAsyncErrorDoesNotCallHandler`).  Still open: publishes keep failing with `EOF` after a broker dies. That's the next part of the client failover work, the client connection model. The `bench/failover` harness (#556) measures it. 
-  > Fixed by #559. The Go client keeps one gRPC-owned connection per broker that reconnects on its own, routes publishes only to brokers with a working publish stream (skipping and retrying past down ones), fails in-flight publishes fast with ErrBrokerUnavailable when their stream ends, detects frozen brokers with keepalive, and refreshes its broker list on its own. bench/failover: after a leader kill -9 the client recovers in 30s (the server's leader failover; it never recovered before), 12.3s after a restart, 6s after a standalone restart.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1838,1487 +1835,267 @@ func createStream(ctx context.Context, client lift.Client, cfg config, prefix, r
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3f680bc` (2026-12-01)
-**Commit Message**: fix(client): low-risk failover fixes (nil-guards, ack handler, Close, resubscribe) (#557)
+### Incident Patch 1: `c097f7a4` (2026-12-02)
+**Commit Message**: fix(server): a wiped server started with bootstrap flags rejoins safely (#566)
 
-* fix(client): low-risk failover fixes (nil-guards, ack handler, Close, resubscribe)
+* fix(server): a server that lost its data rejoins without its old ISR membership (#563)
 
-Part 2a of the client failover plan (#538, #540; prepares #541):
-- Metadata skips replicas and ISR members the server didn't list instead
-  of making nil brokers; ReadISRReplica no longer panics and falls back
-  to the leader.
-- PublishAsync: fails with ErrClientClosed after Close; registers the
-  handler before sending but starts the ack timeout only once sent, and
-  removes it on any send error, so a returned error is never followed by
-  a handler call.
-- Close marks closed and releases c.mu before closing brokers; brokers
-  are closed outside b.mu (Close and Update), and a broker doesn't wait
-  for its own ack goroutine when Close is called from a handler.
-- dispatchStream resubscribes when its stream is Canceled under a live
-  context (its connection was replaced), stops resubscribing when the
-  context is done, and reports no final error after cancel or Close.
-- Leaks: newBroker when its status check fails, ConnectCtx when the
-  first metadata fetch fails.
-- Mock server: setters under its lock, a copy o
+A server that came back with an empty data directory and the same ID
+kept its ISR memberships and leaderships: it led with an empty log, and
+the next publish shrank the ISR to it and overwrote the partition from
+offset 0 (committed messages lost).
 
-**File**: `CHANGELOG.md` (modified, +21/-0)
-```diff
-@@ -167,6 +167,27 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
-   second; up to about 13s if the metadata leader is unresponsive).
+- A server only asks to join the metadata Raft group without state, so
+  a join from an existing member means it lost its data. The metadata
+  leader then commits a RESET_SERVER entry before admitting it: the
+  server leaves every ISR that has other members, and the partitions it
+  led move to the first other ISR member (by ID), at the entry's index
+  as epoch.
+- The join response carries the index the server must apply before
+  starting partitions (its admission, past the reset). A server that
+  joins without state replays everything recovered (not started) until
+  then (recoveryState.joinHold), including after a snapshot install; the
+  boundary may be a configuration entry, so the recovery watchdog ends
+  the hold once Raft applied it with no command left in between.
  
- ### Bug Fixes
-+- **Go client:**
-+  - **Partial broker metadata panicked:** reading from an ISR replica that
-+    the metadata didn't list panicked. Unlisted replicas and ISR members are
-+    now skipped, and with no known ISR member the client reads from the
-+    leader.
-+  - **`PublishAsync` handlers fired after an error:** a `PublishAsync` that
-+    returned an error could still fire its handler later with
-+    `ErrAckTimeout`. The handler is now removed whenever a publish returns
-+    an error, and the ack timeout timer starts only once the message is sent
-+    (still measured from the call).
-+  - **`Close` could deadlock (#540):** `Close` deadlocked with acks arriving,
-+    and when called from an ack handler.
-+  - **Subscriptions ended silently:** a subscription ended silently when its
-+    connection was replaced. It now resubscribes, or with
-+    `ResubscribeWaitTime(0)` reports the error. A subscription that keeps
-+    breaking right after resubscribing backs off (100ms doubling to 5s).
-+    After cancel or `Close` it no longer reports a final error, or spins
-+    until `ResubscribeWaitTime`.
-+  - **Publishing after `Close`:** it returns the new `ErrClientClosed`.
-+  - **Leaks:** connections leaked when `Connect`, a metadata refresh or a
-+    broker's status check failed.
- - **A Publish whose ack didn't arrive before the deadline failed with an
-   unknown error** instead of `DeadlineExceeded` (and `Canceled` when the
-   client canceled), because the context's error wasn't mapped to a status
+
+**File**: `CHANGELOG.md` (modified, +22/-3)
+```diff
+@@ -180,10 +180,29 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+   - **Where it was the only in-sync replica,** the partition stays offline
+     (marked with a `lost-data` file) instead of leading empty, which would
+     truncate out-of-sync replicas that still have older messages.
+-  - **Not covered yet:** a wiped server started with `raft.bootstrap.seed` or
+-    `raft.bootstrap.peers` bootstraps instead of joining.
+-  - **Upgrade:** the fix adds a metadata operation that servers built before
++  - **Admission:** the metadata records the servers that take part in the
++    cluster (their first join, or a bootstrapping server asking once it
++    runs). Only a new join from an admitted server resets it. Each join
++    carries a nonce, so a retried join whose answer was lost gets the same
++    answer.
++  - **Servers started with bootstrap flags:**
++    - **Peers mode** (`raft.bootstrap.peers`): a server without state
++      bootstraps and also joins in the background, holding its partitions
++      until it's admitted.
++    - **Seed mode** (`raft.bootstrap.seed`): a server without state asks the
++      other servers in `clustering.seeds` first. If one has cluster state, it
++      joins instead of starting a second cluster. It bootstraps only once all
++      of them answered that they have none (an answer counts only from the
++      seed's address), and waits (logging why) while any hasn't. A seed with
++      no other seeds asks for 5 seconds; a seed with no secret bootstraps at
++      once.
++  - **Shipped deployments:** `k8s/` and `docker/dev-cluster` now start the
++    servers a cluster is created with in peers mode. In k8s, the fixed
++    `INITIAL_REPLICAS` sets that list; pods added later join.
++  - **Upgrade:** the fix adds metadata operations that servers built before
+     it can't apply. Upgrade every server before one rejoins without its data.
++    Members of an existing cluster ask to be admitted once they run the new
++    build.
+ - **Committed data hidden after a crash (#532).** The high watermark is
+   checkpointed every few seconds, so after a `kill -9` it could come back below
+   messages that had been acked. Two cases were affected:
 ```
 
-**File**: `client/brokers.go` (modified, +43/-8)
+**File**: `README.md` (modified, +3/-3)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	"io"
- 	"math/rand"
- 	"sync"
-+	"sync/atomic"
- 	"time"
- 
- 	proto "github.com/liftbridge-io/liftbridge/client/v3/api"
-@@ -31,6 +32,7 @@ type brokers struct {
- 	ring        *hashring.HashRing
- 	opts        []grpc.DialOption
- 	ackReceived ackReceivedFunc
-+	closed      bool
- }
- 
- func newBrokers(ctx context.Context, addrs []string, opts []grpc.DialOption, ackReceived ackReceivedFunc) (*brokers, error) {
-@@ -67,12 +69,19 @@ func newBrokers(ctx context.Context, addrs []string, opts []grpc.DialOption, ack
- 	}, nil
- }
- 
--// Close closes all connections to the brokers.
-+// Close closes all connections to the brokers. The brokers are closed after
-+// releasing b.mu: their ack goroutines deliver acks to handlers, which may
-+// publish (GetGrpcClient takes b.mu).
- func (b *brokers) Close() {
- 	b.mu.Lock()
--	defer b.mu.Unlock()
-+	toClose := b.brokers
-+	b.brokers = nil
-+	b.brokersMap = map[string]*broker{}
-+	b.ring = hashring.New(nil)
-+	b.closed = true
-+	b.mu.Unlock()
- 
--	for _, c := range b.brokers {
-+	for _, c := range toClose {
- 		c.Close()
- 	}
- }
-@@ -81,7 +90,17 @@ func (b *brokers) Close() {
- // broker that has been removed and opening connections to new brokers.
- func (b *brokers) Update(ctx context.Context, addrs []string) error {
- 	b.mu.Lock()
--	defer b.mu.Unlock()
-+	var removed []*broker
-+	defer func() {
-+		b.mu.Unlock()
-+		// Close removed brokers after releasing b.mu (see Close).
-+		for _, broker := range removed {
-+			broker.Close()
-+		}
-+	}()
-+	if b.closed {
-+		return ErrClientClosed
-+	}
- 
- 	// Store the new brokers in a map so we can close removed brokers.
- 	newBrokersSlice := make([]*broker, 0)
-@@ -94,6 +113,12 @@ func (b *brokers) Update(ctx context.Context, addrs []string) error {
- 		} else {
- 			broker, err := newBroker(ctx, addr, b.opts, b.ackReceived)
- 			if err != nil {
-+				// Close the brokers this call created (after unlocking).
-+				for addr, broker := range newBrokersMap {
-+					if _, existing := b.brokersMap[addr]; !existing {
-+						removed = append(removed, broker)
-+					}
-+				}
- 				return err
- 			}
- 			newBrokersMap[addr] = broker
-@@ -102,10 +127,8 @@ func (b *brokers) Update(ctx context.Context, addrs []string) error {
- 	}
- 
- 	for addr, broker := range b.brokersMap {
--		_, found := newBrokersMap[addr]
--		if !found {
--			// Close any removed broker.
--			broker.Close()
-+		if _, found := newBrokersMap[addr]; !found {
-+			removed = append(removed, broker)
- 		}
- 	}
- 
-@@ -304,6 +327,9 @@ type broker struct {
- 	status     *brokerStatus
- 	closed     chan struct{}
- 	mu         sync.RWMutex
-+	// dispatching is set while an ack is being delivered to a handler, so a
-+	// Close called from the handler doesn't wait for its own goroutine.
-+	dispatching atomic.Bool
- }
- 
- func newBroker(ctx context.Context, addr string, opts []grpc.DialOption, ackReceived ackReceivedFunc) (*broker, error) {
-@@ -325,6 +351,7 @@ func newBroker(ctx context.Context, addr string, opts []grpc.DialOption, ackRece
- 	}()
- 
- 	if err := b.updateStatus(ctx, addr); err != nil {
-+		b.Close()
- 		return nil, err
- 	}
- 
-@@ -383,6 +410,12 @@ func (b *broker) Close() {
- 	}
- 	b.grpcClient.close()
- 	close(b.closed)
-+	if b.dispatching.Load() {
-+		// Called from (or concurrently with) an ack handler: don't wait for
-+		// the ack goroutine, which may be the caller. It exits once the
-+		// handler returns, since its stream is closed.
-+		return
-+	}
- 	b.wg.Wait()
- }
- 
-@@ -409,7 +442,9 @@ func (b *broker) dispatchAcks(ackReceived ackReceivedFunc) {
- 			}
- 			return
- 		}
-+		b.dispatching.Store(true)
- 		ackReceived(resp)
-+		b.dispatching.Store(false)
- 	}
- }
- 
-```
-
-**File**: `client/client.go` (modified, +110/-43)
-```diff
-@@ -82,6 +82,9 @@ var (
- 	// reached. It is also returned when attempting to publish to a readonly
- 	// partition.
- 	ErrReadonlyPartition = errors.New("readonly partition")
-+
-+	// ErrClientClosed is returned when publishing with a closed client.
-+	ErrClientClosed = errors.New("client is closed")
- )
- 
- // Handler is the callback invoked by Subscribe when a message is received on
-@@ -664,6 +667,7 @@ func (o ClientOptions) ConnectCtx(ctx context.Context) (Client, error) {
- 
- 	c.metadata = newMetadataCache(o.Brokers, c.doResilientRPC)
- 	if _, err := c.updateMetadata(ctx); err != nil {
-+		c.Close()
- 		return nil, err
- 	}
- 
-@@ -824,14 +828,17 @@ func Connect(addrs []string, options ...ClientOption) (Client, error) {
- // Close the client connection.
- func (c *client) Close() error {
- 	c.mu.Lock()
--	defer c.mu.Unlock()
- 	select {
- 	case <-c.closed:
-+		c.mu.Unlock()
- 		return nil
- 	default:
- 	}
--	c.brokers.Close()
- 	close(c.closed)
-+	c.mu.Unlock()
-+	// Close the brokers without holding c.mu: their ack goroutines take it
-+	// (removeAckContext) while delivering acks.
-+	c.brokers.Close()
- 	return nil
- }
- 
-@@ -1207,7 +1214,7 @@ func (c *client) Subscribe(ctx context.Context, streamName string, handler Handl
- 		return err
- 	}
- 
--	go c.dispatchStream(ctx, streamName, stream, *opts, handler)
-+	go c.dispatchStream(ctx, streamName, stream, *opts, handler, 0)
- 	return nil
- }
- 
-@@ -1285,6 +1292,9 @@ func (c *client) PublishAsync(ctx context.Context, stream string, value []byte,
- func (c *client) publishAsync(ctx context.Context, streamName string, value []byte,
- 	ackHandler AckHandler, opts *MessageOptions) error {
- 
-+	if c.isClosed() {
-+		return ErrClientClosed
-+	}
- 	if opts.CorrelationID == "" {
- 		opts.CorrelationID = newID()
- 	}
-@@ -1298,52 +1308,47 @@ func (c *client) publishAsync(ctx context.Context, streamName string, value []by
- 	if err != nil {
- 		return fmt.Errorf("broker for stream: %w", err)
- 	}
-+	var ackDeadline time.Time
- 	if ackHandler != nil {
--		c.mu.Lock()
--		// Setup ack timeout.
--		var (
--			timeout      = c.opts.AckWaitTime
--			deadline, ok = ctx.Deadline()
--		)
--		if ok {
--			timeout = time.Until(deadline)
-+		// The ack timeout runs from now: time spent waiting to send counts.
-+		ackDeadline = time.Now().Add(c.opts.AckWaitTime)
-+		if deadline, ok := ctx.Deadline(); ok {
-+			ackDeadline = deadline
- 		}
--		ack := &ackContext{
--			handler: ackHandler,
--			timer: time.AfterFunc(timeout, func() {
--				ackCtx := c.removeAckContext(req.CorrelationId)
--				// Ack was processed before timeout finished.
--				if ackCtx == nil {
--					return
--				}
--				if ackCtx.handler != nil {
--					ackCtx.handler(nil, ErrAckTimeout)
--				}
--			}),
--		}
--		c.ackContexts[req.CorrelationId] = ack
-+		// Register the handler before sending (the ack may come back before
-+		// Send returns), but start the ack timeout only once the message is
-+		// sent: a failed send is reported by the returned error alone.
-+		c.mu.Lock()
-+		c.ackContexts[req.CorrelationId] = &ackContext{handler: ackHandler}
- 		c.mu.Unlock()
- 	}
- 
- 	for i := 0; i < 5; i++ {
--		if e := grpcClient.Send(ctx, req); e != nil {
--			err = e
--			if e == io.EOF {
--				// We were disconnected, so attempt to use the reconnected
--				// stream (the dispatchAcks goroutine will attempt to
--				// reconnect).
--				sleepContext(ctx, 50*time.Millisecond)
--				continue
--			}
--			if status.Code(e) == codes.FailedPrecondition {
--				e = ErrReadonlyPartition
-+		e := grpcClient.Send(ctx, req)
-+		if e == nil {
-+			if ackHandler != nil {
-+				c.startAckTimeout(req.CorrelationId, time.Until(ackDeadline))
- 			}
--			c.removeAckContext(req.CorrelationId)
--			return e
-+			return nil
- 		}
--		return nil
-+		err = e
-+		if e == io.EOF {
-+			// We were disconnected, so attempt to use the reconnected
-+			// stream (the dispatchAcks goroutine will attempt to
-+			// reconnect).
-+			sleepContext(ctx, 50*time.Millisecond)
-+			continue
-+		}
-+		if status.Code(e) == codes.FailedPrecondition {
-+			e = ErrReadonlyPartition
-+		}
-+		c.removeAckContext(req.CorrelationId)
-+		return e
- 	}
- 
-+	// The send failed: the caller gets the error, so the handler must never
-+	// be called for this message (not even by the ack timeout).
-+	c.removeAckContext(req.CorrelationId)
- 	return err
- }
- 
-@@ -1506,6 +1511,28 @@ func (c *client) getCursorsPartition(ctx context.Context, cursorKey []byte) (int
- 	return int32(hasher(cursorKey) % uint32(len(stream.Partitions()))), nil
- }
- 
-+// startAckTimeout reports ErrAckTimeout to the publish's handler if its ack
-+// hasn't arrived within timeout.
-+func (c *client) startAckTimeout(cid string, timeout time.Duration) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	ack := c.ackContexts[cid]
-+	if ack == nil {
-+		// The ack already arrived.
-+		return
-+	}
-+	ack.timer = time.AfterFunc(timeout, func() {
-+		ackCtx := c.removeAckContext(cid)
-+		// Ack was processed before timeout finished.
-+		if ackCtx == nil {
-+			return
-+		}
-+		if ackCtx.handler != nil {
-+			ackCtx.handler(nil, ErrAckTimeout)
-+		}
-+	})
-+}
-+
-
-```
-
-**File**: `client/client_test.go` (modified, +4/-4)
-```diff
-@@ -729,7 +729,7 @@ func TestPublish(t *testing.T) {
- 	require.NoError(t, err)
- 	require.Equal(t, expectedAck.Stream, ack.Stream())
- 	require.Equal(t, expectedAck.Offset, ack.Offset())
--	require.Equal(t, expectedAck.CorrelationId, ack.CorrelationID())
-+	require.Equal(t, server.GetPublishAsyncRequests()[0].CorrelationId, ack.CorrelationID())
- 	require.Equal(t, AckPolicy(expectedAck.AckPolicy), ack.AckPolicy())
- 
- 	req := server.GetPublishAsyncRequests()[0]
-@@ -822,7 +822,7 @@ func TestPublishAsync(t *testing.T) {
- 	case ack := <-ackC:
- 		require.Equal(t, expectedAck.Stream, ack.Stream())
- 		require.Equal(t, expectedAck.Offset, ack.Offset())
--		require.Equal(t, expectedAck.CorrelationId, ack.CorrelationID())
-+		require.Equal(t, server.GetPublishAsyncRequests()[0].CorrelationId, ack.CorrelationID())
- 		require.Equal(t, AckPolicy(expectedAck.AckPolicy), ack.AckPolicy())
- 	case <-time.After(time.Second):
- 		t.Fatal("Did not receive expected ack")
-@@ -1060,7 +1060,7 @@ func TestPublishAsyncReconnect(t *testing.T) {
- 	case ack := <-ackC:
- 		require.Equal(t, expectedAck.Stream, ack.Stream())
- 		require.Equal(t, expectedAck.Offset, ack.Offset())
--		require.Equal(t, expectedAck.CorrelationId, ack.CorrelationID())
-+		require.Equal(t, server.GetPublishAsyncRequests()[0].CorrelationId, ack.CorrelationID())
- 		require.Equal(t, AckPolicy(expectedAck.AckPolicy), ack.AckPolicy())
- 	case <-time.After(time.Second):
- 		t.Fatal("Did not receive expected ack")
-@@ -1102,7 +1102,7 @@ func TestPublishToPartition(t *testing.T) {
- 	require.NoError(t, err)
- 	require.Equal(t, expectedAck.Stream, ack.Stream())
- 	require.Equal(t, expectedAck.Offset, ack.Offset())
--	require.Equal(t, expectedAck.CorrelationId, ack.CorrelationID())
-+	require.Equal(t, server.GetPublishAsyncRequests()[0].CorrelationId, ack.CorrelationID())
- 	require.Equal(t, AckPolicy(expectedAck.AckPolicy), ack.AckPolicy())
- 
- 	req := server.GetPublishAsyncRequests()[0]
-```
-
-**File**: `client/common_test.go` (modified, +80/-6)
-```diff
-@@ -16,6 +16,7 @@ import (
- 	"google.golang.org/grpc"
- 	"google.golang.org/grpc/codes"
- 	"google.golang.org/grpc/status"
-+	gproto "google.golang.org/protobuf/proto"
- )
- 
- // Used by both testing.B and testing.T so need to use
-@@ -146,6 +147,9 @@ type mockAPI struct {
- 	// delayMetadataResponse indicates the FetchMetadata call shall be delayed for few seconds
- 	// This behavior simulates a server with high work load/ high latency
- 	delayMetadataResponse bool
-+	// breakPublishAsync, when closed, ends every PublishAsync stream open at
-+	// that moment with Unavailable (the server stays up).
-+	breakPublishAsync chan struct{}
- }
- 
- func newMockAPI() *mockAPI {
-@@ -165,6 +169,7 @@ func newMockAPI() *mockAPI {
- 		fetchConsumerGroupAssignmentsRequests: []*proto.FetchConsumerGroupAssignmentsRequest{},
- 		responses:                             make(map[string]interface{}),
- 		autoClearError:                        false,
-+		breakPublishAsync:                     make(chan struct{}),
- 	}
- }
- 
-@@ -183,58 +188,86 @@ func (m *mockAPI) SetDelayMetadataResponse() {
- }
- 
- func (m *mockAPI) SetupMockCreateStreamResponse(response interface{}) {
-+	m.mu.Lock()
- 	m.responses["CreateStream"] = response
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockDeleteStreamResponse(responses interface{}) {
-+	m.mu.Lock()
- 	m.responses["DeleteStream"] = responses
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockPausetreamResponse(responses interface{}) {
-+	m.mu.Lock()
- 	m.responses["PauseStream"] = responses
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockSetStreamReadonlyResponse(response interface{}) {
-+	m.mu.Lock()
- 	m.responses["SetStreamReadonly"] = response
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockSubscribeResponse(responses interface{}) {
-+	m.mu.Lock()
- 	m.responses["SetSubscribe"] = responses
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockFetchMetadataResponse(response interface{}) {
-+	m.mu.Lock()
- 	m.responses["FetchMetadata"] = response
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockFetchPartitionMetadataResponse(response interface{}) {
-+	m.mu.Lock()
- 	m.responses["FetchPartitionMetadata"] = response
-+	m.mu.Unlock()
- }
- func (m *mockAPI) SetupMockPublishAsyncResponse(responses interface{}) {
-+	m.mu.Lock()
- 	m.responses["PublishAsync"] = responses
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockSetCursorResponse(responses interface{}) {
-+	m.mu.Lock()
- 	m.responses["SetCursor"] = responses
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockFetchCursorRequestsResponse(responses interface{}) {
-+	m.mu.Lock()
- 	m.responses["FetchCursor"] = responses
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockJoinConsumerGroupResponse(responses interface{}) {
-+	m.mu.Lock()
- 	m.responses["JoinConsumerGroup"] = responses
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockLeaveConsumerGroupResponse(responses interface{}) {
-+	m.mu.Lock()
- 	m.responses["LeaveConsumerGroup"] = responses
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockFetchConsumerGroupAssignmentsResponse(responses interface{}) {
-+	m.mu.Lock()
- 	m.responses["FetchConsumerGroupAssignments"] = responses
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockReportConsumerGroupCoordinatorResponse(responses interface{}) {
-+	m.mu.Lock()
- 	m.responses["ReportConsumerGroupCoordinator"] = responses
-+	m.mu.Unlock()
- }
- 
- func (m *mockAPI) SetupMockCreateStreamError(err error) {
-@@ -520,25 +553,54 @@ func (m *mockAPI) PublishAsync(stream proto.API_PublishAsyncServer) error {
- 		m.mu.Unlock()
- 		return err
- 	}
-+	brk := m.breakPublishAsync
- 	m.mu.Unlock()
-+
-+	type recv struct {
-+		req *proto.PublishRequest
-+		err error
-+	}
-+	reqs := make(chan recv)
-+	go func() {
-+		for {
-+			req, err := stream.Recv()
-+			select {
-+			case reqs <- recv{req, err}:
-+			case <-stream.Context().Done():
-+				return
-+			}
-+			if err != nil {
-+				return
-+			}
-+		}
-+	}()
- 	for {
--		req, err := stream.Recv()
--		if err != nil {
--			if err == io.EOF || status.Code(err) == codes.Canceled {
-+		var r recv
-+		select {
-+		case r = <-reqs:
-+		case <-brk:
-+			return status.Error(codes.Unavailable, "publish stream broken by the test")
-+		case <-stream.Context().Done():
-+			return nil
-+		}
-+		if r.err != nil {
-+			if r.err == io.EOF || status.Code(r.err) == codes.Canceled {
- 				return nil
- 			}
--			return err
-+			return r.err
- 		}
-+		req := r.req
- 		m.mu.Lock()
- 		m.publishAsyncRequests = append(m.publishAsyncRequests, req)
-+		respIface := m.responses["PublishAsync"]
- 		m.mu.Unlock()
- 
- 		if req.AckPolicy != proto.AckPolicy_NONE {
--			respIface := m.responses["PublishAsync"]
- 			if respIface == nil {
- 				continue
- 			}
--			resp := respIface.(*proto.PublishResponse)
-+			// Answer with a copy: streams run concurrently.
-+			resp := gproto.Clone(respIface.(*proto.PublishResponse)).(*proto.PublishResponse)
- 			if resp.Ack != nil {
- 				resp.Ack.CorrelationId = req.CorrelationId
- 			}
-@@ -548,6 +610,18 @@ func (m *mockAPI) PublishAsync(stream proto.API_PublishAsyncServer) error {
- 	}
- }
- 
-+// BreakPublishAsync ends every open PublishAsyn
-```
-
-**File**: `client/failover_test.go` (added, +263/-0)
-```diff
-@@ -0,0 +1,263 @@
-+package liftbridge
-+
-+import (
-+	"context"
-+	"fmt"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/status"
-+
-+	proto "github.com/liftbridge-io/liftbridge/client/v3/api"
-+)
-+
-+// metadataFor returns metadata listing one broker per port (ids b0, b1, ...)
-+// and, if partition is set, stream "foo" with that partition.
-+func metadataFor(partition *proto.PartitionMetadata, ports ...int) *proto.FetchMetadataResponse {
-+	resp := &proto.FetchMetadataResponse{}
-+	for i, p := range ports {
-+		resp.Brokers = append(resp.Brokers, &proto.Broker{Id: fmt.Sprintf("b%d", i), Host: "localhost", Port: int32(p)})
-+	}
-+	if partition != nil {
-+		resp.StreamMetadata = []*proto.StreamMetadata{{
-+			Name:       "foo",
-+			Partitions: map[int32]*proto.PartitionMetadata{partition.Id: partition},
-+		}}
-+	}
-+	return resp
-+}
-+
-+// A server lists only the brokers it can reach, while partitions still name
-+// the others as replicas or ISR members: those must be skipped, not turned
-+// into nil brokers (reading from an ISR replica used to panic).
-+func TestMetadataWithUnlistedBrokers(t *testing.T) {
-+	server := newMockServer()
-+	defer server.Stop(t)
-+	port := server.Start(t)
-+	server.SetupMockFetchMetadataResponse(metadataFor(&proto.PartitionMetadata{
-+		Id: 0, Leader: "b0", Replicas: []string{"b0", "gone"}, Isr: []string{"b0", "gone"},
-+	}, port))
-+
-+	c, err := Connect([]string{fmt.Sprintf("localhost:%d", port)})
-+	require.NoError(t, err)
-+	defer c.Close()
-+	cl := c.(*client)
-+
-+	for i := 0; i < 50; i++ {
-+		addr, err := cl.metadata.getAddrForPartition("foo", 0, true)
-+		require.NoError(t, err)
-+		require.Equal(t, fmt.Sprintf("localhost:%d", port), addr)
-+	}
-+	partition := cl.metadata.get().GetStream("foo").GetPartition(0)
-+	require.Len(t, partition.Replicas(), 1)
-+	require.Len(t, partition.ISR(), 1)
-+
-+	// No known ISR member at all: read from the leader.
-+	server.SetupMockFetchMetadataResponse(metadataFor(&proto.PartitionMetadata{
-+		Id: 0, Leader: "b0", Replicas: []string{"b0", "gone"}, Isr: []string{"gone"},
-+	}, port))
-+	_, err = cl.updateMetadata(context.Background())
-+	require.NoError(t, err)
-+	addr, err := cl.metadata.getAddrForPartition("foo", 0, true)
-+	require.NoError(t, err)
-+	require.Equal(t, fmt.Sprintf("localhost:%d", port), addr)
-+}
-+
-+// A PublishAsync that returns an error must never call its handler, not even
-+// when the ack timeout fires later.
-+func TestPublishAsyncErrorDoesNotCallHandler(t *testing.T) {
-+	server := newMockServer()
-+	port := server.Start(t)
-+	server.SetupMockFetchMetadataResponse(metadataFor(nil, port))
-+
-+	c, err := Connect([]string{fmt.Sprintf("localhost:%d", port)}, AckWaitTime(200*time.Millisecond))
-+	require.NoError(t, err)
-+	defer c.Close()
-+
-+	// The broker goes away: sends fail on its dead stream.
-+	server.Stop(t)
-+	time.Sleep(500 * time.Millisecond)
-+
-+	called := make(chan error, 1)
-+	err = c.PublishAsync(context.Background(), "foo", []byte("x"), func(ack *Ack, err error) {
-+		called <- err
-+	}, AckPolicyLeader())
-+	require.Error(t, err)
-+
-+	select {
-+	case err := <-called:
-+		t.Fatalf("handler called after PublishAsync returned an error: %v", err)
-+	case <-time.After(600 * time.Millisecond):
-+	}
-+}
-+
-+// Publishing with a closed client fails at once.
-+func TestPublishAfterClose(t *testing.T) {
-+	server := newMockServer()
-+	defer server.Stop(t)
-+	port := server.Start(t)
-+	server.SetupMockFetchMetadataResponse(metadataFor(nil, port))
-+
-+	c, err := Connect([]string{fmt.Sprintf("localhost:%d", port)})
-+	require.NoError(t, err)
-+	require.NoError(t, c.Close())
-+
-+	_, err = c.Publish(context.Background(), "foo", []byte("x"))
-+	require.Equal(t, ErrClientClosed, err)
-+}
-+
-+// Close must not deadlock with ack handlers that publish: the ack goroutine
-+// delivering them used to wait on locks Close held.
-+func TestCloseWithPublishingAckHandler(t *testing.T) {
-+	server := newMockServer()
-+	defer server.Stop(t)
-+	port := server.Start(t)
-+	server.SetupMockFetchMetadataResponse(metadataFor(nil, port))
-+	server.SetupMockPublishAsyncResponse(&proto.PublishResponse{Ack: &proto.Ack{Stream: "foo"}})
-+
-+	for i := 0; i < 20; i++ {
-+		c, err := Connect([]string{fmt.Sprintf("localhost:%d", port)})
-+		require.NoError(t, err)
-+		var handler AckHandler
-+		handler = func(*Ack, error) {
-+			// Keep publishing from the ack handler.
-+			_ = c.PublishAsync(context.Background(), "foo", []byte("x"), handler, AckPolicyLeader())
-+		}
-+		for j := 0; j < 8; j++ {
-+			require.NoError(t, c.PublishAsync(context.Background(), "foo", []byte("x"), handler, AckPolicyLeader()))
-+		}
-+		time.Sleep(20 * time.Millisecond)
-+
-+		done := make(chan struct{})
-+		go func() {
-+			c.Close()
-+			close(done)
-+		}()
-+		select {
-+		case <-done:
-+		case <-time.After(5 * time.Second):
-+			t.Fatalf("Close deadlocked on iteration %d", i)
-+		}
-+	}
-+}
-+
-+// An ack handler may close the client.
-+func TestCloseFromAckHandler(t *testing.T) {
-+	server := newMockServer()
-```
-
-**File**: `client/metadata.go` (modified, +17/-8)
-```diff
-@@ -77,12 +77,14 @@ func (p *PartitionInfo) ID() int32 {
- 	return p.id
- }
- 
--// Replicas returns the list of brokers replicating the partition.
-+// Replicas returns the list of brokers replicating the partition. Replicas the
-+// metadata doesn't list (one the answering server can't reach) are left out.
- func (p *PartitionInfo) Replicas() []*BrokerInfo {
- 	return p.replicas
- }
- 
--// ISR returns the list of replicas currently in the in-sync replica set.
-+// ISR returns the list of replicas currently in the in-sync replica set. ISR
-+// members the metadata doesn't list are left out.
- func (p *PartitionInfo) ISR() []*BrokerInfo {
- 	return p.isr
- }
-@@ -332,13 +334,19 @@ func (m *metadataCache) update(ctx context.Context, streamNames, groupNames []st
- 			creationTime: time.Unix(0, streamMetadata.CreationTimestamp),
- 		}
- 		for _, partition := range streamMetadata.Partitions {
-+			// A server lists only the brokers it can reach, so replicas and
-+			// ISR members it didn't list are left out rather than nil.
- 			replicas := make([]*BrokerInfo, 0, len(partition.Replicas))
- 			for _, replica := range partition.Replicas {
--				replicas = append(replicas, brokers[replica])
-+				if broker, ok := brokers[replica]; ok {
-+					replicas = append(replicas, broker)
-+				}
- 			}
- 			isr := make([]*BrokerInfo, 0, len(partition.Isr))
- 			for _, replica := range partition.Isr {
--				isr = append(isr, brokers[replica])
-+				if broker, ok := brokers[replica]; ok {
-+					isr = append(isr, broker)
-+				}
- 			}
- 			stream.partitions[partition.Id] = &PartitionInfo{
- 				id:                         partition.GetId(),
-@@ -405,11 +413,12 @@ func (m *metadataCache) getAddrForPartition(stream string, partitionID int32, re
- 	if partition == nil {
- 		return "", errors.New("no known partition")
- 	}
--	// Request to subscribe to a random ISR
-+	// Request to subscribe to a random ISR member, among the known ones (the
-+	// leader if none is known).
- 	if readISRReplica {
--		replicasISR := partition.ISR()
--		randomReplica := replicasISR[rand.Intn(len(replicasISR))]
--		return randomReplica.Addr(), nil
-+		if replicasISR := partition.ISR(); len(replicasISR) > 0 {
-+			return replicasISR[rand.Intn(len(replicasISR))].Addr(), nil
-+		}
- 	}
- 	if partition.Leader() == nil {
- 		return "", errors.New("no known leader for partition")
-```
-
-**File**: `documentation/client_implementation.md` (modified, +16/-3)
-```diff
-@@ -1329,7 +1329,12 @@ of behavior to point out with the dispatching component:
-   configuration, `ResubscribeWaitTime`, which is the amount of time to attempt
-   to re-establish a subscription after being disconnected. A suggested default
-   for this is 30 seconds. It's recommended to have some wait time with jitter
--  between resubscribe attempts. This resubscribe logic implies `Subscribe` is
-+  between resubscribe attempts, growing when a new subscription breaks again
-+  right away (the Go client waits 100ms, doubling up to 5s, when a stream
-+  broke within a second of starting). A stream ended with `Canceled` while
-+  the user's context is still live (its connection was closed under it) is
-+  resubscribed the same way. After the user cancels or closes, nothing is
-+  reported. This resubscribe logic implies `Subscribe` is
-   tracking the last received offset from the partition in order to know where
-   to start a resubscribe from. Note that the internal resubscribe logic is
-   purely best effort and, at the moment, it's up to users to track their
-@@ -1996,14 +2001,22 @@ implementation of this is shown below:
- // Close the client connection.
- func (c *client) Close() error {
- 	c.mu.Lock()
--	defer c.mu.Unlock()
- 	select {
- 	case <-c.closed:
-+		c.mu.Unlock()
- 		return nil
- 	default:
- 	}
--	c.brokers.Close()
- 	close(c.closed)
-+	c.mu.Unlock()
-+	// Close the brokers without holding c.mu: their ack goroutines take it
-+	// (removeAckContext) while delivering acks.
-+	c.brokers.Close()
- 	return nil
- }
+@@ -99,11 +99,11 @@ Or build it (Go 1.27.4+) and run it the same way:
+ go build -o liftbridge . && ./liftbridge --raft-bootstrap-seed
  ```
+ 
+-For a cluster, give every node the same seed list and a shared secret, and
+-bootstrap one of them:
++For a cluster, give every node the same seed list, a shared secret and the
++list of the nodes' IDs to bootstrap with:
+ 
+ ```bash
+-./liftbridge --id a --port 9292 --raft-bootstrap-seed \
++./liftbridge --id a --port 9292 --raft-bootstrap-peers a,b,c \
+   --clustering-listen 0.0.0.0:9393 --clustering-seeds a:9393,b:9393,c:9393 \
+   --clustering-secret "$SECRET"
+ ```
+```
+
+**File**: `bench/failover/run.sh` (modified, +6/-4)
+```diff
+@@ -36,16 +36,16 @@ done
+ 
+ # pid_<id> holds each node's pid (bash 3.2 has no associative arrays).
+ pid() { eval "echo \${pid_$1:-}"; }
+-node_cfg() { # id index
+-  local id=$1 i=$2
++node_cfg() { # id index [seeds]
++  local id=$1 i=$2 seeds=${3:-127.0.0.1:39393, 127.0.0.1:39394, 127.0.0.1:39395}
+   cat > "$OUT/$id.yaml" <<EOF
+ port: $((39292 + i))
+ data.dir: $OUT/data-$id
+ logging.level: info
+ clustering:
+   server.id: $id
+   listen: 127.0.0.1:$((39393 + i))
+-  seeds: [127.0.0.1:39393, 127.0.0.1:39394, 127.0.0.1:39395]
++  seeds: [$seeds]
+   secret: failover-bench
+ EOF
+ }
+@@ -75,7 +75,9 @@ wait_leader() {
+ }
+ 
+ if [ "$SCENARIO" = standalone ]; then
+-  node_cfg a 0
++  # A seed waits for the other seeds to answer before bootstrapping: a single
++  # node lists only itself.
++  node_cfg a 0 127.0.0.1:39393
+   SERVERS=localhost:39292
+   RF=1
+   start a --raft-bootstrap-seed
+```
+
+**File**: `bench/run-matrix.sh` (modified, +5/-0)
+```diff
+@@ -117,6 +117,11 @@ start_topology() { # single | cluster3
+   TOPOLOGY=$1 SESSION=$1-r$REP PIDS=""
+   # Every node runs NATS internally and meshes over loopback routes.
+   local seeds="127.0.0.1:9393,127.0.0.1:9394,127.0.0.1:9395" secret="bench-$$"
++  if [ "$1" = single ]; then
++    # A seed waits for the other seeds to answer before bootstrapping: a
++    # single node lists only itself.
++    seeds="127.0.0.1:9393"
++  fi
+   start_node n1 9292 --raft-bootstrap-seed --clustering-listen 127.0.0.1:9393 --clustering-seeds "$seeds" --clustering-secret "$secret"
+   if [ "$1" = cluster3 ]; then
+     sleep 2
+```
+
+**File**: `docker/dev-cluster/docker-compose.yml` (modified, +3/-1)
+```diff
+@@ -11,7 +11,7 @@ services:
+       '--port=9292',
+       '--level=debug',
+       '--id=server-1',
+-      '--raft-bootstrap-seed',
++      '--raft-bootstrap-peers=server-1,server-2,server-3',
+       # Every node runs NATS internally; the nodes mesh over these routes.
+       '--clustering-listen=0.0.0.0:9393',
+       '--clustering-advertise=liftbridge1:9393',
+@@ -35,6 +35,7 @@ services:
+       '--port=9293',
+       '--level=debug',
+       '--id=server-2',
++      '--raft-bootstrap-peers=server-1,server-2,server-3',
+       # Every node runs NATS internally; the nodes mesh over these routes.
+       '--clustering-listen=0.0.0.0:9393',
+       '--clustering-advertise=liftbridge2:9393',
+@@ -58,6 +59,7 @@ services:
+       '--port=9294',
+       '--level=debug',
+       '--id=server-3',
++      '--raft-bootstrap-peers=server-1,server-2,server-3',
+       # Every node runs NATS internally; the nodes mesh over these routes.
+       '--clustering-listen=0.0.0.0:9393',
+       '--clustering-advertise=liftbridge3:9393',
+```
+
+**File**: `documentation/configuration.md` (modified, +2/-2)
+```diff
+@@ -199,8 +199,8 @@ the configuration file.
+ | raft.snapshot.retain | | The number Raft log snapshots to retain on disk. | int | 2 | |
+ | raft.snapshot.threshold | | Controls how many outstanding logs there must be before taking a snapshot. This prevents excessive snapshots when a small set of logs can be replayed. | int | 8192 | |
+ | raft.cache.size | | The number of Raft logs to hold in memory for quick lookup. | int | 512 | |
+-| raft.bootstrap.seed | raft-bootstrap-seed | Bootstrap the Raft cluster by electing self as leader if there is no existing state. If this is enabled, `raft.bootstrap.peers` should generally not be used, either on this node or peer nodes, since cluster topology is not being explicitly defined. Instead, peers should be started without bootstrap flags which will cause them to automatically discover the bootstrapped leader and join the cluster. This is equivalent to setting `raft.bootstrap.peers` to be just this server, and it should only be enabled on one server in the cluster. | bool | false | |
+-| raft.bootstrap.peers | raft-bootstrap-peers | Bootstrap the Raft cluster with the provided list of peer IDs if there is no existing state. This should generally not be used in combination with `raft.bootstrap.seed` since it is explicitly defining cluster topology and the configured topology will elect a leader. Note that once the cluster is established, new nodes can join without setting bootstrap flags since they will automatically discover the elected leader and join the cluster. If `raft.bootstrap.peers` is set on multiple servers, it is recommended to set the full list of peers on each rather than a subset to avoid potential issues when setting `raft.max.quorum.size`. | list | | |
++| raft.bootstrap.seed | raft-bootstrap-seed | Bootstrap the Raft cluster by electing self as leader if there is no existing state. Set it on one node only, and start the others without bootstrap flags: they join it. Without state, a node with this flag that can connect to others first asks the other nodes in `clustering.seeds`: if one has cluster state, it joins it instead (it lost its data), and it bootstraps only once all of them answered they have none. Prefer `raft.bootstrap.peers`. | bool | false | |
++| raft.bootstrap.peers | raft-bootstrap-peers | Bootstrap the Raft cluster with the provided list of peer IDs if there is no existing state; set the same list on each of them, and keep it fixed. A peer without state also joins the cluster, so one that lost its data is recognized (see [the replication protocol](./replication_protocol.md#server-that-lost-its-data)); its partitions start once it's admitted. Nodes added later join without bootstrap flags. Not to be combined with `raft.bootstrap.seed`. If `raft.max.quorum.size` is set, set it on every peer too. | list | | |
+ | raft.max.quorum.size | | The maximum number of servers to participate in the Raft quorum. Any servers added to the cluster beyond this number will participate as non-voters. Non-voter servers operate as normal but are not involved in the Raft election or commitment processes. Limiting this number allows the cluster to better scale since Raft requires a minimum of `N/2+1` nodes to perform operations. The should be set to the same value on all servers in the cluster. A value of 0 indicates no limit. | int | 0 | |
+ | replica.max.lag.time | | If a follower hasn't sent any replication requests or hasn't caught up to the leader's log end offset for at least this time, the leader will remove the follower from ISR. | duration | 15s | |
+ | replica.max.leader.timeout | | If a leader hasn't sent any replication responses for at least this time, the follower will report the leader to the controller. If a majority of the replicas report the leader, a new leader is selected by the controller. | duration | 15s | |
+```
+
+**File**: `documentation/embedded_nats.md` (modified, +22/-3)
+```diff
+@@ -38,13 +38,14 @@ Every node needs:
+ - `clustering.secret`: a shared secret, required for any node that connects to
+   others (even on loopback): anything that could route in without it could
+   join the cluster, read its traffic and take part in its Raft group.
+-- A unique `clustering.server.id`, and `clustering.raft.bootstrap.seed` on one
+-  node only (or `clustering.raft.bootstrap.peers` on all of them).
++- A unique `clustering.server.id`, and either `clustering.raft.bootstrap.peers`
++  (the IDs of all the nodes) on all of them, or `clustering.raft.bootstrap.seed`
++  on one node only.
+ 
+ ```yaml
+ clustering:
+   server.id: a
+-  raft.bootstrap.seed: true     # on node a only
++  raft.bootstrap.peers: [a, b, c]   # on every node
+   listen: 0.0.0.0:9393
+   seeds:
+     - node-a:9393
+@@ -53,6 +54,24 @@ clustering:
+   secret: <shared secret>
+ ```
+ 
++Prefer `raft.bootstrap.peers` for the nodes a cluster is created with:
 +
-+Don't hold a lock that ack delivery needs while waiting for the ack
-+goroutines to stop: an ack arriving during `Close` would deadlock it. For the
-+same reason, a broker's close shouldn't wait for its own ack goroutine when
-+`Close` is called from an ack handler.
++- The nodes can start in any order.
++- A node that comes back without its data (a lost volume) rejoins the cluster
++  safely, without the cluster counting it as having the messages it lost (see
++  [the replication
++  protocol](./replication_protocol.md#server-that-lost-its-data)).
++- Keep the list fixed. Nodes added later join without bootstrap flags.
++  Bootstrapping several new nodes with a longer list could form a second
++  cluster while they outnumber the nodes that have state.
++
++A node started with `raft.bootstrap.seed` and no data asks the other nodes in
++`clustering.seeds` before bootstrapping. If one has cluster state, it joins
++instead. It bootstraps only once all of them answered that they have none, and
++waits (logging why) while any hasn't. A seed whose `clustering.seeds` lists no
++other node asks for 5 seconds (nodes that list it answer by then) and then
++bootstraps. A seed with no secret (it can't have routes) bootstraps at once.
++
+ Behind NAT or in containers, set `clustering.advertise` to the address other
+ nodes should dial. In Kubernetes, use a StatefulSet with a headless service
+ (`publishNotReadyAddresses: true`) and list the per-pod DNS names as seeds; a
+```
+
+**File**: `documentation/quick_start.md` (modified, +4/-1)
+```diff
+@@ -69,7 +69,10 @@ $ liftbridge --raft-bootstrap-seed --clustering-secret dev-secret \
+     --clustering-seeds 127.0.0.1:9393,127.0.0.1:9394
+ ```
+ 
+-Then the second:
++A seed that can connect to other servers (it has a secret) waits for one of
++them to answer before it bootstraps: if one already has cluster state, the
++seed lost its data and joins that cluster instead of starting a second one.
++So it waits for the second server:
+ 
+ ```shell
+ $ liftbridge --data-dir /tmp/liftbridge/server-2 --port 9293 --clustering-secret dev-secret \
 ```
 
 ---
 
-### Incident Patch 2: `0ebe12e0` (2026-12-01)
-**Commit Message**: fix(server): FetchMetadata answers while a member is down; allow client keepalive (#558)
+### Incident Patch 2: `32e662e7` (2026-12-02)
+**Commit Message**: fix(server): committed data hidden after a crash before the HW checkpoint (#562)
 
-* fix(server): FetchMetadata answers while a member is down; allow client keepalive
+* fix(server): committed data hidden after a crash before the HW checkpoint (#532)
 
-#536. FetchMetadata's broker survey waited for every Raft peer, dead ones
-included, until the caller's deadline, so a caller with a deadline got
-DeadlineExceeded and its partial answer was cached for up to 2 minutes.
-
-- The survey expects answers only from Raft members this server has a
-  route to (a process that dies loses its route at once), matched by ID.
-- One survey at a time, on the server's own 3s context, shared by
-  concurrent calls; a caller with a deadline gets the answers so far
-  shortly before it (10% of its remaining time, 50-250ms). Members that
-  didn't answer are asked again halfway.
-- The cluster view (members, routes) is reused for 250ms (reading routes
-  takes the NATS server lock). The cache key includes the routed set; a
-  result missing a routed member is reused for at most 5s; an older
-  survey can't overwrite a newer result.
-- Brokers that didn't answer aren't listed and partition ISRs in the
-  response only name listed brokers (released clients dereference ISR
-  entries).
-- gRPC keep
-
-**File**: `CHANGELOG.md` (modified, +20/-0)
-```diff
-@@ -167,6 +167,26 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
-   second; up to about 13s if the metadata leader is unresponsive).
- 
- ### Bug Fixes
-+- **`FetchMetadata` hung while a cluster member was down (#536).** It waited
-+  for the down member until the caller's deadline, then failed, and served
-+  a stale list for up to `metadata.cache.max.age`. It now:
-+  - waits only for members the server has a route to, so it answers at once
-+    when a member's process dies;
-+  - when a reachable member doesn't answer, waits at most 3 s, or until
-+    shortly before the caller's deadline, and returns the brokers that
-+    answered;
-+  - shares one broker survey between concurrent calls.
-+
-+  A list missing a reachable member is kept at most 5 s, and any change in
-+  the members or their routes (including a restart on a new address)
-+  refreshes it. Brokers that didn't answer aren't listed; partitions still
-+  name them. go-liftbridge v2.4.0 panics on `ReadISRReplica` when the metadata
-+  lists no ISR member of a partition (with this change and before it): use
-+  the Go client in this repository.
-+- **Client keepalive was rejected:** the client API now allows gRPC keepalive
-+  pings every 5 s or more (the default rejected anything more frequent than 5
-+  min with GOAWAY), and pings idle client connections after 1 min to close
-+  dead ones.
- - **Go client:**
-   - **Partial broker metadata panicked:** reading from an ISR replica that
-     the metadata didn't list panicked. Unlisted replicas and ISR members are
-```
-
-**File**: `documentation/client_implementation.md` (modified, +7/-2)
-```diff
-@@ -591,8 +591,13 @@ The `FetchMetadataRequest` has two fields: `streams`, the names of the streams
- to fetch metadata for (all streams if empty), and `groups`, the IDs of the
- consumer groups to fetch metadata for. The `FetchMetadataResponse` contains:
- 
--- `brokers`: every server in the cluster, with its ID, host, port, and the
--  number of partitions it stores and leads.
-+- `brokers`: the servers the answering server can currently reach (itself
-+  included), with their ID, host, port, and the number of partitions each
-+  stores and leads. A server that is down isn't listed, although partitions
-+  may still name it as their leader, a replica or an ISR member until the
-+  cluster fails it over: a client must handle IDs it has no broker for (the
-+  Go client skips them, and falls back to the leader when no ISR member is
-+  known).
- - `streamMetadata`: one `StreamMetadata` per requested stream, with the stream
-   `name`, an `error` (`UNKNOWN_STREAM` if the stream doesn't exist), its
-   `creationTimestamp`, and `partitions`, a map from partition number to
-```
-
-**File**: `documentation/configuration.md` (modified, +1/-1)
-```diff
-@@ -147,7 +147,7 @@ the setting in the configuration file and the CLI flag if it exists.
- | data.dir | data-dir, d | The directory to store data in. | string | /tmp/liftbridge/namespace | |
- | batch.max.messages | | The maximum number of messages to batch when writing to disk. | int | 1024 |
- | batch.max.time | | The maximum time to wait to batch more messages when writing to disk. | duration | 0 | |
--| metadata.cache.max.age | | The maximum age of cached broker metadata. | duration | 2m | |
-+| metadata.cache.max.age | | The maximum age of the cached list of brokers `FetchMetadata` returns, when every reachable member answered. A list missing a reachable member is kept at most 5s, any change in the members or their routes refreshes the list, and an expired list for an unchanged cluster is served while it's refreshed. | duration | 2m | |
- | streams | | Write-ahead log configuration for message streams. | map | | [See below](#streams-configuration-settings) |
- | clustering | | Broker cluster configuration. | map | | [See below](#clustering-configuration-settings) |
- | activity | | Meta activity event stream configuration. | map | | [See below](#activity-configuration-settings) |
-```
-
-**File**: `server/broker_survey.go` (added, +336/-0)
-```diff
-@@ -0,0 +1,336 @@
-+package server
-+
-+import (
-+	"context"
-+	"fmt"
-+	"sort"
-+	"strings"
-+	"sync"
-+	"time"
-+
-+	client "github.com/liftbridge-io/liftbridge/client/v3/api"
-+	proto "github.com/liftbridge-io/liftbridge/server/protocol"
-+	gnatsd "github.com/nats-io/nats-server/v2/server"
-+)
-+
-+const (
-+	// clusterViewMaxAge bounds how long the Raft members and routed peers
-+	// used by FetchMetadata are reused: reading the routes takes the embedded
-+	// NATS server's lock, so it isn't done on every request.
-+	clusterViewMaxAge = 250 * time.Millisecond
-+
-+	// partialBrokerCacheMaxAge bounds how long a broker list that's missing a
-+	// routed member is reused (a peer that is routed but not answering yet,
-+	// such as one still starting).
-+	partialBrokerCacheMaxAge = 5 * time.Second
-+
-+	// minSurveyWaitMargin and maxSurveyWaitMargin bound the time a caller with
-+	// a deadline keeps to receive the answer: it stops waiting for the survey
-+	// 10% of its remaining time, within these bounds, before its deadline.
-+	minSurveyWaitMargin = 50 * time.Millisecond
-+	maxSurveyWaitMargin = 250 * time.Millisecond
-+)
-+
-+// clusterView is the other Raft members and, among them, those this server
-+// has a route to (only those can answer a survey).
-+type clusterView struct {
-+	at       time.Time
-+	members  []string // sorted
-+	expected []string // sorted: members with a route
-+	routes   []string // sorted: "<member>@<route id>" for each route to a member
-+}
-+
-+// key identifies the view for the broker cache. Route IDs are part of it, so
-+// a member that restarted (possibly on another address) gets a new key even
-+// if no call saw its route down.
-+func (v *clusterView) key() string {
-+	return strings.Join(v.members, ",") + "|" + strings.Join(v.routes, ",")
-+}
-+
-+// brokerAddr is a member's client API address, as it answered a survey.
-+type brokerAddr struct {
-+	host string
-+	port int32
-+}
-+
-+// brokerSurvey asks the routed members for their client API addresses.
-+// Concurrent FetchMetadata calls with the same cluster view share one and can
-+// read the replies before it ends. When the view changes, a new survey starts
-+// and an older one still running finishes on its own; its result can't
-+// replace a newer one (seq).
-+type brokerSurvey struct {
-+	seq      uint64
-+	key      string
-+	expected map[string]bool
-+	done     chan struct{}
-+	failed   bool // the survey couldn't run: its (empty) result isn't cached
-+
-+	mu      sync.Mutex
-+	replies map[string]brokerAddr
-+}
-+
-+func (s *brokerSurvey) snapshot() map[string]brokerAddr {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	replies := make(map[string]brokerAddr, len(s.replies))
-+	for id, addr := range s.replies {
-+		replies[id] = addr
-+	}
-+	return replies
-+}
-+
-+// complete reports whether every expected member answered.
-+func (s *brokerSurvey) complete() bool {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	return len(s.replies) == len(s.expected)
-+}
-+
-+// getClusterView returns the other Raft members and which of them this
-+// server has a route to, reusing a view up to clusterViewMaxAge old.
-+func (m *metadataAPI) getClusterView() (*clusterView, error) {
-+	m.surveyMu.Lock()
-+	if v := m.clusterView; v != nil && time.Since(v.at) < clusterViewMaxAge {
-+		m.surveyMu.Unlock()
-+		return v, nil
-+	}
-+	m.surveyMu.Unlock()
-+
-+	ids, err := m.getClusterServerIDs()
-+	if err != nil {
-+		return nil, err
-+	}
-+	routes := make(map[string][]uint64)
-+	if m.embeddedNATS != nil {
-+		if routez, err := m.embeddedNATS.Routez(&gnatsd.RoutezOptions{}); err == nil {
-+			for _, route := range routez.Routes {
-+				routes[route.RemoteName] = append(routes[route.RemoteName], route.Rid)
-+			}
-+		}
-+	}
-+	v := &clusterView{at: time.Now()}
-+	for _, id := range ids {
-+		if id == m.config.Clustering.ServerID {
-+			continue
-+		}
-+		v.members = append(v.members, id)
-+		if rids, ok := routes[id]; ok {
-+			v.expected = append(v.expected, id)
-+			for _, rid := range rids {
-+				v.routes = append(v.routes, fmt.Sprintf("%s@%d", id, rid))
-+			}
-+		}
-+	}
-+	sort.Strings(v.members)
-+	sort.Strings(v.expected)
-+	sort.Strings(v.routes)
-+
-+	m.surveyMu.Lock()
-+	m.clusterView = v
-+	m.surveyMu.Unlock()
-+	return v, nil
-+}
-+
-+// brokerAddrs returns the client API addresses of the other members this
-+// server can reach: cached when the cluster view hasn't changed, otherwise
-+// from a survey, shared with concurrent callers. A caller with a deadline gets
-+// the replies so far shortly before its deadline instead of waiting for the
-+// whole survey.
-+func (m *metadataAPI) brokerAddrs(ctx context.Context) (map[string]brokerAddr, error) {
-+	view, err := m.getClusterView()
-+	if err != nil {
-+		return nil, err
-+	}
-+	if len(view.expected) == 0 {
-+		return map[string]brokerAddr{}, nil
-+	}
-+	key := view.key()
-+
-+	m.surveyMu.Lock()
-+	cached := m.cachedBrokerAddrs != nil && m.cachedKey == key
-+	if cached && time.Since(m.lastCached) <= m.cachedMaxAge {
-+		addrs := m.cachedBrokerAddrs
-+		m.surveyMu.Unlock()
-+		return addrs, nil
-+	}
-+	survey := m.survey
-+	if survey == n
-```
-
-**File**: `server/broker_survey_test.go` (added, +240/-0)
-```diff
-@@ -0,0 +1,240 @@
-+package server
-+
-+import (
-+	"context"
-+	"fmt"
-+	"sort"
-+	"sync"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc"
-+	"google.golang.org/grpc/credentials/insecure"
-+	"google.golang.org/grpc/keepalive"
-+
-+	proto "github.com/liftbridge-io/liftbridge/client/v3/api"
-+)
-+
-+func apiClient(t *testing.T, port int, opts ...grpc.DialOption) proto.APIClient {
-+	opts = append(opts, grpc.WithTransportCredentials(insecure.NewCredentials()))
-+	conn, err := grpc.NewClient(fmt.Sprintf("passthrough:///localhost:%d", port), opts...)
-+	require.NoError(t, err)
-+	t.Cleanup(func() { conn.Close() })
-+	return proto.NewAPIClient(conn)
-+}
-+
-+func brokerIDs(resp *proto.FetchMetadataResponse) []string {
-+	ids := make([]string, 0, len(resp.Brokers))
-+	for _, b := range resp.Brokers {
-+		ids = append(ids, b.Id)
-+	}
-+	sort.Strings(ids)
-+	return ids
-+}
-+
-+// fetchMetadata calls FetchMetadata with the given deadline and returns the
-+// response and how long it took.
-+func fetchMetadata(t *testing.T, c proto.APIClient, deadline time.Duration, streams ...string) (
-+	*proto.FetchMetadataResponse, time.Duration) {
-+
-+	ctx, cancel := context.WithTimeout(context.Background(), deadline)
-+	defer cancel()
-+	start := time.Now()
-+	resp, err := c.FetchMetadata(ctx, &proto.FetchMetadataRequest{Streams: streams})
-+	require.NoError(t, err)
-+	return resp, time.Since(start)
-+}
-+
-+func runSurveyCluster(t *testing.T) (*Server, *Server, *Server) {
-+	s1 := runServerWithConfig(t, getTestConfig("a", true, 5050))
-+	s2 := runServerWithConfig(t, getTestConfig("b", false, 5051))
-+	s3 := runServerWithConfig(t, getTestConfig("c", false, 5052))
-+	getMetadataLeader(t, 10*time.Second, s1, s2, s3)
-+	waitForRoutes(t, 10*time.Second, s1, "b", "c")
-+	return s1, s2, s3
-+}
-+
-+// A member that is down isn't waited for (its route dropped) and isn't
-+// listed; partitions keep their real replicas and ISR.
-+func TestFetchMetadataMemberDown(t *testing.T) {
-+	defer cleanupStorage(t)
-+	s1, s2, s3 := runSurveyCluster(t)
-+	defer s1.Stop()
-+	defer s2.Stop()
-+
-+	c := apiClient(t, 5050)
-+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-+	defer cancel()
-+	_, err := c.CreateStream(ctx, &proto.CreateStreamRequest{Name: "foo", ReplicationFactor: 3, Partitions: 1})
-+	require.NoError(t, err)
-+	waitForPartition(t, 10*time.Second, "foo", 0, s1, s2, s3)
-+
-+	resp, _ := fetchMetadata(t, c, 30*time.Second, "foo")
-+	require.Equal(t, []string{"a", "b", "c"}, brokerIDs(resp))
-+
-+	s3.Stop()
-+	require.Eventually(t, func() bool {
-+		members, routed, ok := s1.meshState()
-+		return ok && members["c"] && !routed["c"]
-+	}, 10*time.Second, 50*time.Millisecond)
-+	time.Sleep(2 * clusterViewMaxAge)
-+
-+	resp, took := fetchMetadata(t, c, 30*time.Second, "foo")
-+	require.Less(t, took, time.Second, "waited for a member that's down")
-+	require.Equal(t, []string{"a", "b"}, brokerIDs(resp))
-+	partition := resp.StreamMetadata[0].Partitions[0]
-+	require.ElementsMatch(t, []string{"a", "b", "c"}, partition.Replicas)
-+	require.ElementsMatch(t, s1.metadata.GetPartition("foo", 0).GetISR(), partition.Isr,
-+		"the response's ISR must be the partition's ISR")
-+}
-+
-+// A caller with a very short deadline still gets every member on a healthy
-+// cluster (they answer in milliseconds), not just the answering node.
-+func TestFetchMetadataShortDeadline(t *testing.T) {
-+	defer cleanupStorage(t)
-+	config := getTestConfig("a", true, 5050)
-+	config.MetadataCacheMaxAge = 0 // every call surveys
-+	s1 := runServerWithConfig(t, config)
-+	defer s1.Stop()
-+	s2 := runServerWithConfig(t, getTestConfig("b", false, 5051))
-+	defer s2.Stop()
-+	s3 := runServerWithConfig(t, getTestConfig("c", false, 5052))
-+	defer s3.Stop()
-+	getMetadataLeader(t, 10*time.Second, s1, s2, s3)
-+	waitForRoutes(t, 10*time.Second, s1, "b", "c")
-+
-+	c := apiClient(t, 5050)
-+	for _, deadline := range []time.Duration{30 * time.Millisecond, 50 * time.Millisecond, 100 * time.Millisecond} {
-+		time.Sleep(2 * clusterViewMaxAge)
-+		resp, _ := fetchMetadata(t, c, deadline)
-+		require.Equal(t, []string{"a", "b", "c"}, brokerIDs(resp), "deadline %s", deadline)
-+	}
-+}
-+
-+// A member that restarts on another address with the same ID is listed at
-+// its new address, even with a long cache age and no call while it was down
-+// (its route is new).
-+func TestFetchMetadataRestartedMemberNewAddress(t *testing.T) {
-+	defer cleanupStorage(t)
-+	s1, s2, s3 := runSurveyCluster(t)
-+	defer s1.Stop()
-+	defer s2.Stop()
-+
-+	c := apiClient(t, 5050)
-+	resp, _ := fetchMetadata(t, c, 10*time.Second)
-+	require.Equal(t, []string{"a", "b", "c"}, brokerIDs(resp))
-+
-+	s3.Stop()
-+	s3 = runServerWithConfig(t, getTestConfig("c", false, 5053))
-+	defer s3.Stop()
-+	waitForRoutes(t, 10*time.Second, s1, "c")
-+	time.Sleep(2 * clusterViewMaxAge)
-+
-+	require.Eventually(t, func() bool {
-+		resp, _ := fetchMetadata(t, c, 10*time.Second)
-+		for _, b := range resp.Brokers {
-+			if b.Id == "c" {
-+				return b.Port == 5053
-+			}
-+		}
-+		return false
-```
-
-**File**: `server/metadata.go` (modified, +21/-121)
-```diff
-@@ -8,6 +8,7 @@ import (
- 	"path/filepath"
- 	"sort"
- 	"sync"
-+	"sync/atomic"
- 	"time"
- 
- 	"github.com/nats-io/nats.go"
-@@ -76,13 +77,21 @@ type metadataAPI struct {
- 	streams            map[string]*stream
- 	mu                 sync.RWMutex
- 	partitionFailovers map[partitionFailoverKey]*failoverStatus
--	cachedBrokers      []*client.Broker
--	cachedServerIDs    map[string]struct{}
--	lastCached         time.Time
--	consumerGroupsMu   sync.RWMutex
--	consumerGroups     map[string]*consumerGroup
--	groupFailovers     map[*consumerGroup]*failoverStatus
--	stats              struct {
-+	// Broker survey state (broker_survey.go), guarded by surveyMu.
-+	surveyMu          sync.Mutex
-+	clusterView       *clusterView
-+	survey            *brokerSurvey
-+	surveySeq         uint64
-+	cachedSeq         uint64
-+	cachedKey         string
-+	cachedBrokerAddrs map[string]brokerAddr
-+	cachedMaxAge      time.Duration
-+	lastCached        time.Time
-+	surveysStarted    atomic.Int64 // for tests
-+	consumerGroupsMu  sync.RWMutex
-+	consumerGroups    map[string]*consumerGroup
-+	groupFailovers    map[*consumerGroup]*failoverStatus
-+	stats             struct {
- 		sync.RWMutex
- 		brokerLeaderLoad      map[string]int
- 		brokerPartitionLoad   map[string]int
-@@ -136,34 +145,14 @@ func (m *metadataAPI) FetchMetadata(ctx context.Context, req *client.FetchMetada
- 
- 	resp := m.createMetadataResponse(req.Streams, req.Groups)
- 
--	servers, err := m.getClusterServerIDs()
-+	// This server and the other members it can reach right now: a member
-+	// that is down isn't listed (partitions may still name it as a replica,
-+	// ISR member or leader).
-+	addrs, err := m.brokerAddrs(ctx)
- 	if err != nil {
- 		return nil, status.New(codes.Internal, err.Error())
- 	}
--
--	serverIDs := make(map[string]struct{}, len(servers))
--	for _, id := range servers {
--		serverIDs[id] = struct{}{}
--	}
--
--	// Check if we can use cached broker info.
--	if cached, ok := m.brokerCache(serverIDs); ok {
--		resp.Brokers = cached
--	} else {
--		// Query broker info from peers.
--		brokers, err := m.fetchBrokerInfo(ctx, len(servers)-1)
--		if err != nil {
--			return nil, err
--		}
--		resp.Brokers = brokers
--
--		// Update the cache.
--		m.mu.Lock()
--		m.cachedBrokers = brokers
--		m.cachedServerIDs = serverIDs
--		m.lastCached = time.Now()
--		m.mu.Unlock()
--	}
-+	resp.Brokers = m.brokersResponse(addrs)
- 
- 	return resp, nil
- }
-@@ -184,95 +173,6 @@ func (m *metadataAPI) FetchPartitionMetadata(ctx context.Context, req *client.Fe
- 	return &client.FetchPartitionMetadataResponse{Metadata: metadata}, nil
- }
- 
--// brokerCache checks if the cache of broker metadata is clean and, if it is
--// and it's not past the metadata cache max age, returns the cached broker
--// list. The bool returned indicates if the cached data is returned or not.
--func (m *metadataAPI) brokerCache(serverIDs map[string]struct{}) ([]*client.Broker, bool) {
--	m.mu.RLock()
--	defer m.mu.RUnlock()
--	serversChanged := false
--	if len(serverIDs) != len(m.cachedServerIDs) {
--		serversChanged = true
--	} else {
--		for id := range serverIDs {
--			if _, ok := m.cachedServerIDs[id]; !ok {
--				serversChanged = true
--				break
--			}
--		}
--	}
--	useCache := len(m.cachedBrokers) > 0 &&
--		!serversChanged &&
--		time.Since(m.lastCached) <= m.config.MetadataCacheMaxAge
--	if useCache {
--		return m.cachedBrokers, true
--	}
--	return nil, false
--}
--
--// fetchBrokerInfo retrieves the broker metadata for the cluster. The numPeers
--// argument is the expected number of peers to get a response from.
--func (m *metadataAPI) fetchBrokerInfo(ctx context.Context, numPeers int) ([]*client.Broker, *status.Status) {
--	// Brokers load data
--	partitionCountMap := m.BrokerPartitionCounts()
--	partitionLeaderCountMap := m.BrokerLeaderCounts()
--
--	// Add ourselves.
--	connectionAddress := m.getConnectionAddress()
--	brokers := []*client.Broker{{
--		Id:             m.config.Clustering.ServerID,
--		Host:           connectionAddress.Host,
--		Port:           int32(connectionAddress.Port),
--		PartitionCount: int32(partitionCountMap[m.config.Clustering.ServerID]),
--		LeaderCount:    int32(partitionLeaderCountMap[m.config.Clustering.ServerID]),
--	}}
--
--	// Make sure there is a deadline on the request.
--	ctx, cancel := ensureTimeout(ctx, defaultFetchBrokerInfoTimeout)
--	defer cancel()
--
--	// Create subscription to receive responses on.
--	inbox := m.getMetadataReplyInbox()
--	sub, err := m.ncRaft.SubscribeSync(inbox)
--	if err != nil {
--		return nil, status.New(codes.Internal, err.Error())
--	}
--	defer sub.Unsubscribe()
--
--	// Survey the cluster.
--	queryReq, err := proto.MarshalServerInfoRequest(&proto.ServerInfoRequest{
--		Id: m.config.Clustering.ServerID,
--	})
--	if err != nil {
--		panic(err)
--	}
--	if err := m.ncRaft.PublishRequest(m.getServerInfoInbox(), inbox, queryReq); err != nil {
--		return nil, status.New(codes.Internal, err.Error())
--	}
--
--	// Gather responses.
--	for i := 0; i < numPeers; i++ {
--		msg, err := sub.NextMsgWithContext(ctx)
--		if err != nil {
--			break
--		}
--		queryResp, err := 
-```
-
-**File**: `server/server.go` (modified, +30/-1)
-```diff
-@@ -25,6 +25,7 @@ import (
- 	"github.com/pkg/errors"
- 	"google.golang.org/grpc"
- 	"google.golang.org/grpc/credentials"
-+	"google.golang.org/grpc/keepalive"
- 
- 	"github.com/liftbridge-io/liftbridge/server/health"
- 	"github.com/liftbridge-io/liftbridge/server/logger"
-@@ -110,6 +111,9 @@ type Server struct {
- 	authzEnforcerMu    sync.RWMutex
- 	authzEnforcer      *authzEnforcer // Guarded by authzEnforcerMu
- 	telemetry          *telemetry.Collector
-+	// ignoreServerInfoRequests makes the server stop answering broker
-+	// surveys (tests: a member that is reachable but doesn't answer).
-+	ignoreServerInfoRequests atomic.Bool
- }
- 
- // RunServerWithConfig creates and starts a new Server with the given
-@@ -632,9 +636,31 @@ func (s *Server) closeNATSConns() {
- 	}
- }
- 
-+// Keepalive settings of the client API (gRPC) server.
-+var (
-+	// clientKeepaliveMinTime is the shortest ping interval allowed to clients.
-+	clientKeepaliveMinTime = 5 * time.Second
-+	// serverKeepaliveTime and serverKeepaliveTimeout: the server pings a
-+	// connection idle this long and closes it if the ping isn't answered.
-+	serverKeepaliveTime    = time.Minute
-+	serverKeepaliveTimeout = 20 * time.Second
-+)
-+
- // startAPIServer configures and starts the gRPC API server.
- func (s *Server) startAPIServer() error {
--	opts := []grpc.ServerOption{}
-+	opts := []grpc.ServerOption{
-+		// Let clients ping to detect a broker that stopped answering (gRPC
-+		// otherwise answers pings more frequent than every 5 minutes with
-+		// GOAWAY), and ping idle clients to close sessions to dead ones.
-+		grpc.KeepaliveEnforcementPolicy(keepalive.EnforcementPolicy{
-+			MinTime:             clientKeepaliveMinTime,
-+			PermitWithoutStream: true,
-+		}),
-+		grpc.KeepaliveParams(keepalive.ServerParameters{
-+			Time:    serverKeepaliveTime,
-+			Timeout: serverKeepaliveTimeout,
-+		}),
-+	}
- 
- 	// Setup TLS if key/cert is set.
- 	if s.config.TLSKey != "" && s.config.TLSCert != "" {
-@@ -977,6 +1003,9 @@ func (s *Server) handleServerInfoRequest(m *nats.Msg) {
- 	if req.Id == s.config.Clustering.ServerID {
- 		return
- 	}
-+	if s.ignoreServerInfoRequests.Load() {
-+		return
-+	}
- 
- 	connectionAddress := s.getConnectionAddress()
- 	data, err := proto.MarshalServerInfoResponse(&proto.ServerInfoResponse{
-```
-
----
-
-### Incident Patch 3: `cdfc7a01` (2026-12-01)
-**Commit Message**: fix(client): consumer group lifecycle and offsets (#560)
-
-* feat(client): connections that survive broker failures (#538, #541)
-
-Part 2b of the client failover plan. The Go client never recovered from a
-broker failure: after a broker died, every publish routed to it failed
-with EOF until the client was restarted (bench/failover baseline), and
-Connect or a metadata refresh failed while any listed broker was down.
-
-- One gRPC connection per broker for the client's lifetime, created with
-  grpc.NewClient (passthrough resolver) and reconnected by gRPC (100ms
-  to 5s backoff), never replaced (which cut subscriptions). Connections
-  and streams don't depend on the context given to Connect.
-- One owner goroutine per broker opens its PublishAsync stream when the
-  connection is ready, delivers acks, and reopens it when it breaks
-  (backing off if it breaks right away). A broker is up while it has a
-  stream.
-- The publish ring is an immutable snapshot of up brokers, 64 points
-  each, rebuilt under a lock from every broker's current state on any
-  change. Publishes skip down brokers and retry on the next; with none up
-  they wait within the context (or AckWaitTime) and fail with the new
-  E
+The HW is checkpointed every 5s. After kill -9 within that window it came
+back below acked messages, and:
+- a leader that is the only ISR member never recomputed it until the
+  next publish: acked messages stayed invisible, cursors read -1, and a
+  readonly partition's subscribers waited forever. becomeLeader now
+  raises the HW to the log end for a sole ISR member (what commitLoop
+  computes on its next round; the ISR is current because restarted
+  leaders with other replicas are fenced).
+- a new cursor partition leader whose HW is behind the previous
+  leader's (after a crash, or a failover before followers learned the
+  last commit) served and cached an older cursor or -1. The partition
+  records the log end at term start (TermCommitted); GetCursor resumes a
+  paused cursor partition, waits until the term's log is committed, and
+  answers Unavailable (retryable) on timeout instead of a stale value.
+- the cursor cache gets its own lock (never held across I/O: the Raft
+  FSM takes it when a cursor partition gets a lea
 
 **File**: `CHANGELOG.md` (modified, +24/-0)
 ```diff
@@ -3326,523 +2103,1110 @@ Connect or a metadata refresh failed while any listed broker was down.
    second; up to about 13s if the metadata leader is unresponsive).
  
  ### Bug Fixes
-+- **Go client consumer groups (#539).**
-+  - **Lost offsets:** a message delivered just as a subscription started
-+    could have its offset dropped, and a replaced subscription's stream could
-+    move the new one's offset back. Offsets are now recorded on the
-+    subscription itself, which is stored before its stream starts.
-+  - **`Close` hung:** calling `Close` from a handler, or when leaving the
-+    group failed, could hang or leave the consumer open. Now `Close` doesn't
-+    wait for handler calls, admits none once it starts, and closes the
-+    consumer even if leaving fails (returning the error).
-+  - **Cancelled `Subscribe`:** a consumer whose `Subscribe` context was
-+    cancelled stayed half alive and couldn't subscribe again. Cancelling now
-+    leaves the group (one rebalance) and allows a new `Subscribe`.
-+  - **Stalled partitions:** a partition whose subscription ended (paused, or
-+    no leader for longer than `ResubscribeWaitTime`) was never consumed again
-+    until the group changed. It's now subscribed to again at the next
-+    assignment check, starting after the last message consumed.
-+  - **Readonly partitions:** a readonly partition read to its end isn't
-+    subscribed to again, and its last position is committed. The server now
-+    answers a subscription that starts past a readonly partition's end with
-+    `ErrReadonlyPartition` instead of an invalid-argument error.
-+  - **Reassigned partitions:** when the group reassigned a partition to the
-+    same consumer, the new subscription restarted from the last committed
-+    position, redelivering what was consumed since. It now continues after
-+    the last message consumed.
- - **`FetchMetadata` hung while a cluster member was down (#536).** It waited
-   for the down member until the caller's deadline, then failed, and served
-   a stale list for up to `metadata.cache.max.age`. It now:
++- **Committed data hidden after a crash (#532).** The high watermark is
++  checkpointed every few seconds, so after a `kill -9` it could come back below
++  messages that had been acked. Two cases were affected:
++  - **The leader is the only in-sync replica** (every single-replica stream,
++    and `__cursors` on a single node). These messages stayed invisible until
++    the next publish, and a committed cursor read back as -1. A leader that is
++    the only in-sync replica (and meets the minimum ISR size) now marks its
++    whole log committed when its term starts.
++  - **A new cursor partition leader that hadn't yet learned the last commit.**
++    After a failover, it could serve (and cache) an older cursor or -1. It now
++    waits until it has committed its log. Until then, `FetchCursor` answers a
++    retryable `Unavailable`, never a stale cursor. After a leader crash, that
++    lasts until the dead leader leaves the ISR
++    (`clustering.replica.max.lag.time`, 15s by default), and for as long as
++    the ISR is below the minimum ISR size. `SetCursor` can't commit in that
++    window either.
++  - **The cursor cache** no longer keeps a value older than the log's:
++    - one cached in an earlier term, when this server leads again;
++    - one read before a leadership change;
++    - one read while a concurrent `SetCursor` committed;
++    - one read while a `SetCursor` that failed for its caller was still
++      pending.
++  - **Readonly partitions:** a subscriber to a single-replica readonly
++    partition no longer waits forever at the end after such a crash.
+ - **Go client consumer groups (#539).**
+   - **Lost offsets:** a message delivered just as a subscription started
+     could have its offset dropped, and a replaced subscription's stream could
 ```
 
-**File**: `client/common_test.go` (modified, +52/-0)
+**File**: `documentation/client_implementation.md` (modified, +9/-0)
 ```diff
-@@ -155,6 +155,14 @@ type mockAPI struct {
- 	// breakPublishAsync, when closed, ends every PublishAsync stream open at
- 	// that moment with Unavailable (the server stays up).
- 	breakPublishAsync chan struct{}
-+	// subscribeTrailingErr ends each Subscribe with this error after the
-+	// messages (e.g. the end of a readonly partition).
-+	subscribeTrailingErr error
-+	// statefulCursor makes FetchCursor return the last cursor set.
-+	statefulCursor bool
-+	lastCursor     *int64
-+	// leaveDelay delays LeaveConsumerGroup responses.
-+	leaveDelay time.Duration
- }
+@@ -715,6 +715,15 @@ stream. This request mapping should be handled by the client implementation.
+ the particular cursors partition does not exist, the server is not the leader
+ for the cursors partition, or the server failed to load the cursor.
  
- func newMockAPI() *mockAPI {
-@@ -328,6 +336,12 @@ func (m *mockAPI) SetupMockPublishAsyncError(err error) {
- 	m.publishAsyncErr = err
- }
++**Retry on `Unavailable`.** A new cursors partition leader answers `Unavailable`
++until it has committed everything in its log. Until then its committed
++position may be behind a cursor committed under the previous leader, and the
++answer could be an older cursor. After a leader crash this lasts until the
++dead leader leaves the ISR (up to `clustering.replica.max.lag.time`, 15s by
++default), and for as long as the ISR is below the minimum ISR size. Clients should retry, like the Go client does, rather than treat it
++as a failure. The same code is returned when a paused cursors partition can't
++be resumed (for example, during a metadata leader change).
++
+ In the Go client example above, `FetchCursor` takes four arguments:
  
-+func (m *mockAPI) SetupMockLeaveConsumerGroupError(err error) {
-+	m.mu.Lock()
-+	m.leaveConsumerGroupErr = err
-+	m.mu.Unlock()
-+}
-+
- func (m *mockAPI) SetupMockSubscribeError(err error) {
- 	m.mu.Lock()
- 	defer m.mu.Unlock()
-@@ -501,11 +515,38 @@ func (m *mockAPI) Subscribe(in *proto.SubscribeRequest, server proto.API_Subscri
- 	for _, msg := range m.messages {
- 		server.Send(msg)
- 	}
-+	if m.subscribeTrailingErr != nil {
-+		err := m.subscribeTrailingErr
-+		m.mu.Unlock()
-+		return err
-+	}
- 	m.mu.Unlock()
- 	<-server.Context().Done()
- 	return nil
- }
- 
-+// SetupMockSubscribeTrailingError ends each Subscribe with err after the
-+// messages.
-+func (m *mockAPI) SetupMockSubscribeTrailingError(err error) {
-+	m.mu.Lock()
-+	m.subscribeTrailingErr = err
-+	m.mu.Unlock()
-+}
-+
-+// SetStatefulCursor makes FetchCursor return the last cursor set.
-+func (m *mockAPI) SetStatefulCursor() {
-+	m.mu.Lock()
-+	m.statefulCursor = true
-+	m.mu.Unlock()
-+}
-+
-+// SetLeaveDelay delays LeaveConsumerGroup responses.
-+func (m *mockAPI) SetLeaveDelay(d time.Duration) {
-+	m.mu.Lock()
-+	m.leaveDelay = d
-+	m.mu.Unlock()
-+}
-+
- func (m *mockAPI) FetchMetadata(ctx context.Context, in *proto.FetchMetadataRequest) (*proto.FetchMetadataResponse, error) {
- 	m.mu.Lock()
- 	defer m.mu.Unlock()
-@@ -634,6 +675,10 @@ func (m *mockAPI) SetCursor(ctx context.Context, in *proto.SetCursorRequest) (*p
- 	m.mu.Lock()
- 	defer m.mu.Unlock()
- 	m.setCursorRequests = append(m.setCursorRequests, in)
-+	if m.statefulCursor {
-+		offset := in.Offset
-+		m.lastCursor = &offset
-+	}
- 	if m.setCursorErr != nil {
- 		err := m.setCursorErr
- 		if m.autoClearError {
-@@ -656,6 +701,9 @@ func (m *mockAPI) FetchCursor(ctx context.Context, in *proto.FetchCursorRequest)
- 		}
- 		return nil, err
- 	}
-+	if m.statefulCursor && m.lastCursor != nil {
-+		return &proto.FetchCursorResponse{Offset: *m.lastCursor}, nil
-+	}
- 	resp := m.responses["FetchCursor"]
- 	return resp.(*proto.FetchCursorResponse), nil
- }
-@@ -680,6 +728,10 @@ func (m *mockAPI) JoinConsumerGroup(ctx context.Context, in *proto.JoinConsumerG
- func (m *mockAPI) LeaveConsumerGroup(ctx context.Context, in *proto.LeaveConsumerGroupRequest) (
- 	*proto.LeaveConsumerGroupResponse, error) {
- 
-+	m.mu.Lock()
-+	delay := m.leaveDelay
-+	m.mu.Unlock()
-+	time.Sleep(delay)
- 	m.mu.Lock()
- 	defer m.mu.Unlock()
- 	m.leaveConsumerGroupRequests = append(m.leaveConsumerGroupRequests, in)
+ | Argument | Type | Description | Required |
 ```
 
-**File**: `client/consumer.go` (modified, +219/-105)
+**File**: `documentation/replication_protocol.md` (modified, +5/-1)
 ```diff
-@@ -159,6 +159,13 @@ type subscription struct {
- 	offset              int64
- 	lastCommittedOffset int64
- 	ctxCancel           context.CancelFunc
-+	// dead is set when the subscription's stream ended with an error: it
-+	// stays in the map so its progress is still committed, and the next
-+	// reconcile replaces it, starting after that progress. terminal is set
-+	// when it ended because the readonly partition was read to its end: it
-+	// isn't replaced while the group epoch stays the same.
-+	dead     atomic.Bool
-+	terminal atomic.Bool
- }
+@@ -82,7 +82,11 @@ still the leader in the epoch it made the request in.
+ Committed messages are always preserved during a leadership change, but
+ uncommitted messages could be lost. When a partition leader is changed, the
+ partition's `Epoch` is incremented. A new leader counts only the offsets its
+-followers report in its own `LeaderEpoch` when advancing the HW.
++followers report in its own `LeaderEpoch` when advancing the HW. A leader that
++is the only ISR member (and meets the minimum ISR size) has committed its whole
++log as soon as its term starts. Otherwise, after a crash before the HW
++checkpoint, its HW would stay below messages it had already committed until the
++next publish.
  
- func (s *subscription) cancel() {
-@@ -185,9 +192,32 @@ type Consumer struct {
- 	closed        chan struct{}
- 	mu            sync.RWMutex
- 	subscriptions sync.Map // maps "<stream>-<partition>" to a subscription
--	wg            sync.WaitGroup
--	ctx           context.Context
--	cancelCtx     context.CancelFunc
-+	session       *consumerSession
-+}
-+
-+// consumerTeardownTimeout bounds the final checkpoint and the leave of a
-+// session's teardown.
-+const consumerTeardownTimeout = 5 * time.Second
-+
-+// consumerSession is one Subscribe call's lifetime: it ends when its context
-+// is cancelled or the consumer is closed, and is torn down once (final
-+// checkpoint, leave the group).
-+type consumerSession struct {
-+	ctx     context.Context
-+	cancel  context.CancelFunc
-+	wg      sync.WaitGroup // the consumer's own loops (not handler calls)
-+	stopped atomic.Bool    // set first in teardown: no handler call is admitted after
-+	once    sync.Once
-+	done    chan struct{} // closed when the teardown is over
-+	err     error         // the teardown's LeaveConsumerGroup error
-+}
-+
-+func (s *consumerSession) startGoroutine(f func()) {
-+	s.wg.Add(1)
-+	go func() {
-+		defer s.wg.Done()
-+		f()
-+	}()
- }
+ ### Metadata Leader Failure
  
- func (c *client) newConsumer(groupID string, options []ConsumerOption) (*Consumer, error) {
-@@ -218,15 +248,35 @@ func (c *client) newConsumer(groupID string, options []ConsumerOption) (*Consume
- 
- // Subscribe begins consuming from assigned partitions. If no partitions are
- // assigned to this consumer, this will wait for partitions to be assigned.
-+// Cancelling ctx ends the subscription like Close (final checkpoint, leave the
-+// group), after which Subscribe may be called again; it waits, within its ctx,
-+// for the previous subscription to finish ending.
- func (c *Consumer) Subscribe(ctx context.Context, streams []string, handler Handler) error {
- 	c.mu.Lock()
-+	// Wait for a teardown in progress (a cancelled previous Subscribe)
-+	// without holding c.mu: the teardown's handlers may call into the
-+	// consumer.
-+	for c.session != nil && c.session.ctx.Err() != nil {
-+		prev := c.session
-+		c.mu.Unlock()
-+		// Its watcher is tearing it down.
-+		select {
-+		case <-prev.done:
-+		case <-ctx.Done():
-+			return ctx.Err()
-+		}
-+		c.mu.Lock()
-+		if c.session == prev {
-+			c.session = nil
-+		}
-+	}
- 	defer c.mu.Unlock()
- 	select {
- 	case <-c.closed:
- 		return errors.New("consumer is closed")
- 	default:
- 	}
--	if c.ctx != nil {
-+	if c.session != nil {
- 		return errors.New("subscribe has already been called " +
- 			"- cancel previous Context before calling Subscribe again")
- 	}
-@@ -254,19 +304,67 @@ func (c *Consumer) Subscribe(ctx context.Context, streams []string, handler Hand
- 			time.Duration(resp.ConsumerTimeout))
- 		coordinatorTimeout = time.Duration(resp.CoordinatorTimeout)
- 	)
--	c.ctx, c.cancelCtx = context.WithCancel(ctx)
--	loopCtx := c.ctx // Close clears c.ctx
-+	sess := &consumerSession{done: make(chan struct{})}
-+	sess.ctx, sess.cancel = context.WithCancel(ctx)
-+	c.session = sess
- 
--	c.startGoroutine(func() {
--		c.consumerLoop(loopCtx, resp.Coordinator, interval, coordinatorTimeout,
--			resp.Epoch, c.wrapHandler(handler))
-+	sess.startGoroutine(func() {
-+		c.consumerLoop(sess, resp.Coordinator, interval, coordinatorTimeout,
-+			resp.Epoch, handler)
- 	})
- 	if c.opts.AutoCheckpointInterval > 0 {
--		c.startGoroutine(func() { c.checkpointLoop() })
-+		sess.startGoroutine(func() { c.checkpointLoop(sess) })
- 	}
-+	// Cancelling the Subscribe context ends the session like Close.
-+	go func() {
-+		<-sess.ctx.Done()
-+		sess.teardown(c)
-+	}()
- 	return nil
- }
- 
-+// teardown ends the session once: it stops admitting handler calls, stops the
-+// consumer's loops and subscriptions, commits the offsets (with automatic
-+// checkpointing), and leaves the group. A handler call admitted just before
-+// may still be running, and an offset it records afterwards is delivered
-+// again to the group.
-+func (s *consumerSession) teardown(c *Consumer) {
-+	s.once.Do(func() {
-+		s.stopped.Store(true)
-+		s.cancel()
-+		s.wg.Wait()
-+		if c.opts.AutoCheckpointInterval > 0 {
-+			ctx, cancel := context.WithTimeout(context.Background(), consumerTeardownTimeout)
-+			_ = c.checkpoint(ctx)
-+			cancel()
-+		}
-+		s.err = c.leave()
-+		c.resetSubscriptions()
-+		close(s.done)
-+	})
-+}
-+
-+// teardownWait runs the session's teardown, or waits for the one running.
-+func (s *consumerSession) teardownWait(c *Consumer) {
-+	s.teardown(c)
-+	<-s.don
 ```
 
-**File**: `client/consumer_lifecycle_test.go` (added, +302/-0)
+**File**: `server/cursor_cache_test.go` (added, +246/-0)
 ```diff
-@@ -0,0 +1,302 @@
-+package liftbridge
+@@ -0,0 +1,246 @@
++package server
 +
 +import (
 +	"context"
 +	"fmt"
++	"sync"
 +	"sync/atomic"
 +	"testing"
 +	"time"
 +
 +	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/status"
 +
-+	proto "github.com/liftbridge-io/liftbridge/client/v3/api"
++	lift "github.com/liftbridge-io/liftbridge/client/v3"
 +)
 +
-+// consumerTestServer is a mock server with a consumer group "group" whose
-+// coordinator is the server and which assigns partition 0 of stream foo.
-+func consumerTestServer(t *testing.T) (*mockServer, Client) {
-+	server := newMockServer()
-+	t.Cleanup(func() { server.Stop(t) })
-+	port := server.Start(t)
-+	partition := map[int32]*proto.PartitionMetadata{
-+		0: {Id: 0, Leader: "a", Replicas: []string{"a"}, Isr: []string{"a"}},
-+	}
-+	server.SetupMockFetchMetadataResponse(&proto.FetchMetadataResponse{
-+		Brokers: []*proto.Broker{{Id: "a", Host: "localhost", Port: int32(port)}},
-+		StreamMetadata: []*proto.StreamMetadata{
-+			{Name: "foo", Partitions: partition},
-+			{Name: "__cursors", Partitions: partition},
-+		},
-+		GroupMetadata: []*proto.ConsumerGroupMetadata{{GroupId: "group", Coordinator: "a", Epoch: 42}},
-+	})
-+	server.SetupMockJoinConsumerGroupResponse(&proto.JoinConsumerGroupResponse{
-+		Coordinator:        "a",
-+		Epoch:              42,
-+		ConsumerTimeout:    int64(time.Minute),
-+		CoordinatorTimeout: int64(time.Minute),
-+	})
-+	server.SetupMockFetchConsumerGroupAssignmentsResponse(&proto.FetchConsumerGroupAssignmentsResponse{
-+		Epoch:       42,
-+		Assignments: []*proto.PartitionAssignment{{Stream: "foo", Partitions: []int32{0}}},
-+	})
-+	server.SetupMockFetchCursorRequestsResponse(&proto.FetchCursorResponse{Offset: 2})
-+	server.SetupMockSubscribeMessages([]*proto.Message{{Offset: 3, Stream: "foo", Partition: 0}})
-+	server.SetupMockSetCursorResponse(&proto.SetCursorResponse{})
-+	server.SetupMockLeaveConsumerGroupResponse(&proto.LeaveConsumerGroupResponse{})
-+
-+	c, err := Connect([]string{fmt.Sprintf("localhost:%d", port)})
-+	require.NoError(t, err)
-+	t.Cleanup(func() { c.Close() })
-+	return server, c
-+}
-+
-+// A handler may close its consumer.
-+func TestConsumerCloseFromHandler(t *testing.T) {
-+	server, c := consumerTestServer(t)
-+	cons, err := c.CreateConsumer("group", ConsumerID("consumer"))
-+	require.NoError(t, err)
-+
-+	closed := make(chan error, 1)
-+	require.NoError(t, cons.Subscribe(context.Background(), []string{"foo"}, func(msg *Message, err error) {
-+		closed <- cons.Close()
-+	}))
-+	select {
-+	case err := <-closed:
-+		require.NoError(t, err)
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("Close called from a handler never returned")
-+	}
-+	require.Len(t, server.GetLeaveConsumerGroupRequests(), 1)
-+}
-+
-+// The consumer is closed even if leaving the group fails.
-+func TestConsumerCloseWhenLeaveFails(t *testing.T) {
-+	server, c := consumerTestServer(t)
-+	server.SetupMockLeaveConsumerGroupError(status.Error(codes.Internal, "leave failed"))
-+	cons, err := c.CreateConsumer("group", ConsumerID("consumer"))
-+	require.NoError(t, err)
-+	require.NoError(t, cons.Subscribe(context.Background(), []string{"foo"}, func(*Message, error) {}))
-+
-+	require.Error(t, cons.Close())
-+	err = cons.Subscribe(context.Background(), []string{"foo"}, func(*Message, error) {})
-+	require.EqualError(t, err, "consumer is closed")
-+}
-+
-+// Cancelling the Subscribe context leaves the group, and the consumer can
-+// subscribe again.
-+func TestConsumerResubscribeAfterCancel(t *testing.T) {
-+	server, c := consumerTestServer(t)
-+	cons, err := c.CreateConsumer("group", ConsumerID("consumer"))
-+	require.NoError(t, err)
-+
-+	for i := 1; i <= 2; i++ {
-+		got := make(chan struct{}, 1)
-+		ctx, cancel := context.WithCancel(context.Background())
-+		require.NoError(t, cons.Subscribe(ctx, []string{"foo"}, func(msg *Message, err error) {
-+			if msg != nil {
-+				select {
-+				case got <- struct{}{}:
-+				default:
-+				}
-+			}
-+		}))
-+		select {
-+		case <-got:
-+		case <-time.After(5 * time.Second):
-+			t.Fatalf("subscription %d got no message", i)
-+		}
-+		cancel()
-+		require.Eventually(t, func() bool { return len(server.GetLeaveConsumerGroupRequests()) == i },
-+			5*time.Second, 10*time.Millisecond, "cancel %d didn't leave the group", i)
-+	}
-+	require.Len(t, server.GetJoinConsumerGroupRequests(), 2)
-+	require.NoError(t, cons.Close())
-+	require.Len(t, server.GetLeaveConsumerGroupRequests(), 2, "Close left again after the cancel")
-+}
-+
-+// A subscription that ends with an error (here the partition was paused) is
-+// replaced at the next reconcile instead of staying dead.
-+func TestConsumerDeadSubscriptionResubscribes(t *testing.T) {
-+	server, c := consumerTestServer(t)
-+	server.SetAutoClearError()
-+	server.SetupMockSubscribeAsyncError(status.Error(codes.FailedPrecondition, "partition paused"))
-+
-+	cons, err := c.CreateConsumer("group", ConsumerID("consumer"),
-+		FetchAssignmentsInterval(func(time.Duration) time.Duration { return 100 * time.Millisecond }))
-+	require.NoError(t, err)
-+	defer cons.Close()
-+	var paused atomic.Int32
-+	require.NoError(t, cons.Subscribe(contex
-```
-
-**File**: `documentation/consumer_groups.md` (modified, +32/-0)
-```diff
-@@ -37,6 +37,38 @@ partition is assigned to only one consumer in the group such that partitions
- are balanced amongst the group members. In order to have multiple consumers
- consuming the same partitions, separate groups should be used.
- 
-+## Leaving a Group
-+
-+A consumer leaves its group, and the coordinator reassigns its partitions,
-+when it's closed or when the context passed to its `Subscribe` is cancelled:
-+
-+- **What happens on leaving.** No handler call is admitted after that point,
-+  though a call already running may finish. The consumer then stops
-+  consuming, commits the positions it has consumed (with automatic
-+  checkpointing), and leaves.
-+- **Redelivery.** A message whose handler call was still running is delivered
-+  again to the group.
-+- **Subscribing again.** After a cancel, the consumer can call `Subscribe` again
-+  and rejoin. After `Close`, it can't.
-+- **Calling `Close` from a handler** is allowed.
-+- **If leaving fails** (the coordinator is unreachable), `Close` still closes
-+  the consumer and returns the error. If leaving failed at a cancel, `Close`
-+  tries again. The coordinator removes a consumer it stops hearing from
-+  anyway.
-+
-+## Subscriptions That End
-+
-+The rules depend on why a partition's subscription ended:
-+
-+- **With an error** (the partition was paused, or had no leader for longer
-+  than the resubscribe wait): the consumer subscribes to the partition again
-+  at its next assignment check. The new subscription starts after the last
-+  message consumed, even if that position wasn't committed yet. The position
-+  is still committed by the next checkpoint.
-+- **A readonly partition read to its end:** the consumer doesn't subscribe to
-+  it again, and commits its last position. If the group's assignments change,
-+  the partition is tried once more and the server reports its end again.
-+
- ## Use Cases
- 
- Below are a few patterns that can be implemented using consumer groups.
-```
-
-**File**: `server/partition.go` (modified, +5/-0)
-```diff
-@@ -508,6 +508,11 @@ func (p *partition) Subscribe(ctx context.Context, req *client.SubscribeRequest)
- 	}
- 
- 	if stopOffset != waitForNewMessages && stopOffset < startOffset {
-+		if req.StopPosition == client.StopPosition_STOP_ON_CANCEL {
-+			// Only a readonly partition has a stop offset here: starting
-+			// past its end means it was read to the end.
-+			return nil, status.New(codes.ResourceExhausted, "End of readonly partition")
-+		}
- 		return nil, status.New(
- 			codes.InvalidArgument, fmt.Sprintf("Stop offset is before start offset: %d < %d",
- 				stopOffset, startOffset))
-```
-
-**File**: `server/server_test.go` (modified, +27/-0)
-```diff
-@@ -1814,6 +1814,33 @@ func TestSetStreamReadonlySubscription(t *testing.T) {
- 	}
- }
- 
-+// Ensure subscribing to a readonly partition past its end reports the end of
-+// the partition (not an invalid start), so a consumer that read it all can tell.
-+func TestSetStreamReadonlySubscribePastEnd(t *testing.T) {
++// a SetCursor whose publish fails but later commits leaves a stale cached
++// value, after a GetCursor in between.
++func TestCursorCacheFailedSetCommitsLater(t *testing.T) {
 +	defer cleanupStorage(t)
 +
-+	s1Config := getTestConfig("a", true, 5050)
-+	s1 := runServerWithConfig(t, s1Config)
-+	defer s1.Stop()
-+	getMetadataLeader(t, 10*time.Second, s1)
++	config := getTestConfig("a", true, 5050)
++	config.CursorsStream.Partitions = 1
++	s := runServerWithConfig(t, config)
++	defer s.Stop()
++	getMetadataLeader(t, 10*time.Second, s)
 +
 +	client, err := lift.Connect([]string{"localhost:5050"})
 +	require.NoError(t, err)
 +	defer client.Close()
++	require.NoError(t, client.CreateStream(context.Background(), "foo"))
++	require.NoError(t, client.SetCursor(context.Background(), "abc", "foo", 0, 1))
 +
-+	name := "foo"
-+	require.NoError(t, client.CreateStream(context.Background(), name))
-+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-+	defer cancel()
-+	_, err = client.Publish(ctx, name, []byte("hello"))
++	p := s.metadata.GetPartition(cursorsStream, 0)
++	// Block commits (as a stalled ISR follower would).
++	p.mu.Lock()
++	p.minISR = 2
++	p.mu.Unlock()
++
++	ctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)
++	err = client.SetCursor(ctx, "abc", "foo", 0, 2)
++	cancel()
++	require.Error(t, err)
++	t.Logf("SetCursor err: %v", err)
++
++	// A read now sees the committed value 1 and caches it.
++	off, err := client.FetchCursor(context.Background(), "abc", "foo", 0)
 +	require.NoError(t, err)
-+	require.NoError(t, client.SetStreamReadonly(context.Background(), name))
++	require.Equal(t, int64(1), off)
 +
-+	err = client.Subscribe(context.Background(), name, func(*lift.Message, error) {},
-+		lift.StartAtOffset(1))
-+	require.ErrorIs(t, err, lift.ErrReadonlyPartition)
++	// The failed write commits (follower catches up / leaves the ISR).
++	p.mu.Lock()
++	p.minISR = 1
++	p.mu.Unlock()
++	require.NoError(t, client.SetCursor(context.Background(), "other", "foo", 0, 9))
++	require.Eventually(t, func() bool { return p.log.HighWatermark() == p.log.NewestOffset() },
++		5*time.Second, 10*time.Millisecond)
++
++	// The log now says 2 for abc.
++	s.cursors.disableCache = true
++	fromLog, err := client.FetchCursor(context.Background(), "abc", "foo", 0)
++	require.NoError(t, err)
++	s.cursors.disableCache = false
++	cached, err := client.FetchCursor(context.Background(), "abc", "foo", 0)
++	require.NoError(t, err)
++	t.Logf("log=%d cached=%d", fromLog, cached)
++	require.Equal(t, fromLog, cached, "cache disagrees with the log")
 +}
 +
- // Ensure setting a stream readonly works when we send the request to the
- // metadata follower and removing the readonly flag on the stream works when
- // the SetReadonly call is sent to the follower.
++// concurrent SetCursor/GetCursor with purges: a fetch that starts after a
++// SetCursor returned must never see an older value.
++func TestCursorCacheConcurrentSetGetPurge(t *testing.T) {
++	defer cleanupStorage(t)
++
++	config := getTestConfig("a", true, 5050)
++	config.CursorsStream.Partitions = 1
++	s := runServerWithConfig(t, config)
++	defer s.Stop()
++	getMetadataLeader(t, 10*time.Second, s)
++
++	client, err := lift.Connect([]string{"localhost:5050"})
++	require.NoError(t, err)
++	defer client.Close()
++	require.NoError(t, client.CreateStream(context.Background(), "foo"))
++
++	var committed int64 = -1
++	stop := make(chan struct{})
++	var wg sync.WaitGroup
++	wg.Add(1)
++	go func() {
++		defer wg.Done()
++		for i := int64(0); i < 300; i++ {
++			if err := client.SetCursor(context.Background(), "abc", "foo", 0, i); err != nil {
++				t.Errorf("SetCursor: %v", err)
++				return
++			}
++			atomic.StoreInt64(&committed, i)
++		}
++		close(stop)
++	}()
++	wg.Add(1)
++	go func() {
++		defer wg.Done()
++		for {
++			select {
++			case <-stop:
++				return
++			default:
++			}
++			s.cursors.PartitionLeaderChanged()
++			time.Sleep(time.Millisecond)
++		}
++	}()
++	for r := 0; r < 4; r++ {
++		wg.Add(1)
++		go func() {
++			defer wg.Done()
++			for {
++				select {
++				case <-stop:
++					return
++				default:
++				}
++				before := atomic.LoadInt64(&committed)
++				off, err := client.FetchCursor(context.Background(), "abc", "foo", 0)
++				if err != nil {
++					t.Errorf("FetchCursor: %v", err)
++					return
++				}
++				if off < before {
++					t.Errorf("FetchCursor returned %d after %d was committed", off, before)
++					return
++				}
++			}
++		}()
++	}
++	wg.Wait()
++	off, err := client.FetchCursor(context.Background(), "abc", "foo", 0)
++	require.NoError(t, err)
++	require.Equal(t, int64(299), off)
++}
++
++// repeated auto-pause/resume with a small pause time.
++func TestCursorRepeatedPauseResume(t *testing.T) {
++	defer cleanupStorage(t)
++
++	config := getTestConfig("a", true, 5050)
++	config.CursorsStream.Partitions = 1
++	config.CursorsStream.AutoPauseTime = 100 * time.Millisecond
++	s := runServerWithConfig(t, config)
++	defer s.Stop()
++	getMetadataLeader(t, 10*time.Second, s)
++
++	client, err := lift.Connect([]string{"localhost:5050"})
++	require.NoError(t, err)
++	defer client.Close()
++	require.NoError(t, client.CreateStream(context.Background(), "foo"))
++
++	errs := 0
++	for i := int64(0); i < 20; i++ {
++		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
++		// A publish that lands as a just-resumed partition auto-pauses is
++		// lost (#564): retry it, this test is about reading cursors.
++		require.Eventually(t, func() bool {
++			sctx, scancel := context.WithTimeout(ctx, 2*time.Second)
++			defer scancel()
++			return client.SetCursor(sctx, "abc", "foo", 0, i) == nil
++		}, 15*time.Second, 10*time.Millisecond, "SetCursor kept failing")
++
+```
+
+**File**: `server/cursors.go` (modified, +113/-20)
+```diff
+@@ -26,17 +26,23 @@ const (
+ // Otherwise, it will return an error.
+ type cursorManager struct {
+ 	*Server
+-	mu           sync.RWMutex
++	mu sync.Mutex // serializes cursor writes, so the cache follows the log's order
++	// cacheMu guards cache and gen. It's never held across I/O: becoming a
++	// cursor partition leader (on the Raft FSM goroutine) takes it.
++	cacheMu      sync.Mutex
+ 	cache        *lru.Cache
+-	disableCache bool // Used for testing purposes only
++	gen          uint64              // bumped when the cache is purged
++	unsettled    map[string]struct{} // keys whose last write failed: it may still land, so reads don't cache them
++	disableCache bool                // Used for testing purposes only
+ }
+ 
+ func newCursorManager(s *Server) *cursorManager {
+ 	// Ignoring error here because it's only returned if size is <= 0.
+ 	cache, _ := lru.New(cursorCacheSize)
+ 	return &cursorManager{
+-		Server: s,
+-		cache:  cache,
++		Server:    s,
++		cache:     cache,
++		unsettled: make(map[string]struct{}),
+ 	}
+ }
+ 
+@@ -79,12 +85,15 @@ func (c *cursorManager) Initialize() error {
+ 	return status.Err()
+ }
+ 
+-// BecomePartitionLeader should be called when this server becomes the leader
+-// for any cursor partitions.
+-func (c *cursorManager) BecomePartitionLeader() {
+-	// Clear the cache when we become leader to avoid serving potentially stale
+-	// cursors.
++// PartitionLeaderChanged should be called when this server becomes the leader
++// or a follower of any cursor partition. It clears the cache: a value cached
++// in an earlier term may be older than one another leader committed since.
++// Bumping gen keeps a read that started before from adding a value back.
++func (c *cursorManager) PartitionLeaderChanged() {
++	c.cacheMu.Lock()
++	c.gen++
+ 	c.cache.Purge()
++	c.cacheMu.Unlock()
+ }
+ 
+ // SetCursor stores a cursor position for a particular stream partition
+@@ -127,6 +136,10 @@ func (c *cursorManager) SetCursor(ctx context.Context, streamName, cursorID stri
+ 	// and in-memory cache even though the cache itself is thread-safe.
+ 	c.mu.Lock()
+ 	defer c.mu.Unlock()
++	cacheKey := string(cursorKey)
++	c.cacheMu.Lock()
++	gen := c.gen
++	c.cacheMu.Unlock()
+ 
+ 	_, err = c.api.publishInternal(ctx, &client.PublishRequest{
+ 		Key:       cursorKey,
+@@ -136,6 +149,13 @@ func (c *cursorManager) SetCursor(ctx context.Context, streamName, cursorID stri
+ 		AckPolicy: client.AckPolicy_ALL,
+ 	})
+ 	if err != nil {
++		// The write may still commit: drop the cached value, which would
++		// then be older than the log's. Reads don't cache while the write
++		// is pending (see GetCursor).
++		c.cacheMu.Lock()
++		c.cache.Remove(cacheKey)
++		c.unsettled[cacheKey] = struct{}{}
++		c.cacheMu.Unlock()
+ 		// Pass on the codes that tell a client to retry; anything else
+ 		// describes the internal cursors stream, not the caller's request.
+ 		if st, ok := status.FromError(err); ok {
+@@ -147,8 +167,17 @@ func (c *cursorManager) SetCursor(ctx context.Context, streamName, cursorID stri
+ 		return status.New(codes.Internal, err.Error())
+ 	}
+ 
+-	// Cache the offset.
+-	c.cache.Add(string(cursorKey), cursor.Offset)
++	// Cache the offset. If the cache was purged meanwhile (a leader change:
++	// another leader may have written a newer value since), drop the key
++	// instead: a read may have cached an older value after the purge.
++	c.cacheMu.Lock()
++	delete(c.unsettled, cacheKey)
++	if c.gen == gen {
++		c.cache.Add(cacheKey, cursor.Offset)
++	} else {
++		c.cache.Remove(cacheKey)
++	}
++	c.cacheMu.Unlock()
+ 
+ 	return nil
+ }
+@@ -172,29 +201,93 @@ func (c *cursorManager) GetCursor(ctx context.Context, streamName, cursorID stri
+ 		return 0, status.New(codes.FailedPrecondition, "Server not cursor partition leader")
+ 	}
+ 
++	cacheKey := string(cursorKey)
++	c.cacheMu.Lock()
++	gen := c.gen
+ 	if !c.disableCache {
+-		c.mu.RLock()
+-		if offset, ok := c.cache.Get(string(cursorKey)); ok {
+-			c.mu.RUnlock()
++		if offset, ok := c.cache.Get(cacheKey); ok {
++			c.cacheMu.Unlock()
+ 			return offset.(int64), nil
+ 		}
+-		c.mu.RUnlock()
++	}
++	c.cacheMu.Unlock()
++
++	ctx, cancel := ensureTimeout(ctx, defaultCursorTimeout)
++	defer cancel()
++	partition, st = c.waitTermCommitted(ctx, cursorsPartitionID)
++	if st != nil {
++		return 0, st
+ 	}
+ 
+-	// Find the latest offset for the cursor in the log.
++	// Find the latest offset for the cursor in the log. The result is cached
++	// only if the log was quiet: everything committed before the read, and
++	// nothing appended or committed during it. Otherwise a write may be
++	// pending (one that failed for its caller may still commit) or have
++	// committed meanwhile, and the result could be older than the log's.
++	hw := partition.log.HighWatermark()
++	quiet := hw == partition.log.NewestOffset()
+ 	offset, err := c.getLatestCursorOffset(ctx, cursorKey, partition)
+ 	if err != nil {
+ 		return 0, status.New(codes.Internal, err.Error())
+ 	}
+ 
+-	// Cache the offset.
+-	c.mu.Lock()
+-	c.cache.Add(string(cursorKey), offset)
+-	c.mu.Unlock()
++	// Cache the offset, unl
+```
+
+**File**: `server/hw_crash_test.go` (added, +291/-0)
+```diff
+@@ -0,0 +1,291 @@
++package server
++
++import (
++	"context"
++	"fmt"
++	"os"
++	"path/filepath"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++
++	lift "github.com/liftbridge-io/liftbridge/client/v3"
++)
++
++// rewindHWCheckpoints rewrites the HW checkpoint of every partition of stream
++// under dataDir to hw, as if the server had been killed before checkpointing
++// a commit (the checkpoint is written every few seconds).
++func rewindHWCheckpoints(t *testing.T, dataDir, stream string, hw string) {
++	n := 0
++	err := filepath.Walk(dataDir, func(path string, info os.FileInfo, err error) error {
++		if err != nil {
++			return err
++		}
++		if info.Name() == "replication-offset-checkpoint" && filepath.Base(filepath.Dir(filepath.Dir(path))) == stream {
++			n++
++			return os.WriteFile(path, []byte(hw), 0o644)
++		}
++		return nil
++	})
++	require.NoError(t, err)
++	require.NotZero(t, n, "no HW checkpoint found for stream %s", stream)
++}
++
++// Ensure a cursor committed just before a crash (no HW checkpoint written
++// since) is still read back after a restart (#532).
++func TestCursorSurvivesCrashBeforeHWCheckpoint(t *testing.T) {
++	defer cleanupStorage(t)
++
++	config := getTestConfig("a", true, 5050)
++	config.CursorsStream.Partitions = 1
++	s := runServerWithConfig(t, config)
++	getMetadataLeader(t, 10*time.Second, s)
++
++	client, err := lift.Connect([]string{"localhost:5050"})
++	require.NoError(t, err)
++	require.NoError(t, client.CreateStream(context.Background(), "foo"))
++	require.NoError(t, client.SetCursor(context.Background(), "abc", "foo", 0, 5))
++	client.Close()
++	s.Stop()
++
++	rewindHWCheckpoints(t, config.DataDir, "__cursors", "-1")
++
++	s = runServerWithConfig(t, config)
++	defer s.Stop()
++	getMetadataLeader(t, 10*time.Second, s)
++	client, err = lift.Connect([]string{"localhost:5050"})
++	require.NoError(t, err)
++	defer client.Close()
++
++	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
++	defer cancel()
++	var offset int64
++	require.Eventually(t, func() bool {
++		offset, err = client.FetchCursor(ctx, "abc", "foo", 0)
++		return err == nil
++	}, 10*time.Second, 100*time.Millisecond, "FetchCursor kept failing: %v", err)
++	require.Equal(t, int64(5), offset)
++}
++
++// Ensure a message acked on a single-replica partition just before a crash is
++// readable after a restart, without waiting for another publish.
++func TestAckedMessageReadableAfterCrashBeforeHWCheckpoint(t *testing.T) {
++	defer cleanupStorage(t)
++
++	config := getTestConfig("a", true, 5050)
++	s := runServerWithConfig(t, config)
++	getMetadataLeader(t, 10*time.Second, s)
++
++	client, err := lift.Connect([]string{"localhost:5050"})
++	require.NoError(t, err)
++	require.NoError(t, client.CreateStream(context.Background(), "foo"))
++	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
++	defer cancel()
++	for i := 0; i < 3; i++ {
++		_, err = client.Publish(ctx, "foo", []byte("m"), lift.AckPolicyAll())
++		require.NoError(t, err)
++	}
++	client.Close()
++	s.Stop()
++
++	rewindHWCheckpoints(t, config.DataDir, "foo", "0")
++
++	s = runServerWithConfig(t, config)
++	defer s.Stop()
++	getMetadataLeader(t, 10*time.Second, s)
++	client, err = lift.Connect([]string{"localhost:5050"})
++	require.NoError(t, err)
++	defer client.Close()
++
++	require.Eventually(t, func() bool {
++		meta, err := client.FetchPartitionMetadata(context.Background(), "foo", 0)
++		return err == nil && meta.HighWatermark() == 2
++	}, 10*time.Second, 100*time.Millisecond, "HW never came back to the last acked offset")
++}
++
++// Ensure cursors keep working after the cursors partition pauses when idle:
++// reading or writing a cursor resumes it, and a read of a paused partition
++// isn't rejected before the resume.
++func TestCursorAfterAutoPause(t *testing.T) {
++	defer cleanupStorage(t)
++
++	config := getTestConfig("a", true, 5050)
++	config.CursorsStream.Partitions = 1
++	config.CursorsStream.AutoPauseTime = time.Second
++	s := runServerWithConfig(t, config)
++	defer s.Stop()
++	getMetadataLeader(t, 10*time.Second, s)
++
++	client, err := lift.Connect([]string{"localhost:5050"})
++	require.NoError(t, err)
++	defer client.Close()
++	require.NoError(t, client.CreateStream(context.Background(), "foo"))
++	require.NoError(t, client.SetCursor(context.Background(), "abc", "foo", 0, 5))
++
++	paused := func() bool {
++		p := s.metadata.GetPartition(cursorsStream, 0)
++		return p != nil && p.IsPaused()
++	}
++	require.Eventually(t, paused, 10*time.Second, 50*time.Millisecond, "cursors partition never paused")
++	// Uncached read of a paused partition.
++	s.cursors.PartitionLeaderChanged()
++	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
++	defer cancel()
++	offset, err := client.FetchCursor(ctx, "abc", "foo", 0)
++	require.NoError(t, err)
++	require.Equal(t, int64(5), offset)
++
++	require.Eventually(t, paused, 10*time.Second, 50*time.Millisecond, "cursors partition never paused again")
++	require.NoError(t, client.SetCursor(ctx, "abc", "foo", 0, 8))
++	offset, err = client.FetchCursor(ctx,
+```
+
+**File**: `server/partition.go` (modified, +36/-2)
+```diff
+@@ -178,6 +178,7 @@ type partition struct {
+ 	recvChan                      chan *nats.Msg            // Publishes received in the current leader term, waiting to be appended
+ 	pendingISR                    map[string]*pendingExpand // Replicas this leader asked to add to the ISR, not yet added here
+ 	fencingEpoch                  uint64                    // Leader epoch being fenced before this server leads (see mustFence)
++	termStartOffset               int64                     // Log end when this server started leading (see TermCommitted)
+ 	commitQueue                   *queue.Queue
+ 	commitCheck                   chan struct{}
+ 	recovered                     bool
+@@ -914,6 +915,17 @@ func (p *partition) IsLeader() bool {
+ 	return p.isLeading
+ }
+ 
++// TermCommitted reports whether this server leads the partition and has
++// committed every message it had when its term started. Until then its HW may
++// be below messages committed in an earlier term (taken from a checkpoint, or
++// not yet learned from the previous leader), so a read up to the HW can miss
++// them.
++func (p *partition) TermCommitted() bool {
++	p.mu.RLock()
++	defer p.mu.RUnlock()
++	return p.isLeading && p.log.HighWatermark() >= p.termStartOffset
++}
++
+ // becomeLeader is called when the server has become the leader for this
+ // partition.
+ func (p *partition) becomeLeader(epoch uint64) error {
+@@ -959,9 +971,25 @@ func (p *partition) becomeLeader(epoch uint64) error {
+ 			r.setLatestOffset(-1)
+ 		}
+ 	}
++	newest := p.log.NewestOffset()
++	p.termStartOffset = newest
+ 	rep, inISR := p.isr[p.srv.config.Clustering.ServerID]
+ 	if inISR {
+-		rep.setLatestOffset(p.log.NewestOffset())
++		rep.setLatestOffset(newest)
++		// The only ISR member: everything in the log is committed, which is
++		// what commitLoop computes on its next round (other members' offsets
++		// are unknown, nothing is pending). Don't wait for a publish to
++		// trigger that round: after a crash before the HW checkpoint, the HW
++		// comes back below acked messages (#532). The ISR here is current as
++		// of this leader change: nobody else can change the leader or ISR of
++		// a partition whose ISR is only this server, and a restarted leader
++		// with other replicas is fenced first (see mustFence). (Restoring
++		// Raft state from a backup breaks this, as it breaks fencing.)
++		if len(p.isr) == 1 && len(p.isr) >= p.minISR && p.log.HighWatermark() < newest {
++			p.srv.logger.Infof("Raising HW of partition %s from %d to its log end %d: sole ISR member",
++				p, p.log.HighWatermark(), newest)
++			p.log.SetHighWatermark(newest)
++		}
+ 	} else {
+ 		// This shouldn't happen - a leader should always be in the ISR
+ 		// (corrupt snapshots, see #354, or stale ISR changes applied by
+@@ -1049,7 +1077,7 @@ func (p *partition) becomeLeader(epoch uint64) error {
+ 
+ 	// Notify the cursor manager if we've become leader for a cursor partition.
+ 	if p.Stream == cursorsStream {
+-		p.srv.cursors.BecomePartitionLeader()
++		p.srv.cursors.PartitionLeaderChanged()
+ 	}
+ 
+ 	return nil
+@@ -1123,6 +1151,12 @@ func (p *partition) becomeFollower() error {
+ 		return nil
+ 	}
+ 
++	// Values this server cached as a cursor partition leader may be
++	// overwritten by the next leader.
++	if p.Stream == cursorsStream {
++		p.srv.cursors.PartitionLeaderChanged()
++	}
++
+ 	// Start the follower loop. It first truncates potentially uncommitted
+ 	// messages from the log, then fetches from the leader. Truncation happens
+ 	// there rather than here because it has to ask the leader, which may not
+```
+
+---
+
+### Incident Patch 3: `e375a245` (2026-12-02)
+**Commit Message**: fix(server): a server that lost its data rejoins without its old ISR membership (#565)
+
+* fix(server): a server that lost its data rejoins without its old ISR membership (#563)
+
+A server that came back with an empty data directory and the same ID
+kept its ISR memberships and leaderships: it led with an empty log, and
+the next publish shrank the ISR to it and overwrote the partition from
+offset 0 (committed messages lost).
+
+- A server only asks to join the metadata Raft group without state, so
+  a join from an existing member means it lost its data. The metadata
+  leader then commits a RESET_SERVER entry before admitting it: the
+  server leaves every ISR that has other members, and the partitions it
+  led move to the first other ISR member (by ID), at the entry's index
+  as epoch.
+- The join response carries the index the server must apply before
+  starting partitions (its admission, past the reset). A server that
+  joins without state replays everything recovered (not started) until
+  then (recoveryState.joinHold), including after a snapshot install; the
+  boundary may be a configuration entry, so the recovery watchdog ends
+  the hold once Raft applied it with no command left in be
+
+**File**: `.github/workflows/test.yml` (modified, +4/-2)
+```diff
+@@ -25,9 +25,11 @@ jobs:
+         run: go mod download
+ 
+       - name: Run tests
++        # The server packages run once, with coverage. Their suite takes more
++        # than Go's default 10m timeout under -race.
+         run: |
+-          go test -v -race ./...
+-          go test -v -race -coverprofile=coverage.txt ./server/...
++          go test -v -race -timeout 30m $(go list ./... | grep -v '/server')
++          go test -v -race -timeout 30m -coverprofile=coverage.txt ./server/...
+ 
+       - name: Show coverage
+         run: go tool cover -func=coverage.txt
+```
+
+**File**: `CHANGELOG.md` (modified, +17/-0)
+```diff
+@@ -167,6 +167,23 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+   second; up to about 13s if the metadata leader is unresponsive).
+ 
+ ### Bug Fixes
++- **A server that lost its data directory lost committed messages when it
++  rejoined (#563).** A server that came back with an empty data directory and
++  the same server ID kept its ISR memberships and leaderships. It could lead
++  with an empty log, and the next publish then dropped the replicas that held
++  the data and overwrote the partition from offset 0.
++  - **The fix:** the metadata leader recognizes such a server when it joins.
++    Before admitting it, it removes the server from every ISR that has other
++    members and moves its leaderships. The server starts its partitions only
++    after that (also after a restart in between), then catches up and rejoins
++    the ISRs.
++  - **Where it was the only in-sync replica,** the partition stays offline
++    (marked with a `lost-data` file) instead of leading empty, which would
++    truncate out-of-sync replicas that still have older messages.
++  - **Not covered yet:** a wiped server started with `raft.bootstrap.seed` or
++    `raft.bootstrap.peers` bootstraps instead of joining.
++  - **Upgrade:** the fix adds a metadata operation that servers built before
++    it can't apply. Upgrade every server before one rejoins without its data.
+ - **Committed data hidden after a crash (#532).** The high watermark is
+   checkpointed every few seconds, so after a `kill -9` it could come back below
+   messages that had been acked. Two cases were affected:
+```
+
+**File**: `documentation/replication_protocol.md` (modified, +33/-0)
+```diff
+@@ -117,6 +117,39 @@ caught up, it's added back into the ISR and the system resumes its fully
+ replicated state. Adding a replica back into the ISR results in incrementing
+ the partition's `Epoch`.
+ 
++### Server That Lost Its Data
++
++A server whose data directory is lost (disk replaced, volume recreated) and that
++comes back with the same `clustering.server.id` has none of the messages it was
++counted as having. If it joins the cluster (it's started without
++`raft.bootstrap.seed` or `raft.bootstrap.peers`), the metadata leader
++recognizes it: a server only asks to join when it has no state, so a join from
++an existing member means it lost its data. Before admitting it, the metadata
++leader commits one entry that, for every partition the server is a replica of:
++
++- removes it from the ISR, if the ISR has other members;
++- moves the leadership, if it led the partition, to another ISR member;
++- makes the leader forget what it knew of the server's log (an ISR addition
++  requested for it, its fetch progress).
++
++The server doesn't start any partition until it has applied that entry, so it
++never leads from the state it had before. It records that it's joining in a
++`joining-without-data` file in its data directory first, so a restart before
++it's done joins again. It then catches up as a follower and rejoins each ISR
++like any other. Until it does, an ISR can be below the minimum ISR size, and
++publishes that need it wait.
++
++A server started with `raft.bootstrap.seed` or `raft.bootstrap.peers` doesn't
++join when it has no state: it bootstraps. A wiped one isn't recognized yet
++(#563).
++
++A partition whose only ISR member was that server has no copy of its committed
++messages left in sync. Leading it with an empty log would truncate any replica
++that was out of sync but still has older messages. So the partition stays
++offline, and the server marks it with a `lost-data` file in the partition's
++directory. To accept the loss and bring the partition back empty, remove that
++file and restart the server.
++
+ We truncate uncommitted messages from the log using the `LeaderEpoch` rather
+ than the HW because there are certain edge cases that can result in data loss
+ or divergent log lineages with the latter. This has been [described in
+```
+
+**File**: `server/fence.go` (modified, +15/-0)
+```diff
+@@ -132,6 +132,21 @@ func (s *Server) fenceRestartedLeader(key fenceKey) {
+ 		if leader, epoch := p.GetLeader(); leader != self || epoch != key.epoch {
+ 			return // Done (or someone else replaced this leader)
+ 		}
++		if p.LostData() {
++			// Never lead it: moving to a new epoch with an empty log would
++			// truncate any replica that still has its messages.
++			if time.Since(lastWarn) > 30*time.Second {
++				s.logger.Errorf("Partition %s is offline: this server was its only in-sync replica "+
++					"and lost its data (see the %s marker in its directory)", p, lostDataMarker)
++				lastWarn = time.Now()
++			}
++			select {
++			case <-s.shutdownCh:
++				return
++			case <-time.After(time.Second):
++			}
++			continue
++		}
+ 		waitedEnough := time.Since(started) >= s.config.Clustering.ReplicaMaxLagTime
+ 		s.fenceSlots <- struct{}{}
+ 		done, waiting := s.tryFence(p, key, waitedEnough)
+```
+
+**File**: `server/fsm.go` (modified, +18/-0)
+```diff
+@@ -69,6 +69,12 @@ func (s *Server) Apply(l *raft.Log) interface{} {
+ 	// deleting potentially valid stream data (e.g. a stream deleted,
+ 	// recreated and then published to). When recovery completes,
+ 	// finishRecovery() starts them and deletes tombstoned streams.
++	if r.firstApply && r.joinHold {
++		// Joined without state: replay until past the join (see joinHold).
++		r.firstApply = false
++		r.active = true
++		r.until = r.holdUntil()
++	}
+ 	if r.firstApply {
+ 		r.firstApply = false
+ 		lastCommittedLog, err := s.recoverLatestCommittedFSMLog(l.Index)
+@@ -161,6 +167,18 @@ func (s *Server) apply(log *proto.RaftLog, index uint64, recovered bool) (interf
+ 		if err := s.applyShrinkISR(stream, replica, partition, index, recovered); err != nil {
+ 			return nil, err
+ 		}
++	case proto.Op_RESET_SERVER:
++		id := log.ResetServerOp.ServerID
++		changed, alone, err := s.metadata.applyResetServer(id, index)
++		if err != nil {
++			return nil, err
++		}
++		s.entryWarnf(recovered, "fsm: Server %s rejoined without its data: removed it from the ISR "+
++			"of %d partitions (moving the ones it led)", id, len(changed))
++		for _, p := range alone {
++			s.entryWarnf(recovered, "fsm: Server %s rejoined without its data and was the only ISR member "+
++				"of partition %s: the partition has no in-sync replica", id, p)
++		}
+ 	case proto.Op_CHANGE_LEADER:
+ 		var (
+ 			stream    = log.ChangeLeaderOp.Stream
+```
+
+**File**: `server/metadata.go` (modified, +88/-0)
+```diff
+@@ -1283,6 +1283,94 @@ func (m *metadataAPI) ChangeLeader(streamName, leader string, partitionID int32,
+ 	return nil
+ }
+ 
++// ResetServer records through Raft that the given server lost its data (see
++// ResetServerOp) and returns the index of the entry. Must be called on the
++// metadata leader.
++func (m *metadataAPI) ResetServer(ctx context.Context, serverID string) (uint64, error) {
++	op := &proto.RaftLog{
++		Op:            proto.Op_RESET_SERVER,
++		ResetServerOp: &proto.ResetServerOp{ServerID: serverID},
++	}
++	future, err := m.getRaft().applyOperation(ctx, op, nil)
++	if err != nil {
++		return 0, err
++	}
++	if err := future.Error(); err != nil {
++		return 0, err
++	}
++	return future.Index(), nil
++}
++
++// applyResetServer applies a ResetServerOp at the given index, to every
++// partition the server is a replica of: it's removed from the ISR (if the ISR
++// has other members), where it leads, the leadership moves to the first other
++// ISR member (by ID), and the leader forgets what it knew of the replica's log
++// (a pending ISR addition, its fetch progress). Each partition changed takes
++// the index as its epoch, so ISR or leader changes requested against its
++// earlier state no longer apply. A partition whose ISR is only this server is
++// left alone: the server was its only in-sync replica (see
++// partition.lostData). It returns the partitions changed and those left
++// alone.
++func (m *metadataAPI) applyResetServer(serverID string, index uint64) (changed, alone []*partition, err error) {
++	for _, stream := range m.GetStreams() {
++		for _, p := range stream.GetPartitions() {
++			if p.GetEpoch() >= index {
++				continue // Applied already
++			}
++			isr := p.GetISR()
++			in := false
++			others := make([]string, 0, len(isr))
++			for _, id := range isr {
++				if id == serverID {
++					in = true
++				} else {
++					others = append(others, id)
++				}
++			}
++			if !in {
++				if containsString(p.GetReplicas(), serverID) {
++					p.forgetReplica(serverID)
++					p.SetEpoch(index)
++					changed = append(changed, p)
++				}
++				continue
++			}
++			if len(others) == 0 {
++				alone = append(alone, p)
++				continue
++			}
++			leader, _ := p.GetLeader()
++			if err := p.RemoveFromISR(serverID); err != nil {
++				return changed, alone, errors.Wrapf(err, "failed to remove %s from ISR of partition %s", serverID, p)
++			}
++			if leader == serverID {
++				sort.Strings(others)
++				if err := p.SetLeader(others[0], index); err != nil {
++					return changed, alone, errors.Wrapf(err, "failed to change leader of partition %s", p)
++				}
++				m.stats.Lock()
++				if m.stats.brokerLeaderLoad[serverID] > 0 {
++					m.stats.brokerLeaderLoad[serverID]--
++				}
++				m.stats.brokerLeaderLoad[others[0]]++
++				m.stats.Unlock()
++			}
++			p.SetEpoch(index)
++			changed = append(changed, p)
++		}
++	}
++	return changed, alone, nil
++}
++
++func containsString(values []string, value string) bool {
++	for _, v := range values {
++		if v == value {
++			return true
++		}
++	}
++	return false
++}
++
+ // ChangeGroupCoordinator changes the consumer group's coordinator to the given
+ // broker if the given epoch is greater than the current epoch.
+ func (m *metadataAPI) ChangeGroupCoordinator(groupID, coordinator string, newEpoch uint64) error {
+```
+
+**File**: `server/partition.go` (modified, +87/-22)
+```diff
+@@ -32,6 +32,15 @@ const recvChannelSize = 64 * 1024
+ // truncation made it unnecessary; it's removed when found.
+ const legacyFollowerMarker = "follower-untruncated"
+ 
++// testOnBecomeLeader, if set, is called when a partition starts leading (for
++// unit tests).
++var testOnBecomeLeader func(*partition)
++
++// lostDataMarker is a file in a partition directory marking that this server
++// was the partition's only in-sync replica and lost its data (see
++// partition.lostData).
++const lostDataMarker = "lost-data"
++
+ const (
+ 	// replicaRetryMinBackoff and replicaRetryMaxBackoff bound the backoff a
+ 	// follower uses when a request to the partition leader fails.
+@@ -158,27 +167,33 @@ type groupMember struct {
+ // leader's log by fetching messages from it. All partition access should go
+ // through exported methods.
+ type partition struct {
+-	mu                            sync.RWMutex
+-	closeMu                       sync.Mutex
+-	sub                           *nats.Subscription // Subscription to partition NATS subject
+-	leaderReplSub                 *nats.Subscription // Subscription for replication requests from followers
+-	leaderOffsetSub               *nats.Subscription // Subscription for leader epoch offset requests from followers
+-	log                           commitlog.CommitLog
+-	srv                           *Server
+-	lastDropWarn                  atomic.Int64 // UnixNano of the last dropped-message warning
+-	isLeading                     bool
+-	isFollowing                   bool
+-	isClosed                      bool
+-	followerShutdown              sync.WaitGroup // Tracks the follower replication loop so stopFollowing can wait for it
+-	closing                       bool           // Set when close() begins; any path that starts a leader/follower term must check it after stopLeadingOrFollowing (which may release mu)
+-	replicas                      map[string]struct{}
+-	isr                           map[string]*replica
+-	minISR                        int
+-	replicators                   map[string]*replicator
+-	recvChan                      chan *nats.Msg            // Publishes received in the current leader term, waiting to be appended
+-	pendingISR                    map[string]*pendingExpand // Replicas this leader asked to add to the ISR, not yet added here
+-	fencingEpoch                  uint64                    // Leader epoch being fenced before this server leads (see mustFence)
+-	termStartOffset               int64                     // Log end when this server started leading (see TermCommitted)
++	mu               sync.RWMutex
++	closeMu          sync.Mutex
++	sub              *nats.Subscription // Subscription to partition NATS subject
++	leaderReplSub    *nats.Subscription // Subscription for replication requests from followers
++	leaderOffsetSub  *nats.Subscription // Subscription for leader epoch offset requests from followers
++	log              commitlog.CommitLog
++	srv              *Server
++	lastDropWarn     atomic.Int64 // UnixNano of the last dropped-message warning
++	isLeading        bool
++	isFollowing      bool
++	isClosed         bool
++	followerShutdown sync.WaitGroup // Tracks the follower replication loop so stopFollowing can wait for it
++	closing          bool           // Set when close() begins; any path that starts a leader/follower term must check it after stopLeadingOrFollowing (which may release mu)
++	replicas         map[string]struct{}
++	isr              map[string]*replica
++	minISR           int
++	replicators      map[string]*replicator
++	recvChan         chan *nats.Msg            // Publishes received in the current leader term, waiting to be appended
++	pendingISR       map[string]*pendingExpand // Replicas this leader asked to add to the ISR, not yet added here
++	fencingEpoch     uint64                    // Leader epoch being fenced before this server leads (see mustFence)
++	termStartOffset  int64                     // Log end when this server started leading (see TermCommitted)
++	dir              string                    // Data directory
++	// lostData is set if this server was the partition's only in-sync
++	// replica and rejoined the cluster without its data (lostDataMarker in
++	// its directory): it never leads the partition, which stays offline
++	// until an operator accepts the loss by removing the marker.
++	lostData                      bool
+ 	commitQueue                   *queue.Queue
+ 	commitCheck                   chan struct{}
+ 	recovered                     bool
+@@ -298,6 +313,13 @@ func (s *Server) newPartition(protoPartition *proto.Partition, recovered bool, c
+ 		st.encryptionHandler = encryptionHandler
+ 	}
+ 
++	st.dir = file
++	if _, err := os.Stat(filepath.Join(file, lostDataMarker)); err == nil {
++		st.lostData = true
++	} else if !os.IsNotExist(err) {
++		return nil, errors.Wrap(err, "failed to check lost data marker")
++	}
++
+ 	// Remove a marker left by an earlier version. Its follower reconciles with
+ 	// the leader through epochs like any other.
+ 	if err :
+```
+
+**File**: `server/protocol/internal.pb.go` (modified, +495/-210)
+```diff
+@@ -40,6 +40,7 @@ const (
+ 	Op_LEAVE_CONSUMER_GROUP              Op = 12
+ 	Op_REPORT_CONSUMER_GROUP_COORDINATOR Op = 13
+ 	Op_CHANGE_CONSUMER_GROUP_COORDINATOR Op = 14
++	Op_RESET_SERVER                      Op = 15
+ )
+ 
+ var Op_name = map[int32]string{
+@@ -58,6 +59,7 @@ var Op_name = map[int32]string{
+ 	12: "LEAVE_CONSUMER_GROUP",
+ 	13: "REPORT_CONSUMER_GROUP_COORDINATOR",
+ 	14: "CHANGE_CONSUMER_GROUP_COORDINATOR",
++	15: "RESET_SERVER",
+ }
+ 
+ var Op_value = map[string]int32{
+@@ -76,6 +78,7 @@ var Op_value = map[string]int32{
+ 	"LEAVE_CONSUMER_GROUP":              12,
+ 	"REPORT_CONSUMER_GROUP_COORDINATOR": 13,
+ 	"CHANGE_CONSUMER_GROUP_COORDINATOR": 14,
++	"RESET_SERVER":                      15,
+ }
+ 
+ func (x Op) String() string {
+@@ -148,6 +151,7 @@ type RaftLog struct {
+ 	JoinConsumerGroupOp              *JoinConsumerGroupOp              `protobuf:"bytes,12,opt,name=joinConsumerGroupOp,proto3" json:"joinConsumerGroupOp,omitempty"`
+ 	LeaveConsumerGroupOp             *LeaveConsumerGroupOp             `protobuf:"bytes,13,opt,name=leaveConsumerGroupOp,proto3" json:"leaveConsumerGroupOp,omitempty"`
+ 	ChangeConsumerGroupCoordinatorOp *ChangeConsumerGroupCoordinatorOp `protobuf:"bytes,14,opt,name=changeConsumerGroupCoordinatorOp,proto3" json:"changeConsumerGroupCoordinatorOp,omitempty"`
++	ResetServerOp                    *ResetServerOp                    `protobuf:"bytes,15,opt,name=resetServerOp,proto3" json:"resetServerOp,omitempty"`
+ 	XXX_NoUnkeyedLiteral             struct{}                          `json:"-"`
+ 	XXX_unrecognized                 []byte                            `json:"-"`
+ 	XXX_sizecache                    int32                             `json:"-"`
+@@ -284,6 +288,63 @@ func (m *RaftLog) GetChangeConsumerGroupCoordinatorOp() *ChangeConsumerGroupCoor
+ 	return nil
+ }
+ 
++func (m *RaftLog) GetResetServerOp() *ResetServerOp {
++	if m != nil {
++		return m.ResetServerOp
++	}
++	return nil
++}
++
++// ResetServerOp records that a server lost its data (it rejoined the metadata
++// Raft group without state): it's removed from every ISR that has other
++// members, and the partitions it leads move to another ISR member.
++type ResetServerOp struct {
++	ServerID             string   `protobuf:"bytes,1,opt,name=serverID,proto3" json:"serverID,omitempty"`
++	XXX_NoUnkeyedLiteral struct{} `json:"-"`
++	XXX_unrecognized     []byte   `json:"-"`
++	XXX_sizecache        int32    `json:"-"`
++}
++
++func (m *ResetServerOp) Reset()         { *m = ResetServerOp{} }
++func (m *ResetServerOp) String() string { return proto.CompactTextString(m) }
++func (*ResetServerOp) ProtoMessage()    {}
++func (*ResetServerOp) Descriptor() ([]byte, []int) {
++	return fileDescriptor_7d9410777bf851c3, []int{2}
++}
++func (m *ResetServerOp) XXX_Unmarshal(b []byte) error {
++	return m.Unmarshal(b)
++}
++func (m *ResetServerOp) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
++	if deterministic {
++		return xxx_messageInfo_ResetServerOp.Marshal(b, m, deterministic)
++	} else {
++		b = b[:cap(b)]
++		n, err := m.MarshalToSizedBuffer(b)
++		if err != nil {
++			return nil, err
++		}
++		return b[:n], nil
++	}
++}
++func (m *ResetServerOp) XXX_Merge(src proto.Message) {
++	xxx_messageInfo_ResetServerOp.Merge(m, src)
++}
++func (m *ResetServerOp) XXX_Size() int {
++	return m.Size()
++}
++func (m *ResetServerOp) XXX_DiscardUnknown() {
++	xxx_messageInfo_ResetServerOp.DiscardUnknown(m)
++}
++
++var xxx_messageInfo_ResetServerOp proto.InternalMessageInfo
++
++func (m *ResetServerOp) GetServerID() string {
++	if m != nil {
++		return m.ServerID
++	}
++	return ""
++}
++
+ type CreateStreamOp struct {
+ 	Stream               *Stream  `protobuf:"bytes,1,opt,name=stream,proto3" json:"stream,omitempty"`
+ 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+@@ -295,7 +356,7 @@ func (m *CreateStreamOp) Reset()         { *m = CreateStreamOp{} }
+ func (m *CreateStreamOp) String() string { return proto.CompactTextString(m) }
+ func (*CreateStreamOp) ProtoMessage()    {}
+ func (*CreateStreamOp) Descriptor() ([]byte, []int) {
+-	return fileDescriptor_7d9410777bf851c3, []int{2}
++	return fileDescriptor_7d9410777bf851c3, []int{3}
+ }
+ func (m *CreateStreamOp) XXX_Unmarshal(b []byte) error {
+ 	return m.Unmarshal(b)
+@@ -347,7 +408,7 @@ func (m *ShrinkISROp) Reset()         { *m = ShrinkISROp{} }
+ func (m *ShrinkISROp) String() string { return proto.CompactTextString(m) }
+ func (*ShrinkISROp) ProtoMessage()    {}
+ func (*ShrinkISROp) Descriptor() ([]byte, []int) {
+-	return fileDescriptor_7d9410777bf851c3, []int{3}
++	return fileDescriptor_7d9410777bf851c3, []int{4}
+ }
+ func (m *ShrinkISROp) XXX_Unmarshal(b []byte) error {
+ 	return m.Unmarshal(b)
+@@ -435,7 +496,7 @@ func (m *ExpandISROp) Reset()         { *m = ExpandISROp{} }
+ func (m *ExpandISROp) String() string { return proto.CompactTextString(m) }
+ func (*ExpandISROp) ProtoMessage()    {}
+ func (*ExpandISROp) Descriptor() ([]byte, []int) {
+-	return fileDescriptor_7d9410777bf851c3, []int{4}
++	return fileDescriptor_7d9410777bf851c3, []int{5}
+ }
+ func (m *ExpandISROp) 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #567** (2026-12-03): fix(server): a server that lost its data doesn't vote until it has caught up (@xe-nvdk)
+- **PR #566** (2026-12-02): fix(server): a wiped server started with bootstrap flags rejoins safely (@xe-nvdk)
+- **PR #565** (2026-12-02): fix(server): a server that lost its data rejoins without its old ISR membership (@xe-nvdk)
+- **PR #562** (2026-12-02): fix(server): committed data hidden after a crash before the HW checkpoint (@xe-nvdk)
 - **PR #561** (2026-12-01): test(server): fix a race in the PublishAsync serialization test (@xe-nvdk)
 - **PR #560** (2026-12-01): fix(client): consumer group lifecycle and offsets (@xe-nvdk)
-- **PR #559** (2026-12-01): feat(client): connections that survive broker failures (@xe-nvdk)
-- **PR #558** (2026-12-01): fix(server): FetchMetadata answers while a member is down; allow client keepalive (@xe-nvdk)
-- **PR #557** (2026-12-01): fix(client): low-risk failover fixes (nil-guards, ack handler, Close, resubscribe) (@xe-nvdk)
-- **PR #556** (2026-12-01): bench: failover harness for publishers through a broker failure (@xe-nvdk)
 
 ---
 
@@ -3862,13 +3226,13 @@ Connect or a metadata refresh failed while any listed broker was down.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. client): low-risk failover fixes (nil-guards, ack handler, Close, resubscribe)
+## X. server): a wiped server started with bootstrap flags rejoins safely
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in liftbridge-io/liftbridge. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3f680bc`: client): low-risk failover fixes (nil-guards, ack handler, Close, resubscribe). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c097f7a4`: server): a wiped server started with bootstrap flags rejoins safely. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -3876,36 +3240,37 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- **Go client:**
-  - **Partial broker metadata panicked:** reading from an ISR replica that
-    the metadata didn't list panicked. Unlisted replicas and ISR members are
-    now skipped, and with no known ISR member the client reads from the
-    leader.
-  - **`PublishAsync` handlers fired after an error:** a `PublishAsync` that
-    returned an error could still fire its handler later with
-    `ErrAckTimeout`. The handler is now removed whenever a publish returns
-    an error, and the ack timeout timer starts only once the message is sent
-    (still measured from the call).
-  - **`Close` could deadlock (#540):** `Close` deadlocked with acks arriving,
-    and when called from an ack handler.
-  - **Subscriptions ended silently:** a subscription ended silently when its
-    connection was replaced. It now resubscribes, or with
-    `ResubscribeWaitTime(0)` reports the error. A subscription that keeps
-    breaking right after resubscribing backs off (100ms doubling to 5s).
-    After cancel or `Close` it no longer reports a final error, or spins
-    until `ResubscribeWaitTime`.
-  - **Publishing after `Close`:** it returns the new `ErrClientClosed`.
-  - **Leaks:** connections leaked when `Co
+  - **Admission:** the metadata records the servers that take part in the
+    cluster (their first join, or a bootstrapping server asking once it
+    runs). Only a new join from an admitted server resets it. Each join
+    carries a nonce, so a retried join whose answer was lost gets the same
+    answer.
+  - **Servers started with bootstrap flags:**
+    - **Peers mode** (`raft.bootstrap.peers`): a server without state
+      bootstraps and also joins in the background, holding its partitions
+      until it's admitted.
+    - **Seed mode** (`raft.bootstrap.seed`): a server without state asks the
+      other servers in `clustering.seeds` first. If one has cluster state, it
+      joins instead of starting a second cluster. It bootstraps only once all
+      of them answered that they have none (an answer counts only from the
+      seed's address), and waits (logging why) while any hasn't. A seed with
+      no other seeds asks for 5 seconds; a seed with no secret bootstraps at
+      once.
+  - **Shipped deployments:** `k8s/` and `docker/dev-cluster` now start the
+    servers a cluster is created with in peers mode. In k8s, the fixed
+    `INITIAL_REPLICAS` sets that list; pods added later jo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  - **Not covered yet:** a wiped server started with `raft.bootstrap.seed` or
+    `raft.bootstrap.peers` bootstraps instead of joining.
+  - **Upgrade:** the fix adds a metadata operation that servers built before
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3f680bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c097f7a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

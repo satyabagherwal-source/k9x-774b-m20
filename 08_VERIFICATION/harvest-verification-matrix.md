@@ -15609,3 +15609,8 @@
 | `CYCLE-20261203-Y1M7` | `2026-12-03T09:05:54.607Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11953` | Yes (`03d5061b...`) |
 | `CYCLE-20261203-Y411` | `2026-12-03T09:05:57.733Z` | `parcel-bundler/parcel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11954` | Yes (`a47d718d...`) |
 | `CYCLE-20261203-Y6D8` | `2026-12-03T09:06:00.764Z` | `rafsoh/dimeApp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11955` | Yes (`a1c1736c...`) |
+| `CYCLE-20261203-DBHG` | `2026-12-03T09:17:47.236Z` | `KeyboardKit/KeyboardKit` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md` | Yes (`5dd3873e...`) |
+| `CYCLE-20261203-DDF7` | `2026-12-03T09:17:49.747Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11956` | Yes (`dba6cc62...`) |
+| `CYCLE-20261203-DES7` | `2026-12-03T09:17:51.511Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md` | Yes (`466a27a0...`) |
+| `CYCLE-20261203-DFSN` | `2026-12-03T09:17:52.823Z` | `TanStack/router` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11957` | Yes (`015b4cdb...`) |
+| `CYCLE-20261203-DJ6T` | `2026-12-03T09:17:57.221Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11958` | Yes (`881d85ef...`) |

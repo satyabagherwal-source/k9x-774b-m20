@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T08:41:50.771Z",
+  "updated_at": "2026-12-03T09:18:04.547Z",
   "stats": {
-    "total_discovered": 13525,
-    "approved_pending_harvest": 12845,
+    "total_discovered": 13533,
+    "approved_pending_harvest": 12853,
     "harvested_count": 0,
     "rejected_count": 680,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12871,
+      "COMMUNITY_AND_EXPERT": 12879,
       "OFFICIAL_DOCUMENTATION": 367,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -292820,6 +292820,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md",
         "fileName": "rollup-rollup-learnings.md"
+      }
+    },
+    "SRC-1707080CC681": {
+      "id": "SRC-1707080CC681",
+      "url": "https://github.com/KeyboardKit/KeyboardKit.git",
+      "title": "https://github.com/KeyboardKit/KeyboardKit.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:18:03.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-AFD3EB170B44": {
+      "id": "SRC-AFD3EB170B44",
+      "url": "https://bsky.app/profile/keyboardkit.bsky.social",
+      "title": "https://bsky.app/profile/keyboardkit.bsky.social",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:18:03.725Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-D6C593528CD6": {
+      "id": "SRC-D6C593528CD6",
+      "url": "https://techhub.social/@keyboardkit",
+      "title": "https://techhub.social/@keyboardkit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:18:03.872Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-9C420BEDDB30": {
+      "id": "SRC-9C420BEDDB30",
+      "url": "https://github.com/sponsors/danielsaidi",
+      "title": "https://github.com/sponsors/danielsaidi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:18:04.023Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-F02FCBFD2B46": {
+      "id": "SRC-F02FCBFD2B46",
+      "url": "https://keyboardkit.com/about",
+      "title": "https://keyboardkit.com/about",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:18:04.150Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-B764429205F2": {
+      "id": "SRC-B764429205F2",
+      "url": "https://github.com/keyboardkit/keyboardkit-android",
+      "title": "https://github.com/keyboardkit/keyboardkit-android",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:18:04.282Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-7138296B6DF1": {
+      "id": "SRC-7138296B6DF1",
+      "url": "https://keyboardkit.com/app",
+      "title": "https://keyboardkit.com/app",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:18:04.417Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-40ADAC080086": {
+      "id": "SRC-40ADAC080086",
+      "url": "https://keyboardkit.com/pro",
+      "title": "https://keyboardkit.com/pro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:18:04.547Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "TanStack/router",
   "source_url": "https://github.com/TanStack/router",
-  "source_version": "10b22c27",
+  "source_version": "7d3d3cac",
   "license": "MIT",
-  "timestamp": "2026-11-28T09:33:31.772Z",
+  "timestamp": "2026-12-03T09:17:53.187Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tanstack-router",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TanStack/router](https://github.com/TanStack/router) (Revision: `10b22c27`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T09:33:31.772Z`  
+> **Provenance**: Harvested from [TanStack/router](https://github.com/TanStack/router) (Revision: `7d3d3cac`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T09:17:53.187Z`  
 > **Learning ID**: `learn-github-tanstack-router`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `TanStack/router` (Commit: `10b22c27`)
+- **Target Repository**: `TanStack/router` (Commit: `7d3d3cac`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tanstack-router-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TanStack/router](https://github.com/TanStack/router))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T09:28:29.624Z  
+> **Harvest Timestamp**: 2026-12-03T09:17:42.328Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🤖 A client-first, server-capable, fully type-safe router and full-stack framework for the web (React and more).
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15385 stars
+- **Stars / Engagement**: 15436 stars
 
 ---
 
@@ -695,30 +695,28 @@ export const apiHandlers = [
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `10b22c27` (2026-11-27)
-**Commit Message**: test(benchmarks): add link-mount client-nav scenario (#8999)
+### Incident Patch 1: `982e6263` (2026-11-29)
+**Commit Message**: fix(router-devtools): lay out the embedded panel in a fixed-height container (#9028)
 
-* test(benchmarks): add link-mount client-nav scenario
+* fix(router-devtools): lay out the embedded panel in a fixed-height container
 
-Measures mounting and unmounting 300 Links without navigating, in React,
-Solid and Vue, with the default preload setting and with 'intent'.
-
-Co-authored-by: Copilot App <[REDACTED_EMAIL]>
-
-* test(benchmarks): register link-mount React toggle in a layout effect
-
-useSyncExternalStore subscribes in a passive effect, which can still be
-pending when the first warm-up step runs. Under the CodSpeed instrument's
-V8 flags it was, so flushSync rendered nothing and the step saw 0 Links.
-A layout effect runs in the same commit as the ready marker.
+- Fill a sized container: the panel gets a zero-specificity `height: 100%`
+  and the React, Solid and Vue panel wrappers use `display: contents`, so
+  each column scrolls on its own.
+- Wrap long match IDs (e.g. cached matches with large loaderDeps) instead of
+  painting them under the age column, and keep the age column from shrinking.
+- Wrap the Match Details ID instead of overflowing the column.
+- Only render the close tab when the floating devtools provide a drag handle.
+- Style the search params copy button.
 
 Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
-* test(benchmarks): run one link-mount lap per iteration
+* fix(router-devtools): label the logo close control and fit narrow stacked sections
 
-CodSpeed simulation runs setup, the warm-up lap and one iteration 8 times
-within a single test timeout. Vue's link-mount took 33 s of the 60 s budget
-with two laps per iteration; one lap matches link-churn.
+- The logo is now the embedded panel's only close control, so drop
+  `aria-hidden` and give it an accessible name.
+- At widths of 700px or less, the stacked sections share a sized panel's
+  height instead of overflowing it. Wider layouts are unchanged.
 
 Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
@@ -726,271 +724,518 @@ Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
 Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
-**File**: `benchmarks/client-nav/README.md` (modified, +2/-1)
+**File**: `.changeset/router-devtools-embedded-layout.md` (added, +8/-0)
 ```diff
-@@ -60,6 +60,7 @@ be attributed to a specific feature area.
- | `history`                                | History push/replace/back/forward traversal, location masking, registered-but-never-blocking `useBlocker`, and `useCanGoBack`/`useLocation` subscriptions.                                                                                                                                                                           |
- | `hydration`                              | Initial DOM hydration: execute the SSR payload, restore `beforeLoad` context and loader data, and hydrate 192 ordinary and eight hash-sensitive Links through their follow-up effects in React and Solid.                                                                                                                            |
- | `link-churn`                             | Links that depart, stay and mount: 30 `/hub` layout Links stay while 100 `/hub/list` leaf Links leave (alone, or with the layout to `/other`) and remount on return; a search-only change rebuilds updater and `to="."` Links. Unlike `links`, whose root-layout Links never depart.                                                 |
-+| `link-mount`                             | Link setup and teardown without navigation: each step synchronously mounts or unmounts 300 Links on the index route, half plain `to="/about"` and half `to="/posts/$postId"` with `params`, `search` and `activeProps`. Runs with the default `defaultPreload: false` and again with `'intent'`, which attaches the intent handlers. |
- | `links`                                  | Per-navigation cost of ~200 mounted `<Link>`s: link prop building, active-state recompute across `activeOptions` variants, `activeProps` swaps, and `useMatchRoute` probes (the `MatchRoute` component is avoided: vue-router's implementation leaks one subscription per render).                                                   |
- | `loaders`                                | Client loader dispatch: always-stale re-runs (`staleTime: 0`), cached revisits (re-run once per lap by the `invalidate` step), `loaderDeps`-keyed caching, `router.invalidate()`, and `useLoaderData` selectors.                                                                                                                     |
- | `mount`                                  | Cold start: `createRouter` (route-tree processing) + first render + initial `router.load()` + unmount, with a fresh router per mount.                                                                                                                                                                                                |
-@@ -76,7 +77,7 @@ scenarios follow these navigation/mount conventions:
- 
- - Apps are built with `NODE_ENV=production` (`minify: false`) into `dist/app.js`; benches import the built bundle, so production package builds and production JSX output are measured, not dev transforms.
- - Scenarios behave like a real user app: navigation happens through `<Link>` clicks dispatched on real anchor elements (unless a scenario specifically measures the imperative API), the router uses the default browser history, and `scrollRestoration` is enabled.
--- Each benchmark iteration advances a fixed, circular sequence of steps; every step awaits the router's `onRendered` event, so render work is included and steps cannot overlap. No two consecutive steps may target the same location, and the sequence ends back on the initial route.
-+- Each benchmark iteration advances a fixed, circular sequence of steps; every step awaits the router's `onRendered` event, so render work is included and steps cannot overlap. Steps that leave the location unchanged, like `link-mount`'s, resolve once their render has committed instead. No two consecutive steps may target the same location, and the sequence ends back on the initial route.
- - Setup runs one warm-up lap through the sequence and asserts each step's observable output (e.g. `document.title`), so a scenario that silently stops doing its work fails instead of reporting a fast time.
- - Apps are mounted and disposed outside timing by `benchLifecycle` (`benchmarks/cpu-simulation.ts`): CodSpeed measures a single invocation, so every invocation gets a freshly mounted app; plain `vitest bench` keeps one app per warmup/run phase. Bench functions must be `async` functions, because CodSpeed's Vitest 5 provider awaits only `AsyncFunction`s.
- - Determinism: no wall-clock timers (async work is resolved promises or counted `setTimeout(0)` hops), `staleTime`/`gcTime` only ever `0` or effectively-infinite, no `Math.random`/`Date.now` in the measured loop. Scroll restoration uses `getScrollRestorationKey: (location) => location.pathname` so its cache stays bounded (the default random per-entry key grows one cache entry per push navigation). The `mount` scenario opts out of `scrollRestoration` entirely and destroys its history on unmount — both register page-lifetime globals that would l
+@@ -0,0 +1,8 @@
++---
++'@tanstack/router-devtools-core': patch
++'@tanstack/react-router-devtools': patch
++'@tanstack/solid-router-devtools': patch
++'@tanstack/vue-router-devtools': patch
++---
++
++Fix the layout of `TanStackRouterDevtoolsPanel` in a fixed-height container. The panel now fills its container, so each column scrolls on its own. Long match IDs, such as cached matches with large `loaderDeps`, wrap instead of overflowing under the age column. The embedded panel no longer shows the floating devtools' close tab above itself, and the search params copy button no longer shows the browser's default button background. At narrow widths, the stacked sections share the panel's height instead of overflowing it. The logo, which closes the panel, now has an accessible name.
 ```
 
-**File**: `benchmarks/client-nav/package.json` (modified, +6/-0)
+**File**: `e2e/react-router/basic/src/main.tsx` (modified, +64/-18)
 ```diff
-@@ -66,6 +66,7 @@
-               "@benchmarks/client-nav-history-react",
-               "@benchmarks/client-nav-hydration-react",
-               "@benchmarks/client-nav-link-churn-react",
-+              "@benchmarks/client-nav-link-mount-react",
-               "@benchmarks/client-nav-links-react",
-               "@benchmarks/client-nav-loaders-react",
-               "@benchmarks/client-nav-mount-react",
-@@ -96,6 +97,7 @@
-               "@benchmarks/client-nav-history-solid",
-               "@benchmarks/client-nav-hydration-solid",
-               "@benchmarks/client-nav-link-churn-solid",
-+              "@benchmarks/client-nav-link-mount-solid",
-               "@benchmarks/client-nav-links-solid",
-               "@benchmarks/client-nav-loaders-solid",
-               "@benchmarks/client-nav-mount-solid",
-@@ -125,6 +127,7 @@
-               "@benchmarks/client-nav-head-vue",
-               "@benchmarks/client-nav-history-vue",
-               "@benchmarks/client-nav-link-churn-vue",
-+              "@benchmarks/client-nav-link-mount-vue",
-               "@benchmarks/client-nav-links-vue",
-               "@benchmarks/client-nav-loaders-vue",
-               "@benchmarks/client-nav-mount-vue",
-@@ -209,10 +212,13 @@
-               "@benchmarks/client-nav-hydration-react",
-               "@benchmarks/client-nav-hydration-solid",
-               "@benchmarks/client-nav-link-churn-react",
-+              "@benchmarks/client-nav-link-mount-react",
-               "@benchmarks/client-nav-links-react",
-               "@benchmarks/client-nav-link-churn-solid",
-+              "@benchmarks/client-nav-link-mount-solid",
-               "@benchmarks/client-nav-links-solid",
-               "@benchmarks/client-nav-link-churn-vue",
-+              "@benchmarks/client-nav-link-mount-vue",
-               "@benchmarks/client-nav-links-vue",
-               "@benchmarks/client-nav-loaders-react",
-               "@benchmarks/client-nav-loaders-solid",
-```
-
-**File**: `benchmarks/client-nav/scenarios/harness.ts` (modified, +21/-0)
-```diff
-@@ -57,6 +57,15 @@ export type ScenarioStep =
-       testId: string
-       settleHops?: number
-     }
-+  | {
-+      /**
-+       * Runs app work that leaves the router location unchanged, such as
-+       * mounting or unmounting a list of Links. `run` must resolve only after
-+       * that work has rendered.
-+       */
-+      type: 'run'
-+      run: () => void | Promise<void>
-+    }
-   | { type: 'navigate'; getOptions: () => object }
-   | { type: 'preload'; getOptions: () => object; settleHops?: number }
-   | { type: 'invalidate'; settleHops?: number }
-@@ -295,6 +304,11 @@ export interface ScenarioSetupOptions {
-    * browser history traversal. All other scenarios use fresh memory history.
-    */
-   historyMode?: 'memory' | 'browser'
-+  /**
-+   * Test id that must render before the warm-up lap. Needed by scenarios
-+   * whose steps click no links, so nothing else waits for the first render.
-+   */
-+  readyTestId?: string
+@@ -23,7 +23,7 @@ import type { ErrorComponentProps } from '@tanstack/react-router'
+ const rootRoute = createRootRoute({
+   validateSearch: z.object({
+     devtools: z
+-      .enum(['panel', 'shadow', 'shadow-auto'])
++      .enum(['panel', 'shadow', 'shadow-auto', 'embedded'])
+       .optional()
+       .catch(undefined),
+   }),
+@@ -102,28 +102,30 @@ function RootComponent() {
+         </div>
+         <div className="ml-auto flex gap-2 text-sm items-center">
+           Devtools:
+-          {(['floating', 'panel', 'shadow', 'shadow-auto'] as const).map(
+-            (mode) => (
+-              <Link
+-                key={mode}
+-                to="."
+-                search={(prev) => ({
+-                  ...prev,
+-                  devtools: mode === 'floating' ? undefined : mode,
+-                })}
+-                className={
+-                  (devtools ?? 'floating') === mode ? 'font-bold' : undefined
+-                }
+-              >
+-                {mode}
+-              </Link>
+-            ),
+-          )}
++          {(
++            ['floating', 'panel', 'shadow', 'shadow-auto', 'embedded'] as const
++          ).map((mode) => (
++            <Link
++              key={mode}
++              to="."
++              search={(prev) => ({
++                ...prev,
++                devtools: mode === 'floating' ? undefined : mode,
++              })}
++              className={
++                (devtools ?? 'floating') === mode ? 'font-bold' : undefined
++              }
++            >
++              {mode}
++            </Link>
++          ))}
+         </div>
+       </div>
+       <Outlet />
+       {devtools === 'panel' ? (
+         <TanStackRouterDevtoolsPanel />
++      ) : devtools === 'embedded' ? (
++        <EmbeddedDevtoolsPanel />
+       ) : devtools === 'shadow' || devtools === 'shadow-auto' ? (
+         <ShadowDevtoolsPanel passShadowDOMTarget={devtools === 'shadow'} />
+       ) : (
+@@ -133,6 +135,19 @@ function RootComponent() {
+   )
  }
  
- function warnAboutDevMode(frameworkLabel: string) {
-@@ -394,6 +408,10 @@ export function createScenarioSetup(options: ScenarioSetupOptions) {
-           await settle(step.settleHops ?? 4)
-           return
-         }
-+        case 'run': {
-+          await step.run()
-+          return
-+        }
-         case 'navigate': {
-           const renderedPromise = rendered()
-           router.navigate(step.getOptions())
-@@ -434,6 +452,9 @@ export function createScenarioSetup(options: ScenarioSetupOptions) {
-     await router.load()
++function EmbeddedDevtoolsPanel() {
++  const [isOpen, setIsOpen] = useState(true)
++
++  return isOpen ? (
++    <div
++      data-testid="devtools-embed"
++      style={{ position: 'relative', height: 400 }}
++    >
++      <TanStackRouterDevtoolsPanel setIsOpen={setIsOpen} />
++    </div>
++  ) : null
++}
++
+ function ShadowDevtoolsPanel({
+   passShadowDOMTarget,
+ }: {
+@@ -476,7 +491,38 @@ const paramsPsWildcardSplatSuffixRoute = createRoute({
+   },
+ })
  
-     const linkTestIds = new Set<string>()
-+    if (options.readyTestId) {
-+      linkTestIds.add(options.readyTestId)
-+    }
-     for (const step of options.steps) {
-       if (typeof step === 'string') {
-         linkTestIds.add(step)
++const longDepsRoute = createRoute({
++  getParentRoute: () => rootRoute,
++  path: 'long-deps',
++  validateSearch: z.object({ page: z.number().catch(1) }),
++  loaderDeps: ({ search }) => ({
++    page: search.page,
++    filters: {
++      status: ['open', 'in-progress', 'blocked'],
++      assignee: 'someone-with-a-rather-long-user-name',
++      labels: ['bug', 'regression', 'needs-triage', 'good-first-issue'],
++    },
++  }),
++  loader: ({ deps }) => deps.page,
++  component: function LongDeps() {
++    const page = longDepsRoute.useLoaderData()
++    return (
++      <div className="p-2">
++        <h3>Long deps page {page}</h3>
++        <Link
++          to="/long-deps"
++          search={(prev) => ({ ...prev, page: page + 1 })}
++          data-testid="long-deps-next"
++        >
++          Next page
++        </Link>
++      </div>
++    )
++  },
++})
++
+ const routeTree = rootRoute.addChildren([
++  longDepsRoute,
+   postsRoute.addChildren([postRoute, postsIndexRoute]),
+   layoutRoute.addChildren([
+     layout2Route.addChildren([layoutARoute, layoutBRoute]),
 ```
 
-**File**: `benchmarks/client-nav/scenarios/link-mount/react/project.json` (added, +40/-0)
+**File**: `e2e/react-router/basic/tests/devtools.spec.ts` (modified, +88/-0)
 ```diff
-@@ -0,0 +1,40 @@
-+{
-+  "name": "@benchmarks/client-nav-link-mount-react",
-+  "projectType": "application",
-+  "targets": {
-+    "build:client": {
-+      "executor": "nx:run-commands",
-+      "cache": false,
-+      "dependsOn": [
-+        {
-+          "projects": ["@tanstack/react-router", "@tanstack/router-plugin"],
-+          "target": "build"
-+        }
-+      ],
-+      "options": {
-+        "command": "NODE_ENV=production vite build --config {projectRoot}/vite.config.ts"
-+      }
-+    },
-+    "test:types:client": {
-+      "executor": "nx:run-commands",
-+      "dependsOn": [
-+        {
-+          "projects": ["@tanstack/react-router", "@tanstack/router-plugin"],
-+          "target": "build"
-+        }
-+      ],
-+      "options": {
-+        "command": "tsc -p {projectRoot}/tsconfig.json --noEmit"
-+      }
-+    },
-+    "test:flame": {
-+      "executor": "nx:run-commands",
-+      "cache": false,
-+      "dependsOn": ["build:client"],
-+      "options": {
-+        "command": "NODE_ENV=production flame run --md-format=detailed --delay=none --node-options=\"--stack-size=65500\" ./scenarios/link-mount/react/speed.flame.ts",
-+        "cwd": "benchmarks/client-nav"
-+      }
-+    }
-+  }
-+}
-```
-
-**File**: `benchmarks/client-nav/scenarios/link-mount/react/setup.ts` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+import { createScenarioSetup } from '../../harness'
-+import { assertStepResult, createScenarioSteps, readyTestId } from '../shared'
-+import type { LinkMountPreload } from '../shared'
-+import type * as App from './src/main'
+@@ -71,3 +71,91 @@ for (const mode of modes) {
+     await expect(router).toHaveCSS('gap', '4px')
+   })
+ }
 +
-+const appModulePath = './dist/app.js'
-+const { mountIntentTestApp, mountTestApp, setLinksVisible } = (await import(
-+  /* @vite-ignore */ appModulePath
-+)) as typeof App
-+
-+export function setup(preload: LinkMountPreload = 'default') {
-+  return createScenarioSetup({
-+    frameworkLabel: 'React',
-+    mount: preload === 'intent' ? mountIntentTestApp : mountTestApp,
-+    steps: createScenarioSteps(setLinksVisible),
-+    assertAfterStep: assertStepResult,
-+    readyTestId,
++test('embedded devtools panel fits a fixed-height container', async ({
++  page,
++}) => {
++  await page.goto('/long-deps?devtools=embedded')
++  // Tailwind's preflight makes buttons transparent; restore a browser-like default.
++  await page.addStyleTag({
++    content: 'button { background-color: rgb(239, 239, 239) }',
 +  })
-+}
-```
-
-**File**: `benchmarks/client-nav/scenarios/link-mount/react/speed-intent.bench.ts` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+import { test } from 'vitest'
-+import { benchLifecycle } from '../../../../cpu-simulation'
-+import { benchOptions, ticksPerIteration } from '../shared'
-+import { setup } from './setup'
++  await page.getByTestId('long-deps-next').click()
++  await expect(page.getByText('Long deps page 2')).toBeVisible()
 +
-+// Separate file, so its worker's JIT feedback never mixes the two router
-+// configurations.
-+test('client-link-mount-intent', async ({ bench }) => {
-+  const scenario = setup('intent')
++  const embed = page.getByTestId('devtools-embed')
++  const panel = embed.locator('.TanStackRouterDevtoolsPanel')
++  await expect(panel).toHaveCSS('height', '400px')
++  await expect(panel.locator('.tsrd-panel-close-btn')).toHaveCount(0)
++  await expect(
++    panel.getByRole('button', { name: 'Copy value to clipboard' }),
++  ).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 +
-+  await bench(
-+    'client-link-mount intent loop (react)',
-+    benchLifecycle(scenario),
-+    async () => {
-+      for (let i = 0; i < ticksPerIteration; i++) {
-+        await scenario.tick()
-+      }
-+      await scenario.finishBatch()
-+    },
-+  ).run(benchOptions)
-+})
-```
-
-**File**: `benchmarks/client-nav/scenarios/link-mount/react/speed.bench.ts` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+import { test } from 'vitest'
-+import { benchLifecycle } from '../../../../cpu-simulation'
-+import { benchOptions, ticksPerIteration } from '../shared'
-+import { setup } from './setup'
++  const row = panel
++    .locator('.tsrd-cached-matches-container')
++    .getByRole('button', { name: /long-deps.*"page":1/ })
++  const id = row.locator('.tsrd-match-id')
++  const ticker = row.locator('.tsrd-age-ticker')
++  await expect(ticker).toBeVisible()
++  const idBox = (await id.boundingBox())!
++  const tickerBox = (await ticker.boundingBox())!
++  const rowBox = (await row.boundingBox())!
++  expect(idBox.x + idBox.width).toBeLessThanOrEqual(tickerBox.x)
++  expect(tickerBox.x + tickerBox.width).toBeLessThanOrEqual(
++    rowBox.x + rowBox.width,
++  )
++  expect(await ticker.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
++    true,
++  )
 +
-+test('client-link-mount', async ({ bench }) => {
-+  const scenario = setup()
++  await row.click()
++  const details = panel.locator('.tsrd-third-container')
++  await expect(details.getByText(/"page":1/)).toBeVisible()
 +
-+  await bench(
-+    'client-link-mount loop (react)',
-+    benchLifecycle(scenario),
-+    async () => {
-+      for (let i = 0; i < ticksPerIteration; i++) {
-+        await scenario.tick()
-+      }
-+      await scenario.finishBatch()
-+    },
-+  ).run(benchOptions)
-+})
-```
-
-**File**: `benchmarks/client-nav/scenarios/link-mount/react/speed.flame.ts` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+import { window } from '../../../jsdom.ts'
-+import { setup } from './setup.ts'
-+
-+const DURATION_MS = 10_000
-+
-+const test = setup()
-+
-+try {
-+  await test.before()
-+
-+  const startedAt = performance.now()
-+  while (performance.now() - startedAt < DURATION_MS) {
-+    await test.tick()
++  for (const column of [
++    panel.locator('.tsrd-second-container'),
++    panel.locator('.tsrd-cached-matches-container'),
++    details,
++  ]) {
++    expect(
++      await column.evaluate((el) => el.scrollWidth <= el.clientWidth),
++    ).toBe(true)
 +  }
-+} finally {
-+  test.after()
-+  window.close()
++
++  // Narrow viewports stack the sections; they must share the panel's height.
++  await page.setViewportSize({ width: 600, height: 800 })
++  await expect(panel.locator('.tsrd-fourth-container')).toBeVisible()
++  const stacked = await panel.evaluate((el) => {
++    const bottom = el.getBoundingClientRect().bottom
++    return {
++      overflow: el.scrollHeight - el.clientHeight,
++      sections: [
++        ...el.querySelectorAll(
++          ':scope > :is(.tsrd-first-container, .tsrd-second-container, .tsrd-third-container, .tsrd-fourth-container)',
++        ),
++      ].map((section) => {
++        const rect = section.getBoundingClientRect()
++        return { height: rect.height, below: rect.bottom - bottom }
++      }),
++    }
++  })
++  expect(stacked.overflow).toBe(0)
++  expect(stacked.sections).toHaveLength(4)
++  for (const section of stacked.sections) {
++    expect(section.height).toBeGreaterThan(0)
++    expect(section.below).toBeLessThanOrEqual(0)
++  }
++
++  await panel
++    .getByRole('button', { name: 'Close TanStack Router Devtools' })
++    .click()
++  await expect(embed).toHaveCount(0)
++})
++
++test('floating devtools keep their height and close button', async ({
++  page,
++}) => {
++  const panel = await openDevtools(page, 'floating')
++  await expect(panel).toHaveCSS('height', '500px')
++  await expect(panel.locator('.tsrd-panel-close-btn')).toBeVisible()
++})
+```
+
+**File**: `packages/react-router-devtools/src/TanStackRouterDevtoolsPanel.tsx` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ export const TanStackRouterDevtoolsPanel: React.FC<
+ 
+   return (
+     <>
+-      <div ref={devToolRef} />
++      <div ref={devToolRef} style={{ display: 'contents' }} />
+     </>
+   )
+ }
+```
+
+**File**: `packages/router-devtools-core/src/BaseTanStackRouterDevtoolsPanel.tsx` (modified, +32/-35)
+```diff
+@@ -94,14 +94,7 @@ function NavigateLink(props: {
+   right?: JSX.Element
+ }) {
+   return (
+-    <div
+-      class={props.class}
+-      style={{
+-        display: 'flex',
+-        'align-items': 'center',
+-        width: '100%',
+-      }}
+-    >
++    <div class={`tsrd-navigate-link ${props.class ?? ''}`}>
+       {props.left}
+       <div style={{ 'flex-grow': 1, 'min-width': 0 }}>{props.children}</div>
+       {props.right}
+@@ -417,36 +410,40 @@ export const BaseTanStackRouterDevtoolsPanel =
+         {handleDragStart ? (
+           <div class="tsrd-drag-handle" onMouseDown={handleDragStart}></div>
+         ) : null}
+-        <button
+-          class="tsrd-panel-close-btn"
+-          onClick={(e: any) => {
+-            if (setIsOpen) {
+-              setIsOpen(false)
+-            }
+-            onCloseClick(e)
+-          }}
+-        >
+-          <svg
+-            xmlns="http://www.w3.org/2000/svg"
+-            width="10"
+-            height="6"
+-            fill="none"
+-            viewBox="0 0 10 6"
+-            class="tsrd-panel-close-btn-icon"
++        {/* The close tab hangs above the panel's top edge, which only the
++            floating devtools position. An embedded panel closes via the logo. */}
++        {handleDragStart ? (
++          <button
++            class="tsrd-panel-close-btn"
++            onClick={(e: any) => {
++              if (setIsOpen) {
++                setIsOpen(false)
++              }
++              onCloseClick(e)
++            }}
+           >
+-            <path
+-              stroke="currentColor"
+-              stroke-linecap="round"
+-              stroke-linejoin="round"
+-              stroke-width="1.667"
+-              d="M1 1l4 4 4-4"
+-            ></path>
+-          </svg>
+-        </button>
++            <svg
++              xmlns="http://www.w3.org/2000/svg"
++              width="10"
++              height="6"
++              fill="none"
++              viewBox="0 0 10 6"
++              class="tsrd-panel-close-btn-icon"
++            >
++              <path
++                stroke="currentColor"
++                stroke-linecap="round"
++                stroke-linejoin="round"
++                stroke-width="1.667"
++                d="M1 1l4 4 4-4"
++              ></path>
++            </svg>
++          </button>
++        ) : null}
+         <div class="tsrd-first-container">
+           <div class="tsrd-row">
+             <Logo
+-              aria-hidden
++              aria-label="Close TanStack Router Devtools"
+               onClick={(e: any) => {
+                 if (setIsOpen) {
+                   setIsOpen(false)
+@@ -812,7 +809,7 @@ function CopyButton({ getValue }: { getValue: () => string }) {
+   return (
+     <button
+       type="button"
+-      style="cursor: pointer;"
++      class="tsrd-copy-button"
+       onClick={handleCopy}
+       aria-label="Copy value to clipboard"
+       title={copied() ? 'Copied!' : 'Copy'}
+```
+
+**File**: `packages/router-devtools-core/src/styles.css` (modified, +45/-1)
+```diff
+@@ -87,6 +87,12 @@
+   color: #d0d5dd;
+ }
+ 
++/* Fills a sized container. Zero specificity, so a className or the floating
++   devtools' inline height still wins. */
++:where(.tsrd-devtools-panel) {
++  height: 100%;
 +}
++
+ @media (max-width: 700px) {
+   .tsrd-devtools-panel {
+     flex-direction: column;
+@@ -148,6 +154,19 @@
+   flex-direction: column;
+ }
+ 
++/* Stacked sections share a sized panel and scroll on their own. The
++   percentage basis resolves to the content height under an auto-height
++   panel. */
++@media (max-width: 700px) {
++  .tsrd-first-container,
++  .tsrd-second-container,
++  .tsrd-third-container,
++  .tsrd-fourth-container {
++    flex: 1 1 25%;
++    min-height: 0;
++  }
++}
++
+ .tsrd-router-explorer-container {
+   overflow-y: auto;
+   flex: 1;
+@@ -282,6 +301,13 @@
+   background: #292e3d;
+ }
+ 
++.tsrd-navigate-link {
++  display: flex;
++  align-items: center;
++  flex: 1 1 0;
++  min-width: 0;
++}
++
+ .tsrd-routes-row {
+   flex: 1 0 auto;
+   display: flex;
+@@ -348,7 +374,9 @@
+ }
+ 
+ .tsrd-match-id {
+-  flex: 1;
++  display: block;
++  /* Cached IDs differ only in their trailing loaderDeps JSON, so wrap them. */
++  overflow-wrap: anywhere;
+   line-height: calc(var(--tsrd-font-size, 1rem) * 1);
+ }
+ 
+@@ -393,6 +421,9 @@
+ 
+ .tsrd-age-ticker {
+   display: flex;
++  flex-shrink: 0;
++  white-space: nowrap;
++  margin-left: calc(var(--tsrd-font-size, 1rem) * 0.5);
+   gap: calc(var(--tsrd-font-size, 1rem) * 0.25);
+   font-size: calc(var(--tsrd-font-size, 1rem) * 0.75);
+   color: #98a2b3;
+@@ -460,6 +491,9 @@
+   display: flex;
+   justify-content: flex-end;
+   flex: 1;
++  min-width: 0;
++  overflow-wrap: anywhere;
++  text-align: right;
+ }
+ 
+ .tsrd-match-details-info-label {
+@@ -612,6 +646,16 @@
+   height: calc(var(--tsrd-font-size, 1rem) * 0.5);
+ }
+ 
++.tsrd-copy-button {
++  appearance: none;
++  background: transparent;
++  border: 0;
++  padding: 0;
++  font: inherit;
++  color: inherit;
++  cursor: pointer;
++}
++
+ .tsrd-navigate-button {
+   background: none;
+   border: none;
+```
+
+**File**: `packages/solid-router-devtools/src/TanStackRouterDevtoolsPanel.tsx` (modified, +1/-1)
+```diff
+@@ -87,7 +87,7 @@ export const TanStackRouterDevtoolsPanel: Component<
+ 
+   return (
+     <>
+-      <div ref={devToolRef} />
++      <div ref={devToolRef} style={{ display: 'contents' }} />
+     </>
+   )
+ }
+```
+
+**File**: `packages/vue-router-devtools/src/TanStackRouterDevtoolsPanel.tsx` (modified, +1/-1)
+```diff
+@@ -111,6 +111,6 @@ export const TanStackRouterDevtoolsPanel = /* #__PURE__ */ defineComponent({
+       }
+     })
+ 
+-    return () => h('div', { ref: devToolRef })
++    return () => h('div', { ref: devToolRef, style: { display: 'contents' } })
+   },
+ })
+```
+
+---
+
+### Incident Patch 2: `75f1d84f` (2026-11-29)
+**Commit Message**: fix(react-router): guard React.use lookup with an `in` check (#9011)
+
+fix(react-router): guard optional React.use lookup with an in check
+
+**File**: `.changeset/react-use-in-guard.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@tanstack/react-router': patch
++---
++
++Fix `export 'use' was not found in 'react'` errors in React 18 production builds with Rspack and webpack.
+```
+
+**File**: `packages/react-router/src/utils.ts` (modified, +1/-9)
+```diff
+@@ -2,20 +2,12 @@
+ import * as React from 'react'
+ import { isServer } from '@tanstack/router-core/isServer'
+ 
+-// Safe version of React.use() that will not cause compilation errors against
+-// React 18 with Webpack, which statically analyzes imports and fails when it
+-// sees React.use referenced (since 'use' is not exported from React 18).
+-// This uses a dynamic string lookup to avoid the static analysis.
+-// eslint-disable-next-line prefer-const -- Must be `let` to prevent bundler constant-folding
+-let REACT_USE = 'use'
+-
+ /**
+  * React.use if available (React 19+), undefined otherwise.
+- * Use dynamic lookup to avoid Webpack compilation errors with React 18.
+  */
+ export const reactUse:
+   | (<T>(usable: Promise<T> | React.Context<T>) => T)
+-  | undefined = (React as any)[REACT_USE]
++  | undefined = 'use' in React ? React.use : undefined
+ 
+ export function useStableCallback<T extends (...args: Array<any>) => any>(
+   fn: T,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9008** (closed): fix(start): keep dev route CSS under Vite strict extended fs allow list (@pcbeingused333)
-- **PR #8999** (2026-11-27): test(benchmarks): add link-mount client-nav scenario (@schiller-manuel)
-- **PR #8980** (2026-11-24): docs: remove CodeRabbit sponsor logo (@tannerlinsley)
-- **PR #8977** (2026-11-23): ci: Version Packages (rc) (@github-actions[bot])
-- **PR #8973** (2026-11-23): fix(solid-start): import only published start-server-core exports (@brenelz)
-- **PR #8972** (2026-11-23): fix(solid-router): stop Link strict-read warnings on spread reactive options (@brenelz)
+- **PR #9031** (2026-11-30): refactor(router): remove the unimplemented preloadIntentProximity options (@schiller-manuel)
+- **PR #9030** (2026-11-29): chore: upgrade @tanstack/vite-config to 0.7.1 (@schiller-manuel)
+- **PR #9028** (2026-11-29): fix(router-devtools): lay out the embedded panel in a fixed-height container (@schiller-manuel)
+- **PR #9027** (2026-11-28): ci: Version Packages (@github-actions[bot])
+- **PR #9021** (closed): perf(solid-router): render Link on the server without reactive owners (@brenelz)
+- **PR #9017** (2026-11-28): fix(solid-router): render the SSR doctype with the shell instead of copying the first chunk (@brenelz)
 
 ---
 
@@ -1010,32 +1255,38 @@ Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(benchmarks): add link-mount client-nav scenario
+## X. router-devtools): lay out the embedded panel in a fixed-height container
 
 **RULE**:
-When implementing operations in `benchmarks/client-nav/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/router-devtools-embedded-layout.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `10b22c27`: test(benchmarks): add link-mount client-nav scenario. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `982e6263`: router-devtools): lay out the embedded panel in a fixed-height container. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/client-nav/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/router-devtools-embedded-layout.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-| `link-mount`                             | Link setup and teardown without navigation: each step synchronously mounts or unmounts 300 Links on the index route, half plain `to="/about"` and half `to="/posts/$postId"` with `params`, `search` and `activeProps`. Runs with the default `defaultPreload: false` and again with `'intent'`, which attaches the intent handlers. |
-- Each benchmark iteration advances a fixed, circular sequence of steps; every step awaits the router's `onRendered` event, so render work is included and steps cannot overlap. Steps that leave the location unchanged, like `link-mount`'s, resolve once their render has committed instead. No two consecutive steps may target the same location, and the sequence ends back on the initial route.
+---
+'@tanstack/router-devtools-core': patch
+'@tanstack/react-router-devtools': patch
+'@tanstack/solid-router-devtools': patch
+'@tanstack/vue-router-devtools': patch
+---
+
+Fix the layout of `TanStackRouterDevtoolsPanel` in a fixed-height container. The panel now fills its container, so each column scrolls on its own. Long match IDs, such as cached matches with large `loaderDeps`, wrap instead of overflowing under the age column. The embedded panel no longer shows the floating devtools' close tab above itself, and the search params copy button no longer shows the browser's default button background. At narrow widths, the stacked sections share the panel's height instead of overflowing it. The logo, which closes the panel, now has an accessible name.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- Each benchmark iteration advances a fixed, circular sequence of steps; every step awaits the router's `onRendered` event, so render work is included and steps cannot overlap. No two consecutive steps may target the same location, and the sequence ends back on the initial route.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `10b22c27` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `982e6263` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

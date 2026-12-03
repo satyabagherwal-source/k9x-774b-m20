@@ -4,24 +4,24 @@
 {
   "source_repository": "zama-ai/tfhe-rs",
   "source_url": "https://github.com/zama-ai/tfhe-rs",
-  "source_version": "5c16aa7c",
+  "source_version": "d19b14ce",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T23:37:47.595Z",
+  "timestamp": "2026-12-03T09:17:51.887Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zama-ai-tfhe-rs",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `5c16aa7c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T23:37:47.595Z`  
+> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `d19b14ce`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T09:17:51.887Z`  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 89%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 91%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zama-ai/tfhe-rs:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:37:45.810Z  
+> **Harvest Timestamp**: 2026-12-03T09:17:50.525Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -617,24 +617,6 @@ public:
   } while (0)
 #endif
 
-/// @brief Rotates the blocks of a radix ciphertext right by a given number of
-/// positions.
-///
-/// Each CUDA block copies one source radix block to the destination position
-/// shifted right by value modulo blocks_count, wrapping around the ends. The
-/// rotation is out of place, so dst and src must not alias.
-///
-/// @param dst           Destination buffer receiving the rotated radix blocks
-/// @param src           Source buffer holding the radix blocks to rotate
-/// @param value         Number of positions to rotate right (taken modulo
-///                      blocks_count)
-/// @param blocks_count  Number of radix blocks to rotate
-/// @param lwe_size      Number of Torus coefficients per block (lwe_dimension
-///                      + 1)
-template <typename Torus>
-__global__ void radix_blocks_rotate_right(Torus *dst, Torus *src,
-                                          uint32_t value, uint32_t blocks_count,
-                                          uint32_t lwe_size);
 /*
  *  generate bivariate accumulator (lut) for device pointer
  *    stream - cuda stream
@@ -663,7 +645,32 @@ void generate_device_accumulator_with_encoding(
     uint64_t *max_degree, uint32_t glwe_dimension, uint32_t polynomial_size,
     uint32_t input_message_modulus, uint32_t input_carry_modulus,
     uint32_t output_message_modulus, uint32_t output_carry_modulus,
-    std::
+    std::function<Torus(Torus)> f, bool gpu_memory_allocated);
+
+template <typename Torus>
+void generate_device_accumulator_no_encoding(
+    cudaStream_t stream, uint32_t gpu_index, Torus *acc, uint64_t *degree,
+    uint32_t message_modulus, uint32_t carry_modulus, uint32_t glwe_dimension,
+    uint32_t polynomial_size, std::function<Torus(Torus)> f,
+    bool gpu_memory_allocated);
+
+/*
+ *  generate univariate accumulator (lut) for device pointer
+ *    stream - cuda stream
+ *    acc - device pointer for univariate accumulator
+ *    ...
+ *    f - evaluating function with one Torus input
+ */
+template <typename Torus>
+void generate_device_accumulator(
+    cudaStream_t stream, uint32_t gpu_index, Torus *acc, uint64_t *degree,
+    uint64_t *max_degree, uint32_t glwe_dimension, uint32_t polynomial_size,
+    uint32_t message_modulus, uint32_t carry_modulus,
+    std::function<Torus(Torus)> f, bool gpu_memory_allocated);
+
+template <typename Torus>
+void generate_many_lut_device_accumulator(
+    
 ```
 
 ### Core Architecture Module: `backends/tfhe-cuda-backend/cuda/include/integer/kv_store/kv_store_utilities.h`
@@ -1952,434 +1959,367 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0eb83d34` (2026-12-02)
-**Commit Message**: fix(gpu): clean noisy inputs in default add and scalar add/sub ops (#4294)
+### Incident Patch 1: `d19b14ce` (2026-12-03)
+**Commit Message**: fix(gpu): remove duplicate kernel registrations (#4297)
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/add.rs` (modified, +4/-19)
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer_utilities.h` (modified, +0/-18)
 ```diff
-@@ -93,11 +93,7 @@ impl CudaServerKey {
-     ) {
-         let mut tmp_rhs;
+@@ -156,24 +156,6 @@ class NoiseLevel {
+   } while (0)
+ #endif
  
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -145,10 +141,7 @@ impl CudaServerKey {
-         );
-         // A dirty lhs is propagated in place; a dirty rhs is duplicated first and the copy stays
-         // alive during the addition
--        let (rhs_copy, actual_full_prop_mem) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (rhs_copy, actual_full_prop_mem) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (0, 0),
-             (_, false) => (self.get_ciphertext_size_on_gpu(ct_right), full_prop_mem),
-             (false, true) => (0, full_prop_mem),
-@@ -482,11 +475,7 @@ impl CudaServerKey {
-     ) -> (CudaUnsignedRadixCiphertext, CudaBooleanBlock) {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(stream);
-@@ -635,11 +624,7 @@ impl CudaServerKey {
-     ) -> (CudaSignedRadixCiphertext, CudaBooleanBlock) {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(stream);
+-/// @brief Rotates the blocks of a radix ciphertext right by a given number of
+-/// positions.
+-///
+-/// Each CUDA block copies one source radix block to the destination position
+-/// shifted right by value modulo blocks_count, wrapping around the ends. The
+-/// rotation is out of place, so dst and src must not alias.
+-///
+-/// @param dst           Destination buffer receiving the rotated radix blocks
+-/// @param src           Source buffer holding the radix blocks to rotate
+-/// @param value         Number of positions to rotate right (taken modulo
+-///                      blocks_count)
+-/// @param blocks_count  Number of radix blocks to rotate
+-/// @param lwe_size      Number of Torus coefficients per block (lwe_dimension
+-///                      + 1)
+-template <typename Torus>
+-__global__ void radix_blocks_rotate_right(Torus *dst, Torus *src,
+-                                          uint32_t value, uint32_t blocks_count,
+-                                          uint32_t lwe_size);
+ /*
+  *  generate bivariate accumulator (lut) for device pointer
+  *    stream - cuda stream
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/scalar_add.rs` (modified, +2/-3)
+**File**: `backends/tfhe-cuda-backend/cuda/src/crypto/keyswitch.cuh` (modified, +7/-7)
 ```diff
-@@ -175,8 +175,7 @@ impl CudaServerKey {
-         Scalar: DecomposableInto<u8> + CastInto<u64>,
-         T: CudaIntegerRadixCiphertext,
-     {
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        if !ct.block_carries_are_empty() {
-+        if !ct.is_clean() {
-             self.full_propagate_assign(ct, streams);
-         }
+@@ -84,7 +84,7 @@ host_cuda_closest_representable(cudaStream_t stream, uint32_t gpu_index,
+  * -(-b + sum(a_i A_KSK))
+  */
+ template <typename Torus, typename KSTorus>
+-__global__ void keyswitch_gemm_copy_negated_message_with_indices(
++static __global__ void keyswitch_gemm_copy_negated_message_with_indices(
+     const Torus *__restrict__ lwe_in,
+     const Torus *__restrict__ lwe_input_indices, KSTorus *__restrict__ lwe_out,
+     const Torus *__restrict__ lwe_output_indices,
+@@ -130,7 +130,7 @@ __global__ void keyswitch_gemm_copy_negated_message_with_indices(
+ // array using output indices. The array contains -b + SUM(a_i x LWE_i) and this
+ // final step computes b - SUM(a_i x LWE_i).
+ template <typename Torus, typename KSTorus>
+-__global__ void keyswitch_negate_with_output_indices(
++static __global__ void keyswitch_negate_with_output_indices(
+     KSTorus *buffer_in, const Torus *__restrict__ lwe_output_indices,
+     uint32_t lwe_size, uint32_t num_lwe) {
  
-@@ -192,7 +191,7 @@ impl CudaServerKey {
-             panic!("Only the standard atomic pattern is supported on GPU")
-         };
+@@ -149,7 +149,7 @@ __global__ void keyswitch_negate_with_output_indices(
+ }
  
--        let full_prop_mem = if ct.block_carries_are_empty() {
-+        let full_prop_mem = if ct.is_clean() {
-             0
-         } else {
-             cuda_backend_get_full_propagate_assign_size_on_gpu(
+ template <typename Torus, typename KSTorus>
+-__global__ void keyswitch_zero_output_with_output_indices(
++static __global__ void keyswitch_zero_output_with_output_indices(
+     KSTorus *buffer_in, const Torus *__restrict__ lwe_output_indices,
+     uint32_t lwe_size, uint32_t num_lwe) {
+ 
+@@ -197,7 +197,7 @@ __global__ void keyswitch_zero_output_with_output_indices(
+ // parallelism. When LevelCount == 0 (default), the original runtime path is
+ // used unchanged.
+ template <typename Torus, typename KSTorus, int LevelCount = 0>
+-__global__ void
++static __global__ void
+ keyswitch(KSTorus *lwe_array_out, const Torus *__restrict__ lwe_output_indexes,
+           const Torus *__restrict__ lwe_array_in,
+           const Torus *__restrict__ lwe_input_indexes,
+@@ -674,9 +674,9 @@ __device__ void packing_keyswitch_lwe_ciphertext_into_glwe_ciphertext(
+ 
+ /// To-do: Rewrite this kernel for efficiency
+ template <typename Torus>
+-__global__ void accumulate_glwes(Torus *glwe_out, Torus *glwe_array_in,
+-                                 uint32_t glwe_dimension,
+-                                 uint32_t polynomial_size, uint32_t num_lwes) {
++static __global__ void
++accumulate_glwes(Torus *glwe_out, Torus *glwe_array_in, uint32_t glwe_dimension,
++                 uint32_t polynomial_size, uint32_t num_lwes) {
+   const int tid = threadIdx.x + blockIdx.x * blockDim.x;
+   if (tid < (glwe_dimension + 1) * polynomial_size) {
+     glwe_out[tid] = glwe_array_in[tid];
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/scalar_sub.rs` (modified, +2/-3)
+**File**: `backends/tfhe-cuda-backend/cuda/src/crypto/packing_keyswitch.cuh` (modified, +2/-1)
 ```diff
-@@ -110,8 +110,7 @@ impl CudaServerKey {
-         Scalar: DecomposableInto<u8> + Numeric + TwosComplementNegation + CastInto<u64>,
-         T: CudaIntegerRadixCiphertext,
-     {
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        if !ct.block_carries_are_empty() {
-+        if !ct.is_clean() {
-             self.full_propagate_assign(ct, streams);
-         }
- 
-@@ -128,7 +127,7 @@ impl CudaServerKey {
-         };
- 
-         // A dirty ct is propagated in place
--        let full_prop_mem = if ct.block_carries_are_empty() {
-+        let full_prop_mem = if ct.is_clean() {
-             0
-         } else {
-             cuda_backend_get_full_propagate_assign_size_on_gpu(
+@@ -20,7 +20,8 @@
+ // 2. Rotate each of the GLWE . KSK poly dot products to
+ //    prepare them for accumulation into a single GLWE
+ template <typename Torus>
+-__global__ void polynomial_accumulate_monic_monomial_mul_many_neg_and_add_C(
++static __global__ void
++polynomial_accumulate_monic_monomial_mul_many_neg_and_add_C(
+     Torus *in_glwe_buffer, Torus *out_glwe_buffer, Torus const *lwe_array,
+     uint32_t lwe_dimension, uint32_t num_glwes, uint32_t polynomial_size,
+     uint32_t glwe_dimension) {
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/mod.rs` (modified, +12/-10)
+**File**: `backends/tfhe-cuda-backend/cuda/src/crypto/torus.cuh` (modified, +4/-4)
 ```diff
-@@ -31,7 +31,8 @@ use crate::integer::gpu::server_key::radix::tests_unsigned::{GpuContext, GpuFunc
- use crate::integer::gpu::CudaServerKey;
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
- use crate::integer::{
--    BooleanBlock, RadixCiphertext, RadixClientKey, ServerKey, SignedRadixCiphertext, U256,
-+    BooleanBlock, ClientKey, RadixCiphertext, RadixClientKey, ServerKey, SignedRadixCiphertext,
-+    U256,
- };
- use crate::GpuIndex;
- use rand::seq::SliceRandom;
-@@ -735,6 +736,15 @@ impl<F> GpuMultiDeviceFunctionExecutor<F> {
- 
- impl<F> GpuMultiDeviceFunctionExecutor<F> {
-     pub(crate) fn setup_from_keys(&mut self, cks: &RadixClientKey, _sks: &Arc<ServerKey>) {
-+        self.setup_with_client_key(cks.as_ref());
-+    }
-+
-+    /// Setup for the tests written with the radix test harness, from the context's client key
-+    /// (`TestContext::client_key`).
-+    ///
-+    /// The GPU server key is generated from the client key on a random subset of the GPUs, the
-+    /// CPU server key of the context is not used.
-+    pub(crate) fn setup_with_client_key(&mut self, cks: &ClientKey) {
-         // Sample a random subset of 1-N gpus, where N is the number of available GPUs
-         // A GPU index should not appear twice in the subset
-         let num_gpus = get_number_of_gpus();
-@@ -750,15 +760,7 @@ impl<F> GpuMultiDeviceFunctionExecutor<F> {
-         println!("Setting up server key on GPUs: [{gpu_indexes_to_use:?}]");
- 
-         let streams = CudaStreams::new_multi_gpu_with_indexes(&gpu_indexes);
--
--        let sks = CudaServerKey::new(cks.as_ref(), &streams);
--        streams.synchronize();
--        let context = GpuContext {
--            streams,
--            sks,
--            oprf_key: None,
--        };
--        self.context = Some(context);
-+        self.context = Some(GpuContext::from_client_key(cks, streams));
-     }
- }
- 
+@@ -162,10 +162,10 @@ __device__ uint32_t calculates_monomial_degree(const Torus *lwe_array_group,
+ /// GLWE in a buffer where GLWEs are laid out at in_stride apart.
+ /// Skips garbage elements beyond in_len in each GLWE.
+ template <typename Torus>
+-__global__ void modulus_switch_strided_inplace(Torus *array, uint32_t num_glwes,
+-                                               uint32_t in_len,
+-                                               uint32_t in_stride,
+-                                               uint32_t log_modulus) {
++static __global__ void
++modulus_switch_strided_inplace(Torus *array, uint32_t num_glwes,
++                               uint32_t in_len, uint32_t in_stride,
++                               uint32_t log_modulus) {
+   auto tid = threadIdx.x + blockIdx.x * blockDim.x;
+   auto total = num_glwes * in_len;
+   if (tid < total) {
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/legacy_default_tests.rs` (modified, +10/-254)
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/comparison.cuh` (modified, +1/-1)
 ```diff
-@@ -1,29 +1,27 @@
- //! Pre-harness versions of the default operation tests still used by the GPU backend.
- //!
--//! FIXME(gpu): the CPU tests for these operations moved to
--//! `radix_parallel::test_harness` (see `radix_parallel::tests_unsigned::test_add`,
--//! `test_scalar_add`, `test_scalar_shift`, `test_scalar_rotate`, `test_shift`, `test_rotate`,
--//! `test_sum`, `test_neg`, `test_comparison`, `test_bitwise_op` and `test_scalar_bitwise_op`),
--//! which also exercises inputs at the maximum degree and noise level.
--//! The GPU full propagation cannot take blocks at the maximum degree yet.
-+//! FIXME(gpu): the CPU tests for these operations moved to `radix_parallel::test_harness`
-+//! (see `radix_parallel::tests_unsigned::test_scalar_shift`, `test_scalar_rotate`,
-+//! `test_shift`, `test_rotate`, `test_sum`, `test_neg`, `test_comparison`, `test_bitwise_op`
-+//! and `test_scalar_bitwise_op`), which also exercises inputs at the maximum degree and noise
-+//! level.
- //!
- //! The rotations by an encrypted amount also differ: the CPU reduces the amount modulo the
- //! number of bits (see `unchecked_rotate_bits_assign` in `radix_parallel::rotate`), the GPU
- //! only reads its low ⌈log₂(num_bits)⌉ bits, i.e. reduces it modulo the next power of two,
- //! which the rotate tests of this file (unchecked ones included) still model.
- //!
--//! Once both are aligned with the CPU point the GPU wrappers at the harness tests and the CPU
--//! unchecked tests, and delete this file.
-+//! Once the rotations are aligned, point the GPU wrappers at the harness tests and the CPU
-+//! unchecked tests, fixing the GPU operations the harness catches, and delete this file.
- use crate::core_crypto::prelude::UnsignedNumeric;
- use crate::integer::block_decomposition::{DecomposableInto, RecomposableFrom};
- use crate::integer::ciphertext::{IntegerCiphertext, IntegerRadixCiphertext};
- use crate::integer::keycache::KEY_CACHE;
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
- use crate::integer::server_key::radix_parallel::tests_unsigned::{
--    nb_tests_for_params, nb_tests_smaller_for_params, overflowing_add_under_modulus,
--    panic_if_any_block_is_not_clean, panic_if_any_block_is_not_clean_or_trivial,
--    random_non_zero_value, rotate_left_helper, rotate_right_helper, unsigned_modulus, MAX_NB_CTXT,
--    NB_CTXT,
-+    nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean,
-+    panic_if_any_block_is_not_clean_or_trivial, random_non_zero_value, rotate_left_helper,
-+    rotate_right_helper, unsigned_modulus, MAX_NB_CTXT, NB_CTXT,
- };
- use crate::integer::{BooleanBlock, ClientKey, RadixCiphertext, RadixClientKey};
- use crate::shortint::parameters::*;
-@@ -32,248 +30,6 @@ use rand::prelude::*;
- use std::ops::AddAssign;
- use std::sync::Arc;
- 
--pub(crate) fn legacy_default_add_test<P, T>(param: P, mut executor: T)
--where
--    P: Into<TestParameters>,
--    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, &'a RadixCiphertext), RadixCiphertext>,
--{
--    let param = param.into();
--    let nb_tests_smaller = nb_tests_smaller_for_params(param);
--    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
--    let cks = RadixClientKey::from((cks, NB_CTXT));
--
--    sks.set_deterministic_pbs_execution(true);
--    let sks = Arc::new(sks);
--
--    let mut rng = rand::thread_rng();
--
--    executor.setup(&cks, sks);
--
--    let mut clear;
--
--    for num_blocks in 1..MAX_NB_CTXT {
--        let modulus = unsigned_modulus(cks.parameters().message_modulus(), num_blocks as u32);
--
--        let clear_0 = rng.gen::<u64>() % modulus;
--        let clear_1 = rng.gen::<u64>() % modulus;
--
--        let ctxt_0 = cks.as_ref().encrypt_radix(clear_0, num_blocks);
--        let ctxt_1 = cks.as_ref().encrypt_radix(clear_1, num_blocks);
--
--        let mut ct_res = executor.execute((&ctxt_0, &ctxt_1));
--        let tmp_ct = executor.execute((&ctxt_0, &ctxt_1));
--
--        panic_if_any_block_is_not_clean(&ct_res, &cks);
--        assert_eq!(ct_res, tmp_ct);
--
--        clear = clear_0.wrapping_add(clear_1) % modulus;
--        let dec_res: u64 = cks.decrypt(&ct_res);
--        assert_eq!(
--            clear, dec_res,
--            "Invalid result for {clear_0} + {clear_1}, expected: {clear}, got: {dec_res}\n\
--             num_blocks={num_blocks}, modulus={modulus}"
--        );
--
--        for _ in 0..nb_tests_smaller {
--            ct_res = executor.execute((&ct_res, &ctxt_0));
--            panic_if_any_block_is_not_clean(&ct_res, &cks);
--
--            let result = (clear + clear_0) % modulus;
--
--            let dec_res: u64 = cks.decrypt(&ct_res);
--            assert_eq!(
--                result, dec_res,
--                "Invalid result for {clear} + {clear_0}, expected: {result}, got: {dec_res}\n\
--             num_blocks={num_blocks}, modulus={modulus}"
--            );
--            clear = result;
--        }
--    }
--}
--
--pub(crate) fn legacy_default_overflowing_add_test<P, T>(param: P, mut executor: T)
--where
--    P: I
+@@ -17,7 +17,7 @@
+ // lwe_dimension + 1 threads
+ // todo: This kernel MUST be refactored to a binary reduction
+ template <typename Torus>
+-__global__ void
++static __global__ void
+ device_accumulate_all_blocks(Torus *output, Torus const *input_block,
+                              uint32_t lwe_dimension, uint32_t num_blocks) {
+   int idx = threadIdx.x + blockIdx.x * blockDim.x;
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/mod.rs` (modified, +19/-10)
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +102/-48)
 ```diff
-@@ -86,6 +86,21 @@ pub(crate) struct GpuContext {
-     pub(crate) sks: CudaServerKey,
-     pub(crate) oprf_key: Option<CudaOprfServerKey>,
- }
-+
-+impl GpuContext {
-+    /// Context with the GPU server key generated from `cks` on `streams`, shared by the single-
-+    /// and multi-device executors so that they are set up the same way.
-+    pub(crate) fn from_client_key(cks: &ClientKey, streams: CudaStreams) -> Self {
-+        let sks = CudaServerKey::new(cks, &streams);
-+        streams.synchronize();
-+        Self {
-+            streams,
-+            sks,
-+            oprf_key: None,
-+        }
-+    }
-+}
-+
- pub(crate) struct GpuFunctionExecutor<F> {
-     pub(crate) context: Option<GpuContext>,
-     pub(crate) func: F,
-@@ -111,16 +126,10 @@ impl<F> GpuFunctionExecutor<F> {
-     /// The GPU server key is generated from the client key, the CPU server key of the context
-     /// is not used.
-     pub(crate) fn setup_with_client_key(&mut self, cks: &ClientKey) {
--        let streams = CudaStreams::new_multi_gpu();
--
--        let sks = CudaServerKey::new(cks, &streams);
--        streams.synchronize();
--        let context = GpuContext {
--            streams,
--            sks,
--            oprf_key: None,
--        };
--        self.context = Some(context);
-+        self.context = Some(GpuContext::from_client_key(
-+            cks,
-+            CudaStreams::new_multi_gpu(),
-+        ));
-     }
+@@ -174,13 +174,17 @@ __host__ void host_unchecked_sub_with_correcting_term(
+   }
  }
  
+-// function rotates right  radix ciphertext with specific value
+-// grid is one dimensional
+-// blockIdx.x represents x_th block of radix ciphertext
++/// @brief Rotates the blocks of a radix ciphertext right by value positions.
++/// One CUDA block per radix block.
++/// @param dst Destination blocks, must not alias src.
++/// @param src Source blocks.
++/// @param value Number of positions, taken modulo blocks_count.
++/// @param blocks_count Number of radix blocks.
++/// @param lwe_size Torus elements per LWE block.
+ template <typename Torus>
+-__global__ void radix_blocks_rotate_right(Torus *dst, Torus *src,
+-                                          uint32_t value, uint32_t blocks_count,
+-                                          uint32_t lwe_size) {
++static __global__ void
++radix_blocks_rotate_right(Torus *dst, Torus *src, uint32_t value,
++                          uint32_t blocks_count, uint32_t lwe_size) {
+   size_t tid = threadIdx.x;
+   if (tid < lwe_size) {
+     value %= blocks_count;
+@@ -197,13 +201,17 @@ __global__ void radix_blocks_rotate_right(Torus *dst, Torus *src,
+   }
+ }
+ 
+-// function rotates left  radix ciphertext with specific value
+-// grid is one dimensional
+-// blockIdx.x represents x_th block of radix ciphertext
++/// @brief Rotates the blocks of a radix ciphertext left by value positions.
++/// One CUDA block per radix block.
++/// @param dst Destination blocks, must not alias src.
++/// @param src Source blocks.
++/// @param value Number of positions, taken modulo blocks_count.
++/// @param blocks_count Number of radix blocks.
++/// @param lwe_size Torus elements per LWE block.
+ template <typename Torus>
+-__global__ void radix_blocks_rotate_left(Torus *dst, Torus *src, uint32_t value,
+-                                         uint32_t blocks_count,
+-                                         uint32_t lwe_size) {
++static __global__ void
++radix_blocks_rotate_left(Torus *dst, Torus *src, uint32_t value,
++                         uint32_t blocks_count, uint32_t lwe_size) {
+   size_t tid = threadIdx.x;
+   if (tid < lwe_size) {
+     value %= blocks_count;
+@@ -316,12 +324,15 @@ host_radix_blocks_rotate_left(CudaStreams streams, CudaRadixCiphertextFFI *dst,
+   array_rotate_left(dst->noise_levels, src->noise_levels, value, num_blocks);
+ }
+ 
+-// reverse the blocks in a list
+-// each cuda block swaps a couple of blocks
++/// @brief Reverses the order of the blocks of a radix ciphertext in place.
++/// Each CUDA block swaps a pair of blocks.
++/// @param src Blocks reversed in place.
++/// @param blocks_count Number of radix blocks.
++/// @param lwe_size Torus elements per LWE block.
+ template <typename Torus>
+-__global__ void radix_blocks_reverse_lwe_inplace(Torus *src,
+-                                                 uint32_t blocks_count,
+-                                                 uint32_t lwe_size) {
++static __global__ void radix_blocks_reverse_lwe_inplace(Torus *src,
++                                                        uint32_t blocks_count,
++                                                        uint32_t lwe_size) {
+ 
+   size_t idx = blockIdx.x;
+   size_t rev_idx = blocks_count - 1 - idx;
+@@ -351,17 +362,24 @@ __host__ void host_radix_blocks_reverse_inplace(CudaStreams streams,
+   reverseArray(src->noise_levels, src->num_radix_blocks);
+ }
+ 
+-// If group_size = 4, the first group of 4 elements will be transformed as
+-// follows:
+-//  dest[0] = src[0]
+-//  dest[1] = src[0] + src[1]
+-//  dest[2] = src[0] + src[1] + src[2]
+-//  dest[3] = src[0] + src[1] + src[2] + src[3]
++/// @brief Computes the cumulative sum of the blocks within each group.
++///
++/// If group_size = 4, the first group of 4 elements will be transformed as
++/// follows:
++///  dest[0] = src[0]
++///  dest[1] = src[0] + src[1]
++///  dest[2] = src[0] + src[1] + src[2]
++///  dest[3] = src[0] + src[1] + src[2] + src[3]
++/// @param dest Destination blocks.
++/// @param src Source blocks.
++/// @param blocks_count Number of radix blocks.
++/// @param lwe_size Torus elements per LWE block.
++/// @param group_size Number of blocks per group.
+ template <typename Torus>
+-__global__ void device_radix_cumulative_sum_in_groups(Torus *dest, Torus *src,
+-                                                      uint32_t blocks_count,
+-                                                      uint32_t lwe_size,
+-                                                      uint32_t group_size) {
++static __global__ void
++device_radix_cumulative_sum_in_groups(Torus *dest, Torus *src,
++                                      uint32_t blocks_count, uint32_t lwe_size,
++                                      uint32_t group_size) {
+ 
+   size_t block_offset = blockIdx.x * group_size * lwe_size;
+ 
+@@ -415,8 +433,20 @@ __host__ void host_radix_cumulative_sum_in_groups(cudaStream_t stream,
+   }
+ }
+ 
++/// @brief Splits src into simulators and grouping PGNs.
++///
++/// simulators[i] is src[i - 1], ex
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_add.rs` (modified, +22/-12)
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/multiplication.cuh` (modified, +29/-17)
 ```diff
-@@ -1,7 +1,4 @@
--use super::legacy_default_tests::{
--    legacy_default_add_test, legacy_default_overflowing_add_test,
--    legacy_default_sum_ciphertexts_vec_test,
--};
-+use super::legacy_default_tests::legacy_default_sum_ciphertexts_vec_test;
- use crate::core_crypto::gpu::{get_number_of_gpus, CudaStreams};
- use crate::integer::bigint::U4096;
- use crate::integer::gpu::ciphertext::CudaUnsignedRadixCiphertext;
-@@ -11,9 +8,13 @@ use crate::integer::gpu::server_key::radix::tests_unsigned::{
- };
- use crate::integer::gpu::CudaServerKey;
- use crate::integer::keycache::KEY_CACHE;
-+use crate::integer::server_key::radix_parallel::test_harness::TestContext;
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
-     unchecked_add_assign_test, unchecked_add_test,
- };
-+use crate::integer::server_key::radix_parallel::tests_unsigned::test_add::{
-+    default_add_test, default_overflowing_add_test,
-+};
- use crate::integer::RadixClientKey;
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
-@@ -74,18 +75,22 @@ fn integer_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuFunctionExecutor::new(&CudaServerKey::add);
--    legacy_default_add_test(param, executor);
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::add);
-+    executor.setup_with_client_key(ctx.client_key());
-+    default_add_test(&ctx, executor);
+@@ -174,12 +174,19 @@ static __global__ void prepare_final_pbs_indexes(
+   }
  }
  
- fn multi_device_integer_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::add);
-     let num_gpus = get_number_of_gpus();
-     if num_gpus > 1 {
--        legacy_default_add_test(param, executor);
-+        let ctx = TestContext::from_env(param);
-+        let mut executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::add);
-+        executor.setup_with_client_key(ctx.client_key());
-+        default_add_test(&ctx, executor);
-     }
++/// @brief Sums, for each column, every full chunk of blocks into the first
++/// block of the chunk.
++/// @param input_blocks Blocks summed in place.
++/// @param columns Block indexes of each column.
++/// @param columns_counter Number of blocks in each column.
++/// @param chunk_size Number of blocks per chunk.
++/// @param block_size Torus elements per LWE block.
+ template <typename Torus>
+-__global__ void calculate_chunks(Torus *const input_blocks,
+-                                 const uint32_t *const *const columns,
+-                                 const uint32_t *const columns_counter,
+-                                 const uint32_t chunk_size,
+-                                 const uint32_t block_size) {
++static __global__ void calculate_chunks(Torus *const input_blocks,
++                                        const uint32_t *const *const columns,
++                                        const uint32_t *const columns_counter,
++                                        const uint32_t chunk_size,
++                                        const uint32_t block_size) {
+ 
+   const uint32_t part_size = blockDim.x;
+   const uint32_t base_id = blockIdx.x;
+@@ -210,8 +217,16 @@ __global__ void calculate_chunks(Torus *const input_blocks,
+   }
  }
  
-@@ -141,17 +146,22 @@ fn integer_default_overflowing_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
--    legacy_default_overflowing_add_test(param, executor);
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
-+    executor.setup_with_client_key(ctx.client_key());
-+    default_overflowing_add_test(&ctx, executor);
- }
- 
- fn multi_device_integer_default_overflowing_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
-     let num_gpus = get_number_of_gpus();
-     if num_gpus > 1 {
--        legacy_default_overflowing_add_test(param, executor);
-+        let ctx = TestContext::from_env(param);
-+        let mut executor =
-+            GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
-+        executor.setup_with_client_key(ctx.client_key());
-+        default_overflowing_add_test(&ctx, executor);
-     }
- }
++/// @brief Sums all the blocks of each column into the matching block of
++/// out_radix. Empty columns give zero.
++/// @param out_radix Destination blocks, one per column.
++/// @param input_blocks Source blocks.
++/// @param columns Block indexes of each column.
++/// @param columns_counter Number of blocks in each column.
++/// @param chunk_size Unused.
++/// @param block_size Torus elements per LWE block.
+ template <typename Torus>
+-__global__ void calculate_final_chunk_into_radix(
++static __global__ void calculate_final_chunk_into_radix(
+     Torus *const out_radix, const Torus *const input_blocks,
+     const uint32_t *const *const columns, const uint32_t *const columns_counter,
+     const uint32_t chunk_size, const uint32_t block_size) {
+@@ -706,13 +721,11 @@ __host__ uint64_t scratch_cuda_integer_mult_radix_ciphertext(
+ /// @param rhs_idx Right operand block index of each pair.
+ /// @param block_size Torus elements per LWE block.
+ template <typename Torus>
+-__global__ void mul_add_gather_pairs(Torus *__restrict__ lhs_out,
+-                                     Torus *__restrict__ rhs_out,
+-                                     const Torus *__restrict__ lhs,
+-                                     const Torus *__restrict__ rhs,
+-                                     const uint32_t *__restrict__ lhs_idx,
+-                                     const uint32_t *__restrict__ rhs_idx,
+-                                     uint32_t block_size) {
++static __global__ void mul_add_gather_pairs(
++    Torus *__restrict__ lhs_out, Torus *__restrict__ rhs_out,
++    const Torus *__restrict__ lhs, const Torus *__restrict__ rhs,
++    const uint32_t *__restrict__ lhs_idx, const uint32_t *__restrict__ rhs_idx,
++    uint32_t block_size) {
+   const size_t pair_id = blockIdx.x;
+   const Torus *src_lhs = &lhs[(size_t)lhs_idx[pair_id] * block_size];
+   const Torus *src_rhs = &rhs[(size_t)rhs_idx[pair_id] * block_size];
+@@ -737,10 +750,9 @@ __global__ void mul_add_gather_pairs(Torus *__restrict__ lhs_out,
+ /// @param dst_idx Destination slot in the term matrix for each pair.
+ /// @param block_size Torus elements per LWE block.
+ template <typename Torus>
+-__global__ void mul_add_scatter_products(Torus *__restrict__ terms,
+-                                         const Torus *__restrict__ products,
+-                                         const uint32_t *__restrict__ dst_idx,
+-                                         uint32_t block_size) {
++static __global__ void mul_add_scatter_products(
++    Torus *__restrict__ terms, const Torus *__restrict__ products,
++    const uint32_t *__restrict__ dst_idx, uint32_t block_size) {
+   const size_t pair_id = blockIdx.x;
+   const Torus *src = &products[pair_id * block_size];
+   Torus *dst = &terms[(size_t)dst_idx[pair_id] * block_size];
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_scalar_add.rs` (modified, +6/-4)
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/negation.cuh` (modified, +13/-3)
 ```diff
-@@ -1,4 +1,3 @@
--use super::legacy_default_tests::legacy_default_scalar_add_test;
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
-@@ -8,7 +7,8 @@ use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
-     default_overflowing_scalar_add_test, unchecked_scalar_add_test,
- };
- use crate::integer::server_key::radix_parallel::tests_unsigned::test_scalar_add::{
--    default_overflowing_scalar_add_signed_scalar_test, narrow_scalar_overflowing_scalar_add_test,
-+    default_overflowing_scalar_add_signed_scalar_test, default_scalar_add_test,
-+    narrow_scalar_overflowing_scalar_add_test,
- };
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
-@@ -30,8 +30,10 @@ fn integer_scalar_add<P>(param: P)
- where
-     P: Into<TestParameters> + Copy,
- {
--    let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_add);
--    legacy_default_scalar_add_test(param, executor);
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_add);
-+    executor.setup_with_client_key(ctx.client_key());
-+    default_scalar_add_test(&ctx, executor);
- }
+@@ -17,10 +17,20 @@
+ #include <string>
+ #include <vector>
  
- fn integer_default_overflowing_scalar_add<P>(param: P)
++/** @brief Negates the blocks of a radix-ciphertext, adding a correcting term
++ * to each block so that the result stays positive.
++ * @param output destination blocks
++ * @param input input blocks
++ * @param num_blocks number of blocks to negate
++ * @param lwe_dimension LWE dimension of the blocks
++ * @param message_modulus message modulus of the blocks
++ * @param delta encoding scaling factor
++ */
+ template <typename Torus>
+-__global__ void device_negation(Torus *output, Torus const *input,
+-                                int32_t num_blocks, uint64_t lwe_dimension,
+-                                uint64_t message_modulus, uint64_t delta) {
++static __global__ void
++device_negation(Torus *output, Torus const *input, int32_t num_blocks,
++                uint64_t lwe_dimension, uint64_t message_modulus,
++                uint64_t delta) {
+   int tid = blockIdx.x * blockDim.x + threadIdx.x;
+   if (tid < lwe_dimension + 1) {
+     bool is_body = (tid == lwe_dimension);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4297** (2026-12-03): fix(gpu): remove duplicate kernel registrations (@guillermo-oyarzun)
 - **PR #4294** (2026-12-02): fix(gpu): clean noisy inputs in default add and scalar add/sub ops (@bbarbakadze)
 - **PR #4291** (2026-12-02): chore: remove redundant round in packing keyswitch decomp (@IceTDrinker)
 - **PR #4290** (2026-12-02): fix(gpu): set the memory pool setup flag only after the setup is complete (@pdroalves)
 - **PR #4287** (2026-11-30): chore: add ci dir for npm to dependabot coverage (@IceTDrinker)
 - **PR #4286** (2026-11-30): chore: bump rand from 0.8.6 to 0.8.8 in data generation crates (@IceTDrinker)
-- **PR #4285** (2026-11-30): chore: bump tree-sitter-rust in /scripts (@dependabot[bot])
 
 ---
 
@@ -2393,58 +2333,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. gpu): clean noisy inputs in default add and scalar add/sub ops
-
-**RULE**:
-When implementing operations in `tfhe/src/integer/gpu/server_key/radix/add.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `0eb83d34`: gpu): clean noisy inputs in default add and scalar add/sub ops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/integer/gpu/server_key/radix/add.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-        let (rhs_copy, actual_full_prop_mem) = match (ct_left.is_clean(), ct_right.is_clean()) {
-        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
-        let (lhs, rhs) = match (
-            ct_left.block_carries_are_empty(),
-            ct_right.block_carries_are_empty(),
-        ) {
-        let (rhs_copy, actual_full_prop_mem) = match (
-            ct_left.block_carries_are_empty(),
-            ct_right.block_carries_are_empty(),
-        ) {
-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
-        let (lhs, rhs) = match (
-            ct_left.block_carries_are_empty(),
-            ct_right.block_carries_are_empty(),
-        ) {
-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
-        let (lhs, rhs) = match (
-            ct_left.block_carries_are_empty(),
-            ct_right.block_carries_are_empty(),
-        ) {
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0eb83d34` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

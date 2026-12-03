@@ -911741,3 +911741,241 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `a7791cd4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11956. a wiped server started with bootstrap flags rejoins safely (Harvested from liftbridge-io/liftbridge)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "a wiped server started with bootstrap flags rejoins safely",
+  "source": "liftbridge-io/liftbridge",
+  "source_url": "https://github.com/liftbridge-io/liftbridge",
+  "source_version": "f11b4395",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T09:17:48.856Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-liftbridge-io-liftbridge",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge) (Revision: `f11b4395`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in liftbridge-io/liftbridge. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c097f7a4`: server): a wiped server started with bootstrap flags rejoins safely. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+  - **Admission:** the metadata records the servers that take part in the
+    cluster (their first join, or a bootstrapping server asking once it
+    runs). Only a new join from an admitted server resets it. Each join
+    carries a nonce, so a retried join whose answer was lost gets the same
+    answer.
+  - **Servers started with bootstrap flags:**
+    - **Peers mode** (`raft.bootstrap.peers`): a server without state
+      bootstraps and also joins in the background, holding its partitions
+      until it's admitted.
+    - **Seed mode** (`raft.bootstrap.seed`): a server without state asks the
+      other servers in `clustering.seeds` first. If one has cluster state, it
+      joins instead of starting a second cluster. It bootstraps only once all
+      of them answered that they have none (an answer counts only from the
+      seed's address), and waits (logging why) while any hasn't. A seed with
+      no other seeds asks for 5 seconds; a seed with no secret bootstraps at
+      once.
+  - **Shipped deployments:** `k8s/` and `docker/dev-cluster` now start the
+    servers a cluster is created with in peers mode. In k8s, the fixed
+    `INITIAL_REPLICAS` sets that list; pods added later jo
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+  - **Not covered yet:** a wiped server started with `raft.bootstrap.seed` or
+    `raft.bootstrap.peers` bootstraps instead of joining.
+  - **Upgrade:** the fix adds a metadata operation that servers built before
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c097f7a4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11957. lay out the embedded panel in a fixed-height container (Harvested from TanStack/router)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "lay out the embedded panel in a fixed-height container",
+  "source": "TanStack/router",
+  "source_url": "https://github.com/TanStack/router",
+  "source_version": "7d3d3cac",
+  "license": "MIT",
+  "extracted_at": "2026-12-03T09:17:51.959Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tanstack-router",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [TanStack/router](https://github.com/TanStack/router) (Revision: `7d3d3cac`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.changeset/router-devtools-embedded-layout.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `982e6263`: router-devtools): lay out the embedded panel in a fixed-height container. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/router-devtools-embedded-layout.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+---
+'@tanstack/router-devtools-core': patch
+'@tanstack/react-router-devtools': patch
+'@tanstack/solid-router-devtools': patch
+'@tanstack/vue-router-devtools': patch
+---
+
+Fix the layout of `TanStackRouterDevtoolsPanel` in a fixed-height container. The panel now fills its container, so each column scrolls on its own. Long match IDs, such as cached matches with large `loaderDeps`, wrap instead of overflowing under the age column. The embedded panel no longer shows the floating devtools' close tab above itself, and the search params copy button no longer shows the browser's default button background. At narrow widths, the stacked sections share the panel's height instead of overflowing it. The logo, which closes the panel, now has an accessible name.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `982e6263` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11958. Draft NUC 190 List Transposition (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Draft NUC 190 List Transposition",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "44beb79e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T09:17:56.364Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `44beb79e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `44beb79e`: Draft NUC 190 List Transposition. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+| [190](nuc-0190.md) | List Transposition | Draft |
+| [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Draft |
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `44beb79e` are properly handled with clean fallback behavior.

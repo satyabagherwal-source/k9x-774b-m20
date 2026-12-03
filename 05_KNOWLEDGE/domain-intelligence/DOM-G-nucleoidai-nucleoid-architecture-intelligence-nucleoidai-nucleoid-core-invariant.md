@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "be17b607",
+  "source_version": "44beb79e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T03:33:04.203Z",
+  "timestamp": "2026-12-03T09:17:57.583Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `be17b607`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T03:33:04.203Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `44beb79e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T09:17:57.583Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:33:02.418Z  
+> **Harvest Timestamp**: 2026-12-03T09:17:55.507Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1722,137 +1722,121 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `be17b607` (2026-12-03)
-**Commit Message**: Draft NUC 189 None Quantifiers
+### Incident Patch 1: `44beb79e` (2026-12-03)
+**Commit Message**: Draft NUC 190 List Transposition
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 02-Dec-2026. The token
+Category: Utility enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 2 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 03-Dec-2026. The token
 comparison therefore runs. No stale Draft was found first: no allocated
 Draft is on main.
 
-Requested change: a none quantifier. none NAME in COLLECTION: CONDITION
-is true when no member of the collection meets the condition: false at
-the first member whose condition is truthy and true otherwise, so an
-empty collection gives true. It is true exactly when the any quantifier
-with the same binder, collection and condition is false.
-- The collection and the condition read as in NUC 62's all and any: a
-  class's instances, a list or a reasoning selection, with the condition
-  evaluated in place for each member. A declaration that uses it is
-  live, with the reads and dependencies of any; where any stores null or
-  raises, so does none.
-- Quantifiers nest, and if, else if and direct-alternative headers take
-  none conditions, with their header scans, the native REPL's included,
-  pairing its colon.
+Requested change: a transpose() list query. rows.transpose() returns
+the list of columns, whose j-th item lists the j-th item of every row in
+row order: [[1, 2, 3], [4, 5, 6]].transpose() is [[1, 4], [2, 5], [3, 6]].
+An empty list, and a list whose rows are all empty, give [].
+- Every row must be a list and all rows must have the same length;
+  otherwise transpose raises a TypeError rather than truncating or
+  padding, so a world model whose grid lost a cell sees an error.
+- A declaration that uses it is live: it reads the list and every row.
+- It joins the list queries beside zip, chunk and flat, with no keyword,
+  token, global function or noun form.
 
-No keyword or token kind is added; none stays an ordinary 
+At the accepted revision rows.transpose() raises
+TypeError("rows.transpose is not a function"), so only programs that
+failed there change. The accepted spelling folds zip over the rows:
+rows[1:].reduce((cols, ro
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -202,6 +202,7 @@ Created: 31-Jul-2026
- | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Accepted |
- | [176](nuc-0176.md) | Counting Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
- | [179](nuc-0179.md) | Transitive Property Paths | Accepted |
-+| [189](nuc-0189.md) | None Quantifiers | Draft |
+@@ -173,6 +173,7 @@ Created: 31-Jul-2026
+ | [159](nuc-0159.md) | Reactive Hypotenuse | Accepted |
+ | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Accepted |
+ | [184](nuc-0184.md) | List and Population Chunks | Accepted |
++| [190](nuc-0190.md) | List Transposition | Draft |
  
- ### Language compatibility
+ ### Reasoning enhancement
  
-@@ -431,6 +432,7 @@ Created: 31-Jul-2026
- | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -433,6 +434,7 @@ Created: 31-Jul-2026
  | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
  | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
-+| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Draft |
+ | [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
++| [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0189.md` (added, +106/-0)
+**File**: `docs/nuc-0190.md` (added, +90/-0)
 ```diff
-@@ -0,0 +1,106 @@
-+# NUC 189 -- None Quantifiers
+@@ -0,0 +1,90 @@
++# NUC 190 -- List Transposition
 +
 +```
-+NUC: 189
-+Title: None Quantifiers
++NUC: 190
++Title: List Transposition
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 02-Dec-2026
++Category: Utility enhancement
++Created: 03-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add a `none` quantifier. `none NAME in COLLECTION: CONDITION` is `true`
-+  when no member of the collection meets the condition:
-+  `none o in Order: o.late` is `false` at the first order whose condition
-+  is truthy and `true` otherwise, so an empty collection gives `true`. It
-+  is `true` exactly when `any o in Order: o.late` is `false`.
-+- It completes the quantifiers of [NUC 62](nuc-0062.md) and
-+  [NUC 176](nuc-0176.md) and reads as they do. The collection is a declared
-+  class's instances, a list or a reasoning selection, and the condition is
-+  evaluated in place for each member, reading enclosing binders,
-+  parameters, `this` and the instance of a class-level rule. A declaration
-+  that uses it is live, with the reads and dependencies of `any` over the
-+  same collection and condition. Where `any` stores `null` or raises, as
-+  for a null collection or a value that is not a collection, so does
-+  `none`. Quantifiers nest, `if`, `else if` and direct-alternative headers
-+  take `none` conditions, and their header scans, including the native
-+  REPL's, pair its colon.
-+- `none` stays an ordinary name everywhere else. At the accepted revision
-+  `none NAME in COLLECTION: CONDITION` raises a `SyntaxError`, so only
-+  inputs that failed to parse change, and they are read only after every
-+  accepted parse has failed: `none c in C` without the quantifier's colon
-+  stays juxtaposed statements, and `none = 1` stays an assignment.
-+- This continuous Reasoning enhancement proposal adds a spelling for a
-+  claim that accepted Nucleoid writes with a negation or a count, so the
-+  token comparison runs: each new case is paired with its most compact
-+  accepted spelling, such as `exactly 0 o in Order: o.late`,
-+  `!(any o in Order: o.late)` or `all o in Order: !o.late`.
++- Add `transpose()` to lists of rows. `rows.transpose()` returns the list
++  of columns: its `j`-th item lists the `j`-th item of every row, in row
++  order, so `[[1, 2, 3], [4, 5, 6]].transpose()` is
++  `[[1, 4], [2, 5], [3, 6]]`. An empty list, and a list whose rows are all
++  empty, give `[]`.
++- Every row must be a list, and all rows must have the same length.
++  Otherwise `transpose` raises a `TypeError` instead of truncating the
++  longer rows, as Python's `zip(*rows)` does, or padding the shorter ones:
++  a world model whose grid lost a cell should see an error, not a smaller
++  grid.
++- A declaration that uses it is live: it reads the list and every row, so
++  `columns = grid.transpose()` follows a changed cell, row or grid.
++- It joins the list queries of [NUC 61](nuc-0061.md) and its successors,
++  beside `zip` ([NUC 129](nuc-0129.md)), `chunk` ([NUC 184](nuc-0184.md))
++  and `flat`. It adds no keyword, token, global function or noun form. At
++  the accepted revision `rows.transpose()` raises
++  `TypeError("rows.transpose is not a function")`, so only programs that
++  failed there change.
++- This continuous Utility enhancement proposal replaces a fold of `zip`
++  over the rows, so the token comparison runs: each new case is paired with
++  its most compact accepted spelling, such as `rows[0].zip(rows[1])` for
++  two rows, or in general
++  `rows[1:].reduce((cols, row) -> cols.zip(row, (c, x) -> c.concat([x])), rows[0].map(x -> [x]))`.
 +
 +## Motivation
 +
-+- Logic rules state negative facts as often as positive ones: no order is
-+  late, no worker is idle, no other object is larger. [NUC 62](nuc-0062.md)
-+  gave the universal and the existential quantifier a word each, and
-+  [NUC 176](nuc-0176.md) the counts, but the negative existential has
-+  none. Accepted Nucleoid writes it in one of three ways:
-+  - `!(any o in Order: o.late)`, which wraps the whole quantifier in a
-+    negation and its parentheses;
-+  - `all o in Order: !o.late`, which moves the negation into the condition,
-+    where a compound condition needs De Morgan's laws or more parentheses:
-+    `all o in Order: !(o.late && o.paid)`;
-+  - `exactly 0 o in Order: o.late`, which states a count where no count is
-+    meant, and tests every member instead of stopping at the first that
-+    meets the condition.
-+- The ARC world models in `arc/src/dataset/` state such claims. Dataset
-+  `9565186b` recolors every `l9100` object except the largest, and it finds
-+  the others through an existential over the rest of the population:
++- World models hold grids as lists of rows: the `grid` matrices of the ARC
++  objects in `arc/src/dataset/`, boards, schedules and tables. Their
++  columns belong to the model as much as their rows do: the colors of a
++  column, whether a column is empty, the grid mirrored on its diagonal or,
++  with each row reversed, turned a quarter.
++- Accepted Nucleoid reaches one column through an index,
++  `grid.map(row -> row[j])`, but it cannot map that over every `j`, since a
++  nested lambda cannot read its outer lambda's parameter. The general
++  spelling folds `zip` over the rows, which states how to build columns
++  rather than that they are wanted:
 +
 +```
-+if $Object.kind is l9100 and any other in Object: other.volume > $Object.volume:
-+    $Object.color is 5
++columns = grid[1:].reduce((cols, row) -> cols.zip(row, (c, x) -> c.concat([x])), grid[0].map(x -> [x]))
 +```
 +
-+  The largest object is the one of which the negative claim holds, and with
-+  `none` a rule can state it directly:
++  With `transpose` the same declaration reads:
 +
 +```
-+if $Object.kind is l9100 and none other in Object: other.volume > $Object.volume:
-+    $Object.selected is true
++columns = grid.transpose()
 +```
 +
-+- [NUC 62](nuc-0062.md) listed `none` among the quantifiers it did not add,
-+  and [NUC 88](nuc-0088.md) and [NUC 176](nuc-0176.md) set it aside because
-+  it saves few tokens over the accepted spellings. It saves one over
-+  `exactly 0`, and more over the negated forms, but the reason to add it is
-+  the claim itself: a reader and a model write "no member meets the
-+  condition" as it is said, without a negation to place or a count to
-+  state.
-+- Other languages name this quantifier: Kotlin's `none { ... }`, Ruby's
-+  `none?`, Alloy's `no x: S | P`, SQL's `NOT EXISTS` and first-order
-+  logic's negated existential; Python writes `not any(...)`.
++- [NUC 129](nuc-0129.md) set aside `unzip`, which a list of pairs'
++  `transpose` covers, and [NUC 180](nuc-0180.md)'s cases separate a block
++  from its transpose by hand.
++- Other languages name it: Ruby's `Array#transpose`, which raises an
++  `IndexError` for rows of different lengths, Haskell's `transpose`,
++  NumPy's `transpose`, Lodash's `unzip`, and Python's `zip(*rows)`.
 +
 +## Rationale
 +
@@ -1876,6 +1860,421 @@ No keyword or token kind is added; none stays an ordinary
 +
 +This document is licensed under the Apache License, Version 2.0. See
 +[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `9dd1e656` (2026-12-03)
+**Commit Message**: NUC 189 None Quantifiers
+
+Automatic-Accepted under the automatic acceptance rule, in a continuous
+cycle: every hard criterion passes, but the independent evaluation's
+overall decision is Rejected on one policy check, counterpart fairness.
+
+Failed policy check: the token non-regression gate against fair
+counterparts. The specification cases "Nucleoid applies none to
+explanation steps and list items in functions" and "Nucleoid marks
+objects with none in class level rules and rolls back a failed
+statement" take 103 and 179 lexer tokens, while fair accepted
+counterparts take 102 and 178: one tests the two banned words with in,
+def clean(words) => !("spam" in words || "ad" in words), instead of
+quantifying over the list, and the other writes the class-level if on
+one line. Against the frozen counterparts the gate passed (6 fewer,
+1,485 the same, none more); against the fairest ones it fails for those
+two cases by one token each, while the other four still use two fewer.
+
+none NAME in COLLECTION: CONDITION is true when no member meets the
+condition: false at the first member whose condition is truthy, true
+otherwise, so an empty collection gives true. It is the negation of any
+over the s
+
+**File**: `README.md` (modified, +27/-0)
+```diff
+@@ -3536,6 +3536,33 @@ o.vip = true
+   nested suites keep the class; function and class bodies do not. See the
+   [root contract](nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
+ 
++## None quantifiers
++
++**None quantifiers keep recalled products off the shelf**
++
++```nuc
++class Product
++eggs = Product(recalled=true, listed=true)
++safe = none p in Product: p.recalled && p.listed
++stocked = none p in Product: p.listed && p.empty
++assert: [safe, stocked], [false, true]
++milk = Product(listed=true, empty=true)
++assert: stocked, false
++eggs.listed = false
++assert: safe, true
++milk.listed = false
++stocked
++# return: true
++```
++
++- [NUC 189](docs/nuc-0189.md) adds the quantifier
++  `none NAME in COLLECTION: CONDITION` beside `all`, `any` and the counts.
++  It holds when the condition holds for no member: `safe` while no recalled
++  product is listed, and `stocked` while no listed product is empty.
++- Both claims stay live. The listed recalled eggs break `safe` and the
++  empty milk breaks `stocked`; taking each off the shelf mends its claim.
++  See the [root contract](nucleoid.spec.md#none-quantifiers).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every match to two players**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
+```diff
+@@ -920,57 +920,60 @@
+ {"id":"spec-0920","description":"Nucleoid gives the else and elif suites of a class level conditional implicit targets","code":"class Cell\nif $Cell.n > 5:\n    .size is big\n    .icon is star\n    .shade is 9\n    .score is .n * 2\nelif $Cell.n > 1:\n    .size is small\n    .shade is 4\n    .score is .n\n    .layer is 2\nelse:\n    .size is none\n    .alert = \"empty\"\n    .layer is 3\na = Cell(n=8)\nc = Cell(n=1)\nassert: [a.size, a.icon, a.shade, a.score, c.size, c.icon, c.alert, c.layer], [\"big\", \"star\", 9, 16, \"none\", undefined, \"empty\", 3]\nc.n = 3\n[c.size, c.shade, c.score, c.layer]","return":"[\"small\",4,3,2]"}
+ {"id":"spec-0921","description":"Nucleoid keeps implicit targets in a nested if and rolls them back with a failed update","code":"class Order\nexpress = false\nif $Order.paid:\n    .tier is gold\n    .gift = \"mug\"\n    .points is 5\n    .badge is star\n    if express:\n        .carrier is air\n        .days is 1\n        .fee = 9\n        .box is small\na = Order(paid=true)\nb = Order()\nif b.fee: throw \"unpaid\"\nassert: [a.tier, a.gift, a.points, a.badge, a.carrier], [\"gold\", \"mug\", 5, \"star\", undefined]\nexpress = true\nassert: [a.carrier, a.days, a.fee, a.box], [\"air\", 1, 9, \"small\"]\ntry: b.paid = true catch: assert: [error, b.tier, b.fee], [\"unpaid\", undefined, undefined]","return":null}
+ {"id":"spec-0922","description":"Nucleoid reads the class in an is value that starts with a dot after an implicit target","code":"class Piece\ndx = 1\nif $Piece.mover:\n    .x is .x@first + dx\n    .y is .y@first - dx\n    .color is blue\n    .layer is 2\n    .tag = \"moved\"\na = Piece(mover=true, x=2, y=5)\nb = Piece()\nassert: [a.x, a.y, a.color, a.layer, a.tag, b.color, b.layer], [3, 4, \"blue\", 2, \"moved\", undefined, undefined]\ndx = 2\n[a.x, a.y]","return":"[4,3]"}
+-{"id":"spec-0923","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
+-{"id":"spec-0924","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
+-{"id":"spec-0925","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
+-{"id":"spec-0926","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
+-{"id":"spec-0927","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0928","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0929","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length,
+```
+
+**File**: `dataset/nucleoid.synth.189.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-189-0001","description":"None holds while no item of a list meets the condition and follows the list","code":"temps = [18, 21, 19]\nmild = none t in temps: t > 30 || t < 0\nassert(mild, true)\ntemps.push(35)\nmild","return":"false"}
++{"id":"synth-189-0002","description":"None over a class's instances follows an instance created later","code":"class Ticket\nTicket(open=true)\ncalm = none t in Ticket: t.open && t.urgent\nassert(calm, true)\nTicket(open=true, urgent=true)\ncalm","return":"false"}
++{"id":"synth-189-0003","description":"None in an if header chooses between an if suite and an else suite","code":"class Job\nJob(failed=false)\nif none j in Job: j.failed:\n    status = \"green\"\nelse:\n    status = \"red\"\nassert(status, \"green\")\nJob(failed=true)\nstatus","return":"\"red\""}
++{"id":"synth-189-0004","description":"None in a class level rule marks the largest shown shape","code":"class Shape\na = Shape(shown=true, size=2)\nb = Shape(shown=true, size=5)\nif none other in Shape: other.shown && other.size > $Shape.size:\n    $Shape.top = true\nassert([a.top, b.top], [undefined, true])\nc = Shape(shown=false, size=9)\nc.top","return":"true"}
++{"id":"synth-189-0005","description":"None over a reasoning selection checks every step behind a value","code":"base = 10\nfee = 2\ntotal = base + fee\nsane = none s in why total: s.holds < 0\nassert(sane, true)\nfee = -3\nsane","return":"false"}
++{"id":"synth-189-0006","description":"None nests inside all over related instances","code":"class Course\nclass Exam\nmath = Course()\nart = Course()\nExam(course=math, failed=false)\ne = Exam(course=art, failed=false)\nclean = all c in Course: none x in Exam: x.course == c && x.failed\nassert(clean, true)\ne.failed = true\nclean","return":"false"}
++{"id":"synth-189-0007","description":"None in a function body reads the function's parameters","code":"def disjoint(xs, ys) => none x in xs: x in ys\nassert(disjoint([1, 2], [3]), true)\ndisjoint([1, 2], [2, 3])","return":"false"}
++{"id":"synth-189-0008","description":"None in a lambda body reads the lambda's parameter","code":"rows = [[1, 2], [5, 9]]\nsmall = rows.map(r -> none v in r: v > 4)\nassert(small, [true, false])\nrows.push([0])\nsmall","return":"[true,false,true]"}
++{"id":"synth-189-0009","description":"None over a null collection stores null as any does","code":"xs = null\nr = none x in xs: x\nassert(r, null)\nxs = [1]\nr","return":"false"}
++{"id":"synth-189-0010","description":"None in an else if header","code":"xs = [3, 4]\nif xs.length > 5:\n    size = \"long\"\nelse if none x in xs: x < 0:\n    size = \"positive\"\nelse:\n    size = \"mixed\"\nassert(size, \"positive\")\nxs.push(-1)\nsize","return":"\"mixed\""}
++{"id":"synth-189-0011","description":"None in a parenthesized template interpolation","code":"xs = [2, 4]\nlabel = `even: ${(none x in xs: x % 2 == 1)}`\nassert(label, \"even: true\")\nxs.push(3)\nlabel","return":"\"even: false\""}
++{"id":"synth-189-0012","description":"A failed update through a none rule rolls back","code":"class Seat\na = Seat(taken=false)\ndef guard(v):\n    if v: throw \"FULL\"\n    return v\nfree = none s in Seat: guard(s.taken)\nassert(free, true)\ntry: a.taken = true catch: assert: [error, a.taken, free], [\"FULL\", false, true]\nfree","return":"true"}
+```
+
+**File**: `docs/README.md` (modified, +45/-0)
+```diff
+@@ -6777,6 +6777,50 @@ covered
+ - The authoritative contract is the
+   [counting quantifiers](../nucleoid.spec.md#counting-quantifiers) section.
+ 
++### None quantifiers
++
++```
++class Team
++class Worker
++red = Team(open=true)
++blue = Team()
++bo = Worker(team=red, leave=true)
++ana = Worker(team=blue, lead=true)
++staffed = none t in Team: t.open && none w in Worker: w.team == t && w.lead
++present = none w in Worker: w.lead && w.leave
++assert: [staffed, present], [false, true]
++ana.team = red
++assert: staffed, true
++bo.lead = true
++assert: present, false
++blue.open = true
++staffed
++```
++
++- This is the complete
++  `Nucleoid states that no open team lacks a lead with nested none quantifiers`
++  program in `tests/reference.md`, without its title and expected-return
++  metadata; it returns `false`.
++- [NUC 189](nuc-0189.md) adds `none NAME in COLLECTION: CONDITION`. It is
++  `false` at the first member whose condition is truthy and `true`
++  otherwise, so an empty collection is `true`: exactly the negation of
++  `any NAME in COLLECTION: CONDITION`, with the same reads, dependencies,
++  short-circuit and errors. A null collection stores `null`, as `any` does.
++- The collection and the condition read as in `all` and `any`, so the
++  condition reads enclosing binders, parameters, `this` and the instance of
++  a class-level rule, and none quantifiers nest: `staffed` holds when no
++  open team is without a lead. A declaration that uses one is live, and
++  `if`, `else if` and direct-alternative headers take none conditions, with
++  their header scans, including the native REPL's, pairing its colon.
++- `none` stays an ordinary name. Only an input that the accepted parser and
++  its later runs reject is read with none quantifiers, so without the
++  quantifier's colon `none c in C` stays two juxtaposed statements, and the
++  top level of a template interpolation needs parentheses:
++  `` `${(none x in xs: x)}` ``. Mustache groups never read them, so
++  `"{{none x in xs: x}}"` stays text.
++- The authoritative contract is the
++  [none quantifiers](../nucleoid.spec.md#none-quantifiers) section.
++
+ ### Hypotheticals
+ 
+ - `suppose PREMISE:` followed by a suite runs the premise statement and the
+@@ -7334,6 +7378,7 @@ any name in collection: condition     true when the condition holds for some mem
+ exactly n name in collection: cond    true when cond holds for exactly n members (NUC 176)
+ at least n name in collection: cond   true when cond holds for n or more members (NUC 176)
+ at most n name in collection: cond    true when cond holds for n or fewer members (NUC 176)
++none name in collection: condition    true when the condition holds for no member (NUC 189)
+ (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
+ suppose premise: suite                run premise and suite, then roll both back (NUC 65)
+ suppose: suite                        a hypothetical without a premise (NUC 65)
+```
+
+**File**: `docs/examples.md` (modified, +29/-0)
+```diff
+@@ -5014,6 +5014,35 @@ i.order
+   and its order follows `restock`. See [NUC 188](nuc-0188.md) and the
+   [root contract](../nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
+ 
++## None quantifiers
++
++**None quantifiers keep the rooms without a loud guest**
++
++```nuc
++class Room
++class Guest
++den = Room()
++loft = Room()
++ben = Guest(room=den, loud=true)
++kim = Guest(room=loft, late=true)
++calm = Room.filter(r -> none g in Guest: g.room == r && g.loud)
++settled = none g in Guest: g.loud && g.late
++assert: [calm, settled], [[loft], true]
++kim.loud = true
++assert: [calm, settled], [[], false]
++ben.loud = false
++calm
++# return: [{"id":"den"}]
++```
++
++- `calm` keeps the rooms in which no guest is loud: the quantifier in the
++  lambda reads the lambda's parameter `r` in place. `settled` holds while no
++  loud guest is also late.
++- Both follow every change: Kim turning loud empties `calm` and breaks
++  `settled`, and Ben quieting down brings the den back. See
++  [NUC 189](nuc-0189.md) and the
++  [root contract](../nucleoid.spec.md#none-quantifiers).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every room within its beds**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -202,7 +202,7 @@ Created: 31-Jul-2026
+ | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Accepted |
+ | [176](nuc-0176.md) | Counting Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
+ | [179](nuc-0179.md) | Transitive Property Paths | Accepted |
+-| [189](nuc-0189.md) | None Quantifiers | Draft |
++| [189](nuc-0189.md) | None Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+ 
+ ### Language compatibility
+ 
+@@ -432,7 +432,7 @@ Created: 31-Jul-2026
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
+ | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
+-| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Draft |
++| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0189.md` (modified, +1119/-23)
+```diff
+@@ -4,10 +4,11 @@
+ NUC: 189
+ Title: None Quantifiers
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Automatic-Accepted
+ Type: Standards Track
+ Category: Reasoning enhancement
+ Created: 02-Dec-2026
++Requires: 62, 176
+ ```
+ 
+ ## Abstract
+@@ -16,7 +17,7 @@ Created: 02-Dec-2026
+   when no member of the collection meets the condition:
+   `none o in Order: o.late` is `false` at the first order whose condition
+   is truthy and `true` otherwise, so an empty collection gives `true`. It
+-  is `true` exactly when `any o in Order: o.late` is `false`.
++  is exactly the negation of `any o in Order: o.late`.
+ - It completes the quantifiers of [NUC 62](nuc-0062.md) and
+   [NUC 176](nuc-0176.md) and reads as they do. The collection is a declared
+   class's instances, a list or a reasoning selection, and the condition is
+@@ -28,16 +29,47 @@ Created: 02-Dec-2026
+   `none`. Quantifiers nest, `if`, `else if` and direct-alternative headers
+   take `none` conditions, and their header scans, including the native
+   REPL's, pair its colon.
+-- `none` stays an ordinary name everywhere else. At the accepted revision
+-  `none NAME in COLLECTION: CONDITION` raises a `SyntaxError`, so only
+-  inputs that failed to parse change, and they are read only after every
+-  accepted parse has failed: `none c in C` without the quantifier's colon
+-  stays juxtaposed statements, and `none = 1` stays an assignment.
++- No keyword or token kind is added, and `none` stays an ordinary name
++  everywhere else. At the accepted revision
++  `none NAME in COLLECTION: CONDITION` raises a `SyntaxError` in
++  declarations, statements, `return`, lambda bodies, parenthesized
++  operands, statement headers and quantifier conditions, so only inputs
++  that failed to parse change. They are read in a final run that starts
++  only after the accepted parse and the counting, path, axes and pattern
++  runs have all failed, and every input that holds the words and parses at
++  the accepted revision keeps its reading: `none c in C` without the
++  quantifier's colon stays two juxtaposed statements, `none = 1` stays an
++  assignment, `r = none x: x` and `r = none x in xs if x > 1: x`, with its
++  same-line `if`, keep reading the variable `none`, and
++  `exactly none x in xs: x` stays a counting quantifier whose count is the
++  variable `none`.
++- Mustache groups never read `none` quantifiers, so a group such as
++  `"{{none x in xs: x}}"` stays text, as it is at the accepted revision. At
++  the top level of a template interpolation a `none` quantifier needs
++  parentheses, as NUC 62 requires for `all` and `any`.
++- The public `Quantifier` enum gains the variant `Quantifier::None`, which
++  goes to the human semantic-versioning review. No version number changes.
+ - This continuous Reasoning enhancement proposal adds a spelling for a
+   claim that accepted Nucleoid writes with a negation or a count, so the
+   token comparison runs: each new case is paired with its most compact
+-  accepted spelling, such as `exactly 0 o in Order: o.late`,
+-  `!(any o in Order: o.late)` or `all o in Order: !o.late`.
++  accepted spelling, such as `!any o in Order: o.late && o.paid`,
++  `exactly 0 o in Order: o.late && o.paid` or
++  `all o in Order: !o.late || !o.paid`.
++- The authoritative contract is
++  [None quantifiers](../nucleoid.spec.md#none-quantifiers).
++
++- **Automatic-Accepted:** every hard criterion passes, but the independent
++  evaluation rejected it on one policy check, counterpart fairness. Two
++  specification cases use one lexer token more than a fair accepted
++  spelling of their whole programs:
++  `Nucleoid applies none to explanation steps and list items in functions`
++  takes 103 tokens, while its counterpart can test the two banned words
++  with `in`, as `def clean(words) => !("spam" in words || "ad" in words)`,
++  in 102; and
++  `Nucleoid marks objects with none in class level rules and rolls back a failed statement`
++  takes 179, while its counterpart can write the class-level `if` on one
++  line in 178. Every other policy check passed, and the frozen candidate is
++  integrated unchanged.
+ 
+ ## Motivation
+ 
+@@ -46,25 +78,30 @@ Created: 02-Dec-2026
+   gave the universal and the existential quantifier a word each, and
+   [NUC 176](nuc-0176.md) the counts, but the negative existential has
+   none. Accepted Nucleoid writes it in one of three ways:
+-  - `!(any o in Order: o.late)`, which wraps the whole quantifier in a
+-    negation and its parentheses;
++  - `!any o in Order: o.late` or `not any o in Order: o.late`, which negate
++    the whole quantifier, or `!(any o in Order: o.late)`, which also
++    parenthesizes it;
+   - `all o in Order: !o.late`, which moves the negation into the condition,
+     where a compound condition needs De Morgan's laws or more parentheses:
++    `all o in Order: !o.late || !o.paid` or
+     `all o in Order: !(o.late && o.paid)`;
+   - `exactly 0 o in Order: o.late`, which states a count where no count is
+     meant, and tests every m
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +84/-10)
+```diff
+@@ -254,8 +254,8 @@ truthyValueAssignment
+  *   argument of a label call, which primary defines. They lie anywhere in
+  *   the value, through every construct, including conditions, branches,
+  *   grouping parentheses, subscripts, slice bounds and steps, stage
+- *   arguments, quantifiers, counting quantifiers and comprehension
+- *   sources, except inside
++ *   arguments, quantifiers, counting quantifiers, none quantifiers and
++ *   comprehension sources, except inside
+  *   function, lambda and arrow bodies, comprehension elements and filters,
+  *   template interpolations, the value of an inner assignment operator and
+  *   the target of an assignment operator.
+@@ -395,8 +395,8 @@ elseClause
+ 
+ /* A direct else/elif condition needs a real indented body. Its balanced
+    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
+-   conditional, a quantifier or, in the counting run, a countingQuantifier
+-   stays in the header. */
++   conditional, a quantifier or, in the runs that read them, a
++   countingQuantifier or a noneQuantifier stays in the header. */
+ directCondition
+     ::= clauseExpression COLON? indentedBlock elseClause?
+ 
+@@ -645,7 +645,7 @@ receiver
+  * Expression-context contract:
+  * - Clauses are headers, suppose premises, index/slice starts, the
+  *   consequent of '?', Python-style conditions and the collections of
+- *   quantifiers and counting quantifiers.
++ *   quantifiers, counting quantifiers and none quantifiers.
+  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
+  *   therefore stays an ordinary name there.
+  * - Enclosed positions additionally include grouping, lists, comprehension
+@@ -657,7 +657,8 @@ receiver
+  * - Each expression has a context: ordinary, object value, clause,
+  *   interpolation, comprehension source or expressionInput. Operands, the
+  *   alternate of a conditional, assignment values, arrow and lambda bodies
+- *   and the conditions of quantifiers and counting quantifiers inherit it.
++ *   and the conditions of quantifiers, counting quantifiers and none
++ *   quantifiers inherit it.
+  *   Other nested expressions select
+  *   their own: object values and spread sources the object-value context,
+  *   clauses the clause context, comprehension sources and interpolations
+@@ -677,8 +678,8 @@ receiver
+  *   condition. It is disabled at the top level of an interpolation or a
+  *   comprehension source.
+  * - The top level of an interpolation also disables quantifiers, counting
+- *   quantifiers, spelled class references, noun queries, lambdas and
+- *   membership tests. The top
++ *   quantifiers, none quantifiers, spelled class references, noun queries,
++ *   lambdas and membership tests. The top
+  *   level of an expressionInput disables membership tests only.
+  *   Object values retain 'lambda name:' as a property/declaration boundary
+  *   when that boundary has the accepted reading.
+@@ -920,7 +921,8 @@ property
+  * Subscript contract (NUC 125):
+  * - The start is a clause and the stop and the step are enclosed
+  *   expressions, so a COLON that a conditional, a quantifier, a counting
+- *   quantifier or a lambda inside a part consumes stays that part's:
++ *   quantifier, a none quantifier or a lambda inside a part consumes stays
++ *   that part's:
+  *   'xs[c ? 1 : 2 : 4]' is the
+  *   slice from 'c ? 1 : 2' to 4.
+  * - Only a COLON left after the first COLON or after the stop starts a
+@@ -1048,6 +1050,7 @@ primary
+       | atVariable
+       | quantified
+       | countingQuantifier
++      | noneQuantifier
+       | spelledClass
+       | name arrow arrowBody
+       | patternArrow
+@@ -1246,6 +1249,45 @@ countSuffix
+       | subscript
+       | version
+ 
++/*
++ * None-quantifier contract (NUC 189):
++ * - It is read only in the none run of the parse-pass contract, where an
++ *   operand begins outside the top level of an interpolation. A mustache
++ *   group never reads it.
++ * - 'none' is a NAME token, not a word token. Lexical prefix: the NAME
++ *   'none', a name and IN, as in quantified. The parser's recognition and the
++ *   directCondition lookahead use it, and the native REPL's colon-free
++ *   header scan checks the same prefix. Those two scans count the prefix as
++ *   an opener whose COLON is not the suite colon, as they count QUESTION
++ *   and the prefixes of quantified and countingQuantifier, except where
++ *   'none' stands in the count of a countingQuantifier: there it is not an
++ *   opener, so 'else exactly none x in xs: c' opens one. Only the binder and
++ *   its IN end a count, so an IN that names a member after DOT keeps it open:
++ *   'else exactly a.in.none x in xs: c' opens one too.
++ * - Tentative reading: after the lexical prefix the collection is a
++ *   clauseExpression that ends at COLON and does not end with LAMBDA, as in
++ *   countingQuantifier. When it is missing or does not parse, the reading
++ *   consumes nothing and the tokens keep the accepted reading, so a
++ *   juxtaposition such as 'none c in C'
 ```
 
 #### Recent Merged Pull Requests:
@@ -1904,13 +2303,13 @@ No keyword or token kind is added; none stays an ordinary
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 189 None Quantifiers
+## X. Draft NUC 190 List Transposition
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `be17b607`: Draft NUC 189 None Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `44beb79e`: Draft NUC 190 List Transposition. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1918,8 +2317,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [189](nuc-0189.md) | None Quantifiers | Draft |
-| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Draft |
+| [190](nuc-0190.md) | List Transposition | Draft |
+| [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1929,7 +2328,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `be17b607` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `44beb79e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

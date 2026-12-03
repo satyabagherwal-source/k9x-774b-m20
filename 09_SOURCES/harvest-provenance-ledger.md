@@ -15642,3 +15642,8 @@ Every entry in this ledger must capture:
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `10d324b3` | Multi-dimensional audit evidence | 2026-12-03T09:05:54.613Z |
 | `learn-github-parcel-bundler-parcel` | `https://github.com/parcel-bundler/parcel` | `8965c1fd` | Multi-dimensional audit evidence | 2026-12-03T09:05:57.739Z |
 | `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `a7791cd4` | Multi-dimensional audit evidence | 2026-12-03T09:06:00.769Z |
+| `learn-github-keyboardkit-keyboardkit` | `https://github.com/KeyboardKit/KeyboardKit` | `192a9617` | Multi-dimensional audit evidence | 2026-12-03T09:17:47.242Z |
+| `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `f11b4395` | Multi-dimensional audit evidence | 2026-12-03T09:17:49.753Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `d19b14ce` | Multi-dimensional audit evidence | 2026-12-03T09:17:51.517Z |
+| `learn-github-tanstack-router` | `https://github.com/TanStack/router` | `7d3d3cac` | Multi-dimensional audit evidence | 2026-12-03T09:17:52.829Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `44beb79e` | Multi-dimensional audit evidence | 2026-12-03T09:17:57.227Z |
