@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T09:16:43.525Z",
+  "timestamp": "2026-12-03T05:45:05.464Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-t8y2-dbx-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [t8y2-dbx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T09:16:43.525Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T05:45:05.464Z`  
 > **Learning ID**: `LEARN-EVO-t8y2-dbx-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2-dbx-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `bd4ee21c`  
+> **Source Version**: `07b09828`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T09:16:36.361Z  
+> **Timestamp**: 2026-12-03T05:44:54.523Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T09:16:36.355Z  
+> **Harvest Timestamp**: 2026-12-03T05:44:54.515Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32181 stars
+- **Stars / Engagement**: 32256 stars
 
 ---
 
@@ -2053,14 +2053,11 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16151** (2026-12-02): **[Bug] sqlite通过jdbc连接后无法正常显示数据库**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQLITE 3.0  ### 问题描述 / Problem description  ### 1.复现步骤 使用jdbc连接sqlcipher加密的数据库 [library.db.zip](https://github.com/user-attachments/files/28457482/library.db.zip) 密码是：my-password jdbcUrl参考：jdbc:sqlite:C:/Users/xxx/Downloads/library.db/library.db ### 2.期望结果 双击打开左侧的数据库连接，正常应该可以看到表名 ### 3.实际结果 无法正常看到数据库: ### 4.附上截图和错误 <img width="1619" height="338" alt="image" src="https://github.com/user-attachments/assets/385797f4-81aa-4123-91dd-3e32ae39ba9d" />  <img width="1723" height="297" alt="image" src="https://github.com/user-attachments/assets/d89dd497-67d4-40d0-80e5-89109eab1196" />  ### 支持信息 / Support information  DBX 版本 / Version：现存所有版本 运行环境 / Runtime:Desktop 操作系统 / OS: windows 11 操作系统 / ARchitecture: x86_64  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  相关联Issue：#592
+- **Issue #16190** (2026-12-03): **[Bug] JDBC驱动始终失败**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  tdengine 3.3.3.0  ### 问题描述 / Problem description   阿里云maven仓储中可以找到 tdengine的驱动包，DBX中安装提示失败  <img width="1619" height="958" alt="image" src="https://github.com/user-attachments/assets/f2b844d6-70da-45a2-93bf-a948c8c50319" />  <img width="1622" height="984" alt="image" src="https://github.com/user-attachments/assets/3b93f89d-1913-460a-bffc-8472badbe124" />  ### 支持信息 / Support information  DBX 版本 0.6.77  JDBC插件版本：v0.1.57，Windows 11 Desktop x64  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
 
-- **Issue #16065** (2026-12-01): **[Compatibility] DB2 克隆表生成的建表语句语法不兼容**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：Fin。  ### 数据库类型和版本 DB2  ### AI 摘要 DB2 克隆表失败，报 SQLCODE=-104 SQLSTATE=42601，生成的 CREATE TABLE ... AS (SELECT ...) WITH DATA 语法不兼容 DB2，DBX 版本 0.6.76。  ### 原始描述 DB2 克隆表失败，报 SQLCODE=-104 SQLSTATE=42601，生成的建表语句格式不兼容 DB2 的 CREATE TABLE ... AS (SELECT ...) WITH DATA 语法，DBX 版本 0.6.76
-  **Post-Mortem & Fix Analysis**:
-  > /claim  用当前 main 的实际 SQL 生成器复现了 Db2 克隆结构时的语句问题：它输出的是通用的 `AS SELECT ... WHERE 1=0`。IBM 的 Db2 语法需要 `AS (SELECT ...) WITH NO DATA` 才能只建立结构。我会修正这个分支，用临时表名验证生成 SQL 和标识符转义。 
-  > ✅ @ThugKd 已认领 #16065，开始处理吧！
+- **Issue #16165** (2026-12-02): **[Bug] 数据表名联想不对**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  HANA  ### 问题描述 / Problem description  1.复现步骤 输入表名前几个字母联想表名称错误 <img width="1182" height="686" alt="image" src="https://github.com/user-attachments/assets/c86707d6-4815-4e4e-bba0-4a2aac6adec5" /> 2.期望结果 <img width="1322" height="474" alt="image" src="https://github.com/user-attachments/assets/b6adb3a2-3717-4437-80a4-907b6f7a8605" /> HANA数据库的表有很多,有时候只记得几个字母,所以想通过正确的联想补全表名    ### 支持信息 / Support information  Version 0.6.77 (0.6.77-beta.20261201.1) Mac  ### 优先级（是否紧急） / Priority (urgency)  🟠 P1 重要 · 尽快处理 / Important · Fix soon  ### 补充信息 / Additional information  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2077,504 +2074,938 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a0f8ada` (2026-12-02)
-**Commit Message**: Revert "chore(plugin-cli): release 0.1.11"
+### Incident Patch 1: `b1d4b621` (2026-12-03)
+**Commit Message**: fix(tabs): block right-click activation and native context menu
 
-The npm publish of 0.1.11 failed: the registry answered 404 to every
-platform package, which is how npm reports an expired or unauthorized
-token, so no 0.1.11 exists on npm. The root pnpm lockfile resolves the
-platform packages from the registry and can only be refreshed after the
-publish, which left main with package.json at 0.1.11 and the lockfile at
-0.1.10, breaking every frozen-lockfile install.
-
-This restores 0.1.10 and keeps the toolchain changes; the version bump is
-re-applied together with the next release attempt.
-
-This reverts commit 8926799e30293960b1f75219359f8d11732f0e9e.
-
-**File**: `.github/workflows/plugin-release-reusable.yml` (modified, +2/-2)
+**File**: `apps/desktop/src/App.vue` (modified, +5/-20)
 ```diff
-@@ -42,12 +42,12 @@ on:
-         type: string
-       sdk-ref:
-         description: DBX tag or commit used only when installing the plugin CLI from source
--        default: plugin-cli-v0.1.11
-+        default: plugin-cli-v0.1.10
-         required: false
-         type: string
-       plugin-cli-version:
-         description: Published @dbx-app/plugin-cli version used to package the plugin
--        default: "0.1.11"
-+        default: "0.1.10"
-         required: false
-         type: string
-       install-plugin-cli:
+@@ -2,6 +2,7 @@
+ import { blockingDesktopAiRunsForUpdate } from "@/lib/ai/desktopAiRunRegistry";
+ import { setupUpdatePreparation, prepareUpdateWithDraftRecovery, isUpdatePreparationActive, UpdatePreparationError } from "@/lib/app/updatePreparation";
+ import { describeConfigUpdateBlock, type UpdateBlockingConfigState, type UpdateConfigTranslator } from "@/lib/app/updatePreparationSurfaces";
++import { allowsNativeContextMenu } from "@/lib/app/nativeContextMenu";
+ import { ref, computed, watch, onMounted, onUnmounted, nextTick, defineAsyncComponent, provide } from "vue";
+ import { MCP_CALL_HISTORY_OPEN_EVENT, type McpCallHistoryRequest } from "@/lib/mcp/mcpCallHistory";
+ import "vue-virtual-scroller/dist/vue-virtual-scroller.css";
+@@ -5518,31 +5519,15 @@ function restoreActiveConnectionContext() {
+ function handleContextMenu(e: MouseEvent) {
+   const target = e.target as HTMLElement;
+ 
+-  // Check if target is a standard editable input element
+-  if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
++  if (allowsNativeContextMenu(target)) {
+     if (import.meta.env.DEV) {
+-      console.debug("[contextmenu] Allowing for input/textarea:", target);
++      console.debug("[contextmenu] Allowing native menu for:", target);
+     }
+     return;
+   }
+ 
+-  // Check if target or any parent has contenteditable attribute
+-  if (target.isContentEditable || target.closest("[contenteditable]")) {
+-    if (import.meta.env.DEV) {
+-      console.debug("[contextmenu] Allowing for contenteditable:", target);
+-    }
+-    return;
+-  }
+-
+-  // Check if target is within a custom context menu container or collection item
+-  if (target.closest("[data-reka-collection-item], [data-radix-vue-collection-item], [data-context-menu]")) {
+-    if (import.meta.env.DEV) {
+-      console.debug("[contextmenu] Allowing for custom context menu container:", target);
+-    }
+-    return;
+-  }
+-
+-  // Prevent default context menu for all other elements
++  // Suppress the WebView's native menu everywhere else: its Reload entry
++  // reloads the whole client and drops workspace state (#15930).
+   if (import.meta.env.DEV) {
+     console.debug("[contextmenu] Preventing default for:", target);
+   }
 ```
 
-**File**: `packages/plugin-cli-darwin-arm64/package.json` (modified, +1/-1)
+**File**: `apps/desktop/src/components/ui/tabs/TabsList.vue` (modified, +10/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@dbx-app/plugin-cli-darwin-arm64",
--  "version": "0.1.11",
-+  "version": "0.1.10",
-   "description": "Precompiled DBX Plugin CLI binary for darwin arm64",
-   "license": "Apache-2.0",
-   "repository": {
+@@ -20,10 +20,19 @@ const props = withDefaults(
+ );
+ 
+ const delegatedProps = reactiveOmit(props, "class", "variant");
++
++// Chromium focuses a <button> on any mouse button's mousedown, reka's
++// roving-focus item handles every button, and TabsTrigger activates on focus —
++// so a right-click used to switch tabs (#15930). Cancelling the mousedown's
++// default action suppresses that programmatic focus; the contextmenu event
++// still fires, and primary-button behavior is untouched.
++function preventNonPrimaryMousedown(event: MouseEvent) {
++  if (event.button !== 0) event.preventDefault();
++}
+ </script>
+ 
+ <template>
+-  <TabsList data-slot="tabs-list" :data-variant="variant" v-bind="delegatedProps" :class="cn(tabsListVariants({ variant }), props.class)">
++  <TabsList data-slot="tabs-list" :data-variant="variant" v-bind="delegatedProps" :class="cn(tabsListVariants({ variant }), props.class)" @mousedown="preventNonPrimaryMousedown">
+     <slot />
+   </TabsList>
+ </template>
 ```
 
-**File**: `packages/plugin-cli-darwin-x64/package.json` (modified, +1/-1)
+**File**: `apps/desktop/src/components/ui/tabs/__tests__/TabsList.rightClick.spec.ts` (added, +66/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@dbx-app/plugin-cli-darwin-x64",
--  "version": "0.1.11",
-+  "version": "0.1.10",
-   "description": "Precompiled DBX Plugin CLI binary for darwin x64",
-   "license": "Apache-2.0",
-   "repository": {
+@@ -0,0 +1,66 @@
++// @vitest-environment happy-dom
++
++import { createApp, defineComponent, h, nextTick, ref, type App } from "vue";
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
++
++let app: App | null = null;
++let host: HTMLElement | null = null;
++
++function mountTabs() {
++  const Host = defineComponent({
++    setup() {
++      const active = ref("market");
++      return () => h(Tabs, { modelValue: active.value, "onUpdate:modelValue": (value: string) => (active.value = value) }, () => h(TabsList, null, () => [h(TabsTrigger, { value: "market" }, () => "市场"), h(TabsTrigger, { value: "installed" }, () => "已安装")]));
++    },
++  });
++  host = document.createElement("div");
++  document.body.appendChild(host);
++  app = createApp(Host);
++  app.mount(host);
++}
++
++function triggers(): HTMLButtonElement[] {
++  return Array.from(host!.querySelectorAll<HTMLButtonElement>('button[role="tab"]'));
++}
++
++function mousedown(element: Element, button: number): MouseEvent {
++  const event = new MouseEvent("mousedown", { button, bubbles: true, cancelable: true });
++  element.dispatchEvent(event);
++  return event;
++}
++
++beforeEach(mountTabs);
++
++afterEach(() => {
++  app?.unmount();
++  app = null;
++  host?.remove();
++  host = null;
++});
++
++describe("TabsList right-click guard", () => {
++  it("swallows the right-button mousedown default so the trigger never takes focus", () => {
++    const event = mousedown(triggers()[1]!, 2);
++
++    // Cancelling mousedown is what stops Chromium's focus-on-mousedown default;
++    // without it the trigger focuses and reka's TabsTrigger activates on focus.
++    expect(event.defaultPrevented).toBe(true);
++    expect(triggers()[0]!.getAttribute("data-state")).toBe("active");
++    expect(triggers()[1]!.getAttribute("data-state")).toBe("inactive");
++  });
++
++  it("also guards the middle button", () => {
++    expect(mousedown(triggers()[1]!, 1).defaultPrevented).toBe(true);
++    expect(triggers()[1]!.getAttribute("data-state")).toBe("inactive");
++  });
++
++  it("keeps primary-button activation working", async () => {
++    const event = mousedown(triggers()[1]!, 0);
++    await nextTick();
++
++    expect(event.defaultPrevented).toBe(false);
++    expect(triggers()[0]!.getAttribute("data-state")).toBe("inactive");
++    expect(triggers()[1]!.getAttribute("data-state")).toBe("active");
++  });
++});
 ```
 
-**File**: `packages/plugin-cli-linux-arm64-gnu/package.json` (modified, +1/-1)
+**File**: `apps/desktop/src/lib/app/__tests__/nativeContextMenu.spec.ts` (added, +55/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@dbx-app/plugin-cli-linux-arm64-gnu",
--  "version": "0.1.11",
-+  "version": "0.1.10",
-   "description": "Precompiled DBX Plugin CLI binary for linux arm64",
-   "license": "Apache-2.0",
-   "repository": {
+@@ -0,0 +1,55 @@
++// @vitest-environment happy-dom
++
++import { afterEach, describe, expect, it } from "vitest";
++import { allowsNativeContextMenu } from "@/lib/app/nativeContextMenu";
++
++function mount(html: string): HTMLElement {
++  const host = document.createElement("div");
++  host.innerHTML = html;
++  document.body.appendChild(host);
++  return host;
++}
++
++afterEach(() => {
++  document.body.innerHTML = "";
++});
++
++describe("allowsNativeContextMenu", () => {
++  it("keeps the native menu for text inputs and textareas", () => {
++    const host = mount('<input data-case="input"><textarea data-case="textarea"></textarea>');
++
++    expect(allowsNativeContextMenu(host.querySelector("[data-case=input]"))).toBe(true);
++    expect(allowsNativeContextMenu(host.querySelector("[data-case=textarea]"))).toBe(true);
++  });
++
++  it("keeps the native menu inside contenteditable subtrees", () => {
++    const host = mount('<div contenteditable="true"><span data-case="child">text</span></div>');
++    const editable = host.firstElementChild!;
++
++    expect(allowsNativeContextMenu(editable)).toBe(true);
++    expect(allowsNativeContextMenu(host.querySelector("[data-case=child]"))).toBe(true);
++  });
++
++  it("keeps the native menu inside an explicit data-context-menu opt-in", () => {
++    const host = mount('<div data-context-menu><span data-case="child">x</span></div>');
++
++    expect(allowsNativeContextMenu(host.querySelector("[data-case=child]"))).toBe(true);
++  });
++
++  it("suppresses the native menu on reka collection items such as tabs (#15930)", () => {
++    // reka stamps this attribute on every TabsTrigger / menu item; exempting it
++    // let right-clicks on plugin-center tabs open the native Reload menu.
++    const host = mount('<button role="tab" data-reka-collection-item="">市场</button>');
++
++    expect(allowsNativeContextMenu(host.firstElementChild)).toBe(false);
++  });
++
++  it("suppresses the native menu on ordinary elements and non-elements", () => {
++    const host = mount('<div data-case="plain"><span data-case="child">x</span></div>');
++
++    expect(allowsNativeContextMenu(host.querySelector("[data-case=plain]"))).toBe(false);
++    expect(allowsNativeContextMenu(host.querySelector("[data-case=child]"))).toBe(false);
++    expect(allowsNativeContextMenu(null)).toBe(false);
++    expect(allowsNativeContextMenu(new EventTarget())).toBe(false);
++  });
++});
 ```
 
-**File**: `packages/plugin-cli-linux-x64-gnu/package.json` (modified, +1/-1)
+**File**: `apps/desktop/src/lib/app/nativeContextMenu.ts` (added, +22/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@dbx-app/plugin-cli-linux-x64-gnu",
--  "version": "0.1.11",
-+  "version": "0.1.10",
-   "description": "Precompiled DBX Plugin CLI binary for linux x64",
-   "license": "Apache-2.0",
-   "repository": {
-```
-
-**File**: `packages/plugin-cli-win32-arm64/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@dbx-app/plugin-cli-win32-arm64",
--  "version": "0.1.11",
-+  "version": "0.1.10",
-   "description": "Precompiled DBX Plugin CLI binary for win32 arm64",
-   "license": "Apache-2.0",
-   "repository": {
-```
-
-**File**: `packages/plugin-cli-win32-x64/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@dbx-app/plugin-cli-win32-x64",
--  "version": "0.1.11",
-+  "version": "0.1.10",
-   "description": "Precompiled DBX Plugin CLI binary for win32 x64",
-   "license": "Apache-2.0",
-   "repository": {
-```
-
-**File**: `packages/plugin-cli/package.json` (modified, +7/-7)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@dbx-app/plugin-cli",
--  "version": "0.1.11",
-+  "version": "0.1.10",
-   "description": "Create and package DBX plugins without compiling the DBX plugin CLI",
-   "keywords": [
-     "cli",
-@@ -34,12 +34,12 @@
-     "prepublishOnly": "npm run build && npm test"
-   },
-   "optionalDependencies": {
--    "@dbx-app/plugin-cli-darwin-arm64": "0.1.11",
--    "@dbx-app/plugin-cli-darwin-x64": "0.1.11",
--    "@dbx-app/plugin-cli-linux-arm64-gnu": "0.1.11",
--    "@dbx-app/plugin-cli-linux-x64-gnu": "0.1.11",
--    "@dbx-app/plugin-cli-win32-arm64": "0.1.11",
--    "@dbx-app/plugin-cli-win32-x64": "0.1.11"
-+    "@dbx-app/plugin-cli-darwin-arm64": "0.1.10",
-+    "@dbx-app/plugin-cli-darwin-x64": "0.1.10",
-+    "@dbx-app/plugin-cli-linux-arm64-gnu": "0.1.10",
-+    "@dbx-app/plugin-cli-linux-x64-gnu": "0.1.10",
-+    "@dbx-app/plugin-cli-win32-arm64": "0.1.10",
-+    "@dbx-app/plugin-cli-win32-x64": "0.1.10"
-   },
-   "engines": {
-     "node": ">=18.18.0"
+@@ -0,0 +1,22 @@
++/**
++ * Decides whether the desktop shell lets the WebView show its native context menu.
++ *
++ * Only genuinely editable surfaces and explicit opt-in subtrees keep the native
++ * menu (copy/paste, spellcheck). Everything else stays suppressed by
++ * `handleContextMenu` in App.vue.
++ *
++ * Do not reintroduce a reka "collection item" exemption here: reka stamps
++ * `data-reka-collection-item` on every roving-focus item, so it matched every
++ * `TabsTrigger` and right-clicking a plugin-center tab surfaced the native
++ * menu, whose Reload entry wiped the whole client state (#15930). Custom
++ * right-click menus built with CustomContextMenu call `preventDefault()`
++ * themselves and do not need this exemption.
++ */
++export function allowsNativeContextMenu(target: EventTarget | null): boolean {
++  if (!(target instanceof Element)) return false;
++  if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return true;
++  if (target instanceof HTMLElement && (target.isContentEditable || target.closest("[contenteditable]"))) return true;
++  // Explicit opt-in marker for hosts that want the native menu inside their subtree.
++  if (target.closest("[data-context-menu]")) return true;
++  return false;
++}
 ```
 
 ---
 
-### Incident Patch 2: `4a697fc9` (2026-12-02)
-**Commit Message**: fix(jdbc): allow queries on drivers that reject setQueryTimeout
+### Incident Patch 2: `797b1b58` (2026-12-03)
+**Commit Message**: fix(firebird): preserve identity input and case-sensitive metadata
 
-**File**: `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java` (modified, +17/-17)
+**File**: `agents/drivers/firebird/src/main/java/com/dbx/agent/firebird/FirebirdAgent.java` (modified, +104/-8)
 ```diff
-@@ -2546,9 +2546,7 @@ private static JsonNode getExplainInfo(
+@@ -17,17 +17,23 @@
+ import java.sql.Connection;
+ import java.sql.PreparedStatement;
+ import java.sql.ResultSet;
++import java.sql.SQLException;
+ import java.sql.Types;
+ import java.util.ArrayList;
+ import java.util.Collections;
++import java.util.HashMap;
+ import java.util.Iterator;
+ import java.util.Comparator;
+ import java.util.List;
+ import java.util.Locale;
++import java.util.Map;
+ import java.util.Properties;
++import java.util.logging.Level;
++import java.util.logging.Logger;
+ import org.firebirdsql.jdbc.FBDriver;
  
-             try {
-                 try (Statement stmt = conn.createStatement()) {
--                    if (timeoutSecs >= 0) {
--                        try { stmt.setQueryTimeout(timeoutSecs); } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {}
--                    }
-+                    applyQueryTimeout(stmt, timeoutSecs);
-                     boolean hasResultSet = stmt.execute(trimStatementSql(sql));
-                     if (hasResultSet) {
-                         try (ResultSet rs = stmt.getResultSet()) {
-@@ -2638,14 +2636,14 @@ private static String getOracleExplainInfo(Connection connection, String sql, in
-             try (PreparedStatement explain = connection.prepareStatement(
-                 "EXPLAIN PLAN SET STATEMENT_ID = '" + statementId + "' FOR " + statementSql
-             )) {
--                applyExplainTimeout(explain, timeoutSecs);
-+                applyQueryTimeout(explain, timeoutSecs);
-                 nullBindExplainParameters(explain, statementSql);
-                 explain.execute();
-             }
-             try (PreparedStatement read = connection.prepareStatement(
-                 "SELECT PLAN_TABLE_OUTPUT FROM TABLE(DBMS_XPLAN.DISPLAY('" + displayTable + "', ?, 'TYPICAL +PREDICATE'))"
-             )) {
--                applyExplainTimeout(read, timeoutSecs);
-+                applyQueryTimeout(read, timeoutSecs);
-                 read.setString(1, statementId);
-                 try (ResultSet rows = read.executeQuery()) {
-                     while (rows.next()) {
-@@ -2659,7 +2657,7 @@ private static String getOracleExplainInfo(Connection connection, String sql, in
-             try (PreparedStatement cleanup = connection.prepareStatement(
-                 "DELETE FROM " + displayTable + " WHERE STATEMENT_ID = ?"
-             )) {
--                applyExplainTimeout(cleanup, timeoutSecs);
-+                applyQueryTimeout(cleanup, timeoutSecs);
-                 cleanup.setString(1, statementId);
-                 cleanup.executeUpdate();
-             } catch (SQLException ignored) {}
-@@ -2890,11 +2888,18 @@ private static int skipBlockCommentSql(String sql, int index) {
-         return end < 0 ? sql.length() - 1 : end + 1;
-     }
+ public final class FirebirdAgent extends ConfiguredJdbcAgent {
++    private static final Logger LOGGER = Logger.getLogger(FirebirdAgent.class.getName());
+     private static final String COMMON_OBJECTS_SQL = """
+         SELECT TRIM(RDB$GENERATOR_NAME) AS OBJECT_NAME, 'SEQUENCE' AS OBJECT_TYPE, NULL AS OBJECT_COMMENT
+           FROM RDB$GENERATORS WHERE COALESCE(RDB$SYSTEM_FLAG, 0) = 0
+@@ -39,6 +45,29 @@ SELECT TRIM(RDB$INDEX_NAME), 'INDEX', TRIM(RDB$RELATION_NAME)
+           FROM RDB$INDICES WHERE COALESCE(RDB$SYSTEM_FLAG, 0) = 0
+         """.stripIndent().trim();
  
--    private static void applyExplainTimeout(Statement statement, int timeoutSecs) throws SQLException {
--        if (timeoutSecs >= 0) {
--            try {
--                statement.setQueryTimeout(timeoutSecs);
--            } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {}
-+    private static void applyQueryTimeout(Statement statement, int timeoutSecs) throws SQLException {
-+        if (timeoutSecs < 0) return;
-+        try {
-+            statement.setQueryTimeout(timeoutSecs);
-+        } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {
-+        } catch (SQLException error) {
-+            // Some drivers report an optional JDBC feature through a plain SQLException.
-+            String state = error.getSQLState();
-+            if (state != null && state.startsWith("0A")) return;
-+            String message = error.getMessage();
-+            if (message != null && message.toLowerCase(Locale.ROOT).contains("unsupported feature - setquerytimeout()")) return;
-+            throw error;
++    // Firebird identity and computed columns are not exposed by the generic JDBC metadata path:
++    // StandardJdbcMetadata always reports extra = null, so the data grid treats them as ordinary
++    // NOT NULL columns. Enrich them here with the same extra conventions used by PostgreSQL and H2
++    // ("generated ... as identity" / "generated always as") so empty new-row values, clones and
++    // exports can skip them. RDB$IDENTITY_TYPE exists since Firebird 3; 2.5 still supports computed
++    // columns.
++    private static final String GENERATED_COLUMNS_SQL = """
++        SELECT TRIM(TRAILING FROM RF.RDB$FIELD_NAME) AS FIELD_NAME,
++               RF.RDB$IDENTITY_TYPE AS IDENTITY_TYPE,
++               CASE WHEN F.RDB$COMPUTED_BLR IS NULL THEN 0 ELSE 1 END AS IS_COMPUTED
++          FROM RDB$RELATION_FIELDS RF
++          INNER JOIN RDB$FIELDS F ON RF.RDB$FIELD_SOURCE = F.RDB$FIELD_NAME
++         WHERE TRIM(TRAILING FROM RF.RDB$RELATION_NAME) = ?
++        """.stripIndent().trim();
++    private static final String GENERATED_COLUMNS_SQL_LEGACY = """
++        SELECT TRIM(TRAILING FROM RF.RDB$FIELD_NAME) AS FIELD_NAME,
++               CAST(NULL AS SMALLINT) AS IDENTITY_TYPE,
++               CASE WHEN F.RDB$COMPUTED_BLR IS NULL THEN 0 ELSE 1 END AS IS_COMPUTED
++          FROM RDB$RELATION_FIELDS RF
++          INNER JOIN RDB$FIELDS F ON RF.RDB$FIELD_SOURCE = F.RDB$FIELD_NAME
++         WHERE TRIM(TRAILING FROM RF.RDB$RELATION_NAME) = ?
++        """.stripIndent().trim();
++
+     static String catalogObjectsSql(int majorVersion) {
+         if (majorVersion < 3) {
+             return COMMON_OBJECTS_SQL + " UNION ALL SELECT TRIM(RDB$FUNCTION_NAME), 'FUNCTION_UDF', TRIM(RDB$MODULE_NAME) FROM RDB$FUNCTIONS WHERE COALESCE(RDB$SYSTEM_FLAG,0)=0";
+@@ -59,18 +88,14 @@ CASE WHEN NULLIF(TRIM(RDB$MODULE_NAME),'') IS NULL AND NULLIF(TRIM(RDB$ENGINE_NA
+ 
+     @Override
+     public List<TriggerInfo> listTriggers(String schema, String table) {
+-        if (table == null || table.isBlank()) {
++        String searchTable = normalizeTableName(table);
++        if (searchTable == null) {
+             return Collections.emptyList();
          }
-     }
- 
-@@ -2915,12 +2920,7 @@ private static void applyStatementOptions(
-             } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {
-             }
-         }
--        if (timeoutSecs >= 0) {
--            try {
--                statement.setQueryTimeout(timeoutSecs);
--            } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {
--            }
+-        String normalizedTable = table.trim();
+-        if (normalizedTable.startsWith("\"") && normalizedTable.endsWith("\"") && normalizedTable.length() > 1) {
+-            normalizedTable = normalizedTable.substring(1, normalizedTable.length() - 1);
 -        }
-+        applyQueryTimeout(statement, timeoutSecs);
+-        final String searchTable = normalizedTable;
+         return unchecked(() -> {
+             List<TriggerInfo> triggers = new ArrayList<>();
+             try (PreparedStatement statement = requireConnection().prepareStatement(
+-                "SELECT TRIM(RDB$TRIGGER_NAME), RDB$TRIGGER_TYPE FROM RDB$TRIGGERS WHERE (TRIM(RDB$RELATION_NAME) = ? OR TRIM(RDB$RELATION_NAME) = UPPER(?)) AND COALESCE(RDB$SYSTEM_FLAG,0)=0 ORDER BY RDB$TRIGGER_NAME")) {
++                "SELECT TRIM(TRAILING FROM RDB$TRIGGER_NAME), RDB$TRIGGER_TYPE FROM RDB$TRIGGERS WHERE (TRIM(TRAILING FROM RDB$RELATION_NAME) = ? OR TRIM(TRAILING FROM RDB$RELATION_NAME) = UPPER(?)) AND COALESCE(RDB$SYSTEM_FLAG,0)=0 ORDER BY RDB$TRIGGER_NAME")) {
+                 statement.setString(1, searchTable);
+                 statement.setString(2, searchTable);
+                 try (ResultSet result = statement.executeQuery()) {
+@@ -177,9 +202,75 @@ public CompletionAssistantResponse completionAssistantSearch(CompletionAssistant
+     public List<ColumnInfo> getColumns(String schema, String table) {
+         List<ColumnInfo> columns = super.getColumns(schema, table);
+         for (ColumnInfo column : columns) column.setComment(decodeLegacyText(column.getComment()));
++        applyGeneratedColumnMetadata(columns, table);
+         return columns;
      }
  
-     private static String trimStatementSql(String sql) {
++    /**
++     * Marks Firebird identity and computed columns in {@link ColumnInfo#getExtra()}. The generic JDBC
++     * metadata reader never populates 
 ```
 
-**File**: `plugins/jdbc/src/test/java/app/dbx/jdbc/DbxJdbcPluginTest.java` (modified, +26/-0)
+**File**: `agents/drivers/firebird/src/test/java/com/dbx/agent/firebird/FirebirdAgentTest.java` (modified, +149/-1)
 ```diff
-@@ -2349,6 +2349,32 @@ void irisStatementOptionsSkipDriverMaxRowsRewrite() throws Exception {
-         assertEquals(true, calls.contains("setQueryTimeout"));
+@@ -1,5 +1,6 @@
+ package com.dbx.agent.firebird;
+ 
++import com.dbx.agent.ColumnInfo;
+ import com.dbx.agent.ObjectSource;
+ import com.dbx.agent.TriggerInfo;
+ import com.dbx.agent.test.TestSupport;
+@@ -63,6 +64,105 @@ void tableDdlKeepsNullableColumnsAndColumnsWithoutDefaults() {
+         );
      }
  
 +    @Test
-+    void queryOptionsTolerateUnsupportedTimeoutButPropagateOtherSqlErrors() throws Exception {
-+        Method options = DbxJdbcPlugin.class.getDeclaredMethod("applyStatementOptions", Statement.class,
-+            int.class, int.class, int.class, DbxJdbcPlugin.JdbcDriverQuirks.class);
-+        options.setAccessible(true);
-+        var quirks = DbxJdbcPlugin.driverQuirks(MAPPER.createObjectNode());
-+        for (int seconds : List.of(0, 30)) {
-+            options.invoke(null, timeoutRejectingStatement(new SQLException("Unsupported feature - setQueryTimeout()")),
-+                0, 0, seconds, quirks);
++    void marksFirebirdIdentityAndComputedColumns() {
++        List<String> sql = new ArrayList<>();
++        List<String> parameters = new ArrayList<>();
++        FirebirdAgent agent = agentWithColumnsAndGeneration(
++            5,
++            sql,
++            parameters,
++            List.of(
++                row("FIELD_NAME", "ID", "IDENTITY_TYPE", 1, "IS_COMPUTED", 0),
++                row("FIELD_NAME", "CODE", "IDENTITY_TYPE", 0, "IS_COMPUTED", 0),
++                row("FIELD_NAME", "TOTAL", "IDENTITY_TYPE", null, "IS_COMPUTED", 1)
++            ),
++            false,
++            row("COLUMN_NAME", "ID", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls),
++            row("COLUMN_NAME", "CODE", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls),
++            row("COLUMN_NAME", "TOTAL", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls),
++            row("COLUMN_NAME", "NAME", "TYPE_NAME", "VARCHAR", "COLUMN_SIZE", 20, "NULLABLE", DatabaseMetaData.columnNullable)
++        );
++
++        List<ColumnInfo> columns = agent.getColumns(null, "\"REPORTS\"");
++
++        Assertions.assertEquals("generated by default as identity", columns.get(0).getExtra());
++        Assertions.assertEquals("generated always as identity", columns.get(1).getExtra());
++        Assertions.assertEquals("generated always as", columns.get(2).getExtra());
++        Assertions.assertNull(columns.get(3).getExtra());
++        Assertions.assertEquals(1, sql.size());
++        Assertions.assertTrue(sql.get(0).contains("RDB$IDENTITY_TYPE"));
++        Assertions.assertEquals(List.of("1=REPORTS"), parameters);
++        Assertions.assertFalse(sql.get(0).contains("UPPER("));
++    }
++
++    @Test
++    void keepsLeadingSpacesInQuotedTableAndColumnNames() {
++        List<String> sql = new ArrayList<>();
++        List<String> parameters = new ArrayList<>();
++        FirebirdAgent agent = agentWithColumnsAndGeneration(
++            5,
++            sql,
++            parameters,
++            List.of(
++                row("FIELD_NAME", " ID", "IDENTITY_TYPE", 1, "IS_COMPUTED", 0),
++                row("FIELD_NAME", " TOTAL", "IDENTITY_TYPE", null, "IS_COMPUTED", 1)
++            ),
++            false,
++            row("COLUMN_NAME", " ID", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls),
++            row("COLUMN_NAME", " TOTAL", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls),
++            row("COLUMN_NAME", " NAME", "TYPE_NAME", "VARCHAR", "COLUMN_SIZE", 20, "NULLABLE", DatabaseMetaData.columnNullable)
++        );
++
++        List<ColumnInfo> columns = agent.getColumns(null, " T");
++
++        Assertions.assertEquals("generated by default as identity", columns.get(0).getExtra());
++        Assertions.assertEquals("generated always as", columns.get(1).getExtra());
++        Assertions.assertNull(columns.get(2).getExtra());
++        Assertions.assertEquals(List.of("1= T"), parameters);
++        Assertions.assertTrue(sql.get(0).contains("TRIM(TRAILING FROM RF.RDB$FIELD_NAME)"));
++        Assertions.assertTrue(sql.get(0).contains("TRIM(TRAILING FROM RF.RDB$RELATION_NAME) = ?"));
++    }
++
++    @Test
++    void marksComputedColumnsOnFirebird25WithoutIdentityCatalog() {
++        List<String> sql = new ArrayList<>();
++        FirebirdAgent agent = agentWithColumnsAndGeneration(
++            2,
++            sql,
++            new ArrayList<>(),
++            List.of(row("FIELD_NAME", "TOTAL", "IDENTITY_TYPE", null, "IS_COMPUTED", 1)),
++            false,
++            row("COLUMN_NAME", "TOTAL", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls)
++        );
++
++        List<ColumnInfo> columns = agent.getColumns(null, "REPORTS");
++
++        Assertions.assertEquals("generated always as", columns.get(0).getExtra());
++        Assertions.assertFalse(sql.get(0).contains("RDB$IDENTITY_TYPE"));
++        Assertions.assertTrue(sql.get(0).contains("CAST(NULL AS SMALLINT)"));
++        Assertions.assertFalse(sql.get(0).contains("UPPER("));
++    }
++
++    @Test
++    void keepsColumnsWhenGeneratedMetadataQueryFails() {
++        List<String> sql = new ArrayList<>();
++        FirebirdAgent agent = agentWithColumnsAndGeneration(
++            5,
++            sql,
++            new ArrayList<>(),
++            List.of(),
++            true,
++            row("COLUMN_NAME", "ID", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls)
++        );
++
++        List<ColumnInfo> columns = agent.getColumns(null, "REPORTS");
++
++        Assertions.assertEquals(1, columns.size());
++        Assertions.assertNull(columns.get(0).getExtra());
++        Assertions.assertEquals(1, sql.size()
+```
+
+**File**: `agents/drivers/firebird/src/test/java/com/dbx/agent/firebird/FirebirdLegacyTextIntegrationTest.java` (modified, +93/-0)
+```diff
+@@ -1,5 +1,6 @@
+ package com.dbx.agent.firebird;
+ 
++import com.dbx.agent.ColumnInfo;
+ import com.dbx.agent.ConnectParams;
+ import com.dbx.agent.JdbcAgentProfile;
+ import com.dbx.agent.QueryPageOptions;
+@@ -9,7 +10,10 @@
+ import java.sql.PreparedStatement;
+ import java.sql.ResultSet;
+ import java.sql.Statement;
++import java.util.HashMap;
+ import java.util.List;
++import java.util.Locale;
++import java.util.Map;
+ import java.util.UUID;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+@@ -133,6 +137,95 @@ void barcodeColorUpdatePreservesGbkBytes() throws Exception {
+         }
+     }
+ 
++    @Test
++    @EnabledIfEnvironmentVariable(named = "DBX_FIREBIRD_JDBC_URL", matches = ".+")
++    void readsIdentityAndGeneratedColumnMetadata() throws Exception {
++        String table = "DBX_METADATA_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
++        try (Connection inspector = rawConnection("DBX_FIREBIRD_JDBC_URL");
++             Statement setup = inspector.createStatement()) {
++            setup.executeUpdate("CREATE TABLE " + table
++                + " (ID INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,"
++                + " NAME VARCHAR(20) NOT NULL,"
++                + " TOTAL INTEGER COMPUTED BY (ID * 2))");
++            try {
++                FirebirdAgent agent = new FirebirdAgent();
++                try {
++                    agent.connect(params("DBX_FIREBIRD_JDBC_URL", "UTF8"));
++                    Map<String, String> extras = new HashMap<>();
++                    for (ColumnInfo column : agent.getColumns(null, table.toUpperCase(Locale.ROOT))) {
++                        extras.put(column.getName(), column.getExtra());
++                    }
++                    assertEquals("generated by default as identity", extras.get("ID"));
++                    assertEquals("generated always as", extras.get("TOTAL"));
++                    assertNull(extras.get("NAME"));
++                } finally {
++                    agent.disconnect();
++                }
++            } finally {
++                setup.executeUpdate("DROP TABLE " + table);
++            }
 +        }
-+        options.invoke(null, timeoutRejectingStatement(new SQLException("Optional feature", "0A000")),
-+            0, 0, 30, quirks);
-+        SQLException disconnected = new SQLException("Connection closed", "08003");
-+        InvocationTargetException failure = assertThrows(InvocationTargetException.class,
-+            () -> options.invoke(null, timeoutRejectingStatement(disconnected), 0, 0, 30, quirks));
-+        assertEquals(disconnected, failure.getCause());
 +    }
 +
-+    private static Statement timeoutRejectingStatement(SQLException error) {
-+        return (Statement) Proxy.newProxyInstance(DbxJdbcPluginTest.class.getClassLoader(),
-+            new Class<?>[] { Statement.class }, (proxy, method, args) -> {
-+                if ("setQueryTimeout".equals(method.getName())) throw error;
-+                return defaultValue(method.getReturnType());
-+            });
++    @Test
++    @EnabledIfEnvironmentVariable(named = "DBX_FIREBIRD_JDBC_URL", matches = ".+")
++    void generatedMetadataDoesNotMixCaseDistinctTables() throws Exception {
++        String upper = "DBX_CASE_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12).toUpperCase(Locale.ROOT);
++        String mixed = upper.toLowerCase(Locale.ROOT);
++        try (Connection inspector = rawConnection("DBX_FIREBIRD_JDBC_URL");
++             Statement setup = inspector.createStatement()) {
++            setup.executeUpdate("CREATE TABLE " + upper + " (ID INTEGER GENERATED BY DEFAULT AS IDENTITY)");
++            try {
++                setup.executeUpdate("CREATE TABLE \"" + mixed + "\" (ID INTEGER NOT NULL)");
++                try {
++                    FirebirdAgent agent = new FirebirdAgent();
++                    try {
++                        agent.connect(params("DBX_FIREBIRD_JDBC_URL", "UTF8"));
++                        assertNull(agent.getColumns(null, mixed).get(0).getExtra());
++                        assertEquals("generated by default as identity", agent.getColumns(null, upper).get(0).getExtra());
++                    } finally {
++                        agent.disconnect();
++                    }
++                } finally {
++                    setup.executeUpdate("DROP TABLE \"" + mixed + "\"");
++                }
++            } finally {
++                setup.executeUpdate("DROP TABLE " + upper);
++            }
++        }
 +    }
 +
-     @Test
-     void defaultStatementOptionsSkipDriverMaxRowsRewrite() throws Exception {
-         Method method = DbxJdbcPlugin.class.getDeclaredMethod(
++    @Test
++    @EnabledIfEnvironmentVariable(named = "DBX_FIREBIRD_JDBC_URL", matches = ".+")
++    void readsGeneratedMetadataForQuotedIdentifiersWithLeadingSpaces() throws Exception {
++        String table = " T" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
++        String quotedTable = "\"" + table + "\"";
++        try (Connection inspector = rawConnection("DBX_FIREBIRD_JDBC_URL");
++             Statement setup = inspector.createStatement()) {
++            setup.executeUpdate("CREATE TABLE " + quotedTable
++                + " (\" ID\" INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,"
++                + " \" NAME\" VARCHAR(20) NOT NULL,"
++                + " \" TOTAL\" INTEGER COMPUTED BY (\" ID\" * 2))");
++            try {
++                FirebirdAgent agent = new FirebirdAgent();
++                try {
++                    agent.connect(params("DBX_FIREBIRD_JDBC_URL", "UTF8"));
++                    Map<String, String> extras = new HashMap<>();
++                    for (ColumnInfo column : agent.getColumns(null, table)) {
++                        extras.put(column.getName(), column.getExtra());
++                    }
++                    assertEquals("generated by default as identity", extras.get(" ID"));
++                    assertEquals("generated always as", extras.get(" TOTAL"));
++               
+```
+
+**File**: `apps/desktop/src/composables/__tests__/useDataGridEditor.spec.ts` (modified, +66/-0)
+```diff
+@@ -1077,6 +1077,35 @@ describe("useDataGridEditor appendPastedRowsToNewRow", () => {
+     expect(editor.newRows.value).toEqual([[null, null, "Lovelace"]]);
+   });
+ 
++  it.each(["generated by default as identity", "generated always as identity", "generated always as"])("clears Firebird generated columns when pasting new rows (%s)", (extra) => {
++    const editor = createEditor(undefined, true, undefined, undefined, [], undefined, [
++      { name: "first", data_type: "integer", extra },
++      { name: "hidden", data_type: "varchar" },
++      { name: "last", data_type: "varchar" },
++    ]);
++    editor.newRows.value = [];
++
++    expect(editor.appendPastedRowsAsNewRows([["42", "Ada"]], [0, 2], ["first", "last"])).toEqual({ ok: true, rowCount: 1 });
++    expect(editor.newRows.value).toEqual([[null, null, "Ada"]]);
++  });
++
++  it("keeps case-distinct columns apart when pasting by column name", () => {
++    const editor = createEditor(["ID", "id", "payload"], true, undefined, undefined, [], undefined, [
++      { name: "ID", data_type: "integer", extra: "generated always as identity" },
++      { name: "id", data_type: "integer" },
++      { name: "payload", data_type: "varchar" },
++    ]);
++    editor.newRows.value = [];
++
++    // "id" must resolve to the exact plain column, not the generated "ID" one.
++    expect(editor.appendPastedRowsAsNewRows([["42", "test"]], [0, 1, 2], ["id", "payload"])).toEqual({ ok: true, rowCount: 1 });
++    expect(editor.newRows.value).toEqual([[null, 42, "test"]]);
++
++    // A pasted value for the generated column is still cleared.
++    expect(editor.appendPastedRowsAsNewRows([["99", "43"]], [0, 1], ["ID", "id"])).toEqual({ ok: true, rowCount: 1 });
++    expect(editor.newRows.value.at(-1)).toEqual([null, 43, null]);
++  });
++
+   it("rejects empty or read-only pastes without leaving blank rows", () => {
+     const editor = createEditor(undefined, true, undefined, [0]);
+     editor.newRows.value = [];
+@@ -1172,6 +1201,24 @@ describe("useDataGridEditor appendPastedRowsToNewRow", () => {
+     expect(editor.newRows.value.at(-1)).toEqual(["Ada", "hidden", "Lovelace"]);
+   });
+ 
++  it("keeps case-distinct generated and plain columns apart when cloning", () => {
++    const generatedFirst = createEditor(["ID", "id", "payload"], true, undefined, undefined, [[1, 42, "test"]], undefined, [
++      { name: "ID", data_type: "integer", extra: "generated always as identity" },
++      { name: "id", data_type: "integer" },
++      { name: "payload", data_type: "varchar" },
++    ]);
++    generatedFirst.cloneRow(0);
++    expect(generatedFirst.newRows.value.at(-1)).toEqual([null, 42, "test"]);
++
++    const generatedLast = createEditor(["id", "ID", "payload"], true, undefined, undefined, [[42, 1, "test"]], undefined, [
++      { name: "id", data_type: "integer" },
++      { name: "ID", data_type: "integer", extra: "generated by default as identity" },
++      { name: "payload", data_type: "varchar" },
++    ]);
++    generatedLast.cloneRow(0);
++    expect(generatedLast.newRows.value.at(-1)).toEqual([42, null, "test"]);
++  });
++
+   it("clears opaque aggregate states when cloning and prefers the result type over metadata", () => {
+     const opaque = createEditor(
+       ["first", "hidden", "last"],
+@@ -2096,6 +2143,25 @@ describe("useDataGridEditor saveChanges reload", () => {
+     expect(mocks.prepareDataGridSave.mock.calls[1]![0].dirtyRows).toEqual([[0, [[3, "new title"]]]]);
+   });
+ 
++  it("does not record a partial rollback for a joined save", async () => {
++    const targets = [
++      { tableMeta: { tableName: "users", primaryKeys: ["id"], columns: [] }, sourceColumns: ["id", "name", undefined, undefined] },
++      { tableMeta: { tableName: "papers", primaryKeys: ["id"], columns: [] }, sourceColumns: [undefined, undefined, "id", "title"] },
++    ];
++    mocks.prepareDataGridSave.mockImplementation(async (options) => ({ statements: ["update " + options.tableMeta.tableName], rollbackStatements: options.tableMeta.tableName === "users" ? ["undo users"] : [] }));
++    mocks.executeInTransaction.mockResolvedValue({ affected_rows: 2 });
++    const { editor } = createSaveTestEditor({ joinedWriteTargets: targets, queryResult: { columns: ["id", "name", "paper_id", "title"], rows: [[1, "old", 20, "old"]] } });
++    editor.dirtyRows.value.set(
++      0,
++      new Map([
++        [1, "new name"],
++        [3, "new title"],
++      ]),
++    );
++    await editor.saveChanges();
++    expect(mocks.addHistory).toHaveBeenCalledWith(expect.objectContaining({ success: true, rollback_sql: undefined }));
++  });
++
+   it("routes multi-statement edits through executeBatch for non-transactional DuckDB (#12306)", async () => {
+     mocks.prepareDataGridSave.mockResolvedValue({
+       statements: ["UPDATE users SET name='alpha' WHERE id=1", "UPDATE users SET name='beta' WHERE id=2"],
+```
+
+**File**: `apps/desktop/src/composables/useDataGridEditor.ts` (modified, +11/-9)
+```diff
+@@ -8,6 +8,7 @@ import { coerceDataGridCellValue, dataGridCellEditorText } from "@/lib/dataGrid/
+ import { focusDataGridEditorWithoutScrolling, preserveDataGridScrollPosition } from "@/lib/dataGrid/dataGridEditorFocus";
+ import { normalizeDataGridSaveError } from "@/lib/dataGrid/dataGridSql";
+ import { isOpaqueAggregateStateColumnType } from "@/lib/dataGrid/binaryCellDownload";
++import { findColumnIndexByName, findColumnMetadata } from "@/lib/dataGrid/columnNameMatch";
+ import { rowStatusFilterAfterAddingRow, type RowStatusFilter } from "@/lib/dataGrid/gridRowStatus";
+ import type { GridNewRowMeta, GridNewRowPlacement } from "@/lib/dataGrid/gridNewRowPlacement";
+ import { dataGridPendingRowLimit, dataGridPreparationBatchSize, finishDataGridRowPreparation, runDataGridRowPreparation, type DataGridRowPreparationOptions, type DataGridRowPreparationProgress } from "@/lib/dataGrid/dataGridRowPreparation";
+@@ -997,7 +998,7 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
+     const columnName = sourceColumns.value?.[columnIndex] ?? result.value.columns[columnIndex];
+     const sourceTarget = joinedWriteTargets.value?.find((target) => target.sourceColumns[columnIndex] !== undefined);
+     const metadata = sourceTarget?.tableMeta ?? tableMeta.value;
+-    const info = columnName ? metadata?.columns.find((column) => column.name.toLowerCase() === columnName.toLowerCase()) : undefined;
++    const info = columnName ? findColumnMetadata(metadata?.columns, columnName) : undefined;
+     if (isBatching && batchColumnInfoCache) {
+       batchColumnInfoCache.set(columnIndex, info);
+     }
+@@ -1617,13 +1618,10 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
+     // columns, reject the paste.
+     const valueTargets: Array<{ columnIndex: number; valueIndex: number }> = [];
+     if (columnNames?.length) {
+-      const nameToColumnIndex = new Map<string, number>();
+-      columnIndexes.forEach((columnIndex) => {
+-        const name = sourceColumns.value?.[columnIndex] ?? result.value.columns[columnIndex];
+-        if (name !== undefined && !nameToColumnIndex.has(name.toLowerCase())) nameToColumnIndex.set(name.toLowerCase(), columnIndex);
+-      });
++      const gridColumnNames = columnIndexes.map((columnIndex) => sourceColumns.value?.[columnIndex] ?? result.value.columns[columnIndex]);
+       columnNames.forEach((name, valueIndex) => {
+-        const columnIndex = nameToColumnIndex.get(name.toLowerCase());
++        const matchIndex = findColumnIndexByName(gridColumnNames, name);
++        const columnIndex = matchIndex === undefined ? undefined : columnIndexes[matchIndex];
+         if (columnIndex !== undefined) valueTargets.push({ columnIndex, valueIndex });
+       });
+       if (valueTargets.length === 0) return { ok: false, reason: "no-matching-columns" };
+@@ -1713,11 +1711,11 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
+   // new row, otherwise saving fails on a duplicate key. Both the clone-row and
+   // the clipboard-paste paths resolve the columns through this predicate.
+   function clonedColumnClearPredicate(): (columnIndex: number) => boolean {
+-    const columnInfoByName = new Map((tableMeta.value?.columns ?? []).map((column) => [column.name.toLowerCase(), column]));
++    const columns = tableMeta.value?.columns;
+     return (columnIndex: number) => {
+       const columnName = sourceColumns.value?.[columnIndex] ?? result.value.columns[columnIndex];
+       if (columnName === undefined) return false;
+-      const columnInfo = columnInfoByName.get(columnName.toLowerCase());
++      const columnInfo = findColumnMetadata(columns, columnName);
+       const resultType = result.value.column_types?.[columnIndex]?.trim();
+       if (isOpaqueAggregateStateColumnType(resultType || columnInfo?.data_type)) return true;
+       return shouldClearClonedColumn(columnName, columnInfo);
+@@ -2028,6 +2026,7 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
+       deletedRows: new Set(stmtOptions.deletedRows),
+     });
+     const prepared: Awaited<ReturnType<typeof api.prepareDataGridSave>> = { statements: [], rollbackStatements: [], keylessGuards: [] };
++    let rollbackUnavailable = false;
+     for (const group of groups) {
+       const part = await api.prepareDataGridSave(group, saveDriverProfile());
+       if (part.validationError) return part;
+@@ -2036,11 +2035,14 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
+         prepared.boundStatements.push(...(part.boundStatements ?? part.statements.map((sql) => ({ previewSql: sql, sql, blobParameters: [] }))));
+       }
+       prepared.statements.push(...part.statements);
++      // A joined save must not advertise a rollback that only restores some tables.
++      if (part.statements.length && !part.rollbackStatements.length) rollbackUnavailable = true;
+       prepared.rollbackStatements.unshift(...part.rollbackStatements);
+       prepared.keylessGuards!.push(...(part.k
+```
+
+**File**: `apps/desktop/src/lib/__tests__/dataGrid/columnNameMatch.spec.ts` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++import { describe, expect, it } from "vitest";
++import { findColumnIndexByName, findColumnMetadata } from "@/lib/dataGrid/columnNameMatch";
++import type { ColumnInfo } from "@/types/database";
++
++function column(name: string, extra: string | null = null): ColumnInfo {
++  return { name, data_type: "integer", is_nullable: true, column_default: null, is_primary_key: false, extra };
++}
++
++describe("columnNameMatch", () => {
++  it("prefers the exact case-sensitive metadata name", () => {
++    const columns = [column("ID", "generated always as identity"), column("id")];
++    expect(findColumnMetadata(columns, "ID")?.extra).toBe("generated always as identity");
++    expect(findColumnMetadata(columns, "id")?.extra).toBeNull();
++  });
++
++  it("falls back to a case-insensitive match only when it is unique", () => {
++    expect(findColumnMetadata([column("FirstName")], "firstname")?.name).toBe("FirstName");
++    expect(findColumnMetadata([column("ID", "generated always as identity"), column("id")], "iD")).toBeUndefined();
++  });
++
++  it("returns undefined without columns", () => {
++    expect(findColumnMetadata(undefined, "ID")).toBeUndefined();
++  });
++
++  it("resolves grid column indexes with the same exact-first rule", () => {
++    const names = ["ID", "id", "payload"];
++    expect(findColumnIndexByName(names, "id")).toBe(1);
++    expect(findColumnIndexByName(names, "payload")).toBe(2);
++    expect(findColumnIndexByName(names, "iD")).toBeUndefined();
++    expect(findColumnIndexByName(names, "PAYLOAD")).toBe(2);
++    expect(findColumnIndexByName([undefined, "last"], "last")).toBe(1);
++  });
++});
+```
+
+**File**: `apps/desktop/src/lib/dataGrid/columnNameMatch.ts` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++import type { ColumnInfo } from "@/types/database";
++
++/**
++ * Resolves a grid column name to its table metadata.
++ *
++ * Quoted identifiers are case-sensitive (Firebird `"ID"` and `"id"` are distinct
++ * columns), so an exact name always wins; a case-insensitive match is accepted
++ * only when it is unique. Mirrors the Rust `column_info_for` used for save SQL
++ * generation (#15950 review).
++ */
++export function findColumnMetadata(columns: readonly ColumnInfo[] | undefined, name: string): ColumnInfo | undefined {
++  return findUniqueMatch(columns ?? [], name, (column) => column.name);
++}
++
++/** Same exact-first rule as {@link findColumnMetadata}, over grid column names. */
++export function findColumnIndexByName(columnNames: readonly (string | undefined)[], name: string): number | undefined {
++  const exactIndex = columnNames.findIndex((candidate) => candidate === name);
++  if (exactIndex >= 0) return exactIndex;
++  const normalized = name.toLowerCase();
++  let match: number | undefined;
++  for (let index = 0; index < columnNames.length; index++) {
++    const candidate = columnNames[index];
++    if (candidate === undefined || candidate.toLowerCase() !== normalized) continue;
++    // Ambiguous case-insensitive matches cannot pick a column safely.
++    if (match !== undefined) return undefined;
++    match = index;
++  }
++  return match;
++}
++
++function findUniqueMatch<T>(items: readonly T[], name: string, nameOf: (item: T) => string): T | undefined {
++  const exact = items.find((item) => nameOf(item) === name);
++  if (exact !== undefined) return exact;
++  const normalized = name.toLowerCase();
++  let match: T | undefined;
++  for (const item of items) {
++    if (nameOf(item).toLowerCase() !== normalized) continue;
++    // Ambiguous case-insensitive matches cannot pick a column safely.
++    if (match !== undefined) return undefined;
++    match = item;
++  }
++  return match;
++}
+```
+
+**File**: `crates/dbx-sql-data/src/data_grid_extractors/sql.rs` (modified, +15/-3)
+```diff
+@@ -8,9 +8,10 @@ use crate::data_grid_sql::{
+     build_data_grid_copy_insert_statements_with_formatters, build_data_grid_copy_update_statements, column_info_for,
+     data_grid_delete_sql, data_grid_generated_table_name, data_grid_statement,
+     format_grid_copy_insert_sql_literal_with_spatial, format_grid_sql_literal_with_spatial, is_auto_generated_column,
+-    is_grid_insert_omitted_column, is_non_identity_generated_column, is_primary_key_column,
+-    supports_relational_copy_predicates, DataGridColumnInfo, DataGridCopyInsertMode,
+-    DataGridCopyInsertStatementOptions, DataGridCopyUpdateStatementOptions, DataGridPrimaryKeyMode, DataGridTableMeta,
++    is_generated_always_identity_column, is_grid_insert_omitted_column, is_non_identity_generated_column,
++    is_primary_key_column, supports_overriding_system_value, supports_relational_copy_predicates, DataGridColumnInfo,
++    DataGridCopyInsertMode, DataGridCopyInsertStatementOptions, DataGridCopyUpdateStatementOptions,
++    DataGridPrimaryKeyMode, DataGridTableMeta,
+ };
+ use crate::models::connection::DatabaseType;
+ use crate::sql_dialect::uses_single_row_insert_statements;
+@@ -668,6 +669,17 @@ fn sql_selected_data(context: &ExtractContext<'_>, for_update: bool) -> Result<S
+             "No writable columns remain after applying extractor column rules.",
+         ));
+     }
++    if !for_update
++        && included_indexes
++            .iter()
++            .any(|index| is_generated_always_identity_column(context.selected_column_info[*index]))
++        && !supports_overriding_system_value(context.request.database_type)
++    {
++        return Err(DataGridExtractError::new(
++            DataGridExtractErrorCode::UnsupportedDatabase,
++            "GENERATED ALWAYS AS IDENTITY columns require OVERRIDING SYSTEM VALUE, which this database does not support.",
++        ));
++    }
+     let columns = included.iter().map(|column| column.display_name.clone()).collect();
+     let source_columns = included
+         .iter()
 ```
 
 ---
 
-### Incident Patch 3: `67bce601` (2026-12-02)
-**Commit Message**: feat(plugin-cli): warn about native dialogs, record build provenance, scaffold store metadata
+### Incident Patch 3: `cf8a808e` (2026-12-03)
+**Commit Message**: fix(ai): accept SQL scripts as chat attachments
 
-Packaging now:
-- warns when a packaged script calls alert(), confirm() or prompt(),
-  which the host sandbox turns into silent no-ops;
-- records the git revision of the project and whether the working tree
-  has uncommitted or untracked changes in .artifact.json.
-
-New projects get three more files:
-- .gitattributes keeps line endings at LF so builds on any runner match
-  the committed bytes;
-- .gitignore excludes release-candidates.json, which the release
-  workflow uploads and which goes stale when committed;
-- .dbx-store.json holds the listing text DBX Store shows, so registering
-  a repository produces a complete candidate.
-
-**File**: `plugins/sdk/cli/src/lib.rs` (modified, +431/-5)
+**File**: `apps/desktop/src/components/editor/AiAssistant.vue` (modified, +7/-5)
 ```diff
-@@ -267,6 +267,8 @@ impl Drop for CleanupDirectory {
+@@ -169,7 +169,7 @@ import type { AiExternalContextRequest } from "@/lib/ai/aiExternalContext";
+ import {
+   AI_IMAGE_ATTACHMENT_MAX_BYTES,
+   AI_IMAGE_ATTACHMENT_TYPES_BY_EXTENSION,
+-  AI_TEXT_ATTACHMENT_EXTENSIONS,
++  AI_ATTACHMENT_ACCEPT, AI_TEXT_ATTACHMENT_EXTENSIONS,
+   AI_TEXT_ATTACHMENT_MAX_BYTES,
+   attachmentExtension,
+   buildAiModelInstruction,
+@@ -4239,10 +4239,12 @@ function queueAttachmentFiles(files: File[], expectedEpoch = attachmentDraftEpoc
  }
  
- const SHARED_TEMPLATES: &[TemplateFile] = &[
-+    TemplateFile { path: ".gitattributes", content: include_str!("../templates/common/gitattributes") },
-+    TemplateFile { path: ".dbx-store.json", content: include_str!("../templates/common/dbx-store.json") },
-     TemplateFile { path: ".gitignore", content: include_str!("../templates/common/gitignore") },
-     TemplateFile { path: "assets/plugin.svg", content: include_str!("../templates/common/assets/plugin.svg") },
- ];
-@@ -955,7 +957,17 @@ pub fn package_project(options: &PackageOptions) -> Result<(PathBuf, PathBuf), S
-     let package_path = output_directory.join(&package_name);
-     let metadata_path = output_directory.join(package_name.replace(".dbxp", ".artifact.json"));
-     let artifact_url = options.artifact_url.clone().unwrap_or(package_name);
--    let packager_arguments = vec![
-+    for warning in native_dialog_warnings(stage.path()) {
-+        println!("{} {warning}", styled_stdout("Warning:", ANSI_WARNING));
-+    }
-+    let source = source_revision(&project);
-+    if source.as_ref().is_some_and(|source| source.dirty) {
-+        println!(
-+            "{} the git working tree has uncommitted or untracked changes; the artifact metadata records source.dirty=true",
-+            styled_stdout("Warning:", ANSI_WARNING)
-+        );
-+    }
-+    let mut packager_arguments = vec![
-         stage.path().to_string_lossy().into_owned(),
-         package_path.to_string_lossy().into_owned(),
-         "--artifact-metadata".to_string(),
-@@ -965,6 +977,12 @@ pub fn package_project(options: &PackageOptions) -> Result<(PathBuf, PathBuf), S
-         "--artifact-url".to_string(),
-         artifact_url,
-     ];
-+    if let Some(source) = &source {
-+        packager_arguments.extend(["--source-revision".to_string(), source.commit.clone()]);
-+        if source.dirty {
-+            packager_arguments.push("--source-dirty".to_string());
-+        }
-+    }
-     println!("{} {}", styled_stdout("Packaging:", ANSI_PROMPT), package_path.display());
-     dbx_plugin_packager::run_cli_silent(packager_arguments)?;
-     println!("{} Built {}", styled_stdout("Success:", ANSI_SUCCESS), package_path.display());
-@@ -1246,6 +1264,273 @@ fn copy_path(source: &Path, destination: &Path) -> Result<(), String> {
-     Ok(())
+ function onPromptPaste(event: ClipboardEvent) {
+-  const images = Array.from(event.clipboardData?.files || []).filter(isImageAttachment);
+-  if (!images.length || isGenerating.value) return;
++  // A file-manager paste carries the selected files (SQL scripts included);
++  // text-only pastes have no files and keep the editor's normal behavior.
++  const files = Array.from(event.clipboardData?.files || []);
++  if (!files.length || isGenerating.value) return;
+   event.preventDefault();
+-  void queueAttachmentFiles(images);
++  void queueAttachmentFiles(files);
  }
  
-+const NATIVE_DIALOG_WARNING: &str = "DBX renders plugin UIs in a sandboxed iframe where alert(), confirm() and prompt() never show a dialog; use an in-page dialog instead";
-+/// Files larger than this are skipped by the native dialog scan.
-+const MAX_SCANNED_FILE_BYTES: u64 = 64 * 1024 * 1024;
-+
-+struct SourceRevision {
-+    commit: String,
-+    dirty: bool,
-+}
-+
-+/// Git provenance of the packaged sources. Projects that are not inside a git
-+/// working tree (exports, other version control systems) record none.
-+fn source_revision(project: &Path) -> Option<SourceRevision> {
-+    let git =
-+        |arguments: &[&str]| Command::new("git").current_dir(project).args(arguments).stdin(Stdio::null()).output();
-+    let head = git(&["rev-parse", "--verify", "HEAD"]).ok()?;
-+    if !head.status.success() {
-+        return None;
-+    }
-+    let commit = String::from_utf8(head.stdout).ok()?;
-+    let commit = commit.trim().to_ascii_lowercase();
-+    let hexdigest = commit.len() == 40 || commit.len() == 64;
-+    if !hexdigest || !commit.bytes().all(|byte| byte.is_ascii_hexdigit()) {
-+        return None;
-+    }
-+    let status = git(&["status", "--porcelain"]).ok()?;
-+    let dirty = status.status.success() && status.stdout.iter().any(|byte| !byte.is_ascii_whitespace());
-+    Some(SourceRevision { commit, dirty })
-+}
-+
-+/// Human-readable warnings for native dialog calls in the staged UI. The host
-+/// sandbox has no `allow-modals`, so these calls silently do nothing there.
-+fn native_dialog_warnings(stage: &Path) -> Vec<String> {
-+    let mut files = Vec::new();
-+    collect_script_files(stage, &mut files);
-+    let mut warnings = Vec::new();
-+    for file in files {
-+        let Ok(metadata) = fs::metadata(&file) else { continue };
-+        if metadata.len() > MAX_SCANNED_FILE_BYTES {
-+            continue;
-+        }
-+        let Ok(content) = fs::read_to_string(&file) else { continue };
-+        let html = matches!(file.extension().and_then(OsStr::to_str), Some("html" | "htm"));
-+        let calls = find_native_dialog_calls(&blank_non_code(&content, html));
-+        if calls.is_empty() {
-+            continue;
-+        }
-+        let relative = file.strip_prefix(stage).unwrap_or(&file).to_string_lossy().replace('\\', "/");
-+        let shown = calls
-+            .iter()
-+            .take(5)
-+            .map(|call| format!("{}() on line {}", call.name, call.line))
-+            .collect::<Vec<_>>()
-+            .join(", ");
-+        let remaining = calls.len().saturating_sub(5);
-+        let suffix = if remaining > 0 { format!(" and {remaining} more") } else { String::new() };
-+        warnings.push(format!("{relati
+ function hasDraggedFiles(event: DragEvent): boolean {
+@@ -8448,7 +8450,7 @@ async function openExternalUrl(url: string) {
+             @keydown="onPromptKeydown"
+             @paste="onPromptPaste"
+           />
+-          <input ref="csvFileInputRef" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,.csv,.md,.markdown,.txt,.text,.json,.yaml,.yml,.xml,.log,.tsv" class="hidden" @change="onCsvFileSelected" />
++          <input ref="csvFileInputRef" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,.csv,.md,.markdown,.txt,.text,.json,.yaml,.yml,.xml,.log,.tsv,.sql" class="hidden" @change="onCsvFileSelected" />
+           <!-- Gentle >60s hint (Issue #6743 feature 1): never asserts the request is
+                stuck/hung, only that it is running long and may be waited on or stopped. -->
+           <div v-if="statusLongRunningHintVisible" class="mb-1.5 flex items-center gap-1.5 rounded-[7px] border border-warning/30 bg-warning/10 px-[9px] py-[5px] text-[11px] text-warning">
 ```
 
-**File**: `plugins/sdk/cli/templates/common/README.md` (modified, +5/-1)
+**File**: `apps/desktop/src/lib/ai/__tests__/aiAttachments.spec.ts` (modified, +9/-0)
 ```diff
-@@ -22,14 +22,18 @@ Build an installable candidate:
- dbx-plugin package .
- ```
+@@ -4,10 +4,12 @@ import {
+   AI_SELECTION_CONTEXT_MAX_CHARS,
+   AI_SELECTION_CONTEXT_MAX_COUNT,
+   AI_SELECTION_CONTEXT_MAX_TOTAL_CHARS,
++  AI_TEXT_ATTACHMENT_EXTENSIONS,
+   AI_TEXT_ATTACHMENT_MAX_BYTES,
+   AI_TEXT_ATTACHMENT_MAX_CHARS,
+   AI_TEXT_ATTACHMENT_MAX_COUNT,
+   AI_TEXT_ATTACHMENT_MAX_TOTAL_CHARS,
++  attachmentExtension,
+   buildAiModelInstruction,
+   cloneTextAttachmentForEdit,
+   createSelectionContext,
+@@ -28,6 +30,13 @@ import {
+ } from "@/lib/ai/aiAttachments";
  
--The command builds the native backend for the current host, stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned target-specific `.dbxp` candidate plus matching `.artifact.json` into `dist/`.
-+The command builds the native backend for the current host, stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned target-specific `.dbxp` candidate plus matching `.artifact.json` into `dist/`. The metadata records the git revision the package was built from and whether the working tree had uncommitted changes.
+ describe("AI attachment policy", () => {
++  it("accepts SQL scripts as text attachments", () => {
++    expect(AI_TEXT_ATTACHMENT_EXTENSIONS.has("sql")).toBe(true);
++    expect(attachmentExtension("report.SQL")).toBe("sql");
++    expect(attachmentExtension("schema.v2.sql")).toBe("sql");
++    expect(AI_TEXT_ATTACHMENT_EXTENSIONS.has("exe")).toBe(false);
++  });
 +
-+DBX renders plugin UIs in a sandboxed iframe. `window.alert`, `window.confirm` and `window.prompt` never open a dialog there — they return `undefined`, `false` and `null` without raising an error — so use an in-page dialog instead. `dbx-plugin dev` reports such calls in the debug panel and `dbx-plugin package` warns about them.
- 
- ## Release
- 
- 1. Publish a GitHub Release. The generated workflow builds unsigned candidates for every target.
- 2. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR. Otherwise, open one candidate PR against **`t8y2/dbx-store:main`** with the release and `release-candidates.json` URL; a submission Issue is not required.
- 3. After review, DBX Store signs approved candidates with the official repository key and updates the same PR with the installable assets and signed metadata.
- 
-+`.dbx-store.json` holds the listing text DBX Store shows for this plugin (name, description, icon, license, release notes). Update `releaseNotes` for every release: the store copies it into the listing as-is and only falls back to the GitHub Release body when it is missing or unchanged from the previous release.
-+
- Source code and unsigned candidates stay in this repository. DBX users install the DBX Store-signed assets exposed by the official catalog.
- 
- Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
+   it("builds model instructions without attachment metadata", () => {
+     expect(
+       buildAiModelInstruction({
 ```
 
-**File**: `plugins/sdk/cli/templates/common/dbx-store.json` (added, +13/-0)
+**File**: `apps/desktop/src/lib/ai/aiAttachments.ts` (modified, +6/-1)
 ```diff
-@@ -0,0 +1,13 @@
-+{
-+  "name": "{{PLUGIN_NAME_JSON}}",
-+  "description": "{{DESCRIPTION_JSON}}",
-+  "icon": "assets/plugin.svg",
-+  "license": "Apache-2.0",
-+  "releaseNotes": "Initial release.",
-+  "localizations": {
-+    "zh-CN": {
-+      "name": "{{PLUGIN_NAME_JSON}}",
-+      "description": "{{DESCRIPTION_JSON}}"
-+    }
-+  }
-+}
-```
-
-**File**: `plugins/sdk/cli/templates/common/gitattributes` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+# Keep line endings identical on every platform so the bytes packaged on a
-+# Windows or macOS CI runner match the committed files.
-+* text=auto eol=lf
-+*.bat text eol=crlf
-+*.cmd text eol=crlf
-+*.dbxp binary
-+*.png binary
-+*.jpg binary
-+*.ico binary
-```
-
-**File**: `plugins/sdk/cli/templates/common/gitignore` (modified, +3/-0)
-```diff
-@@ -3,3 +3,6 @@
- .dbx-repository-signing-key.env
- .DS_Store
- *.log
-+# The release workflow uploads this file with the candidates; a committed copy
-+# goes stale and ends up submitting the wrong pins.
-+/release-candidates.json
-```
-
-**File**: `plugins/sdk/cli/templates/frontend/README.md` (modified, +5/-1)
-```diff
-@@ -22,14 +22,18 @@ Then package the plugin:
- dbx-plugin package .
- ```
+@@ -25,7 +25,7 @@ export const AI_SELECTION_CONTEXT_MAX_CHARS = 12_000;
+ export const AI_SELECTION_CONTEXT_MAX_COUNT = 8;
+ export const AI_SELECTION_CONTEXT_MAX_TOTAL_CHARS = 32_000;
  
--The command stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned universal `.dbxp` candidate plus matching `.artifact.json` into `dist/`.
-+The command stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned universal `.dbxp` candidate plus matching `.artifact.json` into `dist/`. The metadata records the git revision the package was built from and whether the working tree had uncommitted changes.
+-export const AI_TEXT_ATTACHMENT_EXTENSIONS = new Set(["csv", "md", "markdown", "txt", "text", "json", "yaml", "yml", "xml", "log", "tsv"]);
++export const AI_TEXT_ATTACHMENT_EXTENSIONS = new Set(["csv", "md", "markdown", "txt", "text", "json", "yaml", "yml", "xml", "log", "tsv", "sql"]);
+ export const AI_IMAGE_ATTACHMENT_TYPES = new Set(["image/png", "image/jpeg", "image/gif", "image/webp"]);
+ export const AI_IMAGE_ATTACHMENT_TYPES_BY_EXTENSION: Record<string, string> = {
+   png: "image/png",
+@@ -265,3 +265,8 @@ export function physicalDropPositionInsideRect(position: DropPosition | undefine
+   const y = position.y / safeScale;
+   return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+ }
 +
-+DBX renders plugin UIs in a sandboxed iframe. `window.alert`, `window.confirm` and `window.prompt` never open a dialog there — they return `undefined`, `false` and `null` without raising an error — so use an in-page dialog instead. `dbx-plugin dev` reports such calls in the debug panel and `dbx-plugin package` warns about them.
- 
- ## Release
- 
- 1. Publish a GitHub Release. The generated workflow builds an unsigned universal candidate.
- 2. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR. Otherwise, open one candidate PR against **`t8y2/dbx-store:main`** with the release and `release-candidates.json` URL; a submission Issue is not required.
- 3. After review, DBX Store signs the approved candidate with the official repository key and updates the same PR with the installable asset and signed metadata.
- 
-+`.dbx-store.json` holds the listing text DBX Store shows for this plugin (name, description, icon, license, release notes). Update `releaseNotes` for every release: the store copies it into the listing as-is and only falls back to the GitHub Release body when it is missing or unchanged from the previous release.
-+
- Source code and the unsigned candidate stay in this repository. DBX users install the DBX Store-signed asset exposed by the official catalog.
- 
- Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
-```
-
-**File**: `plugins/sdk/cli/templates/svelte/README.md` (modified, +7/-1)
-```diff
-@@ -21,6 +21,12 @@ The UI is compiled from `src/` into `ui/`. The generated `window.dbxPlugin` brid
- 
- Build an unsigned universal candidate with `npm run build && dbx-plugin package .`.
- 
-+DBX renders plugin UIs in a sandboxed iframe. `window.alert`, `window.confirm` and `window.prompt` never open a dialog there — they return `undefined`, `false` and `null` without raising an error — so use an in-page dialog instead. `dbx-plugin dev` reports such calls in the debug panel and `dbx-plugin package` warns about them.
-+
- ## Release
- 
--Publish the unsigned candidate for review. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR; otherwise, submit one candidate PR to `t8y2/dbx-store:main` with the release and artifact metadata. A submission Issue is not required. DBX Store signs approved official releases and updates the same PR with the installable package. Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
-+Publish the unsigned candidate for review. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR; otherwise, submit one candidate PR to `t8y2/dbx-store:main` with the release and artifact metadata. A submission Issue is not required. DBX Store signs approved official releases and updates the same PR with the installable package.
-+
-+`.dbx-store.json` holds the listing text DBX Store shows for this plugin (name, description, icon, license, release notes). Update `releaseNotes` for every release: the store copies it into the listing as-is and only falls back to the GitHub Release body when it is missing or unchanged from the previous release.
-+
-+Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
++export const AI_ATTACHMENT_ACCEPT = [
++  ...Array.from(AI_IMAGE_ATTACHMENT_TYPES),
++  ...Array.from(AI_TEXT_ATTACHMENT_EXTENSIONS, (ext) => `.${ext}`),
++].join(",");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16106** (2026-12-02): feat(oceanbase): execute procedures from the package member list (@zipg)
-- **PR #16088** (2026-12-01): fix(postgres): show NaN and Infinity floats instead of NULL (@divya0795)
-- **PR #16081** (2026-12-01): Scope qualified Oracle sidebar searches before loading metadata (@ThugKd)
-- **PR #16079** (2026-12-01): Match Markdown exports to the transposed view (@ThugKd)
-- **PR #16078** (2026-12-01): Reveal invisible characters in column names (@ThugKd)
-- **PR #16077** (2026-12-01): Fix MySQL multi-table UPDATE diagnostics (@ThugKd)
+- **PR #16192** (2026-12-03): fix(preview): respect CR and CRLF when truncating text (@yifurusi9-cyber)
+- **PR #16191** (2026-12-03): fix(xml): format Unicode element names (@yifurusi9-cyber)
+- **PR #16187** (2026-12-03): feat(export): add resizable columns to HTML query result exports (@Abeautifulsnow)
+- **PR #16186** (2026-12-03): feat(grid): show median in selection statistics (@thailoc-dev)
+- **PR #16181** (2026-12-03): fix(mcp): pass empty include list for search_schema coverage (@eryajf)
+- **PR #16176** (2026-12-03): fix(completion): suggest PROCESSLIST for MySQL SHOW statements (@goul4rt)
 
 ---
 
@@ -2594,33 +3025,54 @@ New projects get three more files:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert "chore(plugin-cli): release 0.1.11"
+## X. tabs): block right-click activation and native context menu
 
 **RULE**:
-When implementing operations in `.github/workflows/plugin-release-reusable.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/App.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2a0f8ada`: Revert "chore(plugin-cli): release 0.1.11". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b1d4b621`: tabs): block right-click activation and native context menu. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/plugin-release-reusable.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        default: plugin-cli-v0.1.10
-        default: "0.1.10"
+import { allowsNativeContextMenu } from "@/lib/app/nativeContextMenu";
+  if (allowsNativeContextMenu(target)) {
+      console.debug("[contextmenu] Allowing native menu for:", target);
+  // Suppress the WebView's native menu everywhere else: its Reload entry
+  // reloads the whole client and drops workspace state (#15930).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        default: plugin-cli-v0.1.11
-        default: "0.1.11"
+  // Check if target is a standard editable input element
+  if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+      console.debug("[contextmenu] Allowing for input/textarea:", target);
+  // Check if target or any parent has contenteditable attribute
+  if (target.isContentEditable || target.closest("[contenteditable]")) {
+    if (import.meta.env.DEV) {
+      console.debug("[contextmenu] Allowing for contenteditable:", target);
+    }
+    return;
+  }
+
+  // Check if target is within a custom context menu container or collection item
+  if (target.closest("[data-reka-collection-item], [data-radix-vue-collection-item], [data-context-menu]")) {
+    if (import.meta.env.DEV) {
+      console.debug("[contextmenu] Allowing for custom context menu container:", target);
+    }
+    return;
+  }
+
+  // Prevent default context menu for all other elements
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a0f8ada` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b1d4b621` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

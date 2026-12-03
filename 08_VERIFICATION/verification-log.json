@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-SST7",
-    "timestamp": "2026-12-01T15:58:23.707Z",
-    "repository": "goodrain/rainbond",
-    "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "56d510920e08de6c1c3dab25e723b0eae952153e4426f7d9778d2dd5c15ef7e6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-STME",
-    "timestamp": "2026-12-01T15:58:24.758Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "2a9fefdfdb644d06e1bcaf2a713fc8a59bdf7a9fd2f6983a05ffe29dd4cb84c7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-SX33",
     "timestamp": "2026-12-01T15:58:29.247Z",
     "repository": "CaviraOSS/LongMemory",
@@ -7490,6 +7460,36 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
     "contentHash": "a8ab84d363ae9ce5c0e86d86eeabe09ee61d13f7b024060cfa342727dc780120",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-RDHH",
+    "timestamp": "2026-12-03T05:44:46.085Z",
+    "repository": "rdfjs/N3.js",
+    "learningId": "learn-github-rdfjs-n3-js",
+    "contentHash": "eabc2959c003709d129ac58e8fa25637bc950f3dec7cc72285bb89a9170d1000",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-RL96",
+    "timestamp": "2026-12-03T05:44:56.154Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "d1fa81f3b548ff363a6317bab6bfc92b3f2156c43effcd4845c5e8f1f04238ee",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

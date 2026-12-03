@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "bd4ee21c",
+    "sourceVersion": "07b09828",
     "license": "Apache-2.0",
-    "contentHash": "7d1dd489bbc75868c2c68ea1f4d83d934e33d221e51660f9cad517502d6d6d10",
-    "lastHarvestedAt": "2026-12-02T09:16:37.720Z",
+    "contentHash": "d1fa81f3b548ff363a6317bab6bfc92b3f2156c43effcd4845c5e8f1f04238ee",
+    "lastHarvestedAt": "2026-12-03T05:44:56.159Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -9713,10 +9713,10 @@
     "repository": "rdfjs/N3.js",
     "platform": "github",
     "sourceUrl": "https://github.com/rdfjs/N3.js",
-    "sourceVersion": "6b42d44a",
+    "sourceVersion": "50e869d7",
     "license": "NOASSERTION",
-    "contentHash": "56ffbc37093c0023ca772ce7b58b6d944f10818a5b8df665f4bfdc43e6e6aaed",
-    "lastHarvestedAt": "2026-11-24T20:12:47.985Z",
+    "contentHash": "eabc2959c003709d129ac58e8fa25637bc950f3dec7cc72285bb89a9170d1000",
+    "lastHarvestedAt": "2026-12-03T05:44:46.090Z",
     "learningId": "learn-github-rdfjs-n3-js"
   },
   "iziz-libphonenumber-ios": {

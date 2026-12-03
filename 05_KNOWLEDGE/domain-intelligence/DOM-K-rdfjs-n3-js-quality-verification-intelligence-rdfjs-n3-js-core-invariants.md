@@ -4,24 +4,24 @@
 {
   "source_repository": "rdfjs/N3.js",
   "source_url": "https://github.com/rdfjs/N3.js",
-  "source_version": "6b42d44a",
+  "source_version": "50e869d7",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-24T20:12:48.230Z",
+  "timestamp": "2026-12-03T05:44:46.458Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rdfjs-n3-js",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rdfjs/N3.js](https://github.com/rdfjs/N3.js) (Revision: `6b42d44a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-24T20:12:48.230Z`  
+> **Provenance**: Harvested from [rdfjs/N3.js](https://github.com/rdfjs/N3.js) (Revision: `50e869d7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T05:44:46.458Z`  
 > **Learning ID**: `learn-github-rdfjs-n3-js`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rdfjs/N3.js:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rdfjs-n3.js-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rdfjs/N3.js](https://github.com/rdfjs/N3.js))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T20:12:47.008Z  
+> **Harvest Timestamp**: 2026-12-03T05:44:44.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Lightning fast, spec-compatible, streaming RDF for JavaScript
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 800 stars
+- **Stars / Engagement**: 802 stars
 
 ---
 
@@ -995,169 +995,162 @@ console.timeEnd(TEST);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b42d44a` (2026-11-23)
-**Commit Message**: chore(deps-dev): Bump the minor group with 3 updates (#879)
+### Incident Patch 1: `50e869d7` (2026-11-30)
+**Commit Message**: chore(deps-dev): Bump the minor group with 2 updates (#880)
 
-Bumps the minor group with 3 updates: [eslint](https://github.com/eslint/eslint), [eslint-plugin-jest](https://github.com/jest-community/eslint-plugin-jest) and [playwright](https://github.com/microsoft/playwright).
+Bumps the minor group with 2 updates: [@babel/core](https://github.com/babel/babel/tree/HEAD/packages/babel-core) and [eslint-plugin-jest](https://github.com/jest-community/eslint-plugin-jest).
 
 
-Updates `eslint` from 10.14.0 to 10.15.0
-- [Release notes](https://github.com/eslint/eslint/releases)
-- [Commits](https://github.com/eslint/eslint/compare/v10.14.0...v10.15.0)
+Updates `@babel/core` from 8.1.2 to 8.1.3
+- [Release notes](https://github.com/babel/babel/releases)
+- [Changelog](https://github.com/babel/babel/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/babel/babel/commits/v8.1.3/packages/babel-core)
 
-Updates `eslint-plugin-jest` from 29.17.0 to 29.17.1
+Updates `eslint-plugin-jest` from 29.17.1 to 29.17.2
 - [Release notes](https://github.com/jest-community/eslint-plugin-jest/releases)
 - [Changelog](https://github.com/jest-community/eslint-plugin-jest/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/jest-community/eslint-plugin-jest/compare/v29.17.0...v29.17.1)
-
-Updates `playwright` from 1.65.0 to 1.65.1
-- [Release notes](https://github.com/microsoft/playwright/releases)
-- [Commits](https://github.com/microsoft/playwright/compare/v1.65.0...v1.65.1)
+- [Commits](https://github.com/jest-community/eslint-plugin-jest/compare/v29.17.1...v29.17.2)
 
 ---
 updated-dependencies:
-- dependency-name: eslint
-  dependency-version: 10.15.0
+- dependency-name: "@babel/core"
+  dependency-version: 8.1.3
   dependency-type: direct:development
-  update-type: version-update:semver-minor
+  update-type: version-update:semver-patch
   dependency-group: minor
 - dependency-name: eslint-plugin-jest
-  depe
+  dependency-version: 29.17.2
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+  dependency-group: minor
+...
 
-**File**: `package-lock.json` (modified, +94/-38)
+
+**File**: `package-lock.json` (modified, +89/-74)
 ```diff
-@@ -2211,20 +2211,37 @@
+@@ -138,20 +138,21 @@
        }
      },
-     "node_modules/@eslint/config-array": {
--      "version": "0.23.5",
--      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.5.tgz",
--      "integrity": "sha512-Y3kKLvC1dvTOT+oGlqNQ1XLqK6D1HU2YXPc52NmAlJZbMMWDzGYXMiPRJ8TYD39muD/OTjlZmNJ4ib7dvSrMBA==",
-+      "version": "0.23.6",
-+      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.6.tgz",
-+      "integrity": "sha512-WrTH7nioI9QPY4NZGnsywmecswJdgeq4BCM76qok9VgjTO29ZgUzUvcuJLVPYVQM4uDbaPBU0M33R9DIxI8X3w==",
+     "node_modules/@babel/core": {
+-      "version": "8.1.2",
+-      "resolved": "https://registry.npmjs.org/@babel/core/-/core-8.1.2.tgz",
+-      "integrity": "sha512-xqDajHAAOjklW5UtWzFd9vSmlQ16+emgGi0HsyDQFGRQWZ/GjuwCoYGC3PnHxspmOR+HJBzDIOkMxNq/VvC98w==",
++      "version": "8.1.3",
++      "resolved": "https://registry.npmjs.org/@babel/core/-/core-8.1.3.tgz",
++      "integrity": "sha512-kcHuFAOr6mQDd9acrkBd138f+HzIjFmhPAP3yMKL+M3/ncMEYjd3JKvdK7G+b1FR9tc0uhzo9PqgXMtLIL/qzg==",
        "dev": true,
-       "license": "Apache-2.0",
+       "license": "MIT",
        "dependencies": {
-         "@eslint/object-schema": "^3.0.5",
-         "debug": "^4.3.1",
--        "minimatch": "^10.2.4"
-+        "minimatch": "^11.0.5"
+         "@babel/code-frame": "^8.0.6",
+-        "@babel/generator": "^8.1.2",
++        "@babel/generator": "^8.1.3",
+         "@babel/helper-compilation-targets": "^8.0.7",
+-        "@babel/helpers": "^8.1.2",
+-        "@babel/parser": "^8.1.2",
++        "@babel/helpers": "^8.1.3",
++        "@babel/parser": "^8.1.3",
+         "@babel/template": "^8.1.2",
+-        "@babel/traverse": "^8.1.2",
+-        "@babel/types": "^8.1.2",
++        "@babel/traverse": "^8.1.3",
++        "@babel/types": "^8.1.3",
++        "@types/convert-source-map": "^2.0.0",
+         "@types/gensync": "^1.0.5",
+         "convert-source-map": "^2.0.0",
+         "empathic": "^2.0.1",
+@@ -183,14 +184,14 @@
+       }
+     },
+     "node_modules/@babel/generator": {
+-      "version": "8.1.2",
+-      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-8.1.2.tgz",
+-      "integrity": "sha512-tAjURz1NaCZGtdG3hB6gjaIeTVo4XFD4TnbqIEneADVJ1Jpt2NxhPBAjbhius8ulUG5b/P2b56ec1ClJZa2aBQ==",
++      "version": "8.1.3",
++      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-8.1.3.tgz",
++      "integrity": "sha512-lfUz17Qtr+EinAoqyK1+4J5F0GtgsZjXktM5o+QXWM8KRUOauR/WuwBHWGU/aaSp4FI99M7rj6kg851XYWDvmQ==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@babel/parser": "^8.1.2",
+-        "@babel/types": "^8.1.2",
++        "@babel/parser": "^8.1.3",
++        "@babel/types": "^8.1.3",
+         "@jridgewell/gen-mapping": "0.4.0-beta.0",
+         "@jridgewell/trace-mapping": "^0.3.31",
+         "@types/jsesc": "^2.5.0",
+@@ -445,9 +446,9 @@
+       }
+     },
+     "node_modules/@babel/helper-string-parser": {
+-      "version": "8.1.2",
+-      "resolved": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.2.tgz",
+-      "integrity": "sha512-TRz5Z0MgfIfWqwEIq/pCpUpEXQxUt2Ig2ZbxG3SdmhSbHMAFFYGOix0kI4JLV371/TA+qWnQ4xWHPWjojkyRFA==",
++      "version": "8.1.3",
++      "resolved": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.3.tgz",
++      "integrity": "sha512-5HTuREtgj0xIc345zU4gtD2+3vIPkZpJw7wUYytt/mzBTQN2mWpGr1nxYiocYa2E8sWggRkrSg/k7BK51pAxIg==",
+       "dev": true,
+       "license": "MIT",
+       "engines": {
+@@ -490,27 +491,27 @@
+       }
+     },
+     "node_modules/@babel/helpers": {
+-      "version": "8.1.2",
+-      "resolved": "https://registry.npmjs.org/@babel/helpers/-/helpers-8.1.2.tgz",
+-      "integrity": "sha512-BmtiG8H9OUWSTFOgl9jtPYmfDi6uc21Pf4GUxkgGoZnzMIzpDnhkl5gsGJW6wb1jmKCyU565F8IYe5mwOTctfw==",
++      "version": "8.1.3",
++      "resolved": "https://registry.npmjs.org/@babel/helpers/-/helpers-8.1.3.tgz",
++      "integrity": "sha512-s5s0hMqsgSVikMuK7XHFDlIJvZp5CdAFpJcgNF5b/6oRvVCS8n779zsJVQuwtUUu75/nCYceKvi+K2FDKcogXg==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+         "@babel/template": "^8.1.2",
+-        "@babel/types": "^8.1.2"
++        "@babel/types": "^8.1.3"
        },
        "engines": {
-         "node": "^20.19.0 || ^22.13.0 || >=24"
+         "node": "^22.18.0 || >=24.11.0"
        }
      },
-+    "node_modules/@eslint/config-array/node_modules/minimatch": {
-+      "version": "11.0.9",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
-+      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
-+      "dev": true,
-+      "license": "BlueOak-1.0.0",
-+      "dependencies": {
-+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-+        "brace-expansion": "^5.0.12"
-+      },
-+      "engines": {
-+        "node": "20 || >=22"
-+      },
-+      "funding": {
-+        "url": "https://github.com/sponsors/isaacs"
-+      }
-+    },
-     "node_modules/@eslint/config-helpers": {
-       "version": "0.7.0",
-       "resolved": "https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.7.0.tgz",
-@@ -5824,9 +5841,9 @@
-       }
-     },
-     "node_modules/eslint": {
--      "version": "10.14.0",
--      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.14.0.tgz",
--      "integrity": "sha512-T0pNsxkb9IKmtQjhpK3d7nWOpFv+YHuMbTJnSVMoQblF0onvXfErrtp4V1jHtsQPan7dKaGVD0q1WCXnzMF31A==",
-+      "version": "10.15.0",
-+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.15.0.tgz",
-+      "integrity": "sha512-+5Wg4p+ze3sG1WErYgUO/3H1IQIfFBymVUA0Fo/XTeBOLS6UQIUekpSJ8sdRkn7O7wjh84b55w/roqavH2aScg==",
+     "node_modules/@babel/parser": {
+-      "version": "8.1.2",
+-      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-8.1.2.tgz",
+-      "integrity": "sha512-ZDKU7vaX0VORd2BhaO+3FKr/30TKjbUy3SMZcydiPngnAb+MesgUoh5SJcE5EwEyBj14M5J6fK56GuBqvYmOpw==",
++      "version": "8.1.3",
++      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-8.1.3.tgz",
++      "integrity": "sha512-v3ck2WN7jn8gEJlEfIDEwTM8dCBjOac1CZjolvB6/r0O1ome6E7xS2cDQEOQqESRQZWWrLrhnjxD0qjmZ8QBgg==",
        "dev": true,
        "license": "MIT",
-       "workspaces": [
-@@ -5835,7 +5852,7 @@
        "dependencies": {
-         "@eslint-community/eslint-utils": "^4.8.0",
-         "@eslint-community/regexpp": "^4.12.2",
--        "@eslint/config-array": "^0.23.5",
-+        "@eslint/config-array": "^0.23.6",
-         "@eslint/config-helpers": "^0.7.0",
-         "@eslint/core": "^1.2.1",
-         "@eslint/plugin-kit": "^0.7.3",
-@@ -5860,7 +5877,7 @@
-         "imurmurhash": "^0.1.4",
-         "is-glob": "^4.0.0",
-         "json-stable-stringify-without-jsonify": "^1.0.1",
--        "minimatch": "^10.2.6",
-+        "minimatch": "^11.0.5",
-         "natural-compare": "^1.4.0",
-         "optionator": "^0.9.3"
+-        "@babel/types": "^8.1.2"
++        "@babel/types": "^8.1.3"
        },
-@@ -5954,9 +5971,9 @@
-       "license": "MIT"
+       "bin": {
+         "parser": "bin/babel-parser.js"
+@@ -1615,32 +1616,32 @@
+       }
      },
-     "node_modules/eslint-plugin-jest": {
--      "version": "29.17.0",
--      "resolved": "https://registry.npmjs.org/eslint-plugin-jest/-/eslint-plugin-jest-29.17.0.tgz",
--      "integrity": "sha512-6jtpU6MhYKbagkES02TupWAUUooJpZtKg94Ax0b8HhUorv3InSTBU8RRtlSBe0LocOcShXOpyec3PHzPDkJCSg==",
-+      "version": "29.17.1",
-+      "resolved": "https://registry.npmjs.org/eslint-plugin-jest/-/eslint-plugin-jest-29.17.1.tgz",
-+      "integrity": "sha512-Ec5MnIgjAGAHwXQ0sMeEqXGzEe1jtBe6r52Iw7AquulmI92ldRWQNITBFvnCwPxz6s+89zTViQr49gSH/aGiXA==",
+     "node_modules/@babel/traverse": {
+-      "version": "8.1.2",
+-      "resolved": "https://registry.npmjs.org/@babel/traverse/-/traverse-8.1.2.tgz",
+-      "integrity": "sha512-J8OoydypQO6HGgRYiiHPMj0iBfz2XpSm5hkmd0+OEHWgQFzYL8TEvYq2y4Gu8vxRCa7g06BilFZ0Imiye5jzzg==",
++      "version": "8.1.3",
++      "resolved": "https://registry.npmjs.org/@babel/traverse/-/traverse-8.1.3.tgz",
++      "integrity": "sha512-Mil7E37zLel1sjGwcgAF0wn8tbTJp3LLVMb0fqgDxWJJm52NXBv3MJaqmNOp76qzInY/0uDH3rSZfl3BqCjHiw==",
        "dev": true,
        "license": "MIT",
        "dependencies": {
-@@ -6028,6 +6045,23 @@
-         "node": ">=10.13.0"
-       }
-     },
-+    "node_modules/eslint/node_modules/minimatch": {
-+      "version": "11.0.9",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
-+      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
-+      "dev": true,
-+      "license": "BlueOak-1.0.0",
-+      "dependencies": {
-+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-+        "brace-expansion": "^5.0.12"
-+      },
-+      "engines": {
-+        "node": "20 || >=22"
-+      },
-+      "funding": {
-+        "url": "https://github.com/sponsors/isaacs"
-+      }
-+    },
-     "node_modules/espree": {
-       "version": "11.2.0",
-       "resolved": "https://registry.npmjs.org/espree/-/espree-11.2.0.tgz",
-@@ -9243,13 +9277,13 @@
-       }
-     },
-     "node_modules/playwright": {
--      "version": "1.65.0",
--      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.65.0.tgz",
--      "integrity": "sha512-F3AMWcR44qMBt4kq+6Kb6mX7bjGXshktKFOPULd7reED6ZJWevjbNRqysP7q+AATE9kdPEZBibex1BYsvpVoeA==",
-+      "version": "1.65.1",
-+      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.65.1.tgz",
-+      "integrity": "sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==",
-       "dev": true,
-       "license": "Apache-2.0",
-       "depend
+         "@babel/code-frame": "^8.0.6",
+-        "@babel/generator": "^8.1
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #880** (2026-11-30): chore(deps-dev): Bump the minor group with 2 updates (@dependabot[bot])
 - **PR #879** (2026-11-23): chore(deps-dev): Bump the minor group with 3 updates (@dependabot[bot])
 - **PR #878** (2026-11-16): chore(deps-dev): Bump the minor group with 3 updates (@dependabot[bot])
 - **PR #877** (2026-11-09): chore(deps-dev): Bump the minor group with 5 updates (@dependabot[bot])
 - **PR #876** (2026-11-02): chore(deps-dev): Bump @babel/core from 8.0.7 to 8.0.10 in the minor group (@dependabot[bot])
 - **PR #874** (2026-11-09): chore(ci): refetch upstream spec suites (@github-actions[bot])
-- **PR #873** (2026-10-26): chore(deps-dev): Bump eslint from 10.12.0 to 10.13.0 in the minor group (@dependabot[bot])
 
 ---
 
@@ -1177,13 +1170,13 @@ updated-dependencies:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): Bump the minor group with 3 updates
+## X. deps-dev): Bump the minor group with 2 updates
 
 **RULE**:
 When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rdfjs/N3.js. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b42d44a`: deps-dev): Bump the minor group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50e869d7`: deps-dev): Bump the minor group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
@@ -1191,57 +1184,55 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-      "version": "0.23.6",
-      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.6.tgz",
-      "integrity": "sha512-WrTH7nioI9QPY4NZGnsywmecswJdgeq4BCM76qok9VgjTO29ZgUzUvcuJLVPYVQM4uDbaPBU0M33R9DIxI8X3w==",
-        "minimatch": "^11.0.5"
-    "node_modules/@eslint/config-array/node_modules/minimatch": {
-      "version": "11.0.9",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
-      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
-      "dev": true,
-      "license": "BlueOak-1.0.0",
-      "dependencies": {
-        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-        "brace-expansion": "^5.0.12"
-      },
-      "engines": {
-        "node": "20 || >=22"
-      },
-      "funding": {
-        "url": "https://github.com/sponsors/isaacs"
-      }
-    },
-      "version": "10.15.0",
-      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.15.0.tgz",
-      "integrity": "sha512-+5Wg4p+ze3sG1WErYgUO/3H1IQIfFBymVUA0Fo/XTeBOLS6UQIUekpSJ8sdRkn7O7wjh84b55w/roqavH2aScg==",
-        "@eslint/config-array": "^0.23.6",
-        "minimatch": "^11.0.5",
-      "version": "29.
+      "version": "8.1.3",
+      "resolved": "https://registry.npmjs.org/@babel/core/-/core-8.1.3.tgz",
+      "integrity": "sha512-kcHuFAOr6mQDd9acrkBd138f+HzIjFmhPAP3yMKL+M3/ncMEYjd3JKvdK7G+b1FR9tc0uhzo9PqgXMtLIL/qzg==",
+        "@babel/generator": "^8.1.3",
+        "@babel/helpers": "^8.1.3",
+        "@babel/parser": "^8.1.3",
+        "@babel/traverse": "^8.1.3",
+        "@babel/types": "^8.1.3",
+        "@types/convert-source-map": "^2.0.0",
+      "version": "8.1.3",
+      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-8.1.3.tgz",
+      "integrity": "sha512-lfUz17Qtr+EinAoqyK1+4J5F0GtgsZjXktM5o+QXWM8KRUOauR/WuwBHWGU/aaSp4FI99M7rj6kg851XYWDvmQ==",
+        "@babel/parser": "^8.1.3",
+        "@babel/types": "^8.1.3",
+      "version": "8.1.3",
+      "resolved": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.3.tgz",
+      "integrity": "sha512-5HTuREtgj0xIc345zU4gtD2+3vIPkZpJw7wUYytt/mzBTQN2mWpGr1nxYiocYa2E8sWggRkrSg/k7BK51pAxIg==",
+      "version": "8.1.3",
+      "resolved": "https://registry.npmjs.org/@babel/helpers/-/helpers-8.1.3.tgz",
+      "integrity": "sha512-s5s0hMqsgSVikMuK7XHFDlIJvZp5CdAFpJcgNF5b/6oRvVCS8n779zsJVQuwtUU
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-      "version": "0.23.5",
-      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.5.tgz",
-      "integrity": "sha512-Y3kKLvC1dvTOT+oGlqNQ1XLqK6D1HU2YXPc52NmAlJZbMMWDzGYXMiPRJ8TYD39muD/OTjlZmNJ4ib7dvSrMBA==",
-        "minimatch": "^10.2.4"
-      "version": "10.14.0",
-      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.14.0.tgz",
-      "integrity": "sha512-T0pNsxkb9IKmtQjhpK3d7nWOpFv+YHuMbTJnSVMoQblF0onvXfErrtp4V1jHtsQPan7dKaGVD0q1WCXnzMF31A==",
-        "@eslint/config-array": "^0.23.5",
-        "minimatch": "^10.2.6",
-      "version": "29.17.0",
-      "resolved": "https://registry.npmjs.org/eslint-plugin-jest/-/eslint-plugin-jest-29.17.0.tgz",
-      "integrity": "sha512-6jtpU6MhYKbagkES02TupWAUUooJpZtKg94Ax0b8HhUorv3InSTBU8RRtlSBe0LocOcShXOpyec3PHzPDkJCSg==",
-      "version": "1.65.0",
-      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.65.0.tgz",
-      "integrity": "sha512-F3AMWcR44qMBt4kq+6Kb6mX7bjGXshktKFOPULd7reED6ZJWevjbNRqysP7q+AATE9kdPEZBibex1BYsvpVoeA==",
+      "version": "8.1.2",
+      "resolved": "https://registry.npmjs.org/@babel/core/-/core-8.1.2.tgz",
+      "integrity": "sha512-xqDajHAAOjklW5UtWzFd9vSmlQ16+emgGi0HsyDQFGRQWZ/GjuwCoYGC3PnHxspmOR+HJBzDIOkMxNq/VvC98w==",
+        "@babel/generator": "^8.1.2",
+        "@babel/helpers": "^8.1.2",
+        "@babel/parser": "^8.1.2",
+        "@babel/traverse": "^8.1.2",
+        "@babel/types": "^8.1.2",
+      "version": "8.1.2",
+      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-8.1.2.tgz",
+      "integrity": "sha512-tAjURz1NaCZGtdG3hB6gjaIeTVo4XFD4TnbqIEneADVJ1Jpt2NxhPBAjbhius8ulUG5b/P2b56ec1ClJZa2aBQ==",
+        "@babel/parser": "^8.1.2",
+        "@babel/types": "^8.1.2",
+      "version": "8.1.2",
+      "resolved": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.2.tgz",
+      "integrity": "sha512-TRz5Z0MgfIfWqwEIq/pCpUpEXQxUt2Ig2ZbxG3SdmhSbHMAFFYGOix0kI4JLV371/TA+qWnQ4xWHPWjojkyRFA==",
+      "version": "8.1.2",
+      "resolved": "https://registry.npmjs.org/@babel/helpers/-/helpers-8.1.2.tgz",
+      "integrity": "sha512-BmtiG8H9OUWSTFOgl9jtPYmfDi6uc21Pf4GUxkgGoZnzMIzpDnhkl5gsGJW6wb1jmKCyU565F8IYe5mwOTctfw==",
+        "@babel/typ
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b42d44a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50e869d7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

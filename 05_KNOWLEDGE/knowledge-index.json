@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T05:34:12.972Z",
+  "last_updated": "2026-12-03T05:45:07.743Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29486,
+  "total_items": 29492,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "10bd28d5a67bcaea965b920af85cba6be0f8233270ab390260a26fe83a99a175",
+      "content_hash": "3d71d0a3ef0ede65f1ff9fc6fa7b5cce3a7809540bd741dd027c4a342da0e642",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T04:54:20.378Z"
+      "persisted_at": "2026-12-03T05:45:07.429Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c76b74aba74983e6e4345f8f31b050071aae61286a35954239c50ce5959c794e",
+      "content_hash": "2b204926de0fba6512cda5077b69f6b4c7a0bba991b496babc72d7fa53b5e81d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T04:54:20.620Z"
+      "persisted_at": "2026-12-03T05:45:07.743Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -214956,8 +214956,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "bd4ee21c",
-      "content_hash": "7d1dd489bbc75868c2c68ea1f4d83d934e33d221e51660f9cad517502d6d6d10",
+      "source_version": "07b09828",
+      "content_hash": "d1fa81f3b548ff363a6317bab6bfc92b3f2156c43effcd4845c5e8f1f04238ee",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215065,6 +215065,11 @@
           "number": 11745,
           "title": "Revert \"chore(plugin-cli): release 0.1.11\"",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11924,
+          "title": "block right-click activation and native context menu",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215072,7 +215077,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T09:16:37.439Z",
+      "verified_at": "2026-12-03T05:44:55.805Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215114,10 +215119,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "bd4ee21c",
-      "content_hash": "6dcfc27cc580a6e4483cd0356eaa41be009b1cde0a9ee6a2ba00de1530315827",
+      "source_version": "07b09828",
+      "content_hash": "cead2eff46c736148ad5e3124a743d01ac2289867b77744502120952d9e0f6e0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T09:16:38.233Z"
+      "persisted_at": "2026-12-03T05:44:56.860Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -215126,10 +215131,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "bd4ee21c",
-      "content_hash": "61eab80d2665fb1f310488c2cfdb274e95531f8ca90e82be6283941742b8e027",
+      "source_version": "07b09828",
+      "content_hash": "5d90ce2d182f70981d2768d3f5eb334a43d6b179c042fe7882a9fd1c24aa6592",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:16:38.459Z"
+      "persisted_at": "2026-12-03T05:44:57.163Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -251137,9 +251142,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf14c3916c39830dd2edbd6a257fa28a4556a27fbd9313c8fc12dfbf43731472",
+      "content_hash": "3224ac020106c34efdda6de99d58e963891336dbb25c3e5ecd1793279cdb51d4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T09:16:43.931Z"
+      "persisted_at": "2026-12-03T05:45:05.969Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -251149,9 +251154,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "c21c2ffe417296202986a63a4a493cafacc75cdb7bcc5359f7162221a2300d65",
+      "content_hash": "bc5e43e7c47adf7fe1293eb0401e690855e2ff6883e1f8c1b5d0a879e3b146f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:16:44.189Z"
+      "persisted_at": "2026-12-03T05:45:06.266Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -273018,8 +273023,8 @@
       "slug": "rdfjs-n3.js",
       "platform": "github",
       "source_url": "https://github.com/rdfjs/N3.js",
-      "source_version": "6b42d44a",
-      "content_hash": "56ffbc37093c0023ca772ce7b58b6d944f10818a5b8df665f4bfdc43e6e6aaed",
+      "source_version": "50e869d7",
+      "content_hash": "eabc2959c003709d129ac58e8fa25637bc950f3dec7cc72285bb89a9170d1000",
       "dossier_path": "07_PROJECT_LEARNING/rdfjs-n3.js-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rdfjs-n3.js-learnings.md",
       "promoted_rules": [
@@ -273027,6 +273032,11 @@
           "number": 8827,
           "title": "Bump the minor group with 3 updates",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11923,
+          "title": "Bump the minor group with 2 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273034,7 +273044,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T20:12:47.744Z",
+      "verified_at": "2026-12-03T05:44:45.727Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273076,10 +273086,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rdfjs-n3-js-quality-verification-intelligence-rdfjs-n3-js-core-invariants.md",
       "title": "Quality & Verification Intelligence: rdfjs/N3.js Core Invariants",
       "repository": "rdfjs/N3.js",
-      "source_version": "6b42d44a",
-      "content_hash": "c840f1f65a1ddb9933e94f8abf0b6993aebe8691e849c7fc12f22909113d834f",
+      "source_version": "50e869d7",
+      "content_hash": "ae18f41e8df18d1b4bd922cc15ad0e49fae0cd46a831fe97935c385770e1d310",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T20:12:48.407Z"
+      "persisted_at": "2026-12-03T05:44:46.771Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rdfjs-n3-js": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rdfjs-n3-js",
@@ -273088,10 +273098,10 @@
       "relative_path": "08_VERIFICATION/rdfjs-n3-js-verification-protocol-empirical-defect-shield-for-rdfjs-n3-js.md",
       "title": "Verification Protocol: Empirical Defect Shield for rdfjs/N3.js",
       "repository": "rdfjs/N3.js",
-      "source_version": "6b42d44a",
-      "content_hash": "f64431448e5aeb0a1b20e1eb969a72fe7942f8ebf0e959bf888d404e1f39f2d8",
+      "source_version": "50e869d7",
+      "content_hash": "8b84e68a1b9b52f68ef4a3d1a16bb1d8cefcfdce5b2d7477dc9ecfd672336a47",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T20:12:48.581Z"
+      "persisted_at": "2026-12-03T05:44:47.069Z"
     },
     "learn-github-permify-permify": {
       "learning_id": "learn-github-permify-permify",
@@ -273213,9 +273223,9 @@
       "title": "Quality & Verification Intelligence: rdfjs-n3.js-learnings Core Invariants",
       "repository": "rdfjs-n3.js-learnings",
       "source_version": "HEAD",
-      "content_hash": "be3ad267d9375f6d9e8def98f4f674a69b4523c16ad510078b92c418c3ceb73c",
+      "content_hash": "71431f4dddd7a9756ac78b4e8ebeb6fc10207520f1dd447d6ac6e66da737a384",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T20:12:58.952Z"
+      "persisted_at": "2026-12-03T05:45:04.033Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rdfjs-n3-js-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rdfjs-n3-js-learnings",
@@ -273225,9 +273235,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rdfjs-n3.js-learnings",
       "repository": "rdfjs-n3.js-learnings",
       "source_version": "HEAD",
-      "content_hash": "937c0dbbe421b6c5f6eee40dab93258e2bcaebe0399f5440468c2869bb9e1c02",
+      "content_hash": "8fecb655da3134998cfca53b6939adf4a63bcd93d75cb0d5810131157cff9284",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T20:12:59.124Z"
+      "persisted_at": "2026-12-03T05:45:04.333Z"
     },
     "domain_intelligence-content-information-intelligence-permify-permify-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-permify-permify-learnings-core-invariants",
@@ -366158,13 +366168,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YINL-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RTPQ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff4184ef388b4667497c73b3910c97099d73e0d85fa2adb14c73b708dea9947e",
+      "content_hash": "66c40a94f271017be78c693485a365e7a0b27a6c9c672a3224730f355cf7f69f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T04:54:20.149Z"
+      "persisted_at": "2026-12-03T05:45:07.124Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -407762,6 +407772,82 @@
       "content_hash": "4f62d1d93e5d4394d049b5453e3de74c001ae703f71217c922c829cd4ee8eb81",
       "domain_letter": "I",
       "persisted_at": "2026-12-03T05:34:10.289Z"
+    },
+    "rule-11923": {
+      "learning_id": "rule-11923",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11923,
+      "title": "Bump the minor group with 2 updates",
+      "source_url": "https://github.com/rdfjs/N3.js",
+      "source_version": "50e869d7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T05:44:45.727Z"
+    },
+    "candidate_directive-bump-the-minor-group-with-2-updates": {
+      "item_id": "candidate_directive-bump-the-minor-group-with-2-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RDRT-bump-the-minor-group-with-2-updates.md",
+      "title": "Bump the minor group with 2 updates",
+      "repository": "rdfjs/N3.js",
+      "source_version": "50e869d7",
+      "content_hash": "9bfd15be810f5d4f566dcf2cccd7c48dfda076d0c4b782c77286b9140ecde658",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T05:44:46.458Z"
+    },
+    "rule-11924": {
+      "learning_id": "rule-11924",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11924,
+      "title": "block right-click activation and native context menu",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "07b09828",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T05:44:55.805Z"
+    },
+    "candidate_directive-block-right-click-activation-and-native-context-menu": {
+      "item_id": "candidate_directive-block-right-click-activation-and-native-context-menu",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RLJY-block-right-click-activation-and-native-context-menu.md",
+      "title": "block right-click activation and native context menu",
+      "repository": "t8y2/dbx",
+      "source_version": "07b09828",
+      "content_hash": "947e6af15c2ed71ac0c0900a17cbf875de5bd53de7366eb004f6b39078187d20",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T05:44:56.550Z"
+    },
+    "candidate_directive-deps-dev-bump-the-minor-group-with-2-updates": {
+      "item_id": "candidate_directive-deps-dev-bump-the-minor-group-with-2-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RR2T-deps-dev-bump-the-minor-group-with-2-updates.md",
+      "title": "deps-dev): Bump the minor group with 2 updates",
+      "repository": "rdfjs-n3.js-learnings",
+      "source_version": "HEAD",
+      "content_hash": "334cb940702892e74441d4c2a5387800a454bd2b7f5744f8744607463aadec56",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T05:45:03.702Z"
+    },
+    "candidate_directive-tabs-block-right-click-activation-and-native-context-menu": {
+      "item_id": "candidate_directive-tabs-block-right-click-activation-and-native-context-menu",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RSKK-tabs-block-right-click-activation-and-native-context-menu.md",
+      "title": "tabs): block right-click activation and native context menu",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "106b9d550a961447b899f7f98ef0bf5f03f99978060cf767a4b75d374114c28a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T05:45:05.643Z"
     }
   },
   "ai-builder-brain": {

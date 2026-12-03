@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T05:03:51.270Z",
+    "lastChecked": "2026-12-03T05:44:53.501Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T05:03:51.270Z"
+    "lastVerified": "2026-12-03T05:44:53.501Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T05:34:09.847Z",
-    "lastVerified": "2026-12-03T05:34:09.847Z",
+    "lastChecked": "2026-12-03T05:45:00.010Z",
+    "lastVerified": "2026-12-03T05:45:00.010Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -96,9 +96,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-03T01:05:42.332Z",
+    "lastChecked": "2026-12-03T05:44:48.460Z",
     "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-03T01:05:42.332Z"
+    "lastVerified": "2026-12-03T05:44:48.460Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -1337,14 +1337,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T09:16:36.355Z",
-    "lastVerified": "2026-12-02T09:16:36.355Z",
+    "lastChecked": "2026-12-03T05:44:54.515Z",
+    "lastVerified": "2026-12-03T05:44:54.515Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "7d1dd489bbc75868c2c68ea1f4d83d934e33d221e51660f9cad517502d6d6d10",
+    "contentHash": "d1fa81f3b548ff363a6317bab6bfc92b3f2156c43effcd4845c5e8f1f04238ee",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2532,9 +2532,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-12-02T10:51:48.836Z",
+    "lastChecked": "2026-12-03T05:44:46.049Z",
     "revisionIdentifier": "b8d95290",
-    "lastVerified": "2026-12-02T10:51:48.836Z"
+    "lastVerified": "2026-12-03T05:44:46.049Z"
   },
   "ontos-ai-knowhere": {
     "name": "Ontos-AI/knowhere",
@@ -6372,9 +6372,9 @@
   "vercel-labs-opensrc": {
     "name": "opensrc",
     "officialUrl": "https://github.com/vercel-labs/opensrc",
-    "lastChecked": "2026-12-02T03:24:50.489Z",
+    "lastChecked": "2026-12-03T05:44:38.268Z",
     "revisionIdentifier": "b51de608",
-    "lastVerified": "2026-12-02T03:24:50.489Z"
+    "lastVerified": "2026-12-03T05:44:38.268Z"
   },
   "hf-bingsu-adetailer": {
     "name": "Bingsu/adetailer",
@@ -10519,5 +10519,29 @@
     "lastChecked": "2026-12-03T05:33:55.803Z",
     "revisionIdentifier": "9ae5bc2c",
     "lastVerified": "2026-12-03T05:33:55.803Z"
+  },
+  "rdfjs-n3.js": {
+    "name": "rdfjs/N3.js",
+    "officialUrl": "https://github.com/rdfjs/N3.js",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-03T05:44:44.310Z",
+    "lastVerified": "2026-12-03T05:44:44.310Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rdfjs-n3-js",
+    "contentHash": "eabc2959c003709d129ac58e8fa25637bc950f3dec7cc72285bb89a9170d1000",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "williewangwei-swiftui-tutorials": {
+    "name": "SwiftUI-Tutorials",
+    "officialUrl": "https://github.com/WillieWangWei/SwiftUI-Tutorials",
+    "lastChecked": "2026-12-03T05:44:43.446Z",
+    "revisionIdentifier": "0ced68b2",
+    "lastVerified": "2026-12-03T05:44:43.446Z"
   }
 }

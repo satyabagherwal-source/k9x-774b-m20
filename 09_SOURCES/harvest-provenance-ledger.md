@@ -15597,3 +15597,5 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `1c7e32d7` | Multi-dimensional audit evidence | 2026-12-03T05:25:16.577Z |
 | `learn-github-permify-permify` | `https://github.com/Permify/permify` | `94b34b42` | Multi-dimensional audit evidence | 2026-12-03T05:34:05.084Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d142eb6f` | Multi-dimensional audit evidence | 2026-12-03T05:34:06.495Z |
+| `learn-github-rdfjs-n3-js` | `https://github.com/rdfjs/N3.js` | `50e869d7` | Multi-dimensional audit evidence | 2026-12-03T05:44:46.090Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `07b09828` | Multi-dimensional audit evidence | 2026-12-03T05:44:56.159Z |
