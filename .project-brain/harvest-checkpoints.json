@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T20:03:16.981Z",
+  "last_updated": "2026-12-03T20:13:15.328Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "8b66b7870162333ec44bc9f83ab858894843c1ff3cc68fa9ad70669e253d6cfd",
-      "verified_at": "2026-12-03T18:47:38.962Z",
+      "content_hash": "d7a4c2c9b166bc77c0e2a3ce6dae1bd66418733375b1e7282b0642ffc702ffa1",
+      "verified_at": "2026-12-03T20:13:15.327Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:47:38.962Z"
+      "last_updated": "2026-12-03T20:13:15.327Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "f3f3f9feab7a84b2eb082e97b99062dc19c21b98d4ee5a82aff6c5aac6a6ffbd",
-      "verified_at": "2026-12-03T15:10:52.556Z",
+      "content_hash": "eda8d5e2d5ecf7c94ea880126035b23a07c96feb39a43f45ead5037485b8ba9c",
+      "verified_at": "2026-12-03T20:13:09.805Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:10:52.556Z"
+      "last_updated": "2026-12-03T20:13:09.805Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -8631,14 +8631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "6cdd97ef9c160ae811024337473752d485d93a07f2baf8a8169b139dabeee419",
-      "verified_at": "2026-12-02T02:38:20.411Z",
+      "content_hash": "1e4a11a459473eaafbdd64db4e42447bf9e1b3fcaa788422bbcfb14c7937947b",
+      "verified_at": "2026-12-03T20:13:14.083Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T02:38:20.411Z"
+      "last_updated": "2026-12-03T20:13:14.083Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -16176,14 +16176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-briaai-fibo-2-0-dev",
-      "content_hash": "a7d69c86c38e7785128b74a2510b8066344b8c58b8f08ca03f51cd0b67d27265",
-      "verified_at": "2026-11-28T23:28:24.705Z",
+      "content_hash": "214e63f49fecb805a5e50dbef1c9d58887e4fcf8b6d2d9f9ca6d7657e5de05a9",
+      "verified_at": "2026-12-03T20:12:58.398Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T23:28:24.705Z"
+      "last_updated": "2026-12-03T20:12:58.398Z"
     },
     "Vincentwei1021/video-shotcraft": {
       "repository": "Vincentwei1021/video-shotcraft",

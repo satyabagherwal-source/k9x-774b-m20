@@ -15833,3 +15833,7 @@ Every entry in this ledger must capture:
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `34fb513d` | Multi-dimensional audit evidence | 2026-12-03T19:52:22.177Z |
 | `learn-huggingface-nanbeige-nanbeige4-3-33b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-33B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-03T20:03:15.118Z |
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `397a54fa` | Multi-dimensional audit evidence | 2026-12-03T20:03:16.897Z |
+| `learn-huggingface-briaai-fibo-2-0-dev` | `https://huggingface.co/briaai/Fibo-2.0-dev` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-03T20:12:58.390Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `f317040f` | Multi-dimensional audit evidence | 2026-12-03T20:13:09.796Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `74823cd7` | Multi-dimensional audit evidence | 2026-12-03T20:13:14.074Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `97c18480` | Multi-dimensional audit evidence | 2026-12-03T20:13:15.319Z |

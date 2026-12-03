@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T20:03:30.211Z",
+  "last_updated": "2026-12-03T20:13:22.032Z",
   "directives": [
     {
       "id": "CD-001",
@@ -102640,6 +102640,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-808C48-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-SDJU",
+      "directive_title": "Pass the context through the GitHub Connector client methods",
+      "source_repo": "trufflesecurity-trufflehog-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SDJU-pass-the-context-through-the-github-connector-client-methods.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-S8HQ",
+      "directive_title": "resolve docs/CHANGELOG.md with git's union merge driver",
+      "source_repo": "StarTrail-org/LEANN",
+      "source_commit": "74823cd7",
+      "staged_file": "11_INBOX/candidate-directives/CD-S8HQ-resolve-docs-changelog-md-with-git-s-union-merge-driver.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-S9FQ",
+      "directive_title": "ci(codeql): switch to advanced setup and ignore generated viz gallery pages",
+      "source_repo": "dathere/qsv",
+      "source_commit": "97c18480",
+      "staged_file": "11_INBOX/candidate-directives/CD-S9FQ-ci-codeql-switch-to-advanced-setup-and-ignore-generated-viz-gallery-pages.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-CADED7",
+      "directive_title": "Pass the context through the GitHub Connector client methods",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trufflesecurity-trufflehog",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CADED7-pass-the-context-through-the-github-conn.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-SEEL",
+      "directive_title": "build: resolve docs/CHANGELOG.md with git's union merge driver",
+      "source_repo": "startrail-org-leann-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SEEL-build-resolve-docs-changelog-md-with-git-s-union-merge-driver.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "J"
     }
   ]
 }

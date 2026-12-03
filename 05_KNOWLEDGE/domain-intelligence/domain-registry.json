@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T20:03:30.564Z",
+  "last_updated": "2026-12-03T20:13:22.255Z",
   "total_records": 3254,
   "domains": {
     "A": {
@@ -11409,8 +11409,8 @@
       "title": "Research & Knowledge Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-trufflesecurity-trufflehog-research-knowledge-intelligence-trufflesecurity-truff.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "c8fbe54ca013dbe527901bf1e566399533a4ab36ed29a2a94a9c2c336237c6a3",
-      "created_at": "2026-11-14T12:57:38.046Z"
+      "content_hash": "b97100642b34b0eb64cd305b4e5951157598833b86999b788757f128aae53aae",
+      "created_at": "2026-12-03T20:13:10.327Z"
     },
     "domain_intelligence-architecture-intelligence-linkerd-linkerd2-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-linkerd-linkerd2-core-invariants",
@@ -11529,8 +11529,8 @@
       "title": "Research & Knowledge Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-trufflesecurity-trufflehog-learnings-research-knowledge-intelligence-trufflesecu.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "6b86d35d2d082c36b2d730c945232f206dac2efe75c88c7d4c7f92d0d2cecf25",
-      "created_at": "2026-11-14T12:58:48.976Z"
+      "content_hash": "cab69c9495a979b833827feac90fbd1d427afe8f99c8cfc080263e7adbbcbf3e",
+      "created_at": "2026-12-03T20:13:21.156Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-flash-core-invariants",
@@ -13311,8 +13311,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "eeeda71becf9b69b4e667bb6e066a9d9d065672f1880dd87f4ef9d4a078cbc8d",
-      "created_at": "2026-12-03T15:47:02.943Z"
+      "content_hash": "3472dad5c7e70012cf0f252709a73bae5be70c92a4dc9d2bc257e5c978a2ab02",
+      "created_at": "2026-12-03T20:13:15.836Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -29724,8 +29724,8 @@
       "title": "Research & Knowledge Intelligence: briaai/Fibo-2.0-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-.md",
       "repository": "briaai/Fibo-2.0-dev",
-      "content_hash": "921e6079c9be23ea050df935478cce3c66e110c58745b67e07b5a7f11618947b",
-      "created_at": "2026-11-28T23:28:24.945Z"
+      "content_hash": "2a967d57a35a61db0cbfe5b7c38674763c79c38887a26b3435cca5b4aaa2912e",
+      "created_at": "2026-12-03T20:12:58.656Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants",
@@ -29733,8 +29733,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-fibo-2.0-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-learnings-research-knowledge-intelligence-hf-briaai-fibo-.md",
       "repository": "hf-briaai-fibo-2.0-dev-learnings",
-      "content_hash": "c280f9d0256b09c36791d040728a03e7758350cdd16716e72004e96f25404269",
-      "created_at": "2026-11-28T23:28:44.832Z"
+      "content_hash": "d4b36e0ac9f82174d50d78f8ce873984107cae5e024df2089f9c1b9dc130bffc",
+      "created_at": "2026-12-03T20:13:19.219Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants",
@@ -45332,8 +45332,8 @@
       "title": "Search & Distribution Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-startrail-org-leann-search-distribution-intelligence-startrail-org-leann-core-in.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "eec44266138c15741ab0c908235606e0e79c0ed68a256f5024619bdfc3598417",
-      "created_at": "2026-11-25T11:20:08.856Z"
+      "content_hash": "96d73ef17c61aad28ec19f342faaf3ac0f897d57be3aa1fd82375b1791fbc1d1",
+      "created_at": "2026-12-03T20:13:14.625Z"
     },
     "domain_intelligence-search-distribution-intelligence-startrail-org-leann-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-startrail-org-leann-learnings-core-invariants",
@@ -45341,8 +45341,8 @@
       "title": "Search & Distribution Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-startrail-org-leann-learnings-search-distribution-intelligence-startrail-org-lea.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "830eb6dc0369e89d4f240b4a9c7f0cb9b4c210a5820dc6e2575de2711f933475",
-      "created_at": "2026-11-25T11:20:12.870Z"
+      "content_hash": "7e97573896b71f99d4e7b6df8ba07108d829d76b4d08c5085e332c0afb11a91a",
+      "created_at": "2026-12-03T20:13:22.255Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-ocr-1-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-ocr-1-0-core-invariants",

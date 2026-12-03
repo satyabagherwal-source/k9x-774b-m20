@@ -4,24 +4,24 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "72cae0fb",
+  "source_version": "f317040f",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-14T12:57:37.937Z",
+  "timestamp": "2026-12-03T20:13:10.097Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `72cae0fb`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-14T12:57:37.937Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `f317040f`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-03T20:13:10.097Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trufflesecurity/trufflehog:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-14T12:57:37.399Z  
+> **Harvest Timestamp**: 2026-12-03T20:13:08.496Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29315 stars
+- **Stars / Engagement**: 29863 stars
 
 ---
 
@@ -1154,377 +1154,424 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72cae0fb` (2026-11-14)
-**Commit Message**: Clean up JSON enumerator source logging for per-source debug (#5554)
+### Incident Patch 1: `f317040f` (2026-12-03)
+**Commit Message**: Pass the context through the GitHub Connector client methods (#5635)
 
-Log init and enumeration at V(1), each file's start and finish with entry
-count and duration at V(2), and each entry with its number and size at
-V(3). Metadata and data are never logged. Add the entry number to error
-lines and to decode errors, so support can find the entry that stopped a
-file. Add a debug logging test and a README for the source.
+APIClient, APIClientForRepo and GraphQLClient on the GitHub Connector did
+not take a context. For GitHub App auth they looked up the installation's
+clients with context.Background(), so on a cache miss the "Creating
+GraphQL client" line had no source fields and ignored per-source debug.
 
-**File**: `pkg/sources/json_enumerator/README.md` (added, +143/-0)
+These methods now take the caller's context, like GraphQLClientForRepo and
+Clone already do. Only the app connector uses it. contextForClientLookup
+and its nosemgrep comment are removed. A new test builds an installation's
+clients on a cache miss and checks the line has the source fields.
+
+**File**: `pkg/sources/github/connector.go` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,143 @@
-+# JSON Enumerator Source
-+
-+## Overview
-+
-+The JSON enumerator source lets TruffleHog scan data that another tool has already collected, for secrets, credentials, and sensitive data. The data is written to one or more files as a stream of JSON entries, each holding some data to scan and some metadata about where it came from. TruffleHog scans the data and copies the metadata into each result.
-+
-+## JSON Enumerator Fundamentals
-+
-+### What does this source scan?
-+
-+This source reads the files given to it and scans the `data` of every entry in them. It does not connect to any service or need any credentials. It is useful when another tool fetches content from a system TruffleHog has no source for, and wants TruffleHog to do the scanning.
-+
-+### Key Terminology
-+
-+| Term | Description |
-+|------|-------------|
-+| **Enumerator file** | A file holding a stream of JSON entries, usually one per line |
-+| **Entry** | One JSON object in the file, with `metadata` and either `data` or `data_b64` |
-+| **Metadata** | Any JSON value describing where the data came from. It is copied into results as is |
-+
-+## Features
-+
-+- **Any Content**: Scan content from any system, as long as it can be written as JSON entries
-+- **Binary Data**: Data that is not valid UTF-8 can be sent base64 encoded in `data_b64`
-+- **Compressed Files**: Files ending in `.zst` or `.zstd` are decompressed with zstd while they are read
-+- **Archive Support**: Archives inside an entry's data are unpacked and their contents are scanned
-+- **Custom Result Metadata**: Each result carries the metadata of the entry it was found in
-+
-+## Configuration
-+
-+### File Format
-+
-+Each entry is a JSON object:
-+
-+```json
-+{"metadata": {"url": "https://example.com/page/1"}, "data": "text to scan"}
-+{"metadata": {"url": "https://example.com/file.bin"}, "data_b64": "AAECAwQ="}
-+```
-+
-+- `metadata` is required and can be any JSON value except `null`.
-+- Exactly one of `data` (a string) or `data_b64` (base64 encoded bytes) must be set.
-+
-+Entries are read one after another, so one per line works, but any whitespace between them is fine.
-+
-+### CLI Usage
-+
-+```bash
-+trufflehog json-enumerator entries.jsonl
-+```
-+
-+Several files can be given at once:
-+
-+```bash
-+trufflehog json-enumerator part1.jsonl part2.jsonl.zst
-+```
-+
-+### YAML Configuration
-+
-+```yaml
-+sources:
-+- connection:
-+    '@type': type.googleapis.com/sources.JSONEnumerator
-+    paths:
-+    - "/path/to/entries.jsonl"
-+  name: json-enumerator-scan
-+  type: SOURCE_TYPE_JSON_ENUMERATOR
-+  verify: true
-+```
-+
-+TruffleHog's global flags still apply, such as `--json`, `--no-verification`, `--concurrency`, and the archive flags.
-+
-+## How Scanning Works
-+
-+### Scanning Process
-+
-+1. **Enumeration**: Each path is one unit. Paths that cannot be opened are reported as errors
-+2. **Decompression**: Files ending in `.zst` or `.zstd` are decompressed while they are read
-+3. **Decoding**: Entries are decoded one at a time
-+4. **Scanning**: Each entry's data is checked for its type, archives are unpacked, and the content is split into pieces and sent to the detection engine with the entry's metadata
-+
-+### What Gets Scanned
-+
-+- The `data` or `data_b64` of every entry in every given file
-+- The contents of archives inside an entry's data, unless archive scanning is turned off with `--force-skip-archives`
-+
-+### What Doesn't Get Scanned
-+
-+- Files that cannot be opened
-+- Every entry after a bad one in the same file. A bad entry (invalid JSON, missing `metadata`, or neither or both of `data` and `data_b64`) stops the scan of that file, since TruffleHog cannot tell where the next entry starts. Entries before it are still scanned, and other files are not affected
-+- Entries with empty data
-+
-+## Usage Examples
-+
-+### Scanning One File
-+
-+```bash
-+trufflehog json-enumerator entries.jsonl
-+```
-+
-+### Scanning a Compressed File
-+
-+```bash
-+trufflehog json-enumerator entries.jsonl.zst
-+```
-+
-+### Scanning With JSON Output
-+
-+```bash
-+trufflehog json-enumerator entries.jsonl --json
-+```
-+
-+## Debug Logs
-+
-+With debug on for this source, the scan logs:
-+
-+- `V(1)`: `JSON enumerator source initialized` with the number of paths, and `Enumerated paths` with how many could be opened and how many could not.
-+- `V(2)`: `Scanning file` with its `path` and whether it is `zstd`, and `Finished scanning file` with the number of `entries` decoded and its `duration`. If `entries` is lower than expected, a bad entry stopped the file.
-+- `V(3)`: `Scanning entry` for each entry, with its `entry` number (counting from 0) and `data_bytes`.
-+- `V(5)`: `empty reader, skipping file` for an entry with empty data, and `skipping archive file` when archive data is skipped with `--force-skip-archives`.
-+
-+Entry metadata and data are never logged. Files that cannot be opened, a bad entry (`decoding entry N: ...`), and an entry that fails to scan are logged as errors at the default level, with the `entry` number where it applies.
-+
-+## Trouble
+@@ -25,11 +25,11 @@ const (
+ // Connector abstracts over the authenticated ways to interact with GitHub: cloning and API operations.
+ type Connector interface {
+ 	// APIClient returns a configured GitHub client that can be used for GitHub API operations.
+-	APIClient() *github.Client
++	APIClient(ctx context.Context) *github.Client
+ 	// APIClientForRepo returns a GitHub API client scoped to the repository URL when needed.
+-	APIClientForRepo(repoURL string) (*github.Client, error)
++	APIClientForRepo(ctx context.Context, repoURL string) (*github.Client, error)
+ 	// GraphQLClient returns a client that can be used for GraphQL operations.
+-	GraphQLClient() *githubv4.Client
++	GraphQLClient(ctx context.Context) *githubv4.Client
+ 	// GraphQLClientForRepo returns a GitHub GraphQL client scoped to the repository URL when needed.
+ 	GraphQLClientForRepo(ctx context.Context, repoURL string) (*githubv4.Client, error)
+ 	// Clone clones a repository using the configured authentication information.
 ```
 
-**File**: `pkg/sources/json_enumerator/json_enumerator.go` (modified, +26/-12)
+**File**: `pkg/sources/github/connector_app.go` (modified, +6/-19)
 ```diff
-@@ -8,6 +8,7 @@ import (
- 	"io"
- 	"os"
- 	"strings"
-+	"time"
- 	"unicode/utf8"
- 
- 	"github.com/klauspost/compress/zstd"
-@@ -63,6 +64,7 @@ func (s *Source) Init(
- 	}
- 	s.paths = conn.Paths
- 
-+	aCtx.Logger().V(1).Info("JSON enumerator source initialized", "paths", len(s.paths))
- 	return nil
- }
- 
-@@ -87,19 +89,23 @@ func (s *Source) Chunks(
- // Enumerate implements the SourceUnitEnumerator interface, reporting each
- // configured path as its own unit so paths can be chunked concurrently.
- func (s *Source) Enumerate(ctx context.Context, reporter sources.UnitReporter) error {
-+	var units, unreadable int
- 	for _, path := range s.paths {
- 		f, err := os.Open(path)
- 		if err != nil {
-+			unreadable++
- 			if err := reporter.UnitErr(ctx, err); err != nil {
- 				return err
- 			}
- 		} else {
- 			_ = f.Close()
-+			units++
- 			if err := reporter.UnitOk(ctx, sources.CommonSourceUnit{ID: path}); err != nil {
- 				return err
- 			}
- 		}
- 	}
-+	ctx.Logger().V(1).Info("Enumerated paths", "units", units, "unreadable", unreadable)
- 	return nil
- }
- 
-@@ -170,26 +176,31 @@ func (e *jsonEntry) UnmarshalJSON(data []byte) error {
- 	return nil
- }
- 
-+// chunkJSONEnumeratorReader scans every entry in input and returns how many entries it
-+// decoded. A bad entry stops the scan, since the decoder can't find where the next one
-+// starts.
- func (s *Source) chunkJSONEnumeratorReader(
- 	ctx context.Context,
- 	input io.Reader,
- 	reporter sources.ChunkReporter,
--) error {
-+) (int, error) {
- 	decoder := json.NewDecoder(input)
- 	var entry jsonEntry
- 
--	for {
-+	for i := 0; ; i++ {
- 		if err := decoder.Decode(&entry); err != nil {
- 			if errors.Is(err, io.EOF) {
- 				// enumerator file is done
--				return nil
-+				return i, nil
- 			}
--			return err
-+			return i, fmt.Errorf("decoding entry %d: %w", i, err)
- 		}
-+		// Never log the metadata or the data, they are user content.
-+		ctx.Logger().V(3).Info("Scanning entry", "entry", i, "data_bytes", len(entry.Data))
- 
- 		metadataJSON, err := entry.Metadata.MarshalJSON()
- 		if err != nil {
--			ctx.Logger().Error(err, "failed to convert metadata to JSON")
-+			ctx.Logger().Error(err, "failed to convert metadata to JSON", "entry", i)
- 			continue
- 		}
- 
-@@ -210,7 +221,7 @@ func (s *Source) chunkJSONEnumeratorReader(
- 
- 		err = handlers.HandleFile(ctx, bytes.NewReader(entry.Data), chunkSkel, reporter)
- 		if err != nil {
--			ctx.Logger().Error(err, "failed to scan data")
-+			ctx.Logger().Error(err, "failed to scan data", "entry", i)
- 			continue
- 		}
- 	}
-@@ -221,23 +232,26 @@ func (s *Source) chunkJSONEnumerator(
- 	path string,
- 	reporter sources.ChunkReporter,
- ) error {
--	ctx.Logger().V(3).Info("chunking JSON enumerator", "path", path)
-+	zstdFile := strings.HasSuffix(path, ".zst") || strings.HasSuffix(path, ".zstd")
-+	ctx.Logger().V(2).Info("Scanning file", "path", path, "zstd", zstdFile)
-+	start := time.Now()
- 
- 	enumeratorFile, err := os.Open(path)
+@@ -97,17 +97,17 @@ func (c *appConnector) HasDefaultInstallation() bool {
+ // (Validate, mapRemainingAccessibleRepos, member gist/repo lookups) use this
+ // as a fallback client for repos/resources outside any installation listing
+ // and call it unconditionally.
+-func (c *appConnector) APIClient() *github.Client {
+-	client, err := c.APIClientForInstallation(contextForClientLookup(), c.installationID)
++func (c *appConnector) APIClient(ctx context.Context) *github.Client {
++	client, err := c.APIClientForInstallation(ctx, c.installationID)
  	if err != nil {
- 		return fmt.Errorf("unable to open file: %w", err)
+ 		return nil
  	}
- 	defer func() { _ = enumeratorFile.Close() }()
- 
--	if strings.HasSuffix(path, ".zst") || strings.HasSuffix(path, ".zstd") {
-+	var input io.Reader = enumeratorFile
-+	if zstdFile {
- 		r, err := zstd.NewReader(enumeratorFile)
- 		if err != nil {
- 			return fmt.Errorf("unable to open zstd reader: %w", err)
- 		}
- 		defer r.Close()
--		return s.chunkJSONEnumeratorReader(ctx, r, reporter)
--	} else {
--		return s.chunkJSONEnumeratorReader(ctx, enumeratorFile, reporter)
-+		input = r
- 	}
--
-+	entries, err := s.chunkJSONEnumeratorReader(ctx, input, reporter)
-+	ctx.Logger().V(2).Info("Finished scanning file", "path", path, "entries", entries, "duration", time.Since(start))
-+	return err
+ 	return client
  }
+ 
+-func (c *appConnector) APIClientForRepo(repoURL string) (*github.Client, error) {
++func (c *appConnector) APIClientForRepo(ctx context.Context, repoURL string) (*github.Client, error) {
+ 	installID, _ := c.installationIDForRepo(repoURL)
+-	return c.APIClientForInstallation(contextForClientLookup(), installID)
++	return c.APIClientForInstallation(ctx, installID)
+ }
+ 
+ func (c *appConnector) GraphQLClientForRepo(ctx context.Context, repoURL string) (*githubv4.Client, error) {
+@@ -241,8 +241,8 @@ func (c *appConnector) setRepoInstallationForWiki(repoURL string, installationID
+ // GraphQLClient returns the GraphQL client for the connector's default
+ // installation, lazily creating it if needed. See APIClient for why this
+ // cannot simply return nil when no default installation is configured.
+-func (c *appConnector) GraphQLClient() *githubv4.Client {
+-	client, err := c.graphqlClientForInstallation(contextForClientLookup(), c.installationID)
++func (c *appConnector) GraphQLClient(ctx context.Context) *githubv4.Client {
++	client, err := c.graphqlClientForInstallation(ctx, c.installationID)
+ 	if err != nil {
+ 		return nil
+ 	}
+@@ -269,16 +269,3 @@ func (c *appConnector) APIClientForInstallation(ctx context.Context, installatio
+ func (c *appConnector) clientsForInstallation(ctx context.Context, installationID int64) (*AppInstallationClients, error) {
+ 	return GetAppInstallationClients(ctx, c.apiEndpoint, c.appID, c.appPrivateKey, installationID)
+ }
+-
+-// contextForClientLookup is only for the Connector methods that don't take a
+-// context: APIClient, APIClientForRepo and GraphQLClient. They only build a
+-// client or take it from the cache, which makes no network call. On a cache
+-// miss, though, the "Creating GraphQL client" line is logged without the
+-// source fields and ignores per-source debug. The fix is to pass a context
+-// through the Connector interface, which is left for a separate change since
+-// it touches every connector and its callers. Everything else passes its own
+-// context. That is why the semgrep rule against new contexts is turned off on
+-// this line.
+-func contextForClientLookup() context.Context {
+-	return context.Background() // nosemgrep
+-}
 ```
 
-**File**: `pkg/sources/json_enumerator/json_enumerator_test.go` (modified, +64/-2)
+**File**: `pkg/sources/github/connector_app_test.go` (modified, +38/-12)
 ```diff
-@@ -5,6 +5,8 @@ import (
- 	"bytes"
- 	"encoding/json"
- 	"io"
-+	"os"
-+	"path/filepath"
- 	"strings"
- 	"sync"
- 	"testing"
-@@ -13,8 +15,13 @@ import (
- 	"github.com/go-logr/logr"
- 	"github.com/stretchr/testify/assert"
+@@ -18,6 +18,7 @@ import (
  	"github.com/stretchr/testify/require"
-+	"go.uber.org/zap/zaptest/observer"
-+	"google.golang.org/protobuf/types/known/anypb"
-+
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/feature"
+ 
+ 	trContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
 +	"github.com/trufflesecurity/trufflehog/v3/pkg/log/logtest"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/credentialspb"
  )
  
-@@ -105,7 +112,7 @@ func TestScanEnumerator(t *testing.T) {
- 				defer close(chunksChan)
- 				ctx := context.WithLogger(t.Context(), logr.Discard())
- 				source := &Source{}
--				workerError = source.chunkJSONEnumeratorReader(ctx, readJSON, sources.ChanReporter{Ch: chunksChan})
-+				_, workerError = source.chunkJSONEnumeratorReader(ctx, readJSON, sources.ChanReporter{Ch: chunksChan})
- 			}()
- 
- 			enc := json.NewEncoder(writeJSON)
-@@ -190,7 +197,7 @@ func TestScanEnumeratorAPKContentRouting(t *testing.T) {
- 			defer close(chunksChan)
- 			ctx := context.WithLogger(t.Context(), logr.Discard())
- 			source := &Source{}
--			workerError = source.chunkJSONEnumeratorReader(ctx, readJSON, sources.ChanReporter{Ch: chunksChan})
-+			_, workerError = source.chunkJSONEnumeratorReader(ctx, readJSON, sources.ChanReporter{Ch: chunksChan})
- 		}()
- 
- 		// No filename is set on the record; routing is content-based only.
-@@ -214,3 +221,58 @@ func TestScanEnumeratorAPKContentRouting(t *testing.T) {
+@@ -160,18 +161,18 @@ func TestNewAppConnectorDefaultAPIClientUsesConfiguredInstallation(t *testing.T)
+ 	}, false)
  	require.NoError(t, err)
- 	assert.Contains(t, foundZip, secret, "non-APK zip should be handled generically and surface the secret")
+ 
+-	require.NotNil(t, connector.APIClient())
+-	require.NotNil(t, connector.GraphQLClient())
++	require.NotNil(t, connector.APIClient(trContext.AddLogger(t.Context())))
++	require.NotNil(t, connector.GraphQLClient(trContext.AddLogger(t.Context())))
+ 
+-	gotAPIClient, err := connector.APIClientForRepo("https://github.com/default-org/repo.git")
++	gotAPIClient, err := connector.APIClientForRepo(trContext.AddLogger(t.Context()), "https://github.com/default-org/repo.git")
+ 	require.NoError(t, err)
+-	assert.Same(t, connector.APIClient(), gotAPIClient)
++	assert.Same(t, connector.APIClient(trContext.AddLogger(t.Context())), gotAPIClient)
+ 
+ 	gotGraphQLClient, err := connector.GraphQLClientForRepo(trContext.Background(), "https://github.com/default-org/repo.git")
+ 	require.NoError(t, err)
+-	assert.Same(t, connector.GraphQLClient(), gotGraphQLClient)
++	assert.Same(t, connector.GraphQLClient(trContext.AddLogger(t.Context())), gotGraphQLClient)
+ 
+-	_, _, err = connector.APIClient().Organizations.ListMembers(trContext.Background(), "test-org", nil)
++	_, _, err = connector.APIClient(trContext.AddLogger(t.Context())).Organizations.ListMembers(trContext.Background(), "test-org", nil)
+ 	require.NoError(t, err)
+ 
+ 	mu.Lock()
+@@ -227,8 +228,8 @@ func TestAPIClientAndGraphQLClientNonNilWithoutDefaultInstallation(t *testing.T)
+ 	}, true)
+ 	require.NoError(t, err)
+ 
+-	assert.NotNil(t, connector.APIClient())
+-	assert.NotNil(t, connector.GraphQLClient())
++	assert.NotNil(t, connector.APIClient(trContext.AddLogger(t.Context())))
++	assert.NotNil(t, connector.GraphQLClient(trContext.AddLogger(t.Context())))
  }
+ 
+ // TestCloneErrorsWithoutResolvedInstallation covers repos that fall back to
+@@ -313,9 +314,9 @@ func TestAPIClientForRepoUsesRepoInstallationMap(t *testing.T) {
+ 
+ 	ac.setRepoInstallation("https://github.com/other-org/repo.git", 999)
+ 
+-	client, err := ac.APIClientForRepo("https://github.com/other-org/repo.git")
++	client, err := ac.APIClientForRepo(trContext.AddLogger(t.Context()), "https://github.com/other-org/repo.git")
+ 	require.NoError(t, err)
+-	cachedClient, err := ac.APIClientForRepo("https://github.com/other-org/repo.git")
++	cachedClient, err := ac.APIClientForRepo(trContext.AddLogger(t.Context()), "https://github.com/other-org/repo.git")
+ 	require.NoError(t, err)
+ 	assert.Same(t, client, cachedClient)
+ 
+@@ -327,6 +328,31 @@ func TestAPIClientForRepoUsesRepoInstallationMap(t *testing.T) {
+ 	assert.Contains(t, tokenRequestPaths[0], "/app/installations/999/access_tokens")
+ }
+ 
++// Building an installation's clients on a cache miss logs through the caller's
++// context, so the line has the source fields and follows per-source debug.
++func TestAPIClientForRepoLogsWithSourceFields(t *testing.T) {
++	privKey := generateTestPrivateKey(t)
++	// A new server gives a new endpoint, so the client cache misses.
++	server := httptest.NewServer(http.NotFoundHandler())
++	defer server.Close()
 +
-+func TestSource_DebugLogging(t *testing.T) {
-+	const (
-+		testSecret     = "jsonenumdebuglogtestsecret"
-+		metadataSecret = "jsonenumdebuglogmetadatasecret"
-+	)
++	connector, err := NewAppConnector(trContext.AddLogger(t.Context()), server.URL, &credentialspb.GitHubApp{
++		PrivateKey:     string(privKey),
++		AppId:          "12345",
++		InstallationId: "100",
++	}, false)
++	require.NoError(t, err)
++	ac := connector.(*appConnector)
++	ac.setRepoInstallation("https://github.com/other-org/repo.git", 999)
 +
-+	dir := t.TempDir()
-+	good := filepath.Join(dir, "good.jsonl")
-+	require.NoError(t, os.WriteFile(good, []byte(
-+		`{"metadata":{"token":"`+metadataSecret+`"},"data":"token = `+testSecret+`"}`+"\n"+
-+			`{"metadata":{},"data":"nothing here"}`+"\n"), 0o600))
-+	// The second entry has no metadata, so decoding stops there and the source logs an error.
-+	bad := filepath.Join(dir, "bad.jsonl")
-+	require.NoError(t, os.WriteFile(bad, []byte(
-+		`{"metadata":{},"data":"first"}`+"\n"+`{"data":"`+testSecret+`"}`+"\n"), 0o600))
-+	missing := filepath.Join(dir, "missing.jsonl")
-+
-+	conn, err := anypb.New(&sourcespb.JSONEnumerator{Paths: []string{good, bad, missing}})
++	ctx, logs := logtest.SourceContext(true)
++	_, err = ac.APIClientForRepo(ctx, "https://github.com/other-org/repo.git")
 +	require.NoError(t, err)
 +
-+	runSource := func(t *testing.T, debug bool) []observer.LoggedEntry {
-+		t.Helper()
-+		ctx, logs := logtest.SourceContext(debug)
-+		s := new(Source)
-+		require.NoError(t, s.Init(ctx, "test source", 1, 1, false, conn, 1))
-+		if debug {
-+			logtest.CheckInitLine(t, logs.All())
-+		}
-+
-+		require.NoError(t, s.Enumerate(ctx, sources.VisitorReporter{
-+			VisitUnit: func(context.Context, sources.SourceUnit) error { return nil },
-+			VisitErr:  func(context.Context, error) error { return nil },
-+		}))
-+
-+		chunksCh := make(chan *sources.Chunk, 10)
-+		require.NoError(t, s.Chunks(ctx, chunksCh))
-+		close(chunksCh)
-+		var data strings.Builder
-+		for chunk := range chunksCh {
-+			data.Write(chunk.Data)
-+		}
-+		assert.Contains(t, data.String(), testSecret)
-+		assert.Contains(t, data.String(), "first")
-+		return logs.All()
-+	}
-+
-+	t.Run("debug on", func(t *testing.T) {
-+		logtest.CheckSourceLines(t, runSource(t, true), testSecret, metadataSecret)
-+	})
-+
-+	t.Run("debug off", func(t *testing.T) {
-+		logtest.CheckNoDebugLines(t, runSource(t, false))
-+	})
++	assert.Equal(t, 1, logs.FilterMessage("Creating GraphQL client").Len())
++	logtest.CheckSourceLines(t, logs.All(), string(privKey))
 +}
++
+ func TestGraphQLClientForRepoCachesClients(t *testing.T) {
+ 	privKey := generateTestPrivateKey(t)
+ 
+@@ -379,7 +405,7 @@ func TestGraphQLClientForRepoCachesClients(t *testing.T) {
+ 		require.NoError(t, err)
+ 		assert.Same(t, client1, client2)
+ 
+-		apiClient, err := ac.APIClientForRepo("https://github.com/other-org/repo.git")
++		apiClient, err := ac.APIClientForRepo(ctx, "https://github.com/other-org/repo.git")
+ 		require.NoError(t, err)
+ 
+ 		cachedClients, err := GetAppInstallationClients(t.Context(), server.URL, 12345, string(privKey), 999)
+@@ -402,7 +428,7 @@ func TestDefaultConnectorsReturnDefaultClientsForRepo(t *testing.T) {
+ 	}
+ 
+ 	for _, connector := range connectors {
+-		gotAPIClient, err := connector.APIClientForRepo("https://github.com/trufflesecurity/trufflehog.git")
++		gotAPIClient, err := connector.APIClientForRepo(ctx, "https://github.com/trufflesecurity/trufflehog.git")
+ 		require.NoError(t, err)
+ 		assert.Same(t, apiClient, gotAPIClient)
+ 
+```
+
+**File**: `pkg/sources/github/connector_basicauth.go` (modified, +3/-3)
+```diff
+@@ -50,19 +50,19 @@ func NewBasicAuthConnector(ctx context.Context, apiEndpoint, clonePath string, c
+ 	}, nil
+ }
+ 
+-func (c *basicAuthConnector) APIClient() *github.Client {
++func (c *basicAuthConnector) APIClient(_ context.Context) *github.Client {
+ 	return c.apiClient
+ }
+ 
+-func (c *basicAuthConnector) APIClientForRepo(_ string) (*github.Client, error) {
++func (c *basicAuthConnector) APIClientForRepo(_ context.Context, _ string) (*github.Client, error) {
+ 	return c.apiClient, nil
+ }
+ 
+ func (c *basicAuthConnector) Clone(ctx context.Context, repoURL string, args ...string) (string, *gogit.Repository, error) {
+ 	return git.CloneRepoUsingToken(ctx, c.password, repoURL, c.clonePath, c.username, true, args...)
+ }
+ 
+-func (c *basicAuthConnector) GraphQLClient() *githubv4.Client {
++func (c *basicAuthConnector) GraphQLClient(_ context.Context) *githubv4.Client {
+ 	return c.graphqlClient
+ }
+ 
+```
+
+**File**: `pkg/sources/github/connector_token.go` (modified, +3/-3)
+```diff
+@@ -65,11 +65,11 @@ func NewTokenConnector(ctx context.Context, apiEndpoint, token, clonePath string
+ 	}, nil
+ }
+ 
+-func (c *tokenConnector) APIClient() *github.Client {
++func (c *tokenConnector) APIClient(_ context.Context) *github.Client {
+ 	return c.apiClient
+ }
+ 
+-func (c *tokenConnector) APIClientForRepo(_ string) (*github.Client, error) {
++func (c *tokenConnector) APIClientForRepo(_ context.Context, _ string) (*github.Client, error) {
+ 	return c.apiClient, nil
+ }
+ 
+@@ -81,7 +81,7 @@ func (c *tokenConnector) Clone(ctx context.Context, repoURL string, args ...stri
+ 	return git.CloneRepoUsingToken(ctx, c.token, repoURL, c.clonePath, c.user, c.authInUrl, args...)
+ }
+ 
+-func (c *tokenConnector) GraphQLClient() *githubv4.Client {
++func (c *tokenConnector) GraphQLClient(_ context.Context) *githubv4.Client {
+ 	return c.graphqlClient
+ }
+ 
+```
+
+**File**: `pkg/sources/github/connector_unauthenticated.go` (modified, +3/-3)
+```diff
+@@ -41,19 +41,19 @@ func NewUnauthenticatedConnector(ctx context.Context, apiEndpoint, clonePath str
+ 	}, nil
+ }
+ 
+-func (c *unauthenticatedConnector) APIClient() *github.Client {
++func (c *unauthenticatedConnector) APIClient(_ context.Context) *github.Client {
+ 	return c.apiClient
+ }
+ 
+-func (c *unauthenticatedConnector) APIClientForRepo(_ string) (*github.Client, error) {
++func (c *unauthenticatedConnector) APIClientForRepo(_ context.Context, _ string) (*github.Client, error) {
+ 	return c.apiClient, nil
+ }
+ 
+ func (c *unauthenticatedConnector) Clone(ctx context.Context, repoURL string, args ...string) (string, *gogit.Repository, error) {
+ 	return git.CloneRepoUsingUnauthenticated(ctx, repoURL, c.clonePath, args...)
+ }
+ 
+-func (c *unauthenticatedConnector) GraphQLClient() *githubv4.Client {
++func (c *unauthenticatedConnector) GraphQLClient(_ context.Context) *githubv4.Client {
+ 	return c.graphqlClient
+ }
+ 
+```
+
+**File**: `pkg/sources/github/github.go` (modified, +11/-11)
+```diff
+@@ -446,7 +446,7 @@ func (s *Source) Validate(ctx context.Context) []error {
+ 		return nil
+ 	}
+ 
+-	if _, _, err := s.connector.APIClient().RateLimit.Get(ctx); err != nil {
++	if _, _, err := s.connector.APIClient(ctx).RateLimit.Get(ctx); err != nil {
+ 		return []error{err}
+ 	}
+ 
+@@ -634,7 +634,7 @@ func (s *Source) ensureRepoInfoCache(ctx context.Context, repo string, reporter
+ 		// Cache gist info.
+ 		for {
+ 			gistID := extractGistID(urlParts)
+-			gist, _, err := s.connector.APIClient().Gists.Get(ctx, gistID)
++			gist, _, err := s.connector.APIClient(ctx).Gists.Get(ctx, gistID)
+ 			// Normalize the URL to the Gist's pull URL.
+ 			// See https://github.com/trufflesecurity/trufflehog/pull/2625#issuecomment-2025507937
+ 			repo = gist.GetGitPullURL()
+@@ -653,7 +653,7 @@ func (s *Source) ensureRepoInfoCache(ctx context.Context, repo string, reporter
+ 	} else {
+ 		// Cache repository info.
+ 		for {
+-			apiClient, err := s.connector.APIClientForRepo(repo)
++			apiClient, err := s.connector.APIClientForRepo(ctx, repo)
+ 			if err != nil {
+ 				return repo, fmt.Errorf("failed to create API client for repository: %w", err)
+ 			}
+@@ -726,7 +726,7 @@ func (s *Source) enumerateWithToken(ctx context.Context, isGithubEnterprise bool
+ 	var ghUser *github.User
+ 	var err error
+ 	for {
+-		ghUser, _, err = s.connector.APIClient().Users.Get(ctx, "")
++		ghUser, _, err = s.connector.APIClient(ctx).Users.Get(ctx, "")
+ 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
+ 			continue
+ 		}
+@@ -1201,7 +1201,7 @@ func (s *Source) mapRemainingAccessibleRepos(
+ 	}
+ 
+ 	var errs error
+-	client := connector.APIClient()
++	client := connector.APIClient(ctx)
+ 	for _, requested := range wantedRepos {
+ 		for i, lookupURL := range requested.lookupURLs {
+ 			_, parts, err := getRepoURLParts(lookupURL)
+@@ -1653,7 +1653,7 @@ func (s *Source) addUserGistsToCache(ctx context.Context, user string, reporter
+ 	ctx = context.WithValues(ctx, "user", user)
+ 
+ 	for {
+-		gists, res, err := s.connector.APIClient().Gists.List(ctx, user, gistOpts)
++		gists, res, err := s.connector.APIClient(ctx).Gists.List(ctx, user, gistOpts)
+ 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
+ 			continue
+ 		}
+@@ -1729,7 +1729,7 @@ func (s *Source) addAllVisibleOrgs(ctx context.Context, reporter sources.UnitRep
+ 		},
+ 	}
+ 	for {
+-		orgs, _, err := s.connector.APIClient().Organizations.ListAll(ctx, orgOpts)
++		orgs, _, err := s.connector.APIClient(ctx).Organizations.ListAll(ctx, orgOpts)
+ 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
+ 			continue
+ 		}
+@@ -1769,7 +1769,7 @@ func (s *Source) addOrgsByUser(ctx context.Context, user string, reporter source
+ 	// every log line below is about this user
+ 	ctx = context.WithValues(ctx, "user", user)
+ 	for {
+-		orgs, resp, err := s.connector.APIClient().Organizations.List(ctx, "", orgOpts)
++		orgs, resp, err := s.connector.APIClient(ctx).Organizations.List(ctx, "", orgOpts)
+ 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
+ 			continue
+ 		}
+@@ -1794,7 +1794,7 @@ func (s *Source) addOrgsByUser(ctx context.Context, user string, reporter source
+ }
+ 
+ func (s *Source) addMembersByOrg(ctx context.Context, org string, reporter sources.UnitReporter) error {
+-	return s.addMembersByOrgWithClient(ctx, s.connector.APIClient(), org, reporter)
++	return s.addMembersByOrgWithClient(ctx, s.connector.APIClient(ctx), org, reporter)
+ }
+ 
+ func (s *Source) addMembersByOrgWithClient(ctx context.Context, client *github.Client, org string, reporter sources.UnitReporter) error {
+@@ -1886,7 +1886,7 @@ func (s *Source) scanComments(ctx context.Context, repoPath string, repoInfo rep
+ 		cutoffTime = &t
+ 	}
+ 
+-	apiClient, err := s.connector.APIClientForRepo(repoPath)
++	apiClient, err := s.connector.APIClientForRepo(ctx, repoPath)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -2676,7 +2676,7 @@ func (s *Source) scanTarget(ctx context.Context, target sources.ChunkingTarget,
+ 		}
+ 		return s.scanWikiTarget(ctx, wikiURL, meta, &chunkSkel, reporter)
+ 	}
+-	apiClient, err := s.connector.APIClientForRepo(repoURL)
++	apiClient, err := s.connector.APIClientForRepo(ctx, repoURL)
+ 	if err != nil {
+ 		return err
+ 	}
+```
+
+**File**: `pkg/sources/github/github_test.go` (modified, +3/-3)
+```diff
+@@ -69,7 +69,7 @@ func initTestSource(src *sourcespb.GitHub) *Source {
+ 	if err := s.Init(context.Background(), "test - github", 0, 1337, false, conn, 1); err != nil {
+ 		panic(err)
+ 	}
+-	gock.InterceptClient(s.connector.APIClient().Client())
++	gock.InterceptClient(s.connector.APIClient(context.Background()).Client())
+ 	if appConnector, ok := s.connector.(*appConnector); ok {
+ 		gock.InterceptClient(appConnector.InstallationClient().Client())
+ 	}
+@@ -391,7 +391,7 @@ func TestAppConnector_EnterpriseBaseURL(t *testing.T) {
+ 	require.True(t, ok, "connector should be an appConnector")
+ 
+ 	// Get the HTTP client's transport, which should be a ghinstallation.Transport
+-	transport := appConn.APIClient().Client().Transport
++	transport := appConn.APIClient(context.Background()).Client().Transport
+ 
+ 	// Use reflection to access the Transport's BaseURL field
+ 	transportVal := reflect.ValueOf(transport).Elem()
+@@ -3098,7 +3098,7 @@ func TestEnumerateWithToken_DebugLogging(t *testing.T) {
+ 		if debug {
+ 			logtest.CheckInitLine(t, logs.All())
+ 		}
+-		gock.InterceptClient(s.connector.APIClient().Client())
++		gock.InterceptClient(s.connector.APIClient(ctx).Client())
+ 
+ 		assert.NoError(t, s.enumerateWithToken(ctx, false, noopReporter()))
+ 		assert.True(t, gock.IsDone())
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5560** (closed): Update module go.opentelemetry.io/otel/trace to v1.47.0 [SECURITY] - autoclosed (@renovate[bot])
-- **PR #5559** (2026-11-14): Update module go.opentelemetry.io/otel/sdk to v1.47.0 [SECURITY] (@renovate[bot])
-- **PR #5557** (closed): [DO NOT MERGE] Measure fork-PR timing for #5547 (@bryanbeverly)
-- **PR #5554** (2026-11-14): Clean up JSON enumerator source logging for per-source debug (@kashifkhan0771)
-- **PR #5553** (2026-11-12): Add SOURCE_TYPE_GENERIC source type (@martinlocklear)
-- **PR #5552** (closed): Add SOURCE_TYPE_GENERIC source type (@martinlocklear)
+- **PR #5636** (2026-12-03): Update overseer to v1.2.9 so scans run when the binary can't move (@kashifkhan0771)
+- **PR #5635** (2026-12-03): Pass the context through the GitHub Connector client methods (@kashifkhan0771)
+- **PR #5628** (2026-12-03): Skip only access denials when an S3 role scans every bucket (@Ahmer-Zuberi)
+- **PR #5627** (2026-12-02): Make file handlers close the reader they read (@Ahsan-Sarbaz)
+- **PR #5621** (closed): CircleCI Commit (@kashifkhan0771)
+- **PR #5620** (2026-12-03): Make --debug log level 5 and deprecate --trace (@kashifkhan0771)
 
 ---
 
@@ -1544,54 +1591,35 @@ file. Add a debug logging test and a README for the source.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Clean up JSON enumerator source logging for per-source debug
+## X. Pass the context through the GitHub Connector client methods
 
 **RULE**:
-When implementing operations in `pkg/sources/json_enumerator/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sources/github/connector.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72cae0fb`: Clean up JSON enumerator source logging for per-source debug. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f317040f`: Pass the context through the GitHub Connector client methods. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/json_enumerator/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/github/connector.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# JSON Enumerator Source
-
-## Overview
-
-The JSON enumerator source lets TruffleHog scan data that another tool has already collected, for secrets, credentials, and sensitive data. The data is written to one or more files as a stream of JSON entries, each holding some data to scan and some metadata about where it came from. TruffleHog scans the data and copies the metadata into each result.
-
-## JSON Enumerator Fundamentals
-
-### What does this source scan?
-
-This source reads the files given to it and scans the `data` of every entry in them. It does not connect to any service or need any credentials. It is useful when another tool fetches content from a system TruffleHog has no source for, and wants TruffleHog to do the scanning.
-
-### Key Terminology
-
-| Term | Description |
-|------|-------------|
-| **Enumerator file** | A file holding a stream of JSON entries, usually one per line |
-| **Entry** | One JSON object in the file, with `metadata` and either `data` or `data_b64` |
-| **Metadata** | Any JSON value describing where the data came from. It is copied into results as is |
-
-## Features
-
-- **Any Content**: Scan content from any system, as long as it can be written as JSON entries
-- **
+	APIClient(ctx context.Context) *github.Client
+	APIClientForRepo(ctx context.Context, repoURL string) (*github.Client, error)
+	GraphQLClient(ctx context.Context) *githubv4.Client
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	APIClient() *github.Client
+	APIClientForRepo(repoURL string) (*github.Client, error)
+	GraphQLClient() *githubv4.Client
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72cae0fb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f317040f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

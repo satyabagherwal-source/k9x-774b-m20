@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "0bc1142b",
+    "sourceVersion": "97c18480",
     "license": "NOASSERTION",
-    "contentHash": "8b66b7870162333ec44bc9f83ab858894843c1ff3cc68fa9ad70669e253d6cfd",
-    "lastHarvestedAt": "2026-12-03T18:47:38.952Z",
+    "contentHash": "d7a4c2c9b166bc77c0e2a3ce6dae1bd66418733375b1e7282b0642ffc702ffa1",
+    "lastHarvestedAt": "2026-12-03T20:13:15.319Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "02cfdef9",
+    "sourceVersion": "f317040f",
     "license": "AGPL-3.0",
-    "contentHash": "f3f3f9feab7a84b2eb082e97b99062dc19c21b98d4ee5a82aff6c5aac6a6ffbd",
-    "lastHarvestedAt": "2026-12-03T15:10:52.548Z",
+    "contentHash": "eda8d5e2d5ecf7c94ea880126035b23a07c96feb39a43f45ead5037485b8ba9c",
+    "lastHarvestedAt": "2026-12-03T20:13:09.796Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "fa0babbb",
+    "sourceVersion": "74823cd7",
     "license": "MIT",
-    "contentHash": "6cdd97ef9c160ae811024337473752d485d93a07f2baf8a8169b139dabeee419",
-    "lastHarvestedAt": "2026-12-02T02:38:20.350Z",
+    "contentHash": "1e4a11a459473eaafbdd64db4e42447bf9e1b3fcaa788422bbcfb14c7937947b",
+    "lastHarvestedAt": "2026-12-03T20:13:14.074Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -10765,8 +10765,8 @@
     "sourceUrl": "https://huggingface.co/briaai/Fibo-2.0-dev",
     "sourceVersion": "hf-briaai-fibo-2.0-dev",
     "license": "Open-Source",
-    "contentHash": "a7d69c86c38e7785128b74a2510b8066344b8c58b8f08ca03f51cd0b67d27265",
-    "lastHarvestedAt": "2026-11-28T23:28:24.697Z",
+    "contentHash": "214e63f49fecb805a5e50dbef1c9d58887e4fcf8b6d2d9f9ca6d7657e5de05a9",
+    "lastHarvestedAt": "2026-12-03T20:12:58.390Z",
     "learningId": "learn-huggingface-briaai-fibo-2-0-dev"
   },
   "vincentwei1021-video-shotcraft": {

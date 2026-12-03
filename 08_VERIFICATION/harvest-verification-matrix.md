@@ -15800,3 +15800,7 @@
 | `CYCLE-20261203-1EAK` | `2026-12-03T19:52:22.172Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12089` | Yes (`5fef0dae...`) |
 | `CYCLE-20261203-FE3S` | `2026-12-03T20:03:15.112Z` | `Nanbeige/Nanbeige4.3-33B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md` | Yes (`bbf1d5d7...`) |
 | `CYCLE-20261203-FFH7` | `2026-12-03T20:03:16.891Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`b2e0c23c...`) |
+| `CYCLE-20261203-RW5T` | `2026-12-03T20:12:58.385Z` | `briaai/Fibo-2.0-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md` | Yes (`214e63f4...`) |
+| `CYCLE-20261203-S4YN` | `2026-12-03T20:13:09.791Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12090` | Yes (`eda8d5e2...`) |
+| `CYCLE-20261203-S89H` | `2026-12-03T20:13:14.069Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12091` | Yes (`1e4a11a4...`) |
+| `CYCLE-20261203-S983` | `2026-12-03T20:13:15.315Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12092` | Yes (`d7a4c2c9...`) |

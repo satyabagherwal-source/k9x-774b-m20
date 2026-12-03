@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T20:03:30.864Z",
+  "last_updated": "2026-12-03T20:13:22.491Z",
   "total_verified_learnings": 9203,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29955,
+  "total_items": 29962,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "cd7ded4d",
-      "content_hash": "81236378b7fec710960690043052b93236f86374b82955f4be61678df71d43f0",
+      "source_version": "97c18480",
+      "content_hash": "ccb4ca0a2527b0df97df3c7a7794ad64546830e1ac95d2a5b6f1b0532e1ddd12",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T16:37:06.701Z"
+      "persisted_at": "2026-12-03T20:13:16.043Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -215679,9 +215679,9 @@
       "title": "Research & Knowledge Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b86d35d2d082c36b2d730c945232f206dac2efe75c88c7d4c7f92d0d2cecf25",
+      "content_hash": "cab69c9495a979b833827feac90fbd1d427afe8f99c8cfc080263e7adbbcbf3e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-14T12:58:48.976Z"
+      "persisted_at": "2026-12-03T20:13:21.156Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog-lea",
@@ -215691,9 +215691,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity-trufflehog-learnings",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8573616b6c3d0bb47d53eef16d26090187ff9773005c4d3446a4d13a6ea8a3b",
+      "content_hash": "4d48929040be4fe5a01642e5a66ee819a39aa150b5b65df755d3a711b7bacd7c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:07:46.259Z"
+      "persisted_at": "2026-12-03T20:13:21.369Z"
     },
     "learn-huggingface-cloudflare-clef-flash": {
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
@@ -221704,8 +221704,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "0bc1142b",
-      "content_hash": "8b66b7870162333ec44bc9f83ab858894843c1ff3cc68fa9ad70669e253d6cfd",
+      "source_version": "97c18480",
+      "content_hash": "d7a4c2c9b166bc77c0e2a3ce6dae1bd66418733375b1e7282b0642ffc702ffa1",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222068,6 +222068,11 @@
           "number": 12046,
           "title": "docs(viz gallery): correct why the Royan dictionary marks readings as means [ski",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12092,
+          "title": "ci(codeql): switch to advanced setup and ignore generated viz gallery pages",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222075,7 +222080,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:47:38.570Z",
+      "verified_at": "2026-12-03T20:13:15.051Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223402,10 +223407,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "96386940",
-      "content_hash": "eeeda71becf9b69b4e667bb6e066a9d9d065672f1880dd87f4ef9d4a078cbc8d",
+      "source_version": "97c18480",
+      "content_hash": "3472dad5c7e70012cf0f252709a73bae5be70c92a4dc9d2bc257e5c978a2ab02",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T15:47:02.943Z"
+      "persisted_at": "2026-12-03T20:13:15.836Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -225346,8 +225351,8 @@
       "slug": "trufflesecurity-trufflehog",
       "platform": "github",
       "source_url": "https://github.com/trufflesecurity/trufflehog",
-      "source_version": "02cfdef9",
-      "content_hash": "f3f3f9feab7a84b2eb082e97b99062dc19c21b98d4ee5a82aff6c5aac6a6ffbd",
+      "source_version": "f317040f",
+      "content_hash": "eda8d5e2d5ecf7c94ea880126035b23a07c96feb39a43f45ead5037485b8ba9c",
       "dossier_path": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "promoted_rules": [
@@ -225425,6 +225430,11 @@
           "number": 12033,
           "title": "Update overseer to v1.2.9 so scans run when the binary can't move",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12090,
+          "title": "Pass the context through the GitHub Connector client methods",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225432,7 +225442,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:10:52.284Z",
+      "verified_at": "2026-12-03T20:13:09.523Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225486,10 +225496,10 @@
       "relative_path": "08_VERIFICATION/trufflesecurity-trufflehog-verification-protocol-empirical-defect-shield-for-tru.md",
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity/trufflehog",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "02cfdef9",
-      "content_hash": "5737a218514ea905ac3a13ab48da52fda8e7589692dcaa77a7c55e7dd0974171",
+      "source_version": "f317040f",
+      "content_hash": "df6157e44ea4c6245cd4765ae70d56d6a11e0d09c56fed0abbbc0e5d39bf55a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:10:53.255Z"
+      "persisted_at": "2026-12-03T20:13:10.558Z"
     },
     "learn-github-matrixorigin-matrixone": {
       "learning_id": "learn-github-matrixorigin-matrixone",
@@ -235150,10 +235160,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-trufflesecurity-trufflehog-research-knowledge-intelligence-trufflesecurity-truff.md",
       "title": "Research & Knowledge Intelligence: trufflesecurity/trufflehog Core Invariants",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "72cae0fb",
-      "content_hash": "c8fbe54ca013dbe527901bf1e566399533a4ab36ed29a2a94a9c2c336237c6a3",
+      "source_version": "f317040f",
+      "content_hash": "b97100642b34b0eb64cd305b4e5951157598833b86999b788757f128aae53aae",
       "domain_letter": "D",
-      "persisted_at": "2026-11-14T12:57:38.046Z"
+      "persisted_at": "2026-12-03T20:13:10.327Z"
     },
     "candidate_directive-merge-branch-main-of-https-github-com-nucleoidai-nucleoid": {
       "item_id": "candidate_directive-merge-branch-main-of-https-github-com-nucleoidai-nucleoid",
@@ -283759,8 +283769,8 @@
       "slug": "startrail-org-leann",
       "platform": "github",
       "source_url": "https://github.com/StarTrail-org/LEANN",
-      "source_version": "fa0babbb",
-      "content_hash": "6cdd97ef9c160ae811024337473752d485d93a07f2baf8a8169b139dabeee419",
+      "source_version": "74823cd7",
+      "content_hash": "1e4a11a459473eaafbdd64db4e42447bf9e1b3fcaa788422bbcfb14c7937947b",
       "dossier_path": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "promoted_rules": [
@@ -283778,6 +283788,11 @@
           "number": 11185,
           "title": "keep the embeddings of a --no-recompute index on append",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12091,
+          "title": "resolve docs/CHANGELOG.md with git's union merge driver",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283785,7 +283800,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T02:38:20.071Z",
+      "verified_at": "2026-12-03T20:13:13.799Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283862,9 +283877,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for startrail-org-leann-learnings",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5924458ded058214d09f99acbf315684c8d22f65880051fcce2754a532d6a07",
+      "content_hash": "1bc24d635b7f2c1e0260bd7bfc0260bf043476f44ca965bca5229d57a875b90e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:38:28.452Z"
+      "persisted_at": "2026-12-03T20:13:22.491Z"
     },
     "learn-github-nitrojs-nitro": {
       "learning_id": "learn-github-nitrojs-nitro",
@@ -288715,7 +288730,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/briaai/Fibo-2.0-dev",
       "source_version": "hf-briaai-fibo-2.0-dev",
-      "content_hash": "a7d69c86c38e7785128b74a2510b8066344b8c58b8f08ca03f51cd0b67d27265",
+      "content_hash": "214e63f49fecb805a5e50dbef1c9d58887e4fcf8b6d2d9f9ca6d7657e5de05a9",
       "dossier_path": "07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md",
       "promoted_rules": [],
@@ -288724,7 +288739,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T23:28:24.402Z",
+      "verified_at": "2026-12-03T20:12:58.096Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288741,9 +288756,9 @@
       "title": "Research & Knowledge Intelligence: briaai/Fibo-2.0-dev Core Invariants",
       "repository": "briaai/Fibo-2.0-dev",
       "source_version": "hf-briaai-fibo-2.0-dev",
-      "content_hash": "921e6079c9be23ea050df935478cce3c66e110c58745b67e07b5a7f11618947b",
+      "content_hash": "2a967d57a35a61db0cbfe5b7c38674763c79c38887a26b3435cca5b4aaa2912e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T23:28:24.945Z"
+      "persisted_at": "2026-12-03T20:12:58.656Z"
     },
     "rule-9034": {
       "learning_id": "rule-9034",
@@ -288779,9 +288794,9 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-fibo-2.0-dev-learnings Core Invariants",
       "repository": "hf-briaai-fibo-2.0-dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "c280f9d0256b09c36791d040728a03e7758350cdd16716e72004e96f25404269",
+      "content_hash": "d4b36e0ac9f82174d50d78f8ce873984107cae5e024df2089f9c1b9dc130bffc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T23:28:44.832Z"
+      "persisted_at": "2026-12-03T20:13:19.219Z"
     },
     "candidate_directive-session-prevent-killed-memory-tracker-panics-during-commit-cleanup": {
       "item_id": "candidate_directive-session-prevent-killed-memory-tracker-panics-during-commit-cleanup",
@@ -355126,10 +355141,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-startrail-org-leann-search-distribution-intelligence-startrail-org-leann-core-in.md",
       "title": "Search & Distribution Intelligence: StarTrail-org/LEANN Core Invariants",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "12a00553",
-      "content_hash": "eec44266138c15741ab0c908235606e0e79c0ed68a256f5024619bdfc3598417",
+      "source_version": "74823cd7",
+      "content_hash": "96d73ef17c61aad28ec19f342faaf3ac0f897d57be3aa1fd82375b1791fbc1d1",
       "domain_letter": "J",
-      "persisted_at": "2026-11-25T11:20:08.856Z"
+      "persisted_at": "2026-12-03T20:13:14.625Z"
     },
     "candidate_directive-chat-join-text-blocks-in-anthropicchat-ask-instead-of-reading-content-0": {
       "item_id": "candidate_directive-chat-join-text-blocks-in-anthropicchat-ask-instead-of-reading-content-0",
@@ -355151,9 +355166,9 @@
       "title": "Search & Distribution Intelligence: startrail-org-leann-learnings Core Invariants",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "830eb6dc0369e89d4f240b4a9c7f0cb9b4c210a5820dc6e2575de2711f933475",
+      "content_hash": "7e97573896b71f99d4e7b6df8ba07108d829d76b4d08c5085e332c0afb11a91a",
       "domain_letter": "J",
-      "persisted_at": "2026-11-25T11:20:12.870Z"
+      "persisted_at": "2026-12-03T20:13:22.255Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-ocr-1-0-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-ocr-1-0-core-invariants",
@@ -414638,6 +414653,96 @@
       "content_hash": "8fa91ef6a43d453f2c9ae36a3c1457a726babb3c83405466f8e1955ad56c21bf",
       "domain_letter": "K",
       "persisted_at": "2026-12-03T20:03:27.998Z"
+    },
+    "rule-12090": {
+      "learning_id": "rule-12090",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12090,
+      "title": "Pass the context through the GitHub Connector client methods",
+      "source_url": "https://github.com/trufflesecurity/trufflehog",
+      "source_version": "f317040f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:13:09.523Z"
+    },
+    "candidate_directive-pass-the-context-through-the-github-connector-client-methods": {
+      "item_id": "candidate_directive-pass-the-context-through-the-github-connector-client-methods",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SDJU-pass-the-context-through-the-github-connector-client-methods.md",
+      "title": "Pass the context through the GitHub Connector client methods",
+      "repository": "trufflesecurity-trufflehog-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a1a997ab3a70a638f104f7de7d5a22134daa51a7579a0a485b73c8f3a498fc38",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T20:13:20.923Z"
+    },
+    "rule-12091": {
+      "learning_id": "rule-12091",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12091,
+      "title": "resolve docs/CHANGELOG.md with git's union merge driver",
+      "source_url": "https://github.com/StarTrail-org/LEANN",
+      "source_version": "74823cd7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:13:13.799Z"
+    },
+    "candidate_directive-resolve-docs-changelog-md-with-git-s-union-merge-driver": {
+      "item_id": "candidate_directive-resolve-docs-changelog-md-with-git-s-union-merge-driver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S8HQ-resolve-docs-changelog-md-with-git-s-union-merge-driver.md",
+      "title": "resolve docs/CHANGELOG.md with git's union merge driver",
+      "repository": "StarTrail-org/LEANN",
+      "source_version": "74823cd7",
+      "content_hash": "5b89ef38b720f12e1845aacbe08f0db809d18fdb966e91f1c23ab163c9b69581",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-03T20:13:14.370Z"
+    },
+    "rule-12092": {
+      "learning_id": "rule-12092",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12092,
+      "title": "ci(codeql): switch to advanced setup and ignore generated viz gallery pages",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "97c18480",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:13:15.051Z"
+    },
+    "candidate_directive-ci-codeql-switch-to-advanced-setup-and-ignore-generated-viz-gallery-pages": {
+      "item_id": "candidate_directive-ci-codeql-switch-to-advanced-setup-and-ignore-generated-viz-gallery-pages",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S9FQ-ci-codeql-switch-to-advanced-setup-and-ignore-generated-viz-gallery-pages.md",
+      "title": "ci(codeql): switch to advanced setup and ignore generated viz gallery pages",
+      "repository": "dathere/qsv",
+      "source_version": "97c18480",
+      "content_hash": "9011d7b2485c9f4272d1c8e41d83848838bd84fb352089df2454060fc9c70a7b",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T20:13:15.594Z"
+    },
+    "candidate_directive-build-resolve-docs-changelog-md-with-git-s-union-merge-driver": {
+      "item_id": "candidate_directive-build-resolve-docs-changelog-md-with-git-s-union-merge-driver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SEEL-build-resolve-docs-changelog-md-with-git-s-union-merge-driver.md",
+      "title": "build: resolve docs/CHANGELOG.md with git's union merge driver",
+      "repository": "startrail-org-leann-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0fb69f89254f9dde826922a82717b5c1f9f5dc2842a617b76ab16d7abe9f1ea0",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-03T20:13:22.032Z"
     }
   },
   "ai-builder-brain": {

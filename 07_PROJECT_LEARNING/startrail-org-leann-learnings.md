@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source**: github ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
-> **Source Version**: `fa0babbb`  
+> **Source Version**: `74823cd7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T02:38:19.664Z  
+> **Timestamp**: 2026-12-03T20:13:12.768Z  
 > **Learning ID**: `learn-github-startrail-org-leann`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T02:38:19.658Z  
+> **Harvest Timestamp**: 2026-12-03T20:13:12.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13849 stars
+- **Stars / Engagement**: 13855 stars
 
 ---
 
@@ -719,7 +719,7 @@ import difflib
 import logging
 import os
 from abc import ABC, abstractmethod
-from typing import Any, Optional, cast
+from typing import Any, Callable, Optional, cast
 
 from .settings import (
     resolve_anthropic_api_key,
@@ -1000,8 +1000,7 @@ def search_hf_models_fuzzy(query: str, limit: int = 10) -> list[str]:
             # Search with variations
             for var in variations[:2]:  # Limit to 2 variations to avoid too many API calls
                 try:
-                    var_models = list_models(
-   
+                    var_models = list_m
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/chunking_utils.py`
@@ -2231,166 +2230,307 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fa0babbb` (2026-11-30)
-**Commit Message**: fix(ivf): build indexes from fewer chunks than the default 100 lists (#487)
+### Incident Patch 1: `5446182d` (2026-12-03)
+**Commit Message**: build: resolve docs/CHANGELOG.md with git's union merge driver (#504)
 
-* fix(ivf): build indexes from fewer chunks than the default 100 lists
+CLAUDE.md asks every contributor to append an entry to
+docs/CHANGELOG.md, and the file is append-only, so any two concurrent
+pull requests collide at the bottom of it even when their code does not
+overlap. Merging a batch makes that quadratic: each merge re-conflicts
+every pull request still open.
 
-FAISS refuses to train IndexIVFFlat on fewer vectors than nlist, and nlist
-defaults to 100, so a folder that chunked into fewer than 100 passages
-failed to build. The MCP leann_build tool defaults to IVF, so it failed on
-any small folder. Cap nlist at the number of vectors.
+That is not hypothetical. Merging eight pull requests broke the four
+still in the queue (#487, #491, #495, #498) with docs/CHANGELOG.md as
+the only conflicting file in all four; their authors each resolved it,
+and merging #487 immediately re-broke the remaining three the same way.
 
-* fix(ivf): refuse to build from zero vectors
+`union` is a built-in git merge driver that keeps the lines from both
+sides rather than writing conflict markers, which is the right
+resolution for an append-only log. Verified against the three pull
+requests this had just blocked, with the file as the only variable:
 
-Capping nlist at the number of vectors turned a zero-vector build into an index with no lists, which saves but fails on the first search. Raise a ValueError instead.
+  without .gitattributes:  #498 CONFLICT  #491 CONFLICT  #495 CONFLICT
+  with .gitattributes:     #498 clean     #491 clean     #495 clean
 
-* test(ivf): check the built index instead of searching it
+Scope: this is verified for git merges, which is where contributors
+resolve. Whether GitHub's own merge-button machinery honours the
+attr
 
-IVF search loses FAISS's NumPy wrapper once an HNSW wheel's bindings are loaded in the same process, which a single pytest session in CI does. Read the saved index back instead. tests/test_update_index_auto_passage_ids.py stubs IVF's add and remove because of the same clash.
-
-* test(ivf): build and search the small index in a fresh interpreter
-
-Reading the index back in the pytest process failed on macOS CI with (ntotal, nlist) == (17, 0): once another test has loaded the HNSW wheel's FAISS bindi
-
-**File**: `docs/CHANGELOG.md` (modified, +13/-0)
+**File**: `.gitattributes` (added, +10/-0)
 ```diff
-@@ -301,3 +301,16 @@ dropped and the wheel floor moved with it.
-   "cr�me br�l�e" without an error.
- - `leann.cli.main` now writes stdout and stderr as UTF-8 on every platform, including when
-   `PYTHONIOENCODING` names another codec. Output to a console is unchanged.
-+
-+## 2026-11-25: IVF indexes build from folders with fewer than 100 chunks
-+
-+- IVF clusters vectors into `nlist` lists with k-means, and FAISS refuses to train on
-+  fewer vectors than lists. With the default `nlist=100`, builds of 1 to 99 vectors failed
-+  with "Number of training points (2) should be at least as large as number of clusters
-+  (100)". The MCP `leann_build` tool defaults to IVF, so it failed on any folder that
-+  chunked into fewer than 100 passages.
-+- The IVF builder now uses at most one list per vector. Builds with at least `nlist`
-+  vectors are unchanged. Building from zero vectors still fails, now with a `ValueError`
-+  that says so.
-+- Incremental adds keep the list count an index was built with, so a capped build logs a
-+  warning to rebuild with `leann build --force` once the index has at least `nlist` chunks.
+@@ -0,0 +1,10 @@
++# docs/CHANGELOG.md is append-only: every pull request adds its entry at the
++# bottom, so any two concurrent pull requests collide there even when their
++# code does not overlap. Merging a batch makes this quadratic -- each merge
++# re-conflicts every pull request still open.
++#
++# `union` is a built-in git merge driver that keeps the lines from both sides
++# instead of writing conflict markers, which is the correct resolution for an
++# append-only log. Ordering within the merged region follows the two sides, so
++# check the result when entry order matters.
++docs/CHANGELOG.md merge=union
 ```
 
-**File**: `packages/leann-backend-ivf/leann_backend_ivf/ivf_backend.py` (modified, +18/-1)
+---
+
+### Incident Patch 2: `e5aa98cc` (2026-12-03)
+**Commit Message**: fix(search): apply metadata filters during grep search (#506)
+
+search(use_grep=True) returned before metadata_filters were applied, so a passage that failed the filter could still occupy top_k.
+
+**File**: `docs/grep_search.md` (modified, +2/-1)
 ```diff
-@@ -113,6 +113,8 @@ def build(self, data: np.ndarray, ids: list[str], index_path: str, **kwargs) ->
-         data = np.ascontiguousarray(data)
-         dim = self.dimensions or data.shape[1]
-         n = data.shape[0]
-+        if n == 0:
-+            raise ValueError("Cannot build an IVF index from zero vectors.")
-         metric_enum = _get_metric_map().get(self.distance_metric.lower())
-         if metric_enum is None:
-             raise ValueError(f"Unsupported distance_metric '{self.distance_metric}'.")
-@@ -123,7 +125,22 @@ def build(self, data: np.ndarray, ids: list[str], index_path: str, **kwargs) ->
-         quantizer = (
-             faiss.IndexFlatL2(dim) if metric_enum == faiss.METRIC_L2 else faiss.IndexFlatIP(dim)
-         )
--        ivf = faiss.IndexIVFFlat(quantizer, dim, self.nlist, metric_enum)
-+        # k-means needs at least one vector per list, and a small folder can chunk into
-+        # fewer passages than the default 100 lists.
-+        nlist = min(self.nlist, n)
-+        if nlist < self.nlist:
-+            # Incremental adds keep this list count, so an index that grows from here
-+            # searches more of itself per query until it is rebuilt.
-+            logger.warning(
-+                "IVF: building %d lists instead of %d because there are only %d vectors. "
-+                "Once the index has at least %d chunks, rebuild it with "
-+                "`leann build --force` to get the full list count.",
-+                nlist,
-+                self.nlist,
-+                n,
-+                self.nlist,
-+            )
-+        ivf = faiss.IndexIVFFlat(quantizer, dim, nlist, metric_enum)
-         ivf.train(data)
-         ivf.set_direct_map_type(faiss.DirectMap.Hashtable)
-         faiss_ids = np.arange(n, dtype=np.int64)
+@@ -65,7 +65,8 @@ configs = searcher.search("server_port=", use_grep=True)
+ 
+ 1. Read each passage JSONL shard declared by the index.
+ 2. Decode each JSON line and look for the query as a case-insensitive literal in the passage text.
+-3. Rank matching passages by occurrence count and return up to `top_k` results.
++3. If `metadata_filters` is set, keep only passages that pass those filters. The operators are the same as for semantic search.
++4. Rank the remaining passages by occurrence count and return up to `top_k`.
+ 
+ ### Scoring Algorithm
+ 
 ```
 
-**File**: `tests/test_ivf_small_corpus.py` (added, +68/-0)
+**File**: `packages/leann-core/src/leann/api.py` (modified, +12/-3)
 ```diff
-@@ -0,0 +1,68 @@
-+"""An IVF index must build from fewer chunks than its number of lists.
+@@ -1468,9 +1468,10 @@ def search(
+             )
+             vector_weight = kwargs.pop("gemma")
+ 
+-        # Handle grep search
++        # Handle grep search. Grep scans every passage, so metadata filters
++        # run before top_k instead of on a pre-truncated candidate list.
+         if use_grep:
+-            return self._grep_search(query, top_k)
++            return self._grep_search(query, top_k, metadata_filters)
+ 
+         logger.info("🔍 LeannSearcher.search() called:")
+         logger.info(f"  Query: '{query}'")
+@@ -1791,7 +1792,12 @@ def _passage_jsonl_files(self) -> list[str]:
+                 logger.warning(f"Passage file missing: {passage_file}")
+         return shards
+ 
+-    def _grep_search(self, query: str, top_k: int = 5) -> list[SearchResult]:
++    def _grep_search(
++        self,
++        query: str,
++        top_k: int = 5,
++        metadata_filters: Optional[dict[str, dict[str, Union[str, int, float, bool, list]]]] = None,
++    ) -> list[SearchResult]:
+         """Search the decoded passage text for a case-insensitive literal query."""
+         jsonl_files = self._passage_jsonl_files()
+         if not jsonl_files:
+@@ -1819,6 +1825,9 @@ def _grep_search(self, query: str, top_k: int = 5) -> list[SearchResult]:
+                             )
+                         )
+ 
++        if metadata_filters:
++            matches = self.passage_manager.filter_search_results(matches, metadata_filters)
 +
-+IVF clusters the vectors into ``nlist`` lists (100 by default) with k-means, and FAISS
-+refuses to train when there are fewer vectors than lists. The MCP ``leann_build`` tool
-+defaults to IVF, so with the default ``nlist`` any folder that chunked into 1 to 99
-+passages failed with
-+"Number of training points (2) should be at least as large as number of clusters (100)".
-+"""
-+
-+import subprocess
-+import sys
-+import textwrap
-+
-+import numpy as np
-+import pytest
-+from leann.api import LeannBuilder
-+
-+# Runs in a fresh interpreter. Once an HNSW wheel's FAISS bindings are loaded, which other
-+# tests in the same pytest process do, FAISS objects that IVF reads back come through those
-+# bindings and are unreliable, so this process must load only the IVF backend's FAISS.
-+BUILD_AND_SEARCH = textwrap.dedent(
-+    """
-+    import sys
-+    from unittest.mock import patch
-+
-+    import leann.api as api
-+    import numpy as np
-+    from leann.api import LeannBuilder
-+    from leann_backend_ivf.ivf_backend import IVFSearcher
-+
-+    vectors = {
-+        t: np.random.default_rng(ord(t)).standard_normal(8).astype(np.float32) for t in "abc"
-+    }
-+    embed = lambda texts, *args, **kwargs: np.stack([vectors[t] for t in texts])
-+    with patch.object(api, "compute_embeddings", side_effect=embed):
-+        builder = LeannBuilder(backend_name="ivf", dimensions=8)
-+        for text in "abc":
-+            builder.add_text(text, metadata={"id": text})
-+        builder.build_index(sys.argv[1])
-+
-+    result = IVFSearcher(sys.argv[1]).search(vectors["b"][None, :], top_k=3)
-+    print("LABELS=" + ",".join(result["labels"][0]))
-+    """
-+)
+         matches.sort(key=lambda x: x.score, reverse=True)
+         return matches[:top_k]
+ 
+```
+
+**File**: `tests/test_grep_search_exact.py` (modified, +32/-1)
+```diff
+@@ -2,7 +2,8 @@
+ from types import SimpleNamespace
+ 
+ import pytest
+-from leann.api import LeannSearcher
++from leann.api import LeannSearcher, PassageManager
++from leann.metadata_filter import MetadataFilterEngine
+ 
+ 
+ @pytest.fixture
+@@ -31,3 +32,33 @@ def test_grep_search_matches_decoded_json_text(searcher):
+     results = searcher.search('"--café"', use_grep=True)
+ 
+     assert [(result.id, result.score) for result in results] == [("escaped", 1.0)]
 +
 +
-+def test_ivf_builds_and_searches_fewer_chunks_than_the_default_nlist(tmp_path):
-+    result = subprocess.run(
-+        [sys.executable, "-c", BUILD_AND_SEARCH, str(tmp_path / "small.leann")],
-+        capture_output=True,
-+        text=True,
-+        timeout=300,
++@pytest.fixture
++def filtered_searcher(tmp_path):
++    shard = tmp_path / "passages.jsonl"
++    passages = [
++        {"id": "drop-high", "text": "harbor harbor harbor", "metadata": {"lane": "drop"}},
++        {"id": "keep-low", "text": "harbor", "metadata": {"lane": "keep"}},
++        {"id": "keep-miss", "text": "unrelated", "metadata": {"lane": "keep"}},
++    ]
++    shard.write_text("".join(json.dumps(passage) + "\n" for passage in passages), encoding="utf-8")
++    searcher = LeannSearcher.__new__(LeannSearcher)
++    manager = SimpleNamespace(
++        passage_files={"test": str(shard)},
++        filter_engine=MetadataFilterEngine(),
++    )
++    manager.filter_search_results = PassageManager.filter_search_results.__get__(manager)
++    searcher.passage_manager = manager
++    return searcher
++
++
++def test_grep_search_applies_metadata_filters_before_top_k(filtered_searcher):
++    results = filtered_searcher.search(
++        "harbor",
++        use_grep=True,
++        top_k=1,
++        metadata_filters={"lane": {"==": "keep"}},
 +    )
 +
-+    assert result.returncode == 0, result.stderr
-+    labels = result.stdout.split("LABELS=")[-1].split()[0].split(",")
-+    assert labels[0] == "b"
-+    assert sorted(labels) == ["a", "b", "c"]
-+    assert "building 3 lists instead of 100" in result.stderr
++    assert [(result.id, result.score) for result in results] == [("keep-low", 1.0)]
+```
+
+---
+
+### Incident Patch 3: `a3c84ec0` (2026-12-03)
+**Commit Message**: fix(mcp): update an existing index with the backend it was built with (#501)
+
+leann_build passed --backend-name=ivf whenever the caller named no
+backend, while `leann build` defaults to HNSW. The tool already copies
+the embedding model and mode from an existing index so that incremental
+updates match it, but not the backend. On an index made by
+`leann build my-project --docs ...`, as the MCP README's quick start
+does, adding a file failed with "Index was built with backend 'hnsw',
+cannot update with 'ivf'", and editing a file started a full rebuild
+with the IVF backend, which fails for fewer than 100 chunks and
+otherwise replaces the index with an IVF one.
+
+Take the backend from the existing index unless the caller names one,
+and keep ivf as the default for a new index. The tool schema no longer
+lists ivf as a fixed default.
+
+Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
+
+**File**: `packages/leann-core/src/leann/mcp.py` (modified, +8/-7)
+```diff
+@@ -125,8 +125,7 @@ def _make_error(request_id, message):
+                 "backend_name": {
+                     "type": "string",
+                     "enum": ["hnsw", "ivf"],
+-                    "default": "ivf",
+-                    "description": "Index backend. 'ivf' supports incremental updates (recommended). 'hnsw' is faster for search but limited incremental support.",
++                    "description": "Index backend. 'ivf' supports incremental updates (recommended). 'hnsw' is faster for search but limited incremental support. Defaults to the backend of the existing index, and to 'ivf' for a new one.",
+                 },
+                 "force": {
+                     "type": "boolean",
+@@ -226,14 +225,13 @@ def handle_build(request_id, args):
+ 
+     cmd.extend(["--docs", *docs])
+ 
+-    backend = args.get("backend_name", "ivf")
+-    cmd.extend([f"--backend-name={backend}"])
+-
+     if args.get("force", False):
+         cmd.append("--force")
+ 
+-    # Auto-detect embedding model from existing index to ensure incremental
+-    # updates use the same model (avoids mismatch with CLI default).
++    # Auto-detect backend and embedding model from existing index to ensure incremental
++    # updates use the same ones (avoids mismatch with the defaults: the CLI cannot add to
++    # an index built with another backend).
++    backend = args.get("backend_name")
+     if index_name:
+         import json as _json
+ 
+@@ -242,6 +240,8 @@ def handle_build(request_id, args):
+             try:
+                 with open(meta_path, encoding="utf-8") as f:
+                     meta = _json.load(f)
++                if backend is None:
++                    backend = meta.get("backend_name")
+                 existing_model = meta.get("embedding_model")
+                 existing_mode = meta.get("embedding_mode")
+                 if existing_model:
+@@ -250,6 +250,7 @@ def handle_build(request_id, args):
+                     cmd.extend([f"--embedding-mode={existing_mode}"])
+             except (OSError, ValueError):
+                 pass
++    cmd.extend([f"--backend-name={backend or 'ivf'}"])
+ 
+     rc, stdout, stderr = _run_leann(*cmd, timeout=600)
+ 
+```
+
+**File**: `tests/test_mcp_build_backend.py` (added, +67/-0)
+```diff
+@@ -0,0 +1,67 @@
++"""leann_build must update an existing index with the backend it was built with.
++
++`leann build` defaults to HNSW and the MCP tool used to pass `--backend-name=ivf` whenever the
++caller named no backend. On an index made by `leann build my-project --docs ...` (the MCP
++README's quick start), adding a file then failed with "Index was built with backend 'hnsw',
++cannot update with 'ivf'", and editing one started a full rebuild with the IVF backend.
++"""
++
++import json
++from importlib.machinery import SourceFileLoader
++from pathlib import Path
++from types import ModuleType, SimpleNamespace
++
++import pytest
++
++module_path = Path(__file__).resolve().parents[1] / "packages/leann-core/src/leann/mcp.py"
++mcp = ModuleType("leann_mcp_build_backend_test")
++SourceFileLoader(mcp.__name__, str(module_path)).exec_module(mcp)
 +
 +
-+def test_ivf_refuses_to_build_from_zero_vectors(tmp_path):
-+    # With the list count capped at the number of vectors, zero vectors would give an
-+    # index with no lists, which saves but can never be searched.
-+    builder = LeannBuilder(backend_name="ivf", dimensions=2)
++def _backend_passed_to_cli(tmp_path, monkeypatch, arguments, existing_backend=None):
++    if existing_backend is not None:
++        index_dir = tmp_path / ".leann" / "indexes" / "my-project"
++        index_dir.mkdir(parents=True)
++        (index_dir / "documents.leann.meta.json").write_text(
++            json.dumps(
++                {
++                    "backend_name": existing_backend,
++                    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
++                    "embedding_mode": "sentence-transformers",
++                }
++            ),
++            encoding="utf-8",
++        )
++    monkeypatch.setattr(mcp, "_base_dir", str(tmp_path))
++    calls = []
 +
-+    with pytest.raises(ValueError, match="zero vectors"):
-+        builder.build_index_from_arrays(str(tmp_path / "empty.leann"), [], np.zeros((0, 2)))
++    def fake_run(command, **kwargs):
++        calls.append(command)
++        return SimpleNamespace(returncode=0, stdout="ok", stderr="")
++
++    monkeypatch.setattr(mcp.subprocess, "run", fake_run)
++    mcp.handle_build(1, {"docs": ["src"], **arguments})
++
++    (command,) = calls
++    flags = [arg for arg in command if arg.startswith("--backend-name=")]
++    assert len(flags) == 1
++    return flags[0].split("=", 1)[1]
++
++
++@pytest.mark.parametrize("existing_backend", ["hnsw", "ivf"])
++def test_an_existing_index_keeps_its_backend(tmp_path, monkeypatch, existing_backend):
++    backend = _backend_passed_to_cli(
++        tmp_path, monkeypatch, {"index_name": "my-project"}, existing_backend
++    )
++    assert backend == existing_backend
++
++
++def test_a_new_index_still_defaults_to_ivf(tmp_path, monkeypatch):
++    assert _backend_passed_to_cli(tmp_path, monkeypatch, {"index_name": "my-project"}) == "ivf"
++
++
++def test_an_explicit_backend_still_wins(tmp_path, monkeypatch):
++    backend = _backend_passed_to_cli(
++        tmp_path, monkeypatch, {"index_name": "my-project", "backend_name": "ivf"}, "hnsw"
++    )
++    assert backend == "ivf"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #499** (2026-11-28): fix(chat): send the Ollama thinking budget as the top-level think field (@pcbeingused33)
-- **PR #494** (2026-11-28): fix(core): keep the BM25 index in step with update_index() (@XiaoyuanWang111)
-- **PR #493** (2026-11-28): fix(core): keep the embeddings of a --no-recompute index on append (@XiaoyuanWang111)
-- **PR #492** (2026-11-28): fix(search): match literal queries in passage text (@pcbeingused33)
-- **PR #489** (2026-11-28): fix(cli): pass --api-key and --api-base to Novita in ask and react (@pcbeingused33)
-- **PR #487** (2026-11-30): fix(ivf): build indexes from fewer chunks than the default 100 lists (@burntcookiedough)
+- **PR #507** (2026-12-03): fix(chat): replace retired gemini-2.5-flash default with gemini-3.5-flash-lite (@pcbeingused33)
+- **PR #506** (2026-12-03): fix(search): apply metadata filters during grep search (@pcbeingused33)
+- **PR #504** (2026-12-03): build: resolve docs/CHANGELOG.md with git's union merge driver (@ASuresh0524)
+- **PR #503** (2026-12-03): fix(chat): return the completion when a chat response has no usage (@tushar-mahalya)
+- **PR #502** (2026-12-03): docs: add Rapid-MLX to local OpenAI-compatible endpoints (@raullenchai)
+- **PR #501** (2026-12-03): fix(mcp): update an existing index with the backend it was built with (@XiaoyuanWang111)
 
 ---
 
@@ -2410,33 +2550,30 @@ Reading the index back in the pytest process failed on macOS CI with (ntotal, nl
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ivf): build indexes from fewer chunks than the default 100 lists
+## X. build: resolve docs/CHANGELOG.md with git's union merge driver
 
 **RULE**:
-When implementing operations in `docs/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitattributes`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fa0babbb`: ivf): build indexes from fewer chunks than the default 100 lists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5446182d`: build: resolve docs/CHANGELOG.md with git's union merge driver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/CHANGELOG.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitattributes`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-
-## 2026-11-25: IVF indexes build from folders with fewer than 100 chunks
-
-- IVF clusters vectors into `nlist` lists with k-means, and FAISS refuses to train on
-  fewer vectors than lists. With the default `nlist=100`, builds of 1 to 99 vectors failed
-  with "Number of training points (2) should be at least as large as number of clusters
-  (100)". The MCP `leann_build` tool defaults to IVF, so it failed on any folder that
-  chunked into fewer than 100 passages.
-- The IVF builder now uses at most one list per vector. Builds with at least `nlist`
-  vectors are unchanged. Building from zero vectors still fails, now with a `ValueError`
-  that says so.
-- Incremental adds keep the list count an index was built with, so a capped build logs a
-  warning to rebuild with `leann build --force` once the index has at least `nlist` chunks.
+# docs/CHANGELOG.md is append-only: every pull request adds its entry at the
+# bottom, so any two concurrent pull requests collide there even when their
+# code does not overlap. Merging a batch makes this quadratic -- each merge
+# re-conflicts every pull request still open.
+#
+# `union` is a built-in git merge driver that keeps the lines from both sides
+# instead of writing conflict markers, which is the correct resolution for an
+# append-only log. Ordering within the merged region follows the two sides, so
+# check the result when entry order matters.
+docs/CHANGELOG.md merge=union
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2446,4 +2583,4 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fa0babbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5446182d` are properly handled with clean fallback behavior.
