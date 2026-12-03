@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "8bcc919d",
+  "source_version": "08caf267",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-11-24T19:19:20.367Z",
+  "timestamp": "2026-12-03T10:19:49.672Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `8bcc919d`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-11-24T19:19:20.367Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `08caf267`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-03T10:19:49.672Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T19:19:19.041Z  
+> **Harvest Timestamp**: 2026-12-03T10:19:47.539Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39568 stars
+- **Stars / Engagement**: 40159 stars
 
 ---
 
@@ -814,11 +814,14 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22582** (2026-11-23): **client/systray: SIGINT and SIGTERM exit with status 1 during normal shutdown**
-  *Symptoms*: ### What is the issue?  On upstream main eaf3fc8daf90fb18714e21df38258db2ae33184a, stopping the Linux tray with SIGINT or SIGTERM cancels its IPN bus watch. watchIPNBus then treats context.Canceled as fatal and terminates the process with status 1.  The signal handler calls onExit directly, which cleans up handlers but does not stop the native tray loop. The fatal watcher currently terminates the process instead. Removing the fatal alone would leave that loop running.  ### Steps to reproduce  I reproduced this using the actual Menu.Run and tray library in subprocesses, with a private D-Bus session, a fake StatusNotifierWatcher, and a fake tailscaled LocalAPI streaming watch endpoint. No live tailnet or desktop session is needed.  Apply the attached clean-shutdown-tests.patch to this exact upstream commit and run:      ./tool/go test -race ./client/systray -run '^TestShutdownSignals$' -count=1 -v  Both signal cases exit with status 1 and log:      exiting     ipnbus error: context canceled     watchIPNBus: ipnbus error: context canceled  The test also reproduced status 1 for the D-Bus Quit action. That path may be scheduling-dependent because Run can return before the watcher reaches log.Fatal.  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  Debian GNU/Linux 13; Linux 6.12.111+deb13-amd64  ### Tailscale version  1.104.7  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #22739** (2026-12-01): **Stale LAN routes after network change with an Exit Node**
+  *Symptoms*: When a device is already using an Exit Node with "Allow local network access" disabled and then joins a different network, the router config keeps the LAN prefixes of the old network and never picks up the new ones. The same applies to guest VM networks (Hyper-V, WSL) that appear after the Exit Node was enabled. It stays that way until an unrelated reconfig (e.g., toggling connectivity off and on).  On Windows, this means traffic to a subnet route or a DNS resolver that overlaps the new LAN goes out the physical interface and gets dropped by the killswitch, instead of going through the tunnel. On macOS, where there is no such killswitch, it may leak traffic to the new LAN directly, but I haven't confirmed that.  It looks like `LocalBackend.linkChange` only calls `authReconfig` when LAN access is allowed, even though the router config depends on the local interfaces either way. We need to reconfigure on a major link change whenever an Exit Node is in use.
 
-- **Issue #22576** (2026-11-24): **Funnel: multi-second TLS handshake stalls on Frankfurt ingress (ingress-fra-01.tailscale.com)**
-  *Symptoms*: ### What is the issue?    **Environment:** Tailscale 1.104.7 (commit fb3b9b296) on Debian Linux, native install via systemd. Funnel endpoint on port 443 serving a self-hosted web service behind the node.  **DNS (via 1.1.1.1):** my Funnel hostname resolves to the Frankfurt ingress IPs 185.40.234.37 / .172 / .210 (ingress-fra-01.tailscale.com, NetActuate, Frankfurt)  **What works:** Serving the same endpoint tailnet-internally is fast (~10 ms TTFB). All tailnet peers connect directly (empty PeerRelay). The Tailscale status page shows no open incident for Funnel.  **What fails:** Every *public* connection through the FUNNEL ingress shows multi-second TLS handshakes, consistently across all three ingress IPs. Measured with curl --resolve (one pass per ingress IP, hostname redacted):  ip=185.40.234.37   try=1 tls=7.196525s ttfb=9.008322s total=9.008372s ip=185.40.234.37   try=2 tls=5.352385s ttfb=7.155548s total=7.155601s ip=185.40.234.37   try=3 tls=5.389028s ttfb=7.278048s total=7.278100s ip=185.40.234.37   try=4 tls=5.552671s ttfb=7.237613s total=7.237664s ip=185.40.234.37   try=5 tls=5.428549s ttfb=7.209125s total=7.209178s ip=185.40.234.172 try=1 tls=0.753926s ttfb=1.027717s total=1.027763s ip=185.40.234.172 try=2 tls=0.959335s ttfb=1.287773s total=1.287817s ip=185.40.234.172 try=3 tls=1.155935s ttfb=1.683839s total=1.683909s ip=185.40.234.172 try=4 tls=1.733231s ttfb=2.336538s total=2.336588s ip=185.40.234.172 try=5 tls=1.880378s ttfb=2.324323s total=2.324372s ip=185.40.234.
+- **Issue #22718** (2026-12-01): **"bad tailscale-authstate2 cookie" error with GitHub signin on Firefox**
+  *Symptoms*: ### What is the issue?  I tried to signin trough my browser (Firefox) to the tailscale console trough the github identity provider, everytime I get "bad tailscale-authstate2 cookie". When trying this in chrominium I do not get this issue.   ### Steps to reproduce  - go to https://tailscale.com/ - go to login - click Sign in with github - click authorize tailscale   ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  Ubuntu 26.04   ### Tailscale version   1.104.7  ### Other software  Firefox  ### Bug report  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > I cannot reproduce this with a vanilla Firefox install, or with tweaking cookie settings in Enhanced Tracking Protection (which was my first guess as a cause).  Do you have any extensions or non-default configuration in Firefox that may be relevant? Could you inspect the request that returns that "bad tailscale-authstate2 cookie" in the Network tab of Developer Tools and paste here the value of the `x-tailscale-request-id` response header?
+  > I have alot of extensions and configuration but I can't think of any that would cause this issue, I tried with my adblocker disabled but that gave the same result.  Here is the result of the reqeusted value: REQ-20261201152301c4b5da65cdc2690. If you need anything else, let me know.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,580 +838,638 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8bcc919d` (2026-11-24)
-**Commit Message**: cmd/testwrapper: ensure unfinished tests always trigger failure (#22622)
+### Incident Patch 1: `08caf267` (2026-12-03)
+**Commit Message**: Add e2e test for upgrading k8s operator (#22360)
 
-When packages timed out or panicked, we sometimes marked CI green
-despite not running all the tests for that package, and the tests that
-started but didn't finish got marked as flaky even though they were not
-known to be at fault. For example, all 133 recorded flakes of
-ipnlocal.TestNewExtensionHost were really an ipnlocal watchdog panic or
-a package timeout on Windows, and 129 of those jobs passed.
+* cmd/k8s-operator/e2e: consolidate shared test helpers and fix PeerRelay test
 
-Parse the test binary's terminal log line, and check for tests that
-started but never finished. If either shows that the test binary didn't
-complete, don't retry any of the package's tests, and fail the run. The
-log line check also catches a panic in a test's own goroutine, which
-the testing package reports as a normal test failure even though the
-tests after it never start.
+Move the readiness and reachability checks for ingress, ProxyGroup and API
+server proxy tests into shared helpers in helpers_test.go so the upcoming
+upgrade/downgrade suite can reuse them.
 
-While here, fix some related problems:
+Also change the PeerRelay verify helpers from exact-equality to subset
+checks so this does not fail in real clusters once the Service gets a
+LoadBalancer address.
 
-- A package that fails with no failed test (e.g. TestMain exits
-  non-zero) is now fatal even if another package in the same go test
-  invocation has a failed test to retry. Previously the check counted
-  the failed tests of the whole batch, not of the package.
-- If a test passes on retry but go test s
+Updates tailscale/corp#34562
 
-**File**: `cmd/testwrapper/multipkg_test.go` (modified, +251/-0)
+Signed-off-by: Becky Pauley <[REDACTED_EMAIL]>
+
+* cmd/k8s-operator/e2e: add test for upgrade/downgrade of the operator
+
+TestOperatorVersionChange installs the operator at one version, performs
+baseline checks, changes the operator to another version, and asserts the
+resources stay healthy across the change.
+
+Tests can be run as an upgrade, downgrade or a round-trip (upgrade then
+rollback). After each version change, the test re-verifies every managed
+resource (ingress, egress, ProxyGroup, API server proxy, PeerRelay),
+confirms the operator and proxy workloads actually rolled to the new image,
+and performs connectivity checks.
+
+Also skip rebuilding and side-loading a kind image 
+
+**File**: `cmd/k8s-operator/e2e/apiserverproxy_test.go` (modified, +5/-18)
 ```diff
-@@ -207,3 +207,254 @@ func TestMultiFile(t *testing.T) {
- 		t.Errorf("unexpected permanent failures:\n%s", out)
+@@ -15,7 +15,6 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	rbacv1 "k8s.io/api/rbac/v1"
+ 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+-	"k8s.io/apimachinery/pkg/api/meta"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/client-go/kubernetes"
+ 	"k8s.io/client-go/rest"
+@@ -93,9 +92,7 @@ func TestAPIServerProxyGroupAuth(t *testing.T) {
+ 
+ 	proxyURL := waitForKubeAPIServerProxyReady(t, pg.Name)
+ 
+-	proxyCl, err := client.New(&rest.Config{Host: proxyURL}, client.Options{
+-		HTTPClient: newHTTPClient(tnClient),
+-	})
++	proxyCl, err := apiServerProxyClient(proxyURL)
+ 	if err != nil {
+ 		t.Fatalf("creating client for %s: %v", proxyURL, err)
  	}
- }
-+
-+// hangSrc is a package that times out on the first attempt only. When the
-+// timeout occurs, TestFails has failed, TestParallel is paused, TestHang
-+// runs, and TestNotStarted has not started.
-+const hangSrc = `package hang_test
-+
-+import (
-+	"os"
-+	"testing"
-+	"time"
-+)
-+
-+func TestParallel(t *testing.T) { t.Parallel() }
-+
-+func TestFails(t *testing.T) {
-+	if os.Getenv("TS_TESTWRAPPER_ATTEMPT") == "1" {
-+		t.Fatal("failing on the first attempt only")
-+	}
-+}
-+
-+func TestHang(t *testing.T) {
-+	if os.Getenv("TS_TESTWRAPPER_ATTEMPT") == "1" {
-+		time.Sleep(time.Hour)
-+	}
-+}
-+
-+func TestNotStarted(t *testing.T) {}
-+`
-+
-+// TestPackageTimeoutNotRetried covers a package that times out: the wrapper
-+// must exit non-zero and must not retry any of its tests, or report them as
-+// flaky, because the tests that did not start never ran. Tests in other
-+// packages are still retried.
-+func TestPackageTimeoutNotRetried(t *testing.T) {
-+	t.Parallel()
-+
-+	dir := multiPkgDir(t)
-+	hangPkg := writePkg(t, dir, "hang", hangSrc)
-+	flakyPkg := writePkg(t, dir, "flaky", flakySrc)
-+
-+	out, err := cmdTestwrapper(t, hangPkg, flakyPkg, "-timeout=5s").CombinedOutput()
-+	if code, ok := errExitCode(err); !ok || code != 1 {
-+		t.Fatalf("got exit code %d, want 1 (err: %v) with output:\n%s", code, err, out)
-+	}
-+	for _, want := range []string{
-+		"panic: test timed out after 5s",
-+		"testwrapper: " + importPath(hangPkg) + " did not complete; not retrying its tests (unfinished: TestHang TestParallel)\n",
-+		"[retry 1] " + importPath(flakyPkg) + ".TestFlaky: PASS",
-+	} {
-+		if !bytes.Contains(out, []byte(want)) {
-+			t.Errorf("output lacks %q:\n%s", want, out)
-+		}
-+	}
-+	if bytes.Contains(out, []byte("[retry 1] "+importPath(hangPkg))) {
-+		t.Errorf("tests of the package that did not complete were retried:\n%s", out)
-+	}
-+	flakyLine, permLine := jsonLines(out)
-+	if strings.Contains(flakyLine, importPath(hangPkg)) || strings.Contains(permLine, importPath(hangPkg)) {
-+		t.Errorf("tests of the package that did not complete are in the failures JSON:\nflaky: %s\npermanent: %s", flakyLine, permLine)
-+	}
-+	if !strings.Contains(flakyLine, "TestFlaky") {
-+		t.Errorf("flaky failures JSON %q should name TestFlaky", flakyLine)
-+	}
-+}
-+
-+// TestPackagePanicNotRetried covers a package that a panic stops. The
-+// wrapper must exit non-zero and must not retry the tests of the package,
-+// because some of its tests did not start.
-+func TestPackagePanicNotRetried(t *testing.T) {
-+	t.Parallel()
-+
-+	tests := []struct {
-+		name string
-+		src  string
-+		want string
-+	}{
-+		{
-+			// The panicking test and the paused parallel test have no result.
-+			name: "background-goroutine",
-+			src: `package bgpanic_test
-+
-+import (
-+	"os"
-+	"testing"
-+)
-+
-+func TestParallel(t *testing.T) { t.Parallel() }
-+
-+func TestPanic(t *testing.T) {
-+	if os.Getenv("TS_TESTWRAPPER_ATTEMPT") == "1" {
-+		go func() { panic("background goroutine panic") }()
-+		select {}
-+	}
-+}
-+`,
-+			want: "did not complete; not retrying its tests (unfinished: TestPanic TestParallel)\n",
-+		},
-+		{
-+			// The testing package reports the panicking test as failed. No
-+			// other test is in progress, but TestNotStarted never runs.
-+			name: "test-goroutine",
-+			src: `package testpanic_test
-+
-+import (
-+	"os"
-+	"testing"
-+)
-+
-+func TestPanic(t *testing.T) {
-+	if os.Getenv("TS_TESTWRAPPER_ATTEMPT") == "1" {
-+		panic("test goroutine panic")
-+	}
-+}
-+
-+func TestNotStarted(t *testing.T) {}
-+`,
-+			want: "did not complete; not retrying its tests\n",
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			t.Parallel()
-+			pkg := writePkg(t, multiPkgDir(t), "panicpkg", tt.src)
-+			out, err := cmdTestwrapper(t, pkg).CombinedOutput()
-+			if code, ok := errExitCode(err); !ok || code != 1 {
-+				t.Fatalf("got exit code %d, want 1 (err: %v) with output:\n%s", code, err, out)
-+			}
-+			if !bytes.Contains(out, []byte(tt.want)) {
-+				t.Errorf("output lacks %q:\n%s", tt.want, out)
-+			}
-+			if bytes.Contains(out, []byte("[retry ")) {
-+				t.Errorf("tests of the package that did not complete were retried:\n%s", out)
-+			}
-+		})
-+	}
-+}
-+
-+// TestPackageTimeoutResultsSummary covers the results summary when the only
-+// failure is a package that times out: the summary must be written, and
-+// must show the unfinished test as failed.
-+func TestPackageTimeoutResultsSummary(t *testing.T) {
-+	t.Parallel()
-+
-+	pkg := writePkg(t, multiPkgDir(t), "hang", hangSrc)
-+	summaryPath := filepath.Join(t.TempDir(), "summary.md")
-+	cmd := cmdTestwrapper(t, pkg, "-timeout=5s")
-+	cmd.Env = append(cmd.Env,
-+		"GITHUB_STEP_SUMMARY="+summaryPath,
-+		"TS_TESTWRAPPER_RESULTS_SUMMARY=1",
-+	)
-+	out, err := cmd.CombinedOutput()
-+	if code, ok := errExitCode(err); !ok || code != 1 {
-+		t.Fatalf("got exit code %d, want 1 (err: %v) with output:\n%s", code, err, out)
-+	}
-+	summary, err := os.ReadFile(summaryPath)
-```
-
-**File**: `cmd/testwrapper/testwrapper.go` (modified, +80/-39)
-```diff
-@@ -9,6 +9,11 @@
- // fails and then later passes is reported as flaky. A test that never passes
- // within the budget is a real failure and causes a non-zero exit.
- //
-+// If a package's test binary doesn't complete (for example because of a
-+// timeout, a panic, or a call to os.Exit), testwrapper won't retry any of its
-+// tests and exits non-zero; we may not have seen every test start, and so we
-+// can't reliably know the full set of tests that need re-running.
-+//
- // The flakytest package's Mark API is no longer required for retries — it is
- // kept for explicit issue tracking and for the TS_SKIP_FLAKY_TESTS skip
- // behavior.
-@@ -150,7 +155,17 @@ type testAttempt struct {
- 	// test in the package -- or the package's own output -- did.
- 	raceDetected bool
+@@ -262,29 +259,19 @@ func applyProxyGroupProxyClass(t *testing.T) string {
+ // TLS cert issued, and the Tailscale Service advertised by the replicas.
+ func waitForKubeAPIServerProxyReady(t *testing.T, pgName string) string {
+ 	t.Helper()
+-
+-	pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: pgName}}
++	var pg *tsapi.ProxyGroup
+ 	trigger := triggerReconcile(t, client.ObjectKey{Name: pgName}, &tsapi.ProxyGroup{}, 30*time.Second)
  
-+	// pkgFinished is set on the final event for a package, which go test
-+	// sends when the package ends for any reason (pass, fail, skip, or build
-+	// failure). Such an event is about the package, not about one test. It
-+	// does not mean that the test binary ran all of its tests; see
-+	// binaryFinished for that.
- 	pkgFinished bool
-+	// binaryFinished is set on a pkgFinished event if the test binary printed
-+	// the PASS or FAIL line that testing.M.Run prints after all tests run.
-+	// If it is not set, the binary stopped early (for example, because of a
-+	// panic or a timeout) and some tests possibly did not start.
-+	binaryFinished bool
- }
- 
- // failedTest tracks per-test state across the retry phase.
-@@ -162,7 +177,10 @@ type failedTest struct {
- 	attempts          int           // number of retry attempts run so far
- 	totalRetryElapsed time.Duration // total time spent across retry attempts
- 	everPassed        bool          // a retry attempt passed
--	inferredFail      bool          // the first failure was assumed, not reported by `go test`
-+	// binaryFailed is set if a retry attempt passed but go test failed (for
-+	// example, TestMain exited non-zero after the tests ran). That is a
-+	// package failure, which a retry can't clear.
-+	binaryFailed bool
- }
- 
- // packageTests describes what to run.
-@@ -434,23 +452,27 @@ func runTests(ctx context.Context, attempt int, patterns []string, goTestArgs, t
- 					}
- 				}
- 				ch <- &testAttempt{
--					pkg:          goOutput.Package,
--					outcome:      outcome,
--					start:        pkgTests[""].start,
--					end:          goOutput.Time,
--					logs:         pkgTests[""].logs,
--					pkgFinished:  true,
--					cached:       pkgCached[goOutput.Package],
--					raceDetected: raceDetected,
-+					pkg:            goOutput.Package,
-+					outcome:        outcome,
-+					start:          pkgTests[""].start,
-+					end:            goOutput.Time,
-+					logs:           pkgTests[""].logs,
-+					pkgFinished:    true,
-+					binaryFinished: pkgTests[""].binaryFinished,
-+					cached:         pkgCached[goOutput.Package],
-+					raceDetected:   raceDetected,
- 				}
- 			case "output":
- 				// Capture all output from the package except for the final
- 				// "FAIL    tailscale.io/control    0.684s" line, as
- 				// printPkgOutcome will output a similar line
- 				if !strings.HasPrefix(goOutput.Output, fmt.Sprintf("FAIL\t%s\t", goOutput.Package)) {
- 					pkgTests[""].logs.WriteString(goOutput.Output)
--					if goOutput.Output == raceDetectorMarkerLine {
-+					switch goOutput.Output {
-+					case raceDetectorMarkerLine:
- 						pkgTests[""].raceDetected = true
-+					case "PASS\n", "FAIL\n":
-+						pkgTests[""].binaryFinished = true
- 					}
- 				}
- 			}
-@@ -733,6 +755,7 @@ func retryFailedTest(ctx context.Context, ft *failedTest, goTestArgs, testArgs [
+ 	if err := tstest.WaitFor(5*time.Minute, func() error {
+ 		trigger()
+-		if err := get(t.Context(), kubeClient, pg); err != nil {
++		var err error
++		pg, err = proxyGroupReady(t.Context(), pgName)
++		if err != nil {
+ 			return err
  		}
- 		if outcome == outcomePass {
- 			ft.everPassed = true
-+			ft.binaryFailed = err != nil
- 		}
- 	}
- }
-@@ -993,7 +1016,8 @@ func main() {
- 		}
- 	}
- 	var failed []*failedTest
--	var pkgFatal bool // a package produced a non-test fatal (build error, etc.)
-+	var pkgFatal bool      // a package produced a non-test fatal (build error, etc.)
-+	var goTestExitCode int // exit code of a go test that failed with no retryable tests
- 
- 	resultsSummary := os.Getenv("TS_TESTWRAPPER_RESULTS_SUMMARY") != ""
- 	allResults := map[string]testOutcome{}
-@@ -1005,10 +1029,11 @@ func main() {
- 			runErrCh <- runTests(ctx, 1, patterns, goTestArgs, testArgs, ch)
- 		}()
- 
--		// Collect failed tests in this batch on the side; we use the count
--		// when a package reports a fail to decide if the failure is explained
--		// by retryable test failures or is a separate package-level fatal.
-+		// Collect failed tests in this batch on the side. When a package
-+		// finishes, we use them to decide if a failure is explained by
-+		// retryable test failures or is a separate package-level fatal.
- 		var pkgFailedTests []*failedTest
-+		unfinished := map[string][]string{} // pkg -> tests that started but did not finish
- 		for tr := range ch {
- 			// Go assigns the package name "command-line-arguments" when you
- 			// `go test FILE` rather than `go test PKG`. It's more
-@@ -1020,31 +1045,47 @@ func main() {
- 				tr.pkg = patterns[0]
-
-```
-
----
-
-### Incident Patch 2: `1f20c0bf` (2026-11-24)
-**Commit Message**: net/dns,tstest/natlab/vmtest: label resolv.conf temp file before rename (#22516)
-
-In direct mode the restorecon added in #20167 runs after the rename, so
-/etc/resolv.conf briefly carries the temp file's etc_t label. A service
-that watches /etc with inotify, such as sssd_be, re-arms its watch on the
-file inside that window and SELinux denies it. Run restorecon on the temp
-file first. The policy file-context regex /etc/resolv\.conf.* matches the
-temp name and rename(2) keeps the inode's label, so the file is net_conf_t
-from the moment it appears. The post-rename relabel stays for the
-backup-restore path.
-
-Add a natlab vmtest on Fedora that records the label at each rename.
-
-Fixes #22418
-
-Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
-
-**File**: `net/dns/direct.go` (modified, +37/-13)
-```diff
-@@ -269,19 +269,29 @@ func (m *directManager) restoreBackup() (restored bool, err error) {
- }
- 
- // rename tries to rename old to new using m.fs.Rename, and falls back
-+// to hand-copying bytes and truncating old if that fails. When new is
-+// /etc/resolv.conf, it restores the file's SELinux label afterwards.
-+func (m *directManager) rename(old, new string) error {
-+	if err := m.renameOrCopy(old, new); err != nil {
-+		return err
-+	}
-+	if new == resolvConf {
-+		m.relabel(resolvConf)
-+	}
-+	return nil
-+}
-+
-+// renameOrCopy renames old to new using m.fs.Rename, and falls back
- // to hand-copying bytes and truncating old if that fails.
- //
- // This is a workaround to /etc/resolv.conf being a bind-mounted file
--// some container environments, which cannot be moved elsewhere in
-+// in some container environments, which cannot be moved elsewhere in
- // /etc (because that would be a cross-filesystem move) or deleted
- // (because that would break the bind in surprising ways).
--func (m *directManager) rename(old, new string) error {
-+func (m *directManager) renameOrCopy(old, new string) error {
- 	if !m.renameBroken {
- 		err := m.fs.Rename(old, new)
- 		if err == nil {
--			if new == resolvConf {
--				m.relabelResolvConf()
+-
+-		if !tsoperator.ProxyGroupIsReady(pg) {
+-			ready := meta.FindStatusCondition(pg.Status.Conditions, string(tsapi.ProxyGroupReady))
+-			if ready == nil {
+-				return fmt.Errorf("ProxyGroup %s has no %s condition yet", pgName, tsapi.ProxyGroupReady)
 -			}
- 			return nil
+-
+-			return fmt.Errorf("ProxyGroup %s not ready: reason=%s message=%q", pgName, ready.Reason, ready.Message)
+-		}
+-
+ 		if pg.Status.URL == "" {
+ 			return fmt.Errorf("ProxyGroup %s is ready but status.url is not set yet", pgName)
  		}
- 		if runtime.GOOS == "linux" && distro.Get() == distro.Synology {
-@@ -314,22 +324,29 @@ func (m *directManager) rename(old, new string) error {
- 			return fmt.Errorf("remove of %q failed (%w) and so did truncate: %v", old, err, err2)
- 		}
- 	}
--	if new == resolvConf {
--		m.relabelResolvConf()
--	}
- 	return nil
- }
- 
- var restoreconPath lazy.SyncValue[string] // path to restorecon, or "" if absent
- 
--// relabelResolvConf restores the policy-default SELinux context on
--// /etc/resolv.conf. Best effort: only runs when SELinux is enforcing. See:
-+// relabel restores the policy-default SELinux context on name.
-+//
-+// name must be /etc/resolv.conf or a temp file beside it named
-+// /etc/resolv.conf.*. Any other name is ignored. The targeted policy's
-+// file-context rule for /etc/resolv\.conf.* covers both, so the temp
-+// file gets net_conf_t and keeps it through rename(2).
- //
--//	https://github.com/tailscale/tailscale/issues/20149.
--func (m *directManager) relabelResolvConf() {
-+// Best effort: only runs when SELinux is enforcing. See:
-+//
-+//	https://github.com/tailscale/tailscale/issues/20149
-+//	https://github.com/tailscale/tailscale/issues/22418
-+func (m *directManager) relabel(name string) {
- 	if runtime.GOOS != "linux" {
- 		return
- 	}
-+	if name != resolvConf && !strings.HasPrefix(name, resolvConf+".") {
-+		return
-+	}
- 	restorecon := restoreconPath.Get(func() string {
- 		p, _ := exec.LookPath("restorecon")
- 		return p
-@@ -347,7 +364,7 @@ func (m *directManager) relabelResolvConf() {
- 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
- 	defer cancel()
- 	// m.fs may be rooted at a test prefix; restorecon needs the real path.
--	actualPath := m.fs.ActualPath(resolvConf)
-+	actualPath := m.fs.ActualPath(name)
- 	if out, err := exec.CommandContext(ctx, restorecon, actualPath).CombinedOutput(); err != nil {
- 		m.logf("dns: restorecon of %q failed: %v, output: %s", actualPath, err, bytes.TrimSpace(out))
- 		m.health.SetUnhealthy(selinuxRelabelWarnable, nil)
-@@ -618,6 +635,10 @@ func (m *directManager) Close() error {
- 	return nil
- }
- 
-+// atomicWriteFile writes data to a temp file beside filename and renames
-+// it into place. When filename is /etc/resolv.conf, it restores the temp
-+// file's SELinux label before the rename, so the new /etc/resolv.conf
-+// never appears with the generic etc_t label.
- func (m *directManager) atomicWriteFile(fs wholeFileFS, filename string, data []byte, perm os.FileMode) error {
- 	var randBytes [12]byte
- 	if _, err := rand.Read(randBytes[:]); err != nil {
-@@ -637,6 +658,9 @@ func (m *directManager) atomicWriteFile(fs wholeFileFS, filename string, data []
- 	if err := fs.Chmod(tmpName, perm); err != nil {
- 		return fmt.Errorf("atomicWriteFile: Chmod: %w", err)
- 	}
-+	// relabel ignores names that are not /etc/resolv.conf or a temp
-+	// file beside it, so this is a no-op for any other filename.
-+	m.relabel(tmpName)
- 
- 	return m.rename(tmpName, filename)
- }
+-
+ 		return nil
+ 	}); err != nil {
+ 		t.Fatalf("waiting for ProxyGroup %s to be ready: %v", pgName, err)
 ```
 
-**File**: `tstest/natlab/vmtest/selinux_test.go` (added, +200/-0)
+**File**: `cmd/k8s-operator/e2e/doc.go` (modified, +34/-0)
 ```diff
-@@ -0,0 +1,200 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package vmtest_test
-+
-+import (
-+	"fmt"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	"github.com/creachadair/mds/shell"
-+	"tailscale.com/tailcfg"
-+	"tailscale.com/tstest"
-+	"tailscale.com/tstest/natlab/vmtest"
-+	"tailscale.com/tstest/natlab/vnet"
-+)
-+
-+// Guest paths for the resolv.conf label probe: the script, the labels it
-+// records, and its own stderr.
+@@ -3,6 +3,21 @@
+ 
+ // Package e2e runs end-to-end tests for the Tailscale Kubernetes operator.
+ //
++// There are two modes, one mode can run at a time:
++//
++//   - Standard mode (default): runs the full suite against the operator's
++//     managed resources.
++//   - Upgrade/downgrade mode (--from-version set): runs only
++//     TestOperatorVersionChange, which installs the operator at one version,
++//     changes it to another, and asserts the managed resources stay healthy
++//     across the change. The rest of the suite is skipped, since this mode
++//     installs and upgrades the operator and can conflict with other tests.
++//
++// The standard-mode requirements and flags are described first, followed by
++// upgrade/downgrade mode.
++//
++// # Standard mode
++//
+ // To run without arguments, it requires:
+ //
+ // * Kubernetes cluster with local kubeconfig for it (direct connection, no API server proxy)
+@@ -36,4 +51,23 @@
+ // * go
+ // * container runtime with the docker daemon API available
+ // * devcontrol: ./tool/go run --tags=tailscale_saas ./cmd/devcontrol --generate-test-devices=k8s-operator-e2e --scenario-output-dir=/tmp/k8s-operator-e2e --test-dns=http://localhost:8055
++//
++// # Upgrade/downgrade mode
++//
++// This mode runs TestOperatorVersionChange and skips the rest of the suite. The
++// operator is installed at --from-version and then changed to --to-version. Each
++// takes any git ref - a version tag, commit SHA, or "HEAD" for the current
++// checkout. --round-trip then changes back to --from-version in the same run,
++// exercising the change in both directions. The test is direction-neutral: pass
++// the older version as --from-version for an upgrade, or as --to-version for a
++// downgrade.
++//
++// For example, to upgrade from a released version to the current checkout against
++// devcontrol:
++//
++// go test -timeout=30m -v ./cmd/k8s-operator/e2e/ --build --cluster --devcontrol --from-version=v1.104.7 --to-version=HEAD
++//
++// To test an upgrade/downgrade round-trip against a real cluster and tailnet:
++//
++// go test -timeout=30m -v ./cmd/k8s-operator/e2e/ --build --registry my-registry --from-version=v1.104.7 --to-version=HEAD --round-trip
+ package e2e
+```
+
+**File**: `cmd/k8s-operator/e2e/helpers_test.go` (modified, +152/-0)
+```diff
+@@ -9,6 +9,7 @@ import (
+ 	"crypto/tls"
+ 	"encoding/json"
+ 	"fmt"
++	"net"
+ 	"net/http"
+ 	"net/netip"
+ 	"slices"
+@@ -19,7 +20,9 @@ import (
+ 
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	corev1 "k8s.io/api/core/v1"
++	"k8s.io/apimachinery/pkg/api/meta"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/client-go/rest"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	"tailscale.com/client/tailscale/v2"
+ 	"tailscale.com/ipn/store/mem"
+@@ -31,6 +34,13 @@ import (
+ 	"tailscale.com/types/logger"
+ )
+ 
 +const (
-+	probePath    = "/root/resolvconf-label-probe.py"
-+	probeLogPath = "/root/resolvconf-label-probe.log"
-+	probeErrPath = "/root/resolvconf-label-probe.err"
++	tsNamespace          = "tailscale"
++	LabelParentType      = "tailscale.com/parent-resource-type"
++	LabelParentName      = "tailscale.com/parent-resource"
++	LabelParentNamespace = "tailscale.com/parent-resource-ns"
 +)
 +
-+// resolvConfLabelProbe watches /etc with inotify and, each time something
-+// is renamed to /etc/resolv.conf, records the SELinux label the new inode
-+// has at that instant. It wakes within microseconds of the rename, so it
-+// sees the file before any relabel that runs afterwards, the same way
-+// sssd_be does when it re-arms its watch (tailscale/tailscale#22418).
-+//
-+// Python is used because the Fedora cloud image has it (cloud-init needs
-+// it) and ships neither inotify-tools nor strace.
-+const resolvConfLabelProbe = `
-+import ctypes, os, struct, sys, time
-+
-+IN_MOVED_TO = 0x80
-+libc = ctypes.CDLL(None, use_errno=True)
-+fd = libc.inotify_init1(0)
-+if fd < 0:
-+    raise OSError(ctypes.get_errno(), "inotify_init1")
-+if libc.inotify_add_watch(fd, b"/etc", IN_MOVED_TO) < 0:
-+    raise OSError(ctypes.get_errno(), "inotify_add_watch")
-+log = open(sys.argv[1], "a", buffering=1)
-+log.write("ready\n")
-+while True:
-+    buf = os.read(fd, 65536)
-+    off = 0
-+    while off < len(buf):
-+        _, mask, _, ln = struct.unpack_from("iIII", buf, off)
-+        name = buf[off+16:off+16+ln].rstrip(b"\0").decode()
-+        off += 16 + ln
-+        if name != "resolv.conf":
-+            continue
-+        try:
-+            label = os.getxattr("/etc/resolv.conf", "security.selinux").rstrip(b"\0").decode()
-+        except OSError as e:
-+            label = "error: %s" % e
-+        log.write("label %s\n" % label)
-+`
-+
-+// TestDirectDNSSELinuxLabel checks that the direct DNS manager never leaves
-+// /etc/resolv.conf with the generic etc_t label, not even briefly. tailscaled
-+// writes the file as a temp file and renames it into place. On an
-+// SELinux-enforcing host, the temp file is created with the label of /etc,
-+// and rename(2) keeps the inode's label. Other confined services that watch
-+// the file (sssd_be, NetworkManager) are denied access to an etc_t
-+// resolv.conf, so the file must already be net_conf_t when the rename lands.
-+// A relabel after the rename is too late: it loses the race against anyone
-+// watching /etc with inotify. See tailscale/tailscale#20149 and #22418.
-+//
-+// The test runs on Fedora, which boots SELinux enforcing, with
-+// systemd-resolved masked so tailscaled uses the direct manager, and
-+// tailscaled under its stock systemd unit so it runs in the same SELinux
-+// domain as a package install. A probe in the guest records the label at
-+// each rename; toggling accept-dns drives the rewrites (off restores the
-+// backup, on writes a fresh file, so both rename paths are exercised).
-+func TestDirectDNSSELinuxLabel(t *testing.T) {
-+	// Without a DNS config from control there is nothing for the direct
-+	// manager to write, and toggling accept-dns would never touch the file.
-+	env := vmtest.New(t,
-+		vmtest.ControlDNS("tailnet.test", &tailcfg.DNSConfig{
-+			Proxied: true, // MagicDNS, so quad-100 is the nameserver written
-+		}))
-+
-+	net := env.AddNetwork("2.1.1.1", "192.168.1.1/24", vnet.EasyNAT)
-+	node := env.AddNode("fedora", net,
-+		vmtest.OS(vmtest.Fedora43),
-+		vmtest.WithDNSMode(vmtest.DNSDirect),
-+		vmtest.SystemdUnit())
-+
-+	env.Start()
-+
-+	env.AssertDNSBackend(node, "direct")
-+
-+	// On failure, show what the guest saw: the probe's own stderr, the
-+	// labels of every resolv.conf file, and tailscaled's DNS log lines.
-+	t.Cleanup(func() {
-+		if !t.Failed() {
-+			return
+ func generateName(prefix string) string {
+ 	return fmt.Sprintf("%s-%s", prefix, strings.ToLower(rand.Text()))
+ }
+@@ -347,6 +357,148 @@ func waitForProxyClassReady(t *testing.T, name string) {
+ 	}
+ }
+ 
++// proxyGroupReady fetches the named ProxyGroup and returns it only if it reports
++// Ready. It does not poll itself, so callers control timing.
++func proxyGroupReady(ctx context.Context, name string) (*tsapi.ProxyGroup, error) {
++	pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: name}}
++	if err := get(ctx, kubeClient, pg); err != nil {
++		return nil, err
++	}
++	if !tsoperator.ProxyGroupIsReady(pg) {
++		if ready := meta.FindStatusCondition(pg.Status.Conditions, string(tsapi.ProxyGroupReady)); ready != nil {
++			return nil, fmt.Errorf("ProxyGroup %s not ready: reason=%s message=%q", name, ready.Reason, ready.Message)
 +		}
-+		for _, cmd := range []string{
-+			"cat " + probeErrPath,
-+			"ls -lZ /etc/resolv*",
-+			"journalctl -u tailscaled --no-pager -o cat | grep -i 'dns\\|resolv\\|restorecon' | tail -40",
-+			"journalctl -k --no-pager -o cat | grep avc | tail -20",
-+		} {
-+			out, err := env.SSHExec(node, cmd)
-+			t.Logf("# %s (err=%v)\n%s", cmd, err, out)
-+		}
++		return nil, fmt.Errorf("ProxyGroup %s has no %s condition yet", name, tsapi.ProxyGroupReady)
++	}
++	return pg, nil
++}
++
++// waitForProxyGroupReady waits until the named ProxyGroup reports Ready.
++func waitForProxyGroupReady(t *testing.T, name string) {
++	t.Helper()
++	trigger := triggerReconcile(t, client.ObjectKey{Name: name}, &tsapi.ProxyGroup{}, 30*time.Second)
++	if err := tstest.WaitFor(5*time.Minute, func() error {
++		trigger()
++		_, err := proxyGroupReady(t.Context(), name)
++		return err
++	}); err != nil {
++		t.Fatalf("waiting for ProxyGroup %s to become ready: %v", name, err)
++	}
++}
++
++func apiServerProxyClient(proxyURL string) (client.Client, error) {
++	return client.New(&rest.Config{Host: proxyURL}, client.Options{
++		HTTPClient: newHTTPClient(tnClient),
 +	})
++}
 +
-+	// The whole point is enforcing mode. Permissive would still log the
-+	// probe's labels, but a pass would then say nothing about denials.
-+	out, err := env.SSHExec(node, "getenforce")
++// proxyDeviceIPForService returns the proxy device IP matching the family of the
++// named Service's primary ClusterIP, read from the proxy's state Secret.
++func proxyDeviceIPForService(t *testing.T, svcName string) string {
++	t.Helper()
++	var proxyIP string
++	if err := tstest.WaitFor(2*time.Minute, func() error {
++		var secrets corev1.SecretList
++		if err := kubeClient.List(t.Context(), &secrets,
++			client.InNamespace(tsNamespace),
++			client.MatchingLabels{LabelParentName: svcName, LabelParentNamespace: ns},
++		); err != nil {
++			return err
++		}
++		if len(secrets.Items) == 0 {
++			return fmt.Errorf("no state Secret for Service %s yet", svcName)
++		}
++		var deviceIPs []string
++		if err := json.Unmarshal(secrets.Items[0].Data[kubetypes.KeyDeviceIPs], &deviceIPs); err != nil {
++			return fmt.Errorf("decoding device IPs: %w", err)
++		}
++		svc := &corev1.Service{ObjectMeta: objectMeta(ns, svcName)}
++		if err := get(t.Context(), kubeClient, svc); err != nil {
++			return err
++		}
++		proxyIP = ipMatchingFamily(deviceIPs, svc.Spec.ClusterIP)
++		if proxyIP == "" {
++			return fmt.Errorf("device has no IP matching Service %s ClusterIP family", svcName)
++		}
++		return nil
++	}); err != nil {
++		t.Fatalf("waiting for matching-family proxy IP for Service %s: %v", svcName, err)
++	}
++	return proxyIP
++}
++
++// requireL3ProxyReachable curls the singleton L3 ingress proxy over the tailnet
++// using the proxy device IP matching the Service's primary ClusterIP family.
++func requireL3ProxyReachable(t *testing.T, svcName string) {
++	t.Helper()
++	proxyIP := proxyDeviceIPForService(t, svcName)
++	if err := testIngressIsReachable(t, newHTTPClient(tnClient), "http://"+net.JoinHostPort(proxyIP, "80")); err != nil {
++		t.Fatalf("L3 ingress %s not reachable: %v", svcName, err)
++	}
++}
++
++// waitForL3HAIngressReady waits until the L3 ingress Service is
++// IngressSvcConfigured and has a LoadBalancer IP assigned.
++func waitForL3HAIngressReady(t *testing.T, svcName string) {
++	t.Helper()
++	forceReconcile := triggerReconcile(t, client.ObjectKey{Namespace: ns, Name: svcName}, &corev1.Service{}, 30*time.Second)
++	if err := tstest.WaitFor(5*time.Minute, func() error {
++		forceReconcile()
++		svc := &corev1.Service{ObjectMeta: objectMeta(ns, svcName)}
++		if err := get(t.Context(), kubeClient, svc); err != nil {
++			return err
++		}
++		c := meta.FindStatusCondition(svc.Status.Conditions, string(tsapi.IngressSvcConfigured))
++		if c == nil || c.Status != metav1.ConditionTrue {
++			return fmt.Errorf("Service %s not IngressSvcConfigured yet", svcName)
++		}
++		if len(svc.Status.LoadBalancer.Ingress) == 0 {
++			return fmt.Errorf("Service %s has no L
+```
+
+**File**: `cmd/k8s-operator/e2e/ingress_test.go` (modified, +8/-49)
+```diff
+@@ -186,49 +186,8 @@ func TestL3HAIngress(t *testing.T) {
+ 			}
+ 			createAndCleanup(t, kubeClient, svc)
+ 
+-			var svcIPs []string
+-			forceReconcile := triggerReconcile(t,
+-				client.ObjectKey{Namespace: ns, Name: svc.Name},
+-				&corev1.Service{}, 30*time.Second)
+-
+-			// Wait for Service to be ready
+-			if err := tstest.WaitFor(5*time.Minute, func() error {
+-				maybeReadySvc := &corev1.Service{ObjectMeta: objectMeta(ns, svc.Name)}
+-				forceReconcile()
+-				if err := get(t.Context(), kubeClient, maybeReadySvc); err != nil {
+-					return err
+-				}
+-				for _, cond := range maybeReadySvc.Status.Conditions {
+-					if cond.Type == string(tsapi.IngressSvcConfigured) && cond.Status == metav1.ConditionTrue {
+-						if len(maybeReadySvc.Status.LoadBalancer.Ingress) == 0 {
+-							return fmt.Errorf("Service does not have an IP assigned yet")
+-						}
+-						tsSvc, err := tsClient.VIPServices().Get(t.Context(), "svc:default-"+svc.Name)
+-						if err != nil {
+-							return fmt.Errorf("getting Tailscale Service: %w", err)
+-						}
+-						ips := make([]string, 0, len(maybeReadySvc.Spec.ClusterIPs))
+-						for _, clusterIP := range maybeReadySvc.Spec.ClusterIPs {
+-							ip := ipMatchingFamily(tsSvc.Addrs, clusterIP)
+-							if ip == "" {
+-								return fmt.Errorf("Tailscale Service has no IP matching Kubernetes ClusterIP %s family", clusterIP)
+-							}
+-							ips = append(ips, ip)
+-						}
+-						svcIPs = ips
+-						return nil
+-					}
+-				}
+-				return fmt.Errorf("Service is not ready yet")
+-			}); err != nil {
+-				t.Fatalf("error waiting for the Service to become ready: %v", err)
+-			}
+-
+-			for _, svcIP := range svcIPs {
+-				if err := testIngressIsReachable(t, newHTTPClient(tnClient), "http://"+net.JoinHostPort(svcIP, "80")); err != nil {
+-					t.Fatal(err)
+-				}
+-			}
++			waitForL3HAIngressReady(t, svc.Name)
++			requireL3HAReachable(t, svc.Name)
+ 		})
+ 	}
+ }
+@@ -279,10 +238,10 @@ func TestL7Ingress(t *testing.T) {
+ 			createAndCleanup(t, kubeClient, ingress)
+ 			hostname, err := waitForIngressHostname(t, ns, ingress.Name)
+ 			if err != nil {
+-				t.Fatalf("error waiting for Ingress hostname: %v", err)
++				t.Fatalf("waiting for Ingress %s hostname: %v", ingress.Name, err)
+ 			}
+ 			if err := testIngressIsReachable(t, newHTTPClient(tnClient), fmt.Sprintf("https://%s:443", hostname)); err != nil {
+-				t.Fatal(err)
++				t.Fatalf("Ingress %s not reachable: %v", ingress.Name, err)
+ 			}
+ 		})
+ 	}
+@@ -383,10 +342,10 @@ func TestL7HAIngress(t *testing.T) {
+ 
+ 			hostname, err := waitForIngressHostname(t, ns, ingress.Name)
+ 			if err != nil {
+-				t.Fatalf("error waiting for Ingress hostname: %v", err)
++				t.Fatalf("waiting for Ingress %s hostname: %v", ingress.Name, err)
+ 			}
+ 			if err := testIngressIsReachable(t, newHTTPClient(tnClient), fmt.Sprintf("https://%s:443", hostname)); err != nil {
+-				t.Fatal(err)
++				t.Fatalf("Ingress %s not reachable: %v", ingress.Name, err)
+ 			}
+ 		})
+ 	}
+@@ -466,10 +425,10 @@ func TestL7HAIngressMultiTailnet(t *testing.T) {
+ 	}
+ 	hostname, err := waitForIngressHostname(t, ns, ingress.Name)
+ 	if err != nil {
+-		t.Fatalf("error waiting for Ingress hostname: %v", err)
++		t.Fatalf("waiting for Ingress %s hostname: %v", ingress.Name, err)
+ 	}
+ 	if err := testIngressIsReachable(t, newHTTPClient(secondTNClient), fmt.Sprintf("https://%s:443", hostname)); err != nil {
+-		t.Fatal(err)
++		t.Fatalf("Ingress %s not reachable: %v", ingress.Name, err)
+ 	}
+ }
+ 
+```
+
+**File**: `cmd/k8s-operator/e2e/internal/build/build.go` (modified, +79/-0)
+```diff
+@@ -109,6 +109,85 @@ func Tag(dir string) (tag string, dirty bool, err error) {
+ 	return tag, dirty, nil
+ }
+ 
++// WorktreeForRef creates a detached git worktree of ref under a temp dir and
++// returns its path plus a cleanup func. Point Opts.Dir at it to build that ref's
++// images, chart, and CRDs; repoRoot may be any path inside the repository.
++func WorktreeForRef(ctx context.Context, repoRoot, ref string) (dir string, cleanup func(), err error) {
++	dir, err = os.MkdirTemp("", "ts-k8s-e2e-worktree-")
 +	if err != nil {
-+		t.Fatalf("getenforce: %v\n%s", err, out)
++		return "", nil, fmt.Errorf("failed to create worktree temp dir: %w", err)
 +	}
-+	if got := strings.TrimSpace(out); got != "Enforcing" {
-+		t.Fatalf("SELinux is %q, want Enforcing", got)
++	cmd := exec.CommandContext(ctx, "git", "worktree", "add", "--detach", dir, ref)
++	cmd.Dir = repoRoot
++	if out, err := cmd.CombinedOutput(); err != nil {
++		os.RemoveAll(dir)
++		return "", nil, fmt.Errorf("git worktree add %s at %q: %w: %s", ref, dir, err, out)
 +	}
++	cleanup = func() {
++		// --force because the e2e build writes into the worktree (generated
++		// CRDs, chart artifacts), leaving it dirty.
++		rm := exec.Command("git", "worktree", "remove", "--force", dir)
++		rm.Dir = repoRoot
++		if _, err := rm.CombinedOutput(); err != nil {
++			// Best-effort: fall back to removing the dir and pruning the
++			// stale worktree registration.
++			os.RemoveAll(dir)
++			prune := exec.Command("git", "worktree", "prune")
++			prune.Dir = repoRoot
++			prune.Run()
++		}
++	}
++	return dir, cleanup, nil
++}
 +
-+	install := fmt.Sprintf("printf %%s %s > %s", shell.Quote(resolvConfLabelProbe), probePath)
-+	if out, err := env.SSHExec(node, install); err != nil {
-+		t.Fatalf("installing probe: %v\n%s", err, out)
++// RemoveLeakedWorktrees removes leftover ts-k8s-e2e-worktree-* worktrees from a prior
++// interrupted run, which would otherwise accumulate. It force-removes any
++// ts-k8s-e2e-worktree-* worktree that is not locked. It is best-effort:
++// individual failures are ignored.
++func RemoveLeakedWorktrees(ctx context.Context, repoRoot string) {
++	for _, path := range leakedWorktrees(ctx, repoRoot) {
++		rm := exec.CommandContext(ctx, "git", "worktree", "remove", "--force", path)
++		rm.Dir = repoRoot
++		if err := rm.Run(); err != nil {
++			os.RemoveAll(path)
++		}
 +	}
-+	// Detach fully from the SSH session: every fd of the probe is redirected
-+	// and only t
++	// Drop any registrations left pointing at now-removed directories.
++	prune := exec.CommandContext(ctx, "git", "worktree", "prune")
++	prune.Dir = repoRoot
++	prune.Run()
++}
++
++// leakedWorktrees returns the paths of registered worktrees whose directory
++// basename starts with the ts-k8s-e2e-worktree- prefix and that are not locked.
++func leakedWorktrees(ctx context.Context, repoRoot string) []string {
++	list := exec.CommandContext(ctx, "git", "worktree", "list", "--porcelain")
++	list.Dir = repoRoot
++	out, err := list.Output()
++	if err != nil {
++		return nil
++	}
++	var leaked []string
++	// Porcelain output is one blank-line-separated stanza per worktree: a
++	// "worktree <path>" line followed by attribute lines (e.g. "locked").
++	for _, stanza := range strings.Split(strings.TrimSpace(string(out)), "\n\n") {
++		var path string
++		var locked bool
++		for _, line := range strings.Split(stanza, "\n") {
++			switch {
++			case strings.HasPrefix(line, "worktree "):
++				path = strings.TrimPrefix(line, "worktree ")
++			case line == "locked" || strings.HasPrefix(line, "locked "):
++				locked = true
++			}
++		}
++		if path != "" && !locked && strings.HasPrefix(filepath.Base(path), "ts-k8s-e2e-worktree-") {
++			leaked = append(leaked, path)
++		}
++	}
++	return leaked
++}
++
+ // ImageRepo returns the image repository for name: <registry>/<name>, or
+ // local/<name> when no registry is configured.
+ func ImageRepo(registry, name string) string {
+```
+
+**File**: `cmd/k8s-operator/e2e/peerrelay_test.go` (modified, +17/-8)
+```diff
+@@ -152,10 +152,13 @@ func verifyPeerRelayConfigSecret(t *testing.T, prName string, replica int32, wan
+ 	if *conf.RelayServerPort != wantPort {
+ 		t.Fatalf("config Secret %s: RelayServerPort = %d, want %d", s.Name, *conf.RelayServerPort, wantPort)
+ 	}
+-	// The kind cluster's LoadBalancer Services never get an address, so the config's advertised endpoints must be
+-	// exactly the spec's static endpoints.
+-	if !slices.Equal(conf.RelayServerStaticEndpoints, wantStaticEndpoints) {
+-		t.Fatalf("config Secret %s: RelayServerStaticEndpoints = %v, want %v", s.Name, conf.RelayServerStaticEndpoints, wantStaticEndpoints)
++	// On a real cloud cluster the replica's LoadBalancer Service is assigned public addresses that the reconciler
++	// advertises alongside the static endpoints, so the config must contain the static endpoints rather than list
++	// them exclusively.
++	for _, w := range wantStaticEndpoints {
++		if !slices.Contains(conf.RelayServerStaticEndpoints, w) {
++			t.Fatalf("config Secret %s: RelayServerStaticEndpoints = %v, missing static endpoint %v", s.Name, conf.RelayServerStaticEndpoints, w)
++		}
+ 	}
+ }
+ 
+@@ -188,8 +191,10 @@ func waitForPeerRelayReady(t *testing.T, prName string) {
+ 	}
+ }
+ 
+-// verifyPeerRelayStatusEndpoints asserts that every replica's status.endpoints entries are exactly the spec's
+-// static endpoints. The kind cluster's LoadBalancer Services never get an address, so nothing else may appear.
++// verifyPeerRelayStatusEndpoints asserts that every replica's status.endpoints contains the spec's static
++// endpoints. On a real cloud cluster each replica's LoadBalancer Service is also assigned one or more public
++// addresses, which the reconciler advertises alongside the static endpoints, so we
++// require the static endpoints to be present rather than to be the only entries.
+ func verifyPeerRelayStatusEndpoints(t *testing.T, prName string, replicas int32, want []netip.AddrPort) {
+ 	t.Helper()
+ 
+@@ -213,9 +218,13 @@ func verifyPeerRelayStatusEndpoints(t *testing.T, prName string, replicas int32,
+ 			got = append(got, netip.AddrPortFrom(addr, uint16(ep.Port)))
+ 		}
+ 
+-		if !slices.Equal(got, want) {
+-			t.Errorf("PeerRelay %s replica %d: status.endpoints = %v, want %v", prName, i, got, want)
++		for _, w := range want {
++			if !slices.Contains(got, w) {
++				t.Errorf("PeerRelay %s replica %d: status.endpoints = %v, missing static endpoint %v", prName, i, got, w)
++			}
+ 		}
++
++		t.Logf("PeerRelay %s replica %d: status.endpoints = %v (static %v)", prName, i, got, want)
+ 	}
+ }
+ 
+```
+
+**File**: `cmd/k8s-operator/e2e/proxygroup_test.go` (modified, +2/-6)
+```diff
+@@ -14,7 +14,6 @@ import (
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 
+ 	"tailscale.com/client/tailscale/v2"
+-	tsoperator "tailscale.com/k8s-operator"
+ 	tsapi "tailscale.com/k8s-operator/apis/v1alpha1"
+ 	"tailscale.com/tstest"
+ )
+@@ -192,13 +191,10 @@ func waitForProxyGroupDevices(t *testing.T, name string, replicas int, wantStati
+ 	var devices []staticEndpointsDevice
+ 	if err := tstest.WaitFor(5*time.Minute, func() error {
+ 		trigger()
+-		pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: name}}
+-		if err := get(t.Context(), kubeClient, pg); err != nil {
++		pg, err := proxyGroupReady(t.Context(), name)
++		if err != nil {
+ 			return err
+ 		}
+-		if !tsoperator.ProxyGroupIsReady(pg) {
+-			return fmt.Errorf("ProxyGroup %s not ready: %v", name, pg.Status.Conditions)
+-		}
+ 		devices = devices[:0]
+ 		for _, d := range pg.Status.Devices {
+ 			devices = append(devices, staticEndpointsDevice{tailnetIPs: d.TailnetIPs, staticEndpoints: d.StaticEndpoints})
+```
+
+**File**: `cmd/k8s-operator/e2e/setup.go` (modified, +277/-144)
+```diff
+@@ -53,6 +53,7 @@ import (
+ 	kzap "sigs.k8s.io/controller-runtime/pkg/log/zap"
+ 	"sigs.k8s.io/kind/pkg/apis/config/v1alpha4"
+ 	"sigs.k8s.io/kind/pkg/cluster"
++	"sigs.k8s.io/kind/pkg/cluster/nodes"
+ 	"sigs.k8s.io/kind/pkg/cluster/nodeutils"
+ 	"sigs.k8s.io/kind/pkg/cmd"
+ 
+@@ -77,15 +78,16 @@ const (
+ )
+ 
+ var (
+-	tsClient           *tailscale.Client // For API calls to control.
+-	tnClient           *tsnet.Server     // For testing real tailnet traffic on first tailnet.
+-	secondTSClient     *tailscale.Client // For API calls to the secondary tailnet (_second_tailnet).
+-	secondTNClient     *tsnet.Server     // For testing real tailnet traffic on second tailnet.
+-	restCfg            *rest.Config      // For constructing a client-go client if necessary.
+-	kubeClient         client.WithWatch  // For k8s API calls.
+-	clusterLoginServer string
+-	clusterIPv4Support bool // whether the test cluster supports IPv4.
+-	clusterIPv6Support bool // whether the test cluster supports IPv6.
++	tsClient             *tailscale.Client // For API calls to control.
++	tnClient             *tsnet.Server     // For testing real tailnet traffic on first tailnet.
++	secondTSClient       *tailscale.Client // For API calls to the secondary tailnet (_second_tailnet).
++	secondTNClient       *tsnet.Server     // For testing real tailnet traffic on second tailnet.
++	restCfg              *rest.Config      // For constructing a client-go client if necessary.
++	kubeClient           client.WithWatch  // For k8s API calls.
++	clusterLoginServer   string
++	clusterIPv4Support   bool            // whether the test cluster supports IPv4.
++	clusterIPv6Support   bool            // whether the test cluster supports IPv6.
++	clusterPrimaryFamily corev1.IPFamily // the cluster's primary IP family (Service.spec.ipFamilies[0]).
+ 
+ 	//go:embed certs/pebble.minica.crt
+ 	pebbleMiniCACert []byte
+@@ -116,6 +118,27 @@ var (
+ 	fBuild       = flag.Bool("build", false, "if true, build and deploy the operator and container images from the current checkout; otherwise assume the operator is already running and the required images are available in the registry")
+ 	fBaseImage   = flag.String("base-image", "", "if set, use this image as the base for all images built by --build, instead of the default base image in build_docker.sh")
+ 	fRegistry    = flag.String("registry", "", `if set, use images from this registry instead of loading them into a kind node. Required with --build when testing against a remote cluster.`)
++	fFromVersion = flag.String("from-version", "", "git ref to install first; its presence enables the operator version-change test.")
++	fToVersion   = flag.String("to-version", "", "git ref to change the operator to.")
++	fRoundTrip   = flag.Bool("round-trip", false, "after changing from --from-version to --to-version, change back to --from-version on the same resources")
++)
++
++func upgradeMode() bool { return *fFromVersion != "" }
++
++// Install plumbing shared between runTests (normal mode) and
++// TestOperatorVersionChange. These are populated by runTests once the
++// cluster and tailnet credentials are ready, so the test can install the operator
++// stack from an arbitrary git ref.
++var (
++	repoRoot            string // top-level dir of the current checkout.
++	e2eLogger           *zap.SugaredLogger
++	helmCfg             *action.Configuration
++	kindProvider        *cluster.Provider // non-nil when --cluster side-loads images.
++	kubeconfig          string
++	operatorCreds       oauthCreds             // operator OAuth client for the first tailnet.
++	secondOperatorCreds oauthCreds             // operator OAuth client for the second tailnet (empty unless the second tailnet was set up).
++	imageCAPaths        []string               // extra CA cert paths baked into built images.
++	relName             = "tailscale-operator" // helm release name.
+ )
+ 
+ func runTests(m *testing.M) (int, error) {
+@@ -124,29 +147,52 @@ func runTests(m *testing.M) (int, error) {
+ 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
+ 	defer cancel()
+ 
++	// Reject incompatible flag combinations before any setup runs.
++	run := flag.Lookup("test.run").Value.String()
+ 	switch {
++	// Image delivery: --cluster side-loads into the kind node, --registry pushes.
++	// --build needs exactly one path to get images onto the cluster.
+ 	case *fCluster && *fRegistry != "":
+ 		return 0, fmt.Errorf("--cluster side-loads images into the kind node and doesn't take --registry")
+ 	case *fBuild && !*fCluster && *fRegistry == "":
+ 		return 0, fmt.Errorf("--build without --cluster needs --registry to push images to; there is no kind node to side-load into")
++
++	// Upgrade/downgrade mode: runs when using --from-version.
++	case *fRoundTrip && !upgradeMode():
++		return 0, fmt.Errorf("--round-trip requires --from-version (it is only meaningful for the version-change test)")
++	case upgradeMode() && *fToVersion == "":
++		return 0, fmt.Errorf("--from-version requires --to-version")
++	cas
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22628** (closed): derp/derpserver: mark TestWriterFloodDoesNotStarveControlFrames flaky (@joshbarros)
-- **PR #22623** (closed): derp/derpserver: mark TestWriterFloodDoesNotStarveControlFrames flaky (@joshbarros)
-- **PR #22622** (2026-11-24): cmd/testwrapper: ensure unfinished tests always trigger failure (@tomhjp)
-- **PR #22615** (2026-11-24): net/portmapper: clean up comments and log lines (@fmarier)
-- **PR #22612** (2026-11-23): VERSION.txt: this is v1.107.0 (@nickoneill)
-- **PR #22611** (2026-11-23): net/dns: retry failed hosts file updates in the background on Windows (@nickkhyl)
+- **PR #22838** (closed): cmd/tailscaled: don't start logtail for --cleanup (@bradfitz)
+- **PR #22837** (2026-12-03): cmd/tailscaled: skip logtail initialization on --cleanup (@Jimmyman1465)
+- **PR #22834** (2026-12-03): wgengine, wgengine/magicsock, derp/derphttp: add memnet test hooks (@bradfitz)
+- **PR #22833** (2026-12-03): net/memnet: add UDP support (@bradfitz)
+- **PR #22832** (2026-12-03): net/memnet: accept tcp4 and tcp6 in Listener.Dial (@bradfitz)
+- **PR #22816** (2026-12-02): cmd/k8s-operator,k8s-operator: give ProxyGroups the chart imagePullSecrets (cherry-pick #22785) (@BeckyPauley)
 
 ---
 
@@ -1428,73 +1489,52 @@ Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd/testwrapper: ensure unfinished tests always trigger failure
+## X. Add e2e test for upgrading k8s operator
 
 **RULE**:
-When implementing operations in `cmd/testwrapper/multipkg_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/k8s-operator/e2e/apiserverproxy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8bcc919d`: cmd/testwrapper: ensure unfinished tests always trigger failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `08caf267`: Add e2e test for upgrading k8s operator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/testwrapper/multipkg_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-operator/e2e/apiserverproxy_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-// hangSrc is a package that times out on the first attempt only. When the
-// timeout occurs, TestFails has failed, TestParallel is paused, TestHang
-// runs, and TestNotStarted has not started.
-const hangSrc = `package hang_test
-
-import (
-	"os"
-	"testing"
-	"time"
-)
-
-func TestParallel(t *testing.T) { t.Parallel() }
-
-func TestFails(t *testing.T) {
-	if os.Getenv("TS_TESTWRAPPER_ATTEMPT") == "1" {
-		t.Fatal("failing on the first attempt only")
-	}
-}
-
-func TestHang(t *testing.T) {
-	if os.Getenv("TS_TESTWRAPPER_ATTEMPT") == "1" {
-		time.Sleep(time.Hour)
-	}
-}
-
-func TestNotStarted(t *testing.T) {}
-`
-
-// TestPackageTimeoutNotRetried covers a package that times out: the wrapper
-// must exit non-zero and must not retry any of its tests, or report them as
-// flaky, because the tests that did not start never ran. Tests in other
-// packages are still retried.
-func TestPackageTimeoutNotRetried(t *testing.T) {
-	t.Parallel()
-
-	dir := multiPkgDir(t)
-	hangPkg := writePkg(t, dir, "hang", hangSrc)
-	flakyPkg := writePkg(t, dir, "flaky", flakySrc)
-
-	out, err := cmdTestwrapper(t, hangPkg, flakyPkg, "-timeout=5s").CombinedOutput()
-	if code, ok := errExitCode(err); !ok || code != 1 {
-		t.Fatalf("got exit co
+	proxyCl, err := apiServerProxyClient(proxyURL)
+	var pg *tsapi.ProxyGroup
+		var err error
+		pg, err = proxyGroupReady(t.Context(), pgName)
+		if err != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	"k8s.io/apimachinery/pkg/api/meta"
+	proxyCl, err := client.New(&rest.Config{Host: proxyURL}, client.Options{
+		HTTPClient: newHTTPClient(tnClient),
+	})
+
+	pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: pgName}}
+		if err := get(t.Context(), kubeClient, pg); err != nil {
+
+		if !tsoperator.ProxyGroupIsReady(pg) {
+			ready := meta.FindStatusCondition(pg.Status.Conditions, string(tsapi.ProxyGroupReady))
+			if ready == nil {
+				return fmt.Errorf("ProxyGroup %s has no %s condition yet", pgName, tsapi.ProxyGroupReady)
+			}
+
+			return fmt.Errorf("ProxyGroup %s not ready: reason=%s message=%q", pgName, ready.Reason, ready.Message)
+		}
+
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8bcc919d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `08caf267` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

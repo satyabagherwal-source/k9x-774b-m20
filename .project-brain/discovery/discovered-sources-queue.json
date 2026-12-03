@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T10:07:45.455Z",
+  "updated_at": "2026-12-03T10:20:39.229Z",
   "stats": {
-    "total_discovered": 13547,
-    "approved_pending_harvest": 12863,
+    "total_discovered": 13556,
+    "approved_pending_harvest": 12871,
     "harvested_count": 0,
-    "rejected_count": 684,
+    "rejected_count": 685,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12891,
+      "COMMUNITY_AND_EXPERT": 12900,
       "OFFICIAL_DOCUMENTATION": 369,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -293276,6 +293276,197 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
         "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-389C3EC7CE1B": {
+      "id": "SRC-389C3EC7CE1B",
+      "url": "https://agentscan.tools/user/jnrahme",
+      "title": "https://agentscan.tools/user/jnrahme",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:19:57.446Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-0CBC9C4DC89A": {
+      "id": "SRC-0CBC9C4DC89A",
+      "url": "https://github.com/vitest-dev/vitest/blob/main/AI_POLICY.md",
+      "title": "https://github.com/vitest-dev/vitest/blob/main/AI_POLICY.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:19:57.591Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-4FE085EB2184": {
+      "id": "SRC-4FE085EB2184",
+      "url": "https://app.netlify.com/projects/vitest-dev/deploys/6b10331ed3bc29f1c4d1407e",
+      "title": "https://app.netlify.com/projects/vitest-dev/deploys/6b10331ed3bc29f1c4d1407e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:19:57.795Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-B3378C5D3E00": {
+      "id": "SRC-B3378C5D3E00",
+      "url": "https://deploy-preview-12189--vitest-dev.netlify.app/",
+      "title": "https://deploy-preview-12189--vitest-dev.netlify.app/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:19:57.936Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-F9A21FB59B40": {
+      "id": "SRC-F9A21FB59B40",
+      "url": "https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTEyMTg5LS12aXRlc3QtZGV2Lm5ldGxpZnkuYXBwIn0.a6i_MFig6dQJ11rWpx6YqIYkCL8HDoHdOTNN6XycvxE",
+      "title": "https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTEyMTg5LS12aXRlc3QtZGV2Lm5ldGxpZnkuYXBwIn0.a6i_MFig6dQJ11rWpx6YqIYkCL8HDoHdOTNN6XycvxE",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:19:58.073Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-1D90DC3FEE5E": {
+      "id": "SRC-1D90DC3FEE5E",
+      "url": "https://github.com/user-attachments/assets/de10da7c-abcd-4161-af17-f99f1807d6a2",
+      "title": "https://github.com/user-attachments/assets/de10da7c-abcd-4161-af17-f99f1807d6a2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:19:59.839Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
+        "fileName": "agent-field-agentfield-learnings.md"
+      }
+    },
+    "SRC-C4DB006D82C4": {
+      "id": "SRC-C4DB006D82C4",
+      "url": "https://agentfield.ai/docs/learn/architecture?utm_id=github-readme-architecture",
+      "title": "https://agentfield.ai/docs/learn/architecture?utm_id=github-readme-architecture",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:19:59.978Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
+        "fileName": "agent-field-agentfield-learnings.md"
+      }
+    },
+    "SRC-1ECA7DC1253B": {
+      "id": "SRC-1ECA7DC1253B",
+      "url": "http://localhost:8055/",
+      "title": "http://localhost:8055/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T10:20:39.082Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-56D64DD52C95": {
+      "id": "SRC-56D64DD52C95",
+      "url": "https://%s:443",
+      "title": "https://%s:443",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:20:39.229Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
       }
     }
   }

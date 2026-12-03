@@ -15658,3 +15658,8 @@ Every entry in this ledger must capture:
 | `learn-github-tencent-loopforge-cr1725-1203` | `https://github.com/Tencent/loopforge-cr1725-1203` | `9c1a63ad` | Multi-dimensional audit evidence | 2026-12-03T09:57:31.248Z |
 | `learn-github-qwikdev-qwik` | `https://github.com/QwikDev/qwik` | `2ca1e617` | Multi-dimensional audit evidence | 2026-12-03T10:07:32.595Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `8b570972` | Multi-dimensional audit evidence | 2026-12-03T10:07:39.399Z |
+| `learn-github-vitest-dev-vitest` | `https://github.com/vitest-dev/vitest` | `fe3a7b27` | Multi-dimensional audit evidence | 2026-12-03T10:19:43.502Z |
+| `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `b2d7944b` | Multi-dimensional audit evidence | 2026-12-03T10:19:46.571Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `08caf267` | Multi-dimensional audit evidence | 2026-12-03T10:19:49.288Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `834ab0d2` | Multi-dimensional audit evidence | 2026-12-03T10:19:52.858Z |
+| `learn-dom-k-879496b6` | `project://tailscale-tailscale` | `08caf267` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md` | 2026-12-03T10:20:38.793Z |

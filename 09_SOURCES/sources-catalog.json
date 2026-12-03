@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "5781b467",
+    "sourceVersion": "834ab0d2",
     "license": "NOASSERTION",
-    "contentHash": "200b192ac2ce5d8bed982074ae7b842ec67a4e4ec5bc051b7af2889a5e93407a",
-    "lastHarvestedAt": "2026-12-02T13:53:38.915Z",
+    "contentHash": "caafdc169b76cca2400a0a564b0544e6feca52b709205272e3cfd1f557843552",
+    "lastHarvestedAt": "2026-12-03T10:19:52.858Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "945494e3",
+    "sourceVersion": "08caf267",
     "license": "BSD-3-Clause",
-    "contentHash": "5c7eb5659ae61b9972b50c816eeb52de3eaa23f7581c0a8b028bf6373a3ac938",
-    "lastHarvestedAt": "2026-12-03T05:15:24.034Z",
+    "contentHash": "c0f02eed75b1c7ee3403198d006d9ea640ae7b99a78ab17e35a16a88a4d3c301",
+    "lastHarvestedAt": "2026-12-03T10:19:49.288Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -4313,10 +4313,10 @@
     "repository": "Agent-Field/agentfield",
     "platform": "github",
     "sourceUrl": "https://github.com/Agent-Field/agentfield",
-    "sourceVersion": "c4918f1b",
+    "sourceVersion": "b2d7944b",
     "license": "Apache-2.0",
-    "contentHash": "910dfbfeaafaff3956984850dcb1008425593bf65236a895153f0742b75eb2b5",
-    "lastHarvestedAt": "2026-12-02T15:18:28.271Z",
+    "contentHash": "cf33c7ed701bb73c7630c25b5f236139978ef64ca7bb5d3c1e3cc59589524360",
+    "lastHarvestedAt": "2026-12-03T10:19:46.571Z",
     "learningId": "learn-github-agent-field-agentfield"
   },
   "typedb-typedb": {
@@ -10113,10 +10113,10 @@
     "repository": "vitest-dev/vitest",
     "platform": "github",
     "sourceUrl": "https://github.com/vitest-dev/vitest",
-    "sourceVersion": "c08e4db5",
+    "sourceVersion": "fe3a7b27",
     "license": "MIT",
-    "contentHash": "526ff14958b82c891060bfd9f0b8670658bc38ee6347b9a9592e321e0cd23ae9",
-    "lastHarvestedAt": "2026-11-28T11:00:04.049Z",
+    "contentHash": "872c544f11a05e1dd08001020df76f43676821be742330b1d779c234c620f5b7",
+    "lastHarvestedAt": "2026-12-03T10:19:43.502Z",
     "learningId": "learn-github-vitest-dev-vitest"
   },
   "mijick-popups": {

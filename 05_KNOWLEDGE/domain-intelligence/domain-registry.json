@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T10:07:47.176Z",
-  "total_records": 3222,
+  "last_updated": "2026-12-03T10:20:40.043Z",
+  "total_records": 3225,
   "domains": {
     "A": {
       "total": 31,
@@ -1414,7 +1414,7 @@
       ]
     },
     "G": {
-      "total": 533,
+      "total": 535,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1948,7 +1948,9 @@
         "domain_intelligence-architecture-intelligence-sozercan-kaset-core-invariants",
         "domain_intelligence-architecture-intelligence-sozercan-kaset-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-pingcap-autoflow-core-invariants",
-        "domain_intelligence-architecture-intelligence-pingcap-autoflow-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-pingcap-autoflow-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-vitest-dev-vitest-core-invariants",
+        "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants"
       ]
     },
     "H": {
@@ -3011,7 +3013,7 @@
       ]
     },
     "K": {
-      "total": 231,
+      "total": 232,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3243,7 +3245,8 @@
         "domain_intelligence-quality-verification-intelligence-xudong-huang-may-core-invariants",
         "domain_intelligence-quality-verification-intelligence-xudong-huang-may-learnings-core-invariants",
         "DOM-K-6331D64D",
-        "DOM-K-A297E217"
+        "DOM-K-A297E217",
+        "DOM-K-879496B6"
       ]
     },
     "L": {
@@ -13480,8 +13483,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "506c3129c50b978247abad04f837e93b2631d313b37b5bef1b600180466a94a1",
-      "created_at": "2026-11-30T07:26:40.553Z"
+      "content_hash": "e859feefcc2e75532160757f737d4c7aee08eab4e3b2ed79fcb86f36a08e1a6f",
+      "created_at": "2026-12-03T10:19:53.618Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -33002,8 +33005,8 @@
       "title": "Architecture Intelligence: Agent-Field/agentfield Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-architecture-intelligence-agent-field-agentfield-core-inv.md",
       "repository": "Agent-Field/agentfield",
-      "content_hash": "9fea91f863ce54a62d4bf04826d96341ed5e76ffdfafdb003392c5b41870aefd",
-      "created_at": "2026-11-28T03:26:33.542Z"
+      "content_hash": "ca9dd61a8a2ca74a604f5b83eea1e67c78000ee6235ea8f0647f4d18a07c8315",
+      "created_at": "2026-12-03T10:19:47.302Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-learnings-core-invariants",
@@ -33011,8 +33014,8 @@
       "title": "Architecture Intelligence: agent-field-agentfield-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-learnings-architecture-intelligence-agent-field-agentfiel.md",
       "repository": "agent-field-agentfield-learnings",
-      "content_hash": "1c56c4c27cc44786dfc32c21b4c0ed822686232728670227819ac054ce69efa2",
-      "created_at": "2026-11-28T03:26:37.335Z"
+      "content_hash": "336cdc1c4273c62c5ade06d773fe17a9682c6e9e77395027b29490b7ea3c96d4",
+      "created_at": "2026-12-03T10:20:00.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants",
@@ -39516,8 +39519,8 @@
       "title": "Quality & Verification Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tailscale-tailscale-quality-verification-intelligence-tailscale-tailscale-core-i.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "c18f1e26e360e5be97866cee985f76dc076839d0ceddc3ef4afef767e30d0124",
-      "created_at": "2026-11-24T19:19:20.533Z"
+      "content_hash": "2a261fffc4048c92e2b9c94522d4355b1673991912f4968adcef0198ef8dfe4c",
+      "created_at": "2026-12-03T10:19:49.993Z"
     },
     "domain_intelligence-technical-construction-intelligence-edge0-audio8-tts-realistic-air-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-edge0-audio8-tts-realistic-air-core-invarian",
@@ -39695,8 +39698,8 @@
       "title": "Quality & Verification Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tailscale-tailscale-learnings-quality-verification-intelligence-tailscale-tailsc.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "31a2fdb7f0d9006ca92a77da75f53156cd5743e073b94452cf441b9655df9af8",
-      "created_at": "2026-11-24T19:19:24.905Z"
+      "content_hash": "f7267a382075239fb90a2985ada52d3c9dacf6f4db59b2f8198b19129e1e7939",
+      "created_at": "2026-12-03T10:20:40.043Z"
     },
     "domain_intelligence-research-knowledge-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -55436,6 +55439,66 @@
       "repository": "budibase-budibase-learnings",
       "content_hash": "be66c88fef00be44b981d40c4f76235a1938133bcd1be62fd53afb66562318c2",
       "created_at": "2026-12-03T09:57:37.222Z"
+    },
+    "domain_intelligence-architecture-intelligence-vitest-dev-vitest-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-vitest-dev-vitest-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: vitest-dev/vitest Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitest-dev-vitest-architecture-intelligence-vitest-dev-vitest-core-invariants.md",
+      "repository": "vitest-dev/vitest",
+      "content_hash": "23f4ee914a9484e8592046c14e13280aa64a32d43263171680568ec87b5cf175",
+      "created_at": "2026-12-03T10:19:44.246Z"
+    },
+    "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: vitest-dev-vitest-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitest-dev-vitest-learnings-architecture-intelligence-vitest-dev-vitest-learning.md",
+      "repository": "vitest-dev-vitest-learnings",
+      "content_hash": "445227533deaef40ed3a0418868795171044637993c52074ed48542a27d947b4",
+      "created_at": "2026-12-03T10:19:58.847Z"
+    },
+    "DOM-K-879496B6": {
+      "record_id": "DOM-K-879496B6",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Add e2e test for upgrading k8s operator",
+      "content": "When implementing operations in `cmd/k8s-operator/e2e/apiserverproxy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "f36d87927e37d25daf6fc1b8efd3eb82eb9e3da481dd052d7fb096a11c6ad414",
+      "summary": "Prevents defects observed in production commit `08caf267`: Add e2e test for upgrading k8s operator. Unvalidated execution paths cause runtim -> When implementing operations in `cmd/k8s-operator/e2e/apiserverproxy_test.go`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "provenance": {
+        "source_uri": "project://tailscale-tailscale/tailscale-tailscale-learnings.md",
+        "source_version": "08caf267",
+        "observed_at": "2026-12-03T10:19:47.548Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tailscale-tailscale)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tailscale-tailscale"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T10:20:38.734Z"
     }
   }
 }

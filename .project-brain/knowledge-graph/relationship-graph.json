@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-03T09:41:35.491Z",
+  "updated_at": "2026-12-03T10:20:38.789Z",
   "statistics": {
-    "total_nodes": 695,
-    "total_edges": 272,
+    "total_nodes": 696,
+    "total_edges": 273,
     "domain_distribution": {
       "D": 406,
       "M": 1,
       "H": 145,
       "J": 23,
-      "K": 48,
+      "K": 49,
       "L": 10,
       "G": 1,
       "F": 37,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 265,
+      "CONSTRAINED_BY_ARCHITECTURE": 266,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -15508,6 +15508,29 @@
       ],
       "created_at": "2026-12-03T09:41:35.491Z",
       "updated_at": "2026-12-03T09:41:35.491Z"
+    },
+    "DOM-K-879496B6": {
+      "id": "DOM-K-879496B6",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Add e2e test for upgrading k8s operator",
+      "summary": "Prevents defects observed in production commit `08caf267`: Add e2e test for upgrading k8s operator. Unvalidated execution paths cause runtim -> When implementing operations in `cmd/k8s-operator/e2e/apiserverproxy_test.go`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "confidence": 0.7,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tailscale-tailscale/tailscale-tailscale-learnings.md",
+        "source_version": "08caf267",
+        "observed_at": "2026-12-03T10:19:47.548Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tailscale-tailscale)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-03T10:20:38.788Z",
+      "updated_at": "2026-12-03T10:20:38.788Z"
     }
   },
   "edges": [
@@ -18230,6 +18253,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-6331D64D [K] with Domain H",
       "created_at": "2026-12-03T07:55:04.389Z"
+    },
+    {
+      "id": "EDGE-0AEF1DBF0A13",
+      "sourceId": "DOM-K-879496B6",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-879496B6 [K] with Domain G",
+      "created_at": "2026-12-03T10:20:38.789Z"
     }
   ]
 }

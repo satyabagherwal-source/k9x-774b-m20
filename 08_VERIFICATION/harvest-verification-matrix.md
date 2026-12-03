@@ -15625,3 +15625,8 @@
 | `CYCLE-20261203-SEZU` | `2026-12-03T09:57:31.242Z` | `Tencent/loopforge-cr1725-1203` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11966` | Yes (`b2689679...`) |
 | `CYCLE-20261203-5AZY` | `2026-12-03T10:07:32.590Z` | `QwikDev/qwik` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/qwikdev-qwik-learnings.md` | Yes (`979cb780...`) |
 | `CYCLE-20261203-5G8Y` | `2026-12-03T10:07:39.394Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11967` | Yes (`8a9a0853...`) |
+| `CYCLE-20261203-KYYX` | `2026-12-03T10:19:43.497Z` | `vitest-dev/vitest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11968` | Yes (`872c544f...`) |
+| `CYCLE-20261203-L1C5` | `2026-12-03T10:19:46.565Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11969` | Yes (`cf33c7ed...`) |
+| `CYCLE-20261203-L3FM` | `2026-12-03T10:19:49.282Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11970` | Yes (`c0f02eed...`) |
+| `CYCLE-20261203-L66S` | `2026-12-03T10:19:52.852Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11971` | Yes (`caafdc16...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T10:20:38.793Z` | `tailscale-tailscale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-879496B6` [Domain K] | Yes (`f36d8792...`) |

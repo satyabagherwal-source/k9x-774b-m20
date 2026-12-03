@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T10:07:47.419Z",
+  "last_updated": "2026-12-03T10:20:40.375Z",
   "total_verified_learnings": 9198,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29621,
+  "total_items": 29633,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "945494e3",
-      "content_hash": "50b8c2dc8bc8bcea36aeb49acea88acf11927b619aacab133d0307553bd15bd0",
+      "source_version": "08caf267",
+      "content_hash": "ffcb9c69dec7b8f80207c32fcbb1c37ae100a5aad43725395d735312493df94d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:15:25.098Z"
+      "persisted_at": "2026-12-03T10:19:50.304Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -223974,8 +223974,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "5781b467",
-      "content_hash": "200b192ac2ce5d8bed982074ae7b842ec67a4e4ec5bc051b7af2889a5e93407a",
+      "source_version": "834ab0d2",
+      "content_hash": "caafdc169b76cca2400a0a564b0544e6feca52b709205272e3cfd1f557843552",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -224063,6 +224063,11 @@
           "number": 11616,
           "title": "docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11971,
+          "title": "decompress HTTP responses, decode charset, and guard against garbled",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224070,7 +224075,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T13:53:38.643Z",
+      "verified_at": "2026-12-03T10:19:52.499Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224112,10 +224117,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "c0e0f1ef",
-      "content_hash": "506c3129c50b978247abad04f837e93b2631d313b37b5bef1b600180466a94a1",
+      "source_version": "834ab0d2",
+      "content_hash": "e859feefcc2e75532160757f737d4c7aee08eab4e3b2ed79fcb86f36a08e1a6f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T07:26:40.553Z"
+      "persisted_at": "2026-12-03T10:19:53.618Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -224124,10 +224129,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "5781b467",
-      "content_hash": "f054a591e5861c649edc10966583e9acf303b9035a4d06f84709d0e8ccd5b2f1",
+      "source_version": "834ab0d2",
+      "content_hash": "2454cd12a4e64aee5bacccec8de8f43a2a3e6d67a54888289d907f63aab89263",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:53:39.633Z"
+      "persisted_at": "2026-12-03T10:19:53.928Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -225945,8 +225950,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "945494e3",
-      "content_hash": "5c7eb5659ae61b9972b50c816eeb52de3eaa23f7581c0a8b028bf6373a3ac938",
+      "source_version": "08caf267",
+      "content_hash": "c0f02eed75b1c7ee3403198d006d9ea640ae7b99a78ab17e35a16a88a4d3c301",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -226189,6 +226194,11 @@
           "number": 11917,
           "title": "cmd/tailscaled: skip logtail initialization on --cleanup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11970,
+          "title": "Add e2e test for upgrading k8s operator",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226196,7 +226206,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T05:15:23.661Z",
+      "verified_at": "2026-12-03T10:19:48.893Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226299,9 +226309,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbcefd615781318d5a10751aed08e7580f3af818fbaaaa372325963f20e8bd74",
+      "content_hash": "10127a70acf61ebf0d53daadccc2506ac5f9c13c3702c5964cfb158cccc7e31e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:15:33.018Z"
+      "persisted_at": "2026-12-03T10:20:40.375Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -237324,8 +237334,8 @@
       "slug": "agent-field-agentfield",
       "platform": "github",
       "source_url": "https://github.com/Agent-Field/agentfield",
-      "source_version": "c4918f1b",
-      "content_hash": "910dfbfeaafaff3956984850dcb1008425593bf65236a895153f0742b75eb2b5",
+      "source_version": "b2d7944b",
+      "content_hash": "cf33c7ed701bb73c7630c25b5f236139978ef64ca7bb5d3c1e3cc59589524360",
       "dossier_path": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "promoted_rules": [
@@ -237378,6 +237388,11 @@
           "number": 11026,
           "title": "sdk/go): probe codeaf for watched-run support, fall back to exec, and pin CodeAF",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11969,
+          "title": "new product film",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237385,7 +237400,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T15:18:27.893Z",
+      "verified_at": "2026-12-03T10:19:46.189Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237439,10 +237454,10 @@
       "relative_path": "08_VERIFICATION/agent-field-agentfield-verification-protocol-empirical-defect-shield-for-agent-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for Agent-Field/agentfield",
       "repository": "Agent-Field/agentfield",
-      "source_version": "c4918f1b",
-      "content_hash": "13946379443c3a8cafbaab6e31cdba30771717465020f95fa62ff15da25effeb",
+      "source_version": "b2d7944b",
+      "content_hash": "a14a2f8809bbcafb21aa39dbf0adcf153ffc51a3ad914049c4572390e4313d66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:18:29.446Z"
+      "persisted_at": "2026-12-03T10:19:47.918Z"
     },
     "learn-github-trinodb-trino": {
       "learning_id": "learn-github-trinodb-trino",
@@ -237697,9 +237712,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-field-agentfield-learnings",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ae628a50bacc8ffc9eabbe1b7933bb8cffdfe40ad9969d2680e5a29915dcff1",
+      "content_hash": "ffecfa962232b011eb4c926db926d8281e9c4d3b832512df7e8c1132a2469913",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:18:35.575Z"
+      "persisted_at": "2026-12-03T10:20:01.320Z"
     },
     "learn-huggingface-mudler-locate-anything-cpp-gguf": {
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
@@ -277869,10 +277884,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/agent-field-agentfield-agent-contract-agent-field-agentfield-autonomous-speciali.md",
       "title": "Agent Contract: Agent-Field/agentfield Autonomous Specialist Persona",
       "repository": "Agent-Field/agentfield",
-      "source_version": "c4918f1b",
-      "content_hash": "0f270b47dc5e8a544b4107830565fa67fe628e244ecd6e49e59e9cb1c22f0cbe",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:18:29.221Z"
+      "source_version": "b2d7944b",
+      "content_hash": "cfe25c41717b7fb857a76ffbd044a1443aa1add11aa5f8d8e1d85d9d17ab82b7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T10:19:47.625Z"
     },
     "learn-github-vitest-dev-vitest": {
       "learning_id": "learn-github-vitest-dev-vitest",
@@ -277882,8 +277897,8 @@
       "slug": "vitest-dev-vitest",
       "platform": "github",
       "source_url": "https://github.com/vitest-dev/vitest",
-      "source_version": "c08e4db5",
-      "content_hash": "526ff14958b82c891060bfd9f0b8670658bc38ee6347b9a9592e321e0cd23ae9",
+      "source_version": "fe3a7b27",
+      "content_hash": "872c544f11a05e1dd08001020df76f43676821be742330b1d779c234c620f5b7",
       "dossier_path": "07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
       "promoted_rules": [
@@ -277916,6 +277931,11 @@
           "number": 11092,
           "title": "mock assets and computed dynamic imports",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11968,
+          "title": "`renderAriaTree` typo",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277923,7 +277943,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T11:00:03.776Z",
+      "verified_at": "2026-12-03T10:19:43.134Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278041,10 +278061,10 @@
       "relative_path": "08_VERIFICATION/vitest-dev-vitest-verification-protocol-empirical-defect-shield-for-vitest-dev-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for vitest-dev/vitest",
       "repository": "vitest-dev/vitest",
-      "source_version": "c08e4db5",
-      "content_hash": "955adffc0531bc89bcc94fd4bcefb3a67dc5308cf4375f02827018df696c34bc",
+      "source_version": "fe3a7b27",
+      "content_hash": "721b66af064e2cbcf9c58fba750718af035a7e94a2323b8c214aa593d16bb310",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:00:04.705Z"
+      "persisted_at": "2026-12-03T10:19:44.553Z"
     },
     "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants",
@@ -278078,9 +278098,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vitest-dev-vitest-learnings",
       "repository": "vitest-dev-vitest-learnings",
       "source_version": "HEAD",
-      "content_hash": "a67f94e155e4fe8afe3041e125e8f4a76384be4aee7a61a428fab3bbecdcbcfc",
+      "content_hash": "ea3c047bbc67f761deecab64aa3fe5a1667a93e6ecd7ff109130395fe33a2fad",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:00:09.436Z"
+      "persisted_at": "2026-12-03T10:19:59.149Z"
     },
     "agent_contract-agent-contract-agent-field-agentfield-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-agent-field-agentfield-learnings-autonomous-specialist-persona",
@@ -278090,9 +278110,9 @@
       "title": "Agent Contract: agent-field-agentfield-learnings Autonomous Specialist Persona",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3a3d4c9ef9a2f80fa26ad2ad34d348dfc2f299866922bf103dcc60697495e56",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:18:35.354Z"
+      "content_hash": "2bb57e7a7777a9ef5b1121f26465b6fbdd4a311068de51f441e50d20f62e1a51",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T10:20:01.038Z"
     },
     "agent_contract-agent-contract-aleo-labs-protocol-snarkos-learnings-autonomous-specialist-person": {
       "item_id": "agent_contract-agent-contract-aleo-labs-protocol-snarkos-learnings-autonomous-specialist-person",
@@ -301546,10 +301566,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-architecture-intelligence-agent-field-agentfield-core-inv.md",
       "title": "Architecture Intelligence: Agent-Field/agentfield Core Invariants",
       "repository": "Agent-Field/agentfield",
-      "source_version": "1d83dbb9",
-      "content_hash": "9fea91f863ce54a62d4bf04826d96341ed5e76ffdfafdb003392c5b41870aefd",
+      "source_version": "b2d7944b",
+      "content_hash": "ca9dd61a8a2ca74a604f5b83eea1e67c78000ee6235ea8f0647f4d18a07c8315",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T03:26:33.542Z"
+      "persisted_at": "2026-12-03T10:19:47.302Z"
     },
     "candidate_directive-sdk-go-accept-sse-data-fields-without-a-space-in-audio-generation": {
       "item_id": "candidate_directive-sdk-go-accept-sse-data-fields-without-a-space-in-audio-generation",
@@ -301571,9 +301591,9 @@
       "title": "Architecture Intelligence: agent-field-agentfield-learnings Core Invariants",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c56c4c27cc44786dfc32c21b4c0ed822686232728670227819ac054ce69efa2",
+      "content_hash": "336cdc1c4273c62c5ade06d773fe17a9682c6e9e77395027b29490b7ea3c96d4",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T03:26:37.335Z"
+      "persisted_at": "2026-12-03T10:20:00.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants",
@@ -327246,10 +327266,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tailscale-tailscale-quality-verification-intelligence-tailscale-tailscale-core-i.md",
       "title": "Quality & Verification Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "8bcc919d",
-      "content_hash": "c18f1e26e360e5be97866cee985f76dc076839d0ceddc3ef4afef767e30d0124",
+      "source_version": "08caf267",
+      "content_hash": "2a261fffc4048c92e2b9c94522d4355b1673991912f4968adcef0198ef8dfe4c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T19:19:20.533Z"
+      "persisted_at": "2026-12-03T10:19:49.993Z"
     },
     "rule-9863": {
       "learning_id": "rule-9863",
@@ -327475,9 +327495,9 @@
       "title": "Quality & Verification Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "31a2fdb7f0d9006ca92a77da75f53156cd5743e073b94452cf441b9655df9af8",
+      "content_hash": "f7267a382075239fb90a2985ada52d3c9dacf6f4db59b2f8198b19129e1e7939",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T19:19:24.905Z"
+      "persisted_at": "2026-12-03T10:20:40.043Z"
     },
     "domain_intelligence-research-knowledge-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -409711,6 +409731,158 @@
       "content_hash": "cba9aa71969cebe399aa52251dcef6c46e48a9c63524aab469e0997c1338254e",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T10:07:45.775Z"
+    },
+    "rule-11968": {
+      "learning_id": "rule-11968",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11968,
+      "title": "`renderAriaTree` typo",
+      "source_url": "https://github.com/vitest-dev/vitest",
+      "source_version": "fe3a7b27",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T10:19:43.134Z"
+    },
+    "candidate_directive-renderariatree-typo": {
+      "item_id": "candidate_directive-renderariatree-typo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KZ9T-renderariatree-typo.md",
+      "title": "`renderAriaTree` typo",
+      "repository": "vitest-dev/vitest",
+      "source_version": "fe3a7b27",
+      "content_hash": "1dda73fb7a9cb4e399f268cd9855145f58e3d979f8a5653fd735a1530ba059ed",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T10:19:43.891Z"
+    },
+    "domain_intelligence-architecture-intelligence-vitest-dev-vitest-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-vitest-dev-vitest-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitest-dev-vitest-architecture-intelligence-vitest-dev-vitest-core-invariants.md",
+      "title": "Architecture Intelligence: vitest-dev/vitest Core Invariants",
+      "repository": "vitest-dev/vitest",
+      "source_version": "fe3a7b27",
+      "content_hash": "23f4ee914a9484e8592046c14e13280aa64a32d43263171680568ec87b5cf175",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T10:19:44.246Z"
+    },
+    "rule-11969": {
+      "learning_id": "rule-11969",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11969,
+      "title": "new product film",
+      "source_url": "https://github.com/Agent-Field/agentfield",
+      "source_version": "b2d7944b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T10:19:46.189Z"
+    },
+    "candidate_directive-new-product-film": {
+      "item_id": "candidate_directive-new-product-film",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L1NF-new-product-film.md",
+      "title": "new product film",
+      "repository": "Agent-Field/agentfield",
+      "source_version": "b2d7944b",
+      "content_hash": "376d8233b037106778531df262de0ad4b0ea971cf797f1d40d94afad9bec6ef9",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T10:19:46.973Z"
+    },
+    "rule-11970": {
+      "learning_id": "rule-11970",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11970,
+      "title": "Add e2e test for upgrading k8s operator",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "08caf267",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T10:19:48.893Z"
+    },
+    "candidate_directive-add-e2e-test-for-upgrading-k8s-operator": {
+      "item_id": "candidate_directive-add-e2e-test-for-upgrading-k8s-operator",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M6BU-add-e2e-test-for-upgrading-k8s-operator.md",
+      "title": "Add e2e test for upgrading k8s operator",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4b5805d92a80c64d39f9f317d83100b8d4193ec1a0c3a9ab18d748c4ee0d752a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T10:20:39.690Z"
+    },
+    "rule-11971": {
+      "learning_id": "rule-11971",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11971,
+      "title": "decompress HTTP responses, decode charset, and guard against garbled",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "834ab0d2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T10:19:52.499Z"
+    },
+    "candidate_directive-decompress-http-responses-decode-charset-and-guard-against-garbled": {
+      "item_id": "candidate_directive-decompress-http-responses-decode-charset-and-guard-against-garbled",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L6I0-decompress-http-responses-decode-charset-and-guard-against-garbled.md",
+      "title": "decompress HTTP responses, decode charset, and guard against garbled",
+      "repository": "lioensky/VCPToolBox",
+      "source_version": "834ab0d2",
+      "content_hash": "dfe4e3238c3aacce896a0944c22d002b798f61b193fa73b40e3db47bb82eb442",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T10:19:53.263Z"
+    },
+    "candidate_directive-docs-renderariatree-typo": {
+      "item_id": "candidate_directive-docs-renderariatree-typo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LAK8-docs-renderariatree-typo.md",
+      "title": "docs: `renderAriaTree` typo",
+      "repository": "vitest-dev-vitest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bae15ee94b16e507f13154bb7189bcee11f6d3e16105b5f0a94c6d64a8eddfda",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T10:19:58.521Z"
+    },
+    "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitest-dev-vitest-learnings-architecture-intelligence-vitest-dev-vitest-learning.md",
+      "title": "Architecture Intelligence: vitest-dev-vitest-learnings Core Invariants",
+      "repository": "vitest-dev-vitest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "445227533deaef40ed3a0418868795171044637993c52074ed48542a27d947b4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T10:19:58.847Z"
+    },
+    "candidate_directive-readme-new-product-film": {
+      "item_id": "candidate_directive-readme-new-product-film",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LC0C-readme-new-product-film.md",
+      "title": "readme: new product film",
+      "repository": "agent-field-agentfield-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4033b96f784cd0905c2fb139bc0af4b0afadb782253e3ba164136a6d42db99e7",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T10:20:00.397Z"
     }
   },
   "ai-builder-brain": {

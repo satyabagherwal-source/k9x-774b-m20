@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T10:07:39.408Z",
+  "last_updated": "2026-12-03T10:19:52.870Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "200b192ac2ce5d8bed982074ae7b842ec67a4e4ec5bc051b7af2889a5e93407a",
-      "verified_at": "2026-12-02T13:53:38.923Z",
+      "content_hash": "caafdc169b76cca2400a0a564b0544e6feca52b709205272e3cfd1f557843552",
+      "verified_at": "2026-12-03T10:19:52.869Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T13:53:38.923Z"
+      "last_updated": "2026-12-03T10:19:52.869Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "5c7eb5659ae61b9972b50c816eeb52de3eaa23f7581c0a8b028bf6373a3ac938",
-      "verified_at": "2026-12-03T05:15:24.047Z",
+      "content_hash": "c0f02eed75b1c7ee3403198d006d9ea640ae7b99a78ab17e35a16a88a4d3c301",
+      "verified_at": "2026-12-03T10:19:49.299Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T05:15:24.047Z"
+      "last_updated": "2026-12-03T10:19:49.299Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -6591,14 +6591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-field-agentfield",
-      "content_hash": "910dfbfeaafaff3956984850dcb1008425593bf65236a895153f0742b75eb2b5",
-      "verified_at": "2026-12-02T15:18:28.335Z",
+      "content_hash": "cf33c7ed701bb73c7630c25b5f236139978ef64ca7bb5d3c1e3cc59589524360",
+      "verified_at": "2026-12-03T10:19:46.582Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T15:18:28.335Z"
+      "last_updated": "2026-12-03T10:19:46.582Z"
     },
     "typedb/typedb": {
       "repository": "typedb/typedb",
@@ -15216,14 +15216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vitest-dev-vitest",
-      "content_hash": "526ff14958b82c891060bfd9f0b8670658bc38ee6347b9a9592e321e0cd23ae9",
-      "verified_at": "2026-11-28T11:00:04.056Z",
+      "content_hash": "872c544f11a05e1dd08001020df76f43676821be742330b1d779c234c620f5b7",
+      "verified_at": "2026-12-03T10:19:43.513Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T11:00:04.056Z"
+      "last_updated": "2026-12-03T10:19:43.513Z"
     },
     "Mijick/Popups": {
       "repository": "Mijick/Popups",
