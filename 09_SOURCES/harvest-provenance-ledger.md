@@ -15749,3 +15749,5 @@ Every entry in this ledger must capture:
 | `learn-github-kianuni-erosion-cn` | `https://github.com/Kianuni/Erosion-CN` | `73e53927` | Multi-dimensional audit evidence | 2026-12-03T15:46:50.649Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `3d7d6ae0` | Multi-dimensional audit evidence | 2026-12-03T15:46:56.032Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `96386940` | Multi-dimensional audit evidence | 2026-12-03T15:47:02.349Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-03T15:56:55.948Z |
+| `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `204a37e2` | Multi-dimensional audit evidence | 2026-12-03T15:57:03.542Z |

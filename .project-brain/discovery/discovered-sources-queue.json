@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T15:47:11.592Z",
+  "updated_at": "2026-12-03T15:57:09.116Z",
   "stats": {
-    "total_discovered": 13919,
-    "approved_pending_harvest": 13218,
+    "total_discovered": 13923,
+    "approved_pending_harvest": 13222,
     "harvested_count": 0,
     "rejected_count": 701,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13247,
+      "COMMUNITY_AND_EXPERT": 13251,
       "OFFICIAL_DOCUMENTATION": 382,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -301341,6 +301341,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
         "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-236920440939": {
+      "id": "SRC-236920440939",
+      "url": "https://github.com/abue-ammar/tinycast/blob/main/docs/not-planned.md",
+      "title": "https://github.com/abue-ammar/tinycast/blob/main/docs/not-planned.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:57:08.751Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-3F57081687F5": {
+      "id": "SRC-3F57081687F5",
+      "url": "https://github.com/abue-ammar/tinycast/issues?q=is%3Aissue+state%3Aclosed+reason%3Anot-planned",
+      "title": "https://github.com/abue-ammar/tinycast/issues?q=is%3Aissue+state%3Aclosed+reason%3Anot-planned",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:57:08.890Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-0D1575662E42": {
+      "id": "SRC-0D1575662E42",
+      "url": "https://github.com/abue-ammar/tinycast/discussions/1888",
+      "title": "https://github.com/abue-ammar/tinycast/discussions/1888",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:57:09.003Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-B523C2F8DF40": {
+      "id": "SRC-B523C2F8DF40",
+      "url": "https://github.com/abue-ammar/tinycast/discussions",
+      "title": "https://github.com/abue-ammar/tinycast/discussions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:57:09.116Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
       }
     }
   }

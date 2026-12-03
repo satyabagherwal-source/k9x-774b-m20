@@ -15716,3 +15716,5 @@
 | `CYCLE-20261203-9NDG` | `2026-12-03T15:46:50.644Z` | `Kianuni/Erosion-CN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12041` | Yes (`32b3a235...`) |
 | `CYCLE-20261203-9RJ0` | `2026-12-03T15:46:56.028Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`09930ba5...`) |
 | `CYCLE-20261203-9WEH` | `2026-12-03T15:47:02.345Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12042` | Yes (`53ef0b2d...`) |
+| `CYCLE-20261203-MMFB` | `2026-12-03T15:56:55.943Z` | `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md` | Yes (`74a9f4a3...`) |
+| `CYCLE-20261203-MSAA` | `2026-12-03T15:57:03.538Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12043` | Yes (`f4d41ebb...`) |

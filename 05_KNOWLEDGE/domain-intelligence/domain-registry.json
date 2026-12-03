@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T15:47:12.303Z",
+  "last_updated": "2026-12-03T15:57:11.546Z",
   "total_records": 3242,
   "domains": {
     "A": {
@@ -16033,8 +16033,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "632c98f4fc3c4eed93802e83d268f5aec62d23aea0cc7e268012de01a5665740",
-      "created_at": "2026-12-03T13:38:26.294Z"
+      "content_hash": "ce9d8ceb2beccd774234f6eaff9dd7b713acc3dee34b9eee7fa06c81f3a7caf9",
+      "created_at": "2026-12-03T15:57:11.546Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -28874,8 +28874,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4-research-knowledge-intell.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-      "content_hash": "8f40acd6caadf4b21aedcc084778d363549e23eeef4e3fdad39cf164b7c453b0",
-      "created_at": "2026-11-28T19:27:13.472Z"
+      "content_hash": "31028699289420dc48c839e8ab0e946fd0999d84da3b676787688bd3aac91a39",
+      "created_at": "2026-12-03T15:56:56.271Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b",
@@ -28883,8 +28883,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4-learnings-research-knowle.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings",
-      "content_hash": "7b2e8ff1cf5bd53b3097dbbd05e8fb1287e95932419d045d85833672dc89df48",
-      "created_at": "2026-11-28T19:27:25.139Z"
+      "content_hash": "ba3fb15f5571a4456efb3dfbd7da808e46ef884c4a5442502df28aae71d24727",
+      "created_at": "2026-12-03T15:57:08.113Z"
     },
     "DOM-H-1449F81D": {
       "record_id": "DOM-H-1449F81D",
@@ -40451,8 +40451,8 @@
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "repository": "abue-ammar/tinycast",
-      "content_hash": "07c276cb4412b15334ade21bfc37bbf572923f7e51eb8aad5e352656c377d9bb",
-      "created_at": "2026-11-29T20:57:43.416Z"
+      "content_hash": "53a3f301b6a7deb65b06e45d2fb94f58402e303324de63b7c0e0b7fba46df862",
+      "created_at": "2026-12-03T15:57:04.227Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants",
@@ -40460,8 +40460,8 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-learnings-design-intelligence-abue-ammar-tinycast-learnings-.md",
       "repository": "abue-ammar-tinycast-learnings",
-      "content_hash": "548e8f2750dd728339c56e9b0ec921490ca7ce67cf47e712ede2cbcf6a3ddaa0",
-      "created_at": "2026-11-29T20:57:48.595Z"
+      "content_hash": "b8e6b28805780af0a5ef00980a491c8524d74464bf29ca812b26c4767ae8c70c",
+      "created_at": "2026-12-03T15:57:09.758Z"
     },
     "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants",
