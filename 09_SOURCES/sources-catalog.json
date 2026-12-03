@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "ad25d4b2",
+    "sourceVersion": "fc4b6bb0",
     "license": "Apache-2.0",
-    "contentHash": "5d0f3a63160ecca1f561be54946e33faeaeb806dff1b2f9d40d120781547e91c",
-    "lastHarvestedAt": "2026-11-27T22:05:17.295Z",
+    "contentHash": "956c3488b3bfbdfb2aea719e91007d276ecebd006624b544ea70faf50b2274c1",
+    "lastHarvestedAt": "2026-12-03T23:39:54.964Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -11585,8 +11585,8 @@
     "sourceUrl": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
     "sourceVersion": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
     "license": "Open-Source",
-    "contentHash": "21d5b4a640b6c037be648904895bd936cecf949df534a6a03136fc6150d79843",
-    "lastHarvestedAt": "2026-11-29T02:50:42.840Z",
+    "contentHash": "06ed9eda3f7419778d47efac2df9e02bb9666b4ffbb1fc312b5746c0bd410a25",
+    "lastHarvestedAt": "2026-12-03T23:39:43.955Z",
     "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism"
   },
   "hf-liquidai-lfm3-1.7b-gguf": {

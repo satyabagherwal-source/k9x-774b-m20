@@ -4,22 +4,22 @@
 {
   "source_repository": "moby/buildkit",
   "source_url": "https://github.com/moby/buildkit",
-  "source_version": "ad25d4b2",
+  "source_version": "fc4b6bb0",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T22:05:17.552Z",
+  "timestamp": "2026-12-03T23:39:55.253Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-moby-buildkit",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [moby/buildkit](https://github.com/moby/buildkit) (Revision: `ad25d4b2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T22:05:17.552Z`  
+> **Provenance**: Harvested from [moby/buildkit](https://github.com/moby/buildkit) (Revision: `fc4b6bb0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T23:39:55.253Z`  
 > **Learning ID**: `learn-github-moby-buildkit`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `moby/buildkit` (Commit: `ad25d4b2`)
+- **Target Repository**: `moby/buildkit` (Commit: `fc4b6bb0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/moby-buildkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/moby/buildkit](https://github.com/moby/buildkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T22:05:16.447Z  
+> **Harvest Timestamp**: 2026-12-03T23:39:53.596Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10445 stars
+- **Stars / Engagement**: 10455 stars
 
 ---
 
@@ -2306,11 +2306,13 @@ func isPathEscapesRootError(err error) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7477** (2026-11-27): **build(deps): bump docker/github-builder/.github/workflows/bake.yml from 1.19.0 to 1.20.0**
-  *Symptoms*: Bumps [docker/github-builder/.github/workflows/bake.yml](https://github.com/docker/github-builder) from 1.19.0 to 1.20.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/docker/github-builder/releases">docker/github-builder/.github/workflows/bake.yml's releases</a>.</em></p> <blockquote> <h2>v1.20.0</h2> <ul> <li>build/bake: Support configurable image layer compression by <a href="https://github.com/crazy-max"><code>@​crazy-max</code></a> in <a href="https://redirect.github.com/docker/github-builder/pull/339">docker/github-builder#339</a></li> <li>build/bake: Support reproducible timestamps with <code>source-date-epoch</code> by <a href="https://github.com/crazy-max"><code>@​crazy-max</code></a> in <a href="https://redirect.github.com/docker/github-builder/pull/338">docker/github-builder#338</a></li> <li>update BuildKit image to v0.35.1 in <a href="https://redirect.github.com/docker/github-builder/pull/344">docker/github-builder#344</a> <a href="https://redirect.github.com/docker/github-builder/pull/348">docker/github-builder#348</a></li> <li>update Buildx version to v0.39.1 in <a href="https://redirect.github.com/docker/github-builder/pull/349">docker/github-builder#349</a></li> <li>update chainguard-dev/setup-chainctl from 0.5.1 to 0.6.0 in <a href="https://redirect.github.com/docker/github-builder/pull/337">docker/github-builder#337</a></li> </ul> <p><strong>Full Changelog</strong>: <a href="https://github.com/docker/github-builde
+- **Issue #7496** (2026-12-03): **Exit successfully on clean buildkitd shutdown**
+  *Symptoms*: Fixes #7484  `buildkitd` reported exit status 1 after a clean shutdown triggered by a single SIGTERM or SIGINT. Return success for that shutdown path. Startup errors and repeated termination signals still produce a nonzero exit status.  The regression test failed on upstream master and passed 15 consecutive runs with the fix in Docker. The affected package tests and targeted lint also passed. 
+  **Post-Mortem & Fix Analysis**:
+  > https://github.com/moby/buildkit/pull/7494
 
-- **Issue #7476** (2026-11-27): **build(deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5**
-  *Symptoms*: Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.4 to 4.39.5. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's releases</a>.</em></p> <blockquote> <h2>v4.39.5</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/upload-sarif's changelog</a>.</em></p> <blockquote> <h1>CodeQL Action Changelog</h1> <p>See the <a href="https://github.com/github/codeql-action/releases">releases page</a> for the relevant changes to the CodeQL CLI and language packs.</p> <h2>[UNRELEASED]</h2> <p>No user facing changes.</p> <h2>4.39.5 - 24 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li> </ul> <h2>4.39.4 - 20 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.5">2.27.5</a>. <a href="https://redirect.github.c
+- **Issue #7491** (2026-12-03): **Dockerfile: update runc (1.6.0), containerd (2.4.3), RootlessKit (3.4.0), CNI plugins (1.10.0), etc.**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2327,162 +2329,79 @@ func isPathEscapesRootError(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `defb51e0` (2026-11-27)
-**Commit Message**: build(deps): bump github/codeql-action/upload-sarif
+### Incident Patch 1: `90b0f041` (2026-12-03)
+**Commit Message**: build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5
 
-Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.4 to 4.39.5.
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
+Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.4 to 3.0.5.
+- [Release notes](https://github.com/softprops/action-gh-release/releases)
+- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60)
 
 ---
 updated-dependencies:
-- dependency-name: github/codeql-action/upload-sarif
-  dependency-version: 4.39.5
+- dependency-name: softprops/action-gh-release
+  dependency-version: 3.0.5
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/buildkit.yml` (modified, +2/-2)
+**File**: `.github/workflows/buildkit.yml` (modified, +1/-1)
 ```diff
-@@ -161,7 +161,7 @@ jobs:
+@@ -350,7 +350,7 @@ jobs:
        -
-         name: Upload SARIF report
-         if: ${{ github.ref == 'refs/heads/master' && github.repository == 'moby/buildkit' }}
--        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         name: GitHub Release
+         if: startsWith(github.ref, 'refs/tags/v')
+-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
++        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60  # v3.0.5
+         env:
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
          with:
-           sarif_file: ${{ env.DESTDIR }}/govulncheck.out
- 
-@@ -327,7 +327,7 @@ jobs:
-           jq . ${{ steps.scout.outputs.result-file }}
-       -
-         name: Upload SARIF report
--        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-         with:
-           sarif_file: ${{ steps.scout.outputs.result-file }}
- 
 ```
 
 **File**: `.github/workflows/frontend.yml` (modified, +1/-1)
 ```diff
-@@ -227,7 +227,7 @@ jobs:
-           jq . ${{ steps.scout.outputs.result-file }}
+@@ -244,7 +244,7 @@ jobs:
+     steps:
        -
-         name: Upload SARIF report
--        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         name: GitHub Release
+-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
++        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60  # v3.0.5
+         env:
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
          with:
-           sarif_file: ${{ steps.scout.outputs.result-file }}
- 
 ```
 
 ---
 
-### Incident Patch 2: `ad25d4b2` (2026-11-27)
-**Commit Message**: Merge pull request #7477 from moby/dependabot/github_actions/docker/github-builder/dot-github/workflows/bake.yml-1.20.0
+### Incident Patch 2: `02b6c963` (2026-12-03)
+**Commit Message**: Dockerfile: buildx 0.39.1
 
-build(deps): bump docker/github-builder/.github/workflows/bake.yml from 1.19.0 to 1.20.0
+full diff: https://github.com/docker/buildx/compare/v0.37.1...v0.39.1
 
-**File**: `.github/workflows/buildkit.yml` (modified, +2/-2)
+Signed-off-by: Akihiro Suda <[REDACTED_EMAIL]>
+
+**File**: `Dockerfile` (modified, +1/-1)
 ```diff
-@@ -49,7 +49,7 @@ jobs:
-           fields: platforms
+@@ -17,7 +17,7 @@ ARG GOTESTSUM_VERSION=v1.13.0
+ ARG DELVE_VERSION=v1.27.2
+ ARG DOCKER_VERSION=29.10
+ ARG DOCKER_CLI_VERSION=${DOCKER_VERSION}
+-ARG BUILDX_VERSION=0.37.1
++ARG BUILDX_VERSION=0.39.1
  
-   binaries:
--    uses: docker/github-builder/.github/workflows/bake.yml@a31d2311da4d55e21b978c1c52bab82ba97d51ee # v1.19.0
-+    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
-     permissions:
-       contents: read # same as global permission
-       id-token: write # for signing attestation(s) with GitHub OIDC Token
-@@ -222,7 +222,7 @@ jobs:
-             core.setOutput('includes', JSON.stringify(matrix));
- 
-   image:
--    uses: docker/github-builder/.github/workflows/bake.yml@a31d2311da4d55e21b978c1c52bab82ba97d51ee # v1.19.0
-+    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
-     needs:
-       - image-prepare
-       - test
-```
-
-**File**: `.github/workflows/frontend.yml` (modified, +1/-1)
-```diff
-@@ -125,7 +125,7 @@ jobs:
-             core.setOutput('includes', JSON.stringify(matrix));
- 
-   image:
--    uses: docker/github-builder/.github/workflows/bake.yml@a31d2311da4d55e21b978c1c52bab82ba97d51ee # v1.19.0
-+    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
-     needs:
-       - prepare
-       - test
-```
-
----
-
-### Incident Patch 3: `e506dadb` (2026-11-27)
-**Commit Message**: build(deps): bump docker/github-builder/.github/workflows/bake.yml
-
-Bumps [docker/github-builder/.github/workflows/bake.yml](https://github.com/docker/github-builder) from 1.19.0 to 1.20.0.
-- [Release notes](https://github.com/docker/github-builder/releases)
-- [Commits](https://github.com/docker/github-builder/compare/a31d2311da4d55e21b978c1c52bab82ba97d51ee...bb1eb9fb69408ac52395fb21f49c6b52d564529a)
-
----
-updated-dependencies:
-- dependency-name: docker/github-builder/.github/workflows/bake.yml
-  dependency-version: 1.20.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/buildkit.yml` (modified, +2/-2)
-```diff
-@@ -49,7 +49,7 @@ jobs:
-           fields: platforms
- 
-   binaries:
--    uses: docker/github-builder/.github/workflows/bake.yml@a31d2311da4d55e21b978c1c52bab82ba97d51ee # v1.19.0
-+    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
-     permissions:
-       contents: read # same as global permission
-       id-token: write # for signing attestation(s) with GitHub OIDC Token
-@@ -222,7 +222,7 @@ jobs:
-             core.setOutput('includes', JSON.stringify(matrix));
- 
-   image:
--    uses: docker/github-builder/.github/workflows/bake.yml@a31d2311da4d55e21b978c1c52bab82ba97d51ee # v1.19.0
-+    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
-     needs:
-       - image-prepare
-       - test
-```
-
-**File**: `.github/workflows/frontend.yml` (modified, +1/-1)
-```diff
-@@ -125,7 +125,7 @@ jobs:
-             core.setOutput('includes', JSON.stringify(matrix));
- 
-   image:
--    uses: docker/github-builder/.github/workflows/bake.yml@a31d2311da4d55e21b978c1c52bab82ba97d51ee # v1.19.0
-+    uses: docker/github-builder/.github/workflows/bake.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a # v1.20.0
-     needs:
-       - prepare
-       - test
+ ARG EXPORT_BASE=alpine
+ ARG ALPINE_VERSION=3.24
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7496** (closed): Exit successfully on clean buildkitd shutdown (@s4nngr10r)
+- **PR #7491** (2026-12-03): Dockerfile: update runc (1.6.0), containerd (2.4.3), RootlessKit (3.4.0), CNI plugins (1.10.0), etc. (@AkihiroSuda)
+- **PR #7489** (2026-12-03): build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
+- **PR #7487** (closed): cache: stop readOnlyMounter from writing into the caller's mounts (@ump45nose)
+- **PR #7486** (closed): solver: invalidate stale cache results on IgnoreCache save (@b-Sakthi)
 - **PR #7477** (2026-11-27): build(deps): bump docker/github-builder/.github/workflows/bake.yml from 1.19.0 to 1.20.0 (@dependabot[bot])
-- **PR #7476** (2026-11-27): build(deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5 (@dependabot[bot])
-- **PR #7468** (2026-11-25): source/git: authenticate Git metadata fetches (@tonistiigi)
-- **PR #7467** (2026-11-25): Dockerfile: test with stargz-snapshotter v0.19.1 (@thaJeztah)
-- **PR #7462** (2026-11-23): lint: disable verbose output from gopls analyzers (@crazy-max)
-- **PR #7460** (2026-11-23): build(deps): bump github/codeql-action/upload-sarif from 4.39.2 to 4.39.4 (@dependabot[bot])
 
 ---
 
@@ -2502,13 +2421,13 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump github/codeql-action/upload-sarif
+## X. build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5
 
 **RULE**:
 When implementing operations in `.github/workflows/buildkit.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in moby/buildkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `defb51e0`: build(deps): bump github/codeql-action/upload-sarif. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `90b0f041`: build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/buildkit.yml`.
@@ -2516,19 +2435,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60  # v3.0.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `defb51e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `90b0f041` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

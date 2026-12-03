@@ -15902,3 +15902,5 @@ Every entry in this ledger must capture:
 | `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `9abf7cd4` | Multi-dimensional audit evidence | 2026-12-03T23:29:52.190Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `90269e10` | Multi-dimensional audit evidence | 2026-12-03T23:29:54.614Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `97584275` | Multi-dimensional audit evidence | 2026-12-03T23:29:59.286Z |
+| `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism` | `https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | `hf-oliviar` | Multi-dimensional audit evidence | 2026-12-03T23:39:43.955Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `fc4b6bb0` | Multi-dimensional audit evidence | 2026-12-03T23:39:54.964Z |

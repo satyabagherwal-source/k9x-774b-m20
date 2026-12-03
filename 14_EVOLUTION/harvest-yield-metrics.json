@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T23:29:59.293Z",
-  "total_cycles_completed": 15041,
-  "total_learnings_persisted": 15041,
-  "total_rules_promoted": 13147,
+  "last_updated": "2026-12-03T23:39:54.970Z",
+  "total_cycles_completed": 15043,
+  "total_learnings_persisted": 15043,
+  "total_rules_promoted": 13148,
   "history": [
-    {
-      "timestamp": "2026-12-03T12:57:16.129Z",
-      "repository": "gee1k/uPic",
-      "learningId": "learn-github-gee1k-upic",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T12:57:22.252Z",
-      "repository": "ShiGuangSchedule/shiguangschedule",
-      "learningId": "learn-github-shiguangschedule-shiguangschedule",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T12:57:27.259Z",
       "repository": "rustls/rustls",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T23:29:59.293Z",
       "repository": "kividbio/kividb",
       "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T23:39:43.961Z",
+      "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+      "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T23:39:54.970Z",
+      "repository": "moby/buildkit",
+      "learningId": "learn-github-moby-buildkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

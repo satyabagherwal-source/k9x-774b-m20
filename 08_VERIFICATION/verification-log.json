@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-OW2E",
-    "timestamp": "2026-12-02T11:03:05.558Z",
-    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-    "contentHash": "a2c170beb7b3980d95ecd168a6e71038811db9bcf73fca7bfd0e88d2222030a4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-9EZD",
-    "timestamp": "2026-12-02T11:19:03.193Z",
-    "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-    "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-    "contentHash": "c7fa439a3860c9df153b913f82c61ea1e1815114b19ef54fd712b758f0aea7a8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-9GO5",
     "timestamp": "2026-12-02T11:19:05.381Z",
     "repository": "vercel-labs/agent-desktop",
@@ -7490,6 +7460,36 @@
     "repository": "kividbio/kividb",
     "learningId": "learn-github-kividbio-kividb",
     "contentHash": "da297503354639e9eb166ce4c7eb65ba5903785914bdb5a88253fdba8a17593e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-5SCU",
+    "timestamp": "2026-12-03T23:39:43.950Z",
+    "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+    "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+    "contentHash": "06ed9eda3f7419778d47efac2df9e02bb9666b4ffbb1fc312b5746c0bd410a25",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-60UN",
+    "timestamp": "2026-12-03T23:39:54.959Z",
+    "repository": "moby/buildkit",
+    "learningId": "learn-github-moby-buildkit",
+    "contentHash": "956c3488b3bfbdfb2aea719e91007d276ecebd006624b544ea70faf50b2274c1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

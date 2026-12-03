@@ -15869,3 +15869,5 @@
 | `CYCLE-20261203-T3QX` | `2026-12-03T23:29:52.185Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12129` | Yes (`38cc9840...`) |
 | `CYCLE-20261203-T5M8` | `2026-12-03T23:29:54.609Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12130` | Yes (`ec2d1c11...`) |
 | `CYCLE-20261203-T981` | `2026-12-03T23:29:59.281Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12131` | Yes (`da297503...`) |
+| `CYCLE-20261203-5SCU` | `2026-12-03T23:39:43.950Z` | `OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md` | Yes (`06ed9eda...`) |
+| `CYCLE-20261203-60UN` | `2026-12-03T23:39:54.959Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12132` | Yes (`956c3488...`) |

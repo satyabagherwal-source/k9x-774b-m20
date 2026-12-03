@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
   "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T02:50:43.144Z",
+  "timestamp": "2026-12-03T23:39:44.224Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM) (Revision: `hf-oliviar`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T02:50:43.144Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T23:39:44.224Z`  
 > **Learning ID**: `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:50:41.883Z  
+> **Harvest Timestamp**: 2026-12-03T23:39:43.175Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 579945 downloads | 436 likes
+- **Stars / Engagement**: 454295 downloads | 396 likes
 
 ---
 

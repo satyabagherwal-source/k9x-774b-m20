@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T23:29:59.297Z",
+  "last_updated": "2026-12-03T23:39:54.973Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3306,14 +3306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-moby-buildkit",
-      "content_hash": "5d0f3a63160ecca1f561be54946e33faeaeb806dff1b2f9d40d120781547e91c",
-      "verified_at": "2026-11-27T22:05:17.303Z",
+      "content_hash": "956c3488b3bfbdfb2aea719e91007d276ecebd006624b544ea70faf50b2274c1",
+      "verified_at": "2026-12-03T23:39:54.972Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T22:05:17.303Z"
+      "last_updated": "2026-12-03T23:39:54.972Z"
     },
     "microsoft/agent-governance-toolkit": {
       "repository": "microsoft/agent-governance-toolkit",
@@ -17421,14 +17421,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "21d5b4a640b6c037be648904895bd936cecf949df534a6a03136fc6150d79843",
-      "verified_at": "2026-11-29T02:50:42.850Z",
+      "content_hash": "06ed9eda3f7419778d47efac2df9e02bb9666b4ffbb1fc312b5746c0bd410a25",
+      "verified_at": "2026-12-03T23:39:43.963Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T02:50:42.851Z"
+      "last_updated": "2026-12-03T23:39:43.963Z"
     },
     "LiquidAI/LFM3-1.7B-GGUF": {
       "repository": "LiquidAI/LFM3-1.7B-GGUF",

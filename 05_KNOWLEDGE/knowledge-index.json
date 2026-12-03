@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T23:30:05.703Z",
+  "last_updated": "2026-12-03T23:40:01.707Z",
   "total_verified_learnings": 9207,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30071,
+  "total_items": 30073,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220612,9 +220612,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b419a05139edd87853749e4b399a84398c72a102c23b5f5c03264488968a97ad",
+      "content_hash": "22e5d713030732b27519e21a826f01df30625c9cfda7513bfa8e5f63a07bc043",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T16:25:54.820Z"
+      "persisted_at": "2026-12-03T23:40:01.478Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220624,9 +220624,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "498c80aa5f2b9420af00594fbdc9ed587a81c04da7df94bac44b177922408487",
+      "content_hash": "f99127b0a193427532343b340499908aa832b6dc6185bd644c3b566f6709c2c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T16:25:55.143Z"
+      "persisted_at": "2026-12-03T23:40:01.707Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -226022,8 +226022,8 @@
       "slug": "moby-buildkit",
       "platform": "github",
       "source_url": "https://github.com/moby/buildkit",
-      "source_version": "ad25d4b2",
-      "content_hash": "5d0f3a63160ecca1f561be54946e33faeaeb806dff1b2f9d40d120781547e91c",
+      "source_version": "fc4b6bb0",
+      "content_hash": "956c3488b3bfbdfb2aea719e91007d276ecebd006624b544ea70faf50b2274c1",
       "dossier_path": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "promoted_rules": [
@@ -226071,6 +226071,11 @@
           "number": 10657,
           "title": "Empirical Invariant Guard in client_git_source_test.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12132,
+          "title": "build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226078,7 +226083,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T22:05:17.010Z",
+      "verified_at": "2026-12-03T23:39:54.671Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226120,10 +226125,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "repository": "moby/buildkit",
-      "source_version": "ad25d4b2",
-      "content_hash": "5a7174c01db9c407d4c79db36e586afd156b08162ea2fd0a09d1136581f38e2d",
+      "source_version": "fc4b6bb0",
+      "content_hash": "13e7a74e2c96546d7707b410419012cd0e5caace9d7e74a681a39ab3dd2575d6",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T22:05:17.761Z"
+      "persisted_at": "2026-12-03T23:39:55.516Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit",
@@ -226132,10 +226137,10 @@
       "relative_path": "08_VERIFICATION/moby-buildkit-verification-protocol-empirical-defect-shield-for-moby-buildkit.md",
       "title": "Verification Protocol: Empirical Defect Shield for moby/buildkit",
       "repository": "moby/buildkit",
-      "source_version": "ad25d4b2",
-      "content_hash": "e0fc0e4e2420479091b74e9192cc9e3a7c55f003e8f7a779c7701dc74124fd1b",
+      "source_version": "fc4b6bb0",
+      "content_hash": "dc1c206419e476e8df693e8ddefc5c82a9f9532e0a9c104c933fb7fdfe8bc7d9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T22:05:17.966Z"
+      "persisted_at": "2026-12-03T23:39:55.746Z"
     },
     "learn-github-tailscale-tailscale": {
       "learning_id": "learn-github-tailscale-tailscale",
@@ -226478,9 +226483,9 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9bd846edfda800e4967570bfbe7d08106f675602bf639fe60aa25da2f5f6f70",
+      "content_hash": "9e810d214218c4ca94772f5ea7bc06f4dbf91bb91e64577bc8a0490badb2c5ec",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T22:05:23.204Z"
+      "persisted_at": "2026-12-03T23:39:59.750Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit-learnings",
@@ -226490,9 +226495,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for moby-buildkit-learnings",
       "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e8491573de630b27deb38481eab4e096639fa752740c858e1d90fe8d4bb2b8d",
+      "content_hash": "43e361f917c6fe3ff260ba5cde1d5a00d046aacc7b70702c0a81d88dadc49193",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T22:05:23.415Z"
+      "persisted_at": "2026-12-03T23:39:59.975Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -274352,7 +274357,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
       "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "21d5b4a640b6c037be648904895bd936cecf949df534a6a03136fc6150d79843",
+      "content_hash": "06ed9eda3f7419778d47efac2df9e02bb9666b4ffbb1fc312b5746c0bd410a25",
       "dossier_path": "07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md",
       "promoted_rules": [],
@@ -274361,7 +274366,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T02:50:42.440Z",
+      "verified_at": "2026-12-03T23:39:43.639Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274378,9 +274383,9 @@
       "title": "Research & Knowledge Intelligence: OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM Core Invariants",
       "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
       "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "c52acd81159c7184cd319482806ed347e4e7933f15fb43d21c71c5add9012bdf",
+      "content_hash": "4cd07d2d7bc8bc5acc7d0a8bcc70fbe4b48a9bb657d3964ece690e111aae81b9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:50:43.145Z"
+      "persisted_at": "2026-12-03T23:39:44.225Z"
     },
     "learn-github-keyboardkit-keyboardkit": {
       "learning_id": "learn-github-keyboardkit-keyboardkit",
@@ -327513,9 +327518,9 @@
       "title": "Research & Knowledge Intelligence: hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings Core Invariants",
       "repository": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings",
       "source_version": "HEAD",
-      "content_hash": "35ab219e0afa8e373e03a57267602872166763b748079952a0809d9fe91b99c2",
+      "content_hash": "f69e9bec6220f0914cba322c07b6e0fc9f2d00037ca8976260ba0303e683440f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:51:02.588Z"
+      "persisted_at": "2026-12-03T23:40:00.495Z"
     },
     "rule-9852": {
       "learning_id": "rule-9852",
@@ -356175,13 +356180,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GM38-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-65OJ-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "39271b474695b16661a6d48d49c6d22ee8c3ae4d272f8d753eab6c7f20f2ec9d",
+      "content_hash": "9fe609cf0337fd5be93b0367e1ad3357ff2e0b13c9a952aca22a4176d9ad28a9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T17:44:14.036Z"
+      "persisted_at": "2026-12-03T23:40:01.220Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -416384,6 +416389,32 @@
       "content_hash": "5df7d0dd331d5492902541377c06234e24fa9f892125939475daf354df539c93",
       "domain_letter": "F",
       "persisted_at": "2026-12-03T23:30:05.205Z"
+    },
+    "rule-12132": {
+      "learning_id": "rule-12132",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12132,
+      "title": "build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5",
+      "source_url": "https://github.com/moby/buildkit",
+      "source_version": "fc4b6bb0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:39:54.671Z"
+    },
+    "candidate_directive-build-deps-bump-softprops-action-gh-release-from-3-0-4-to-3-0-5": {
+      "item_id": "candidate_directive-build-deps-bump-softprops-action-gh-release-from-3-0-4-to-3-0-5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-64CT-build-deps-bump-softprops-action-gh-release-from-3-0-4-to-3-0-5.md",
+      "title": "build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5",
+      "repository": "moby-buildkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "564c67c2cbcee6310b7f01a2d79d60987478459bf8325e1a1891ad10f61b0d1f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T23:39:59.504Z"
     }
   },
   "ai-builder-brain": {

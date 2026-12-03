@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T22:58:14.276Z",
+    "lastChecked": "2026-12-03T23:39:55.533Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T22:58:14.276Z"
+    "lastVerified": "2026-12-03T23:39:55.533Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T23:30:02.806Z",
-    "lastVerified": "2026-12-03T23:30:02.806Z",
+    "lastChecked": "2026-12-03T23:39:58.468Z",
+    "lastVerified": "2026-12-03T23:39:58.468Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1362,8 +1362,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T18:47:26.306Z",
-    "lastVerified": "2026-12-03T18:47:26.306Z",
+    "lastChecked": "2026-12-03T23:39:50.389Z",
+    "lastVerified": "2026-12-03T23:39:50.389Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1827,11 +1827,21 @@
     "revisionIdentifier": "bb69d390"
   },
   "moby-buildkit": {
-    "name": "buildkit",
+    "name": "moby/buildkit",
     "officialUrl": "https://github.com/moby/buildkit",
-    "lastChecked": "2026-12-03T04:05:53.785Z",
-    "revisionIdentifier": "ad25d4b2",
-    "lastVerified": "2026-12-03T04:05:53.785Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-03T23:39:53.596Z",
+    "lastVerified": "2026-12-03T23:39:53.596Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-moby-buildkit",
+    "contentHash": "956c3488b3bfbdfb2aea719e91007d276ecebd006624b544ea70faf50b2274c1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "cilium-cilium": {
     "name": "cilium/cilium",
@@ -2896,9 +2906,9 @@
   "akveo-react-native-ui-kitten": {
     "name": "react-native-ui-kitten",
     "officialUrl": "https://github.com/akveo/react-native-ui-kitten",
-    "lastChecked": "2026-12-01T17:10:38.555Z",
+    "lastChecked": "2026-12-03T23:39:45.518Z",
     "revisionIdentifier": "e73dce62",
-    "lastVerified": "2026-12-01T17:10:38.555Z"
+    "lastVerified": "2026-12-03T23:39:45.518Z"
   },
   "beclab-olares": {
     "name": "beclab/Olares",
@@ -3202,9 +3212,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-02T20:48:03.367Z",
+    "lastChecked": "2026-12-03T23:39:40.378Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-02T20:48:03.367Z"
+    "lastVerified": "2026-12-03T23:39:40.378Z"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
     "name": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
@@ -7445,8 +7455,8 @@
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
     "sourceType": "github",
     "technology": "Jupyter Notebook",
-    "lastChecked": "2026-12-03T02:41:41.510Z",
-    "lastVerified": "2026-12-03T02:41:41.510Z",
+    "lastChecked": "2026-12-03T23:39:52.882Z",
+    "lastVerified": "2026-12-03T23:39:52.882Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
@@ -12981,6 +12991,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
     "contentHash": "15d6315b047d1bbedd08b2e79df9cefcd6d373b75a909163e5d1c218aa15987d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism": {
+    "name": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+    "officialUrl": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T23:39:43.175Z",
+    "lastVerified": "2026-12-03T23:39:43.175Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+    "contentHash": "06ed9eda3f7419778d47efac2df9e02bb9666b4ffbb1fc312b5746c0bd410a25",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

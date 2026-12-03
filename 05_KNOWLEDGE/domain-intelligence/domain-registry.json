@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T23:30:05.452Z",
+  "last_updated": "2026-12-03T23:40:01.478Z",
   "total_records": 3272,
   "domains": {
     "A": {
@@ -12663,8 +12663,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "b419a05139edd87853749e4b399a84398c72a102c23b5f5c03264488968a97ad",
-      "created_at": "2026-12-03T16:25:54.820Z"
+      "content_hash": "22e5d713030732b27519e21a826f01df30625c9cfda7513bfa8e5f63a07bc043",
+      "created_at": "2026-12-03T23:40:01.478Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -14117,8 +14117,8 @@
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "repository": "moby/buildkit",
-      "content_hash": "5a7174c01db9c407d4c79db36e586afd156b08162ea2fd0a09d1136581f38e2d",
-      "created_at": "2026-11-27T22:05:17.761Z"
+      "content_hash": "13e7a74e2c96546d7707b410419012cd0e5caace9d7e74a681a39ab3dd2575d6",
+      "created_at": "2026-12-03T23:39:55.516Z"
     },
     "DOM-D-F2B017DF": {
       "record_id": "DOM-D-F2B017DF",
@@ -14177,8 +14177,8 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-learnings-architecture-intelligence-moby-buildkit-learnings-core-i.md",
       "repository": "moby-buildkit-learnings",
-      "content_hash": "b9bd846edfda800e4967570bfbe7d08106f675602bf639fe60aa25da2f5f6f70",
-      "created_at": "2026-11-27T22:05:23.204Z"
+      "content_hash": "9e810d214218c4ca94772f5ea7bc06f4dbf91bb91e64577bc8a0490badb2c5ec",
+      "created_at": "2026-12-03T23:39:59.750Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -26415,8 +26415,8 @@
       "title": "Research & Knowledge Intelligence: OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-research-knowledge-inte.md",
       "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-      "content_hash": "c52acd81159c7184cd319482806ed347e4e7933f15fb43d21c71c5add9012bdf",
-      "created_at": "2026-11-29T02:50:43.145Z"
+      "content_hash": "4cd07d2d7bc8bc5acc7d0a8bcc70fbe4b48a9bb657d3964ece690e111aae81b9",
+      "created_at": "2026-12-03T23:39:44.225Z"
     },
     "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-core-invariants",
@@ -39368,8 +39368,8 @@
       "title": "Research & Knowledge Intelligence: hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings-research-know.md",
       "repository": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings",
-      "content_hash": "35ab219e0afa8e373e03a57267602872166763b748079952a0809d9fe91b99c2",
-      "created_at": "2026-11-29T02:51:02.588Z"
+      "content_hash": "f69e9bec6220f0914cba322c07b6e0fc9f2d00037ca8976260ba0303e683440f",
+      "created_at": "2026-12-03T23:40:00.495Z"
     },
     "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-core-invariants",
