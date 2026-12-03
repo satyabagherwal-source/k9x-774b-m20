@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T23:08:22.834Z",
+  "last_updated": "2026-12-03T23:20:01.249Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T22:37:56.750Z",
@@ -473,7 +473,7 @@
       "staged_for_review": 1
     },
     "loft-sh-vcluster-learnings.md": {
-      "processed_at": "2026-12-03T03:44:20.267Z",
+      "processed_at": "2026-12-03T23:19:59.369Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -518,7 +518,7 @@
       "staged_for_review": 1
     },
     "hf-pika-labs-pika-h3-flex-learnings.md": {
-      "processed_at": "2026-11-29T02:32:13.912Z",
+      "processed_at": "2026-12-03T23:19:58.642Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4336,9 +4336,14 @@
       "processed_at": "2026-12-03T22:58:21.528Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "datalevin-datalevin-learnings.md": {
+      "processed_at": "2026-12-03T23:19:56.912Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7449,
+  "total_dossiers_evaluated": 7452,
   "total_canonical_promoted": 702,
-  "total_staged_for_review": 5633
+  "total_staged_for_review": 5635
 }

@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T23:08:21.767Z",
+  "updated_at": "2026-12-03T23:19:57.270Z",
   "stats": {
-    "total_discovered": 14077,
-    "approved_pending_harvest": 13375,
+    "total_discovered": 14080,
+    "approved_pending_harvest": 13378,
     "harvested_count": 0,
     "rejected_count": 702,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13392,
+      "COMMUNITY_AND_EXPERT": 13394,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 89,
-      "LEGAL_AND_REGULATORY": 2,
+      "LEGAL_AND_REGULATORY": 3,
       "RESEARCH_AND_ACADEMIA": 13
     }
   },
@@ -304810,6 +304810,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
         "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-BBE59AC39D37": {
+      "id": "SRC-BBE59AC39D37",
+      "url": "https://github.com/datalevin/datalevin",
+      "title": "https://github.com/datalevin/datalevin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T23:19:56.980Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
+        "fileName": "datalevin-datalevin-learnings.md"
+      }
+    },
+    "SRC-C35338C5A2D6": {
+      "id": "SRC-C35338C5A2D6",
+      "url": "https://opensource.org/license/epl-2-0",
+      "title": "https://opensource.org/license/epl-2-0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "LEGAL_AND_REGULATORY",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.95,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T23:19:57.125Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
+        "fileName": "datalevin-datalevin-learnings.md"
+      }
+    },
+    "SRC-2B53240539BA": {
+      "id": "SRC-2B53240539BA",
+      "url": "https://github.com/openldap/openldap/blob/master/libraries/liblmdb/lmdb.h",
+      "title": "https://github.com/openldap/openldap/blob/master/libraries/liblmdb/lmdb.h",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T23:19:57.270Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
+        "fileName": "datalevin-datalevin-learnings.md"
       }
     }
   }

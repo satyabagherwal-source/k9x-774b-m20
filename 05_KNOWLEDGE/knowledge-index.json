@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T23:08:22.628Z",
-  "total_verified_learnings": 9206,
+  "last_updated": "2026-12-03T23:20:00.985Z",
+  "total_verified_learnings": 9207,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30048,
+  "total_items": 30062,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "e426026a",
-      "content_hash": "8fee4d1968ca1eaef187650ac17b098625bdfddfb816b09645ea7abc53594139",
+      "source_version": "f4016678",
+      "content_hash": "508120ce3f6a0e98be2cbe89bb311b2daa7add1c6083a6f20e90fded9fd9aa93",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T18:26:55.919Z"
+      "persisted_at": "2026-12-03T23:19:51.146Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "e426026a",
-      "content_hash": "2386412770190ea93b8e9f096c90d2dd66a2e726cb9bdde3b6b570bec245af4f",
+      "source_version": "f4016678",
+      "content_hash": "f9777366b94de1cc3ee191718d1241a41187858b06493b691fed1f2127214cba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:26:56.179Z"
+      "persisted_at": "2026-12-03T23:19:51.477Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -222466,8 +222466,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "e426026a",
-      "content_hash": "526df989ae1949758eebcb98c11a8f42640e8a885a5e31eacb46034b4d577caf",
+      "source_version": "f4016678",
+      "content_hash": "379af4682965b96346e7fe2178bc710a424ccc4069a5261bb956a46761dd1a73",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222800,6 +222800,11 @@
           "number": 12069,
           "title": "use compact fixed shard counts for DashMap and DashSet",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12126,
+          "title": "pair CONNECT ends in one address scope at a public relay",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222807,7 +222812,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:26:55.145Z",
+      "verified_at": "2026-12-03T23:19:50.070Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224817,8 +224822,8 @@
       "slug": "loft-sh-vcluster",
       "platform": "github",
       "source_url": "https://github.com/loft-sh/vcluster",
-      "source_version": "11f11c0e",
-      "content_hash": "0b07541b8de51b6d01611c1c3950a652abe9a1e38119cec488c9c2db2905fe47",
+      "source_version": "bb8c2a03",
+      "content_hash": "3ec72df1e0cee8b88a9c6f7ca8eb0a66f69af2bdc3fc381b7191b521c09ae233",
       "dossier_path": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "promoted_rules": [
@@ -224876,6 +224881,11 @@
           "number": 11904,
           "title": "Update field descriptions to be more accurate and consistently written",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12125,
+          "title": "return `[]` instead of `null` for `vcluster list --output json` with no cl",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224883,7 +224893,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T03:44:07.633Z",
+      "verified_at": "2026-12-03T23:19:47.272Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224925,10 +224935,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "repository": "loft-sh/vcluster",
-      "source_version": "11f11c0e",
-      "content_hash": "689ac18adb44d39abaee07af9a9ade0e9584289888471a2220c7d1c3019ba3e0",
+      "source_version": "bb8c2a03",
+      "content_hash": "f62bca38d5f58c10a2fe8270037f81ab9410c37083fac191762aaac8c04b9652",
       "domain_letter": "L",
-      "persisted_at": "2026-12-03T03:44:08.762Z"
+      "persisted_at": "2026-12-03T23:19:48.374Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster",
@@ -224937,10 +224947,10 @@
       "relative_path": "08_VERIFICATION/loft-sh-vcluster-verification-protocol-empirical-defect-shield-for-loft-sh-vclus.md",
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh/vcluster",
       "repository": "loft-sh/vcluster",
-      "source_version": "11f11c0e",
-      "content_hash": "9a8eee8a3c5c615da42c00d8430c66f9d3ea69d466fcfaf219b166f319c26250",
+      "source_version": "bb8c2a03",
+      "content_hash": "46c1d4cf96842c6a15f8cf3e30c83e51e8b1810cae606a937737e97e6e23a83c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:44:09.335Z"
+      "persisted_at": "2026-12-03T23:19:48.978Z"
     },
     "learn-github-neuron-core-neuron-ai": {
       "learning_id": "learn-github-neuron-core-neuron-ai",
@@ -225092,9 +225102,9 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbca3e8fb00e38853b099c430cc674578ee59fca68db94d37916c69edb812408",
+      "content_hash": "e228de7e4cdfe125d591953fef3b7e754651eef4723fd6ebdedfe5a7dd1e400d",
       "domain_letter": "L",
-      "persisted_at": "2026-12-03T03:44:21.406Z"
+      "persisted_at": "2026-12-03T23:20:00.402Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings",
@@ -225104,9 +225114,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh-vcluster-learnings",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff9580aee79ba8a8e715513ac07ff6233e9017aa7d608f97e1b7bb90720bc2cd",
+      "content_hash": "472f9bbf37061ca2510d04c70c4798f500de707a524a93efeffce3d5ba4d0f6b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:44:21.987Z"
+      "persisted_at": "2026-12-03T23:20:00.985Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -265692,7 +265702,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
       "source_version": "hf-pika-labs-pika-h3-flex",
-      "content_hash": "262875824b5e48b9915a404846e256363b585de28c656c61cc467228a27a45e0",
+      "content_hash": "90eae709cfa00432cf28d5da6f3a885befd6327d828f3f2892750817e8f5adfa",
       "dossier_path": "07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md",
       "promoted_rules": [],
@@ -265701,7 +265711,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T02:31:54.669Z",
+      "verified_at": "2026-12-03T23:19:36.737Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265718,9 +265728,9 @@
       "title": "Research & Knowledge Intelligence: Pika-Labs/Pika-H3-Flex Core Invariants",
       "repository": "Pika-Labs/Pika-H3-Flex",
       "source_version": "hf-pika-labs-pika-h3-flex",
-      "content_hash": "41c87a86b205ed9795bf1c4c4e06100ae0b365f14fcb4d604f605825e655424e",
+      "content_hash": "16b8981eb7d79bfc7e3e14913e4d80d490055c7502bef8ae8fd1d6f4c02b588d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:31:55.216Z"
+      "persisted_at": "2026-12-03T23:19:37.504Z"
     },
     "rule-8732": {
       "learning_id": "rule-8732",
@@ -265870,9 +265880,9 @@
       "title": "Research & Knowledge Intelligence: hf-pika-labs-pika-h3-flex-learnings Core Invariants",
       "repository": "hf-pika-labs-pika-h3-flex-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f7a0260cd42c17105678cca2ef29fc56b9c373d0b6144309172186688ad4854",
+      "content_hash": "063cc6b711da9373d221ea7a38c37d6f205968a0f26b5d969c42585740a6b2ef",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:32:14.176Z"
+      "persisted_at": "2026-12-03T23:19:59.030Z"
     },
     "rule-8736": {
       "learning_id": "rule-8736",
@@ -306117,8 +306127,8 @@
       "slug": "vcaesar-riot",
       "platform": "github",
       "source_url": "https://github.com/vcaesar/riot",
-      "source_version": "6493e166",
-      "content_hash": "36fc1d2e7ef43405cd58ebe4e1ca31a5c1aa8b73f5c6a6be602edf8eac6639ea",
+      "source_version": "72d4da36",
+      "content_hash": "fb4a434eb5ac6cc8b84fa084ef9e13b3c04a659b21c562bf21241108c41fd820",
       "dossier_path": "07_PROJECT_LEARNING/vcaesar-riot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vcaesar-riot-learnings.md",
       "promoted_rules": [
@@ -306136,6 +306146,11 @@
           "number": 10339,
           "title": "optimize riot performance and fix bugs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12127,
+          "title": "Empirical Invariant Guard in field_test.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -306143,7 +306158,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T19:00:40.318Z",
+      "verified_at": "2026-12-03T23:19:52.453Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306197,10 +306212,10 @@
       "relative_path": "08_VERIFICATION/vcaesar-riot-verification-protocol-empirical-defect-shield-for-vcaesar-riot.md",
       "title": "Verification Protocol: Empirical Defect Shield for vcaesar/riot",
       "repository": "vcaesar/riot",
-      "source_version": "6493e166",
-      "content_hash": "7d049ea664872c7ff4307a6c066b33d6e6130103a95ac9b0bfbc4facc09febf1",
+      "source_version": "72d4da36",
+      "content_hash": "7905050700f6e812d6697fc23ff6d9bd43015544c26e3f97ac9c6ff09d420e7a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T19:00:41.249Z"
+      "persisted_at": "2026-12-03T23:19:53.805Z"
     },
     "rule-9365": {
       "learning_id": "rule-9365",
@@ -316571,10 +316586,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vcaesar-riot-content-information-intelligence-vcaesar-riot-core-invariants.md",
       "title": "Content & Information Intelligence: vcaesar/riot Core Invariants",
       "repository": "vcaesar/riot",
-      "source_version": "6493e166",
-      "content_hash": "8f19cec56587e84f37b1a329826978e14de026cfe01471ac7c66c92380d9bc56",
+      "source_version": "72d4da36",
+      "content_hash": "ecc26433665e75dec6105c017f33dac1f226e50d2feb81b3fda03443f40a5018",
       "domain_letter": "I",
-      "persisted_at": "2026-11-24T19:00:41.063Z"
+      "persisted_at": "2026-12-03T23:19:53.506Z"
     },
     "domain_intelligence-architecture-intelligence-archivebox-archivebox-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-archivebox-archivebox-learnings-core-invariants",
@@ -373351,10 +373366,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/loft-sh-vcluster-agent-contract-loft-sh-vcluster-autonomous-specialist-persona.md",
       "title": "Agent Contract: loft-sh/vcluster Autonomous Specialist Persona",
       "repository": "loft-sh/vcluster",
-      "source_version": "11f11c0e",
-      "content_hash": "05b4f305deb9458e9b25d7f873b7bc3854ff3619fb0be739ad59f5380a348b9e",
+      "source_version": "bb8c2a03",
+      "content_hash": "032f116d7d7ce86b7e43d858e0e3350d6ff783e60d7f8124e8684244fbe4b152",
       "domain_letter": "L",
-      "persisted_at": "2026-12-03T03:44:09.062Z"
+      "persisted_at": "2026-12-03T23:19:48.678Z"
     },
     "rule-10972": {
       "learning_id": "rule-10972",
@@ -373402,9 +373417,9 @@
       "title": "Agent Contract: loft-sh-vcluster-learnings Autonomous Specialist Persona",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "25d1cc4f16c1ef49ff69d64c16759e09cb163a9c7fd0c0b82abf9d1f5c03a30e",
+      "content_hash": "85d8ee18cb3d3489e16761703525c462702443ed69490308a639644d5660d5e2",
       "domain_letter": "L",
-      "persisted_at": "2026-12-03T03:44:21.712Z"
+      "persisted_at": "2026-12-03T23:20:00.719Z"
     },
     "rule-10973": {
       "learning_id": "rule-10973",
@@ -416036,6 +416051,203 @@
       "content_hash": "100c2025cc5c365fc03ddcf9d68880ac4bafd9915ec8776bf9e1077da95e7e20",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T23:08:20.338Z"
+    },
+    "learn-github-datalevin-datalevin": {
+      "learning_id": "learn-github-datalevin-datalevin",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "datalevin/datalevin",
+      "repository": "datalevin/datalevin",
+      "slug": "datalevin-datalevin",
+      "platform": "github",
+      "source_url": "https://github.com/datalevin/datalevin",
+      "source_version": "4110b21b",
+      "content_hash": "75bcfab0272c613cc5272f954566c7fc18f6157e75790af0eb81780fb778e549",
+      "dossier_path": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12124,
+          "title": "sampler fencing and ensure :notls for virtural thread callers",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-03T23:19:39.570Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12124": {
+      "learning_id": "rule-12124",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12124,
+      "title": "sampler fencing and ensure :notls for virtural thread callers",
+      "source_url": "https://github.com/datalevin/datalevin",
+      "source_version": "4110b21b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:19:39.570Z"
+    },
+    "candidate_directive-sampler-fencing-and-ensure-notls-for-virtural-thread-callers": {
+      "item_id": "candidate_directive-sampler-fencing-and-ensure-notls-for-virtural-thread-callers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GD1P-sampler-fencing-and-ensure-notls-for-virtural-thread-callers.md",
+      "title": "sampler fencing and ensure :notls for virtural thread callers",
+      "repository": "datalevin-datalevin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0409de5f96ec1a70d0e252828f33ce3034e9e2c7e948b31ff90530129f25f806",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T23:19:57.716Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
+      "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
+      "repository": "datalevin/datalevin",
+      "source_version": "4110b21b",
+      "content_hash": "8a620701975b553d13e5c0593df8c118fd802e2f9d07e75d77c91f3a231b9918",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T23:19:40.664Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/datalevin-datalevin-verification-protocol-empirical-defect-shield-for-datalevin-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for datalevin/datalevin",
+      "repository": "datalevin/datalevin",
+      "source_version": "4110b21b",
+      "content_hash": "5b840a4665af6d0289781a568535d0ffd4c0f5e00d9aae00b961b50fee586bd0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T23:19:40.970Z"
+    },
+    "rule-12125": {
+      "learning_id": "rule-12125",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12125,
+      "title": "return `[]` instead of `null` for `vcluster list --output json` with no cl",
+      "source_url": "https://github.com/loft-sh/vcluster",
+      "source_version": "bb8c2a03",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:19:47.272Z"
+    },
+    "candidate_directive-return-instead-of-null-for-vcluster-list-output-json-with-no-cl": {
+      "item_id": "candidate_directive-return-instead-of-null-for-vcluster-list-output-json-with-no-cl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G5LB-return-instead-of-null-for-vcluster-list-output-json-with-no-cl.md",
+      "title": "return `[]` instead of `null` for `vcluster list --output json` with no cl",
+      "repository": "loft-sh/vcluster",
+      "source_version": "bb8c2a03",
+      "content_hash": "0f395399234c86dc93fd20b111c350ca093509a0a9be68103191f454518fe97a",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T23:19:48.048Z"
+    },
+    "rule-12126": {
+      "learning_id": "rule-12126",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12126,
+      "title": "pair CONNECT ends in one address scope at a public relay",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "f4016678",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:19:50.070Z"
+    },
+    "candidate_directive-pair-connect-ends-in-one-address-scope-at-a-public-relay": {
+      "item_id": "candidate_directive-pair-connect-ends-in-one-address-scope-at-a-public-relay",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G7QC-pair-connect-ends-in-one-address-scope-at-a-public-relay.md",
+      "title": "pair CONNECT ends in one address scope at a public relay",
+      "repository": "freenet/freenet-core",
+      "source_version": "f4016678",
+      "content_hash": "21c17abeb9f081ca8d52e9b5061831c7c774fcea257b1a6805a4f6102d0ca399",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T23:19:50.827Z"
+    },
+    "rule-12127": {
+      "learning_id": "rule-12127",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12127,
+      "title": "Empirical Invariant Guard in field_test.go",
+      "source_url": "https://github.com/vcaesar/riot",
+      "source_version": "72d4da36",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:19:52.453Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-field_test-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-field_test-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G9K9-empirical-invariant-guard-in-field_test-go.md",
+      "title": "Empirical Invariant Guard in field_test.go",
+      "repository": "vcaesar/riot",
+      "source_version": "72d4da36",
+      "content_hash": "bd84e794612825bdd537e09b644fbbd7af3672ddfa27ff1340602410fc4736aa",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T23:19:53.194Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-learnings-technical-construction-intelligence-datalevin-data.md",
+      "title": "Technical Construction Intelligence: datalevin-datalevin-learnings Core Invariants",
+      "repository": "datalevin-datalevin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "de08d027008463262c4eca720f60d91f899c0c2dd58690f4ba449d662188f090",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T23:19:58.025Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/datalevin-datalevin-learnings-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for datalevin-datalevin-learnings",
+      "repository": "datalevin-datalevin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b5f2048983b0417b713e0a74264c6af77479138217e268d5fedccb3f4e42bbe0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T23:19:58.324Z"
+    },
+    "candidate_directive-cli-return-instead-of-null-for-vcluster-list-output-json-with-no-cl": {
+      "item_id": "candidate_directive-cli-return-instead-of-null-for-vcluster-list-output-json-with-no-cl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GEVQ-cli-return-instead-of-null-for-vcluster-list-output-json-with-no-cl.md",
+      "title": "cli): return `[]` instead of `null` for `vcluster list --output json` with no cl",
+      "repository": "loft-sh-vcluster-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a5342aa33d772fec11c563aee9df436cee5a44a80f69bb622c4e2e7b9659e6cc",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T23:20:00.086Z"
     }
   },
   "ai-builder-brain": {

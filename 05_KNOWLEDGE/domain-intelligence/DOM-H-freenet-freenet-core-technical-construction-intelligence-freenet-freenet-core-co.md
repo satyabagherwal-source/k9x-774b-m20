@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "e426026a",
+  "source_version": "f4016678",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T18:26:55.705Z",
+  "timestamp": "2026-12-03T23:19:50.820Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `e426026a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T18:26:55.705Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `f4016678`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T23:19:50.820Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:26:54.232Z  
+> **Harvest Timestamp**: 2026-12-03T23:19:48.693Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,11 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6557** (2026-12-03): **fix(server): admit web archives up to 16384 entries; fdev refuses over-limit sites**
-  *Symptoms*: ## Problem  A user could not open a Freenet-hosted static site: the node refused it with "the website has more than 4096 files and folders". Measured from the contract's state (#6551): 4148 entries (4147 HTML pages plus the root), 23.6 MB unpacked, 1.3 MB compressed, largest file 84 KB. A small, ordinary site of one file per page. The 4096 limit's doc assumed "tens to a few hundred" entries. `fdev website publish` did not check the entry count, so the author could only learn from visitors.  ## Approach  - **Raise `MAX_ARCHIVE_ENTRIES` to 16384** (about 4x the measured site; a const assert keeps at least 3x). Folders that unpack creates for an entry's path now count as entries too. Paths deeper than 64 components or longer than 4096 bytes are refused. Together these make the limit cover everything unpack creates. - **Keep the derived bounds consistent.** The decompressed-stream cap becomes 256 MiB + 16384 x 4 KiB = 320 MiB. The webapp cache now charges every cached file and folder the same 4 KiB allowance on top of its bytes, so its budget and the entry limit agree. A const assert keeps one maximal archive (bytes plus per-entry charge = 320 MiB) inside `WEBAPP_CACHE_MAX_BYTES` (512 MiB). - **Unpack tracks the paths it created in a `HashSet`**, so its cost stays linear at the new limit. A 16384-file flat site unpacks in about 7 s in a debug build on a heavily loaded machine. - **fdev refuses what nodes refuse.** `fdev website publish/update` and `fdev build` check the archive t
+- **Issue #6569** (2026-12-03): **feat(server): raise web-container metadata limit to 64 KB for post-quantum signatures**
+  *Symptoms*: ## Problem The node refuses to unpack a web-container state whose metadata section is over 1 KB. Post-quantum and hybrid signatures do not fit: ML-DSA-65 is 3,309 B, ML-DSA-87 is 4,627 B, SLH-DSA-128s is 7,856 B, and a hybrid set carries several. A container signed with them could not be served by any node running current code.  ## Approach Raise `MAX_METADATA_SIZE` to 64 KiB. A bound is kept because the check limits allocation from untrusted state. The constant moves to module level with a doc comment giving the signature sizes, and the error message (which said "1kB") now states 64 KiB. Existing containers are unaffected, so this is backward compatible. It needs to reach most of the network before the container v2 rollout.  **Scope: the node side only.** This change lets a node unpack and serve a container with large metadata. It does not by itself make a post-quantum-signed container publishable: the website container contract in this repo (`crates/website-contract`, whose WASM is committed as `crates/fdev/resources/website_contract.wasm`) still caps metadata at 1 KB and its metadata type holds one Ed25519 signature, and River's web container has the same shape. Changing either changes the contract's code hash, so they are replaced in the container v2 work (#6568). This PR ships first so the larger limit has spread through auto-update before any v2 container publishes.  The pack side (`WebApp::from_data` / `from_compressed`, used by fdev) now refuses metadata over the same
 
-- **Issue #6555** (2026-12-03): **fix(put): under-connected relays forward instead of claiming terminus**
-  *Symptoms*: ## Problem  Since #6420, a PUT relay stops (stores, finalizes, answers success) when the chain descended to it and none of its connected peers is strictly closer to the key. A relay with only a handful of connections almost never has a closer neighbour, so a PUT that reaches one stops there, often far from the key. GETs then search near the key and miss the copy, while the PUT reported success.  Field evidence (freenet-weather harness, 124 PUTs with telemetry, 2026-12-01/02): GETs found 86.7% of PUTs whose terminal storer had 8 or fewer connections, against 98.2% at 25 or more. 16 PUTs stopped at hop 1, 13 of them at peers with 1-5 connections, mostly from the gateways (which connect to many fresh joiners). Two PUTs were never found by any GET.  ## Approach  A relay that is under-connected never claims terminus via the stop rule; it forwards to the router's pick (it still stores its copy first, as every hop does). Under-connected means:  - fewer established ring connections than `ceil(min(min_connections, max_connections) / 3)` (9 at the defaults, matching the field split at 8), or - below its readiness threshold (still joining).  The floor is capped by the node's own `max_connections` so a node configured with a small max is judged against what it can hold. This also keeps simulations meaningful: the sim harness gives regular nodes the default `min_connections` of 25 with a max of about 7 (#6546), and a min-only floor made every sim relay under-connected, which silently swit
+- **Issue #6563** (2026-12-03): **Post-quantum: raise the 1 KB web-container metadata limit in the node**
+  *Symptoms*: Part of freenet/freenet-core#6561 (phase 2). Small change with a long lead time.  ## Problem  The node refuses to unpack a web-container state whose metadata is over 1 KB:  ```rust // crates/core/src/server/app_packaging.rs (TryFrom<&[u8]> for WebApp) const MAX_METADATA_SIZE: u64 = 1024; ```  A post-quantum or hybrid signature does not fit. ML-DSA-65 is 3,309 B, ML-DSA-87 is 4,627 B and SLH-DSA-128s is 7,856 B, and a hybrid set carries more than one. A post-quantum-signed web container can therefore not be served by any node running current code, whatever the container contract itself allows.  ## Change  Raise the limit to 64 KB. Keep a bound, because the check exists to limit allocation from untrusted state. Add a unit test that a WebApp with 32 KB of metadata unpacks.  ## Why early  It is backward compatible: existing containers are unaffected. But it must reach most of the network a full upgrade cycle before the container v2 rollout (phase 4/5), so it should go out in the next convenient release.  [AI-assisted - Claude] 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,885 +1773,939 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e426026a` (2026-12-03)
-**Commit Message**: perf(memory): use compact fixed shard counts for DashMap and DashSet (#6553)
+### Incident Patch 1: `f4016678` (2026-12-03)
+**Commit Message**: fix(connect): pair CONNECT ends in one address scope at a public relay (#6378) (#6554)
 
-**File**: `crates/core/src/client_events/user_op_rate_limit.rs` (modified, +2/-2)
+**File**: `.claude/rules/ring.md` (modified, +16/-1)
 ```diff
-@@ -605,12 +605,12 @@ impl UserOpRateLimiter {
-             inner: Arc::new(Inner {
-                 op_rate,
-                 op_burst,
--                op_buckets: Default::default(),
-+                op_buckets: crate::util::compact_decision_dashmap(),
-                 op_slots: AtomicUsize::new(0),
-                 op_sweep: Mutex::new(SweepState::default()),
-                 overflow_op_bucket: OverflowTokenBucket::new(op_burst, op_rate),
-                 export_min_interval_secs,
--                last_export: Default::default(),
-+                last_export: crate::util::compact_decision_dashmap(),
-                 export_slots: AtomicUsize::new(0),
-                 export_sweep: Mutex::new(SweepState::default()),
-                 overflow_last_export: Mutex::new(None),
+@@ -683,11 +683,26 @@ desired_location, so the joiner's targeting takes effect:
+     peers precisely to force this)
+   - a relay that has already forwarded MUST NOT also accept at terminus
+     (the double-accept bug)
++  - address scope (#6378, ScopeFilter), at a relay with a PUBLIC own address
++    (is_non_global_observed_ip classifies): a public joiner is routed only
++    to neighbours seen on public addresses; a joiner seen on a private
++    address is NEVER forwarded (under hairpin NAT its address is the
++    router's, with a port only this relay's flow maps); a private joiner
++    address that an upstream seen on a PUBLIC address filled in is refused
++    before routing. A rejected PRIVATE joiner carries
++    RejectReason::JoinerOutOfScope; a public joiner keeps the topology reason.
++    Exception to "terminus near the target": a PRIVATE joiner makes THIS
++    relay its terminus (accept if should_accept allows, else reject with
++    JoinerOutOfScope); a PUBLIC joiner whose only closer neighbours are
++    private makes it the terminus too: accept if should_accept allows, else
++    route uphill over in-scope neighbours (topology reasons on reject).
++    A relay without a public own address (LAN, loopback, every simulation)
++    applies no scope rule.
+ 
+ WRONG: gateway/early relays accepting regardless of distance to the target.
+ WHY:   the connection lands wherever the request passed through, so the
+        joiner's gap-targeted desired_location is ignored.
+-See: RelayState::step in operations/connect.rs
++See: RelayState::handle_request in operations/connect.rs
+ ```
+ 
+ ## Common Patterns
 ```
 
-**File**: `crates/core/src/client_events/websocket.rs` (modified, +1/-3)
+**File**: `crates/core/src/operations/connect.rs` (modified, +1046/-34)
 ```diff
-@@ -6,8 +6,6 @@ use std::{
-     time::Duration,
- };
+@@ -62,13 +62,30 @@
+ //! request routes uphill, bounded by `uphill_budget`, and a peer farther from the target
+ //! may accept instead.
+ //!
+-//! **Algorithm** (`RelayState::step`):
++//! **Algorithm** (`RelayState::handle_request`):
+ //! 1. First, check if we can forward to a closer peer via `select_next_hop()`
+ //! 2. If we CAN forward: forward. If we are within `NEAR_TERMINUS_DISTANCE` of the target,
+ //!    also accept with a probability that grows as we get closer, if `should_accept()` allows
+ //! 3. If we CAN'T forward (terminus): accept if `should_accept()` allows, otherwise route
+ //!    uphill. A relay that has already forwarded never also accepts at terminus.
+ //!
++//! Address scope (#6378, `ScopeFilter`), applied by every relay that has learned a public
++//! address, home nodes included. A peer such a relay sees on a private address is behind
++//! its own NAT and reaches it through hairpin NAT; the address works from this relay alone.
++//! So the relay:
++//! - forwards (and routes uphill) a public joiner only to neighbours it sees on public
++//!   addresses (`crosses_address_scope`);
++//! - never forwards a joiner it sees on a private address: it accepts it itself if
++//!   `should_accept` allows, otherwise rejects with `JoinerOutOfScope`;
++//! - refuses with `JoinerOutOfScope`, before routing, a private joiner address filled in
++//!   by an upstream relay it sees on a public address (a host on that relay's LAN).
++//!
++//! `JoinerOutOfScope` marks a rejected private joiner only, so telemetry can count the
++//! #6378 case. A public joiner whose only hops the rule removed gets the ordinary
++//! topology reason. "Public address" is this relay's own socket address as the ring
++//! knows it (observed, configured or the listener's), classified by
++//! `is_non_global_observed_ip`.
++//!
+ //! `should_accept()` (`ConnectionManager::should_accept`) applies capacity limits and the
+ //! Kleinberg gap score (see the `topology` module docs):
+ //! - At max_connections → **reject** (except nearest-neighbor lattice edges)
+@@ -331,6 +348,113 @@ pub(crate) const MAX_RELAY_REJECT_RETRIES: usize = 2;
+ /// naturally paced by the joiner's dial timeouts.
+ pub(crate) const MAX_RELAY_CONNECT_FAILED_RETRIES: usize = DEFAULT_UPHILL_BUDGET as usize;
  
--use dashmap::DashMap;
--
- /// Tracks auth tokens that have already been warned about to avoid log spam.
- /// When a client repeatedly tries to use an invalid token (e.g., after node restart),
- /// we only want to log the warning once per token rather than flooding the logs.
-@@ -720,7 +718,7 @@ const PARALLELISM: usize = 256;
- impl WebSocketProxy {
-     pub fn create_router(server_routing: Router) -> (Self, Router) {
-         // Create a default empty origin contracts map
--        let origin_contracts = Arc::new(DashMap::new());
-+        let origin_contracts = Arc::new(crate::util::compact_dashmap());
-         Self::create_router_with_origin_contracts(server_routing, origin_contracts)
-     }
- 
-```
-
-**File**: `crates/core/src/contract/delegate_app_registry.rs` (modified, +2/-2)
-```diff
-@@ -231,12 +231,12 @@ impl AppRegistration {
- /// small (one app, occasionally a few) and we iterate the whole list on every
- /// notification fan-out anyway. Bounded by [`MAX_APPS_PER_DELEGATE`].
- static DELEGATE_APPS: LazyLock<DashMap<DelegateKey, Vec<AppRegistration>>> =
--    LazyLock::new(DashMap::default);
-+    LazyLock::new(crate::util::compact_dashmap);
- 
- /// `client -> number of delegates it is registered with`, for O(1)
- /// per-client cap enforcement without scanning [`DELEGATE_APPS`].
- static CLIENT_REGISTRATION_COUNTS: LazyLock<DashMap<ClientId, usize>> =
--    LazyLock::new(DashMap::default);
-+    LazyLock::new(crate::util::compact_dashmap);
- 
- /// Register `client_id`'s notification channel with `delegate_key`, or replace
- /// its channel if already registered.
-```
-
-**File**: `crates/core/src/contract/executor/runtime/executor_impl.rs` (modified, +3/-2)
-```diff
-@@ -192,8 +192,9 @@ where
-                 // interest heartbeat). Bounded; past the bound it keeps warning
-                 // rather than going quiet.
-                 const REPORTED_CAP: usize = 4096;
--                static REPORTED: std::sync::LazyLock<dashmap::DashSet<ContractInstanceId>> =
--                    std::sync::LazyLock::new(dashmap::DashSet::new);
-+                static REPORTED: std::sync::LazyLock<
-+                    crate::util::CompactDashSet<ContractInstanceId>,
-+                > = std::sync::LazyLock::new(crate::util::CompactDashSet::new);
-                 let first_report = REPORTED.len() >= REPORTED_CAP || REPORTED.insert(*key.id());
-                 if first_report {
-                     tracing::warn!(
-```
-
-**File**: `crates/core/src/contract/executor/runtime/pool.rs` (modified, +3/-3)
-```diff
-@@ -709,9 +709,9 @@ impl RuntimePool {
- 
-         // Create shared notification storage BEFORE creating executors
-         // so we can pass references to each executor
--        let shared_notifications: SharedNotifications = Arc::new(DashMap::new());
--        let shared_summaries: SharedSummaries = Arc::new(DashMap::new());
--        let shared_client_counts: SharedClientCounts = Arc::new(DashMap::new());
-+        let shared_notifications: SharedNotifications = Arc::new(crate::util::compact_dashmap());
-+        let shared_summaries: SharedSummaries = Arc::new(crate::util::compact_dashmap());
-+        let shared_client_counts: SharedClientCounts = Arc::new(crate::util::compact_dashmap());
- 
-         // Create delegate notification channel for subscription delivery
-         let (delegate_notification_tx, delegate_notification_rx) =
-```
-
-**File**: `crates/core/src/contract/governance.rs` (modified, +1/-1)
-```diff
-@@ -538,7 +538,7 @@ impl GovernanceManager {
-         time_source: Arc<dyn TimeSource + Send + Sync>,
-     ) -> Self {
-         Self {
--            scores: DashMap::new(),
-+            scores: crate::util::compact_dashmap(),
-             config,
-             time_source,
-             latest_tick: parking_lot::RwLock::new(None),
-```
-
-**File**: `crates/core/src/contract/related_fetch.rs` (modified, +4/-3)
-```diff
-@@ -110,7 +110,7 @@ impl Default for RelatedFetches {
-     fn default() -> Self {
-         Self {
-             counts: parking_lot::Mutex::new(Counts::default()),
--            flights: DashMap::new(),
-+            flights: crate::util::compact_dashmap(),
-             refused: Default::default(),
-         }
-     }
-@@ -420,8 +420,9 @@ pub(crate) fn outcome_state(
- /// peer can serve them. Keyed by related contract id, so simulations that use
- /// distinct ids do not interfere in one process.
- #[cfg(any(test, feature = "testing"))]
--pub(crate) static FAILING_FETCHES: std::sync::LazyLock<dashmap::DashSet<ContractInstanceId>> =
--    std::sync::LazyLock::new(dashmap::DashSet::new);
-+pub(crate) static FAILING_FETCHES: std::sync::LazyLock<
-+    crate::util::CompactDashSet<ContractInstanceId>,
-+> = std::sync::LazyLock::new(crate::util::CompactDashSet::new);
- 
- /// Test seam: stands in for the sub-operation GET of [`run_get`].
- #[cfg(test)]
-```
-
-**File**: `crates/core/src/contract/user_input.rs` (modified, +1/-1)
-```diff
-@@ -158,7 +158,7 @@ static PROMPT_ADMISSION: std::sync::Mutex<()> = std::sync::Mutex::new(());
- /// Get or initialize the global pending prompts registry.
- pub(crate) fn pending_prompts() -> PendingPrompts {
-     PENDING_PROMPTS
--        .get_or_init(|| Arc::new(DashMap::new()))
-+        .get_or_init(|| Arc::new(crate::util::compact_dashmap()))
-         .clone()
- }
- 
-```
-
----
-
-### Incident Patch 2: `e2dd419f` (2026-12-03)
-**Commit Message**: fix(server): admit web archives up to 16384 entries; fdev refuses over-limit sites (#6557)
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +6/-1)
-```diff
-@@ -3224,7 +3224,12 @@ mod tests {
-             ),
-             (
-                 "TAR_ENTRY_OVERHEAD_BYTES",
--                "per-entry allowance used to derive the web-app decompressed-stream cap",
-+                "per-entry allowance used to derive the web-app decompressed-stream cap and \
-+                 charged per entry by the on-disk webapp cache; not resident memory",
-+            ),
-+            (
-+                "MAX_ARCHIVE_PATH_BYTES",
-+                "per-entry path-length limit in a web-app archive, not a memory budget",
-             ),
-             (
-                 "MAX_DECOMPRESSED_STREAM_BYTES",
-```
-
-**File**: `crates/core/src/lib.rs` (modified, +10/-0)
-```diff
-@@ -459,6 +459,16 @@ pub mod dev_tool {
-     /// before sending a PUT (#4653).
-     pub use wasm_runtime::MAX_STATE_SIZE as MAX_CONTRACT_STATE_SIZE;
- 
-+    /// A node's limits on unpacking a website's archive, re-exported so
-+    /// `fdev website publish` refuses a site every node would refuse (#6551).
-+    pub use crate::server::app_packaging::{
-+        MAX_ARCHIVE_ENTRIES as MAX_WEBSITE_ENTRIES,
-+        MAX_ARCHIVE_PATH_BYTES as MAX_WEBSITE_PATH_BYTES,
-+        MAX_ARCHIVE_PATH_DEPTH as MAX_WEBSITE_PATH_DEPTH,
-+        MAX_UNPACKED_FILE_BYTES as MAX_WEBSITE_FILE_BYTES,
-+        MAX_UNPACKED_TOTAL_BYTES as MAX_WEBSITE_UNPACKED_BYTES,
++/// Whether forwarding a CONNECT for a joiner at `joiner` to `candidate` would
++/// put the two in different address scopes, as seen by a relay at `own` (#6378).
++///
++/// A relay fills in the joiner's address from the packet source, and the
++/// acceptor's address the same way on the way back, so the two ends learn each
++/// other's addresses as the relays next to them see them. When a relay has a
++/// public address but sees a peer on a non-global one (RFC 1918, loopback,
++/// link-local, ULA, CGNAT; see [`crate::ring::is_non_global_observed_ip`]),
++/// that peer sits behind the relay's own NAT and reaches it through hairpin
++/// NAT, so the address works from the relay alone. A peer on the public
++/// internet given it punches toward a private address of its own network and
++/// the connection never forms: every handshake attempt goes unanswered
++/// (`max connection attempts reached`, `failed_sends=0`). A peer behind the
++/// same home router as a gateway could join through that gateway only by the
++/// gateway accepting it itself, and the gateway could not offer it to anyone
++/// as an acceptor.
++///
++/// So a relay with a public address pairs only same-scope ends: a public
++/// joiner goes only to public neighbours. A non-global joiner is not
++/// forwarded at all (see [`ScopeFilter`]), so this function decides only the
++/// public-joiner case in practice. A relay whose own address is not public (an
++/// all-LAN or loopback network, every simulation) applies no rule, and neither
++/// does one missing any of the three addresses.
++///
++/// The rule applies to every hop, not only acceptors: a relay cannot tell
++/// whether a neighbour will accept or forward, and a neighbour that accepts is
++/// reported to the joiner at the address this relay sees it at. A neighbour
++/// reachable only on a private address is therefore not used as a hop for a
++/// public joiner even when it would have forwarded on to a public acceptor.
++fn crosses_address_scope(
++    own: Option<SocketAddr>,
++    joiner: Option<SocketAddr>,
++    candidate: Option<SocketAddr>,
++) -> bool {
++    use crate::ring::is_non_global_observed_ip;
++    let (Some(own), Some(joiner), Some(candidate)) = (own, joiner, candidate) else {
++        return false;
 +    };
-+
-     // Re-export simulation types for test infrastructure
-     pub use crate::simulation::{
-         FaultConfig, FaultConfigBuilder, Partition, QuicDatagramCut, QuicDatagramDrop,
-```
-
-**File**: `crates/core/src/server/app_packaging.rs` (modified, +280/-31)
-```diff
-@@ -1,5 +1,6 @@
- //! Helper functions and types for dealing with HTTP client API compatible contracts.
- use std::{
-+    collections::HashSet,
-     io::{Cursor, Read},
-     path::{Path, PathBuf},
- };
-@@ -116,27 +117,78 @@ const MAX_WEB_SIZE: u64 = 1024 * 1024 * 100;
- /// compressed state a node stores (`MAX_STATE_SIZE`, 50 MiB), so a legitimate
- /// site has headroom while a decompression bomb is still cut off at a fixed,
- /// small multiple of what the network will carry.
--pub(crate) const MAX_UNPACKED_TOTAL_BYTES: u64 = 256 * 1024 * 1024;
-+pub const MAX_UNPACKED_TOTAL_BYTES: u64 = 256 * 1024 * 1024;
- 
- // Headroom over the measured site (53,046,895 bytes unpacked): at least 4x.
- const _: () = assert!(MAX_UNPACKED_TOTAL_BYTES >= 4 * 53_046_895);
- 
- /// Largest single file in a web archive: about 7x the largest file measured
- /// (18.3 MB, a 2026-11 mp3), and half the total bound.
--pub(crate) const MAX_UNPACKED_FILE_BYTES: u64 = 128 * 1024 * 1024;
-+pub const MAX_UNPACKED_FILE_BYTES: u64 = 128 * 1024 * 1024;
- 
--/// Most entries (files plus directories) in a web archive. Real apps have tens
--/// to a few hundred.
--pub(crate) const MAX_ARCHIVE_ENTRIES: usize = 4096;
-+/// Most entries (files plus directories, the archive's root included) in a web
-+/// archive. Folders unpack creates for an entry's path count as entries too,
-+/// so this bounds everything unpack creates. (An archive listing a folder
-+/// after a file inside it has that folder counted twice; archives list
-+/// parents first, as `tar` and `fdev` write them.)
-+///
-+/// Sizing: bundled apps have tens to a few hundred entries, but static sites
-+/// with one file per page have thousands. The site at contract
-+/// `GEt5QiY4GqeZXQeFjsH18R9vSnoU5efpqwHBf3HT2jZ5`, measured on 2026-12-03, has
-+/// 4148 entries (4147 HTML pages plus the root), 23.6 MB unpacked, largest file
-+/// 84 KB; the previous 4096 refused it (#6551). 16384 is about 4x that site.
-+///
-+/// What it bounds: files created (inodes) and per-file work in one unpack, and
-+/// the per-entry share of [`MAX_DECOMPRESSED_STREAM_BYTES`]. The webapp cache
-+/// charges every cached entry [`TAR_ENTRY_OVERHEAD_BYTES`] on top of its bytes,
-+/// so a const assert in `path_handlers` keeps one maximal archive within the
-+/// cache budget counting entries as well as bytes.
-+pub const MAX_ARCHIVE_ENTRIES: usize = 16384;
-+
-+// Headroom over the measured site (4148 entries): at least 3x.
-+const _: () = assert!(MAX_ARCHIVE_ENTRIES >= 3 * 4148);
-+
-+/// Most components an entry's path may have (its file name included), so at
-+/// most this many minus one folders above it. Real sites nest a handful of
-+/// levels; this bounds the folders one entry can require and the per-entry
-+/// path walk.
-+pub const MAX_ARCHIVE_PATH_DEPTH: usize = 64;
-+
-+/// Longest entry path, in bytes, a web archive may contain. Checked before
-+/// unpack copies or splits the path, so the per-entry path work stays small.
-+/// Matches the common `PATH_MAX`; real site paths are far shorter.
-+pub const MAX_ARCHIVE_PATH_BYTES: usize = 4096;
-+
-+/// Raised inside [`extract_entry_safely`] when creating the folders on an
-+/// entry's path would take the archive past [`MAX_ARCHIVE_ENTRIES`].
-+#[derive(Debug)]
-+struct EntryBudgetSpent;
-+
-+impl std::fmt::Display for EntryBudgetSpent {
-+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+        f.write_str("web archive entry limit reached while creating folders")
++    if is_non_global_observed_ip(&own.ip()) {
++        return false;
 +    }
++    is_non_global_observed_ip(&joiner.ip()) != is_non_global_observed_ip(&candidate.ip())
 +}
 +
-+impl std::error::Error for EntryBudgetSpent {}
-+
-+fn too_many_entries() -> WebContractError {
-+    WebContractError::Refused(format!(
-+        "the website has more than {MAX_ARCHIVE_ENTRIES} files and folders, over this \
-+         node's limit for one website."
-+    ))
-+}
- 
- /// Per-entry allowance for tar headers, extension records and padding when
--/// bounding the raw decompressed stream.
--const TAR_ENTRY_OVERHEAD_BYTES: u64 = 4096;
-+/// bounding the raw decompressed stream. The webapp cache charges each cached
-+/// file and folder the same fixed amount.
-+pub(crate) const TAR_ENTRY_OVERHEAD_BYTES: u64 = 4096;
- 
- /// Most decompressed bytes read from the xz stream, headers and padding
- /// included. Backstops the per-entry checks: whatever the tar headers claim,
--/// the decoder is never asked for more than this.
--const MAX_DECOMPRESSED_STREAM_BYTES: u64 =
-+/// the decoder is never asked for more than this. 256 MiB + 16384 x 4 KiB =
-+/// 320 MiB.
-+pub(crate) const MAX_DECOMPRESSED_STREAM_BYTES: u64 =
-     MAX_UNPACKED_TOTAL_BYTES + MAX_ARCHIVE_ENTRIES as u64 * TAR_ENTRY_OVERHEAD_BYTES;
- 
- /// Upper bound on liblzma decoder memory (including the LZMA2 dictionary)
-@@ -296,6 +348,10 @@ impl WebApp {
-             std::fs::symlink_metadata(dst),
-             Err(e) if e.kind() == std::io::ErrorKind::NotFound
-         );
-+        // Mirrors `created` for O(1) membership: a flat site of
-+        // `MAX_ARCHIVE_ENTRIES` files would otherwise scan the list once per
-+        // entry.
-+        let mut created_set:
++/// The address-scope rule (#6378) for one relay decision, handed to hop
++/// selection so that out-of-scope neighbours never enter the candidate pool
++/// (and so never take part in scoring or the low-score filter).
++pub(crate) struct ScopeFilter {
++    own: Option<SocketAddr>,
++    joiner:
 ```
 
-**File**: `crates/core/src/server/path_handlers.rs` (modified, +45/-15)
+**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +4/-3)
 ```diff
-@@ -415,8 +415,9 @@ fn try_acquire_cache_lock(
- // Webapp cache size bound (LRU)
- // =============================================================================
- 
--/// Total on-disk size the extracted webapp cache may occupy before the
--/// least-recently-used entries are evicted.
-+/// Total charged size (file bytes plus a per-entry allowance, see `dir_size`)
-+/// the extracted webapp cache may occupy before the least-recently-used entries
-+/// are evicted.
+@@ -1961,10 +1961,11 @@ async fn drive_relay_connect(
+         // Pass the SPECIFIC cause, never a constant: the rejection log lines
+         // are `debug!` (#5335) and `release_max_level_info` compiles them out
+         // of release builds, so this event's reason string is the only thing
+-        // distinguishing the four causes in production: "no uphill peers
++        // distinguishing the causes in production: "no uphill peers
+         // available" (connectivity), "uphill budget exhausted" (the uphill
+-        // amplification bound), "TTL exhausted" (reach), and "relay retry limit
+-        // reached" (the per-relay backtracking cap, #6512). See
++        // amplification bound), "TTL exhausted" (reach), "relay retry limit
++        // reached" (the per-relay backtracking cap, #6512), and "joiner
++        // address out of relay scope" (the address-scope rule, #6378). See
+         // `RejectReason::as_event_reason`, which owns those strings.
+         if let Some(event) = NetEventLog::connect_rejected(
+             &incoming_tx,
+```
+
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +1/-1)
+```diff
+@@ -2885,7 +2885,7 @@ async fn run_relay_put<CB>(
+ /// authoritative replica) far from where greedy GETs will look.
  ///
- /// The cache is a pure, recomputable artifact — an unpacked web archive that
- /// `unpack_if_stale` re-extracts whenever the contract state hash changes — so
-@@ -427,9 +428,11 @@ fn try_acquire_cache_lock(
- /// (measured: 325 MB / 61 entries on one peer, 1.2 GB / 82 entries on another,
- /// with entries up to six months untouched).
- ///
--/// The budget must hold one maximal archive (`MAX_UNPACKED_TOTAL_BYTES`, 256
--/// MiB, sized to admit a measured 53 MB media-heavy site with headroom), so it
--/// is 512 MiB. A typical unpacked webapp is a few hundred KB to a few MB, so
-+/// Sizes are charged, not raw: each file's bytes plus a per-entry allowance
-+/// for every file and folder (see `dir_size`). The budget must hold one maximal
-+/// archive (`MAX_UNPACKED_TOTAL_BYTES`, 256 MiB, sized to admit a measured 53
-+/// MB media-heavy site with headroom, plus 4 KiB for each of up to 16384
-+/// entries: 320 MiB), so it is 512 MiB. A typical unpacked webapp is a few hundred KB to a few MB, so
- /// the budget still keeps the last dozens of distinct webapps the user browsed
- /// while cutting about 60% of the worst observed footprint (1.2 GB).
- /// This LRU cap is the only thing that bounds these bytes. Since #5007
-@@ -441,15 +444,20 @@ const WEBAPP_CACHE_MAX_BYTES: u64 = 512 * 1024 * 1024;
- 
- // One archive must fit the budget on its own: the sweep never evicts the entry
- // that triggered it (`in_use`), so an entry larger than the budget would stay
--// over it. The unpack limits guarantee that cannot happen.
--const _: () = assert!(super::app_packaging::MAX_UNPACKED_TOTAL_BYTES < WEBAPP_CACHE_MAX_BYTES);
-+// over it. The unpack limits guarantee that cannot happen. `dir_size` charges
-+// every file and folder `TAR_ENTRY_OVERHEAD_BYTES` on top of its bytes, and
-+// unpack counts every folder it creates as an entry, so the most one archive
-+// can be charged is its byte limit plus that allowance per entry:
-+// `MAX_DECOMPRESSED_STREAM_BYTES`, 320 MiB.
-+const _: () = assert!(super::app_packaging::MAX_DECOMPRESSED_STREAM_BYTES < WEBAPP_CACHE_MAX_BYTES);
- 
- /// Most archives this node unpacks to disk at once.
- ///
- /// `unpack_if_stale` holds only a per-contract lock, so without this bound N
- /// different contracts could each write up to `MAX_UNPACKED_TOTAL_BYTES` before
- /// the cache sweep runs. Worst-case transient disk is
--/// `MAX_CONCURRENT_UNPACKS * MAX_UNPACKED_TOTAL_BYTES` = 4 x 256 MiB = 1 GiB,
-+/// `MAX_CONCURRENT_UNPACKS * MAX_DECOMPRESSED_STREAM_BYTES` = 4 x 320 MiB
-+/// (bytes plus a block per entry) = 1.25 GiB,
- /// which exceeds [`WEBAPP_CACHE_MAX_BYTES`] until the sweep catches up. Further
- /// unpacks queue for a permit rather than being refused.
- const MAX_CONCURRENT_UNPACKS: usize = 4;
-@@ -816,11 +824,15 @@ async fn note_cache_access(cache: &WebappCache, instance_id: ContractInstanceId)
-     }
- }
- 
--/// Recursively sum the size of every regular file under `dir`. Unreadable
--/// entries contribute 0 rather than erroring: an under-count only means the
--/// sweep evicts less than it could, which is the safe direction for a cache
--/// whose deletion is the destructive operation.
-+/// Recursively sum the size of every regular file under `dir`, plus
-+/// [`TAR_ENTRY_OVERHEAD_BYTES`](super::app_packaging::TAR_ENTRY_OVERHEAD_BYTES)
-+/// for every file and folder: a file occupies an inode and at least one block
-+/// whatever its length, so every entry is charged a fixed allowance.
-+/// Unreadable entries contribute 0 rather than erroring: an under-count only
-+/// means the sweep evicts less than it could, which is the safe direction for a
-+/// cache whose deletion is the destructive operation.
- fn dir_size(dir: &Path) -> u64 {
-+    use super::app_packaging::TAR_ENTRY_OVERHEAD_BYTES as ENTRY_CHARGE;
-     let mut total: u64 = 0;
-     let mut stack = vec![dir.to_path_buf()];
-     while let Some(path) = stack.pop() {
-@@ -832,10 +844,11 @@ fn dir_size(dir: &Path) -> u64 {
-                 continue;
-             };
-             if file_type.is_dir() {
-+                total = total.saturating_add(ENTRY_CHARGE);
-                 stack.push(entry.path());
-             } else if file_type.is_file() {
-                 if let Ok(meta) = entry.metadata() {
--                    total = total.saturating_add(meta.len());
-+                    total = total.saturating_add(meta.len().saturating_add(ENTRY_CHARGE));
-                 }
-             }
-         }
-@@ -3115,7 +3128,7 @@ mod tests {
-     // ======================================================================
-```
-
-**File**: `crates/fdev/src/build.rs` (modified, +5/-0)
-```diff
-@@ -304,6 +304,8 @@ mod contract {
-         };
- 
-         let mut archive: Builder<Cursor<Vec<u8>>> = Builder::new(Cursor::new(Vec::new()));
-+        // Nodes refuse GNU sparse entries; store every file whole.
-+        archive.sparse(false);
-         println!("Bundling webapp contract state");
-         match &web_config.lang {
-             Some(SupportedWebLangs::Typescript) => {
-@@ -431,6 +433,9 @@ mod contract {
-             if !found_entry {
-                 anyhow::bail!("didn't find entry point `index.html` in package");
-             } else {
-+                // Refuse a bundle every node would refuse to unpack (#6551).
-+                archive.finish()?;
-+                crate::website::ensure_within_unpack_limits(archive.get_ref().get_ref(), cwd)?;
-                 let state = WebApp::from_data(metadata, archive)?;
-                 let packed = state.pack()?;
-                 output_artifact(&config.contract.output_dir, &packed, cwd)?;
-```
-
-**File**: `crates/fdev/src/website.rs` (modified, +369/-5)
-```diff
-@@ -8,7 +8,10 @@ use anyhow::Context;
- use ciborium::ser::into_writer;
- use clap::Subcommand;
- use ed25519_dalek::{Signature, Signer, SigningKey, VerifyingKey};
--use freenet::dev_tool::MAX_CONTRACT_STATE_SIZE;
-+use freenet::dev_tool::{
-+    MAX_CONTRACT_STATE_SIZE, MAX_WEBSITE_ENTRIES, MAX_WEBSITE_FILE_BYTES, MAX_WEBSITE_PATH_BYTES,
-+    MAX_WEBSITE_PATH_DEPTH, MAX_WEBSITE_UNPACKED_BYTES,
-+};
- use freenet::server::WebApp;
- use freenet_stdlib::client_api::{ContractRequest, ContractResponse, HostResponse};
- use freenet_stdlib::prelude::*;
-@@ -125,14 +128,31 @@ fn compress_directory(dir: &Path) -> anyhow::Result<Vec<u8>> {
-         );
-     }
- 
-+    // The archive is built in memory, so check file sizes from metadata first:
-+    // a site with a file over the node's limit is refused without reading it.
-+    check_unpack_limits(&prescan_sizes(dir), dir)?;
-+
-     // Create tar archive
-     let mut tar_buf = Vec::new();
-     {
-         let mut tar = tar::Builder::new(&mut tar_buf);
-+        // Nodes refuse GNU sparse entries, which the builder emits by default
-+        // for files with holes; store every file whole.
-+        tar.sparse(false);
-         tar.append_dir_all(".", dir)
-             .with_context(|| format!("Failed to create tar archive from {}", dir.display()))?;
-         tar.finish()?;
-     }
-+    let stats = ensure_within_unpack_limits(&tar_buf, dir)?;
-+    if stats.entries > PREVIOUS_NODE_MAX_ENTRIES {
-+        eprintln!(
-+            "Warning: this website has {} files and folders. Nodes from releases before \
-+             the {MAX_WEBSITE_ENTRIES} limit refuse websites with more than \
-+             {PREVIOUS_NODE_MAX_ENTRIES}, so visitors on older nodes cannot open it until \
-+             they update.",
-+            stats.entries
-+        );
-+    }
- 
-     // Compress with xz
-     let mut xz_buf = Vec::new();
-@@ -151,6 +171,170 @@ fn compress_directory(dir: &Path) -> anyhow::Result<Vec<u8>> {
-     Ok(xz_buf)
- }
- 
-+/// Refuse a site that every node would refuse to unpack.
-+///
-+/// Nodes cap a website archive's entries (files and folders, root included),
-+/// its total unpacked bytes, its largest file and how deep its paths nest, and
-+/// accept only regular files and folders (`freenet::server`'s `app_packaging`
-+/// limits). Publishing a site over any of them succeeds, and then every
-+/// visitor's node refuses to open it, so the author would find out only from
-+/// visitors (#6551). This reads the archive that will be published, so it
-+/// counts the entries a node counts. (A node also caps the raw decompressed
-+/// stream, headers included, at a bound these limits keep a normal site far
-+/// below; that one is not re-checked here.)
-+pub(crate) fn ensure_within_unpack_limits(
-+    tar_bytes: &[u8],
-+    dir: &Path,
-+) -> anyhow::Result<ArchiveStats> {
-+    let stats = archive_stats(tar_bytes)?;
-+    check_unpack_limits(&stats, dir)?;
-+    Ok(stats)
-+}
-+
-+/// The entry limit of nodes released before it was raised to
-+/// `MAX_WEBSITE_ENTRIES` (#6551). A site between the two publishes, with a
-+/// warning, since those nodes cannot open it until they update.
-+const PREVIOUS_NODE_MAX_ENTRIES: usize = 4096;
-+
-+/// File sizes under `dir` from metadata, before anything is read. Symlinks
-+/// are followed, as the archive builder follows them.
-+fn prescan_sizes(dir: &Path) -> ArchiveStats {
-+    let mut stats = ArchiveStats::default();
-+    for path in walkdir(dir).unwrap_or_default() {
-+        if let Ok(meta) = fs::metadata(&path) {
-+            let size = meta.len();
-+            stats.total = stats.total.saturating_add(size);
-+            if stats.largest.as_ref().is_none_or(|(l, _)| size > *l) {
-+                let shown = path.strip_prefix(dir).unwrap_or(&path).to_path_buf();
-+                stats.largest = Some((size, shown));
-+            }
-+        }
-+    }
-+    stats
-+}
-+
-+/// What the node's unpack limits look at, read from a tar archive.
-+#[derive(Debug, Default)]
-+pub(crate) struct ArchiveStats {
-+    entries: usize,
-+    longest_path: Option<(usize, PathBuf)>,
-+    total: u64,
-+    largest: Option<(u64, PathBuf)>,
-+    deepest: Option<(usize, PathBuf)>,
-+    unsupported: Option<(PathBuf, tar::EntryType)>,
-+}
-+
-+fn archive_stats(tar_bytes: &[u8]) -> anyhow::Result<ArchiveStats> {
-+    let mut stats = ArchiveStats::default();
-+    for entry in tar::Archive::new(tar_bytes).entries()? {
-+        let entry = entry?;
-+        stats.entries += 1;
-+        let path_len = entry.path_bytes().len();
-+        let path = entry.path()?.into_owned();
-+        if stats
-+            .longest_path
-+            .as_ref()
-+            .is_none_or(|(l, _)| path_len > *l)
-+        {
-+            stats.longest_path = Some((path_len, path.clone()));
-+        }
-+        let entry_type = entry.header().entry_type();
-+        let depth = path
-+            .components()
-+            .filter(|c| matches!(c, std::path::Component::Normal(_)))
-+            .count();
-+        if stats.deepest.as_ref().is_none_or(|(d, _
-```
-
----
-
-### Incident Patch 3: `8ae1ab97` (2026-12-03)
-**Commit Message**: fix(put): under-connected relays forward instead of claiming terminus (#6555)
-
-**File**: `.config/nextest.toml` (modified, +5/-4)
-```diff
-@@ -52,13 +52,14 @@ retries = 0
- filter = "test(lattice_probe_does_not_grow_degree_with_uptime)"
- slow-timeout = { period = "300s", terminate-after = 2 }
- 
--# PUT stop rule: two 24-node simulations that each move a 1.2 MB streamed state
--# (about 4 minutes in total locally, so close to the default 240s cap and over it
--# on a slower runner).
-+# PUT stop rule: 24-node simulations that each move a streamed state (the
-+# first test two 1.2 MB runs, taking about 4 minutes locally; the
-+# under-connected-relay test, three runs taking 4 to 7.5 minutes locally. Both
-+# are close to or over the default 240s cap on a slower runner).
- # retries = 0: a deterministic simulation, and three attempts would use most of
- # the Simulation job.
- [[profile.ci.overrides]]
--filter = "test(test_streamed_put_continues_while_a_closer_peer_exists)"
-+filter = "test(test_streamed_put_continues_while_a_closer_peer_exists) | test(test_streamed_put_does_not_stop_at_an_under_connected_relay)"
- slow-timeout = { period = "300s", terminate-after = 3 }
- retries = 0
- 
-```
-
-**File**: `crates/core/src/lib.rs` (modified, +6/-0)
-```diff
-@@ -347,6 +347,12 @@ pub mod dev_tool {
-     #[cfg(any(test, feature = "testing"))]
-     pub use ring::{set_nn_lattice_enabled, set_nn_lattice_force_active};
- 
-+    // Test hook: PUT relays whose stop rule fired but which were
-+    // under-connected and forwarded instead, counted on the calling thread
-+    // (the process-wide total is shared with every concurrent simulation).
-+    #[cfg(any(test, feature = "testing"))]
-+    pub use crate::operations::relay_admission::put_underconnected_forward_total_this_thread;
-+
-     // Test hook: connection identity decisions since process start, by kind
-     // (labels as in the `conn_identity_*` telemetry). Never reset.
-     #[cfg(any(test, feature = "testing"))]
-```
-
-**File**: `crates/core/src/node/testing_impl.rs` (modified, +32/-0)
-```diff
-@@ -2534,6 +2534,38 @@ impl SimNetwork {
-         self
-     }
- 
-+    /// Gives the node `label` its own connection limits, leaving the rest of
-+    /// the network at the network-wide values. Capping `max` makes a node
-+    /// sparse; it does not by itself make it under-connected for PUT purposes,
-+    /// since that floor derives from `min(min, max)` (see
-+    /// [`Self::with_node_relay_ready_connections`] for that). Call before the
-+    /// simulation starts.
-+    #[cfg(any(test, feature = "testing"))]
-+    pub fn with_node_connection_limits(
-+        &mut self,
-+        label: &NodeLabel,
-+        min: usize,
-+        max: usize,
-+    ) -> &mut Self {
-+        let config = self.node_config_mut(label);
-+        config.min_number_of_connections(min);
-+        config.max_number_of_connections(max);
-+        self
-+    }
-+
-+    /// Gives the node `label` its own readiness threshold
-+    /// (`relay_ready_connections`), leaving the rest of the network at the sim
-+    /// default of 0 (gate disabled). A node whose threshold is above the
-+    /// connections it can reach (its `max_connections`) stays "still joining"
-+    /// for good, which is what makes a PUT relay under-connected through the
-+    /// production decision (`put_is_underconnected`). Call before the
-+    /// simulation starts.
-+    #[cfg(any(test, feature = "testing"))]
-+    pub fn with_node_relay_ready_connections(&mut self, label: &NodeLabel, n: usize) -> &mut Self {
-+        self.node_config_mut(label).relay_ready_connections(Some(n));
-+        self
-+    }
-+
-     /// As [`Self::with_native_connect`], for the node `label` only.
-     #[cfg(any(test, feature = "testing"))]
-     pub fn with_node_native_connect(&mut self, label: &NodeLabel, percent: u8) -> &mut Self {
-```
-
-**File**: `crates/core/src/operations.rs` (modified, +20/-0)
-```diff
-@@ -2500,6 +2500,26 @@ mod routing_dataset_call_site_pins {
-         let resolve = fn_body(&production, "resolve");
-         assert!(resolve.contains("put_routing_should_terminate("));
-         assert!(resolve.contains("selection.overridden"));
-+        // An under-connected relay never claims terminus, and the suppression
-+        // is produced here, at the decision.
-+        assert!(resolve.contains("stop&&!self.under_connected"));
-+        assert!(resolve.contains("stop_suppressed:stop&&self.under_connected"));
-+        // Only the two real drivers count it; the probes mirror the routing
-+        // without recording.
-+        for driver in ["drive_relay_put", "drive_relay_put_streaming"] {
-+            let body = fn_body(&production, driver);
-+            assert!(
-+                body.contains("hop.stop_suppressed")
-+                    && body.contains("record_put_underconnected_forward()"),
-+                "{driver}: must count a suppressed stop"
-+            );
-+        }
-+        for driver in ["drive_relay_probe", "drive_relay_probe_reconcile"] {
-+            assert!(
-+                !fn_body(&production, driver).contains("record_put_underconnected_forward"),
-+                "{driver}: the probes must not count"
-+            );
-+        }
-         let ring = fn_body(&production_ring(), "descended_closest_potentially_hosting");
-         assert!(ring.contains("strictly_closer_candidates("));
-         assert!(ring.contains("log.record("));
-```
-
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +195/-10)
-```diff
-@@ -2981,6 +2981,25 @@ async fn run_relay_put<CB>(
- /// The guard only fires when all three locations are known; a node with
- /// no location (pre-join / unknown addr) or an unresolvable upstream
- /// cannot reason about "closer", so it falls back to forward-always.
-+///
-+/// # Under-connected relays never claim terminus via the stop rule
-+///
-+/// "No connected peer is strictly closer" is only evidence about the network
-+/// when the relay has enough neighbours for it to be. A relay with a handful
-+/// of connections (or one still joining) almost never has a closer neighbour,
-+/// so it stopped wherever it was: weather-harness PUTs (n=124, 2026-12-01..02)
-+/// ending at peers with <= 8 connections were found by later GETs 86.7% of the
-+/// time, against 98.2% at 25+. `PutHopCtx::resolve` therefore applies this
-+/// predicate and then suppresses the stop for an under-connected relay
-+/// (`ConnectionManager::is_underconnected_for_put_terminus`): it forwards to
-+/// the router's pick. The skip list and HTL still bound the chain. This
-+/// function stays the pure geometric rule.
-+///
-+/// Small networks: with fewer than about `ceil(min(min_connections,
-+/// max_connections) / 3) + 1` peers every relay is under-connected, so the
-+/// stop rule never fires there. Each hop still stores before forwarding, so
-+/// the node closest to the key keeps its copy; the chain runs until HTL or the
-+/// skip list ends it. That costs extra copies and latency, not findability.
- fn put_routing_should_terminate(
-     upstream_loc: Option<Location>,
-     own_loc: Option<Location>,
-@@ -3028,6 +3047,11 @@ struct PutHopCtx {
-     target: Location,
-     /// `Some(own location)` when the chain descended to this node.
-     descended_own: Option<Location>,
-+    /// This relay has too few established connections (or is still joining)
-+    /// for the stop rule to mean anything: it never claims terminus via the
-+    /// stop rule. See
-+    /// `ConnectionManager::is_underconnected_for_put_terminus`.
-+    under_connected: bool,
- }
- 
- impl PutHopCtx {
-@@ -3053,6 +3077,10 @@ impl PutHopCtx {
-             own_loc,
-             target,
-             descended_own: put_descended_own_loc(upstream_loc, own_loc, target),
-+            under_connected: op_manager
-+                .ring
-+                .connection_manager
-+                .is_underconnected_for_put_terminus(),
-         }
-     }
- 
-@@ -3068,13 +3096,18 @@ impl PutHopCtx {
-                 (Some(own), loc @ Some(_)) => is_strictly_closer(loc, own, self.target),
-                 _ => true,
-             };
-+        let stop = put_routing_should_terminate(
-+            self.upstream_loc,
-+            self.own_loc,
-+            self.target,
-+            closer_peer_exists,
-+        );
-         PutNextHop {
--            terminate: put_routing_should_terminate(
--                self.upstream_loc,
--                self.own_loc,
--                self.target,
--                closer_peer_exists,
--            ),
-+            // An under-connected relay forwards to the router's pick instead of
-+            // claiming terminus: with a handful of neighbours "none is closer"
-+            // is not evidence that the chain reached the key's neighbourhood.
-+            terminate: stop && !self.under_connected,
-+            stop_suppressed: stop && self.under_connected,
-             overridden: selection.overridden,
-             peer: selection.peer,
-             upstream_loc: self.upstream_loc,
-@@ -3091,13 +3124,26 @@ struct PutNextHop {
-     /// that non-streaming PUTs still send.
-     peer: PeerKeyLocation,
-     terminate: bool,
-+    /// The stop rule fired but this relay is under-connected, so it forwards
-+    /// (counted as `put_underconnected_forward_total` by the real drivers).
-+    stop_suppressed: bool,
-     /// The router's unrestricted pick was replaced by a strictly-closer peer.
-     overridden: bool,
-     upstream_loc: Option<Location>,
-     own_loc: Option<Location>,
-     next_hop_loc: Option<Location>,
- }
- 
-+impl PutNextHop {
-+    /// The relay forwarded to a peer where the old stop rule would have
-+    /// stopped with success (a strictly-closer override, or a suppressed
-+    /// under-connected stop), so a non-overload error from that peer must not
-+    /// fail a PUT the old rule would have answered with success.
-+    fn finalizes_locally_on_other_error(&self) -> bool {
-+        self.overridden || self.stop_suppressed
-+    }
-+}
-+
- /// How a relay's forward to its next hop failed.
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
- enum PutForwardFailure {
-@@ -3121,9 +3167,10 @@ enum PutForwardFailure {
- /// since the PUT already has a hosted copy here and failing it would cost the
- /// client a retry for no gain. A `PutMsg::Error` with another cause is a
- /// verdict from downstream, so it keeps bubbling to the caller, except from a
--/// peer the router ranked worse (`hop_overridden`, chosen by the stop rule):
--/// failing the PUT where the old rule stopped with success would turn a
--/// 
-```
-
-**File**: `crates/core/src/operations/put/path_log.rs` (modified, +24/-0)
-```diff
-@@ -42,13 +42,17 @@ pub(super) enum HopSource {
-     Router,
-     /// Empty ring: a configured bootstrap gateway.
-     BootstrapGateway,
-+    /// The router's pick, forwarded to because this relay is under-connected
-+    /// and so never claims terminus via the stop rule (`ConnectionManager::is_underconnected_for_put_terminus`).
-+    RouterUnderConnected,
- }
- 
- impl HopSource {
-     fn label(self) -> &'static str {
-         match self {
-             HopSource::Router => "router_closest_potentially_hosting",
-             HopSource::BootstrapGateway => "bootstrap_gateway",
-+            HopSource::RouterUnderConnected => "router_under_connected",
-         }
-     }
- }
-@@ -228,6 +232,26 @@ mod tests {
-         SocketAddr::from(([10, 0, 0, 1], port))
-     }
- 
-+    /// The hop-source labels are what the field greps; each is distinct, and
-+    /// the under-connected forward has its own.
-+    #[test]
-+    fn hop_source_labels_are_distinct() {
-+        let labels = [
-+            HopSource::Router.label(),
-+            HopSource::BootstrapGateway.label(),
-+            HopSource::RouterUnderConnected.label(),
-+        ];
-+        assert_eq!(
-+            HopSource::RouterUnderConnected.label(),
-+            "router_under_connected"
-+        );
-+        for (i, a) in labels.iter().enumerate() {
-+            for b in &labels[i + 1..] {
-+                assert_ne!(a, b);
-+            }
-+        }
-+    }
-+
-     fn captured(f: impl FnOnce()) -> Vec<String> {
-         let (logs, guard) = crate::util::test_log_capture::install();
-         f();
-```
-
-**File**: `crates/core/src/operations/relay_admission.rs` (modified, +32/-0)
-```diff
-@@ -99,6 +99,38 @@ pub(crate) fn put_finalized_local_after_forward_failure_total() -> u64 {
-     PUT_FINALIZED_LOCAL_AFTER_FORWARD_FAILURE_TOTAL.load(Ordering::Relaxed)
- }
- 
-+/// PUT relays whose stop rule fired but which were under-connected (see
-+/// `ConnectionManager::is_underconnected_for_put_terminus`) and decided to
-+/// forward instead. Counted where the decision is made
-+/// (`PutHopCtx::resolve`), by the two real PUT drivers only.
-+static PUT_UNDERCONNECTED_FORWARD_TOTAL: AtomicU64 = AtomicU64::new(0);
-+
-+pub(crate) fn record_put_underconnected_forward() {
-+    PUT_UNDERCONNECTED_FORWARD_TOTAL.fetch_add(1, Ordering::Relaxed);
-+    #[cfg(any(test, feature = "testing"))]
-+    PUT_UNDERCONNECTED_FORWARD_THIS_THREAD.with(|c| c.set(c.get() + 1));
-+}
-+
-+#[cfg(any(test, feature = "testing"))]
-+thread_local! {
-+    static PUT_UNDERCONNECTED_FORWARD_THIS_THREAD: std::cell::Cell<u64> =
-+        const { std::cell::Cell::new(0) };
-+}
-+
-+/// Test hook: forwards counted on the calling thread only. A simulation runs
-+/// on the thread that drives it, so a delta of this is not polluted by other
-+/// simulations running concurrently in the same process (`cargo test`), which
-+/// the process-wide total is.
-+#[cfg(any(test, feature = "testing"))]
-+pub fn put_underconnected_forward_total_this_thread() -> u64 {
-+    PUT_UNDERCONNECTED_FORWARD_THIS_THREAD.with(|c| c.get())
-+}
-+
-+/// Total of [`record_put_underconnected_forward`] so far.
-+pub(crate) fn put_underconnected_forward_total() -> u64 {
-+    PUT_UNDERCONNECTED_FORWARD_TOTAL.load(Ordering::Relaxed)
-+}
-+
- /// `(relay admission refusals, overload NotFounds)` so far, for the telemetry
- /// snapshot.
- pub(crate) fn telemetry_counts() -> (u64, u64) {
+ /// This is the PUT analogue of CONNECT's terminus acceptance
+-/// (`RelayState::step` in `operations/connect.rs`): a node is the routing terminus once it
++/// (`RelayState::handle_request` in `operations/connect.rs`): a node is the routing terminus once it
+ /// cannot forward to a peer strictly closer to the target than itself.
+ /// When that holds, finalize here — the closest-seen node along the
+ /// chain — rather than push the request (and a worse-placed replica) to
 ```
 
 **File**: `crates/core/src/ring.rs` (modified, +2/-0)
 ```diff
-@@ -2498,6 +2498,8 @@ impl Ring {
-                 snapshot.put_finalized_local_after_forward_failure_total = Some(
-                     crate::operations::relay_admission::put_finalized_local_after_forward_failure_total(),
-                 );
-+                snapshot.put_underconnected_forward_total =
-+                    Some(crate::operations::relay_admission::put_underconnected_forward_total());
-             }
+@@ -94,6 +94,8 @@ pub(crate) mod futile_repair;
+ pub(crate) use connection_manager::{
+     ConnectionManager, ObservedAddrOutcome, TransientRefusal, TransientTtlOutcome,
+ };
++// Address-scope classifier, shared with the CONNECT relay's scope rule (#6378).
++pub(crate) use connection_manager::is_non_global_observed_ip;
+ // Nearest-neighbor ring lattice (successor+predecessor base edges).
+ // `nn_lattice_active_for` is the full activation gate — the flag AND the
+ // minimum-degree floor (`NN_LATTICE_MIN_MAX_CONNECTIONS`) — used by the
+```
+
+**File**: `crates/core/src/ring/connection_manager.rs` (modified, +5/-3)
+```diff
+@@ -544,9 +544,11 @@ fn is_ipv4_cgnat(ip: &std::net::IpAddr) -> bool {
  
-             // Connect-event emission counters (firehose-retirement precursor).
+ /// Non-global addresses for `ObservedAddress` tiering: RFC 1918 / loopback /
+ /// link-local / ULA (`crate::server::is_private_ip`) plus RFC 6598 CGNAT
+-/// (`100.64.0.0/10`). Kept local so `server::is_private_ip` (shared with the
+-/// HTTP/WS API allowlist) is not widened.
+-fn is_non_global_observed_ip(ip: &std::net::IpAddr) -> bool {
++/// (`100.64.0.0/10`). Defined here rather than by widening
++/// `server::is_private_ip`, which the HTTP/WS API allowlist shares. Used for
++/// `ObservedAddress` tiering and by the CONNECT relay's address-scope rule
++/// (`operations::connect::ScopeFilter`, #6378).
++pub(crate) fn is_non_global_observed_ip(ip: &std::net::IpAddr) -> bool {
+     crate::server::is_private_ip(ip) || is_ipv4_cgnat(ip)
+ }
+ 
+```
+
+**File**: `docs/architecture/operations/README.md` (modified, +1/-0)
+```diff
+@@ -232,6 +232,7 @@ Joiner ← Gateway ← Relay ← ConnectResponse
+ **Acceptance criteria:**
+ 1. Can forward to closer peer? → Forward (a relay within 0.05 of the target may also accept probabilistically)
+ 2. At terminus but `should_accept` declines → route uphill (bounded by `uphill_budget`)
++3. Address scope (#6378): a relay with a public address routes a public joiner only to neighbours it sees on public addresses, never forwards a joiner it sees on a private address (it accepts or rejects it itself), and refuses a private joiner address filled in by an upstream it sees on a public address. A rejected private joiner carries `JoinerOutOfScope`; a public joiner whose only hops the rule removed gets the ordinary topology reason. Under hairpin NAT a relay sees a peer behind its own router at a LAN address that only it can reach.
+ 
+ `should_accept`:
+ 1. At max_connections → Reject (except nearest-neighbor lattice edges)
+```
+
+**File**: `docs/architecture/ring/README.md` (modified, +12/-1)
+```diff
+@@ -215,6 +215,17 @@ flowchart TD
+     style Accept fill:#d4edda,stroke:#28a745
+ ```
+ 
++A relay with a public address also applies an address-scope rule (#6378). It routes a
++public joiner only to neighbours it sees on public addresses. It never forwards a joiner it
++sees on a private address: under hairpin NAT that address is the router's, with a port only
++this relay's own flow maps, so the relay accepts the joiner itself if `should_accept`
++allows, and otherwise rejects it (`JoinerOutOfScope`). A joiner treats that like any
++relay `Rejected`: its gateway driver backs off the gateway, and it also backs off that
++location (escalating at or above `min_connections`, short and non-escalating below). It also refuses outright a private
++joiner address that a relay across the internet filled in. A private joiner, and a public
++one whose only closer neighbours are private, are the cases where a relay far from the
++target can be the terminus.
++
+ This ensures the new connection lands near the target the joiner chose, rather than at the
+ gateway or an early relay. It does not by itself produce a small-world distribution: the
+ distance distribution comes from target selection and the acceptance gap score above.
+@@ -230,7 +241,7 @@ Joiner (0.5) sends request toward location 0.3
+ Result: Joiner connects to Node C, near its chosen target 0.3
+ ```
+ 
+-**Code reference:** `crates/core/src/operations/connect.rs` (module docs, `RelayState::step`)
++**Code reference:** `crates/core/src/operations/connect.rs` (module docs, `RelayState::handle_request`)
+ 
+ ## Bootstrap Process
+ 
+```
+
+---
+
+### Incident Patch 2: `470b3fda` (2026-12-03)
+**Commit Message**: perf(build): prune unused features and strip release debuginfo (#6560)
+
+**File**: `Cargo.lock` (modified, +0/-83)
+```diff
+@@ -1505,15 +1505,6 @@ version = "2.11.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "a4ae5f15dda3c708c0ade84bfee31ccab44a3da4f88015ed22f63732abe300c8"
+ 
+-[[package]]
+-name = "debugid"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bef552e6f588e446098f6ba40d89ac146c8c7b64aade83c051ee00bb5d2bc18d"
+-dependencies = [
+- "uuid",
+-]
+-
+ [[package]]
+ name = "defmt"
+ version = "1.1.1"
+@@ -1855,15 +1846,6 @@ version = "1.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "34aa73646ffb006b8f5147f3dc182bd4bcb190227ce861fc4a4844bf8e3cb2c0"
+ 
+-[[package]]
+-name = "encoding_rs"
+-version = "0.8.35"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "75030f3c4f45dafd7586dd6780965a8c7e8e285a5ecb86713e63a79c5b2766f3"
+-dependencies = [
+- "cfg-if",
+-]
+-
+ [[package]]
+ name = "env_filter"
+ version = "1.0.1"
+@@ -2620,20 +2602,6 @@ dependencies = [
+  "slab",
+ ]
+ 
+-[[package]]
+-name = "fxprof-processed-profile"
+-version = "0.8.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "25234f20a3ec0a962a61770cfe39ecf03cb529a6e474ad8cff025ed497eda557"
+-dependencies = [
+- "bitflags 2.11.1",
+- "debugid",
+- "rustc-hash",
+- "serde",
+- "serde_derive",
+- "serde_json",
+-]
+-
+ [[package]]
+ name = "gdk"
+ version = "0.18.2"
+@@ -3712,26 +3680,6 @@ version = "1.0.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+ 
+-[[package]]
+-name = "ittapi"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6b996fe614c41395cdaedf3cf408a9534851090959d90d54a535f675550b64b1"
+-dependencies = [
+- "anyhow",
+- "ittapi-sys",
+- "log",
+-]
+-
+-[[package]]
+-name = "ittapi-sys"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "52f5385394064fa2c886205dba02598013ce83d3e92d33dbdc0c52fe0e7bf4fc"
+-dependencies = [
+- "cc",
+-]
+-
+ [[package]]
+ name = "javascriptcore-rs"
+ version = "1.1.2"
+@@ -5074,7 +5022,6 @@ version = "0.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "aab41826031698d6ffcd9cff78ef56ef998e39dc7e5067cdfebe373842d4723b"
+ dependencies = [
+- "getrandom 0.4.2",
+  "phc",
+ ]
+ 
+@@ -5120,7 +5067,6 @@ checksum = "44dc769b75f93afdddd8c7fa12d685292ddeff1e66f7f0f3a234cf1818afe892"
+ dependencies = [
+  "base64ct",
+  "ctutils",
+- "getrandom 0.4.2",
+ ]
+ 
+ [[package]]
+@@ -8054,23 +8000,6 @@ dependencies = [
+  "unicode-ident",
+ ]
+ 
+-[[package]]
+-name = "wasm-compose"
+-version = "0.254.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4c0c1033c10d23d96f40e761ae66cc30c70cea3323a8edfe9159dac42108873f"
+-dependencies = [
+- "anyhow",
+- "heck 0.5.0",
+- "indexmap 2.14.0",
+- "log",
+- "petgraph",
+- "smallvec",
+- "wasm-encoder 0.254.2",
+- "wasmparser 0.254.2",
+- "wat",
+-]
+-
+ [[package]]
+ name = "wasm-encoder"
+ version = "0.244.0"
+@@ -8196,11 +8125,7 @@ dependencies = [
+  "bitflags 2.11.1",
+  "bumpalo",
+  "cc",
+- "encoding_rs",
+  "futures 0.3.34",
+- "fxprof-processed-profile",
+- "gimli 0.33.0",
+- "ittapi",
+  "libc",
+  "log",
+  "mach2",
+@@ -8211,20 +8136,14 @@ dependencies = [
+  "pulley-interpreter",
+  "rayon",
+  "rustix",
+- "semver",
+  "serde",
+  "serde_derive",
+- "serde_json",
+  "smallvec",
+  "target-lexicon 0.13.5",
+- "tempfile",
+- "wasm-compose",
+- "wasm-encoder 0.254.2",
+  "wasmparser 0.254.2",
+  "wasmtime-environ",
+  "wasmtime-internal-cache",
+  "wasmtime-internal-component-macro",
+- "wasmtime-internal-component-util",
+  "wasmtime-internal-core",
+  "wasmtime-internal-cranelift",
+  "wasmtime-internal-fiber",
+@@ -8366,8 +8285,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4e380afb5a32fdb509c2eecd8ab55e8203db6487770738ef96c216fef5ff76aa"
+ dependencies = [
+  "cc",
+- "object 0.39.1",
+- "rustix",
+  "wasmtime-internal-versioned-export-macros",
+ ]
+ 
+```
+
+**File**: `Cargo.toml` (modified, +26/-18)
+```diff
+@@ -103,13 +103,13 @@ rand_core10 = { package = "rand_core", version = "0.10" }
+ 
+ # Observability
+ async-trait = "0.1"
+-opentelemetry = "0.32"
++opentelemetry = { version = "0.32", default-features = false, features = ["metrics"] }
+ # Trait/types only (HttpClient for the per-request auth wrapper); its reqwest
+ # integration targets reqwest 0.13 and the workspace is on 0.12, so no features.
+ opentelemetry-http = "0.32"
+ opentelemetry-jaeger = "0.22"
+ opentelemetry-otlp = { version = "0.32.0", default-features = false }
+-opentelemetry_sdk = { version = "0.32", features = ["rt-tokio"] }
++opentelemetry_sdk = { version = "0.32", default-features = false, features = ["metrics", "rt-tokio"] }
+ tracing = "0.1"
+ # Bumping this? Re-read `rolling.rs`'s `impl io::Write for
+ # RollingFileAppender` first. The log pruner's GC-exemption argument
+@@ -124,16 +124,16 @@ tracing-subscriber = "0.3"
+ console-subscriber = "0.5.0"
+ 
+ # WASM
+-# v43.0.1 has a linker error on macOS x86_64 cross-compilation due to the
+-# stack-switching feature (undefined symbol wasmtime_continuation_start).
+-# Disable default features and re-enable all defaults except stack-switching.
+-# TODO: Re-enable default features once upstream fixes the linker regression.
++# Minimal wasmtime feature set: excludes component-model, gc (and all GC
++# collectors), threads, pooling-allocator, profiling,
++# debug/coredump/addr2line/demangle, and stack-switching (which also avoids
++# the macOS x86_64 cross-compile linker regression). Compiling these out drops
++# unused transitive crates and runtime code; `wasmtime_engine` also disables
++# `WasmFeatures::FUNCTION_REFERENCES` via `Config::wasm_features` (which is not
++# `gc`-gated) to match `compile_limits::accepted_features` bit-for-bit.
+ wasmtime = { version = "48", default-features = false, features = [
+     "anyhow", "async", "backtrace", "cache", "cranelift",
+-    "compile-time-builtins", "component-model", "component-model-async",
+-    "coredump", "debug", "debug-builtins", "demangle", "addr2line",
+-    "gc", "gc-drc", "gc-null", "parallel-compilation", "pooling-allocator",
+-    "profiling", "runtime", "std", "threads",
++    "parallel-compilation", "runtime", "std",
+ ] }
+ # Lightweight WASM section parser used to reject debug-compiled contracts at
+ # PUT time (crates/core/src/client_events.rs::contains_debug_sections) and to
+@@ -149,8 +149,8 @@ wasmtime = { version = "48", default-features = false, features = [
+ # carries two different versions for the two consumers.
+ wasmparser = "0.254"
+ # Test-only WAT assembler, so a fixture module can state its imports in text
+-# rather than as hand-encoded LEB128. Already in the lock file: wasmtime's
+-# "wat" feature above pulls the same crate, so this adds no new build.
++# rather than as hand-encoded LEB128. Kept in `[dev-dependencies]` so it stays
++# out of shipped release binaries.
+ wat = "1"
+ # Bounded compile thread pool (crates/core/src/wasm_runtime/engine/wasmtime_engine.rs).
+ rayon = "1"
+@@ -281,9 +281,17 @@ hkdf = "0.13"
+ [profile.dev.package."*"]
+ opt-level = 3
+ 
+-# [profile.release]
+-# strip = true
+-# opt-level = "z"
+-# lto = true
+-# codegen-units = 1
+-# panic = "abort"
++# `strip = "debuginfo"` drops DWARF sections from libstd and C dependencies
++# (saving ~5 MiB on Linux ELF binaries) while preserving ELF `.symtab` and
++# Mach-O `LC_SYMTAB`, so `scripts/check-x86-64-baseline.sh`, `RUST_BACKTRACE=1`
++# on Linux/macOS, and profilers (`perf`, `jeprof`) keep function symbol names.
++# On Windows MSVC this suppresses external `.pdb` emission (shipped release
++# assets do not distribute `.pdb` files; pass `CARGO_PROFILE_RELEASE_STRIP=none`
++# when local Windows release symbols are needed). Do NOT use `strip = "symbols"`
++# / `strip = true` (breaks `check-x86-64-baseline.sh`) or `panic = "abort"`
++# (breaks `catch_unwind` in the WASM runtime and worker panic capture).
++# `lto = "thin"` at default `opt-level = 3` / 16 CGUs is intentionally omitted:
++# A/B measurement showed it grew `.text` by +3.2 MiB (+5.7%) due to cross-crate
++# inlining.
++[profile.release]
++strip = "debuginfo"
+```
+
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +19/-211)
+```diff
+@@ -1206,15 +1206,6 @@ version = "2.10.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d7a1e2f27636f116493b8b860f5546edb47c8d8f8ea73e1d2a20be88e28d1fea"
+ 
+-[[package]]
+-name = "debugid"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bef552e6f588e446098f6ba40d89ac146c8c7b64aade83c051ee00bb5d2bc18d"
+-dependencies = [
+- "uuid",
+-]
+-
+ [[package]]
+ name = "delegate"
+ version = "0.13.5"
+@@ -1501,15 +1492,6 @@ version = "0.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d"
+ 
+-[[package]]
+-name = "encoding_rs"
+-version = "0.8.35"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "75030f3c4f45dafd7586dd6780965a8c7e8e285a5ecb86713e63a79c5b2766f3"
+-dependencies = [
+- "cfg-if",
+-]
+-
+ [[package]]
+ name = "env_filter"
+ version = "1.0.1"
+@@ -1760,9 +1742,9 @@ dependencies = [
+  "keyring",
+  "libc",
+  "lru",
++ "mimalloc",
+  "moka",
+  "muda",
+- "notify",
+  "opentelemetry",
+  "opentelemetry-http",
+  "opentelemetry-otlp",
+@@ -2059,15 +2041,6 @@ dependencies = [
+  "x25519-dalek 2.0.1",
+ ]
+ 
+-[[package]]
+-name = "fsevent-sys"
+-version = "4.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "76ee7a02da4d231650c7cea31349b889be2f45ddb3ef3032d2ec8185f6313fd2"
+-dependencies = [
+- "libc",
+-]
+-
+ [[package]]
+ name = "futures"
+ version = "0.3.32"
+@@ -2156,20 +2129,6 @@ dependencies = [
+  "slab",
+ ]
+ 
+-[[package]]
+-name = "fxprof-processed-profile"
+-version = "0.8.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "25234f20a3ec0a962a61770cfe39ecf03cb529a6e474ad8cff025ed497eda557"
+-dependencies = [
+- "bitflags 2.11.0",
+- "debugid",
+- "rustc-hash",
+- "serde",
+- "serde_derive",
+- "serde_json",
+-]
+-
+ [[package]]
+ name = "gdk"
+ version = "0.18.2"
+@@ -2996,26 +2955,6 @@ dependencies = [
+  "serde_core",
+ ]
+ 
+-[[package]]
+-name = "inotify"
+-version = "0.11.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bd5b3eaf1a28b758ac0faa5a4254e8ab2705605496f1b1f3fbbc3988ad73d199"
+-dependencies = [
+- "bitflags 2.11.0",
+- "inotify-sys",
+- "libc",
+-]
+-
+-[[package]]
+-name = "inotify-sys"
+-version = "0.1.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e05c02b5e89bff3b946cedeca278abc628fe811e604f027c45a8aa3cf793d0eb"
+-dependencies = [
+- "libc",
+-]
+-
+ [[package]]
+ name = "inout"
+ version = "0.1.4"
+@@ -3087,26 +3026,6 @@ version = "1.0.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+ 
+-[[package]]
+-name = "ittapi"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6b996fe614c41395cdaedf3cf408a9534851090959d90d54a535f675550b64b1"
+-dependencies = [
+- "anyhow",
+- "ittapi-sys",
+- "log",
+-]
+-
+-[[package]]
+-name = "ittapi-sys"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "52f5385394064fa2c886205dba02598013ce83d3e92d33dbdc0c52fe0e7bf4fc"
+-dependencies = [
+- "cc",
+-]
+-
+ [[package]]
+ name = "javascriptcore-rs"
+ version = "1.1.2"
+@@ -3251,26 +3170,6 @@ dependencies = [
+  "zeroize",
+ ]
+ 
+-[[package]]
+-name = "kqueue"
+-version = "1.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "eac30106d7dce88daf4a3fcb4879ea939476d5074a9b7ddd0fb97fa4bed5596a"
+-dependencies = [
+- "kqueue-sys",
+- "libc",
+-]
+-
+-[[package]]
+-name = "kqueue-sys"
+-version = "1.0.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ed9625ffda8729b85e45cf04090035ac368927b8cebc34898e7c120f52e4838b"
+-dependencies = [
+- "bitflags 1.3.2",
+- "libc",
+-]
+-
+ [[package]]
+ name = "lazy_static"
+ version = "1.5.0"
+@@ -3329,6 +3228,15 @@ version = "0.2.16"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+ 
++[[package]]
++name = "libmimalloc-sys"
++version = "0.1.49"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6a45a52f43e1c16f667ccfe4dd8c85b7f7c204fd5e3bf46c5b0db9a5c3c0b8e9"
++dependencies = [
++ "cc",
++]
++
+ [[package]]
+ name = "libredox"
+ version = "0.1.16"
+@@ -3495,6 +3403,15 @@ dependencies = [
+  "autocfg",
+ ]
+ 
++[[package]]
++name = "mimalloc"
++version = "0.1.52"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2d4139bb28d14ad1facf21d5eb8825051b326e172d216b39f6d31df53cc97862"
++dependencies = [
++ "libmimalloc-sys",
++]
++
+ [[package]]
+ name = "mime"
+ version = "0.3.17"
+@@ -3528,7 +3445,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "50b7e5b27aa02a74bac8c3f23f448f8d87ff11f92d3aac1a6ed369ee08cc56c1"
+ dependencies = [
+  "libc",
+- "log",
+  "wasi",
+  "windows-sys 0.61.2",
+ ]
+@@ -3631,33 +3547,6 @@ version = "0.5.5"
+ source = "registry+https://github.co
+```
+
+**File**: `crates/core/Cargo.toml` (modified, +9/-7)
+```diff
+@@ -48,7 +48,7 @@ aes-gcm = { workspace = true }
+ # (P3 of #4381). `zeroize` wipes the derived output buffer; we use the low-level
+ # `Argon2::hash_password_into` API (not the PHC-string `password_hash` path) so
+ # the feature set is minimal.
+-argon2 = { version = "0.6", features = ["zeroize"] }
++argon2 = { version = "0.6", default-features = false, features = ["alloc", "zeroize"] }
+ axum = { default-features = false, features = ["http1", "matched-path", "query", "tower-log", "ws", "json"], workspace = true }
+ bincode = { workspace = true }
+ blake3 = { workspace = true }
+@@ -102,7 +102,7 @@ moka = { workspace = true }
+ tar = { workspace = true }
+ tempfile = { workspace = true }
+ thiserror = { workspace = true }
+-tokio = { workspace = true, features = ["fs", "macros", "rt-multi-thread", "signal", "sync", "process", "tracing", "time", "test-util"] }
++tokio = { workspace = true, features = ["fs", "macros", "rt-multi-thread", "signal", "sync", "process", "time"] }
+ tokio-tungstenite = { workspace = true }
+ tokio-util = { workspace = true, features = ["rt"] }
+ tower-http = { workspace = true }
+@@ -234,7 +234,7 @@ freenet-stdlib = { features = ["net"], workspace = true }
+ console-subscriber = { workspace = true, optional = true }
+ tokio-stream = { workspace = true, features = ["sync"] }
+ freenet-test-network = { workspace = true, optional = true }
+-turmoil = { workspace = true }  # Deterministic simulation scheduling (always enabled for SimNetwork)
++turmoil = { workspace = true, optional = true }  # Deterministic simulation scheduling (tests/testing/simulation_tests only)
+ lru = { workspace = true }
+ 
+ [target.'cfg(unix)'.dependencies]
+@@ -307,7 +307,9 @@ statrs = { workspace = true }
+ tempfile = { workspace = true }
+ test-log = { workspace = true }
+ testresult = { workspace = true }
++tokio = { workspace = true, features = ["test-util"] }
+ tokio-tungstenite = { workspace = true }
++turmoil = { workspace = true }
+ # console-subscriber = { version = "0.4" }
+ which = { workspace = true }
+ wat = { workspace = true }
+@@ -363,15 +365,15 @@ winres = "0.1"
+ default = ["redb", "trace", "websocket", "wasmtime-backend"]
+ sqlite = ["sqlx"]
+ trace = ["tracing-subscriber", "tracing-appender"]
+-trace-ot = ["opentelemetry-jaeger", "trace", "tracing-opentelemetry"]
++trace-ot = ["opentelemetry-jaeger", "opentelemetry/trace", "opentelemetry_sdk/trace", "trace", "tracing-opentelemetry"]
+ websocket = ["axum/ws"]
+-testing = ["freenet-stdlib/testing", "parking_lot/deadlock_detection"]
+-console-subscriber = ["dep:console-subscriber"]
++testing = ["freenet-stdlib/testing", "parking_lot/deadlock_detection", "dep:turmoil", "tokio/test-util"]
++console-subscriber = ["dep:console-subscriber", "tokio/tracing"]
+ test-network = ["dep:freenet-test-network"]
+ bench = []  # Exposes internal test infrastructure for benchmarking
+ bench_full = []  # Enables full benchmark suite (slow, ~78 min)
+ # Feature to enable simulation integration tests (run separately with --test-threads=1)
+-simulation_tests = []
++simulation_tests = ["dep:turmoil", "tokio/test-util"]
+ # Feature to enable nightly-only tests (long-running, resource-intensive)
+ nightly_tests = []
+ # jemalloc heap profiling (unix only). Adds profiling support on top of the always-enabled jemalloc allocator.
+```
+
+**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +5/-5)
+```diff
+@@ -826,8 +826,8 @@ pub fn commit_probation(current_version: &str) {
+ /// error (EPIPE once the supervisor's reader is gone; a Windows child that
+ /// inherited invalid standard handles), and [`commit_probation`] runs on a
+ /// tokio worker. An observability line must never be able to take the process
+-/// down: `panic = "abort"` sits commented out in `crates/core/Cargo.toml`, and
+-/// under it an EPIPE at t=60s would abort the node, which exits non-zero, which
++/// down: if someone ever enabled `panic = "abort"` in `[profile.release]`,
++/// an EPIPE at t=60s would abort the node, which exits non-zero, which
+ /// the post-stop handler scores as a probation CRASH. Three of those roll the
+ /// node back, so the announcement of a successful commit would itself have
+ /// caused the rollback it reports disarming.
+@@ -2215,9 +2215,9 @@ pub(crate) mod tests {
+     /// `commit_probation` runs on a tokio worker from `bin/freenet.rs`'s commit
+     /// timer, and the panicking form this replaced (`eprintln!`) would unwind it
+     /// on EPIPE — which happens once a supervisor's reader is gone, and on a
+-    /// Windows child that inherited invalid standard handles. With
+-    /// `panic = "abort"` (commented out one line away in `crates/core/
+-    /// Cargo.toml`) that unwind becomes a process abort at t=60s: a non-zero
++    /// Windows child that inherited invalid standard handles. If someone ever
++    /// enabled `panic = "abort"` in `[profile.release]`, that unwind would
++    /// become a process abort at t=60s: a non-zero
+     /// exit, scored by `handle_post_stop_at` as a probation crash, three of
+     /// which roll the node back. The line announcing a successful commit would
+     /// have caused the rollback it reports disarming.
+```
+
+**File**: `crates/core/src/lib.rs` (modified, +10/-7)
+```diff
+@@ -318,16 +318,19 @@ pub mod dev_tool {
+     pub use flatbuffers;
+     pub use message::Transaction;
+     pub use node::testing_impl::SimNat;
++    #[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
++    pub use node::testing_impl::{
++        ControlledSimulationResult, TurmoilConfig, TurmoilResult, run_turmoil_simulation,
++    };
+     pub use node::{
+         InitPeerNode, NetworkStats, NodeConfig, PeerId,
+         testing_impl::{
+-            ChurnConfig, ContractDistribution, ControlledEventChain, ControlledSimulationResult,
+-            ConvergedContract, ConvergenceResult, DivergedContract, EventChain, EventSummary,
+-            FinalStateHandle, NetworkPeer, NodeLabel, OperationStats, OperationSummary,
+-            PeerMessage, PeerStatus, PutOperationStats, RunningNode, ScheduledOperation,
+-            SimNetwork, SimOperation, TurmoilConfig, TurmoilResult, UpdateOperationStats,
+-            check_convergence_from_logs, check_convergence_from_logs_and_state,
+-            run_turmoil_simulation,
++            ChurnConfig, ContractDistribution, ControlledEventChain, ConvergedContract,
++            ConvergenceResult, DivergedContract, EventChain, EventSummary, FinalStateHandle,
++            NetworkPeer, NodeLabel, OperationStats, OperationSummary, PeerMessage, PeerStatus,
++            PutOperationStats, RunningNode, ScheduledOperation, SimNetwork, SimOperation,
++            UpdateOperationStats, check_convergence_from_logs,
++            check_convergence_from_logs_and_state,
+         },
+     };
+     pub use ring::Location;
+```
+
+**File**: `crates/core/src/node/testing_impl.rs` (modified, +13/-6)
+```diff
+@@ -94,9 +94,11 @@ use crate::{
+ 
+ mod in_memory;
+ mod network;
++#[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
+ pub mod turmoil_runner;
+ 
+ pub use self::network::{NetworkPeer, PeerMessage, PeerStatus};
++#[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
+ pub use self::turmoil_runner::{TurmoilConfig, TurmoilResult, run_turmoil_simulation};
+ 
+ pub(crate) type EventId = u32;
+@@ -474,6 +476,7 @@ impl ScheduledOperation {
+ /// fault injector's time-based rules. Without this the clock stayed at zero for
+ /// the whole run, so none of those timers ever fired and a rule starting after
+ /// zero never applied.
++#[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
+ pub(crate) fn run_turmoil_on_virtual_time(
+     sim: &mut turmoil::Sim<'_>,
+     time: &VirtualTime,
+@@ -584,6 +587,7 @@ fn fault_injection_delivery_decision(
+ /// This struct captures the simulation result along with topology snapshots
+ /// taken at the end of the simulation (before cleanup). This allows tests
+ /// to validate subscription topology after the simulation completes.
++#[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
+ pub struct ControlledSimulationResult {
+     /// The Turmoil simulation result
+     pub turmoil_result: turmoil::Result,
+@@ -644,6 +648,7 @@ pub struct ControlledSimulationResult {
+ }
+ 
+ /// How a controlled simulation's join-convergence barrier ended.
++#[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
+ #[derive(Debug, Clone, Copy)]
+ pub struct JoinConvergence {
+     /// Whether the target fraction of peers had joined before the cap.
+@@ -1639,7 +1644,7 @@ pub struct SimNetwork {
+     running_nodes: HashMap<NodeLabel, RunningNode>,
+     /// Map from label to socket address for quick lookup
+     node_addresses: HashMap<NodeLabel, SocketAddr>,
+-    /// Each node's state store, registered by [`Self::run_simulation`] so a
++    /// Each node's state store, registered by `Self::run_simulation` so a
+     /// convergence check can read what every node ACTUALLY holds at the end
+     /// of the run. See [`FinalStateHandle`].
+     final_states: FinalStateHandle,
+@@ -1674,7 +1679,7 @@ pub struct SimNetwork {
+     /// Optional churn (crash/restart) configuration for the chaos driver.
+     churn_config: Option<ChurnConfig>,
+     /// Optional pre-operation join-convergence barrier for
+-    /// [`run_controlled_simulation`](Self::run_controlled_simulation). When
++    /// `Self::run_controlled_simulation`. When
+     /// `Some((min_fraction, max_wait))`, the controlled-event client waits —
+     /// before firing any scheduled operation — until at least `min_fraction`
+     /// of the network's peers have completed their network join, or `max_wait`
+@@ -3181,7 +3186,7 @@ impl SimNetwork {
+     /// other sim is left untouched and cannot be perturbed by migration load.
+     /// Like `with_governance_config`, this patches the already-built node/gateway
+     /// configs (config_* ran during construction with the disabled default).
+-    /// Make [`run_controlled_simulation`](Self::run_controlled_simulation) wait
++    /// Make `Self::run_controlled_simulation` wait
+     /// for the ring to form before firing any scheduled operation: the
+     /// controlled-event client blocks until at least `min_fraction` of this
+     /// network's peers (gateways + nodes) have joined — registered a topology
+@@ -5177,8 +5182,8 @@ impl SimNetwork {
+     }
+ 
+     /// Handle to every node's state store, populated by
+-    /// [`Self::run_simulation`], [`Self::run_controlled_simulation`] and
+-    /// [`Self::run_simulation_direct`]. Take it before the run (the run
++    /// `Self::run_simulation`, `Self::run_controlled_simulation`, and
++    /// `Self::run_simulation_direct`. Take it before the run (the run
+     /// consumes the network) and pass it to
+     /// [`check_convergence_from_logs_and_state`].
+     pub fn final_state_handle(&self) -> FinalStateHandle {
+@@ -5872,6 +5877,7 @@ impl SimNetwork {
+     /// - Reproducing bugs
+     /// - Property-based testing
+     /// - CI reliability
++    #[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
+     pub fn run_simulation<R, F, Fut>(
+         mut self,
+         seed: u64,
+@@ -8247,7 +8253,7 @@ pub async fn check_convergence_from_logs(
+     }
+ }
+ 
+-/// Every node's state store from a [`SimNetwork::run_simulation`] run, keyed
++/// Every node's state store from a `SimNetwork::run_simulation` run, keyed
+ /// by the node's address (the same address its event-log entries carry).
+ ///
+ /// Exists because the log alone cannot say what a node holds at the end. A
+@@ -8278,6 +8284,7 @@ impl FinalStateHandle {
+     /// Register a node's store under the address its event-log entries carry.
+     /// Callers index `node_addresses` directly, so a node with no address
+     /// panics instead of being silently left out of the state-based check.
++    #[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
+     fn register(&self
+```
+
+**File**: `crates/core/src/node/testing_impl/turmoil_runner.rs` (modified, +2/-2)
+```diff
+@@ -12,8 +12,8 @@
+ //!
+ //! # Usage
+ //!
+-//! Turmoil is always enabled for SimNetwork. Use `SimNetwork::run_simulation()`
+-//! to execute a deterministic simulation:
++//! Turmoil is enabled under `test`, `testing`, and `simulation_tests`. Use
++//! `SimNetwork::run_simulation()` to execute a deterministic simulation:
+ //!
+ //! ```ignore
+ //! use freenet::dev_tool::SimNetwork;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6569** (2026-12-03): feat(server): raise web-container metadata limit to 64 KB for post-quantum signatures (@sanity)
+- **PR #6560** (2026-12-03): perf(build): prune unused features and strip release debuginfo (@sanity)
+- **PR #6559** (closed): build(deps): bump the nix group with 3 updates (@dependabot[bot])
+- **PR #6558** (2026-12-03): feat: hand hosted identities to the proxy's new origins (@sanity)
 - **PR #6557** (2026-12-03): fix(server): admit web archives up to 16384 entries; fdev refuses over-limit sites (@sanity)
-- **PR #6555** (2026-12-03): fix(put): under-connected relays forward instead of claiming terminus (@sanity)
-- **PR #6553** (2026-12-03): perf(memory): use compact fixed shard counts for DashMap and DashSet (@sanity)
-- **PR #6552** (2026-12-03): test: simulations run the version-carrying ack by default, as production does (@sanity)
-- **PR #6549** (2026-12-03): perf(runtime): cap desktop Tokio workers and raise thread keep-alive (@sanity)
-- **PR #6548** (2026-12-03): perf(memory): adopt mimalloc on linux-musl and tune jemalloc on linux-gnu (@sanity)
+- **PR #6556** (2026-12-03): chore: batch December Dependabot updates, drop unused notify dependency (@sanity)
 
 ---
 
@@ -2671,33 +2725,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. memory): use compact fixed shard counts for DashMap and DashSet
+## X. connect): pair CONNECT ends in one address scope at a public relay
 
 **RULE**:
-When implementing operations in `crates/core/src/client_events/user_op_rate_limit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/ring.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e426026a`: memory): use compact fixed shard counts for DashMap and DashSet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4016678`: connect): pair CONNECT ends in one address scope at a public relay. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/client_events/user_op_rate_limit.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/ring.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                op_buckets: crate::util::compact_decision_dashmap(),
-                last_export: crate::util::compact_decision_dashmap(),
+  - address scope (#6378, ScopeFilter), at a relay with a PUBLIC own address
+    (is_non_global_observed_ip classifies): a public joiner is routed only
+    to neighbours seen on public addresses; a joiner seen on a private
+    address is NEVER forwarded (under hairpin NAT its address is the
+    router's, with a port only this relay's flow maps); a private joiner
+    address that an upstream seen on a PUBLIC address filled in is refused
+    before routing. A rejected PRIVATE joiner carries
+    RejectReason::JoinerOutOfScope; a public joiner keeps the topology reason.
+    Exception to "terminus near the target": a PRIVATE joiner makes THIS
+    relay its terminus (accept if should_accept allows, else reject with
+    JoinerOutOfScope); a PUBLIC joiner whose only closer neighbours are
+    private makes it the terminus too: accept if should_accept allows, else
+    route uphill over in-scope neighbours (topology reasons on reject).
+    A relay without a public own address (LAN, loopback, every simulation)
+    applies no scope rule.
+See: RelayState::handle_request in operations/connect.rs
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                op_buckets: Default::default(),
-                last_export: Default::default(),
+See: RelayState::step in operations/connect.rs
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e426026a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4016678` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

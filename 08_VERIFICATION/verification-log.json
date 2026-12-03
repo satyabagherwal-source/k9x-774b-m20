@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-3I3R",
-    "timestamp": "2026-12-02T10:18:28.071Z",
-    "repository": "langchain4j/langchain4j",
-    "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "7576f7271069b71344d3d42d0eba0fcd9228994c393f5a5a70af5907bbf7af3f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-5ZWV",
-    "timestamp": "2026-12-02T10:20:24.463Z",
-    "repository": "black-forest-labs/flux-3-image-klein",
-    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-    "contentHash": "6218aee66393f9b0346dcef8a25749606a6dbd5f2c0517b66c9f0d88c952c0ba",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-HF58",
-    "timestamp": "2026-12-02T10:29:17.420Z",
-    "repository": "pyannote/speaker-diarization-community-1",
-    "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
-    "contentHash": "25f157eb1b634a9aefb5f54877dfd4ba26a60205d8e8ddabab9e73f2b8ab0f60",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-HHB0",
-    "timestamp": "2026-12-02T10:29:20.220Z",
-    "repository": "google/tcmalloc",
-    "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "ecbc2112eaccae27a4fe715119567ae05900f8910b0bf9dca5ff18c389eccea8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-HNSU",
-    "timestamp": "2026-12-02T10:29:28.638Z",
-    "repository": "goodrain/rainbond",
-    "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "98e29e825fc76105f9ab68149bec3f834852e0e79b9fe21c535f74f6b448ab7d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-UM59",
     "timestamp": "2026-12-02T10:39:33.021Z",
     "repository": "meta-models/Muse-Spark-Open-816B-A42B",
@@ -7490,6 +7415,81 @@
     "repository": "apache/pinot",
     "learningId": "learn-github-apache-pinot",
     "contentHash": "094910b492d7eacaf91f1faca7cfb650d3ee79d73bde9a6a6cad663762b8f9df",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-FX5N",
+    "timestamp": "2026-12-03T23:19:37.115Z",
+    "repository": "Pika-Labs/Pika-H3-Flex",
+    "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
+    "contentHash": "90eae709cfa00432cf28d5da6f3a885befd6327d828f3f2892750817e8f5adfa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-FZBP",
+    "timestamp": "2026-12-03T23:19:39.925Z",
+    "repository": "datalevin/datalevin",
+    "learningId": "learn-github-datalevin-datalevin",
+    "contentHash": "75bcfab0272c613cc5272f954566c7fc18f6157e75790af0eb81780fb778e549",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-G59L",
+    "timestamp": "2026-12-03T23:19:47.625Z",
+    "repository": "loft-sh/vcluster",
+    "learningId": "learn-github-loft-sh-vcluster",
+    "contentHash": "3ec72df1e0cee8b88a9c6f7ca8eb0a66f69af2bdc3fc381b7191b521c09ae233",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-G7FM",
+    "timestamp": "2026-12-03T23:19:50.434Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "379af4682965b96346e7fe2178bc710a424ccc4069a5261bb956a46761dd1a73",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-G99L",
+    "timestamp": "2026-12-03T23:19:52.809Z",
+    "repository": "vcaesar/riot",
+    "learningId": "learn-github-vcaesar-riot",
+    "contentHash": "fb4a434eb5ac6cc8b84fa084ef9e13b3c04a659b21c562bf21241108c41fd820",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

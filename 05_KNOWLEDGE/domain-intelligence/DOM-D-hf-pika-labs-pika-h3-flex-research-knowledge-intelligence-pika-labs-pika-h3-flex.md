@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
   "source_version": "hf-pika-labs-pika-h3-flex",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T02:31:55.215Z",
+  "timestamp": "2026-12-03T23:19:37.503Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Pika-Labs/Pika-H3-Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) (Revision: `hf-pika-la`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T02:31:55.215Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T23:19:37.503Z`  
 > **Learning ID**: `learn-huggingface-pika-labs-pika-h3-flex`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Pika-Labs/Pika-H3-Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:31:54.219Z  
+> **Harvest Timestamp**: 2026-12-03T23:19:36.045Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 211101 downloads | 719 likes
+- **Stars / Engagement**: 146677 downloads | 613 likes
 
 ---
 

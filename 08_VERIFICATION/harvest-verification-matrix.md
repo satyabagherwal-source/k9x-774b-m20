@@ -15859,3 +15859,8 @@
 | `CYCLE-20261203-0YIM` | `2026-12-03T23:07:59.038Z` | `LiconStudio/Minimax-H3-VBVR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md` | Yes (`3a426f52...`) |
 | `CYCLE-20261203-19N7` | `2026-12-03T23:08:13.459Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12122` | Yes (`05f58935...`) |
 | `CYCLE-20261203-1B4Z` | `2026-12-03T23:08:15.395Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12123` | Yes (`094910b4...`) |
+| `CYCLE-20261203-FX5N` | `2026-12-03T23:19:37.115Z` | `Pika-Labs/Pika-H3-Flex` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md` | Yes (`90eae709...`) |
+| `CYCLE-20261203-FZBP` | `2026-12-03T23:19:39.925Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12124` | Yes (`75bcfab0...`) |
+| `CYCLE-20261203-G59L` | `2026-12-03T23:19:47.625Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12125` | Yes (`3ec72df1...`) |
+| `CYCLE-20261203-G7FM` | `2026-12-03T23:19:50.434Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12126` | Yes (`379af468...`) |
+| `CYCLE-20261203-G99L` | `2026-12-03T23:19:52.809Z` | `vcaesar/riot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12127` | Yes (`fb4a434e...`) |

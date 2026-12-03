@@ -23092,5 +23092,20 @@
     "downloads": 693,
     "qualityScore": 2023,
     "discoveredAt": "2026-12-03T21:09:19.971Z"
+  },
+  {
+    "name": "datalevin",
+    "fullName": "datalevin/datalevin",
+    "url": "https://github.com/datalevin/datalevin",
+    "type": "github",
+    "domain": "database-storage-engines",
+    "description": "A simple, fast and versatile Datalog database",
+    "stars": 1501,
+    "forks": 91,
+    "openIssues": 26,
+    "language": "Clojure",
+    "qualityScore": 980,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-03T23:18:41.786Z"
   }
 ]

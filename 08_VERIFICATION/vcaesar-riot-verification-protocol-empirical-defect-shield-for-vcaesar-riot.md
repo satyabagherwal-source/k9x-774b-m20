@@ -4,22 +4,22 @@
 {
   "source_repository": "vcaesar/riot",
   "source_url": "https://github.com/vcaesar/riot",
-  "source_version": "6493e166",
+  "source_version": "72d4da36",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T19:00:40.811Z",
+  "timestamp": "2026-12-03T23:19:53.193Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vcaesar-riot",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vcaesar/riot](https://github.com/vcaesar/riot) (Revision: `6493e166`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T19:00:40.811Z`  
+> **Provenance**: Harvested from [vcaesar/riot](https://github.com/vcaesar/riot) (Revision: `72d4da36`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T23:19:53.193Z`  
 > **Learning ID**: `learn-github-vcaesar-riot`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `vcaesar/riot` (Commit: `6493e166`)
+- **Target Repository**: `vcaesar/riot` (Commit: `72d4da36`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vcaesar-riot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vcaesar/riot](https://github.com/vcaesar/riot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T19:00:39.350Z  
+> **Harvest Timestamp**: 2026-12-03T23:19:51.092Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Go Open Source, Distributed, Simple and fastest efficient text/vector Search Engine
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6069 stars
+- **Stars / Engagement**: 6071 stars
 
 ---
 
@@ -858,600 +858,271 @@ func NewHTMLCharFilter() *RegexpCharFilter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45224f6f` (2026-11-24)
-**Commit Message**: perf: optimize riot performance and fix bugs
+### Incident Patch 1: `72d4da36` (2026-12-03)
+**Commit Message**: Merge pull request #191 from vcaesar/test-v2
 
-Update go.mod and 5 others
+update: update go mod
 
-Generated with Codg
-Assisted-by: claude-opus-5-5 via Codg <[REDACTED_EMAIL]>
-
-**File**: `go.mod` (modified, +1/-1)
+**File**: `field_test.go` (modified, +7/-2)
 ```diff
-@@ -11,7 +11,7 @@ require (
- 	github.com/go-ego/gse v1.3.1
+@@ -441,9 +441,14 @@ func dumpTerms(f *TermField) string {
+ 	var b bytes.Buffer
+ 	for i := range f.analyzedTerms {
+ 		tf := &f.analyzedTerms[i]
+-		b.WriteString(string(tf.Term()) + ":" + strconv.Itoa(tf.Frequency()))
++		b.WriteString(string(tf.Term()))
++		b.WriteString(":")
++		b.WriteString(strconv.Itoa(tf.Frequency()))
+ 		for _, l := range tf.Locations {
+-			b.WriteString("," + strconv.Itoa(l.Pos()) + "/" + strconv.Itoa(l.Start()))
++			b.WriteString(",")
++			b.WriteString(strconv.Itoa(l.Pos()))
++			b.WriteString("/")
++			b.WriteString(strconv.Itoa(l.Start()))
+ 		}
+ 		b.WriteString(" ")
+ 	}
+```
+
+**File**: `go.mod` (modified, +10/-8)
+```diff
+@@ -3,15 +3,15 @@ module github.com/vcaesar/riot
+ go 1.26.0
+ 
+ require (
+-	github.com/RoaringBitmap/roaring/v2 v2.30.0
++	github.com/RoaringBitmap/roaring/v2 v2.32.1
+ 	github.com/axiomhq/hyperloglog v0.3.0
+-	github.com/bits-and-blooms/bitset v1.29.0
++	github.com/bits-and-blooms/bitset v1.30.0
+ 	github.com/blevesearch/vellum v1.2.1
+ 	github.com/caio/go-tdigest/v5 v5.0.0
+-	github.com/go-ego/gse v1.3.1
++	github.com/go-ego/gse v1.3.3
  	github.com/spf13/cobra v1.10.2
- 	github.com/vcaesar/bluge_segment_api v1.2.2
--	github.com/vcaesar/ice v1.6.1
-+	github.com/vcaesar/ice v1.6.2
+-	github.com/vcaesar/bluge_segment_api v1.2.2
+-	github.com/vcaesar/ice v1.6.2
++	github.com/vcaesar/bluge_segment_api v1.2.3
++	github.com/vcaesar/ice v1.6.3
  	github.com/zedsearch/go-porterstemmer v1.0.4
  	github.com/zedsearch/mmap-go v1.3.0
  	github.com/zedsearch/segment v0.9.2
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -41,8 +41,8 @@ github.com/vcaesar/bluge_segment_api v1.2.2 h1:8nCzQvlyUQLqerP6zRiB4YUc2NYrdRX+9
- github.com/vcaesar/bluge_segment_api v1.2.2/go.mod h1:KO7cpxXvohHHktHmWOaJcsYwt/I9a8fuhTUrVGUPPYk=
- github.com/vcaesar/cedar v0.50.1 h1:JhchIiYZyvjT7EhjMR3oN7JH7QNgeqLrw/zaPBrTWRQ=
- github.com/vcaesar/cedar v0.50.1/go.mod h1:eHvpmJXJmOowP8mW/Xqjra+HmKovJNcRxRPtezHjh7I=
--github.com/vcaesar/ice v1.6.1 h1:FlUZzdeI0ByisvRBTc10qs2pszUqoJUUMFQzq0ms8JI=
--github.com/vcaesar/ice v1.6.1/go.mod h1:VTckLWyTtjWRu2yvMNJ1UrD/bV1rKWnDN+g3LDKt2p4=
-+github.com/vcaesar/ice v1.6.2 h1:POPSs+u6BWT6cTlxiU9artzx6NwCsDPWG89giJue9xg=
-+github.com/vcaesar/ice v1.6.2/go.mod h1:VTckLWyTtjWRu2yvMNJ1UrD/bV1rKWnDN+g3LDKt2p4=
- github.com/vcaesar/tt v0.40.0 h1:vWUNRJn13ozP3xXlAXV5q9WivaDSHRS2jQ2J2ayCvQs=
- github.com/vcaesar/tt v0.40.0/go.mod h1:cH2+AwGAJm19Wa6xvEa+0r+sXDJBT0QgNQey6mwqLeU=
- github.com/zedsearch/go-porterstemmer v1.0.4 h1:31kpH/obTTGM9K+ek5HDsvS77h7dMVGWry+rY86XYIA=
-```
-
-**File**: `search/searcher/disjoint_bitmaps_test.go` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+//  Copyright (c) 2026 The AtomAI.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// 		http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package searcher
-+
-+import (
-+	"testing"
-+
-+	"github.com/RoaringBitmap/roaring/v2"
-+)
-+
-+// TestDisjointBitmaps covers the pigeonhole shortcut, empty bitmaps and
-+// run containers, whose Intersects materializes the intersection.
-+func TestDisjointBitmaps(t *testing.T) {
-+	runs := func(ranges ...uint64) *roaring.Bitmap {
-+		bm := roaring.New()
-+		for k := 0; k+1 < len(ranges); k += 2 {
-+			bm.AddRange(ranges[k], ranges[k+1])
-+		}
-+		bm.RunOptimize()
-+		return bm
-+	}
-+	for _, tc := range []struct {
-+		name string
-+		bms  []*roaring.Bitmap
-+		want bool
-+	}{
-+		{"none", nil, true},
-+		{"empty", []*roaring.Bitmap{roaring.New(), runs(0, 100)}, true},
-+		{"apart runs", []*roaring.Bitmap{runs(0, 100, 300, 400), runs(100, 300, 400, 500)}, true},
-+		{"touching runs", []*roaring.Bitmap{runs(0, 101), runs(100, 200)}, false},
-+		{"pigeonhole", []*roaring.Bitmap{runs(0, 60), runs(50, 100)}, false},
-+		{"sparse apart", []*roaring.Bitmap{roaring.BitmapOf(1, 3, 5), roaring.BitmapOf(2, 4, 70000)}, true},
-+		{"third shares", []*roaring.Bitmap{roaring.BitmapOf(1), roaring.BitmapOf(2), roaring.BitmapOf(9, 1)}, false},
-+	} {
-+		if got := disjointBitmaps(tc.bms); got != tc.want {
-+			t.Errorf("%s: disjointBitmaps = %v, want %v", tc.name, got, tc.want)
-+		}
-+	}
-+}
-```
-
-**File**: `search/searcher/search_conjunction.go` (modified, +57/-7)
-```diff
-@@ -474,17 +474,46 @@ func (r *rawConjunction) set(i int, p segment.Posting) bool {
- 	return true
- }
+@@ -24,12 +24,14 @@ require (
+ 	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
+ 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+ 	github.com/kamstrup/intmap v0.5.2 // indirect
+-	github.com/klauspost/compress v1.20.4 // indirect
+-	github.com/minio/minlz v1.2.4 // indirect
++	github.com/klauspost/compress v1.20.5 // indirect
++	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
++	github.com/minio/minlz v1.3.1 // indirect
+ 	github.com/mschoch/smat v0.2.0 // indirect
+-	github.com/pierrec/lz4/v4 v4.1.33 // indirect
++	github.com/pierrec/lz4/v4 v4.1.35 // indirect
+ 	github.com/spf13/pflag v1.1.0 // indirect
+ 	github.com/vcaesar/cedar v0.50.1 // indirect
++	github.com/zeebo/xxh3 v1.1.1-0.20261118193009-e05079abbd7d // indirect
+ 	gonum.org/v1/gonum v0.17.0 // indirect
+ )
  
-+// stepNext moves child i to its next posting, straight from its batch
-+// when one is buffered, as rawDisjunction.stepNext.
-+func (r *rawConjunction) stepNext(i int) error {
-+	ts := r.terms[i]
-+	c := &ts.cursor
-+	if b := c.batch; b != nil && !c.done && b.pos < b.n {
-+		r.nums[i], r.freqs[i], r.norms[i] = b.docs[b.pos], b.freqs[b.pos], b.norms[b.pos]
-+		b.pos++
-+		c.seen++
-+		return nil
-+	}
-+	p, err := c.next(ts.reader)
-+	if err != nil {
-+		return err
-+	}
-+	r.set(i, p)
-+	return nil
-+}
-+
- // next returns the next hit at or after target scoring above floor, handing
- // the hits it passes over to skipped (nil when floor admits every hit).
-+//
-+//nolint:gocyclo // hot loop, kept inline for speed
- func (r *rawConjunction) next(ctx *search.Context, target uint64, floor float64,
- 	skipped func(float64, int) bool) (*search.DocumentMatch, error) {
- 	floorBits := numeric.Float64ToInt64(floor)
-+	// under SkipBlocks the aggregations take hits by a bound on their score,
-+	// so losing hits go to skipped in runs, flushed before any other report
-+	var pending int
-+	var pendingMax float64
- 	for !r.done {
- 		maxNum := target
- 		for _, n := range r.nums {
- 			maxNum = max(maxNum, n)
- 		}
- 		if r.blocks != nil && skipped != nil && ctx.SkipBlocks && maxNum >= r.boundEnd {
-+			if pending > 0 && !skipped(pendingMax, pending) {
-+				return nil, nil
-+			}
-+			pending = 0
- 			end, stop, ok := r.skipLosingWindow(maxNum, floor, floorBits, skipped)
- 			if stop {
- 				return nil, nil
-@@ -495,9 +524,12 @@ func (r *rawConjunction) next(ctx *search.Context, target uint64, floor float64,
- 			}
- 		}
- 		aligned, err := r.align(maxNum)
--		if err != nil || r.done {
-+		if err != nil {
- 			return nil, err
- 		}
-+		if r.done {
-+			break
-+		}
- 		if !aligned {
- 			continue
- 		}
-@@ -515,19 +547,37 @@ func (r *rawConjunction) next(ctx *search.Context, target uint64, floor float64,
- 			rv.Number = maxNum
- 			rv.Score = score
- 		}
--		for i, ts := range r.terms {
--			p, err := ts.cursor.next(ts.reader)
--			if err != nil {
-+		for i := range r.terms {
-+			if err := r.stepNext(i); err != nil {
- 				return nil, err
- 			}
--			r.set(i, p)
- 		}
- 		if rv != nil {
-+			if pending > 0 && !skipped(pendingMax, pending) {
-+				ctx.DocumentMatchPool.Put(rv)
-+				return nil, nil
-+			}
- 			return rv, nil
- 		}
--		if !skipped(score, 1) {
--			return nil, nil
-+		if !ctx.SkipBlocks {
-+			if !skipped(score, 1) {
-+				return nil, nil
-+			}
-+			continue
- 		}
-+		if pending == 0 || score > pendingMax {
-+			pendingMax = score
-+		}
-+		pending++
-+		if pending == maxSkippedRun {
-+			if !skipped(pendingMax, pending) {
-+				return nil, nil
-+			}
-+			pending = 0
-+		}
-+	}
-+	if pending > 0 {
-+		skipped(pendingMax, pending)
- 	}
- 	return nil, nil
- }
 ```
 
-**File**: `search/searcher/search_disjunction_slice.go` (modified, +59/-14)
+**File**: `go.sum` (modified, +22/-16)
 ```diff
-@@ -348,11 +348,13 @@ type rawDisjunction struct {
- 	boundEnd   uint64
- 	boundFloor int64
- 	// bms are the live children's segment bitmaps of the last window,
--	// disjoint whether no two of them share a document, which bounds every
--	// hit by a single child, and union their union once a window needed it
--	bms      []*roaring.Bitmap
--	disjoint bool
--	union    *roaring.Bitmap
-+	// disjoint, once checked (only when it decides a skip), whether no two
-+	// of them share a document, which bounds every hit by a single child,
-+	// and union their union once a window needed it
-+	bms             []*roaring.Bitmap
-+	disjoint        bool
-+	disjointChecked bool
-+	union           *roaring.Bitmap
- }
- 
- // rawHead is a child's current posting.
-@@ -434,19 +436,25 @@ func (r *rawDisjunction) skipWindow(number uint64, floorBits int64) (end, hits u
- 		bms = append(bms, bm)
- 	}
- 	if !same || len(bms) != len(r.bms) {
--		r.disjoint, r.union = disjointBitmaps(bms), nil
-+		r.disjointChecked, r.union = false, nil
- 	}
- 	r.bms = bms
- 	bound := sum
--	if r.disjoint {
--		bound = top
-+	if numeric.Float64ToInt64(sum*r.boost) > floorBits && numeric.Float64ToInt64(top*r.boost) <= floorBits {
-+		// only disjoint bitmaps can skip this window
-+		if !r.disjointChecked {
-+			r.disjoint, r.disjointChecked = disjointBitmaps(bms), true
-+		}
-+		if r.disjoint {
-+			bound = top
-+		}
- 	}
- 	if numeric.Float64ToInt64(bound*r.boost) > floorBits {
- 		r.boundEnd, r.boundFloor = end, floorBits
- 		return 0, 0, false
- 	}
- 	lo, hi := number-base, end-base
--	if r.disjoint {
-+	if r.disjointChecked && r.disjoint {
- 		for _, bm := range bms {
- 			hits += bm.CardinalityInRange(lo, hi)
- 		}
-@@ -459,10 +467,18 @@ func (r *rawDisjunction) skipWindow(number uint64, floorBits int64) (end, hits u
- 	return end, hits, true
- }
- 
-+// disjointBitmaps uses AndCardinality, not Intersects: roaring's run
-+// container Intersects materializes the whole intersection. Bitmaps with
-+// more documents together than numbers up to their maximum must share
-+// one, which spares the intersection for common terms.
- func disjointBitmaps(bms []*roaring.Bitmap) bool {
- 	for i, a := range bms {
- 		for _, b := range bms[i+1:] {
--			if a.Intersects(b) {
-+			if a.IsEmpty() || b.IsEmpty() {
-+				continue
-+			}
-+			if a.GetCardinality()+b.GetCardinality() > uint64(max(a.Maximum(), b.Maximum()))+1 ||
-+				a.AndCardinality(b) != 0 {
- 				return false
- 			}
- 		}
-@@ -497,21 +513,30 @@ func (r *rawDisjunction) stepNext(i int) error {
- 	return r.step(i, p, err)
- }
- 
-+//nolint:gocyclo // hot loop, kept inline for speed
- func (r *rawDisjunction) next(ctx *search.Context, target uint64, floor float64,
- 	skipped func(float64, int) bool) (*search.DocumentMatch, error) {
- 	floorBits := numeric.Float64ToInt64(floor)
-+	// under SkipBlocks losing hits go to skipped in runs, as in rawConjunction
-+	var pending int
-+	var pendingMax float64
- 	for {
- 		minNum, found, err := r.first(target)
--		if err != nil || !found {
-+		if err != nil {
- 			return nil, err
- 		}
-+		if !found {
-+			break
-+		}
- 		if r.blocks != nil && skipped != nil && ctx.SkipBlocks &&
- 			(minNum >= r.boundEnd || floorBits > r.boundFloor) {
- 			if end, hits, ok := r.skipWindow(minNum, floorBits); ok {
- 				// #nosec G115 -- hits counts postings of one uint32-numbered segment.
--				if hits > 0 && !skipped(floor, int(hits)) {
-+				// the pending hits lost too, so floor bounds them as well
-+				if n := pending + int(hits); n > 0 && !skipped(floor, n) {
- 					return nil, nil
- 				}
-+				pending = 0
- 				target = end
- 				continue
- 			}
-@@ -522,16 +547,36 @@ func (r *rawDisjunction) next(ctx *search.Context, target uint64, floor float64,
- 			return nil, err
- 		}
- 		if skipped == nil || numeric.Float64ToInt64(score) > floorBits {
-+			if pending > 0 && !skipped(pendingMax, pending) {
-+				return nil, nil
-+			}
- 			rv := ctx.DocumentMatchPool.Get()
- 			rv.SetReader(r.indexReader)
- 			rv.Number = minNum
- 			rv.Score = score
- 			return rv, nil
- 		}
--		if !skipped(score, 1) {
--			return nil, nil
-+		if !ctx.SkipBlocks {
-+			if !skipped(score, 1) {
-+				return nil, nil
-+			}
-+			continue
- 		}
-+		if pending == 0 || score > pendingMax {
-+			pendingMax = score
-+		}
-+		pending++
-+		if pending == maxSkippedRun {
-+			if !skipped(pendingMax, pending) {
-+				return nil, nil
-+			}
-+			pending = 0
-+		}
-+	}
-+	if pending > 0 {
-+		skipped(pendingMax, pending)
- 	}
-+	return nil, nil
- }
- 
- // first advances the children behind target to it and returns the
+@@ -1,32 +1,34 @@
+-github.com/RoaringBitmap/roaring/v2 v2.30.0 h1:1sD4xsCenNd9n/gOWaExCWanP9WTyiNuqLAvaDQ5jkY=
+-github.com/RoaringBitmap/roaring/v2 v2.30.0/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
++github.com/RoaringBitmap/roaring/v2 v2.32.1 h1:D/7/G5Kopw1LgX7+f2bYQqcoseESkacpb3gHwzSuIzU=
++github.com/RoaringBitmap/roaring/v2 v2.32.1/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
+ github.com/axiomhq/hyperloglog v0.3.0 h1:IQzzb1zjZiODMwCgBRHKak4oIp2Oj7K0Q0rVoAoFVuM=
+ github.com/axiomhq/hyperloglog v0.3.0/go.mod h1:YjX/dQqCR/7QYX0g8mu8UZAjpIenz1FKM71UEsjFoTo=
+-github.com/bits-and-blooms/bitset v1.29.0 h1:xq4g46l2NlweICLMDJ8LiyrZJQJTeC2Q0b3CCnLCAbg=
+-github.com/bits-and-blooms/bitset v1.29.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
++github.com/bits-and-blooms/bitset v1.30.0 h1:6hfTqCR1/asc49NZlk4RR/X+IFGcl75YlV2AvKesMCk=
++github.com/bits-and-blooms/bitset v1.30.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+ github.com/caio/go-tdigest/v5 v5.0.0 h1:XQKgYSazZPbWFDAJ51dKqoZoDrISmTrB8UcWwCmfo6Y=
+ github.com/caio/go-tdigest/v5 v5.0.0/go.mod h1:wI618wZoAYzIDZlpX2CfyTQdrdGtwEZOJuXdrI3zk/Y=
+ github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
+ github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
+ github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+ github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 h1:/DH8T7hZyRwnHeRN0SbmDAX/3yoyRMMbThY/udAG5FQ=
+ github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03/go.mod h1:j+MopvvtIWPZFgEQY11qG5kPi55yP2suJFyqonAE3IU=
+-github.com/go-ego/gse v1.3.1 h1:/UkeL8Gu48SNvBDDhHKdFYjWqxaf6FlqXR+wYQ6SWbU=
+-github.com/go-ego/gse v1.3.1/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
++github.com/go-ego/gse v1.3.3 h1:59991o7IqY/wxggLkgJTotMJKg67lNbAUMRvnEcWYq8=
++github.com/go-ego/gse v1.3.3/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
+ github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
+ github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
+ github.com/kamstrup/intmap v0.5.2 h1:qnwBm1mh4XAnW9W9Ue9tZtTff8pS6+s6iKF6JRIV2Dk=
+ github.com/kamstrup/intmap v0.5.2/go.mod h1:gWUVWHKzWj8xpJVFf5GC0O26bWmv3GqdnIX/LMT6Aq4=
+-github.com/klauspost/compress v1.20.4 h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
+-github.com/klauspost/compress v1.20.4/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
++github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
++github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
++github.com/klauspost/cpuid/v2 v2.4.2 h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
++github.com/klauspost/cpuid/v2 v2.4.2/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
+ github.com/leesper/go_rng v0.0.0-20190531154944-a612b043e353 h1:X/79QL0b4YJVO5+OsPH9rF2u428CIrGL/jLmPsoOQQ4=
+ github.com/leesper/go_rng v0.0.0-20190531154944-a612b043e353/go.mod h1:N0SVk0uhy+E1PZ3C9ctsPRlvOPAFPkCNlcPBDkt0N3U=
+-github.com/minio/minlz v1.2.4 h1:IUykJ7UF3tLobAd09zvYPuJ4MTvhL7K0CbVQ3qZ8TeE=
+-github.com/minio/minlz v1.2.4/go.mod h1:xHhZ+MJmC2U4ssK/rSENsoyCfv0VFQo1mT6AdCA2RJ8=
++github.com/minio/minlz v1.3.1 h1:JLC839ysYVa8BG7GqNsqfvXFwtLbF2CVPx+qZx4q7Ig=
++github.com/minio/minlz v1.3.1/go.mod h1:fj3eN4Nve9WAwrYH000h2DpU5cYH1H2WwBJg+jEI0og=
+ github.com/mschoch/smat v0.2.0 h1:8imxQsjDm8yFEAVBe7azKmKSgzSkZXDuKkSq9374khM=
+ github.com/mschoch/smat v0.2.0/go.mod h1:kc9mz7DoBKqDyiRL7VZN8KvXQMWeTaVnttLRXOlotKw=
+-github.com/pierrec/lz4/v4 v4.1.33 h1:GjG1TJ1V4IzKP8L96muuuDNpTwd7D+l2ccXrjAbe014=
+-github.com/pierrec/lz4/v4 v4.1.33/go.mod h1:7SE9MC2STkNtL4PIwGhjmyVwvILaGI9/COYQNBhKM/c=
++github.com/pierrec/lz4/v4 v4.1.35 h1:gb6cKNrUwWd1R9W3Vo5o+ahQ61JgPMQmNJQqPkmrW7I=
++github.com/pierrec/lz4/v4 v4.1.35/go.mod h1:R7aiqKav9M7+k1JW19D7y7rcavDvw9Te/YTdFJyNXBs=
+ github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
+ github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+ github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
+@@ -37,12 +39,12 @@ github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
+ github.com/spf13/pflag v1.1.0/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
+ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
+ github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
+-github.com/vcaesar/bluge_segment_api v1.2.2 h1:8nCzQvlyUQLqerP6zRiB4YUc2NYrdRX+9unlBNFMaRs=
+-github.com/vcaesar/bluge_segment_api v1.2.2/go.mod h1:KO7cpxXvohHHktHmWOaJcsYwt/I9a8fuhTUrVGUPPYk=
++github.com/vcaesar/bluge_segment_api v1.2.3 h1:b8GmCeNvcUMC6gWe/ZndU9vLb8B2GRMKaVFxeDK8JXk=
++github.com/vcaesar/bluge_segment_api v1.2.3/go.mod h1:DEbiWMoXpf2M4qB7IuwMN6lpqFRqVUQZk0qiOocIZYo=
+ github.com/vcaesar/cedar v0.50
 ```
 
-**File**: `search/searcher/search_term.go` (modified, +18/-1)
+---
+
+### Incident Patch 2: `8a24a83b` (2026-12-03)
+**Commit Message**: update: update go mod
+
+**File**: `field_test.go` (modified, +7/-2)
 ```diff
-@@ -406,6 +406,8 @@ func (c *postingsCursor) nextAbove(reader segment.PostingsIterator, scorer searc
- // nextAboveBatch is nextAbove's loop over batched postings.
- // With skipBlocks, whole postings blocks whose bound is at or below floor
- // are reported to skipped as floor without being decoded.
-+//
-+//nolint:gocyclo // hot loop, kept inline for speed
- func (c *postingsCursor) nextAboveBatch(reader segment.PostingsIterator, scorer search.Scorer, floor float64,
- 	floorBits int64, skipBlocks bool, skipped func(float64, int) bool) (segment.Posting, float64, error) {
- 	b := c.batch
-@@ -435,17 +437,32 @@ func (c *postingsCursor) nextAboveBatch(reader segment.PostingsIterator, scorer
- 		if err != nil || !ok {
- 			return nil, 0, err
+@@ -441,9 +441,14 @@ func dumpTerms(f *TermField) string {
+ 	var b bytes.Buffer
+ 	for i := range f.analyzedTerms {
+ 		tf := &f.analyzedTerms[i]
+-		b.WriteString(string(tf.Term()) + ":" + strconv.Itoa(tf.Frequency()))
++		b.WriteString(string(tf.Term()))
++		b.WriteString(":")
++		b.WriteString(strconv.Itoa(tf.Frequency()))
+ 		for _, l := range tf.Locations {
+-			b.WriteString("," + strconv.Itoa(l.Pos()) + "/" + strconv.Itoa(l.Start()))
++			b.WriteString(",")
++			b.WriteString(strconv.Itoa(l.Pos()))
++			b.WriteString("/")
++			b.WriteString(strconv.Itoa(l.Start()))
  		}
-+		// with skipBlocks the aggregations take hits by a bound on their
-+		// score, so the hits passed over in a batch go to skipped at once
-+		var pending int
-+		var pendingMax float64
- 		for b.pos < b.n {
- 			k := b.pos
- 			score := scorer.Score(b.freqs[k], b.norms[k])
- 			if numeric.Float64ToInt64(score) > floorBits {
-+				if pending > 0 && !skipped(pendingMax, pending) {
-+					return nil, 0, nil
-+				}
- 				return c.pop(), score, nil
- 			}
- 			b.pos++
- 			c.seen++
--			if !skipped(score, 1) {
-+			if skipBlocks {
-+				if pending == 0 || score > pendingMax {
-+					pendingMax = score
-+				}
-+				pending++
-+			} else if !skipped(score, 1) {
- 				return nil, 0, nil
- 			}
- 		}
-+		if pending > 0 && !skipped(pendingMax, pending) {
-+			return nil, 0, nil
-+		}
+ 		b.WriteString(" ")
  	}
- }
 ```
 
-**File**: `search/searcher/skipped_runs_cov_test.go` (added, +111/-0)
+**File**: `go.mod` (modified, +10/-8)
 ```diff
-@@ -0,0 +1,111 @@
-+//  Copyright (c) 2026 The AtomAI.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// 		http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package searcher
-+
-+import (
-+	"slices"
-+	"testing"
-+
-+	"github.com/vcaesar/riot/search"
-+)
-+
-+// TestSkippedRunsCov: term, AND and OR searchers hand losing hits to
-+// skipped in runs under SkipBlocks, each bounded by its best score and by
-+// maxSkippedRun, flushed before a hit is returned, and one at a time
-+// otherwise; a skipped that says stop ends the search at that report.
-+func TestSkippedRunsCov(t *testing.T) {
-+	const losers = maxSkippedRun + 100
-+	// losers, one winning hit, then a tail of losers
-+	list := covBlockDocs(losers+4, uint64(losers), 5)
-+	list[losers+1].freq, list[losers+2].freq, list[losers+3].freq = 1, 1, 1
-+	total := losers + 3
-+	child := func() *TermSearcher {
-+		it := newCovBatch(slices.Clone(list), 0)
-+		it.noOpt = true
-+		ts := covTerm(it, noExplain())
-+		ts.scorer = freqScorer{} // not monotone: no block bounds
-+		return ts
-+	}
-+	for _, tc := range []struct {
-+		name     string
-+		searcher func() search.Searcher
-+		floor    float64
-+		maxRun   int
-+		runs     []int // nil: only bounded by maxRun
-+	}{
-+		{"term", func() search.Searcher { return child() }, 1, postingsBatchSize, nil},
-+		{"and", func() search.Searcher { return newCovConjunction(t, child(), child()) }, 2, maxSkippedRun,
-+			[]int{maxSkippedRun, 100, 3}},
-+		{"or", func() search.Searcher { return newCovDisjunction(t, 0, noExplain(), child(), child()) }, 2,
-+			maxSkippedRun, []int{maxSkippedRun, 100, 3}},
-+	} {
-+		run := func(skipBlocks bool, stopAt int) (hits []uint64, runs []int) {
-+			t.Helper()
-+			ctx := covCtx()
-+			ctx.SkipBlocks = skipBlocks
-+			sk, skipped := tc.searcher().(search.ScoreSkipper), 0
-+			for {
-+				dm, err := sk.NextAbove(ctx, tc.floor, func(bound float64, n int) bool {
-+					if bound != tc.floor {
-+						t.Errorf("%s: run bound %v, want %v", tc.name, bound, tc.floor)
-+					}
-+					runs = append(runs, n)
-+					skipped += n
-+					return skipped != stopAt
-+				})
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+				if dm == nil {
-+					return hits, runs
-+				}
-+				hits = append(hits, dm.Number)
-+				ctx.DocumentMatchPool.Put(dm)
-+			}
-+		}
-+		sum := func(runs []int) (n int) {
-+			for _, k := range runs {
-+				n += k
-+			}
-+			return n
-+		}
-+		t.Run(tc.name+"/runs", func(t *testing.T) {
-+			hits, runs := run(true, -1)
-+			if !slices.Equal(hits, docs(uint64(losers))) || sum(runs) != total || slices.Max(runs) > tc.maxRun ||
-+				(tc.runs != nil && !slices.Equal(runs, tc.runs)) {
-+				t.Fatalf("hits %v, %d skipped in runs %v", hits, sum(runs), runs)
-+			}
-+		})
-+		t.Run(tc.name+"/one by one", func(t *testing.T) {
-+			hits, runs := run(false, -1)
-+			if !slices.Equal(hits, docs(uint64(losers))) || len(runs) != total || slices.Max(runs) != 1 {
-+				t.Fatalf("hits %v, %d reports for %d skipped", hits, len(runs), sum(runs))
-+			}
-+			if hits, runs = run(false, 1); hits != nil || !slices.Equal(runs, []int{1}) {
-+				t.Fatalf("stop: hits %v runs %v", hits, runs)
-+			}
-+		})
-+		t.Run(tc.name+"/stop", func(t *testing.T) {
-+			_, all := run(true, -1)
-+			// at the first full run, and at the flush before the hit
-+			for _, stopAt := range []int{all[0], losers} {
-+				hits, runs := run(true, stopAt)
-+				if hits != nil || sum(runs) != stopAt {
-+					t.Fatalf("stop at %d: hits %v, %d skipped in runs %v", stopAt, hits, sum(runs), runs)
-+				}
-+			}
-+		})
-+	}
-+}
+@@ -3,15 +3,15 @@ module github.com/vcaesar/riot
+ go 1.26.0
+ 
+ require (
+-	github.com/RoaringBitmap/roaring/v2 v2.30.0
++	github.com/RoaringBitmap/roaring/v2 v2.32.1
+ 	github.com/axiomhq/hyperloglog v0.3.0
+-	github.com/bits-and-blooms/bitset v1.29.0
++	github.com/bits-and-blooms/bitset v1.30.0
+ 	github.com/blevesearch/vellum v1.2.1
+ 	github.com/caio/go-tdigest/v5 v5.0.0
+-	github.com/go-ego/gse v1.3.1
++	github.com/go-ego/gse v1.3.3
+ 	github.com/spf13/cobra v1.10.2
+-	github.com/vcaesar/bluge_segment_api v1.2.2
+-	github.com/vcaesar/ice v1.6.2
++	github.com/vcaesar/bluge_segment_api v1.2.3
++	github.com/vcaesar/ice v1.6.3
+ 	github.com/zedsearch/go-porterstemmer v1.0.4
+ 	github.com/zedsearch/mmap-go v1.3.0
+ 	github.com/zedsearch/segment v0.9.2
+@@ -24,12 +24,14 @@ require (
+ 	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
+ 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+ 	github.com/kamstrup/intmap v0.5.2 // indirect
+-	github.com/klauspost/compress v1.20.4 // indirect
+-	github.com/minio/minlz v1.2.4 // indirect
++	github.com/klauspost/compress v1.20.5 // indirect
++	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
++	github.com/minio/minlz v1.3.1 // indirect
+ 	github.com/mschoch/smat v0.2.0 // indirect
+-	github.com/pierrec/lz4/v4 v4.1.33 // indirect
++	github.com/pierrec/lz4/v4 v4.1.35 // indirect
+ 	github.com/spf13/pflag v1.1.0 // indirect
+ 	github.com/vcaesar/cedar v0.50.1 // indirect
++	github.com/zeebo/xxh3 v1.1.1-0.20261118193009-e05079abbd7d // indirect
+ 	gonum.org/v1/gonum v0.17.0 // indirect
+ )
+ 
 ```
 
-**File**: `skipped_runs_test.go` (added, +73/-0)
+**File**: `go.sum` (modified, +22/-16)
 ```diff
-@@ -0,0 +1,73 @@
-+//  Copyright (c) 2026 The AtomAI.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// 		http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package riot
-+
-+import (
-+	"context"
-+	"testing"
-+)
-+
-+// TestSkippedRunsKeepStandardAggregations: term, AND and OR searchers
-+// report losing hits to the collector in runs; a top-1 search with the
-+// standard aggregations must still count every match and keep the best
-+// score, as a search whose results hold every hit.
-+func TestSkippedRunsKeepStandardAggregations(t *testing.T) {
-+	docs := orSkipDocs(3000)
-+	term := func(s string) Query { return NewTermQuery(s).SetField("body") }
-+	queries := map[string]func() Query{
-+		"term":  func() Query { return term("w3") },
-+		"dense": func() Query { return term("omni") },
-+		"and":   func() Query { return NewBooleanQuery().AddMust(term("omni"), term("half")) },
-+		"or":    func() Query { return NewBooleanQuery().SetMinShould(1).AddShould(term("omni"), term("half")) },
-+		"or3": func() Query {
-+			return NewBooleanQuery().SetMinShould(1).AddShould(term("w1"), term("w2"), term("gamma"))
-+		},
-+	}
-+	stats := func(r *Reader, q Query, n int) (count uint64, maxScore float64) {
-+		t.Helper()
-+		dmi, err := r.Search(context.Background(), NewTopNSearch(n, q).WithStandardAggregations())
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		for m, err := dmi.Next(); m != nil || err != nil; m, err = dmi.Next() {
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+		}
-+		return dmi.Aggregations().Count(), dmi.Aggregations().Metric("max_score")
-+	}
-+	for _, ix := range []struct {
-+		name    string
-+		config  Config
-+		deletes bool
-+	}{
-+		{"one segment", InMemoryOnlyConfig().WithBatchIndexing(0), false},
-+		{"segments with deletes", InMemoryOnlyConfig().WithBatchIndexing(700), true},
-+	} {
-+		r := orSkipIndex(t, docs, ix.config, ix.deletes)
-+		for name, q := range queries {
-+			wantCount, wantMax := stats(r, q(), len(docs))
-+			if wantCount == 0 {
-+				t.Fatalf("%s/%s: no matches", ix.name, name)
-+			}
-+			for _, n := range []int{1, 10} {
-+				if count, maxScore := stats(r, q(), n); count != wantCount || maxScore != wantMax {
-+					t.Errorf("%s/%s n=%d: count %d, max_score %v; want %d, %v",
-+						ix.name, name, n, count, maxScore, wantCount, wantMax)
-+				}
-+			}
-+		}
-+	}
-+}
+@@ -1,32 +1,34 @@
+-github.com/RoaringBitmap/roaring/v2 v2.30.0 h1:1sD4xsCenNd9n/gOWaExCWanP9WTyiNuqLAvaDQ5jkY=
+-github.com/RoaringBitmap/roaring/v2 v2.30.0/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
++github.com/RoaringBitmap/roaring/v2 v2.32.1 h1:D/7/G5Kopw1LgX7+f2bYQqcoseESkacpb3gHwzSuIzU=
++github.com/RoaringBitmap/roaring/v2 v2.32.1/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
+ github.com/axiomhq/hyperloglog v0.3.0 h1:IQzzb1zjZiODMwCgBRHKak4oIp2Oj7K0Q0rVoAoFVuM=
+ github.com/axiomhq/hyperloglog v0.3.0/go.mod h1:YjX/dQqCR/7QYX0g8mu8UZAjpIenz1FKM71UEsjFoTo=
+-github.com/bits-and-blooms/bitset v1.29.0 h1:xq4g46l2NlweICLMDJ8LiyrZJQJTeC2Q0b3CCnLCAbg=
+-github.com/bits-and-blooms/bitset v1.29.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
++github.com/bits-and-blooms/bitset v1.30.0 h1:6hfTqCR1/asc49NZlk4RR/X+IFGcl75YlV2AvKesMCk=
++github.com/bits-and-blooms/bitset v1.30.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+ github.com/caio/go-tdigest/v5 v5.0.0 h1:XQKgYSazZPbWFDAJ51dKqoZoDrISmTrB8UcWwCmfo6Y=
+ github.com/caio/go-tdigest/v5 v5.0.0/go.mod h1:wI618wZoAYzIDZlpX2CfyTQdrdGtwEZOJuXdrI3zk/Y=
+ github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
+ github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
+ github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+ github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 h1:/DH8T7hZyRwnHeRN0SbmDAX/3yoyRMMbThY/udAG5FQ=
+ github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03/go.mod h1:j+MopvvtIWPZFgEQY11qG5kPi55yP2suJFyqonAE3IU=
+-github.com/go-ego/gse v1.3.1 h1:/UkeL8Gu48SNvBDDhHKdFYjWqxaf6FlqXR+wYQ6SWbU=
+-github.com/go-ego/gse v1.3.1/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
++github.com/go-ego/gse v1.3.3 h1:59991o7IqY/wxggLkgJTotMJKg67lNbAUMRvnEcWYq8=
++github.com/go-ego/gse v1.3.3/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
+ github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
+ github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
+ github.com/kamstrup/intmap v0.5.2 h1:qnwBm1mh4XAnW9W9Ue9tZtTff8pS6+s6iKF6JRIV2Dk=
+ github.com/kamstrup/intmap v0.5.2/go.mod h1:gWUVWHKzWj8xpJVFf5GC0O26bWmv3GqdnIX/LMT6Aq4=
+-github.com/klauspost/compress v1.20.4 h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
+-github.com/klauspost/compress v1.20.4/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
++github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
++github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
++github.com/klauspost/cpuid/v2 v2.4.2 h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
++github.com/klauspost/cpuid/v2 v2.4.2/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
+ github.com/leesper/go_rng v0.0.0-20190531154944-a612b043e353 h1:X/79QL0b4YJVO5+OsPH9rF2u428CIrGL/jLmPsoOQQ4=
+ github.com/leesper/go_rng v0.0.0-20190531154944-a612b043e353/go.mod h1:N0SVk0uhy+E1PZ3C9ctsPRlvOPAFPkCNlcPBDkt0N3U=
+-github.com/minio/minlz v1.2.4 h1:IUykJ7UF3tLobAd09zvYPuJ4MTvhL7K0CbVQ3qZ8TeE=
+-github.com/minio/minlz v1.2.4/go.mod h1:xHhZ+MJmC2U4ssK/rSENsoyCfv0VFQo1mT6AdCA2RJ8=
++github.com/minio/minlz v1.3.1 h1:JLC839ysYVa8BG7GqNsqfvXFwtLbF2CVPx+qZx4q7Ig=
++github.com/minio/minlz v1.3.1/go.mod h1:fj3eN4Nve9WAwrYH000h2DpU5cYH1H2WwBJg+jEI0og=
+ github.com/mschoch/smat v0.2.0 h1:8imxQsjDm8yFEAVBe7azKmKSgzSkZXDuKkSq9374khM=
+ github.com/mschoch/smat v0.2.0/go.mod h1:kc9mz7DoBKqDyiRL7VZN8KvXQMWeTaVnttLRXOlotKw=
+-github.com/pierrec/lz4/v4 v4.1.33 h1:GjG1TJ1V4IzKP8L96muuuDNpTwd7D+l2ccXrjAbe014=
+-github.com/pierrec/lz4/v4 v4.1.33/go.mod h1:7SE9MC2STkNtL4PIwGhjmyVwvILaGI9/COYQNBhKM/c=
++github.com/pierrec/lz4/v4 v4.1.35 h1:gb6cKNrUwWd1R9W3Vo5o+ahQ61JgPMQmNJQqPkmrW7I=
++github.com/pierrec/lz4/v4 v4.1.35/go.mod h1:R7aiqKav9M7+k1JW19D7y7rcavDvw9Te/YTdFJyNXBs=
+ github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
+ github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+ github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
+@@ -37,12 +39,12 @@ github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
+ github.com/spf13/pflag v1.1.0/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
+ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
+ github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
+-github.com/vcaesar/bluge_segment_api v1.2.2 h1:8nCzQvlyUQLqerP6zRiB4YUc2NYrdRX+9unlBNFMaRs=
+-github.com/vcaesar/bluge_segment_api v1.2.2/go.mod h1:KO7cpxXvohHHktHmWOaJcsYwt/I9a8fuhTUrVGUPPYk=
++github.com/vcaesar/bluge_segment_api v1.2.3 h1:b8GmCeNvcUMC6gWe/ZndU9vLb8B2GRMKaVFxeDK8JXk=
++github.com/vcaesar/bluge_segment_api v1.2.3/go.mod h1:DEbiWMoXpf2M4qB7IuwMN6lpqFRqVUQZk0qiOocIZYo=
+ github.com/vcaesar/cedar v0.50
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #191** (2026-12-03): update: update go mod (@vcaesar)
 - **PR #190** (2026-11-24): perf: optimize riot performance and fix bugs (@vcaesar)
 - **PR #189** (2026-11-21): chore: move benchmark section after features in README.md (@vcaesar)
 - **PR #188** (2026-11-20): chore: configure codecov.yml to ignore markdown and non-code changes (@vcaesar)
 - **PR #187** (2026-11-20): feat: configure codecov threshold in tests.yml to fail below -0.5% (@vcaesar)
 - **PR #186** (2026-11-20): chore: bold fastest benchmark results in README.md (@vcaesar)
-- **PR #185** (2026-11-19): chore: raise Go test coverage from 61% to 98%+ across packages (@vcaesar)
 
 ---
 
@@ -1471,31 +1142,38 @@ Assisted-by: claude-opus-5-5 via Codg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. optimize riot performance and fix bugs
+## X. Empirical Invariant Guard in field_test.go
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vcaesar/riot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `field_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vcaesar/riot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45224f6f`: optimize riot performance and fix bugs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `72d4da36`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `field_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/vcaesar/ice v1.6.2
+		b.WriteString(string(tf.Term()))
+		b.WriteString(":")
+		b.WriteString(strconv.Itoa(tf.Frequency()))
+			b.WriteString(",")
+			b.WriteString(strconv.Itoa(l.Pos()))
+			b.WriteString("/")
+			b.WriteString(strconv.Itoa(l.Start()))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/vcaesar/ice v1.6.1
+		b.WriteString(string(tf.Term()) + ":" + strconv.Itoa(tf.Frequency()))
+			b.WriteString("," + strconv.Itoa(l.Pos()) + "/" + strconv.Itoa(l.Start()))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45224f6f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `72d4da36` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

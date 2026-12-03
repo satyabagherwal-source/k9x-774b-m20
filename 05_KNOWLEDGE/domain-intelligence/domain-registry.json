@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T23:08:22.381Z",
-  "total_records": 3270,
+  "last_updated": "2026-12-03T23:20:00.402Z",
+  "total_records": 3272,
   "domains": {
     "A": {
       "total": 31,
@@ -1977,7 +1977,7 @@
       ]
     },
     "H": {
-      "total": 796,
+      "total": 798,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2774,7 +2774,9 @@
         "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-core-invariants",
         "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant",
         "domain_intelligence-technical-construction-intelligence-orf-gping-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-orf-gping-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-orf-gping-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant"
       ]
     },
     "I": {
@@ -10636,8 +10638,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "8fee4d1968ca1eaef187650ac17b098625bdfddfb816b09645ea7abc53594139",
-      "created_at": "2026-12-03T18:26:55.919Z"
+      "content_hash": "508120ce3f6a0e98be2cbe89bb311b2daa7add1c6083a6f20e90fded9fd9aa93",
+      "created_at": "2026-12-03T23:19:51.146Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -13879,8 +13881,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "689ac18adb44d39abaee07af9a9ade0e9584289888471a2220c7d1c3019ba3e0",
-      "created_at": "2026-12-03T03:44:08.762Z"
+      "content_hash": "f62bca38d5f58c10a2fe8270037f81ab9410c37083fac191762aaac8c04b9652",
+      "created_at": "2026-12-03T23:19:48.374Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -13948,8 +13950,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "fbca3e8fb00e38853b099c430cc674578ee59fca68db94d37916c69edb812408",
-      "created_at": "2026-12-03T03:44:21.406Z"
+      "content_hash": "e228de7e4cdfe125d591953fef3b7e754651eef4723fd6ebdedfe5a7dd1e400d",
+      "created_at": "2026-12-03T23:20:00.402Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -25014,8 +25016,8 @@
       "title": "Research & Knowledge Intelligence: Pika-Labs/Pika-H3-Flex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pika-labs-pika-h3-flex-research-knowledge-intelligence-pika-labs-pika-h3-flex.md",
       "repository": "Pika-Labs/Pika-H3-Flex",
-      "content_hash": "41c87a86b205ed9795bf1c4c4e06100ae0b365f14fcb4d604f605825e655424e",
-      "created_at": "2026-11-29T02:31:55.216Z"
+      "content_hash": "16b8981eb7d79bfc7e3e14913e4d80d490055c7502bef8ae8fd1d6f4c02b588d",
+      "created_at": "2026-12-03T23:19:37.504Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -25023,8 +25025,8 @@
       "title": "Research & Knowledge Intelligence: hf-pika-labs-pika-h3-flex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pika-labs-pika-h3-flex-learnings-research-knowledge-intelligence-hf-pika-labs.md",
       "repository": "hf-pika-labs-pika-h3-flex-learnings",
-      "content_hash": "9f7a0260cd42c17105678cca2ef29fc56b9c373d0b6144309172186688ad4854",
-      "created_at": "2026-11-29T02:32:14.176Z"
+      "content_hash": "063cc6b711da9373d221ea7a38c37d6f205968a0f26b5d969c42585740a6b2ef",
+      "created_at": "2026-12-03T23:19:59.030Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-core-invariants",
@@ -37174,8 +37176,8 @@
       "title": "Content & Information Intelligence: vcaesar/riot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vcaesar-riot-content-information-intelligence-vcaesar-riot-core-invariants.md",
       "repository": "vcaesar/riot",
-      "content_hash": "8f19cec56587e84f37b1a329826978e14de026cfe01471ac7c66c92380d9bc56",
-      "created_at": "2026-11-24T19:00:41.063Z"
+      "content_hash": "ecc26433665e75dec6105c017f33dac1f226e50d2feb81b3fda03443f40a5018",
+      "created_at": "2026-12-03T23:19:53.506Z"
     },
     "domain_intelligence-architecture-intelligence-archivebox-archivebox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-archivebox-archivebox-learnings-core-invariants",
@@ -56277,6 +56279,24 @@
       "repository": "orf-gping-learnings",
       "content_hash": "6c0432e114903b005bc9cbabc87d1692b79752aa99a6681b3cc6c674b7c2248f",
       "created_at": "2026-12-03T22:58:22.517Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
+      "repository": "datalevin/datalevin",
+      "content_hash": "8a620701975b553d13e5c0593df8c118fd802e2f9d07e75d77c91f3a231b9918",
+      "created_at": "2026-12-03T23:19:40.664Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: datalevin-datalevin-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-learnings-technical-construction-intelligence-datalevin-data.md",
+      "repository": "datalevin-datalevin-learnings",
+      "content_hash": "de08d027008463262c4eca720f60d91f899c0c2dd58690f4ba449d662188f090",
+      "created_at": "2026-12-03T23:19:58.025Z"
     }
   }
 }

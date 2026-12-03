@@ -15892,3 +15892,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liconstudio-minimax-h3-vbvr` | `https://huggingface.co/LiconStudio/Minimax-H3-VBVR` | `hf-liconst` | Multi-dimensional audit evidence | 2026-12-03T23:07:59.043Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `c7d53282` | Multi-dimensional audit evidence | 2026-12-03T23:08:13.465Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `984a19be` | Multi-dimensional audit evidence | 2026-12-03T23:08:15.401Z |
+| `learn-huggingface-pika-labs-pika-h3-flex` | `https://huggingface.co/Pika-Labs/Pika-H3-Flex` | `hf-pika-la` | Multi-dimensional audit evidence | 2026-12-03T23:19:37.121Z |
+| `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `4110b21b` | Multi-dimensional audit evidence | 2026-12-03T23:19:39.930Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `bb8c2a03` | Multi-dimensional audit evidence | 2026-12-03T23:19:47.632Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `f4016678` | Multi-dimensional audit evidence | 2026-12-03T23:19:50.440Z |
+| `learn-github-vcaesar-riot` | `https://github.com/vcaesar/riot` | `72d4da36` | Multi-dimensional audit evidence | 2026-12-03T23:19:52.814Z |

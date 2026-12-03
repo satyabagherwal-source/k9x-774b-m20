@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T23:08:22.140Z",
+  "last_updated": "2026-12-03T23:20:00.086Z",
   "directives": [
     {
       "id": "CD-001",
@@ -103313,6 +103313,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-600D6B-cve-2026-59171-in-the-confluent-json-plu.md",
       "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-GD1P",
+      "directive_title": "sampler fencing and ensure :notls for virtural thread callers",
+      "source_repo": "datalevin-datalevin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GD1P-sampler-fencing-and-ensure-notls-for-virtural-thread-callers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-G5LB",
+      "directive_title": "return `[]` instead of `null` for `vcluster list --output json` with no cl",
+      "source_repo": "loft-sh/vcluster",
+      "source_commit": "bb8c2a03",
+      "staged_file": "11_INBOX/candidate-directives/CD-G5LB-return-instead-of-null-for-vcluster-list-output-json-with-no-cl.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-G7QC",
+      "directive_title": "pair CONNECT ends in one address scope at a public relay",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "f4016678",
+      "staged_file": "11_INBOX/candidate-directives/CD-G7QC-pair-connect-ends-in-one-address-scope-at-a-public-relay.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-G9K9",
+      "directive_title": "Empirical Invariant Guard in field_test.go",
+      "source_repo": "vcaesar/riot",
+      "source_commit": "72d4da36",
+      "staged_file": "11_INBOX/candidate-directives/CD-G9K9-empirical-invariant-guard-in-field_test-go.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-A644DF",
+      "directive_title": "sampler fencing and ensure :notls for virtural thread callers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "datalevin-datalevin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A644DF-sampler-fencing-and-ensure-notls-for-vir.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-GEVQ",
+      "directive_title": "cli): return `[]` instead of `null` for `vcluster list --output json` with no cl",
+      "source_repo": "loft-sh-vcluster-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GEVQ-cli-return-instead-of-null-for-vcluster-list-output-json-with-no-cl.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "L"
     }
   ]
 }

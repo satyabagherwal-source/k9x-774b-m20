@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "e426026a",
+    "sourceVersion": "f4016678",
     "license": "NOASSERTION",
-    "contentHash": "526df989ae1949758eebcb98c11a8f42640e8a885a5e31eacb46034b4d577caf",
-    "lastHarvestedAt": "2026-12-03T18:26:55.439Z",
+    "contentHash": "379af4682965b96346e7fe2178bc710a424ccc4069a5261bb956a46761dd1a73",
+    "lastHarvestedAt": "2026-12-03T23:19:50.440Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "11f11c0e",
+    "sourceVersion": "bb8c2a03",
     "license": "Apache-2.0",
-    "contentHash": "0b07541b8de51b6d01611c1c3950a652abe9a1e38119cec488c9c2db2905fe47",
-    "lastHarvestedAt": "2026-12-03T03:44:08.004Z",
+    "contentHash": "3ec72df1e0cee8b88a9c6f7ca8eb0a66f69af2bdc3fc381b7191b521c09ae233",
+    "lastHarvestedAt": "2026-12-03T23:19:47.632Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -11555,8 +11555,8 @@
     "sourceUrl": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
     "sourceVersion": "hf-pika-labs-pika-h3-flex",
     "license": "Open-Source",
-    "contentHash": "262875824b5e48b9915a404846e256363b585de28c656c61cc467228a27a45e0",
-    "lastHarvestedAt": "2026-11-29T02:31:54.982Z",
+    "contentHash": "90eae709cfa00432cf28d5da6f3a885befd6327d828f3f2892750817e8f5adfa",
+    "lastHarvestedAt": "2026-12-03T23:19:37.121Z",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex"
   },
   "hf-liquidai-lfm3-audio-2b": {
@@ -12953,10 +12953,10 @@
     "repository": "vcaesar/riot",
     "platform": "github",
     "sourceUrl": "https://github.com/vcaesar/riot",
-    "sourceVersion": "6493e166",
+    "sourceVersion": "72d4da36",
     "license": "Apache-2.0",
-    "contentHash": "36fc1d2e7ef43405cd58ebe4e1ca31a5c1aa8b73f5c6a6be602edf8eac6639ea",
-    "lastHarvestedAt": "2026-11-24T19:00:40.543Z",
+    "contentHash": "fb4a434eb5ac6cc8b84fa084ef9e13b3c04a659b21c562bf21241108c41fd820",
+    "lastHarvestedAt": "2026-12-03T23:19:52.814Z",
     "learningId": "learn-github-vcaesar-riot"
   },
   "hf-radixark-daisyrose-27b": {
@@ -14058,5 +14058,15 @@
     "contentHash": "948667908ef974837a8a7f9060b7ac9c8041e729abad226c9a75a05276429264",
     "lastHarvestedAt": "2026-12-03T21:11:35.640Z",
     "learningId": "learn-huggingface-recursivesi-flint-v1-1"
+  },
+  "datalevin-datalevin": {
+    "repository": "datalevin/datalevin",
+    "platform": "github",
+    "sourceUrl": "https://github.com/datalevin/datalevin",
+    "sourceVersion": "4110b21b",
+    "license": "EPL-2.0",
+    "contentHash": "75bcfab0272c613cc5272f954566c7fc18f6157e75790af0eb81780fb778e549",
+    "lastHarvestedAt": "2026-12-03T23:19:39.930Z",
+    "learningId": "learn-github-datalevin-datalevin"
   }
 }

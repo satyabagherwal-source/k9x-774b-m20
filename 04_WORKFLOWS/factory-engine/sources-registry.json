@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T23:08:18.890Z",
-    "lastVerified": "2026-12-03T23:08:18.890Z",
+    "lastChecked": "2026-12-03T23:19:56.655Z",
+    "lastVerified": "2026-12-03T23:19:56.655Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -211,9 +211,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T22:37:54.763Z",
+    "lastChecked": "2026-12-03T23:19:48.469Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T22:37:54.763Z"
+    "lastVerified": "2026-12-03T23:19:48.469Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1176,14 +1176,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T18:26:54.232Z",
-    "lastVerified": "2026-12-03T18:26:54.232Z",
+    "lastChecked": "2026-12-03T23:19:48.693Z",
+    "lastVerified": "2026-12-03T23:19:48.693Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "526df989ae1949758eebcb98c11a8f42640e8a885a5e31eacb46034b4d577caf",
+    "contentHash": "379af4682965b96346e7fe2178bc710a424ccc4069a5261bb956a46761dd1a73",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1635,12 +1635,12 @@
     "officialUrl": "https://github.com/loft-sh/vcluster",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T03:44:06.106Z",
-    "lastVerified": "2026-12-03T03:44:06.106Z",
+    "lastChecked": "2026-12-03T23:19:45.914Z",
+    "lastVerified": "2026-12-03T23:19:45.914Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-loft-sh-vcluster",
-    "contentHash": "0b07541b8de51b6d01611c1c3950a652abe9a1e38119cec488c9c2db2905fe47",
+    "contentHash": "3ec72df1e0cee8b88a9c6f7ca8eb0a66f69af2bdc3fc381b7191b521c09ae233",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -2765,9 +2765,9 @@
   "gregberge-svgr": {
     "name": "svgr",
     "officialUrl": "https://github.com/gregberge/svgr",
-    "lastChecked": "2026-12-01T16:49:44.068Z",
+    "lastChecked": "2026-12-03T23:19:38.596Z",
     "revisionIdentifier": "975215ef",
-    "lastVerified": "2026-12-01T16:49:44.068Z"
+    "lastVerified": "2026-12-03T23:19:38.596Z"
   },
   "litmuschaos-litmus": {
     "name": "litmus",
@@ -7325,11 +7325,21 @@
     "lastVerified": "2026-12-02T05:24:18.381Z"
   },
   "vcaesar-riot": {
-    "name": "riot",
+    "name": "vcaesar/riot",
     "officialUrl": "https://github.com/vcaesar/riot",
-    "lastChecked": "2026-12-03T02:18:41.570Z",
-    "revisionIdentifier": "6493e166",
-    "lastVerified": "2026-12-03T02:18:41.570Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-03T23:19:51.092Z",
+    "lastVerified": "2026-12-03T23:19:51.092Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vcaesar-riot",
+    "contentHash": "fb4a434eb5ac6cc8b84fa084ef9e13b3c04a659b21c562bf21241108c41fd820",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zvec-ai-zvec-grep": {
     "name": "zvec-ai/zvec-grep",
@@ -12923,6 +12933,40 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-pika-labs-pika-h3-flex": {
+    "name": "Pika-Labs/Pika-H3-Flex",
+    "officialUrl": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T23:19:36.045Z",
+    "lastVerified": "2026-12-03T23:19:36.045Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
+    "contentHash": "90eae709cfa00432cf28d5da6f3a885befd6327d828f3f2892750817e8f5adfa",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "datalevin-datalevin": {
+    "name": "datalevin/datalevin",
+    "officialUrl": "https://github.com/datalevin/datalevin",
+    "sourceType": "github",
+    "technology": "Clojure",
+    "lastChecked": "2026-12-03T23:19:38.238Z",
+    "lastVerified": "2026-12-03T23:19:38.238Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-datalevin-datalevin",
+    "contentHash": "75bcfab0272c613cc5272f954566c7fc18f6157e75790af0eb81780fb778e549",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }
