@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T11:00:05.021Z",
-  "total_cycles_completed": 14817,
-  "total_learnings_persisted": 14817,
-  "total_rules_promoted": 12981,
+  "last_updated": "2026-12-03T11:12:20.595Z",
+  "total_cycles_completed": 14819,
+  "total_learnings_persisted": 14819,
+  "total_rules_promoted": 12983,
   "history": [
-    {
-      "timestamp": "2026-12-02T18:08:01.800Z",
-      "repository": "Kuddev/pebrel",
-      "learningId": "learn-github-kuddev-pebrel",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T18:08:10.982Z",
-      "repository": "encoredev/encore",
-      "learningId": "learn-github-encoredev-encore",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T18:18:01.115Z",
       "repository": "zeronsh/zeron",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T11:00:05.021Z",
       "repository": "sweetpad-dev/sweetpad",
       "learningId": "learn-github-sweetpad-dev-sweetpad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T11:12:10.927Z",
+      "repository": "goodnight000/api-anything",
+      "learningId": "learn-github-goodnight000-api-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T11:12:20.595Z",
+      "repository": "wcandillon/react-native-skia",
+      "learningId": "learn-github-wcandillon-react-native-skia",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

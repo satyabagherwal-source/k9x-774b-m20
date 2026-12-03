@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T11:00:14.075Z",
+  "last_updated": "2026-12-03T11:12:31.012Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T10:30:11.120Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-03T10:30:09.986Z",
+      "processed_at": "2026-12-03T11:12:29.958Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1873,9 +1873,9 @@
       "staged_for_review": 0
     },
     "wcandillon-react-native-skia-learnings.md": {
-      "processed_at": "2026-11-28T17:00:59.561Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-03T11:12:28.784Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md": {
       "processed_at": "2026-12-01T13:50:54.003Z",
@@ -4301,9 +4301,14 @@
       "processed_at": "2026-12-03T09:57:36.400Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "goodnight000-api-anything-learnings.md": {
+      "processed_at": "2026-12-03T11:12:25.581Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7251,
+  "total_dossiers_evaluated": 7254,
   "total_canonical_promoted": 692,
-  "total_staged_for_review": 5484
+  "total_staged_for_review": 5487
 }

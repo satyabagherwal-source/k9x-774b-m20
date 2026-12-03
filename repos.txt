@@ -5626,3 +5626,7 @@ https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills
 https://github.com/Tencent/loopforge-cr1725-1203
 # [AI-AGENTS] Budibase/budibase (15353 score) - AI agents, automations and apps that run your operations. Model agnostic.
 https://github.com/Budibase/budibase
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-03T11:12:04.862Z] ---
+# [AI-AGENTS] goodnight000/api-anything (2517 score) - Turn any website into an API your agent can call. Learns from the site's own fro
+https://github.com/goodnight000/api-anything

@@ -23026,5 +23026,20 @@
     "qualityScore": 15353,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-03T09:48:58.864Z"
+  },
+  {
+    "name": "api-anything",
+    "fullName": "goodnight000/api-anything",
+    "url": "https://github.com/goodnight000/api-anything",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Turn any website into an API your agent can call. Learns from the site's own frontend, heals itself when the site changes.",
+    "stars": 4204,
+    "forks": 531,
+    "openIssues": 3,
+    "language": "TypeScript",
+    "qualityScore": 2517,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-03T11:08:49.047Z"
   }
 ]

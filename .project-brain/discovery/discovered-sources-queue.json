@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T11:00:13.051Z",
+  "updated_at": "2026-12-03T11:12:27.770Z",
   "stats": {
-    "total_discovered": 13602,
-    "approved_pending_harvest": 12912,
+    "total_discovered": 13623,
+    "approved_pending_harvest": 12930,
     "harvested_count": 0,
-    "rejected_count": 690,
+    "rejected_count": 693,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12944,
+      "COMMUNITY_AND_EXPERT": 12965,
       "OFFICIAL_DOCUMENTATION": 369,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -294444,6 +294444,447 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sweetpad-dev-sweetpad-learnings.md",
         "fileName": "sweetpad-dev-sweetpad-learnings.md"
+      }
+    },
+    "SRC-F2F4DEC79401": {
+      "id": "SRC-F2F4DEC79401",
+      "url": "https://github.com/goodnight000/api-anything",
+      "title": "https://github.com/goodnight000/api-anything",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:25.628Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-D3C41FBD7317": {
+      "id": "SRC-D3C41FBD7317",
+      "url": "http://localhost/api?name=alice&constant=%2F%2F",
+      "title": "http://localhost/api?name=alice&constant=%2F%2F",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T11:12:25.776Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-0CAFCD9C6029": {
+      "id": "SRC-0CAFCD9C6029",
+      "url": "http://localhost/api?name=bob&constant=%2F%2F",
+      "title": "http://localhost/api?name=bob&constant=%2F%2F",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T11:12:25.880Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-C046BDCC5943": {
+      "id": "SRC-C046BDCC5943",
+      "url": "http://127.0.0.1:${bulk.address(",
+      "title": "http://127.0.0.1:${bulk.address(",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T11:12:25.983Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-58310E0EB5B1": {
+      "id": "SRC-58310E0EB5B1",
+      "url": "https://${host/",
+      "title": "https://${host/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:26.121Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-F4766554B845": {
+      "id": "SRC-F4766554B845",
+      "url": "https://www.goodreads.com/book/show/$%7BbookId",
+      "title": "https://www.goodreads.com/book/show/$%7BbookId",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:26.218Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-50B75EE6C6FD": {
+      "id": "SRC-50B75EE6C6FD",
+      "url": "https://www.goodreads.com/search?q=%24%7BencodeURIComponent%28query",
+      "title": "https://www.goodreads.com/search?q=%24%7BencodeURIComponent%28query",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:26.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-111B9131707E": {
+      "id": "SRC-111B9131707E",
+      "url": "https://github.com/goodnight000/api-anything/security/advisories/new",
+      "title": "https://github.com/goodnight000/api-anything/security/advisories/new",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:26.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-11D34B6CBE7C": {
+      "id": "SRC-11D34B6CBE7C",
+      "url": "https://github.com/goodnight000/api-anything/blob/main/docs/QUICKSTART.md",
+      "title": "https://github.com/goodnight000/api-anything/blob/main/docs/QUICKSTART.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:26.560Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-A61864CD8730": {
+      "id": "SRC-A61864CD8730",
+      "url": "https://lobste.rs/domains/%7Bdomain",
+      "title": "https://lobste.rs/domains/%7Bdomain",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:26.658Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-8D217EB6A30B": {
+      "id": "SRC-8D217EB6A30B",
+      "url": "https://img.shields.io/npm/v/api-anything?color=cb3837&logo=npm&logoColor=white",
+      "title": "https://img.shields.io/npm/v/api-anything?color=cb3837&logo=npm&logoColor=white",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:26.772Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-B11D38BB335D": {
+      "id": "SRC-B11D38BB335D",
+      "url": "https://www.npmjs.com/package/api-anything",
+      "title": "https://www.npmjs.com/package/api-anything",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:26.866Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-A3599708171D": {
+      "id": "SRC-A3599708171D",
+      "url": "https://img.shields.io/badge/shared%20catalog-live-2a78d6",
+      "title": "https://img.shields.io/badge/shared%20catalog-live-2a78d6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:26.969Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-52942E02F520": {
+      "id": "SRC-52942E02F520",
+      "url": "https://api-anything-registry.forth-site.workers.dev/",
+      "title": "https://api-anything-registry.forth-site.workers.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:27.067Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-82BE5934E1E5": {
+      "id": "SRC-82BE5934E1E5",
+      "url": "https://github.com/goodnight000/api-anything/actions/workflows/ci.yml/badge.svg",
+      "title": "https://github.com/goodnight000/api-anything/actions/workflows/ci.yml/badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:27.164Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-170280958F2D": {
+      "id": "SRC-170280958F2D",
+      "url": "https://github.com/goodnight000/api-anything/actions/workflows/ci.yml",
+      "title": "https://github.com/goodnight000/api-anything/actions/workflows/ci.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:27.259Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-637EA6DEF970": {
+      "id": "SRC-637EA6DEF970",
+      "url": "https://img.shields.io/npm/dw/api-anything?color=cb3837&logo=npm&logoColor=white",
+      "title": "https://img.shields.io/npm/dw/api-anything?color=cb3837&logo=npm&logoColor=white",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:27.357Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-1C5320A946C9": {
+      "id": "SRC-1C5320A946C9",
+      "url": "https://img.shields.io/badge/license-MIT-3987e5",
+      "title": "https://img.shields.io/badge/license-MIT-3987e5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:27.457Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-99F2D0BF1DBC": {
+      "id": "SRC-99F2D0BF1DBC",
+      "url": "https://glama.ai/mcp/servers/goodnight000/api-anything/badges/score.svg",
+      "title": "https://glama.ai/mcp/servers/goodnight000/api-anything/badges/score.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:27.556Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-948311ACF260": {
+      "id": "SRC-948311ACF260",
+      "url": "https://glama.ai/mcp/servers/goodnight000/api-anything",
+      "title": "https://glama.ai/mcp/servers/goodnight000/api-anything",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:27.656Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
+      }
+    },
+    "SRC-EE880240DA07": {
+      "id": "SRC-EE880240DA07",
+      "url": "https://img.shields.io/badge/node-%E2%89%A5%2022.13-3c873a?logo=nodedotjs&logoColor=white",
+      "title": "https://img.shields.io/badge/node-%E2%89%A5%2022.13-3c873a?logo=nodedotjs&logoColor=white",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:12:27.770Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodnight000-api-anything-learnings.md",
+        "fileName": "goodnight000-api-anything-learnings.md"
       }
     }
   }

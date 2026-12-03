@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T11:00:13.369Z",
+  "last_updated": "2026-12-03T11:12:30.346Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-YEPT",
+      "id": "CD-GUIV",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YEPT-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GUIV-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -90835,14 +90835,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-4W33",
+      "id": "CD-GTOQ",
       "directive_title": "🎨): reject an invalid update of a prop that may be unset",
-      "source_repo": "shopify-react-native-skia-learnings",
+      "source_repo": "wcandillon-react-native-skia-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4W33-reject-an-invalid-update-of-a-prop-that-may-be-unset.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GTOQ-reject-an-invalid-update-of-a-prop-that-may-be-unset.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-01",
+      "date_staged": "2026-12-03",
       "domain_letter": "H"
     },
     {
@@ -100155,6 +100155,46 @@
       "source_repo": "sweetpad-dev-sweetpad",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C799C5-run-linux-project-build-tool-plugins-wit.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-GFR2",
+      "directive_title": "cap a tier-1 response body before buffering it",
+      "source_repo": "goodnight000/api-anything",
+      "source_commit": "1960a2c3",
+      "staged_file": "11_INBOX/candidate-directives/CD-GFR2-cap-a-tier-1-response-body-before-buffering-it.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-GSSC",
+      "directive_title": "http): cap a tier-1 response body before buffering it",
+      "source_repo": "goodnight000-api-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GSSC-http-cap-a-tier-1-response-body-before-buffering-it.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-63C348",
+      "directive_title": "🎨): reject an invalid update of a prop that may be unset",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "wcandillon-react-native-skia",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-63C348--reject-an-invalid-update-of-a-prop-that.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-09C5A7",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-09C5A7-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-03"
     }
   ]

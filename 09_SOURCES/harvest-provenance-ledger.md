@@ -15668,3 +15668,5 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `7ade42fc` | Multi-dimensional audit evidence | 2026-12-03T10:59:58.976Z |
 | `learn-github-devexpress-testcafe` | `https://github.com/DevExpress/testcafe` | `60672f45` | Multi-dimensional audit evidence | 2026-12-03T11:00:01.178Z |
 | `learn-github-sweetpad-dev-sweetpad` | `https://github.com/sweetpad-dev/sweetpad` | `729c2afa` | Multi-dimensional audit evidence | 2026-12-03T11:00:05.015Z |
+| `learn-github-goodnight000-api-anything` | `https://github.com/goodnight000/api-anything` | `1960a2c3` | Multi-dimensional audit evidence | 2026-12-03T11:12:10.921Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `b3530ee6` | Multi-dimensional audit evidence | 2026-12-03T11:12:20.589Z |

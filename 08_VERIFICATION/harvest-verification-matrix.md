@@ -15635,3 +15635,5 @@
 | `CYCLE-20261203-0QRE` | `2026-12-03T10:59:58.970Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11974` | Yes (`5432ac8a...`) |
 | `CYCLE-20261203-0SGL` | `2026-12-03T11:00:01.173Z` | `DevExpress/testcafe` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11975` | Yes (`d95034d6...`) |
 | `CYCLE-20261203-0VF6` | `2026-12-03T11:00:05.010Z` | `sweetpad-dev/sweetpad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11976` | Yes (`9480abe5...`) |
+| `CYCLE-20261203-GFJ7` | `2026-12-03T11:12:10.915Z` | `goodnight000/api-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11977` | Yes (`851e86a8...`) |
+| `CYCLE-20261203-GMZS` | `2026-12-03T11:12:20.584Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11633` | Yes (`e934d04f...`) |

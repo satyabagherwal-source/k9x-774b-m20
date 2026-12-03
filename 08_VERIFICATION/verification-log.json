@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-MTRE",
-    "timestamp": "2026-12-01T20:33:41.162Z",
-    "repository": "meta-llama/Meta-Llama-3-8B",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
-    "contentHash": "57ea90e40a42a7bcec4b4b007e29cbcfc8fc0a9843954767718dd59018fe16ba",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-0CSG",
-    "timestamp": "2026-12-01T20:44:12.352Z",
-    "repository": "openai/whisper-large-v3",
-    "learningId": "learn-huggingface-openai-whisper-large-v3",
-    "contentHash": "3b28278928f85c48880b02a8df0bae468c3b2fada03672291024ef35cf1f322c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-0OOI",
     "timestamp": "2026-12-01T20:44:27.762Z",
     "repository": "MaterializeInc/materialize",
@@ -7490,6 +7460,36 @@
     "repository": "sweetpad-dev/sweetpad",
     "learningId": "learn-github-sweetpad-dev-sweetpad",
     "contentHash": "9480abe5be7bcecfe9a623c08f55ea904b5c7793717312c5bff51d3115a9e135",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-GFJ7",
+    "timestamp": "2026-12-03T11:12:10.915Z",
+    "repository": "goodnight000/api-anything",
+    "learningId": "learn-github-goodnight000-api-anything",
+    "contentHash": "851e86a81dd2e619baab8545323d442aa381668d7daa35aa29c02cc84e002fd4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-GMZS",
+    "timestamp": "2026-12-03T11:12:20.584Z",
+    "repository": "wcandillon/react-native-skia",
+    "learningId": "learn-github-wcandillon-react-native-skia",
+    "contentHash": "e934d04fbed451a096fc9d0f285319808ae83fdf1999e49e07829e9db1dd6d5a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
