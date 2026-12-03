@@ -15843,3 +15843,7 @@
 | `CYCLE-20261203-DWK6` | `2026-12-03T21:54:04.182Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12112` | Yes (`a9c338d6...`) |
 | `CYCLE-20261203-VRHQ` | `2026-12-03T22:07:57.422Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`e9dccba2...`) |
 | `CYCLE-20261203-VY5F` | `2026-12-03T22:08:06.051Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12113` | Yes (`f4521226...`) |
+| `CYCLE-20261203-8HB4` | `2026-12-03T22:17:50.752Z` | `LiquidAI/LFM3-Omni-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md` | Yes (`1b95ce1d...`) |
+| `CYCLE-20261203-8JKT` | `2026-12-03T22:17:53.693Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12114` | Yes (`d4df0e95...`) |
+| `CYCLE-20261203-8Q2L` | `2026-12-03T22:18:02.109Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12115` | Yes (`9b31e987...`) |
+| `CYCLE-20261203-8U3N` | `2026-12-03T22:18:07.331Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12116` | Yes (`9980484f...`) |

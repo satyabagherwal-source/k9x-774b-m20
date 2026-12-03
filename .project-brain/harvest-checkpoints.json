@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T22:08:06.066Z",
+  "last_updated": "2026-12-03T22:18:07.346Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "c568bc5f6f6d693de15daf8081ac144102fd2b3736f1fbcccddb824df46e36a5",
-      "verified_at": "2026-12-02T19:24:37.697Z",
+      "content_hash": "d4df0e95f1ac373f451c698230e3d7c162b0e05774d8599cd677e83804fb84a4",
+      "verified_at": "2026-12-03T22:17:53.707Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T19:24:37.697Z"
+      "last_updated": "2026-12-03T22:17:53.707Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "90a35f0ae145b630464385b921bbff94418b5af7149f95c1d9b380c623971580",
-      "verified_at": "2026-12-03T05:25:16.585Z",
+      "content_hash": "9980484fd190d52302505904638dcb58bb1e795880a9c72cffa9855d8644d3a2",
+      "verified_at": "2026-12-03T22:18:07.346Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T05:25:16.585Z"
+      "last_updated": "2026-12-03T22:18:07.346Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "1bed0e9d0939a4bf2393548f77591ed2661639847f2faba811dd7a8c692f33db",
-      "verified_at": "2026-12-03T02:41:43.947Z",
+      "content_hash": "9b31e98709fa4a0288a8fbb30b90784514dab89d81deef8eed273d0d85ca88ff",
+      "verified_at": "2026-12-03T22:18:02.122Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T02:41:43.947Z"
+      "last_updated": "2026-12-03T22:18:02.122Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -17196,14 +17196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
-      "content_hash": "c1e0f2783fa4d21eeca7c4d96cc5223e98030b898fdf82b5b2afbe9ae4a82488",
-      "verified_at": "2026-11-29T01:24:29.032Z",
+      "content_hash": "1b95ce1d7c0411a2b228cbee3aafc20ae090b27084d6f2d037f2024178df7ab3",
+      "verified_at": "2026-12-03T22:17:50.766Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T01:24:29.032Z"
+      "last_updated": "2026-12-03T22:17:50.766Z"
     },
     "fabio-rovai/open-ontologies": {
       "repository": "fabio-rovai/open-ontologies",

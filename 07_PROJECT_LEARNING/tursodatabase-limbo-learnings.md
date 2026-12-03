@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `b16c93b1`  
+> **Source Version**: `60ec64a8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T01:16:26.560Z  
+> **Timestamp**: 2026-12-03T22:18:05.905Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:16:26.555Z  
+> **Harvest Timestamp**: 2026-12-03T22:18:05.900Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25428 stars
+- **Stars / Engagement**: 25435 stars
 
 ---
 
@@ -1432,13 +1432,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13012** (2026-12-02): **postgres/tests: unlock the gap test for dropping a foreign key column**
-  *Symptoms*: A merge on main made DROP COLUMN drop the REFERENCES clause with the column. The gap test for E-123 still expected the old SQLSTATE 42601 error, so it failed in CI.  The test is now a normal test. It checks the PostgreSQL result: the drop succeeds, the foreign key is gone, and user 1 can be deleted.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > Closing: this was already fixed elsewhere.
+- **Issue #13094** (2026-12-03): **postgres/frontend: write the stored tables with the catalog writer**
+  *Symptoms*: Stacked on #13092. Review that PR first. This PR targets its branch.  ## Background  The PostgreSQL frontend stores five tables in the database file and writes them from DDL bytecode: the catalogs `pg_enum` and `pg_description`, and its own tables for classes, roles and role memberships. A cursor write does not maintain the indexes of a table, so each of the five has its own code that opens the cursors, builds the index keys and writes or deletes them. #13092 adds `CatalogWriter`, which does this for any stored table and all of its indexes.  ## Problem  The five tables did not use the writer, so the same cursor and index code existed five times. A mistake in one copy leaves an index that does not agree with its table. More stored catalogs are coming, because the schema of a PostgreSQL database will be loaded from them.  ## Solution  All five tables now write through `CatalogWriter`, and their own cursor and index code is removed. The class table keeps its own search for a row and its oid counter. The helper that added a key to a unique index had these tables as its only callers. The writer does that check in its own `insert_key` method, so `unique_index.rs` is removed. The `#[allow(dead_code)]` on the writer module is removed.  Three behaviors are different:  - A duplicate key in a unique index of one of these tables fails with the message of PostgreSQL, `duplicate key value violates unique constraint "<index>"`. Before, each table had its own message. The in-memory catalogs 
 
-- **Issue #13009** (2026-12-02): **fix CI on main: ast-grep rest patterns and stale E-123 gap test**
-  *Symptoms*: ## Background  CI on main runs the ast-grep rules in the clippy job. One rule is `no-rest-in-ast-patterns`. The nextest job runs the PostgreSQL gap tests. A gap test asserts the old, wrong behavior of tursopg.  ## Problem  Run 46949133247 on main (7d38ad9606) failed in two jobs:  * clippy: three `..` patterns on `ast::Expr` in `core/translate/optimizer/constraints.rs` came from the merge of 205ab0f6ad. The rule rejects them. * nextest: `gap_e_123_...drop_of_the_column_of_a_foreign_key_to_another_schema` expects SQLSTATE 42601. Commit 4cfd4a4012 made `DROP COLUMN` drop the `REFERENCES` clause, so the statement now succeeds.  The two merges did not conflict, so each passed CI alone.  ## Solution  * Name every field of `FunctionCall`, `InList` and `SubqueryResult` in the three patterns. No behavior change. * Replace the gap test with a normal test. It drops the column, checks the rows, and deletes user 1 as PostgreSQL does.  ## Results  * `scripts/lint/run.sh`: exit 0. * `cargo fmt --check`: exit 0. * `cargo test -p turso_pg_tests --test integration_tests -- cross_schema_foreign_keys`: 99 passed, 0 failed, and the new test is among them. * Not run: the full nextest suite and clippy.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #13092** (2026-12-03): **postgres/frontend: add one bytecode writer for catalog tables**
+  *Symptoms*: ## Background  The PostgreSQL frontend stores some of its state as real tables in the database file: the catalogs `pg_enum` and `pg_description`, and its own tables for classes, roles and role memberships. A DDL statement writes their rows with its own bytecode, through a cursor on the stored table. A cursor write does not maintain the indexes of the table as an `INSERT`, `UPDATE` or `DELETE` statement does, so the bytecode must also write each index key.  ## Problem  Each of these tables has its own code for this. Each one opens the cursors, builds the index keys by hand for the indexes it knows by name, and writes or deletes them. A new stored catalog would need the same code again, and a mistake in it leaves an index that does not agree with its table.  We plan to load the schema of a PostgreSQL database from stored catalogs (`pg_namespace`, `pg_class`, `pg_attribute` and others) and not from the SQL text in `sqlite_schema`. That needs many more stored catalogs, and all of them are written from DDL bytecode. This PR is the first step of that work.  ## Solution  `CatalogWriter` in `postgres/frontend/catalog_writer.rs` writes a stored table of the frontend. It opens the table with every index that the schema has for it. `insert`, `delete` and `update` write the keys of all those indexes, in the order of SQLite: the index keys first, then the row. `update` takes the list of changed columns and only gives a new key to the indexes on those columns. `update` deletes the old vers
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1455,376 +1453,1391 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ea6ae88` (2026-12-02)
-**Commit Message**: Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/javascript/differential' from app/dependabot
+### Incident Patch 1: `60ec64a8` (2026-12-03)
+**Commit Message**: Merge 'postgres/frontend: write the stored tables with the catalog writer' from Pedro Muniz
 
-Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.4 to
-11.0.10. <details> <summary>Release notes</summary> <p><em>Sourced from
-<a href="https://github.com/isaacs/minimatch/releases">minimatch's
-releases</a>.</em></p> <blockquote> <h2>v11.0.7</h2> <ul> <li>Quadratic
-compile time for long wildcard patterns (regression in 11.0.0
-<code>mergeRows</code>)</li> </ul> <p>Fixes GHSA-cf2h-pxjq-68xw: <a
-href="https://github.com/isaacs/minimatch/security/advisories/GHSA-cf2h-
-pxjq-68xw">https://github.com/isaacs/minimatch/security/advisories/GHSA-
-cf2h-pxjq-68xw</a></p> </blockquote> </details> <details>
-<summary>Commits</summary> <ul> <li><a href="https://github.com/isaacs/m
-inimatch/commit/07a8e3dd983528cea7f9d7b47757f0e0edd17bc6"><code>07a8e3d<
-/code></a> 11.0.10</li> <li><a href="https://github.com/isaacs/minimatch
-/commit/1c1198638b1df8fa0d688b55380bbfbe59fee908"><code>1c11986</code></
-a> cache: copy options to an object with no prototype</li> <li><a href="
-https://github.com/isaacs/minimatch/commit/fbeb54c948d2e22f9e7d174aa8efe
-878dac54c68"><code>fbeb5
+Stacked on #13092. Review that PR first. This PR targets its branch.
 
-**File**: `serverless/javascript/differential/package-lock.json` (modified, +10/-10)
+## Background
+
+The PostgreSQL frontend stores five tables in the database file and
+writes them from DDL bytecode: the catalogs `pg_enum` and
+`pg_description`, and its own tables for classes, roles and role
+memberships. A cursor write does not maintain the indexes of a table, so
+each of the five has its own code that opens the cursors, builds the
+index keys and writes or deletes them. #13092 adds `CatalogWriter`,
+which does this for any stored table and all of its indexes.
+
+## Problem
+
+The five tables did not use the writer, so the same cursor and index
+code existed five times. A mistake in one copy leaves an index that does
+not agree with its table. More stored catalogs are coming, because the
+schema of a PostgreSQL database will be loaded from them.
+
+## Solution
+
+All five tables now write through `CatalogWriter`, and their own cursor
+and index code is removed. The class table keeps its own search for a
+row and its oid counter. The helper that added a key to a unique index
+had these tables as its only callers. The writer 
+
+**File**: `postgres/frontend/auth_members.rs` (modified, +26/-150)
 ```diff
-@@ -29,10 +29,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.2",
-+      "version": "0.9.0-pre.8",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.2"
-+        "@tursodatabase/database-common": "^0.9.0-pre.8"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -41,7 +41,7 @@
-         "drizzle-kit": "^0.31.4",
-         "drizzle-orm": "^0.45.2",
-         "typescript": "^5.9.2",
--        "vitest": "^4.1.11"
-+        "vitest": "^4.1.12"
-       }
-     },
-     "node_modules/@isaacs/fs-minipass": {
-@@ -58,9 +58,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.0.3",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
--      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0"
-     },
-@@ -1339,13 +1339,13 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.4",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
--      "integrity": "sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==",
-+      "version": "11.0.10",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.0.3",
-+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-         "brace-expansion": "^5.0.12"
-       },
-       "engines": {
+@@ -22,23 +22,20 @@ use turso_core::ast;
+ use turso_core::namespace::NamespaceId;
+ use turso_core::schema::Schema;
+ use turso_core::security::roles::RoleId;
+-use turso_core::{
+-    to_u32, CatalogApply, Connection, CursorType, InsertFlags, Insn, LimboError, Numeric,
+-    ProgramBuilder, RegisterOrLiteral, Value, MAIN_DB_ID, SQLITE_ERROR,
+-};
++use turso_core::{CatalogApply, Connection, Insn, LimboError, Numeric, ProgramBuilder, Value};
+ use turso_pg_parser::sqlstate::{
+     SQLSTATE_FEATURE_NOT_SUPPORTED, SQLSTATE_INSUFFICIENT_PRIVILEGE,
+     SQLSTATE_INVALID_GRANT_OPERATION, SQLSTATE_READ_ONLY_SQL_TRANSACTION,
+     SQLSTATE_UNDEFINED_OBJECT,
+ };
+ 
+ use crate::catalog::{pg_role_by_name, PgRole, PG_DATABASE_OWNER_NAME};
++use crate::catalog_writer::CatalogWriter;
+ use crate::error::sqlstate_error;
+ use crate::functions::role_name_in;
+ use crate::roles::{schema_roles, RoleCatalog};
+ use crate::schema_init::TableInit;
+ use crate::schema_state::{change_schema_state, emit_catalog_apply};
+-use crate::unique_index::emit_unique_index_insert;
+ 
+ /// The table that stores the memberships that `GRANT role TO role` makes.
+ pub(crate) const AUTH_MEMBERS_TABLE_NAME: &str = "__turso_internal_auth_members";
+@@ -56,10 +53,7 @@ const CREATE_AUTH_MEMBERS_TABLE_SQL: &str = "CREATE TABLE __turso_internal_auth_
+ 
+ /// The unique index on the role, member and grantor of
+ /// [`AUTH_MEMBERS_TABLE_NAME`], PostgreSQL's
+-/// `pg_auth_members_role_member_index`.
+-const AUTH_MEMBERS_ROLE_MEMBER_INDEX_NAME: &str = "__turso_internal_auth_members_role_member";
+-
+-/// Keeps a membership unique in the stored table, whatever writes it: the
++/// `pg_auth_members_role_member_index`. It keeps a membership unique in the stored table, whatever writes it: the
+ /// in-memory catalog refuses a table with a duplicate, which would leave the
+ /// database unable to open.
+ const CREATE_AUTH_MEMBERS_ROLE_MEMBER_INDEX_SQL: &str =
+@@ -388,68 +382,34 @@ pub(crate) fn emit_memberships_delete(
+     Ok(())
+ }
+ 
+-/// The cursors that GRANT, REVOKE and DROP ROLE write the membership table
+-/// through.
+-struct Cursors {
+-    table: usize,
+-    role_member_index: usize,
+-}
+-
+-/// Opens [`Cursors`] for writing the membership table of `schema`.
+-fn open_cursors(program: &mut ProgramBuilder, schema: &Schema) -> turso_core::Result<Cursors> {
+-    let Some(table) = schema.get_btree_table(NamespaceId::ROOT, AUTH_MEMBERS_TABLE_NAME) else {
+-        return Err(sqlstate_error(
++/// Opens the membership table of `schema` and its index for writing.
++fn open_cursors(
++    program: &mut ProgramBuilder,
++    schema: &Schema,
++) -> turso_core::Result<CatalogWriter> {
++    CatalogWriter::open_table(program, schema, AUTH_MEMBERS_TABLE_NAME, 1)?.ok_or_else(|| {
++        sqlstate_error(
+             SQLSTATE_READ_ONLY_SQL_TRANSACTION,
+             "the database has no role membership table",
+             None,
+-        ));
+-    };
+-    let role_member_index = schema
+-        .get_indices(NamespaceId::ROOT, AUTH_MEMBERS_TABLE_NAME)
+-        .find(|index| index.name.as_str() == AUTH_MEMBERS_ROLE_MEMBER_INDEX_NAME)
+-        .cloned()
+-        .ok_or_else(|| {
+-            LimboError::Corrupt(format!(
+-                "{AUTH_MEMBERS_TABLE_NAME} has no role and member index"
+-            ))
+-        })?;
+-    let table_cursor_id = program.alloc_cursor_id(CursorType::BTreeTable(table.clone()));
+-    program.emit_insn(Insn::OpenWrite {
+-        cursor_id: table_cursor_id,
+-        root_page: RegisterOrLiteral::Literal(table.root_page),
+-        db: MAIN_DB_ID,
+-    });
+-    let index_cursor_id = program.alloc_cursor_index(None, &role_member_index)?;
+-    program.emit_insn(Insn::OpenWrite {
+-        cursor_id: index_cursor_id,
+-        root_page: RegisterOrLiteral::Literal(role_member_index.root_page),
+-        db: MAIN_DB_ID,
+-    });
+-    Ok(Cursors {
+-        table: table_cursor_id,
+-        role_member_index: index_cursor_id,
++        )
+     })
+ }
+ 
+ /// Inserts `membership` under a new rowid and tells the engine to add it to
+ /// the in-memory catalog.
+ fn emit_membership_insert(
+     program: &mut ProgramBuilder,
+-    cursors: &Cursors,
++    writer: &CatalogWriter,
+     membership: &Membership,
+ ) {
+-    let id_reg = program.alloc_register();
++    // The id column is the rowid, which the record stores as NULL.
++    let row = writer.alloc_row(program);
+     program.emit_insn(Insn::NewRowid {
+-        cursor: cursors.table,
+-        rowid_reg: id_reg,
++        cursor: writer.table_cursor(),
++        rowid_reg: row.rowid,
+         prev_largest_reg: 0,
+     });
+-    let first_column_reg = program.alloc_registers(AUTH_MEMBERS_COLUMN_COUNT);
+-    // The id column is the rowid, which the record stores as NULL.
+-    program.emit_insn(Insn::Null {
+-        dest: first_column_reg,
+-        dest_end: None,
+-    });
+     let columns = [
+         membership.role.get(),
+         membership.member.get(),
+@@ -461,55 +421,19 @@ fn emit_membership_insert(
+     for (offset, value) in columns.into_iter().
+```
+
+**File**: `postgres/frontend/catalog_table.rs` (modified, +6/-47)
+```diff
+@@ -127,9 +127,6 @@ pub(crate) struct Catalog {
+     /// `n` key columns are equal to the parameters. Position 0 reads all
+     /// rows.
+     select_sql: Vec<String>,
+-    /// The name of the unique index of the catalog on its key. None when
+-    /// the key is the rowid.
+-    key_index: Option<String>,
+ }
+ 
+ impl Catalog {
+@@ -151,10 +148,6 @@ impl Catalog {
+         let create_sql = std::iter::once(table.to_sql_as(C::NAME))
+             .chain(C::INDEX_SQL.iter().map(|sql| index_sql(sql, C::NAME)))
+             .collect();
+-        let key_index = table.get_rowid_alias_column().is_none().then(|| {
+-            let key_columns: Vec<&str> = key.iter().map(|&column| columns[column]).collect();
+-            unique_index_on(C::NAME, C::INDEX_SQL, &key_columns)
+-        });
+         let select_list = columns.join(", ");
+         let select_sql = (0..=key.len())
+             .map(|prefix| {
+@@ -178,7 +171,6 @@ impl Catalog {
+             rows: C::ROWS,
+             create_sql,
+             select_sql,
+-            key_index,
+         }
+     }
+ 
+@@ -188,6 +180,12 @@ impl Catalog {
+         self.table.name.as_str()
+     }
+ 
++    /// The number of indexes of the stored table.
++    pub(crate) fn index_count(&self) -> usize {
++        // The first statement creates the table, and each other one an index.
++        self.create_sql.len() - 1
++    }
++
+     /// The names of the columns, in order.
+     fn columns(&self) -> Vec<&str> {
+         column_names(&self.table)
+@@ -203,17 +201,6 @@ impl Catalog {
+         self.table.get_rowid_alias_column().is_some()
+     }
+ 
+-    /// The name of the unique index on the key. Fails when the key of the catalog is its rowid, which has no
+-    /// index: a bug of the caller.
+-    pub(crate) fn key_index(&self) -> &str {
+-        self.key_index.as_deref().unwrap_or_else(|| {
+-            panic!(
+-                "the key of {} is its rowid, which has no index",
+-                self.name()
+-            )
+-        })
+-    }
+-
+     /// The positions of the key columns.
+     fn key(&self) -> &'static [usize] {
+         self.rows.key_columns()
+@@ -309,33 +296,6 @@ fn parse_catalog_sql(sql: &str) -> ast::Stmt {
+     }
+ }
+ 
+-/// The name of the unique index of `index_sql`, the `CREATE INDEX`
+-/// statements of the catalog `name`, whose columns are `columns`.
+-fn unique_index_on(name: &str, index_sql: &[&str], columns: &[&str]) -> String {
+-    index_sql
+-        .iter()
+-        .find_map(|sql| {
+-            let ast::Stmt::CreateIndex {
+-                unique: true,
+-                idx_name,
+-                columns: index_columns,
+-                ..
+-            } = parse_catalog_sql(sql)
+-            else {
+-                return None;
+-            };
+-            let index_columns: Vec<String> = index_columns
+-                .iter()
+-                .map(|column| match column.expr.as_ref() {
+-                    ast::Expr::Id(column) => column.as_str().to_string(),
+-                    other => panic!("an index of {name} is on the expression {other}"),
+-                })
+-                .collect();
+-            (index_columns == columns).then(|| idx_name.name.as_str().to_string())
+-        })
+-        .unwrap_or_else(|| panic!("{name} has no unique index on ({})", columns.join(", ")))
+-}
+-
+ /// `sql`, a `CREATE INDEX` statement that the generator writes for the
+ /// catalog `name`, as the engine writes it. Fails when the statement is
+ /// not an index on the catalog, which is a bug of the generator.
+@@ -724,7 +684,6 @@ mod tests {
+             "SELECT objoid, classoid, objsubid, description, rowid \
+              FROM pg_description WHERE objoid = ?1 AND classoid = ?2"
+         );
+-        assert_eq!(description.key_index(), "pg_description_o_c_o_index");
+         // A catalog whose key is its oid. pg_collation is not on the list,
+         // but its stored table would have this SQL.
+         let collation = Catalog::of::<PgCollation>();
+```
+
+**File**: `postgres/frontend/catalog_writer.rs` (added, +404/-0)
+```diff
+@@ -0,0 +1,404 @@
++//! Bytecode that writes the stored table of a catalog of
++//! [`crate::catalog_table`] inside the statement that changes the catalog.
++//!
++//! The bytecode writes the table through a cursor, which does not maintain
++//! the indexes as an INSERT, a DELETE or an UPDATE does. A [`CatalogWriter`]
++//! opens the table with every index that the schema has for it, and each
++//! write of a row also writes the keys of the row in those indexes. The
++//! order is the order of SQLite: the index keys first, then the row.
++
++use std::sync::Arc;
++
++use turso_core::namespace::NamespaceId;
++use turso_core::schema::Schema;
++use turso_core::{
++    to_u32, BranchOffset, CursorType, IdxInsertFlags, InsertFlags, Insn, LimboError,
++    ProgramBuilder, RegisterOrLiteral, Result, MAIN_DB_ID, SQLITE_CONSTRAINT_UNIQUE, SQLITE_ERROR,
++};
++
++use crate::catalog_table::Catalog;
++
++/// The cursors of one statement's writes to the stored table of a catalog.
++pub(crate) struct CatalogWriter {
++    table_name: String,
++    table_cursor: usize,
++    column_count: usize,
++    /// The position of the `INTEGER PRIMARY KEY` column, which is the `oid`
++    /// of a catalog that has one. The record of a row holds NULL there, and
++    /// the value is the rowid.
++    rowid_alias: Option<usize>,
++    indexes: Vec<IndexCursor>,
++}
++
++struct IndexCursor {
++    cursor: usize,
++    name: String,
++    unique: bool,
++    /// The positions in the table of the columns of the index.
++    columns: Vec<usize>,
++}
++
++/// The registers of one row of a catalog: one for each column, in a row
++/// from `columns`, and `rowid`. The register of the `INTEGER PRIMARY KEY`
++/// column holds NULL. Its value is in `rowid`.
++#[derive(Debug, Clone, Copy)]
++pub(crate) struct RowRegs {
++    pub(crate) columns: usize,
++    pub(crate) rowid: usize,
++}
++
++impl RowRegs {
++    /// The register of the column at `position`.
++    pub(crate) fn column(&self, position: usize) -> usize {
++        self.columns + position
++    }
++}
++
++/// What a write does when a unique index already has the key of the row.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum Duplicates {
++    /// The statement fails, as in PostgreSQL.
++    Refuse,
++    /// The key is added without a check. For a statement that gives the row
++    /// with the same key another key, or deletes it, before it ends.
++    Allow,
++}
++
++impl CatalogWriter {
++    /// Opens the stored table of `catalog` in the main database and its
++    /// indexes for writing. None when the database has no such table, which
++    /// only happens for a database that the frontend never opened writable.
++    pub(crate) fn open(
++        program: &mut ProgramBuilder,
++        schema: &Schema,
++        catalog: &Catalog,
++    ) -> Result<Option<Self>> {
++        Self::open_table(program, schema, catalog.name(), catalog.index_count())
++    }
++
++    /// Opens the table `table_name` of the frontend in the main database and
++    /// its indexes for writing. `index_count` is the number of indexes that
++    /// the frontend creates on the table. None when the database has no such
++    /// table.
++    pub(crate) fn open_table(
++        program: &mut ProgramBuilder,
++        schema: &Schema,
++        table_name: &str,
++        index_count: usize,
++    ) -> Result<Option<Self>> {
++        let Some(table) = schema.get_btree_table(NamespaceId::ROOT, table_name) else {
++            return Ok(None);
++        };
++        let table_cursor = program.alloc_cursor_id(CursorType::BTreeTable(Arc::clone(&table)));
++        program.emit_insn(Insn::OpenWrite {
++            cursor_id: table_cursor,
++            root_page: RegisterOrLiteral::Literal(table.root_page),
++            db: MAIN_DB_ID,
++        });
++        let mut indexes = Vec::new();
++        for index in schema.get_indices(NamespaceId::ROOT, table_name) {
++            assert!(
++                index.has_rowid
++                    && index.where_clause.is_none()
++                    && index.index_method.is_none()
++                    && index.columns.iter().all(|column| column.expr.is_none()),
++                "the index {} of {table_name} is a plain index on columns",
++                index.name.as_str()
++            );
++            let cursor = program.alloc_cursor_index(None, index)?;
++            program.emit_insn(Insn::OpenWrite {
++                cursor_id: cursor,
++                root_page: RegisterOrLiteral::Literal(index.root_page),
++                db: MAIN_DB_ID,
++            });
++            indexes.push(IndexCursor {
++                cursor,
++                name: index.name.as_str().to_string(),
++                unique: index.unique,
++                columns: index
++                    .columns
++                    .iter()
++                    .map(|column| column.pos_in_table)
++                    .collect(),
++            });
++        }
++        // A write that misses an index leaves the index wrong.
++        if indexes.len() != index_count {
++            return Err(Li
+```
+
+**File**: `postgres/frontend/classes.rs` (modified, +85/-322)
+```diff
+@@ -33,11 +33,10 @@ use turso_core::schema::{
+ use turso_core::security::permission::{Action, Object, PermissionDenied};
+ use turso_core::security::roles::RoleId;
+ use turso_core::{
+-    emit_sqlite_sequence_row_read, emit_sqlite_sequence_row_write, to_u32, AccessStatement,
+-    Catalog, CatalogApply, CatalogCmd, CmdContext, CmdOrigin, CmpInsFlags, CollationSeq,
+-    Connection, CreateTable, CursorType, DropColumn, InsertFlags, Insn, LimboError, LoadStep,
+-    NewOwner, Numeric, OwnerColumn, ProgramBuilder, RegisterOrLiteral, RelationName, SqliteCatalog,
+-    Value,
++    emit_sqlite_sequence_row_read, emit_sqlite_sequence_row_write, AccessStatement, Catalog,
++    CatalogApply, CatalogCmd, CmdContext, CmdOrigin, CmpInsFlags, CollationSeq, Connection,
++    CreateTable, CursorType, DropColumn, Insn, LimboError, LoadStep, NewOwner, Numeric,
++    OwnerColumn, ProgramBuilder, RelationName, SqliteCatalog, Value,
+ };
+ 
+ use turso_core::MAIN_DB_ID;
+@@ -50,19 +49,17 @@ use turso_pg_parser::sqlstate::{
+ use crate::acl::{Acl, Privileges, PUBLIC_OID};
+ use crate::auth_members::role_does_not_exist;
+ use crate::catalog::{engine_role_by_name, role_oid, role_oid_by_name};
++use crate::catalog_writer::{CatalogWriter, Duplicates, RowRegs};
+ use crate::descriptions::{emit_delete_comments, Dropped};
+ use crate::error::{not_supported, sqlstate_error, sqlstate_error_with_hint};
+ use crate::policies::{self, TablePolicies};
+ use crate::roles::schema_roles;
+ use crate::schema_init::{is_stored_catalog_table, TableInit};
+ use crate::schema_state::{change_schema_state, emit_catalog_apply, schema_state};
+-use crate::unique_index::emit_unique_index_insert;
+ use turso_core::security::policy::RowPolicy;
+ 
+ pub(crate) const CLASSES_TABLE_NAME: &str = "__turso_internal_classes";
+ 
+-pub(crate) const CLASSES_NAME_INDEX_NAME: &str = "__turso_internal_classes_name";
+-
+ /// PostgreSQL's `FirstNormalObjectId`: the first oid given to a user
+ /// relation. Smaller oids belong to built-in catalog objects.
+ pub(crate) const FIRST_NORMAL_OBJECT_ID: i64 = 16384;
+@@ -965,7 +962,7 @@ impl Catalog for PostgresCatalog {
+                     for index in table.indexes {
+                         rows.dropped_relation(program, table.namespace, index)?;
+                     }
+-                    rows.dropped_rowid_primary_key_index(program, table.namespace, table_oid)?;
++                    rows.dropped_rowid_primary_key_index(program, table_oid)?;
+                 }
+             }
+             CatalogCmd::CreateView(view) => {
+@@ -1502,7 +1499,6 @@ impl<'a> ClassRowWriter<'a> {
+     fn dropped_rowid_primary_key_index(
+         &self,
+         program: &mut ProgramBuilder,
+-        namespace: NamespaceId,
+         table_oid: i64,
+     ) -> turso_core::Result<()> {
+         let Some(class) = class_catalog(self.schema).and_then(|catalog| {
+@@ -1513,7 +1509,7 @@ impl<'a> ClassRowWriter<'a> {
+             return Ok(());
+         };
+         emit_delete_comments(program, self.schema, class.oid, Dropped::Relation)?;
+-        emit_class_row_delete_rowid_primary_key_index(program, &self.cursors, namespace, table_oid);
++        emit_class_row_delete_rowid_primary_key_index(program, &self.cursors, table_oid);
+         Ok(())
+     }
+ 
+@@ -2027,13 +2023,11 @@ fn resolve_role(
+ }
+ 
+ /// PostgreSQL's error for a role name that names no role.
+-/// The cursors of one statement's class row writes: the classes table, its
+-/// name index, and `sqlite_sequence`, which keeps the highest oid ever used
+-/// under the classes table's own name.
++/// The cursors of one statement's class row writes: the classes table with
++/// its name index, and `sqlite_sequence`, which keeps the highest oid ever
++/// used under the classes table's own name.
+ struct ClassTableCursors {
+-    table_cursor_id: usize,
+-    index_cursor_id: usize,
+-    index_name: String,
++    writer: CatalogWriter,
+     /// Only opened when the statement inserts a row, which allocates an oid.
+     seq_cursor_id: Option<usize>,
+     seq_table: Option<Arc<BTreeTable>>,
+@@ -2049,27 +2043,9 @@ fn open_class_table_for_writing(
+     schema: &Schema,
+     allocates_oids: bool,
+ ) -> turso_core::Result<Option<ClassTableCursors>> {
+-    let Some(table) = schema.get_btree_table(NamespaceId::ROOT, CLASSES_TABLE_NAME) else {
++    let Some(writer) = CatalogWriter::open_table(program, schema, CLASSES_TABLE_NAME, 1)? else {
+         return Ok(None);
+     };
+-    let name_index = schema
+-        .get_indices(NamespaceId::ROOT, CLASSES_TABLE_NAME)
+-        .find(|index| index.name.as_str() == CLASSES_NAME_INDEX_NAME)
+-        .cloned()
+-        .ok_or_else(|| LimboError::Corrupt(format!("{CLASSES_TABLE_NAME} has no name index")))?;
+-
+-    let table_cursor_id = program.alloc_cursor_id(CursorType::BTreeTable(table.clone()));
+-    program.emit_insn(Insn::OpenWrite {
+-        cursor_id: table_cursor_id,
+-        root_page: RegisterOrLiteral::Literal(table.root_page),
+-        db: MAIN_DB_ID,
+-    });
+-    let index_cursor_id = program.alloc_cur
+```
+
+**File**: `postgres/frontend/descriptions.rs` (modified, +50/-179)
+```diff
+@@ -25,8 +25,7 @@ use std::sync::Arc;
+ use turso_core::namespace::NamespaceId;
+ use turso_core::schema::{RelationKind, Schema};
+ use turso_core::{
+-    to_u32, CmpInsFlags, CollationSeq, Connection, CursorType, IdxInsertFlags, InsertFlags, Insn,
+-    LimboError, ProgramBuilder, RegisterOrLiteral, Result, Value, MAIN_DB_ID,
++    CmpInsFlags, CollationSeq, Connection, Insn, ProgramBuilder, Result, Value, MAIN_DB_ID,
+ };
+ use turso_pg_parser::sqlstate::{
+     SQLSTATE_INSUFFICIENT_PRIVILEGE, SQLSTATE_UNDEFINED_COLUMN, SQLSTATE_UNDEFINED_TABLE,
+@@ -38,6 +37,7 @@ use turso_pg_parser::translator::{
+ 
+ use crate::catalog::namespace_oid;
+ use crate::catalog_table::Catalog;
++use crate::catalog_writer::{CatalogWriter, Duplicates};
+ use crate::classes::{class_catalog, RelationClass, FIRST_NORMAL_OBJECT_ID};
+ use crate::error::{not_supported, sqlstate_error};
+ use crate::roles::schema_roles;
+@@ -46,12 +46,6 @@ use crate::session::relation_lookup_namespaces;
+ const OBJOID_COLUMN: usize = 0;
+ const CLASSOID_COLUMN: usize = 1;
+ const OBJSUBID_COLUMN: usize = 2;
+-const DESCRIPTION_COLUMN: usize = 3;
+-const DESCRIPTION_COLUMN_COUNT: usize = 4;
+-
+-/// The number of columns of a key of the index of the stored table: the
+-/// three columns of the index and the rowid.
+-const DESCRIPTION_INDEX_KEY_LEN: usize = 4;
+ 
+ /// The catalog table `pg_description`.
+ fn descriptions() -> &'static Catalog {
+@@ -301,198 +295,75 @@ pub(crate) enum Dropped {
+ 
+ /// Deletes the comments that go with what the running statement drops from
+ /// the relation with oid `oid`.
+-///
+-/// The bytecode writes the table through a cursor, which does not maintain
+-/// the index as a DELETE or an UPDATE does. So each row that it deletes or
+-/// changes also gets its index key deleted, and a changed row gets its new
+-/// key added.
+ pub(crate) fn emit_delete_comments(
+     program: &mut ProgramBuilder,
+     schema: &Schema,
+     oid: i64,
+     dropped: Dropped,
+ ) -> Result<()> {
+-    let table_name = descriptions().name();
+-    let index_name = descriptions().key_index();
+     // A database that the frontend never opened writable has no stored
+     // table, and so no comments.
+-    let Some(table) = schema.get_btree_table(NamespaceId::ROOT, table_name) else {
++    let Some(writer) = CatalogWriter::open(program, schema, descriptions())? else {
+         return Ok(());
+     };
+-    let index = schema
+-        .get_index(NamespaceId::ROOT, table_name, index_name)
+-        .cloned()
+-        .ok_or_else(|| LimboError::Corrupt(format!("{table_name} has no index {index_name}")))?;
+-    let cursor_id = program.alloc_cursor_id(CursorType::BTreeTable(Arc::clone(&table)));
+-    program.emit_insn(Insn::OpenWrite {
+-        cursor_id,
+-        root_page: RegisterOrLiteral::Literal(table.root_page),
+-        db: MAIN_DB_ID,
+-    });
+-    let index_cursor_id = program.alloc_cursor_index(None, &index)?;
+-    program.emit_insn(Insn::OpenWrite {
+-        cursor_id: index_cursor_id,
+-        root_page: RegisterOrLiteral::Literal(index.root_page),
+-        db: MAIN_DB_ID,
+-    });
+     let objoid_reg = program.alloc_register();
+     program.emit_int(oid, objoid_reg);
+     let classoid_reg = program.alloc_register();
+     program.emit_int(PG_CLASS_OID, classoid_reg);
+ 
+-    let loop_end = program.allocate_label();
+-    program.emit_insn(Insn::Rewind {
+-        cursor_id,
+-        pc_if_empty: loop_end,
+-    });
+-    let loop_start = program.allocate_label();
+-    program.preassign_label_to_next_insn(loop_start);
+-    let next = program.allocate_label();
+-
+-    // The index key of the current row: objoid, classoid, objsubid and the
+-    // rowid, in the order of the index.
+-    let key_reg = program.alloc_registers(DESCRIPTION_INDEX_KEY_LEN);
+-    for (column, expected_reg) in [(OBJOID_COLUMN, objoid_reg), (CLASSOID_COLUMN, classoid_reg)] {
+-        program.emit_column_or_rowid(cursor_id, column, key_reg + column);
+-        program.emit_insn(Insn::Ne {
+-            lhs: key_reg + column,
+-            rhs: expected_reg,
+-            target_pc: next,
+-            flags: CmpInsFlags::default().jump_if_null(),
+-            collation: CollationSeq::for_internal_values(),
+-        });
+-    }
+-    let objsubid_reg = key_reg + OBJSUBID_COLUMN;
+-    program.emit_column_or_rowid(cursor_id, OBJSUBID_COLUMN, objsubid_reg);
+-    let rowid_reg = key_reg + DESCRIPTION_INDEX_KEY_LEN - 1;
+-    program.emit_insn(Insn::RowId {
+-        cursor_id,
+-        dest: rowid_reg,
+-    });
+-    match dropped {
+-        Dropped::Relation => {
+-            emit_delete_index_key(program, index_cursor_id, key_reg);
+-            emit_delete_current_row(program, cursor_id, table_name);
+-        }
+-        Dropped::Column(number) => {
+-            let number_reg = program.alloc_register();
+-            program.emit_int(number, number_reg);
+-            program.emit_insn(Insn::Lt {
+-                lhs: objsubid_reg,
+-                rhs: number_reg,
++    writer.for_each_row(program, |program, row, next| {
++      
+```
+
+**File**: `postgres/frontend/enum_labels.rs` (modified, +141/-399)
+```diff
+@@ -9,32 +9,24 @@
+ //! not go back when a transaction is rolled back, so an oid that a
+ //! rolled-back statement took is not given again.
+ //!
+-//! The bytecode writes the table through a cursor, which does not maintain
+-//! the indexes as an INSERT, a DELETE or an UPDATE does. So each row that it
+-//! writes also gets its keys in the two indexes, and a row that it deletes or
+-//! changes loses or changes them.
++//! The bytecode writes the table and its two indexes with a
++//! [`CatalogWriter`].
+ 
+-use std::sync::Arc;
+-
+-use turso_core::namespace::NamespaceId;
+ use turso_core::schema::Schema;
+ use turso_core::{
+-    to_u32, CmdContext, CmpInsFlags, CollationSeq, CursorType, EnumLabelChange, IdxInsertFlags,
+-    InsertFlags, Insn, LimboError, ProgramBuilder, RegisterOrLiteral, Result, MAIN_DB_ID,
++    BranchOffset, CmdContext, CmpInsFlags, CollationSeq, EnumLabelChange, Insn, LimboError,
++    ProgramBuilder, Result,
+ };
+ use turso_pg_catalog::{CatalogTable, PgEnum};
+ 
+ use crate::catalog::user_type_oid;
++use crate::catalog_table::catalog;
++use crate::catalog_writer::{CatalogWriter, Duplicates, RowRegs};
+ use crate::classes::FIRST_NORMAL_OBJECT_ID;
+-use crate::unique_index::emit_unique_index_insert;
+ 
+ const TYPID_COLUMN: usize = 1;
+ const SORTORDER_COLUMN: usize = 2;
+ const LABEL_COLUMN: usize = 3;
+-const COLUMN_COUNT: usize = 4;
+-const LABEL_INDEX: &str = "pg_enum_typid_label_index";
+-const SORTORDER_INDEX: &str = "pg_enum_typid_sortorder_index";
+-const INDEX_KEY_LEN: usize = 3;
+ 
+ /// Emits what `change` does to the rows of `pg_enum` of the type `type_name`,
+ /// and returns the registers of the oids of the labels it creates.
+@@ -44,26 +36,27 @@ pub(crate) fn emit_enum_labels(
+     type_name: &str,
+     change: EnumLabelChange<'_>,
+ ) -> Result<Vec<usize>> {
+-    let cursors = EnumCursors::open(program, ctx.schema)?;
++    let writer = CatalogWriter::open(program, ctx.schema, catalog::<PgEnum>())?
++        .ok_or_else(|| LimboError::Corrupt(format!("the database has no {}", PgEnum::NAME)))?;
+     let typid_reg = program.alloc_register();
+     program.emit_int(user_type_oid(type_name), typid_reg);
+     match change {
+-        EnumLabelChange::Create { labels } => labels
++        EnumLabelChange::Create { labels } => Ok(labels
+             .iter()
+             .enumerate()
+             .map(|(position, label)| {
+-                cursors.insert_label(program, typid_reg, position as i64 + 1, label)
++                emit_insert_label(program, &writer, typid_reg, position as i64 + 1, label)
+             })
+-            .collect(),
++            .collect()),
+         EnumLabelChange::Add { label, position } => {
+             let sortorder = position as i64 + 1;
+-            cursors.shift_from(program, typid_reg, sortorder);
+-            Ok(vec![
+-                cursors.insert_label(program, typid_reg, sortorder, label)?
+-            ])
++            emit_shift_from(program, &writer, typid_reg, sortorder);
++            Ok(vec![emit_insert_label(
++                program, &writer, typid_reg, sortorder, label,
++            )])
+         }
+         EnumLabelChange::Rename { from, to } => {
+-            cursors.rename_label(program, typid_reg, from, to);
++            emit_rename_label(program, &writer, typid_reg, from, to);
+             Ok(Vec::new())
+         }
+     }
+@@ -76,400 +69,149 @@ pub(crate) fn emit_delete_enum_labels(
+     schema: &Schema,
+     type_name: &str,
+ ) -> Result<()> {
+-    let Some(cursors) = EnumCursors::open_if_stored(program, schema)? else {
++    let Some(writer) = CatalogWriter::open(program, schema, catalog::<PgEnum>())? else {
+         return Ok(());
+     };
+     let typid_reg = program.alloc_register();
+     program.emit_int(user_type_oid(type_name), typid_reg);
+-    cursors.for_each_row(program, |program, row| {
+-        row.skip_unless_type(program, typid_reg);
+-        cursors.delete_index_keys(program, row);
+-        program.emit_insn(Insn::Delete {
+-            cursor_id: cursors.table,
+-            table_name: PgEnum::NAME.to_string(),
+-            is_part_of_update: true,
+-        });
++    writer.for_each_row(program, |program, row, next| {
++        emit_skip_unless_type(program, row, typid_reg, next);
++        writer.delete(program, row);
+     });
+     Ok(())
+ }
+ 
+-/// The cursors of one statement's writes to `pg_enum`.
+-struct EnumCursors {
+-    table: usize,
+-    label_index: usize,
+-    label_index_name: String,
+-    sortorder_index: usize,
+-    sortorder_index_name: String,
+-}
+-
+-/// The columns of the row that a loop of [`EnumCursors::for_each_row`] is on.
+-struct EnumRow {
+-    typid: usize,
+-    sortorder: usize,
+-    label: usize,
+-    rowid: usize,
+-    next: turso_core::BranchOffset,
++/// Inserts the row of a new label at `sortorder` and returns the register
++/// of its oid.
++fn emit_insert_label(
++    program: &mut ProgramBuilder,
++    writer: &CatalogWriter,
++    typid_reg: usize,
++    sortorder: i64,
++    label: &str,
++) -> usize {
++    let row = writer.alloc_row(progra
+```
+
+**File**: `postgres/frontend/lib.rs` (modified, +1/-1)
+```diff
+@@ -5,6 +5,7 @@ mod cast_planning;
+ mod casts;
+ mod catalog;
+ mod catalog_table;
++mod catalog_writer;
+ mod classes;
+ mod copy;
+ mod deparse;
+@@ -26,7 +27,6 @@ mod session;
+ mod settings;
+ mod statement;
+ mod text;
+-mod unique_index;
+ mod unnest;
+ 
+ pub use catalog::PostgresDialect;
+```
+
+**File**: `postgres/frontend/roles.rs` (modified, +29/-141)
+```diff
+@@ -26,8 +26,7 @@ use turso_core::namespace::NamespaceId;
+ use turso_core::schema::{RelationKind, Schema};
+ use turso_core::security::roles::RoleId;
+ use turso_core::{
+-    to_u32, CatalogApply, Connection, CursorType, InsertFlags, Insn, LimboError, Numeric,
+-    ProgramBuilder, RegisterOrLiteral, Value, MAIN_DB_ID, SQLITE_ERROR,
++    CatalogApply, Connection, Insn, LimboError, Numeric, ProgramBuilder, Value, MAIN_DB_ID,
+ };
+ use turso_pg_parser::sqlstate::{
+     SQLSTATE_DEPENDENT_OBJECTS_STILL_EXIST, SQLSTATE_DUPLICATE_OBJECT,
+@@ -36,18 +35,15 @@ use turso_pg_parser::sqlstate::{
+ 
+ use crate::auth_members::{emit_memberships_delete, Membership, Memberships};
+ use crate::catalog::{pg_role_by_name, relation_name, PgRole};
++use crate::catalog_writer::CatalogWriter;
+ use crate::classes::class_catalog;
+ use crate::error::sqlstate_error;
+ use crate::schema_init::TableInit;
+ use crate::schema_state::{change_schema_state, emit_catalog_apply};
+-use crate::unique_index::emit_unique_index_insert;
+ 
+ /// The table that stores the roles created with `CREATE ROLE`.
+ pub(crate) const AUTHID_TABLE_NAME: &str = "__turso_internal_authid";
+ 
+-/// The unique index on the role names of [`AUTHID_TABLE_NAME`].
+-const AUTHID_NAME_INDEX_NAME: &str = "__turso_internal_authid_rolname";
+-
+ /// Creates [`AUTHID_TABLE_NAME`]. The rowid of a row is the id of its role.
+ const CREATE_AUTHID_TABLE_SQL: &str = "CREATE TABLE __turso_internal_authid (\
+     id INTEGER PRIMARY KEY, \
+@@ -60,9 +56,6 @@ const CREATE_AUTHID_TABLE_SQL: &str = "CREATE TABLE __turso_internal_authid (\
+ const CREATE_AUTHID_NAME_INDEX_SQL: &str =
+     "CREATE UNIQUE INDEX __turso_internal_authid_rolname ON __turso_internal_authid (rolname)";
+ 
+-/// The number of columns of [`AUTHID_TABLE_NAME`].
+-const AUTHID_COLUMN_COUNT: usize = 5;
+-
+ pub(crate) const TABLE_INIT: TableInit = TableInit {
+     table: AUTHID_TABLE_NAME,
+     statements: &[CREATE_AUTHID_TABLE_SQL, CREATE_AUTHID_NAME_INDEX_SQL],
+@@ -302,58 +295,38 @@ pub(crate) fn translate_create_role(
+             None,
+         ));
+     }
+-    let (table_cursor_id, index_cursor_id) = open_authid_cursors(program, schema)?;
++    let writer = open_authid_writer(program, schema)?;
+ 
+-    let id_reg = program.alloc_register();
++    // The id column is the rowid, which the record stores as NULL.
++    let row = writer.alloc_row(program);
+     program.emit_insn(Insn::NewRowid {
+-        cursor: table_cursor_id,
+-        rowid_reg: id_reg,
++        cursor: writer.table_cursor(),
++        rowid_reg: row.rowid,
+         prev_largest_reg: 0,
+     });
+-    let first_column_reg = program.alloc_registers(AUTHID_COLUMN_COUNT);
+-    // The id column is the rowid, which the record stores as NULL.
+-    program.emit_insn(Insn::Null {
+-        dest: first_column_reg,
+-        dest_end: None,
+-    });
+     program.emit_insn(Insn::String8 {
+         value: name.to_string(),
+-        dest: first_column_reg + 1,
++        dest: row.column(1),
+     });
+     program.emit_insn(Insn::Integer {
+         value: 0,
+-        dest: first_column_reg + 2,
++        dest: row.column(2),
+     });
+     program.emit_insn(Insn::Integer {
+         value: options.inherit as i64,
+-        dest: first_column_reg + 3,
++        dest: row.column(3),
+     });
+     program.emit_insn(Insn::Integer {
+         value: options.bypassrls as i64,
+-        dest: first_column_reg + 4,
+-    });
+-    let record_reg = program.alloc_register();
+-    program.emit_insn(Insn::MakeRecord {
+-        start_reg: to_u32(first_column_reg),
+-        count: to_u32(AUTHID_COLUMN_COUNT),
+-        dest_reg: to_u32(record_reg),
+-        index_name: None,
+-        affinity_str: None,
++        dest: row.column(4),
+     });
+-    program.emit_insn(Insn::Insert {
+-        cursor: table_cursor_id,
+-        key_reg: id_reg,
+-        record_reg,
+-        flag: InsertFlags::new(),
+-        table_name: AUTHID_TABLE_NAME.to_string(),
+-    });
+-    emit_name_index_insert(program, index_cursor_id, name, id_reg);
++    writer.insert(program, &row);
+ 
+     RoleCreated {
+         name: name.to_string(),
+         options: options.clone(),
+     }
+-    .emit(program, id_reg);
++    .emit(program, row.rowid);
+     Ok(())
+ }
+ 
+@@ -488,9 +461,9 @@ pub(crate) fn translate_drop_role(
+         .collect();
+     emit_memberships_delete(program, schema, &memberships)?;
+ 
+-    let (table_cursor_id, index_cursor_id) = open_authid_cursors(program, schema)?;
++    let writer = open_authid_writer(program, schema)?;
+     for role in dropped {
+-        emit_role_delete(program, table_cursor_id, index_cursor_id, role);
++        emit_role_delete(program, &writer, role);
+     }
+     Ok(())
+ }
+@@ -581,92 +554,36 @@ fn dependents_detail(dependents: Vec<String>) -> String {
+     lines.join("\n")
+ }
+ 
+-/// Opens [`AUTHID_TABLE_NAME`] and its name index for writing, and returns
+-/// the cursor of each.
+-fn open_authid_cursors(
++/// Opens [`AUTHID_TABLE_NAME`] and its name index for writing.
++fn open_authid_writer(
+     program: &mut ProgramB
 ```
 
 ---
 
-### Incident Patch 2: `280ebc4c` (2026-12-02)
-**Commit Message**: Merge 'testing/conformance: override tar to 8 to fix the pax header parser' from Pekka Enberg
+### Incident Patch 2: `59d280cd` (2026-12-03)
+**Commit Message**: postgres/frontend: write the class and role tables with the catalog writer
 
-## Background
+The class table, the role table and the role membership table each
+opened their cursors and wrote the keys of their index by hand. They now
+use CatalogWriter. The class table keeps its own search for a row and its
+oid counter.
 
-The JavaScript conformance tests in `testing/conformance/javascript` use
-ava as the test runner. ava 6.4.1 depends on `@vercel/nft`, which
-depends on `@mapbox/node-pre-gyp`, which depends on `tar@^7.4.0`. The
-lockfile had tar 7.5.22. `@vercel/nft` uses node-pre-gyp only to find
-the path of a native binary. It does not pack or extract archives.
+All tables of the frontend now use the writer, which checks a unique
+index itself, so the helper that added a key to a unique index has no
+caller and is removed.
 
-## Problem
+A duplicate key in the unique index of one of these tables now fails with
+the message of PostgreSQL for a unique violation. The in-memory catalogs
+refuse a duplicate first, so only a damaged database shows it.
 
-tar 7.x reads a pax extended header one line at a time and does not use
-the record lengths. A file name that contains a newline lets an archive
-drop the real record and inject a forged path, size or linkpath (GHSA-
-rgjp-p5j7-w36x, Dependabot alert #802). Fifteen more tar advisories are
-open for the same lockfile (alerts #787 to #803). tar 8.0.2 is the first
-release that fixes all of them.
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_019cgs5Z5NwLyEruwdtd6ghx
 
-Dependabot cannot make the update. No node-pre-gyp release accepts tar
-8, and no ava release removes the dependency. The only update path that
-npm finds is a downgrade of ava from 6.4.1 to 5.3.1.
-
-## Solution
-
-Add an npm override in `testing/conformance/javascript/package.json`
-that replaces tar 7.x with `^8.0.2`. The lockfile now has t
-
-**File**: `testing/conformance/javascript/package-lock.json` (modified, +7/-52)
+**File**: `postgres/frontend/auth_members.rs` (modified, +26/-150)
 ```diff
-@@ -18,10 +18,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.2",
-+      "version": "0.9.0-pre.8",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.2"
-+        "@tursodatabase/database-common": "^0.9.0-pre.8"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -30,7 +30,7 @@
-         "drizzle-kit": "^0.31.4",
-         "drizzle-orm": "^0.45.2",
-         "typescript": "^5.9.2",
--        "vitest": "^4.1.11"
-+        "vitest": "^4.1.12"
-       }
-     },
-     "../../../serverless/javascript": {
-@@ -44,17 +44,6 @@
-         "typescript": "^5.9.2"
-       }
-     },
--    "node_modules/@isaacs/fs-minipass": {
--      "version": "4.0.1",
--      "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "minipass": "^7.0.4"
--      },
--      "engines": {
--        "node": ">=18.0.0"
--      }
--    },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
-       "version": "1.0.3",
-       "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
-@@ -1673,17 +1662,6 @@
-         "node": ">=16 || 14 >=14.17"
-       }
-     },
--    "node_modules/minizlib": {
--      "version": "3.1.0",
--      "dev": true,
--      "license": "MIT",
--      "dependencies": {
--        "minipass": "^7.1.2"
--      },
--      "engines": {
--        "node": ">= 18"
--      }
--    },
-     "node_modules/mkdirp-classic": {
-       "version": "0.5.3",
-       "license": "MIT"
-@@ -2232,20 +2210,13 @@
-       }
-     },
-     "node_modules/tar": {
--      "version": "7.5.22",
--      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.22.tgz",
--      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
-+      "version": "8.0.5",
-+      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
-+      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
--      "dependencies": {
--        "@isaacs/fs-minipass": "^4.0.0",
--        "chownr": "^3.0.0",
--        "minipass": "^7.1.2",
--        "minizlib": "^3.1.0",
--        "yallist": "^5.0.0"
--      },
-       "engines": {
--        "node": ">=18"
-+        "node": ">=22"
-       }
-     },
-     "node_modules/tar-fs": {
-@@ -2274,14 +2245,6 @@
-         "node": ">=6"
-       }
-     },
--    "node_modules/tar/node_modules/chownr": {
--      "version": "3.0.0",
--      "dev": true,
--      "license": "BlueOak-1.0.0",
--      "engines": {
--        "node": ">=18"
--      }
--    },
-     "node_modules/temp-dir": {
-       "version": "3.0.0",
-       "dev": true,
-@@ -2507,14 +2470,6 @@
-         "node": ">=10"
-       }
-     },
--    "node_modules/yallist": {
--      "version": "5.0.0",
--      "dev": true,
--      "license": "BlueOak-1.0.0",
--      "engines": {
--        "node": ">=18"
--      }
--    },
-     "node_modules/yargs": {
-       "version": "17.7.2",
-       "dev": true,
-```
-
-**File**: `testing/conformance/javascript/package.json` (modified, +2/-1)
-```diff
-@@ -22,6 +22,7 @@
-     "@libsql/client": "^0.15.15"
-   },
-   "overrides": {
--    "glob@>=10 <14": "^14.0.3"
-+    "glob@>=10 <14": "^14.0.3",
-+    "tar@>=7 <8": "^8.0.2"
-   }
- }
-```
-
----
-
-### Incident Patch 3: `7097e838` (2026-12-02)
-**Commit Message**: Merge 'fix CI on main: ast-grep rest patterns and stale E-123 gap test' from Nikita Sivukhin
-
-## Background
-
-CI on main runs the ast-grep rules in the clippy job. One rule is `no-
-rest-in-ast-patterns`. The nextest job runs the PostgreSQL gap tests. A
-gap test asserts the old, wrong behavior of tursopg.
-
-## Problem
-
-Run 46949133247 on main (7d38ad9606) failed in two jobs:
-
-* clippy: three `..` patterns on `ast::Expr` in
-`core/translate/optimizer/constraints.rs` came from the merge of
-205ab0f6ad. The rule rejects them.
-* nextest:
-`gap_e_123_...drop_of_the_column_of_a_foreign_key_to_another_schema`
-expects SQLSTATE 42601. Commit 4cfd4a4012 made `DROP COLUMN` drop the
-`REFERENCES` clause, so the statement now succeeds.
-
-The two merges did not conflict, so each passed CI alone.
-
-## Solution
-
-* Name every field of `FunctionCall`, `InList` and `SubqueryResult` in
-the three patterns. No behavior change.
-* Replace the gap test with a normal test. It drops the column, checks
-the rows, and deletes user 1 as PostgreSQL does.
-
-## Results
-
-* `scripts/lint/run.sh`: exit 0.
-* `cargo fmt --check`: exit 0.
-* `cargo test -p turso_pg_tests --test integration_tests --
-cross_schema_foreign_keys`: 99 pa
-
-**File**: `core/translate/optimizer/constraints.rs` (modified, +17/-7)
-```diff
-@@ -1664,11 +1664,17 @@ fn null_test(expr: &ast::Expr) -> Option<(&ast::Expr, bool)> {
- /// Port of SQLite's `sqlite3ExprIsIIF` (expr.c).
- fn iif_condition(expr: &ast::Expr) -> Option<&ast::Expr> {
-     let (condition, otherwise) = match unwrap_parens(expr).unwrap_or(expr) {
--        ast::Expr::FunctionCall { name, args, .. }
--            if matches!(
--                Func::resolve_function(name.as_str(), args.len()),
--                Ok(Some(Func::Scalar(ScalarFunc::Iif)))
--            ) =>
-+        ast::Expr::FunctionCall {
-+            name,
-+            args,
-+            distinctness: _distinctness,
-+            order_by: _order_by,
-+            within_group: _within_group,
-+            filter_over: _filter_over,
-+        } if matches!(
-+            Func::resolve_function(name.as_str(), args.len()),
-+            Ok(Some(Func::Scalar(ScalarFunc::Iif)))
-+        ) =>
-         {
-             match args.as_slice() {
-                 [condition, _] => (condition, None),
-@@ -1729,15 +1735,19 @@ fn expr_implies_not_null(expr: &ast::Expr, operand: &ast::Expr, when_not_null: b
-     match expr {
-         // `x IN (...)` and `x NOT IN (...)` are NULL for a NULL x, unless the
-         // list is empty.
--        ast::Expr::InList { lhs, rhs, .. } => !rhs.is_empty() && implies(lhs, true),
-+        ast::Expr::InList {
-+            lhs,
-+            rhs,
-+            not: _not,
-+        } => !rhs.is_empty() && implies(lhs, true),
+@@ -22,23 +22,20 @@ use turso_core::ast;
+ use turso_core::namespace::NamespaceId;
+ use turso_core::schema::Schema;
+ use turso_core::security::roles::RoleId;
+-use turso_core::{
+-    to_u32, CatalogApply, Connection, CursorType, InsertFlags, Insn, LimboError, Numeric,
+-    ProgramBuilder, RegisterOrLiteral, Value, MAIN_DB_ID, SQLITE_ERROR,
+-};
++use turso_core::{CatalogApply, Connection, Insn, LimboError, Numeric, ProgramBuilder, Value};
+ use turso_pg_parser::sqlstate::{
+     SQLSTATE_FEATURE_NOT_SUPPORTED, SQLSTATE_INSUFFICIENT_PRIVILEGE,
+     SQLSTATE_INVALID_GRANT_OPERATION, SQLSTATE_READ_ONLY_SQL_TRANSACTION,
+     SQLSTATE_UNDEFINED_OBJECT,
+ };
  
-         // A subquery can return no rows. `x IN (...)` is then FALSE for a
-         // NULL x, and `x NOT IN (...)` is TRUE.
-         ast::Expr::SubqueryResult {
-             lhs: Some(lhs),
-             not_in: false,
-             query_type: ast::SubqueryType::In { .. },
--            ..
-+            subquery_id: _subquery_id,
-         } => !when_not_null && implies(lhs, true),
+ use crate::catalog::{pg_role_by_name, PgRole, PG_DATABASE_OWNER_NAME};
++use crate::catalog_writer::CatalogWriter;
+ use crate::error::sqlstate_error;
+ use crate::functions::role_name_in;
+ use crate::roles::{schema_roles, RoleCatalog};
+ use crate::schema_init::TableInit;
+ use crate::schema_state::{change_schema_state, emit_catalog_apply};
+-use crate::unique_index::emit_unique_index_insert;
  
-         // `x BETWEEN y AND z` can be FALSE when one of its inputs is NULL.
-```
-
-**File**: `postgres/tests/integration/postgres/cross_schema_foreign_keys/schema_changes.rs` (modified, +6/-14)
-```diff
-@@ -379,26 +379,18 @@ fn gap_e_122_tursopg_returns_wrong_result_alter_table_adds_a_column_that_referen
-     );
+ /// The table that stores the memberships that `GRANT role TO role` makes.
+ pub(crate) const AUTH_MEMBERS_TABLE_NAME: &str = "__turso_internal_auth_members";
+@@ -56,10 +53,7 @@ const CREATE_AUTH_MEMBERS_TABLE_SQL: &str = "CREATE TABLE __turso_internal_auth_
+ 
+ /// The unique index on the role, member and grantor of
+ /// [`AUTH_MEMBERS_TABLE_NAME`], PostgreSQL's
+-/// `pg_auth_members_role_member_index`.
+-const AUTH_MEMBERS_ROLE_MEMBER_INDEX_NAME: &str = "__turso_internal_auth_members_role_member";
+-
+-/// Keeps a membership unique in the stored table, whatever writes it: the
++/// `pg_auth_members_role_member_index`. It keeps a membership unique in the stored table, whatever writes it: the
+ /// in-memory catalog refuses a table with a duplicate, which would leave the
+ /// database unable to open.
+ const CREATE_AUTH_MEMBERS_ROLE_MEMBER_INDEX_SQL: &str =
+@@ -388,68 +382,34 @@ pub(crate) fn emit_memberships_delete(
+     Ok(())
  }
  
--// E-123: DROP COLUMN of a foreign key column
--// tursopg: SQLSTATE 42601, the column cannot be dropped because the foreign
--// key names it.
--// PostgreSQL: drops the column and its foreign key. After that, user 1 can be
--// deleted.
- #[turso_macros::test]
--fn gap_e_123_tursopg_returns_wrong_result_drop_of_the_column_of_a_foreign_key_to_another_schema(
--    db: TempDatabase,
+-/// The cursors that GRANT, REVOKE and DROP ROLE write the membership table
+-/// through.
+-struct Cursors {
+-    table: usize,
+-    role_member_index: usize,
+-}
+-
+-/// Opens [`Cursors`] for writing the membership table of `schema`.
+-fn open_cursors(program: &mut ProgramBuilder, schema: &Schema) -> turso_core::Result<Cursors> {
+-    let Some(table) = schema.get_btree_table(NamespaceId::ROOT, AUTH_MEMBERS_TABLE_NAME) else {
+-        return Err(sqlstate_error(
++/// Opens the membership table of `schema` and its index for writing.
++fn open_cursors(
++    program: &mut ProgramBuilder,
++    schema: &Schema,
++) -> turso_core::Result<CatalogWriter> {
++    CatalogWriter::open_table(program, schema, AUTH_MEMBERS_TABLE_NAME, 1)?.ok_or_else(|| {
++        sqlstate_error(
+             SQLSTATE_READ_ONLY_SQL_TRANSACTION,
+             "the database has no role membership table",
+             None,
+-        ));
+-    };
+-    let role_member_index = schema
+-        .get_indices(NamespaceId::ROOT, AUTH_MEMBERS_TABLE_NAME)
+-        .find(|index| index.name.as_str() == AUTH_MEMBERS_ROLE_MEMBER_INDEX_NAME)
+-        .cloned()
+-        .ok_or_else(|| {
+-            LimboError::Corrupt(format!(
+-                "{AUTH_MEMBERS_TABLE_NAME} has no role and member index"
+-            ))
+-        })?;
+-    let table_cursor_id = program.alloc_cursor_id(CursorType::BTreeTable(table.clone()));
+-    program.emit_insn(Insn::OpenWrite {
+-        cursor_id: table_cursor_id,
+-        root_page: RegisterOrLiteral::Literal(table.root_page),
+-        db: MAIN_DB_ID,
+-    });
+-    let index_cursor_id = program.alloc_cursor_index(None, &role_member_index)?;
+-    program.emit_insn(Insn::OpenWrite {
+-        cursor_id: index_cursor_id,
+-        root_page: RegisterOrLiteral::Literal(role_member_index.root_page),
+-        db: MAIN_DB_ID,
+-    });
+-    Ok(Cursors {
+-        table: table_cursor_id,
+-        role_member_index: index_cursor_id,
++        )
+     })
+ }
+ 
+ /// Inserts `membership` under a new rowid and tells the engine to add it to
+ /// the in-memory catalog.
+ fn emit_membership_insert(
+     program: &mut ProgramBuilder,
+-    cursors: &Cursors,
++    writer: &CatalogWriter,
+     membership: &Membership,
+ ) {
+-    let id_reg = program.alloc_register();
++    // The id column is the rowid, which the record stores as NULL.
++    let row = writer.alloc_row(program);
+     program.emit_insn(Insn::NewRowid {
+-        cursor: cursors.table,
+-        rowid_reg: id_reg,
++        cursor: writer.table_cursor(),
++        rowid_reg: row.rowid,
+         prev_largest_reg: 0,
+     });
+-    let first_column_reg = program.alloc_registers(AUTH_MEMBERS_COLUMN_COUNT);
+-    // The id column is the rowid, which the record stores as NULL.
+-    program.emit_insn(Insn::Null {
+-        dest: first_column_reg,
+-        dest_end: None,
+-    });
+     let columns = [
+         membership.role.get(),
+         membership.member.get(),
+@@ -461,55 +421,19 @@ fn emit_membership_insert(
+     for (offset, value) in columns.into_iter().
+```
+
+**File**: `postgres/frontend/classes.rs` (modified, +85/-322)
+```diff
+@@ -33,11 +33,10 @@ use turso_core::schema::{
+ use turso_core::security::permission::{Action, Object, PermissionDenied};
+ use turso_core::security::roles::RoleId;
+ use turso_core::{
+-    emit_sqlite_sequence_row_read, emit_sqlite_sequence_row_write, to_u32, AccessStatement,
+-    Catalog, CatalogApply, CatalogCmd, CmdContext, CmdOrigin, CmpInsFlags, CollationSeq,
+-    Connection, CreateTable, CursorType, DropColumn, InsertFlags, Insn, LimboError, LoadStep,
+-    NewOwner, Numeric, OwnerColumn, ProgramBuilder, RegisterOrLiteral, RelationName, SqliteCatalog,
+-    Value,
++    emit_sqlite_sequence_row_read, emit_sqlite_sequence_row_write, AccessStatement, Catalog,
++    CatalogApply, CatalogCmd, CmdContext, CmdOrigin, CmpInsFlags, CollationSeq, Connection,
++    CreateTable, CursorType, DropColumn, Insn, LimboError, LoadStep, NewOwner, Numeric,
++    OwnerColumn, ProgramBuilder, RelationName, SqliteCatalog, Value,
+ };
+ 
+ use turso_core::MAIN_DB_ID;
+@@ -50,19 +49,17 @@ use turso_pg_parser::sqlstate::{
+ use crate::acl::{Acl, Privileges, PUBLIC_OID};
+ use crate::auth_members::role_does_not_exist;
+ use crate::catalog::{engine_role_by_name, role_oid, role_oid_by_name};
++use crate::catalog_writer::{CatalogWriter, Duplicates, RowRegs};
+ use crate::descriptions::{emit_delete_comments, Dropped};
+ use crate::error::{not_supported, sqlstate_error, sqlstate_error_with_hint};
+ use crate::policies::{self, TablePolicies};
+ use crate::roles::schema_roles;
+ use crate::schema_init::{is_stored_catalog_table, TableInit};
+ use crate::schema_state::{change_schema_state, emit_catalog_apply, schema_state};
+-use crate::unique_index::emit_unique_index_insert;
+ use turso_core::security::policy::RowPolicy;
+ 
+ pub(crate) const CLASSES_TABLE_NAME: &str = "__turso_internal_classes";
+ 
+-pub(crate) const CLASSES_NAME_INDEX_NAME: &str = "__turso_internal_classes_name";
+-
+ /// PostgreSQL's `FirstNormalObjectId`: the first oid given to a user
+ /// relation. Smaller oids belong to built-in catalog objects.
+ pub(crate) const FIRST_NORMAL_OBJECT_ID: i64 = 16384;
+@@ -965,7 +962,7 @@ impl Catalog for PostgresCatalog {
+                     for index in table.indexes {
+                         rows.dropped_relation(program, table.namespace, index)?;
+                     }
+-                    rows.dropped_rowid_primary_key_index(program, table.namespace, table_oid)?;
++                    rows.dropped_rowid_primary_key_index(program, table_oid)?;
+                 }
+             }
+             CatalogCmd::CreateView(view) => {
+@@ -1502,7 +1499,6 @@ impl<'a> ClassRowWriter<'a> {
+     fn dropped_rowid_primary_key_index(
+         &self,
+         program: &mut ProgramBuilder,
+-        namespace: NamespaceId,
+         table_oid: i64,
+     ) -> turso_core::Result<()> {
+         let Some(class) = class_catalog(self.schema).and_then(|catalog| {
+@@ -1513,7 +1509,7 @@ impl<'a> ClassRowWriter<'a> {
+             return Ok(());
+         };
+         emit_delete_comments(program, self.schema, class.oid, Dropped::Relation)?;
+-        emit_class_row_delete_rowid_primary_key_index(program, &self.cursors, namespace, table_oid);
++        emit_class_row_delete_rowid_primary_key_index(program, &self.cursors, table_oid);
+         Ok(())
+     }
+ 
+@@ -2027,13 +2023,11 @@ fn resolve_role(
+ }
+ 
+ /// PostgreSQL's error for a role name that names no role.
+-/// The cursors of one statement's class row writes: the classes table, its
+-/// name index, and `sqlite_sequence`, which keeps the highest oid ever used
+-/// under the classes table's own name.
++/// The cursors of one statement's class row writes: the classes table with
++/// its name index, and `sqlite_sequence`, which keeps the highest oid ever
++/// used under the classes table's own name.
+ struct ClassTableCursors {
+-    table_cursor_id: usize,
+-    index_cursor_id: usize,
+-    index_name: String,
++    writer: CatalogWriter,
+     /// Only opened when the statement inserts a row, which allocates an oid.
+     seq_cursor_id: Option<usize>,
+     seq_table: Option<Arc<BTreeTable>>,
+@@ -2049,27 +2043,9 @@ fn open_class_table_for_writing(
+     schema: &Schema,
+     allocates_oids: bool,
+ ) -> turso_core::Result<Option<ClassTableCursors>> {
+-    let Some(table) = schema.get_btree_table(NamespaceId::ROOT, CLASSES_TABLE_NAME) else {
++    let Some(writer) = CatalogWriter::open_table(program, schema, CLASSES_TABLE_NAME, 1)? else {
+         return Ok(None);
+     };
+-    let name_index = schema
+-        .get_indices(NamespaceId::ROOT, CLASSES_TABLE_NAME)
+-        .find(|index| index.name.as_str() == CLASSES_NAME_INDEX_NAME)
+-        .cloned()
+-        .ok_or_else(|| LimboError::Corrupt(format!("{CLASSES_TABLE_NAME} has no name index")))?;
+-
+-    let table_cursor_id = program.alloc_cursor_id(CursorType::BTreeTable(table.clone()));
+-    program.emit_insn(Insn::OpenWrite {
+-        cursor_id: table_cursor_id,
+-        root_page: RegisterOrLiteral::Literal(table.root_page),
+-        db: MAIN_DB_ID,
+-    });
+-    let index_cursor_id = program.alloc_cur
+```
+
+**File**: `postgres/frontend/lib.rs` (modified, +0/-4)
+```diff
+@@ -5,9 +5,6 @@ mod cast_planning;
+ mod casts;
+ mod catalog;
+ mod catalog_table;
+-// The role and class tables do not use all of the writer yet. The change
+-// that moves them to it removes this.
+-#[allow(dead_code)]
+ mod catalog_writer;
+ mod classes;
+ mod copy;
+@@ -30,7 +27,6 @@ mod session;
+ mod settings;
+ mod statement;
+ mod text;
+-mod unique_index;
+ mod unnest;
+ 
+ pub use catalog::PostgresDialect;
+```
+
+**File**: `postgres/frontend/roles.rs` (modified, +29/-141)
+```diff
+@@ -26,8 +26,7 @@ use turso_core::namespace::NamespaceId;
+ use turso_core::schema::{RelationKind, Schema};
+ use turso_core::security::roles::RoleId;
+ use turso_core::{
+-    to_u32, CatalogApply, Connection, CursorType, InsertFlags, Insn, LimboError, Numeric,
+-    ProgramBuilder, RegisterOrLiteral, Value, MAIN_DB_ID, SQLITE_ERROR,
++    CatalogApply, Connection, Insn, LimboError, Numeric, ProgramBuilder, Value, MAIN_DB_ID,
+ };
+ use turso_pg_parser::sqlstate::{
+     SQLSTATE_DEPENDENT_OBJECTS_STILL_EXIST, SQLSTATE_DUPLICATE_OBJECT,
+@@ -36,18 +35,15 @@ use turso_pg_parser::sqlstate::{
+ 
+ use crate::auth_members::{emit_memberships_delete, Membership, Memberships};
+ use crate::catalog::{pg_role_by_name, relation_name, PgRole};
++use crate::catalog_writer::CatalogWriter;
+ use crate::classes::class_catalog;
+ use crate::error::sqlstate_error;
+ use crate::schema_init::TableInit;
+ use crate::schema_state::{change_schema_state, emit_catalog_apply};
+-use crate::unique_index::emit_unique_index_insert;
+ 
+ /// The table that stores the roles created with `CREATE ROLE`.
+ pub(crate) const AUTHID_TABLE_NAME: &str = "__turso_internal_authid";
+ 
+-/// The unique index on the role names of [`AUTHID_TABLE_NAME`].
+-const AUTHID_NAME_INDEX_NAME: &str = "__turso_internal_authid_rolname";
+-
+ /// Creates [`AUTHID_TABLE_NAME`]. The rowid of a row is the id of its role.
+ const CREATE_AUTHID_TABLE_SQL: &str = "CREATE TABLE __turso_internal_authid (\
+     id INTEGER PRIMARY KEY, \
+@@ -60,9 +56,6 @@ const CREATE_AUTHID_TABLE_SQL: &str = "CREATE TABLE __turso_internal_authid (\
+ const CREATE_AUTHID_NAME_INDEX_SQL: &str =
+     "CREATE UNIQUE INDEX __turso_internal_authid_rolname ON __turso_internal_authid (rolname)";
+ 
+-/// The number of columns of [`AUTHID_TABLE_NAME`].
+-const AUTHID_COLUMN_COUNT: usize = 5;
+-
+ pub(crate) const TABLE_INIT: TableInit = TableInit {
+     table: AUTHID_TABLE_NAME,
+     statements: &[CREATE_AUTHID_TABLE_SQL, CREATE_AUTHID_NAME_INDEX_SQL],
+@@ -302,58 +295,38 @@ pub(crate) fn translate_create_role(
+             None,
+         ));
+     }
+-    let (table_cursor_id, index_cursor_id) = open_authid_cursors(program, schema)?;
++    let writer = open_authid_writer(program, schema)?;
+ 
+-    let id_reg = program.alloc_register();
++    // The id column is the rowid, which the record stores as NULL.
++    let row = writer.alloc_row(program);
+     program.emit_insn(Insn::NewRowid {
+-        cursor: table_cursor_id,
+-        rowid_reg: id_reg,
++        cursor: writer.table_cursor(),
++        rowid_reg: row.rowid,
+         prev_largest_reg: 0,
+     });
+-    let first_column_reg = program.alloc_registers(AUTHID_COLUMN_COUNT);
+-    // The id column is the rowid, which the record stores as NULL.
+-    program.emit_insn(Insn::Null {
+-        dest: first_column_reg,
+-        dest_end: None,
+-    });
+     program.emit_insn(Insn::String8 {
+         value: name.to_string(),
+-        dest: first_column_reg + 1,
++        dest: row.column(1),
+     });
+     program.emit_insn(Insn::Integer {
+         value: 0,
+-        dest: first_column_reg + 2,
++        dest: row.column(2),
+     });
+     program.emit_insn(Insn::Integer {
+         value: options.inherit as i64,
+-        dest: first_column_reg + 3,
++        dest: row.column(3),
+     });
+     program.emit_insn(Insn::Integer {
+         value: options.bypassrls as i64,
+-        dest: first_column_reg + 4,
+-    });
+-    let record_reg = program.alloc_register();
+-    program.emit_insn(Insn::MakeRecord {
+-        start_reg: to_u32(first_column_reg),
+-        count: to_u32(AUTHID_COLUMN_COUNT),
+-        dest_reg: to_u32(record_reg),
+-        index_name: None,
+-        affinity_str: None,
++        dest: row.column(4),
+     });
+-    program.emit_insn(Insn::Insert {
+-        cursor: table_cursor_id,
+-        key_reg: id_reg,
+-        record_reg,
+-        flag: InsertFlags::new(),
+-        table_name: AUTHID_TABLE_NAME.to_string(),
+-    });
+-    emit_name_index_insert(program, index_cursor_id, name, id_reg);
++    writer.insert(program, &row);
+ 
+     RoleCreated {
+         name: name.to_string(),
+         options: options.clone(),
+     }
+-    .emit(program, id_reg);
++    .emit(program, row.rowid);
+     Ok(())
+ }
+ 
+@@ -488,9 +461,9 @@ pub(crate) fn translate_drop_role(
+         .collect();
+     emit_memberships_delete(program, schema, &memberships)?;
+ 
+-    let (table_cursor_id, index_cursor_id) = open_authid_cursors(program, schema)?;
++    let writer = open_authid_writer(program, schema)?;
+     for role in dropped {
+-        emit_role_delete(program, table_cursor_id, index_cursor_id, role);
++        emit_role_delete(program, &writer, role);
+     }
+     Ok(())
+ }
+@@ -581,92 +554,36 @@ fn dependents_detail(dependents: Vec<String>) -> String {
+     lines.join("\n")
+ }
+ 
+-/// Opens [`AUTHID_TABLE_NAME`] and its name index for writing, and returns
+-/// the cursor of each.
+-fn open_authid_cursors(
++/// Opens [`AUTHID_TABLE_NAME`] and its name index for writing.
++fn open_authid_writer(
+     program: &mut ProgramB
+```
+
+**File**: `postgres/frontend/unique_index.rs` (removed, +0/-55)
+```diff
+@@ -1,55 +0,0 @@
+-//! Bytecode that adds a row's key to a unique index of one of the
+-//! frontend's catalog tables.
+-//!
+-//! The frontend writes its catalog tables with bytecode of its own, which
+-//! does not maintain their indexes as an INSERT does, so each insert adds
+-//! the key itself. The in-memory catalogs already reject a duplicate they
+-//! know, so the index only catches one in a stored table that the catalog
+-//! does not know about.
+-
+-use turso_core::{to_u32, IdxInsertFlags, Insn, ProgramBuilder, SQLITE_CONSTRAINT_UNIQUE};
+-
+-/// Adds the key in the `key_len` registers from `key_reg` to the unique
+-/// index `index_name`, open for writing on `cursor_id`. The key's last
+-/// register is the rowid of the row, and the ones before it are the unique
+-/// columns. Fails with `error` when the index already has a row with the
+-/// same unique columns.
+-pub(crate) fn emit_unique_index_insert(
+-    program: &mut ProgramBuilder,
+-    cursor_id: usize,
+-    index_name: &str,
+-    key_reg: usize,
+-    key_len: usize,
+-    error: String,
 -) {
-+fn drop_of_the_column_of_a_foreign_key_to_another_schema_drops_the_foreign_key(db: TempDatabase) {
-     // GIVEN: users 1 and 2 in `auth`, and profile 10 of user 1 in `public`.
-     let conn = connect_to_users_and_profiles(&db);
- 
-     // WHEN: the column `user_id` of `profiles` is dropped.
--    let error = conn
--        .execute("ALTER TABLE profiles DROP COLUMN user_id")
--        .unwrap_err();
-+    conn.execute("ALTER TABLE profiles DROP COLUMN user_id")
-+        .unwrap();
- 
--    // THEN: the statement fails, and the column and the foreign key stay.
--    assert_eq!(error.sqlstate, "42601");
--    assert_eq!(rows(&conn, "SELECT id, user_id FROM profiles"), "10|1");
-+    // THEN: the column is gone, and user 1 can be deleted.
-+    assert_eq!(rows(&conn, "SELECT id FROM profiles"), "10");
-+    conn.execute("DELETE FROM auth.users WHERE id = 1").unwrap();
- }
- 
- // E-124: ALTER TABLE SET SCHEMA
+-    let no_conflict = program.allocate_label();
+-    program.emit_insn(Insn::NoConflict {
+-        cursor_id,
+-        target_pc: no_conflict,
+-        record_reg: key_reg,
+-        num_regs: key_len - 1,
+-    });
+-    program.emit_insn(Insn::Halt {
+-        constraint_info: None,
+-        err_code: SQLITE_CONSTRAINT_UNIQUE,
+-        description: error,
+-        on_error: None,
+-        description_reg: None,
+-    });
+-    program.preassign_label_to_next_insn(no_conflict);
+-    let record_reg = program.alloc_register();
+-    program.emit_insn(Insn::MakeRecord {
+-        start_reg: to_u32(key_reg),
+-        count: to_u32(key_len),
+-        dest_reg: to_u32(record_reg),
+-        index_name: Some(index_name.to_string()),
+-        affinity_str: None,
+-    });
+-    program.emit_insn(Insn::IdxInsert {
+-        cursor_id,
+-        record_reg,
+-        unpacked_start: Some(key_reg),
+-        unpacked_count: Some(to_u32(key_len)),
+-        flags: IdxInsertFlags::new(),
+-    });
+-}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13012** (closed): postgres/tests: unlock the gap test for dropping a foreign key column (@glommer)
-- **PR #13009** (2026-12-02): fix CI on main: ast-grep rest patterns and stale E-123 gap test (@sivukhin)
-- **PR #12991** (2026-12-02): testing/conformance: override tar to 8 to fix the pax header parser (@penberg)
-- **PR #12985** (2026-12-02): core/translate/optimizer: pass the join order search inputs as one struct (@turso-github-handyman[bot])
-- **PR #12984** (2026-12-02): core: make CREATE TABLE AS and view column names unique like a subquery (@LeMikaelF)
-- **PR #12983** (closed): core/io: cut per-I/O heap allocations and unused locks (@jmqd)
+- **PR #13094** (2026-12-03): postgres/frontend: write the stored tables with the catalog writer (@pedrocarlo)
+- **PR #13092** (2026-12-03): postgres/frontend: add one bytecode writer for catalog tables (@pedrocarlo)
+- **PR #13090** (2026-12-03): core: use one type for the two trigger stacks of a connection (@LeMikaelF)
+- **PR #13089** (2026-12-03): core/io: put the shared WAL lock path and state of a Windows file in one type (@LeMikaelF)
+- **PR #13081** (2026-12-03): core: refuse custom types in SQLite mode (@glommer)
+- **PR #13075** (2026-12-03): core/wal: use one type for the process-local owner slots (@LeMikaelF)
 
 ---
 
@@ -1844,46 +2857,71 @@ cross_schema_foreign_keys`: 99 pa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/jav
+## X. Merge 'postgres/frontend: write the stored tables with the catalog writer' from 
 
 **RULE**:
-When implementing operations in `serverless/javascript/differential/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `postgres/frontend/auth_members.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ea6ae88`: Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/javascript/differential' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60ec64a8`: Merge 'postgres/frontend: write the stored tables with the catalog writer' from Pedro Muniz. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `serverless/javascript/differential/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `postgres/frontend/auth_members.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "version": "0.9.0-pre.8",
-        "@tursodatabase/database-common": "^0.9.0-pre.8"
-        "vitest": "^4.1.12"
-      "version": "1.1.0",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-      "version": "11.0.10",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+use turso_core::{CatalogApply, Connection, Insn, LimboError, Numeric, ProgramBuilder, Value};
+use crate::catalog_writer::CatalogWriter;
+/// `pg_auth_members_role_member_index`. It keeps a membership unique in the stored table, whatever writes it: the
+/// Opens the membership table of `schema` and its index for writing.
+fn open_cursors(
+    program: &mut ProgramBuilder,
+    schema: &Schema,
+) -> turso_core::Result<CatalogWriter> {
+    CatalogWriter::open_table(program, schema, AUTH_MEMBERS_TABLE_NAME, 1)?.ok_or_else(|| {
+        sqlstate_error(
+        )
+    writer: &CatalogWriter,
+    // The id column is the rowid, which the record stores as NULL.
+    let row = writer.alloc_row(program);
+        cursor: writer.table_cursor(),
+        rowid_reg: row.rowid,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "version": "0.9.0-pre.2",
-        "@tursodatabase/database-common": "^0.9.0-pre.2"
-        "vitest": "^4.1.11"
-      "version": "1.0.3",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-      "version": "11.0.4",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
-      "integrity": "sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==",
-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
+use turso_core::{
+    to_u32, CatalogApply, Connection, CursorType, InsertFlags, Insn, LimboError, Numeric,
+    ProgramBuilder, RegisterOrLiteral, Value, MAIN_DB_ID, SQLITE_ERROR,
+};
+use crate::unique_index::emit_unique_index_insert;
+/// `pg_auth_members_role_member_index`.
+const AUTH_MEMBERS_ROLE_MEMBER_INDEX_NAME: &str = "__turso_internal_auth_members_role_member";
+
+/// Keeps a membership unique in the stored table, whatever writes it: the
+/// The cursors that GRANT, REVOKE and DROP ROLE write the membership table
+/// through.
+struct Cursors {
+    table: usize,
+    role_member_index: usize,
+}
+
+/// Opens [`Cursors`] for writing the membership table of `schema`.
+fn open_cursors(program: &mut ProgramBuilder, schema: &Schema) -> turso_core::Result<Cursors> {
+    let Some(table) = schema.get_btree_table(NamespaceId::ROOT, AUTH_MEMBERS_TABLE_NAME) else {
+        return Err(sqlstate_error(
+        ));
+    };
+    let role_member_index = schema
+        .get_indices(NamespaceId::ROOT, AUTH_MEMBERS_TABLE_NAME)
+        .find(|index| index.name.as_str() == AUTH_MEMBERS_ROLE_MEMBER_INDEX_NAME)
+        .cloned()
+        .ok_or_else(|| {
+            LimboError::Corrupt(format!(
+                "
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ea6ae88` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60ec64a8` are properly handled with clean fallback behavior.

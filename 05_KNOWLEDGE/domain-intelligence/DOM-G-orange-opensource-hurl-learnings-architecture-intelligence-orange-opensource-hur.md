@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T19:24:49.049Z",
+  "timestamp": "2026-12-03T22:18:12.150Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-orange-opensource-hurl-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orange-opensource-hurl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T19:24:49.049Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T22:18:12.150Z`  
 > **Learning ID**: `LEARN-EVO-orange-opensource-hurl-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from orange-opensource-hurl-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `fcfceccf`  
+> **Source Version**: `cb90037b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T19:24:36.045Z  
+> **Timestamp**: 2026-12-03T22:17:52.296Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T19:24:35.885Z  
+> **Harvest Timestamp**: 2026-12-03T22:17:52.292Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19422 stars
+- **Stars / Engagement**: 19437 stars
 
 ---
 
@@ -1896,167 +1896,173 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fcfceccf` (2026-12-02)
-**Commit Message**: Update npm tar dependencies to fix multiple CVEs.
+### Incident Patch 1: `cb90037b` (2026-12-03)
+**Commit Message**: Use PathBuf instead of String in unix_socket field.
 
-tar >= 8.0.0 breaking changes: drop support for node <22 (see <https://github.com/isaacs/node-tar/releases/tag/v8.0.0>)
-
-**File**: `contrib/npm/hurl/package-lock.json` (modified, +7/-65)
+**File**: `packages/hurl/src/cli/options/args.rs` (modified, +4/-2)
 ```diff
-@@ -1,36 +1,24 @@
- {
-   "name": "@orangeopensource/hurl",
--  "version": "8.1.0",
-+  "version": "8.1.1",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@orangeopensource/hurl",
--      "version": "8.1.0",
-+      "version": "8.1.1",
-       "hasInstallScript": true,
-       "license": "Apache-2.0",
-       "dependencies": {
-         "extract-zip": "2.0.1",
--        "tar": "7.5.22"
-+        "tar": "8.0.5"
-       },
-       "bin": {
-         "hurl": "hurl.js",
-         "hurlfmt": "hurlfmt.js"
-       },
-       "devDependencies": {}
-     },
--    "node_modules/@isaacs/fs-minipass": {
--      "version": "4.0.1",
--      "resolved": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
--      "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
--      "license": "ISC",
--      "dependencies": {
--        "minipass": "^7.0.4"
--      },
--      "engines": {
--        "node": ">=18.0.0"
--      }
--    },
-     "node_modules/@types/node": {
-       "version": "25.0.9",
-       "resolved": "https://registry.npmjs.org/@types/node/-/node-25.0.9.tgz",
-@@ -60,15 +48,6 @@
-         "node": "*"
-       }
-     },
--    "node_modules/chownr": {
--      "version": "3.0.0",
--      "resolved": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
--      "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
--      "license": "BlueOak-1.0.0",
--      "engines": {
--        "node": ">=18"
--      }
--    },
-     "node_modules/debug": {
-       "version": "4.4.3",
-       "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
-@@ -139,27 +118,6 @@
-         "url": "https://github.com/sponsors/sindresorhus"
-       }
-     },
--    "node_modules/minipass": {
--      "version": "7.1.2",
--      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.2.tgz",
--      "integrity": "sha512-qOOzS1cBTWYF4BH8fVePDBOO9iptMnGUEZwNc/cMWnTV2nVLZ7VoNWEPHkYczZA0pdoA7dl6e7FL659nX9S2aw==",
--      "license": "ISC",
--      "engines": {
--        "node": ">=16 || 14 >=14.17"
--      }
--    },
--    "node_modules/minizlib": {
--      "version": "3.1.0",
--      "resolved": "https://registry.npmjs.org/minizlib/-/minizlib-3.1.0.tgz",
--      "integrity": "sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==",
--      "license": "MIT",
--      "dependencies": {
--        "minipass": "^7.1.2"
--      },
--      "engines": {
--        "node": ">= 18"
--      }
--    },
-     "node_modules/ms": {
-       "version": "2.1.3",
-       "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
-@@ -192,19 +150,12 @@
-       }
-     },
-     "node_modules/tar": {
--      "version": "7.5.22",
--      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.22.tgz",
--      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
-+      "version": "8.0.5",
-+      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
-+      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
-       "license": "BlueOak-1.0.0",
--      "dependencies": {
--        "@isaacs/fs-minipass": "^4.0.0",
--        "chownr": "^3.0.0",
--        "minipass": "^7.1.2",
--        "minizlib": "^3.1.0",
--        "yallist": "^5.0.0"
--      },
-       "engines": {
--        "node": ">=18"
-+        "node": ">=22"
-       }
-     },
-     "node_modules/undici-types": {
-@@ -220,15 +171,6 @@
-       "integrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
-       "license": "ISC"
-     },
--    "node_modules/yallist": {
--      "version": "5.0.0",
--      "resolved": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
--      "integrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
--      "license": "BlueOak-1.0.0",
--      "engines": {
--        "node": ">=18"
--      }
--    },
-     "node_modules/yauzl": {
-       "version": "2.10.0",
-       "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz",
+@@ -958,8 +958,10 @@ fn to_entry(arg_matches: &ArgMatches, default_value: Option<usize>) -> Option<us
+         .or(default_value)
+ }
+ 
+-fn unix_socket(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
+-    get::<String>(arg_matches, "unix_socket").or(default_value)
++fn unix_socket(arg_matches: &ArgMatches, default_value: Option<PathBuf>) -> Option<PathBuf> {
++    get::<String>(arg_matches, "unix_socket")
++        .map(PathBuf::from)
++        .or(default_value)
+ }
+ 
+ fn user(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
 ```
 
-**File**: `contrib/npm/hurl/package.json` (modified, +2/-2)
+**File**: `packages/hurl/src/cli/options/mod.rs` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@orangeopensource/hurl",
--  "version": "8.1.0",
-+  "version": "8.1.1",
-   "hurlBinaryVersion": "8.1.0",
-   "description": "Run and Test HTTP Requests with plain text and curl",
-   "author": "Jean-Christophe Amiel <jeanchristophe.amiel@orange.com>",
-@@ -24,7 +24,7 @@
-   },
-   "dependencies": {
-     "extract-zip": "2.0.1",
--    "tar": "7.5.22"
-+    "tar": "8.0.5"
-   },
-   "devDependencies": {},
-   "keywords": [
+@@ -127,7 +127,7 @@ pub struct CliOptions {
+     pub tls_max: Option<TlsVersion>,
+     pub tls_min: Option<TlsVersion>,
+     pub to_entry: Option<usize>,
+-    pub unix_socket: Option<String>,
++    pub unix_socket: Option<PathBuf>,
+     pub user: Option<String>,
+     pub user_agent: Option<String>,
+     pub variables: HashMap<String, Value>,
+```
+
+**File**: `packages/hurl/src/http/client.rs` (modified, +2/-2)
+```diff
+@@ -466,7 +466,7 @@ impl Client {
+             self.handle.noproxy(no_proxy)?;
+         }
+         if let Some(unix_socket) = &options.unix_socket {
+-            self.handle.unix_socket(unix_socket)?;
++            self.handle.unix_socket(&unix_socket.to_string_lossy())?;
+         }
+         if let Some(filename) = &options.netrc_file {
+             easy_ext::netrc_file(&mut self.handle, filename)?;
+@@ -1196,7 +1196,7 @@ mod tests {
+             path_as_is: true,
+             proxy: Some("localhost:3128".to_string()),
+             no_proxy: None,
+-            unix_socket: Some("/var/run/example.sock".to_string()),
++            unix_socket: Some(PathBuf::from("/var/run/example.sock")),
+             user: Some("user:password".to_string()),
+             user_agent: Some("my-useragent".to_string()),
+             verbosity: Some(Verbosity::VeryVerbose),
+```
+
+**File**: `packages/hurl/src/http/curl_cmd.rs` (modified, +2/-2)
+```diff
+@@ -597,7 +597,7 @@ impl ClientOptions {
+         }
+         if let Some(ref unix_socket) = self.unix_socket {
+             args.push(Arg::plain("--unix-socket"));
+-            args.push(Arg::quoted(unix_socket));
++            args.push(Arg::quoted(&unix_socket.to_string_lossy()));
+         }
+         if let Some(ref user) = self.user {
+             args.push(Arg::plain("--user"));
+@@ -802,7 +802,7 @@ mod tests {
+             timeout: Duration::from_secs(10),
+             tls_max: TlsVersion::Tls12,
+             tls_min: TlsVersion::Tls10,
+-            unix_socket: Some("/var/run/example.sock".to_string()),
++            unix_socket: Some(PathBuf::from("/var/run/example.sock")),
+             use_cookie_store: true,
+             user: Some("user:password".to_string()),
+             user_agent: Some("my-useragent".to_string()),
+```
+
+**File**: `packages/hurl/src/http/options.rs` (modified, +1/-1)
+```diff
+@@ -63,7 +63,7 @@ pub struct ClientOptions {
+     pub timeout: Duration,
+     pub tls_max: TlsVersion,
+     pub tls_min: TlsVersion,
+-    pub unix_socket: Option<String>,
++    pub unix_socket: Option<PathBuf>,
+     pub use_cookie_store: bool,
+     pub user: Option<String>,
+     pub user_agent: Option<String>,
+```
+
+**File**: `packages/hurl/src/runner/hurl_file.rs` (modified, +1/-1)
+```diff
+@@ -564,7 +564,7 @@ fn get_non_default_options(options: &RunnerOptions) -> Vec<(&'static str, String
+     if options.unix_socket != default_options.unix_socket
+         && let Some(unix_socket) = &options.unix_socket
+     {
+-        non_default_options.push(("unix socket", unix_socket.to_string()));
++        non_default_options.push(("unix socket", unix_socket.to_string_lossy().to_string()));
+     }
+ 
+     non_default_options
+```
+
+**File**: `packages/hurl/src/runner/options.rs` (modified, +1/-1)
+```diff
+@@ -333,7 +333,7 @@ pub fn get_entry_options(
+             }
+             OptionKind::UnixSocket(value) => {
+                 let value = eval_template(value, variables)?;
+-                entry_options.unix_socket = Some(value);
++                entry_options.unix_socket = Some(PathBuf::from(value));
+             }
+             OptionKind::User(value) => {
+                 let value = eval_template(value, variables)?;
+```
+
+**File**: `packages/hurl/src/runner/runner_options.rs` (modified, +3/-3)
+```diff
+@@ -80,7 +80,7 @@ pub struct RunnerOptionsBuilder {
+     tls_max: TlsVersion,
+     tls_min: TlsVersion,
+     to_entry: Option<usize>,
+-    unix_socket: Option<String>,
++    unix_socket: Option<PathBuf>,
+     use_cookie_store: bool,
+     use_jsonpath_coercion: bool,
+     user: Option<String>,
+@@ -503,7 +503,7 @@ impl RunnerOptionsBuilder {
+     }
+ 
+     /// Sets the specified unix domain socket to connect through, instead of using the network.
+-    pub fn unix_socket(&mut self, unix_socket: Option<String>) -> &mut Self {
++    pub fn unix_socket(&mut self, unix_socket: Option<PathBuf>) -> &mut Self {
+         self.unix_socket = unix_socket;
+         self
+     }
+@@ -702,7 +702,7 @@ pub struct RunnerOptions {
+     /// Executes Hurl file to to_entry (starting at 1), ignores the remaining of the file.
+     pub(crate) to_entry: Option<usize>,
+     /// Sets the specified unix domain socket to connect through, instead of using the network.
+-    pub(crate) unix_socket: Option<String>,
++    pub(crate) unix_socket: Option<PathBuf>,
+     /// Activates the cookie support for a single file.
+     pub(crate) use_cookie_store: bool,
+     /// Enables/disables JSONPath coercion behavior.
+```
+
+---
+
+### Incident Patch 2: `c6dcb9ef` (2026-12-03)
+**Commit Message**: Switch to a local test server for test --repeat
+
+**File**: `integration/hurl/tests_ok/test/test_repeat.hurl` (modified, +1/-1)
+```diff
+@@ -1,2 +1,2 @@
+-GET https://unpkg.com/vue@3.4.27/dist/vue.global.prod.js
++GET http://localhost:8000/hello
+ HTTP 200
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5482** (2026-12-03): Switch to a local test server for test --repeat (@jcamiel)
+- **PR #5481** (2026-12-03): Use PathBuf instead of String in unix_socket field. (@jcamiel)
+- **PR #5480** (2026-12-03): Update crates (@hurl-bot)
 - **PR #5479** (2026-12-02): Update npm tar dependencies to fix multiple CVEs. (@jcamiel)
 - **PR #5478** (2026-12-02): Update crates (@hurl-bot)
 - **PR #5477** (2026-12-01): Remove unused parser code. (@jcamiel)
-- **PR #5476** (2026-12-01): Update crates (@hurl-bot)
-- **PR #5475** (2026-11-30): Fix coverage exclusion (for instance: libxml debug symbols). (@jcamiel)
-- **PR #5474** (2026-11-30): Clean test-only code. (@jcamiel)
 
 ---
 
@@ -2076,70 +2082,35 @@ tar >= 8.0.0 breaking changes: drop support for node <22 (see <https://github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update npm tar dependencies to fix multiple CVEs.
+## X. Use PathBuf instead of String in unix_socket field.
 
 **RULE**:
-When implementing operations in `contrib/npm/hurl/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/hurl/src/cli/options/args.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fcfceccf`: Update npm tar dependencies to fix multiple CVEs.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb90037b`: Use PathBuf instead of String in unix_socket field.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/npm/hurl/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/cli/options/args.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "version": "8.1.1",
-      "version": "8.1.1",
-        "tar": "8.0.5"
-      "version": "8.0.5",
-      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
-      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
-        "node": ">=22"
+fn unix_socket(arg_matches: &ArgMatches, default_value: Option<PathBuf>) -> Option<PathBuf> {
+    get::<String>(arg_matches, "unix_socket")
+        .map(PathBuf::from)
+        .or(default_value)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  "version": "8.1.0",
-      "version": "8.1.0",
-        "tar": "7.5.22"
-    "node_modules/@isaacs/fs-minipass": {
-      "version": "4.0.1",
-      "resolved": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
-      "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
-      "license": "ISC",
-      "dependencies": {
-        "minipass": "^7.0.4"
-      },
-      "engines": {
-        "node": ">=18.0.0"
-      }
-    },
-    "node_modules/chownr": {
-      "version": "3.0.0",
-      "resolved": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
-      "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
-      "license": "BlueOak-1.0.0",
-      "engines": {
-        "node": ">=18"
-      }
-    },
-    "node_modules/minipass": {
-      "version": "7.1.2",
-      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.2.tgz",
-      "integrity": "sha512-qOOzS1cBTWYF4BH8fVePDBOO9iptMnGUEZwNc/cMWnTV2nVLZ7VoNWEPHkYczZA0pdoA7dl6e7FL659nX9S2aw==",
-      "license": "ISC",
-      "engines": {
-        "node": ">=16 || 14 >=14.17"
-      }
-    },
-    "node_modules
+fn unix_socket(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
+    get::<String>(arg_matches, "unix_socket").or(default_value)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fcfceccf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb90037b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

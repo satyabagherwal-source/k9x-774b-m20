@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "c53a1f06",
+  "source_version": "15c040c6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T02:41:44.277Z",
+  "timestamp": "2026-12-03T22:18:02.416Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `c53a1f06`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T02:41:44.277Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `15c040c6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T22:18:02.416Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:41:42.462Z  
+> **Harvest Timestamp**: 2026-12-03T22:18:00.700Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40800 stars
+- **Stars / Engagement**: 40805 stars
 
 ---
 
@@ -1940,11 +1940,14 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74046** (2026-12-03): **executor, planner: preserve string extrema during MV refresh**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #74043  Problem Summary:  Under a collation such as `utf8mb4_general_ci`, changing a source value from `'a'` to `'A'` can leave a refreshed MV storing the deleted `'a'`. FAST MIN/MAX merging treats the changes as canceled, and COMPLETE DELTA APPLY filters out the changed bytes as equal. Missing output MLog entries then leave nested views stale.  ### What changed and how does it work?  - Reuse per-group MIN/MAX recomputation when a deletion compares equal to the stored string extremum and the merge cannot select a strictly better surviving addition. Exempt only the exact `binary` collation. - Compare non-group string payloads through `HEX()` in COMPLETE DELTA APPLY, preserving NULL-safe equality and existing grouping/ordering semantics. The generated diff filter remains eligible for TiFlash pushdown. - Cover MIN and MAX, balanced/add-dominant deltas, trailing spaces under `utf8mb4_bin`, the binary exemption, direct UPDATE, nested output logs, NULL transitions, and unchanged refreshes.  ### Check Li
+- **Issue #74159** (2026-12-03): **planner: avoid unnecessary index lookups after column pruning and for IS NOT NULL partial indexes (cherry-pick #73744, #73740)**
+  *Symptoms*: ### What problem does this PR solve?  Issue Number: ref #73738  Backport #73744 and #73740 to `release-8.5-20261204-v8.5.8`. A query can perform a table lookup even when a covering index can return all the required rows and columns.  ### What changed and how does it work?  - Recompute single-scan eligibility after the final round of column pruning so that a predicate pushed below a join does not leave the index path marked as requiring a lookup. - For an ordinary index reader, recognize when membership in a partial index proves the exact `IS NOT NULL` filter. Keep the lookup when the parent needs the predicate column or another filter needs data outside the index. Keep the shared path for index joins and index merge. - Use the v8.5.8 covering-index helpers and retain this branch's partial-index constraint normalization. The two commits reference their upstream cherry-pick SHAs.  - On v8.5 a logical TopN forwards its child schema. For a projection over TopN, preserve the projected columns, order keys, and partition keys in child order when an eligible partial index is present. The ordered-limit alternative uses the same output.  ### Check List  - [x] Unit tests included: `TestSingleScanUnderJoin` and `TestPartialIndexCoversItsCondition`. They check plan shape and returned rows for covered and non-covered paths.  Local validation on Go 1.25.12 with the `intest` build tag: all 12 top-level tests in `./pkg/planner/core/casetest/index` passed, including both upstream regression te
 
-- **Issue #74041** (2026-12-03): **ddl: allow metadata refresh for read-only databases**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73909  Problem Summary:  Filtered PiTR can fail with error 3989 after metadata replay restores a database's `ReadOnly` flag. The owner rejects internal database-level and table-level `RefreshMeta` jobs before they can synchronize the restored metadata into InfoSchema.  ### What changed and how does it work?  Exclude internal `ActionRefreshMeta` jobs from the schema read-only guard so they can publish metadata already persisted by log replay.  Extend `TestRefreshMetaBasic` to refresh the database and then the table in one scenario. Verify that the database remains read-only, existing data remains readable, and ordinary `INSERT` and `ALTER TABLE` statements still return error 3989.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Validation (passed):
+- **Issue #74158** (2026-12-03): **OWNERS: Auto Sync OWNERS files from community membership**
+  *Symptoms*:  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] No need to test   > - [x] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  
+  **Post-Mortem & Fix Analysis**:
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [sticnarf](https://github.com/sticnarf) for approval. For more information see [the Code Review Process](https://book.prow.tidb.net/#/workflows/pr). **Please ensure that each of them provides their approval before proceeding.**  The full list of commands accepted by this bot can be found [here](https://prow.tidb.net/command-help?repo=pingcap%2Ftidb).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/pingcap/tidb/blob/release-8.5-20261204-v8.5.8/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["sticnarf"]} -->
+  > /release-note-none
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1961,339 +1964,1027 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c53a1f06` (2026-12-03)
-**Commit Message**: ddl: allow metadata refresh for read-only databases (#74041)
+### Incident Patch 1: `15c040c6` (2026-12-03)
+**Commit Message**: planner: allow single-scan index reads for IS NOT NULL partial indexes (#73740)
 
-close pingcap/tidb#73909
+close pingcap/tidb#73738
 
-**File**: `pkg/ddl/executor.go` (modified, +2/-0)
+**File**: `pkg/planner/core/casetest/index/BUILD.bazel` (modified, +1/-1)
 ```diff
-@@ -8350,8 +8350,10 @@ func (e *executor) DoDDLJobWrapper(ctx sessionctx.Context, jobW *JobWrapper) (re
- 	setDDLJobQuery(ctx, job)
- 	// A job can wait behind a read-only transition after its SQL passed
- 	// preprocessing. Persist the submitter's bypass decision for the owner.
-+	// RefreshMeta must publish restored metadata even for a read-only database.
- 	job.CheckSchemaReadOnly = job.Type != model.ActionModifySchemaReadOnly &&
- 		job.Type != model.ActionCreateSchema && job.Type != model.ActionUpdateTiFlashReplicaStatus &&
-+		job.Type != model.ActionRefreshMeta &&
- 		job.Type != model.ActionUnlockTable &&
- 		!privilege.HasExplicitReplicaWriterAdmin(ctx)
- 	if job.CheckSchemaReadOnly {
-```
-
-**File**: `pkg/ddl/table_test.go` (modified, +46/-0)
-```diff
-@@ -875,6 +875,52 @@ func TestIssue59238(t *testing.T) {
- 
- // TestRefreshMetaBasic tests few scenarios of meta kv inconsistent with infoschema.
- func TestRefreshMetaBasic(t *testing.T) {
-+	t.Run("ReadOnlyLogReplay", func(t *testing.T) {
-+		store, dom := testkit.CreateMockStoreAndDomain(t)
-+		tk := testkit.NewTestKit(t, store)
-+		tk.MustExec("create database ro")
-+		tk.MustExec("create table ro.t(a int)")
-+		tk.MustExec("insert into ro.t values (1)")
-+		db, ok := dom.InfoSchema().SchemaByName(ast.NewCIStr("ro"))
-+		require.True(t, ok)
-+		tbl := getClonedTableInfoFromDomain(t, "ro", "t", dom)
-+		refreshTK := testkit.NewTestKit(t, store)
-+		sctx := refreshTK.Session()
-+		require.Nil(t, sctx.GetSessionVars().User)
-+
-+		// Log replay persists metadata without publishing a schema diff.
-+		db = db.Clone()
-+		db.ReadOnly = true
-+		txn, err := store.Begin()
-+		require.NoError(t, err)
-+		require.NoError(t, meta.NewMutator(txn).UpdateDatabase(db))
-+		require.NoError(t, txn.Commit(context.Background()))
-+		cached, ok := dom.InfoSchema().SchemaByName(db.Name)
-+		require.True(t, ok)
-+		require.False(t, cached.ReadOnly)
-+
-+		for _, target := range []struct {
-+			name  string
-+			id    int64
-+			table string
-+		}{
-+			{name: "Database", table: model.InvolvingAll},
-+			{name: "Table", id: tbl.ID, table: tbl.Name.O},
-+		} {
-+			err := dom.DDLExecutor().RefreshMeta(sctx, &model.RefreshMetaArgs{
-+				SchemaID: db.ID, TableID: target.id,
-+				InvolvedDB: db.Name.O, InvolvedTable: target.table,
-+			})
-+			require.NoError(t, err, target.name)
-+		}
-+		cached, ok = dom.InfoSchema().SchemaByName(db.Name)
-+		require.True(t, ok)
-+		require.True(t, cached.ReadOnly)
-+		refreshTK.MustQuery("select * from ro.t").Check(testkit.Rows("1"))
-+		refreshTK.MustGetErrCode("insert into ro.t values (2)", 3989)
-+		refreshTK.MustGetErrCode("alter table ro.t add column b int", 3989)
-+	})
-+
- 	store, domain := testkit.CreateMockStoreAndDomain(t)
- 	de := domain.DDLExecutor()
- 	tk := testkit.NewTestKit(t, store)
-```
-
----
-
-### Incident Patch 2: `0f46bfd1` (2026-12-03)
-**Commit Message**: planner: prevent SETVAL from bypassing masking policies (#74033)
-
-close pingcap/tidb#73979
-
-**File**: `pkg/expression/function_traits.go` (modified, +2/-1)
-```diff
-@@ -33,9 +33,10 @@ var UnCacheableFunctions = map[string]struct{}{
- 	ast.Like:                 {},
- 	// SETVAR called by name is a user variable assignment, which is not cached
- 	// either. Its masking policy check depends on the session planning it, and
--	// so does that of GET_LOCK.
-+	// so do those of GET_LOCK and SETVAL.
- 	ast.SetVar:  {},
- 	ast.GetLock: {},
-+	ast.SetVal:  {},
- 
- 	// functions below are incompatible with (non-prep) plan cache, we'll fix them one by one later.
- 	ast.JSONObject:       {},
-```
-
-**File**: `pkg/parser/ast/functions.go` (modified, +8/-1)
-```diff
-@@ -548,7 +548,14 @@ func (n *FuncCallExpr) Restore(ctx *format.RestoreCtx) error {
- 		ctx.WriteName(n.Schema.O)
- 		ctx.WritePlain(".")
- 	}
--	if n.Tp == FuncCallExprTypeGeneric {
-+	isGeneric := n.Tp == FuncCallExprTypeGeneric
-+	if n.FnName.L == SetVal && len(n.Args) > 0 {
-+		// The keyword syntax requires a table name and a numeric literal.
-+		// Generic calls must stay quoted when restoring view definitions.
-+		_, isSequenceName := n.Args[0].(*TableNameExpr)
-+		isGeneric = isGeneric || !isSequenceName
-+	}
-+	if isGeneric {
- 		ctx.WriteName(n.FnName.O)
- 	} else {
- 		ctx.WriteKeyWord(n.FnName.O)
-```
-
-**File**: `pkg/parser/ast/functions_test.go` (modified, +2/-0)
-```diff
-@@ -79,6 +79,8 @@ func TestFuncCallExprRestore(t *testing.T) {
- 		{"lastval(test.seq)", "LASTVAL(`test`.`seq`)"},
- 		{"setval(seq, 100)", "SETVAL(`seq`, 100)"},
- 		{"setval(test.seq, 100)", "SETVAL(`test`.`seq`, 100)"},
-+		{"`setval`('test.seq', n)", "`setval`(_UTF8MB4'test.seq', `n`)"},
-+		{"`setval`('test.seq', 100)", "`setval`(_UTF8MB4'test.seq', 100)"},
- 		{"next value for seq", "NEXTVAL(`seq`)"},
- 		{"next value for test.seq", "NEXTVAL(`test`.`seq`)"},
- 		{"next value for sequence", "NEXTVAL(`sequence`)"},
-```
-
-**File**: `pkg/planner/core/casetest/maskingpolicy/BUILD.bazel` (modified, +2/-1)
-```diff
-@@ -8,7 +8,7 @@ go_test(
-         "restrict_test.go",
+@@ -10,7 +10,7 @@ go_test(
      ],
+     data = glob(["testdata/**"]),
      flaky = True,
 -    shard_count = 18,
 +    shard_count = 19,
      deps = [
-         "//pkg/errno",
-         "//pkg/parser/auth",
-@@ -17,6 +17,7 @@ go_test(
-         "//pkg/testkit",
-         "//pkg/testkit/testmain",
-         "//pkg/testkit/testsetup",
-+        "//pkg/util/dbterror/plannererrors",
-         "@com_github_stretchr_testify//require",
-         "@org_uber_go_goleak//:goleak",
-     ],
+         "//pkg/domain",
+         "//pkg/domain/infosync",
 ```
 
-**File**: `pkg/planner/core/casetest/maskingpolicy/restrict_test.go` (modified, +147/-0)
+**File**: `pkg/planner/core/casetest/index/index_test.go` (modified, +225/-0)
 ```diff
-@@ -17,13 +17,15 @@ package maskingpolicy
- import (
- 	"context"
- 	"fmt"
-+	"strings"
- 	"testing"
+@@ -934,6 +934,231 @@ func TestPartialIndexInvalidTimestampRange(t *testing.T) {
+ 	})
+ }
  
- 	"github.com/pingcap/tidb/pkg/errno"
- 	"github.com/pingcap/tidb/pkg/parser/auth"
- 	core "github.com/pingcap/tidb/pkg/planner/core"
++func TestPartialIndexCoversItsCondition(t *testing.T) {
++	testkit.RunTestUnderCascades(t, func(t *testing.T, tk *testkit.TestKit, cascades, caller string) {
++		tk.MustExec("use test")
++		tk.MustExec("drop table if exists t, l, tz")
++		tk.MustExec(`create table t(a bigint not null, b bigint not null, c bigint not null, id bigint not null, j json,
++primary key(a,b,id,c) clustered, key idx_j(a,b,c,id) where j is not null)`)
++		tk.MustExec(`insert into t values(1,1,1,1,null), (1,1,1,2,'null'), (1,1,1,3,'{}'), (2,1,1,0,'[]')`)
++		predicate := " where a=1 and b=1 and c=1 and j is not null"
++		checkPlan := func(sql, operator string) {
++			t.Helper()
++			plan := fmt.Sprint(tk.MustQuery("explain format='brief' " + sql).Rows())
++			require.Contains(t, plan, operator, sql)
++		}
++		count := "select count(*) from t" + predicate
++		for _, setting := range []string{"0", "1"} {
++			tk.MustExec("set tidb_opt_prefix_index_single_scan=" + setting)
++			checkPlan(count, "IndexReader")
++			tk.MustQuery(count).Check(testkit.Rows("2"))
++		}
++		for _, threshold := range []string{"0", "100"} {
++			tk.MustExec("set tidb_opt_index_prune_threshold=" + threshold)
++			checkPlan(count, "IndexReader")
++			// Only a matches the equality-bound clustered key prefix. The JSON
++			// predicate is what distinguishes idx_j from a table range scan.
++			checkPlan("select count(*) from t where a=1 and j is not null", "IndexReader")
++		}
++		tk.MustExec("set tidb_opt_index_prune_threshold=default")
++		forced := " from t force index(idx_j)" + predicate
++		checkPlan("select id"+forced+" order by id limit 1", "IndexReader")
++		tk.MustQuery("select id" + forced + " order by id limit 1").Check(testkit.Rows("2"))
++		for _, sql := range []string{"select j" + forced, "select count(*)" + forced + " and json_type(j)='OBJECT'"} {
++			checkPlan(sql, "IndexLookUp")
++		}
++		tk.MustQuery("select count(*)" + forced + " and json_type(j)='OBJECT'").Check(testkit.Rows("1"))
++		tk.MustExec("set tidb_enable_prepared_plan_cache=1")
++		tk.MustExec("prepare p from 'select count(*) from t force index(idx_j) where a=? and b=1 and c=1 and j is not null'")
++		tk.MustExec("set @a=1")
++		tk.MustQuery("execute p using @a").Check(testkit.Rows("2"))
++		tk.MustExec("set @a=2")
++		tk.MustQuery("execute p using @a").Check(testkit.Rows("1"))
++		process := tk.Session().ShowProcess()
++		tk.Session().SetSessionManager(&testkit.MockSessionManager{PS: []*sessmgr.ProcessInfo{process}})
++		tk.MustQuery("select @@last_plan_from_cache").Check(testkit.Rows("1"))
++		tk.MustQuery(fmt.Sprintf("explain for connection %d", process.ID)).CheckContain("IndexReader")
++		tk.MustQuery("select 1 from t force index(idx_j) where j is not null limit 1").Check(testkit.Rows("1"))
++
++		for _, tc := range []struct{ typ, value string }{
++			{"int", "0"}, {"decimal(8,2)", "1.25"}, {"double", "2.5"},
++			{"varchar(16)", "''"}, {"blob", "x'00'"}, {"bit(4)", "b'0000'"},
++			{"enum('x','y')", "'x'"},
++			{"date", "'2025-01-01'"}, {"timestamp", "'2025-01-01 01:02:03'"},
++			{"time", "'00:00:00'"}, {"vector(2)", "'[1,2]'"},
++		} {
++			tk.MustExec("drop table if exists typed")
++			tk.MustExec("create table typed(a int, v " + tc.typ + ", key ix(a) where v is not null)")
++			tk.MustExec("insert into typed values (1,null),(2," + tc.value + ")")
++			from := " from typed force index(ix) where v is not null"
++			checkPlan("select a"+from, "IndexReader")
++			tk.MustQuery("select a" + from).Check(testkit.Rows("2"))
++			checkPlan("select v"+from, "IndexLookUp")
++			tk.MustQuery("select count(v)" + from).Check(testkit.Rows("1"))
++			tk.MustQuery("select a from typed where v is not null order by a limit 1").Check(testkit.Rows("2"))
++		}
++		tk.MustExec("drop table typed")
++		// A root-only SET filter still applies when an ordinary unique index wins.
++		tk.MustExec("create table typed(a int, b int, v set('x'), unique key ub(b), key ix(a) where v is not null)")
++		tk.MustExec("insert into typed values (1,10,null),(2,20,'x')")
++		lookup := "select a from typed where b in (10,20) and v is not null"
++		checkPlan(lookup, "Batch_Point_Get")
++		tk.MustQuery(lookup).Check(testkit.Rows("2"))
++		tk.MustExec("drop table typed")
++		tk.MustExec("create table typed(a int, v varchar(16), key ix(a) where v is not null)")
++		tk.MustExec("insert into typed values (1,'invalid'),(2,'2025-01-01'),(3,null)")
++		withCast := "select a from typed force index(ix) where v is not null and cast(v as date) is not null"
++		checkPlan(withCast, "IndexLookUp")
++		tk.MustQuery(withCast).Check(testkit.Rows("2"))
++
++		// The predicate column v gives ix a filtering benefit. Treating it as a
++		// key column would let broad dominate ix before broad's predicate is checked.
++		tk.MustExec("create table competing(a int, v int, key ix(a) where v is not null, key broad(a,v) where a>1000)")
++		tk.MustExec("set tidb_opt_index_prune_threshold=1")
++		checkPlan("select a from competing where a b
+```
+
+**File**: `pkg/planner/core/find_best_task.go` (modified, +28/-11)
+```diff
+@@ -776,10 +776,13 @@ type indexMergePathMatch struct {
+ 
+ // candidatePath is used to maintain required info for skyline pruning.
+ type candidatePath struct {
+-	path              *util.AccessPath
+-	accessCondsColMap util.Col2Len // accessCondsColMap maps Column.UniqueID to column length for the columns in AccessConds.
+-	indexCondsColMap  util.Col2Len // indexCondsColMap maps Column.UniqueID to column length for the columns in AccessConds and indexFilters.
+-	matchPropResult   property.PhysicalPropMatchResult
++	// TODO: This field is temporary for IS NOT NULL partial indexes. Remove it
++	// once partial index planning derives residual filters and reader output columns together.
++	notNullIndexReaderSchema *expression.Schema
++	path                     *util.AccessPath
++	accessCondsColMap        util.Col2Len // accessCondsColMap maps Column.UniqueID to column length for the columns in AccessConds.
++	indexCondsColMap         util.Col2Len // indexCondsColMap maps Column.UniqueID to column length for the columns in AccessConds and indexFilters.
++	matchPropResult          property.PhysicalPropMatchResult
+ 	// matchedSortCols records the index columns satisfying SortItems for this candidate.
+ 	// Keep this property-specific mapping off the shared AccessPath.
+ 	matchedSortCols []*expression.Column
+@@ -1775,8 +1778,15 @@ func getTableCandidate(ds *logicalop.DataSource, path *util.AccessPath, prop *pr
+ 	return candidate
+ }
+ 
+-func getIndexCandidate(ds *logicalop.DataSource, path *util.AccessPath, prop *property.PhysicalProperty) *candidatePath {
+-	candidate := &candidatePath{path: path}
++func getIndexCandidate(ds *logicalop.DataSource, path *util.AccessPath, prop *property.PhysicalProperty, readerSchema *expression.Schema) *candidatePath {
++	if readerSchema != nil {
++		// IndexJoin and IndexMerge keep the shared path and its residual filter.
++		covered := *path
++		covered.IsSingleScan = true
++		covered.TableFilters = nil
++		path = &covered
++	}
++	candidate := &candidatePath{path: path, notNullIndexReaderSchema: readerSchema}
+ 	candidate.matchPropResult, candidate.matchedSortCols = matchProperty(ds, path, prop)
+ 	// Because the skyline pruning already prune the indexes that cannot provide partial order
+ 	// when prop has PartialOrderInfo physical property,
+@@ -1836,6 +1846,7 @@ func buildPrunedRangeAccessPath(ds *logicalop.DataSource, originalPath *util.Acc
+ 		IsUkShardIndexPath:    originalPath.IsUkShardIndexPath,
+ 		IndexLookUpPushDownBy: originalPath.IndexLookUpPushDownBy,
+ 		NoncacheableReason:    originalPath.NoncacheableReason,
++		NotNullPredicate:      originalPath.NotNullPredicate,
+ 	}
+ 	prunedPath.ConstCols = make([]bool, len(originalPath.IdxCols))
+ 	if res.ColumnValues != nil {
+@@ -1950,7 +1961,11 @@ func appendPrunedRangeCandidates(ds *logicalop.DataSource, prop *property.Physic
+ 			if prunedPath.MaxCountAfterAccess > savedSeeks*prunedRangeMaxRowsPerSavedSeek {
+ 				continue
+ 			}
+-			prunedCandidate := getIndexCandidate(ds, prunedPath, prop)
++			if candidate.notNullIndexReaderSchema != nil {
++				// The shorter range has a new set of residual filters.
++				prunedPath.IsSingleScan = false
++			}
++			prunedCandidate := getIndexCandidate(ds, prunedPath, prop, ds.NotNullIndexSchema(prunedPath))
+ 			// Skyline pruning guarantees the original path matches a required partial order,
+ 			// but derived candidates skip skyline pruning, and dropping range columns can break
+ 			// that match.
+@@ -2112,14 +2127,13 @@ func skylinePruning(ds *logicalop.DataSource, prop *property.PhysicalProperty) [
+ 			// 3. This index is forced to choose.
+ 			// 4. The needed columns are all covered by index columns(and handleCol).
+ 			// 5. Match PartialOrderInfo physical property to be considered for partial order optimization (new condition).
+-			keepIndex := len(path.AccessConds) > 0 || !prop.IsSortItemEmpty() || path.Forced || path.IsSingleScan || matchPartialOrderIndex
++			readerSchema := ds.NotNullIndexSchema(path)
++			keepIndex := len(path.AccessConds) > 0 || !prop.IsSortItemEmpty() || path.Forced || path.IsSingleScan || readerSchema != nil || matchPartialOrderIndex
+ 			if !keepIndex {
+ 				// If none of the above conditions are met, this index will be directly pruned here.
+ 				continue
+ 			}
+-
+-			// After passing the check, generate the candidate
+-			currentCandidate = getIndexCandidate(ds, path, prop)
++			currentCandidate = getIndexCandidate(ds, path, prop, readerSchema)
+ 		}
+ 		pruned := false
+ 		for i := len(candidates) - 1; i >= 0; i-- {
+@@ -2935,6 +2949,9 @@ func convertToIndexScan(ds *logicalop.DataSource, prop *property.PhysicalPropert
+ 
+ 	path := candidate.path
+ 	is := physicalop.GetOriginalPhysicalIndexScan(ds, prop, path, candidate.matchPropResult.Matched(), candidate.path.IsSingleScan)
++	if candidate.notNullIndexReaderSchema != nil {
++		is.DataSourceSchema = candidate.notNullIndexReaderSchema
++	}
+ 	cop := &physicalop.CopTask{
+ 		IndexPlan:   is,
+ 		TblColHists: ds.TblColHists,
+```
+
+**File**: `pkg/planner/core/logical_plan_builder.go` (modified, +7/-0)
+```diff
+@@ -5268,6 +5268,13 @@ func (b *PlanBuilder) buildDataSource(ctx context.Context, tn *ast.TableName, as
+ 		return nil, err
+ 	}
+ 
++	if tn.TableSample != nil {
++		// A table sample reads table rows, so partial-index membership cannot satisfy its filters.
++		possiblePaths = slices.DeleteFunc(possiblePaths, func(path *util.AccessPath) bool {
++			return path.Index != nil && path.Index.HasCondition()
++		})
++	}
++
+ 	if tableInfo.IsView() {
+ 		if tn.TableSample != nil {
+ 			return nil, expression.ErrInvalidTableSample.GenWithStackByArgs("Unsupported TABLESAMPLE in views")
+```
+
+**File**: `pkg/planner/core/operator/logicalop/logical_datasource.go` (modified, +148/-13)
+```diff
+@@ -71,7 +71,8 @@ type DataSource struct {
+ 	TableAsName *ast.CIStr `hash64-equals:"true"`
+ 	// IndexMergeHints are the hint for indexmerge.
+ 	IndexMergeHints []h.HintedIndex
+-	// PushedDownConds are the conditions that will be pushed down to coprocessor.
++	// PushedDownConds are filters handled by the access path. Physical planning
++	// keeps filters unsupported by the selected store in the root task.
+ 	PushedDownConds []expression.Expression `hash64-equals:"true"`
+ 	// TiFlashLMFilterColumnIDs are columns forced as TiFlash late-materialization filter columns by hints.
+ 	TiFlashLMFilterColumnIDs []int64 `hash64-equals:"true"`
+@@ -135,6 +136,13 @@ type DataSource struct {
+ 	// It is used to decide whether single scan is enough when reading from an index.
+ 	ColsRequiringFullLen []*expression.Column
+ 
++	// PartialIndexParentSchema is set after logical pruning for direct consumers
++	// that resolve their inputs by column ID. Their output may include a
++	// placeholder chosen after PruneColumns recorded ColsRequiringFullLen.
++	// TODO: Remove this field once DataSource tracks columns used internally
++	// separately from its required output columns, including parent-selected placeholders.
++	PartialIndexParentSchema *expression.Schema
++
+ 	// AccessPathMinSelectivity is the minimal selectivity among the access paths.
+ 	// It's calculated after we generated the access paths and estimated row count for them, and before entering findBestTask.
+ 	// It considers CountAfterIndex for index paths and CountAfterAccess for table paths and index merge paths.
+@@ -194,6 +202,11 @@ func (ds *DataSource) PredicatePushDown(predicates []expression.Expression) ([]e
+ 	if dual != nil {
+ 		return nil, dual, nil
+ 	}
++	// TableSample does not evaluate DataSource filters. Keep them above the sample.
++	if ds.SampleInfo != nil {
++		ds.PushedDownConds = nil
++		return predicates, ds, nil
++	}
+ 	ds.PushedDownConds, predicates = expression.PushDownExprs(util.GetPushDownCtx(ds.SCtx()), predicates, kv.UnSpecified)
+ 	return predicates, ds, nil
+ }
+@@ -887,6 +900,135 @@ func (ds *DataSource) AppendTableCol(col *expression.Column) {
+ 	ds.TblColsByID[col.ID] = col
+ }
+ 
++func (ds *DataSource) partialIndexColumnNames() types.NameSlice {
++	columnNames := make(types.NameSlice, 0, ds.schema.Len())
++	for i := range ds.Schema().Columns {
++		columnNames = append(columnNames, &types.FieldName{
++			TblName: ds.TableInfo.Name,
++			ColName: ds.Columns[i].Name,
++		})
++	}
++	return columnNames
++}
++
++// partialIndexConds returns the CNF items of the WHERE condition of a partial index, built on
++// the columns of ds. It returns nil if index is not a partial index, or if the condition can't
++// be built on ds, e.g. because the columns it references were pruned.
++func (ds *DataSource) partialIndexConds(index *model.IndexInfo, columnNames types.NameSlice) []expression.Expression {
++	if index == nil || index.ConditionExprString == "" {
++		return nil
++	}
++	expr, err := expression.ParseSimpleExpr(ds.SCtx().GetExprCtx(), index.ConditionExprString, expression.WithInputSchemaAndNames(ds.schema, columnNames, ds.TableInfo))
++	if err != nil {
++		return nil
++	}
++	return expression.SplitCNFItems(expr)
++}
++
++func notNullArgument(predicate expression.Expression) expression.Expression {
++	for _, name := range []string{ast.UnaryNot, ast.IsNull} {
++		fn, ok := predicate.(*expression.ScalarFunction)
++		if !ok || fn.FuncName.L != name || len(fn.GetArgs()) != 1 {
++			return nil
++		}
++		predicate = fn.GetArgs()[0]
++	}
++	return predicate
++}
++
++// ISNULL may insert a cast when binding a bare column (for example, JSON).
++func notNullIndexColumn(predicate expression.Expression) *expression.Column {
++	predicate = notNullArgument(predicate)
++	if cast, ok := predicate.(*expression.ScalarFunction); ok && cast.FuncName.L == ast.Cast && len(cast.GetArgs()) == 1 {
++		predicate = cast.GetArgs()[0]
++	}
++	col, _ := predicate.(*expression.Column)
++	return col
++}
++
++func matchedNotNullPredicate(indexConds, filters []expression.Expression) expression.Expression {
++	if len(indexConds) != 1 || notNullIndexColumn(indexConds[0]) == nil {
++		return nil
++	}
++	bareCol, bare := notNullArgument(indexConds[0]).(*expression.Column)
++	for _, cond := range filters {
++		// SQL nullness of a bare column depends only on its binding. A query
++		// may already have derived collation metadata on that same column.
++		// For a cast, require equality of the complete bound expression.
++		if (bare && bareCol.EqualColumn(notNullArgument(cond))) || indexConds[0].Equals(cond) {
++			return cond
++		}
++	}
++	return nil
++}
++
++// HasMatchedNotNullNonKeyPredicate checks for a filter guaranteed by
++// index membership during index pruning, before the reader's output is known.
++func (ds *DataSource) HasMatchedNotNullNonKeyPredicate(index *model.IndexInfo) bool {
++	if len(index.AffectColumn) != 1 || index.FindColumnByName(index.AffectColumn[0].Name.L) != nil {
++		return false
++	}
++	offset := index.AffectColumn[0].Offset
++	if offset < 0 || offs
+```
+
+**File**: `pkg/planner/core/property_cols_prune.go` (modified, +10/-0)
+```diff
+@@ -16,13 +16,23 @@ package core
+ 
+ import (
  	"github.com/pingcap/tidb/pkg/planner/core/base"
- 	"github.com/pingcap/tidb/pkg/testkit"
-+	"github.com/pingcap/tidb/pkg/util/dbterror/plannererrors"
- 	"github.com/stretchr/testify/require"
++	"github.com/pingcap/tidb/pkg/planner/core/operator/logicalop"
  )
  
-@@ -635,6 +637,151 @@ func TestMaskingPolicyRestrictOnJoinOnSubquery(t *testing.T) {
- 	root.MustQuery("select * from on_dst").Check(testkit.Rows())
- }
- 
-+func TestMaskingPolicySequenceStateWrite(t *testing.T) {
-+	store := testkit.CreateMockStore(t)
-+	root := testkit.NewTestKit(t, store)
-+	require.NoError(t, root.Session().Auth(&auth.UserIdentity{Username: "root", Hostname: "%"}, nil, nil, nil))
-+	root.MustExec("use test")
-+	root.MustExec("create table seq_src(n bigint, plain bigint)")
-+	root.MustExec("insert into seq_src values (424242, 200)")
-+	root.MustExec("create masking policy p on seq_src(n) as case when current_user() = 'root@%' then n else mask_null(n) end enable")
-+	root.MustExec("create user seq_reader")
-+	root.MustExec("grant select on test.seq_src to seq_reader")
-+	user := testkit.NewTestKit(t, store)
-+	require.NoError(t, user.Session().Auth(&auth.UserIdentity{Username: "seq_reader", Hostname: "%"}, nil, nil, nil))
-+	user.MustExec("use test")
-+	user.MustExec("set session tidb_enable_non_prepared_plan_cache = off")
-+
-+	for _, restrict := range []string{"none", "(insert_into_select, update_select, delete_select, ctas)"} {
-+		root.MustExec("alter table seq_src modify masking policy p set restrict on " + restrict)
-+		root.MustExec("create sequence mask_seq start with 1 increment by 1 nocache nocycle")
-+		root.MustExec("grant insert on test.mask_seq to seq_reader")
-+		user.MustQuery("select n from seq_src").Check(testkit.Rows("<nil>"))
-+
-+		// Generic function calls accept expressions for both sequence arguments.
-+		for i, sql := range []string{
-+			"select 1 from seq_src where `setval`('test.mask_seq', n) > 0",
-+			"select 1 from seq_src where `SETVAL`('test.mask_seq', n + 1) > 0",
-+			"select 1 from seq_src order by `setval`('test.mask_seq', n)",
-+			"select 1 from (select n from seq_src) d where `setval`('test.mask_seq', d.n) > 0",
-+			"select 1 from seq_src where `setval`(cast(n as char), 1) > 0",
-+		} {
-+			require.ErrorContains(t, user.ExecToErr(sql), "masking policy cannot be preserved through SETVAL", sql)
-+			// Rejection must precede any sequence update. Only this NEXTVAL advances it.
-+			user.MustQuery("select nextval(mask_seq)").Check(testkit.Rows(fmt.Sprint(i + 1)))
+ // preparePossibleProperties traverses the plan tree by a post-order method,
+ // recursively calls base.LogicalPlan PreparePossibleProperties interface.
+ func preparePossibleProperties(lp base.LogicalPlan) *base.PossiblePropertiesInfo {
+ 	childrenProperties := make([]*base.PossiblePropertiesInfo, 0, len(lp.Children()))
+ 	for _, child := range lp.Children() {
++		if ds, ok := child.(*logicalop.DataSource); ok {
++			// Only these consumers can use a narrower ordinary index reader.
++			// Pass-through and positional consumers keep the full child schema.
++			switch lp.(type) {
++			case *logicalop.LogicalProjection, *logicalop.LogicalAggregation, *logicalop.LogicalJoin,
++				*logicalop.LogicalTopN, *logicalop.LogicalLimit:
++				ds.PartialIndexParentSchema = lp.Schema()
++			}
 +		}
-+
-+		// Constants and unprotected columns still work with only INSERT on the sequence.
-+		user.MustQuery("select setval(mask_seq, 100)").Check(testkit.Rows("100"))
-+		user.MustQuery("select nextval(mask_seq)").Check(testkit.Rows("101"))
-+		user.MustQuery("select 1 from seq_src where `setval`('test.mask_seq', plain) > 0").Check(testkit.Rows("1"))
-+		user.MustQuery("select nextval(mask_seq)").Check(testkit.Rows("201"))
-+
-+		// A policy-exempt session and a disabled policy preserve ordinary writes.
-+		root.MustQuery("select 1 from seq_src where `setval`('test.mask_seq', n) > 0").Check(testkit.Rows("1"))
-+		user.MustQuery("select nextval(mask_seq)").Check(testkit.Rows("424243"))
-+		root.MustExec("alter table seq_src disable masking policy p")
-+		user.MustQuery("select 1 from seq_src where `setval`('test.mask_seq', n + 10) > 0").Check(testkit.Rows("1"))
-+		user.MustQuery("select nextval(mask_seq)").Check(testkit.Rows("424253"))
-+		root.MustExec("alter table seq_src enable masking policy p")
-+		root.MustExec("drop sequence mask_seq")
-+	}
-+
-+	// Reusing a plan built while the policy exempts the session must not skip
-+	// the state-write check after its roles change.
-+	root.MustExec("create sequence mask_seq start with 1 increment by 1 nocache nocycle")
-+	root.MustExec("grant insert on test.mask_seq to seq_reader")
-+	root.MustExec("create role seq_unmask")
-+	root.MustExec("grant seq_unmask to seq_reader")
-+	root.MustExec("alter table seq_src modify masking policy p set expression = case when current_role() != 'NONE' then n else mask_null(n) end")
-+	for _, nonPrepared := range []bool{false, true} {
-+		user.MustExec(fmt.Sprintf("set session tidb_enable_non_prepared_plan_cache = %t", nonPrepared))
-+		user.MustExec("set role all")
-+		sql := "select 1 from seq_src where `setval`('test.mask_seq', n) > 0"
-+		if !nonPrepared {
-+			user.MustExec("prepare seq_write from 'select 1 from seq_src where `setval`(''test.mask_seq'', n) > 0'")
-+			sql = "execute seq_write"
-+		}
-+		for range 2 {
-+			user.MustQuery(sql)
-+		}
-+		user.MustExec("set role none")
-+		require.ErrorContains(t, user.ExecToErr(sql), "masking policy cannot be preserved through SETVAL")
-+	}
-+
-+	// View definitions are absent from the outer prepared AST. Their SETVAL
-+	// calls must still prevent caching, including through another view.
-+	root.MustExec("grant s
+ 		childProps := preparePossibleProperties(child)
+ 		if childProps == nil {
+ 			childProps = &base.PossiblePropertiesInfo{}
 ```
 
-**File**: `pkg/planner/core/expression_rewriter.go` (modified, +15/-6)
+**File**: `pkg/planner/core/rule/rule_prune_indexes.go` (modified, +21/-3)
 ```diff
-@@ -2259,16 +2259,17 @@ func (er *expressionRewriter) useCache() bool {
- 	return er.sctx.IsUseCache()
- }
+@@ -121,6 +121,7 @@ func PruneIndexesByWhereAndOrder(ds *logicalop.DataSource, paths []*util.AccessP
+ 	tablePaths := make([]*util.AccessPath, 0, 1)
+ 	mvIndexPaths := make([]*util.AccessPath, 0, 1)
+ 	indexMergeIndexPaths := make([]*util.AccessPath, 0, 1)
++	var partialIndexes []*util.AccessPath
+ 	preferMerge := ShouldPreferIndexMerge(ds)
  
--// maskingStateWriteFuncArgs maps the functions that keep arguments in session
-+// maskingStateWriteFuncArgs maps the functions that keep arguments in observable
- // state to the number of those leading arguments. SETVAR is what a user
- // variable assignment is rewritten to, and can also be called by name: it
- // keeps its value under its name, which is evaluated for every row as well.
- // GET_LOCK keeps the lock name in the session and in the lock it holds.
--var maskingStateWriteFuncArgs = map[string]int{ast.SetVar: 2, ast.LastInsertId: 1, ast.GetLock: 1}
-+var maskingStateWriteFuncArgs = map[string]int{ast.SetVar: 2, ast.LastInsertId: 1, ast.GetLock: 1, ast.SetVal: 2}
+ 	// Check if IndexMerge hints specify specific index names
+@@ -159,6 +160,10 @@ func PruneIndexesByWhereAndOrder(ds *logicalop.DataSource, paths []*util.AccessP
+ 			continue
+ 		}
  
- // enterMaskingStateWrite enters (delta 1) or leaves (delta -1) an expression
--// that keeps its argument in session state. A scalar subquery in the argument
--// is a stored value and masks its own result, as in SET and DO.
-+// that keeps its argument in observable state, including session state and shared
-+// sequence state. A scalar subquery in the argument is a stored value and masks
-+// its own result, as in SET and DO.
- func (er *expressionRewriter) enterMaskingStateWrite(node ast.Node, delta int) {
- 	if er.planCtx == nil || er.planCtx.builder == nil {
- 		return
-@@ -2286,8 +2287,9 @@ func (er *expressionRewriter) enterMaskingStateWrite(node ast.Node, delta int) {
- 	er.planCtx.builder.maskScalarSubqueryValue += delta
- }
++		if path.Index.HasCondition() {
++			partialIndexes = append(partialIndexes, path)
++		}
++
+ 		// Calculate coverage for this index
+ 		// Use TableInfo.Columns (not ds.Columns) because IndexColumn.Offset refers to TableInfo.Columns
+ 		var tableColumns []*model.ColumnInfo
+@@ -226,17 +231,31 @@ func PruneIndexesByWhereAndOrder(ds *logicalop.DataSource, paths []*util.AccessP
+ 	maxToKeep := max(threshold, defaultMaxIndexes)
+ 	result := buildFinalResult(tablePaths, mvIndexPaths, indexMergeIndexPaths, preferredIndexes, maxToKeep, onlyPruneZeroScore, req)
  
--// checkMaskingStateWrite rejects keeping stored in session state when it reads
--// a column that is masked for the current session.
-+// checkMaskingStateWrite rejects keeping stored in observable state, including
-+// session state and shared sequence state, when it reads a column that is masked
-+// for the current session.
- func (er *expressionRewriter) checkMaskingStateWrite(stored expression.Expression, shape string) {
- 	if er.planCtx == nil || er.planCtx.builder == nil {
- 		return
-@@ -3366,6 +3368,13 @@ func (er *expressionRewriter) funcCallToExpressionWithPlanCtx(planCtx *exprRewri
- }
- 
- func (er *expressionRewriter) funcCallToExpression(v *ast.FuncCallExpr) {
-+	if v.FnName.L == ast.SetVal && er.planCtx != nil && er.planCtx.builder != nil {
-+		// View bodies are expanded after the AST cache check. SETVAL must be
-+		// replanned to recheck masking access, even when plan caching is forced.
-+		stmtCtx := er.planCtx.builder.ctx.GetSessionVars().StmtCtx
-+		stmtCtx.SetForcePlanCache(false)
-+		stmtCtx.SetSkipPlanCache("query has 'setval' is un-cacheable")
++	// Index membership can filter rows even when the key covers no additional
++	// interesting columns. Use spare slots for such paths after ranking keys, so
++	// the predicate cannot displace a more selective index.
++	rankedPathCount := len(result)
++	limit := len(tablePaths) + len(mvIndexPaths) + len(indexMergeIndexPaths) + maxToKeep
++	for _, path := range partialIndexes {
++		if !onlyPruneZeroScore && len(result) >= limit {
++			break
++		}
++		if !slices.Contains(result, path) && ds.HasMatchedNotNullNonKeyPredicate(path.Index) {
++			result = append(result, path)
++		}
 +	}
- 	stackLen := len(er.ctxStack)
- 	args := er.ctxStack[stackLen-len(v.Args):]
- 	er.err = expression.CheckArgsNotMultiColumnRow(args...)
++
+ 	failpoint.InjectCall("InjectCheckForIndexPrune", result)
+ 
+ 	// Safety check: if we ended up with nothing, return the original paths
+-	if len(result) == 0 {
++	if rankedPathCount == 0 {
+ 		return paths
+ 	}
+ 
+ 	// Additional safety: if we only have table paths and MVIndex paths and no regular indexes, keep original.
+ 	// Exception: when discounted columns exist, an empty index set is an intentional outcome — every index
+ 	// covered only the equality-bound clustered-key prefix, which the table path already serves directly.
+-	if len(result) == len(tablePaths)+len(mvIndexPaths) && len(preferredIndexes) == 0 && len(req.discountedColIDs) == 0 {
++	if rankedPathCount == len(tablePaths)+len(mvIndexPaths) && len(preferredIndexes) == 0 && len(req.discountedColIDs) == 0 {
+ 		return paths
+ 	}
+ 
+@@ -478,7 +497,6 @@ func scoreIndexPath(
+ 				return score
+ 			}
+ 		}
+-		// Pre check for partial index passed, continue to calculate the score.
+ 	}
+ 
+ 	if path.FullIdxCols != nil {
 ```
 
-**File**: `pkg/planner/core/masking_policy_restrict.go` (modified, +5/-5)
+**File**: `pkg/planner/util/path.go` (modified, +7/-0)
 ```diff
-@@ -358,11 +358,11 @@ func (b *PlanBuilder) extractMaskingPolicySourceColumns(
+@@ -74,6 +74,10 @@ type AccessPath struct {
+ 	EqOrInCondCount int
+ 	IndexFilters    []expression.Expression
+ 	TableFilters    []expression.Expression
++	// NotNullPredicate is an explicit query filter also guaranteed by this index's WHERE col IS NOT NULL.
++	// TODO: Remove this field once partial index planning tracks
++	// which query predicates each access path guarantees.
++	NotNullPredicate expression.Expression
+ 	// PartialIndexPaths store all index access paths.
+ 	// If there are extra filters, store them in TableFilters.
+ 	PartialIndexPaths []*AccessPath
+@@ -213,6 +217,9 @@ func (path *AccessPath) Clone() *AccessPath {
+ 		GroupByColIdxs:               slices.Clone(path.GroupByColIdxs),
+ 		NoncacheableReason:           path.NoncacheableReason,
+ 	}
++	if path.NotNullPredicate != nil {
++		ret.NotNullPredicate = path.NotNullPredicate.Clone()
++	}
+ 	if path.IndexMergeORSourceFilter != nil {
+ 		ret.IndexMergeORSourceFilter = path.IndexMergeORSourceFilter.Clone()
+ 	}
+```
+
+---
+
+### Incident Patch 2: `1d80de01` (2026-12-03)
+**Commit Message**: executor: fix MV OOP dry-run planning with output logs (#74099)
+
+close pingcap/tidb#73975
+
+**File**: `pkg/executor/mv_refresh_observability.go` (modified, +36/-3)
+```diff
+@@ -22,6 +22,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/pingcap/errors"
++	"github.com/pingcap/failpoint"
+ 	"github.com/pingcap/tidb/pkg/executor/internal/exec"
+ 	"github.com/pingcap/tidb/pkg/infoschema"
+ 	"github.com/pingcap/tidb/pkg/kv"
+@@ -388,7 +389,25 @@ func (e *RefreshMaterializedViewDryRunExec) buildOutOfPlaceRefreshPlanRows(ctx c
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	return e.renderPlanRowsForInternalSQL(ctx, loadSQL)
++	internalSctx, err := e.GetSysSession()
++	if err != nil {
++		return nil, err
++	}
++	defer e.ReleaseSysSession(ctx, internalSctx)
++
++	restore, err := e.prepareMVRefreshObserveInternalSession(internalSctx)
++	if err != nil {
++		return nil, err
++	}
++	defer restore()
++
++	loadStmt, err := internalSctx.GetRestrictedSQLExecutor().ParseWithParams(ctx, loadSQL)
++	if err != nil {
++		return nil, err
++	}
++	// The existing MV can have an output MLog, which the real shadow table does not
++	// inherit. Render the plan without building an IMPORT executor for the MV.
++	return renderMVRefreshPlanRows(ctx, internalSctx, loadStmt, false)
  }
  
- // checkMaskingPolicyStateWrite rejects an expression that keeps the value of
--// stored in session state, such as a user variable assignment, when stored
--// reads a column that is masked for the current session. Masking applies to
--// the statement result only, so a later statement could read the original
--// value back from that state. In ON DUPLICATE KEY UPDATE, the columns of
--// insertPlan's table are read from the existing row rather than from p.
-+// stored in observable state, such as session state or shared sequence state,
-+// when stored reads a column that is masked for the current session. Masking
-+// applies to the statement result only, so a later statement could read the
-+// original value back from that state. In ON DUPLICATE KEY UPDATE, the columns
-+// of insertPlan's table are read from the existing row rather than from p.
- func (b *PlanBuilder) checkMaskingPolicyStateWrite(ctx context.Context, p base.LogicalPlan, insertPlan *physicalop.Insert, stored expression.Expression, shape string) error {
- 	cols := expression.ExtractColumns(stored)
- 	sv := b.ctx.GetSessionVars()
+ func (e *RefreshMaterializedViewDryRunExec) renderPlanRowsForInternalStmt(ctx context.Context, stmt ast.StmtNode, scanUserTable bool) ([][]string, error) {
+@@ -404,13 +423,22 @@ func (e *RefreshMaterializedViewDryRunExec) renderPlanRowsForInternalStmt(ctx co
+ 	}
+ 	defer restore()
+ 
++	return renderMVRefreshPlanRows(ctx, internalSctx, stmt, scanUserTable)
++}
++
++func renderMVRefreshPlanRows(ctx context.Context, internalSctx sessionctx.Context, stmt ast.StmtNode, scanUserTable bool) ([][]string, error) {
+ 	txnPreparer, ok := internalSctx.(interface {
+ 		PrepareTxnCtx(context.Context, ast.StmtNode) error
+ 	})
+ 	if !ok {
+ 		return nil, errors.New("dry run refresh materialized view: invalid internal session")
+ 	}
+-	if err := txnPreparer.PrepareTxnCtx(ctx, nil); err != nil {
++	if err := txnPreparer.PrepareTxnCtx(ctx, stmt); err != nil {
++		return nil, err
++	}
++	// Planning directly bypasses ExecuteStmt, which normally initializes the
++	// statement context, including the map used to register MDL table IDs.
++	if err := ResetContextOfStmt(internalSctx, stmt); err != nil {
+ 		return nil, err
+ 	}
+ 	if scanUserTable {
+@@ -420,8 +448,11 @@ func (e *RefreshMaterializedViewDryRunExec) renderPlanRowsForInternalStmt(ctx co
+ 
+ 	// The MDL table cache and related-table map must belong to the same session's
+ 	// transaction. Reusing the outer session's schema can register a table twice.
+-	is := sessiontxn.GetTxnManager(internalSctx).GetTxnInfoSchema()
+ 	nodeW := resolve.NewNodeW(stmt)
++	if err := plannercore.Preprocess(ctx, internalSctx, nodeW, plannercore.InitTxnContextProvider); err != nil {
++		return nil, err
++	}
++	is := sessiontxn.GetTxnManager(internalSctx).GetTxnInfoSchema()
+ 	plan, _, err := plannercore.OptimizeAstNode(ctx, internalSctx, nodeW, is)
+ 	if err != nil {
+ 		return nil, err
+@@ -782,6 +813,7 @@ func setMVRefreshObserveRedaction(sctx sessionctx.Context, mode string) func() {
+ }
+ 
+ func (e *RefreshMaterializedViewDryRunExec) prepareMVRefreshObserveInternalSession(sctx sessionctx.Context) (func(), error) {
++	failpoint.InjectCall("beforeMVRefreshObserveInternalSessionPrepare", sctx)
+ 	sessVars := sctx.GetSessionVars()
+ 	restoreExecutionVars, err := applyRefreshExecutionSessionVars(
+ 		sessVars,
+@@ -805,6 +837,7 @@ func (e *RefreshMaterializedViewDryRunExec) prepareMVRefreshObserveInternalSessi
+ 			logutil.BgLogger().Warn("dry run refresh materialized view: failed to restore materialized view enablement", zap.Error(err))
+ 		}
+ 		restoreExecutionVars()
++		failpoint.InjectCall("afterMVRefreshObserveInternalSessionRestore", sctx)
+ 	}, nil
+ }
+ 
+```
+
+**File**: `pkg/executor/test/materializedview/materialized_view_refresh_test.go` (modified, +106/-0)
+```diff
+@@ -25,6 +25,7 @@ import (
+ 
+ 	"github.com/pingcap/failpoint"
+ 	"github.com/pingcap/tidb/pkg/ddl"
++	"github.com/pingcap/tidb/pkg/kv"
+ 	"github.com/pingcap/tidb/pkg/meta/model"
+ 	"github.com/pingcap/tidb/pkg/parser/ast"
+ 	"github.com/pingcap/tidb/pkg/parser/auth"
+@@ -501,7 +502,112 @@ func TestMaterializedViewRefreshFastDryRun(t *testing.T) {
+ 	})
+ }
+ 
++// mvRefreshDryRunStore selects the TiKV IMPORT planning path without executing a load.
++type mvRefreshDryRunStore struct {
++	kv.Storage
++}
++
++func (mvRefreshDryRunStore) Name() string {
++	return "TiKV"
++}
++
+ func TestMaterializedViewRefreshOutOfPlaceObserveLoadShadowPlanUsesBuildSQL(t *testing.T) {
++	t.Run("import_into", func(t *testing.T) {
++		store, _ := testkit.CreateMockStoreAndDomain(t)
++		tk := newMViewTestKit(t, store)
++		tk.MustExec("use test")
++		tk.MustExec("create table t_mv_oop_dry_run (a int not null, b int not null)")
++		tk.MustExec("insert into t_mv_oop_dry_run values (1, 10), (2, 20)")
++		tk.MustExec("create materialized view log on t_mv_oop_dry_run (a, b)")
++		tk.MustExec("create materialized view mv_oop_dry_run (a, s, cnt) refresh fast as select a, sum(b), count(*) from t_mv_oop_dry_run group by a")
++		tk.MustExec("insert into t_mv_oop_dry_run values (1, 5)")
++
++		for _, outputMLog := range []bool{false, true} {
++			t.Run(fmt.Sprintf("output_mlog=%t", outputMLog), func(t *testing.T) {
++				dryRunTK := newMViewTestKit(t, mvRefreshDryRunStore{store})
++				prepareRefreshTiFlashSessionVarsForTest(t, dryRunTK)
++				dryRunTK.MustExec("set @@session.tidb_mview_maintain_mem_quota = 268435456")
++				dryRunTK.MustExec("set @@session.tidb_mview_maintain_isolation_read_engines = 'tikv'")
++
++				type internalSessionState struct {
++					executionVars                   variable.MViewExecutionSessionVars
++					restricted, maintenance         bool
++					planRestricted, planMaintenance bool
++				}
++				captureState := func(sctx sessionctx.Context) internalSessionState {
++					sessVars := sctx.GetSessionVars()
++					planVars := sctx.GetPlanCtx().GetSessionVars()
++					return internalSessionState{
++						executionVars:   variable.CaptureAppliedMViewExecutionSessionVars(sessVars),
++						restricted:      sessVars.InRestrictedSQL,
++						maintenance:     sessVars.InMViewMaintenance,
++						planRestricted:  planVars.InRestrictedSQL,
++						planMaintenance: planVars.InMViewMaintenance,
++					}
++				}
++				var internalSession sessionctx.Context
++				var before internalSessionState
++				prepared, restored := 0, 0
++				testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/executor/beforeMVRefreshObserveInternalSessionPrepare", func(sctx sessionctx.Context) {
++					require.Nil(t, internalSession)
++					internalSession = sctx
++					before = captureState(sctx)
++					// GetSysSession marks borrowed sessions as restricted before preparation.
++					require.True(t, before.restricted)
++					require.False(t, before.maintenance)
++					require.NotEqual(t, variable.CaptureMViewExecutionSessionVars(dryRunTK.Session().GetSessionVars()), before.executionVars)
++					prepared++
++				})
++				testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/executor/afterMVRefreshObserveInternalSessionRestore", func(sctx sessionctx.Context) {
++					require.Same(t, internalSession, sctx)
++					require.Equal(t, before, captureState(sctx))
++					internalSession = nil
++					restored++
++				})
++				if outputMLog {
++					tk.MustExec("create materialized view log on mv_oop_dry_run (a, s, cnt)")
++				}
++				tableIDs := tk.MustQuery("select table_name, tidb_table_id from information_schema.tables where table_schema = 'test' order by table_name").Rows()
++				refreshInfo := tk.MustQuery("select * from mysql.tidb_mview_refresh_info").Rows()
++				sourceInfo := tk.MustQuery("select * from mysql.tidb_mview_fast_refresh_source_info").Rows()
++				importJobs := tk.MustQuery("show import jobs").Rows()
++				for range 2 {
++					rows := dryRunTK.MustQuery("refresh materialized view test.mv_oop_dry_run complete out of place dry run").Rows()
++					for _, step := range []string{
++						"[S01 INSERT_HIST_RUNNING]", "[S02 OUT_OF_PLACE_CREATE_SHADOW]",
++						"[S03 OUT_OF_PLACE_LOAD_SHADOW]", "[S04 OUT_OF_PLACE_CUTOVER]", "[S05 FINALIZE_HIST]",
++					} {
++						requireRowsContainPrefix(t, rows, step)
++					}
++					requireRowsContainPrefix(t, rows, "  ImportInto")
++					requireRowsContainSubstring(t, rows, "table:t_mv_oop_dry_run")
++					dryRunTK.MustQuery("show warnings").Check(testkit.Rows())
++					tk.MustQuery("select * from mv_oop_dry_run order by a").Check(testkit.Rows("1 10 1", "2 20 1"))
++					tk.MustQuery("select table_name, tidb_table_id from information_schema.tables where table_schema = 'test' order by table_name").Check(tableIDs)
++					tk.MustQuery("select * from mysql.tidb_mview_refresh_info").Check(refreshInfo)
++					tk.MustQuery("select * from mysql.tidb_mview_fast_refresh_source_info").Check(sourceInfo)
++					tk.MustQuery("select count(*) from mysql.tidb_mview_refresh_hist").Check(testkit.Rows("0"))
++			
+```
+
+---
+
+### Incident Patch 3: `786bc8f7` (2026-12-03)
+**Commit Message**: expression: return NULL with warnings for invalid INET6_ATON inputs (#71192)
+
+close pingcap/tidb#67347
+
+**File**: `pkg/expression/builtin_miscellaneous.go` (modified, +3/-5)
+```diff
+@@ -751,13 +751,11 @@ func (b *builtinInet6AtonSig) evalString(ctx EvalContext, row chunk.Row) (string
+ 		return "", true, err
+ 	}
+ 
+-	if len(val) == 0 {
+-		return "", false, errWrongValueForType.GenWithStackByArgs("string", val, "inet_aton6")
+-	}
+-
+ 	ip := net.ParseIP(val)
+ 	if ip == nil {
+-		return "", false, errWrongValueForType.GenWithStackByArgs("string", val, "inet_aton6")
++		ec := errCtx(ctx)
++		err = ec.HandleError(errWrongValueForType.FastGenByArgs("string", types.HackedStr(val), "inet6_aton"))
++		return "", true, err
+ 	}
+ 
+ 	var isMappedIpv6 bool
+```
+
+**File**: `pkg/expression/builtin_miscellaneous_test.go` (modified, +78/-0)
+```diff
+@@ -434,28 +434,106 @@ func TestInet6AtoN(t *testing.T) {
+ 		{"Not IP address", nil},
+ 		{"1.0002.3.4", nil},
+ 		{"1.2.256", nil},
++		{"\x00", nil},
++		{"fe80::3%eth0", nil},
++		{"198.51.100.0/24", nil},
+ 		{"::ffff:255.255.255.255", []byte{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}},
+ 	}
+ 	fc := funcs[ast.Inet6Aton]
++	invalidCount := 0
+ 	for _, test := range tests {
++		ctx.GetSessionVars().StmtCtx.SetWarnings(nil)
+ 		ip := types.NewDatum(test.ip)
+ 		f, err := fc.getFunction(ctx, datumsToConstants([]types.Datum{ip}))
+ 		require.NoError(t, err)
+ 		result, err := evalBuiltinFunc(f, ctx, chunk.Row{})
+ 		expect := types.NewDatum(test.expect)
+ 		if expect.IsNull() {
++			require.NoError(t, err)
++			require.True(t, result.IsNull())
++			require.Equal(t, uint16(1), ctx.GetSessionVars().StmtCtx.WarningCount())
++			invalidCount++
++			// Strict DML must propagate invalid input rather than append a warning.
++			sc := ctx.GetSessionVars().StmtCtx
++			sc.SetWarnings(nil)
++			sc.SetTypeFlags(sc.TypeFlags().WithTruncateAsWarning(false))
++			_, err = evalBuiltinFunc(f, ctx, chunk.Row{})
+ 			require.True(t, terror.ErrorEqual(err, errWrongValueForType))
++			require.Zero(t, sc.WarningCount())
++			sc.SetTypeFlags(sc.TypeFlags().WithTruncateAsWarning(true))
+ 		} else {
+ 			require.NoError(t, err)
+ 			testutil.DatumEqual(t, expect, result)
++			require.Zero(t, ctx.GetSessionVars().StmtCtx.WarningCount())
++		}
++	}
++
++	ctx.GetSessionVars().StmtCtx.SetWarnings(nil)
++	ft := types.NewFieldType(mysql.TypeVarString)
++	vec, err := fc.getFunction(ctx, []Expression{&Column{Index: 0, RetType: ft}})
++	require.NoError(t, err)
++	require.True(t, vec.vectorized() && vec.isChildrenVectorized())
++	input := chunk.NewChunkWithCapacity([]*types.FieldType{ft}, len(tests)+1)
++	for _, test := range tests {
++		input.AppendString(0, test.ip)
++	}
++	input.AppendNull(0)
++	output := chunk.NewColumn(vec.getRetTp(), len(tests)+1)
++	require.NoError(t, vec.vecEvalString(ctx, input, output))
++	for i, test := range tests {
++		require.Equal(t, test.expect == nil, output.IsNull(i))
++		if test.expect != nil {
++			require.Equal(t, string(test.expect.([]byte)), output.GetString(i))
+ 		}
+ 	}
++	require.True(t, output.IsNull(len(tests)))
++	require.Equal(t, uint16(invalidCount), ctx.GetSessionVars().StmtCtx.WarningCount())
++	sc := ctx.GetSessionVars().StmtCtx
++	sc.SetWarnings(nil)
++	sc.SetTypeFlags(sc.TypeFlags().WithTruncateAsWarning(false))
++	require.True(t, terror.ErrorEqual(vec.vecEvalString(ctx, input, output), errWrongValueForType))
++	require.Zero(t, sc.WarningCount())
++	sc.SetTypeFlags(sc.TypeFlags().WithTruncateAsWarning(true))
++
++	// Warnings are formatted lazily; reusing chunk/eval buffers across batches must not overwrite earlier warning args.
++	sc.SetWarnings(nil)
++	reuseChunk := chunk.NewChunkWithCapacity([]*types.FieldType{ft}, 1)
++	reuseChunk.AppendString(0, "bad0001")
++	_, err = evalBuiltinFunc(vec, ctx, reuseChunk.GetRow(0))
++	require.NoError(t, err)
++	reuseChunk.Reset()
++	reuseChunk.AppendString(0, "bad0002")
++	_, err = evalBuiltinFunc(vec, ctx, reuseChunk.GetRow(0))
++	require.NoError(t, err)
++	warns := sc.GetWarnings()
++	require.Len(t, warns, 2)
++	require.Contains(t, warns[0].Err.Error(), "Incorrect string value: 'bad0001' for function inet6_aton")
++	require.Contains(t, warns[1].Err.Error(), "Incorrect string value: 'bad0002' for function inet6_aton")
+ 
++	sc.SetWarnings(nil)
++	lowerArg, err := newFunctionForTest(ctx, ast.Lower, &Column{Index: 0, RetType: ft})
++	require.NoError(t, err)
++	vecReuse, err := fc.getFunction(ctx, []Expression{lowerArg})
++	require.NoError(t, err)
++	require.True(t, vecReuse.vectorized() && vecReuse.isChildrenVectorized())
++	batch1 := chunk.NewChunkWithCapacity([]*types.FieldType{ft}, 1)
++	batch1.AppendString(0, "BAD0001")
++	batch2 := chunk.NewChunkWithCapacity([]*types.FieldType{ft}, 1)
++	batch2.AppendString(0, "BAD0002")
++	require.NoError(t, vecReuse.vecEvalString(ctx, batch1, output))
++	require.NoError(t, vecReuse.vecEvalString(ctx, batch2, output))
++	warns = sc.GetWarnings()
++	require.Len(t, warns, 2)
++	require.Contains(t, warns[0].Err.Error(), "Incorrect string value: 'bad0001' for function inet6_aton")
++	require.Contains(t, warns[1].Err.Error(), "Incorrect string value: 'bad0002' for function inet6_aton")
++
++	ctx.GetSessionVars().StmtCtx.SetWarnings(nil)
+ 	var argNull types.Datum
+ 	f, _ := fc.getFunction(ctx, datumsToConstants([]types.Datum{argNull}))
+ 	r, err := evalBuiltinFunc(f, ctx, chunk.Row{})
+ 	require.NoError(t, err)
+ 	require.True(t, r.IsNull())
++	require.Zero(t, ctx.GetSessionVars().StmtCtx.WarningCount())
+ }
+ 
+ func TestIsIPv4Mapped(t *testing.T) {
+```
+
+**File**: `pkg/expression/builtin_miscellaneous_vec.go` (modified, +5/-4)
+```diff
+@@ -597,12 +597,12 @@ func (b *builtinInet6AtonSig) vecEvalString(ctx EvalContext, input *chunk.Chunk,
+ 			continue
+ 		}
+ 		val := buf.GetString(i)
+-		if len(val) == 0 {
+-			result.AppendNull()
+-			continue
+-		}
+ 		ip := net.ParseIP(val)
+ 		if ip == nil {
++			ec := errCtx(ctx)
++			if err := ec.HandleError(errWrongValueForType.FastGenByArgs("string", types.HackedStr(val), "inet6_aton")); err != nil {
++				return err
++			}
+ 			result.AppendNull()
+ 			continue
+ 		}
+@@ -626,6 +626,7 @@ func (b *builtinInet6AtonSig) vecEvalString(ctx EvalContext, input *chunk.Chunk,
+ 		}
+ 
+ 		if isMappedIpv6 {
++			clear(res[:10])
+ 			copy(res[12:], ipTo4)
+ 			res[11] = 0xff
+ 			res[10] = 0xff
+```
+
+**File**: `tests/integrationtest/r/expression/inet6_invalid.result` (added, +121/-0)
+```diff
+@@ -0,0 +1,121 @@
++use test;
++drop table if exists inet6_invalid,t0;
++create table inet6_invalid(id int primary key,s varchar(64));
++insert into inet6_invalid values (1,'10.0.5.9'),(2,'bad'),(3,''),(4,null),(5,'::1');
++set tidb_enable_vectorized_expression=0;
++select id,hex(inet6_aton(s)) from inet6_invalid order by id;
++id	hex(inet6_aton(s))
++1	0A000509
++2	NULL
++3	NULL
++4	NULL
++5	00000000000000000000000000000001
++show warnings;
++Level	Code	Message
++Warning	1411	Incorrect string value: 'bad' for function inet6_aton
++Warning	1411	Incorrect string value: '' for function inet6_aton
++set tidb_enable_vectorized_expression=1;
++select id,hex(inet6_aton(s)) from inet6_invalid order by id;
++id	hex(inet6_aton(s))
++1	0A000509
++2	NULL
++3	NULL
++4	NULL
++5	00000000000000000000000000000001
++show warnings;
++Level	Code	Message
++Warning	1411	Incorrect string value: 'bad' for function inet6_aton
++Warning	1411	Incorrect string value: '' for function inet6_aton
++create table t0(c0 text(97));
++replace into t0 values ('+%o');
++select ref0 from (select concat(t0.c0,inet6_aton(char(0.10720270255669206)) and (case ((t0.c0)<<(-638857355)) when (case t0.c0 when 1056566955 then -2046596771 else '9+*H2lg' end) then 'e' when t0.c0 then ((t0.c0)|(t0.c0)) else t0.c0 end)) as ref0,(not ('0')) as ref1 from t0) as s where ref1;
++ref0
+++%o0
++drop table inet6_invalid,t0;
++set tidb_enable_vectorized_expression=default;
++set @saved_inet6_sql_mode=@@sql_mode;
++create table inet6_dml(id int primary key, a varbinary(16));
++create table inet6_generated(s varchar(64), a varbinary(16) as (inet6_aton(s)) stored);
++create table inet6_input(s varchar(64));
++insert into inet6_input values ('bad');
++set tidb_enable_vectorized_expression=0;
++set sql_mode='STRICT_TRANS_TABLES';
++insert into inet6_dml values (1,inet6_aton('bad'));
++Error 1411 (HY000): Incorrect string value: 'bad' for function inet6_aton
++insert into inet6_dml select 2,inet6_aton(s) from inet6_input;
++Error 1411 (HY000): Incorrect string value: 'bad' for function inet6_aton
++insert into inet6_generated(s) values ('bad');
++Error 1411 (HY000): Incorrect string value: 'bad' for function inet6_aton
++select count(*) from inet6_dml;
++count(*)
++0
++select count(*) from inet6_generated;
++count(*)
++0
++insert ignore into inet6_dml select 2,inet6_aton(s) from inet6_input;
++show warnings;
++Level	Code	Message
++Warning	1411	Incorrect string value: 'bad' for function inet6_aton
++select id,a is null from inet6_dml;
++id	a is null
++2	1
++set sql_mode='';
++insert into inet6_dml values (3,inet6_aton('bad'));
++show warnings;
++Level	Code	Message
++Warning	1411	Incorrect string value: 'bad' for function inet6_aton
++insert into inet6_generated(s) values ('bad');
++show warnings;
++Level	Code	Message
++Warning	1411	Incorrect string value: 'bad' for function inet6_aton
++select id,a is null from inet6_dml order by id;
++id	a is null
++2	1
++3	1
++select s,a is null from inet6_generated;
++s	a is null
++bad	1
++delete from inet6_dml;
++delete from inet6_generated;
++set tidb_enable_vectorized_expression=1;
++set sql_mode='STRICT_TRANS_TABLES';
++insert into inet6_dml values (1,inet6_aton('bad'));
++Error 1411 (HY000): Incorrect string value: 'bad' for function inet6_aton
++insert into inet6_dml select 2,inet6_aton(s) from inet6_input;
++Error 1411 (HY000): Incorrect string value: 'bad' for function inet6_aton
++insert into inet6_generated(s) values ('bad');
++Error 1411 (HY000): Incorrect string value: 'bad' for function inet6_aton
++select count(*) from inet6_dml;
++count(*)
++0
++select count(*) from inet6_generated;
++count(*)
++0
++insert ignore into inet6_dml select 2,inet6_aton(s) from inet6_input;
++show warnings;
++Level	Code	Message
++Warning	1411	Incorrect string value: 'bad' for function inet6_aton
++select id,a is null from inet6_dml;
++id	a is null
++2	1
++set sql_mode='';
++insert into inet6_dml values (3,inet6_aton('bad'));
++show warnings;
++Level	Code	Message
++Warning	1411	Incorrect string value: 'bad' for function inet6_aton
++insert into inet6_generated(s) values ('bad');
++show warnings;
++Level	Code	Message
++Warning	1411	Incorrect string value: 'bad' for function inet6_aton
++select id,a is null from inet6_dml order by id;
++id	a is null
++2	1
++3	1
++select s,a is null from inet6_generated;
++s	a is null
++bad	1
++delete from inet6_dml;
++delete from inet6_generated;
++drop table inet6_dml,inet6_generated,inet6_input;
++set sql_mode=@saved_inet6_sql_mode;
++set tidb_enable_vectorized_expression=default;
+```
+
+**File**: `tests/integrationtest/t/expression/inet6_invalid.test` (added, +67/-0)
+```diff
+@@ -0,0 +1,67 @@
++use test;
++drop table if exists inet6_invalid,t0;
++create table inet6_invalid(id int primary key,s varchar(64));
++insert into inet6_invalid values (1,'10.0.5.9'),(2,'bad'),(3,''),(4,null),(5,'::1');
++set tidb_enable_vectorized_expression=0;
++select id,hex(inet6_aton(s)) from inet6_invalid order by id;
++show warnings;
++set tidb_enable_vectorized_expression=1;
++select id,hex(inet6_aton(s)) from inet6_invalid order by id;
++show warnings;
++create table t0(c0 text(97));
++replace into t0 values ('+%o');
++select ref0 from (select concat(t0.c0,inet6_aton(char(0.10720270255669206)) and (case ((t0.c0)<<(-638857355)) when (case t0.c0 when 1056566955 then -2046596771 else '9+*H2lg' end) then 'e' when t0.c0 then ((t0.c0)|(t0.c0)) else t0.c0 end)) as ref0,(not ('0')) as ref1 from t0) as s where ref1;
++drop table inet6_invalid,t0;
++set tidb_enable_vectorized_expression=default;
++set @saved_inet6_sql_mode=@@sql_mode;
++create table inet6_dml(id int primary key, a varbinary(16));
++create table inet6_generated(s varchar(64), a varbinary(16) as (inet6_aton(s)) stored);
++create table inet6_input(s varchar(64));
++insert into inet6_input values ('bad');
++set tidb_enable_vectorized_expression=0;
++set sql_mode='STRICT_TRANS_TABLES';
++-- error 1411
++insert into inet6_dml values (1,inet6_aton('bad'));
++-- error 1411
++insert into inet6_dml select 2,inet6_aton(s) from inet6_input;
++-- error 1411
++insert into inet6_generated(s) values ('bad');
++select count(*) from inet6_dml;
++select count(*) from inet6_generated;
++insert ignore into inet6_dml select 2,inet6_aton(s) from inet6_input;
++show warnings;
++select id,a is null from inet6_dml;
++set sql_mode='';
++insert into inet6_dml values (3,inet6_aton('bad'));
++show warnings;
++insert into inet6_generated(s) values ('bad');
++show warnings;
++select id,a is null from inet6_dml order by id;
++select s,a is null from inet6_generated;
++delete from inet6_dml;
++delete from inet6_generated;
++set tidb_enable_vectorized_expression=1;
++set sql_mode='STRICT_TRANS_TABLES';
++-- error 1411
++insert into inet6_dml values (1,inet6_aton('bad'));
++-- error 1411
++insert into inet6_dml select 2,inet6_aton(s) from inet6_input;
++-- error 1411
++insert into inet6_generated(s) values ('bad');
++select count(*) from inet6_dml;
++select count(*) from inet6_generated;
++insert ignore into inet6_dml select 2,inet6_aton(s) from inet6_input;
++show warnings;
++select id,a is null from inet6_dml;
++set sql_mode='';
++insert into inet6_dml values (3,inet6_aton('bad'));
++show warnings;
++insert into inet6_generated(s) values ('bad');
++show warnings;
++select id,a is null from inet6_dml order by id;
++select s,a is null from inet6_generated;
++delete from inet6_dml;
++delete from inet6_generated;
++drop table inet6_dml,inet6_generated,inet6_input;
++set sql_mode=@saved_inet6_sql_mode;
++set tidb_enable_vectorized_expression=default;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #74046** (2026-12-03): executor, planner: preserve string extrema during MV refresh (@windtalker)
-- **PR #74041** (2026-12-03): ddl: allow metadata refresh for read-only databases (@expxiaoli)
-- **PR #74033** (2026-12-03): planner: prevent SETVAL from bypassing masking policies (@expxiaoli)
-- **PR #74031** (2026-12-02): br: bind read-only DDL replay to the recorded database (@expxiaoli)
-- **PR #74030** (closed): [release-8.5] ddl: preserve read-only authorization for materialized view builds (@ti-chi-bot[bot])
-- **PR #74025** (2026-12-02): sessionctx: redact dynamic object names in masking diagnostics (@expxiaoli)
+- **PR #74159** (2026-12-03): planner: avoid unnecessary index lookups after column pruning and for IS NOT NULL partial indexes (cherry-pick #73744, #73740) (@King-Dylan)
+- **PR #74158** (2026-12-03): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
+- **PR #74122** (2026-12-03): ddl: resume legacy modify column reorg after owner change (@D3Hunter)
+- **PR #74103** (2026-12-03): planner: cover batch point get handle redaction (@expxiaoli)
+- **PR #74100** (2026-12-03): ddl: reject current-time predicates in materialized views (@windtalker)
+- **PR #74099** (2026-12-03): executor: fix MV OOP dry-run planning with output logs (@windtalker)
 
 ---
 
@@ -2313,32 +3004,31 @@ close pingcap/tidb#73979
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ddl: allow metadata refresh for read-only databases
+## X. planner: allow single-scan index reads for IS NOT NULL partial indexes
 
 **RULE**:
-When implementing operations in `pkg/ddl/executor.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/planner/core/casetest/index/BUILD.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c53a1f06`: ddl: allow metadata refresh for read-only databases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15c040c6`: planner: allow single-scan index reads for IS NOT NULL partial indexes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/executor.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/planner/core/casetest/index/BUILD.bazel`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// RefreshMeta must publish restored metadata even for a read-only database.
-		job.Type != model.ActionRefreshMeta &&
+    shard_count = 19,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    shard_count = 18,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c53a1f06` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15c040c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

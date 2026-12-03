@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T22:08:11.308Z",
+  "updated_at": "2026-12-03T22:18:14.300Z",
   "stats": {
-    "total_discovered": 14045,
-    "approved_pending_harvest": 13343,
+    "total_discovered": 14050,
+    "approved_pending_harvest": 13348,
     "harvested_count": 0,
     "rejected_count": 702,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13360,
+      "COMMUNITY_AND_EXPERT": 13365,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -304106,6 +304106,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
         "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-A81630345198": {
+      "id": "SRC-A81630345198",
+      "url": "https://unpkg.com/vue@3.4.27/dist/vue.global.prod.js",
+      "title": "https://unpkg.com/vue@3.4.27/dist/vue.global.prod.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T22:18:11.901Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
+        "fileName": "orange-opensource-hurl-learnings.md"
+      }
+    },
+    "SRC-4B011A57CDFA": {
+      "id": "SRC-4B011A57CDFA",
+      "url": "https://github.com/sticnarf",
+      "title": "https://github.com/sticnarf",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T22:18:13.972Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
+        "fileName": "pingcap-tidb-learnings.md"
+      }
+    },
+    "SRC-6C4C8BB8B1B5": {
+      "id": "SRC-6C4C8BB8B1B5",
+      "url": "https://book.prow.tidb.net/",
+      "title": "https://book.prow.tidb.net/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T22:18:14.078Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
+        "fileName": "pingcap-tidb-learnings.md"
+      }
+    },
+    "SRC-FEAB26F3DDF4": {
+      "id": "SRC-FEAB26F3DDF4",
+      "url": "https://prow.tidb.net/command-help?repo=pingcap%2Ftidb",
+      "title": "https://prow.tidb.net/command-help?repo=pingcap%2Ftidb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T22:18:14.190Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
+        "fileName": "pingcap-tidb-learnings.md"
+      }
+    },
+    "SRC-94A38B062F65": {
+      "id": "SRC-94A38B062F65",
+      "url": "https://github.com/pingcap/tidb/blob/release-8.5-20261204-v8.5.8/OWNERS",
+      "title": "https://github.com/pingcap/tidb/blob/release-8.5-20261204-v8.5.8/OWNERS",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T22:18:14.300Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
+        "fileName": "pingcap-tidb-learnings.md"
       }
     }
   }

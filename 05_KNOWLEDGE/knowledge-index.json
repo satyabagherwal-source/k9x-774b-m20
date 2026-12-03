@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T22:08:13.609Z",
+  "last_updated": "2026-12-03T22:18:15.117Z",
   "total_verified_learnings": 9205,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30019,
+  "total_items": 30026,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113022,13 +113022,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "1c7e32d7",
-      "content_hash": "4d36af595586a919275beb65029cb55ad6ecd7afa22f8dc6307f4c62e14aa3db",
+      "source_version": "60ec64a8",
+      "content_hash": "ef678d6e299b464052aa59cf24cb39bc0d8eb2547a96fb2706ef779daabcdd70",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:25:17.325Z"
+      "persisted_at": "2026-12-03T22:18:08.123Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -213986,13 +213986,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "1c7e32d7",
-      "content_hash": "90a35f0ae145b630464385b921bbff94418b5af7149f95c1d9b380c623971580",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "60ec64a8",
+      "content_hash": "9980484fd190d52302505904638dcb58bb1e795880a9c72cffa9855d8644d3a2",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214118,6 +214118,11 @@
           "number": 11921,
           "title": "Merge 'core/translate: build every foreign key action program in one function' f",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12116,
+          "title": "Merge 'postgres/frontend: write the stored tables with the catalog writer' from",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214125,7 +214130,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T05:25:16.298Z",
+      "verified_at": "2026-12-03T22:18:07.031Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223234,8 +223239,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "c53a1f06",
-      "content_hash": "1bed0e9d0939a4bf2393548f77591ed2661639847f2faba811dd7a8c692f33db",
+      "source_version": "15c040c6",
+      "content_hash": "9b31e98709fa4a0288a8fbb30b90784514dab89d81deef8eed273d0d85ca88ff",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -223333,6 +223338,11 @@
           "number": 11892,
           "title": "allow metadata refresh for read-only databases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12115,
+          "title": "allow single-scan index reads for IS NOT NULL partial indexes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223340,7 +223350,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T02:41:43.578Z",
+      "verified_at": "2026-12-03T22:18:01.820Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223382,10 +223392,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "c53a1f06",
-      "content_hash": "5096dbd3caf7da707f4f6d1f8ffc44f0ccf6813a9c396828f94ac36cb41a09a7",
+      "source_version": "15c040c6",
+      "content_hash": "5477e1c40a001a8913d18082d1dfe31689f347bbbe57401ddeb88d297743cd54",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T02:41:44.575Z"
+      "persisted_at": "2026-12-03T22:18:02.661Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -223394,10 +223404,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "c53a1f06",
-      "content_hash": "42bde2ac85e497320d9d13b4e886f94d1c871fb90dd3c264a6bf4debfe45411f",
+      "source_version": "15c040c6",
+      "content_hash": "3f9b22aea299ae3132f9b9eb118dc28a4e1e5cd76ac70839ed1c251be830540b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:41:44.850Z"
+      "persisted_at": "2026-12-03T22:18:02.894Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -223469,9 +223479,9 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6e10bb510625ecaf4594315fa7c07c3a3d64ffdb8b0be91242ca0a1bf4b2c3f",
+      "content_hash": "c7b72908299c71109b59652327f4994d6a5b29cb1855589d9612b0574ad30b33",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T02:41:53.949Z"
+      "persisted_at": "2026-12-03T22:18:14.868Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings",
@@ -223481,9 +223491,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8285ecb57172b4b3dcaab1e792a5c18f90ab40d21c411a30607e637b5b3e608",
+      "content_hash": "1ededb77a7cbce0542cc8482ecaad12355bf095f5f5e7be450707d8f22877c5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:41:54.221Z"
+      "persisted_at": "2026-12-03T22:18:15.117Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -251330,7 +251340,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "c1e0f2783fa4d21eeca7c4d96cc5223e98030b898fdf82b5b2afbe9ae4a82488",
+      "content_hash": "1b95ce1d7c0411a2b228cbee3aafc20ae090b27084d6f2d037f2024178df7ab3",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "promoted_rules": [],
@@ -251339,7 +251349,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T01:24:28.724Z",
+      "verified_at": "2026-12-03T22:17:50.430Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251356,9 +251366,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "repository": "LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "63e6debac49cbb90bd6cdb4596afc90fa46f7696790abf2b5231f14acb16ddcb",
+      "content_hash": "0af175fbdc2a9d8356f7ba9b2315d9506ee4be0d1a32fef10818b2dac9f47c2e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T01:24:29.270Z"
+      "persisted_at": "2026-12-03T22:17:51.026Z"
     },
     "learn-github-orange-opensource-hurl": {
       "learning_id": "learn-github-orange-opensource-hurl",
@@ -251368,8 +251378,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "fcfceccf",
-      "content_hash": "c568bc5f6f6d693de15daf8081ac144102fd2b3736f1fbcccddb824df46e36a5",
+      "source_version": "cb90037b",
+      "content_hash": "d4df0e95f1ac373f451c698230e3d7c162b0e05774d8599cd677e83804fb84a4",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -251437,6 +251447,11 @@
           "number": 11827,
           "title": "Update npm tar dependencies to fix multiple CVEs.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12114,
+          "title": "Use PathBuf instead of String in unix_socket field.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251444,7 +251459,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T19:24:37.332Z",
+      "verified_at": "2026-12-03T22:17:53.410Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251498,10 +251513,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "fcfceccf",
-      "content_hash": "187e791cadac269a1f1a9ed38e3914d89633ba5175398c98ee23eedebff4c552",
+      "source_version": "cb90037b",
+      "content_hash": "6bcdc5dd206ee685fc17e13ec539f90d147d60ff33401a67a0f16bf907169b81",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:24:38.712Z"
+      "persisted_at": "2026-12-03T22:17:54.462Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -251523,9 +251538,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7fec5f9d88eaaef69ff7264ec15facc825e57b63fdd6ec6a1c7185d6a752222",
+      "content_hash": "9bdbd747ed0216c4084f51bda6084896d97936c50fab8aac44c1a7c52d3ef9b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:24:49.856Z"
+      "persisted_at": "2026-12-03T22:18:12.804Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -251535,9 +251550,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3f1d156da4ffd0ced6073961a880a3f82ac45595105173b112f63fe527d14f6",
+      "content_hash": "4b1acbaefae74d5162ec124826d3b381d48a40e53e3e714236010dcae3e15a31",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T01:24:42.107Z"
+      "persisted_at": "2026-12-03T22:18:13.342Z"
     },
     "learn-huggingface-datalab-to-indra-ocr": {
       "learning_id": "learn-huggingface-datalab-to-indra-ocr",
@@ -285112,10 +285127,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tursodatabase-limbo-content-information-intelligence-tursodatabase-turso-core-in.md",
       "title": "Content & Information Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "ae2cb738",
-      "content_hash": "286d448dd85ebae8187024ed378fa4c5f9acd50b26253d16985b80aaf53e25ac",
+      "source_version": "60ec64a8",
+      "content_hash": "be372950ece065a668b3c7a54901fd82c2995b42e90262efbb0142786b3bef17",
       "domain_letter": "I",
-      "persisted_at": "2026-11-17T15:16:42.803Z"
+      "persisted_at": "2026-12-03T22:18:07.889Z"
     },
     "learn-huggingface-moonshotai-kimi-k3-1-pro": {
       "learning_id": "learn-huggingface-moonshotai-kimi-k3-1-pro",
@@ -296058,10 +296073,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "fcfceccf",
-      "content_hash": "a7e30311626ee3db4ba2fdfba2bd21331a297eb162cca1612a32cdaab8e596c7",
+      "source_version": "cb90037b",
+      "content_hash": "8d79ead1473b78354d8562c88d11133f7215dcf1cf8767636e03b92feea8ed2d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T19:24:38.414Z"
+      "persisted_at": "2026-12-03T22:17:54.226Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -296109,9 +296124,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "18bab9c9fd60174517765f6fb8febb07becb88092b6851f1be61781ea4ea5b91",
+      "content_hash": "d5a4e03baa9052389aefcc9892b9cb3c06de9d80450b13441f7aedc3e25bdf8d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T19:24:49.531Z"
+      "persisted_at": "2026-12-03T22:18:12.551Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -415602,6 +415617,96 @@
       "content_hash": "70a5e3300fa8ad7d87a31146555cddd84008f71ae29463feca5d0e2c13d1c89b",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T22:08:11.672Z"
+    },
+    "rule-12114": {
+      "learning_id": "rule-12114",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12114,
+      "title": "Use PathBuf instead of String in unix_socket field.",
+      "source_url": "https://github.com/Orange-OpenSource/hurl",
+      "source_version": "cb90037b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T22:17:53.410Z"
+    },
+    "candidate_directive-use-pathbuf-instead-of-string-in-unix_socket-field": {
+      "item_id": "candidate_directive-use-pathbuf-instead-of-string-in-unix_socket-field",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8XXU-use-pathbuf-instead-of-string-in-unix_socket-field.md",
+      "title": "Use PathBuf instead of String in unix_socket field.",
+      "repository": "orange-opensource-hurl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "46bfbb1d0f03136f10cefa21c393ea1b27e58eb3ecedd5afee3ce95098aecf44",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T22:18:12.311Z"
+    },
+    "rule-12115": {
+      "learning_id": "rule-12115",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12115,
+      "title": "allow single-scan index reads for IS NOT NULL partial indexes",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "15c040c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T22:18:01.820Z"
+    },
+    "candidate_directive-allow-single-scan-index-reads-for-is-not-null-partial-indexes": {
+      "item_id": "candidate_directive-allow-single-scan-index-reads-for-is-not-null-partial-indexes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8QB3-allow-single-scan-index-reads-for-is-not-null-partial-indexes.md",
+      "title": "allow single-scan index reads for IS NOT NULL partial indexes",
+      "repository": "pingcap/tidb",
+      "source_version": "15c040c6",
+      "content_hash": "033efe483c3b92bb7bb93c87a34760893ae12899f6800e169ec1dd7d370108ae",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T22:18:02.419Z"
+    },
+    "rule-12116": {
+      "learning_id": "rule-12116",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12116,
+      "title": "Merge 'postgres/frontend: write the stored tables with the catalog writer' from",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "60ec64a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T22:18:07.031Z"
+    },
+    "candidate_directive-merge-postgres-frontend-write-the-stored-tables-with-the-catalog-writer-from": {
+      "item_id": "candidate_directive-merge-postgres-frontend-write-the-stored-tables-with-the-catalog-writer-from",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8UBP-merge-postgres-frontend-write-the-stored-tables-with-the-catalog-writer-from.md",
+      "title": "Merge 'postgres/frontend: write the stored tables with the catalog writer' from",
+      "repository": "tursodatabase/turso",
+      "source_version": "60ec64a8",
+      "content_hash": "ec9fd317121f12eb7bb82f4b8bf4f7dc114e6b0ca3c9dc94e88496e9a92447f6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T22:18:07.625Z"
+    },
+    "candidate_directive-planner-allow-single-scan-index-reads-for-is-not-null-partial-indexes": {
+      "item_id": "candidate_directive-planner-allow-single-scan-index-reads-for-is-not-null-partial-indexes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ZQ7-planner-allow-single-scan-index-reads-for-is-not-null-partial-indexes.md",
+      "title": "planner: allow single-scan index reads for IS NOT NULL partial indexes",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef80b30861006e56e745ca81d4860c6723ecb290c69f6491652f8c1bf7e850a8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T22:18:14.626Z"
     }
   },
   "ai-builder-brain": {

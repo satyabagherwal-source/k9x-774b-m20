@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "fcfceccf",
+    "sourceVersion": "cb90037b",
     "license": "Apache-2.0",
-    "contentHash": "c568bc5f6f6d693de15daf8081ac144102fd2b3736f1fbcccddb824df46e36a5",
-    "lastHarvestedAt": "2026-12-02T19:24:37.687Z",
+    "contentHash": "d4df0e95f1ac373f451c698230e3d7c162b0e05774d8599cd677e83804fb84a4",
+    "lastHarvestedAt": "2026-12-03T22:17:53.698Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "b16c93b1",
+    "sourceVersion": "60ec64a8",
     "license": "MIT",
-    "contentHash": "2e9cda0777ae0aa510f429c899e3f3015c917c496e949b76d697364e9f849e85",
-    "lastHarvestedAt": "2026-12-03T01:16:27.850Z",
+    "contentHash": "9980484fd190d52302505904638dcb58bb1e795880a9c72cffa9855d8644d3a2",
+    "lastHarvestedAt": "2026-12-03T22:18:07.337Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "c53a1f06",
+    "sourceVersion": "15c040c6",
     "license": "Apache-2.0",
-    "contentHash": "1bed0e9d0939a4bf2393548f77591ed2661639847f2faba811dd7a8c692f33db",
-    "lastHarvestedAt": "2026-12-03T02:41:43.938Z",
+    "contentHash": "9b31e98709fa4a0288a8fbb30b90784514dab89d81deef8eed273d0d85ca88ff",
+    "lastHarvestedAt": "2026-12-03T22:18:02.114Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -11435,8 +11435,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
     "sourceVersion": "hf-liquidai-lfm3-omni-2b",
     "license": "Open-Source",
-    "contentHash": "c1e0f2783fa4d21eeca7c4d96cc5223e98030b898fdf82b5b2afbe9ae4a82488",
-    "lastHarvestedAt": "2026-11-29T01:24:29.023Z",
+    "contentHash": "1b95ce1d7c0411a2b228cbee3aafc20ae090b27084d6f2d037f2024178df7ab3",
+    "lastHarvestedAt": "2026-12-03T22:17:50.757Z",
     "learningId": "learn-huggingface-liquidai-lfm3-omni-2b"
   },
   "fabio-rovai-open-ontologies": {

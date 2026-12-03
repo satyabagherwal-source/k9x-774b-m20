@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T22:08:13.346Z",
+  "last_updated": "2026-12-03T22:18:14.868Z",
   "total_records": 3267,
   "domains": {
     "A": {
@@ -13315,8 +13315,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "5096dbd3caf7da707f4f6d1f8ffc44f0ccf6813a9c396828f94ac36cb41a09a7",
-      "created_at": "2026-12-03T02:41:44.575Z"
+      "content_hash": "5477e1c40a001a8913d18082d1dfe31689f347bbbe57401ddeb88d297743cd54",
+      "created_at": "2026-12-03T22:18:02.661Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -13384,8 +13384,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "e6e10bb510625ecaf4594315fa7c07c3a3d64ffdb8b0be91242ca0a1bf4b2c3f",
-      "created_at": "2026-12-03T02:41:53.949Z"
+      "content_hash": "c7b72908299c71109b59652327f4994d6a5b29cb1855589d9612b0574ad30b33",
+      "created_at": "2026-12-03T22:18:14.868Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -21174,8 +21174,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-omni-2b-research-knowledge-intelligence-liquidai-lfm3-omni-2b-c.md",
       "repository": "LiquidAI/LFM3-Omni-2B",
-      "content_hash": "63e6debac49cbb90bd6cdb4596afc90fa46f7696790abf2b5231f14acb16ddcb",
-      "created_at": "2026-11-29T01:24:29.270Z"
+      "content_hash": "0af175fbdc2a9d8356f7ba9b2315d9506ee4be0d1a32fef10818b2dac9f47c2e",
+      "created_at": "2026-12-03T22:17:51.026Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-core-invariants",
@@ -21243,8 +21243,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-omni-2b-learnings-research-knowledge-intelligence-hf-liquidai-l.md",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
-      "content_hash": "e3f1d156da4ffd0ced6073961a880a3f82ac45595105173b112f63fe527d14f6",
-      "created_at": "2026-11-29T01:24:42.107Z"
+      "content_hash": "4b1acbaefae74d5162ec124826d3b381d48a40e53e3e714236010dcae3e15a31",
+      "created_at": "2026-12-03T22:18:13.342Z"
     },
     "DOM-D-7DB1294C": {
       "record_id": "DOM-D-7DB1294C",
@@ -28977,8 +28977,8 @@
       "title": "Content & Information Intelligence: tursodatabase/turso Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tursodatabase-limbo-content-information-intelligence-tursodatabase-turso-core-in.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "286d448dd85ebae8187024ed378fa4c5f9acd50b26253d16985b80aaf53e25ac",
-      "created_at": "2026-11-17T15:16:42.803Z"
+      "content_hash": "be372950ece065a668b3c7a54901fd82c2995b42e90262efbb0142786b3bef17",
+      "created_at": "2026-12-03T22:18:07.889Z"
     },
     "domain_intelligence-research-knowledge-intelligence-moonshotai-kimi-k3-1-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-moonshotai-kimi-k3-1-pro-core-invariants",
@@ -31226,8 +31226,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "a7e30311626ee3db4ba2fdfba2bd21331a297eb162cca1612a32cdaab8e596c7",
-      "created_at": "2026-12-02T19:24:38.414Z"
+      "content_hash": "8d79ead1473b78354d8562c88d11133f7215dcf1cf8767636e03b92feea8ed2d",
+      "created_at": "2026-12-03T22:17:54.226Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -31244,8 +31244,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "18bab9c9fd60174517765f6fb8febb07becb88092b6851f1be61781ea4ea5b91",
-      "created_at": "2026-12-02T19:24:49.531Z"
+      "content_hash": "d5a4e03baa9052389aefcc9892b9cb3c06de9d80450b13441f7aedc3e25bdf8d",
+      "created_at": "2026-12-03T22:18:12.551Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",

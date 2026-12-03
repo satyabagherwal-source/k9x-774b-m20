@@ -15876,3 +15876,7 @@ Every entry in this ledger must capture:
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `8390a3a5` | Multi-dimensional audit evidence | 2026-12-03T21:54:04.188Z |
 | `learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-03T22:07:57.428Z |
 | `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `7b09a9b0` | Multi-dimensional audit evidence | 2026-12-03T22:08:06.056Z |
+| `learn-huggingface-liquidai-lfm3-omni-2b` | `https://huggingface.co/LiquidAI/LFM3-Omni-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-03T22:17:50.757Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `cb90037b` | Multi-dimensional audit evidence | 2026-12-03T22:17:53.698Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `15c040c6` | Multi-dimensional audit evidence | 2026-12-03T22:18:02.114Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `60ec64a8` | Multi-dimensional audit evidence | 2026-12-03T22:18:07.337Z |
