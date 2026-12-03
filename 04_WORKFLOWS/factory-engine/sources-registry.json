@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T07:06:23.613Z",
-    "lastVerified": "2026-12-03T07:06:23.613Z",
+    "lastChecked": "2026-12-03T07:16:13.569Z",
+    "lastVerified": "2026-12-03T07:16:13.569Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T06:33:38.015Z",
-    "lastVerified": "2026-12-03T06:33:38.015Z",
+    "lastChecked": "2026-12-03T07:16:13.560Z",
+    "lastVerified": "2026-12-03T07:16:13.560Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -844,9 +844,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-03T02:41:38.843Z",
+    "lastChecked": "2026-12-03T07:16:08.562Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-03T02:41:38.843Z"
+    "lastVerified": "2026-12-03T07:16:08.562Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -2049,9 +2049,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-02T11:01:29.219Z",
+    "lastChecked": "2026-12-03T07:16:11.206Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-02T11:01:29.219Z"
+    "lastVerified": "2026-12-03T07:16:11.206Z"
   },
   "hf-ashmotv-h3-style-transfer-lora": {
     "name": "Ashmotv/H3-Style-Transfer-LoRA",
@@ -3029,9 +3029,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-02T12:41:48.685Z",
+    "lastChecked": "2026-12-03T07:16:06.097Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-02T12:41:48.685Z"
+    "lastVerified": "2026-12-03T07:16:06.097Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -6984,14 +6984,14 @@
     "officialUrl": "https://github.com/restatedev/restate",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T04:52:52.872Z",
-    "lastVerified": "2026-12-02T04:52:52.872Z",
+    "lastChecked": "2026-12-03T07:16:02.478Z",
+    "lastVerified": "2026-12-03T07:16:02.478Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-restatedev-restate",
-    "contentHash": "a4707966fb9f3ab20a8c586dea22b5fed72cad0fd95c4163148b88b5aeb474ed",
+    "contentHash": "c92814b84282a31fa9375fb30dee1eaf2384f23c56d959b70ec616f44847d36e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10708,5 +10708,39 @@
     "lastChecked": "2026-12-03T07:06:13.207Z",
     "revisionIdentifier": "0955baef",
     "lastVerified": "2026-12-03T07:06:13.207Z"
+  },
+  "miso-belica-justext": {
+    "name": "miso-belica/jusText",
+    "officialUrl": "https://github.com/miso-belica/justext",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-03T07:16:05.041Z",
+    "lastVerified": "2026-12-03T07:16:05.041Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-miso-belica-justext",
+    "contentHash": "4aabbb1fb994f75ca15d6335f8082bd55e7e981a8934ae99a27932959c9e727b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "wzh4869-appports": {
+    "name": "wzh4869/AppPorts",
+    "officialUrl": "https://github.com/wzh4869/AppPorts",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-03T07:16:08.336Z",
+    "lastVerified": "2026-12-03T07:16:08.336Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-wzh4869-appports",
+    "contentHash": "836c06c31a590fab66e6dfd1dbf1e5020c83c46e0726a1500c537cbc1e445d20",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

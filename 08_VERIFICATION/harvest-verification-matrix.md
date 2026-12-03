@@ -15581,3 +15581,6 @@
 | `CYCLE-20261203-AI6S` | `2026-12-03T06:55:37.876Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md` | Yes (`d71b127e...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T06:56:20.980Z` | `lancedb-lancedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3EEF0580` [Domain D] | Yes (`c02559fe...`) |
 | `CYCLE-20261203-O9IG` | `2026-12-03T07:06:19.816Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11932` | Yes (`fc422632...`) |
+| `CYCLE-20261203-0SDW` | `2026-12-03T07:16:04.148Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11933` | Yes (`c92814b8...`) |
+| `CYCLE-20261203-0U9P` | `2026-12-03T07:16:06.589Z` | `miso-belica/jusText` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11934` | Yes (`4aabbb1f...`) |
+| `CYCLE-20261203-0WSZ` | `2026-12-03T07:16:09.875Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11935` | Yes (`836c06c3...`) |

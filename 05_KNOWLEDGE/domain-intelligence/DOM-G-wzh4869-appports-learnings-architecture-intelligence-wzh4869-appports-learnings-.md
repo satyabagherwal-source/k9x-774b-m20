@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T11:22:57.239Z",
+  "timestamp": "2026-12-03T07:16:22.563Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-wzh4869-appports-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [wzh4869-appports-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T11:22:57.239Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T07:16:22.563Z`  
 > **Learning ID**: `LEARN-EVO-wzh4869-appports-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 88%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from wzh4869-appports-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/wzh4869-appports-learnings.md`  
 > **Source**: github ([https://github.com/wzh4869/AppPorts](https://github.com/wzh4869/AppPorts))  
-> **Source Version**: `cc33027a`  
+> **Source Version**: `5cfbf022`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T11:17:50.788Z  
+> **Timestamp**: 2026-12-03T07:16:08.342Z  
 > **Learning ID**: `learn-github-wzh4869-appports`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wzh4869-appports-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wzh4869/AppPorts](https://github.com/wzh4869/AppPorts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T11:17:50.783Z  
+> **Harvest Timestamp**: 2026-12-03T07:16:08.336Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 📦 A macOS utility to seamlessly migrate applications to external storage and reclaim local disk space.【一款 macOS 工具，无缝迁移应用到外部存储并自动建立链接，释放宝贵的本地空间】
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2318 stars
+- **Stars / Engagement**: 2331 stars
 
 ---
 
@@ -593,6 +593,187 @@ enum VolumeStateReporting {
 
 ```
 
+### Core Architecture Module: `AppPorts/Utils/AppIconManager.swift`
+```
+//
+//  AppIconManager.swift
+//  AppPorts
+//
+
+import AppKit
+import Combine
+import Foundation
+
+/// 应用内可选图标方案。
+///
+/// 默认方案（`.liquidGlass`）保留应用包内编译后的原生 Icon Composer 资产，
+/// 其余方案通过运行期 `NSApplication.applicationIconImage` 切换，避免修改 `.app` 包破坏签名。
+enum AppIconChoice: String, CaseIterable, Identifiable {
+    case liquidGlass
+    case azure
+    case frost
+    case classic
+
+    var id: String { rawValue }
+
+    var localizedTitle: String {
+        switch self {
+        case .liquidGlass:
+            return "液态玻璃".localized
+        case .azure:
+            return "湛蓝".localized
+        case .frost:
+            return "素白".localized
+        case .classic:
+            return "经典".localized
+        }
+    }
+
+    var resourceName: String? {
+        switch self {
+        case .liquidGlass:
+            return nil
+        case .azure:
+            return "app_icon_azure"
+        case .frost:
+            return "app_icon_frost"
+        case .classic:
+            return "app_icon_classic"
+        }
+    }
+
+    static func resolved(from rawValue: String?) -> AppIconChoice {
+        guard let rawValue, let choice = AppIconChoice(rawValue: rawValue) else {
+            return .liquidGlass
+        }
+        return choice
+    }
+}
+
+/// 管理应用运行期图标偏好，并驱动应用内图标展示实时同步。
+@MainActor
+final class AppIconManager: ObservableObject {
+    static let defaultsKey = "appIconChoice"
+    static let shared = AppIconManager()
+
+    @Published private(set) var selectedChoice: AppIconChoice
+    @Published private(set) var currentIconImage: NSImage
+
+    private let defaults: UserDefaults
+    private let bundle: Bundle
+    private let appliesToApplication: Bool
+    private let defaultIconProvider: () -> NSImage
+    private let applyImage: (NSImage?) -> Void
+    private var imageCache: [AppIconChoice: NSImage] = [:]
+
+    static var isRunningTests: Bool {
+        let environment = ProcessInfo.processInfo.environment
+        return environment["XCTestConfigurationFilePath"] != nil
+            || environment["XCTestBundlePath"] != nil
+            || NSClassFromString("XCTestCase") != nil
+            || NSClassFromString("XCTest.XCTestCase") != nil
+    }
+
+    init(
+        defaults: UserDefaults = .standard,
+        bundle: Bundle = .main,
+        appliesInTests: Bool = false,
+        defaultIconProvider: (() -> NSImage)? = nil,
+        applyImage: ((NSImage?) -> Void)? = nil
+    ) {
+        let resolvedDefaultProvider = defaultIconProvider ?? { Self.nativeBundleIcon(for: bundle) }
+        self.defaults = defaults
+        self.bundle = bundle
+        self.appliesToApplication = appliesInTests || !Self.isRunningTests
+        self.defaultIconProvider = resolvedDefaultProvider
+        self.applyImage = applyImage ?? { NSApplication.shared.applicationIconImage = $0 }
+
+        let initialChoice = AppIconChoice.resolved(from: defaults.string(forKey: Self.defaultsKey))
+        self.selectedChoice = initialChoice
+        if let customImage = Self.bundledImage(for: initialChoice, in: bundle) {
+            self.imageCache[initialChoice] = customImage
+            self.currentIconImage = customImage
+        } else {
+            let nativeIcon = resolvedDefaultProvider()
+            self.imageCache[.liquidGlass] = nativeIcon
+            self.currentIconImage = nativeIcon
+        }
+    }
+
+    static func resourceURL(for choice: AppIconChoice, in bundle: Bundle) -> URL? {
+        guard let resourceName = choice.resourceName else { return nil }
+        return bundle.url(forResource: resourceName, withExtension: "png", subdirectory: "AppIcons")
+            ?? bundle.url(forResource: resourceName, withExtension: "png")
+    }
+
+    static func bundledImage(for choice: AppIconChoice, in bundle: Bundle) -> NSImage? {
+        guard let url = resourceURL(for: choice, in: bundle) else { return nil }
+        return NSImage(contentsOf: url)
+    }
+
+    static func nativeBundleIcon(for bundle: Bundle) -> NSImage {
+        if bundle.bundleURL.pathExtension.lowercased() == "app" {
+            return NSWorkspace.shared.icon(forFile: bundle.bundlePath)
+        }
+        return NSImage(named: NSImage.applicationIconName) ?? NSApplication.shared.applicationIconImage
+    }
+
+    func previewImage(for choice: AppIconChoice) -> NSImage {
+        if let cached = imageCache[choice] {
+            return cached
+        }
+        let image: NSImage
+        if let customImage = Self.bundledImage(for: choice, in: bundle) {
+            image = customImage
+        } else {
+            image = defaultIconProvider()
+        }
+        imageCache[choice] = image
+        return image
+    }
+
+    func applyStoredIconIfNeeded() {
+        let choice = AppIconChoice.resolved(from: defaults.string(forKey: Self.defaultsKey))
+        selectedChoice = choice
+        currentIconImage = previewImage(for: choice)
+        guard appliesToApplication else { return }
+        applyImage(applicationIconOverride(for: choice))
+    }
+
+    func select(_ choice: AppIconChoice) {
+        let previousChoice = selectedChoice
+        defaults.set(choice.rawValue, forKey: Self.defaultsKey)
+        selectedChoice = choice
+        currentIconImage = previewImage(for: choice)
+
+        if appliesToApplication {
+            applyImage(applicationIconOverride(for: choice))
+        }
+
+        if previousChoice != choice {
+            AppLogger.shared.logContext("切换应用图标", details: [
+                ("from", previousChoice.rawValue),
+                ("to", choice.rawValue)
+            ])
+        }
+    }
+
+    private func applicationIconOverride(for choice: AppIconChoice) -> NSImage? {
+        guard choice != .liquidGlass else { return nil }
+        if let cached = imageCache[choice] {
+            return cached
+        }
+        guard let image = Self.bundledImage(for: choice, in: bundle) else {
+            AppLogger.shared.log("应用图标资源缺失，回退为默认图标: \(choice.rawValue)", level: "WARN")
+            return nil
+        }
+        imageCache[choice] = image
+        return image
+    }
+}
+
+```
+
 ### Core Architecture Module: `AppPorts/Utils/AppIdentityResolver.swift`
 ```
 import Foundation
@@ -1043,277 +1224,6 @@ enum AppRunningState {
     nonisolated static fun
 ```
 
-### Core Architecture Module: `AppPorts/Utils/AppScanner.swift`
-```
-//
-//  AppScanner.swift
-//  AppPorts
-//
-//  Created by shimoko.com on 2026/2/6.
-//
-
-import Darwin
-import Foundation
-
-// MARK: - 应用扫描器
-
-/// 异步应用扫描工具
-///
-/// 使用 Actor 模型在后台线程扫描应用程序目录，识别应用状态、类型和大小。
-/// 该工具能够检测：
-/// - 本地应用和外部存储应用
-/// - 符号链接状态（标准符号链接和深层符号链接）
-/// - App Store 应用（包含 _MASReceipt 目录）
-/// - iOS 应用（运行在 Apple Silicon Mac 上的 iPhone/iPad 应用）
-/// - 正在运行的应用
-/// - 系统应用
-///
-/// ## 使用示例
-/// ```swift
-/// let scanner = AppScanner()
-/// let apps = await scanner.scanLocalApps(
-///     at: URL(fileURLWithPath: "/Applications"),
-///     runningAppURLs: runningApps
-/// )
-/// ```
-///
-/// - Note: Actor 串行维护应用身份信息；只读大小统计可在后台独立并发，不阻塞 UI。
-actor AppScanner {
-    private var infoPlistCache: [URL: [String: Any]] = [:]
-
-    /// 签名备份目录。默认与 AppPorts 应用数据同级；测试可注入临时目录。
-    private let backupDirectoryURL: URL
-
-    /// ad-hoc 签名探测。返回 `nil` 表示**没查出来**（codesign 超时/启动失败），测试可注入。
-    private let adHocProbe: @Sendable (URL) -> Bool?
-
-    private var cachedUpdates: [String: AppUpdateInspection]?
-
-    init(
-        backupDirectoryURL: URL? = nil,
-        cachedUpdates: [String: AppUpdateInspection]? = nil,
-        adHocProbe: @escaping @Sendable (URL) -> Bool? = { AppScanner.probeAdHocSignature(at: $0) }
-    ) {
-        self.backupDirectoryURL = backupDirectoryURL ?? Self.defaultBackupDirectoryURL
-        self.adHocProbe = adHocProbe
-        self.cachedUpdates = cachedUpdates
-    }
-
-    private func readInfoPlist(for appURL: URL) -> [String: Any]? {
-        if let cached = infoPlistCache[appURL] {
-            return cached.isEmpty ? nil : cached
-        }
-        guard let infoPlistURL = infoPlistURL(for: appURL),
-              let plistData = try? Data(contentsOf: infoPlistURL),
-              let plist = try? PropertyListSerialization.propertyList(from: plistData, options: [], format: nil) as? [String: Any] else {
-            infoPlistCache[appURL] = [:]
-            return nil
-        }
-        infoPlistCache[appURL] = plist
-        return plist
-    }
-
-    private func infoPlistURL(for appURL: URL) -> URL? {
-        let macOSPlist = appURL.appendingPathComponent("Contents/Info.plist")
-        if FileManager.default.fileExists(atPath: macOSPlist.path) {
-            return macOSPlist
-        }
-
-        let root = (DiskUtility.resolvedPath(appURL.path).map { URL(fileURLWithPath: $0) }
-            ?? appURL.resolvingSymlinksInPath()).standardizedFileURL
-        var visited = Set<String>()
-        return Self.findBundleInfoPlist(at: root, root: root, depth: 0, visited: &visited)
-    }
-
-    private static func findBundleInfoPlist(
-        at url: URL,
-        root: URL,
-        depth: Int,
-        visited: inout Set<String>
-    ) -> URL? {
-        let bundleURL = (DiskUtility.resolvedPath(url.path).map { URL(fileURLWithPath: $0) }
-            ?? url.resolvingSymlinksInPath()).standardizedFileURL
-        guard isInsideBundleRoot(bundleURL, root: root),
-              visited.insert(bundleURL.path).inserted,
-              depth <= 8 else {
-            return nil
-        }
-
-        let fm = FileManager.default
-        for relativePath in ["Contents/Info.plist", "Info.plist"] {
-            let plistURL = bundleURL.appendingPathComponent(relativePath)
-            guard fm.fileExists(atPath: plistURL.path) else { continue }
-            let resolvedPlist = (DiskUtility.resolvedPath(plistURL.path).map { URL(fileURLWithPath: $0) }
-                ?? plistURL.resolvingSymlinksInPath()).standardizedFileURL
-            guard isInsideBundleRoot(resolvedPlist, root: root) else { return nil }
-            return plistURL
-        }
-
-        let wrapped = bundleURL.appendingPathComponent("WrappedBundle")
-        if (try? fm.destinationOfSymbolicLink(atPath: wrapped.path)) != nil || fm.fileExists(atPath: wrapped.path) {
-            guard let resolvedPath = DiskUtility.resolvedPath(wrapped.path) else { return nil }
-            let target = URL(fileURLWithPath: resolvedPath).standardizedFileURL
-            var isDir: ObjCBool = false
-            guard isInsideBundleRoot(target, root: root),
-                  fm.fileExists(atPath: target.path, isDirectory: &isDir),
-                  isDir.boolValue else {
-                return nil
-            }
-            return findBundleInfoPlist(at: target, root: root, depth: depth + 1, visited: &visited)
-        }
-
-        let wrapper = bundleURL.appendingPathComponent("Wrapper")
-        guard fm.fileExists(atPath: wrapper.path),
-              let resolvedWrapperPath = DiskUtility.resolvedPath(wrapper.path),
-              isInsideBundleRoot(URL(fileURLWithPath: resolvedWrapperPath), root: root),
-              let entries = try? fm.contentsOfDirectory(
-                  at: wrapper,
-                  includingPropertiesForKeys: [.isDirectoryKey],
-                  options: .skipsHiddenFiles
-              ) else {
-            return nil
-        }
-
-        let candidates = entries.filter { candidate in
-            guard candidate.pathExtension.lowercased() == "app" else { return false }
-            if (try? fm.destinationOfSymbolicLink(atPath: candidate.path)) != nil { return true }
-            return (try? candidate.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
-        }
-        guard candidates.count == 1,
-              let candidate = candidates.first,
-              let resolvedCandidatePath = DiskUtility.resolvedPath(candidate.path) else {
-            return nil
-        }
-        return findBundleInfoPlist(
-            at: URL(fileURLWithPath: resolvedCandidatePath),
-            root: root,
-            depth: depth + 1,
-            visited: &visited
-        )
-    }
-
-    private static func isInsideBundleRoot(_ url: URL, root: URL) -> Bool {
-        url.standardizedFileURL.pathComponents.starts(with: root.standardizedFileURL.pathComponents)
-    }
-
-    private struct ScanCandidate {
-        let app: AppItem
-        let dedupeKey: String
-        let priority: Int
-    }
-
-    private struct ExternalComparisonIndex {
-        var byBundleID: [String: ExternalComparableApp] = [:]
-        var byName: [String: ExternalComparableApp] = [:]
-    }
-
-    private struct ExternalComparableApp {
-        let bundleURL: URL
-        let containerURL: URL
-        let bundleID: String?
-        let version: String?
-    }
-
-    enum AppSizeMode: Sendable {
-        /// 解析到真实 bundle 或目录后计算内容体积。
-        case logicalContent
-        /// 保留本地入口结构，仅统计 symlink 或 wrapper 自身占用。
-        case localPortal
-    }
-
-    enum ExternalGrouping: Sendable {
-        /// The main list shows one preferred candidate for each application identity.
-        case applicationIdentity
-        /// Storage checks must see each copy, including copies with the same bundle identifier.
-        case filePath
-    }
-    
-    // MARK: - 公共 API
-    
-    /// 计算目录大小
-    ///
-    /// 递归计算目录树的总大小。
-    ///
-    /// - Parameter url: 目录 URL
-    /// - Returns: 目录总大小（字节）
-    ///
-    /// - Note:
-    ///   - 普通目录：跳过内部符号链接，避免重复计算
-    ///   - `.app` 包：会尽量解析入口 symlink 或 `Contents` 深层链接，得到真实体积
-    nonisolated func calculateDirectorySize(at url: URL, mode: AppSizeMode = .logicalContent) -> Int64 {
-        guard !Task.isCancelled else { return 0 }
-        let fileManager = FileManager.default
-        let scanURL: URL
-        let countsSymlinkEntries: Bool
-
-        switch mode {
-        case .logicalContent:
-            scanURL = resolveSizeCalculationURL(for: url)
-            countsSymlinkEntries = false
-        case .localPortal:
-            scanURL = url
-            countsSymlinkEntries = true
-        }
-
-        guard fileManager.fileExists(atPath: scanURL.path) else { return 0 }
-        
-        // 需要获取的资源键
-        let resourceKeys: [URLResourceKey] = [.isRegularFileKey, .fileSizeKey, .isSymbolicLinkKey, .isDirectoryKey]
-
-        if let rootValues = try? scanURL.resourceValues(forKeys: Set(resourceKeys)) {
-            if case .localPortal = mode, rootValues.isSymbolicLink == true {
-                return Int64(rootValues.fileSize ?? 0)
-            }
-
-            if rootValues.isDirectory != true {
-                return Int64(rootValues.fileSize ?? 0)
-            }
-        }
-        
-        guard let path = scanURL.withUnsafeFileSystemRepresentation({ $0.flatMap { strdup($0) } }) else { return 0 }
-        defer { free(path) }
-        var paths: [UnsafeMutablePointer<CChar>?] = [path, nil]
-        guard let tree = fts_open(&paths, FTS_PHYSICAL | FTS_NOCHDIR | FTS_XDEV, nil) else { return 0 }
-        defer { fts_close(tree) }
-
-        let maxFileCount = 500_000
-        var fileCount = 0
-        var size: Int64 = 0
-        while !Task.isCancelled, let node = fts_read(tree) {
-            let entry = node.pointee
-            let kind = Int32(entry.fts_info)
-            guard entry.fts_level > 0, kind != FTS_DP, kind != FTS_DNR, kind != FTS_ERR,
-                  kind != FTS_NS, let metadata = entry.fts_statp else { continue }
-            // skipsHiddenFiles includes Finder-hidden items as well as dot files.
-            if entry.fts_name == 0x2e || metadata.pointee.st_flags & UInt32(UF_HIDDEN) != 0 {
-                if kind == FTS_D { fts_set(tree, node, FTS_SKIP) }
-                continue
-            }
-            fileCount += 1
-            if fileCount > maxFileCount {
-                AppLogger.shared.logContext(
-                    "calculateDirectorySize: 文件数量达到上限，提前终止",
-                    details: [("path", scanURL.path), ("limit", String(maxFileCount))],
-                    level: "WARN"
-                )
-                break
-            }
-            if kind == FTS_F || (countsSymlinkEntries && (kind == FTS_SL || kind == FTS_SLNONE)) {
-                size += metadata.pointee.st_size
-            }
-        }
-        return size
-    }
-
-    /// 根据显示场景选择应用体积计算方式。
-    ///
-    /// 本地列表中的“已链接”应用应显示本地入口大小，避免看起来像在本地保留了一整份实体副本。
-    nonisolated func calculateDisplayedSize(for app: AppItem, isLocalEntry: Bool) -> Int64 {
-        let mode: AppSizeMode = (isLocalEntry && app.status == AppStatus.linked) ? .localPortal : .logicalContent
-        return calculateDirectorySize(at: app.path, mode: mode)
-    
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1341,1210 +1251,1544 @@ actor AppScanner {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc33027a` (2026-11-28)
-**Commit Message**: chore(build): 将 AppPorts 版本号更新为 2.4.1（构建号 115）
+### Incident Patch 1: `0f08147d` (2026-11-29)
+**Commit Message**: fix: address PR review on external directory naming
 
-**File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +4/-4)
+Reject category directories whose resolved path escapes the external
+root. fileExists follows symlinks, so a category folder symlinked to the
+internal disk or another volume was accepted as an existing candidate and
+new migrations could be written outside the selected storage. Candidates
+now compare resolvingSymlinksInPath() against the resolved root.
+
+Record active names before the global restore. resetAll() cleared the
+overrides without writing history, unlike reset(_:), so a dot-folder
+migrated under a custom name lost its fallback candidate when the local
+symlink was missing and could no longer surface as pending reattach.
+
+Expose only the types whose folder name this layer actually controls.
+The other ten types land at <externalRoot>/<Library relative path>, where
+the category component comes from that structure; offering an input for
+them was a setting that could not take effect. Applying custom names
+there would relocate existing migrations, which contradicts the premise
+of this change, so the settings list is limited to dotFolder and custom
+and the UI explains why.
+
+Tests: 24 cases, including red-light verification that t
+
+**File**: `.agents/notes/implemented/feature/2026-11-30-外置目录名可自定义.md` (modified, +16/-3)
 ```diff
-@@ -392,7 +392,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 103;
-+				CURRENT_PROJECT_VERSION = 115;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_TEAM = MQ7XG7WM3F;
- 				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
-@@ -409,7 +409,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 12.0;
--				MARKETING_VERSION = 2.4.0;
-+				MARKETING_VERSION = 2.4.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.shimoko.AppPorts;
- 				PRODUCT_NAME = "$(TARGET_NAME)";
- 				PROVISIONING_PROFILE_SPECIFIER = "";
-@@ -429,7 +429,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 103;
-+				CURRENT_PROJECT_VERSION = 115;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_TEAM = MQ7XG7WM3F;
- 				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
-@@ -446,7 +446,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 12.0;
--				MARKETING_VERSION = 2.4.0;
-+				MARKETING_VERSION = 2.4.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.shimoko.AppPorts;
- 				PRODUCT_NAME = "$(TARGET_NAME)";
- 				PROVISIONING_PROFILE_SPECIFIER = "";
+@@ -33,6 +33,12 @@ Status: implemented
+ 
+ `learnDirectoryName` 只接受位于 `externalRoot` 之下、且通过 `isValidName` 的第一段路径，避免把无关路径学进历史。
+ 
++候选目录必须**解析软链后仍位于 `externalRoot` 之内**。`fileExists` 会跟随软链，若分类目录被换成指向内置盘或另一卷的软链，仅凭存在性判断就会选中它，新迁移会被写到用户所选存储之外。`directoryExists` 因此对候选路径与根目录都做 `resolvingSymlinksInPath()` 后比较。
++
++只有 `.dotFolder` 与 `.custom` 支持自定义目录名（`customizableTypes`）。其余类型的路径在 `~/Library` 之下，迁移后按 `Library` 相对结构平铺到 `<externalRoot>/<相对路径>`，分类目录名由该结构本身决定——对这些类型应用自定义名会让既有迁移整体错位，因此设置页只列出真正生效的两个类型。
++
++`resetAll()` 与 `reset(_:)` 行为一致：清空自定义之前先把每个生效中的名字记进历史。否则已按旧名迁移、但本地软链暂时缺失的目录会失去回退候选，再也不会被识别为「待接回」。
++
+ `DataDirType.defaultExternalDirectoryName` 返回 `rawValue`，因此未配置的用户行为与改动前完全一致。
+ 
+ 实现细节：`needsNormalization` 会拿 `suggestedDestinationPath` 与真实软链目标比较，所以回退逻辑必须发生在 `suggestedDestinationPath` 内部，而不是在显示层；否则「待规范」判定仍会误报。
+@@ -47,6 +53,10 @@ Status: implemented
+ 
+ **改名为 `工具目录` 之外的空格风格（如 `Tool Directories`）。** 用户要求优先保证兼容性，选了无空格、PascalCase 风格作为默认英文名，同时允许用户输入带空格的合法名字。
+ 
++**把所有 12 个类型都做成可配置。** 第一版设置页对 `DataDirType.allCases` 全量开放，但 `applicationSupport`、`preferences`、`containers` 等 10 个类型迁移到 `<externalRoot>/<Library 相对路径>`，分类目录名由该结构决定，输入框改了也不生效。可选做法是让这些类型也读配置名，但那会把既有迁移路径整体挪位，直接违背「改名不影响现存迁移」的前提，因此改为只暴露 `.dotFolder` 与 `.custom`，并在界面上说明其余类型由 `~/Library` 相对结构决定。
++
++**目录名候选只按存在性判断。** 曾如此实现，直到评审指出：分类目录若是逃出 `externalRoot` 的软链，`fileExists` 会跟随它并接受为有效候选，后续迁移写到用户所选存储之外。改为解析软链后校验边界，代价是每次候选判断多一次 `resolvingSymlinksInPath()`。
++
+ ## Consequences
+ 
+ 收益：目录名可配置且与界面语言解耦；改名、清空配置、从旧版本升级都不会打断既有迁移；未配置用户零感知。
+@@ -60,17 +70,20 @@ Status: implemented
+ 
+ ## Testing
+ 
+-`AppPortsTests/ExternalDirectoryNamingTests.swift`（20 个用例）覆盖：
++`AppPortsTests/ExternalDirectoryNamingTests.swift`（24 个用例）覆盖：
+ 
+ - 默认值与 `rawValue` 一致、未配置时解析结果等于默认名（存量行为不变）；
+ - **`renamingTwiceKeepsExistingDirectory`**：`tools` 迁移后再改 `tools222`，解析仍回到 `tools`（本次缺陷的回归守卫）；
+ - 历史记录、去重、排序、容量上限；
+ - 新目录就位后配置名优先于历史；
+ - `resetFallsBackThroughHistory`：清空自定义也不失联；
+ - `learnsFromExistingDestination` / `doesNotLearnOutsideRoot` / `learningIsIdempotent`：自愈与边界；
+-- 非法名拒绝（`/`、`:`、`.`、`..`、点开头、首尾空白、换行），空串与全空白表示清除。
++- 非法名拒绝（`/`、`:`、`.`、`..`、点开头、首尾空白、换行），空串与全空白表示清除；
++- 评审反馈回归：`rejectsSymlinkEscapingRoot` / `acceptsSymlinkInsideRoot`（候选软链的边界校验）、`resetAllRecordsHistory`（全局重置保留回退候选）、`onlyDotFolderAndCustomAreCustomizable`（设置项与实际生效范围一致）。
++
++其中前两条边界测试做过红灯验证：临时移除 `directoryExists` 的边界校验后 `rejectsSymlinkEscapingRoot` 确实失败；临时移除 `resetAll` 的历史记录后 `resetAllRecordsHistory` 确实失败。两者都不是恒真断言。
+ 
+-本地化：新增 7 条 key，22 种语言全量补齐，`LocalizationAuditTests` 通过；字符串目录为纯插入（952 行新增、0 行删除），未重排既有条目。
++本地化：新增 8 条 key，22 种语言全量补齐，`LocalizationAuditTests` 通过；字符串目录为纯插入（1088 行新增、0 行删除），未重排既有条目。
+ 
+ 真机验证：清空 `overrides` 与 `history` 后启动应用，历史被 `learnDirectoryName` 自动补回 `工具目录 → [tools]`，三条软链（`.gradle`/`.bun`/`whisper`）恢复为正常状态。
+ 
 ```
 
----
-
-### Incident Patch 2: `5817ef40` (2026-11-28)
-**Commit Message**: feat(ui): 统一主页面顶栏与设置入口并修复数据页切换卡顿与漏算
-
-- 一级导航重排为「应用迁移 → 应用数据 → 工具目录 → 目录迁移」并补全 22 种语言本地化条目
-- 统一 4 个主页面的方案 4 无重复标题顶栏与纯白胶囊搜索框（支持 ⌘F 快捷键），将「排除外盘应用索引」移至设置页并移除顶栏眼睛图标
-- 通过 EquatableAppsPage 隔离、DataDirsView 子页面保活与异步读取设置日志大小消除页面切换卡顿
-- 在 DataDirsView 中以 @State isVisible 同步活跃态并拆分 completed/inFlight 批量测算集合，彻底修复切回「应用数据」时跳过全列表大小统计与已迁移置顶的问题
-- 去掉工具目录与「应用数据」右侧双层灰底套娃，统一控件高度与圆点分隔统计行
-- 附带非平凡决策记录 .agents/notes/implemented/bug-fix/2026-11-28-界面切换与原生控件交互加固.md
-
-**File**: `.agents/notes/implemented/bug-fix/2026-11-28-界面切换与原生控件交互加固.md` (added, +49/-0)
+**File**: `AppPorts/Localizable.xcstrings` (modified, +136/-0)
 ```diff
-@@ -0,0 +1,49 @@
-+# Agent Note: 界面切换性能、原生弹窗与进程级悬浮滚动条加固
-+
-+Status: implemented
-+
-+## Problem
-+
-+在 macOS 27.2.1 实机界面验证中，主界面存在四类跨模块交互与渲染问题：
-+
-+1. **标签切换卡顿约 1 秒**：`MigrationTaskCenter.activeJob(overlappingSubject:)` 与 `activeJob(overlappingAllPaths:)` 在检查是否存在未完成任务前先对所有输入 URL 调用 `resolvingSymlinksInPath()`，导致空闲状态下每次列表重绘在主线程执行大量系统调用；`ContentView` 在切离「应用迁移」页时仍重建并 diff 上百行 `AppRowView`；`DataDirsView` 在「应用数据」与「工具目录」之间切换时销毁并重建 `HSplitView` 及 `AppDataDirectoryBrowser`；`AppStoreSettingsView` 初始化与刷新时在主线程同步读取 `AppLogger.shared.getLogSizeString()`。
-+2. **切回「应用数据」后列表批量测算被静默跳过**：项目部署目标为 macOS 12.0，使用的单参数 `.onChange(of: activeTabKey)` 闭包捕获的是上一帧渲染的 `self.isActive`（从其他页面切回时仍为 `false`），导致 `reloadCurrentTab` 与 `scanAppListSizes` 的 `guard isActive` 直接提前返回；同时 `lastBatchSizedAppIDs` 在任务启动前即写入全集，任务因切页或忙碌中断后再次进入仍误判已测算完成，结果只有手工点选特定应用时才会显示该应用的数据大小。
-+3. **「显示」与「筛选」弹出面板重复点击卡死**：在 macOS 上结合 `.buttonStyle(.bordered)` 使用 SwiftUI `.popover`，连续点击同一触发按钮打开/关闭弹窗时追踪态会卡死，第二次点击无法再次弹出或响应异常。
-+4. **外接鼠标触发常驻粗灰滚动条**：当系统设置未显式覆写 `AppleShowScrollBars`（默认自动）且接入外接鼠标时，AppKit 为所有 `ListCoreScrollView` 与 `HostingScrollView` 分配常驻 `legacy` 灰色滚动槽与滑块，在 `12pt` 纯白圆角卡片边缘形成突兀切割，并压缩列表可用宽度。
-+
-+## Decision
-+
-+1. **主线程与标签切换开销收敛**：
-+   - `MigrationTaskCenter.activeJob(overlappingSubject:)` 与 `activeJob(overlappingAllPaths:)` 先筛选 `!$0.status.isFinished && (includeObserved || $0.supportsExecutionControls)` 的候选任务，候选为空时直接返回 `nil`，跳过路径正规化与符号链接解析。
-+   - `ContentView` 通过 `EquatableAppsPage`（`.equatable()`）包裹「应用迁移」双栏视图；`DataDirsView` 与 `CustomDirsView` 对已访问页面通过 `AppPageVisibility` 保持挂载并隐藏非当前页，避免切换重建 `HSplitView` 与目录树；`AppStoreSettingsView` 通过 `Task.detached` 异步读取日志大小并在视图退出时取消。
-+2. **活跃状态同步与分批测算完成集隔离**：
-+   - `DataDirsView` 参照 `CustomDirsView` 模式维护 `@State private var isVisible: Bool`（初始化为 `isActive`），在 `.onAppear`、`.onDisappear` 与 `.onChange(of: activeTabKey)` 中第一时间同步为最新值；所有命令式守卫（`refreshOperationRecords`、`reloadCurrentTab`、`scanAppListSizes`、`scanDotFolders`、`scanLibraryDirs` 及通知/弹窗回调）改读 `isVisible`，声明式的 `activeTabKey` 与 `AppPageVisibility` 保持读取 `isActive`。
-+   - 将 `lastBatchSizedAppIDs` 拆分为 `completedBatchSizedAppIDs` 与 `inFlightBatchSizedAppIDs`：`scanAppListSizes` 仅在实际启动后记录 `inFlightBatchSizedAppIDs`，仅当整批测算未取消地收尾时才写入 `completedBatchSizedAppIDs`；取消或权限未就绪时即时清空进行中状态并记录日志。
-+3. **以受控 `AppPopoverButton` 替代系统 `.popover`**：
-+   - 新增 `AppPorts/Views/Components/AppPopoverButton.swift`，用 `.buttonStyle(.plain)` 按钮搭配 `AppPopoverController` 直接管理 `NSPopover` 与 `NSHostingController` 生命周期，并在 `popoverWillClose` 捕获来自锚点按钮的左键按下事件，在 `leftMouseUp` 前抑制锚点二次重开。
-+4. **进程内存域启用悬浮细滚动条**：
-+   - `MainWindowAppearance` 新增 `applyOverlayScrollbarsIfAutomatic(defaults:targetVolatileDomain:appliesInTests:)` 与 `overlayScrollBarOverride(for:)`，并在 `AppPortsEntryPoint.main()` 调用 `AppMoverApp.main()` 之前执行。
-+   - 仅当当前系统读取值为 `nil` 或 `"Automatic"` 时，仅在当前进程的 `UserDefaults.argumentDomain` 写入 `"AppleShowScrollBars": "WhenScrolling"`；若用户明确设置为 `"Always"` 则保持尊重系统设置，测试默认通过 `isRunningTests` 跳过以避免污染测试进程外观传播。
-+
-+## Alternatives considered
-+
-+1. **逐个视图配置 `NSScrollView.scrollerStyle = .overlay` 或 `hasVerticalScroller = false`**
-+   - 最强理由：改动范围局限在单个滚动视图，不依赖全局键。
-+   - 放弃原因：在 macOS 27.2.1 实测确认，SwiftUI 管理的 `ListCoreScrollView` 在下一次状态更新或重排后会主动将 `scrollerStyle` 与 `hasVerticalScroller` 重置回 `.legacy`，无法持久生效。
-+2. **使用 `UserDefaults.standard.set("WhenScrolling", forKey: "AppleShowScrollBars")` 持久化写入应用偏好**
-+   - 最强理由：实现只有一行，无需处理进程域。
-+   - 放弃原因：会将覆写键永久写入 `com.shimoko.AppPorts.plist`，后续即使用户在系统设置中切换为「始终显示」也无法自动恢复跟随；改用 `UserDefaults.argumentDomain` 仅在当前进程内存生效且不落盘。
-+3. **继续保留 SwiftUI `.popover` 与 `.buttonStyle(.bordered)` 组合，仅改按钮内边距**
-+   - 最强理由：无需引入 `NSViewRepresentable` 桥接层。
-+   - 放弃原因：追踪态卡死源于 macOS SwiftUI `.popover` 与边框按钮的交互锁死，改用 `AppPopoverButton` 直接托管 `NSPopover` 才能彻底消除重复点击无响应。
-+4. **改用 macOS 14+ 双参数 `onChange` 或仅在 `scanAppListSizes` 取消防重跳过**
-+   - 最强理由：若改用双参数 `onChange` 可直接获得最新闭包环境，无需单独维护 `@State private var isVisible`。
-+   - 放弃原因：工程 `MACOSX_DEPLOYMENT_TARGET` 为 `12.0`，必须兼容 macOS 12–13 的单参数 `onChange` 语义，同步 `@State private var isVisible` 是与 `CustomDirsView` 一致且满足最低系统版本的方案。
-+
-+## Consequences
-+
-+- 从任意主标签切回「应用数据」时，`reloadCurrentTab` 与全列表大小批量测算可稳定触发并在完成后更新已迁移应用置顶状态。
-+- 「筛选」与「显示」按钮重复点击、点击外侧收起后再点击都能稳定响应。
-+- 外接鼠标在默认系统设置下，列表内容铺满 `12pt` 纯白卡片且仅在滚动时浮现悬浮细滚动条；测试进程保持与宿主隔离，`MainWindowAppearanceTests` 不再受进程全局参数域变更干扰。
-+- **维护约束**：`DataDirsView` 中所有声明式修饰符继续使用 `isActive`，所有事件/扫描守卫必须使用 `isVisible`；后续新建 `AppPopoverButton` 须保持内部触发按钮使用 `.plain` 样式。
-+- **已验证测试与构建**：`ProgressOverlayTests`、`MigrationTaskCenterTests`、`MainWindowAppearanceTests`、`LocalizationAuditTests` 与 Release 签名构建（`2.4.1 (115)`）全部通过。
-```
-
-**File**: `AppPorts/ContentView.swift` (modified, +394/-185)
-```diff
-@@ -46,7 +46,10 @@ struct ContentView: View {
-     @State private var hasRestoredSizeCache = false
-     
-     @State private var searchText: String = ""
--    @FocusState private var isAppSearchFocused: Bool
-+    private enum ToolbarSearchTarget: Hashable {
-+        case apps, appDirs, toolDirs, customDirs
-+    }
-+    @FocusState private var focusedToolbarSearch: ToolbarSearchTarget?
-     @State private var appConnectionFilter: AppConnectionFilter = .all
- 
-     enum AppConnectionFilter: CaseIterable {
-@@ -163,11 +166,17 @@ struct ContentView: View {
-     @State private var hasOpenedCustomDirs = false
-     @State private var operationTab: MainTab?
-     @State private var operationDataTab: DataDirsView.DataTab?
--    @State private var selectedDataDirsTab: DataDirsView.DataTab = .toolDirs
-+    @State private var selectedDataDirsTab: DataDirsView.DataTab = .appDirs
-     @State private var selectedDataDirsApp: AppItem? = nil
-     @State private var isDataDirsScanning = false
-     @State private var dataDirsRefreshTrigger = 0
-     @State private var customDirsRefreshTrigger = 0
-+    @State private var customDirsAddTrigger = 0
-+    @State private var toolDirsSearchText = ""
-+    @State private var appDataSearchText = ""
-+    @State private var isAppDataBatchSizing = false
-+    @AppStorage("appDataAppListSortMode") private var appDataAppListSortModeRaw = AppDataAppListSortMode.size.rawValue
-+    @State private var customDirsSearchText = ""
-     @State private var isCustomDirsScanning = false
-     @AppStorage(MigrationPreferences.classicDataMigrationKey) private var classicDataMigrationEnabled = false
- 
-@@ -461,7 +470,11 @@ struct ContentView: View {
-         .overlay {
-             if let job = migrationTasks.detail {
-                 ZStack {
--                    Color.black.opacity(0.25).ignoresSafeArea()
-+                    Color.black.opacity(0.25)
-+                        .ignoresSafeArea()
-+                        .onTapGesture {
-+                            migrationTasks.detailID = nil
-+                        }
-                     MigrationTaskDetail(job: job)
-                 }
-                 .zIndex(10)
-@@ -474,25 +487,15 @@ struct ContentView: View {
-                     Color.black.opacity(0.3)
-                         .ignoresSafeArea()
- 
--                    VStack(spacing: 10) {
--                        // Batch counter belongs outside the stage view: it is the
--                        // only number that spans several applications.
--                        if progressTotal > 1 {
--                            Text(String(format: "应用 %lld / %lld".localized,
--                                        Int64(progressCurrent), Int64(progressTotal)))
--                                .font(.system(size: 12, weight: .medium))
--                                .foregroundStyle(.secondary)
--                        }
--                        ProgressOverlay(
--                            title: progressTitle,
--                            current: progressCurrent,
--                            total: progressTotal,
--                            appName: progressAppName,
--                            copiedBytes: 0,
--                            totalBytes: 0,
--                            currentFile: ""
--                        )
--                    }
-+                    ProgressOverlay(
-+                        title: progressTitle,
-+                        current: progressCurrent,
-+                        total: progressTotal,
-+                        appName: progressAppName,
-+                        copiedBytes: 0,
-+                        totalBytes: 0,
-+                        currentFile: ""
-+                    )
-                 }
-             }
-         }
-@@ -780,36 +783,36 @@ struct ContentView: View {
- 
-     private var mainPageContent: some View {
-         VStack(spacing: 0) {
--            if mainTab == .apps {
--                appListToolbar
-+            if mainTab != .tasks && mainTab != .settings {
-+                unifiedPageToolbar
-                     .disabled(operationState.blocksInteraction)
--                    .padding(.horizontal, 12)
--                    .padding(.vertical, 8)
--            }
--            if mainTab == .dataDirs, selectedDataDirsTab == .appDirs,
--               selectedDataDirsApp?.isResigned == true {
--                HStack {
--                    Spacer()
--                    dataDirsToolbarControls
--                        .disabled(operationState.blocksInteraction)
--                }
--                .padding(.horizontal, 12)
--                .padding(.vertical, 8)
-             }
- 
-             if operationState.blocksInteraction, let operationTab,
-                mainTab != operationTab || (mainTab == .dataDirs && selectedDataDirsTab != operationDataTab) {
--                HStack {
-+                HStack(spacing: 10) {
-+                    Image(systemName: "arrow.triangle.2.circlepath")
-+                        .foregroundStyle(Color.accentColor)
-                   
-```
-
-**File**: `AppPorts/Localizable.xcstrings` (modified, +137/-0)
-```diff
-@@ -66108,6 +66108,143 @@
-         }
-       }
-     },
-+    "应用迁移" : {
-+      "extractionState" : "manual",
+@@ -1,6 +1,142 @@
+ {
+   "sourceLanguage" : "zh-Hans",
+   "strings" : {
++    "其余类型按 ~/Library 的相对结构存放，目录名由该结构决定，不支持自定义。" : {
 +      "localizations" : {
 +        "ar" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "ترحيل التطبيقات"
++            "value" : "تُخزَّن الأنواع الأخرى وفق بنيتها النسبية إلى ‎~/Library، لذا تُحدَّد أسماء مجلداتها بهذه البنية ولا يمكن تخصيصها."
 +          }
 +        },
 +        "br" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "⠠⠁⠏⠏ ⠠⠍⠊⠛⠗⠁⠞⠊⠕⠝"
++            "value" : "⠠⠕⠞⠓⠑⠗ ⠠⠞⠽⠏⠑⠎ ⠠⠉⠁⠝⠝⠕⠞ ⠠⠃⠑ ⠠⠉⠥⠎⠞⠕⠍⠊⠵⠑⠙."
 +          }
 +        },
 +        "de" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "App-Migration"
++            "value" : "Andere Typen werden gemäß ihrer relativen Struktur zu ~/Library abgelegt; ihre Ordnernamen ergeben sich aus dieser Struktur und sind nicht anpassbar."
 +          }
 +        },
 +        "en" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "App Migration"
++            "value" : "Other types are stored following their ~/Library relative structure, so their folder names are determined by that structure and cannot be customized."
 +          }
 +        },
 +        "eo" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "Aplikaĵa migrado"
++            "value" : "Aliaj tipoj estas konservataj laŭ sia strukturo relative al ~/Library, do iliaj dosierujnomoj estas difinitaj de tiu strukturo kaj ne adapteblas."
 +          }
 +        },
 +        "es" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "Migración de apps"
++            "value" : "Los demás tipos se guardan según su estructura relativa a ~/Library, por lo que sus nombres de carpeta los determina esa estructura y no se pueden personalizar."
 +          }
 +        },
 +        "fr" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "Migration d’applications"
++            "value" : "Les autres types sont stockés selon leur structure relative à ~/Library : leurs noms de dossier dépendent de cette structure et ne sont pas personnalisables."
 +          }
 +        },
 +        "hi" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "ऐप माइग्रेशन"
++            "value" : "अन्य प्रकार अपनी ~/Library सापेक्ष संरचना के अनुसार संग्रहीत होते हैं, इसलिए उनके फ़ोल्डर नाम उसी संरचना से तय होते हैं और अनुकूलित नहीं किए जा सकते।"
 +          }
 +        },
 +        "id" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "Migrasi Aplikasi"
++            "value" : "Jenis lain disimpan mengikuti struktur relatif terhadap ~/Library, sehingga nama foldernya ditentukan oleh struktur tersebut dan tidak dapat disesuaikan."
 +          }
 +        },
 +        "it" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "Migrazione di app"
++            "value" : "Gli altri tipi vengono archiviati secondo la struttura relativa a ~/Library, quindi i nomi delle cartelle sono determinati da quella struttura e non sono personalizzabili."
 +          }
 +        },
 +        "ja" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "アプリ移行"
++            "value" : "その他の種類は ~/Library からの相対構造で保存されるため、フォルダ名はその構造で決まり、カスタマイズできません。"
 +          }
 +        },
 +        "ko" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "앱 마이그레이션"
++            "value" : "그 밖의 유형은 ~/Library 기준 상대 구조로 저장되므로 폴더 이름이 해당 구조로 정해지며 사용자 지정할 수 없습니다."
 +          }
 +        },
 +        "nl" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "App-migratie"
++            "value" : "Overige typen worden opgeslagen volgens hun structuur ten opzichte van ~/Library; hun mapnamen worden door die structuur bepaald en zijn niet aanpasbaar."
 +          }
 +        },
 +        "pl" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "Migracja aplikacji"
++            "value" : "Pozostałe typy są przechowywane zgodnie ze swoją strukturą względem ~/Library, więc nazwy ich folderów wynikają z tej struktury i nie można ich dostosować."
 +          }
 +        },
 +        "pt" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "Migração de aplicativos"
++            "value" : "Os demais tipos são armazenados conforme a estrutura relativa a ~/Library, então seus nomes de pasta são definidos por essa estrutura e não podem ser personalizados."
 +          }
 +        },
 +        "ru" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "Миграция приложений"
++            "value" : "Остальные типы хранятся по своей структуре относительно ~/Library, поэтому имена их папок определяются этой структурой и не настраиваются."
 +          }
 +        },
 +        "th" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "การย้ายแอป"
++            "value" : "ประเภทอื่นจัดเก็บตามโครงสร้างสัมพัทธ์กับ ~/Library ชื่อโฟลเดอร์จึงถูกกำหนดโดยโครงสร้างนั้นและปรับแต่งไม่ได้"
 +          }
 +        },
 +        "tr" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "Uygulama Taşıma"
++            "value" : "Diğer türler ~/Library göreli yapısına göre saklanır; klasör adları bu yapı tarafından belirlenir ve özelleştirilemez."
 +          }
 +        },
 +        "vi" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "Di chuyển ứng dụng"
++  
+```
+
+**File**: `AppPorts/Models/ExternalDirectoryNaming.swift` (modified, +51/-4)
+```diff
+@@ -81,14 +81,22 @@ enum ExternalDirectoryNaming {
+     /// 已存在的目录，返回第一个命中的名字；一个都不存在时返回配置名（用于新建）。
+     /// 这样无论用户改过几次名字，只要旧目录还在，既有迁移关系就不会被打断。
+     ///
++    /// 候选目录必须**解析软链后仍位于 `externalRoot` 之内**：分类目录若被换成指向
++    /// 内置盘或另一卷的软链，跟随它会让新迁移写到用户所选存储之外。
++    ///
+     /// 传 `nil` 时只返回配置值（用于设置界面展示，不做磁盘探测）。
+     static func directoryName(for type: DataDirType, externalRoot: URL? = nil) -> String {
+         let configured = configuredName(for: type) ?? type.defaultExternalDirectoryName
+         guard let externalRoot else { return configured }
+ 
+         let fileManager = FileManager.default
++        let resolvedRoot = externalRoot.resolvingSymlinksInPath()
+         for candidate in candidateNames(for: type, configured: configured)
+-        where directoryExists(at: externalRoot.appendingPathComponent(candidate), fileManager: fileManager) {
++        where directoryExists(
++            at: externalRoot.appendingPathComponent(candidate),
++            within: resolvedRoot,
++            fileManager: fileManager
++        ) {
+             return candidate
+         }
+         return configured
+@@ -203,7 +211,19 @@ enum ExternalDirectoryNaming {
+         setDirectoryName(nil, for: type)
+     }
+ 
++    /// 恢复全部类型的默认目录名。
++    ///
++    /// 与 `reset(_:)` 一致：清空自定义之前先把当前生效的名字记进历史。
++    /// 否则已按旧名字迁移、但本地软链暂时缺失的目录会失去回退候选，
++    /// 下次扫描不再探测 `externalRoot/<旧名>`，该副本就再也不会被识别为「待接回」。
+     static func resetAll() {
++        for (rawValue, name) in overrides() {
++            guard let type = DataDirType(rawValue: rawValue) else { continue }
++            let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
++            if trimmed != type.defaultExternalDirectoryName, isValidName(trimmed) {
++                rememberName(trimmed, for: type)
++            }
++        }
+         UserDefaults.standard.removeObject(forKey: overridesKey)
+     }
+ 
+@@ -243,11 +263,38 @@ enum ExternalDirectoryNaming {
+ 
+     // MARK: - 私有
+ 
+-    private static func directoryExists(at url: URL, fileManager: FileManager) -> Bool {
++    /// 候选目录是否存在，且解析软链后仍位于 `root` 之内。
++    ///
++    /// `fileExists` 会跟随软链。若分类目录被换成指向内置盘或另一卷的软链，
++    /// 仅凭存在性判断就会选中它，后续新迁移会被写到用户所选存储之外。
++    /// 因此这里对候选路径做一次软链解析，并与已解析的根目录比较。
++    private static func directoryExists(
++        at url: URL,
++        within root: URL,
++        fileManager: FileManager
++    ) -> Bool {
+         var isDirectory: ObjCBool = false
+         let exists = fileManager.fileExists(atPath: url.path, isDirectory: &isDirectory)
+-        if exists { return isDirectory.boolValue }
+         // 外置目录可能是挂载点或软链，`fileExists` 在少数情况下会落空，再看一次软链。
+-        return (try? fileManager.destinationOfSymbolicLink(atPath: url.path)) != nil
++        let isCandidate = exists
++            ? isDirectory.boolValue
++            : (try? fileManager.destinationOfSymbolicLink(atPath: url.path)) != nil
++        guard isCandidate else { return false }
++
++        let resolvedPath = url.resolvingSymlinksInPath().path
++        let rootPath = root.path.hasSuffix("/") ? String(root.path.dropLast()) : root.path
++        return resolvedPath == rootPath || resolvedPath.hasPrefix(rootPath + "/")
++    }
++
++    /// 真正支持自定义目录名的类型。
++    ///
++    /// 只有 `dotFolder` 与 `custom` 的外置路径由本层决定：它们的分类目录就是
++    /// `<externalRoot>/<目录名>/…`。其余类型的路径在 `~/Library` 之下，迁移后按
++    /// `Library` 相对结构平铺到 `<externalRoot>/<相对路径>`，分类目录名由该结构
++    /// 本身决定，自定义名字不会生效也不应生效——改了会让既有迁移整体错位。
++    static let customizableTypes: [DataDirType] = [.dotFolder, .custom]
++
++    static func supportsCustomName(_ type: DataDirType) -> Bool {
++        customizableTypes.contains(type)
+     }
+ }
+```
+
+**File**: `AppPorts/Views/ExternalDirectoryNamingSettingsView.swift` (modified, +14/-6)
+```diff
+@@ -17,14 +17,14 @@ struct ExternalDirectoryNamingSettingsView: View {
+     @State private var savedNotice: String?
+ 
+     private var invalidTypes: [DataDirType] {
+-        DataDirType.allCases.filter { type in
++        ExternalDirectoryNaming.customizableTypes.filter { type in
+             guard let draft = drafts[type] else { return false }
+             return ExternalDirectoryNaming.validationMessage(for: draft) != nil
+         }
+     }
+ 
+     private var hasChanges: Bool {
+-        DataDirType.allCases.contains { type in
++        ExternalDirectoryNaming.customizableTypes.contains { type in
+             let draft = drafts[type] ?? ""
+             return draft != ExternalDirectoryNaming.displayName(for: type)
+         }
+@@ -38,15 +38,23 @@ struct ExternalDirectoryNamingSettingsView: View {
+                     .foregroundStyle(.secondary)
+                     .fixedSize(horizontal: false, vertical: true)
+ 
+-                ForEach(DataDirType.allCases, id: \.self) { type in
++                ForEach(ExternalDirectoryNaming.customizableTypes, id: \.self) { type in
+                     row(for: type)
+                 }
+ 
++                // 其余类型迁移后按 ~/Library 相对结构平铺到外置盘，分类目录名由
++                // 该结构本身决定，自定义不会生效；改了会让既有迁移整体错位，
++                // 因此这里只列出目录名真正由本设置决定的类型。
++                Text("其余类型按 ~/Library 的相对结构存放，目录名由该结构决定，不支持自定义。".localized)
++                    .font(AppSettingsStyle.secondaryFont)
++                    .foregroundStyle(.secondary)
++                    .fixedSize(horizontal: false, vertical: true)
++
+                 HStack(spacing: AppSettingsStyle.rowGap) {
+                     Button("保存".localized) { save() }
+                         .disabled(!hasChanges || !invalidTypes.isEmpty)
+                     Button("恢复默认".localized) { resetAll() }
+-                        .disabled(!DataDirType.allCases.contains { ExternalDirectoryNaming.isCustomized($0) })
++                        .disabled(!ExternalDirectoryNaming.customizableTypes.contains { ExternalDirectoryNaming.isCustomized($0) })
+                     Spacer()
+                     if let savedNotice {
+                         Text(savedNotice)
+@@ -116,15 +124,15 @@ struct ExternalDirectoryNamingSettingsView: View {
+ 
+     private func loadDrafts() {
+         var values: [DataDirType: String] = [:]
+-        for type in DataDirType.allCases {
++        for type in ExternalDirectoryNaming.customizableTypes {
+             values[type] = ExternalDirectoryNaming.displayName(for: type)
+         }
+         drafts = values
+         savedNotice = nil
+     }
+ 
+     private func save() {
+-        for type in DataDirType.allCases {
++        for type in ExternalDirectoryNaming.customizableTypes {
+             guard let draft = drafts[type] else { continue }
+             ExternalDirectoryNaming.setDirectoryName(draft, for: type)
+         }
+```
+
+**File**: `AppPortsTests/ExternalDirectoryNamingTests.swift` (modified, +83/-0)
+```diff
+@@ -331,6 +331,89 @@ struct ExternalDirectoryNamingTests {
+         #expect(ExternalDirectoryNaming.history(for: .dotFolder) == ["tools"])
+     }
+ 
++    // MARK: - 评审反馈回归守卫
++
++    @Test("分类目录是逃出 externalRoot 的软链时不被采纳")
++    func rejectsSymlinkEscapingRoot() throws {
++        clearAllState()
++        defer { clearAllState() }
++
++        let root = try makeTempRoot()
++        let outside = try makeTempRoot()
++        defer { cleanUp(root); cleanUp(outside) }
++
++        // 历史里有 tools，当前配置改成 tools222（盘上不存在）
++        ExternalDirectoryNaming.rememberName("tools", for: .dotFolder)
++        #expect(ExternalDirectoryNaming.setDirectoryName("tools222", for: .dotFolder))
++
++        // root/tools 指向根外目录：解析软链后逃出 externalRoot，必须跳过
++        try FileManager.default.createDirectory(
++            at: outside.appendingPathComponent("escaped"), withIntermediateDirectories: true
++        )
++        try FileManager.default.createSymbolicLink(
++            at: root.appendingPathComponent("tools"),
++            withDestinationURL: outside.appendingPathComponent("escaped")
++        )
++
++        // 跳过后没有可用候选，回落配置名；若未做边界校验则会被 tools 抢先命中
++        #expect(ExternalDirectoryNaming.directoryName(for: .dotFolder, externalRoot: root) == "tools222")
++    }
++
++    @Test("指向根内的软链目录仍然被采纳")
++    func acceptsSymlinkInsideRoot() throws {
++        clearAllState()
++        defer { clearAllState() }
++
++        let root = try makeTempRoot()
++        defer { cleanUp(root) }
++
++        ExternalDirectoryNaming.rememberName("tools", for: .dotFolder)
++        #expect(ExternalDirectoryNaming.setDirectoryName("tools222", for: .dotFolder))
++
++        // root/tools 指向根内的真实目录：解析后仍在 externalRoot 之内，应当命中
++        try FileManager.default.createDirectory(
++            at: root.appendingPathComponent("real-tools"), withIntermediateDirectories: true
++        )
++        try FileManager.default.createSymbolicLink(
++            at: root.appendingPathComponent("tools"),
++            withDestinationURL: root.appendingPathComponent("real-tools")
++        )
++
++        #expect(ExternalDirectoryNaming.directoryName(for: .dotFolder, externalRoot: root) == "tools")
++    }
++
++    @Test("全局恢复默认会先把当前名字记进历史")
++    func resetAllRecordsHistory() throws {
++        clearAllState()
++        defer { clearAllState() }
++
++        let root = try makeTempRoot()
++        defer { cleanUp(root) }
++
++        #expect(ExternalDirectoryNaming.setDirectoryName("tools", for: .dotFolder))
++        try FileManager.default.createDirectory(
++            at: root.appendingPathComponent("tools"), withIntermediateDirectories: true
++        )
++
++        ExternalDirectoryNaming.resetAll()
++
++        // 配置已清空，但历史里保留了 tools，解析仍能找到既有目录
++        #expect(ExternalDirectoryNaming.configuredName(for: .dotFolder) == nil)
++        #expect(ExternalDirectoryNaming.history(for: .dotFolder).contains("tools"))
++        #expect(ExternalDirectoryNaming.directoryName(for: .dotFolder, externalRoot: root) == "tools")
++    }
++
++    @Test("只有 dotFolder 与 custom 支持自定义目录名")
++    func onlyDotFolderAndCustomAreCustomizable() {
++        #expect(ExternalDirectoryNaming.customizableTypes == [.dotFolder, .custom])
++        #expect(ExternalDirectoryNaming.supportsCustomName(.dotFolder))
++        #expect(ExternalDirectoryNaming.supportsCustomName(.custom))
++        // 其余类型路径由 ~/Library 相对结构决定，不应暴露为可配置
++        for type in DataDirType.allCases where type != .dotFolder && type != .custom {
++            #expect(!ExternalDirectoryNaming.supportsCustomName(type), "不应支持: \(type.rawValue)")
++        }
++    }
++
+     private func clearAllState() {
+         ExternalDirectoryNaming.resetAll()
+         ExternalDirectoryNaming.resetHistory()
+```
+
+---
+
+### Incident Patch 2: `f3bdfd40` (2026-11-30)
+**Commit Message**: fix: exclude user custom dirs from slot consolidation and README generation
+
+- Mark CustomDirEntry.dataDirItem with managesExternalSlotDirectory = false and share CustomDirConfig lookup helpers so generic user-chosen directory migrations do not trigger AppPorts_Custom README writes.
+- Skip CustomDirConfig-managed links and referenced bases in ExternalDirectoryConsolidationService so slot consolidation never moves them out from under CustomDirConfig.externalBasePath (preventing destinationConflict).
+- Add regression test covering both paths and update decision note.
+
+**File**: `.agents/notes/implemented/feature/2026-11-30-外置目录名可自定义.md` (modified, +3/-3)
+```diff
+@@ -39,12 +39,12 @@ Status: implemented
+ 
+ - 涵盖外置存储上全部 AppPorts 相关的**第一级目录**：`AppPorts_Tools`、`AppPorts_Shortcuts`、`AppPorts_Custom`、`AppPorts.noindex` 以及已真实存在的 `~/Library` 原生英文一级目录（`Application Support`、`Caches`、`Containers` 等），**绝不写入二级子目录**，也不在空盘提前创建不存在的目录。
+ - 所有模板均包含中英双语说明以及访达隐藏项提示（点开头目录/元数据默认隐藏，按 `Command + Shift + .` 显示）。
+-- 在 `DataDirMover`、`AppDataShortcutService`、`AppSearchExclusionService.prepareLibrary` 写入对应目录，以及 `ContentView` 恢复或选择外部路径时按需写入或升级。
++- 在 `DataDirMover`、`AppDataShortcutService`、`AppSearchExclusionService.prepareLibrary` 写入对应目录，以及 `ContentView` 恢复或选择外部路径时按需写入或升级；来自侧边栏「目录迁移」页由用户自选任意外部基目录的通用自定义迁移（`CustomDirEntry.dataDirItem` 设 `managesExternalSlotDirectory = false` 并校验 `CustomDirConfig`）明确排除在槽位 `README.md` 生成之外，避免误向用户自选目录写入 `AppPorts_Custom` 说明文档。
+ - 内置新旧版本模板的 SHA-256 摘要：升级检测按目录类型（`DirectoryKind`）隔离，仅当现有 `README.md` 为同类型旧版未改动的受管模板且未被其他槽位当前目标认领时才平滑升级为最新版，用户手工改过的文件或软链绝不覆盖；`AppDataShortcutService.repairLegacyDirectory` 与旧目录清理 `removeDirectoryIfOnlyManagedAuxiliaryFiles` 能安全忽略或清理未改动的受管 `README.md` 与 `.DS_Store`，绝不误删用户自建文件。
+ 
+ ### 4. 可选逐项安全归并（`ExternalDirectoryConsolidationService`）
+ 
+-- 设置页保存改名只落盘配置，不自动搬迁数据；设置页异步预检采用 `InspectionToken`（代际序号 + 外置路径 + 槽位目标快照）并取消上一轮未完成扫描任务，确保改名保存或切换磁盘后晚返回的旧扫描结果被严格丢弃；检测到旧目录存在受管项时展示「整理旧目录到新名称…」，经预检确认后提交 `MigrationTaskCenter.shared` 执行：
++- 设置页保存改名只落盘配置，不自动搬迁数据；设置页异步预检采用 `InspectionToken`（代际序号 + 外置路径 + 槽位目标快照）并取消上一轮未完成扫描任务，确保改名保存或切换磁盘后晚返回的旧扫描结果被严格丢弃；`ExternalDirectoryConsolidationService.inspect` 同时排除 `CustomDirConfig` 管理的「目录迁移」条目及其指向的基目录（即使其恰位于 `<externalRoot>/自定义` 下），避免破坏 `CustomDirConfig.externalBasePath` 并诱发 `CustomDirScanner` 报目标冲突；检测到旧目录存在受管项时展示「整理旧目录到新名称…」，经预检确认后提交 `MigrationTaskCenter.shared` 执行：
+   - 快捷方式替身经 `lstat` + SHA-256 校验后迁移至目标目录（真实数据在独立 APFS 卷，无需退出对应应用）；
+   - `.tools` 与 `.custom` 软链逐项复用 `DataDirMover.normalizeManagedLinkAndComplete` 完成事务化搬迁、软链切换与元数据更新；关联应用正在运行或写者检查被占用时自动跳过并在汇总中列明，绝不强杀或整块移动父目录；
+   - 全部完成后仅当旧目录仅剩未改动的受管辅助文件时执行 `rmdir` 清理。
+@@ -76,7 +76,7 @@ Status: implemented
+ ## Testing
+ 
+ - `AppPortsTests/ExternalDirectoryNamingTests`：覆盖 `AppPorts_xxx` 默认名与 `DataDirType.rawValue` 不变、老盘存在旧目录时 `targetDirectoryName` 仍返回新配置名（回归守卫）、多候选匹配与根外软链逃逸拦截、写入目标根目录防逃逸校验（根外软链/悬空软链/指向根自身/普通文件）、不区分大小写卷物理目录身份去重、新旧并存「待接回」全命中、保留名与跨槽位默认/历史/互换重叠拦截、`reset`/`resetAll` 历史保留。
+-- `AppPortsTests/ExternalDirectoryConsolidationTests`：覆盖双语 `README.md` 按需写入与按目录类型隔离升级（含全部第一级目录覆盖、旧版受管模板升级、子目录防写入与用户文件保护）、`removeDirectoryIfOnlyManagedAuxiliaryFiles` 安全 `rmdir`、快捷方式跨旧目录查找与 `relocateShortcuts`、空壳应用子目录清理、仅大小写不同不死循环提示整理、根外软链分类目录拒绝迁移/归并、`InspectionToken` 代际/设置快照失效校验，以及端到端旧目录预检与归并（含软链更新、运行中应用跳过、空旧目录清理与用户文件保留）。
++- `AppPortsTests/ExternalDirectoryConsolidationTests`：覆盖双语 `README.md` 按需写入与按目录类型隔离升级（含全部第一级目录覆盖、旧版受管模板升级、子目录防写入与用户文件保护）、`removeDirectoryIfOnlyManagedAuxiliaryFiles` 安全 `rmdir`、快捷方式跨旧目录查找与 `relocateShortcuts`、空壳应用子目录清理、仅大小写不同不死循环提示整理、根外软链分类目录拒绝迁移/归并、`InspectionToken` 代际/设置快照失效校验、「目录迁移」页条目不写入槽位 `README.md` 且排除在槽位归并之外（保留 `CustomDirScanner` 已链接状态），以及端到端旧目录预检与归并（含软链更新、运行中应用跳过、空旧目录清理与用户文件保留）。
+ - `AppPortsTests/DataDirScannerTests` 与 `AppPortsTests/DataDirMoverTests`：验证旧中文目录与新自定义目录并存时的「已链接」不误报、「待接回」命中，以及搬迁流程写入一级目录 `README.md` 不干扰既有校验。
+ - `AppPortsTests/AppSearchExclusionTests`：验证 `AppPorts.noindex` 写入 `README.md` 后不破坏搜索排除与恢复日志流程。
+ - `AppPortsTests/LocalizationAuditTests`：验证全部 22 种支持语言的键覆盖、非英文占位与占位符一致性。
+```
+
+**File**: `AppPorts/Models/CustomDirModels.swift` (modified, +35/-1)
+```diff
+@@ -80,6 +80,37 @@ struct CustomDirConfig: Identifiable, Codable, Equatable, Sendable {
+     nonisolated var displayName: String {
+         localURL.lastPathComponent
+     }
++
++    nonisolated static let userDefaultsKey = "customDirConfigs"
++
++    nonisolated static func loadSavedConfigs(defaults: UserDefaults = .standard) -> [CustomDirConfig] {
++        guard let data = defaults.data(forKey: userDefaultsKey),
++              let configs = try? JSONDecoder().decode([CustomDirConfig].self, from: data) else {
++            return []
++        }
++        return configs
++    }
++
++    nonisolated static func matchesSavedConfig(
++        localPath: URL,
++        destinationPath: URL? = nil,
++        configs: [CustomDirConfig]? = nil,
++        defaults: UserDefaults = .standard
++    ) -> Bool {
++        let entries = configs ?? loadSavedConfigs(defaults: defaults)
++        let standardizedLocal = localPath.standardizedFileURL.path
++        let standardizedDest = destinationPath?.standardizedFileURL.path
++        return entries.contains { config in
++            if DataPathTopology.relationship(config.localURL.path, standardizedLocal) == .same {
++                return true
++            }
++            if let standardizedDest,
++               DataPathTopology.relationship(config.externalDestinationURL.path, standardizedDest) == .same {
++                return true
++            }
++            return false
++        }
++    }
+ }
+ 
+ enum CustomDirValidationError: LocalizedError, Equatable {
+@@ -372,7 +403,7 @@ struct CustomDirEntry: Identifiable, Equatable, Sendable {
+     }
+ 
+     nonisolated var dataDirItem: DataDirItem {
+-        DataDirItem(
++        var item = DataDirItem(
+             name: name,
+             path: url,
+             type: .custom,
+@@ -384,6 +415,9 @@ struct CustomDirEntry: Identifiable, Equatable, Sendable {
+             isMigratable: status == CustomDirStatus.local,
+             linkedDestination: linkedDestination
+         )
++        // 「目录迁移」允许用户自选任意外部文件夹，不属于 AppPorts_Custom 专属槽位。
++        item.managesExternalSlotDirectory = false
++        return item
+     }
+ }
+ 
+```
+
+**File**: `AppPorts/Models/DataDirItem.swift` (modified, +5/-0)
+```diff
+@@ -466,6 +466,10 @@ struct DataDirItem: Identifiable, Equatable, Sendable {
+     /// 子目录项（用于 UI 递归渲染）
+     var children: [DataDirItem] = []
+ 
++    /// 是否由 AppPorts 专属外置槽位（如 `AppPorts_Tools` / `AppPorts_Custom`）管理目录级 `README.md`。
++    /// 侧边栏「目录迁移」页由用户自选任意外置基目录的通用自定义迁移设为 `false`。
++    var managesExternalSlotDirectory: Bool = true
++
+     /// 是否为叶子节点（无子目录）
+     var isLeaf: Bool { children.isEmpty }
+ 
+@@ -488,6 +492,7 @@ struct DataDirItem: Identifiable, Equatable, Sendable {
+         lhs.weChatSplitMembers == rhs.weChatSplitMembers &&
+         lhs.weChatExpectedMemberCount == rhs.weChatExpectedMemberCount &&
+         lhs.children == rhs.children &&
++        lhs.managesExternalSlotDirectory == rhs.managesExternalSlotDirectory &&
+         lhs.migrationWarning == rhs.migrationWarning &&
+         lhs.requiresMountMigration == rhs.requiresMountMigration
+     }
+```
+
+**File**: `AppPorts/Services/ExternalDirectoryConsolidationService.swift` (modified, +28/-3)
+```diff
+@@ -114,12 +114,14 @@ struct ExternalDirectoryConsolidationService: Sendable {
+     let mountStore: ContainerMountStore
+     let mover: DataDirMover
+     let runningApplicationsProvider: @Sendable () -> [AppRunningState.RunningApplication]
++    let customDirConfigsProvider: (@Sendable () -> [CustomDirConfig])?
+ 
+     init(
+         homeDir: URL = URL(fileURLWithPath: NSHomeDirectory()),
+         mountStore: ContainerMountStore = .shared,
+         mover: DataDirMover? = nil,
+-        runningApplicationsProvider: (@Sendable () -> [AppRunningState.RunningApplication])? = nil
++        runningApplicationsProvider: (@Sendable () -> [AppRunningState.RunningApplication])? = nil,
++        customDirConfigsProvider: (@Sendable () -> [CustomDirConfig])? = nil
+     ) {
+         self.homeDir = homeDir.standardizedFileURL
+         self.mountStore = mountStore
+@@ -129,6 +131,7 @@ struct ExternalDirectoryConsolidationService: Sendable {
+                 AppRunningState.RunningApplication(bundleURL: $0.bundleURL, bundleIdentifier: $0.bundleIdentifier)
+             }
+         }
++        self.customDirConfigsProvider = customDirConfigsProvider
+     }
+ 
+     /// 扫描指定外置根目录下需要归并的旧目录与具体受管条目（只读，不改写任何文件）。
+@@ -151,6 +154,7 @@ struct ExternalDirectoryConsolidationService: Sendable {
+         }
+ 
+         let runningSnapshot = AppRunningState.Snapshot(applications: runningApplicationsProvider())
++        let customConfigs = customDirConfigsProvider?() ?? CustomDirConfig.loadSavedConfigs(defaults: defaults)
+         let shortcutInspection = AppDataShortcutService.inspectLegacyShortcuts(
+             in: root,
+             defaults: defaults,
+@@ -170,8 +174,24 @@ struct ExternalDirectoryConsolidationService: Sendable {
+             }
+             let localURL = URL(fileURLWithPath: record.originalPath).standardizedFileURL
+             let targetDirName = ExternalDirectoryNaming.targetDirectoryName(for: slot, defaults: defaults)
+-            guard let resolvedCurrent = resolveLocalSymlinkTarget(at: localURL, fileManager: fileManager),
+-                  isInsideLegacySlotDirectory(
++            guard let resolvedCurrent = resolveLocalSymlinkTarget(at: localURL, fileManager: fileManager) else {
++                continue
++            }
++            // 侧边栏「目录迁移」页记录借用了 .custom 类型，但其外部基目录由 CustomDirConfig 单独维护；
++            // 不得将其作为 AppPorts_Custom 槽位旧目录搬走，否则会使 CustomDirScanner 报目标冲突。
++            if slot == .custom,
++               CustomDirConfig.matchesSavedConfig(
++                   localPath: localURL,
++                   destinationPath: resolvedCurrent,
++                   configs: customConfigs
++               ) || CustomDirConfig.matchesSavedConfig(
++                   localPath: localURL,
++                   destinationPath: URL(fileURLWithPath: record.destinationPath),
++                   configs: customConfigs
++               ) {
++                continue
++            }
++            guard isInsideLegacySlotDirectory(
+                       destination: resolvedCurrent,
+                       slot: slot,
+                       targetName: targetDirName,
+@@ -260,6 +280,11 @@ struct ExternalDirectoryConsolidationService: Sendable {
+ 
+             for legacyDir in legacyCandidates {
+                 let standardized = legacyDir.standardizedFileURL
++                let referencedByCustomDirConfig = slot == .custom && customConfigs.contains { config in
++                    config.externalBaseURL.path == standardized.path
++                        || ExternalDirectoryNaming.isSamePhysicalDirectory(config.externalBaseURL, standardized)
++                }
++                guard !referencedByCustomDirConfig else { continue }
+                 if !legacyDirsSet.contains(standardized),
+                    isOnlyAuxiliaryFilesOrEmpty(standardized, fileManager: fileManager) {
+                     emptyLegacyDirsSet.insert(standardized)
+```
+
+**File**: `AppPorts/Services/ExternalDirectoryReadmeService.swift` (modified, +6/-1)
+```diff
+@@ -281,14 +281,19 @@ enum ExternalDirectoryReadmeService {
+     }
+ 
+     /// 解析某个迁移目标所属的「外置存储第一级目录」及其 `DirectoryKind`（绝不落在子目录内）。
++    ///
++    /// 当 `managesSlotDirectory == false`（如侧边栏「目录迁移」页用户自选任意外部基目录）时，
++    /// 不把目标父目录识别为 AppPorts 专属槽位（避免误生成 Conda 等专属说明文档）。
+     static func firstLevelTarget(
+         for type: DataDirType,
+         destination: URL,
+-        localPath: URL? = nil
++        localPath: URL? = nil,
++        managesSlotDirectory: Bool = true
+     ) -> (directory: URL, kind: DirectoryKind)? {
+         let standardizedDest = destination.standardizedFileURL
+ 
+         if let slot = ExternalDirectorySlot.slot(for: type) {
++            guard managesSlotDirectory else { return nil }
+             return (standardizedDest.deletingLastPathComponent(), slot.readmeKind)
+         }
+ 
+```
+
+**File**: `AppPorts/Utils/DataDirMover.swift` (modified, +12/-3)
+```diff
+@@ -203,10 +203,13 @@ actor DataDirMover {
+             transfer.activePath = destination.path
+             try syncDirectory(at: source.deletingLastPathComponent())
+             try store.commitMigration(record: nil, transfer: transfer)
++            let managesSlotReadme = item.managesExternalSlotDirectory
++                && !CustomDirConfig.matchesSavedConfig(localPath: source, destinationPath: destination)
+             if let readmeTarget = ExternalDirectoryReadmeService.firstLevelTarget(
+                 for: item.type,
+                 destination: destination,
+-                localPath: source
++                localPath: source,
++                managesSlotDirectory: managesSlotReadme
+             ) {
+                 ExternalDirectoryReadmeService.ensureReadmeIfNeeded(
+                     in: readmeTarget.directory,
+@@ -573,10 +576,12 @@ actor DataDirMover {
+             try requireIdentity(destination, transfer.destinationIdentity!)
+             try syncDirectory(at: local.deletingLastPathComponent())
+             try store.commitMigration(record: nil, transfer: transfer)
++            let managesSlotReadme = !CustomDirConfig.matchesSavedConfig(localPath: local, destinationPath: destination)
+             if let readmeTarget = ExternalDirectoryReadmeService.firstLevelTarget(
+                 for: type,
+                 destination: destination,
+-                localPath: local
++                localPath: local,
++                managesSlotDirectory: managesSlotReadme
+             ) {
+                 ExternalDirectoryReadmeService.ensureReadmeIfNeeded(
+                     in: readmeTarget.directory,
+@@ -638,9 +643,13 @@ actor DataDirMover {
+         defer { completingPaths.remove(expected.originalPath) }
+         try await cancelPreparation(expected, preserveUnclaimedMaterials: false)
+         let local = URL(fileURLWithPath: expected.originalPath)
+-        let item = DataDirItem(name: local.lastPathComponent, path: local,
++        var item = DataDirItem(name: local.lastPathComponent, path: local,
+             type: DataDirType(rawValue: expected.dataDirType) ?? .custom, priority: .recommended,
+             description: "", associatedAppName: expected.appName, associatedBundleIdentifier: expected.bundleIdentifier)
++        item.managesExternalSlotDirectory = !CustomDirConfig.matchesSavedConfig(
++            localPath: local,
++            destinationPath: URL(fileURLWithPath: expected.destinationPath)
++        )
+         let id: UUID
+         if expected.direction == .restore {
+             id = try await restoreRetainingOriginal(item: item, progressHandler: progressHandler, reusingOperationID: expected.operationID)
+```
+
+**File**: `AppPorts/Views/CustomDirsView.swift` (modified, +2/-4)
+```diff
+@@ -629,7 +629,7 @@ private final class CustomDirLocalOpenPanelDelegate: NSObject, NSOpenSavePanelDe
+ @MainActor
+ final class CustomDirConfigStore: ObservableObject {
+     static let shared = CustomDirConfigStore()
+-    private static let key = "customDirConfigs"
++    private static let key = CustomDirConfig.userDefaultsKey
+     private let defaults: UserDefaults
+     @Published private(set) var configs: [CustomDirConfig]
+ 
+@@ -639,9 +639,7 @@ final class CustomDirConfigStore: ObservableObject {
+     }
+ 
+     private static func load(_ defaults: UserDefaults) -> [CustomDirConfig] {
+-        guard let data = defaults.data(forKey: key),
+-              let configs = try? JSONDecoder().decode([CustomDirConfig].self, from: data) else { return [] }
+-        return configs
++        CustomDirConfig.loadSavedConfigs(defaults: defaults)
+     }
+ 
+     func insert(_ config: CustomDirConfig, homeURL: URL = FileManager.default.homeDirectoryForCurrentUser) throws {
+```
+
+**File**: `AppPortsTests/ExternalDirectoryConsolidationTests.swift` (modified, +76/-0)
+```diff
+@@ -456,4 +456,80 @@ struct ExternalDirectoryConsolidationTests {
+         #expect(ExternalDirectoryNaming.setDirectoryName("Tools_Renamed", for: .tools, defaults: defaults))
+         #expect(!token.isCurrent(generation: 1, externalRootPath: "/Volumes/DiskA", defaults: defaults))
+     }
++
++    @Test("「目录迁移」页自定义记录不写入槽位 README，且从槽位归并中排除以避免目标冲突")
++    func excludesUserCustomDirsFromSlotConsolidationAndReadme() async throws {
++        let ws = try makeWorkspace()
++        defer { cleanUp(ws.root) }
++        let (defaults, suite) = makeDefaults()
++        defer { cleanDefaults(suite) }
++
++        let fm = FileManager.default
++        let mover = DataDirMover(homeDir: ws.home, store: ws.store)
++
++        // 1. 「目录迁移」页迁到普通自选外部基目录，不得生成 Conda/AppPorts_Custom README
++        let userBase = ws.external.appendingPathComponent("UserBackups", isDirectory: true)
++        let photosLocal = ws.home.appendingPathComponent("PhotosBackup", isDirectory: true)
++        try fm.createDirectory(at: userBase, withIntermediateDirectories: true)
++        try fm.createDirectory(at: photosLocal, withIntermediateDirectories: true)
++        try Data("photo".utf8).write(to: photosLocal.appendingPathComponent("img.dat"))
++
++        let photosConfig = CustomDirConfig(localPath: photosLocal.path, externalBasePath: userBase.path)
++        let photosItem = CustomDirPair.pendingMigration(for: photosConfig).local.dataDirItem
++        #expect(!photosItem.managesExternalSlotDirectory)
++        #expect(ExternalDirectoryReadmeService.firstLevelTarget(
++            for: .custom,
++            destination: photosConfig.externalDestinationURL,
++            localPath: photosLocal,
++            managesSlotDirectory: photosItem.managesExternalSlotDirectory
++        ) == nil)
++        _ = try await mover.migrateAndComplete(item: photosItem, to: userBase, progressHandler: nil)
++        #expect(!fm.fileExists(atPath: userBase.appendingPathComponent("README.md").path))
++
++        // 2. 「目录迁移」页若恰好迁到 `<externalRoot>/自定义` 下，槽位归并必须跳过且不破坏 CustomDirScanner 判定
++        let legacyCustomRoot = ws.external.appendingPathComponent("自定义", isDirectory: true)
++        let projectLocal = ws.home.appendingPathComponent("MyProject", isDirectory: true)
++        try fm.createDirectory(at: legacyCustomRoot, withIntermediateDirectories: true)
++        try fm.createDirectory(at: projectLocal, withIntermediateDirectories: true)
++        try Data("proj".utf8).write(to: projectLocal.appendingPathComponent("main.swift"))
++
++        let projectConfig = CustomDirConfig(localPath: projectLocal.path, externalBasePath: legacyCustomRoot.path)
++        let encodedConfigs = try JSONEncoder().encode([photosConfig, projectConfig])
++        defaults.set(encodedConfigs, forKey: CustomDirConfig.userDefaultsKey)
++
++        let projectItem = CustomDirPair.pendingMigration(for: projectConfig).local.dataDirItem
++        _ = try await mover.migrateAndComplete(item: projectItem, to: legacyCustomRoot, progressHandler: nil)
++        #expect(!fm.fileExists(atPath: legacyCustomRoot.appendingPathComponent("README.md").path))
++
++        // 同时在 `<externalRoot>/自定义` 下放一个真正的「应用数据」.custom 槽位目录（模拟 Conda）
++        let condaLocal = ws.home.appendingPathComponent("anaconda3", isDirectory: true)
++        try fm.createDirectory(at: condaLocal, withIntermediateDirectories: true)
++        try Data("conda".utf8).write(to: condaLocal.appendingPathComponent("conda-meta.txt"))
++        let condaItem = DataDirItem(
++            name: "Conda", path: condaLocal, type: .custom,
++            priority: .critical, description: "Conda"
++        )
++        #expect(condaItem.managesExternalSlotDirectory)
++        _ = try await mover.migrateAndComplete(item: condaItem, to: legacyCustomRoot, progressHandler: nil)
++
++        let service = ExternalDirectoryConsolidationService(
++            homeDir: ws.home,
++            mountStore: ws.store,
++            mover: mover,
++            runningApplicationsProvider: { [] }
++        )
++        let plan = await service.inspect(externalRoot: ws.external, defaults: defaults, fileManager: fm)
++        #expect(plan.readyLinks.count == 1)
++        #expect(plan.readyLinks.first?.localPath.lastPathComponent == "anaconda3")
++
++        let report = await service.consolidate(plan: plan, defaults: defaults, fileManager: fm)
++        #expect(report.movedLinksCount == 1)
++        #expect(report.failedItems.isEmpty)
++
++        // Conda 已整理进 AppPorts_Custom，而用户「目录迁移」条目原封不动且 CustomDirScanner 仍判「已链接」
++        #expect(fm.fileExists(atPath: ws.external.appendingPathComponent("AppPorts_Custom/anaconda3/conda-meta.txt").path))
++        #expect(fm.fileExists(atPath: legacyCustomRoot.appendingPathComponent("MyProject/main.swift").path))
++        let scannedPairs = await CustomDirScanner(fileManager: fm).scan(configs: [projectConfig])
++        #expect(scannedPairs.first?.local.status == CustomDirStatus.linked)
++    }
+ }
+```
+
+---
+
+### Incident Patch 3: `42bf0f97` (2026-11-30)
+**Commit Message**: fix: enforce disjoint slot history, reject escaping category symlinks, and discard stale consolidation plans
+
+- Keep ExternalDirectorySlot fallback chains strictly disjoint across current targets, defaults, legacy defaults, and retained history, and isolate README v1 auto-upgrades per DirectoryKind.
+- Validate write-path category directories against selected externalRoot (rejecting root-escaping, self-referencing, dangling symlinks, and regular files) in DataDirsView, DataDirMover, and consolidation.
+- Track generation + externalRoot + slot-target snapshot via InspectionToken and cancel superseded async inspections in ExternalDirectoryNamingSettingsView.
+- Add 22-locale error/validation strings, regression tests (185 XCTest + 23 Swift Testing passed), and update decision note.
+
+**File**: `.agents/notes/implemented/feature/2026-11-30-外置目录名可自定义.md` (modified, +6/-6)
+```diff
+@@ -25,11 +25,11 @@ Status: implemented
+ - `.shortcuts`：默认 `AppPorts_Shortcuts`，兼容旧名 `应用数据目录`（`storageKey = "应用数据目录"`）
+ - `.custom`：默认 `AppPorts_Custom`，兼容旧名 `自定义`（`storageKey = DataDirType.custom.rawValue`）
+ 
+-配置仍保存在 `UserDefaults` 的 `externalDirectoryNameOverrides` 与 `externalDirectoryNameHistory`（每槽位最多 8 条），支持传入 `UserDefaults` 实例以隔离测试。名称校验拒绝空串（空白表示恢复默认）、首尾空白、`/`、`:`、`.`、`..`、`.` 开头、控制字符、超长（> 40）、跨槽位重名，以及系统与保留目录名（`AppPorts.noindex`、`Applications`、`Library` 与 10 个 `~/Library` 标准目录名）。
++配置仍保存在 `UserDefaults` 的 `externalDirectoryNameOverrides` 与 `externalDirectoryNameHistory`（每槽位最多 8 条），支持传入 `UserDefaults` 实例以隔离测试。名称校验拒绝空串（空白表示恢复默认）、首尾空白、`/`、`:`、`.`、`..`、`.` 开头、控制字符、超长（> 40）、跨槽位重名、与其他槽位的默认名/旧中文默认名/历史名重叠（保持各槽位兜底链严格互不相交），以及系统与保留目录名（`AppPorts.noindex`、`Applications`、`Library` 与 10 个 `~/Library` 标准目录名）。
+ 
+ ### 2. 写入目标与旧数据识别分离
+ 
+-- **写入目标（`targetDirectoryName(for:)`）**：直接返回当前配置名（未自定义时为 `AppPorts_xxx`），**绝不回退旧目录**。`DataDirScanner.suggestedDestinationPath`、`DataDirsView.suggestedDestinationPath` 与 `AppDataShortcutService` 新建替身均走写入目标。
++- **写入目标（`targetDirectoryName(for:)`）与防逃逸校验（`isValidCategoryDestination`）**：直接返回当前配置名（未自定义时为 `AppPorts_xxx`），**绝不回退旧目录**。`DataDirScanner.suggestedDestinationPath`、`DataDirsView.suggestedDestinationPath` 与 `AppDataShortcutService` 新建替身均走写入目标；`DataDirsView` 与 `DataDirMover`（传入 `expectedRoot`）及 `ExternalDirectoryConsolidationService` 在迁移与归并写入前均校验目标分类目录解析软链后严格留在所选外置根目录之内，拒绝指向根外或根自身的软链、悬空软链与同名普通文件。
+ - **旧数据识别（`candidateDirectoryNames` / `matchesAnyCandidateDestination` / `findExistingItemPath`）**：候选链为 `当前目标名 → 历史名（新→旧）→ 旧版中文默认名 → 新版默认名`，每个候选父目录均经 `resolvingSymlinksInPath()` 校验仍位于 `externalRoot` 之内（防止软链逃逸），且对物理目录身份（`st_dev` + `st_ino`，`isSamePhysicalDirectory`）去重，避免在不区分大小写 APFS 卷上把仅大小写不同的别名（如 `AppPorts_tools` 与默认 `AppPorts_Tools`）误判为待清理旧目录或误删目标目录：
+   - `DataDirScanner.needsNormalization` 使用 `matchesAnyCandidateDestination`：只要当前软链落在任一合法候选目录下（含不区分大小写卷下的拓扑等价路径）即判「已链接」，不误报「待规范」；
+   - `DataDirScanner.scanKnownDotFolders` 的「待接回」探测使用 `findExistingItemPath`，逐候选目录探测具体子目录，新旧父目录并存时不漏扫；
+@@ -40,11 +40,11 @@ Status: implemented
+ - 涵盖外置存储上全部 AppPorts 相关的**第一级目录**：`AppPorts_Tools`、`AppPorts_Shortcuts`、`AppPorts_Custom`、`AppPorts.noindex` 以及已真实存在的 `~/Library` 原生英文一级目录（`Application Support`、`Caches`、`Containers` 等），**绝不写入二级子目录**，也不在空盘提前创建不存在的目录。
+ - 所有模板均包含中英双语说明以及访达隐藏项提示（点开头目录/元数据默认隐藏，按 `Command + Shift + .` 显示）。
+ - 在 `DataDirMover`、`AppDataShortcutService`、`AppSearchExclusionService.prepareLibrary` 写入对应目录，以及 `ContentView` 恢复或选择外部路径时按需写入或升级。
+-- 内置新旧版本模板的 SHA-256 摘要：仅当现有 `README.md` 为未改动的旧版受管模板时才平滑升级为最新版，用户手工改过的文件或软链绝不覆盖；`AppDataShortcutService.repairLegacyDirectory` 与旧目录清理 `removeDirectoryIfOnlyManagedAuxiliaryFiles` 能安全忽略或清理未改动的受管 `README.md` 与 `.DS_Store`，绝不误删用户自建文件。
++- 内置新旧版本模板的 SHA-256 摘要：升级检测按目录类型（`DirectoryKind`）隔离，仅当现有 `README.md` 为同类型旧版未改动的受管模板且未被其他槽位当前目标认领时才平滑升级为最新版，用户手工改过的文件或软链绝不覆盖；`AppDataShortcutService.repairLegacyDirectory` 与旧目录清理 `removeDirectoryIfOnlyManagedAuxiliaryFiles` 能安全忽略或清理未改动的受管 `README.md` 与 `.DS_Store`，绝不误删用户自建文件。
+ 
+ ### 4. 可选逐项安全归并（`ExternalDirectoryConsolidationService`）
+ 
+-- 设置页保存改名只落盘配置，不自动搬迁数据；检测到旧目录存在受管项时展示「整理旧目录到新名称…」，经预检确认后提交 `MigrationTaskCenter.shared` 执行：
++- 设置页保存改名只落盘配置，不自动搬迁数据；设置页异步预检采用 `InspectionToken`（代际序号 + 外置路径 + 槽位目标快照）并取消上一轮未完成扫描任务，确保改名保存或切换磁盘后晚返回的旧扫描结果被严格丢弃；检测到旧目录存在受管项时展示「整理旧目录到新名称…」，经预检确认后提交 `MigrationTaskCenter.shared` 执行：
+   - 快捷方式替身经 `lstat` + SHA-256 校验后迁移至目标目录（真实数据在独立 APFS 卷，无需退出对应应用）；
+   - `.tools` 与 `.custom` 软链逐项复用 `DataDirMover.normalizeManagedLinkAndComplete` 完成事务化搬迁、软链切换与元数据更新；关联应用正在运行或写者检查被占用时自动跳过并在汇总中列明，绝不强杀或整块移动父目录；
+   - 全部完成后仅当旧目录仅剩未改动的受管辅助文件时执行 `rmdir` 清理。
+@@ -75,8 +75,8 @@ Status: implemented
+ 
+ ## Testing
+ 
+-- `AppPortsTests/ExternalDirectoryNamingTests`：覆盖 `AppPorts_xxx` 默认名与 `DataDirType.rawValue` 不变、老盘存在旧目录时 `targetDirectoryName` 仍返回新配置名（回归守卫）、多候选匹配与根外软链逃逸拦截、不区分大小写卷物理目录身份去重、新旧并存「待接回」全命中、保留名与跨槽位重名校验、`reset`/`resetAll` 历史保留。
+-- `AppPortsTests/ExternalDirectoryConsolidationTests`：覆盖双语 `README.md` 按需写入（含全部第一级目录覆盖、旧版受管模板升级、子目录防写入与用户文件保护）、`removeDirectoryIfOnlyManagedAuxiliaryFiles` 安全 `rmdir`、快捷方式跨旧目录查找与 `relocateShortcuts`、空壳应用子目录清理、仅大小写不同不死循环提示整理，以及端到端旧目录预检与归并（含软链更新、运行中应用跳过、空旧目录清理与用户文件保留）。
++- `AppPortsTests/ExternalDirectoryNamingTests`：覆盖 `AppPorts_xxx` 默认名与 `DataDirType.rawValue` 不变、老盘存在旧目录时 `targetDirectoryName` 仍返回新配置名（回归守卫）、多候选匹配与根外软链逃逸拦截、写入目标根目录防逃逸校验（根外软链/悬空软链/指向根自身/普通文件）、不区分大小写卷物理目录身份去重、新旧并存「待接回」全命中、保留名与跨槽位默认/历史/互换重叠拦截、`reset`/`resetAll` 历史保留。
++- `AppPortsTests/ExternalDirectoryConsolidationTests`：覆盖双语 `README.md` 按需写入与按目录类型隔离升级（含全部第一级目录覆盖、旧版受管模板升级、子目录防写入与用户文件保护）、`removeDirectoryIfOnlyManagedAuxiliaryFiles` 安全 `rmdir`、快捷方式跨旧目录查找与 `relocateShortcuts`、空壳应用子目录清理、仅大小写不同不死循环提示整理、根外软链分类目录拒绝迁移/归并、`InspectionToken` 代际/设置快照失效校验，以及端到端旧目录预检与归并（含软链更新、运行中应用跳过、空旧目录清理与用户文件保留）。
+ - `AppPortsTests/DataDirScannerTests` 与 `AppPortsTests/DataDirMoverTests`：验证旧中文目录与新自定义目录并存时的「已链接」不误报、「待接回」命中，以及搬迁流程写入一级目录 `README.md` 不干扰既有校验。
+ - `AppPortsTests/AppSearchExclusionTests`：验证 `AppPorts.noindex` 写入 `README.md` 后不破坏搜索排除与恢复日志流程。
+ - `AppPortsTests/LocalizationAuditTes
+```
+
+**File**: `AppPorts/Localizable.xcstrings` (modified, +272/-0)
+```diff
+@@ -191813,6 +191813,278 @@
+           }
+         }
+       }
++    },
++    "不能与其他外置目录的默认或历史名称重复。" : {
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "لا يمكن تكرار الاسم الافتراضي أو السابق لمجلد خارجي آخر."
++          }
++        },
++        "br" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "⠠⠉⠁⠝⠝⠕⠞ ⠙⠥⠏⠇⠊⠉⠁⠞⠑ ⠁⠝⠕⠞⠓⠑⠗ ⠋⠕⠇⠙⠑⠗⠄⠎ ⠙⠑⠋⠁⠥⠇⠞ ⠕⠗ ⠏⠁⠎⠞ ⠝⠁⠍⠑."
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Darf keinen Standard- oder früheren Namen eines anderen externen Ordners verwenden."
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Cannot duplicate another external folder's default or historical name."
++          }
++        },
++        "eo" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Ne eblas duobligi la definitivan aŭ antaŭan nomon de alia ekstera dosierujo."
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "No puede coincidir con el nombre predeterminado o anterior de otra carpeta externa."
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Ne peut pas réutiliser le nom par défaut ou précédent d'un autre dossier externe."
++          }
++        },
++        "hi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "किसी अन्य बाहरी फ़ोल्डर के डिफ़ॉल्ट या पिछले नाम की नकल नहीं की जा सकती।"
++          }
++        },
++        "id" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Tidak boleh sama dengan nama default atau riwayat folder eksternal lain."
++          }
++        },
++        "it" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Non può coincidere con il nome predefinito o precedente di un'altra cartella esterna."
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "ほかの外部フォルダの既定名または履歴名と同じ名前は使用できません。"
++          }
++        },
++        "ko" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "다른 외부 폴더의 기본 이름이나 이전 이름과 중복될 수 없습니다."
++          }
++        },
++        "nl" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Mag niet overeenkomen met de standaardnaam of eerdere naam van een andere externe map."
++          }
++        },
++        "pl" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Nie może powielać domyślnej ani wcześniejszej nazwy innego folderu zewnętrznego."
++          }
++        },
++        "pt" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Não pode coincidir com o nome padrão ou anterior de outra pasta externa."
++          }
++        },
++        "ru" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Нельзя использовать имя по умолчанию или прежнее имя другого внешнего каталога."
++          }
++        },
++        "th" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "ไม่สามารถใช้ชื่อซ้ำกับชื่อเริ่มต้นหรือชื่อเดิมของโฟลเดอร์ภายนอกอื่นได้"
++          }
++        },
++        "tr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Başka bir harici klasörün varsayılan veya geçmiş adıyla aynı olamaz."
++          }
++        },
++        "vi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Không được trùng với tên mặc định hoặc tên cũ của thư mục ngoài khác."
 +          }
 +        },
 +        "zh-Hans" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "应用迁移"
++            "value" : "不能与其他外置目录的默认或历史名称重复。"
 +          }
 +        },
 +        "zh-Hant" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "應用程式遷移"
++            "value" : "不能與其他外置目錄的預設或歷史名稱重複。"
 +          }
 +        },
 +        "zh-martian" : {
 +          "stringUnit" : {
 +            "state" : "translated",
-+            "value" : "應詠遷迻"
++            "value" : "不能與其他外置目錄的預設或歷史名稱重複。"
 +          }
 +        }
 +      }
 +    },
-     "应用数据" : {
-       "extractionState" : "manual",
-       "localizations" : {
++    "外置目标目录「%@」指向了所选外置存储之外或不可用，已阻止操作。" : {
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "يشير المجلد الخارجي الهدف «%@» إلى خارج وحدة التخزين الخارجية المحددة أو أنه غير متاح، لذلك تم حظر العملية."
++          }
++        },
++        "br" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "⠠⠞⠁⠗⠛⠑⠞ ⠑⠭⠞⠑⠗⠝⠁⠇ ⠋⠕⠇⠙⠑⠗ \"%@\" ⠏⠕⠊⠝⠞⠎ ⠕⠥⠞⠎⠊⠙⠑ ⠞⠓⠑ ⠎⠑⠇⠑⠉⠞⠑⠙ ⠎⠞⠕⠗⠁⠛⠑ ⠕⠗ ⠊⠎ ⠥⠝⠁⠧⠁⠊⠇⠁⠃⠇⠑
 ```
 
-**File**: `AppPorts/Views/AppStoreSettingsView.swift` (modified, +57/-8)
+**File**: `AppPorts/Models/ExternalDirectoryNaming.swift` (modified, +150/-6)
 ```diff
-@@ -16,19 +16,29 @@ struct AppStoreSettingsView: View {
-     @State private var isRetryingAutoResignCleanup = false
-     @State private var showClassicModeAcknowledgement = false
-     @State private var classicModeAcknowledged = false
--    @State private var logSizeText = AppLogger.shared.getLogSizeString()
-+    @State private var logSizeText = ""
-     @State private var logDirectoryPath = AppLogger.shared.logFileURL.deletingLastPathComponent().path
-     @State private var isUsingCustomLogPath = AppLogger.shared.isUsingCustomLogPath
-+    @State private var logSizeRefreshTask: Task<Void, Never>?
-     @StateObject private var readiness: ReadinessCheckModel
-     @ObservedObject private var operationState = AppOperationState.shared
-     @ObservedObject private var permissionReadiness = PermissionReadiness.shared
-     @ObservedObject private var agentSync: AppLibraryAgentSync
-     @ObservedObject private var appStoreInstall: AppStoreExternalInstallSettings
-+    private let canOpenSearchExclusion: Bool
-+    private let onOpenSearchExclusion: (() -> Void)?
+@@ -182,13 +182,23 @@ enum ExternalDirectoryNaming {
  
--    init(agentSync: AppLibraryAgentSync? = nil, readiness: ReadinessCheckModel? = nil,
--         appStoreInstall: AppStoreExternalInstallSettings? = nil) {
-+    init(
-+        agentSync: AppLibraryAgentSync? = nil,
-+        readiness: ReadinessCheckModel? = nil,
-+        appStoreInstall: AppStoreExternalInstallSettings? = nil,
-+        canOpenSearchExclusion: Bool = false,
-+        onOpenSearchExclusion: (() -> Void)? = nil
-+    ) {
-         self.agentSync = agentSync ?? .shared
-         self.appStoreInstall = appStoreInstall ?? .shared
-+        self.canOpenSearchExclusion = canOpenSearchExclusion
-+        self.onOpenSearchExclusion = onOpenSearchExclusion
-         _readiness = StateObject(wrappedValue: readiness ?? ReadinessCheckModel())
-     }
- 
-@@ -49,7 +59,7 @@ struct AppStoreSettingsView: View {
-         .controlSize(AppSettingsStyle.controlSize)
-         .buttonStyle(.bordered)
-         .frame(maxWidth: .infinity, maxHeight: .infinity)
--        .background(AppSettingsStyle.background)
-+        .background(AppSettingsStyle.canvasBackground)
-         .sheet(isPresented: $showClassicModeAcknowledgement) { classicModeAcknowledgementSheet }
-         .modifier(AppUpdatePresentationDismissal {
-             showClassicModeAcknowledgement = false
-@@ -65,6 +75,10 @@ struct AppStoreSettingsView: View {
-         .onChange(of: externalDrivePath) { _ in refreshAppStoreInstall() }
-         .onChange(of: diskMaintenanceEnabled) { _ in agentSync.selectionDidChange() }
-         .onChange(of: updateGuardianEnabled) { _ in agentSync.selectionDidChange() }
-+        .onDisappear {
-+            logSizeRefreshTask?.cancel()
-+            logSizeRefreshTask = nil
+     /// 返回用于识别既有目录的候选目录名列表（有序去重）：
+     /// `当前目标名 → 历史名（新→旧）→ 旧中文默认名 → 新默认名`。
++    /// 过滤掉与其它槽位当前目标名、默认名或旧中文默认名冲突的异常历史项。
+     static func candidateDirectoryNames(
+         for slot: ExternalDirectorySlot,
+         defaults: UserDefaults = .standard
+     ) -> [String] {
++        var blockedOtherSlotNames: Set<String> = []
++        for other in ExternalDirectorySlot.allCases where other != slot {
++            blockedOtherSlotNames.insert(targetDirectoryName(for: other, defaults: defaults).lowercased())
++            blockedOtherSlotNames.insert(other.defaultName.lowercased())
++            blockedOtherSlotNames.insert(other.legacyDefaultName.lowercased())
 +        }
-     }
- 
-     @ViewBuilder
-@@ -106,6 +120,7 @@ struct AppStoreSettingsView: View {
-                     applicationReadinessSection
-                     classicModeSection
-                     taskCenterSection
-+                    searchExclusionSection
-                 }
-                 .frame(width: columnWidth)
-             }
-@@ -117,15 +132,42 @@ struct AppStoreSettingsView: View {
-                 classicModeSection
-                 logsSection
-                 taskCenterSection
-+                searchExclusionSection
++
+         var result: [String] = [targetDirectoryName(for: slot, defaults: defaults)]
+         for name in history(for: slot, defaults: defaults) where !result.contains(name) {
+-            result.append(name)
++            if !blockedOtherSlotNames.contains(name.lowercased()) {
++                result.append(name)
++            }
+         }
+         for fallback in [slot.legacyDefaultName, slot.defaultName] where !result.contains(fallback) {
+             result.append(fallback)
+@@ -345,9 +355,16 @@ enum ExternalDirectoryNaming {
              }
          }
+ 
+-        // 防止不同槽位指向同一目录，造成数据或替身混杂。
+-        for other in ExternalDirectorySlot.allCases where other != slot {
+-            if targetDirectoryName(for: other, defaults: defaults).caseInsensitiveCompare(nextName) == .orderedSame {
++        // 防止不同槽位指向同一目录，并保持各槽位的候选兜底链严格互不相交。
++        if removing {
++            for other in ExternalDirectorySlot.allCases where other != slot {
++                if targetDirectoryName(for: other, defaults: defaults).caseInsensitiveCompare(nextName) == .orderedSame {
++                    return false
++                }
++            }
++        } else {
++            let blocked = otherSlotClaimedNames(excluding: slot, plannedNames: nil, defaults: defaults)
++            if blocked.contains(nextName.lowercased()) {
+                 return false
+             }
+         }
+@@ -370,7 +387,7 @@ enum ExternalDirectoryNaming {
+         return true
      }
  
-     private var taskCenterSection: some View {
-         AppSettingsSection(title: "任务中心".localized) {
--            Toggle("退出后清理已完成的任务列表".localized, isOn: $clearCompletedTasksOnExit)
--                .toggleStyle(.checkbox)
--                .fixedSize(horizontal: false, vertical: true)
-+            AppSettingsToggle(
-+                title: "退出后清理已完成的任务列表".localized,
-+                detail: "",
-+                isOn: $clearCompletedTasksOnExit
+-    /// 批量更新多个槽位的目录名，支持跨槽位同时调整或互换名称。
++    /// 批量更新多个槽位的目录名，保证目标名与各槽位候选兜底链严格互不相交。
+     @discardableResult
+     static func setDirectoryNames(
+         _ updates: [ExternalDirectorySlot: String?],
+@@ -402,6 +419,14 @@ enum ExternalDirectoryNaming {
+             return false
+         }
+ 
++        for slot in ExternalDirectorySlot.allCases {
++            guard let nextName = effectiveNames[slot] else { return false }
++            let blocked = otherSlotClaimedNames(excluding: slot, plannedNames: effectiveNames, defaults: defaults)
++            if blocked.contains(nextName.lowercased()) {
++                return false
++            }
++        }
++
+         var values = overrides(defaults: defaults)
+         for (slot, entry) in resolved {
+             let previousName = targetDirectoryName(for: slot, defaults: defaults)
+@@ -441,6 +466,8 @@ enum ExternalDirectoryNaming {
+         defaults: UserDefaults = .standard
+     ) {
+         guard isValidName(name), !isReservedName(name) else { return }
++        let blocked = otherSlotClaimedNames(excluding: slot, plannedNames: nil, defaults: defaults)
++        guard !blocked.contains(name.lowercased()) else { return }
+         var all = histories(defaults: defaults)
+         var names = all[slot.storageKey] ?? []
+         names.removeAll { $0 == name }
+@@ -476,7 +503,8 @@ enum ExternalDirectoryNaming {
+         let relative = String(targetPath.dropFirst(rootPath.count + 1))
+         guard let name = relative.split(separator: "/").first.map(String.init),
+               isValidName(name),
+-              !isReservedName(name) else {
++              !isReservedName(name),
++              !otherSlotClaimedNames(excluding: slot, plannedNames: nil, defaults: defaults).contains(name.lowercased()) else {
+             return nil
+         }
+ 
+@@ -574,10 +602,96 @@ enum ExternalDirectoryNaming {
+                     return "不能与其他外置目录使用相同的名称。".localized
+                 }
+             }
++            if otherSlotClaimedNames(excluding: slot, plannedNames: nil, defaults: defaults).contains(effectiveName.lowercased()) {
++                return "不能与其他外置目录的默认或历史名称重复。".localized
++            }
+         }
+         return nil
+     }
+ 
++    // MARK: - 写入目标根目录防逃逸校验
++
++    /// 验证外置分类目录（或其待创建的路径前缀）解析软链后是否严格留在 `externalRoot` 之内，
++    /// 拒绝已存在的根外软链、指向根目录自身的软链、悬空软链与同名普通文件。
++    static func isValidCategoryDestination(
++        _ categoryDirectory: URL,
++        under externalRoot: URL,
++        fileManager: FileManager = .default
++    ) -> Bool {
++        let standardizedRoot = externalRoot.standardizedFileURL
++        let standardizedCategory = categoryDirectory.standardizedFileURL
++        let standardizedRootPrefix = standardizedRoot.path == "/" ? "/" : standardizedRoot.path + "/"
++        guard standardizedCategory.path.hasPrefix(standardizedRootPrefix) else {
++   
+```
+
+**File**: `AppPorts/Services/ExternalDirectoryConsolidationService.swift` (modified, +39/-0)
+```diff
+@@ -9,6 +9,44 @@ import Foundation
+ /// 预检并逐项安全归并外置存储上的旧专属目录（工具目录、快捷方式目录、其他应用数据目录）
+ /// 到当前在设置中配置的目标目录名称。
+ struct ExternalDirectoryConsolidationService: Sendable {
++    struct InspectionToken: Equatable, Sendable {
++        let generation: Int
++        let externalRootPath: String
++        let targetNames: [ExternalDirectorySlot: String]
++
++        static func capture(
++            generation: Int,
++            externalRootPath: String,
++            defaults: UserDefaults = .standard
++        ) -> InspectionToken {
++            var targets: [ExternalDirectorySlot: String] = [:]
++            for slot in ExternalDirectorySlot.allCases {
++                targets[slot] = ExternalDirectoryNaming.targetDirectoryName(for: slot, defaults: defaults)
++            }
++            return InspectionToken(
++                generation: generation,
++                externalRootPath: externalRootPath,
++                targetNames: targets
++            )
++        }
++
++        func isCurrent(
++            generation: Int,
++            externalRootPath: String,
++            defaults: UserDefaults = .standard
++        ) -> Bool {
++            guard self.generation == generation,
++                  self.externalRootPath == externalRootPath else {
++                return false
++            }
++            return self == InspectionToken.capture(
++                generation: generation,
++                externalRootPath: externalRootPath,
++                defaults: defaults
 +            )
 +        }
 +    }
 +
-+    private var searchExclusionSection: some View {
-+        AppSettingsSection(title: "排除外盘应用索引".localized) {
-+            HStack(alignment: .center, spacing: AppSettingsStyle.sectionGap) {
-+                VStack(alignment: .leading, spacing: AppSettingsStyle.relatedGap) {
-+                    Text("避免 Spotlight 同时索引本地入口和外盘应用，导致搜索结果重复。".localized)
-+                        .font(AppSettingsStyle.secondaryFont)
-+                        .foregroundStyle(.secondary)
-+                        .fixedSize(horizontal: false, vertical: true)
-+                    if !canOpenSearchExclusion {
-+                        Text("请先选择外部存储路径".localized)
-+                            .font(AppSettingsStyle.secondaryFont)
-+                            .foregroundStyle(.secondary)
-+                    }
-+                }
-+                .frame(maxWidth: .infinity, alignment: .leading)
-+                Button("检查".localized) {
-+                    onOpenSearchExclusion?()
-+                }
-+                .fixedSize()
-+                .disabled(operationState.isBusy || !canOpenSearchExclusion || onOpenSearchExclusion == nil)
-+            }
-         }
-     }
- 
-@@ -326,9 +368,16 @@ struct AppStoreSe
+     struct LinkCandidate: Identifiable, Equatable, Sendable {
+         let id: String
+         let displayName: String
+@@ -308,6 +346,7 @@ struct ExternalDirectoryConsolidationService: Sendable {
+                     localPath: candidate.localPath,
+                     currentExternalPath: candidate.currentExternalPath,
+                     normalizedExternalPath: candidate.targetExternalPath,
++                    expectedRoot: plan.externalRoot,
+                     progressHandler: progressHandler
+                 )
+                 movedLinksCount += 1
 ```
 
-**File**: `AppPorts/Views/CustomDirsView.swift` (modified, +36/-38)
+**File**: `AppPorts/Services/ExternalDirectoryReadmeService.swift` (modified, +75/-46)
 ```diff
-@@ -37,6 +37,8 @@ enum CustomDirRecoveryEligibility {
- struct CustomDirsView: View {
-     var isActive: Bool = true
-     var refreshTrigger: Int = 0
-+    var addTrigger: Int = 0
-+    @Binding var searchText: String
-     var onScanningChanged: ((Bool) -> Void)? = nil
-     @Environment(\.locale) private var locale
-     @ObservedObject private var operationState = AppOperationState.shared
-@@ -59,15 +61,39 @@ struct CustomDirsView: View {
-     @State private var managedLinks: [ManagedDataLinkRecord] = []
-     private var transferGroups: [DataTransferGroup] { DataTransferGroup.groups(from: retainedTransfers) }
+@@ -34,68 +34,76 @@ enum ExternalDirectoryReadmeService {
+     private static let finderHiddenTipEN =
+         "Tip: Folders or AppPorts metadata files starting with a dot (`.`) are hidden by default in Finder. Press `Command + Shift + .` to show hidden items."
  
-+    init(
-+        isActive: Bool = true,
-+        refreshTrigger: Int = 0,
-+        addTrigger: Int = 0,
-+        searchText: Binding<String> = .constant(""),
-+        onScanningChanged: ((Bool) -> Void)? = nil
-+    ) {
-+        self.isActive = isActive
-+        self.refreshTrigger = refreshTrigger
-+        self.addTrigger = addTrigger
-+        self._searchText = searchText
-+        self.onScanningChanged = onScanningChanged
-+    }
-+
-     /// 目标盘存不住文件所有者时的确认框；没有提示就保持 nil，不打扰用户。
-     @State private var ownershipAdvisoryRequest: WarningSheetRequest?
+-    /// 上一版（不含访达隐藏项提示）的受管模板，保留用于无损识别并平滑升级到最新版模板。
+-    private static let legacyV1Contents: [String] = [
+-        """
+-        # AppPorts 工具目录 / AppPorts Tool Directories
++    /// 上一版（不含访达隐藏项提示）的受管模板，按目录类型隔离以防跨类型互相覆盖升级。
++    private static let legacyV1ContentsByKind: [DirectoryKind: [String]] = [
++        .tools: [
++            """
++            # AppPorts 工具目录 / AppPorts Tool Directories
  
-+    private var filteredPairs: [CustomDirPair] {
-+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-+        guard !query.isEmpty else { return pairs }
-+        return pairs.filter {
-+            $0.config.displayName.localizedCaseInsensitiveContains(query)
-+                || $0.config.localURL.path.localizedCaseInsensitiveContains(query)
-+                || $0.config.externalDestinationURL.path.localizedCaseInsensitiveContains(query)
-+        }
-+    }
-+
-     private var localEntries: [CustomDirEntry] {
--        pairs.map(\.local)
-+        filteredPairs.map(\.local)
-     }
+-        这个目录由 **AppPorts** 自动创建和管理，用于存放从本机主目录迁移到外置存储的命令行与开发工具目录（例如 `.npm`、`~/.gradle`、`.cargo` 等）。
++            这个目录由 **AppPorts** 自动创建和管理，用于存放从本机主目录迁移到外置存储的命令行与开发工具目录（例如 `.npm`、`~/.gradle`、`.cargo` 等）。
  
-     private var externalEntries: [CustomDirEntry] {
--        pairs.map { pair in
-+        filteredPairs.map { pair in
-             var entry = pair.external
-             if pair.local.status == CustomDirStatus.local,
-                CustomDirRecoveryEligibility.isRetainedExternalCopy(config: pair.config, groups: transferGroups) {
-@@ -89,15 +115,6 @@ struct CustomDirsView: View {
-         migrationTasks.activeJob(overlappingSubject: [config.localURL, config.externalDestinationURL])
-     }
+-        - 请勿直接在 Finder 中手动删除、重命名或移动本目录中的子文件夹，否则本机主目录中的软链接会失效。
+-        - 如需将目录迁回本地，或修改此外置目录的名称，请在 **AppPorts** 应用内操作。
++            - 请勿直接在 Finder 中手动删除、重命名或移动本目录中的子文件夹，否则本机主目录中的软链接会失效。
++            - 如需将目录迁回本地，或修改此外置目录的名称，请在 **AppPorts** 应用内操作。
  
--    private var idleAttentionTransfers: [DataTransferRecord] {
--        retainedTransfers.filter { transfer in
--            transfer.needsAttention && !migrationTasks.hasActiveJob(
--                overlappingSubject: [transfer.originalPath, transfer.activePath, transfer.destinationPath]
--                    + [transfer.backupPath, transfer.stagingPath].compactMap { $0 }
--            )
--        }
--    }
--
-     private var migratablePairs: [CustomDirPair] {
-         selectedLocalPairs.filter { $0.local.status == CustomDirStatus.local && activeJob(for: $0.config) == nil }
-     }
-@@ -123,16 +140,7 @@ struct CustomDirsView: View {
-     var body: some View {
-         ZStack {
-             VStack(spacing: 0) {
--                if !idleAttentionTransfers.isEmpty {
--                    HStack {
--                        Text(idleAttentionTransfers.contains(where: { $0.cleanupDisposition == .deferred })
--                            ? "部分操作已暂停，可手动重试。".localized
--                            : "部分数据操作尚未完成，副本已保留。".localized).foregroundStyle(.secondary)
--                        Spacer()
--                        Button("重试".localized) { retryPendingOperations() }
--                    }.padding(12)
--                }
--                HStack(spacing: 8) {
-+                HStack(spacing: 10) {
-                     localPane
-                         .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity)
-                         .modifier(AppListPanelStyle())
-@@ -141,7 +149,9 @@ struct CustomDirsView: View {
-                         .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity)
-                         .modifier(AppListPanelStyle())
-                 }
--                .padding(6)
-+                .padding(.horizontal, 10)
-+                .padding(.bottom, 10)
-+                .padding(.top, 2)
-             }
-             .disabled(operationState.blocksInteraction)
+-        ---
++            ---
  
-@@ -159,6 +169,10 @@ struct CustomDirsView: View {
-             guard isActive, !isScanning, !operationState.blocksInteraction else { return }
-             refresh(forceSizeRefresh: true)
-         }
-+        .onChange(of: addTrigger) { _ in
-+            guard isActive, !operationState.blocksInteraction else { return }
-+            showAddSheet = true
-+        }
-         .onChange(of: isScanning) { scanning in
-             onScanningChanged?(scanning)
-         }
-@@ -458,22 +472,6 @@ struct CustomDirsView: View {
-         isScanning = false
-     }
+-        This folder is created and managed by **AppPorts** to store developer and CLI tool directories (such as `.npm`, `.gradle`, `.cargo`) migrated from your local home folder to external storage.
++            This folder is created and managed by **AppPorts** to store developer and CLI tool directories (such as `.npm`, `.gradle`, `.cargo`) migrated from your local home folder to external storage.
  
--    private func retryPendingOperations() {
--        let operationIDs = idleAttentionTransfers.map(\.operationID)
--        guard !operationIDs.isEmpty else { return }
--        MigrationTaskCenter.shared.submit(title: "继续处理目录".localized, category: .direc
+-        - Do not manually delete, rename, or move subfolders here in Finder, or the symbolic links in your home directory will break.
+-        - To restore directories back to local storage or change this folder name, please use **AppPorts**.
+-        """,
+-        """
+-        # AppPorts 应用数据快捷方式 / AppPorts App Data Shortcuts
++            - Do not manually delete, rename, or move subfolders here in Finder, or the symbolic links in your home directory will break.
++            - To restore directories back to local storage or change this folder name, please use **AppPorts**.
++            """,
++        ],
++        .shortcuts: [
++            """
++            # AppPorts 应用数据快捷方式 / AppPorts App Data Shortcuts
+ 
+-        这个目录由 **AppPorts** 自动创建和管理，用于存放沙盒应用（如微信、QQ 等）外置 APFS 数据卷的 Finder 替身快捷方式。
++            这个目录由 **AppPorts** 自动创建和管理，用于存放沙盒应用（如微信、QQ 等）外置 APFS 数据卷的 Finder 替身快捷方式。
+ 
+-        - 真实应用数据存储在独立的外置 APFS 卷中，这里仅保存便于在 Finder 中直达对应数据位置的替身入口。
+-        - 请勿手动删除、重命名或覆盖其中的替身与内部元数据文件；如需还原或修改目录名称，请在 **AppPorts** 应用内操作。
++            - 真实应用数据存储在独立的外置 APFS 卷中，这里仅保存便于在 Finder 中直达对应数据位置的替身入口。
++            - 请勿手动删除、重命名或覆盖其中的替身与内部元数据文件；如需还原或修改目录名称，请在 **AppPorts** 应用内操作。
+ 
+-        ---
++            ---
+ 
+-        This folder is created and managed by **AppPorts** to hold Finder alias shortcuts pointing to external APFS data volumes for sandboxed apps (such as WeChat and QQ).
++            This folder is created and managed by **AppPorts** to hold Finder alias shortcuts pointing to external APFS data volumes for sandboxed apps (such as WeChat and QQ).
+ 
+-        - Your actual app data lives inside dedicated external APFS volumes; this folder only provides convenient Finder entry points.
+-        - Do not manually delete, rename, or overwrite aliases or hidden metadata files here. Use **AppPorts** to restore data or change this folder name.
+-        """,
+-        """
+-        # AppPorts 其他应用数据 / AppPorts Other App Data
++            - Your actual app data lives inside dedicated external APFS volumes; this folder only provides convenient Finder entry points.
++            - Do not manually delete, rename, or overwrite aliases or hidden metadata files here. Use **AppPorts** to restore data or change this folder name.
++            """,
++        ],
++        .custom: [
++            """
++            # AppPorts 其他应用数据 / AppPorts Other App Data
+ 
+-        这个目录由 **AppPorts** 自动创建和管理，用于存放不位于 `~/Library` 标准路径下的特殊应用数据（例如部分 Conda 发行版根目录）。
++            这个目录由 **AppPorts** 自动创建和管理，用于存放不位于 `~/Library` 标准路径下的特殊应用数据（例如部分 Conda 发行版根目录）。
+ 
+-        - 请勿直接在 Finder 中手动删除、重命名或移动本目录中的子文件夹，以免本机软链接失效。
+-        - 如需将目录迁回本地，或修改此外置目录的名称，请在 **AppPorts** 应用内操作。
++            - 请勿直接在 Finder 中手动删除、重命名或移动本目录中的子文件夹，以免本机软链接失效。
++            - 如需将目录迁回本地，或修改此外置目录的名称，请在 **AppPorts** 应用内操作。
+ 
+-        ---
++            ---
+ 
+-        This folder is created and managed by **AppPorts** to store application data directories that live outside `~/Library` (such as certain Conda installation roots).
++            This folder is created and managed by **AppPorts** to store application data directories that live outside `~/Library` (such as certain Conda installation roots).
+ 
+-        - Do not manually delete, rename, or move subfolders here in Finder, or the local symbolic links will break.
+-        - To restore directories back to local storage or change this folder name, please use **AppPorts**.
+-        """,
+-        """
+-        # AppPorts 应用库（已排除聚焦索引） / A
 ```
 
-**File**: `AppPorts/Views/DataDirsView.swift` (modified, +367/-252)
+**File**: `AppPorts/Utils/DataDirMover.swift` (modified, +27/-7)
 ```diff
-@@ -53,9 +53,56 @@ struct DataDirsView: View {
-     var onRepairSignature: ((AppItem) -> Void)? = nil
-     /// 独立手动重签，不与迁移组成一个操作。
-     let onResignApp: ((AppItem) -> Void)?
-+    /// 恢复已重签名应用的原始签名（由右侧面板触发，避免页面顶栏动态跳动）
-+    var onRestoreSignature: ((AppItem) -> Void)? = nil
-+    /// 工具目录页搜索关键词（与统一顶栏联动）
-+    @Binding var toolDirsSearchText: String
-+    /// 应用数据左侧应用搜索关键词（与统一顶栏联动）
-+    @Binding var appSearchText: String
-+    /// 左侧应用批量测算状态变化回调（供统一顶栏排序按钮展示进度）
-+    var onBatchSizingChanged: ((Bool) -> Void)? = nil
-     /// 解析应用真实路径（已链接→外部，未链接→本地），不返回假壳路径
-     let resolveRealAppURL: (AppItem) throws -> URL
- 
-+    init(
-+        isActive: Bool = true,
-+        externalDriveURL: URL?,
-+        localApps: [AppItem],
-+        selectedTab: Binding<DataTab>,
-+        selectedApp: Binding<AppItem?>,
-+        isScanning: Binding<Bool>,
-+        isScanningApps: Bool = false,
-+        classicModeActive: Bool,
-+        refreshTrigger: Int,
-+        toolDirsSearchText: Binding<String> = .constant(""),
-+        appSearchText: Binding<String> = .constant(""),
-+        onBatchSizingChanged: ((Bool) -> Void)? = nil,
-+        onSelectExternalDrive: @escaping () -> URL?,
-+        onRepairSignature: ((AppItem) -> Void)? = nil,
-+        onResignApp: ((AppItem) -> Void)?,
-+        onRestoreSignature: ((AppItem) -> Void)? = nil,
-+        resolveRealAppURL: @escaping (AppItem) throws -> URL
-+    ) {
-+        self.isActive = isActive
-+        self._isVisible = State(initialValue: isActive)
-+        self.externalDriveURL = externalDriveURL
-+        self.localApps = localApps
-+        self._selectedTab = selectedTab
-+        self._selectedApp = selectedApp
-+        self._isScanning = isScanning
-+        self.isScanningApps = isScanningApps
-+        self.classicModeActive = classicModeActive
-+        self.refreshTrigger = refreshTrigger
-+        self._toolDirsSearchText = toolDirsSearchText
-+        self._appSearchText = appSearchText
-+        self.onBatchSizingChanged = onBatchSizingChanged
-+        self.onSelectExternalDrive = onSelectExternalDrive
-+        self.onRepairSignature = onRepairSignature
-+        self.onResignApp = onResignApp
-+        self.onRestoreSignature = onRestoreSignature
-+        self.resolveRealAppURL = resolveRealAppURL
-+    }
-+
-     private struct EncryptedMigrationRequest: Identifiable {
-         let id = UUID()
-         let item: DataDirItem
-@@ -87,7 +134,6 @@ struct DataDirsView: View {
-     @AppStorage("showNonMigratableAppDataDirectories") private var showNonMigratableDirectories = false
-     @AppStorage("showNonMigratableToolDirectories") private var showNonMigratableToolDirectories = false
- 
--    @State private var showAppDataFilters = false
-     @State private var selectedPriorityFilters: Set<DataDirPriority> = []
-     @State private var selectedStatusFilters: Set<String> = []
-     @State private var selectedTypeFilters: Set<DataDirType> = []
-@@ -139,12 +185,25 @@ struct DataDirsView: View {
-     @State private var isBatchSizingApps = false
-     @State private var appListSizeTask: Task<Void, Never>?
-     @State private var appListSizeScanToken = UUID()
--    @State private var lastBatchSizedAppIDs: Set<String> = []
-+    @State private var completedBatchSizedAppIDs: Set<String> = []
-+    @State private var inFlightBatchSizedAppIDs: Set<String> = []
-     @State private var appListSizeNeedsResume = false
-     @State private var deferredTabReloadAfterBusy = false
-+    @State private var hasOpenedToolDirs = false
-+    @State private var hasOpenedAppDirs = false
-+    @State private var lastObservedTab: DataTab?
-+    @State private var isVisible: Bool
-+
-+    private struct ActiveTabKey: Equatable {
-+        let isActive: Bool
-+        let tab: DataTab
-+    }
-+
-+    private var activeTabKey: ActiveTabKey {
-+        ActiveTabKey(isActive: isActive, tab: selectedTab)
-+    }
- 
-     // 搜索
--    @State private var appSearchText = ""
-     @State private var directorySearchText = ""
- 
-     enum DataTab: String, CaseIterable {
-@@ -196,84 +255,75 @@ struct DataDirsView: View {
- 
-     var body: some View {
-         VStack(spacing: 0) {
--            if selectedTab == .appDirs && (!attentionTransfers.isEmpty || !attentionCleanups.isEmpty || !attentionMaterials.isEmpty) {
--                HStack(alignment: .top) {
--                    VStack(alignment: .leading, spacing: 4) {
--                        let cleanupOnly = attentionCleanups.isEmpty && attentionMaterials.isEmpty
--                            && attentionTransfers.allSatisfy(\.isDataSwitchComplete)
--                        Text((cleanupOnly ? "已保留旧副本" : "部分数据操作尚未完成，已保留副本。").localized)
--                        if let reason = attentionTransfers.compactMap(\.recoverableReason).first ?? attentionMaterials.first?.reason {
--                            Text(verbatim: reason).font(.caption).foregroundStyle(.secondary)
--                                .lineLimit(2).help(reason)
--                        }
--                    }
--                    Spacer()
--                    But
-```
-
----
-
-### Incident Patch 3: `92b9a87b` (2026-11-28)
-**Commit Message**: feat(ui): 统一双层画布表面与侧栏、任务中心及数据页组件样式
-
-- 新增 AppSurfaceColors.canvas（浅色 #F6F6F8 / 深色 #1A1B1D）搭配 12pt 圆角纯白内容卡片与 1px 细边框
-- 重整侧栏目标存储无框头部、卸载/映像无边框按钮及本地/外部磁盘容量对称布局
-- 任务中心嵌入式面板对齐卡片外观，DataMigrationTaskRecoveryView 支持无指定任务时展示全部待处理项
-- 新增受控 NSPopover 组件 AppPopoverButton，解决 macOS 边框按钮重复点击卡死问题并收敛展示/目录表头配色
-
-**File**: `AppPorts/Views/Components/AppDataDirectoryBrowser.swift` (modified, +36/-10)
-```diff
-@@ -215,17 +215,38 @@ struct AppDataDirectoryBrowser<Actions: View>: View {
-             if let selectedItem {
-                 details(for: selectedItem, isCompact: height < 88)
-             } else {
--                Label("选择目录以查看完整路径".localized, systemImage: "info.circle")
--                    .font(.system(size: 11))
--                    .foregroundColor(.secondary)
--                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
--                    .padding(16)
-+                HStack(spacing: 8) {
-+                    Label("选择目录以查看完整路径".localized, systemImage: "info.circle")
-+                        .font(.system(size: 11))
-+                        .foregroundColor(.secondary)
-+                    Spacer(minLength: 0)
-+                    informationExpandButton(isCompact: height < 88)
-+                }
-+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-+                .padding(.horizontal, 16)
+@@ -78,18 +78,19 @@ actor DataDirMover {
+     /// Complete the ordinary user flow while keeping cleanup failures separate
+     /// from a successful data switch. The caller holds the shared operation lock.
+     func migrateAndComplete(item: DataDirItem, to externalBaseURL: URL,
++                            expectedRoot: URL? = nil,
+                             progressHandler: FileCopier.ProgressHandler?) async throws -> CompletionResult {
+         let identifier = try launchIdentifier(for: item)
+         if !ApplicationLaunchProtection.contains(identifier, directory: launchProtectionDirectory) {
+             return try await ApplicationLaunchProtection.run(identifier: identifier, directory: launchProtectionDirectory) {
+-                try await self.migrateAndComplete(item: item, to: externalBaseURL, progressHandler: progressHandler)
++                try await self.migrateAndComplete(item: item, to: externalBaseURL, expectedRoot: expectedRoot, progressHandler: progressHandler)
              }
          }
-         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-         .background(Color.primary.opacity(0.03))
+         let path = item.path.standardizedFileURL.path
+         guard completingPaths.insert(path).inserted else { throw DataOperationSafety.Failure.occupied(path) }
+         defer { completingPaths.remove(path) }
+         try await completePreviousRestoreIfNeeded(item: item, externalBaseURL: externalBaseURL, progressHandler: progressHandler)
+-        let operationID = try await migrateRetainingOriginal(item: item, to: externalBaseURL, progressHandler: progressHandler)
++        let operationID = try await migrateRetainingOriginal(item: item, to: externalBaseURL, expectedRoot: expectedRoot, progressHandler: progressHandler)
+         return await completeSuccessfulTransfer(operationID: operationID, direction: .migrate, progressHandler: progressHandler)
      }
  
-+    private func informationExpandButton(isCompact: Bool) -> some View {
-+        Button {
-+            withAnimation(outlineAnimation) {
-+                informationPanelHeight = isCompact ? 180 : DirectoryPanelLayout.minimumInformationHeight
-+            }
-+        } label: {
-+            Image(systemName: isCompact ? "chevron.up" : "chevron.down")
-+                .font(.system(size: 10, weight: .semibold))
-+                .foregroundColor(.secondary)
-+                .frame(width: 24, height: 24)
-+                .contentShape(Rectangle())
-+        }
-+        .buttonStyle(.plain)
-+        .help("调整信息栏高度".localized)
-+        .accessibilityLabel("调整信息栏高度".localized)
-+    }
-+
-     private var columnHeader: some View {
-         HStack(spacing: 12) {
-             HStack(spacing: 6) {
-@@ -256,11 +277,15 @@ struct AppDataDirectoryBrowser<Actions: View>: View {
-                 .minimumScaleFactor(0.85)
-                 .frame(width: DirectoryRowColumns.actionsWidth, alignment: .trailing)
-         }
--        .font(.system(size: 12, weight: .medium))
-+        .font(.system(size: 11, weight: .medium))
-         .foregroundColor(.secondary)
--        .padding(.leading, 20)
--        .padding(.trailing, 20)
--        .padding(.vertical, 4)
-+        .padding(.horizontal, 12)
-+        .frame(height: 30)
-+        .background(Color.primary.opacity(0.03))
-+        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-+        .padding(.horizontal, 12)
-+        .padding(.top, 8)
-+        .padding(.bottom, 4)
+@@ -111,17 +112,18 @@ actor DataDirMover {
      }
  
-     private func groupHeader(_ group: DataDirGroup) -> some View {
-@@ -316,6 +341,7 @@ struct AppDataDirectoryBrowser<Actions: View>: View {
-                     PriorityBadge(priority: item.priority)
-                 }
-                 Spacer(minLength: 4)
-+                informationExpandButton(isCompact: isCompact)
-                 Button { reveal(item) } label: {
-                     Label("在 Finder 中显示".localized, systemImage: "folder")
-                         .labelStyle(.iconOnly)
-@@ -458,7 +484,7 @@ struct AppDataDirectoryBrowser<Actions: View>: View {
- 
- private enum DirectoryRowColumns {
-     static let metadataWidth: CGFloat = 136
--    static let actionsWidth: CGFloat = 128
-+    static let actionsWidth: CGFloat = 168
- }
- 
- private enum DirectoryPanelLayout {
-```
-
-**File**: `AppPorts/Views/Components/AppDataVisibilityControls.swift` (modified, +16/-17)
-```diff
-@@ -30,7 +30,6 @@ struct AppDataVisibilityButton: View {
-     @Binding var showLockedStructure: Bool
-     @Binding var showNonMigratableDirectories: Bool
- 
--    @State private var isPopoverPresented = false
-     @Environment(\.layoutDirection) private var layoutDirection
-     @ObservedObject private var languageManager = LanguageManager.shared
- 
-@@ -41,16 +40,25 @@ struct AppDataVisibilityButton: View {
-     }
- 
-     var body: some View {
--        Button(action: { isPopoverPresented.toggle() }) {
--            HStack(spacing: 6) {
-+        AppPopoverButton(
-+            preferredEdge: .maxY,
-+            isHighlighted: activeCount > 0,
-+            help: "目录显示选项".localized,
-+            accessibilityLabel: "目录显示选项".localized
-+        ) {
-+            HStack(spacing: 5) {
-                 Image(systemName: activeCount > 0 ? "eye.fill" : "eye")
--                    .foregroundColor(activeCount > 0 ? .accentColor : .primary)
--                    .frame(width: 15, height: 14)
-+                    .font(.system(size: 11.5, weight: .medium))
-+                    .foregroundColor(activeCount > 0 ? .accentColor : .secondary)
-                 Text("显示".localized)
-             }
-+        } popoverContent: {
-+            AppDataVisibilityPopover(
-+                showZeroByteDirectories: $showZeroByteDirectories,
-+                showLockedStructure: $showLockedStructure,
-+                showNonMigratableDirectories: $showNonMigratableDirectories
-+            )
-         }
--        .buttonStyle(.bordered)
--        .controlSize(.small)
-         .fixedSize()
-         .overlay(alignment: .topTrailing) {
-             if activeCount > 0 {
-@@ -69,15 +77,6 @@ struct AppDataVisibilityButton: View {
-                     .allowsHitTesting(false)
+     /// Low-level recovery callers may deliberately retain the verified original.
+-    func migrate(item: DataDirItem, to externalBaseURL: URL, progressHandler: FileCopier.ProgressHandler?) async throws {
++    func migrate(item: DataDirItem, to externalBaseURL: URL, expectedRoot: URL? = nil, progressHandler: FileCopier.ProgressHandler?) async throws {
+         let identifier = try launchIdentifier(for: item)
+         if !ApplicationLaunchProtection.contains(identifier, directory: launchProtectionDirectory) {
+             return try await ApplicationLaunchProtection.run(identifier: identifier, directory: launchProtectionDirectory) {
+-                try await self.migrate(item: item, to: externalBaseURL, progressHandler: progressHandler)
++                try await self.migrate(item: item, to: externalBaseURL, expectedRoot: expectedRoot, progressHandler: progressHandler)
              }
          }
--        .help("目录显示选项".localized)
--        .accessibilityLabel("目录显示选项".localized)
--        .popover(isPresented: $isPopoverPresented, arrowEdge: .top) {
--            AppDataVisibilityPopover(
--                showZeroByteDirectories: $showZeroByteDirectories,
--                showLockedStructure: $showLockedStructure,
--                showNonMigratableDirectories: $showNonMigratableDirectories
--            )
--        }
-     }
- }
- 
-@@ -307,7 +306,7 @@ struct DirectoryVisibilityChip: View {
-         if colorScheme == .dark {
-             return Color.white.opacity(isHovered ? 0.10 : 0.06)
-         }
--        return Color.white.opacity(isHovered ? 0.98 : 0.85)
-+        return Color.primary.opacity(isHovered ? 0.07 : 0.04)
+-        _ = try await migrateRetainingOriginal(item: item, to: externalBaseURL, progressHandler: progressHandler)
++        _ = try await migrateRetainingOriginal(item: item, to: externalBaseURL, expectedRoot: expectedRoot, progressHandler: progressHandler)
      }
  
-     private var chipBorder: Color {
-```
-
-**File**: `AppPorts/Views/Components/AppLibraryImageControls.swift` (modified, +4/-1)
-```diff
-@@ -134,9 +134,10 @@ struct AppLibraryImageControls: View {
-         } label: {
-             if controller.isWorking {
-                 ProgressView().controlSize(.small)
-+                    .frame(width: 26, height: 24)
-             } else if onChooseLocation != nil {
-                 Image(systemName: "ellipsis")
--                    .frame(width: 28, height: 24)
-+                    .frame(width: 26, height: 24)
-                     .contentShape(Rectangle())
-             } else {
-                 Text("磁盘映像".localized)
-@@ -147,6 +148,8 @@ struct AppLibraryImageControls: View {
-         .menuIndicator(onChooseLocation == nil ? .visible : .hidden)
-         .menuStyle(.borderlessButton)
-         .fixedSize()
-+        .foregroundColor(.secondary)
-+        .tint(.secondary)
-         .disabled(operations.isBusy)
-         .sheet(isPresented: $showsCreation) {
-             AppLibraryImageCreationSheet { directory, name, capacity in
-```
-
-**File**: `AppPorts/Views/Components/AppListColumns.swift` (modified, +2/-2)
-```diff
-@@ -45,9 +45,9 @@ struct AppListPanelStyle: ViewModifier {
-     func body(content: Content) -> some View {
-         content
-             .background(AppSurfaceColors.content)
--            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-             .overlay(
--                RoundedRectangle(cornerRadius: 18, style: .continuous)
-+                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                     .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1)
-             )
-     }
-```
-
-**File**: `AppPorts/Views/Components/AppPopoverButton.swift` (added, +196/-0)
-```diff
-@@ -0,0 +1,196 @@
-+import AppKit
-+import Combine
-+import SwiftUI
-+
-+/// 绕开 SwiftUI `.popover` 与系统边框按钮在 macOS 上的追踪态卡死问题，
-+/// 直接通过受控的 `NSPopover` 管理弹出与重复点击开关。
-+@MainActor
-+final class AppPopoverController: NSObject, ObservableObject, NSPopoverDelegate {
-+    weak var anchorView: NSView?
-+    private var popover: NSPopover?
-+    private var hostingController: NSHostingController<AnyView>?
-+    private var suppressAnchorReopen = false
-+    private var closeMouseUpMonitor: Any?
-+    @Published private(set) var isShown = false
-+
-+    func updateContent(_ rootView: AnyView) {
-+        if popover?.isShown == true {
-+            hostingController?.rootView = rootView
-+        }
-+    }
-+
-+    func toggle(preferredEdge: NSRectEdge, content: () -> AnyView) {
-+        if popover?.isShown == true {
-+            popover?.performClose(nil)
-+            return
-+        }
-+        if suppressAnchorReopen {
-+            clearAnchorClickSuppression()
-+            return
-+        }
-+        clearAnchorClickSuppression()
-+
-+        guard let anchor = anchorView, anchor.window != nil else { return }
-+        popover?.close()
-+
-+        let hosting = NSHostingController(rootView: content())
-+        let pop = NSPopover()
-+        pop.behavior = .transient
-+        pop.animates = true
-+        pop.delegate = self
-+        pop.contentViewController = hosting
-+
-+        popover = pop
-+        hostingController = hosting
-+        isShown = true
-+        pop.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: preferredEdge)
-+    }
-+
-+    nonisolated func popoverWillClose(_ notification: Notification) {
-+        MainActor.assumeIsolated {
-+            guard notification.object as AnyObject? === popover,
-+                  let event = NSApp.currentEvent,
-+                  event.type == .leftMouseDown,
-+                  isMouseInsideAnchor() else { return }
-+            suppressAnchorReopen = true
-+            armMouseUpCleanupMonitor()
-+        }
-+    }
-+
-+    nonisolated func popoverDidClose(_ notification: Notification) {
-+        MainActor.assumeIsolated {
-+            guard notification.object as AnyObject? === popover else { return }
-+            isShown = false
-+            popover = nil
-+            hostingController = nil
-+        }
-+    }
-+
-+    func closeImmediately() {
-+        clearAnchorClickSuppression()
-+        popover?.close()
-+        popover = nil
-+        hostingController = nil
-+        isShown = false
-+    }
-+
-+    private func isMouseInsideAnchor() -> Bool {
-+        guard let anchor = anchorView, let window = anchor.window else { return false }
-+        let windowRect = anchor.convert(anchor.bounds, to: nil)
-+        let screenRect = window.convertToScreen(windowRect)
-+        return screenRect.contains(NSEvent.mouseLocation)
-+    }
-+
-+    private func armMouseUpCleanupMonitor() {
-+        if let closeMouseUpMonitor {
-+            NSEvent.removeMonitor(closeMouseUpMonitor)
-+            self.closeMouseUpMonitor = nil
-+        }
-+        closeMouseUpMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseUp) { [weak self] event in
-+            DispatchQueue.main.async {
-+                self?.clearAnchorClickSuppression()
-+            }
-+            return event
-+        }
-+    }
-+
-+    private func clearAnchorClickSuppression() {
-+        suppressAnchorReopen = false
-+        if let closeMouseUpMonitor {
-+            NSEvent.removeMonitor(closeMouseUpMonitor)
-+            self.closeMouseUpMonitor = nil
-+        }
-+    }
-+}
-+
-+private struct AppPopoverAnchorView: NSViewRepresentable {
-+    @ObservedObject var controller: AppPopoverController
-+    let content: AnyView
-+
-+    func makeNSView(context: Context) -> NSView {
-+        let view = NSView(frame: .zero)
-+        controller.anchorView = view
-+        return view
-+    }
-+
-+    func updateNSView(_ nsView: NSView, context: Context) {
-+        controller.anchorView = nsView
-+        controller.updateContent(content)
-+    }
-+
-+    static func dismantleNSView(_ nsView: NSView, coordinator: ()) {
-+        // N/A: owned by the hosting SwiftUI view lifetime; closed if anchor leaves window.
-+    }
-+}
-+
-+@MainActor
-+struct AppPopoverButton<Label: View, PopoverContent: View>: View {
-+    var preferredEdge: NSRectEdge = .maxY
-+    var isHighlighted: Bool = false
-+    var help: String? = nil
-+    var accessibilityLabel: String? = nil
-+    @ViewBuilder let label: () -> Label
-+    @ViewBuilder let popoverContent: () -> PopoverContent
-+
-+    @StateObject private var controller = AppPopoverController()
-+    @State private var isHovered = false
-+
-+    private var backgroundOpacity: Double {
-+        if controller.isShown { return 0.12 }
-+        if isHovered { return 0.07 }
-+        return 0.035
-+    }
-+
-+    private var fillColor: Color {
-+        if controller.isShown || isHighlighted {
-+            return Color.accentColor.opacity(controller.isShown ? 0.14 : (isHovered ? 0.11 : 0.08))
-+        }
-+        return Color.primary.opacity(backgroundOpacity)
-+    }
-+
-```
-
-**File**: `AppPorts/Views/Components/AppSettingsComponents.swift` (modified, +6/-1)
-```diff
-@@ -1,6 +1,7 @@
- import SwiftUI
- 
- enum AppSettingsStyle {
-+    static let canvasBackground = AppSurfaceColors.canvas
-     static let background = AppSurfaceColors.content
-     static let border = Color(nsColor: .separatorColor).opacity(0.7)
-     static let success = Color.green
-@@ -30,7 +31,11 @@ struct AppSettingsPanelStyle: ViewModifier {
-             .padding(AppSettingsStyle.panelInset)
-             .frame(maxWidth: .infinity, alignment: .leading)
-             .background(AppSettingsStyle.background)
--            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(AppSettingsStyle.border, lineWidth: 1))
-+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-+            .overlay(
-+                RoundedRectangle(cornerRadius: 12, style: .continuous)
-+                    .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1)
-+            )
-     }
- }
- 
-```
-
-**File**: `AppPorts/Views/Components/AppSurfaceColors.swift` (modified, +6/-0)
-```diff
-@@ -2,6 +2,12 @@ import AppKit
- import SwiftUI
- 
- enum AppSurfaceColors {
-+    static let canvas = Color(nsColor: NSColor(name: nil) { appearance in
-+        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-+            ? NSColor(srgbRed: 26 / 255, green: 27 / 255, blue: 29 / 255, alpha: 1)
-+            : NSColor(srgbRed: 246 / 255, green: 246 / 255, blue: 248 / 255, alpha: 1)
-+    })
-+
-     static let content = Color(nsColor: NSColor(name: nil) { appearance in
-         appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-             ? NSColor(srgbRed: 35 / 255, green: 37 / 255, blue: 39 / 255, alpha: 1)
-```
-
-**File**: `AppPorts/Views/Components/DataMigrationTaskRecoveryView.swift` (modified, +24/-10)
-```diff
-@@ -4,7 +4,7 @@ import SwiftUI
- /// Show current ledger facts and use maintenance for any explicit recovery.
- @MainActor
- struct DataMigrationTaskRecoveryView: View {
--    let job: MigrationJob
-+    let job: MigrationJob?
-     @Environment(\.dismiss) private var dismiss
-     @State private var transfers: [DataTransferRecord] = []
-     @State private var pendingCleanups: [ContainerCleanupRecord] = []
-@@ -13,9 +13,14 @@ struct DataMigrationTaskRecoveryView: View {
-     @State private var currentDataPaths: [UUID: String] = [:]
-     @State private var errorMessage: String?
-     @State private var loading = true
--    @State private var showingAll = false
-+    @State private var showingAll: Bool
- 
--    private var title: String { showingAll ? "全部待处理项".localized : job.displayTitle }
-+    init(job: MigrationJob? = nil) {
-+        self.job = job
-+        _showingAll = State(initialValue: job == nil)
-+    }
-+
-+    private var title: String { showingAll ? "全部待处理项".localized : (job?.displayTitle ?? "全部待处理项".localized) }
- 
-     var body: some View {
-         VStack(spacing: 0) {
-@@ -40,12 +45,15 @@ struct DataMigrationTaskRecoveryView: View {
-                     HStack {
-                         Button("刷新".localized) { Task { await loadRecords() } }
-                         if !showingAll { Button("查看全部待处理项".localized) { showingAll = true } }
--                        Button(job.category.title) {
--                            dismiss()
--                            MigrationTaskCenter.shared.recoveryJobID = job.id
-+                        if let job {
-+                            Button(job.category.title) {
-+                                dismiss()
-+                                MigrationTaskCenter.shared.recoveryJobID = job.id
-+                            }
-                         }
-                         Spacer()
-                         Button("关闭".localized) { dismiss() }
-+                            .keyboardShortcut(.cancelAction)
-                     }
-                 }
-                 .padding(20)
-@@ -60,12 +68,18 @@ struct DataMigrationTaskRecoveryView: View {
-         loading = true
-         errorMessage = nil
+     private func migrateRetainingOriginal(item: DataDirItem, to externalBaseURL: URL,
++                                          expectedRoot: URL? = nil,
+                                           progressHandler: FileCopier.ProgressHandler?, reusingOperationID: UUID? = nil) async throws -> UUID {
+         let identifier = try launchIdentifier(for: item)
+         DataTransferSession.progress?.setDirectory(item.path)
+@@ -139,6 +141,7 @@ actor DataDirMover {
+             bundleIdentifier: identifier, ownedTransferIDs: Set(restored.map(\.operationID)))
+         // Reject known permission failures before reserving a recovery record.
+         // Directory creation still happens only after the durable intent below.
++        try requireCategoryWithinRoot(externalBaseURL, expectedRoot: expectedRoot)
+         let destinationVolumeUUID = try preflightWritePermission(at: externalBaseURL)
+         let id = reusingOperationID ?? UUID()
+         let candidate = externalBaseURL.appendingPathComponent(".appports-copy-\(id.uuidString)").standardizedFileURL
+@@ -154,6 +157,7 @@ actor DataDirMover {
+         runningMigrations.insert(id)
+         defer { runningMigrations.remove(id) }
          do {
--            let global = showingAll
--            let scope = DataTaskRecoveryScope(jobID: job.id, resources: job.resources, startedAt: job.startedAt, elapsed: job.elapsed)
-+            let global = showingAll || job == nil
-+            let scope = job.map {
-+                DataTaskRecoveryScope(jobID: $0.id, resources: $0.resources, startedAt: $0.startedAt, elapsed: $0.elapsed)
-+            }
-             let (inspection, selected, material, paths) = try await Task.detached(priority: .utility) {
-                 let inventory = try ContainerMountStore.shared.recordsForInspection()
-                 if let error = inventory.validationError { throw error }
--                let ids = global ? [] : scope.operationIDs(transfers: inventory.transfers, materials: inventory.preservedMaterials)
-+                let ids: Set<UUID> = if global || scope == nil {
-+                    []
-+                } else {
-+                    scope!.operationIDs(transfers: inventory.transfers, materials: inventory.preservedMaterials)
-+                }
-                 let selected = inventory.transfers.filter { $0.retainedCopyRemovedAt == nil && (global || ids.contains($0.id)) }
-                 let material = inventory.preservedMaterials.filter { global || ids.contains($0.id) }
-                 return (inventory, selected, material, DataCleanupResolution.currentDataPaths(for: selected))
-@@ -82,7 +96,7 @@ struct DataMigrationTaskRecoveryView: View {
++            try requireCategoryWithinRoot(externalBaseURL, expectedRoot: expectedRoot)
+             try checkWritePermission(at: externalBaseURL)
+             if let destinationVolumeUUID {
+                 try requireDestinationVolume(at: externalBaseURL, expected: destinationVolumeUUID)
+@@ -474,22 +478,26 @@ actor DataDirMover {
+     }
  
-     private func submitRetry(_ operationID: UUID?) {
-         guard operationID != nil || showingAll else { return }
--        MigrationTaskCenter.shared.submit(title: "继续处理".localized, category: job.category,
-+        MigrationTaskCenter.shared.submit(title: "继续处理".localized, category: job?.category ?? .appData,
-             resources: MigrationResources(paths: [], keys: ["all-file-operations"], dataOperationIDs: Set([operationID].compactMap { $0 })),
-             operation: { _ in
-                 let warnings = await OperationMaintenance.shared.runManagedDataOperations(retryOperationID: operationID)
+     func normalizeManagedLinkAndComplete(localPath: URL, currentExternalPath: URL, normalizedExternalPath: URL,
++                                         expectedRoot: URL? = nil,
+                                          progressHandler: FileCopier.ProgressHandler? = nil) async throws -> CompletionResult {
+         let path = localPath.standardizedFileURL.path
+         guard completingPaths.insert(path).inserted else { throw DataOpera
+```
+
+**File**: `AppPorts/Views/DataDirsView.swift` (modified, +33/-0)
+```diff
+@@ -1958,6 +1958,7 @@ struct DataDirsView: View {
+         }
+ 
+         let destPath = suggestedDestinationPath(for: item, under: dest)
++        guard validateDestinationParent(destPath, under: dest) else { return }
+ 
+         presentMigrationConfirmation(for: item, destinationPath: destPath,
+                                      associatedApp: selectedTab == .appDirs ? selectedApp : nil)
+@@ -2068,6 +2069,9 @@ struct DataDirsView: View {
+         }
+ 
+         let normalizedTarget = normalizedManagementDestination(for: item, currentTarget: linkedDest)
++        if let externalDriveURL, !validateDestinationParent(normalizedTarget, under: externalDriveURL) {
++            return
++        }
+ 
+         confirmRequest = makeConfirmRequest(
+             title: "整理已链接目录".localized,
+@@ -2080,6 +2084,9 @@ struct DataDirsView: View {
+ 
+     private func queueManagedLinkNormalization(_ item: DataDirItem, currentTarget: URL) {
+         let normalizedTarget = normalizedManagementDestination(for: item, currentTarget: currentTarget)
++        if let externalDriveURL, !validateDestinationParent(normalizedTarget, under: externalDriveURL) {
++            return
++        }
+         let currentPath = currentTarget.path
+         let normalizedPath = normalizedTarget.path
+         let note = currentPath == normalizedPath
+@@ -2253,11 +2260,17 @@ struct DataDirsView: View {
+     private func performMigrate(_ item: DataDirItem, to dest: URL, associatedApp: AppItem? = nil) {
+         let app = associatedApp ?? (selectedTab == .appDirs ? selectedApp : nil)
+         if app != nil, !AppInstallationLocation.confirmIfNeeded() { return }
++        let expectedRoot = externalDriveURL
++        if let expectedRoot,
++           !validateDestinationParent(dest.appendingPathComponent(item.path.lastPathComponent), under: expectedRoot) {
++            return
++        }
+         let preparation = appDataPreparation(for: app, destination: dest)
+         submitDataTask(item, title: "迁移「%@」".localizedFormat(item.name),
+                        destinations: [dest.appendingPathComponent(item.path.lastPathComponent)], associatedApp: associatedApp) { progress in
+             let fresh = try await preparation?.refresh(item, progress: progress) ?? item
+             let result = try await DataDirMover().migrateAndComplete(item: fresh, to: dest,
++                expectedRoot: expectedRoot,
+                 progressHandler: { progress.update($0) })
+             return result.cleanupWarning
+         }
+@@ -2334,10 +2347,15 @@ struct DataDirsView: View {
+ 
+     private func performManageExistingLink(_ item: DataDirItem, target: URL) {
+         let normalizedTarget = normalizedManagementDestination(for: item, currentTarget: target)
++        let expectedRoot = externalDriveURL
++        if let expectedRoot, !validateDestinationParent(normalizedTarget, under: expectedRoot) {
++            return
++        }
+         submitDataTask(item, title: "整理已链接目录".localized,
+                        destinations: [target, normalizedTarget]) { progress in
+             let result = try await DataDirMover().normalizeManagedLinkAndComplete(
+                 localPath: item.path, currentExternalPath: target, normalizedExternalPath: normalizedTarget,
++                expectedRoot: expectedRoot,
+                 progressHandler: { progress.update($0) })
+             return result.cleanupWarning
+         }
+@@ -2740,6 +2758,21 @@ struct DataDirsView: View {
+         return externalRoot.appendingPathComponent(ExternalDirectoryNaming.targetDirectoryName(for: item.type)).appendingPathComponent(item.path.lastPathComponent)
+     }
+ 
++    private func validateDestinationParent(_ destinationPath: URL, under externalRoot: URL) -> Bool {
++        let parent = destinationPath.deletingLastPathComponent()
++        guard ExternalDirectoryNaming.isValidCategoryDestination(parent, under: externalRoot) else {
++            AppLogger.shared.logError(
++                "请求迁移或整理被拒绝：目标分类目录指向所选外置存储之外或不可用",
++                context: [("destination", destinationPath.path), ("external_root", externalRoot.path)],
++                relatedURLs: [("parent", parent), ("external_root", externalRoot)]
++            )
++            errorMessage = DataDirError.destinationEscapesRoot(parent).localizedDescription
++            showError = true
++            return false
++        }
++        return true
++    }
++
+     private func normalizedManagementDestination(for item: DataDirItem, currentTarget: URL) -> URL {
+         if let externalDriveURL {
+             return suggestedDestinationPath(for: item, under: externalDriveURL)
+```
+
+**File**: `AppPorts/Views/ExternalDirectoryNamingSettingsView.swift` (modified, +24/-3)
+```diff
+@@ -21,6 +21,8 @@ struct ExternalDirectoryNamingSettingsView: View {
+     @State private var isConsolidating = false
+     @State private var showConsolidationConfirm = false
+     @State private var consolidationNotice: String?
++    @State private var consolidationInspectionTask: Task<Void, Never>?
++    @State private var consolidationInspectionGeneration = 0
+ 
+     private var plannedNames: [ExternalDirectorySlot: String] {
+         var result: [ExternalDirectorySlot: String] = [:]
+@@ -97,6 +99,10 @@ struct ExternalDirectoryNamingSettingsView: View {
+             consolidationNotice = nil
+             refreshConsolidationPlan()
+         }
++        .onDisappear {
++            consolidationInspectionTask?.cancel()
++            consolidationInspectionTask = nil
++        }
+         .alert("确认整理旧外置目录".localized, isPresented: $showConsolidationConfirm) {
+             Button("取消".localized, role: .cancel) {}
+             Button("开始整理".localized) {
+@@ -280,6 +286,11 @@ struct ExternalDirectoryNamingSettingsView: View {
+     }
+ 
+     private func refreshConsolidationPlan() {
++        consolidationInspectionTask?.cancel()
++        consolidationInspectionTask = nil
++        consolidationInspectionGeneration += 1
++        let generation = consolidationInspectionGeneration
++
+         let trimmedPath = externalDrivePath.trimmingCharacters(in: .whitespacesAndNewlines)
+         guard !trimmedPath.isEmpty else {
+             consolidationPlan = nil
+@@ -288,21 +299,31 @@ struct ExternalDirectoryNamingSettingsView: View {
+         }
+ 
+         let rootURL = URL(fileURLWithPath: trimmedPath)
++        let token = ExternalDirectoryConsolidationService.InspectionToken.capture(
++            generation: generation,
++            externalRootPath: trimmedPath
++        )
++        consolidationPlan = nil
+         isInspectingConsolidation = true
+-        Task {
++        consolidationInspectionTask = Task {
+             let plan = await ExternalDirectoryConsolidationService().inspect(externalRoot: rootURL)
+             await MainActor.run {
+-                guard self.externalDrivePath.trimmingCharacters(in: .whitespacesAndNewlines) == trimmedPath else {
++                guard !Task.isCancelled,
++                      token.isCurrent(
++                          generation: self.consolidationInspectionGeneration,
++                          externalRootPath: self.externalDrivePath.trimmingCharacters(in: .whitespacesAndNewlines)
++                      ) else {
+                     return
+                 }
+                 self.consolidationPlan = plan
+                 self.isInspectingConsolidation = false
++                self.consolidationInspectionTask = nil
+             }
+         }
+     }
+ 
+     private func startConsolidation() {
+-        guard let plan = consolidationPlan, plan.hasWork else { return }
++        guard !isInspectingConsolidation, let plan = consolidationPlan, plan.hasWork else { return }
+         let urls = plan.readyLinks.flatMap { [$0.localPath, $0.currentExternalPath, $0.targetExternalPath] }
+             + plan.legacyDirectories
+             + plan.emptyLegacyDirectories
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #121** (closed): feat: 关闭或最小化窗口后隐藏 Dock 图标（含菜单栏入口） (@x22x22)
+- **PR #120** (2026-11-30): feat: 支持自定义外置目录名（不影响已有迁移） (@x22x22)
+- **PR #119** (2026-11-28): chore(deps): bump katex and mermaid in /User_docs (@dependabot[bot])
+- **PR #118** (2026-11-28): chore(deps): bump compression and serve in /User_docs (@dependabot[bot])
+- **PR #117** (2026-11-28): chore(deps-dev): bump fast-uri from 3.1.8 to 3.1.9 in /User_docs (@dependabot[bot])
 - **PR #114** (2026-11-25): fix(ui): 修复输入框拖窗和窗口缩放卡顿 (@Souitou-iop)
-- **PR #113** (2026-11-25): fix(wechat): 恢复文件与视频单独拆分迁移和修正还原会因读取其他介质uuid而导致失败的问题 (@trah01)
-- **PR #112** (2026-11-21): docs: document Homebrew installation in both READMEs (@wzh4869)
-- **PR #108** (2026-11-11): fix: 修复存储能力提示弹窗点击「仍要迁移」陷入死循环的问题 (@aurorax-neo)
-- **PR #104** (2026-11-08): feat: 完善应用库映像恢复、启动入口与权限引导 (@trah01)
-- **PR #103** (2026-11-02): fix: 兼容 macOS 27 受保护的 quarantine，修复带标记应用迁移失败 (@Souitou-iop)
 
 ---
 
@@ -2564,37 +2808,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build): 将 AppPorts 版本号更新为 2.4.1（构建号 115）
+## X. address PR review on external directory naming
 
 **RULE**:
-When implementing operations in `AppPorts.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/notes/implemented/feature/2026-11-30-外置目录名可自定义.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc33027a`: build): 将 AppPorts 版本号更新为 2.4.1（构建号 115）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0f08147d`: address PR review on external directory naming. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `AppPorts.xcodeproj/project.pbxproj`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/notes/implemented/feature/2026-11-30-外置目录名可自定义.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-				CURRENT_PROJECT_VERSION = 115;
-				MARKETING_VERSION = 2.4.1;
-				CURRENT_PROJECT_VERSION = 115;
-				MARKETING_VERSION = 2.4.1;
+候选目录必须**解析软链后仍位于 `externalRoot` 之内**。`fileExists` 会跟随软链，若分类目录被换成指向内置盘或另一卷的软链，仅凭存在性判断就会选中它，新迁移会被写到用户所选存储之外。`directoryExists` 因此对候选路径与根目录都做 `resolvingSymlinksInPath()` 后比较。
+
+只有 `.dotFolder` 与 `.custom` 支持自定义目录名（`customizableTypes`）。其余类型的路径在 `~/Library` 之下，迁移后按 `Library` 相对结构平铺到 `<externalRoot>/<相对路径>`，分类目录名由该结构本身决定——对这些类型应用自定义名会让既有迁移整体错位，因此设置页只列出真正生效的两个类型。
+
+`resetAll()` 与 `reset(_:)` 行为一致：清空自定义之前先把每个生效中的名字记进历史。否则已按旧名迁移、但本地软链暂时缺失的目录会失去回退候选，再也不会被识别为「待接回」。
+
+**把所有 12 个类型都做成可配置。** 第一版设置页对 `DataDirType.allCases` 全量开放，但 `applicationSupport`、`preferences`、`containers` 等 10 个类型迁移到 `<externalRoot>/<Library 相对路径>`，分类目录名由该结构决定，输入框改了也不生效。可选做法是让这些类型也读配置名，但那会把既有迁移路径整体挪位，直接违背「改名不影响现存迁移」的前提，因此改为只暴露 `.dotFolder` 与 `.custom`，并在界面上说明其余类型由 `~/Library` 相对结构决定。
+
+**目录名候选只按存在性判断。** 曾如此实现，直到评审指出：分类目录若是逃出 `externalRoot` 的软链，`fileExists` 会跟随它并接受为有效候选，后续迁移写到用户所选存储之外。改为解析软链后校验边界，代价是每次候选判断多一次 `resolvingSymlinksInPath()`。
+
+`AppPortsTests/ExternalDirectoryNamingTests.swift`（24 个用例）覆盖：
+- 非法名拒绝（`/`、`:`、`.`、`..`、点开头、首尾空白、换行），空串与全空白表示清除；
+- 评审反馈回归：`rejectsSymlinkEscapingRoot` / `acceptsSymlinkInsideRoot`（候选软链的边界校验）、`resetAllRecordsHistory`（全局重置保留回退候选）、`onlyDotFolderAndCustomAreCustomizable`（设置项与实际生效范围一致）。
+
+其中前两条边界测试做过红灯验
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-				CURRENT_PROJECT_VERSION = 103;
-				MARKETING_VERSION = 2.4.0;
-				CURRENT_PROJECT_VERSION = 103;
-				MARKETING_VERSION = 2.4.0;
+`AppPortsTests/ExternalDirectoryNamingTests.swift`（20 个用例）覆盖：
+- 非法名拒绝（`/`、`:`、`.`、`..`、点开头、首尾空白、换行），空串与全空白表示清除。
+本地化：新增 7 条 key，22 种语言全量补齐，`LocalizationAuditTests` 通过；字符串目录为纯插入（952 行新增、0 行删除），未重排既有条目。
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc33027a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0f08147d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

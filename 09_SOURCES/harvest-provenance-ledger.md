@@ -15614,3 +15614,6 @@ Every entry in this ledger must capture:
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `00ead8d0` | Multi-dimensional audit evidence | 2026-12-03T06:55:37.883Z |
 | `learn-dom-d-3eef0580` | `project://lancedb-lancedb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md` | 2026-12-03T06:56:20.980Z |
 | `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `ff61d3d4` | Multi-dimensional audit evidence | 2026-12-03T07:06:19.821Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `46126df7` | Multi-dimensional audit evidence | 2026-12-03T07:16:04.153Z |
+| `learn-github-miso-belica-justext` | `https://github.com/miso-belica/justext` | `b0444fbc` | Multi-dimensional audit evidence | 2026-12-03T07:16:06.594Z |
+| `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `5cfbf022` | Multi-dimensional audit evidence | 2026-12-03T07:16:09.880Z |

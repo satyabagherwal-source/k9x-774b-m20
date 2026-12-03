@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T07:06:27.956Z",
+  "last_updated": "2026-12-03T07:16:23.032Z",
   "total_records": 3211,
   "domains": {
     "A": {
@@ -14669,8 +14669,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "8e3c12b243d38ab9dec0880786cd29148e8e61302e7cd2fd76542df20a93c175",
-      "created_at": "2026-12-02T04:52:54.789Z"
+      "content_hash": "bbabab39d4225a1defc6e060f4ae80db56efb0aaedde0a151d5e925713af30ac",
+      "created_at": "2026-12-03T07:16:04.808Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -14746,8 +14746,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "82da92d3f152c7500b83cc3f0adafeed064dd290fcea554fa7c19317a2f07118",
-      "created_at": "2026-12-02T04:53:04.523Z"
+      "content_hash": "765a0e88d0c0cf7ab78615e099626f5329c00ebc21a18d36291b4d40877e82ec",
+      "created_at": "2026-12-03T07:16:15.527Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -26069,8 +26069,8 @@
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "repository": "wzh4869/AppPorts",
-      "content_hash": "7e1fc7a32bf97e97198cad538e54e1e24ed44d262039b3b8f3a87c8afd511fb8",
-      "created_at": "2026-11-28T11:17:52.561Z"
+      "content_hash": "0853a38d1a3974a9cba6c56a8d2431941b5211f004b4a97d3989da125914eb37",
+      "created_at": "2026-12-03T07:16:10.477Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants",
@@ -26096,8 +26096,8 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-learnings-architecture-intelligence-wzh4869-appports-learnings-.md",
       "repository": "wzh4869-appports-learnings",
-      "content_hash": "48387b1b8a59fc8f14a38d898f9d251bf50b24cd44dc3ef70ebda10e440a212d",
-      "created_at": "2026-11-28T11:22:57.574Z"
+      "content_hash": "ecc51b55ff735ab088f0cc2a2f53ed1b30d5a32c1afe5d587879ed5478e6b70a",
+      "created_at": "2026-12-03T07:16:23.032Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -43999,8 +43999,8 @@
       "title": "Technical Construction Intelligence: miso-belica/jusText Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-miso-belica-justext-technical-construction-intelligence-miso-belica-justext-core.md",
       "repository": "miso-belica/jusText",
-      "content_hash": "25985bea1a29cc4b8ca65858e928d81361c63639e7f362487edc5dd459f9b3b9",
-      "created_at": "2026-11-28T06:53:24.508Z"
+      "content_hash": "128b3a66a6a71866c86f66cf77cc172ce27bf3cbc075ac2785e99cedb5ed7844",
+      "created_at": "2026-12-03T07:16:07.184Z"
     },
     "domain_intelligence-technical-construction-intelligence-miso-belica-justext-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-miso-belica-justext-learnings-core-invariant",
@@ -44008,8 +44008,8 @@
       "title": "Technical Construction Intelligence: miso-belica-justext-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-miso-belica-justext-learnings-technical-construction-intelligence-miso-belica-ju.md",
       "repository": "miso-belica-justext-learnings",
-      "content_hash": "f89a7da681d9319db54c03c82be2f175bac27935f49eb666e950b835065029e8",
-      "created_at": "2026-11-28T06:53:37.721Z"
+      "content_hash": "03c8b3d4bc2da454415291d21854f83b67960516f75f3b57fc660fbd9216fd43",
+      "created_at": "2026-12-03T07:16:21.576Z"
     },
     "domain_intelligence-architecture-intelligence-medialab-xan-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-medialab-xan-core-invariants",

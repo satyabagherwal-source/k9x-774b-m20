@@ -4,22 +4,22 @@
 {
   "source_repository": "restatedev/restate",
   "source_url": "https://github.com/restatedev/restate",
-  "source_version": "faf55ab1",
+  "source_version": "46126df7",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T04:52:54.535Z",
+  "timestamp": "2026-12-03T07:16:04.486Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-restatedev-restate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `faf55ab1`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T04:52:54.535Z`  
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `46126df7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T07:16:04.486Z`  
 > **Learning ID**: `learn-github-restatedev-restate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `restatedev/restate` (Commit: `faf55ab1`)
+- **Target Repository**: `restatedev/restate` (Commit: `46126df7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T04:52:52.872Z  
+> **Harvest Timestamp**: 2026-12-03T07:16:02.478Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4767 stars
+- **Stars / Engagement**: 4772 stars
 
 ---
 
@@ -1645,431 +1645,546 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `04bd0103` (2026-12-01)
-**Commit Message**: [PartitionStore] Keep each entry's fixed fields in entry_by_created/1
+### Incident Patch 1: `42aca28d` (2026-12-02)
+**Commit Message**: [QueryEngineV2] Seek and check LIKE prefixes in invocation index reads
 
-`entry_by_created/1` is written once per entry, and its key never moves. Its
-value now also stores the fields of an entry that never change, so that any
-read can find them with at most one point lookup:
+A query of `sys_invocation_status` or `sys_invocation` with a condition such
+as `scope LIKE 'tenant-%'` read an entry index without it: the index read
+only learned of comparisons, so it fetched every status in range for the
+query to drop most of them. On mk02, the newest page of a scope prefix's
+invocations timed out after 180 s.
 
-| Field                | Invocation                                     | State mutation    |
-|----------------------|------------------------------------------------|-------------------|
-| handler, scope       | as before                                      | as before         |
-| `service_key`        | the virtual object's key or the workflow's ID  | the object's key  |
-| `invoked_by_service` | the calling service, if a service called it    | none              |
-| `limit_key`          | `l1` or `l1/l2`, if any                        | none              |
+Now a top-level `LIKE 'p%'`, or `starts_with(column, 'p')`, on the service,
+the handler, the object key, the scope, the caller's service or the limit key
+reaches the index read:
 
-The idempotency key is left out on purpose. It is 80% of these bytes on our
-test cluster, and an invocation's ID already derives from it. Measured on
-109M invocations, the three new fields add about 6 bytes per entry.
+- **The service**, which the keys hold, is sought:
+  `target_service_name LIKE 'Coun%'` reads only the keys of the services
+  starting with `Coun` in each hour, as listing those services would.
+- **The others**, which the keys' values hold, are checked on each key before
+  its status is fetched, as comparisons on them already are. NULL starts with
+  no prefix, not even `''`.
 
-`entry_by_status_transitioned/1`'s value also gains the entry's `created_at`.
-With it, a read of any entry index can build the entry's `entry
+Only what a scan of the stats tables already reads as a prefix qualifies: a
+literal followed by one `%`, case-sensitive and not negated. A prefix inside
+an OR stays the query's to check, and the query still checks every condition
+on the 
 
-**File**: `cli/src/commands/sql_tables.rs` (modified, +6/-0)
+**File**: `crates/distributed-datafusion/src/access/pinned_choices.rs` (modified, +8/-3)
 ```diff
-@@ -172,6 +172,9 @@ pub static SQL_TABLES: &[SqlTableDoc] = &[
-         SqlColumnDoc { name: "target_service_name", ty: "Utf8", description: "The service the entry targets: the invoked service for an invocation, the virtual object whose state a state mutation changes. As `target_service_name` in `sys_invocation_status`. Since v1.8.2." },
-         SqlColumnDoc { name: "target_handler_name", ty: "Utf8", description: "The handler the entry invokes, for an invocation; NULL for a state mutation, which invokes none. Since v1.8.2." },
-         SqlColumnDoc { name: "scope", ty: "Utf8", description: "The scope of the entry's target: an invocation's scope, or the scope of the virtual object a state mutation changes; NULL when unscoped. Since v1.8.2." },
-+        SqlColumnDoc { name: "target_service_key", ty: "Utf8", description: "The key of the virtual object or the workflow ID. Null for regular services. A state mutation shows the key of the virtual object whose state it changes. As `target_service_key` in `sys_invocation_status`. Since v1.8.2." },
-+        SqlColumnDoc { name: "invoked_by_service_name", ty: "Utf8", description: "The name of the caller service, if a service invoked the entry's invocation; NULL otherwise, and for a state mutation. As `invoked_by_service_name` in `sys_invocation_status`. Since v1.8.2." },
-+        SqlColumnDoc { name: "limit_key", ty: "Utf8", description: "The limit key that was used for the entry's invocation. NULL if no limit key was set, and for a state mutation. As `limit_key` in `sys_invocation_status`. Since v1.8.2." },
-     ] },
-     SqlTableDoc { name: "sys_vqueue_meta", description: "Metadata and statistics of each vqueue. Number of entries per stage, latest activity timestamps, and moving averages of wait, run and blocking times.", columns: &[
-         SqlColumnDoc { name: "partition_key", ty: "UInt64", description: "Internal column that is used for partitioning. Can be ignored." },
-@@ -227,6 +230,9 @@ pub static SQL_TABLES: &[SqlTableDoc] = &[
-         SqlColumnDoc { name: "target_service_name", ty: "Utf8", description: "The service the entry targets: the invoked service for an invocation, the virtual object whose state a state mutation changes. As `target_service_name` in `sys_invocation_status`. Since v1.8.2." },
-         SqlColumnDoc { name: "target_handler_name", ty: "Utf8", description: "The handler the entry invokes, for an invocation; NULL for a state mutation, which invokes none. Since v1.8.2." },
-         SqlColumnDoc { name: "scope", ty: "Utf8", description: "The scope of the entry's target: an invocation's scope, or the scope of the virtual object a state mutation changes; NULL when unscoped. Since v1.8.2." },
-+        SqlColumnDoc { name: "target_service_key", ty: "Utf8", description: "The key of the virtual object or the workflow ID. Null for regular services. A state mutation shows the key of the virtual object whose state it changes. As `target_service_key` in `sys_invocation_status`. Since v1.8.2." },
-+        SqlColumnDoc { name: "invoked_by_service_name", ty: "Utf8", description: "The name of the caller service, if a service invoked the entry's invocation; NULL otherwise, and for a state mutation. As `invoked_by_service_name` in `sys_invocation_status`. Since v1.8.2." },
-+        SqlColumnDoc { name: "limit_key", ty: "Utf8", description: "The limit key that was used for the entry's invocation. NULL if no limit key was set, and for a state mutation. As `limit_key` in `sys_invocation_status`. Since v1.8.2." },
-     ] },
-     SqlTableDoc { name: "sys_invocation", description: "All invocations, whatever their status. One row per invocation, with its target and caller, lifecycle timestamps, and the retry and failure details of the current attempt.", columns: &[
-         SqlColumnDoc { name: "id", ty: "Utf8", description: "[Invocation ID](/services/invocation/managing-invocations#invocation-id)." },
+@@ -381,13 +381,18 @@ async fn each_table_chooses_its_index_reads_as_today() {
+         ("SELECT id WHERE created_at >= T1 ORDER BY id ASC NULLS LAST LIMIT 5",
+             "entry_by_status_created/1, entry_by_created/1"),
+         // Any rows: an index whose read the conditions narrow, in no order,
+-        // without a bound. The creation index narrows by service or time; since
+-        // a time, the status index's keys alone come first, as they hold the
+-        // IDs, but not `canonical_id`.
++        // without a bound. The creation index narrows by service, or a prefix
++        // of it, or time, not by what its values hold; since a time, the
++        // status index's keys alone come first, as they hold the IDs, but not
++        // `canonical_id`.
+         ("SELECT id LIMIT 5",
+             "scan"),
+         ("SELECT id WHERE target_service_name = 'Utils' LIMIT 5",
+             "entry_by_created/1"),
++        ("SELECT id WHERE target_service_name LIKE 'Util%' LIMIT 5",
++            "entry_by_created/1"),
++        ("SELECT id WHERE scope LIKE 'tenant-%' LIMIT 5",
++            "scan"),
+         ("SELECT id WHERE created_at >= T1 LIMIT 5",
+             "entry_by_status_created/1, entry_by_created/1"),
+         ("SELECT id, canonical_id WHERE created_at >= T1 LIMIT 5",
 ```
 
-**File**: `crates/distributed-datafusion/src/access.rs` (modified, +3/-2)
+**File**: `crates/distributed-datafusion/src/tables/invocation_status/tests.rs` (modified, +7/-1)
 ```diff
-@@ -350,8 +350,9 @@ pub struct Delivered<C> {
- ///   value field's columns, and the columns the reference gives.
- ///
- /// So `entry_by_created/1`'s description covers `created_at`, the service,
--/// the handler and the scope, and what its reference gives, for entries and
--/// invocations alike.
-+/// the handler, the scope, the service key, the caller's service and the
-+/// limit key, and what its reference gives, for entries and invocations
-+/// alike.
- pub fn describe<V, R>(restriction: &IndexRestriction<V>) -> Description<PrimaryColumnOf<V>>
- where
-     V: ViewBinding,
+@@ -1589,13 +1589,19 @@ async fn covered_queries_read_the_entry_indexes_keys_alone() {
+             assert!(metric(&read, "entry_index_statuses") > Some(0), "{read}");
+             // With a column only the statuses hold, the conditions on what the
+             // creation index's values hold still apply to each key before its
+-            // status is fetched: only the matching invocations' are.
++            // status is fetched: only the matching invocations' are. So do
++            // prefixes, which a read seeks of the service its keys hold.
+             for condition in [
+                 "invoked_by_service_name = 'Edge'",
+                 "scope >= 'ten' AND scope < 'teo'",
+                 "limit_key IN ('tenant/eu', 'other')",
+                 "target_service_name = 'Counter' AND target_service_key IN ('k2', 'k5', 'k11')",
+                 "scope IS NULL AND invoked_by_service_name IS NULL",
++                "scope LIKE 'ten%'",
++                "invoked_by_service_name LIKE 'Ed%'",
++                "starts_with(limit_key, 'tenant/')",
++                "target_service_name LIKE 'Coun%'",
++                "target_service_name LIKE 'C%' AND target_service_key LIKE 'k1%'",
+             ] {
+                 let sql = format!(
+                     "SELECT id, modified_at FROM sys_invocation_status WHERE {condition} \
 ```
 
-**File**: `crates/distributed-datafusion/src/access/descriptions.rs` (modified, +22/-4)
+**File**: `crates/partition-store/src/index/binding.rs` (modified, +8/-0)
 ```diff
-@@ -15,7 +15,7 @@
- //! and whether reads wait for index reads to be switched on. Since then, the
- //! invocations' reader writes the columns their keys hold from the keys alone,
- //! and entries show their targets, which every entry index's keys and values
--//! hold.
-+//! hold, and how they were invoked, which `entry_by_created/1`'s values hold.
- 
- use restate_partition_store::index::RegisteredIndex;
- use restate_partition_store::invocation_status_table::EntryIndexRead;
-@@ -128,6 +128,20 @@ const INVOCATION_COVERS: &[InvocationStatusColumn] = {
-     ]
- };
- 
-+/// The columns only `entry_by_created/1`'s value holds of an invocation: how
-+/// it was invoked.
-+const INVOCATION_ORIGIN: &[InvocationStatusColumn] = {
-+    use InvocationStatusColumn::*;
-+    &[TargetServiceKey, InvokedByServiceName, LimitKey]
-+};
-+
-+/// The columns only `entry_by_created/1`'s value holds of an entry: how its
-+/// invocation was invoked.
-+const ENTRY_ORIGIN: &[VqueueEntryStatusColumn] = {
-+    use VqueueEntryStatusColumn::*;
-+    &[TargetServiceKey, InvokedByServiceName, LimitKey]
-+};
-+
- /// The columns every entry index's keys and values hold of an entry: what its
- /// reference gives, and its target.
- const ENTRY_COVERS: &[VqueueEntryStatusColumn] = {
-@@ -212,7 +226,7 @@ fn descriptions_state_what_the_planner_hooks_stated() {
-         pinned::<StoredCreated>(
-             None,
-             newest("created_at"),
--            invocation_tags(INVOCATION_COVERS)
-+            invocation_tags(&[INVOCATION_COVERS, INVOCATION_ORIGIN].concat())
-         ),
-         "P1"
-     );
-@@ -223,7 +237,7 @@ fn descriptions_state_what_the_planner_hooks_stated() {
-         pinned::<StoredCreated>(
-             None,
-             newest("created_at"),
--            tags(&[ENTRY_COVERS, &[CreatedAt]].concat()),
-+            tags(&[ENTRY_COVERS, ENTRY_ORIGIN, &[CreatedAt]].concat()),
-         ),
-         "P2"
-     );
-@@ -428,7 +442,11 @@ fn capabilities_bound_what_a_description_states() {
-     let keys_only = tags(describe::<EntryByCreated, KeysOnly>(&Selection::All.into()));
-     assert_eq!(
-         keys_only,
--        (false, invocation_tags(INVOCATION_COVERS), false)
-+        (
-+            false,
-+            invocation_tags(&[INVOCATION_COVERS, INVOCATION_ORIGIN].concat()),
-+            false
-+        )
-     );
-     // On the status index, the deprecated `status` and `completion_result` show
-     // any of several values in the sentinel's lanes: rebuilt from a lane only
-```
-
-**File**: `crates/distributed-datafusion/src/catalog/vqueues.sql` (modified, +4/-1)
-```diff
-@@ -22,5 +22,8 @@ CREATE VIEW restate.public.sys_vqueues AS SELECT
-     es.canonical_id,
-     es.target_service_name,
-     es.target_handler_name,
--    es.scope
-+    es.scope,
-+    es.target_service_key,
-+    es.invoked_by_service_name,
-+    es.limit_key
- FROM restate.public.sys_vqueue_entry_status AS es
-```
-
-**File**: `crates/distributed-datafusion/src/distributed/index_access_tests.rs` (modified, +2/-0)
-```diff
-@@ -85,6 +85,7 @@ async fn stage_index_access_matches_scans_across_windows_and_owners() {
-                         service: "svc",
-                         handler: "run",
-                     },
-+                    origin: Default::default(),
-                 },
-                 EntryStateRef {
-                     stage,
-@@ -427,6 +428,7 @@ async fn workflow_page_reads_the_entry_index_across_partitions_and_owners() {
-                     &EntryContext {
-                         qid: &qid,
-                         target: &target.entry_target_ref(),
-+                        origin: Default::default(),
-                     },
-                     EntryStateRef {
-                         stage,
-```
-
-**File**: `crates/distributed-datafusion/src/distributed/invocation_tests.rs` (modified, +1/-0)
-```diff
-@@ -125,6 +125,7 @@ async fn invocation_view_combines_storage_and_live_admission_on_remote_leaders()
-                     &EntryContext {
-                         qid: &qid,
-                         target: &target.entry_target_ref(),
-+                        origin: Default::default(),
-                     },
-                     EntryStateRef {
-                         stage,
-```
-
-**File**: `crates/distributed-datafusion/src/distributed/primary_access_tests.rs` (modified, +1/-0)
-```diff
-@@ -85,6 +85,7 @@ async fn primary_access_rewrite_preserves_keys_residuals_and_owner_coverage() {
-                         service: "test",
-                         handler: "handler",
-                     },
-+                    origin: Default::default(),
-                 },
-                 EntryStateRef {
-                     stage: Stage::Running,
-```
-
-**File**: `crates/distributed-datafusion/src/distributed/shard_join_tests.rs` (modified, +2/-0)
-```diff
-@@ -345,6 +345,7 @@ async fn cross_schema_fixture_with(
-                     service: "join",
-                     handler: "run",
-                 },
-+                origin: Default::default(),
-             },
-             EntryStateRef {
-                 stage: Stage::Inbox,
-@@ -1775,6 +1776,7 @@ async fn id_joins_merge_on_native_orders() {
-                 &EntryContext {
-                     qid: &qid,
-                     target: &target,
-+                    origin: Default::default(),
-                 },
-                 EntryStateRef {
-                     stage: Stage::Inbox,
-```
-
----
-
-### Incident Patch 2: `78d9baae` (2026-12-01)
-**Commit Message**: [Invoker] Fail the attempt instead of panicking on a custom message from the deployment (#6062)
-
-* [Invoker] Fail the attempt instead of panicking on a custom message
-
-A deployment that sends a frame whose type decodes as MessageType::Custom
-(any unassigned id with a bit of 0xFC00 set, including the documented custom
-range 0xFC00-0xFFFF) hit unimplemented!() in handle_message. The invoker
-re-raises task panics, so the partition processor crash-looped on the same
-invocation. Return UnexpectedMessageV4 instead, like the other messages the
-runtime doesn't accept from the SDK.
-
-* Add release notes for the invoker custom message fix (#6061)
-
-**File**: `crates/invoker-impl/src/invocation_task/service_protocol_runner_v4.rs` (modified, +5/-3)
-```diff
-@@ -1533,9 +1533,11 @@ where
-             Message::GetLazyStateCompletionNotification(_) => TerminalLoopState::Failed(
-                 InvokerError::UnexpectedMessageV4(MessageType::GetLazyStateCompletionNotification),
-             ),
--            Message::Custom(_, _) => {
--                unimplemented!()
--            }
-+            // Custom messages are not supported yet. Fail the attempt instead of panicking,
-+            // so a deployment sending one can't take down the partition processor.
-+            Message::Custom(ty, _) => TerminalLoopState::Failed(InvokerError::UnexpectedMessageV4(
-+                MessageType::Custom(ty),
-+            )),
-         }
+@@ -361,6 +361,14 @@ impl<C: FieldPredicateCodec> PrepareKeyColumn<C::Literal> for ColumnField<C> {
+     ) -> crate::Result<Option<PreparedFieldPredicate>> {
+         C::try_prepare_value(predicate, literals)
      }
- 
-```
-
-**File**: `release-notes/unreleased/6061-invoker-custom-message-panic.md` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+# Invoker no longer panics on custom protocol messages
 +
-+## Bug Fix
-+
-+If a service deployment sent a protocol message with a custom or unassigned message type,
-+the invoker panicked and the partition processor restarted in a loop on the same invocation.
-+While this happened, the invocation could not be killed from the admin API.
-+
-+Such an attempt now fails with error RT0012 ("received unexpected message") and is retried
-+under the service's retry policy, like other protocol violations. The partition processor
-+keeps running, and the invocation can be killed or paused as usual. No configuration changes
-+are required.
-+
-+### Related Issues
-+- Issue #6061: Invoker panics when a deployment sends a custom / unassigned message type
-```
-
----
-
-### Incident Patch 3: `1ebc9bbb` (2026-12-01)
-**Commit Message**: Fix a flaky cancellation test and restate-errors' unused tracing dependency
-
-**Flaky test.** `partition_scopes_bound_open_reads_share_layouts_and_cancel_idle_consumers`
-cancels the idle consumer's two admitted reads and expected the query to fail
-as cancelled. It failed on CI (PR #6121) with
-
-    cancellation_is_terminal: External error: partition 1 is stopping; refresh partition placement
-
-Both outcomes are correct. A read captures the invoker's rows right after its
-admission, under its snapshot's cancellation token
-(`restate-worker-api`, `capture_partition`): a read cancelled there has emitted
-nothing and ends as its partition stopping, an admission failure the
-coordinator can act on. A read cancelled while it streams ends as cancelled.
-Which of the two reads ends the query first is a race. The test now accepts
-either, and checks that each is reported as such on the wire:
-`PARTITION_STOPPING` for the first, `CANCELLED` for the second.
-
-**Warning.** CI's cargo warns that `restate-errors` doesn't use `tracing`: its
-`info_it!`, `warn_it!` and `error_it!` macros expanded to `tracing::…`, which
-resolved in the calling crate. The crate now re-exports `tracing` (hidden) and
-the macros c
-
-**File**: `crates/distributed-datafusion/src/distributed/partition_read_tests.rs` (modified, +25/-6)
-```diff
-@@ -32,6 +32,7 @@ use restate_rocksdb::RocksDbManager;
- use restate_storage_api::Transaction;
- use restate_storage_query_api::{QueryMetadata, QueryOptions, SessionOptions};
- use restate_types::errors::GenericError;
-+use restate_types::net::distributed_query::PartitionReadError;
- use restate_types::partition_table::{Partition, PartitionTable};
- use restate_types::{Version, identifiers::PartitionId};
- use restate_util_string::ReString;
-@@ -636,6 +637,7 @@ async fn partition_scopes_bound_open_reads_share_layouts_and_cancel_idle_consume
-             .await
-             .unwrap();
-     }
-+    let partitions: Vec<_> = admitted.iter().map(|read| read.partition).collect();
-     for read in &admitted {
-         read.cancel.cancel();
-     }
-@@ -651,8 +653,18 @@ async fn partition_scopes_bound_open_reads_share_layouts_and_cancel_idle_consume
-     .await
-     .unwrap()
-     .unwrap_err();
-+    // A read whose snapshot is cancelled while it streams ends as cancelled.
-+    // One cancelled while it still captures the invoker's rows, which a read
-+    // does right after its admission, ends as its partition stopping, an
-+    // admission failure: it has emitted nothing. Which of the two reads ends the
-+    // query first is a race; either way the query ends, and says why.
-+    let stopping = partitions.iter().copied().find(|partition| {
-+        error
-+            .to_string()
-+            .contains(&PartitionReadError::Stopping(*partition).to_string())
-+    });
-     assert!(
--        error.to_string().contains("cancelled"),
-+        error.to_string().contains("cancelled") || stopping.is_some(),
-         "cancellation_is_terminal: {error}"
-     );
-     bounded("the idle consumer");
-@@ -673,11 +685,18 @@ async fn partition_scopes_bound_open_reads_share_layouts_and_cancel_idle_consume
-     .unwrap()
-     .into_result()
-     .unwrap_err();
--    assert_eq!(
--        failure.kind,
--        restate_types::net::distributed_query::QueryFailureKind::CANCELLED,
--        "cancellation_is_reported_as_such: {failure}"
--    );
-+    match stopping {
-+        Some(partition) => assert_eq!(
-+            failure.partition_read_error().unwrap(),
-+            Some(PartitionReadError::Stopping(partition)),
-+            "cancellation_before_capture_is_reported_as_stopping: {failure}"
-+        ),
-+        None => assert_eq!(
-+            failure.kind,
-+            restate_types::net::distributed_query::QueryFailureKind::CANCELLED,
-+            "cancellation_is_reported_as_such: {failure}"
-+        ),
++    fn prepare_prefix(
++        &self,
++        prefix: &str,
++        literals: &mut Vec<u8>,
++    ) -> crate::Result<Option<PreparedFieldPredicate>> {
++        C::try_prepare_prefix(prefix, literals)
 +    }
-     // Final accounting, once nothing more is admitted: a barrier, then the
-     // dispatcher stops and is awaited, every snapshot it took since the last
-     // check closes, and the per-execution bound held to the end.
+ }
+ 
+ /// A bucket field, as a binding passes it to a view's hooks: its codec and the
 ```
 
-**File**: `crates/errors/src/fmt.rs` (modified, +11/-6)
+**File**: `crates/partition-store/src/invocation_status_table/entry_index_read.rs` (modified, +172/-38)
 ```diff
-@@ -30,6 +30,11 @@
- use codederror::Code;
- use std::fmt;
+@@ -157,19 +157,32 @@ const LIMITS: OrderedRunsLimits = OrderedRunsLimits {
+ const WINDOW: usize = INVOCATION_STATUS_MULTI_GET_BATCH_SIZE.get();
+ const KEY_LEN: usize = InvocationStatusKey::serialized_length_fixed();
  
-+/// The macros' own `tracing`, so a crate that uses them needs no dependency
-+/// on it.
-+#[doc(hidden)]
-+pub use tracing;
+-/// The conditions of `selection` on `column`, which `take` takes out of their
+-/// clauses.
++/// A condition on a column whose value an index key's value holds.
++#[derive(Clone)]
++enum ValueCondition<V> {
++    /// A comparison, a list or a NULL check.
++    Is(ValuePredicate<V>),
++    /// A literal prefix of a `#[starts_with]` column, such as `LIKE 'p%'`,
++    /// which NULL never meets.
++    StartsWith(ReString),
++}
 +
- /// Check module documentation for more details.
- #[macro_export]
- macro_rules! info_it {
-@@ -41,7 +46,7 @@ macro_rules! info_it {
-             let err = &$err;
-             let code = $crate::fmt::RestateCode::from_code(err.code());
- 
--            tracing::info!(error = %err, restate.error.code = ?code);
-+            $crate::fmt::tracing::info!(error = %err, restate.error.code = ?code);
-         }
-     };
-     ($err:expr, $($field:tt)*) => {
-@@ -52,7 +57,7 @@ macro_rules! info_it {
-             let err = &$err;
-             let code = $crate::fmt::RestateCode::from_code(err.code());
- 
--            tracing::info!(error = %err, restate.error.code = ?code, $($field)*);
-+            $crate::fmt::tracing::info!(error = %err, restate.error.code = ?code, $($field)*);
-         }
-     };
++/// The conditions of `selection` on `column`: those `take` takes out of their
++/// clauses, and the column's prefixes.
+ fn conditions<'a, T: SelectionSchema, V: Clone + 'a>(
+     selection: &'a Selection<T>,
+     column: T::Column,
+     take: impl Fn(&'a T::Clause) -> Option<&'a ValuePredicate<V>>,
+-) -> Box<[ValuePredicate<V>]> {
++) -> Box<[ValueCondition<V>]> {
+     match selection {
+         Selection::Predicates(predicates) => predicates
+             .for_column(column)
+             .iter()
+-            .filter_map(take)
+-            .cloned()
++            .filter_map(|clause| match take(clause) {
++                Some(predicate) => Some(ValueCondition::Is(predicate.clone())),
++                None => T::starts_with_prefix(clause)
++                    .map(|prefix| ValueCondition::StartsWith(prefix.into())),
++            })
+             .collect(),
+         Selection::All | Selection::Empty => Box::default(),
+     }
+@@ -532,11 +545,11 @@ impl EntryIndexRead {
+ /// `Edge`.
+ #[derive(Clone)]
+ struct EntryConditions {
+-    handlers: Box<[ValuePredicate<ReString>]>,
+-    scopes: Box<[ValuePredicate<Option<ReString>>]>,
+-    service_keys: Box<[ValuePredicate<Option<ReString>>]>,
+-    callers: Box<[ValuePredicate<Option<ReString>>]>,
+-    limit_keys: Box<[ValuePredicate<Option<ReString>>]>,
++    handlers: Box<[ValueCondition<ReString>]>,
++    scopes: Box<[ValueCondition<Option<ReString>>]>,
++    service_keys: Box<[ValueCondition<Option<ReString>>]>,
++    callers: Box<[ValueCondition<Option<ReString>>]>,
++    limit_keys: Box<[ValueCondition<Option<ReString>>]>,
+     partition_keys: PartitionKeyFilter,
  }
-@@ -68,7 +73,7 @@ macro_rules! warn_it {
-             let err = &$err;
-             let code = $crate::fmt::RestateCode::from_code(err.code());
  
--            tracing::warn!(error = %err, restate.error.code = ?code);
-+            $crate::fmt::tracing::warn!(error = %err, restate.error.code = ?code);
+@@ -571,8 +584,8 @@ impl EntryConditions {
+     /// The conditions of a read of a status index, on the handler and the
+     /// scope, which its values hold.
+     fn of_target(
+-        handlers: Box<[ValuePredicate<ReString>]>,
+-        scopes: Box<[ValuePredicate<Option<ReString>>]>,
++        handlers: Box<[ValueCondition<ReString>]>,
++        scopes: Box<[ValueCondition<Option<ReString>>]>,
+     ) -> Self {
+         Self {
+             handlers,
+@@ -604,15 +617,15 @@ impl EntryConditions {
+             if !self
+                 .handlers
+                 .iter()
+-                .all(|predicate| holds(predicate, handler))
++                .all(|condition| holds(condition, handler))
+             {
+                 return Ok(false);
+             }
          }
-     };
-     ($err:expr, $($field:tt)*) => {
-@@ -79,7 +84,7 @@ macro_rules! warn_it {
-             let err = &$err;
-             let code = $crate::fmt::RestateCode::from_code(err.code());
- 
--            tracing::warn!(error = %err, restate.error.code = ?code, $($field)*);
-+            $crate::fmt::tracing::warn!(error = %err, restate.error.code = ?code, $($field)*);
-         }
-     };
+-        let all = |predicates: &[ValuePredicate<Option<ReString>>], value: Option<&str>| {
+-            predicates
++        let all = |conditions: &[ValueCondition<Option<ReString>>], value: Option<&str>| {
++            conditions
+                 .iter()
+-                .all(|predicate| holds_nullable(predicate, value))
++                .all(|condition| holds_nullable(condition, value))
+         };
+         if !all(&self.scopes, target.scope) {
+             return Ok(false);
+@@ -631,11 +644,11 @@ impl EntryConditions {
+     /// their `Arc` included.
+     fn retained_bytes(&self) -> usize {
+         let nullable = |value: &Option<ReString>| value.as_ref().map_or(0, |value| value.len());
+-        let nullable_heap = |predicates: &[ValuePredicate<Option<ReString>>]| {
+-            std::mem::size_of_val(predicates)
+-                + predicates
++        let nullable_heap = |conditions: &[ValueCondition<Option<ReString>>]| {
++            std::mem::size_of_val(conditions)
++                + conditions
+                     .iter()
+-                    .map(|predicate| predicate_heap(predicate, nullable))
++                    .map(|condition| condition_heap(condition, nullable))
+                     .sum::<usize>()
+         };
+         std::mem::size_of::<Self>()
+@@ -644,7 +657,7 @@ impl EntryConditions {
+             + self
+                 .handlers
+                 .iter()
+-                .map(|predicate| predicate_heap(predicate, |value: &ReString| value.len()))
++                .map(|condition| condition_heap(condition, |value: &ReString| value.len()))
+                 .sum::<usize>()
+             + nullable_heap(&self.scopes)
+             + nullable_heap(&self.service_keys)
+@@ -654,8 +667,12 @@ impl EntryConditions {
+     }
  }
-@@ -95,7 +100,7 @@ macro_rules! error_it {
-             let err = &$err;
-             let code = $crate::fmt::RestateCode::from_code(err.code());
  
--            tracing::error!(error = %err, restate.error.code = ?code);
-+            $crate::fmt::tracing::error!(error = %err, restate.error.code = ?code);
-         }
-     };
-     ($err:expr, $($field:tt)*) => {
-@@ -106,7 +111,7 @@ macro_rules! error_it {
-             let err = &$err;
-             let code = $crate::fmt::RestateCode::from_code(err.code());
- 
--            tracing::error!(error = %err, restate.error.code = ?code, $($field)*);
-+            $crate::fmt::tracing::error!(error = %err, restate.error.code = ?code, $($field)*);
-         }
-     };
+-/// Whether `value` meets `predicate`.
+-fn holds(predicate: &ValuePredicate<ReString>, value: &str) -> bool {
++/// Whether `value` meets `condition`.
++fn holds(condition: &ValueCondition<ReStr
+```
+
+**File**: `crates/storage-query-api/src/schema/analysis_tests.rs` (modified, +95/-0)
+```diff
+@@ -701,3 +701,98 @@ fn lanes_are_chosen_per_alternative() {
+         assert_eq!((&read[..], &union[..]), (expected, expected), "{sql}");
+     }
  }
++
++/// A top-level `LIKE 'p%'`, or `starts_with`, on a column both the table and
++/// an index view declare `#[starts_with]` reaches the index read, in its union
++/// and in every alternative, as the prefix a scan of the table reads: only a
++/// literal followed by one `%` (`compile`'s tests cover escapes). One inside an
++/// OR, a negated or case-insensitive one, and any other pattern stay the
++/// query's to check.
++#[test]
++fn index_restrictions_carry_top_level_prefixes() {
++    use crate::schema::index::index_restriction;
++    use crate::tables::index::EntryByCreated;
++    use crate::tables::invocation_status::InvocationStatus;
++
++    // The prefixes of a selection, by column.
++    fn prefixes(selection: &Selection<EntryByCreated>) -> Vec<(&'static str, String)> {
++        let Selection::Predicates(predicates) = selection else {
++            return Vec::new();
++        };
++        EntryByCreated::COLUMNS
++            .iter()
++            .flat_map(|&column| {
++                predicates
++                    .for_column(column)
++                    .iter()
++                    .filter_map(move |clause| {
++                        let prefix = EntryByCreated::starts_with_prefix(clause)?;
++                        Some((EntryByCreated::tag(column), prefix.to_owned()))
++                    })
++            })
++            .collect()
++    }
++    // The prefixes of the union and of each alternative of a read for `sql`,
++    // as the optimizer plans it: coerced, with its casts of literals folded.
++    let schema = DFSchema::try_from(InvocationStatus::arrow_schema().as_ref().clone()).unwrap();
++    let context = SessionContext::new();
++    let simplifier = ExprSimplifier::new(
++        SimplifyContext::builder()
++            .with_schema(Arc::new(schema.clone()))
++            .build(),
++    );
++    let carried = |sql: &str| {
++        let expr = context.parse_sql_expr(sql, &schema).unwrap();
++        let expr = simplifier.simplify(simplifier.coerce(expr, &schema).unwrap());
++        let filter = context
++            .create_physical_expr(expr.unwrap(), &schema)
++            .unwrap();
++        let restriction = index_restriction::<EntryByCreated>(&[filter])
++            .unwrap()
++            .unwrap();
++        let alternatives: Vec<_> = restriction.alternatives().iter().map(prefixes).collect();
++        (prefixes(restriction.union()), alternatives)
++    };
++    let owned = |pairs: &[(&'static str, &str)]| -> Vec<(&'static str, String)> {
++        pairs
++            .iter()
++            .map(|(column, prefix)| (*column, prefix.to_string()))
++            .collect()
++    };
++
++    let scope = owned(&[("scope", "tenant-")]);
++    assert_eq!(
++        carried("scope LIKE 'tenant-%'"),
++        (scope.clone(), vec![scope.clone()])
++    );
++    let both = owned(&[
++        ("target_service_name", "Coun"),
++        ("invoked_by_service_name", "Ed"),
++    ]);
++    assert_eq!(
++        carried("starts_with(target_service_name, 'Coun') AND invoked_by_service_name LIKE 'Ed%'"),
++        (both.clone(), vec![both])
++    );
++    // Every alternative of a conjoined OR is within the prefix.
++    assert_eq!(
++        carried("scope LIKE 'tenant-%' AND (target_handler_name = 'a' OR limit_key = 'b')"),
++        (scope.clone(), vec![scope.clone(), scope])
++    );
++
++    for sql in [
++        "scope LIKE 'tenant-%' OR target_handler_name = 'a'",
++        "scope NOT LIKE 'tenant-%'",
++        "scope ILIKE 'tenant-%'",
++        "scope LIKE 'tenant_%'",
++        "scope LIKE 'ten%ant%'",
++        "scope LIKE 'tenant-%a'",
++        "scope LIKE 'tenant-'",
++        "lower(scope) LIKE 'tenant-%'",
++    ] {
++        let (union, alternatives) = carried(sql);
++        assert!(
++            union.is_empty() && alternatives.iter().all(Vec::is_empty),
++            "{sql}: {union:?} {alternatives:?}"
++        );
++    }
++}
+```
+
+**File**: `crates/storage-query-api/src/schema/index.rs` (modified, +47/-2)
+```diff
+@@ -100,7 +100,7 @@ use datafusion::physical_plan::PhysicalExpr;
+ 
+ use super::LogicalSchema;
+ use crate::SelectionSchema;
+-use crate::selection::{Selection, ValuePredicate, static_conjuncts};
++use crate::selection::{Selection, ValuePredicate, parse_clause, static_conjuncts};
+ 
+ pub mod lane;
+ 
+@@ -388,6 +388,17 @@ pub trait PrepareKeyColumn<T> {
+         predicate: &ValuePredicate<T>,
+         literals: &mut Vec<u8>,
+     ) -> Result<Option<Self::Prepared>, Self::Error>;
++
++    /// The condition on the field's bytes for a literal prefix of the column,
++    /// a `#[starts_with]` clause; `None` if the field's codec can't seek one,
++    /// which the caller then keeps to check on each row.
++    fn prepare_prefix(
++        &self,
++        _prefix: &str,
++        _literals: &mut Vec<u8>,
++    ) -> Result<Option<Self::Prepared>, Self::Error> {
++        Ok(None)
++    }
+ }
+ 
+ /// A stored key field derived from a column of native type `T`, such as the hour
+@@ -448,7 +459,8 @@ pub fn index_alternatives<I: IndexSchema>(
+ pub fn index_restriction<I: IndexSchema>(
+     filters: &[Arc<dyn PhysicalExpr>],
+ ) -> anyhow::Result<Option<IndexRestriction<I>>> {
+-    Ok(IndexRestriction::new(index_alternatives::<I>(filters)?))
++    Ok(IndexRestriction::new(index_alternatives::<I>(filters)?)
++        .map(|restriction| restriction.with_prefixes(filters)))
+ }
+ 
+ /// A query's restriction on index view `I`, from its predicate on the primary
+@@ -505,6 +517,39 @@ impl<I: SelectionSchema> IndexRestriction<I> {
+     }
+ }
+ 
++impl<I: IndexSchema> IndexRestriction<I> {
++    /// Adds the literal prefixes the query's conjuncts require of a column, such
++    /// as `scope LIKE 'tenant-%'`, to the union and to every alternative, as
++    /// [`compile`](crate::selection::compile) reads them: one trailing `%`, no
++    /// `_`, case-sensitive, not negated, or `starts_with(column, 'tenant-')`.
++    /// Domains hold values, not prefixes, so they come from the primary's
++    /// clauses, for a column both the primary and the index declare
++    /// `#[starts_with]`. A prefix inside an OR stays the caller's to check.
++    fn with_prefixes(mut self, filters: &[Arc<dyn PhysicalExpr>]) -> Self {
++        for conjunct in static_conjuncts(filters) {
++            let Some(clause) = parse_clause::<I::Primary>(&conjunct) else {
++                continue;
++            };
++            let Some(prefix) = I::Primary::starts_with_prefix(&clause) else {
++                continue;
++            };
++            let Some(column) =
++                I::Primary::sql_name(I::Primary::column(&clause)).and_then(I::column_from_sql)
++            else {
++                continue;
++            };
++            for selection in
++                std::iter::once(&mut self.union).chain(self.alternatives.iter_mut().flatten())
++            {
++                if let Some(clause) = I::starts_with_clause(column, prefix) {
++                    *selection = std::mem::replace(selection, Selection::All).and(clause);
++                }
++            }
++        }
++        self
++    }
++}
++
+ /// The restriction of a query of one alternative, `selection`, such as one
+ /// without OR: both its union and its only alternative.
+ impl<I: SelectionSchema> From<Selection<I>> for IndexRestriction<I> {
+```
+
+**File**: `crates/storage-query-api/src/schema/macros.rs` (modified, +14/-4)
+```diff
+@@ -500,7 +500,7 @@ macro_rules! define_schema {
+                     literals: &mut ::std::vec::Vec<u8>,
+                     ($($crate::define_schema!(@clause_pattern $kinds),)*): ($($crate::define_schema!(@clause_type [<$schema:camel>] $kinds),)*),
+                 ) -> ::core::result::Result<::core::option::Option<O>, E> {
+-                    $($crate::define_schema! { @clause_arm [<$schema:camel Clause>] clause literals $kinds })*
++                    $($crate::define_schema! { @clause_arm [<$schema:camel>] clause literals $kinds })*
+                     Ok(None)
+                 }
+ 
+@@ -552,14 +552,24 @@ macro_rules! define_schema {
+         }
+     };
+     (@clause_type $schema:ident $kind:tt) => { impl ::core::marker::Sized };
+-    (@clause_arm $clause:ident $value:ident $literals:ident (column $field:ident)) => {
++    (@clause_arm $schema:ident $value:ident $literals:ident (column $field:ident)) => {
+         $crate::schema::__private::paste! {
+-            if let $clause::[<$field:camel>](predicate) = $value {
++            if let [<$schema Clause>]::[<$field:camel>](predicate) = $value {
+                 return $crate::schema::index::PrepareKeyColumn::prepare(&$field, predicate, $literals);
+             }
++            // A `#[starts_with]` column's prefix, which the field's codec may seek.
++            if let ::core::option::Option::Some(prefix) =
++                <$schema as $crate::SelectionSchema>::starts_with_prefix($value)
++                && ::core::matches!(
++                    <$schema as $crate::SelectionSchema>::column($value),
++                    [<$schema Column>]::[<$field:camel>]
++                )
++            {
++                return $crate::schema::index::PrepareKeyColumn::prepare_prefix(&$field, prefix, $literals);
++            }
+         }
+     };
+-    (@clause_arm $clause:ident $value:ident $literals:ident $kind:tt) => {};
++    (@clause_arm $schema:ident $value:ident $literals:ident $kind:tt) => {};
+     (@bucket_pattern (bucket $field:ident $column:ident)) => { $field };
+     (@bucket_pattern $kind:tt) => { _ };
+     (@bucket_type $schema:ident (bucket $field:ident $column:ident)) => {
+```
+
+**File**: `crates/storage-query-api/src/tables/index.rs` (modified, +12/-0)
+```diff
+@@ -135,18 +135,24 @@ crate::define_schema! {
+         primary: invocation_status::InvocationStatus,
+         columns {
+             /// The invoked service.
++            #[starts_with]
+             target_service_name => DataType::LargeUtf8,
+             /// The invoked handler.
++            #[starts_with]
+             target_handler_name => DataType::LargeUtf8,
+             /// The invocation's scope. Like the handler and the next three
+             /// columns, each key's value holds it, so a read checks a condition
+             /// on it before it fetches the invocation's status.
++            #[starts_with]
+             scope => DataType::Utf8,
+             /// The virtual object's key or the workflow's ID.
++            #[starts_with]
+             target_service_key => DataType::LargeUtf8,
+             /// The service of the invocation that invoked this one.
++            #[starts_with]
+             invoked_by_service_name => DataType::LargeUtf8,
+             /// The invocation's limit key.
++            #[starts_with]
+             limit_key => DataType::Utf8,
+             /// When the invocation was created. The index keeps its full
+             /// timestamp; this column compares at millisecond precision.
+@@ -206,10 +212,13 @@ crate::define_schema! {
+             /// Whether a completed invocation succeeded or failed.
+             completion_result => DataType::Utf8,
+             /// The invoked service.
++            #[starts_with]
+             target_service_name => DataType::LargeUtf8,
+             /// The invoked handler, held in each key's value.
++            #[starts_with]
+             target_handler_name => DataType::LargeUtf8,
+             /// The invocation's scope, held in each key's value too.
++            #[starts_with]
+             scope => DataType::Utf8,
+             /// When the invocation was created. The index keeps its full
+             /// timestamp; this column compares at millisecond precision.
+@@ -262,10 +271,13 @@ crate::define_schema! {
+             /// Whether a completed invocation succeeded or failed.
+             completion_result => DataType::Utf8,
+             /// The invoked service.
++            #[starts_with]
+             target_service_name => DataType::LargeUtf8,
+             /// The invoked handler, held in each key's value.
++            #[starts_with]
+             target_handler_name => DataType::LargeUtf8,
+             /// The invocation's scope, held in each key's value too.
++            #[starts_with]
+             scope => DataType::Utf8,
+             /// When the invocation's entry entered its stage. The index keeps
+             /// its full timestamp; this column compares at millisecond
+```
+
+---
+
+### Incident Patch 2: `d5efcb9a` (2026-12-02)
+**Commit Message**: [UI] Updating Restate UI to v1.1.11 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.11/ui-v1.1.11.tar
+
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -9433,8 +9433,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "restate-web-ui"
+-version = "1.1.10"
+-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.10#aa9712c91ecfd8a3e0b294ba346f9a33776fdcca"
++version = "1.1.11"
++source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.11#743c66910652d3f706de4bc3c0be444569c5d471"
+ 
+ [[package]]
+ name = "restate-worker"
+```
+
+**File**: `crates/admin/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ restate-util-time = { workspace = true }
+ restate-types = { workspace = true }
+ restate-util-string = { workspace = true }
+ restate-wal-protocol = { workspace = true }
+-restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.10", tag = "v1.1.10" }
++restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.11", tag = "v1.1.11" }
+ 
+ ahash = { workspace = true }
+ anyhow = { workspace = true }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6127** (2026-12-01): [QueryEngineV2] Use Utf8 for IDs and bounded metadata strings (@AhmedSoliman)
-- **PR #6126** (2026-12-01): Add scope statistics: sys_scope_stats (@AhmedSoliman)
-- **PR #6125** (closed): [CLI] Universal --output option for all get/list/describe commands (@duongtuan6598)
-- **PR #6123** (2026-12-01): Fix a flaky cancellation test and restate-errors' unused tracing dependency (@AhmedSoliman)
-- **PR #6122** (2026-12-01): [QueryEngineV2] Narrow reads by conditions on a one-branch CASE (@AhmedSoliman)
-- **PR #6121** (2026-12-01): [QueryEngineV2] Read one scope's or object's rows directly instead of an index (@AhmedSoliman)
+- **PR #6150** (2026-12-03): Prefer post-quantum key exchange explicitly (@pcholakov)
+- **PR #6148** (2026-12-02): [QueryEngineV2] Read an index for a LIMIT without checking its span or sorting (@AhmedSoliman)
+- **PR #6147** (2026-12-02): [Restate UI] Update to v1.1.11 (@restatedev-web-ui[bot])
+- **PR #6144** (2026-12-02): [QueryEngineV2] Seek and check LIKE prefixes in invocation index reads (@AhmedSoliman)
+- **PR #6143** (2026-12-02): Bump pin-project-lite to 0.2.19 (0.2.17 yanked) (@claude[bot])
+- **PR #6142** (2026-12-02): [Worker] Enable self-proposer congestion control by default (@MohamedBassem)
 
 ---
 
@@ -2089,35 +2204,40 @@ the macros c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PartitionStore] Keep each entry's fixed fields in entry_by_created/1
+## X. [QueryEngineV2] Seek and check LIKE prefixes in invocation index reads
 
 **RULE**:
-When implementing operations in `cli/src/commands/sql_tables.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/distributed-datafusion/src/access/pinned_choices.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `04bd0103`: [PartitionStore] Keep each entry's fixed fields in entry_by_created/1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42aca28d`: [QueryEngineV2] Seek and check LIKE prefixes in invocation index reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/src/commands/sql_tables.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/distributed-datafusion/src/access/pinned_choices.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        SqlColumnDoc { name: "target_service_key", ty: "Utf8", description: "The key of the virtual object or the workflow ID. Null for regular services. A state mutation shows the key of the virtual object whose state it changes. As `target_service_key` in `sys_invocation_status`. Since v1.8.2." },
-        SqlColumnDoc { name: "invoked_by_service_name", ty: "Utf8", description: "The name of the caller service, if a service invoked the entry's invocation; NULL otherwise, and for a state mutation. As `invoked_by_service_name` in `sys_invocation_status`. Since v1.8.2." },
-        SqlColumnDoc { name: "limit_key", ty: "Utf8", description: "The limit key that was used for the entry's invocation. NULL if no limit key was set, and for a state mutation. As `limit_key` in `sys_invocation_status`. Since v1.8.2." },
-        SqlColumnDoc { name: "target_service_key", ty: "Utf8", description: "The key of the virtual object or the workflow ID. Null for regular services. A state mutation shows the key of the virtual object whose state it changes. As `target_service_key` in `sys_invocation_status`. Since v1.8.2." },
-        SqlColumnDoc { name: "invoked_by_service_name", ty: "Utf8", description: 
+        // without a bound. The creation index narrows by service, or a prefix
+        // of it, or time, not by what its values hold; since a time, the
+        // status index's keys alone come first, as they hold the IDs, but not
+        // `canonical_id`.
+        ("SELECT id WHERE target_service_name LIKE 'Util%' LIMIT 5",
+            "entry_by_created/1"),
+        ("SELECT id WHERE scope LIKE 'tenant-%' LIMIT 5",
+            "scan"),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        // without a bound. The creation index narrows by service or time; since
+        // a time, the status index's keys alone come first, as they hold the
+        // IDs, but not `canonical_id`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `04bd0103` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42aca28d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

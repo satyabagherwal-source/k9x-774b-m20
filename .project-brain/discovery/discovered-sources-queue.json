@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T06:56:22.359Z",
+  "updated_at": "2026-12-03T07:16:20.913Z",
   "stats": {
-    "total_discovered": 13465,
-    "approved_pending_harvest": 12798,
+    "total_discovered": 13510,
+    "approved_pending_harvest": 12830,
     "harvested_count": 0,
-    "rejected_count": 667,
+    "rejected_count": 680,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12815,
-      "OFFICIAL_DOCUMENTATION": 364,
+      "COMMUNITY_AND_EXPERT": 12856,
+      "OFFICIAL_DOCUMENTATION": 367,
       "STANDARDS_AND_SPECIFICATIONS": 181,
-      "ENGINEERING_BLOGS": 7,
+      "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 83,
       "LEGAL_AND_REGULATORY": 2,
       "RESEARCH_AND_ACADEMIA": 13
@@ -291591,6 +291591,905 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
         "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-346FDFB01F5E": {
+      "id": "SRC-346FDFB01F5E",
+      "url": "https://github.com/restatedev/restate-web-ui/releases/download/v1.1.11/ui-v1.1.11.tar",
+      "title": "https://github.com/restatedev/restate-web-ui/releases/download/v1.1.11/ui-v1.1.11.tar",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:14.405Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-4CB37BA8A3B7": {
+      "id": "SRC-4CB37BA8A3B7",
+      "url": "https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.11",
+      "title": "https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.11",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:14.576Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
+        "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-7E6080149F49": {
+      "id": "SRC-7E6080149F49",
+      "url": "https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html",
+      "title": "https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "ENGINEERING_BLOGS",
+      "authorityTier": "ENGINEERING_PEER",
+      "trustScore": 0.85,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:16.265Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-9063D2353F66": {
+      "id": "SRC-9063D2353F66",
+      "url": "https://github.com/miso-belica/jusText/compare/$%7BPREV_TAG",
+      "title": "https://github.com/miso-belica/jusText/compare/$%7BPREV_TAG",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:16.376Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-7453DD61D4C2": {
+      "id": "SRC-7453DD61D4C2",
+      "url": "https://dev.to/misobelica/python-features-by-version-3318",
+      "title": "https://dev.to/misobelica/python-features-by-version-3318",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:16.480Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-ADFFC4D8F480": {
+      "id": "SRC-ADFFC4D8F480",
+      "url": "https://github.com/miso-belica/jusText/issues/56",
+      "title": "https://github.com/miso-belica/jusText/issues/56",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:16.699Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-F78ADE79FB3D": {
+      "id": "SRC-F78ADE79FB3D",
+      "url": "https://github.com/miso-belica/jusText/issues/43",
+      "title": "https://github.com/miso-belica/jusText/issues/43",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:16.802Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-7717C30CABC7": {
+      "id": "SRC-7717C30CABC7",
+      "url": "https://github.com/miso-belica/jusText/issues/58",
+      "title": "https://github.com/miso-belica/jusText/issues/58",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:16.908Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-4F44030B5E6C": {
+      "id": "SRC-4F44030B5E6C",
+      "url": "https://github.com/miso-belica/jusText/issues/26",
+      "title": "https://github.com/miso-belica/jusText/issues/26",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:17.013Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-E8FDAE34D416": {
+      "id": "SRC-E8FDAE34D416",
+      "url": "https://github.com/miso-belica/jusText/pull/48",
+      "title": "https://github.com/miso-belica/jusText/pull/48",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:17.167Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-1D361DA6A9AC": {
+      "id": "SRC-1D361DA6A9AC",
+      "url": "https://github.com/miso-belica/jusText/issues/9",
+      "title": "https://github.com/miso-belica/jusText/issues/9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:17.273Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-2B442C5743F6": {
+      "id": "SRC-2B442C5743F6",
+      "url": "https://github.com/miso-belica/jusText/pull/5",
+      "title": "https://github.com/miso-belica/jusText/pull/5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:17.395Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-2B45B5B11B03": {
+      "id": "SRC-2B45B5B11B03",
+      "url": "https://github.com/miso-belica/jusText/actions/workflows/run-tests.yml/badge.svg",
+      "title": "https://github.com/miso-belica/jusText/actions/workflows/run-tests.yml/badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:17.498Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-C02672532D72": {
+      "id": "SRC-C02672532D72",
+      "url": "https://github.com/miso-belica/jusText/actions/workflows/run-tests.yml",
+      "title": "https://github.com/miso-belica/jusText/actions/workflows/run-tests.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:17.606Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-FF34C09126C8": {
+      "id": "SRC-FF34C09126C8",
+      "url": "http://nlp.fi.muni.cz/projects/justext",
+      "title": "http://nlp.fi.muni.cz/projects/justext",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:17.714Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-6719B8CEA713": {
+      "id": "SRC-6719B8CEA713",
+      "url": "http://code.google.com/p/justext",
+      "title": "http://code.google.com/p/justext",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:17.818Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-1EB97006479F": {
+      "id": "SRC-1EB97006479F",
+      "url": "https://github.com/endredy/jusText",
+      "title": "https://github.com/endredy/jusText",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:17.923Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-CD3A351FE9E7": {
+      "id": "SRC-CD3A351FE9E7",
+      "url": "https://github.com/JalfResi/justext",
+      "title": "https://github.com/JalfResi/justext",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:18.032Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-9A8E9F16BA38": {
+      "id": "SRC-9A8E9F16BA38",
+      "url": "https://github.com/wizenoze/justext-java",
+      "title": "https://github.com/wizenoze/justext-java",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:18.154Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-97FB49C99C08": {
+      "id": "SRC-97FB49C99C08",
+      "url": "https://github.com/smodin-io/justext",
+      "title": "https://github.com/smodin-io/justext",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:18.254Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-2C22A1813354": {
+      "id": "SRC-2C22A1813354",
+      "url": "https://github.com/9b/chirp",
+      "title": "https://github.com/9b/chirp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:18.359Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-EBBB187127F3": {
+      "id": "SRC-EBBB187127F3",
+      "url": "https://github.com/chiphuyen/lazynlp",
+      "title": "https://github.com/chiphuyen/lazynlp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:18.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-930A01AE51FC": {
+      "id": "SRC-930A01AE51FC",
+      "url": "https://github.com/oduwsdl/off-topic-memento-toolkit",
+      "title": "https://github.com/oduwsdl/off-topic-memento-toolkit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:18.567Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-DE260650431C": {
+      "id": "SRC-DE260650431C",
+      "url": "https://github.com/PeARSearch/PeARS-orchard",
+      "title": "https://github.com/PeARSearch/PeARS-orchard",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:18.670Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-36FDD59DAC65": {
+      "id": "SRC-36FDD59DAC65",
+      "url": "https://github.com/joaopalotti/readability_calculator",
+      "title": "https://github.com/joaopalotti/readability_calculator",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:18.774Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-EB97BDFCD224": {
+      "id": "SRC-EB97BDFCD224",
+      "url": "https://github.com/kootenpv/sky",
+      "title": "https://github.com/kootenpv/sky",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:18.895Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-1296F7B3532D": {
+      "id": "SRC-1296F7B3532D",
+      "url": "https://github.com/dragnet-org/dragnet",
+      "title": "https://github.com/dragnet-org/dragnet",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:18.995Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-CC0066FAB26D": {
+      "id": "SRC-CC0066FAB26D",
+      "url": "https://github.com/Alir3z4/html2text",
+      "title": "https://github.com/Alir3z4/html2text",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:19.100Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-53B1B04DF84D": {
+      "id": "SRC-53B1B04DF84D",
+      "url": "https://github.com/weblyzard/inscriptis",
+      "title": "https://github.com/weblyzard/inscriptis",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:19.204Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-F9CA4D90FE96": {
+      "id": "SRC-F9CA4D90FE96",
+      "url": "https://github.com/codelucas/newspaper",
+      "title": "https://github.com/codelucas/newspaper",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:19.308Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-B8D3FF2BC936": {
+      "id": "SRC-B8D3FF2BC936",
+      "url": "https://github.com/buriy/python-readability",
+      "title": "https://github.com/buriy/python-readability",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:19.412Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-AA8CA5206F8B": {
+      "id": "SRC-AA8CA5206F8B",
+      "url": "https://github.com/adbar/trafilatura",
+      "title": "https://github.com/adbar/trafilatura",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:19.517Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-769CF8698268": {
+      "id": "SRC-769CF8698268",
+      "url": "http://www.python.org/",
+      "title": "http://www.python.org/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:19.646Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-AB52E33B0892": {
+      "id": "SRC-AB52E33B0892",
+      "url": "https://pip.pypa.io/en/stable",
+      "title": "https://pip.pypa.io/en/stable",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:19.747Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-AA583757570A": {
+      "id": "SRC-AA583757570A",
+      "url": "http://docs.python-guide.org/en/latest/starting/install/win",
+      "title": "http://docs.python-guide.org/en/latest/starting/install/win",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "OFFICIAL_DOCUMENTATION",
+      "discovered_at": "2026-12-03T07:16:19.854Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-713A434D2FBC": {
+      "id": "SRC-713A434D2FBC",
+      "url": "http://docs.python-guide.org/en/latest/starting/install/linux",
+      "title": "http://docs.python-guide.org/en/latest/starting/install/linux",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "OFFICIAL_DOCUMENTATION",
+      "discovered_at": "2026-12-03T07:16:19.960Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-C081F80F7859": {
+      "id": "SRC-C081F80F7859",
+      "url": "http://www.zdrojak.cz/clanky/automaticke-zabezpeceni",
+      "title": "http://www.zdrojak.cz/clanky/automaticke-zabezpeceni",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:20.065Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-3E2E5210D155": {
+      "id": "SRC-3E2E5210D155",
+      "url": "http://planet.python.org/",
+      "title": "http://planet.python.org/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:20.171Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-A24165001D3B": {
+      "id": "SRC-A24165001D3B",
+      "url": "https://docs.astral.sh/uv",
+      "title": "https://docs.astral.sh/uv",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T07:16:20.275Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-7122DEA3A99F": {
+      "id": "SRC-7122DEA3A99F",
+      "url": "http://nlp.fi.muni.cz/en/nlpc",
+      "title": "http://nlp.fi.muni.cz/en/nlpc",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:20.396Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-6045FF416701": {
+      "id": "SRC-6045FF416701",
+      "url": "http://nlp.fi.muni.cz/en",
+      "title": "http://nlp.fi.muni.cz/en",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:20.495Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-E8B8794C0A5F": {
+      "id": "SRC-E8B8794C0A5F",
+      "url": "http://presemt.eu/",
+      "title": "http://presemt.eu/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:20.598Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-FAF6C5E46CBF": {
+      "id": "SRC-FAF6C5E46CBF",
+      "url": "http://lexicalcomputing.com/",
+      "title": "http://lexicalcomputing.com/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:20.704Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-7F17C6485983": {
+      "id": "SRC-7F17C6485983",
+      "url": "http://is.muni.cz/th/45523/fi_d/phdthesis.pdf",
+      "title": "http://is.muni.cz/th/45523/fi_d/phdthesis.pdf",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:20.808Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-BFEB2D4B449D": {
+      "id": "SRC-BFEB2D4B449D",
+      "url": "http://lxml.de/",
+      "title": "http://lxml.de/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T07:16:20.913Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
       }
     }
   }

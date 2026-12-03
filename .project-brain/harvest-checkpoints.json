@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T07:06:19.830Z",
+  "last_updated": "2026-12-03T07:16:09.889Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "a4707966fb9f3ab20a8c586dea22b5fed72cad0fd95c4163148b88b5aeb474ed",
-      "verified_at": "2026-12-02T04:52:54.257Z",
+      "content_hash": "c92814b84282a31fa9375fb30dee1eaf2384f23c56d959b70ec616f44847d36e",
+      "verified_at": "2026-12-03T07:16:04.163Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:52:54.257Z"
+      "last_updated": "2026-12-03T07:16:04.163Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -14781,14 +14781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wzh4869-appports",
-      "content_hash": "c373da087da4cdb06814b8b9ca6faece66426b00f3121cf8558e13d785418faa",
-      "verified_at": "2026-11-28T11:17:52.082Z",
+      "content_hash": "836c06c31a590fab66e6dfd1dbf1e5020c83c46e0726a1500c537cbc1e445d20",
+      "verified_at": "2026-12-03T07:16:09.889Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T11:17:52.082Z"
+      "last_updated": "2026-12-03T07:16:09.889Z"
     },
     "AndyTheFactory/newspaper4k": {
       "repository": "AndyTheFactory/newspaper4k",
@@ -14886,14 +14886,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-miso-belica-justext",
-      "content_hash": "63644c5aa797fb885ff0b9440b0225a9933394edb248c9f367fab35e481cbda7",
-      "verified_at": "2026-11-28T06:53:24.072Z",
+      "content_hash": "4aabbb1fb994f75ca15d6335f8082bd55e7e981a8934ae99a27932959c9e727b",
+      "verified_at": "2026-12-03T07:16:06.604Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T06:53:24.072Z"
+      "last_updated": "2026-12-03T07:16:06.604Z"
     },
     "heckj/swiftui-notes": {
       "repository": "heckj/swiftui-notes",

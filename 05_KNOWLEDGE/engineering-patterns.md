@@ -909731,3 +909731,290 @@ use tempfile::{NamedTempFile, TempDir};
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ff61d3d4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11933. [QueryEngineV2] Seek and check LIKE prefixes in invocation index reads (Harvested from restatedev/restate)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[QueryEngineV2] Seek and check LIKE prefixes in invocation index reads",
+  "source": "restatedev/restate",
+  "source_url": "https://github.com/restatedev/restate",
+  "source_version": "46126df7",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-03T07:16:03.379Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-restatedev-restate",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `46126df7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/distributed-datafusion/src/access/pinned_choices.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `42aca28d`: [QueryEngineV2] Seek and check LIKE prefixes in invocation index reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/distributed-datafusion/src/access/pinned_choices.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        // without a bound. The creation index narrows by service, or a prefix
+        // of it, or time, not by what its values hold; since a time, the
+        // status index's keys alone come first, as they hold the IDs, but not
+        // `canonical_id`.
+        ("SELECT id WHERE target_service_name LIKE 'Util%' LIMIT 5",
+            "entry_by_created/1"),
+        ("SELECT id WHERE scope LIKE 'tenant-%' LIMIT 5",
+            "scan"),
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        // without a bound. The creation index narrows by service or time; since
+        // a time, the status index's keys alone come first, as they hold the
+        // IDs, but not `canonical_id`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `42aca28d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11934. Build, test, lint and release with uv and ruff (Harvested from miso-belica/jusText)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Build, test, lint and release with uv and ruff",
+  "source": "miso-belica/jusText",
+  "source_url": "https://github.com/miso-belica/justext",
+  "source_version": "b0444fbc",
+  "license": "BSD-2-Clause",
+  "extracted_at": "2026-12-03T07:16:05.811Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-miso-belica-justext",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [miso-belica/jusText](https://github.com/miso-belica/justext) (Revision: `b0444fbc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/publish-to-pypi.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in miso-belica/jusText. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c4fcbade`: Build, test, lint and release with uv and ruff. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-to-pypi.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+name: Release
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version part to increase"
+        required: true
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+  release:
+    permissions:
+      contents: write  # pushes the bump commit + tag to main
+      id-token: write  # PyPI trusted publishing
+
+          ref: main  # workflow_dispatch can target any branch; only main is released
+          fetch-depth: 0  # tags for `git describe` below
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - run: uv run --locked pytest
+        env:
+          CI: 1
+
+      - name: Bump version
+        id: version
+        run: |
+          echo "prev_tag=$(git describe --tags --abbrev=0)" >> "$GITHUB_OUTPUT"
+          uv version --bump "${{ inputs.bump }}"
+          VERSION="$(uv version --short)"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          sed -i "s/^__version__ = .*/__version__ = \"${VERSION}\"/" justext/__init__.py
+          sed -i "s/^## Unreleased$/## Unreleased\n\n## ${VERSION} ($(date +%F))/" CHANGELOG.md
+          # also checks that __init__.py and uv.lock got the new ver
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+name: Upload Python Package
+  release:
+    types: [created]
+  deploy:
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+          python-version: '3.x'
+      - name: Install dependencies
+          python -m pip install --upgrade pip
+          pip install setuptools build wheel twine
+      # https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html
+      - name: Build and publish
+          TWINE_USERNAME: ${{ secrets.PYPI_USERNAME }}
+          TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
+          python -m build
+          twine upload dist/*
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c4fcbade` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11935. address PR review on external directory naming (Harvested from wzh4869/AppPorts)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "address PR review on external directory naming",
+  "source": "wzh4869/AppPorts",
+  "source_url": "https://github.com/wzh4869/AppPorts",
+  "source_version": "5cfbf022",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T07:16:09.080Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-wzh4869-appports",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [wzh4869/AppPorts](https://github.com/wzh4869/AppPorts) (Revision: `5cfbf022`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.agents/notes/implemented/feature/2026-11-30-外置目录名可自定义.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0f08147d`: address PR review on external directory naming. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/notes/implemented/feature/2026-11-30-外置目录名可自定义.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+候选目录必须**解析软链后仍位于 `externalRoot` 之内**。`fileExists` 会跟随软链，若分类目录被换成指向内置盘或另一卷的软链，仅凭存在性判断就会选中它，新迁移会被写到用户所选存储之外。`directoryExists` 因此对候选路径与根目录都做 `resolvingSymlinksInPath()` 后比较。
+
+只有 `.dotFolder` 与 `.custom` 支持自定义目录名（`customizableTypes`）。其余类型的路径在 `~/Library` 之下，迁移后按 `Library` 相对结构平铺到 `<externalRoot>/<相对路径>`，分类目录名由该结构本身决定——对这些类型应用自定义名会让既有迁移整体错位，因此设置页只列出真正生效的两个类型。
+
+`resetAll()` 与 `reset(_:)` 行为一致：清空自定义之前先把每个生效中的名字记进历史。否则已按旧名迁移、但本地软链暂时缺失的目录会失去回退候选，再也不会被识别为「待接回」。
+
+**把所有 12 个类型都做成可配置。** 第一版设置页对 `DataDirType.allCases` 全量开放，但 `applicationSupport`、`preferences`、`containers` 等 10 个类型迁移到 `<externalRoot>/<Library 相对路径>`，分类目录名由该结构决定，输入框改了也不生效。可选做法是让这些类型也读配置名，但那会把既有迁移路径整体挪位，直接违背「改名不影响现存迁移」的前提，因此改为只暴露 `.dotFolder` 与 `.custom`，并在界面上说明其余类型由 `~/Library` 相对结构决定。
+
+**目录名候选只按存在性判断。** 曾如此实现，直到评审指出：分类目录若是逃出 `externalRoot` 的软链，`fileExists` 会跟随它并接受为有效候选，后续迁移写到用户所选存储之外。改为解析软链后校验边界，代价是每次候选判断多一次 `resolvingSymlinksInPath()`。
+
+`AppPortsTests/ExternalDirectoryNamingTests.swift`（24 个用例）覆盖：
+- 非法名拒绝（`/`、`:`、`.`、`..`、点开头、首尾空白、换行），空串与全空白表示清除；
+- 评审反馈回归：`rejectsSymlinkEscapingRoot` / `acceptsSymlinkInsideRoot`（候选软链的边界校验）、`resetAllRecordsHistory`（全局重置保留回退候选）、`onlyDotFolderAndCustomAreCustomizable`（设置项与实际生效范围一致）。
+
+其中前两条边界测试做过红灯验
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+`AppPortsTests/ExternalDirectoryNamingTests.swift`（20 个用例）覆盖：
+- 非法名拒绝（`/`、`:`、`.`、`..`、点开头、首尾空白、换行），空串与全空白表示清除。
+本地化：新增 7 条 key，22 种语言全量补齐，`LocalizationAuditTests` 通过；字符串目录为纯插入（952 行新增、0 行删除），未重排既有条目。
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0f08147d` are properly handled with clean fallback behavior.

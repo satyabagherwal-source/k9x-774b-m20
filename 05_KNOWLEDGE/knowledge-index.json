@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T07:06:28.205Z",
+  "last_updated": "2026-12-03T07:16:23.287Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29521,
+  "total_items": 29527,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228167,8 +228167,8 @@
       "slug": "restatedev-restate",
       "platform": "github",
       "source_url": "https://github.com/restatedev/restate",
-      "source_version": "faf55ab1",
-      "content_hash": "a4707966fb9f3ab20a8c586dea22b5fed72cad0fd95c4163148b88b5aeb474ed",
+      "source_version": "46126df7",
+      "content_hash": "c92814b84282a31fa9375fb30dee1eaf2384f23c56d959b70ec616f44847d36e",
       "dossier_path": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "promoted_rules": [
@@ -228251,6 +228251,11 @@
           "number": 11704,
           "title": "[PartitionStore] Keep each entry's fixed fields in entry_by_created/1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11933,
+          "title": "[QueryEngineV2] Seek and check LIKE prefixes in invocation index reads",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228258,7 +228263,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:52:53.975Z",
+      "verified_at": "2026-12-03T07:16:03.793Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228352,10 +228357,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "repository": "restatedev/restate",
-      "source_version": "faf55ab1",
-      "content_hash": "8e3c12b243d38ab9dec0880786cd29148e8e61302e7cd2fd76542df20a93c175",
+      "source_version": "46126df7",
+      "content_hash": "bbabab39d4225a1defc6e060f4ae80db56efb0aaedde0a151d5e925713af30ac",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T04:52:54.789Z"
+      "persisted_at": "2026-12-03T07:16:04.808Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate",
@@ -228376,10 +228381,10 @@
       "relative_path": "08_VERIFICATION/restatedev-restate-verification-protocol-empirical-defect-shield-for-restatedev-.md",
       "title": "Verification Protocol: Empirical Defect Shield for restatedev/restate",
       "repository": "restatedev/restate",
-      "source_version": "faf55ab1",
-      "content_hash": "b1c61c641e1fc8685bd78069b25817dba1d26cca4a32b87049dd7e9e8a24c3bb",
+      "source_version": "46126df7",
+      "content_hash": "4151dc0e02f7efe78abf27619aee9b546be8440f04d2ecd365339a3e6b45b1ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:52:55.030Z"
+      "persisted_at": "2026-12-03T07:16:05.135Z"
     },
     "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants",
@@ -228389,9 +228394,9 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "82da92d3f152c7500b83cc3f0adafeed064dd290fcea554fa7c19317a2f07118",
+      "content_hash": "765a0e88d0c0cf7ab78615e099626f5329c00ebc21a18d36291b4d40877e82ec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T04:53:04.523Z"
+      "persisted_at": "2026-12-03T07:16:15.527Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings",
@@ -228413,9 +228418,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for restatedev-restate-learnings",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "59bf58fd7f379ff9c7c9d6c93ed47adc045c800aa449aa313b658c9d62c03047",
+      "content_hash": "b4f641fa85da8903b38800be6ee4b88b531dee1a456d77a4bcfd436e4eeb7297",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:53:04.751Z"
+      "persisted_at": "2026-12-03T07:16:15.782Z"
     },
     "candidate_directive-dual-ar-state-decoupling-invariant": {
       "item_id": "candidate_directive-dual-ar-state-decoupling-invariant",
@@ -272092,8 +272097,8 @@
       "slug": "wzh4869-appports",
       "platform": "github",
       "source_url": "https://github.com/wzh4869/AppPorts",
-      "source_version": "cc33027a",
-      "content_hash": "c373da087da4cdb06814b8b9ca6faece66426b00f3121cf8558e13d785418faa",
+      "source_version": "5cfbf022",
+      "content_hash": "836c06c31a590fab66e6dfd1dbf1e5020c83c46e0726a1500c537cbc1e445d20",
       "dossier_path": "07_PROJECT_LEARNING/wzh4869-appports-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/wzh4869-appports-learnings.md",
       "promoted_rules": [
@@ -272116,6 +272121,11 @@
           "number": 11094,
           "title": "将 AppPorts 版本号更新为 2.4.1（构建号 115）",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11935,
+          "title": "address PR review on external directory naming",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272123,7 +272133,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T11:17:51.730Z",
+      "verified_at": "2026-12-03T07:16:09.481Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272165,10 +272175,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "repository": "wzh4869/AppPorts",
-      "source_version": "cc33027a",
-      "content_hash": "7e1fc7a32bf97e97198cad538e54e1e24ed44d262039b3b8f3a87c8afd511fb8",
+      "source_version": "5cfbf022",
+      "content_hash": "0853a38d1a3974a9cba6c56a8d2431941b5211f004b4a97d3989da125914eb37",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T11:17:52.561Z"
+      "persisted_at": "2026-12-03T07:16:10.477Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports",
@@ -272177,10 +272187,10 @@
       "relative_path": "08_VERIFICATION/wzh4869-appports-verification-protocol-empirical-defect-shield-for-wzh4869-apppo.md",
       "title": "Verification Protocol: Empirical Defect Shield for wzh4869/AppPorts",
       "repository": "wzh4869/AppPorts",
-      "source_version": "cc33027a",
-      "content_hash": "753d3224ee4ecf51e5f7bef1c88c8211c067a84995e61479b5379eb88b5c9556",
+      "source_version": "5cfbf022",
+      "content_hash": "e7ac9e7162d5189c15cc6e437d47b6c6f4393409f57b764bcfc2d6792a5759af",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:17:52.768Z"
+      "persisted_at": "2026-12-03T07:16:10.744Z"
     },
     "learn-github-kubeedge-kubeedge": {
       "learning_id": "learn-github-kubeedge-kubeedge",
@@ -272396,9 +272406,9 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "repository": "wzh4869-appports-learnings",
       "source_version": "HEAD",
-      "content_hash": "48387b1b8a59fc8f14a38d898f9d251bf50b24cd44dc3ef70ebda10e440a212d",
+      "content_hash": "ecc51b55ff735ab088f0cc2a2f53ed1b30d5a32c1afe5d587879ed5478e6b70a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T11:22:57.574Z"
+      "persisted_at": "2026-12-03T07:16:23.032Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports-learnings",
@@ -272408,9 +272418,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for wzh4869-appports-learnings",
       "repository": "wzh4869-appports-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b7b93f259990fb4b720df5eccc8c76247a80faa6572e61a62e449b932059d10",
+      "content_hash": "a4c79406092307bdaf9ab61027bcf7524782fb2c0870133400f7d29c436a55bc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:22:57.775Z"
+      "persisted_at": "2026-12-03T07:16:23.287Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -348343,14 +348353,19 @@
       "slug": "miso-belica-justext",
       "platform": "github",
       "source_url": "https://github.com/miso-belica/justext",
-      "source_version": "0ef8d122",
-      "content_hash": "63644c5aa797fb885ff0b9440b0225a9933394edb248c9f367fab35e481cbda7",
+      "source_version": "b0444fbc",
+      "content_hash": "4aabbb1fb994f75ca15d6335f8082bd55e7e981a8934ae99a27932959c9e727b",
       "dossier_path": "07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
       "promoted_rules": [
         {
           "number": 11054,
           "title": "Decode documents with a UTF-32 BOM correctly",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11934,
+          "title": "Build, test, lint and release with uv and ruff",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -348359,7 +348374,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T06:53:23.788Z",
+      "verified_at": "2026-12-03T07:16:06.211Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -348387,10 +348402,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-miso-belica-justext-technical-construction-intelligence-miso-belica-justext-core.md",
       "title": "Technical Construction Intelligence: miso-belica/jusText Core Invariants",
       "repository": "miso-belica/jusText",
-      "source_version": "0ef8d122",
-      "content_hash": "25985bea1a29cc4b8ca65858e928d81361c63639e7f362487edc5dd459f9b3b9",
+      "source_version": "b0444fbc",
+      "content_hash": "128b3a66a6a71866c86f66cf77cc172ce27bf3cbc075ac2785e99cedb5ed7844",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T06:53:24.508Z"
+      "persisted_at": "2026-12-03T07:16:07.184Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-miso-belica-justext": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-miso-belica-justext",
@@ -348399,10 +348414,10 @@
       "relative_path": "08_VERIFICATION/miso-belica-justext-verification-protocol-empirical-defect-shield-for-miso-belic.md",
       "title": "Verification Protocol: Empirical Defect Shield for miso-belica/jusText",
       "repository": "miso-belica/jusText",
-      "source_version": "0ef8d122",
-      "content_hash": "f3c45c13854044eb78dcbd4f89a7328ee0456c9e1a62e5dbed064d5c8c8e4537",
+      "source_version": "b0444fbc",
+      "content_hash": "66ff80d0d009d19279aa51d5c042f8919084822b05cd252817a4f19294461873",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T06:53:24.703Z"
+      "persisted_at": "2026-12-03T07:16:07.445Z"
     },
     "rule-10369": {
       "learning_id": "rule-10369",
@@ -348450,9 +348465,9 @@
       "title": "Technical Construction Intelligence: miso-belica-justext-learnings Core Invariants",
       "repository": "miso-belica-justext-learnings",
       "source_version": "HEAD",
-      "content_hash": "f89a7da681d9319db54c03c82be2f175bac27935f49eb666e950b835065029e8",
+      "content_hash": "03c8b3d4bc2da454415291d21854f83b67960516f75f3b57fc660fbd9216fd43",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T06:53:37.721Z"
+      "persisted_at": "2026-12-03T07:16:21.576Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-miso-belica-justext-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-miso-belica-justext-learnings",
@@ -348462,9 +348477,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for miso-belica-justext-learnings",
       "repository": "miso-belica-justext-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf55c41d548f97dc9a6d44a140e28c04e2373af0d09ff30c4f28d7f324967eb5",
+      "content_hash": "52e9aff8e4f874e077881f4896b6af345e3ae7d95be5d4acfda84ffb3f967574",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T06:53:37.911Z"
+      "persisted_at": "2026-12-03T07:16:21.831Z"
     },
     "candidate_directive-build-sync-main-to-0-2-165-after-release": {
       "item_id": "candidate_directive-build-sync-main-to-0-2-165-after-release",
@@ -408252,6 +408267,84 @@
       "content_hash": "eca2f4e6b6abeb542584dc2fcf3c83712e3d1f936a3e00d1d6b8baf06877d3f1",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T07:06:24.263Z"
+    },
+    "rule-11933": {
+      "learning_id": "rule-11933",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11933,
+      "title": "[QueryEngineV2] Seek and check LIKE prefixes in invocation index reads",
+      "source_url": "https://github.com/restatedev/restate",
+      "source_version": "46126df7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:16:03.793Z"
+    },
+    "candidate_directive-queryenginev2-seek-and-check-like-prefixes-in-invocation-index-reads": {
+      "item_id": "candidate_directive-queryenginev2-seek-and-check-like-prefixes-in-invocation-index-reads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-10SW-queryenginev2-seek-and-check-like-prefixes-in-invocation-index-reads.md",
+      "title": "[QueryEngineV2] Seek and check LIKE prefixes in invocation index reads",
+      "repository": "restatedev-restate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fcf285cda337f775ea325e430d9298927e39d4218983d3432400940369ad202a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T07:16:15.063Z"
+    },
+    "rule-11934": {
+      "learning_id": "rule-11934",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11934,
+      "title": "Build, test, lint and release with uv and ruff",
+      "source_url": "https://github.com/miso-belica/justext",
+      "source_version": "b0444fbc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:16:06.211Z"
+    },
+    "candidate_directive-build-test-lint-and-release-with-uv-and-ruff": {
+      "item_id": "candidate_directive-build-test-lint-and-release-with-uv-and-ruff",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-15LD-build-test-lint-and-release-with-uv-and-ruff.md",
+      "title": "Build, test, lint and release with uv and ruff",
+      "repository": "miso-belica-justext-learnings",
+      "source_version": "HEAD",
+      "content_hash": "971819e34ad548b3d3664362aa5c86fa96f037f2fbf9a5fc9a04a3e14f5eb0d6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T07:16:21.266Z"
+    },
+    "rule-11935": {
+      "learning_id": "rule-11935",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11935,
+      "title": "address PR review on external directory naming",
+      "source_url": "https://github.com/wzh4869/AppPorts",
+      "source_version": "5cfbf022",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:16:09.481Z"
+    },
+    "candidate_directive-address-pr-review-on-external-directory-naming": {
+      "item_id": "candidate_directive-address-pr-review-on-external-directory-naming",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-16PJ-address-pr-review-on-external-directory-naming.md",
+      "title": "address PR review on external directory naming",
+      "repository": "wzh4869-appports-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7215cd999d69d76926cfbf544b499fad9f508191a58b7874e7d297ec650e795a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T07:16:22.717Z"
     }
   },
   "ai-builder-brain": {

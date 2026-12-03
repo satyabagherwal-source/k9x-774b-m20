@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "faf55ab1",
+    "sourceVersion": "46126df7",
     "license": "NOASSERTION",
-    "contentHash": "a4707966fb9f3ab20a8c586dea22b5fed72cad0fd95c4163148b88b5aeb474ed",
-    "lastHarvestedAt": "2026-12-02T04:52:54.248Z",
+    "contentHash": "c92814b84282a31fa9375fb30dee1eaf2384f23c56d959b70ec616f44847d36e",
+    "lastHarvestedAt": "2026-12-03T07:16:04.153Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -9823,10 +9823,10 @@
     "repository": "wzh4869/AppPorts",
     "platform": "github",
     "sourceUrl": "https://github.com/wzh4869/AppPorts",
-    "sourceVersion": "cc33027a",
+    "sourceVersion": "5cfbf022",
     "license": "Apache-2.0",
-    "contentHash": "c373da087da4cdb06814b8b9ca6faece66426b00f3121cf8558e13d785418faa",
-    "lastHarvestedAt": "2026-11-28T11:17:52.075Z",
+    "contentHash": "836c06c31a590fab66e6dfd1dbf1e5020c83c46e0726a1500c537cbc1e445d20",
+    "lastHarvestedAt": "2026-12-03T07:16:09.880Z",
     "learningId": "learn-github-wzh4869-appports"
   },
   "andythefactory-newspaper4k": {
@@ -9893,10 +9893,10 @@
     "repository": "miso-belica/jusText",
     "platform": "github",
     "sourceUrl": "https://github.com/miso-belica/justext",
-    "sourceVersion": "0ef8d122",
+    "sourceVersion": "b0444fbc",
     "license": "BSD-2-Clause",
-    "contentHash": "63644c5aa797fb885ff0b9440b0225a9933394edb248c9f367fab35e481cbda7",
-    "lastHarvestedAt": "2026-11-28T06:53:24.064Z",
+    "contentHash": "4aabbb1fb994f75ca15d6335f8082bd55e7e981a8934ae99a27932959c9e727b",
+    "lastHarvestedAt": "2026-12-03T07:16:06.594Z",
     "learningId": "learn-github-miso-belica-justext"
   },
   "heckj-swiftui-notes": {
