@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-03T02:52:10.632Z",
+  "updated_at": "2026-12-03T05:04:22.362Z",
   "statistics": {
-    "total_nodes": 690,
+    "total_nodes": 691,
     "total_edges": 271,
     "domain_distribution": {
-      "D": 403,
+      "D": 404,
       "M": 1,
       "H": 145,
       "J": 23,
@@ -15397,6 +15397,28 @@
       ],
       "created_at": "2026-12-03T02:52:10.632Z",
       "updated_at": "2026-12-03T02:52:10.632Z"
+    },
+    "DOM-D-00DDA49A": {
+      "id": "DOM-D-00DDA49A",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): authzed/spicedb",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  \n> **Source**: github ([https://github.com/authzed/sp -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  \n> **Source**: github ([https://github.com/authzed/sp",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://authzed-spicedb/authzed-spicedb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T05:03:53.943Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (authzed-spicedb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-03T05:04:22.362Z",
+      "updated_at": "2026-12-03T05:04:22.362Z"
     }
   },
   "edges": [

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T04:54:22.137Z",
+  "last_updated": "2026-12-03T05:04:25.218Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T04:54:20.853Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-03T04:15:38.096Z",
+      "processed_at": "2026-12-03T05:04:23.929Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -578,9 +578,9 @@
       "staged_for_review": 1
     },
     "authzed-spicedb-learnings.md": {
-      "processed_at": "2026-12-02T10:06:07.232Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-03T05:04:22.366Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "meshtastic-meshtastic-android-learnings.md": {
       "processed_at": "2026-12-02T08:57:26.020Z",
@@ -853,7 +853,7 @@
       "staged_for_review": 0
     },
     "urllib3-urllib3-learnings.md": {
-      "processed_at": "2026-11-28T04:21:17.384Z",
+      "processed_at": "2026-12-03T05:03:52.045Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4293,7 +4293,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7155,
-  "total_canonical_promoted": 686,
-  "total_staged_for_review": 5394
+  "total_dossiers_evaluated": 7158,
+  "total_canonical_promoted": 687,
+  "total_staged_for_review": 5396
 }

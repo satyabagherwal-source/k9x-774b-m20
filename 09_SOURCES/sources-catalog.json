@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "7ff826b7",
+    "sourceVersion": "69c91998",
     "license": "Apache-2.0",
-    "contentHash": "00e380125c7338f672ceb4e20cb16a556e4685f0b3e9752844cdcd187431c881",
-    "lastHarvestedAt": "2026-12-02T10:05:57.483Z",
+    "contentHash": "95b112b852d663e5bcf89d92a8d6f36dbb518454eaf64ac2b36f3b264bbd972e",
+    "lastHarvestedAt": "2026-12-03T05:03:48.842Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -9633,10 +9633,10 @@
     "repository": "urllib3/urllib3",
     "platform": "github",
     "sourceUrl": "https://github.com/urllib3/urllib3",
-    "sourceVersion": "3db5970f",
+    "sourceVersion": "90afd7d8",
     "license": "MIT",
-    "contentHash": "5bebc72e876716c88288bac1924b9f6786ad47f7c42546245874d706de37e5f9",
-    "lastHarvestedAt": "2026-11-28T04:21:03.459Z",
+    "contentHash": "20d408c08ab988fdbdc09bbb00ffb366263f711b49530f9a4aae815a1ccf9911",
+    "lastHarvestedAt": "2026-12-03T05:03:44.168Z",
     "learningId": "learn-github-urllib3-urllib3"
   },
   "simibac-confettiswiftui": {

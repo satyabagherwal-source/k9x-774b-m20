@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T22:15:05.928Z",
+  "timestamp": "2026-12-03T05:04:23.485Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-authzed-spicedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [authzed-spicedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T22:15:05.928Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T05:04:23.485Z`  
 > **Learning ID**: `LEARN-EVO-authzed-spicedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from authzed-spicedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source**: github ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
-> **Source Version**: `2ffaa9ae`  
+> **Source Version**: `69c91998`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T22:14:57.149Z  
+> **Timestamp**: 2026-12-03T05:03:48.179Z  
 > **Learning ID**: `learn-github-authzed-spicedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T22:14:55.707Z  
+> **Harvest Timestamp**: 2026-12-03T05:03:48.174Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open Source, Google Zanzibar-inspired database for scalably storing and querying fine-grained authorization data
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 7235 stars
+- **Stars / Engagement**: 7260 stars
 
 ---
 
@@ -1114,11 +1114,15 @@ func inputMessagesForService[S any](
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3522** (2026-11-23): **fix(lookupsubjects): stop combining found subjects into a shared slice**
-  *Symptoms*: ## Description  Fixes and issue where `LookupSubjects` can omit subjects that would otherwise be granted by `CheckPermission`, causing results for the same data to vary between requests.  When a lookup reaches a group through multiple parent groups in the same batch, that group is resolved once and its `FoundSubjects` slice is shared across all of those parents. `combineFoundSubjects` appended each parent's additional subjects directly to the shared slice. When the underlying array had spare capacity, concurrent or subsequent appends from different parents could write to the same slot, overwriting earlier subjects. `combineFoundSubjects` now clips the shared slice when it is first stored for a parent, so the next append allocates a new backing array instead of writing into the shared one.  Because this depends on map iteration order and slice capacity, the failure is intermittent. On a 24-relationship nested-group dataset where one group is reached through two parents, roughly 8% of lookups returned 4 of the 5 subjects granted by `CheckPermission`. The `query-plan-lookups` engine is unaffected. 
+- **Issue #3551** (2026-12-02): **chore: make release check failures more legible**
+  *Symptoms*: ## Description This surfaced in working on #3550. A release check failure doesn't necessarily give the user context on why the failure happened, which would be necessary for a bug report. This fixes that by providing more context.  ## Changes * Increase the amount of context that a failure provides * Add testing for that logic ## Testing Review.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3551?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :white_check_mark: All modified and coverable lines are covered by tests.  :loudspeaker: Thoughts on this report? [Let us know!](https://github.com/codecov/feedback/issues/255)
 
-- **Issue #3519** (2026-11-23): **chore(deps): bump the go-mod group across 2 directories with 38 updates**
-  *Symptoms*: Bumps the go-mod group with 37 updates in the / directory:  | Package | From | To | | --- | --- | --- | | buf.build/gen/go/prometheus/prometheus/protocolbuffers/go | `1.36.12-20260707164124-2360da55afce.2` | `1.36.12-20261001224011-d7f6cfecf2b8.2` | | [buf.build/go/protovalidate](https://github.com/bufbuild/protovalidate-go) | `1.4.0` | `1.4.1` | | [cloud.google.com/go/spanner](https://github.com/googleapis/google-cloud-go) | `1.95.1` | `1.96.1` | | [github.com/authzed/consistent](https://github.com/authzed/consistent) | `0.3.0` | `0.4.0` | | [github.com/aws/aws-sdk-go-v2](https://github.com/aws/aws-sdk-go-v2) | `1.47.0` | `1.48.0` | | [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.5` | `1.33.19` | | [github.com/aws/aws-sdk-go-v2/feature/rds/auth](https://github.com/aws/aws-sdk-go-v2) | `1.7.3` | `1.7.12` | | [github.com/exaring/otelpgx](https://github.com/exaring/otelpgx) | `0.12.0` | `0.13.0` | | [github.com/go-sql-driver/mysql](https://github.com/go-sql-driver/mysql) | `1.10.1` | `1.10.2` | | [github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus](https://github.com/grpc-ecosystem/go-grpc-middleware) | `1.1.0` | `1.1.1` | | [github.com/grpc-ecosystem/grpc-gateway/v2](https://github.com/grpc-ecosystem/grpc-gateway) | `2.30.0` | `2.34.0` | | [github.com/jackc/pgx/v5](https://github.com/jackc/pgx) | `5.11.0` | `5.13.0` | | [github.com/jeroenrinzema/psql-wire](https://github.com/jeroenrinzema/psql-wire) | `0.19.0` | `0.20.0` | |
+- **Issue #3550** (2026-12-02): **chore: use fake for release test**
+  *Symptoms*: ## Description At some point in the past we changed this test to make a live call to Github. This helps us ensure that the call is correct, but it comes at the cost of making a live call in unit tests, and we've seen it flake with a 403 before. This removes the live-call behavior.  ## Changes * Remove live-call behavior ## Testing Review.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3550?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :x: Patch coverage is `0%` with `1 line` in your changes missing coverage. Please review. | [Files with missing lines](https://app.codecov.io/gh/authzed/spicedb/pull/3550?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) | Patch % | Lines | |---|---|---| | [pkg/releases/releases.go](https://app.codecov.io/gh/authzed/spicedb/pull/3550?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed#diff-cGtnL3JlbGVhc2VzL3JlbGVhc2VzLmdv) | 0.00% | [1 Missing :warning: ](https://app.codecov.io/gh/authzed/spicedb/pull/3550?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) |  :loudspeaker: Thou
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1135,139 +1139,791 @@ func inputMessagesForService[S any](
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33d78a2b` (2026-11-23)
-**Commit Message**: fix(lookupsubjects): stop combining found subjects into a shared slice (#3522)
+### Incident Patch 1: `69c91998` (2026-12-02)
+**Commit Message**: chore: fix test flake (#3548)
+
+**File**: `internal/datastore/mysql/datastore_test.go` (modified, +0/-1)
+```diff
+@@ -49,7 +49,6 @@ func (dst *datastoreTester) createDatastore(tb testing.TB, revisionParameters te
+ 			TablePrefix(dst.prefix),
+ 			DebugAnalyzeBeforeStatistics(),
+ 			OverrideLockWaitTimeout(1),
+-			MaxRetries(3),
+ 		)
+ 		require.NoError(tb, err)
+ 		return indexcheck.WrapWithIndexCheckingDatastoreProxyIfApplicable(ds)
+```
+
+---
+
+### Incident Patch 2: `9e9963af` (2026-12-02)
+**Commit Message**: chore: fix timing flake (#3549)
+
+**File**: `internal/dispatch/remote/cluster_test.go` (modified, +12/-8)
+```diff
+@@ -889,13 +889,15 @@ func TestCheckUsesDelayByDefaultForPrimary(t *testing.T) {
+ 		SecondaryDispatchExprs: map[string]*DispatchExpr{
+ 			"check": parsed,
+ 		},
+-		StartingPrimaryHedgingDelay: 10 * time.Millisecond,
++		// Long enough that the secondary wins even on a loaded CI runner; the primary stops
++		// waiting as soon as the secondary's result ends the race.
++		StartingPrimaryHedgingDelay: 5 * time.Second,
+ 	})
+ 	require.NoError(t, err)
+ 	require.True(t, dispatcher.ReadyState().IsReady)
+ 
+-	// Dispatch the check, which should (since it is the first request) add a delay of ~5ms to
+-	// the primary, thus ensuring the secondary is used without any timeout for either,.
++	// Dispatch the check, which should (since it is the first request) apply the starting delay
++	// to the primary, thus ensuring the secondary is used without any timeout for either.
+ 	resp, err := dispatcher.DispatchCheck(t.Context(), &v1.DispatchCheckRequest{
+ 		ResourceRelation: &corev1.RelationReference{Namespace: "sometype", Relation: "somerel"},
+ 		ResourceIds:      []string{"foo"},
+@@ -1181,13 +1183,15 @@ func TestCheckToUnsupportedRemovesHedgingDelay(t *testing.T) {
+ 		SecondaryDispatchExprs: map[string]*DispatchExpr{
+ 			"check": parsed,
+ 		},
+-		StartingPrimaryHedgingDelay: 25 * time.Millisecond,
+-	}) // NOTE: We use 25ms to reduce the risk of flakiness
++		// Far longer than the bound asserted below, so a slow CI runner cannot be mistaken for the
++		// delay. The first dispatch does not wait it out: the secondary's error starts the primary.
++		StartingPrimaryHedgingDelay: 5 * time.Second,
++	})
+ 	require.NoError(t, err)
+ 	require.True(t, dispatcher.ReadyState().IsReady)
+ 
+-	// Dispatch the check, which should (since it is the first request) add a delay of at most ~25ms to
+-	// the primary, but fallback to the primary on the error.
++	// Dispatch the check, which should (since it is the first request) apply the starting delay to
++	// the primary, but fall back to the primary on the secondary's error.
+ 	resp, err := dispatcher.DispatchCheck(t.Context(), &v1.DispatchCheckRequest{
+ 		ResourceRelation: &corev1.RelationReference{Namespace: "sometype", Relation: "somerel"},
+ 		ResourceIds:      []string{"foo"},
+@@ -1219,7 +1223,7 @@ func TestCheckToUnsupportedRemovesHedgingDelay(t *testing.T) {
+ 	endTime := time.Now()
+ 	require.NoError(t, err)
+ 	require.Equal(t, uint32(1), resp.Metadata.DispatchCount)
+-	require.LessOrEqual(t, endTime.Sub(startTime), 25*time.Millisecond)
++	require.Less(t, endTime.Sub(startTime), 1*time.Second)
+ }
+ 
+ type testResourceRelationError struct {
+```
+
+---
+
+### Incident Patch 3: `cbd74078` (2026-12-02)
+**Commit Message**: fix: reduce validation window for writeschema in postgres (#3528)
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
- - LookupResources v3: fixed an issue with concurrent map writes in the caveat runner by giving each producer its own caveat runner. (https://github.com/authzed/spicedb/pull/3509)
- - Watch: with `--experimental-schema-mode` set to `read-new-write-new`, writing a schema now produces a Watch schema event. Schema events were always built from the legacy namespace and caveat tables, which that mode does not write, so schema changes were never reported. With `read-new-write-both` and `read-new-write-new`, schema events are now built from the single-store schema. The default legacy schema mode is unchanged, and MySQL still does not support watching schema. Spanner: a new migration, `add-schema-revision-to-change-stream`, adds the `schema_revision` table to the change stream, and a Watch with checkpoints no longer emits a checkpoint for a transaction that wrote to several tables before that transaction's changes. (https://github.com/authzed/spicedb/pull/3513)
+@@ -32,6 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
  - Single Schema Store: If a schema was written and reverted within a quantization window, CRDB and Spanner-backed SpiceDB instances could select the wrong pairing of datastore revision and schema revision. (https://github.com/authzed/spicedb/pull/3510)
-+- LookupSubjects: no longer intermittently omits subjects when a group is reached through multiple parent groups. Subjects granted by CheckPermission could previously be missing from some LookupSubjects responses while present in others for the same data. (https://github.com/authzed/spicedb/pull/3522)
+ - Server: a shutdown that begins before the gRPC or dispatch server has started serving is no longer reported as a failure. The server's `Run` returned `grpc: the server has been stopped`, and SpiceDB logged `error shutting down server`, when the stop won the race against `Serve`, such as on a signal received during startup. A stop before `Serve` is now a clean shutdown, as a stop during `Serve` already was. (https://github.com/authzed/spicedb/pull/3541)
+ - LookupSubjects: no longer intermittently omits subjects when a group is reached through multiple parent groups. Subjects granted by CheckPermission could previously be missing from some LookupSubjects responses while present in others for the same data. (https://github.com/authzed/spicedb/pull/3522)
++- WriteSchema: WriteSchema calls under the new Single Schema Store contend with WriteRelationships calls for locks on the schema hash row during relation removal validation. In Postgres, WriteSchema now does two validation passes, one without a lock over all relationships, then another with a lock over only those relationships written since the first check started, which should significantly reduce contention. (https://github.com/authzed/spicedb/pull/3528)
  
  ## [1.57.1] - 2026-11-10
  ### Fixed
 ```
 
-**File**: `internal/dispatch/graph/lookupsubjects_test.go` (modified, +68/-0)
+**File**: `internal/datastore/postgres/createdafter.go` (added, +59/-0)
 ```diff
-@@ -277,7 +277,58 @@ func TestLookupSubjectsDispatchCount(t *testing.T) {
- 	}
- }
- 
-+// sharedNestedGroupRelationships builds a graph where document:doc#viewer@group:top#member
-+// fans out to `instances` shared groups, each reached via `parents` parent groups.
-+// Each parent also has its own nested group at the same depth, so the shared group's
-+// FoundSubjects are combined with each parent's own subjects during dispatch.
-+// It returns the relationships and the expected FoundSubjects for document:doc#view.
+@@ -0,0 +1,59 @@
++package postgres
++
++import (
++	"fmt"
++
++	sq "github.com/Masterminds/squirrel"
++
++	"github.com/authzed/spicedb/internal/datastore/common"
++	pgxcommon "github.com/authzed/spicedb/internal/datastore/postgres/common"
++	"github.com/authzed/spicedb/internal/datastore/postgres/schema"
++	"github.com/authzed/spicedb/pkg/datastore"
++	"github.com/authzed/spicedb/pkg/spiceerrors"
++)
++
++var _ datastore.CreatedRelationshipsReader = (*pgDatastore)(nil)
++
++// RelationshipsCreatedAfter implements datastore.CreatedRelationshipsReader.
 +//
-+//	document:doc#viewer
-+//	  └── group:top
-+//	        ├── group:shared{i}-parent{p}  (for each i in instances, p in parents)
-+//	        │     ├── group:shared{i}      (shared across all parents of instance i)
-+//	        │     │     ├── group:shared{i}-left   ──▶ 3 users
-+//	        │     │     └── group:shared{i}-right  ──▶ 2 users
-+//	        │     └── group:shared{i}-parent{p}-own
-+//	        │           └── group:shared{i}-parent{p}-own-inner ──▶ 1 user
-+func sharedNestedGroupRelationships(instances, parents int) ([]tuple.Relationship, []*v1.FoundSubject) {
-+	rels := []tuple.Relationship{tuple.MustParse("document:doc#viewer@group:top#member")}
-+	var expected []*v1.FoundSubject
-+	addMember := func(group, member string) {
-+		rels = append(rels, tuple.MustParse("group:"+group+"#member@"+member))
-+	}
-+	addUser := func(group, user string) {
-+		addMember(group, "user:"+user)
-+		expected = append(expected, &v1.FoundSubject{SubjectId: user})
++// The querier is a reader on the write pool, so that it reads the primary outside any
++// transaction, whose rows are the live relationships created after the revision instead of
++// those alive at a snapshot. Its queries stream their results and apply their filters and limits
++// in SQL, like those of any other reader.
++func (pgd *pgDatastore) RelationshipsCreatedAfter(revisionRaw datastore.Revision) (datastore.RelationshipQuerier, error) {
++	revision, ok := revisionRaw.(postgresRevision)
++	if !ok {
++		return nil, spiceerrors.MustBugf("unexpected revision type %T", revisionRaw)
 +	}
 +
-+	for i := range instances {
-+		shared := fmt.Sprintf("shared%d", i)
-+		addMember(shared, "group:"+shared+"-left#member")
-+		addMember(shared, "group:"+shared+"-right#member")
-+		for u := range 3 {
-+			addUser(shared+"-left", fmt.Sprintf("%s-left-user%d", shared, u))
-+		}
-+		for u := range 2 {
-+			addUser(shared+"-right", fmt.Sprintf("%s-right-user%d", shared, u))
-+		}
-+
-+		for p := range parents {
-+			parent := fmt.Sprintf("%s-parent%d", shared, p)
-+			own := parent + "-own"
-+			addMember("top", "group:"+parent+"#member")
-+			addMember(parent, "group:"+shared+"#member")
-+			addMember(parent, "group:"+own+"#member")
-+			addMember(own, "group:"+own+"-inner#member")
-+			addUser(own+"-inner", own+"-user")
-+		}
++	queryFuncs := pgxcommon.QuerierFuncsFor(pgd.writePool)
++	executor := common.QueryRelationshipsExecutor{
++		Executor: pgxcommon.NewPGXQueryRelationshipsExecutor(queryFuncs, pgd),
 +	}
-+	return rels, expected
++
++	return &pgReader{
++		queryFuncs,
++		executor,
++		buildCreatedAfterFilter(revision),
++		pgd.filterMaximumIDCount,
++		pgd.schema,
++	}, nil
 +}
 +
- func TestLookupSubjectsOverSchema(t *testing.T) {
-+	sharedGroupRels, sharedGroupExpected := sharedNestedGroupRelationships(6, 8)
++// buildCreatedAfterFilter returns a filter for the live relationships created by transactions
++// that revision does not include.
++func buildCreatedAfterFilter(revision postgresRevision) queryFilterer {
++	createdAfterTXN := sq.Expr(fmt.Sprintf(
++		snapshotAlive,
++		schema.ColCreatedXid,
++	), revision.snapshot, false)
 +
- 	testCases := []struct {
- 		name          string
- 		schema        string
-@@ -989,6 +1040,23 @@ func TestLookupSubjectsOverSchema(t *testing.T) {
- 				},
- 			},
- 		},
-+		{
-+			"nested group shared by several parents",
-+			`definition user {}
-+
-+			definition group {
-+				relation member: user | group#member
-+			}
-+
-+			definition document {
-+				relation viewer: group#member
-+				permission view = viewer
-+			}`,
-+			sharedGroupRels,
-+			ONR("document", "doc", "view"),
-+			RR("user", "..."),
-+			sharedGroupExpected,
-+		},
- 	}
- 
- 	for _, tc := range testCases {
++	return func(original sq.SelectBuilder) sq.SelectBuilder {
++		return original.
++			Where(sq.Eq{schema.ColDeletedXid: liveDeletedTxnID}).
++			// Redundant with the next condition, since the revision includes every transaction
++			// below its xmin, but it lets the planner bound the rows by ix_watch_api_index.
++			Where(sq.GtOrEq{schema.ColCreatedXid: revision.snapshot.xmin}).
++			Where(createdAfterTXN)
++	}
++}
 ```
 
-**File**: `internal/graph/lookupsubjects.go` (modified, +5/-1)
+**File**: `internal/datastore/postgres/createdafter_test.go` (added, +111/-0)
 ```diff
-@@ -4,6 +4,7 @@ import (
- 	"context"
- 	"errors"
- 	"fmt"
-+	"slices"
- 	"sync"
- 
- 	"golang.org/x/sync/errgroup"
-@@ -718,7 +719,10 @@ func (cl *ConcurrentLookupSubjects) dispatchTo(
- 
- func combineFoundSubjects(existing *v1.FoundSubjects, toAdd *v1.FoundSubjects) (*v1.FoundSubjects, error) {
- 	if existing == nil {
--		return toAdd, nil
-+		// toAdd.FoundSubjects may share a backing array with other resources.
-+		// We need to prevent appends overwriting each other when the backing array is shared, therefore we clip the slice to remove the extra capacity.
-+		// By doing so, we ensure that the next append operation will allocate a new backing array.
-+		return &v1.FoundSubjects{FoundSubjects: slices.Clip(toAdd.FoundSubjects)}, nil
+@@ -0,0 +1,111 @@
++//go:build datastore && postgres
++
++package postgres
++
++import (
++	"context"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	testdatastore "github.com/authzed/spicedb/internal/testserver/datastore"
++	"github.com/authzed/spicedb/pkg/datastore"
++	"github.com/authzed/spicedb/pkg/datastore/options"
++	"github.com/authzed/spicedb/pkg/tuple"
++)
++
++func TestRelationshipsCreatedAfter(t *testing.T) {
++	ctx := t.Context()
++	b := testdatastore.RunPostgresForTesting(t, postgresConfig.pgVersion, postgresConfig.pgbouncer)
++	ds := b.NewDatastore(t, func(engine, uri string) datastore.Datastore {
++		ds, err := NewPostgresDatastore(ctx, uri)
++		require.NoError(t, err)
++		return ds
++	})
++
++	write := func(updates ...tuple.RelationshipUpdate) {
++		t.Helper()
++		_, err := ds.ReadWriteTx(ctx, func(ctx context.Context, rwt datastore.ReadWriteTransaction) error {
++			return rwt.WriteRelationships(ctx, updates)
++		})
++		require.NoError(t, err)
++	}
++
++	write(tuple.Create(tuple.MustParse("document:before#viewer@user:tom")))
++
++	head, err := ds.HeadRevision(ctx)
++	require.NoError(t, err)
++
++	write(
++		tuple.Create(tuple.MustParse("document:after#viewer@user:tom")),
++		tuple.Create(tuple.MustParse("document:after#editor@user:sarah")),
++		tuple.Create(tuple.MustParse("document:caveated#viewer@user:tom[somecaveat:{\"a\":1}]")),
++		tuple.Create(tuple.MustParse("document:expired#viewer@user:tom[expiration:2000-01-01T00:00:00Z]")),
++		tuple.Create(tuple.MustParse("document:deleted#viewer@user:tom")),
++		tuple.Create(tuple.MustParse("folder:after#parent@document:after#viewer")),
++	)
++	write(tuple.Delete(tuple.MustParse("document:deleted#viewer@user:tom")))
++
++	reader := datastore.UnwrapAs[datastore.CreatedRelationshipsReader](ds)
++	require.NotNil(t, reader)
++	querier, err := reader.RelationshipsCreatedAfter(head.Revision)
++	require.NoError(t, err)
++
++	collect := func(it datastore.RelationshipIterator, err error) []string {
++		t.Helper()
++		require.NoError(t, err)
++		var rels []string
++		for rel, err := range it {
++			require.NoError(t, err)
++			rels = append(rels, tuple.MustString(rel))
++		}
++		return rels
++	}
++
++	t.Run("resource type", func(t *testing.T) {
++		// Not "before", which the revision includes, nor the expired or deleted relationships.
++		require.ElementsMatch(t, []string{
++			"document:after#viewer@user:tom",
++			"document:after#editor@user:sarah",
++			"document:caveated#viewer@user:tom[somecaveat:{\"a\":1}]",
++		}, collect(querier.QueryRelationships(ctx, datastore.RelationshipsFilter{OptionalResourceType: "document"})))
++	})
++
++	t.Run("relation and subject", func(t *testing.T) {
++		require.ElementsMatch(t, []string{"document:after#editor@user:sarah"}, collect(querier.QueryRelationships(ctx, datastore.RelationshipsFilter{
++			OptionalResourceType:     "document",
++			OptionalResourceRelation: "editor",
++			OptionalSubjectsSelectors: []datastore.SubjectsSelector{{
++				OptionalSubjectType: "user",
++				RelationFilter:      datastore.SubjectRelationFilter{}.WithEllipsisRelation(),
++			}},
++		})))
++	})
++
++	t.Run("caveat", func(t *testing.T) {
++		require.ElementsMatch(t, []string{"document:caveated#viewer@user:tom[somecaveat:{\"a\":1}]"}, collect(querier.QueryRelationships(ctx, datastore.RelationshipsFilter{
++			OptionalResourceType:     "document",
++			OptionalCaveatNameFilter: datastore.WithCaveatName("somecaveat"),
++		})))
++	})
++
++	t.Run("limit", func(t *testing.T) {
++		require.Len(t, collect(querier.QueryRelationships(ctx, datastore.RelationshipsFilter{OptionalResourceType: "document"},
++			options.WithLimit(options.LimitOne))), 1)
++	})
++
++	t.Run("reverse", func(t *testing.T) {
++		require.ElementsMatch(t, []string{"folder:after#parent@document:after#viewer"}, collect(querier.ReverseQueryRelationships(ctx, datastore.SubjectsFilter{
++			SubjectType:    "document",
++			RelationFilter: datastore.SubjectRelationFilter{}.WithRelation("viewer"),
++		})))
++	})
++
++	t.Run("nothing created after head", func(t *testing.T) {
++		latest, err := ds.HeadRevision(ctx)
++		require.NoError(t, err)
++		querier, err := reader.RelationshipsCreatedAfter(latest.Revision)
++		require.NoError(t, err)
++		require.Empty(t, collect(querier.QueryRelationships(ctx, datastore.RelationshipsFilter{OptionalResourceType: "document"})))
++	})
++}
+```
+
+**File**: `internal/services/integrationtesting/writeschema_precheck_test.go` (added, +122/-0)
+```diff
+@@ -0,0 +1,122 @@
++//go:build datastore
++
++package integrationtesting_test
++
++import (
++	"context"
++	"testing"
++	"time"
++
++	"github.com/jackc/pgx/v5"
++	"github.com/stretchr/testify/require"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
++
++	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
++
++	"github.com/authzed/spicedb/internal/testserver"
++	testdatastore "github.com/authzed/spicedb/internal/testserver/datastore"
++	"github.com/authzed/spicedb/internal/testserver/datastore/config"
++	dsconfig "github.com/authzed/spicedb/pkg/cmd/datastore"
++	"github.com/authzed/spicedb/pkg/cmd/server"
++	"github.com/authzed/spicedb/pkg/datastore"
++	"github.com/authzed/spicedb/pkg/datastore/options"
++	"github.com/authzed/spicedb/pkg/tuple"
++)
++
++// TestWriteSchemaCatchesRelationshipWrittenWhileWaitingForLock checks that a schema write rejects
++// a relationship under a relation it removes, when the relationship is committed after the
++// schema write's checks at a snapshot passed but before it took the schema lock.
++//
++// A relationship write takes the schema lock (FOR SHARE), writes the relationship, and waits. The
++// schema write runs its checks at a snapshot, which pass because the relationship is not
++// committed, and then waits for the lock (FOR UPDATE). The relationship write then commits, and
++// the schema write must find the relationship under the lock.
++func TestWriteSchemaCatchesRelationshipWrittenWhileWaitingForLock(t *testing.T) {
++	for _, relaxed := range []bool{false, true} {
++		name := "serializable"
++		if relaxed {
++			name = "repeatable-read"
++		}
++		t.Run(name, func(t *testing.T) {
++			ctx := t.Context()
++
++			b := testdatastore.RunDatastoreEngine(t, "postgres")
++			var uri string
++			initFunc := config.DatastoreConfigInitFunc(t,
++				dsconfig.WithRelaxedIsolationLevel(relaxed),
++				dsconfig.WithWriteAcquisitionTimeout(5*time.Second),
++			)
++			ds := b.NewDatastore(t, func(engine, u string) datastore.Datastore {
++				uri = u
++				return initFunc(engine, u)
++			})
++
++			conns := testserver.TestClusterWithDispatch(t, 1, ds, server.WithExperimentalSchemaMode("read-new-write-new"))
++			schemaClient := v1.NewSchemaServiceClient(conns[0])
++
++			_, err := schemaClient.WriteSchema(ctx, &v1.WriteSchemaRequest{
++				Schema: "definition user {}\ndefinition document {\n\trelation viewer: user\n\trelation editor: user\n}",
++			})
++			require.NoError(t, err)
++
++			head, err := ds.HeadRevision(ctx)
++			require.NoError(t, err)
++			require.NotEmpty(t, head.SchemaHash)
++
++			// The relationship write: hold FOR SHARE with the relationship written but not
++			// committed.
++			relWriteInside := make(chan struct{})
++			releaseRelWrite := make(chan struct{})
++			relWriteDone := make(chan error, 1)
++			go func() {
++				_, err := ds.ReadWriteTx(ctx, func(ctx context.Context, rwt datastore.ReadWriteTransaction) error {
++					if err := rwt.WriteRelationships(ctx, []tuple.RelationshipUpdate{
++						tuple.Create(tuple.MustParse("document:doc1#editor@user:tom")),
++					}); err != nil {
++						return err
++					}
++					close(relWriteInside)
++					<-releaseRelWrite
++					return nil
++				}, options.WithSchemaHashPrecondition(head.SchemaHash), options.WithDisableRetries(true))
++				relWriteDone <- err
++			}()
++			<-relWriteInside
++
++			// The schema write removes the relation.
++			schemaWriteDone := make(chan error, 1)
++			go func() {
++				_, err := schemaClient.WriteSchema(ctx, &v1.WriteSchemaRequest{
++					Schema: "definition user {}\ndefinition document {\n\trelation viewer: user\n}",
++				})
++				schemaWriteDone <- err
++			}()
++
++			// Wait for the schema write to be waiting for the lock, which is after its checks at a
++			// snapshot.
++			monitor, err := pgx.Connect(ctx, uri)
++			require.NoError(t, err)
++			t.Cleanup(func() { _ = monitor.Close(context.Background()) })
++			require.Eventually(t, func() bool {
++				var waiting int
++				require.NoError(t, monitor.QueryRow(ctx, `
++					SELECT count(*) FROM pg_stat_activity
++					WHERE wait_event_type = 'Lock' AND query LIKE '%schema_revision%FOR UPDATE%'`).Scan(&waiting))
++				return waiting > 0
++			}, 10*time.Second, 10*time.Millisecond, "the schema write did not wait for the schema lock")
++
++			close(releaseRelWrite)
++			require.NoError(t, <-relWriteDone)
++
++			select {
++			case err := <-schemaWriteDone:
++				require.Error(t, err, "the schema write removed a relation with a relationship under it")
++				require.Equal(t, codes.InvalidArgument, status.Code(err), err.Error())
++				require.Contains(t, err.Error(), "document:doc1#editor@user:tom")
++			case <-time.After(20 * time.Second):
++				t.Fatal("the schema write did not finish")
++			}
++		})
++	}
++}
+```
+
+**File**: `internal/services/shared/schema.go` (modified, +137/-32)
+```diff
+@@ -106,19 +106,68 @@ type AppliedSchemaChanges struct {
+ // ApplySchemaChanges applies schema changes found in the validated changes struct, via the specified
+ // ReadWriteTransaction.
+ func ApplySchemaChanges(ctx context.Context, rwt datalayer.ReadWriteTransaction, caveatTypeSet *caveattypes.TypeSet, validated *ValidatedSchemaChanges) (*AppliedSchemaChanges, error) {
++	return ApplySchemaChangesWithQuerier(ctx, rwt, rwt, caveatTypeSet, validated)
++}
++
++// ApplySchemaChangesWithQuerier applies schema changes like ApplySchemaChanges, but runs the
++// checks for relationships that the changes would orphan against querier instead of rwt.
++func ApplySchemaChangesWithQuerier(ctx context.Context, rwt datalayer.ReadWriteTransaction, querier RelationshipQuerier, caveatTypeSet *caveattypes.TypeSet, validated *ValidatedSchemaChanges) (*AppliedSchemaChanges, error) {
+ 	ctx, span := tracer.Start(ctx, "schema.ApplySchemaChanges")
+ 	defer span.End()
+-	sr, err := rwt.ReadSchema(ctx)
++	existingCaveats, existingObjectDefs, err := readExistingDefinitions(ctx, rwt)
+ 	if err != nil {
+-		if !errors.Is(err, datastore.ErrSchemaNotFound) {
+-			return nil, err
++		return nil, err
++	}
++	return applySchemaChangesOverExisting(ctx, rwt, querier, caveatTypeSet, validated, existingCaveats, existingObjectDefs)
++}
++
++// CheckSchemaChanges runs the checks of ApplySchemaChanges against reader, without writing
++// anything: it fails if the changes would leave relationships without schema. It returns the
++// text of the schema it diffed against, which is empty if there is no schema.
++func CheckSchemaChanges(ctx context.Context, reader datalayer.RevisionedReader, caveatTypeSet *caveattypes.TypeSet, validated *ValidatedSchemaChanges) (string, error) {
++	ctx, span := tracer.Start(ctx, "schema.CheckSchemaChanges")
++	defer span.End()
++	existingCaveats, existingObjectDefs, err := readExistingDefinitions(ctx, reader)
++	if err != nil {
++		return "", err
++	}
++	if _, err := checkSchemaChanges(ctx, reader, caveatTypeSet, validated, existingCaveats, existingObjectDefs); err != nil {
++		return "", err
++	}
++	return ExistingSchemaText(ctx, reader)
++}
++
++// ExistingSchemaText returns the text of the schema reader sees, or an empty string if there
++// is no schema.
++func ExistingSchemaText(ctx context.Context, reader datalayer.RevisionedReader) (string, error) {
++	sr, err := reader.ReadSchema(ctx)
++	if err != nil {
++		if errors.Is(err, datastore.ErrSchemaNotFound) {
++			return "", nil
+ 		}
+-		return ApplySchemaChangesOverExisting(ctx, rwt, caveatTypeSet, validated, nil, nil)
++		return "", err
++	}
++	text, err := sr.SchemaText(ctx)
++	if errors.Is(err, datastore.ErrSchemaNotFound) {
++		return "", nil
++	}
++	return text, err
++}
++
++// readExistingDefinitions returns the caveat and object definitions reader sees. Both are empty
++// if there is no schema.
++func readExistingDefinitions(ctx context.Context, reader datalayer.RevisionedReader) ([]*core.CaveatDefinition, []*core.NamespaceDefinition, error) {
++	sr, err := reader.ReadSchema(ctx)
++	if err != nil {
++		if errors.Is(err, datastore.ErrSchemaNotFound) {
++			return nil, nil, nil
++		}
++		return nil, nil, err
  	}
  
- 	if toAdd == nil {
+ 	existingCaveatDefs, err := sr.ListAllCaveatDefinitions(ctx)
+ 	if err != nil {
+-		return nil, err
++		return nil, nil, err
+ 	}
+ 	existingCaveats := make([]*core.CaveatDefinition, 0, len(existingCaveatDefs))
+ 	for _, caveatDef := range existingCaveatDefs {
+@@ -127,14 +176,14 @@ func ApplySchemaChanges(ctx context.Context, rwt datalayer.ReadWriteTransaction,
+ 
+ 	existingTypeDefs, err := sr.ListAllTypeDefinitions(ctx)
+ 	if err != nil {
+-		return nil, err
++		return nil, nil, err
+ 	}
+ 	existingObjectDefs := make([]*core.NamespaceDefinition, 0, len(existingTypeDefs))
+ 	for _, typeDef := range existingTypeDefs {
+ 		existingObjectDefs = append(existingObjectDefs, typeDef.Definition)
+ 	}
+ 
+-	return ApplySchemaChangesOverExisting(ctx, rwt, caveatTypeSet, validated, existingCaveats, existingObjectDefs)
++	return existingCaveats, existingObjectDefs, nil
+ }
+ 
+ // ApplySchemaChangesOverExisting applies schema changes found in the validated changes struct, against
+@@ -149,8 +198,29 @@ func ApplySchemaChangesOverExisting(
+ 	existingCaveats []*core.CaveatDefinition,
+ 	existingObjectDefs []*core.NamespaceDefinition,
+ ) (*AppliedSchemaChanges, error) {
+-	ctx, span := tracer.Start(ctx, "schema.ApplySchemaChangesOverExisting")
+-	defer span.End()
++	return applySchemaChangesOverExisting(ctx, rwt, rwt, caveatTypeSet, validated, existingCaveats, existingObjectDefs)
++}
++
++// checkedSchemaChanges is the result of checkSchemaChanges.
++type checkedSchemaChanges struct {
++	caveatDefsWithChanges  []*core.CaveatDefinition
++	objectDefsWithChanges  []*core.NamespaceDefinition
++	existingCaveatDefNames *mapz.Set[string]
++	existingObjectDefNames *mapz.Set[string]
++	removedCaveatDefNames  *mapz.Set[string]
++	removedObjectDefNames  *mapz.Set[string]
++}
++
++// checkSchemaChanges diffs the validated changes against the existing definitions and uses
+
+```
+
+**File**: `internal/services/shared/schemaquerier.go` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++package shared
++
++import "github.com/authzed/spicedb/pkg/datastore"
++
++// RelationshipQuerier is the part of a reader that the schema change checks use to look for
++// relationships that a change would leave without schema. A datalayer.ReadWriteTransaction is
++// one; the querier from datastore.CreatedRelationshipsReader, which covers only the
++// relationships created after a revision, is another.
++type RelationshipQuerier = datastore.RelationshipQuerier
+```
+
+**File**: `internal/services/shared/schemaquerier_test.go` (added, +157/-0)
+```diff
+@@ -0,0 +1,157 @@
++package shared
++
++import (
++	"context"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/authzed/spicedb/internal/datastore/common"
++	"github.com/authzed/spicedb/internal/datastore/dsfortesting"
++	"github.com/authzed/spicedb/internal/datastore/memdb"
++	"github.com/authzed/spicedb/internal/testfixtures"
++	caveattypes "github.com/authzed/spicedb/pkg/caveats/types"
++	"github.com/authzed/spicedb/pkg/datalayer"
++	"github.com/authzed/spicedb/pkg/datastore"
++	"github.com/authzed/spicedb/pkg/datastore/options"
++	"github.com/authzed/spicedb/pkg/schemadsl/compiler"
++	"github.com/authzed/spicedb/pkg/schemadsl/input"
++	"github.com/authzed/spicedb/pkg/tuple"
++)
++
++// sliceQuerier is a RelationshipQuerier over a fixed list of relationships, standing in for the
++// querier over the relationships created after a revision.
++type sliceQuerier []tuple.Relationship
++
++func (q sliceQuerier) QueryRelationships(_ context.Context, filter datastore.RelationshipsFilter, _ ...options.QueryOptionsOption) (datastore.RelationshipIterator, error) {
++	return q.matching(filter.Test), nil
++}
++
++func (q sliceQuerier) ReverseQueryRelationships(_ context.Context, subjectsFilter datastore.SubjectsFilter, _ ...options.ReverseQueryOptionsOption) (datastore.RelationshipIterator, error) {
++	selector := subjectsFilter.AsSelector()
++	return q.matching(func(rel tuple.Relationship) bool { return selector.Test(rel.Subject) }), nil
++}
++
++func (q sliceQuerier) matching(test func(tuple.Relationship) bool) datastore.RelationshipIterator {
++	var matched []tuple.Relationship
++	for _, rel := range q {
++		if test(rel) {
++			matched = append(matched, rel)
++		}
++	}
++	return common.NewSliceRelationshipIterator(matched)
++}
++
++// TestApplySchemaChangesWithQuerier checks that the schema change checks run against the given
++// querier, and not against the transaction.
++func TestApplySchemaChangesWithQuerier(t *testing.T) {
++	const startingSchema = `
++		definition user {}
++
++		definition document {
++			relation viewer: user | user with somecaveat | user:*
++			relation editor: user
++		}
++
++		caveat somecaveat(somecondition int) {
++			somecondition == 42
++		}`
++
++	tcs := []struct {
++		name          string
++		endingSchema  string
++		created       []string
++		expectedError string
++	}{
++		{
++			name: "removed relation with no created relationships",
++			endingSchema: `
++				definition user {}
++				definition document {
++					relation viewer: user | user with somecaveat | user:*
++				}
++				caveat somecaveat(somecondition int) {
++					somecondition == 42
++				}`,
++		},
++		{
++			name: "removed relation with a created relationship under it",
++			endingSchema: `
++				definition user {}
++				definition document {
++					relation viewer: user | user with somecaveat | user:*
++				}
++				caveat somecaveat(somecondition int) {
++					somecondition == 42
++				}`,
++			created:       []string{"document:doc2#editor@user:sarah"},
++			expectedError: "cannot delete relation `editor` in object definition `document`, as at least one relationship exists under it: document:doc2#editor@user:sarah",
++		},
++		{
++			name: "removed allowed type with a created relationship of another type",
++			endingSchema: `
++				definition user {}
++				definition document {
++					relation viewer: user | user:*
++					relation editor: user
++				}
++				caveat somecaveat(somecondition int) {
++					somecondition == 42
++				}`,
++			created: []string{"document:doc2#viewer@user:sarah", "document:doc2#viewer@user:*"},
++		},
++		{
++			name: "removed allowed type with a created relationship of that type",
++			endingSchema: `
++				definition user {}
++				definition document {
++					relation viewer: user | user:*
++					relation editor: user
++				}
++				caveat somecaveat(somecondition int) {
++					somecondition == 42
++				}`,
++			created:       []string{"document:doc2#viewer@user:sarah[somecaveat]"},
++			expectedError: "cannot remove allowed type `user with somecaveat` from relation `viewer` in object definition `document`, as a relationship exists with it: document:doc2#viewer@user:sarah[somecaveat]",
++		},
++	}
++
++	for _, tc := range tcs {
++		t.Run(tc.name, func(t *testing.T) {
++			rawDS, err := dsfortesting.NewMemDBDatastoreForTesting(t, 0, 0, memdb.DisableGC)
++			require.NoError(t, err)
++
++			// The datastore has a relationship under the removed relation. The checks must not
++			// see it: they run only against the created relationships.
++			ds, _ := testfixtures.DatastoreFromSchemaAndTestRelationships(t, rawDS, startingSchema, []tuple.Relationship{
++				tuple.MustParse("document:doc1#editor@user:tom"),
++				tuple.MustParse("document:doc1#viewer@user:tom[somecaveat]"),
++			})
++
++			compiled, err := compiler.Compile(compiler.InputSchema{
++				Source:       input.Source("schema"),
++				SchemaString: tc.endingSchema,
++			}, compiler.AllowUnprefixedObjectType())
++			require.NoError(t, err)
++
++			validated, err := ValidateSchemaChanges(t.Context(), compiled, caveattypes.Default.TypeSet, false,
+```
+
+**File**: `internal/services/v1/schema.go` (modified, +82/-1)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"github.com/authzed/spicedb/internal/services/shared"
+ 	caveattypes "github.com/authzed/spicedb/pkg/caveats/types"
+ 	"github.com/authzed/spicedb/pkg/datalayer"
++	"github.com/authzed/spicedb/pkg/datastore"
+ 	"github.com/authzed/spicedb/pkg/datastore/options"
+ 	"github.com/authzed/spicedb/pkg/genutil"
+ 	"github.com/authzed/spicedb/pkg/middleware/consistency"
+@@ -156,9 +157,21 @@ func (ss *schemaServer) WriteSchema(ctx context.Context, in *v1.WriteSchemaReque
+ 		return nil, ss.rewriteError(ctx, err)
+ 	}
+ 
++	// Check the changes against the relationships at a snapshot, without holding the schema lock.
++	// Under the lock, only the relationships created since then need to be checked.
++	precheck, err := ss.precheckSchemaChanges(ctx, dl, validated)
++	if err != nil {
++		return nil, ss.rewriteError(ctx, err)
++	}
++
+ 	var writtenSchemaHash datalayer.SchemaHash
+ 	revision, err := dl.ReadWriteTx(ctx, func(ctx context.Context, rwt datalayer.ReadWriteTransaction) error {
+-		applied, err := shared.ApplySchemaChanges(ctx, rwt, ss.caveatTypeSet, validated)
++		querier, err := precheck.querier(ctx, rwt)
++		if err != nil {
++			return err
++		}
++
++		applied, err := shared.ApplySchemaChangesWithQuerier(ctx, rwt, querier, ss.caveatTypeSet, validated)
+ 		if err != nil {
+ 			return err
+ 		}
+@@ -188,6 +201,74 @@ func (ss *schemaServer) WriteSchema(ctx context.Context, in *v1.WriteSchemaReque
+ 	}, nil
+ }
+ 
++// schemaPrecheck records schema change checks that passed at a revision, without the schema
++// lock.
++type schemaPrecheck struct {
++	// reader lists the relationships created after a revision. It is nil if no checks ran.
++	reader datastore.CreatedRelationshipsReader
++
++	// revision is the revision the checks ran at.
++	revision datastore.Revision
++
++	// schemaText is the text of the schema the changes were diffed against at revision.
++	schemaText string
++}
++
++// precheckSchemaChanges runs the schema change checks against the relationships at the head
++// revision, without holding the schema lock, and returns an error if they fail. It runs no
++// checks if the datastore cannot list the relationships created after a revision, or if
++// relationship writes do not take the schema lock, which is the case when schema is read from
++// legacy storage.
++func (ss *schemaServer) precheckSchemaChanges(ctx context.Context, dl datalayer.DataLayer, validated *shared.ValidatedSchemaChanges) (*schemaPrecheck, error) {
++	ds := datalayer.UnwrapDatastore(dl)
++	if ds == nil {
++		return &schemaPrecheck{}, nil
++	}
++	reader := datastore.UnwrapAs[datastore.CreatedRelationshipsReader](ds)
++	if reader == nil {
++		return &schemaPrecheck{}, nil
++	}
++
++	headRev, schemaHash, err := dl.HeadRevision(ctx)
++	if err != nil {
++		return nil, err
++	}
++	if schemaHash == datalayer.NoSchemaHashInLegacyMode {
++		return &schemaPrecheck{}, nil
++	}
++
++	ctx, span := tracer.Start(ctx, "precheckSchemaChanges")
++	defer span.End()
++	schemaText, err := shared.CheckSchemaChanges(ctx, dl.SnapshotReader(headRev, schemaHash), ss.caveatTypeSet, validated)
++	if err != nil {
++		return nil, err
++	}
++
++	return &schemaPrecheck{reader: reader, revision: headRev, schemaText: schemaText}, nil
++}
++
++// querier returns the querier for the schema change checks under the schema lock, which rwt
++// holds. If the checks passed at an earlier revision against the schema rwt sees, it queries only
++// the relationships created since that revision: rwt holds the lock, so no relationship write
++// can commit until rwt does. Otherwise it is rwt, and every check runs again.
++func (p *schemaPrecheck) querier(ctx context.Context, rwt datalayer.ReadWriteTransaction) (shared.RelationshipQuerier, error) {
++	if p.reader == nil {
++		return rwt, nil
++	}
++
++	// The schema can change between the precheck and taking the lock. The checks depend on the
++	// diff against the existing schema, so they carry over only if it is the same schema.
++	schemaText, err := shared.ExistingSchemaText(ctx, rwt)
++	if err != nil {
++		return nil, err
++	}
++	if schemaText != p.schemaText {
++		return rwt, nil
++	}
++
++	return p.reader.RelationshipsCreatedAfter(p.revision)
++}
++
+ func (ss *schemaServer) ReflectSchema(ctx context.Context, req *v1.ReflectSchemaRequest) (*v1.ReflectSchemaResponse, error) {
+ 	perfinsights.SetInContext(ctx, perfinsights.NoLabels)
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3522** (2026-11-23): fix(lookupsubjects): stop combining found subjects into a shared slice (@mazdakb)
-- **PR #3519** (closed): chore(deps): bump the go-mod group across 2 directories with 38 updates (@dependabot[bot])
-- **PR #3517** (2026-11-20): feat: batched streaming responses for LookupResources (@ostafen)
-- **PR #3515** (2026-11-23): test: add schema variant generator for property-based tests (@josephschorr)
-- **PR #3513** (2026-11-20): fix(watch): emit schema Watch events from the unified stored schema in read-new modes (@vroldanbet)
-- **PR #3510** (2026-11-20): fix: single schema store reads wrong schemahash at revision boundaries (@tstirrat15)
+- **PR #3551** (2026-12-02): chore: make release check failures more legible (@tstirrat15)
+- **PR #3550** (2026-12-02): chore: use fake for release test (@tstirrat15)
+- **PR #3549** (2026-12-02): chore: fix timing flake (@tstirrat15)
+- **PR #3548** (2026-12-02): chore: fix test flake (@tstirrat15)
+- **PR #3544** (2026-12-01): test: deflake TestGenerateVariantWithMutationKindWeight (@ostafen)
+- **PR #3541** (2026-12-01): fix(cmd): treat a stop before Serve as a clean gRPC shutdown (@nikolauspschuetz)
 
 ---
 
@@ -1281,37 +1937,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. lookupsubjects): stop combining found subjects into a shared slice
-
-**RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `33d78a2b`: lookupsubjects): stop combining found subjects into a shared slice. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-- LookupSubjects: no longer intermittently omits subjects when a group is reached through multiple parent groups. Subjects granted by CheckPermission could previously be missing from some LookupSubjects responses while present in others for the same data. (https://github.com/authzed/spicedb/pull/3522)
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33d78a2b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

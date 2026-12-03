@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-IJJV",
-    "timestamp": "2026-12-01T15:22:25.531Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "f7f6d49eb064dc3e94317d0697960914244dd0b825bcda356140cb10cf04e90a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-IKXT",
-    "timestamp": "2026-12-01T15:22:27.329Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "21ea640f0474b48c256dab79e8145df75fe4bece910499ba7b781b7b57d5b640",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-0K5M",
     "timestamp": "2026-12-01T15:36:26.122Z",
     "repository": "Comfy-Org/Qwen-Image-2.1",
@@ -7492,6 +7462,36 @@
     "contentHash": "21c91f4d31a482b46f712a4f7b73b1cad59b206619020b65c048960f5fe80efd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-ALUQ",
+    "timestamp": "2026-12-03T05:03:44.162Z",
+    "repository": "urllib3/urllib3",
+    "learningId": "learn-github-urllib3-urllib3",
+    "contentHash": "20d408c08ab988fdbdc09bbb00ffb366263f711b49530f9a4aae815a1ccf9911",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-APGL",
+    "timestamp": "2026-12-03T05:03:48.837Z",
+    "repository": "authzed/spicedb",
+    "learningId": "learn-github-authzed-spicedb",
+    "contentHash": "95b112b852d663e5bcf89d92a8d6f36dbb518454eaf64ac2b36f3b264bbd972e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

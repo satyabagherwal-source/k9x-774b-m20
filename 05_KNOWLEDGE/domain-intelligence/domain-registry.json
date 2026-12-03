@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T04:54:21.710Z",
-  "total_records": 3201,
+  "last_updated": "2026-12-03T05:04:24.723Z",
+  "total_records": 3202,
   "domains": {
     "A": {
       "total": 31,
@@ -87,7 +87,7 @@
       ]
     },
     "D": {
-      "total": 1168,
+      "total": 1169,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1256,7 +1256,8 @@
         "domain_intelligence-research-knowledge-intelligence-lumineresearch-lumine2-core-invariants",
         "DOM-D-886E13F0",
         "domain_intelligence-research-knowledge-intelligence-hf-lumineresearch-lumine2-learnings-core-invaria",
-        "DOM-D-8B3E3DE2"
+        "DOM-D-8B3E3DE2",
+        "DOM-D-00DDA49A"
       ]
     },
     "E": {
@@ -12592,8 +12593,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "78fe8ef76b8b40e7654ec786f80dfb6ad4808c11fde282c1bbc41aa283ae3319",
-      "created_at": "2026-12-03T04:15:38.747Z"
+      "content_hash": "e3bc968cd0a3544be89cbc0f1100d64b21ddbcf3159878af7a4f8da61410d969",
+      "created_at": "2026-12-03T05:04:24.723Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -25978,8 +25979,8 @@
       "title": "Technical Construction Intelligence: urllib3/urllib3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-urllib3-urllib3-technical-construction-intelligence-urllib3-urllib3-core-invaria.md",
       "repository": "urllib3/urllib3",
-      "content_hash": "b7edaf8c0a56402752778966487e3f991f05b75e136c0600d758005ddda15541",
-      "created_at": "2026-11-28T04:21:03.906Z"
+      "content_hash": "1c13aa8f50a3c41bc776c7095822dde24533a43293b4382717e85d342bc614bb",
+      "created_at": "2026-12-03T05:03:44.684Z"
     },
     "domain_intelligence-content-information-intelligence-sigstore-cosign-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sigstore-cosign-core-invariants",
@@ -25996,8 +25997,8 @@
       "title": "Technical Construction Intelligence: urllib3-urllib3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-urllib3-urllib3-learnings-technical-construction-intelligence-urllib3-urllib3-le.md",
       "repository": "urllib3-urllib3-learnings",
-      "content_hash": "882aa6fcadbb4e27278f7024a7ac770d151b107ff796e22a36d4ea9e85b02c8f",
-      "created_at": "2026-11-28T04:21:18.566Z"
+      "content_hash": "391218378d1fc57847341db5d7c73c17faa697209a5e9a76a2d6ebe7a51da2ee",
+      "created_at": "2026-12-03T05:03:53.506Z"
     },
     "domain_intelligence-content-information-intelligence-sigstore-cosign-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sigstore-cosign-learnings-core-invariants",
@@ -37513,8 +37514,8 @@
       "title": "Content & Information Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authzed-spicedb-content-information-intelligence-authzed-spicedb-core-invariants.md",
       "repository": "authzed/spicedb",
-      "content_hash": "cf518aab04092a1abba808bbfc48d6edd6ac541b9a749daf0e9d2439a3d20ecc",
-      "created_at": "2026-11-23T22:14:58.692Z"
+      "content_hash": "6016023a25a2e1fbc34aa8234e1efa0f43626a50d8928eea5c2f74ead2c9851a",
+      "created_at": "2026-12-03T05:03:49.120Z"
     },
     "DOM-I-9FB3B7EB": {
       "record_id": "DOM-I-9FB3B7EB",
@@ -37564,8 +37565,8 @@
       "title": "Content & Information Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authzed-spicedb-learnings-content-information-intelligence-authzed-spicedb-learn.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "cf95599f789ae8ce10bc362db28305ca3f69c5532f1185121461f5f0057c56f2",
-      "created_at": "2026-11-23T22:15:06.228Z"
+      "content_hash": "c3f8ec25daebe92f4417c6ed9aaf62e67d0093d85f1562b4d4352bd5f9c3c735",
+      "created_at": "2026-12-03T05:04:23.644Z"
     },
     "domain_intelligence-technical-construction-intelligence-alibaba-zvec-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alibaba-zvec-learnings-core-invariants",
@@ -55061,6 +55062,48 @@
       "repository": "xudong-huang-may-learnings",
       "content_hash": "266e592d961a1a432f772b926981f39a6f11c7b1b022fc9b7ad35ff51cf09645",
       "created_at": "2026-12-03T03:33:08.426Z"
+    },
+    "DOM-D-00DDA49A": {
+      "record_id": "DOM-D-00DDA49A",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): authzed/spicedb",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  \n> **Source**: github ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  \n> **Source Version**: `69c91998`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthes",
+      "content_hash": "5b699ff938a942502349b823986fe45728d29cc6d63b448c3bb0345e4351f0b8",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  \n> **Source**: github ([https://github.com/authzed/sp -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  \n> **Source**: github ([https://github.com/authzed/sp",
+      "provenance": {
+        "source_uri": "project://authzed-spicedb/authzed-spicedb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T05:03:53.943Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (authzed-spicedb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of authzed-spicedb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T05:04:22.328Z"
     }
   }
 }

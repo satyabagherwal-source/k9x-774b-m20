@@ -15553,3 +15553,6 @@
 | `CYCLE-20261203-LU3R` | `2026-12-03T04:44:28.455Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11912` | Yes (`9eb2e762...`) |
 | `CYCLE-20261203-LUOO` | `2026-12-03T04:44:29.208Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11913` | Yes (`175c17e6...`) |
 | `CYCLE-20261203-YEJN` | `2026-12-03T04:54:14.819Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11914` | Yes (`21c91f4d...`) |
+| `CYCLE-20261203-ALUQ` | `2026-12-03T05:03:44.162Z` | `urllib3/urllib3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11915` | Yes (`20d408c0...`) |
+| `CYCLE-20261203-APGL` | `2026-12-03T05:03:48.837Z` | `authzed/spicedb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/authzed-spicedb-learnings.md` | Yes (`95b112b8...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T05:04:22.366Z` | `authzed-spicedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-00DDA49A` [Domain D] | Yes (`5b699ff9...`) |

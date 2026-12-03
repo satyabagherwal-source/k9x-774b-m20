@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T04:25:14.025Z",
+    "lastChecked": "2026-12-03T05:03:51.270Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T04:25:14.025Z"
+    "lastVerified": "2026-12-03T05:03:51.270Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T04:54:18.309Z",
-    "lastVerified": "2026-12-03T04:54:18.309Z",
+    "lastChecked": "2026-12-03T05:03:51.854Z",
+    "lastVerified": "2026-12-03T05:03:51.854Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -995,9 +995,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-02T08:10:33.301Z",
+    "lastChecked": "2026-12-03T05:03:48.766Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-02T08:10:33.301Z"
+    "lastVerified": "2026-12-03T05:03:48.766Z"
   },
   "sharkdp-bat": {
     "name": "sharkdp/bat",
@@ -1949,8 +1949,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T00:17:48.180Z",
-    "lastVerified": "2026-12-03T00:17:48.180Z",
+    "lastChecked": "2026-12-03T05:03:46.295Z",
+    "lastVerified": "2026-12-03T05:03:46.295Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2263,14 +2263,14 @@
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T10:05:56.143Z",
-    "lastVerified": "2026-12-02T10:05:56.143Z",
+    "lastChecked": "2026-12-03T05:03:48.174Z",
+    "lastVerified": "2026-12-03T05:03:48.174Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "00e380125c7338f672ceb4e20cb16a556e4685f0b3e9752844cdcd187431c881",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "95b112b852d663e5bcf89d92a8d6f36dbb518454eaf64ac2b36f3b264bbd972e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6131,9 +6131,9 @@
   "ataraxy-labs-sem": {
     "name": "sem",
     "officialUrl": "https://github.com/Ataraxy-Labs/sem",
-    "lastChecked": "2026-12-02T02:47:37.904Z",
+    "lastChecked": "2026-12-03T05:03:36.161Z",
     "revisionIdentifier": "099315b0",
-    "lastVerified": "2026-12-02T02:47:37.904Z"
+    "lastVerified": "2026-12-03T05:03:36.161Z"
   },
   "hf-google-vit-base-patch16-224": {
     "name": "google/vit-base-patch16-224",
@@ -10433,5 +10433,29 @@
     "lastChecked": "2026-12-03T04:54:03.685Z",
     "revisionIdentifier": "0d07d106",
     "lastVerified": "2026-12-03T04:54:03.685Z"
+  },
+  "urllib3-urllib3": {
+    "name": "urllib3/urllib3",
+    "officialUrl": "https://github.com/urllib3/urllib3",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-03T05:03:42.698Z",
+    "lastVerified": "2026-12-03T05:03:42.698Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-urllib3-urllib3",
+    "contentHash": "20d408c08ab988fdbdc09bbb00ffb366263f711b49530f9a4aae815a1ccf9911",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sdwebimage-sdwebimageswiftui": {
+    "name": "SDWebImageSwiftUI",
+    "officialUrl": "https://github.com/SDWebImage/SDWebImageSwiftUI",
+    "lastChecked": "2026-12-03T05:03:41.148Z",
+    "revisionIdentifier": "d1f7b2b4",
+    "lastVerified": "2026-12-03T05:03:41.148Z"
   }
 }

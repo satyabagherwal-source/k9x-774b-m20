@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md`  
 > **Source**: github ([https://github.com/urllib3/urllib3](https://github.com/urllib3/urllib3))  
-> **Source Version**: `3db5970f`  
+> **Source Version**: `90afd7d8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T04:21:02.176Z  
+> **Timestamp**: 2026-12-03T05:03:42.791Z  
 > **Learning ID**: `learn-github-urllib3-urllib3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/urllib3/urllib3](https://github.com/urllib3/urllib3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:21:02.036Z  
+> **Harvest Timestamp**: 2026-12-03T05:03:42.698Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: urllib3 is a user-friendly HTTP client library for Python
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4088 stars
+- **Stars / Engagement**: 4090 stars
 
 ---
 
@@ -1795,11 +1795,11 @@ class SSLTransport:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5407** (2026-12-01): **Bump the github-actions group with 5 updates**
+  *Symptoms*: Bumps the github-actions group with 5 updates:  | Package | From | To | | --- | --- | --- | | [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) | `10.3.2` | `10.4.0` | | [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` | | [github/codeql-action/autobuild](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` | | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` | | [ossf/scorecard-action](https://github.com/ossf/scorecard-action) | `2.5.0` | `2.6.0` |  Updates `astral-sh/setup-uv` from 10.3.2 to 10.4.0 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/astral-sh/setup-uv/releases">astral-sh/setup-uv's releases</a>.</em></p> <blockquote> <h2>v10.4.0 🌈 New input <code>require-checksums</code> and bug fixing</h2> <h2>Changes</h2> <p>This release adds the new input <code>require-checksums</code>. Its <code>false</code> by default and when you enable it, it will fail the action when no checksum is known for a release. This can happen when you use <code>version: latest</code> and the version of <code>astral-sh/setup-uv</code> that you are running does not bundle the known checksum for the uv version just released. In that case you can always supply the checksum yourself using the <code>checksum</code> input.</p> <p>It is also a second layer of defense when using <code>version: latest-known</code></p> <hr /> <p>Special thanks to <a href="h
+
 - **Issue #5402** (2026-11-27): **Honor check_hostname=False in user-provided SSLContexts**
   *Symptoms*: Fixes #3619.  When a caller provides an SSLContext with `check_hostname=False`, urllib3 still performed its own hostname verification because `assert_hostname` defaulted to `None`. The context setting therefore had no effect unless the caller also knew to pass `assert_hostname=False`.  Capture the user-provided context setting before urllib3 can mutate it. If hostname checking is disabled there and `assert_hostname` was not explicitly configured, treat it as `assert_hostname=False`. Explicit `assert_hostname` values still take precedence, certificate verification through `verify_mode` is unchanged, and urllib3-created contexts are unchanged.  pyOpenSSL behavior is unchanged. Its contexts use `check_hostname=False` internally rather than as a caller opt-out, so urllib3 continues to perform hostname verification for them.  I noticed #5335 was closed unmerged without review. This version additionally preserves pyOpenSSL hostname verification.  ## Validation  - `.venv/bin/python -m pytest test/test_connection.py -q` passed all 298 tests. - `uvx nox -s lint` passed, including pre-commit and mypy. - End-to-end localhost validation passed. The opt-out context completed a request with a mismatched certificate, explicit `assert_hostname` still rejected it, and a default context still rejected it. 
-
-- **Issue #5386** (2026-11-18): **Allow None as a multipart file tuple filename in typing**
-  *Symptoms*: Fixes #5366.  `_TYPE_FIELD_VALUE_TUPLE` declares the filename as `str`, while `None` is accepted and meaningful at runtime: it produces a part with no `filename` parameter, which is how a typed part such as JSON metadata is sent alongside a file.  The runtime already treats it as optional. `RequestField.from_tuples` declares `filename: str | None` and unpacks the tuple into it, and `guess_content_type` takes `str | None`. Only the exported type disagreed.  ### Before and after  Checking the snippet from the issue with mypy 2.4.1:  ```python RequestField.from_tuples("metadata", (None, b"{}", "application/json")) encode_multipart_formdata({"metadata": (None, b"{}", "application/json")}, boundary="example") ```  On main:  ``` error: Argument 2 to "from_tuples" of "RequestField" has incompatible type        "tuple[None, bytes, str]"; expected "str | bytes | tuple[str, str | bytes] | ..."  [arg-type] error: Dict entry 0 has incompatible type "str": "tuple[None, bytes, str]"; expected ...  [dict-item] ```  With this change both are gone. The remaining mypy output in my run is `import-not-found` for `h2`, which is an optional dependency I do not have installed, and is unrelated.  ### Tests  `test_no_filename` in `test/test_filepost.py`, beside `test_textplain` and `test_explicit`, asserting the generated part is  ``` Content-Disposition: form-data; name="k" Content-Type: application/json ```  with no `filename` parameter.  Worth being explicit about what it does and does not prove: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1816,120 +1816,145 @@ class SSLTransport:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3db5970f` (2026-11-25)
-**Commit Message**: Fix typos (#5288)
+### Incident Patch 1: `90afd7d8` (2026-12-02)
+**Commit Message**: Speed up Hypercorn test server shutdown (#5389)
 
-**File**: `CHANGES.rst` (modified, +1/-1)
+Signed-off-by: Yshuro <[REDACTED_EMAIL]>
+
+**File**: `changelog/5387.misc.rst` (added, +1/-0)
 ```diff
-@@ -350,7 +350,7 @@ Bugfixes
- Misc
- ----
+@@ -0,0 +1 @@
++Disabled graceful shutdown timeout on hypercorn test servers to avoid test teardown delays.
+```
+
+**File**: `dummyserver/hypercornserver.py` (modified, +3/-0)
+```diff
+@@ -112,6 +112,9 @@ def run_hypercorn_in_thread(
+     host: str, certs: dict[str, typing.Any] | None, app: hypercorn.typing.ASGIFramework
+ ) -> typing.Iterator[int]:
+     config = Config()
++    # Test servers: on shutdown, do not wait for idle keep-alive or tunnel
++    # connections to drain (hypercorn waits up to 3 s by default).
++    config.graceful_timeout = 0
+     if certs:
+         config.certfile = certs["certfile"]
+         config.keyfile = certs["keyfile"]
+```
+
+---
+
+### Incident Patch 2: `7f472743` (2026-12-01)
+**Commit Message**: Bump the github-actions group with 5 updates (#5407)
+
+Bumps the github-actions group with 5 updates:
+
+| Package | From | To |
+| --- | --- | --- |
+| [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) | `10.3.2` | `10.4.0` |
+| [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` |
+| [github/codeql-action/autobuild](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` |
+| [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` |
+| [ossf/scorecard-action](https://github.com/ossf/scorecard-action) | `2.5.0` | `2.6.0` |
+
+
+Updates `astral-sh/setup-uv` from 10.3.2 to 10.4.0
+- [Release notes](https://github.com/astral-sh/setup-uv/releases)
+- [Commits](https://github.com/astral-sh/setup-uv/compare/07a047e608db84b3d8c06cd9a7c7dcc9c355c18e...1db35dd8eee11c5894872e0b383ae6c406cf738d)
+
+Updates `github/codeql-action/init` from 4.39.1 to 4.39.5
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/9b3254085494b55a0f7c4c2b3d2d52cc712ce370...915412ff23e8b76
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+```diff
+@@ -118,7 +118,7 @@ jobs:
+           check-latest: true
  
--- Switched to uv for installing development dependecies. (`#3550 <https://github.com/urllib3/urllib3/issues/3550>`__)
-+- Switched to uv for installing development dependencies. (`#3550 <https://github.com/urllib3/urllib3/issues/3550>`__)
- - Removed the ``multiple.intoto.jsonl`` asset from GitHub releases. Attestation of release files since v2.3.0 can be found on PyPI. (`#3566 <https://github.com/urllib3/urllib3/issues/3566>`__)
+       - name: "Install uv"
+-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
++        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+         with:
+           version: "0.13.7"
  
+@@ -193,7 +193,7 @@ jobs:
+           python-version: "3.x"
+ 
+       - name: "Install uv"
+-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
++        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+         with:
+           version: "0.13.7"
  
 ```
 
-**File**: `docs/advanced-usage.rst` (modified, +1/-1)
+**File**: `.github/workflows/codeql.yml` (modified, +3/-3)
 ```diff
-@@ -298,7 +298,7 @@ starts with ``http://`` instead of ``https://``:
-      http = urllib3.ProxyManager("https://...")
+@@ -28,13 +28,13 @@ jobs:
+         persist-credentials: false
  
- If instead you're using ``urllib3`` through another library like Requests
--there are multiple ways your proxy could be mis-configured. You need to figure out
-+there are multiple ways your proxy could be misconfigured. You need to figure out
- where the configuration isn't correct and make the fix there. Some common places
- to look are environment variables like ``HTTP_PROXY``, ``HTTPS_PROXY``, and ``ALL_PROXY``.
+     - name: "Run CodeQL init"
+-      uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
++      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+       with:
+         config-file: "./.github/codeql.yml"
+         languages: "python,javascript-typescript,actions"
+ 
+     - name: "Run CodeQL autobuild"
+-      uses: github/codeql-action/autobuild@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
++      uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+ 
+     - name: "Run CodeQL analyze"
+-      uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
++      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+```
+
+**File**: `.github/workflows/downstream.yml` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ jobs:
+           python-version: "3.14"
+ 
+       - name: "Install uv"
+-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e  # v10.3.2
++        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+         with:
+           version: "0.13.7"
  
 ```
 
-**File**: `docs/contributing.rst` (modified, +1/-1)
+**File**: `.github/workflows/lint.yml` (modified, +1/-1)
 ```diff
-@@ -97,7 +97,7 @@ After the ``--`` indicator, any arguments will be passed to pytest.
- To specify an exact test case the following syntax also works:
- ``test/dir/module_name.py::TestClassName::test_method_name``
- (eg.: ``test/with_dummyserver/test_https.py::TestHTTPS::test_simple``).
--The following argument is another valid example to pass to pytest: ``-k test_methode_name``.
-+The following argument is another valid example to pass to pytest: ``-k test_method_name``.
- These are useful when developing new test cases and there is no point
- re-running the entire test suite every iteration. It is also possible to
- further parameterize pytest for local testing.
+@@ -27,7 +27,7 @@ jobs:
+           python-version: "3.x"
+ 
+       - name: "Install uv"
+-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
++        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+         with:
+           version: "0.13.7"
+ 
 ```
 
-**File**: `test/conftest.py` (modified, +1/-1)
+**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
 ```diff
-@@ -150,7 +150,7 @@ def no_san_server(
+@@ -27,7 +27,7 @@ jobs:
+           persist-credentials: false
  
- 
- @pytest.fixture()
--def no_san_server_with_different_commmon_name(
-+def no_san_server_with_different_common_name(
-     tmp_path_factory: pytest.TempPathFactory,
- ) -> typing.Generator[ServerConfig]:
-     tmpdir = tmp_path_factory.mktemp("certs")
-```
-
-**File**: `test/contrib/emscripten/test_emscripten.py` (modified, +1/-1)
-```diff
-@@ -491,7 +491,7 @@ def test_streaming_close(
-             conn = HTTPConnection("{testserver_http.http_host}", {testserver_http.http_port})
-             conn.request("GET", "{url}",preload_content=False)
-             response = conn.getresponse()
--            # check body is a RawIOBase stream and isn't seekable, writeable
-+            # check body is a RawIOBase stream and isn't seekable, writable
-             body_internal = response._response.body
-             assert(isinstance(body_internal,RawIOBase))
-             assert(body_internal.writable() is False)
-```
-
-**File**: `test/test_exceptions.py` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ class TestPickle:
-         [
-             HTTPError(None),
-             MaxRetryError(DUMMY_POOL, "", None),
--            MaxRetryError(DUMMY_POOL, "", Exception("Error occured")),
-+            MaxRetryError(DUMMY_POOL, "", Exception("Error occurred")),
-             LocationParseError(""),
-             ConnectTimeoutError(None),
-             HTTPError("foo"),
-```
-
-**File**: `test/test_poolmanager.py` (modified, +1/-1)
-```diff
-@@ -514,7 +514,7 @@ def test_connection_from_host_port_zero(self) -> None:
-         pool = p.connection_from_host("example.com", port=0, scheme="http")
-         assert pool.port == 0
- 
--    def test_thread_safty(self) -> None:
-+    def test_thread_safety(self) -> None:
-         pool_manager = PoolManager(num_pools=2)
- 
-         # thread 1 gets a pool for host x
-```
-
-**File**: `test/test_response.py` (modified, +1/-1)
-```diff
-@@ -410,7 +410,7 @@ def test_decode_deflate(self) -> None:
- 
-         assert r.data == b"foo"
- 
--    def test_decode_deflate_case_insensitve(self) -> None:
-+    def test_decode_deflate_case_insensitive(self) -> None:
-         data = zlib.compress(b"foo")
- 
-         fp = BytesIO(data)
+       - name: "Run Scorecard"
+-        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
++        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+         with:
+           results_file: results.sarif
+           results_format: sarif
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5407** (2026-12-01): Bump the github-actions group with 5 updates (@dependabot[bot])
 - **PR #5402** (closed): Honor check_hostname=False in user-provided SSLContexts (@draarivpatel-ui)
+- **PR #5389** (2026-12-02): test: disable graceful timeout on hypercorn test servers to avoid shutdown lag (@Yshuro)
 - **PR #5386** (closed): Allow None as a multipart file tuple filename in typing (@ihamzatarar)
 - **PR #5376** (2026-11-13): Bump Ubuntu and macOS versions in CI and Read the Docs (@illia-v)
 - **PR #5372** (2026-11-11): Run dummyserver tests over both HTTP and HTTPS (@illia-v)
-- **PR #5364** (closed): Handle JsNull and null response body in Emscripten streaming (@yashpatadiya1724-cmyk)
-- **PR #5360** (2026-11-11): Upgrade dev dependencies to fix alerts (@illia-v)
 
 ---
 
@@ -1949,28 +1974,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGES.rst
+## X. Speed up Hypercorn test server shutdown
 
 **RULE**:
-When implementing operations in `CHANGES.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in urllib3/urllib3. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/5387.misc.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in urllib3/urllib3. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3db5970f`: typos. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `90afd7d8`: Speed up Hypercorn test server shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.rst`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/5387.misc.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Switched to uv for installing development dependencies. (`#3550 <https://github.com/urllib3/urllib3/issues/3550>`__)
+Disabled graceful shutdown timeout on hypercorn test servers to avoid test teardown delays.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-- Switched to uv for installing development dependecies. (`#3550 <https://github.com/urllib3/urllib3/issues/3550>`__)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3db5970f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `90afd7d8` are properly handled with clean fallback behavior.

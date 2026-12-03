@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T04:54:14.829Z",
-  "total_cycles_completed": 14741,
-  "total_learnings_persisted": 14741,
-  "total_rules_promoted": 12915,
+  "last_updated": "2026-12-03T05:03:48.847Z",
+  "total_cycles_completed": 14743,
+  "total_learnings_persisted": 14743,
+  "total_rules_promoted": 12916,
   "history": [
-    {
-      "timestamp": "2026-12-02T11:03:05.568Z",
-      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T11:19:03.203Z",
-      "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-      "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T11:19:05.392Z",
       "repository": "vercel-labs/agent-desktop",
@@ -1403,6 +1389,20 @@
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T05:03:44.174Z",
+      "repository": "urllib3/urllib3",
+      "learningId": "learn-github-urllib3-urllib3",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T05:03:48.847Z",
+      "repository": "authzed/spicedb",
+      "learningId": "learn-github-authzed-spicedb",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

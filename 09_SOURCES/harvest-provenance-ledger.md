@@ -15586,3 +15586,6 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `28a6f5a5` | Multi-dimensional audit evidence | 2026-12-03T04:44:28.461Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `ba9d7ff9` | Multi-dimensional audit evidence | 2026-12-03T04:44:29.213Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `a7e988c4` | Multi-dimensional audit evidence | 2026-12-03T04:54:14.824Z |
+| `learn-github-urllib3-urllib3` | `https://github.com/urllib3/urllib3` | `90afd7d8` | Multi-dimensional audit evidence | 2026-12-03T05:03:44.168Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `69c91998` | Multi-dimensional audit evidence | 2026-12-03T05:03:48.842Z |
+| `learn-dom-d-00dda49a` | `project://authzed-spicedb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md` | 2026-12-03T05:04:22.366Z |
