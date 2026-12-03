@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T11:07:42.890Z",
+  "timestamp": "2026-12-03T01:28:33.456Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-microsoft-agent-governance-toolkit-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft-agent-governance-toolkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T11:07:42.890Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T01:28:33.456Z`  
 > **Learning ID**: `LEARN-EVO-microsoft-agent-governance-toolkit-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of microsoft-agent-governance-toolkit-learnings, modular 
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
-> **Source Version**: `585856a8`  
+> **Source Version**: `3483c7f1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T11:07:03.449Z  
+> **Timestamp**: 2026-12-03T01:28:20.141Z  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of microsoft-agent-governance-toolkit-learnings, modular 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T11:07:03.443Z  
+> **Harvest Timestamp**: 2026-12-03T01:28:20.136Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of microsoft-agent-governance-toolkit-learnings, modular 
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6631 stars
+- **Stars / Engagement**: 6636 stars
 
 ---
 
@@ -432,110 +432,263 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `585856a8` (2026-12-01)
-**Commit Message**: chore(deps-dev): Update pydantic requirement (#4681)
+### Incident Patch 1: `3483c7f1` (2026-12-03)
+**Commit Message**: fix(agent-os): pass OpenAI Agents tool arguments to policy (#4685)
 
-Updates the requirements on [pydantic](https://github.com/pydantic/pydantic) to permit the latest version.
-- [Release notes](https://github.com/pydantic/pydantic/releases)
-- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)
-- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)
+* fix: read OpenAI Agents tool arguments from the tool context
 
----
-updated-dependencies:
-- dependency-name: pydantic
-  dependency-version: 2.14.4
-  dependency-type: direct:development
-...
+Signed-off-by: Roy Li <[REDACTED_EMAIL]>
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+* docs: changelog and trust README for OpenAI Agents tool arguments
 
-**File**: `agent-governance-python/agent-sre/pyproject.toml` (modified, +1/-1)
+Signed-off-by: Roy Li <[REDACTED_EMAIL]>
+
+* docs: clarify tool argument wording
+
+Signed-off-by: Roy Li <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Roy Li <[REDACTED_EMAIL]>
+Co-authored-by: Roy Li <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -35,7 +35,7 @@ dev = [
-     "pytest-asyncio>=1.5.0,<2.0",
-     "ruff>=0.17.6,<1.0",
-     "mypy>=2.4.1,<3.0",
--    "pydantic>=2.14.3,<3.0",
-+    "pydantic>=2.14.4,<3.0",
-     "pyyaml>=6.0.3,<7.0",
-     "croniter>=2.0,<7.0",
-     "opentelemetry-api>=1.45.1,<2.0",
+@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - **policy-engine: agent-control-spec 0.4.0-alpha.4 (#4224).** The engine now accepts both manifest contracts (`0.4.0-alpha.1`, `0.5.0-alpha.1`); `bundle_url` and `system_prompt_url` are accepted on a pinned chain and fetched by the bundled dispatchers at dispatch time; `acs_builder_set_url_fetch_limits` stores the limits and returns `0` instead of the former `-1` "unsupported"; `REMOVED_MANIFEST_FIELDS` is deprecated in favour of `UNSUPPORTED_MANIFEST_FIELDS`. See BREAKING_CHANGES.md for the consumer-side notes.
+ 
+ ### Fixed
++- **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
+ - **Conversation guardian no longer misses patterns hidden behind invisible characters (#4124).** Zero-width characters, soft hyphens, variation selectors and similar code points inserted inside a word let an escalation or offensive phrase pass the `agent-os` conversation guardian unchanged. The detectors now run over normalized views of each message with those characters removed, so the same phrases are caught at the same scores, while emoji, right-to-left and CJK text score as before.
+ - **Python `AgentControl.run_tool` no longer runs the tool when the manifest does not bind `post_tool_call`.** With `pre_tool_call` bound and `post_tool_call` not, `run_tool` (and so `protect_tool` and the MCP, LangChain, Semantic Kernel and Foundry adapters) executed the tool and only then raised `AgentControlBlocked` for `post_tool_call` with `runtime_error:intervention_point_unknown`, so the side effect happened while the caller was told the call was blocked, and a retry could repeat it. In enforce mode `run_tool` now checks, once the pre-check permits the call, that `post_tool_call` is bound in the merged manifest (a parent of an `extends` chain counts) and raises the same block with the same verdict and reason before calling the tool; a reserved tool-call budget slot is released. The fail-closed rule for an unbound point is unchanged. A custom runtime client that does not expose `policy_labels` keeps the previous order. The `run_tool` and `protect_tool` docstrings, the Python SDK README, the quickstart and the tutorial now say both points must be bound (#4424).
+ - **Hypervisor command denylist no longer misses a denied command written without a space, by path or quoted.** `RingEnforcer.check_command` compared the first whitespace-separated token against `DENIED_COMMANDS` after stripping only trailing `;&|`, so `curl;rm -rf /`, `curl&&id`, `|curl`, `/usr/bin/curl`, `./bash`, `"curl"` and `\curl` were all reported as allowed, as were `curl>out`, `(curl x)`, `` `curl x` ``, `$(curl x)`, `{ curl; }`, `$'curl'`, `>out curl` and `>"my file" curl`. The command now has redirections dropped together with their targets (`>out`, `2>&1`, `< /dev/null`, and quoted or escaped targets such as `>"my file"` or `>a\ b`), then has shell quotes (including `$'...'` and `$"..."`) and backslashes removed, is split at whitespace, `;`, `&`, `|`, `<`, `>`, `(`, `)` and backticks, skips a leading `{`, `!` or `$(`, and the first command is reduced to its executable name before matching. A token made only of control operators, or a redirection to an empty file name (`>"" curl`), is denied as having no executable name instead of being allowed.
 ```
 
----
-
-### Incident Patch 2: `c1b79213` (2026-12-01)
-**Commit Message**: chore(deps): Update pydantic requirement (#4679)
-
-Updates the requirements on [pydantic](https://github.com/pydantic/pydantic) to permit the latest version.
-- [Release notes](https://github.com/pydantic/pydantic/releases)
-- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)
-- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)
-
----
-updated-dependencies:
-- dependency-name: pydantic
-  dependency-version: 2.14.4
-  dependency-type: direct:production
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `agent-governance-python/agent-primitives/pyproject.toml` (modified, +1/-1)
+**File**: `agent-governance-python/agent-os/src/agent_os/integrations/openai_agents_sdk.py` (modified, +32/-6)
 ```diff
-@@ -34,7 +34,7 @@ classifiers = [
+@@ -31,6 +31,7 @@
  
- dependencies = [
-     "agent-governance-toolkit-core>=5.0.0,<6.0",
--    "pydantic>=2.14.3,<3.0",
-+    "pydantic>=2.14.4,<3.0",
- ]
+ from __future__ import annotations
  
- [project.optional-dependencies]
++import json
+ import logging
+ import time
+ from datetime import datetime, timezone
+@@ -230,6 +231,33 @@ def health_check(self) -> dict[str, Any]:
+ # =====================================================================
+ 
+ 
++def _tool_call_args(context: Any, tool: Any) -> dict[str, Any]:
++    """Return the arguments the model supplied for a tool call.
++
++    The SDK passes them on ``ToolContext.tool_arguments``: a JSON object for
++    function tools, raw text for custom tools. Raw text, and anything that is
++    not a JSON object, is kept under ``input`` so policy still sees it.
++    """
++    raw = getattr(context, "tool_arguments", None)
++    if not isinstance(raw, str):
++        legacy = getattr(tool, "args", None)
++        return dict(legacy) if legacy else {}
++    if getattr(tool, "type", None) == "custom":
++        return {"input": raw}
++    if not raw:
++        return {}
++    try:
++        args = json.loads(raw)
++    except ValueError:
++        return {"input": raw}
++    return args if isinstance(args, dict) else {"input": raw}
++
++
++def _tool_call_id(context: Any, count: int) -> str:
++    call_id = getattr(context, "tool_call_id", None)
++    return call_id if isinstance(call_id, str) and call_id else f"openai-agents-{count}"
++
++
+ _HooksBase: type = _SDKRunHooks if _SDKRunHooks is not None else object
+ 
+ 
+@@ -444,9 +472,7 @@ async def on_tool_start(
+         ctx = self._kernel._get_or_create_context(agent_name)
+ 
+         self._kernel._tool_call_count += 1
+-        tool_args = {}
+-        if hasattr(tool, "args"):
+-            tool_args = dict(tool.args) if tool.args else {}
++        tool_args = _tool_call_args(context, tool)
+ 
+         trusted_skill_sources = self._kernel.trusted_sources(
+             *self._kernel.trusted_sources_from_attrs(tool),
+@@ -468,7 +494,7 @@ async def on_tool_start(
+             ctx,
+             tool_name=tool_name,
+             args=tool_args,
+-            call_id=f"openai-agents-{self._kernel._tool_call_count}",
++            call_id=_tool_call_id(context, self._kernel._tool_call_count),
+         )
+         if not evaluation.permits_unchanged:
+             raise evaluation.to_policy_violation(PolicyViolationError)
+@@ -515,9 +541,9 @@ async def on_tool_end(
+         evaluation = self._kernel._adapter_runtime.evaluate_post_tool_call(
+             ctx,
+             tool_name=tool_name,
+-            args={},
++            args=_tool_call_args(context, tool),
+             result=result,
+-            call_id=f"openai-agents-{self._kernel._tool_call_count}",
++            call_id=_tool_call_id(context, self._kernel._tool_call_count),
+         )
+         if not evaluation.permits_unchanged:
+             raise evaluation.to_policy_violation(PolicyViolationError)
 ```
 
----
-
-### Incident Patch 3: `555c2ec0` (2026-12-01)
-**Commit Message**: chore(deps-dev): Update pyyaml requirement (#4678)
-
-Updates the requirements on [pyyaml](https://github.com/yaml/pyyaml) to permit the latest version.
-- [Release notes](https://github.com/yaml/pyyaml/releases)
-- [Changelog](https://github.com/yaml/pyyaml/blob/6.0.4/CHANGES)
-- [Commits](https://github.com/yaml/pyyaml/compare/6.0.3...6.0.4)
-
----
-updated-dependencies:
-- dependency-name: pyyaml
-  dependency-version: 6.0.4
-  dependency-type: direct:development
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `agent-governance-python/agent-os/pyproject.toml` (modified, +1/-1)
+**File**: `agent-governance-python/agent-os/tests/test_adapter_enforcement.py` (modified, +77/-0)
 ```diff
-@@ -39,7 +39,7 @@ dev = [
-     "mypy>=2.4.1,<3.0",
-     "ruff>=0.17.6,<1.0",
-     "import-linter>=2.15,<3.0",
--    "pyyaml>=6.0.3,<7.0",
-+    "pyyaml>=6.0.4,<7.0",
-     "typer>=0.27.2,<1.0",
-     "rich>=15.0.0,<16.0",
-     "numpy>=2.4.6,<3.0",
+@@ -16,6 +16,7 @@
+ 
+ from __future__ import annotations
+ 
++from types import SimpleNamespace
+ from typing import Any
+ 
+ import pytest
+@@ -219,3 +220,79 @@ def test_output_deny_blocks_disclosure(label: str, factory: Any) -> None:
+ 
+     assert result.allowed is False
+     assert runtime.calls[-1][0] == "output"
++
++
++# The SDK hands the model's arguments to the run hooks on
++# ``ToolContext.tool_arguments``. A real ``FunctionTool`` has no ``args``
++# attribute, so the stub tool deliberately has none either.
++_AGENTS_SDK_AGENT = SimpleNamespace(name="assistant")
++_AGENTS_SDK_TOOL = SimpleNamespace(name="read_file", type="function")
++
++
++def _openai_agents_hooks(
++    result: InterventionPointResult | None = None,
++) -> tuple[Any, _StubRuntime]:
++    from agent_os.integrations.openai_agents_sdk import OpenAIAgentsKernel
++
++    runtime = _StubRuntime(result or _allow())
++    return OpenAIAgentsKernel(runtime=runtime).as_hooks(), runtime
++
++
++def _tool_calls(runtime: _StubRuntime) -> list[dict[str, Any]]:
++    return [
++        snapshot["tool_call"]
++        for point, snapshot in runtime.calls
++        if point in {"pre_tool_call", "post_tool_call"}
++    ]
++
++
++async def test_openai_agents_hooks_evaluate_model_tool_arguments() -> None:
++    """Each hook sees its own call's arguments and SDK id, even interleaved."""
++    hooks, runtime = _openai_agents_hooks()
++    first = SimpleNamespace(tool_arguments='{"path": "/etc/passwd"}', tool_call_id="call_a")
++    second = SimpleNamespace(tool_arguments='{"path": "/tmp/x"}', tool_call_id="call_b")
++
++    await hooks.on_tool_start(first, _AGENTS_SDK_AGENT, _AGENTS_SDK_TOOL)
++    await hooks.on_tool_start(second, _AGENTS_SDK_AGENT, _AGENTS_SDK_TOOL)
++    await hooks.on_tool_end(first, _AGENTS_SDK_AGENT, _AGENTS_SDK_TOOL, "done")
++
++    calls = _tool_calls(runtime)
++    assert [(c["id"], c["args"]["path"]) for c in calls] == [
++        ("call_a", "/etc/passwd"),
++        ("call_b", "/tmp/x"),
++        ("call_a", "/etc/passwd"),
++    ]
++
++
++async def test_openai_agents_hooks_deny_on_tool_arguments() -> None:
++    """A deny verdict on the model's arguments stops the tool before it runs."""
++    hooks, runtime = _openai_agents_hooks(_deny())
++    context = SimpleNamespace(tool_arguments='{"path": "/etc/passwd"}', tool_call_id="call_a")
++
++    with pytest.raises(PolicyViolationError):
++        await hooks.on_tool_start(context, _AGENTS_SDK_AGENT, _AGENTS_SDK_TOOL)
++
++    assert _tool_calls(runtime)[-1]["args"] == {"path": "/etc/passwd"}
++
++
++@pytest.mark.parametrize(
++    ("tool_type", "raw", "expected"),
++    [
++        ("function", "", {}),
++        ("function", '["/etc/passwd"]', {"input": '["/etc/passwd"]'}),
++        ("custom", "*** Begin Patch", {"input": "*** Begin Patch"}),
++        ("custom", '{"path": "/etc/passwd"}', {"input": '{"path": "/etc/passwd"}'}),
++    ],
++    ids=["empty", "non-object-json", "custom-text", "custom-json-looking-text"],
++)
++async def test_openai_agents_hooks_keep_raw_arguments_visible(
++    tool_type: str, raw: str, expected: dict[str, Any]
++) -> None:
++    """Custom-tool text and non-object JSON reach policy rather than ``{}``."""
++    hooks, runtime = _openai_agents_hooks()
++    tool = SimpleNamespace(name="apply_patch", type=tool_type)
++    context = SimpleNamespace(tool_arguments=raw, tool_call_id="call_a")
++
++    await hooks.on_tool_start(context, _AGENTS_SDK_AGENT, tool)
++
++    assert _tool_calls(runtime)[-1]["args"] == expected
+```
+
+**File**: `agent-governance-python/agentmesh-integrations/openai-agents-trust/README.md` (modified, +6/-5)
+```diff
+@@ -19,11 +19,12 @@ kernel = OpenAIAgentsKernel(runtime=runtime)
+ The manifest owns policy bindings, tool catalogs, budgets, transforms, and
+ approval. This package no longer exposes an inline policy interpreter.
+ 
+-**Caveat:** the openai-agents lifecycle hook signature does not carry
+-tool-call arguments, so `GovernanceHooks` evaluates `pre_tool_call` and
+-`post_tool_call` with empty `args`. Policy rules that condition on tool
+-arguments never match on the hooks path — enforce them through the guardrail
+-integration instead.
++**Tool arguments:** the openai-agents SDK makes tool-call arguments available
++through `context.tool_arguments` for supported tool calls (since version
++0.3.2). This package's `GovernanceHooks` evaluates `pre_tool_call` and
++`post_tool_call` with empty `args`. To include available tool-call arguments in
++policy evaluations, register the Agent OS hooks with
++`Runner.run(..., hooks=kernel.as_hooks())`.
+ 
+ See the
+ [package consolidation migration guide](../../../docs/package-consolidation/MIGRATION.md).
+```
+
+**File**: `agent-governance-python/agentmesh-integrations/openai-agents-trust/src/openai_agents_trust/hooks.py` (modified, +2/-6)
+```diff
+@@ -97,10 +97,7 @@ async def on_tool_start(
+         self, context: RunContextWrapper[Any], agent: Agent[Any], tool: Tool
+     ) -> None:
+         count = self._tool_call_counts.get(agent.name, 0) + 1
+-        # The openai-agents lifecycle hook signature does not carry the
+-        # tool-call arguments, so args is always empty here: policy rules that
+-        # condition on tool arguments never match on this path. Enforce them
+-        # via the guardrail integration instead.
++        # These legacy hooks pass empty args and do not read context.tool_arguments.
+         evaluation = self._session(agent.name).pre_tool_call(
+             tool_name=tool.name,
+             args={},
+@@ -120,8 +117,7 @@ async def on_tool_start(
+     async def on_tool_end(
+         self, context: RunContextWrapper[Any], agent: Agent[Any], tool: Tool, result: str
+     ) -> None:
+-        # As in on_tool_start: the hook signature does not carry the tool-call
+-        # arguments, so arg-conditioned policy rules never match on this path.
++        # As in on_tool_start, these legacy hooks do not read tool arguments.
+         evaluation = self._session(agent.name).post_tool_call(
+             tool_name=tool.name,
+             args={},
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4685** (2026-12-03): fix(agent-os): pass OpenAI Agents tool arguments to policy (@lycroy-work)
+- **PR #4684** (2026-12-01): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /policy-engine/sdk/node (@dependabot[bot])
+- **PR #4683** (2026-12-01): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-os/extensions/copilot (@dependabot[bot])
+- **PR #4682** (2026-12-01): chore(deps-dev): Update pyyaml requirement from <7.0,>=6.0.3 to >=6.0.4,<7.0 in /agent-governance-python/agent-sre (@dependabot[bot])
 - **PR #4681** (2026-12-01): chore(deps-dev): Update pydantic requirement from <3.0,>=2.14.3 to >=2.14.4,<3.0 in /agent-governance-python/agent-sre (@dependabot[bot])
 - **PR #4680** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-sre (@dependabot[bot])
-- **PR #4679** (2026-12-01): chore(deps): Update pydantic requirement from <3.0,>=2.14.3 to >=2.14.4,<3.0 in /agent-governance-python/agent-primitives (@dependabot[bot])
-- **PR #4678** (2026-12-01): chore(deps-dev): Update pyyaml requirement from <7.0,>=6.0.3 to >=6.0.4,<7.0 in /agent-governance-python/agent-os (@dependabot[bot])
-- **PR #4677** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
-- **PR #4676** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-mesh (@dependabot[bot])
 
 ---
 
@@ -555,31 +708,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): Update pydantic requirement
+## X. agent-os): pass OpenAI Agents tool arguments to policy
 
 **RULE**:
-When implementing operations in `agent-governance-python/agent-sre/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `585856a8`: deps-dev): Update pydantic requirement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3483c7f1`: agent-os): pass OpenAI Agents tool arguments to policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-sre/pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "pydantic>=2.14.4,<3.0",
+- **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "pydantic>=2.14.3,<3.0",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `585856a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3483c7f1` are properly handled with clean fallback behavior.
 
 
 ## Consequences

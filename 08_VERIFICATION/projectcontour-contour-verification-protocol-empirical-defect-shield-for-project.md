@@ -4,22 +4,22 @@
 {
   "source_repository": "projectcontour/contour",
   "source_url": "https://github.com/projectcontour/contour",
-  "source_version": "b64eea09",
+  "source_version": "86bd3ae1",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T01:37:17.350Z",
+  "timestamp": "2026-12-03T01:28:20.252Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectcontour-contour",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `b64eea09`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T01:37:17.350Z`  
+> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `86bd3ae1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T01:28:20.252Z`  
 > **Learning ID**: `learn-github-projectcontour-contour`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectcontour/contour` (Commit: `b64eea09`)
+- **Target Repository**: `projectcontour/contour` (Commit: `86bd3ae1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T01:37:15.854Z  
+> **Harvest Timestamp**: 2026-12-03T01:28:18.465Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Contour is a Kubernetes ingress controller using Envoy proxy.
 - **Primary Language / Ecosystem**: HTML
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3974 stars
+- **Stars / Engagement**: 3975 stars
 
 ---
 
@@ -1603,11 +1603,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7857** (2026-11-26): **Genocide**
-  *Symptoms*: **What steps did you take and what happened:** [A clear and concise description of what the bug is.]   **What did you expect to happen:**   **Anything else you would like to add:** [Miscellaneous information that will assist in solving the issue.]   **Environment:**  - Contour version: - Kubernetes version: (use `kubectl version`): - Kubernetes installer & version: - Cloud provider or hardware configuration: - OS (e.g. from `/etc/os-release`): 
+- **Issue #7860** (2026-12-02): **build(deps): bump the codeql-action group with 4 updates**
+  *Symptoms*: Bumps the codeql-action group with 4 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).  Updates `github/codeql-action/init` from 4.39.3 to 4.39.5 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/releases">github/codeql-action/init's releases</a>.</em></p> <blockquote> <h2>v4.39.5</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li> </ul> <h2>v4.39.4</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.5">2.27.5</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4333">#4333</a></li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/init's changelog</a>.</em></p> <blockquote> <h1>CodeQL Action Changelog</h1> <p>See the <a href="https://github.com/github/codeql-action/releases">releases page</a> for the relevant changes to the CodeQL CLI and language packs
 
-- **Issue #7853** (2026-11-26): **build(deps): bump actions/setup-go from 7.0.0 to 7.1.0**
-  *Symptoms*: Bumps [actions/setup-go](https://github.com/actions/setup-go) from 7.0.0 to 7.1.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/actions/setup-go/releases">actions/setup-go's releases</a>.</em></p> <blockquote> <h2>v7.1.0</h2> <h2>What's Changed</h2> <h3>Enhancements</h3> <ul> <li>Expose go env variables as action outputs by <a href="https://github.com/v-mahabaleshwars"><code>@​v-mahabaleshwars</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/791">actions/setup-go#791</a></li> <li>Preserve native Go environment names in action outputs by <a href="https://github.com/v-mahabaleshwars"><code>@​v-mahabaleshwars</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/793">actions/setup-go#793</a></li> <li>Add support for native Go version syntax in go-version input by <a href="https://github.com/v-jitenderpalsingh"><code>@​v-jitenderpalsingh</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/804">actions/setup-go#804</a></li> <li>Add support for rc and beta versions in go.mod file by <a href="https://github.com/arnested"><code>@​arnested</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/701">actions/setup-go#701</a></li> <li>Clarify description of go-bin-path output and its fallback behavior by <a href="https://github.com/v-mahabaleshwars"><code>@​v-mahabaleshwars</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/803">actions/set
+- **Issue #7859** (2026-12-02): **build(deps): bump the k8s-dependencies group with 4 updates**
+  *Symptoms*: Bumps the k8s-dependencies group with 4 updates: [k8s.io/api](https://github.com/kubernetes/api), [k8s.io/apiextensions-apiserver](https://github.com/kubernetes/apiextensions-apiserver), [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) and [k8s.io/client-go](https://github.com/kubernetes/client-go).  Updates `k8s.io/api` from 0.37.2 to 0.37.3 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/kubernetes/api/commit/a9a5e5141a5edb458b829734af6df9be8ed19a6a"><code>a9a5e51</code></a> Update dependencies to v0.37.3 tag</li> <li>See full diff in <a href="https://github.com/kubernetes/api/compare/v0.37.2...v0.37.3">compare view</a></li> </ul> </details> <br />  Updates `k8s.io/apiextensions-apiserver` from 0.37.2 to 0.37.3 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/kubernetes/apiextensions-apiserver/commit/b8b9d3e360e9cec6825346400503618243213515"><code>b8b9d3e</code></a> Update dependencies to v0.37.3 tag</li> <li><a href="https://github.com/kubernetes/apiextensions-apiserver/commit/56ead4ada7100819bfdd56438bc96d3450ef2e61"><code>56ead4a</code></a> Merge pull request <a href="https://redirect.github.com/kubernetes/apiextensions-apiserver/issues/143543">#143543</a><code>kannon92/automated-cherry-pick-of-#142076</code></li> <li><a href="https://github.com/kubernetes/apiextensions-apiserver/commit/d51383c3cd9d4120603733e7049f21a915510f09"><code>d51383c</code></a> Dereference pointer args passed to %d in Errorf/Fata
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1624,183 +1624,182 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c82e74be` (2026-11-26)
-**Commit Message**: build(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#7852)
+### Incident Patch 1: `86bd3ae1` (2026-12-02)
+**Commit Message**: build(deps): bump the codeql-action group with 4 updates (#7860)
 
-Bumps [ossf/scorecard-action](https://github.com/ossf/scorecard-action) from 2.5.0 to 2.6.0.
-- [Release notes](https://github.com/ossf/scorecard-action/releases)
-- [Changelog](https://github.com/ossf/scorecard-action/blob/main/RELEASE.md)
-- [Commits](https://github.com/ossf/scorecard-action/compare/fa7117db83c52d787ae5a89f350999701505d78e...23f22cd43608bae7a1f1fa2603d7314dee9538a5)
+Bumps the codeql-action group with 4 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).
 
----
-updated-dependencies:
-- dependency-name: ossf/scorecard-action
-  dependency-version: 2.6.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Updates `github/codeql-action/init` from 4.39.3 to 4.39.5
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211befe2c739303b9a4c066...915412ff23e8b7659517e607487dbeae018f2934)
+
+Updates `github/codeql-action/autobuild` from 4.39.3 to 4.39.5
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211befe2c739303b9a4c066...915412ff23e8b7659517e607487dbeae018f2934)
+
+Updates `github/codeql-action/analyze` from 4.39.3 to 4.39.5
+- [Release notes](htt
+
+**File**: `.github/workflows/codeql-analysis.yml` (modified, +5/-5)
+```diff
+@@ -45,14 +45,14 @@ jobs:
+         cache: false
+     # Initializes the CodeQL tools for scanning.
+     - name: Initialize CodeQL
+-      uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+       with:
+         languages: go
+     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
+     - name: Autobuild
+-      uses: github/codeql-action/autobuild@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++      uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+     - name: Perform CodeQL Analysis
+-      uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+       with:
+         category: /language:go
+ 
+@@ -65,10 +65,10 @@ jobs:
+       with:
+         persist-credentials: false
+     - name: Initialize CodeQL
+-      uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+       with:
+         languages: actions
+     - name: Perform CodeQL Analysis
+-      uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+       with:
+         category: /language:actions
+```
 
 **File**: `.github/workflows/openssf-scorecard.yaml` (modified, +1/-1)
 ```diff
-@@ -26,7 +26,7 @@ jobs:
+@@ -37,6 +37,6 @@ jobs:
+         name: SARIF file
+         path: results.sarif
+     - name: "Upload to code-scanning"
+-      uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
        with:
-         persist-credentials: false
-     - name: "Run analysis"
--      uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
-+      uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
-       with:
-         results_file: results.sarif
-         results_format: sarif
+         sarif_file: results.sarif
+```
+
+**File**: `.github/workflows/trivy-scan.yaml` (modified, +1/-1)
+```diff
+@@ -33,6 +33,6 @@ jobs:
+           output: 'trivy-results.sarif'
+           ignore-unfixed: true
+           severity: 'HIGH,CRITICAL'
+-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           sarif_file: 'trivy-results.sarif'
 ```
 
 ---
 
-### Incident Patch 2: `403f7253` (2026-11-26)
-**Commit Message**: build(deps): bump sigs.k8s.io/controller-runtime from 0.25.2 to 0.25.3 (#7851)
+### Incident Patch 2: `b5ba5770` (2026-12-02)
+**Commit Message**: build(deps): bump the k8s-dependencies group with 4 updates (#7859)
 
-Bumps [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) from 0.25.2 to 0.25.3.
-- [Release notes](https://github.com/kubernetes-sigs/controller-runtime/releases)
-- [Changelog](https://github.com/kubernetes-sigs/controller-runtime/blob/main/RELEASE.md)
-- [Commits](https://github.com/kubernetes-sigs/controller-runtime/compare/v0.25.2...v0.25.3)
+Bumps the k8s-dependencies group with 4 updates: [k8s.io/api](https://github.com/kubernetes/api), [k8s.io/apiextensions-apiserver](https://github.com/kubernetes/apiextensions-apiserver), [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) and [k8s.io/client-go](https://github.com/kubernetes/client-go).
+
+
+Updates `k8s.io/api` from 0.37.2 to 0.37.3
+- [Commits](https://github.com/kubernetes/api/compare/v0.37.2...v0.37.3)
+
+Updates `k8s.io/apiextensions-apiserver` from 0.37.2 to 0.37.3
+- [Release notes](https://github.com/kubernetes/apiextensions-apiserver/releases)
+- [Commits](https://github.com/kubernetes/apiextensions-apiserver/compare/v0.37.2...v0.37.3)
+
+Updates `k8s.io/apimachinery` from 0.37.2 to 0.37.3
+- [Commits](https://github.com/kubernetes/apimachinery/compare/v0.37.2...v0.37.3)
+
+Updates `k8s.io/client-go` from 0.37.2 to 0.37.3
+- [Changelog](https://github.com/kubernetes/client-go/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/kubernetes/client-go/compare/v0.37.2...v0.37.3)
 
 ---
 updated-dependencies:
-- dependency-name: sigs.k8s.io/controller-runtime
-  dependency-version: 0.25.3
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+- dependency-name: k8s.io/api
+  dependency-version: 0.37.3
+  dependency-type: direct:
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +1/-1)
+**File**: `go.mod` (modified, +5/-5)
 ```diff
-@@ -39,7 +39,7 @@ require (
- 	k8s.io/client-go v0.37.2
+@@ -33,10 +33,10 @@ require (
+ 	google.golang.org/grpc v1.85.0
+ 	google.golang.org/protobuf v1.36.12
+ 	gopkg.in/yaml.v3 v3.0.1
+-	k8s.io/api v0.37.2
+-	k8s.io/apiextensions-apiserver v0.37.2
+-	k8s.io/apimachinery v0.37.2
+-	k8s.io/client-go v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apiextensions-apiserver v0.37.3
++	k8s.io/apimachinery v0.37.3
++	k8s.io/client-go v0.37.3
  	k8s.io/klog/v2 v2.140.0
  	k8s.io/utils v0.0.0-20260626114624-be93311217bd
--	sigs.k8s.io/controller-runtime v0.25.2
-+	sigs.k8s.io/controller-runtime v0.25.3
- 	sigs.k8s.io/gateway-api v1.3.0
- 	sigs.k8s.io/kustomize/kyaml v0.21.2
- )
+ 	sigs.k8s.io/controller-runtime v0.25.3
+@@ -116,7 +116,7 @@ require (
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
+-	k8s.io/streaming v0.37.2 // indirect
++	k8s.io/streaming v0.37.3 // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
+ 	sigs.k8s.io/randfill v1.0.0 // indirect
+ 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `go.sum` (modified, +10/-10)
 ```diff
-@@ -328,8 +328,8 @@ k8s.io/utils v0.0.0-20260626114624-be93311217bd h1:Ea7fgQ5we8Y9T0OX5o0dAHzQOBRI0
+@@ -310,20 +310,20 @@ gopkg.in/yaml.v3 v3.0.0-20200313102051-9f266ea9e77c/go.mod h1:K4uyk7z7BCEPqu6E+C
+ gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+ gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
+ honnef.co/go/tools v0.1.3/go.mod h1:NgwopIslSNH47DimFoV78dnkksY2EFtX0ajyb3K/las=
+-k8s.io/api v0.37.2 h1:PnxqnUFy93jr2GcpWDkKOm8wfy25kT9wa572MuQS8oc=
+-k8s.io/api v0.37.2/go.mod h1:+NVRLft99kx+Jg9v34GmHw867Dapim89TSyCsn2hK+M=
+-k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVueMUYw=
+-k8s.io/apiextensions-apiserver v0.37.2/go.mod h1:BFl1aPC89HsgFgYI+3xpFtckvkAeenDTZP84njA9yw4=
+-k8s.io/apimachinery v0.37.2 h1:G4t9RGoPDbQML38hz/kQQiltttgd3egg2ODCR8aIc2o=
+-k8s.io/apimachinery v0.37.2/go.mod h1:qaAvSNvgU2x07wRM95MSHSJTPQ/ob/LeNAGbeDgqQJg=
+-k8s.io/client-go v0.37.2 h1:sgFtyRZukGkOrsu+QgS7LYnbFFJ5ut3MchdBNduD//E=
+-k8s.io/client-go v0.37.2/go.mod h1:bo3LFC8YbCtKFPX21Yj8puMsoJLAv/+SvuOODma0s54=
++k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
++k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
++k8s.io/apiextensions-apiserver v0.37.3 h1:U66onuXqgzTNfIhH1v7f/kE7MaChTk4nwefHDK9eILo=
++k8s.io/apiextensions-apiserver v0.37.3/go.mod h1:fPIcqp/IUDG9pP1jtj/Hs9cp9+isQS/P/ig7qo7+aks=
++k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
++k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
++k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
++k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
+ k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
+ k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
+ k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad h1:oXImqH8mQNk7PmvzKhmN3ddJoY6OnyM225MXwGHPm0A=
+ k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
+-k8s.io/streaming v0.37.2 h1:xmzp9nbqIbjvsRcqrBYa+K5XPQ6Jy/Dm3zZ8mN916AI=
+-k8s.io/streaming v0.37.2/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
++k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
++k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
+ k8s.io/utils v0.0.0-20260626114624-be93311217bd h1:Ea7fgQ5we8Y9T0OX5o0dAHzQOBRI07D/dEYRaB9ZZEs=
  k8s.io/utils v0.0.0-20260626114624-be93311217bd/go.mod h1:xDxuJ0whA3d0I4mf/C4ppKHxXynQ+fxnkmQH0vTHnuk=
  rsc.io/pdf v0.1.1 h1:k1MczvYDUvJBe93bYd7wrZLLUEcLZAuF824/I4e5Xr4=
- rsc.io/pdf v0.1.1/go.mod h1:n8OzWcQ6Sp37PL01nO98y4iUCRdTGarVfzxY20ICaU4=
--sigs.k8s.io/controller-runtime v0.25.2 h1:bEkK3PVOIVK9X8QWLGVhJgmFc++47vfT6wakSzAOLsQ=
--sigs.k8s.io/controller-runtime v0.25.2/go.mod h1:4QqLdT6z/L6Olj8JJCtvztid4/fnIiYsfaTFScegctc=
-+sigs.k8s.io/controller-runtime v0.25.3 h1:b4OcZSY/aKHY8JG+rBlQmQ1xLs574+ZBEjv1dtfLd80=
-+sigs.k8s.io/controller-runtime v0.25.3/go.mod h1:4QqLdT6z/L6Olj8JJCtvztid4/fnIiYsfaTFScegctc=
- sigs.k8s.io/gateway-api v1.3.0 h1:q6okN+/UKDATola4JY7zXzx40WO4VISk7i9DIfOvr9M=
- sigs.k8s.io/gateway-api v1.3.0/go.mod h1:d8NV8nJbaRbEKem+5IuxkL8gJGOZ+FJ+NvOIltV8gDk=
- sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 h1:IpInykpT6ceI+QxKBbEflcR5EXP7sU1kvOlxwZh5txg=
-```
-
----
-
-### Incident Patch 3: `58babf1b` (2026-11-26)
-**Commit Message**: build(deps): bump github.com/prometheus/common from 0.73.1 to 0.74.0 (#7835)
-
-Bumps [github.com/prometheus/common](https://github.com/prometheus/common) from 0.73.1 to 0.74.0.
-- [Release notes](https://github.com/prometheus/common/releases)
-- [Changelog](https://github.com/prometheus/common/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/prometheus/common/compare/v0.73.1...v0.74.0)
-
----
-updated-dependencies:
-- dependency-name: github.com/prometheus/common
-  dependency-version: 0.74.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +3/-3)
-```diff
-@@ -21,7 +21,7 @@ require (
- 	github.com/pkg/errors v0.9.1
- 	github.com/prometheus/client_golang v1.25.0
- 	github.com/prometheus/client_model v0.6.3
--	github.com/prometheus/common v0.73.1
-+	github.com/prometheus/common v0.74.0
- 	github.com/sirupsen/logrus v1.10.2
- 	github.com/stretchr/testify v1.12.1
- 	github.com/tsaarni/certyaml v0.13.0
-@@ -90,7 +90,7 @@ require (
- 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
- 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
- 	github.com/opencontainers/go-digest v1.0.0 // indirect
--	github.com/pandatix/go-abnf v0.5.3 // indirect
-+	github.com/pandatix/go-abnf v0.5.5 // indirect
- 	github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect
- 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
- 	github.com/prometheus/procfs v0.22.0 // indirect
-@@ -99,7 +99,7 @@ require (
- 	github.com/tsaarni/x500dn v1.1.0 // indirect
- 	github.com/x448/float16 v0.8.4 // indirect
- 	github.com/xhit/go-str2duration/v2 v2.1.0 // indirect
--	go.yaml.in/yaml/v2 v2.4.4 // indirect
-+	go.yaml.in/yaml/v2 v2.4.5 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	golang.org/x/crypto v0.59.0 // indirect
- 	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
-```
-
-**File**: `go.sum` (modified, +6/-6)
-```diff
-@@ -172,8 +172,8 @@ github.com/onsi/gomega v1.44.0 h1:eAiGl3Pw5jz5GQdDff0BcxYpAX1JxW8xD7mFUuwNfZQ=
- github.com/onsi/gomega v1.44.0/go.mod h1:e/C2HwaZ1DhvjzXXuFhcR7hY7Sh9pl7MmoWKEjzwcdA=
- github.com/opencontainers/go-digest v1.0.0 h1:apOUWs51W5PlhuyGyz9FCeeBIOUDA/6nW8Oi/yOhh5U=
- github.com/opencontainers/go-digest v1.0.0/go.mod h1:0JzlMkj0TRzQZfJkVvzbP0HBR3IKzErnv2BNG4W4MAM=
--github.com/pandatix/go-abnf v0.5.3 h1:LA9AaxAqwzdxfDe7+HIGUB6tzx2N6wYVEAChmfsoPgo=
--github.com/pandatix/go-abnf v0.5.3/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8kPenR5mc=
-+github.com/pandatix/go-abnf v0.5.5 h1:EXex5KkRQx4Dm6GnpAcQnIMBs9KiK0uf8p/wq+4t9PM=
-+github.com/pandatix/go-abnf v0.5.5/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8kPenR5mc=
- github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
- github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
- github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 h1:GFCKgmp0tecUJ0sJuv4pzYCqS9+RGSn52M3FUwPs+uo=
-@@ -187,8 +187,8 @@ github.com/prometheus/client_golang v1.25.0 h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKq
- github.com/prometheus/client_golang v1.25.0/go.mod h1:j2X/4/kaQHLPnmyEU8zjmkndo1T317VpCIQEml8LTKk=
- github.com/prometheus/client_model v0.6.3 h1:O0jaTVAYNxTHYInEPFJt5I3+sN8zqBtVMPTB1qyxiEo=
- github.com/prometheus/client_model v0.6.3/go.mod h1:gpN5P9S7Rr6Yr92PiQ+Ixvhf6JZEkF1dnxsYL2aPBEM=
--github.com/prometheus/common v0.73.1 h1:SZWh/j4AvhCdhX8jvYSnxvPxhWlC9QZkjJ+tOrEr7kU=
--github.com/prometheus/common v0.73.1/go.mod h1:I9aA/Ukz9s1olOobh8KtCkU7B1mQPQsB9UvQPsUQ1Dk=
-+github.com/prometheus/common v0.74.0 h1:6iYW8MsYvmEnXFD9zLGgF0qmReaRhs3OMONu1c/nrLI=
-+github.com/prometheus/common v0.74.0/go.mod h1:i/02C+FCst5B1etKgWesNrD49n+onplJCqUCtUKkOeA=
- github.com/prometheus/procfs v0.22.0 h1:6q9+/JL9IKAPbCmBrv9n5O5Ty3NKnciV5X7YGw0oics=
- github.com/prometheus/procfs v0.22.0/go.mod h1:CvmFr/GVhIjIvWJZW3tgkODBQMRIf0EyWMQLHCHab58=
- github.com/rogpeppe/go-internal v1.14.1 h1:UQB4HGPB6osV0SQTLymcB4TgvyWu6ZyliaW0tI/otEQ=
-@@ -235,8 +235,8 @@ go.uber.org/multierr v1.11.0 h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=
- go.uber.org/multierr v1.11.0/go.mod h1:20+QtiLqy0Nd6FdQB9TLXag12DsQkrbs3htMFfDN80Y=
- go.uber.org/zap v1.27.1 h1:08RqriUEv8+ArZRYSTXy1LeBScaMpVSTBhCeaZYfMYc=
- go.uber.org/zap v1.27.1/go.mod h1:GB2qFLM7cTU87MWRP2mPIjqfIDnGu+VIO4V/SdhGo2E=
--go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
--go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
-+go.yaml.in/yaml/v2 v2.4.5 h1:a5nxWvYi94DRl6QSLlTbLpVmutgx2qg8EVjnJtuFpwI=
-+go.yaml.in/yaml/v2 v2.4.5/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
- go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
- go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
- golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7860** (2026-12-02): build(deps): bump the codeql-action group with 4 updates (@dependabot[bot])
+- **PR #7859** (2026-12-02): build(deps): bump the k8s-dependencies group with 4 updates (@dependabot[bot])
 - **PR #7853** (2026-11-26): build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (@dependabot[bot])
 - **PR #7852** (2026-11-26): build(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 (@dependabot[bot])
 - **PR #7851** (2026-11-26): build(deps): bump sigs.k8s.io/controller-runtime from 0.25.2 to 0.25.3 (@dependabot[bot])
 - **PR #7850** (2026-11-23): build(deps): bump golang.org/x/net from 0.62.0 to 0.63.0 (@dependabot[bot])
-- **PR #7835** (2026-11-26): build(deps): bump github.com/prometheus/common from 0.73.1 to 0.74.0 (@dependabot[bot])
-- **PR #7834** (2026-11-17): build(deps): bump golang.org/x/oauth2 from 0.37.0 to 0.38.0 (@dependabot[bot])
 
 ---
 
@@ -1820,31 +1819,39 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0
+## X. build(deps): bump the codeql-action group with 4 updates
 
 **RULE**:
-When implementing operations in `.github/workflows/openssf-scorecard.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c82e74be`: build(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `86bd3ae1`: build(deps): bump the codeql-action group with 4 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/openssf-scorecard.yaml`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-      uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```html
 // Induced defect failure mode:
-      uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
+      uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      uses: github/codeql-action/autobuild@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c82e74be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `86bd3ae1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

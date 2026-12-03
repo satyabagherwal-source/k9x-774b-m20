@@ -2123,10 +2123,10 @@
     "repository": "microsoft/agent-governance-toolkit",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "sourceVersion": "fcb9590f",
+    "sourceVersion": "3483c7f1",
     "license": "MIT",
-    "contentHash": "2a9fefdfdb644d06e1bcaf2a713fc8a59bdf7a9fd2f6983a05ffe29dd4cb84c7",
-    "lastHarvestedAt": "2026-12-01T15:58:24.764Z",
+    "contentHash": "d49d13d535a93c4803ae1a918e39fbe1bda3fb3a20457d099356a33bbf8ff747",
+    "lastHarvestedAt": "2026-12-03T01:28:21.749Z",
     "learningId": "learn-github-microsoft-agent-governance-toolkit"
   },
   "synalinks-synalinks-skills": {
@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "529dad69",
+    "sourceVersion": "d3c825a9",
     "license": "MIT",
-    "contentHash": "6a3a165c72d6f52cbcb9d87c4a1575e1a4680312051a7fc53a83dece5cb249ae",
-    "lastHarvestedAt": "2026-11-30T20:03:55.980Z",
+    "contentHash": "db4b7aaf8a9c926c8e854becf2c4c179af0a6ade46cd24e7abec58abc69de7a3",
+    "lastHarvestedAt": "2026-12-03T01:28:24.044Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -6793,10 +6793,10 @@
     "repository": "projectcontour/contour",
     "platform": "github",
     "sourceUrl": "https://github.com/projectcontour/contour",
-    "sourceVersion": "b64eea09",
+    "sourceVersion": "86bd3ae1",
     "license": "Apache-2.0",
-    "contentHash": "691cd71c7e7471c231e46eb5c40ea0c4c2e4e5bbc04ebbd79815e7585bbeac1f",
-    "lastHarvestedAt": "2026-11-27T01:37:16.997Z",
+    "contentHash": "53116ae3d9fd038adc73b6af10a5b07ebfc9eb294668cb7656119b38c9a06c19",
+    "lastHarvestedAt": "2026-12-03T01:28:19.909Z",
     "learningId": "learn-github-projectcontour-contour"
   },
   "topoteretes-cognee": {
@@ -9203,10 +9203,10 @@
     "repository": "jina-ai/reader",
     "platform": "github",
     "sourceUrl": "https://github.com/jina-ai/reader",
-    "sourceVersion": "1574bfd3",
+    "sourceVersion": "a9c8d46c",
     "license": "Apache-2.0",
-    "contentHash": "b946fbda5861fb4732e24669307103111976c900b665addc0a0ba26db294947a",
-    "lastHarvestedAt": "2026-10-19T21:59:29.473Z",
+    "contentHash": "e19fa9179ffee36eeba446426610b95813777ad113bd8495e36c8da3a645e49f",
+    "lastHarvestedAt": "2026-12-03T01:28:14.445Z",
     "learningId": "learn-github-jina-ai-reader"
   },
   "revenuecat-purchases-ios": {

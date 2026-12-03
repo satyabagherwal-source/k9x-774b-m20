@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-74T1",
-    "timestamp": "2026-12-01T12:53:35.125Z",
-    "repository": "clockworklabs/SpacetimeDB",
-    "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "66988d5edb2ed94debc97577b4cdb5f31a7522f282719858de8bdd81ee853651",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-JLJ5",
-    "timestamp": "2026-12-01T13:03:16.673Z",
-    "repository": "RightNowAI/duplex-v0",
-    "learningId": "learn-huggingface-rightnowai-duplex-v0",
-    "contentHash": "4e2c68e5db958db59090cd7cdf32f5c11724a86e8cf1e4e4bcb7f7b3298d8b77",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-JNGY",
-    "timestamp": "2026-12-01T13:03:19.186Z",
-    "repository": "Qwen/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-    "contentHash": "1f90d8c8397085053ee27fce57f19b45c8d9e44ef4b1cf3acb7c5bf365562734",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-JX2L",
-    "timestamp": "2026-12-01T13:03:31.629Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "7c6d75bd540205b5635c16d3479e862cefdf5e81186b8abeb25c790d0ab9fb71",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-JZNZ",
     "timestamp": "2026-12-01T13:03:34.991Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7430,66 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "2e9cda0777ae0aa510f429c899e3f3015c917c496e949b76d697364e9f849e85",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-LH7S",
+    "timestamp": "2026-12-03T01:28:14.440Z",
+    "repository": "jina-ai/reader",
+    "learningId": "learn-github-jina-ai-reader",
+    "contentHash": "e19fa9179ffee36eeba446426610b95813777ad113bd8495e36c8da3a645e49f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-LLFK",
+    "timestamp": "2026-12-03T01:28:19.904Z",
+    "repository": "projectcontour/contour",
+    "learningId": "learn-github-projectcontour-contour",
+    "contentHash": "53116ae3d9fd038adc73b6af10a5b07ebfc9eb294668cb7656119b38c9a06c19",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-LMUO",
+    "timestamp": "2026-12-03T01:28:21.744Z",
+    "repository": "microsoft/agent-governance-toolkit",
+    "learningId": "learn-github-microsoft-agent-governance-toolkit",
+    "contentHash": "d49d13d535a93c4803ae1a918e39fbe1bda3fb3a20457d099356a33bbf8ff747",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-LOMG",
+    "timestamp": "2026-12-03T01:28:24.040Z",
+    "repository": "Open-Source-Legal/OpenContracts",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "db4b7aaf8a9c926c8e854becf2c4c179af0a6ade46cd24e7abec58abc69de7a3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

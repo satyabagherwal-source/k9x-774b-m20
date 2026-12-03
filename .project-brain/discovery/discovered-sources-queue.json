@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T01:16:34.724Z",
+  "updated_at": "2026-12-03T01:28:31.895Z",
   "stats": {
-    "total_discovered": 13224,
-    "approved_pending_harvest": 12561,
+    "total_discovered": 13241,
+    "approved_pending_harvest": 12578,
     "harvested_count": 0,
     "rejected_count": 663,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12590,
+      "COMMUNITY_AND_EXPERT": 12607,
       "OFFICIAL_DOCUMENTATION": 352,
       "STANDARDS_AND_SPECIFICATIONS": 177,
       "ENGINEERING_BLOGS": 7,
@@ -286317,6 +286317,380 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
         "fileName": "tursodatabase-limbo-learnings.md"
+      }
+    },
+    "SRC-BADC65DF886A": {
+      "id": "SRC-BADC65DF886A",
+      "url": "https://github.com/jina-ai/reader",
+      "title": "https://github.com/jina-ai/reader",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:28.034Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jina-ai-reader-learnings.md",
+        "fileName": "jina-ai-reader-learnings.md"
+      }
+    },
+    "SRC-C89783281B71": {
+      "id": "SRC-C89783281B71",
+      "url": "https://r.jina.ai/",
+      "title": "https://r.jina.ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:28.256Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jina-ai-reader-learnings.md",
+        "fileName": "jina-ai-reader-learnings.md"
+      }
+    },
+    "SRC-9E07B8A935FE": {
+      "id": "SRC-9E07B8A935FE",
+      "url": "https://github.com/kubernetes/api",
+      "title": "https://github.com/kubernetes/api",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:30.366Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-146E959EF365": {
+      "id": "SRC-146E959EF365",
+      "url": "https://github.com/kubernetes/apiextensions-apiserver",
+      "title": "https://github.com/kubernetes/apiextensions-apiserver",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:30.474Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-F0B7A9E95A6D": {
+      "id": "SRC-F0B7A9E95A6D",
+      "url": "https://github.com/kubernetes/apimachinery",
+      "title": "https://github.com/kubernetes/apimachinery",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:30.578Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-4F2DACBE9510": {
+      "id": "SRC-4F2DACBE9510",
+      "url": "https://github.com/kubernetes/client-go",
+      "title": "https://github.com/kubernetes/client-go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:30.683Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-E57A3CE2A358": {
+      "id": "SRC-E57A3CE2A358",
+      "url": "https://github.com/kubernetes/api/commit/a9a5e5141a5edb458b829734af6df9be8ed19a6a",
+      "title": "https://github.com/kubernetes/api/commit/a9a5e5141a5edb458b829734af6df9be8ed19a6a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:30.786Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-A0623C5309AD": {
+      "id": "SRC-A0623C5309AD",
+      "url": "https://github.com/kubernetes/api/compare/v0.37.2...v0.37.3",
+      "title": "https://github.com/kubernetes/api/compare/v0.37.2...v0.37.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:30.905Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-8026C9740B13": {
+      "id": "SRC-8026C9740B13",
+      "url": "https://github.com/kubernetes/apiextensions-apiserver/commit/b8b9d3e360e9cec6825346400503618243213515",
+      "title": "https://github.com/kubernetes/apiextensions-apiserver/commit/b8b9d3e360e9cec6825346400503618243213515",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:31.007Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-AE71B6E495AB": {
+      "id": "SRC-AE71B6E495AB",
+      "url": "https://github.com/kubernetes/apiextensions-apiserver/commit/56ead4ada7100819bfdd56438bc96d3450ef2e61",
+      "title": "https://github.com/kubernetes/apiextensions-apiserver/commit/56ead4ada7100819bfdd56438bc96d3450ef2e61",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:31.110Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-3735B56FB715": {
+      "id": "SRC-3735B56FB715",
+      "url": "https://redirect.github.com/kubernetes/apiextensions-apiserver/issues/143543",
+      "title": "https://redirect.github.com/kubernetes/apiextensions-apiserver/issues/143543",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:31.215Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-0EFC541ADE74": {
+      "id": "SRC-0EFC541ADE74",
+      "url": "https://github.com/kubernetes/apiextensions-apiserver/commit/d51383c3cd9d4120603733e7049f21a915510f09",
+      "title": "https://github.com/kubernetes/apiextensions-apiserver/commit/d51383c3cd9d4120603733e7049f21a915510f09",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:31.318Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-75A6890D48D8": {
+      "id": "SRC-75A6890D48D8",
+      "url": "https://github.com/kubernetes/apiextensions-apiserver/releases",
+      "title": "https://github.com/kubernetes/apiextensions-apiserver/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:31.467Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-B99C1CE51401": {
+      "id": "SRC-B99C1CE51401",
+      "url": "https://github.com/kubernetes/apiextensions-apiserver/compare/v0.37.2...v0.37.3",
+      "title": "https://github.com/kubernetes/apiextensions-apiserver/compare/v0.37.2...v0.37.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:31.590Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-1B9344EB24A8": {
+      "id": "SRC-1B9344EB24A8",
+      "url": "https://github.com/kubernetes/apimachinery/compare/v0.37.2...v0.37.3",
+      "title": "https://github.com/kubernetes/apimachinery/compare/v0.37.2...v0.37.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:31.689Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-7CF3BBE28E0B": {
+      "id": "SRC-7CF3BBE28E0B",
+      "url": "https://github.com/kubernetes/client-go/blob/master/CHANGELOG.md",
+      "title": "https://github.com/kubernetes/client-go/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:31.792Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-6D46F7729648": {
+      "id": "SRC-6D46F7729648",
+      "url": "https://github.com/kubernetes/client-go/compare/v0.37.2...v0.37.3",
+      "title": "https://github.com/kubernetes/client-go/compare/v0.37.2...v0.37.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:28:31.895Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
       }
     }
   }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T01:16:35.354Z",
-  "total_records": 3190,
+  "last_updated": "2026-12-03T01:28:33.852Z",
+  "total_records": 3193,
   "domains": {
     "A": {
       "total": 30,
@@ -1940,7 +1940,7 @@
       ]
     },
     "H": {
-      "total": 775,
+      "total": 778,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2716,7 +2716,10 @@
         "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants",
         "DOM-H-FEEF566B",
         "DOM-H-6B831FB8",
-        "DOM-H-C74CC29F"
+        "DOM-H-C74CC29F",
+        "domain_intelligence-technical-construction-intelligence-jina-ai-reader-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-jina-ai-reader-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-learnings"
       ]
     },
     "I": {
@@ -32037,8 +32040,8 @@
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "repository": "projectcontour/contour",
-      "content_hash": "800be093da2667ffb58c935716dd3da352e2f0603fc1fc9f6ee333e39ef1e611",
-      "created_at": "2026-11-27T01:37:17.614Z"
+      "content_hash": "70a50408f30f1bbd0fbd3b237ce6e3b6c2c63a4a082b83dd75a3ccb87e6786f9",
+      "created_at": "2026-12-03T01:28:20.568Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -32046,8 +32049,8 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-learnings-content-information-intelligence-projectcontour.md",
       "repository": "projectcontour-contour-learnings",
-      "content_hash": "2477c476ff9e2305eff83f5af1d5989be713af0b95e300038a0145c6e1daf711",
-      "created_at": "2026-11-27T01:37:25.126Z"
+      "content_hash": "5ef1f6b5e59c9ce411b07cecfb9b4be7ed69143539171aa358184be853c2ce27",
+      "created_at": "2026-12-03T01:28:32.571Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants",
@@ -37031,8 +37034,8 @@
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "4a39361c8d6a9f5d9e3b231b6349667b6b89f38e66d9d93d575dae6007228d86",
-      "created_at": "2026-11-30T20:03:56.644Z"
+      "content_hash": "4fb2356f663d5bd69070f86c54ca221ea03fe7ef1b09570f3dec925511363311",
+      "created_at": "2026-12-03T01:28:24.654Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-",
@@ -51918,8 +51921,8 @@
       "title": "Technical Construction Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-agent-governance-toolkit-technical-construction-intelligence-microsoft.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "63ee1b2f4f244d79eb7fc28c385c7f02dd75f107e01d62303791a32dfa174990",
-      "created_at": "2026-11-30T20:56:17.586Z"
+      "content_hash": "2c5a9c17322e669c63ea60aa38c05c7952d88dbb60f25f40a0bc6ac0f54444d3",
+      "created_at": "2026-12-03T01:28:22.320Z"
     },
     "DOM-F-FF6C8BD3": {
       "record_id": "DOM-F-FF6C8BD3",
@@ -54912,6 +54915,33 @@
       "repository": "scrapy-plugins-scrapy-zyte-api-learnings",
       "content_hash": "2eefbf17f1b62bb2ab1de5226658087e298ebe425bbe6ac86e55e2c6d273067c",
       "created_at": "2026-12-03T01:16:32.624Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jina-ai-reader-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-jina-ai-reader-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: jina-ai/reader Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jina-ai-reader-technical-construction-intelligence-jina-ai-reader-core-invariant.md",
+      "repository": "jina-ai/reader",
+      "content_hash": "70eec3df0540c36db232f17f79b6502a2a96932f64ec9391fb02fcf17d536788",
+      "created_at": "2026-12-03T01:28:15.052Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jina-ai-reader-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-jina-ai-reader-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: jina-ai-reader-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jina-ai-reader-learnings-technical-construction-intelligence-jina-ai-reader-lear.md",
+      "repository": "jina-ai-reader-learnings",
+      "content_hash": "d06c2beefd0bed194db8cfb0dec26c410a4a9a1461296abf5cc226ecdfdb6c7f",
+      "created_at": "2026-12-03T01:28:29.069Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-learnings": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-learnings",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-agent-governance-toolkit-learnings-technical-construction-intelligence.md",
+      "repository": "microsoft-agent-governance-toolkit-learnings",
+      "content_hash": "26e01f1b9b368b5cf1040e813f9d31a29cbeb0755f09f51cfdf7fc0d657bd98d",
+      "created_at": "2026-12-03T01:28:33.852Z"
     }
   }
 }

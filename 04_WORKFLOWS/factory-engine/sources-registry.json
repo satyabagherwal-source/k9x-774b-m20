@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T01:16:31.262Z",
-    "lastVerified": "2026-12-03T01:16:31.262Z",
+    "lastChecked": "2026-12-03T01:28:27.778Z",
+    "lastVerified": "2026-12-03T01:28:27.778Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -254,22 +254,21 @@
     "lastVerified": "2026-12-03T00:40:12.174Z"
   },
   "microsoft-agent-governance-toolkit": {
-    "name": "agent-governance-toolkit",
+    "name": "microsoft/agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-02T20:38:12.428Z",
-    "lastVerified": "2026-12-02T20:38:12.428Z",
+    "lastChecked": "2026-12-03T01:28:20.136Z",
+    "lastVerified": "2026-12-03T01:28:20.136Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "2a9fefdfdb644d06e1bcaf2a713fc8a59bdf7a9fd2f6983a05ffe29dd4cb84c7",
+    "contentHash": "d49d13d535a93c4803ae1a918e39fbe1bda3fb3a20457d099356a33bbf8ff747",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fcb9590f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -283,8 +282,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T00:40:19.498Z",
-    "lastVerified": "2026-12-03T00:40:19.498Z",
+    "lastChecked": "2026-12-03T01:28:21.503Z",
+    "lastVerified": "2026-12-03T01:28:21.503Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -588,11 +587,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "projectcontour-contour": {
-    "name": "contour",
+    "name": "projectcontour/contour",
     "officialUrl": "https://github.com/projectcontour/contour",
-    "lastChecked": "2026-12-02T05:54:45.651Z",
-    "revisionIdentifier": "b64eea09",
-    "lastVerified": "2026-12-02T05:54:45.651Z"
+    "sourceType": "github",
+    "technology": "HTML",
+    "lastChecked": "2026-12-03T01:28:18.465Z",
+    "lastVerified": "2026-12-03T01:28:18.465Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-projectcontour-contour",
+    "contentHash": "53116ae3d9fd038adc73b6af10a5b07ebfc9eb294668cb7656119b38c9a06c19",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -4694,9 +4703,9 @@
   "webrtc-rs-webrtc": {
     "name": "webrtc",
     "officialUrl": "https://github.com/webrtc-rs/webrtc",
-    "lastChecked": "2026-12-01T22:52:31.733Z",
+    "lastChecked": "2026-12-03T01:28:05.911Z",
     "revisionIdentifier": "fe614f00",
-    "lastVerified": "2026-12-01T22:52:31.733Z"
+    "lastVerified": "2026-12-03T01:28:05.911Z"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
     "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -6815,11 +6824,21 @@
     "lastVerified": "2026-12-02T23:57:59.904Z"
   },
   "open-source-legal-opencontracts": {
-    "name": "OpenContracts",
+    "name": "Open-Source-Legal/OpenContracts",
     "officialUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "lastChecked": "2026-12-02T04:33:41.047Z",
-    "revisionIdentifier": "529dad69",
-    "lastVerified": "2026-12-02T04:33:41.047Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-03T01:28:22.587Z",
+    "lastVerified": "2026-12-03T01:28:22.587Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "db4b7aaf8a9c926c8e854becf2c4c179af0a6ade46cd24e7abec58abc69de7a3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "medialab-xan": {
     "name": "medialab/xan",
@@ -9901,5 +9920,29 @@
     "lastChecked": "2026-12-03T01:16:12.318Z",
     "revisionIdentifier": "dfb23ea5",
     "lastVerified": "2026-12-03T01:16:12.318Z"
+  },
+  "jina-ai-reader": {
+    "name": "jina-ai/reader",
+    "officialUrl": "https://github.com/jina-ai/reader",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-03T01:28:12.773Z",
+    "lastVerified": "2026-12-03T01:28:12.773Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-jina-ai-reader",
+    "contentHash": "e19fa9179ffee36eeba446426610b95813777ad113bd8495e36c8da3a645e49f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "johnbean393-sidekick": {
+    "name": "Sidekick",
+    "officialUrl": "https://github.com/johnbean393/Sidekick",
+    "lastChecked": "2026-12-03T01:28:10.875Z",
+    "revisionIdentifier": "83b3e6e0",
+    "lastVerified": "2026-12-03T01:28:10.875Z"
   }
 }

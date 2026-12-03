@@ -15537,3 +15537,7 @@ Every entry in this ledger must capture:
 | `learn-github-scrapy-plugins-scrapy-zyte-api` | `https://github.com/scrapy-plugins/scrapy-zyte-api` | `4ac4958b` | Multi-dimensional audit evidence | 2026-12-03T01:16:17.167Z |
 | `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `534d2f0c` | Multi-dimensional audit evidence | 2026-12-03T01:16:19.706Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `b16c93b1` | Multi-dimensional audit evidence | 2026-12-03T01:16:27.850Z |
+| `learn-github-jina-ai-reader` | `https://github.com/jina-ai/reader` | `a9c8d46c` | Multi-dimensional audit evidence | 2026-12-03T01:28:14.445Z |
+| `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `86bd3ae1` | Multi-dimensional audit evidence | 2026-12-03T01:28:19.909Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `3483c7f1` | Multi-dimensional audit evidence | 2026-12-03T01:28:21.749Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `d3c825a9` | Multi-dimensional audit evidence | 2026-12-03T01:28:24.044Z |

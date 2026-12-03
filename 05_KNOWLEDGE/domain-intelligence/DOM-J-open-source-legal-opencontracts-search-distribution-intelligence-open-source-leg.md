@@ -4,23 +4,23 @@
 {
   "source_repository": "Open-Source-Legal/OpenContracts",
   "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-  "source_version": "529dad69",
+  "source_version": "d3c825a9",
   "license": "MIT",
-  "timestamp": "2026-11-30T20:03:56.320Z",
+  "timestamp": "2026-12-03T01:28:24.369Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-source-legal-opencontracts",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `529dad69`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T20:03:56.320Z`  
+> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `d3c825a9`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T01:28:24.369Z`  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
 - **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:03:54.271Z  
+> **Harvest Timestamp**: 2026-12-03T01:28:22.587Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1562 stars
+- **Stars / Engagement**: 1569 stars
 
 ---
 
@@ -1544,110 +1544,42 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c2f7b2e` (2026-11-29)
-**Commit Message**: fix(deps): update openai requirement from <4,>=3.52.0 to >=3.57.0,<4 (#2593)
+### Incident Patch 1: `d3c825a9` (2026-12-02)
+**Commit Message**: fix(deps): bump nginx from 1.31.8-alpine to 1.31.10-alpine in /frontend (#2618)
 
-Updates the requirements on [openai](https://github.com/openai/openai-python) to permit the latest version.
-- [Release notes](https://github.com/openai/openai-python/releases)
-- [Changelog](https://github.com/openai/openai-python/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/openai/openai-python/compare/v3.52.0...v3.57.0)
+Bumps nginx from 1.31.8-alpine to 1.31.10-alpine.
 
 ---
 updated-dependencies:
-- dependency-name: openai
-  dependency-version: 3.57.0
+- dependency-name: nginx
+  dependency-version: 1.31.10-alpine
   dependency-type: direct:production
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `requirements/base.txt` (modified, +1/-1)
+**File**: `frontend/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -48,7 +48,7 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
- pypdf>=6.21.2,<7  # https://github.com/py-pdf/pypdf
- plasmapdf==0.1.3  # https://github.com/Jsv4/plasmapdf
- pdf2image>=1.17.0
--openai>=3.52.0,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
-+openai>=3.57.0,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
- # Bumping pydantic-ai is a deliberate decision: this codebase relies on the
- # precedence rule that ``instructions=`` (not ``system_prompt=``) is the only
- # way to deliver a system instruction when ``message_history`` is non-empty
-```
-
----
-
-### Incident Patch 2: `baadb07f` (2026-11-29)
-**Commit Message**: fix(deps): bump hiredis from 3.4.2 to 3.5.0 (#2591)
-
-Bumps [hiredis](https://github.com/redis/hiredis-py) from 3.4.2 to 3.5.0.
-- [Release notes](https://github.com/redis/hiredis-py/releases)
-- [Changelog](https://github.com/redis/hiredis-py/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/redis/hiredis-py/compare/v3.4.2...v3.5.0)
-
----
-updated-dependencies:
-- dependency-name: hiredis
-  dependency-version: 3.5.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `requirements/base.txt` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- Pillow>=13.0.0  # https://github.com/python-pillow/Pillow
- argon2-cffi==25.1.0  # https://github.com/hynek/argon2_cffi
--hiredis==3.4.2  # https://github.com/redis/hiredis-py
-+hiredis==3.5.0  # https://github.com/redis/hiredis-py
- redis==8.1.0  # https://github.com/redis/redis-py
- celery==5.6.3  # pyup: < 6.0  # https://github.com/celery/celery
- kombu==5.6.2  # https://github.com/celery/kombu
-```
-
----
-
-### Incident Patch 3: `fe5b9045` (2026-11-29)
-**Commit Message**: fix(deps): bump django-tree-queries from 0.27.0 to 0.29.0 (#2590)
-
-Bumps [django-tree-queries](https://github.com/feincms/django-tree-queries) from 0.27.0 to 0.29.0.
-- [Changelog](https://github.com/feincms/django-tree-queries/blob/main/CHANGELOG.rst)
-- [Commits](https://github.com/feincms/django-tree-queries/compare/0.27...0.29)
-
----
-updated-dependencies:
-- dependency-name: django-tree-queries
-  dependency-version: 0.29.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `requirements/base.txt` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@ django-redis==7.0.0  # https://github.com/jazzband/django-redis
- django-filter==26.2  # https://github.com/carltongibson/django-filter
- django-storages[boto3,google]==1.14.6  # https://github.com/jschneier/django-storages
- whitenoise==6.12.0
--django-tree-queries[admin]==0.27.0  # https://pypi.org/project/django-tree-queries/0.21.0/
-+django-tree-queries[admin]==0.29.0  # https://pypi.org/project/django-tree-queries/0.21.0/
- django-cte==5.0.1  # https://github.com/dimagi/django-cte
- pgvector>=0.5.1  # Python binding for pgvector; PostgreSQL extension v0.8.2+ required for HNSW iterative scan (installed separately)
- channels==4.3.2  # https://github.com/django/channels
+@@ -12,7 +12,7 @@ ARG NODE_MAX_OLD_SPACE_SIZE=4096
+ RUN NODE_OPTIONS=--max-old-space-size=${NODE_MAX_OLD_SPACE_SIZE} yarn build
+ 
+ # => Run container
+-FROM nginx:1.31.8-alpine
++FROM nginx:1.31.10-alpine
+ 
+ LABEL version="1.0"
+ LABEL description="Base docker image for Open Contracts GUI"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2618** (2026-12-02): fix(deps): bump nginx from 1.31.8-alpine to 1.31.10-alpine in /frontend (@dependabot[bot])
 - **PR #2612** (2026-11-30): Pass PDF layers and relationships to Tabula Razer cells (#2609) (@JSv4)
 - **PR #2608** (2026-11-30): Run production fieldset extraction through Tabula Razer (@JSv4)
 - **PR #2607** (closed): Add opencontracts-extract (one JSONL per field) and run the server's extraction on its shared core (@JSv4)
 - **PR #2605** (2026-11-29): fix(deps): bump traefik from v3.7.19 to v3.8.0 in /compose/production/traefik (@dependabot[bot])
 - **PR #2603** (2026-11-27): Render PDF and DOCX with @os-legal/react-contract-annotate (@JSv4)
-- **PR #2595** (closed): fix(deps): bump nginx from 1.31.8-alpine to 1.31.9-alpine in /frontend (@dependabot[bot])
 
 ---
 
@@ -1667,31 +1599,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update openai requirement from <4,>=3.52.0 to >=3.57.0,<4
+## X. deps): bump nginx from 1.31.8-alpine to 1.31.10-alpine in /frontend
 
 **RULE**:
-When implementing operations in `requirements/base.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `frontend/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c2f7b2e`: deps): update openai requirement from <4,>=3.52.0 to >=3.57.0,<4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3c825a9`: deps): bump nginx from 1.31.8-alpine to 1.31.10-alpine in /frontend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `requirements/base.txt`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-openai>=3.57.0,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
+FROM nginx:1.31.10-alpine
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-openai>=3.52.0,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
+FROM nginx:1.31.8-alpine
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c2f7b2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3c825a9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

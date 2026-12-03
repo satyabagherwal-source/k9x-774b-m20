@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T01:16:35.747Z",
+  "last_updated": "2026-12-03T01:28:34.606Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T01:05:50.482Z",
@@ -203,7 +203,7 @@
       "staged_for_review": 1
     },
     "microsoft-agent-governance-toolkit-learnings.md": {
-      "processed_at": "2026-12-01T11:07:41.759Z",
+      "processed_at": "2026-12-03T01:28:33.142Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -333,7 +333,7 @@
       "staged_for_review": 1
     },
     "projectcontour-contour-learnings.md": {
-      "processed_at": "2026-11-27T01:37:22.934Z",
+      "processed_at": "2026-12-03T01:28:29.591Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4281,9 +4281,14 @@
       "processed_at": "2026-12-03T01:16:31.426Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "jina-ai-reader-learnings.md": {
+      "processed_at": "2026-12-03T01:28:27.976Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7092,
+  "total_dossiers_evaluated": 7095,
   "total_canonical_promoted": 685,
-  "total_staged_for_review": 5332
+  "total_staged_for_review": 5335
 }

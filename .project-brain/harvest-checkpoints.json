@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T01:16:27.859Z",
+  "last_updated": "2026-12-03T01:28:24.055Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -200,14 +200,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "6a3a165c72d6f52cbcb9d87c4a1575e1a4680312051a7fc53a83dece5cb249ae",
-      "verified_at": "2026-11-30T20:03:55.990Z",
+      "content_hash": "db4b7aaf8a9c926c8e854becf2c4c179af0a6ade46cd24e7abec58abc69de7a3",
+      "verified_at": "2026-12-03T01:28:24.054Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T20:03:55.990Z"
+      "last_updated": "2026-12-03T01:28:24.054Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "2a9fefdfdb644d06e1bcaf2a713fc8a59bdf7a9fd2f6983a05ffe29dd4cb84c7",
-      "verified_at": "2026-12-01T15:58:24.775Z",
+      "content_hash": "d49d13d535a93c4803ae1a918e39fbe1bda3fb3a20457d099356a33bbf8ff747",
+      "verified_at": "2026-12-03T01:28:21.759Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:58:24.775Z"
+      "last_updated": "2026-12-03T01:28:21.759Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",
@@ -10251,14 +10251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectcontour-contour",
-      "content_hash": "691cd71c7e7471c231e46eb5c40ea0c4c2e4e5bbc04ebbd79815e7585bbeac1f",
-      "verified_at": "2026-11-27T01:37:17.024Z",
+      "content_hash": "53116ae3d9fd038adc73b6af10a5b07ebfc9eb294668cb7656119b38c9a06c19",
+      "verified_at": "2026-12-03T01:28:19.918Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T01:37:17.024Z"
+      "last_updated": "2026-12-03T01:28:19.918Z"
     },
     "topoteretes/cognee": {
       "repository": "topoteretes/cognee",
@@ -13851,14 +13851,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jina-ai-reader",
-      "content_hash": "b946fbda5861fb4732e24669307103111976c900b665addc0a0ba26db294947a",
-      "verified_at": "2026-10-19T21:59:29.480Z",
+      "content_hash": "e19fa9179ffee36eeba446426610b95813777ad113bd8495e36c8da3a645e49f",
+      "verified_at": "2026-12-03T01:28:14.455Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T21:59:29.480Z"
+      "last_updated": "2026-12-03T01:28:14.455Z"
     },
     "RevenueCat/purchases-ios": {
       "repository": "RevenueCat/purchases-ios",

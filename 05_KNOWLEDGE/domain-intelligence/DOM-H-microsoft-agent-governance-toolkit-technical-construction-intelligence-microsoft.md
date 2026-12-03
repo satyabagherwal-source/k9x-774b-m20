@@ -4,24 +4,24 @@
 {
   "source_repository": "microsoft/agent-governance-toolkit",
   "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-  "source_version": "f32b7b9e",
+  "source_version": "3483c7f1",
   "license": "MIT",
-  "timestamp": "2026-11-30T20:56:17.304Z",
+  "timestamp": "2026-12-03T01:28:22.063Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-microsoft-agent-governance-toolkit",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) (Revision: `f32b7b9e`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T20:56:17.304Z`  
+> **Provenance**: Harvested from [microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) (Revision: `3483c7f1`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T01:28:22.063Z`  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from microsoft/agent-governance-toolkit:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:56:15.815Z  
+> **Harvest Timestamp**: 2026-12-03T01:28:20.136Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6629 stars
+- **Stars / Engagement**: 6636 stars
 
 ---
 
@@ -419,268 +419,263 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f32b7b9e` (2026-11-30)
-**Commit Message**: fix(policy-engine)!: remove AgentControl::new and make the host always carry its runtime parts (#4416)
+### Incident Patch 1: `3483c7f1` (2026-12-03)
+**Commit Message**: fix(agent-os): pass OpenAI Agents tool arguments to policy (#4685)
 
-* fix(policy-engine)!: remove AgentControl::new and make with_telemetry fallible
+* fix: read OpenAI Agents tool arguments from the tool context
 
-AgentControl::new(runtime) wrapped a caller-built Runtime that exposes
-no accessor for its annotator dispatcher or Limits, so the control
-could not keep them. Three paths then failed open: a transform was
-revalidated against Limits::default() instead of the caller's limits,
-with_telemetry could not rebuild the runtime and kept the old sink
-without saying so, and the system_prompt_file rejection in the
-manifest constructors was bypassed.
+Signed-off-by: Roy Li <[REDACTED_EMAIL]>
 
-Remove the constructor. RuntimeParts becomes a plain field that every
-manifest constructor fills, with_telemetry returns
-Result<Self, RuntimeError> so a failed rebuild surfaces, and
-evaluate_intervention_point always revalidates against the retained
-limits. Add with_perf_telemetry_level so the Rust surface keeps the
-knob the FFI, Python and Node hosts already have.
+* docs: changelog and trust README for OpenAI Agents tool arguments
 
-Tests build through every public constructor and check that tightened
-limits block an oversized transform (enforce and evaluate-only, at the
-byte boundary, on a clone, and after a telemetry rebuild), tha
+Signed-off-by: Roy Li <[REDACTED_EMAIL]>
 
-**File**: `BREAKING_CHANGES.md` (modified, +54/-0)
-```diff
-@@ -5,6 +5,60 @@ entries appear first.
- 
- ---
- 
-+## `AgentControl::new(runtime)` is removed; `with_telemetry` returns `Result`
-+
-+**Date:** 2026-10-23 (agent_control_specification 0.4.0-beta.1, #3941)
-+
-+The Rust SDK no longer offers `AgentControl::new(runtime)`. A control is built
-+from a manifest through `from_path`, `from_manifest`, `from_manifest_chain` and
-+their `_with_dispatchers` and `_and_limits` forms, all of which reject
-+`system_prompt_file` and keep the annotator dispatcher and `Limits` the runtime
-+was built with. `AgentControl::with_telemetry` now returns
-+`Result<AgentControl, RuntimeError>` instead of `AgentControl`. The new builder
-+`AgentControl::with_perf_telemetry_level(level)` sets the perf telemetry level
-+(`Off`, `External`, `Full`), the knob the FFI, Python and Node hosts already had.
-+
-+`agent_control_spec::Runtime` exposes no accessor for the annotator dispatcher
-+or limits it was built with, so a control wrapping a caller-built runtime could
-+not keep them. Three paths then failed open. A transform was revalidated
-+against `Limits::default()` rather than the caller's limits, so a tightened
-+`max_snapshot_bytes` did not apply to the transformed snapshot and the guarded
-+body ran. `with_telemetry` could not rebuild the runtime and kept the old sink
-+without saying so, so the installed sink received no events. The
-+`system_prompt_file` rejection in the manifest constructors was bypassed.
-+Removing the constructor closes all three for every control. The retargeted
-+0.4.0-beta.0 crate was not published, so no deprecation window is kept.
-+
-+**How to update:**
-+
-+```rust
-+// before
-+let control = AgentControl::new(Runtime::new(manifest, annotator, policy)?);
-+// after
-+let control =
-+    AgentControl::from_manifest_with_dispatchers(manifest, Some(annotator), Some(policy))?;
-+
-+// before
-+let control = AgentControl::new(Runtime::with_limits(manifest, annotator, policy, limits)?);
-+// after
-+let control = AgentControl::from_manifest_with_dispatchers_and_limits(
-+    manifest, Some(annotator), Some(policy), limits,
-+)?;
-+
-+// before
-+let control = control.with_telemetry(sink);
-+// after
-+let control = control.with_telemetry(sink)?;
-+```
-+
-+The error from `with_telemetry` is reachable only if the upstream rebuild fails
-+on a manifest that already built once; it is surfaced rather than swallowed. The
-+Rust SDK crate moves to 0.4.0-beta.1 together with the integration crates
-+(`_rig`, `_otel`, `_mcp`, `_openai`, `_annotators`) and the
-+`agent-governance-rust` path dependency requirement.
-+
-+---
-+
- ## `acs_builder_set_url_fetch_limits` returns 0 on success; `bundle_url` and `system_prompt_url` are accepted again
- 
- **Date:** 2026-10-08 (agent-control-spec 0.4.0-alpha.4, #4224)
-```
+* docs: clarify tool argument wording
+
+Signed-off-by: Roy Li <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Roy Li <[REDACTED_EMAIL]>
+Co-authored-by: Roy Li <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ## [Unreleased]
- 
- ### Changed
-+- **policy-engine: `AgentControl::new(runtime)` is removed and `with_telemetry` returns `Result` (#3941).** A Rust `AgentControl` is built from a manifest only, so every control keeps the limits and dispatchers it was built with: transforms are revalidated against the configured limits, an installed telemetry sink receives events, and the `system_prompt_file` check cannot be bypassed. `with_perf_telemetry_level` is added. The Rust SDK and integration crates move to 0.4.0-beta.1. See BREAKING_CHANGES.md for the rewrites.
- - **Removed the "Public Preview" label from documentation, package metadata, docstrings and comments.** The label names a product release stage that does not apply to an MIT open-source project; semver and BREAKING_CHANGES.md say how API changes are handled. The roadmap's current-release line now reads v5.0.0. A new gate, `scripts/ci/check_no_public_preview.sh`, fails if the phrase returns outside the dated release history (#4373).
+@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - **policy-engine: agent-control-spec 0.4.0-alpha.4 (#4224).** The engine now accepts both manifest contracts (`0.4.0-alpha.1`, `0.5.0-alpha.1`); `bundle_url` and `system_prompt_url` are accepted on a pinned chain and fetched by the bundled dispatchers at dispatch time; `acs_builder_set_url_fetch_limits` stores the limits and returns `0` instead of the former `-1` "unsupported"; `REMOVED_MANIFEST_FIELDS` is deprecated in favour of `UNSUPPORTED_MANIFEST_FIELDS`. See BREAKING_CHANGES.md for the consumer-side notes.
  
+ ### Fixed
++- **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
+ - **Conversation guardian no longer misses patterns hidden behind invisible characters (#4124).** Zero-width characters, soft hyphens, variation selectors and similar code points inserted inside a word let an escalation or offensive phrase pass the `agent-os` conversation guardian unchanged. The detectors now run over normalized views of each message with those characters removed, so the same phrases are caught at the same scores, while emoji, right-to-left and CJK text score as before.
+ - **Python `AgentControl.run_tool` no longer runs the tool when the manifest does not bind `post_tool_call`.** With `pre_tool_call` bound and `post_tool_call` not, `run_tool` (and so `protect_tool` and the MCP, LangChain, Semantic Kernel and Foundry adapters) executed the tool and only then raised `AgentControlBlocked` for `post_tool_call` with `runtime_error:intervention_point_unknown`, so the side effect happened while the caller was told the call was blocked, and a retry could repeat it. In enforce mode `run_tool` now checks, once the pre-check permits the call, that `post_tool_call` is bound in the merged manifest (a parent of an `extends` chain counts) and raises the same block with the same verdict and reason before calling the tool; a reserved tool-call budget slot is released. The fail-closed rule for an unbound point is unchanged. A custom runtime client that does not expose `policy_labels` keeps the previous order. The `run_tool` and `protect_tool` docstrings, the Python SDK README, the quickstart and the tutorial now say both points must be bound (#4424).
+ - **Hypervisor command denylist no longer misses a denied command written without a space, by path or quoted.** `RingEnforcer.check_command` compared the first whitespace-separated token against `DENIED_COMMANDS` after stripping only trailing `;&|`, so `curl;rm -rf /`, `curl&&id`, `|curl`, `/usr/bin/curl`, `./bash`, `"curl"` and `\curl` were all reported as allowed, as were `curl>out`, `(curl x)`, `` `curl x` ``, `$(curl x)`, `{ curl; }`, `$'curl'`, `>out curl` and `>"my file" curl`. The command now has redirections dropped together with their targets (`>out`, `2>&1`, `< /dev/null`, and quoted or escaped targets such as `>"my file"` or `>a\ b`), then has shell quotes (including `$'...'` and `$"..."`) and backslashes removed, is split at whitespace, `;`, `&`, `|`, `<`, `>`, `(`, `)` and backticks, skips a leading `{`, `!` or `$(`, and the first command is reduced to its executable name before matching. A token made only of control operators, or a redirection to an empty file name (`>"" curl`), is denied as having no executable name instead of being allowed.
 ```
 
-**File**: `agent-governance-rust/Cargo.lock` (modified, +1/-1)
+**File**: `agent-governance-python/agent-os/src/agent_os/integrations/openai_agents_sdk.py` (modified, +32/-6)
 ```diff
-@@ -81,7 +81,7 @@ dependencies = [
+@@ -31,6 +31,7 @@
  
- [[package]]
- name = "agent_control_specification"
--version = "0.4.0-beta.0"
-+version = "0.4.0-beta.1"
- dependencies = [
-  "agent-control-spec",
-  "agent-hooks-sdk",
+ from __future__ import annotations
+ 
++import json
+ import logging
+ import time
+ from datetime import datetime, timezone
+@@ -230,6 +231,33 @@ def health_check(self) -> dict[str, Any]:
+ # =====================================================================
+ 
+ 
++def _tool_call_args(context: Any, tool: Any) -> dict[str, Any]:
++    """Return the arguments the model supplied for a tool call.
++
++    The SDK passes them on ``ToolContext.tool_arguments``: a JSON object for
++    function tools, raw text for custom tools. Raw text, and anything that is
++    not a JSON object, is kept under ``input`` so policy still sees it.
++    """
++    raw = getattr(context, "tool_arguments", None)
++    if not isinstance(raw, str):
++        legacy = getattr(tool, "args", None)
++        return dict(legacy) if legacy else {}
++    if getattr(tool, "type", None) == "custom":
++        return {"input": raw}
++    if not raw:
++        return {}
++    try:
++        args = json.loads(raw)
++    except ValueError:
++        return {"input": raw}
++    return args if isinstance(args, dict) else {"input": raw}
++
++
++def _tool_call_id(context: Any, count: int) -> str:
++    call_id = getattr(context, "tool_call_id", None)
++    return call_id if isinstance(call_id, str) and call_id else f"openai-agents-{count}"
++
++
+ _HooksBase: type = _SDKRunHooks if _SDKRunHooks is not None else object
+ 
+ 
+@@ -444,9 +472,7 @@ async def on_tool_start(
+         ctx = self._kernel._get_or_create_context(agent_name)
+ 
+         self._kernel._tool_call_count += 1
+-        tool_args = {}
+-        if hasattr(tool, "args"):
+-            tool_args = dict(tool.args) if tool.args else {}
++        tool_args = _tool_call_args(context, tool)
+ 
+         trusted_skill_sources = self._kernel.trusted_sources(
+             *self._kernel.trusted_sources_from_attrs(tool),
+@@ -468,7 +494,7 @@ async def on_tool_start(
+             ctx,
+             tool_name=tool_name,
+             args=tool_args,
+-            call_id=f"openai-agents-{self._kernel._tool_call_count}",
++            call_id=_tool_call_id(context, self._kernel._tool_call_count),
+         )
+         if not evaluation.permits_unchanged:
+             raise evaluation.to_policy_violation(PolicyViolationError)
+@@ -515,9 +541,9 @@ async def on_tool_end(
+         evaluation = self._kernel._adapter_runtime.evaluate_post_tool_call(
+             ctx,
+             tool_name=tool_name,
+-            args={},
++            args=_tool_call_args(context, tool),
+             result=result,
+-            call_id=f"openai-agents-{self._kernel._tool_call_count}",
++            call_id=_tool_call_id(context, self._kernel._tool_call_count),
+         )
+         if not evaluation.permits_unchanged:
+             raise evaluation.to_policy_violation(PolicyViolationError)
 ```
 
-**File**: `agent-governance-rust/Cargo.toml` (modified, +1/-1)
+**File**: `agent-governance-python/agent-os/tests/test_adapter_enforcement.py` (modified, +77/-0)
 ```diff
-@@ -10,7 +10,7 @@ repository = "https://github.com/microsoft/agent-governance-toolkit"
- rust-version = "1.89"
+@@ -16,6 +16,7 @@
  
- [workspace.dependencies]
--agent_control_specification = { path = "../policy-engine/sdk/rust", version = "0.4.0-beta.0" }
-+agent_control_specification = { path = "../policy-engine/sdk/rust", version = "0.4.0-beta.1" }
- agentmesh-mcp = { path = "agentmesh-mcp", version = "5.0.0" }
- aes-gcm = "=0.11.1"
- assert_cmd = "=2.2.2"
+ from __future__ import annotations
+ 
++from types import SimpleNamespace
+ from typing import Any
+ 
+ import pytest
+@@ -219,3 +220,79 @@ def test_output_deny_blocks_disclosure(label: str, factory: Any) -> None:
+ 
+     assert result.allowed is False
+     assert runtime.calls[-1][0] == "output"
++
++
++# The SDK hands the model's arguments to the run hooks on
++# ``ToolContext.tool_arguments``. A real ``FunctionTool`` has no ``args``
++# attribute, so the stub tool deliberately has none either.
++_AGENTS_SDK_AGENT = SimpleNamespace(name="assistant")
++_AGENTS_SDK_TOOL = SimpleNamespace(name="read_file", type="function")
++
++
++def _openai_agents_hooks(
++    result: InterventionPointResult | None = None,
++) -> tuple[Any, _StubRuntime]:
++    from agent_os.integrations.openai_agents_sdk import OpenAIAgentsKernel
++
++    runtime = _StubRuntime(result or _allow())
++    return OpenAIAgentsKernel(runtime=runtime).as_hooks(), runtime
++
++
++def _tool_calls(runtime: _StubRuntime) -> list[dict[str, Any]]:
++    return [
++        snapshot["tool_call"]
++        for point, snapshot in runtime.calls
++        if point in {"pre_tool_call", "post_tool_call"}
++    ]
++
++
++async def test_openai_agents_hooks_evaluate_model_tool_arguments() -> None:
++    """Each hook sees its own call's arguments and SDK id, even interleaved."""
++    hooks, runtime = _openai_agents_hooks()
++    first = SimpleNamespace(tool_arguments='{"path": "/etc/passwd"}', tool_call_id="call_a")
++    second = SimpleNamespace(tool_arguments='{"path": "/tmp/x"}', tool_call_id="call_b")
++
++    await hooks.on_tool_start(first, _AGENTS_SDK_AGENT, _AGENTS_SDK_TOOL)
++    await hooks.on_tool_start(second, _AGENTS_SDK_AGENT, _AGENTS_SDK_TOOL)
++    await hooks.on_tool_end(first, _AGENTS_SDK_AGENT, _AGENTS_SDK_TOOL, "done")
++
++    calls = _tool_calls(runtime)
++    assert [(c["id"], c["args"]["path"]) for c in calls] == [
++        ("call_a", "/etc/passwd"),
++        ("call_b", "/tmp/x"),
++        ("call_a", "/etc/passwd"),
++    ]
++
++
++async def test_openai_agents_hooks_deny_on_tool_arguments() -> None:
++    """A deny verdict on the model's arguments stops the tool before it runs."""
++    hooks, runtime = _openai_agents_hooks(_deny())
++    context = SimpleNamespace(tool_arguments='{"path": "/etc/passwd"}', tool_call_id="call_a")
++
++    with pytest.raises(PolicyViolationError):
++        await hooks.on_tool_start(context, _AGENTS_SDK_AGENT, _AGENTS_SDK_TOOL)
++
++    assert _tool_calls(runtime)[-1]["args"] == {"path": "/etc/passwd"}
++
++
++@pytest.mark.parametrize(
++    ("tool_type", "raw", "expected"),
++    [
++        ("function", "", {}),
++        ("function", '["/etc/passwd"]', {"input": '["/etc/passwd"]'}),
++        ("custom", "*** Begin Patch", {"input": "*** Begin Patch"}),
++        ("custom", '{"path": "/etc/passwd"}', {"input": '{"path": "/etc/passwd"}'}),
++    ],
++    ids=["empty", "non-object-json", "custom-text", "custom-json-looking-text"],
++)
++async def test_openai_agents_hooks_keep_raw_arguments_visible(
++    tool_type: str, raw: str, expected: dict[str, Any]
++) -> None:
++    """Custom-tool text and non-object JSON reach policy rather than ``{}``."""
++    hooks, runtime = _openai_agents_hooks()
++    tool = SimpleNamespace(name="apply_patch", type=tool_type)
++    context = SimpleNamespace(tool_arguments=raw, tool_call_id="call_a")
++
++    await hooks.on_tool_start(context, _AGENTS_SDK_AGENT, tool)
++
++    assert _tool_calls(runtime)[-1]["args"] == expected
 ```
 
-**File**: `benchmarks/prompt-injection/harness/agt-rules-baseline/Cargo.lock` (modified, +1/-1)
+**File**: `agent-governance-python/agentmesh-integrations/openai-agents-trust/README.md` (modified, +6/-5)
 ```diff
-@@ -81,7 +81,7 @@ dependencies = [
+@@ -19,11 +19,12 @@ kernel = OpenAIAgentsKernel(runtime=runtime)
+ The manifest owns policy bindings, tool catalogs, budgets, transforms, and
+ approval. This package no longer exposes an inline policy interpreter.
  
- [[package]]
- name = "agent_control_specification"
--version = "0.4.0-beta.0"
-+version = "0.4.0-beta.1"
- dependencies = [
-  "agent-control-spec",
-  "agent-hooks-sdk",
+-**Caveat:** the openai-agents lifecycle hook signature does not carry
+-tool-call arguments, so `GovernanceHooks` evaluates `pre_tool_call` and
+-`post_tool_call` with empty `args`. Policy rules that condition on tool
+-arguments never match on the hooks path — enforce them through the guardrail
+-integration instead.
++**Tool arguments:** the openai-agents SDK makes tool-call arguments available
++through `context.tool_arguments` for supported tool calls (since version
++0.3.2). This package's `GovernanceHooks` evaluates `pre_tool_call` and
++`post_tool_call` with empty `args`. To include available tool-call arguments in
++policy evaluations, register the Agent OS hooks with
++`Runner.run(..., hooks=kernel.as_hooks())`.
+ 
+ See the
+ [package consolidation migration guide](../../../docs/package-consolidation/MIGRATION.md).
 ```
 
-**File**: `docs/dependency-audits/2026-10-26-rust-sdk-0-4-0-beta-1-lockfiles.md` (added, +39/-0)
+**File**: `agent-governance-python/agentmesh-integrations/openai-agents-trust/src/openai_agents_trust/hooks.py` (modified, +2/-6)
 ```diff
-@@ -0,0 +1,39 @@
-+---
-+title: Rust SDK 0.4.0-beta.1 lockfile refresh
-+last_reviewed: 2026-10-26
-+owner: MohammadHaroonAbuomar
-+---
-+# Rust SDK 0.4.0-beta.1 lockfile refresh
-+
-+## Which dependencies changed and why
-+
-+- `agent_control_specification` (the in-repo Rust SDK crate): 0.4.0-beta.0 -> 0.4.0-beta.1 in
-+  `policy-engine/Cargo.lock`, `agent-governance-rust/Cargo.lock` and
-+  `policy-engine/examples/coding_agent/app/Cargo.lock`. The crate is a path dependency; the
-+  version bump records the breaking change in #4416 (removal of `AgentControl::new`).
-+- `benchmarks/prompt-injection/harness/agt-rules-baseline/Cargo.lock`: refreshed so it resolves
-+  against the current tree. Besides the SDK bump it picks up `agent-control-spec` 0.4.0-alpha.4
-+  (already pinned by the workspace since #4224) with its `serde-saphyr`, `serde_path_to_error`
-+  and `tempfile` dependencies, moves `thiserror` 2.0.19 -> 2.0.21, and drops `serde_yaml` and
-+  `unsafe-libyaml`, which no crate in the tree uses any more.
-+- Reason: the lockfiles must agree with the bumped crate version and with the pins the workspace
-+  already carries. No new third-party dependency is introduced by this change.
-+
-+## Security advisory relevance
-+
-+- No known advisory addressed. `serde_yaml` and `unsafe-libyaml` are unmaintained upstream; removing
-+  them from the benchmark lockfile reduces the audit surface.
-+
-+## Verification
-+
-+- `cargo build --locked` succeeds for the policy-engine workspace, `agent-governance-rust`
-+  (`-p agentmesh`), the standalone `coding_agent` example and the benchmark harness.
-+- `cargo test --locked -p agent_control_specification` with the CI feature sets passes (see the PR body).
-+
-+## Breaking change risk assessment
-+
-+- The only semver-relevant change is the in-repo SDK crate moving to 0.4.0-beta.1, which is the
-+  intentional breaking change of #4416 and is recorded in BREAKING_CHANGES.md with migration steps.
-+- The benchmark harness refresh drops two unused crates and advances `thiserror` by two patch
-+  releases; no API the harness uses changed, and it builds with `--locked`.
-+- Validation: `cargo build --locked` and the CI test matrix on the branch, listed in the PR body.
-```
-
-**File**: `policy-engine/Cargo.lock` (modified, +6/-6)
-```diff
-@@ -60,7 +60,7 @@ dependencies = [
- 
- [[package]]
- name = "agent_control_specification"
--version = "0.4.0-beta.0"
-+version = "0.4.0-beta.1"
- dependencies = [
-  "agent-control-spec",
-  "agent-hooks-sdk",
-@@ -75,7 +75,7 @@ dependencies = [
- 
- [[package]]
- name = "agent_control_specification_annotators"
--version = "0.4.0-beta.0"
-+version = "0.4.0-beta.1"
- dependencies = [
-  "agent-control-spec",
-  "agent_control_specification",
-@@ -97,7 +97,7 @@ dependencies = [
- 
- [[package]]
- name = "agent_control_specification_mcp"
--version = "0.4.0-beta.0"
-+version = "0.4.0-beta.1"
- dependencies = [
-  "agent_control_specification",
-  "rmcp",
-@@ -108,7 +108,7 @@ dependencies = [
- 
- [[package]]
- name = "agent_control_specification_openai"
--version = "0.4.0-beta.0"
-+version = "0.4.0-beta.1"
- dependencies = [
-  "agent_control_specification",
-  "async-openai",
-@@ -118,7 +118,7 @@ dependencies = [
- 
- [[package]]
- name = "agent_control_specification_otel"
--version = "0.4.0-beta.0"
-+version = "0.4.0-beta.1"
- dependencies = [
-  "agent-control-spec",
-  "opentelemetry",
-@@ -138,7 +138,7 @@ dependencies = [
- 
- [[package]]
- name = "agent_control_specification_rig"
--version = "0.4.0-beta.0"
-+version = "0.4.0-beta.1"
- dependencies = [
-  "agent_control_specification",
-  "rig-core",
-```
-
-**File**: `policy-engine/README.md` (modified, +1/-1)
-```diff
-@@ -207,7 +207,7 @@ Every SDK ships pluggable telemetry sinks so a host can route the redaction-safe
- 
- | SDK | How a sink is installed | OpenTelemetry sink |
- | --- | --- | --- |
--| Rust | `AgentControl::with_telemetry(Arc<dyn TelemetrySink>)`; built-in `InMemoryTelemetrySink`, `StdoutJsonTelemetrySink`, `MultiSink` | `OtelTelemetrySink` from the `agent_control_specification_otel` crate, added as a dependency |
-+| Rust | `AgentControl::with_telemetry(Arc<dyn TelemetrySink>)?`; built-in `InMemoryTelemetrySink`, `StdoutJsonTelemetrySink`, `MultiSink` | `OtelTelemetrySink` from the `agent_control_specification_otel` crate, added as a dependency |
- | Python | `telemetry_sink=` on `AgentControl` and every factory; `InMemoryTelemetrySink`, `JsonStdoutTelemetrySink`, `MultiSink` | `OtelMetricsTelemetrySink`, import-optional on `opentelemetry` |
- | Node | `telemetrySink` on `AgentControl` and every factory; `InMemoryTelemetrySink`, `JsonStdoutTelemetrySink`, `MultiSink` | `OtelMetricsTelemetrySink`, import-optional on `@opentelemetry/api` |
- | .NET | `telemetrySink` on `AgentControl` and every factory; `InMemoryTelemetrySink`, `JsonStdoutTelemetrySink`, `MultiSink` | `OtelMetricsTelemetrySink` over the BCL `System.Diagnostics.Metrics` meter that OpenTelemetry .NET collects |
+@@ -97,10 +97,7 @@ async def on_tool_start(
+         self, context: RunContextWrapper[Any], agent: Agent[Any], tool: Tool
+     ) -> None:
+         count = self._tool_call_counts.get(agent.name, 0) + 1
+-        # The openai-agents lifecycle hook signature does not carry the
+-        # tool-call arguments, so args is always empty here: policy rules that
+-        # condition on tool arguments never match on this path. Enforce them
+-        # via the guardrail integration instead.
++        # These legacy hooks pass empty args and do not read context.tool_arguments.
+         evaluation = self._session(agent.name).pre_tool_call(
+             tool_name=tool.name,
+             args={},
+@@ -120,8 +117,7 @@ async def on_tool_start(
+     async def on_tool_end(
+         self, context: RunContextWrapper[Any], agent: Agent[Any], tool: Tool, result: str
+     ) -> None:
+-        # As in on_tool_start: the hook signature does not carry the tool-call
+-        # arguments, so arg-conditioned policy rules never match on this path.
++        # As in on_tool_start, these legacy hooks do not read tool arguments.
+         evaluation = self._session(agent.name).post_tool_call(
+             tool_name=tool.name,
+             args={},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4653** (2026-11-24): chore(deps-dev): Bump vite from 8.0.16 to 8.3.8 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
-- **PR #4652** (2026-11-24): chore(deps): Bump ip-address from 10.7.2 to 10.7.6 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
-- **PR #4651** (2026-11-24): chore(deps): Bump qs from 6.16.0 to 6.17.1 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
-- **PR #4650** (2026-11-24): chore(deps): Bump @vitest/mocker and vitest in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
-- **PR #4649** (2026-11-24): chore(deps): Bump ip-address from 10.7.3 to 10.7.6 in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
-- **PR #4648** (2026-11-24): chore(deps): Bump @modelcontextprotocol/sdk from 1.31.0 to 1.32.0 in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
+- **PR #4685** (2026-12-03): fix(agent-os): pass OpenAI Agents tool arguments to policy (@lycroy-work)
+- **PR #4684** (2026-12-01): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /policy-engine/sdk/node (@dependabot[bot])
+- **PR #4683** (2026-12-01): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-os/extensions/copilot (@dependabot[bot])
+- **PR #4682** (2026-12-01): chore(deps-dev): Update pyyaml requirement from <7.0,>=6.0.3 to >=6.0.4,<7.0 in /agent-governance-python/agent-sre (@dependabot[bot])
+- **PR #4681** (2026-12-01): chore(deps-dev): Update pydantic requirement from <3.0,>=2.14.3 to >=2.14.4,<3.0 in /agent-governance-python/agent-sre (@dependabot[bot])
+- **PR #4680** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-sre (@dependabot[bot])
 
 ---
 
@@ -700,39 +695,21 @@ byte boundary, on a clone, and after a telemetry rebuild), tha
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. policy-engine)!: remove AgentControl::new and make the host always carry its run
+## X. agent-os): pass OpenAI Agents tool arguments to policy
 
 **RULE**:
-When implementing operations in `BREAKING_CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f32b7b9e`: policy-engine)!: remove AgentControl::new and make the host always carry its runtime parts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3483c7f1`: agent-os): pass OpenAI Agents tool arguments to policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `BREAKING_CHANGES.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-## `AgentControl::new(runtime)` is removed; `with_telemetry` returns `Result`
-
-**Date:** 2026-10-23 (agent_control_specification 0.4.0-beta.1, #3941)
-
-The Rust SDK no longer offers `AgentControl::new(runtime)`. A control is built
-from a manifest through `from_path`, `from_manifest`, `from_manifest_chain` and
-their `_with_dispatchers` and `_and_limits` forms, all of which reject
-`system_prompt_file` and keep the annotator dispatcher and `Limits` the runtime
-was built with. `AgentControl::with_telemetry` now returns
-`Result<AgentControl, RuntimeError>` instead of `AgentControl`. The new builder
-`AgentControl::with_perf_telemetry_level(level)` sets the perf telemetry level
-(`Off`, `External`, `Full`), the knob the FFI, Python and Node hosts already had.
-
-`agent_control_spec::Runtime` exposes no accessor for the annotator dispatcher
-or limits it was built with, so a control wrapping a caller-built runtime could
-not keep them. Three paths then failed open. A transform was revalidated
-against `Limits::default()` rather than the caller's limits, so a tightened
-`max_snapshot_bytes` did not apply to the transformed snapshot and the guarded
-body ran. `with_telemetry` could not rebuild the ru
+- **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -742,7 +719,7 @@ body ran. `with_telemetry` could not rebuild the ru
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f32b7b9e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3483c7f1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

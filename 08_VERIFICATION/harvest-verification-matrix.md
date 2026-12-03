@@ -15504,3 +15504,7 @@
 | `CYCLE-20261203-63RE` | `2026-12-03T01:16:17.162Z` | `scrapy-plugins/scrapy-zyte-api` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6592` | Yes (`27cb71f7...`) |
 | `CYCLE-20261203-65PW` | `2026-12-03T01:16:19.700Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11873` | Yes (`2d51d4de...`) |
 | `CYCLE-20261203-6C05` | `2026-12-03T01:16:27.845Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11874` | Yes (`2e9cda07...`) |
+| `CYCLE-20261203-LH7S` | `2026-12-03T01:28:14.440Z` | `jina-ai/reader` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11875` | Yes (`e19fa917...`) |
+| `CYCLE-20261203-LLFK` | `2026-12-03T01:28:19.904Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11876` | Yes (`53116ae3...`) |
+| `CYCLE-20261203-LMUO` | `2026-12-03T01:28:21.744Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11877` | Yes (`d49d13d5...`) |
+| `CYCLE-20261203-LOMG` | `2026-12-03T01:28:24.040Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11878` | Yes (`db4b7aaf...`) |

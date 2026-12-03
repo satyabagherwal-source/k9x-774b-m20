@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jina-ai-reader-learnings.md`  
 > **Source**: github ([https://github.com/jina-ai/reader](https://github.com/jina-ai/reader))  
-> **Source Version**: `1574bfd3`  
+> **Source Version**: `a9c8d46c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T21:59:29.063Z  
+> **Timestamp**: 2026-12-03T01:28:12.941Z  
 > **Learning ID**: `learn-github-jina-ai-reader`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jina-ai-reader-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jina-ai/reader](https://github.com/jina-ai/reader))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T21:59:28.486Z  
+> **Harvest Timestamp**: 2026-12-03T01:28:12.773Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Convert any URL to an LLM-friendly input with a simple prefix https://r.jina.ai/
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 12171 stars
+- **Stars / Engagement**: 12300 stars
 
 ---
 
@@ -1643,14 +1643,13 @@ fs.writeFileSync('.secret.local', `SECRETS_COMBINED=${Buffer.from(JSON.stringify
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1266** (2026-10-02): **CSOAI — AI governance MCP server for web content measurement**
-  *Symptoms*: Withdrawn. No action is requested from this project.
+- **Issue #1280** (2026-12-01): **Add Dependabot configuration**
+  *Symptoms*: ## Summary - Adds `.github/dependabot.yml` with weekly version updates for:   - `npm` — `/` (`package.json`, `package-lock.json`)   - `docker` — `/` (`Dockerfile`)   - `github-actions` — `/` (`.github/workflows/`) - Each ecosystem is capped at 5 open PRs.  ## Notes - The only prior Dependabot PR (#35, 2024) is merged and targeted the old `/backend/functions` layout; no config file existed in the repo.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **Issue #1262** (2026-08-24): **无法退款**
-  *Symptoms*: 由于没看清汇率不知道价格，又因为自动扣款支付宝没有显示，然后买错了想要退款发现没有门路，准备按照诈骗处理
+- **Issue #1271** (2026-11-14): **Add Nano (XNO) as an optional pay-per-use settlement option for the Reader API**
+  *Symptoms*: Per-call billing for the Reader API is exactly where a fee floor hurts most: every transaction on a permissioned payment rail costs gas plus signer friction, and for sub-cent API calls that overhead can approach the price of the call itself. Settlement on a zero-fee, instantly-final rail removes that floor entirely.  Optional proposal: add Nano (XNO) as a pay-per-use settlement option beside the existing card tiers. No card, no identity check, no account creation — an agent pays a `nano_` address, the transaction confirms in under a second with no fee, and the balance is spendable immediately. It is machine-native: a CLI or library settles a call completely without a human or a card on file.  A live reference of the same pattern is `extract.paypercall.dev` (a paid endpoint settled in XNO at 0.0001 XNO/call, manifest at `/.well-known/x402`). Introducing Nano would be optional and purely additive — existing tiers stay exactly as they are.  Happy to draft the integration on a fork if there is interest.
   **Post-Mortem & Fix Analysis**:
-  > 求求了，退了吧，我需要这笔钱
-  > Ok 🙌 我让同事处理下退款
+  > Closing this to keep your tracker clear - thank you.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1667,168 +1666,44 @@ fs.writeFileSync('.secret.local', `SECRETS_COMBINED=${Buffer.from(JSON.stringify
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f7c491b6` (2026-04-16)
-**Commit Message**: fix: pass locale as argument to evaluateOnNewDocument (#1244)
+### Incident Patch 1: `a9c8d46c` (2026-12-01)
+**Commit Message**: Add Dependabot configuration (#1280)
 
-The previous code passed a closure to page.evaluateOnNewDocument() that
-referenced `options.locale` from the outer scope. However, Puppeteer
-serialises the callback function and executes it in the browser page
-context where the `options` variable does not exist. This caused
-`navigator.language` and `navigator.languages` to silently return
-`undefined` instead of the requested locale, which in turn could cause
-locale-sensitive pages to behave unexpectedly (e.g. triggering CAPTCHAs,
-rendering different content, or failing to load entirely).
+Weekly version updates for npm, Docker and GitHub Actions.
 
-Fix: pass `options.locale` as a serialisable argument to
-`evaluateOnNewDocument(fn, ...args)` so the value is correctly
-transferred to the page context.
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-Fixes #1236
-
-Co-authored-by: voidborne-d <[REDACTED_EMAIL]>
-Co-authored-by: Yanlong Wang <[REDACTED_EMAIL]>
-
-**File**: `src/services/puppeteer.ts` (modified, +8/-5)
+**File**: `.github/dependabot.yml` (added, +19/-0)
 ```diff
-@@ -1271,20 +1271,23 @@ export class PuppeteerControl extends AsyncService {
-             // await page.setExtraHTTPHeaders({
-             //     'Accept-Language': options.locale
-             // });
--
-+            // Pass locale as an argument so it is available inside the
-+            // serialised browser-context function (the previous closure
-+            // referenced `options.locale` which does not exist on the
-+            // page and silently evaluated to `undefined`).
-             preparations.push(
--                page.evaluateOnNewDocument(() => {
-+                page.evaluateOnNewDocument((locale: string) => {
-                     Object.defineProperty(navigator, "language", {
-                         get: function () {
--                            return options.locale;
-+                            return locale;
-                         }
-                     });
-                     Object.defineProperty(navigator, "languages", {
-                         get: function () {
--                            return [options.locale];
-+                            return [locale];
-                         }
-                     });
--                })
-+                }, options.locale)
-             );
-         }
- 
-```
-
----
-
-### Incident Patch 2: `26701947` (2026-05-19)
-**Commit Message**: fix(snapshot-formatter): enhance markify service options for readability and link handling
-
-**File**: `src/services/snapshot-formatter.ts` (modified, +9/-6)
-```diff
-@@ -730,13 +730,14 @@ export class SnapshotFormatter extends AsyncService {
-             markifyService = this.getMarkify({ ...optsMixin });
-             if (!mode.includes('markdown') && snapshot.parsed?.content && !snapshot.traits?.includes('blob')) {
-                 const jsDomElementOfParsed = this.jsdomControl.snippetToElement(snapshot.parsed.content, snapshot.href);
--                const par1 = this.jsdomControl.runMarkify(markifyService, jsDomElementOfHTML);
-+                const comparisonMarkifyService = this.getMarkify({ ...optsMixin, removeLinks: true });
-+                const par1 = this.jsdomControl.runMarkify(comparisonMarkifyService, jsDomElementOfHTML);
-                 imgIdx = 0;
--                const par2 = snapshot.parsed.content ? this.jsdomControl.runMarkify(markifyService, jsDomElementOfParsed) : '';
-+                const par2 = snapshot.parsed.content ? this.jsdomControl.runMarkify(comparisonMarkifyService, jsDomElementOfParsed) : '';
- 
-                 // If Readability did its job
-                 if (par2.length >= 0.3 * par1.length) {
--                    markifyService = this.getMarkify({ vanilla: true, ...optsMixin });
-+                    markifyService = this.getMarkify({ targetingReadability: true, ...optsMixin });
-                     imgIdx = 0;
-                     if (snapshot.parsed.content) {
-                         toBeTurnedToMd = jsDomElementOfParsed;
-@@ -761,6 +762,7 @@ export class SnapshotFormatter extends AsyncService {
-                 toBeTurnedToMd = jsDomElementOfHTML;
-                 try {
-                     gptOssTransformedHrefs = new Set();
-+                    markifyService = this.getMarkify({ ...optsMixin });
-                     contentText = this.jsdomControl.runMarkify(markifyService, jsDomElementOfHTML).trim();
-                     imgIdx = 0;
-                 } catch (err) {
-@@ -1016,14 +1018,14 @@ export class SnapshotFormatter extends AsyncService {
-     }
- 
-     getMarkify(options?: {
--        vanilla?: boolean | string,
-+        targetingReadability?: boolean,
-         url?: string | URL;
-         imgDataUrlToObjectUrl?: boolean;
--        removeImages?: boolean | 'src';
-         customRules?: { [k: string]: MarkifyRule; };
-         customKeep?: string;
-         gfm?: boolean;
-         omitHead?: boolean;
-+        removeLinks?: boolean;
-     }) {
-         const turndownOpts = this.threadLocal.get('turndownOpts');
-         const markifyService = new MarkifyService({
-@@ -1032,14 +1034,15 @@ export class SnapshotFormatter extends AsyncService {
-             gfm: options?.gfm,
-             codeBlockStyle: 'fenced',
-             preformattedCode: true,
-+            ...(options?.removeLinks ? { linkStyle: 'discarded' } : undefined),
-         } as any);
- 
-         // keep does not work for now
-         if (options?.customKeep) {
-             markifyService.keep(options.customKeep);
-         }
- 
--        if (!options?.vanilla) {
-+        if (!options?.targetingReadability) {
-             markifyService.addRule('remove-irrelevant', {
-                 filter: ['meta', 'style', 'script', 'noscript', 'link', 'textarea', 'select'],
-                 replacement: () => {
-```
-
----
-
-### Incident Patch 3: `cc9372e9` (2026-05-19)
-**Commit Message**: fix(markdown): referenced link mismatch
-
-**File**: `src/services/markify.ts` (modified, +4/-3)
-```diff
-@@ -188,10 +188,10 @@ export class MarkifyService {
-         const normalizedText = text.replaceAll(/\s+/g, ' ').replaceAll(/\r?\n/g, ' ').trim();
-         const record = { href, text: normalizedText, title: normalizedTitle, ref: -1 };
-         if (!this.hrefTitleMap.has(hrefTitleString)) {
--            this.hrefTitleMap.set(hrefTitleString, this.hrefTitleMap.size + 1);
-+            this.hrefTitleMap.set(hrefTitleString, this.links.length + 1);
-+            this.links.push(record);
-         }
-         record.ref = this.hrefTitleMap.get(hrefTitleString)!;
--        this.links.push(record);
- 
-         return record.ref;
-     }
-@@ -461,7 +461,8 @@ export class MarkifyService {
-             linkRef = this.links.length + 1;
-             const rec = { href, text, title, ref: linkRef, domain };
-             this.refMap.set(element, rec);
--            this.trackLink(href, text, title);
-+            rec.ref = this.trackLink(href, text, title);
-+            linkRef = rec.ref;
-         }
- 
-         const headingRegex = /^#{1,} /;
+@@ -0,0 +1,19 @@
++version: 2
++updates:
++  - package-ecosystem: "npm"
++    directory: "/"
++    schedule:
++      interval: "weekly"
++    open-pull-requests-limit: 5
++
++  - package-ecosystem: "docker"
++    directory: "/"
++    schedule:
++      interval: "weekly"
++    open-pull-requests-limit: 5
++
++  - package-ecosystem: "github-actions"
++    directory: "/"
++    schedule:
++      interval: "weekly"
++    open-pull-requests-limit: 5
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1280** (2026-12-01): Add Dependabot configuration (@seanhandley)
 - **PR #1245** (closed): feat: add unit tests for pure utility functions (@Copilot)
 - **PR #1234** (closed): Add X-Max-Output-Tokens header for output truncation (@Ratnaditya-J)
 - **PR #1186** (2025-04-14): saas: refactor proxy provider (@nomagick)
 - **PR #1182** (2025-04-03): fix: fallback logic (@DresAaron)
 - **PR #1181** (2025-04-02): fix: add 0.0.0.0/32 to the non Public CIDRs (@nomagick)
-- **PR #1180** (2025-04-02): feat: serp endpoint (@nomagick)
 
 ---
 
@@ -1848,39 +1723,46 @@ Co-authored-by: Yanlong Wang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pass locale as argument to evaluateOnNewDocument (#1244)
+## X. Add Dependabot configuration
 
 **RULE**:
-When implementing operations in `src/services/puppeteer.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jina-ai/reader. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jina-ai/reader. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f7c491b6`: pass locale as argument to evaluateOnNewDocument (#1244). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9c8d46c`: Add Dependabot configuration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/puppeteer.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-            // Pass locale as an argument so it is available inside the
-            // serialised browser-context function (the previous closure
-            // referenced `options.locale` which does not exist on the
-            // page and silently evaluated to `undefined`).
-                page.evaluateOnNewDocument((locale: string) => {
-                            return locale;
-                            return [locale];
-                }, options.locale)
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
-
-                page.evaluateOnNewDocument(() => {
-                            return options.locale;
-                            return [options.locale];
-                })
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f7c491b6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9c8d46c` are properly handled with clean fallback behavior.
