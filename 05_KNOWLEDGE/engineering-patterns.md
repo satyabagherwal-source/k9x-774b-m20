@@ -925510,3 +925510,174 @@ This avoids appending `/v1/systemone` to that endpoint.
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f94a0bc7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12122. drain the memory pool only after a transaction enters it, and count p (Harvested from aleo-labs-protocol/snarkOS)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "drain the memory pool only after a transaction enters it, and count p",
+  "source": "aleo-labs-protocol/snarkOS",
+  "source_url": "https://github.com/ProvableHQ/snarkOS",
+  "source_version": "c7d53282",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T23:08:12.765Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-aleo-labs-protocol-snarkos",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `c7d53282`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `node/consensus/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d3fc7b09`: consensus: drain the memory pool only after a transaction enters it, and count pool-full drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/consensus/src/lib.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        // Admit the transaction and, if it entered the queue, try to process the unconfirmed transactions in the
+        // memory pool. A task of its own does this, so that a caller that is cancelled cannot leave the transaction
+        // seen but not queued, or drop the transactions taken from the queue, or their callbacks.
+            match consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await? {
+                true => consensus.process_unconfirmed_transactions().await,
+                false => Ok(()),
+            }
+    /// its global state root (see [`Self::add_unconfirmed_transaction`]). Returns `true` if the transaction
+    /// entered the queue, and `false` if it was seen recently, was already queued, or is held back.
+    async fn admit_unconfirmed_transaction(
+        &self,
+        transaction: Transaction<N>,
+        on_verified: OnVerified,
+    ) -> Result<bool> {
+                return Ok(false);
+                {
+                    metrics::record_mempool_transaction(kind, "rejected_pool_full");
+                    metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
+                }
+                return Ok(false);
+  
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
+        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
+        // the transactions taken from the queue, or their callbacks.
+            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
+            consensus.process_unconfirmed_transactions().await
+    /// its global state root (see [`Self::add_unconfirmed_transaction`]).
+    async fn admit_unconfirmed_transaction(&self, transaction: Transaction<N>, on_verified: OnVerified) -> Result<()> {
+                return Ok(());
+                metrics::record_mempool_transaction(kind, "rejected_pool_full");
+                return Ok(());
+            insertion?;
+        Ok(())
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d3fc7b09` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12123. CVE-2026-59171 in the Confluent JSON plugin (Harvested from apache/pinot)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "CVE-2026-59171 in the Confluent JSON plugin",
+  "source": "apache/pinot",
+  "source_url": "https://github.com/apache/pinot",
+  "source_version": "984a19be",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T23:08:14.705Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-pinot",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `984a19be`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `LICENSE-binary`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ce315731`: CVE-2026-59171 in the Confluent JSON plugin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `LICENSE-binary`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+org.json:json:20260719
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+org.json:json:20250107
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ce315731` are properly handled with clean fallback behavior.

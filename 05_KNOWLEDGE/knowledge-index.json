@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T22:58:25.095Z",
+  "last_updated": "2026-12-03T23:08:22.628Z",
   "total_verified_learnings": 9206,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30043,
+  "total_items": 30048,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "24b82809",
-      "content_hash": "92ac6dc11cb623f7789f9fb1be538735771fd91d57eb1e13f31d398190ae7596",
+      "source_version": "c7d53282",
+      "content_hash": "aaa3eb245f39fc039c7a173af12fe251f1d833aba5d5cd6d0ea22719dcc8d590",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T20:49:30.836Z"
+      "persisted_at": "2026-12-03T23:08:13.980Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "24b82809",
-      "content_hash": "3c88f7a5bd805e735bcf109585d1c120b67970159288eae914554c7c126db178",
+      "source_version": "c7d53282",
+      "content_hash": "81651f9b7468d285c4afb0d4b4287dfcd162e552445f816490527ea7dc77aa5d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:49:31.166Z"
+      "persisted_at": "2026-12-03T23:08:14.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114598,9 +114598,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "931f68a82756de5feeda39453ee59f0f53bc81f6843e43af1211453de4d4cfe6",
+      "content_hash": "7c27c6e84abbe1d00c47dc0155349d33133931571af03b44c0ece9d78759db9e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T07:45:44.519Z"
+      "persisted_at": "2026-12-03T23:08:20.580Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -216853,13 +216853,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "24b82809",
-      "content_hash": "1a3f7de6f7027341210333bb6aa7574d9ccbd3b944a92b06ed1d36dfc30e3e75",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "c7d53282",
+      "content_hash": "05f5893533f49c251e7266572ecb68cd8ac8f2baca4b5457d90fb0e89f313124",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217040,6 +217040,11 @@
           "number": 12100,
           "title": "Empirical Invariant Guard in test_db_backup.sh",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12122,
+          "title": "drain the memory pool only after a transaction enters it, and count p",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217047,7 +217052,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:49:29.693Z",
+      "verified_at": "2026-12-03T23:08:13.166Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222177,9 +222182,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5d0eff7e9b0fbeb1d005abbd3ea1971508879500c32d20d0160d3fddefa99ee",
+      "content_hash": "c785040cda13a32d3578d0b1649f8e4a0124b69834fba8eb2506bd6b2d758cdb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:45:44.722Z"
+      "persisted_at": "2026-12-03T23:08:20.827Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -239496,8 +239501,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "fbe170c3",
-      "content_hash": "3fde5817a3e357189d66a04872ea85f06f90c1e71da104fb353c461214bbafd9",
+      "source_version": "984a19be",
+      "content_hash": "094910b492d7eacaf91f1faca7cfb650d3ee79d73bde9a6a6cad663762b8f9df",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -239575,6 +239580,11 @@
           "number": 11887,
           "title": "Validate broker response store request IDs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12123,
+          "title": "CVE-2026-59171 in the Confluent JSON plugin",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239582,7 +239592,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T02:08:56.513Z",
+      "verified_at": "2026-12-03T23:08:15.105Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239624,10 +239634,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "fbe170c3",
-      "content_hash": "6b97069457cc12a0dc716313c8e3e632087429e0e9192bdbd0d4a7d2693b3e62",
+      "source_version": "984a19be",
+      "content_hash": "4169533fc52cc624f47ef2ada3ad4dc5ba7a79fdae59cd592318907497cca329",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T02:08:57.685Z"
+      "persisted_at": "2026-12-03T23:08:15.941Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot",
@@ -239636,10 +239646,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "fbe170c3",
-      "content_hash": "4b223540a9c14410c1eb5ab15ffac2f2b696f4406811be3c8c78fbf283bc075d",
+      "source_version": "984a19be",
+      "content_hash": "886e28960868f13baa61197c88144f67235a285a10520304d7c8fd951bb29cc0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:08:58.024Z"
+      "persisted_at": "2026-12-03T23:08:16.163Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -260821,7 +260831,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiconStudio/Minimax-H3-VBVR",
       "source_version": "hf-liconstudio-minimax-h3-vbvr",
-      "content_hash": "d815340867bd6eba2d49291a0aa0044f3d3999f1e3d3dcafd0d18c1d85d58d00",
+      "content_hash": "3a426f5235d80e5a6daa0100df646944e8a99d2e33405ad62f26f787816ab0cd",
       "dossier_path": "07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md",
       "promoted_rules": [],
@@ -260830,7 +260840,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T02:23:43.121Z",
+      "verified_at": "2026-12-03T23:07:58.736Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260847,9 +260857,9 @@
       "title": "Research & Knowledge Intelligence: LiconStudio/Minimax-H3-VBVR Core Invariants",
       "repository": "LiconStudio/Minimax-H3-VBVR",
       "source_version": "hf-liconstudio-minimax-h3-vbvr",
-      "content_hash": "15f565f3191defc280208b1e6699ba592cfcf4fabf7199b2005770d5b2faffad",
+      "content_hash": "5b2d53932dc5aa91198f5fa6247f86c6173feee7fe2ab117b69f242be7d76327",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:23:43.667Z"
+      "persisted_at": "2026-12-03T23:07:59.303Z"
     },
     "learn-github-alexpasmantier-television": {
       "learning_id": "learn-github-alexpasmantier-television",
@@ -261004,9 +261014,9 @@
       "title": "Research & Knowledge Intelligence: hf-liconstudio-minimax-h3-vbvr-learnings Core Invariants",
       "repository": "hf-liconstudio-minimax-h3-vbvr-learnings",
       "source_version": "HEAD",
-      "content_hash": "e00048574dff00c9ef204bb896d0081975995b58327221aee08d39a2f58e5ec3",
+      "content_hash": "d9dd0ab07de5c0dd8fe4a9242a4dcf655f372745d88c42ec295d67c312f32b24",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:24:00.546Z"
+      "persisted_at": "2026-12-03T23:08:19.386Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants",
@@ -282619,9 +282629,9 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "cec83972d7189c4bc0aec8bb7173c9a1d27abc5d9ee06146be30ecbfe6e3d3bc",
+      "content_hash": "c433405eb1c47c7ecf1bbb8078b39556c696be221aba1629a68af7953ef5b76b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T02:09:06.546Z"
+      "persisted_at": "2026-12-03T23:08:22.381Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot-learnings",
@@ -282631,9 +282641,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-pinot-learnings",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fa96c473480ac28969ede2a14326abc18692e15f0b85f1c8aaaed7555dc2650",
+      "content_hash": "e5c5b0ad9af95e42ac6b8aa4f347e54a78067625718c509ff9d7828cbc9bc676",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:09:06.907Z"
+      "persisted_at": "2026-12-03T23:08:22.628Z"
     },
     "learn-huggingface-speridlabs-idol": {
       "learning_id": "learn-huggingface-speridlabs-idol",
@@ -415962,6 +415972,70 @@
       "content_hash": "6048492cbc7da9268d63c1b3027b12583fb70b0378529237c9c1a7b4270604b7",
       "domain_letter": "K",
       "persisted_at": "2026-12-03T22:58:22.771Z"
+    },
+    "rule-12122": {
+      "learning_id": "rule-12122",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12122,
+      "title": "drain the memory pool only after a transaction enters it, and count p",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "c7d53282",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:08:13.166Z"
+    },
+    "candidate_directive-drain-the-memory-pool-only-after-a-transaction-enters-it-and-count-p": {
+      "item_id": "candidate_directive-drain-the-memory-pool-only-after-a-transaction-enters-it-and-count-p",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-19V1-drain-the-memory-pool-only-after-a-transaction-enters-it-and-count-p.md",
+      "title": "drain the memory pool only after a transaction enters it, and count p",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "c7d53282",
+      "content_hash": "2f294f1b0c1d52a32b81719cfbe65fca75c0314f9bfdd0692031bf5863f85879",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T23:08:13.745Z"
+    },
+    "rule-12123": {
+      "learning_id": "rule-12123",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12123,
+      "title": "CVE-2026-59171 in the Confluent JSON plugin",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "984a19be",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:08:15.105Z"
+    },
+    "candidate_directive-cve-2026-59171-in-the-confluent-json-plugin": {
+      "item_id": "candidate_directive-cve-2026-59171-in-the-confluent-json-plugin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1GC8-cve-2026-59171-in-the-confluent-json-plugin.md",
+      "title": "CVE-2026-59171 in the Confluent JSON plugin",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8db9047d768313b1e0244bee0934a6bb595ac1ba5d0fb9ad8d16140036f1512",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T23:08:22.140Z"
+    },
+    "candidate_directive-consensus-drain-the-memory-pool-only-after-a-transaction-enters-it-and-count-p": {
+      "item_id": "candidate_directive-consensus-drain-the-memory-pool-only-after-a-transaction-enters-it-and-count-p",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1EY7-consensus-drain-the-memory-pool-only-after-a-transaction-enters-it-and-count-p.md",
+      "title": "consensus: drain the memory pool only after a transaction enters it, and count p",
+      "repository": "provablehq-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "100c2025cc5c365fc03ddcf9d68880ac4bafd9915ec8776bf9e1077da95e7e20",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T23:08:20.338Z"
     }
   },
   "ai-builder-brain": {

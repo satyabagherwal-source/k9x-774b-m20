@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "c1bba2cd",
+    "sourceVersion": "c7d53282",
     "license": "Apache-2.0",
-    "contentHash": "704cf14d07517fe6d89b613aaa270581aa76b48dc400dbea867028d21072f132",
-    "lastHarvestedAt": "2026-12-03T18:14:18.782Z",
+    "contentHash": "05f5893533f49c251e7266572ecb68cd8ac8f2baca4b5457d90fb0e89f313124",
+    "lastHarvestedAt": "2026-12-03T23:08:13.465Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -11525,8 +11525,8 @@
     "sourceUrl": "https://huggingface.co/LiconStudio/Minimax-H3-VBVR",
     "sourceVersion": "hf-liconstudio-minimax-h3-vbvr",
     "license": "Open-Source",
-    "contentHash": "d815340867bd6eba2d49291a0aa0044f3d3999f1e3d3dcafd0d18c1d85d58d00",
-    "lastHarvestedAt": "2026-11-29T02:23:43.420Z",
+    "contentHash": "3a426f5235d80e5a6daa0100df646944e8a99d2e33405ad62f26f787816ab0cd",
+    "lastHarvestedAt": "2026-12-03T23:07:59.043Z",
     "learningId": "learn-huggingface-liconstudio-minimax-h3-vbvr"
   },
   "yuezhiai-jonex": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "fbe170c3",
+    "sourceVersion": "984a19be",
     "license": "Apache-2.0",
-    "contentHash": "3fde5817a3e357189d66a04872ea85f06f90c1e71da104fb353c461214bbafd9",
-    "lastHarvestedAt": "2026-12-03T02:08:56.911Z",
+    "contentHash": "094910b492d7eacaf91f1faca7cfb650d3ee79d73bde9a6a6cad663762b8f9df",
+    "lastHarvestedAt": "2026-12-03T23:08:15.401Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

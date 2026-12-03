@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T22:58:24.846Z",
+  "last_updated": "2026-12-03T23:08:22.381Z",
   "total_records": 3270,
   "domains": {
     "A": {
@@ -9374,10 +9374,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "92ac6dc11cb623f7789f9fb1be538735771fd91d57eb1e13f31d398190ae7596",
-      "created_at": "2026-12-03T20:49:30.836Z"
+      "content_hash": "aaa3eb245f39fc039c7a173af12fe251f1d833aba5d5cd6d0ea22719dcc8d590",
+      "created_at": "2026-12-03T23:08:13.980Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10609,8 +10609,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "931f68a82756de5feeda39453ee59f0f53bc81f6843e43af1211453de4d4cfe6",
-      "created_at": "2026-12-03T07:45:44.519Z"
+      "content_hash": "7c27c6e84abbe1d00c47dc0155349d33133931571af03b44c0ece9d78759db9e",
+      "created_at": "2026-12-03T23:08:20.580Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -18065,8 +18065,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "6b97069457cc12a0dc716313c8e3e632087429e0e9192bdbd0d4a7d2693b3e62",
-      "created_at": "2026-12-03T02:08:57.685Z"
+      "content_hash": "4169533fc52cc624f47ef2ada3ad4dc5ba7a79fdae59cd592318907497cca329",
+      "created_at": "2026-12-03T23:08:15.941Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -24069,8 +24069,8 @@
       "title": "Research & Knowledge Intelligence: LiconStudio/Minimax-H3-VBVR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liconstudio-minimax-h3-vbvr-research-knowledge-intelligence-liconstudio-minim.md",
       "repository": "LiconStudio/Minimax-H3-VBVR",
-      "content_hash": "15f565f3191defc280208b1e6699ba592cfcf4fabf7199b2005770d5b2faffad",
-      "created_at": "2026-11-29T02:23:43.667Z"
+      "content_hash": "5b2d53932dc5aa91198f5fa6247f86c6173feee7fe2ab117b69f242be7d76327",
+      "created_at": "2026-12-03T23:07:59.303Z"
     },
     "domain_intelligence-technical-construction-intelligence-alexpasmantier-television-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alexpasmantier-television-core-invariants",
@@ -24138,8 +24138,8 @@
       "title": "Research & Knowledge Intelligence: hf-liconstudio-minimax-h3-vbvr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liconstudio-minimax-h3-vbvr-learnings-research-knowledge-intelligence-hf-lico.md",
       "repository": "hf-liconstudio-minimax-h3-vbvr-learnings",
-      "content_hash": "e00048574dff00c9ef204bb896d0081975995b58327221aee08d39a2f58e5ec3",
-      "created_at": "2026-11-29T02:24:00.546Z"
+      "content_hash": "d9dd0ab07de5c0dd8fe4a9242a4dcf655f372745d88c42ec295d67c312f32b24",
+      "created_at": "2026-12-03T23:08:19.386Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants",
@@ -28194,8 +28194,8 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-learnings-content-information-intelligence-apache-pinot-learnings-c.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "cec83972d7189c4bc0aec8bb7173c9a1d27abc5d9ee06146be30ecbfe6e3d3bc",
-      "created_at": "2026-12-03T02:09:06.546Z"
+      "content_hash": "c433405eb1c47c7ecf1bbb8078b39556c696be221aba1629a68af7953ef5b76b",
+      "created_at": "2026-12-03T23:08:22.381Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants",

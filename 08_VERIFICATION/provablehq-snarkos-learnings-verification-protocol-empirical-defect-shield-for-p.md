@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T07:45:44.140Z",
+  "timestamp": "2026-12-03T23:08:20.182Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T07:45:44.140Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T23:08:20.182Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `d142eb6f`  
+> **Source Version**: `c7d53282`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T07:45:37.777Z  
+> **Timestamp**: 2026-12-03T23:08:12.043Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T07:45:37.772Z  
+> **Harvest Timestamp**: 2026-12-03T23:08:12.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -460,6 +460,16 @@ pub enum QueueInsertion<ID> {
     Duplicate,
 }
 
+/// Runs once the BFT worker has checked a queued transaction and added it to its ready queue.
+pub type OnVerified = Box<dyn FnOnce() + Send + Sync>;
+
+/// A queued transaction, and the callback to run once the BFT worker verifies it.
+/// Evicting the entry drops the callback.
+pub struct Queued<N: Network> {
+    pub transaction: Transaction<N>,
+    pub on_verified: OnVerified,
+}
+
 pub struct TransactionsQueue<N: Network> {
     pub deployments: TransactionsQueueInner<N>,
     pub executions: TransactionsQueueInner<N>,
@@ -479,17 +489,27 @@ impl<N: Network> TransactionsQueue<N> {
         self.executions.contains(transaction_id) || self.deployments.contains(transaction_id)
     }
 
+    /// Returns `true` if [`Self::insert`] would now admit a new transaction of the given kind and priority
+    /// fee: the queue has room, or the priority fee is at least the lowest queued one, which it evicts.
+    pub fn would_admit(&self, is_execute: bool, priority_fee: U64<N>) -> bool {
+        match is_execute {
+            true => self.executions.would_admit(priority_fee),
+            false => self.deployments.would_admit(priority_fee),
+        }
+    }
+
     pub fn insert(
         &mut self,
         transaction_id: N::TransactionID,
         transaction: Transaction<N>,
         priority_fee: U64<N>,
+        on_verified: OnVerified,
     ) -> Result<QueueInsertion<N::TransactionID>> {
         let is_execute = transaction.is_execute();
         let result = if is_execute {
-            self.executions.insert(transaction_id, transaction, priority_fee)
+            self.executions.insert(transaction_id, transaction, priority_fee, on_verified)
         } else {
-            self.deployments.insert(transaction_id, transaction, priority_fee)
+            self.deployments.insert(transaction_id, transaction, priority_fee, on_verified)
         };
 
         #[cfg(feature = "metrics")]
@@ -508,20 +528,13 @@ impl<N: Network> TransactionsQueue<N> {
     }
 
     pub fn transactions(&self) -> impl Iterator<Item = (N::TransactionID, Transaction<N>)> + use<N> {
-        self.deployments
-            .priority_queue
-            .transactions
-            .clone()
-            .into_iter()
-            .chain(self.deployments.fifo_queue.clone())
-            .chain(self.executions.priority_queue.transactions.clone())
-            .chain(self.executions.fifo_queue.clone())
+        self.deployments.transactions().chain(self.executions.transactions()).collect::<Vec<_>>().into_iter()
     }
 }
 
 pub struct TransactionsQueueInner<N: Network> {
     capacity: usize,
-    fifo_queue: LruCache<N::TransactionID, Transaction<N>>,
+    fifo_queue: LruCache<N::TransactionID, Queued<N>>,
     priority_queue: PriorityQueue<N>,
 }
 
@@ -554,12 +567,35 @@ impl<N: Network> TransactionsQueueInner<N> {
         self.fifo_queue.contains(transaction_id) || self.priority_queue.transactions.contains_key(transaction_id)
     }
 
+    /// Returns the queued transactions.
+    fn transactions(&self) -> impl Iterator<Item = (N::TransactionID, Transaction<N>)> + '_ {
+        self.priority_queue
+            .transactions
+            .iter()
+            .chain(self.fifo_queue.iter())
+            .map(|(id, queued)| (*id, queued.transaction.clone()))
+    }
+
+    /// Returns `true` if `insert` would admit a new transaction with the given priority fee.
+    fn would_admit(&self, priority_fee: U64<N>) -> bool {
+        if self.len() < self.capacity {
+            return true;
+        }
+        match (self.priority_queue.len() < self.capacity, *priority_fee) {
+            (_, 0) => false,
+            (true, _) => true,
+            (false, _) => self.priority_queue.would_admit(priority_fee),
+        }
+    }
+
     fn insert(
         &mut self,
         transaction_id: N::TransactionID,
         transaction: Transaction<N>,
         priority_fee: U64<N>,
+        on_verified: OnVerified,
     ) -> Result<QueueInsertion<N::TransactionID>> {
+        let queued = Queued { transaction, on_verified };
         // Duplicates are a no-op: they must not evict anything or refresh recency.
         // Note: the transaction ID is the root of the transaction tree, which includes a leaf for the fee
         // transition. A transaction with the same ID therefore always has the same priority fee, and a
@@ -571,9 +607,9 @@ impl<N: Network> TransactionsQueueInner<N> {
         // If the queue is not full, insert in the appropriate queue.
         if self.len() < self.capacity {
             if priority_fee.is_zero() {
-                self.fifo_queue.put(transaction_id, transaction);
+                self.fifo_queue.put(transaction_id, queued);
             } else {
-                self.priority_queue.insert(transaction_id, transaction, priority_fee);
+                self.priority_queue.insert(transaction_id, queued, priority_fee);
             }
 
             debug_assert!(self.len() <= self.capacity, "The mempool exceeded its capacity");
@@ -602,7 +638,7 @@ impl<N: Network> TransactionsQueueInner<N> {
                     metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
                 }
 
-                self.priority_queue.insert(transaction_id, transaction, priority_fee);
+                self.priority_queue.insert(transaction_id, queued, priority_fee);
                 evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
             }
             // Invariant: if the queue is at capacity but the priority queue is
@@ -613,7 +649,7 @@ impl<N: Network> TransactionsQueueInner<N> {
                     "The low-priority queue must be empty when the priority queue is full"
                 );
 
-                let evicted = self.priority_queue.compare_insert(transaction_id, transaction, priority_fee)?;
+                let evicted = self.priority_queue.compare_insert(transaction_id, queued, priority_fee)?;
                 evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
             }
         };
@@ -622,59 +658,20 @@ impl<N: Network> TransactionsQueueInner<N> {
         Ok(insertion)
     }
 
-    pub fn pop(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
+    pub fn pop(&mut self) -> Option<(N::TransactionID, Queued<N>)> {
         self.priority_queue.pop().or_else(|| self.fifo_queue.pop_lru())
+    }
+
+    /// Pops the next transaction, without its callback.
+    #[cfg(test)]
+    fn pop_transaction(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
+        self.pop().map(|(id, queued)| (id, queued.transaction))
     }
 }
 
 struct PriorityQueue<N: Network> {
     /// A counter to ensure fifo ordering for transmissions with the same fee.
-    counter: u64,
-    /// A map of transmissions ordered by fee and by fifo sequence.
-    transaction_ids: BTreeMap<(Reverse<U64<N>>, u64), N::TransactionID>,
-    /// A map of transmission IDs to transmissions.
-    transactions: HashMap<N::TransactionID, Transaction<N>>,
-}
-
-impl<N: Network> Default for PriorityQueue<N> {
-    /// Initializes a new instance of the priority queue.
-    fn default() -> Self {
-        Self { counter: Default::default(), transaction_ids: Default::default(), transactions: Default::default() }
-    }
-}
-
-impl<N: Network> PriorityQueue<N> {
-    fn len(&self) -> usize {
-        self.transactions.len()
-    }
-
-    fn insert(&mut self, transaction_id: N::TransactionID, transaction: Transaction<N>, fee: U64<N>) {
-        if let Entry::Vacant(entry) = self.transactions.entry(transaction_id) {
-            // Insert the transaction into the map.
-            entry.insert(transaction);
-            // Sort by fee (highest first) and counter (fifo).
-            self.transaction_ids.insert((Reverse(fee), self.counter), transaction_id);
-            // Increment the counter.
-            self.counter += 1;
-        }
-    }
-
-    fn compare_insert(
-        &mut self,
-        transaction_id: N::TransactionID,
-        transaction: Transaction<N>,
-        fee: U64<N>,
-    ) -> Result<Option<N::TransactionID>> {
-        // Make sure the collection isn't empty.
-        if self.transaction_ids.is_empty() {
-            return Ok(None);
-        }
-
-        // If the lowest fee in the collection is higher than the new fee, reject the new transaction.
-        //
-        // SAFETY: the empty check guarantees an item will be returned
-        let ((Reverse(lowest_fee), _), _) = self.transaction_ids.last_key_value().expect("item must be present");
-        if lowest_fe
+    counter:
 ```
 
 ### Core Architecture Module: `node/sync/src/block_sync/sync_state.rs`
@@ -1847,241 +1844,318 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d142eb6f` (2026-12-03)
-**Commit Message**: Merge pull request #4842 from aleo-labs-protocol/ci/bump-snarkvm
+### Incident Patch 1: `d3fc7b09` (2026-12-03)
+**Commit Message**: consensus: drain the memory pool only after a transaction enters it, and count pool-full drops
 
-**File**: `Cargo.lock` (modified, +61/-61)
-```diff
-@@ -6192,7 +6192,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6211,7 +6211,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6238,7 +6238,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "blst",
-  "cc",
-@@ -6251,7 +6251,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6265,7 +6265,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6275,7 +6275,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6285,7 +6285,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6295,7 +6295,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6315,12 +6315,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- 
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6331,7 +6331,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894
-```
+`add_unconfirmed_transaction` drained the memory pool after every
+admission, including a transaction seen recently or held back. A
+validator gets one copy of a transaction per relaying peer, and each
+copy took the queue lock and waited on the drain. The drain now runs
+only when the transaction entered the queue.
 
-**File**: `Cargo.toml` (modified, +1/-1)
+A transaction rejected because the pool is full is rejected before the
+queue's insert, which counts the drop, so it was missing from
+`snarkos_consensus_dropped_transactions`. The early return counts it.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
+
+**File**: `node/consensus/src/lib.rs` (modified, +40/-12)
 ```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "b87b4cc860ef934b26d930def49ef8b906dcda0e" #staging
-+rev = "ef177a792750a084894cc37f45904960a4b1af42" #staging
- #version = "=4.12.0"
- default-features = false
+@@ -473,20 +473,27 @@ impl<N: Network> Consensus<N> {
+         transaction: Transaction<N>,
+         on_verified: impl FnOnce() + Send + Sync + 'static,
+     ) -> Result<()> {
+-        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
+-        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
+-        // the transactions taken from the queue, or their callbacks.
++        // Admit the transaction and, if it entered the queue, try to process the unconfirmed transactions in the
++        // memory pool. A task of its own does this, so that a caller that is cancelled cannot leave the transaction
++        // seen but not queued, or drop the transactions taken from the queue, or their callbacks.
+         let consensus = self.clone();
+         tokio::spawn(async move {
+-            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
+-            consensus.process_unconfirmed_transactions().await
++            match consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await? {
++                true => consensus.process_unconfirmed_transactions().await,
++                false => Ok(()),
++            }
+         })
+         .await?
+     }
  
+     /// Adds the given unconfirmed transaction to the memory pool, or holds it back until this node knows
+-    /// its global state root (see [`Self::add_unconfirmed_transaction`]).
+-    async fn admit_unconfirmed_transaction(&self, transaction: Transaction<N>, on_verified: OnVerified) -> Result<()> {
++    /// its global state root (see [`Self::add_unconfirmed_transaction`]). Returns `true` if the transaction
++    /// entered the queue, and `false` if it was seen recently, was already queued, or is held back.
++    async fn admit_unconfirmed_transaction(
++        &self,
++        transaction: Transaction<N>,
++        on_verified: OnVerified,
++    ) -> Result<bool> {
+         // Calculate the transmission checksum.
+         let bytes = transaction.to_bytes_le()?;
+         let size = bytes.len();
+@@ -508,7 +515,7 @@ impl<N: Network> Consensus<N> {
+                 #[cfg(feature = "metrics")]
+                 metrics::record_mempool_transaction(kind, "recently_seen");
+                 // If the transaction was recently seen, return early.
+-                return Ok(());
++                return Ok(false);
+             }
+             // Check if the transaction already exists in the ledger.
+             if self.ledger.contains_transmission(&TransmissionID::Transaction(transaction_id, checksum))? {
+@@ -528,7 +535,10 @@ impl<N: Network> Consensus<N> {
+             if !self.transactions_queue.read().would_admit(transaction.is_execute(), priority_fee) {
+                 self.seen_transactions.lock().pop(&transaction_id);
+                 #[cfg(feature = "metrics")]
+-                metrics::record_mempool_transaction(kind, "rejected_pool_full");
++                {
++                    metrics::record_mempool_transaction(kind, "rejected_pool_full");
++                    metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
++                }
+                 bail!("The memory pool is full");
+             }
+             // Hold back a transaction whose global state root this node does not know yet: its fee check
+@@ -537,7 +547,7 @@ impl<N: Network> Consensus<N> {
+                 #[cfg(feature = "metrics")]
+                 metrics::record_mempool_transaction(kind, "awaiting_state_root");
+                 self.await_state_root(Queued { transaction, on_verified }, size);
+-                return Ok(());
++                return Ok(false);
+             }
+             // Reject the transaction if too many wait for a fee check. It is forgotten by the seen cache, so it can
+             // be resubmitted.
+@@ -592,10 +602,10 @@ impl<N: Network> Consensus<N> {
+                     metrics::TrackedId::Transaction(transaction_id),
+                 );
+             }
+-            insertion?;
++            let inserted = matches!(insertion?, QueueInsertion::Inserted | QueueInsertion::InsertedWithEviction(_));
+             trace!("Received unconfirmed transaction '{}' in the queue", fmt_id(transaction_id));
++            Ok(inserted)
+         }
+-        Ok(())
+     }
+ 
+     /// Processes unconfirmed transactions in the mempool, and passes them to the BFT layer
+@@ -1556,6 +1566,24 @@ mod tests {
+         assert_eq!(ready[0].transaction.id(), waiting.id());
+     }
+ 
++    #[tokio::test]
++    async fn a_transaction_that_does_not_enter_the_queue_does_not_drain_it() {
++        let mut rng = TestRng::default();
++        let held_back = sample_execution_transaction(&mut rng);
++        let state_root = held_back.fee_transition().unwrap().global_state_root();
++        let ledger =
++            Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
++        let consensus = sample_consensus(l
 ```
 
 ---
 
-### Incident Patch 2: `a8c63503` (2026-12-03)
-**Commit Message**: Bump snarkVM to aleo-labs-protocol/snarkVM@ef177a792
+### Incident Patch 2: `072265b5` (2026-12-02)
+**Commit Message**: consensus: admit a transaction in its own task, and test the review fixes
 
-**File**: `Cargo.lock` (modified, +61/-61)
+- add_unconfirmed_transaction runs the admission and the drain in a task of its own. The fee check waits after
+  the seen cache records the transaction, so a cancelled caller could otherwise leave it seen but not queued.
+- Tests: a caller cancelled during the fee check does not lose the transaction; a held-back transaction whose
+  root is known is taken without waiting for a block; held-back deployments drain one per pass.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
+
+**File**: `node/consensus/src/lib.rs` (modified, +68/-5)
 ```diff
-@@ -6192,7 +6192,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6211,7 +6211,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6238,7 +6238,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "blst",
-  "cc",
-@@ -6251,7 +6251,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6265,7 +6265,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6275,7 +6275,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6285,7 +6285,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6295,7 +6295,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6315,12 +6315,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+@@ -468,11 +468,15 @@ impl<N: Network> Consensus<N> {
+         transaction: Transaction<N>,
+         on_verified: impl FnOnce() + Send + Sync + 'static,
+     ) -> Result<()> {
+-        self.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
+-        // Try to process the unconfirmed transactions in the memory pool. A task of its own does this, so that a
+-        // caller that is cancelled cannot drop the transactions taken from the queue, or their callbacks.
++        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
++        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
++        // the transactions taken from the queue, or their callbacks.
+         let consensus = self.clone();
+-        tokio::spawn(async move { consensus.process_unconfirmed_transactions().await }).await?
++        tokio::spawn(async move {
++            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
++            consensus.process_unconfirmed_transactions().await
++        })
++        .await?
+     }
  
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6331,7 +6331,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894
+     /// Adds the given unconfirmed transaction to the memory pool, or holds it back until this node knows
+@@ -1182,6 +1186,7 @@ mod tests {
+         ledger::{committee::test_helpers::sample_committee, test_helpers::sample_execution_transaction_with_fee},
+         prelude::{MainnetV0, TestRng},
+     };
++    use std::time::Duration;
+ 
+     type CurrentNetwork = MainnetV0;
+ 
+@@ -1427,7 +1432,65 @@ mod tests {
+         }
+         ledger.advance_height();
+         assert_eq!(consensus.take_awaited_transactions(10).len(), MAX_DEPLOYMENTS_PER_INTERVAL);
++        {
++            let awaiting = consensus.awaiting_state_root.lock();
++            assert_eq!((awaiting.entries.len(), awaiting.resolved.len(), awaiting.num_entries), (0, 1, 1));
++        }
++        // The next pass takes the remaining deployment without waiting for another block.
++        assert_eq!(consensus.take_awaited_transactions(10).len(), 1);
+         let awaiting = consensus.awaiting_state_root.lock();
+-        assert_eq!((awaiting.entries.len(), awaiting.resolved.len(), awaiting.num_entries), (0, 1, 1));
++        assert_eq!((awaiting.resolved.len(), awaiting.num_entries, awaiting.num_bytes), (0, 0, 0));
++    }
++
++    #[tokio::test]
++    async fn a_held_back_transaction_whose_root_is_known_is_taken_without_waiting_for_a_block() {
++        let mut rng = TestRng::default();
++        let waiting = sample_execution_transaction(&mut rng);
++        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let ledger =
++            Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
++        let consensus = sample_consensus(ledger.clone(), &mut rng).await;
++
++        consensus.admit_unconfirmed_transaction(waiting.clone(), noop()).await.unwrap();
++        ledger.learn_state_root(&state_root);
++        ledger.advance_height();
++        // This pass finds the root, but there is no room.
++        assert!(consensus.take_awaited_transactions(0).is_empty());
++        // A later pass at the same height takes the transaction.
++        let ready = consensus.take_awaited_transactions(10);
++        assert_eq!(ready.len(), 1);
++        assert_eq!(ready[0].transaction.id(), waiting.id());
++    }
++
++    #[tokio::test]
++    async fn a_caller_cancelled_during_the_fee_check_does_not_lose_the_transaction() {
++        let mut rng = TestRng::default();
++        let transaction = sample_execution_transaction(&mut rng);
++        let consensus = sample_consensus(Arc::new(MockLedgerService::new(sample_committee(&mut rng))), &mut rng).await;
++
++        // Hold every fee check slot, so that the admission waits in the fee check.
++        let slots = consensus.fee_check_slots.acquire_many(MAX_PARALLEL_FEE_CHECKS as u32).await.unwrap();
++        let caller = {
++            let (consensus, transaction) = (consensus.clone(), transaction.clone());
++            tokio::spawn(async move { consensus.add_unconfirmed_transaction(transaction, || {}).await })
++        };
++        wait_until(|| is_seen(&consensus, &transaction.id())).await;
++        caller.abort();
++        assert!(caller.await.unwrap_err().is_cancelled());
++        drop(slots);
++        // The admission finishes, and the transaction reaches the memory pool. The drain that follows panics,
++        // because the primary does not run in this test.
++        wait_until(|| consensus.contains_transaction(&transaction.id())).await;
++    }
++
++    /// Waits up to 10 s for the condition to hold.
++    async fn wait_until(condition: impl Fn() -> bool) {
++        tokio::time::timeout(Duration::from_secs(10), async {
++            while !condition() {
++                tokio::time::sleep(Duration::from_millis(10)).await;
++            }
++        })
++        .await
++        .unwrap();
+     }
+ }
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 3: `423a1167` (2026-12-03)
+**Commit Message**: fix(node): address checkpoint review feedback
+
+**File**: `node/src/checkpoints.rs` (modified, +29/-6)
 ```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "b87b4cc860ef934b26d930def49ef8b906dcda0e" #staging
-+rev = "ef177a792750a084894cc37f45904960a4b1af42" #staging
- #version = "=4.12.0"
- default-features = false
+@@ -62,8 +62,7 @@ pub(crate) fn spawn_auto_checkpoints<N: Network>(
+         loop {
+             tokio::time::sleep(Duration::from_millis(500)).await;
  
+-            // Skip if we've already created a checkpoint during this run, and the
+-            // number of blocks baked since then is lower than the configured threshold.
++            // Skip while fewer than CHECKPOINT_BLOCK_FREQUENCY blocks have passed since the last known checkpoint.
+             let current_height = ledger.vm().block_store().current_block_height();
+             if last_checkpoint_height.is_some_and(|checkpoint_height| {
+                 current_height.saturating_sub(checkpoint_height) < CHECKPOINT_BLOCK_FREQUENCY
+@@ -95,7 +94,7 @@ pub(crate) fn spawn_auto_checkpoints<N: Network>(
+                 Ok(true) => last_checkpoint_height = Some(current_height),
+                 Ok(false) => (),
+                 Err(error) => {
+-                    warn!("The automatic ledger checkpoint task failed: {error}");
++                    error!("Automatic ledger checkpoints stopped: {error}. No further checkpoints will be taken");
+                     return;
+                 }
+             }
+@@ -116,7 +115,6 @@ fn prune_auto_checkpoints(auto_checkpoint_path: &Path) {
+         }
+     };
+     for entry in checkpoint_dir {
+-        // Handle possible IO errors.
+         let entry = match entry {
+             Ok(entry) => entry,
+             Err(e) => {
+@@ -125,14 +123,15 @@ fn prune_auto_checkpoints(auto_checkpoint_path: &Path) {
+             }
+         };
+ 
+-        // Skip non-directories.
+         let path = entry.path();
+         if !path.is_dir() {
+             continue;
+         }
+ 
+         // Recognize checkpoints by the "checkpoint_height" name.
+-        let file_name = entry.file_name().into_string().unwrap(); // can't fail - we create Unicode filenames
++        let Ok(file_name) = entry.file_name().into_string() else {
++            continue;
++        };
+         let mut name_iter = file_name.split("_");
+         if name_iter.next() != Some("checkpoint") {
+             continue;
+@@ -181,4 +180,28 @@ mod tests {
+         let seeded_height = existing_startup_checkpoint_height(base_dir.path(), startup_height);
+         assert_eq!(seeded_height, None);
+     }
++
++    #[test]
++    fn pruning_skips_unrelated_directories_and_keeps_newest_checkpoints() {
++        #[cfg(target_os = "linux")]
++        use std::{ffi::OsString, os::unix::ffi::OsStringExt};
++
++        let base_dir = tempfile::tempdir().unwrap();
++        #[cfg(target_os = "linux")]
++        let unrelated_dir = base_dir.path().join(OsString::from_vec(vec![0xff]));
++        #[cfg(not(target_os = "linux"))]
++        let unrelated_dir = base_dir.path().join("unrelated");
++        fs::create_dir(&unrelated_dir).unwrap();
++        for height in 0..=super::MAX_AUTO_CHECKPOINTS {
++            fs::create_dir(base_dir.path().join(format!("checkpoint_{height}"))).unwrap();
++        }
++
++        super::prune_auto_checkpoints(base_dir.path());
++
++        assert!(unrelated_dir.is_dir());
++        assert!(!base_dir.path().join("checkpoint_0").exists());
++        for height in 1..=super::MAX_AUTO_CHECKPOINTS {
++            assert!(base_dir.path().join(format!("checkpoint_{height}")).is_dir());
++        }
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4848** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@6a3bd2cac (@aleo-labs-merge-bot[bot])
+- **PR #4847** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@b1d6c7433 (@aleo-labs-merge-bot[bot])
+- **PR #4844** (2026-12-03): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4842** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@ef177a792 (@aleo-labs-merge-bot[bot])
 - **PR #4841** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@b87b4cc86 (@aleo-labs-merge-bot[bot])
 - **PR #4840** (2026-12-02): Log the CUDA MSM cutoff at startup and reject an invalid value (@cbeck88)
-- **PR #4837** (2026-12-02): Bump snarkVM to aleo-labs-protocol/snarkVM@951965fc3 (@aleo-labs-merge-bot[bot])
-- **PR #4835** (2026-12-02): Log the MSM bucket cutoff at startup and refuse an invalid value (@cbeck88)
-- **PR #4831** (2026-12-02): Bump snarkVM to aleo-labs-protocol/snarkVM@6fd9b239f (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -2101,45 +2175,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. consensus: drain the memory pool only after a transaction enters it, and count p
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/consensus/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d142eb6f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3fc7b09`: consensus: drain the memory pool only after a transaction enters it, and count pool-full drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/consensus/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4
+        // Admit the transaction and, if it entered the queue, try to process the unconfirmed transactions in the
+        // memory pool. A task of its own does this, so that a caller that is cancelled cannot leave the transaction
+        // seen but not queued, or drop the transactions taken from the queue, or their callbacks.
+            match consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await? {
+                true => consensus.process_unconfirmed_transactions().await,
+                false => Ok(()),
+            }
+    /// its global state root (see [`Self::add_unconfirmed_transaction`]). Returns `true` if the transaction
+    /// entered the queue, and `false` if it was seen recently, was already queued, or is held back.
+    async fn admit_unconfirmed_transaction(
+        &self,
+        transaction: Transaction<N>,
+        on_verified: OnVerified,
+    ) -> Result<bool> {
+                return Ok(false);
+                {
+                    metrics::record_mempool_transaction(kind, "rejected_pool_full");
+                    metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
+                }
+                return Ok(false);
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906
+        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
+        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
+        // the transactions taken from the queue, or their callbacks.
+            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
+            consensus.process_unconfirmed_transactions().await
+    /// its global state root (see [`Self::add_unconfirmed_transaction`]).
+    async fn admit_unconfirmed_transaction(&self, transaction: Transaction<N>, on_verified: OnVerified) -> Result<()> {
+                return Ok(());
+                metrics::record_mempool_transaction(kind, "rejected_pool_full");
+                return Ok(());
+            insertion?;
+        Ok(())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d142eb6f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3fc7b09` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

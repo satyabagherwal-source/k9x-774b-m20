@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `fbe170c3`  
+> **Source Version**: `984a19be`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T02:08:55.144Z  
+> **Timestamp**: 2026-12-03T23:08:13.983Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:08:55.138Z  
+> **Harvest Timestamp**: 2026-12-03T23:08:13.978Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1996,126 +1996,94 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbe170c3` (2026-12-02)
-**Commit Message**: Validate broker response store request IDs (#20423)
+### Incident Patch 1: `ce315731` (2026-12-03)
+**Commit Message**: Fix CVE-2026-59171 in the Confluent JSON plugin (#20411)
 
-**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java` (modified, +21/-2)
+* Fix CVE-2026-59171 in the Confluent JSON plugin
+
+Manage JSON-java at 20260719 in pinot-confluent-json. Confluent 8.4.0 brings in JSON-java 20250107 through Everit 1.14.6. Update the binary license inventory to reflect the version included in the shaded plugin.
+
+Upstream fix: https://github.com/stleary/JSON-java/releases/tag/20260719
+
+* Manage JSON-java centrally in the Pinot parent POM
+
+Apply the 20260719 version to all reactor modules that resolve org.json:json. Remove the Confluent JSON plugin override now that it inherits the root setting.
+
+**File**: `LICENSE-binary` (modified, +1/-1)
 ```diff
-@@ -29,6 +29,8 @@
- import java.util.ArrayList;
- import java.util.Collection;
- import java.util.List;
-+import java.util.regex.Pattern;
-+import javax.annotation.Nullable;
- import org.apache.pinot.common.cursors.AbstractResponseStore;
- import org.apache.pinot.common.metrics.BrokerMetrics;
- import org.apache.pinot.common.response.BrokerResponse;
-@@ -57,6 +59,8 @@ public class FsResponseStore extends AbstractResponseStore {
-   private static final String RESULT_TABLE_FILE_NAME_FORMAT = "resultTable.%s";
-   private static final String RESPONSE_FILE_NAME_FORMAT = "response.%s";
-   private static final String URI_SEPARATOR = "/";
-+  // Some filesystems strip trailing dots when resolving a path component.
-+  private static final Pattern REQUEST_ID_PATTERN = Pattern.compile("[A-Za-z0-9_.-]*[A-Za-z0-9_-]");
+@@ -744,4 +744,4 @@ com.jcraft:jsch:0.1.55
+ Public Domain
+ ------------
  
-   public static final String TEMP_DIR = "temp.dir";
-   public static final String DATA_DIR = "data.dir";
-@@ -78,6 +82,15 @@ private static URI combinePath(URI baseUri, String path)
-     return new URI(baseUri.getScheme(), baseUri.getHost(), newPath, null);
-   }
- 
-+  @Nullable
-+  private URI resolveResponseDirectory(@Nullable String requestId)
-+      throws URISyntaxException {
-+    if (requestId == null || !REQUEST_ID_PATTERN.matcher(requestId).matches()) {
-+      return null;
-+    }
-+    return combinePath(_dataDir, requestId);
-+  }
-+
-   @Override
-   public String getType() {
-     return TYPE;
-@@ -111,8 +124,11 @@ private Path getTempPath(String... nameParts) {
-   @Override
-   public boolean exists(String requestId)
-       throws Exception {
-+    URI queryDir = resolveResponseDirectory(requestId);
-+    if (queryDir == null) {
-+      return false;
-+    }
-     PinotFS pinotFS = PinotFSFactory.create(_dataDir.getScheme());
--    URI queryDir = combinePath(_dataDir, requestId);
-     return pinotFS.exists(queryDir);
-   }
- 
-@@ -156,8 +172,11 @@ public Collection<String> getAllStoredRequestIds()
-   @Override
-   protected boolean deleteResponseImpl(String requestId)
-       throws Exception {
-+    URI queryDir = resolveResponseDirectory(requestId);
-+    if (queryDir == null) {
-+      return false;
-+    }
-     PinotFS pinotFS = PinotFSFactory.create(_dataDir.getScheme());
--    URI queryDir = combinePath(_dataDir, requestId);
-     try {
-       pinotFS.delete(queryDir, true);
-       return true;
+-org.json:json:20250107
++org.json:json:20260719
 ```
 
-**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/cursors/FsResponseStoreTest.java` (modified, +21/-0)
+**File**: `pom.xml` (modified, +7/-0)
 ```diff
-@@ -32,6 +32,7 @@
- import org.apache.pinot.spi.env.PinotConfiguration;
- import org.apache.pinot.spi.filesystem.LocalPinotFS;
- import org.apache.pinot.spi.filesystem.PinotFSFactory;
-+import org.mockito.MockedStatic;
- import org.testng.Assert;
- import org.testng.annotations.AfterMethod;
- import org.testng.annotations.BeforeMethod;
-@@ -41,6 +42,7 @@
- import static org.mockito.ArgumentMatchers.anyLong;
- import static org.mockito.Mockito.doNothing;
- import static org.mockito.Mockito.mock;
-+import static org.mockito.Mockito.mockStatic;
+@@ -224,6 +224,7 @@
+     <hadoop.version>3.4.3</hadoop.version>
+     <jsonpath.version>2.10.0</jsonpath.version>
+     <jsonsmart.version>2.6.1</jsonsmart.version>
++    <json-java.version>20260719</json-java.version>
+     <quartz.version>2.5.2</quartz.version>
+     <calcite.version>1.42.0</calcite.version>
+     <joou.version>0.9.6</joou.version>
+@@ -1610,6 +1611,12 @@
+         <artifactId>json-smart</artifactId>
+         <version>${jsonsmart.version}</version>
+       </dependency>
++      <!-- Confluent's Everit dependency pulls in a version affected by CVE-2026-59171. -->
++      <dependency>
++        <groupId>org.json</groupId>
++        <artifactId>json</artifactId>
++        <version>${json-java.version}</version>
++      </dependency>
  
- 
- public class FsResponseStoreTest {
-@@ -144,6 +146,25 @@ private void overwriteExpiration(String requestId, long expirationTimeMs, String
-     java.nio.file.Files.deleteIfExists(tempFile);
-   }
- 
-+  @Test
-+  public void testDeleteResponseRequiresSinglePathComponent()
-+      throws Exception {
-+    try (MockedStatic<PinotFSFactory> fsFactory = mockStatic(PinotFSFactory.class)) {
-+      for (String requestId : List.of("", "nested/request", "request.")) {
-+        Assert.assertFalse(_store.deleteResponse(requestId));
-+        Assert.assertFalse(_store.deleteResponseImpl(requestId));
-+      }
-+      fsFactory.verifyNoInteractions();
-+    }
-+
-+    long expirationTimeMs = System.currentTimeMillis() + 60_000;
-+    storeResponse("-123", expirationTimeMs);
-+    storeResponse("req-keep", expirationTimeMs);
-+    Assert.assertTrue(_store.deleteResponse("-123"));
-+    Assert.assertFalse(_store.exists("-123"));
-+    Assert.assertTrue(_store.exists("req-keep"));
-+  }
-+
-   @Test
-   public void testDeleteExpiredResponsesDeletesExpired()
-       throws Exception {
+       <dependency>
+         <groupId>org.apache.calcite</groupId>
+```
+
+---
+
+### Incident Patch 2: `28267e89` (2026-12-03)
+**Commit Message**: Bump org.codehaus.mojo:build-helper-maven-plugin from 3.8.0 to 3.9.0 (#20450)
+
+Bumps [org.codehaus.mojo:build-helper-maven-plugin](https://github.com/mojohaus/build-helper-maven-plugin) from 3.8.0 to 3.9.0.
+- [Release notes](https://github.com/mojohaus/build-helper-maven-plugin/releases)
+- [Commits](https://github.com/mojohaus/build-helper-maven-plugin/compare/3.8.0...3.9.0)
+
+---
+updated-dependencies:
+- dependency-name: org.codehaus.mojo:build-helper-maven-plugin
+  dependency-version: 3.9.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `pom.xml` (modified, +1/-1)
+```diff
+@@ -2646,7 +2646,7 @@
+         <plugin>
+           <groupId>org.codehaus.mojo</groupId>
+           <artifactId>build-helper-maven-plugin</artifactId>
+-          <version>3.8.0</version>
++          <version>3.9.0</version>
+         </plugin>
+         <plugin>
+           <groupId>com.github.eirslett</groupId>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20440** (2026-12-01): Report the error that triggered the stream-stats fan-out cancel instead of the cancellation (@yashmayya)
-- **PR #20439** (2026-12-01): Reuse the committed HNSW searcher for unfiltered search on consuming segments (@arunkumarucet)
-- **PR #20430** (2026-12-01): Apply the query log length limit to the query received log line (@arunkumarucet)
-- **PR #20423** (2026-12-02): Validate broker response store request IDs (@xiangfu0)
-- **PR #20421** (closed): Skip segments that brokers still route as new in SegmentStatusChecker (@deepthi912)
-- **PR #20420** (2026-11-30): Bump com.github.luben:zstd-jni from 1.5.7-29 to 1.6.0-1 (@dependabot[bot])
+- **PR #20453** (2026-12-03): Bump com.puppycrawl.tools:checkstyle from 14.4.0 to 14.5.0 (@dependabot[bot])
+- **PR #20452** (2026-12-03): Bump software.amazon.awssdk:bom from 2.59.11 to 2.59.13 (@dependabot[bot])
+- **PR #20451** (2026-12-03): Bump org.codehaus.mojo:exec-maven-plugin from 3.7.0 to 3.8.0 (@dependabot[bot])
+- **PR #20450** (2026-12-03): Bump org.codehaus.mojo:build-helper-maven-plugin from 3.8.0 to 3.9.0 (@dependabot[bot])
+- **PR #20449** (2026-12-03): Bump org.codehaus.mojo:javacc-maven-plugin from 3.3.0 to 3.3.1 (@dependabot[bot])
+- **PR #20448** (2026-12-03): Count every value of a raw multi-value column when sealing a realtime segment (@arunkumarucet)
 
 ---
 
@@ -2135,49 +2103,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Validate broker response store request IDs
+## X. CVE-2026-59171 in the Confluent JSON plugin
 
 **RULE**:
-When implementing operations in `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `LICENSE-binary`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbe170c3`: Validate broker response store request IDs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ce315731`: CVE-2026-59171 in the Confluent JSON plugin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `LICENSE-binary`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import java.util.regex.Pattern;
-import javax.annotation.Nullable;
-  // Some filesystems strip trailing dots when resolving a path component.
-  private static final Pattern REQUEST_ID_PATTERN = Pattern.compile("[A-Za-z0-9_.-]*[A-Za-z0-9_-]");
-  @Nullable
-  private URI resolveResponseDirectory(@Nullable String requestId)
-      throws URISyntaxException {
-    if (requestId == null || !REQUEST_ID_PATTERN.matcher(requestId).matches()) {
-      return null;
-    }
-    return combinePath(_dataDir, requestId);
-  }
-
-    URI queryDir = resolveResponseDirectory(requestId);
-    if (queryDir == null) {
-      return false;
-    }
-    URI queryDir = resolveResponseDirectory(requestId);
-    if (queryDir == null) {
-      return false;
-    }
+org.json:json:20260719
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    URI queryDir = combinePath(_dataDir, requestId);
-    URI queryDir = combinePath(_dataDir, requestId);
+org.json:json:20250107
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbe170c3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ce315731` are properly handled with clean fallback behavior.

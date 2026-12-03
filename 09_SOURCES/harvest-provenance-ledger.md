@@ -15889,3 +15889,6 @@ Every entry in this ledger must capture:
 | `learn-github-orf-gping` | `https://github.com/orf/gping` | `32c80e01` | Multi-dimensional audit evidence | 2026-12-03T22:58:05.147Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `6fd14f6d` | Multi-dimensional audit evidence | 2026-12-03T22:58:12.916Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `ed367d76` | Multi-dimensional audit evidence | 2026-12-03T22:58:17.823Z |
+| `learn-huggingface-liconstudio-minimax-h3-vbvr` | `https://huggingface.co/LiconStudio/Minimax-H3-VBVR` | `hf-liconst` | Multi-dimensional audit evidence | 2026-12-03T23:07:59.043Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `c7d53282` | Multi-dimensional audit evidence | 2026-12-03T23:08:13.465Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `984a19be` | Multi-dimensional audit evidence | 2026-12-03T23:08:15.401Z |

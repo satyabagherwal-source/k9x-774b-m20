@@ -15856,3 +15856,6 @@
 | `CYCLE-20261203-O89I` | `2026-12-03T22:58:05.142Z` | `orf/gping` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12119` | Yes (`dbba643f...`) |
 | `CYCLE-20261203-OE9A` | `2026-12-03T22:58:12.910Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12120` | Yes (`1b6cd76d...`) |
 | `CYCLE-20261203-OI1M` | `2026-12-03T22:58:17.818Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12121` | Yes (`7ad06689...`) |
+| `CYCLE-20261203-0YIM` | `2026-12-03T23:07:59.038Z` | `LiconStudio/Minimax-H3-VBVR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md` | Yes (`3a426f52...`) |
+| `CYCLE-20261203-19N7` | `2026-12-03T23:08:13.459Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12122` | Yes (`05f58935...`) |
+| `CYCLE-20261203-1B4Z` | `2026-12-03T23:08:15.395Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12123` | Yes (`094910b4...`) |
