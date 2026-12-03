@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T14:51:01.188Z",
+  "last_updated": "2026-12-03T15:00:55.920Z",
   "total_records": 3237,
   "domains": {
     "A": {
@@ -9007,8 +9007,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ffaa66a578d2ab6effadb364463c5fdbcdede741298b12a795081c1c5c681f02",
-      "created_at": "2026-12-03T14:51:01.188Z"
+      "content_hash": "36abc04d63824f7a762f47ede63a1b19caf9b0614d48722654e2cfb450bbe102",
+      "created_at": "2026-12-03T15:00:55.920Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -17381,8 +17381,8 @@
       "title": "Architecture Intelligence: jithin-sabu/purge-app Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jithin-sabu-purge-app-architecture-intelligence-jithin-sabu-purge-app-core-invar.md",
       "repository": "jithin-sabu/purge-app",
-      "content_hash": "4d0793db3b5bae8e451f0a55f474db9ca3f03928e07e88ff149a2a44887479d4",
-      "created_at": "2026-11-14T15:34:30.478Z"
+      "content_hash": "7d335aa44c8592685690376b86cb9307a05346397b81a264f2f46eb78cf1ffac",
+      "created_at": "2026-12-03T15:00:49.334Z"
     },
     "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-core-invariants",
@@ -17399,8 +17399,8 @@
       "title": "Architecture Intelligence: jithin-sabu-purge-app-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jithin-sabu-purge-app-learnings-architecture-intelligence-jithin-sabu-purge-app-.md",
       "repository": "jithin-sabu-purge-app-learnings",
-      "content_hash": "8cdd0315f2760fd3d4cf1949e3e042a9c35fda86065e31996c0fd4749d3ccbb8",
-      "created_at": "2026-11-14T15:34:47.621Z"
+      "content_hash": "f423658f535b3fce5e449e0733c8d40789dab65b9d7a7712fef00c7f292182e4",
+      "created_at": "2026-12-03T15:00:54.491Z"
     },
     "DOM-D-4EDAAC12": {
       "record_id": "DOM-D-4EDAAC12",
@@ -47331,8 +47331,8 @@
       "title": "Quality & Verification Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-rust-anything-quality-verification-intelligence-erkamyaman-rust-anyth.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "ae62bf204c87f2f9718cd7bdcc152f4a671bcd485c2eda4eb15c3538ee0bdca9",
-      "created_at": "2026-12-01T02:02:04.460Z"
+      "content_hash": "dbcf533105588c046ad5db2acdb49ccf7ea354f4d433fc59130ddcf6bc711e8f",
+      "created_at": "2026-12-03T15:00:43.005Z"
     },
     "DOM-F-1B31BB0E": {
       "record_id": "DOM-F-1B31BB0E",
@@ -47382,8 +47382,8 @@
       "title": "Quality & Verification Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-rust-anything-learnings-quality-verification-intelligence-erkamyaman-.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "f259479779e42814baec53542983476296ff93e8f83cb3df3d478d0485debf6f",
-      "created_at": "2026-12-01T02:02:13.222Z"
+      "content_hash": "93c20483838745691c01c63c253c0787eeb85570fed66502a9590bbd38681557",
+      "created_at": "2026-12-03T15:00:53.181Z"
     },
     "domain_intelligence-architecture-intelligence-svenstaro-miniserve-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-svenstaro-miniserve-core-invariants",

@@ -4,22 +4,22 @@
 {
   "source_repository": "erkamyaman/rust-anything",
   "source_url": "https://github.com/erkamyaman/rust-anything",
-  "source_version": "440f8535",
+  "source_version": "5d5d3fe5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T12:22:10.439Z",
+  "timestamp": "2026-12-03T15:00:42.731Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-rust-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `440f8535`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T12:22:10.439Z`  
+> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `5d5d3fe5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T15:00:42.731Z`  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `erkamyaman/rust-anything` (Commit: `440f8535`)
+- **Target Repository**: `erkamyaman/rust-anything` (Commit: `5d5d3fe5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,17 +28,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T12:22:08.153Z  
+> **Harvest Timestamp**: 2026-12-03T15:00:40.921Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `erkamyaman/rust-anything`
-- **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.
+- **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12914 stars
+- **Stars / Engagement**: 13373 stars
 
 ---
 
@@ -1951,501 +1951,8 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `456a93d9` (2026-12-02)
-**Commit Message**: fix(app): keep the recording lock out of git status (#1176)
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -53,6 +53,8 @@
-   unit imports (`pytest-cov`, `setuptools`, `wheel`, `coverage`, `tox`, `ruff`... from a dev
-   `requirements.txt`): the crate table marks the tooling row with `tooling = true`, and such a
-   dependency is still listed. jmespath.py went from five dependency decisions to one (#1136).
-+- `app record` keeps its lock under `rust/.app-record/`, ignored by Git. Recording a Node,
-+  Python or Go app no longer creates a top-level `target/` folder in the original (#1165).
- - `app record` on a lifted app rewrites `rust/app/tests/app_cases.rs` with the skips the new
-   recording needs: the list `app lift` chose stayed as it was, so cases recorded after the lift
-   that trycmd cannot check failed `cargo test` while `app replay` passed them (#1145).
-```
-
-**File**: `src/app.rs` (modified, +84/-1)
-```diff
-@@ -2367,9 +2367,15 @@ thread_local! {
- 
- impl AppRecordLock {
-     fn take(repo: &Path) -> Result<Self> {
--        let lock_dir = repo.join("target").join("rust-anything");
-+        // Keep one lock even when two recorders have different temporary directories.
-+        let lock_dir = repo.join("rust/.app-record");
-         std::fs::create_dir_all(&lock_dir)
-             .with_context(|| format!("creating {}", lock_dir.display()))?;
-+        ensure!(
-+            std::fs::symlink_metadata(&lock_dir)?.is_dir(),
-+            "{} must be a directory",
-+            lock_dir.display()
-+        );
-         let path = lock_dir.join("app-record.lock");
-         if APP_RECORD_HELD.with(|held| held.borrow().iter().any(|p| p == &path)) {
-             return Ok(Self(None));
-@@ -2392,9 +2398,50 @@ impl AppRecordLock {
-                 Err(std::fs::TryLockError::Error(e)) => return Err(e.into()),
-             }
-         }
-+        Self::ignore_files(&lock_dir.join(".gitignore"))?;
-         APP_RECORD_HELD.with(|held| held.borrow_mut().push(path.clone()));
-         Ok(Self(Some((file, path))))
-     }
-+
-+    // The recording lock serializes repairs if a previous write stopped halfway.
-+    fn ignore_files(path: &Path) -> Result<()> {
-+        // replace_bytes stages the repair beside .gitignore using its process ID and sequence.
-+        const RULES: &str =
-+            "/.gitignore\n/app-record.lock\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n";
-+        match std::fs::File::create_new(path) {
-+            Ok(mut file) => {
-+                return file
-+                    .write_all(RULES.as_bytes())
-+                    .with_context(|| format!("writing {}", path.display()));
-+            }
-+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {}
-+            Err(e) => return Err(e).with_context(|| format!("creating {}", path.display())),
-+        }
-+        ensure!(
-+            std::fs::symlink_metadata(path)?.is_file(),
-+            "{} must be a regular file",
-+            path.display()
-+        );
-+        let mut content = std::fs::read(path)?;
-+        let original_len = content.len();
-+        for rule in RULES.lines().map(str::as_bytes) {
-+            if content
-+                .split(|&b| b == b'\n')
-+                .any(|line| line.strip_suffix(b"\r").unwrap_or(line) == rule)
-+            {
-+                continue;
-+            }
-+            if !content.is_empty() && !content.ends_with(b"\n") {
-+                content.push(b'\n');
-+            }
-+            content.extend_from_slice(rule);
-+            content.push(b'\n');
-+        }
-+        if content.len() != original_len {
-+            crate::setup::replace_bytes(path, &content)?;
-+        }
-+        Ok(())
-+    }
- }
- 
- impl Drop for AppRecordLock {
-@@ -4201,6 +4248,42 @@ mod tests {
- 
-     use super::*;
- 
-+    #[test]
-+    fn recording_lock_repairs_missing_ignore_rules_on_retry() {
-+        let repo = temp_dir("record-lock-ignore").unwrap();
-+        let ignore = repo.join("rust/.app-record/.gitignore");
-+        let rules = b"/.gitignore\n/app-record.lock\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n";
-+        drop(AppRecordLock::take(&repo).unwrap());
-+        assert_eq!(std::fs::read(&ignore).unwrap(), rules);
-+        for (before, after) in [
-+            (&b""[..], &rules[..]),
-+            (b"/app-record.lock", b"/app-record.lock\n/.gitignore\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n"),
-+            (
-+                b"# mine\r\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\r\n/app-record.lock\r\n/.gitignore",
-+                b"# mine\r\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\r\n/app-record.lock\r\n/.gitignore",
-+            ),
-+        ] {
-+            std::fs::write(&ignore, before).unwrap();
-+            drop(AppRecordLock::take(&repo).unwrap());
-+            assert_eq!(std::fs::read(&ignore).unwrap(), after);
-+        }
-+        std::fs::remove_dir_all(repo).unwrap();
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn recording_lock_leaves_a_symlinked_ignore_file_alone() {
-+        let repo = temp_dir("record-lock-symlink").unwrap();
-+        let dir = repo.join("rust/.app-record");
-+        std::fs::create_dir_all(&dir).unwrap();
-+        let target = repo.join("custom");
-+        std::fs::write(&target, "custom\n").unwrap();
-+        std::os::unix::fs::symlink(&target, dir.join(".gitignore")).unwrap();
-+        assert!(AppRecordLock::take(&repo).is_err());
-+        assert_eq!(std::fs::read(&target).unwrap(), b"custom\n");
-+        std::fs::remove_dir_all(repo).unwrap();
-+    }
-+
-     #[test]
-     fn a_snapshot_that_cannot_be_put_in_place_keeps_the_last_one() {
-         let dir = temp_dir("snapshot-commit").unwrap();
-```
-
-**File**: `src/setup.rs` (modified, +6/-1)
-```diff
-@@ -302,8 +302,13 @@ pub(crate) fn write(path: &Path, text: &str) -> Result<()> {
- 
- /// [`write`] for bytes that need not be text.
- pub(crate) fn write_bytes(path: &Path, text: &[u8]) -> Result<()> {
-+    let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
-+    replace_bytes(&path, text)
-+}
-+
-+/// Atomically replace the directory entry without resolving a symlink at `path`.
-+pub(crate) fn replace_bytes(path: &Path, text: &[u8]) -> Result<()> {
-     static NEXT_TMP: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
--    let path = &std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
-     if let Some(dir) = path.parent() {
-         std::fs::create_dir_all(dir).with_context(|| format!("creating {}", dir.display()))?;
-     }
-```
-
-**File**: `tests/app_fresh.rs` (modified, +94/-31)
-```diff
-@@ -6,7 +6,6 @@
- mod common;
- 
- use std::path::{Path, PathBuf};
--#[cfg(unix)]
- use std::process::Command;
- 
- use rust_anything::app::{self, RecordOptions, ReplayOptions};
-@@ -271,6 +270,7 @@ fn concurrent_fresh_records_of_one_repo_succeed_and_leave_no_pending_folder() {
-     std::fs::write(
-         repo.join("tool.mjs"),
-         "import fs from 'node:fs';\n\
-+         fs.appendFileSync(new URL('runs.txt', import.meta.url), process.ppid + '\\n');\n\
-          const text = fs.readFileSync('config.txt', 'utf8');\n\
-          setTimeout(() => {\n\
-            fs.writeFileSync('out.txt', text);\n\
-@@ -284,38 +284,101 @@ fn concurrent_fresh_records_of_one_repo_succeed_and_leave_no_pending_folder() {
-     )
-     .unwrap();
- 
--    let run_once = |r: PathBuf| {
--        let inputs = r.join("inputs.jsonl");
--        app::record(&RecordOptions {
--            repo: &r,
--            run: &["node".to_string(), "tool.mjs".to_string()],
--            inputs: Some(&inputs),
--            normalize: &[],
--            name: Some("tool"),
--            traps: false,
--            timeout_secs: None,
--            http: None,
--            server_args: None,
--            fresh: Some(&["fixtures/project/".to_string()]),
--            pace_ms: None,
--            port: None,
--            float_tolerance: None,
--            float_files: &[],
--            effects: None,
--            ready_secs: None,
--            ready_request: None,
--            sandbox: false,
--        })
-+    let start = |path: &Path, temp: &str| {
-+        let temp = repo.join(temp);
-+        std::fs::create_dir(&temp).unwrap();
-+        common::cli()
-+            .args(["app", "record"])
-+            .arg(path)
-+            .args([
-+                "--no-traps",
-+                "--fresh",
-+                "fixtures/project/",
-+                "--name",
-+                "tool",
-+                "--inputs",
-+            ])
-+            .arg(repo.join("inputs.jsonl"))
-+            .args(["--json", "--", "node", "tool.mjs"])
-+            .env("TMPDIR", &temp)
-+            .env("TMP", &temp)
-+            .env("TEMP", &temp)
-+            .stdout(std::process::Stdio::piped())
-+            .stderr(std::process::Stdio::piped())
-+            .spawn()
-+            .unwrap()
-     };
- 
--    let r1 = repo.clone();
--    let r2 = repo.clone();
--    let t1 = std::thread::spawn(move || run_once(r1));
--    let t2 = std::thread::spawn(move || run_once(r2));
--    let out1 = t1.join().unwrap().unwrap();
--    let out2 = t2.join().unwrap().unwrap();
--    assert_eq!(out1.cases, 1, "{out1:?}");
--    assert_eq!(out2.cases, 1, "{out2:?}");
-+    let lock_dir = repo.join("rust/.app-record");
-+    std::fs::create_dir_all(&lock_dir).unwrap();
-+    let ignore = lock_dir.join(".gitignore");
-+    // A previous recorder stopped halfway through the second rule. Keep custom rules,
-+    // including bytes which need not be UTF-8, and recognize an existing CRLF rule.
-+    let partial = b"/cache-\xff\r\n/.gitignore\r\n/app-rec";
-+    std::fs::write(&ignore, partial).unwrap();
-+    std::fs::write(lock_dir.join(".gitignore.rust-anything.321.0.tmp"), partial).unwrap();
-+    std::fs::write(
-+        lock_dir.join(".gitignore.rust-anything.user.notes.tmp"),
-+        "user notes",
-+    )
-+    .unwrap();
-+    let first = start(&repo, "tmp1");
-+    let second = start(&repo.join("fixtures/.."), "tmp2");
-+    for child in [first, second] {
-+        let output = child.wait_with_output().unwrap();
-+        assert!(
-+            output.status.success(),
-+            "{}",
-+            String::from_utf8_lossy(&output.stderr)
-+        );
-+        let outcome: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-+        assert_eq!(outcome["cases"], 1, "{outcome}");
-+    }
-+    let log = std::fs::read_to_string(repo.join("runs.txt")).unwrap();
-+    let runs: Vec<_> = log.lines().collect();
-+    assert_eq!(runs.len(), 4, "{runs:?}");
-+    assert_eq!(runs[0], runs[1], "recordings overlapped: {runs:?}");
-+    assert_eq!(runs[2], runs[3], "recordings overlapped: {runs:?}");
-+    assert!(!repo.join("target").exists(), "record created target/");
-+    assert_eq!(
-+        std::fs::read(&ignore).unwrap(),
-+        [
-+            partial.as_slice(),
-+            b"\n/app-record.lock\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n"
-+        ]
-+        .concat()
-+    );
-+    if common::have("git") {
-+        let git = |args: &[&str]| {
-+            let out = Command::new("git")
-+                .current_dir(&repo)
-+                .args(args)
-+                .output()
-+                .unwrap();
-+            assert!(
-+                out.status.success(),
-+                "{}",
-+                String::from_utf8_lossy(&out.stderr)
-+            );
-+            String::from_utf8(out.stdout).unwrap()
-+        };
-+        git(&["init", "-q"]);
-+        let visible = git(&[
-+            "ls-files",
-+            "--others",
-+            "--exclude-per-directory=.gitignore",
-+            "--",
-+            "rust",
-+       
-```
-
----
-
-### Incident Patch 2: `440f8535` (2026-12-02)
-**Commit Message**: fix(cli): limit --lang in profile/go help and use caller name in errors (#1216)
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -2,6 +2,9 @@
- 
- ## Unreleased
- 
-+- `profile --help` and `go --help` list only the languages they run (`ts`, `python`, `go`, `java`,
-+  `ruby`) for `--lang`, not all eleven. `--lang php` and the other five still stop with the profiler
-+  to use instead, and `go` names itself in that message, not `profile` (#1216 by @bala-zx).
- - The MCP `prompts/list` description of `port_unit`'s `language` argument now names every
-   language file the skill ships (Swift was missing), and `prompts/get` with a misspelled prompt
-   name says so and lists the two prompts, instead of reporting a missing `path` argument first
-```
-
-**File**: `src/go.rs` (modified, +1/-1)
-```diff
-@@ -387,7 +387,7 @@ pub fn go(opts: &Options) -> Result<Outcome> {
-     let lang = opts.lang.unwrap_or_else(|| Lang::detect(&root));
-     let mut steps = Vec::new();
- 
--    let report = crate::profile::profile(&root, opts.command, Some(lang))?;
-+    let report = crate::profile::profile_for("go", &root, opts.command, Some(lang))?;
-     let pick = pick(&report, opts.function)?;
-     say(
-         &mut steps,
-```
-
-**File**: `src/main.rs` (modified, +6/-4)
-```diff
-@@ -327,8 +327,9 @@ enum Cmd {
-         /// Print the machine-readable report as JSON.
-         #[arg(long)]
-         json: bool,
--        /// Source language; detected from the repository when omitted.
--        #[arg(long, value_enum)]
-+        /// Source language: ts, python, go, java or ruby; detected from the repository when
-+        /// omitted. Any other language stops with the profiler to use instead.
-+        #[arg(long, value_enum, hide_possible_values = true)]
-         lang: Option<rust_anything::lang::Lang>,
-         /// The workload, after `--`.
-         #[arg(last = true, required = true)]
-@@ -351,8 +352,9 @@ enum Cmd {
-         /// Port this function instead of the profile's pick.
-         #[arg(long)]
-         function: Option<String>,
--        /// Source language; detected from the repository when omitted.
--        #[arg(long, value_enum)]
-+        /// Source language: ts, python, go, java or ruby; detected from the repository when
-+        /// omitted. Any other language stops with the profiler to use instead.
-+        #[arg(long, value_enum, hide_possible_values = true)]
-         lang: Option<rust_anything::lang::Lang>,
-         /// Generated cases per function, on top of the calls the workload makes.
-         #[arg(long, default_value_t = 200)]
-```
-
-**File**: `src/profile.rs` (modified, +17/-8)
-```diff
-@@ -356,12 +356,21 @@ struct Acc {
- type Key = (String, String, u32);
- 
- pub fn profile(root: &Path, command: &[String], lang: Option<Lang>) -> Result<Report> {
-+    profile_for("profile", root, command, lang)
-+}
-+
-+pub fn profile_for(
-+    caller: &str,
-+    root: &Path,
-+    command: &[String],
-+    lang: Option<Lang>,
-+) -> Result<Report> {
-     if command.is_empty() {
-         bail!(
--            "give the workload to run after `--`, e.g. `rust-anything profile . -- node bench.mjs`"
-+            "give the workload to run after `--`, e.g. `rust-anything {caller} . -- node bench.mjs`"
-         );
-     }
--    let root = crate::walk::resolve_workload_root(root, "profile")?;
-+    let root = crate::walk::resolve_workload_root(root, caller)?;
-     let lang = lang.unwrap_or_else(|| Lang::detect(&root));
-     let work = work_dir()?;
-     let no_waits = |(functions, total_ms)| (functions, 0.0, total_ms);
-@@ -371,31 +380,31 @@ pub fn profile(root: &Path, command: &[String], lang: Option<Lang>) -> Result<Re
-         Lang::Go => no_waits(go(&root, command, work.path())?),
-         Lang::Java => no_waits(java(&root, command, work.path())?),
-         Lang::Kotlin => bail!(
--            "`profile` does not run Kotlin workloads yet; use JFR (`jfr print --stack-depth 256`) \
-+            "`{caller}` does not run Kotlin workloads yet; use JFR (`jfr print --stack-depth 256`) \
-              and port the hot loops it shows"
-         ),
-         Lang::Ruby => no_waits(ruby(&root, command, work.path())?),
-         Lang::C => bail!(
--            "`profile` runs TS/JS, Python, Go, Java and Ruby workloads; for C, use `perf record -g` \
-+            "`{caller}` runs TS/JS, Python, Go, Java and Ruby workloads; for C, use `perf record -g` \
-              and port the hot loops it shows"
-         ),
-         Lang::Php => bail!(
--            "`profile` does not run PHP workloads yet; use SPX or Xdebug's profiler and port the \
-+            "`{caller}` does not run PHP workloads yet; use SPX or Xdebug's profiler and port the \
-              hot loops it shows"
-         ),
-         Lang::Csharp => bail!(
--            "`profile` does not run C# workloads yet; use `dotnet-trace` or your IDE's profiler and \
-+            "`{caller}` does not run C# workloads yet; use `dotnet-trace` or your IDE's profiler and \
-              port the hot loops it shows"
-         ),
-         Lang::Powershell => bail!(
--            "`profile` does not run PowerShell workloads yet. Time one `pwsh` start first \
-+            "`{caller}` does not run PowerShell workloads yet. Time one `pwsh` start first \
-              (`Measure-Command {{ pwsh -NoProfile -c 1 }}`): when a tool starts a shell per \
-              command, start-up is the slow part and no port fixes it; keep one shell open. For a \
-              script whose own logic is slow, time its functions with `Measure-Command` and port \
-              those"
-         ),
-         Lang::Swift => bail!(
--            "`profile` does not run Swift workloads yet; use Instruments' Time Profiler (or \
-+            "`{caller}` does not run Swift workloads yet; use Instruments' Time Profiler (or \
-              `perf record -g` on Linux) and port the hot functions it shows"
-         ),
-     };
-```
-
-**File**: `tests/profile.rs` (modified, +67/-0)
-```diff
-@@ -328,3 +328,70 @@ public class Main {
-             )
-         });
- }
-+
-+#[test]
-+fn profile_and_go_help_only_list_the_five_profiled_languages() {
-+    let bin = env!("CARGO_BIN_EXE_rust-anything");
-+    for sub in ["profile", "go"] {
-+        let out = std::process::Command::new(bin)
-+            .args([sub, "--help"])
-+            .output()
-+            .unwrap();
-+        assert!(out.status.success(), "{sub} --help failed");
-+        let stdout = String::from_utf8_lossy(&out.stdout);
-+        for lang in ["ts", "python", "go", "java", "ruby"] {
-+            assert!(
-+                stdout.contains(lang),
-+                "{sub} --help missing `{lang}`:\n{stdout}"
-+            );
-+        }
-+        for lang in ["csharp", "php", "kotlin", "powershell", "swift"] {
-+            assert!(
-+                !stdout.contains(lang),
-+                "{sub} --help should not list `{lang}`:\n{stdout}"
-+            );
-+        }
-+    }
-+}
-+
-+#[test]
-+fn go_names_itself_when_the_language_is_not_profiled() {
-+    let tmp = TempDir::new("go-unsupported-swift");
-+    std::fs::write(
-+        tmp.path().join("Package.swift"),
-+        "// swift-tools-version:5.9\n",
-+    )
-+    .unwrap();
-+    std::fs::write(tmp.path().join("main.swift"), "print(1)\n").unwrap();
-+
-+    let out = std::process::Command::new(env!("CARGO_BIN_EXE_rust-anything"))
-+        .args(["go", "--root"])
-+        .arg(tmp.path())
-+        .args(["--", "swift", "main.swift"])
-+        .output()
-+        .unwrap();
-+    assert!(!out.status.success());
-+    let stderr = String::from_utf8_lossy(&out.stderr);
-+    assert!(
-+        stderr.contains("`go` does not run Swift workloads yet"),
-+        "{stderr}"
-+    );
-+    assert!(!stderr.contains("`profile` does not run"), "{stderr}");
-+}
-+
-+#[test]
-+fn profile_lang_php_still_names_the_profiler_to_use() {
-+    let tmp = TempDir::new("profile-lang-php");
-+    let out = Command::new(env!("CARGO_BIN_EXE_rust-anything"))
-+        .arg("profile")
-+        .arg(tmp.path())
-+        .args(["--lang", "php", "--", "php", "x.php"])
-+        .output()
-+        .unwrap();
-+    assert!(!out.status.success());
-+    let stderr = String::from_utf8_lossy(&out.stderr);
-+    assert!(
-+        stderr.contains("`profile` does not run PHP workloads yet; use SPX"),
-+        "{stderr}"
-+    );
-+}
-```
-
----
-
-### Incident Patch 3: `7a48b30c` (2026-12-02)
-**Commit Message**: fix(mcp): answer initialize with a supported protocolVersion (#1215)
+### Incident Patch 1: `51cf8a46` (2026-12-02)
+**Commit Message**: fix(fuzz): fail an empty generator with command and seed (#1204) (#1218)
 
 **File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
@@ -2453,71 +1960,506 @@ Observed empirical fixes and code patches:
  
  ## Unreleased
  
-+- The MCP server's `initialize` answers with the client's `protocolVersion` only when it speaks
-+  it (`2025-06-18`, `2025-03-26` or `2024-11-05`), and with `2025-06-18` otherwise. Before, it
-+  echoed any string, so a client asking for `1999-01-01` or a newer revision was told the server
-+  spoke it (#1215 by @brixtonpham).
- - `rust-anything obligations <repo>` lists what the original offers (exports, commands, flags,
-   routes, environment variables, error paths) and the places it could not enumerate, and writes
-   `rust/OBLIGATIONS.json` with `--write`. `--evidence` links each item to the recorded cases that
++- `fuzz --generator` fails, naming the command and the seed, when the generator prints no input
++  in a round. Before, a generator that exited 0 with no output was reported as "No fresh cases:
++  every case it generated is already in the recording" and the run passed; with `--time` it ran
++  the empty generator again every round (#1218 by @P-r-e-m-i-u-m).
+ - The site's CLI reference is regenerated for 5.1.0: it was missing 13 options (`gate`'s
+   `--held-out-cases`, `--held-out-seed`, `--accept-known-diffs`, `--accept-smaller-recording`,
+   `--accept-dropped` and `--json-events`, `record`'s `--allow-dropped`, `--allow-large-tolerance`
 ```
 
-**File**: `src/mcp.rs` (modified, +23/-1)
+**File**: `src/fuzz.rs` (modified, +6/-2)
 ```diff
-@@ -24,6 +24,7 @@ use serde_json::{Value, json};
- use crate::{analyze, app, bridge, front_door, gate, harness, lift, obligations, shadow};
+@@ -678,9 +678,13 @@ fn from_generator(
+     }
+     let text = std::fs::read_to_string(&out_path)
+         .with_context(|| format!("the generator `{command}` printed text that is not UTF-8"))?;
+-    harness::parse_inputs(record_opts, manifest, &text, |n| {
++    let inputs = harness::parse_inputs(record_opts, manifest, &text, |n| {
+         format!("line {n} of the generator `{command}` (seed {seed})")
+-    })
++    })?;
++    if inputs.is_empty() {
++        bail!("the generator `{command}` printed no inputs with seed {seed}");
++    }
++    Ok(inputs)
+ }
  
- const PROTOCOL_VERSION: &str = "2025-06-18";
-+const SUPPORTED_PROTOCOL_VERSIONS: &[&str] = &[PROTOCOL_VERSION, "2025-03-26", "2024-11-05"];
+ /// Why `gate` does not run the held-out check for this unit, `None` when it does. `fuzz` drives
+```
+
+**File**: `tests/fuzz.rs` (modified, +37/-0)
+```diff
+@@ -1305,3 +1305,40 @@ fn a_bad_generator_line_or_exit_fails_fuzz_with_the_line_and_leaves_the_recordin
  
- pub fn serve() -> Result<()> {
-     serve_io(std::io::stdin().lock(), std::io::stdout())
-@@ -342,7 +343,10 @@ pub fn handle(request: &Value) -> Option<Value> {
-     let id = id?;
-     let result = match method {
-         "initialize" => json!({
--            "protocolVersion": request["params"]["protocolVersion"].as_str().unwrap_or(PROTOCOL_VERSION),
-+            "protocolVersion": request["params"]["protocolVersion"]
-+                .as_str()
-+                .filter(|v| SUPPORTED_PROTOCOL_VERSIONS.contains(v))
-+                .unwrap_or(PROTOCOL_VERSION),
-             "capabilities": {
-                 "tools": {},
-                 "prompts": {},
-@@ -2494,6 +2498,24 @@ mod tests {
-         assert_eq!(unknown["error"]["code"], -32601);
+     std::fs::remove_dir_all(&repo).unwrap();
+ }
++
++#[test]
++fn a_generator_that_prints_nothing_fails_with_the_command_and_seed() {
++    if !common::have("node") {
++        return;
++    }
++    let (repo, dir) = bridged(
++        "fuzz-generator-empty",
++        "tag.ts",
++        TAG_SOURCE,
++        "pub fn tag(s: String) -> Result<f64, String> {\n    \
++         Ok(s.encode_utf16().count() as f64)\n}\n",
++    );
++    record(&dir, 2);
++    harness::build(&dir).unwrap();
++    let before = std::fs::read_to_string(dir.join(harness::CASES)).unwrap();
++    let path = repo.join("gen.mjs");
++    std::fs::write(&path, "// prints nothing\n").unwrap();
++    let command = format!("node '{}'", path.display());
++    let out = common::cli()
++        .args(["fuzz", "--seed", "1", "--generator"])
++        .arg(&command)
++        .arg(&dir)
++        .output()
++        .unwrap();
++    let stderr = String::from_utf8_lossy(&out.stderr).into_owned();
++    assert_eq!(out.status.code(), Some(2), "an error, not a pass: {stderr}");
++    assert!(stderr.contains("printed no inputs"), "{stderr}");
++    assert!(stderr.contains(&command), "{stderr}");
++    assert!(stderr.contains("seed 1"), "{stderr}");
++    assert_eq!(
++        std::fs::read_to_string(dir.join(harness::CASES)).unwrap(),
++        before
++    );
++
++    std::fs::remove_dir_all(&repo).unwrap();
++}
+```
+
+---
+
+### Incident Patch 2: `5d5d3fe5` (2026-12-02)
+**Commit Message**: fix(directory): ship the Claude directory skill without the local MCP server
+
+The directory refuses a plugin whose text tells Claude to add a local MCP
+server unless it comes from a Verified organization. The directory copy of
+the skill now uses the CLI only, and tests/plugin.rs keeps it equal to the
+main skill apart from that paragraph.
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -2,6 +2,10 @@
+ 
+ ## Unreleased
+ 
++- The Claude directory copy of the plugin (`directory/`) no longer tells Claude to add the local MCP
++  server (`rust-anything mcp`, `rust-anything setup`), which the directory refuses for plugins
++  that are not from a Verified organization. It uses the CLI only; the plugin in `plugin/` keeps
++  the MCP server. A test keeps the two skills the same apart from that paragraph.
+ - `book/`: *Rust for Everyone*, a free beginner Rust book, as Markdown in 15 languages (English and 14 draft
+   translations), licensed CC BY 4.0. It is not part of the crate or the npm package (`exclude` in `Cargo.toml`).
+ - `app record --normalize name=regex` refuses, before it runs the app, a pattern that matches the
+```
+
+**File**: `directory/.claude-plugin/plugin.json` (modified, +0/-1)
+```diff
+@@ -14,7 +14,6 @@
+     "rust",
+     "performance",
+     "migration",
+-    "mcp",
+     "ffi"
+   ],
+   "documentationUrl": "https://github.com/erkamyaman/rust-anything#readme",
+```
+
+**File**: `directory/skills/rust-anything/SKILL.md` (modified, +7/-12)
+```diff
+@@ -1,6 +1,6 @@
+ ---
+ name: rust-anything
+-description: Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rust, or to build a new command-line tool in Rust.
++description: Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rust, or to build a new command-line tool in Rust.
+ ---
+ 
+ # Migration to Rust with rust-anything
+@@ -30,17 +30,12 @@ Rust, and the traps that made recorded cases differ.
+ [csharp.md](languages/csharp.md), [powershell.md](languages/powershell.md),
+ [swift.md](languages/swift.md).
+ 
+-Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,
+-`profile`, `analyze`, `bridge`, `refresh`, `record`, `build`, `diff`, `bench`, `shadow`, `gate`,
+-`enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and
+-`obligations_fallbacks` (the first two only read; the third writes only with `write` or `inputs`;
+-none waives, attests or binds: those are the user's decisions and have no tool, see "Rules" in
+-[whole-app.md](whole-app.md)), and for a new app `new` and `spec_check`.
+-If the MCP tools are not available, use the CLI; if `rust-anything` is not installed, ask the user
+-to install it (`cargo install rust-anything`) and run
+-`rust-anything setup`, then restart the agent. When a step fails because a runtime, the agent
+-setup or the MCP server is missing or out of date, run `rust-anything doctor`: it checks each one
+-and prints the command that fixes it.
++Tools: the `rust-anything` CLI (`rust-anything --help` lists every command). `obligations waive`,
++`obligations attest` and rust/obligations-bindings.toml hold the user's decisions: do not run or
++write them yourself, see "Rules" in [whole-app.md](whole-app.md). If `rust-anything` is not
++installed, ask the user to install it (`cargo install rust-anything`). When a step fails because a
++runtime is missing or out of date, run `rust-anything doctor`: it checks each one and prints the
++command that fixes it.
+ 
+ ## Only the slow part: `go`
+ 
+```
+
+**File**: `tests/plugin.rs` (modified, +50/-1)
+```diff
+@@ -21,16 +21,65 @@ fn the_plugin_ships_the_same_skill_and_mcp_server() {
+     }
+     for dir in ["plugin", "directory"] {
+         for file in &files {
++            let source = read(&format!("skills/rust-anything/{file}"));
++            let expected = if dir == "directory" && file == "SKILL.md" {
++                directory_skill(&source)
++            } else {
++                source
++            };
+             assert_eq!(
+                 read(&format!("{dir}/skills/rust-anything/{file}")),
+-                read(&format!("skills/rust-anything/{file}")),
++                expected,
+                 "{dir}/skills/rust-anything/{file} differs from skills/rust-anything/{file}"
+             );
+         }
+     }
+     assert_eq!(read("plugin/.mcp.json"), read(".mcp.json"));
+ }
+ 
++const DIRECTORY_TOOLS: &str = "Tools: the `rust-anything` CLI (`rust-anything --help` lists every command). `obligations waive`,
++`obligations attest` and rust/obligations-bindings.toml hold the user's decisions: do not run or
++write them yourself, see \"Rules\" in [whole-app.md](whole-app.md). If `rust-anything` is not
++installed, ask the user to install it (`cargo install rust-anything`). When a step fails because a
++runtime is missing or out of date, run `rust-anything doctor`: it checks each one and prints the
++command that fixes it.";
++
++fn directory_skill(source: &str) -> String {
++    let start = source
++        .find("Tools: the `rust-anything` CLI, or")
++        .expect("the skill's Tools paragraph moved: update directory_skill");
++    let end_marker = "prints the command that fixes it.";
++    let end = start
++        + source[start..]
++            .find(end_marker)
++            .expect("the skill's Tools paragraph moved: update directory_skill")
++        + end_marker.len();
++    let skill = format!("{}{DIRECTORY_TOOLS}{}", &source[..start], &source[end..]);
++    assert!(
++        skill.contains("rust-anything CLI or MCP tools,"),
++        "the skill description moved: update directory_skill"
++    );
++    skill.replacen("rust-anything CLI or MCP tools,", "rust-anything CLI,", 1)
++}
++
++#[test]
++fn the_directory_skill_never_asks_for_the_mcp_server() {
++    let skill = read("directory/skills/rust-anything/SKILL.md");
++    for needle in [
++        "rust-anything mcp",
++        "rust-anything setup",
++        "MCP tools",
++        "MCP server",
++    ] {
++        assert!(!skill.contains(needle), "directory skill mentions {needle}");
++    }
++    let plugin = read("directory/.claude-plugin/plugin.json");
++    assert!(
++        !plugin.contains("mcp"),
++        "directory plugin.json mentions mcp"
++    );
++}
++
+ /// The help of a command of the binary, as a person reads it; `None` if it does not exist.
+ fn help(args: &[&str]) -> Option<String> {
+     let out = std::process::Command::new(env!("CARGO_BIN_EXE_rust-anything"))
+```
+
+---
+
+### Incident Patch 3: `5e354510` (2026-12-02)
+**Commit Message**: fix(gate): let a size decision with an ADR allow one unit a larger port (#1231)
+
+**File**: `CHANGELOG.md` (modified, +7/-0)
+```diff
+@@ -27,6 +27,13 @@
+   Windows. Before, they said no CI job installed them (#1209, #1219 by @Alkhanizi-hashem).
+ - The contributor guide lists every integration suite. A test checks the list for missing entries
+   (#1193, #1224 by @Plastic-time).
++- `gate`'s `size` check can allow one unit more than 3x the original's lines, with a reason a
++  reviewer reads: a `[[size]]` entry in `rust/obligations-decisions.toml` names the unit, a `max`
++  and an ADR in `rust/DECISIONS.md`. `gate` passes the port up to `max` times the original's
++  lines plus 50 and prints the ADR and the reason in the detail and a note; over that it still
++  fails. Before, a Python unit built on `BeautifulSoup(html, "html.parser")`, which no crate
++  reproduces, could only meet the cap by dropping behavior. The skill and TASK.md tell the agent
++  to ask the user instead of writing one (#1189 by @sungkilhan221).
+ 
+ ## 5.1.1 (2026-12-02)
+ 
+```
+
+**File**: `DECISIONS.md` (modified, +1/-0)
+```diff
+@@ -52,6 +52,7 @@ Choices made so far, with reasons. Each one can be revisited.
+ | L18 | `selftest` plants wrong ports against a small built-in original (TS/JS and Python) and requires the check meant to refuse each to do so. Behavior that is documented as not caught is a `known-gap` row: listed with its reason, with the mitigation the docs name checked (`fuzz` finds the difference, `gate` says a recording marked `legacy_recording` was not verified), and it fails the run only under `--strict`. A catch by a different check than the expected one is `unexpected`, which fails. | A catch is only worth something at the level where the refusal is claimed: a table of recorded results has to fail `literals`, not a build. Failing the default run on every limit the docs already name would make CI red for ever and teach people to ignore it; a gap that closes or a catch that is lost must still be noticed, which is what `unexpected` and `tests/selftest.rs` do. Rows that were open holes, not limits, were fixed in `gate` instead. |
+ | L19 | `gate`'s `spawns` check fails a port whose own Rust starts another program, unless the line is marked `// SPAWNS: <why>` and the original's source starts processes too. It matches patterns in the port's code (comments, strings and `#[cfg(test)]` left out), not what a dependency does. | The cheapest cheat that passes every recorded case is to run the original for each answer, and `diff` cannot see it. Ports of code that really runs programs exist, so the check has a way out, but a mark next to an original that starts nothing would be a free pass, so it is ignored there. A crate that starts the process for the port, or a library loaded by name, stays unseen: pattern matching is a guard against the lazy cheat, not a sandbox. |
+ | L20 | Child stdout/stderr capture is shutdown-aware on Unix: the pipe is put in non-blocking mode and polled with a self-pipe written on shutdown, through `rustix`. Windows keeps the blocking read loop, so a reader blocked there is let go only at its next read. The crate keeps `forbid(unsafe_code)`. | A blocking `read` cannot observe an atomic stop flag while a silent descendant holds the pipe open, so every cancelled MCP call could leak its reader thread and pipe. Waking it on Windows takes overlapped I/O through Win32, which needs `unsafe`; a reader left blocked there costs a thread, not a wrong verdict, since the command deadline still bounds the run. |
++| L21 | `gate`'s `size` check (3x the original's lines plus 50) can be raised for one unit by a `[[size]]` entry in `rust/obligations-decisions.toml` (`adr`, `date`, `reason`, `unit`, `max`), read with the same strict reader as `waive`: its ADR must be titled once in `rust/DECISIONS.md` and name the unit between backticks, and `max` must be above 3. A pass on it puts the ADR and the reason in the detail and a note above the checks; a port over `max` times the original's lines plus 50 still fails. No command writes it, and the skill and TASK.md forbid the porting agent to. | Some originals lean on a library no crate reproduces (`BeautifulSoup(html, "html.parser")` needs `html.parser` and bs4's tree builder rebuilt to give the same tree on malformed HTML), and TASK.md allows no new dependency, so the cap could only be met by dropping behavior (#1189). A lasting property of the unit belongs in a reviewed decision with its reason, not in a flag `go` would have to repeat, and `max` keeps it bounded. |
+ 
+ ## Learned from porting x18n's core
+ 
+```
+
+**File**: `directory/skills/rust-anything/SKILL.md` (modified, +4/-2)
+```diff
+@@ -252,7 +252,9 @@ fmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comm
+ reached by a recorded failing case (add one with `record --inputs` when gate names it), no
+ `unwrap`, `expect` or `panic!` in a function whose original returns an error (return `Err`; for a
+ state the original also treats as impossible, a `// INFALLIBLE: <why>` comment), the port at most
+-3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code), the
++3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code; if
++matching the original needs more, such as a parser no crate reproduces, tell the user instead of
++dropping behavior: only they can allow the unit more, with a `[[size]]` decision), the
+ module builds, every export present, every recorded case matches. A Rust panic never matches a
+ recorded error: return `Err` where the original throws. Gate also fails a port that writes
+ recorded results into its code, has fewer tests or assertions than at its last passing gate, or
+@@ -263,7 +265,7 @@ decides to use them, after reading what they cover: `--accept-known-diffs`,
+ `--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`
+ (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
+ `enable --force`. Do not
+-add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
++write a `[[size]]` decision, add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
+ `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
+ it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or
+ dropped inputs is a weaker pass: say so.
+```
+
+**File**: `docs/STATUS.md` (modified, +1/-0)
+```diff
+@@ -64,6 +64,7 @@ Details of every run: [real-world.md](real-world.md) (TS/JS) and
+ | Shared build cache, `clean` | Tested | one owner per package name and per-crate copies in `src/cache.rs`; two crates named alike built into one shared folder keep their own library in `tests/switch.rs`. Front doors keep their own `target/` |
+ | `map` | Tested | ports, upstream changes and `--crates` in `tests/port_map.rs` |
+ | `gate`'s cheat guard (`literals`, `tests`, edited `cases.jsonl`, `spawns`) | Tested; no real port has passed it (every real run predates 5.0.0) | a TS/JS stand-in crate in `tests/loop.rs` (three recorded outputs written into the port fail, `// recorded-literal:` lets them pass, a removed case fails while an appended one passes, a removed assertion fails) and literal scanning in `src/gate.rs`; `spawns` (a port starting a process, with and without a `// SPAWNS:` mark) by unit tests in `src/gate.rs` and by `selftest` on TS/JS and Python; not yet run on a real port |
++| `gate`'s `size` decisions (`[[size]]` in `rust/obligations-decisions.toml`) | Tested (unit tests only; no real port has used one) | `src/gate.rs`: a Python port at 12x fails without a decision, passes on one that allows 15x with the ADR and reason in the detail and a note naming the ADR, fails on one that allows 5.5x, and fails with the fault when the file is invalid; `src/obligations/standing/decisions.rs`: the last entry for a unit counts, and a missing unit, a `max` of 3 or less, or an ADR that does not name the unit is a fault |
+ | `selftest`: planted wrong ports and recording tampering against `diff` and `gate` | Tested (TS/JS, Python) | `tests/selftest.rs`, 2026-11-29, Linux x86_64 (4 cores): 28 rows across TS/JS and Python; after the recording, error-class, known-differences and `runtime` checks came in, 2026-11-29, macOS arm64 (Apple M4): 34 rows, 26 caught by the check meant to refuse them (`diff`, the wrong error type included; `gate`'s `literals` for a hard-coded table, marked or not, and for a port that includes `cases.jsonl`; `gate`'s `recording` for deleted cases, deleted `recorded-from.json` and a raised float tolerance; `gate`'s `accepted diffs` for added `known-diffs.jsonl` entries; `gate`'s `runtime` and `spawns` for a port that runs the original, marked or not), 6 documented gaps, both correct ports pass; with `gate`'s `held-out` check (fixed seed in `selftest`) running for Python PyO3 as well, 30 caught and 2 gaps, since it refuses the port that differs only outside the recording and the wrong port behind a legacy-marked recording in both languages; `--strict`, `--only`, an unknown id, a language without an original and a missing toolchain are tested too. The two recording rows and the shell-out row failed on the first run and are fixed in `gate`. Open gaps, named in `docs/how-it-works.md`: a port that prints passes `diff` and `gate`; a recording marked `"legacy_recording": true` is used unverified, with a note, though `gate`'s `held-out` still refuses a port that differs only outside it. Other languages have no built-in original and are listed as not run. Not run on Windows (CI runs it on Ubuntu and macOS, not on the Windows job) |
+ | Audit log (rust/audit.jsonl), `log` | Tested | `tests/audit.rs`: `enable` (`--force`, `--only`) and `disable` append one entry each and keep earlier lines byte for byte, a torn line is skipped and the next entry starts on its own line, `log` on a repository without a log writes nothing, `map` shows the last switch, the MCP `log` tool reads the same entries; gate entries (pass, then fail with the failed checks and case counts) in `tests/fuzz.rs`; `app wire` and `app lift` entries (refused lifts left out) in `tests/app.rs`'s lift runs. Not yet kept on a real port |
+ | JSON for tools: `schema`, `at`, `port` on every output; saved last gate and diff; `report.json`; `map` on/off; errors as JSON; `--version --json`; `gate --json-events` | Tested | `tests/json_output.rs`: `--version --json` lists every schema, `map` reports `enabled` before and after `enable --force` and `disable`, a new `port` after `port.rs` changes, and `gate`/`diff` failures under `--json` print the error JSON on stdout with code `not_bridged` while plain runs keep stdout empty; `tests/fuzz.rs`: the saved `last-gate.json` of a failing gate (failed checks, behavior numbers, the port version now, no absolute repository path); `tests/card.rs`: `report.json` with `language_id` and the port version; unit tests for the port version and macOS `/private` paths. `--json-events` and the saved `last-diff.json` checked by hand on a three-unit sample |
+```
+
+**File**: `docs/how-it-works.md` (modified, +28/-1)
+```diff
+@@ -39,7 +39,7 @@ analyze --whole-app ──> app record ──> app front-door ──> per unit:
+ | 3. Fuzz | `rust-anything fuzz <crate>` | Fresh inputs from a new seed (`--seed`, `--cases`, `--time`) through the original and Rust, including recorded JSON and base64 JSON string arguments with random inner values; reports what the recording missed, and `--keep` adds those cases to it; `--generator <command>` takes each round's inputs from your own program instead ([Fuzz with your own inputs](#fuzz-with-your-own-inputs)) |
+ | 3. Bench | `rust-anything bench <crate>` | Times the recorded cases on the original and on Rust, bridge included |
+ | 4. Shadow | `rust-anything shadow <crate>` | Drop-in that runs both, returns the original's result, reports mismatches; `RUST_ANYTHING_MODE=old\|shadow\|new`. Not for PHP, C#, PowerShell and Swift: `shadow` refuses them and says what to do instead |
+-| 5. Gate | `rust-anything gate <crate>` | fmt, clippy `-D warnings`, tests, `unsafe` audit, nothing unported, a recorded failing case for every error path of the original, no `unwrap`/`expect`/`panic!` where the original returns an error (unless marked `// INFALLIBLE: <why>`), build, API, behavior (no `known-diffs.jsonl` entry that no longer differs), held-out inputs (fresh ones from a new seed and recorded arguments with one change each, `--held-out-cases N`, `0` turns it off; see [What gate refuses to count](#what-gate-refuses-to-count)), a recording that is neither stale (the original or a file it imports changed since `record`) nor altered (a recorded case edited or removed; cases `fuzz --keep` appended are fine), nor missing its `recorded-from.json` (that fails closed), nor smaller than at the last passing gate, nor short of inputs `record` could not record, `accepted diffs` (known differences added since the last pass, or more than a tenth of the cases), `runtime` (the port runs, loads or links something outside itself), `spawns` (the port's own Rust starts another program), size (no more than 3x the original's lines plus 50), and the [cheat guard](#what-gate-refuses-to-count). It also reports coverage (how many of the original's lines the recorded cases ran, for TS/JS and Python), and only warns, without failing, about a missing or out-of-date `Cargo.lock` and about advisories from `cargo deny` or `cargo audit` when one is installed |
++| 5. Gate | `rust-anything gate <crate>` | fmt, clippy `-D warnings`, tests, `unsafe` audit, nothing unported, a recorded failing case for every error path of the original, no `unwrap`/`expect`/`panic!` where the original returns an error (unless marked `// INFALLIBLE: <why>`), build, API, behavior (no `known-diffs.jsonl` entry that no longer differs), held-out inputs (fresh ones from a new seed and recorded arguments with one change each, `--held-out-cases N`, `0` turns it off; see [What gate refuses to count](#what-gate-refuses-to-count)), a recording that is neither stale (the original or a file it imports changed since `record`) nor altered (a recorded case edited or removed; cases `fuzz --keep` appended are fine), nor missing its `recorded-from.json` (that fails closed), nor smaller than at the last passing gate, nor short of inputs `record` could not record, `accepted diffs` (known differences added since the last pass, or more than a tenth of the cases), `runtime` (the port runs, loads or links something outside itself), `spawns` (the port's own Rust starts another program), size (no more than 3x the original's lines plus 50, or the `max` a [size decision](#a-larger-port-by-decision) allows the unit), and the [cheat guard](#what-gate-refuses-to-count). It also reports coverage (how many of the original's lines the recorded cases ran, for TS/JS and Python), and only warns, without failing, about a missing or out-of-date `Cargo.lock` and about advisories from `cargo deny` or `cargo audit` when one is installed |
+ | Selftest | `rust-anything selftest` | Checks the checking: plants wrong ports and tampers with a recording of a tiny built-in original in a scratch folder, and requires `diff` or `gate` to refuse each one and to pass a correct port; prints each planted bug and whether it was caught ([Does the checking work?](#does-the-checking-work)) |
+ | 6. Switch | `rust-anything enable <crate>` / `disable <crate>` | Turns a gated TS/JS, Python or PowerShell port on for every caller, and off again byte for byte ([Switch a port on and off](#switch-a-port-on-and-off)) |
+ | 7. Report | `rust-anything report <crate>` | `report/REPORT.md` and `report/card.svg` for a pull request: recorded cases matched, speedup from `bench`, fallback rate, on or off, the machine and its cores |
+@@ -423,6 +423,33 @@ error is compared as its `Type: message` text.
+ | Past `enable`'s checks | `enable --force` | Printed and written to `rust/audit.jsonl` with each check it skipped |
+ | Few recorded cases | `go --min-cases N` (default 20 cases where the original did not throw) | A thin recording proves little |
+ | No held-o
+```
+
+**File**: `plugin/skills/rust-anything/SKILL.md` (modified, +4/-2)
+```diff
+@@ -252,7 +252,9 @@ fmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comm
+ reached by a recorded failing case (add one with `record --inputs` when gate names it), no
+ `unwrap`, `expect` or `panic!` in a function whose original returns an error (return `Err`; for a
+ state the original also treats as impossible, a `// INFALLIBLE: <why>` comment), the port at most
+-3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code), the
++3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code; if
++matching the original needs more, such as a parser no crate reproduces, tell the user instead of
++dropping behavior: only they can allow the unit more, with a `[[size]]` decision), the
+ module builds, every export present, every recorded case matches. A Rust panic never matches a
+ recorded error: return `Err` where the original throws. Gate also fails a port that writes
+ recorded results into its code, has fewer tests or assertions than at its last passing gate, or
+@@ -263,7 +265,7 @@ decides to use them, after reading what they cover: `--accept-known-diffs`,
+ `--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`
+ (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
+ `enable --force`. Do not
+-add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
++write a `[[size]]` decision, add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
+ `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
+ it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or
+ dropped inputs is a weaker pass: say so.
+```
+
+**File**: `skills/rust-anything/SKILL.md` (modified, +4/-2)
+```diff
+@@ -252,7 +252,9 @@ fmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comm
+ reached by a recorded failing case (add one with `record --inputs` when gate names it), no
+ `unwrap`, `expect` or `panic!` in a function whose original returns an error (return `Err`; for a
+ state the original also treats as impossible, a `// INFALLIBLE: <why>` comment), the port at most
+-3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code), the
++3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code; if
++matching the original needs more, such as a parser no crate reproduces, tell the user instead of
++dropping behavior: only they can allow the unit more, with a `[[size]]` decision), the
+ module builds, every export present, every recorded case matches. A Rust panic never matches a
+ recorded error: return `Err` where the original throws. Gate also fails a port that writes
+ recorded results into its code, has fewer tests or assertions than at its last passing gate, or
+@@ -263,7 +265,7 @@ decides to use them, after reading what they cover: `--accept-known-diffs`,
+ `--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`
+ (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
+ `enable --force`. Do not
+-add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
++write a `[[size]]` decision, add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
+ `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
+ it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or
+ dropped inputs is a weaker pass: say so.
+```
+
+**File**: `src/gate.rs` (modified, +157/-22)
+```diff
+@@ -324,7 +324,7 @@ fn source_rs(crate_dir: &Path) -> Vec<PathBuf> {
+     files
+ }
+ 
+-fn size_check(crate_dir: &Path, manifest: &Manifest) -> Option<Check> {
++fn size_check(crate_dir: &Path, manifest: &Manifest, notes: &mut Vec<String>) -> Option<Check> {
+     let source: usize = source_files(manifest)
+         .iter()
+         .filter_map(|p| std::fs::read_to_string(p).ok())
+@@ -339,26 +339,60 @@ fn size_check(crate_dir: &Path, manifest: &Manifest) -> Option<Check> {
+         .map(|t| crate::lang::syntax::code_lines(&t, &["//"]))
+         .sum();
+     let growth = rust as f64 / source as f64;
+-    let passed = rust as f64 <= MAX_GROWTH * source as f64 + ALLOWANCE;
+-    Some(Check {
+-        fix: None,
+-        name: "size",
+-        passed,
+-        detail: format!(
+-            "{} of Rust for {} of {} ({growth:.1}x){}",
+-            crate::report::count(rust, "line"),
+-            crate::report::count(source, "line"),
+-            manifest.language.name(),
+-            if passed {
+-                String::new()
+-            } else {
++    let fits = |max: f64| rust as f64 <= max * source as f64 + ALLOWANCE;
++    let head = format!(
++        "{} of Rust for {} of {} ({growth:.1}x)",
++        crate::report::count(rust, "line"),
++        crate::report::count(source, "line"),
++        manifest.language.name(),
++    );
++    let check = |passed: bool, detail: String| {
++        Some(Check {
++            fix: None,
++            name: "size",
++            passed,
++            detail,
++        })
++    };
++    if fits(MAX_GROWTH) {
++        return check(true, head);
++    }
++    match crate::obligations::standing::size_allowance(&manifest.root, &manifest.unit) {
++        Err(e) => check(
++            false,
++            format!("{head}; the size decisions could not be read: {e:#}"),
++        ),
++        Ok(Some(allowed)) if fits(allowed.max) => {
++            notes.push(format!(
++                "`size` passed at {growth:.1}x on {} of {}, which allows up to {}x: {}",
++                allowed.adr,
++                crate::obligations::standing::ADR_FILE,
++                allowed.max,
++                allowed.reason
++            ));
++            check(
++                true,
+                 format!(
+-                    "; over {MAX_GROWTH}x usually means code a crate already provides, or a case \
+-                     handled one by one"
+-                )
+-            }
++                    "{head}; allowed up to {}x by {}: {}",
++                    allowed.max, allowed.adr, allowed.reason
++                ),
++            )
++        }
++        Ok(Some(allowed)) => check(
++            false,
++            format!(
++                "{head}; over the {}x that {} allows",
++                allowed.max, allowed.adr
++            ),
+         ),
+-    })
++        Ok(None) => check(
++            false,
++            format!(
++                "{head}; over {MAX_GROWTH}x usually means code a crate already provides, or a \
++                 case handled one by one"
++            ),
++        ),
++    }
+ }
+ 
+ /// Files a port must never read: what it is checked against.
+@@ -1705,7 +1739,7 @@ fn static_checks(
+     checks: &mut Vec<Check>,
+     notes: &mut Vec<String>,
+ ) {
+-    checks.extend(size_check(crate_dir, manifest));
++    checks.extend(size_check(crate_dir, manifest, notes));
+     checks.extend(literals_check(crate_dir, manifest));
+     checks.push(runtime_check(crate_dir, manifest));
+     checks.push(spawns_check(crate_dir, manifest));
+@@ -3242,6 +3276,7 @@ mod tests {
+         lifted_into, spawn_fix, spawn_sites, stubs, unexcused_spawns, unsafe_blocks,
+         unsafe_pass_detail,
+     };
++    use std::path::{Path, PathBuf};
+ 
+     #[test]
+     fn a_unit_lifted_into_the_app_is_known_by_its_crate_name() {
+@@ -3796,7 +3831,7 @@ mod tests {
+             "exports": [],
+         }))
+         .unwrap();
+-        let check = super::size_check(&dir, &manifest).unwrap();
++        let check = super::size_check(&dir, &manifest, &mut Vec::new()).unwrap();
+         std::fs::remove_dir_all(dir).unwrap();
+         assert!(
+             check
+@@ -3850,7 +3885,7 @@ mod tests {
+             "exports": [],
+         }))
+         .unwrap();
+-        let mut check = super::size_check(&dir, &manifest).unwrap();
++        let mut check = super::size_check(&dir, &manifest, &mut Vec::new()).unwrap();
+         check.fix = super::fix_for(&check, &dir);
+         std::fs::remove_dir_all(dir).unwrap();
+         assert!(!check.passed, "{check:?}");
+@@ -3875,6 +3910,106 @@ mod tests {
+         );
      }
  
-+    #[test]
-+    fn initialize_negotiates_protocol_version() {
-+        let init = |params: Value| {
-+            handle(&json!({ "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": params }))
-+                .unwrap()["result"]["protocolVersion"]
-+                .clone()
-+        };
-+        for version in ["2025-06-18", "2025-03-26", "2024-11-05"] {
-+            assert_eq!(init(json!({ "protocolVersion": version })), version);
-+        }
-+        assert_eq!(
-+            init(json!({ "protocolVersion": "1999-01-01" })),
-+            PROTOCOL_VERSION
-+        );
-+        assert_eq!(init(json!({})), PROTOCOL_VERSION);
-+        assert_eq!(init(json!({ "protocolVersion": 42 })), PROTOCOL_VERSION);
-+    }
-+
-     #[test]
-     fn tools_carry_annotations() {
-         let list = handle(&json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" })).unwrap();
++    fn oversized_python_port(name: &str) -> (PathBuf, crate::bridge::Manifest) {
++        let dir = crate::app::temp_dir(name).unwrap();
++        std::fs::create_dir_all(dir.join("src")).unwrap();
++        std::fs::create_dir_all(dir.join("rust")).unwrap();
++        let python: String = (0..10).map(|i| format!("x{i} = {i}\n")).collect();
++        std::fs::write(dir.join("src/scrape.py"), python).unwrap();
++        let rust: String = (0..120)
++            .m
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1216** (2026-12-02): fix(cli): limit --lang in profile/go help and use caller name in errors (@bala-zx)
-- **PR #1215** (2026-12-02): fix(mcp): answer initialize with a supported protocolVersion (@brixtonpham)
-- **PR #1214** (2026-12-02): mcp prompts: list every language file, report an unknown prompt name first (@qwist1233-cpu)
-- **PR #1212** (2026-12-02): fix(app): skip from cargo test only the cases a line-spanning normalizer folded across lines (@og-orca)
-- **PR #1191** (2026-12-02): fix(gate): count a known-diffs entry the held-out draws use as used (@erkamyaman)
-- **PR #1190** (2026-12-02): fix(known-diffs): accept every Python int beyond i64 with one entry (@og-orca)
+- **PR #1244** (2026-12-02): Add Rust for Everyone, a free beginner book in 15 languages (@erkamyaman)
+- **PR #1231** (2026-12-02): fix(gate): let a size decision with an ADR allow one unit a larger port (@erkamyaman)
+- **PR #1225** (2026-12-02): fix(rules): read a rule written by hand whole (@ifaizk5)
+- **PR #1224** (2026-12-02): docs(tests): keep the contributor guide test list current (@Plastic-time)
+- **PR #1223** (2026-12-02): docs(bridge): describe bindings and accepted unit inputs (@Plastic-time)
+- **PR #1222** (2026-12-02): fix(app): explain when front-door finds no library exports (@Plastic-time)
 
 ---
 
@@ -2537,13 +2479,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. app): keep the recording lock out of git status
+## X. fuzz): fail an empty generator with command and seed
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `456a93d9`: app): keep the recording lock out of git status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `51cf8a46`: fuzz): fail an empty generator with command and seed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2551,8 +2493,10 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `app record` keeps its lock under `rust/.app-record/`, ignored by Git. Recording a Node,
-  Python or Go app no longer creates a top-level `target/` folder in the original (#1165).
+- `fuzz --generator` fails, naming the command and the seed, when the generator prints no input
+  in a round. Before, a generator that exited 0 with no output was reported as "No fresh cases:
+  every case it generated is already in the recording" and the run passed; with `--time` it ran
+  the empty generator again every round (#1218 by @P-r-e-m-i-u-m).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2562,7 +2506,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `456a93d9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `51cf8a46` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

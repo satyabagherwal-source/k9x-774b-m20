@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T14:51:01.611Z",
+  "last_updated": "2026-12-03T15:00:56.361Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29787,
+  "total_items": 29792,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffaa66a578d2ab6effadb364463c5fdbcdede741298b12a795081c1c5c681f02",
+      "content_hash": "36abc04d63824f7a762f47ede63a1b19caf9b0614d48722654e2cfb450bbe102",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:51:01.188Z"
+      "persisted_at": "2026-12-03T15:00:55.920Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a128cccb3531a666424004d6a50e902926d3723103fcda6dafae3d8fa7833b2",
+      "content_hash": "ec0e9ecd0d9a101abe20ce73d8ada0c497da020409fe14502d7ad0dc533d69a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:51:01.414Z"
+      "persisted_at": "2026-12-03T15:00:56.154Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfcc83d8116d8b6816932706175eb5edf27e6a2e4b6053f3be039ac56e17b243",
+      "content_hash": "1ded3dc22d533d6a91470e07820e3e6e315916512e32943add847bc1f19eb336",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:51:01.611Z"
+      "persisted_at": "2026-12-03T15:00:56.361Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -236896,8 +236896,8 @@
       "slug": "jithin-sabu-purge-app",
       "platform": "github",
       "source_url": "https://github.com/jithin-sabu/purge-app",
-      "source_version": "3415e2ae",
-      "content_hash": "ba7a1500daa5ae8f2b46f38410a6247c39ec3135a3588b479a7be2d2b9bad9fa",
+      "source_version": "bf6a4f40",
+      "content_hash": "04f1f8082dbbd7afe77113654d66508e9936e6c90217bccebdf87c945be6d940",
       "dossier_path": "07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md",
       "promoted_rules": [
@@ -236930,6 +236930,11 @@
           "number": 11148,
           "title": "stop the watcher opening Purge for apps an installer replaces",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12029,
+          "title": "delete Time Machine snapshots one at a time on the startup disk",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236937,7 +236942,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:59:40.621Z",
+      "verified_at": "2026-12-03T15:00:48.509Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236979,10 +236984,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jithin-sabu-purge-app-architecture-intelligence-jithin-sabu-purge-app-core-invar.md",
       "title": "Architecture Intelligence: jithin-sabu/purge-app Core Invariants",
       "repository": "jithin-sabu/purge-app",
-      "source_version": "8d64ee60",
-      "content_hash": "4d0793db3b5bae8e451f0a55f474db9ca3f03928e07e88ff149a2a44887479d4",
+      "source_version": "bf6a4f40",
+      "content_hash": "7d335aa44c8592685690376b86cb9307a05346397b81a264f2f46eb78cf1ffac",
       "domain_letter": "G",
-      "persisted_at": "2026-11-14T15:34:30.478Z"
+      "persisted_at": "2026-12-03T15:00:49.334Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jithin-sabu-purge-app": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jithin-sabu-purge-app",
@@ -236991,10 +236996,10 @@
       "relative_path": "08_VERIFICATION/jithin-sabu-purge-app-verification-protocol-empirical-defect-shield-for-jithin-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for jithin-sabu/purge-app",
       "repository": "jithin-sabu/purge-app",
-      "source_version": "3415e2ae",
-      "content_hash": "5504d1fc96738cad21d1fcbfdaaf9ec4493f538cbefcae31e4ef458c340977df",
+      "source_version": "bf6a4f40",
+      "content_hash": "ba34712590ae28fe393fc595358c0852f4767162291ba2d84991c6d68b4dccf3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:59:41.569Z"
+      "persisted_at": "2026-12-03T15:00:49.562Z"
     },
     "learn-github-arangodb-arangodb": {
       "learning_id": "learn-github-arangodb-arangodb",
@@ -237162,9 +237167,9 @@
       "title": "Architecture Intelligence: jithin-sabu-purge-app-learnings Core Invariants",
       "repository": "jithin-sabu-purge-app-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cdd0315f2760fd3d4cf1949e3e042a9c35fda86065e31996c0fd4749d3ccbb8",
+      "content_hash": "f423658f535b3fce5e449e0733c8d40789dab65b9d7a7712fef00c7f292182e4",
       "domain_letter": "G",
-      "persisted_at": "2026-11-14T15:34:47.621Z"
+      "persisted_at": "2026-12-03T15:00:54.491Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jithin-sabu-purge-app-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jithin-sabu-purge-app-learning",
@@ -237174,9 +237179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jithin-sabu-purge-app-learnings",
       "repository": "jithin-sabu-purge-app-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab9f2c585735cca53ac5d1817fd4f7e34cc30a5ef24540e1a4d83b15c2e5cfc0",
+      "content_hash": "2e9fa9b9a715c254ce137d7f51a428f857ecaaea1cb10fdc8a0d4d890b11f79c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:59:48.689Z"
+      "persisted_at": "2026-12-03T15:00:54.738Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-large-en-v1-5-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-large-en-v1-5-learnings-core-invaria",
@@ -301584,8 +301589,8 @@
       "slug": "erkamyaman-rust-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/rust-anything",
-      "source_version": "440f8535",
-      "content_hash": "760c974d1a8e09ee3c4007179d342379ff704d9452d13b7c61c2e6d09dc75ce6",
+      "source_version": "5d5d3fe5",
+      "content_hash": "64cdf43faf8cd7161daa154ab3c1ab9d3d9b0317c9977cdcbbfe7f3fcea36a1e",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "promoted_rules": [
@@ -301643,6 +301648,11 @@
           "number": 11774,
           "title": "keep the recording lock out of git status",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12028,
+          "title": "fail an empty generator with command and seed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -301650,7 +301660,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T12:22:09.610Z",
+      "verified_at": "2026-12-03T15:00:42.130Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301704,10 +301714,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-rust-anything-verification-protocol-empirical-defect-shield-for-erkam.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/rust-anything",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "440f8535",
-      "content_hash": "42089d60363c80496fecad775509b823a507288a49b8ae0313d13361b21599a7",
+      "source_version": "5d5d3fe5",
+      "content_hash": "58a16087bd5eb5acf00b053444de01c8389ae9d85e08e8e104dd89515ffc32d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:22:11.082Z"
+      "persisted_at": "2026-12-03T15:00:43.242Z"
     },
     "rule-9273": {
       "learning_id": "rule-9273",
@@ -301755,9 +301765,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-rust-anything-learnings",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "539d76793957269c33196e66c1cda09587dbabd7bd365dedc06fe1940159d4cb",
+      "content_hash": "75a9c815252df5e98d67d0f5b42e6ce1ceadca890af0658a1204bc340e5cd621",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:22:27.252Z"
+      "persisted_at": "2026-12-03T15:00:53.414Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-",
@@ -365145,10 +365155,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-rust-anything-quality-verification-intelligence-erkamyaman-rust-anyth.md",
       "title": "Quality & Verification Intelligence: erkamyaman/rust-anything Core Invariants",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "f449913d",
-      "content_hash": "ae62bf204c87f2f9718cd7bdcc152f4a671bcd485c2eda4eb15c3538ee0bdca9",
+      "source_version": "5d5d3fe5",
+      "content_hash": "dbcf533105588c046ad5db2acdb49ccf7ea354f4d433fc59130ddcf6bc711e8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:02:04.460Z"
+      "persisted_at": "2026-12-03T15:00:43.005Z"
     },
     "domain_intelligence-quality-verification-intelligence-erkamyaman-rust-anything-learnings-core-invari": {
       "item_id": "domain_intelligence-quality-verification-intelligence-erkamyaman-rust-anything-learnings-core-invari",
@@ -365158,9 +365168,9 @@
       "title": "Quality & Verification Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "f259479779e42814baec53542983476296ff93e8f83cb3df3d478d0485debf6f",
+      "content_hash": "93c20483838745691c01c63c253c0787eeb85570fed66502a9590bbd38681557",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:02:13.222Z"
+      "persisted_at": "2026-12-03T15:00:53.181Z"
     },
     "learn-github-svenstaro-miniserve": {
       "learning_id": "learn-github-svenstaro-miniserve",
@@ -409162,13 +409172,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9UPZ-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MLMB-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3165675d032c7547cb519db7f14f992db5169266d1362bd81fb3749fa8f99c4",
+      "content_hash": "b361740af629234ba8007d7b3cce9fc30f0a0e04d6dff406b52059cb3a0ddeb6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:51:00.938Z"
+      "persisted_at": "2026-12-03T15:00:55.671Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
@@ -412148,6 +412158,70 @@
       "content_hash": "fbe364fbec4f2785fdf7ce0e68e4b27fe614c89756087ad2242b63976d5a915f",
       "domain_letter": "B",
       "persisted_at": "2026-12-03T14:50:59.568Z"
+    },
+    "rule-12028": {
+      "learning_id": "rule-12028",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12028,
+      "title": "fail an empty generator with command and seed",
+      "source_url": "https://github.com/erkamyaman/rust-anything",
+      "source_version": "5d5d3fe5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T15:00:42.130Z"
+    },
+    "candidate_directive-fail-an-empty-generator-with-command-and-seed": {
+      "item_id": "candidate_directive-fail-an-empty-generator-with-command-and-seed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MBMW-fail-an-empty-generator-with-command-and-seed.md",
+      "title": "fail an empty generator with command and seed",
+      "repository": "erkamyaman/rust-anything",
+      "source_version": "5d5d3fe5",
+      "content_hash": "77c9dcecbfc990f2add56f3b9fa9808b16798726254fc97616b085f2c5010b35",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T15:00:42.732Z"
+    },
+    "rule-12029": {
+      "learning_id": "rule-12029",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12029,
+      "title": "delete Time Machine snapshots one at a time on the startup disk",
+      "source_url": "https://github.com/jithin-sabu/purge-app",
+      "source_version": "bf6a4f40",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T15:00:48.509Z"
+    },
+    "candidate_directive-delete-time-machine-snapshots-one-at-a-time-on-the-startup-disk": {
+      "item_id": "candidate_directive-delete-time-machine-snapshots-one-at-a-time-on-the-startup-disk",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MKJ3-delete-time-machine-snapshots-one-at-a-time-on-the-startup-disk.md",
+      "title": "delete Time Machine snapshots one at a time on the startup disk",
+      "repository": "jithin-sabu-purge-app-learnings",
+      "source_version": "HEAD",
+      "content_hash": "652aad72b82f27670c1dd4ae954bad6d8907e47d93ee18e9bd24843abc89ed9b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T15:00:54.258Z"
+    },
+    "candidate_directive-fuzz-fail-an-empty-generator-with-command-and-seed": {
+      "item_id": "candidate_directive-fuzz-fail-an-empty-generator-with-command-and-seed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MJI1-fuzz-fail-an-empty-generator-with-command-and-seed.md",
+      "title": "fuzz): fail an empty generator with command and seed",
+      "repository": "erkamyaman-rust-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a4b6eeb3c4799cef7db3aa8b0042ddc742b032329fef9c033588916633642d49",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T15:00:52.925Z"
     }
   },
   "ai-builder-brain": {

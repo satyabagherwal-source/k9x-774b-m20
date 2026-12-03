@@ -12583,10 +12583,10 @@
     "repository": "jithin-sabu/purge-app",
     "platform": "github",
     "sourceUrl": "https://github.com/jithin-sabu/purge-app",
-    "sourceVersion": "3415e2ae",
+    "sourceVersion": "bf6a4f40",
     "license": "MIT",
-    "contentHash": "ba7a1500daa5ae8f2b46f38410a6247c39ec3135a3588b479a7be2d2b9bad9fa",
-    "lastHarvestedAt": "2026-11-28T20:59:40.877Z",
+    "contentHash": "04f1f8082dbbd7afe77113654d66508e9936e6c90217bccebdf87c945be6d940",
+    "lastHarvestedAt": "2026-12-03T15:00:48.803Z",
     "learningId": "learn-github-jithin-sabu-purge-app"
   },
   "hf-conceptcountry-qwen-concept-27b": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "440f8535",
+    "sourceVersion": "5d5d3fe5",
     "license": "Apache-2.0",
-    "contentHash": "760c974d1a8e09ee3c4007179d342379ff704d9452d13b7c61c2e6d09dc75ce6",
-    "lastHarvestedAt": "2026-12-02T12:22:10.012Z",
+    "contentHash": "64cdf43faf8cd7161daa154ab3c1ab9d3d9b0317c9977cdcbbfe7f3fcea36a1e",
+    "lastHarvestedAt": "2026-12-03T15:00:42.444Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

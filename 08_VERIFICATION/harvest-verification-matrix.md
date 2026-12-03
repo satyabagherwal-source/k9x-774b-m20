@@ -15696,3 +15696,5 @@
 | `CYCLE-20261203-WVTL` | `2026-12-03T14:40:55.833Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12026` | Yes (`9d468477...`) |
 | `CYCLE-20261203-9LAF` | `2026-12-03T14:50:48.711Z` | `lingyired/status-trio` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md` | Yes (`d67f3657...`) |
 | `CYCLE-20261203-9PRK` | `2026-12-03T14:50:54.512Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12027` | Yes (`f49f87a5...`) |
+| `CYCLE-20261203-MBEV` | `2026-12-03T15:00:42.439Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12028` | Yes (`64cdf43f...`) |
+| `CYCLE-20261203-MGBH` | `2026-12-03T15:00:48.797Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12029` | Yes (`04f1f808...`) |

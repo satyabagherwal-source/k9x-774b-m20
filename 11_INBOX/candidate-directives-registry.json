@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T14:51:00.938Z",
+  "last_updated": "2026-12-03T15:00:55.671Z",
   "directives": [
     {
       "id": "CD-001",
@@ -99382,11 +99382,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-9UPZ",
+      "id": "CD-MLMB",
       "directive_title": "search): deduplicate nested code entities in ranked results",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9UPZ-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-MLMB-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -101317,6 +101317,57 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-578FB7-search-deduplicate-nested-code-entities-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-MBMW",
+      "directive_title": "fail an empty generator with command and seed",
+      "source_repo": "erkamyaman/rust-anything",
+      "source_commit": "5d5d3fe5",
+      "staged_file": "11_INBOX/candidate-directives/CD-MBMW-fail-an-empty-generator-with-command-and-seed.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-MKJ3",
+      "directive_title": "delete Time Machine snapshots one at a time on the startup disk",
+      "source_repo": "jithin-sabu-purge-app-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MKJ3-delete-time-machine-snapshots-one-at-a-time-on-the-startup-disk.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-MJI1",
+      "directive_title": "fuzz): fail an empty generator with command and seed",
+      "source_repo": "erkamyaman-rust-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MJI1-fuzz-fail-an-empty-generator-with-command-and-seed.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-607974",
+      "directive_title": "delete Time Machine snapshots one at a time on the startup disk",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jithin-sabu-purge-app",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-607974-delete-time-machine-snapshots-one-at-a-t.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-6E62A1",
+      "directive_title": "search): deduplicate nested code entities in ranked results",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6E62A1-search-deduplicate-nested-code-entities-.md",
       "staged_date": "2026-12-03"
     }
   ]

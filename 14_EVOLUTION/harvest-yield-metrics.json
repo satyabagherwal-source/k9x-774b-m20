@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T14:50:54.524Z",
-  "total_cycles_completed": 14876,
-  "total_learnings_persisted": 14876,
-  "total_rules_promoted": 13037,
+  "last_updated": "2026-12-03T15:00:48.809Z",
+  "total_cycles_completed": 14878,
+  "total_learnings_persisted": 14878,
+  "total_rules_promoted": 13039,
   "history": [
-    {
-      "timestamp": "2026-12-03T00:08:48.484Z",
-      "repository": "actix/actix-web",
-      "learningId": "learn-github-actix-actix-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T00:08:55.965Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T00:08:59.920Z",
       "repository": "genkit-ai/genkit",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T14:50:54.524Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T15:00:42.450Z",
+      "repository": "erkamyaman/rust-anything",
+      "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T15:00:48.809Z",
+      "repository": "jithin-sabu/purge-app",
+      "learningId": "learn-github-jithin-sabu-purge-app",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

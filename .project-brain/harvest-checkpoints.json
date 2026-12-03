@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T14:50:54.527Z",
+  "last_updated": "2026-12-03T15:00:48.812Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18936,14 +18936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jithin-sabu-purge-app",
-      "content_hash": "ba7a1500daa5ae8f2b46f38410a6247c39ec3135a3588b479a7be2d2b9bad9fa",
-      "verified_at": "2026-11-28T20:59:40.886Z",
+      "content_hash": "04f1f8082dbbd7afe77113654d66508e9936e6c90217bccebdf87c945be6d940",
+      "verified_at": "2026-12-03T15:00:48.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:59:40.886Z"
+      "last_updated": "2026-12-03T15:00:48.812Z"
     },
     "autotrust/AutoTrust-Decider-Pro-Vision-27B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -19461,14 +19461,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-rust-anything",
-      "content_hash": "760c974d1a8e09ee3c4007179d342379ff704d9452d13b7c61c2e6d09dc75ce6",
-      "verified_at": "2026-12-02T12:22:10.025Z",
+      "content_hash": "64cdf43faf8cd7161daa154ab3c1ab9d3d9b0317c9977cdcbbfe7f3fcea36a1e",
+      "verified_at": "2026-12-03T15:00:42.453Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T12:22:10.025Z"
+      "last_updated": "2026-12-03T15:00:42.453Z"
     },
     "akhaliq/MiniMax-H3-Image-Character-Swap": {
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",

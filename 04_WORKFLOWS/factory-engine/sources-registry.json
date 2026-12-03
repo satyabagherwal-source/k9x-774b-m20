@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T14:50:57.997Z",
-    "lastVerified": "2026-12-03T14:50:57.997Z",
+    "lastChecked": "2026-12-03T15:00:52.308Z",
+    "lastVerified": "2026-12-03T15:00:52.308Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T14:19:26.947Z",
-    "lastVerified": "2026-12-03T14:19:26.947Z",
+    "lastChecked": "2026-12-03T15:00:47.685Z",
+    "lastVerified": "2026-12-03T15:00:47.685Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1878,8 +1878,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T09:52:37.510Z",
-    "lastVerified": "2026-12-03T09:52:37.510Z",
+    "lastChecked": "2026-12-03T15:00:42.982Z",
+    "lastVerified": "2026-12-03T15:00:42.982Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -4455,9 +4455,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-02T18:18:05.684Z",
+    "lastChecked": "2026-12-03T15:00:45.347Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-02T18:18:05.684Z"
+    "lastVerified": "2026-12-03T15:00:45.347Z"
   },
   "transact-rs-sqlx": {
     "name": "transact-rs/sqlx",
@@ -5443,9 +5443,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-02T19:46:00.035Z",
+    "lastChecked": "2026-12-03T15:00:40.108Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-02T19:46:00.035Z"
+    "lastVerified": "2026-12-03T15:00:40.108Z"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -8654,14 +8654,14 @@
     "officialUrl": "https://github.com/erkamyaman/rust-anything",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T12:22:08.153Z",
-    "lastVerified": "2026-12-02T12:22:08.153Z",
+    "lastChecked": "2026-12-03T15:00:40.921Z",
+    "lastVerified": "2026-12-03T15:00:40.921Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "760c974d1a8e09ee3c4007179d342379ff704d9452d13b7c61c2e6d09dc75ce6",
+    "contentHash": "64cdf43faf8cd7161daa154ab3c1ab9d3d9b0317c9977cdcbbfe7f3fcea36a1e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 21,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11845,6 +11845,30 @@
     "contentHash": "d67f365745cfb3bcede9c87f45c7b23efedc5340cfc34de8399f7151dbfc38ee",
     "promotedRulesCount": 0,
     "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "unjs-ufo": {
+    "name": "ufo",
+    "officialUrl": "https://github.com/unjs/ufo",
+    "lastChecked": "2026-12-03T15:00:35.280Z",
+    "revisionIdentifier": "f06c800d",
+    "lastVerified": "2026-12-03T15:00:35.280Z"
+  },
+  "jithin-sabu-purge-app": {
+    "name": "jithin-sabu/purge-app",
+    "officialUrl": "https://github.com/jithin-sabu/purge-app",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-03T15:00:47.388Z",
+    "lastVerified": "2026-12-03T15:00:47.388Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-jithin-sabu-purge-app",
+    "contentHash": "04f1f8082dbbd7afe77113654d66508e9936e6c90217bccebdf87c945be6d940",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

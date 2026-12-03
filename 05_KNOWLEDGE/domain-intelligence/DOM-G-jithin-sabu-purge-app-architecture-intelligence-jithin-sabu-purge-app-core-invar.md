@@ -4,24 +4,24 @@
 {
   "source_repository": "jithin-sabu/purge-app",
   "source_url": "https://github.com/jithin-sabu/purge-app",
-  "source_version": "8d64ee60",
+  "source_version": "bf6a4f40",
   "license": "MIT",
-  "timestamp": "2026-11-14T15:34:30.400Z",
+  "timestamp": "2026-12-03T15:00:49.095Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jithin-sabu-purge-app",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `8d64ee60`).  
-> **License**: MIT | **Timestamp**: `2026-11-14T15:34:30.400Z`  
+> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `bf6a4f40`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T15:00:49.095Z`  
 > **Learning ID**: `learn-github-jithin-sabu-purge-app`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jithin-sabu/purge-app:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-14T15:34:29.578Z  
+> **Harvest Timestamp**: 2026-12-03T15:00:47.388Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free up your Mac. Safely. A free, open-source native Mac app that clears the cache and junk your Mac piles up on its own. Files go to the Trash by default, so you can put them back.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1906 stars
+- **Stars / Engagement**: 2077 stars
 
 ---
 
@@ -63,7 +63,8 @@ import Foundation
 ///
 /// Ops: `load`, `asset-type` {assetSet}, `reset` {assetSets}, `unsubscribe`
 /// {subscriber, names}, `subscribe` {subscriber, subscriptions: [{name,
-/// usageAliases, assetSetUsages}]}. Every op refuses what it is not given:
+/// usageAliasCandidates, assetSetUsages}]}, where each alias lists the values
+/// to try in order and gets the first this macOS knows. Every op refuses what it is not given:
 /// a reset with no sets is never sent, because the service reads that as all.
 @main
 enum PurgeAssetWorkerMain {
@@ -165,16 +166,39 @@ enum PurgeAssetWorkerMain {
                 throw UnifiedAssetCalls.CallError("no subscriptions")
             }
             var subscriptions: [AnyObject] = []
+            var sentAliases: [String: [String: String]] = [:]
+            var leftOut: [String: [String]] = [:]
             for request in requests {
                 let name = try string(request, "name")
                 let usages = request["assetSetUsages"] as? [String: [String: String]] ?? [:]
-                let aliases = request["usageAliases"] as? [String: String] ?? [:]
+                let candidates = request["usageAliasCandidates"] as? [String: [String]] ?? [:]
+                // Each alias gets the first value this macOS knows. One it knows
+                // no value for is left out rather than failing the whole request,
+                // the way 27.2's removed GenerativePlayground alias did (#385).
+                var aliases: [String: String] = [:]
+                for alias in candidates.keys.sorted() {
+                    if let value = try UnifiedAssetCalls.firstKnownValue(forAlias: alias, candidates: candidates[alias] ?? []) {
+                        aliases[alias] = value
+                    } else {
+                        leftOut[name, default: []].append(alias)
+                    }
+                }
+                // A subscription with nothing left in it would ask for nothing.
+                guard !aliases.isEmpty || !usages.isEmpty else {
+                    throw UnifiedAssetCalls.CallError(
+                        "this macOS knows none of the usage aliases for \(name): \(candidates.keys.sorted().joined(separator: ", "))")
+                }
+                sentAliases[name] = aliases
                 subscriptions.append(try UnifiedAssetCalls.makeSubscription(name: name, assetSetUsages: usages, usageAliases: aliases))
             }
             try UnifiedAssetCalls.send([
                 "Operation": "Subscribe", "Subscriber": subscriber, "Subscriptions": subscriptions, "UserInitiated": true,
             ], timeout: 60)
-            return ["subscribed": requests.compactMap { $0["name"] as? String }]
+            return [
+                "subscribed": requests.compactMap { $0["name"] as? String },
+                "usageAliases": sentAliases,
+                "leftOut": leftOut,
+            ]
 
         default:
             throw UnifiedAssetCalls.CallError("unknown op \(op)")
@@ -219,7 +243,6 @@ enum UnifiedAssetCalls {
 
     static let frameworkPath =
         "/System/Library/PrivateFrameworks/UnifiedAssetFramework.framework/UnifiedAssetFramework"
-    static let serviceName = "com.apple.siri.uaf.subscription.service"
 
     static func load() throws {
         guard dlopen(frameworkPath, RTLD_NOW) != nil else {
@@ -264,9 +287,29 @@ enum UnifiedAssetCalls {
         return message(set, "autoAssetType") as? String
     }
 
+    /// The first of `candidates` that macOS accepts for the usage alias, or nil
+    /// when it accepts none of them. Each is tried as a subscription holding
+    /// that alias alone, through the same `isValid:error:` check every
+    /// subscription already passes, so this needs nothing more from the
+    /// framework. A value a release moved to `UsageAliases/Deprecated` still
+    /// passes. Nil is how an alias macOS removed shows up, as
+    /// `VisualGeneration.GenerativePlayground` did in 27.2 (#385). A missing
+    /// class or method still throws.
+    static func firstKnownValue(forAlias alias: String, candidates: [String]) throws -> String? {
+        for value in candidates {
+            let subscription = try newSubscription(name: "purge.aliasCheck", assetSetUsages: [:], usageAliases: [alias: value])
+            if try validationError(subscription) == nil { return value }
+        }
+        return nil
+    }
+
     /// Sends one operation to the subscription service and waits for its reply.
     /// `config` carries "Operation" and its arguments. Throws on a missing
     /// interface, a transport error, a timeout, or an error reply.
+    ///
+    /// `AppleIntelligenceModelRoute` picks the service. When the subscription
+    /// service refuses or drops the connection, as it does from macOS 27.3,
+    /// the same request goes out once more through siriknowledged's service.
     static func send(_ config: [String: Any], timeout: TimeInterval) throws {
         try load()
         guard let interfaceClass = NSClassFromString("UAFXPCProxyServiceInterface"),
@@ -278,7 +321,23 @@ enum UnifiedAssetCalls {
             || protocol_getMethodDescription(interface.protocol, selector, false, true).name != nil
         guard described else { throw CallError("the service interface no longer has operationWithConfig:completion:") }
 
-        let connection = NSXPCConnection(machServiceName: serviceName, options: [])
+        do {
+            try AppleIntelligenceModelRoute.send(timeout: timeout) { service, timeout in
+                try send(config, to: service, interface: interface, selector: selector, timeout: timeout)
+            }
+        } catch let failure as AppleIntelligenceModelRoute.SecondTryFailure {
+            // A worker refusal has no domain or code, so the first try joins its text.
+            if let second = failure.error as? CallError {
+                throw CallError("\(second.description); \(failure.firstTry)")
+            }
+            throw failure.withFirstTry
+        }
+    }
+
+    /// One try at one Mach service.
+    private static func send(_ config: [String: Any], to service: String, interface: NSXPCInterface,
+                             selector: Selector, timeout: TimeInterval) throws {
+        let connection = NSXPCConnection(machServiceName: service, options: [])
         connection.remoteObjectInterface = interface
         connection.resume()
 
@@ -304,7 +363,7 @@ enum UnifiedAssetCalls {
         let waited = done.wait(timeout: .now() + timeout)
         connection.invalidate()
         guard waited == .success else {
-            throw CallError("no reply from \(serviceName) in \(Int(timeout)) seconds; the request may still have run")
+            throw CallError("no reply from \(service) in \(Int(timeout)) seconds; the request may still have run")
         }
         if let replyError { throw replyError }
     }
@@ -314,6 +373,14 @@ enum UnifiedAssetCalls {
     /// arguments, and checked against the configuration manager before it is sent.
     static func makeSubscription(name: String, assetSetUsages: [String: [String: String]],
                                  usageAliases: [String: String]) throws -> AnyObject {
+        let subscription = try newSubscription(name: name, assetSetUsages: assetSetUsages, usageAliases: usageAliases)
+        if let rejection = try validationError(subscription) { throw rejection }
+        return subscription
+    }
+
+    /// A `UAFAssetSetSubscription`, not yet validated.
+    private static func newSubscription(name: String, assetSetUsages: [String: [String: String]],
+                                        usageAliases: [String: String]) throws -> AnyObject {
         try load()
         guard let type = NSClassFromString("UAFAssetSetSubscription") else {
             throw CallError("UAFAssetSetSubscription is missing")
@@ -322,11 +389,9 @@ enum UnifiedAssetCalls {
             throw CallError("UAFAssetSetSubscription is not NSSecureCoding, so it cannot cross XPC")
         }
         let initSelector = Selector(("initWithName:assetSets:usageAliases:"))
-        let validSelector = Selector(("isValid:error:"))
-        guard let initMethod = class_getInstanceMethod(type, initSelector),
-              let validMethod = class_getInstanceMethod(type, validSelector)
-        else { throw CallError("UAFAssetSetSubscription initializer or validator is missing") }
-
+        guard let initMethod = class_getInstanceMethod(type, initSelector) else {
+            throw CallError("UAFAssetSetSubscription initializer is missing")
+        }
         guard let allocated = message(type as AnyObject, "alloc") else {
             throw CallError("UAFAssetSetSubscription could not be allocated")
         }
@@ -338,18 +403,18 @@ enum UnifiedAssetCalls {
         )?.takeRetainedValue() else {
             throw CallError("UAFAssetSetSubscription returned nil")
         }
-
-        let manager = try configurationManager()
-        typealias Validate = @convention(c) (AnyObject, Selector, AnyObject, AutoreleasingUnsafeMutablePointer<AnyObject?>) -> ObjCBool
-        let validate = unsafeBitCast(method_getImplementation(validMethod), to: Validate.self)
-        var returnedError: AnyObject?
-        let valid = validate(subscription, validSelector, manager, &returnedError).boolValue
-        if let returnedError = returnedError as? NSError { throw returnedError }
-        guard valid else { throw CallError("macOS rejected the subscription \(name)") }
         return subscription
     }
-}
 
+    /// Why macOS rejects `subscription`, or nil when it accepts it. Throws only
+    /// when the validator itself is missing.
+    private static func validationError(_ subscription: AnyObject) throws -> Error? {
+        let validSelector = Selector(("isValid:error:"))
+        guard let validMethod = class_getInstanceMethod(type(of: subscription), validSelector) else {
+            throw CallError("UAFAssetSetSubscription validator is missing")
+        }
+        let manager = try configurationManager()
+        typealias Validate = @convention(c) (AnyObject, Sel
 ```
 
 ### Core Architecture Module: `purge/Models/ScanQueue.swift`
@@ -754,6 +819,40 @@ extension PurgeStore {
 
 ```
 
+### Core Architecture Module: `purge/Utilities/AccessTimeUpdates.swift`
+```
+import Darwin
+
+/// Reads that leave a file's access time alone (#373).
+///
+/// Large Files shows a file's access time as "Last used", so Purge's own reads
+/// must not move it. On APFS a plain `read()` moves it only when it is older
+/// than the modification time, which is a file nobody has read since it was
+/// written. With updates off for the thread, it doesn't move at all.
+nonisolated enum AccessTimeUpdates {
+    /// Runs `body` with access-time updates off for this thread, then puts the
+    /// thread's policy back.
+    ///
+    /// This covers `read()` only. A memory-mapped read still moves the access
+    /// time, and so does a read in another process, such as Quick Look's: those
+    /// go through `FileAccessLedger`. `body` must not suspend, because a task
+    /// can resume on another thread and leave this one with updates off for
+    /// whatever runs on it next.
+    static func off<T>(_ body: () throws -> T) rethrows -> T {
+        let previous = getiopolicy_np(IOPOL_TYPE_VFS_ATIME_UPDATES, IOPOL_SCOPE_THREAD)
+        let changed = previous >= 0
+            && setiopolicy_np(IOPOL_TYPE_VFS_ATIME_UPDATES, IOPOL_SCOPE_THREAD, IOPOL_ATIME_UPDATES_OFF) == 0
+        defer {
+            if changed {
+                _ = setiopolicy_np(IOPOL_TYPE_VFS_ATIME_UPDATES, IOPOL_SCOPE_THREAD, previous)
+            }
+        }
+        return try body()
+    }
+}
+
+```
+
 ### Core Architecture Module: `purge/Utilities/AppSupportFolder.swift`
 ```
 import Foundation
@@ -791,6 +890,23 @@ nonisolated func formatBytes(_ bytes: Int64) -> String {
     return byteCountFormatter.string(fromByteCount: bytes)
 }
 
+/// Writes a figure with zero or one fraction digit and no grouping, in the locale's own
+/// digits and decimal separator. A `NumberFormatter`, not a `FormatStyle`: only the
+/// formatter follows a separator the user picked in System Settings, the way
+/// `formatBytes` does (#460).
+nonisolated private func makeOneDecimalFormatter(_ locale: Locale) -> NumberFormatter {
+    let formatter = NumberFormatter()
+    formatter.locale = locale
+    formatter.numberStyle = .decimal
+    formatter.minimumFractionDigits = 0
+    formatter.maximumFractionDigits = 1
+    formatter.usesGroupingSeparator = false
+    return formatter
+}
+
+/// Made once, like `byteCountFormatter`: storage figures run per row per render.
+nonisolated(unsafe) private let oneDecimalFormatter = makeOneDecimalFormatter(.autoupdatingCurrent)
+
 /// Formats volume figures for the storage sidebar — one decimal at most (e.g. "313.4 GB").
 func formatStorageBytes(_ bytes: Int64) -> String {
     formatOneDecimal(bytes, roundingDown: false)
@@ -806,12 +922,12 @@ nonisolated func formatBytesRoundedDown(_ bytes: Int64) -> String {
 }
 
 /// Decimal units with one decimal at most, rounded to nearest or truncated.
-/// `decimalSeparator` is injected so the tests can check both ways of writing a
-/// fraction without touching the process-wide locale.
+/// `locale` is injected so the tests can check other regions and digit settings
+/// without touching the process-wide locale; `nil` means the user's own.
 nonisolated func formatOneDecimal(
     _ bytes: Int64,
     roundingDown: Bool,
-    decimalSeparator: String = Locale.current.decimalSeparator ?? "."
+    locale: Locale? = nil
 ) -> String {
     guard bytes > 0 else { return String(localized: "0 bytes") }
 
@@ -825,11 +941,15 @@ nonisolated func formatOneDecimal(
     ]
 
     for unit in units where bytes >= unit.threshold {
+        // The rounding is done here in whole tenths, so the formatter below never
+        // rounds again and a ceiling stays rounded down.
         let tenths = (bytes * 10 + (roundingDown ? 0 : unit.threshold / 2)) / unit.threshold
-        let whole = tenths / 10
-        let fraction = tenths % 10
-        guard fraction > 0 else { return "\(whole) \(unit.suffix)" }
-        return "\(whole)\(decimalSeparator)\(fraction) \(unit.suffix)"
+        let value = NSDecimalNumber(mantissa: UInt64(tenths), exponent: -1, isNegative: false)
+        // The locale writes the digits and the separator, so an Arabic or Persian Mac
+        // gets its own digits here, the same as `formatBytes` and the counts (#460).
+        let formatter = locale.map(makeOneDecimalFormatter) ?? oneDecimalFormatter
+        let figure = formatter.string(from: value) ?? "\(value)"
+        return "\(figure) \(unit.suffix)"
     }
 
     return String(localized: "\(bytes) bytes")
@@ -938,9 +1058,15 @@ import Foundation
 /// a walk of the disk passes a small width so a scan leaves the rest of the Mac
 /// room to work.
 nonisolated enum ConcurrentMap {
+    /// `outer` runs each lane on a thread of its own instead of through
+    /// `concurrentPerform`, for a map whose items run maps of their own: GCD
+    /// runs a `concurrentPerform` nested inside another with little or no
+    /// parallelism. Plain maps keep `concurrentPerform`, which shares the cores
+    /// out between maps that run at the same time.
     static func values<T, R>(
         _ items: [T],
         width: Int = ProcessInfo.processInfo.activeProcessorCount,
+        outer: Bool = false,
         _ transform: (T) -> R
     ) -> [R] {
         let lanes = min(max(1, width), items.count)
@@ -950,7 +1076,7 @@ nonisolated enum ConcurrentMap {
         let lock = NSLock()
         // Each lane takes the next item when it is free, so one slow item holds
         // up only its own lane.
-        DispatchQueue.concurrentPerform(iterations: lanes) { _ in
+        let lane: (Int) -> Void = { _ in
             while true {
                 lock.lock()
                 let index = next
@@ -963,7 +1089,197 @@ nonisolated enum ConcurrentMap {
                 lock.unlock()
             }
         }
+        if outer {
+            runLanes(lanes, lane)
+        } else {
+            DispatchQueue.concurrentPerform(iterations: lanes, execute: lane)
+        }
         return results.map { $0! }
+    }
+
+    /// Runs `body` for lanes `0..<count` side by side and returns when all are
+    /// done. Lane 0 runs on the calling thread, the rest on queues of their
+    /// own, so a `concurrentPerform` inside a lane is not nested in another.
+    fileprivate static func runLanes(_ count: Int, _ body: (Int) -> Void) {
+        guard count > 1 else {
+            body(0)
+            return
+        }
+        withoutActuallyEscaping(body) { body in
+            // The queued blocks hold the closure unretained: a block can outlive
+            // its `leave()` for a moment, and a retained copy then would still be
+            // alive when this returns, which `withoutActuallyEscaping` traps on.
+            // The one retain is dropped after every lane is done.
+            let lanes = Unmanaged.passRetained(LaneBody(body))
+            let group = DispatchGroup()
+            // At the priority of the calling thread, as `concurrentPerform` ran.
+            let qos = DispatchQoS(qosClass: DispatchQoS.QoSClass(rawValue: qos_class_self()) ?? .default, relativePriority: 0)
+            for lane in 1..<count {
+                group.enter()
+                DispatchQueue(label: "purge.concurrent-map", qos: qos).async {
+                    lanes.takeUnretainedValue().run(lane)
+                    group.leave()
+                }
+            }
+            body(0)
+            group.wait()
+            lanes.release()
+        }
+    }
+}
+
+private nonisolated final class LaneBody {
+    let run: (Int) -> Void
+
+    init(_ run: @escaping (Int) -> Void) {
+        self.run = run
+    }
+}
+
+extension ConcurrentMap {
+    /// Runs two independent blocking reads side by side and returns both,
+    /// each free to run maps of its own. Blocks the calling thread until both
+    /// are done.
+    static func both<A, B>(_ first: () -> A, _ second: () -> B) -> (A, B) {
+        var a: A?
+        var b: B?
+        let lock = NSLock()
+        runLanes(2) { index in
+            if index == 0 {
+                let value = first()
+                lock.lock()
+                a = value
+                lock.unlock()
+            } else {
+                let value = second()
+                lock.lock()
+                b = value
+                lock.unlock()
+            }
+        }
+        lock.lock()
+        defer { lock.unlock() }
+        return (a!, b!)
+    }
+}
+
+/// One step of a folder that `ConcurrentMap.tree` reads: something found, or
+/// a subfolder to read next.
+nonisolated enum TreeStep<Value, Child> {
+    case value(Value)
+    case child(Child)
+}
+
+extension ConcurrentMap {
+    /// Reads a tree on several threads at once: `read` lists one folder and
+    /// returns its steps in listing order. A thread takes the next folder as
+    /// soon as it is free, so no folder waits for the others at its depth.
+    /// Returns every value in the order one depth-first walk meets them, and
+    /// hands them to `onValues` in that order as soon as every folder before
+    /// them is read, so a caller can show them while the walk goes on.
+    /// `onValues` runs on a reading thread with the walk's lock held, so it
+    /// must be quick. Blocks the calling thread; once `isCancelled` turns true
+    /// it stops and returns the values handed out so far.
+    ///
+    /// Kept out of line, and `roots` is read once and copied into a buffer of
+    /// its own. In 1.16.0 the walk was inlined into Large Files' async scan,
+    /// and the optimized build let `items` take over `roots`' buffer without a
+    /// copy: growing `items` freed the buffer `roots` still pointed at. A root
+    /// folder with one visible entry then made the walk read a root that did
+    /// not exist, and Purge crashed a few seconds after every launch.
+    @inline(never)
+    static func tree<Item, Value>(
+        _ roots: [Item],
+        width: Int,
+        isCancelled: () -> Bool,
+        onValues: (([Value]) -> Void)? = nil,
+        read: (Item) -> [TreeStep<Value, Item>]
+    ) -> [Value] {
+        let rootCount = roots.count
+        // Each node's steps, with children replaced by their node's index; nil
+        // until the node is read.
+        var nodes: [[TreeStep<Value, Int>]?] = Array(repeating: nil, count: rootCount)
+        var items: [Item] = []
+        items.reserveCapacity(rootCount)
+        items.append(contentsOf: roots)
+        var queue = Array((0..<rootCount).reversed())
+        var busy = 0
+        let condition = NSCondition()
+
+        // Where a depth-first walk over the nodes read so far has got to. It
+        // stops at the first node not read yet, so values come out in walk
+        // order however the reads finish.
+        var values: [Value] = []
+        var path: [(node: Int, step: Int)] = []
+        var nextRoot = 0
+        func advance() -> [Value] {
+            var ready: [Value] = []
+            while true {
+                if path.isEmpty {
+                    guard nextRoot < rootCount else { break }
+                    path.append((nextRoot, 0))
+                    nextRoot += 1
+                }
+                let (node, step) = path[path.count - 1]
+                guard let steps = nodes[node] else { break }
+                guard step < steps.count else {
+                    path.removeLast()
+                    continue
+                }
+                path[path.count - 1].step += 1
+                switch steps[step] {
+                case .value(let value): ready.append(value)
+                case .child(let child): path.append((child, 0))
+                }
+            }
+            return ready
+        }
+
+        DispatchQueue.concurrentPerform(iterations: max(1, width)) { _ in
+            while true {
+                condition.lock()
+                while queue.isEmpty, busy > 0 { condition.wait() }
+                guard !isCancelled(), let index = queue.popLast() else {
+                    condition.broadcast()
+                    condition.unlock()
+                    return
+                }
+                let item = items[index]
+                busy += 1
+                condition.unlock()
+
+                let steps = read(item)
+
+                condition.lock()
+                var resolved: [TreeStep<Value, Int>] = []
+                resolved.reserveCapacity(steps.count)
+                var added: [Int] = []
+                for step in steps {
+                    switch step {
+                    case .value(let value):
+                        resolved.append(.value(value))
+                    case .child(let child):
+                        let childIndex = items.count
+                        items.append(child)
+                        nodes.append(nil)
+                        resolved.append(.child(childIndex))
+                        added.append(childIndex)
+                    }
+                }
+                nodes[index] = resolved
+                // Reversed, so the first subfolder is read next.
+                queue.append(contentsOf: added.reversed())
+                busy -= 1
+                // Handed out with the lock held, so batches never overtake
+                // one another.
+                let ready = advance()
+                values += ready
+                if !ready.isEmpty { onValues?(ready) }
+                if !added.isEmpty || busy == 0 { condition.broadcast() }
+                condition.unlock()
+            }
+        }
+        return values
     }
 }
 
@@ -989,138 +1305,40 @@ nonisolated final class CancellationFlag: @unchecked Sendable {
 
 ```
 
-### Core Architecture Module: `purge/Utilities/DeveloperDirectory.swift`
+### Core Architecture Module: `purge/Utilities/ContainerAccessGate.swift`
 ```
 import Foundation
 
-/// The developer directory `xcode-select` points at, read once per process.
+/// Lets one thread at a time look up a path inside other apps' containers.
 ///
-/// `/usr/bin/xcrun`, `/usr/bin/git` and the other developer tools in `/usr/bin`
-/// are shims. When no developer directory exists, or the one selected is gone,
-/// running one does not fail: macOS shows "The 'xcrun' command requires the
-/// command line developer tools. Would you like to install the tools now?", and
-/// shows it again at the next launch (#298). `/usr/bin/xcode-select` is not a
-/// shim. `xcode-select -p` prints the directory, or exits 2 when there is none,
-/// and never asks. So every launch of a `/usr/bin` shim goes through `exists`
-/// first.
-nonisolated enum DeveloperDirectory {
-    static let xcodeSelectPath = "/usr/bin/xcode-select"
+/// Opening a folder in `~/Library/Containers` or `~/Library/Group Containers`
+/// makes macOS check, inside the `open` call, that Purge may read it. When two
+/// threads of Purge did that at once, one of them sometimes waited 5 to 6 s
+/// (measured 2026-11-12: about one cache scan in eight). One at a time it never
+/// did, which is how scans met these folders when every folder was sized by a
+/// `du` process of its own. Reads that run side by side take this gate for
+/// each such lookup; everything outside the containers stays parallel.
+nonisolated enum ContainerAccessGate {
+    private static let lock = NSLock()
 
-    /// `xcode-select -p` reads one file; past this something is wedged.
-    private static let timeout: TimeInterval = 10
+    private static let containerRoots: [String] = {
+        let library = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library", isDirectory: true).standardizedFileURL.path
+        return ["\(library)/Containers/", "\(library)/Group Containers/"]
+    }()
 
-    /// What one run of `xcode-select -p` said.
-    enum Lookup: Equatable {
-        /// A developer directory that exists on disk.
-        case found(String)
-        /// None is selected, or the selected one is gone.
-        case missing
-        /// `xcode-select` could not be launched or did not answer in time. Says
-        /// nothing about the Mac, so it is never cached.
-        case unanswered
+    /// Whether `path` is inside another app's container, spelled as walks
+    /// spell it (no trailing slash needed).
+    static func isInsideContainers(_ path: String) -> Bool {
+        containerRoots.contains { path.hasPrefix($0) }
     }
 
-    /// The selected developer directory, when it exists on disk. `nil` on a Mac
-    /// with neither Xcode nor the Command Line Tools, or whose selected Xcode was
-    /// deleted. The directory is the whole check: a selected folder that lost
-    /// its tools makes the shims print "invalid active developer path", not
-    /// show the dialog. Blocks the calling thread like `ProcessRunner.run`: call
-    /// it off the main actor.
-    static func active() -> String? {
-        shared.active(
-            launch: { ProcessRunner.run(executablePath: $0, arguments: $1, timeout: $2) },
-            isDirectory: { path in
-                var isDirectory: ObjCBool = false
-                return FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory) && isDirectory.boolValue
-            }
-        )
-    }
-
-    /// Whether a `/usr/bin` shim can be launched without the install prompt.
-    static var exists: Bool { active() != nil }
-
-    /// One `xcode-select -p` run, with the process launch and the directory
-    /// check handed in, so tests can check what each answer leads to.
-    static func resolve(
-        launch: (_ executablePath: String, _ arguments: [String], _ timeout: TimeInterval) -> ProcessRunner.Output?,
-        isDirectory: (_ path: String) -> Bool
-    ) -> Lookup {
-        guard let output = launch(xcodeSelectPath, ["-p"], timeout), !output.timedOut else { return .unanswered }
-        guard output.status == 0 else { return .missing }
-        let path = output.stdoutText.trimmingCharacters(in: .whitespacesAndNewlines)
-        // A selected Xcode that was trashed leaves its path behind, and the shims
-        // ask to install the tools for it just as they do for no path at all.
-        guard !path.isEmpty, isDirectory(path) else { return .missing }
-        return .found(path)
-    }
-
-    private static let shared = Cache()
-
-    /// Remembers a definite answer for the rest of the process. An unanswered
-    /// lookup is asked again next time: caching it would turn one slow cold start
-    /// into "no developer tools" until Purge quits, and with it every git status
-    /// into "unknown", which skips the uncommitted-changes confirmation a dirty
-    /// project gets. A found directory is checked on disk again at every call,
-    /// because Purge's own uninstaller can trash Xcode while Purge runs, and the
-    /// shims then prompt for the path left behind.
-    final class Cache: @unchecked Sendable {
-        private let lock = NSLock()
-        private var cached: Lookup?
-
-        init() {}
-
-        func active(
-            launch: (_ executablePath: String, _ arguments: [String], _ timeout: TimeInterval) -> ProcessRunner.Output?,
-            isDirectory: (_ path: String) -> Bool
-        ) -> String? {
-            lock.lock()
-            let known = cached
-            lock.unlock()
-
-            let lookup: Lookup
-            if let known {
-                lookup = known
-            } else {
-                // Resolved outside the lock: `xcode-select` is a child process, and
-                // the scanner and the git checks may both ask on cold start.
-                lookup = DeveloperDirectory.resolve(launch: launch, isDirectory: isDirectory)
-                if lookup != .unanswered {
-                    lock.lock()
-                    cached = lookup
-                    lock.unlock()
-                }
-            }
-
-            switch lookup {
-            case .found(let path):
-                return isDirectory(path) ? path : nil
-            case .missing, .unanswered:
-                return nil
-            }
-        }
-    }
-}
-
-```
-
-### Core Architecture Module: `purge/Utilities/FileIdentity.swift`
-```
-import Darwin
-
-/// A file or folder as the file system knows it: its volume and inode. Two paths
-/// with the same identity name the same item, however they are spelled:
-/// `~/Developer` and `~/developer` on the default case-insensitive volume, a link
-/// and its target, or `/var` and `/private/var`.
-nonisolated struct FileIdentity: Hashable, Sendable {
-    let device: dev_t
-    let inode: ino_t
-
-    /// `stat`, so a link is followed. Nil when the path can't be read.
-    init?(path: String) {
-        var info = stat()
-        guard stat(path, &info) == 0 else { return nil }
-        device = info.st_dev
-        inode = info.st_ino
+    /// Runs `body` holding the gate when `path` is inside the containers.
+    static func access<T>(_ path: String, _ body: () -> T) -> T {
+        guard isInsideContainers(path) else { return body() }
+        lock.lock()
+        defer { lock.unlock() }
+        return body()
     }
 }
 
@@ -1132,11 +1350,11 @@ nonisolated struct FileIdentity: Hashable, Sendable {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #362** (2026-11-12): **App Uninstaller leftover gates: four gaps found after #352**
-  *Symptoms*: ### What happened?  A read of the App Uninstaller's leftover gates added in 1.15.0 (#352, PR #356) found four gaps. None lets Purge remove a file permanently: three end in a refusal or a file in the Trash, and one leaves a leftover that can never be removed.  1. **Retry skips the scripts-folder check.** A scripts folder that was empty when the sheet listed it and holds files by the time of the move is meant to stay. The three clean paths call `AppUninstallScanPolicy.scriptsFolderGainedFiles` first. `PurgeStore.retryCleanFailure` does not. So: an empty `~/Library/Application Scripts/<id>` is ticked, its move fails, files land in it, the user clicks Retry, and the folder goes to the Trash with the files.  2. **`.app` is compared with case in one gate and without in the other.** `AppUninstallScanPolicy.isEligibleForUninstallDeletion` tests `pathExtension == "app"`. The root helper's `isRealAppBundle` lowercases first. A real bundle named `Foo.APP` under a leftover root passes the app's gate and is refused only by the helper.  3. **Website-data names have no identifier-shape rule.** `matchReason` pairs any bundle id with `<id>.binarycookies` and `<id>.plist`. An app whose bundle id is `Cookies` or `HSTS` would be paired with `~/Library/Cookies/Cookies.binarycookies` or `HSTS.plist`, which belong to the system.  4. **A root-owned entry in `/Library/Caches` never reaches the helper.** `PurgeStore.pathNeedsPrivilege` asks only whether the parent folder is writable. `/Library/Caches`
+- **Issue #506** (2026-12-01): **Apple Intelligence rows in Cleaning history are misaligned**
+  *Symptoms*: In the Cleaning history sheet, the row for an Apple Intelligence removal looks out of line. The right side reads "18.81 GB" with "5 model sets released, Apple counted 18.73 GB" under it. The detail text is long, so it wraps onto a second line, and the wrapped text doesn't line up with the size above it. The date on the left then sits beside a two-line block, which makes the whole row look off.  ## Where  `purge/Views/CleanupHistorySummaryRow.swift`. The right column is a `VStack(alignment: .trailing)`, but the detail `Text` has no `.multilineTextAlignment(.trailing)`, so its wrapped lines align left inside their frame. The detail for these entries (`detailText`, `.appleIntelligenceModels` case) is much longer than for a normal clean.  ## Expected  The row reads as cleanly as a normal clean row. Options to weigh:  - Shorten the detail so it fits one line, for example "5 model sets, Apple counted 18.73 GB", and move the rest to the detail view. - Or let the detail wrap but align it to the trailing edge and cap it at two lines. - Or put the detail under the title on the left, where there is more room.  Check every entry kind in the sheet: manual clean, automatic clean, a clean with items deleted permanently, Apple Intelligence models (measured and "Not measured"), and Kept only in iCloud. Check it in zh-Hans too, where the text length changes.  ## Screenshot  ![history-apple-intelligence-row-dark](https://github.com/jithin-sabu/purge-screenshots/blob/1131393ffe5d342bd750f254d3c4
 
-- **Issue #354** (2026-11-11): **App feels laggy on an M2 Mac**
-  *Symptoms*: ### What happened?  [u/SpectyteCovelight](https://www.reddit.com/user/SpectyteCovelight/) wrote on the [r/MacStack post](https://www.reddit.com/r/MacStack/comments/1xq4gba/purge_my_free_opensource_mac_cleaner_just_passed/19sclwex89ye9/) on 9 Nov 2026:  > I like your app but your app is laggy on my M2, Improve that please  The comment does not say which version they were running, which screen felt slow, or whether this was during a scan or while using the lists.  1.13.4 came out on 7 Nov and made every scan at least twice as fast. 1.14.1 came out on 8 Nov. The comment arrived after both releases, but they may still have been on an older build.  ### What did you expect to happen?  The app should stay responsive on an M2 Mac, including during scans and while scrolling lists.  ### Steps to reproduce  Unknown. Ask the reporter:  1. Which Purge version is on the About screen? 2. Which screen felt laggy? 3. Did it happen during a scan, or while scrolling or clicking around after the scan finished? 4. Which macOS version?  ### Purge version  Unknown. The comment does not say.  ### macOS version  Unknown. The comment only mentions an M2 Mac.  ### Logs, screenshots, or screen recording  None yet. 
+- **Issue #505** (2026-12-01): **Uneven spacing in the "done in 2 seconds" line**
+  *Symptoms*: The "done in 2 seconds" line on the completion screen has uneven spacing. The gap between "in" and "2" is almost gone, so it reads "done in2 seconds", while the gap between the bolt and "done" is wide.  ## Cause (likely)  `CompletionTimeTagline` in `purge/Views/AppChrome.swift` builds the line from two `Text` views in an `HStack(spacing: 0)`: `"done in "` and the time. The word gap depends on the trailing space at the end of the first `Text`, which doesn't survive as a full space here. The time is also a different font from the words (see the SF Rounded issue), which changes the spacing around the digit. The bolt or clock sits in an outer `HStack(spacing: 5)`, so its gap is set apart from the text gaps.  There is a translation problem in the same code. "done in " and the time are separate strings, so a language that puts the time first can't reorder them. zh-Hans has "耗时 " plus the time, which happens to work.  ## Expected  - Even spacing: one normal word space between "in" and the time, and an icon gap that looks matched to it. - One localized string with the time as an argument, for example `String(localized: "done in \(time)")`, with the time styled inside it (AttributedString or `Text` interpolation) so it can still be semibold and SF Rounded. - Check the short forms too: "0.4 seconds", "1 second", and "2m 5s".  ## Screenshot  ![done-in-line-dark](https://github.com/jithin-sabu/purge-screenshots/blob/5a2c433668b3c1c5f56651bb1dd3c5d92b1a1cfa/505/done-in-line-dark.webp?raw=
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1153,603 +1371,927 @@ nonisolated struct FileIdentity: Hashable, Sendable {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0385710d` (2026-11-07)
-**Commit Message**: feat: offer only the Playwright browser builds no installed Playwright uses (#328) (#334)
+### Incident Patch 1: `46ee0177` (2026-12-02)
+**Commit Message**: fix: delete Time Machine snapshots one at a time on the startup disk (#519) (#520)
 
-* feat: offer only the Playwright browser builds no installed Playwright uses (#328)
+* fix: delete Time Machine snapshots one at a time on the startup disk (#519)
 
-The Playwright Browsers row offered all of ms-playwright, so ticking it
-broke every Playwright test until npx playwright install ran again.
+Remove deleted each snapshot with tmutil deletelocalsnapshots <date>. The
+manual says that form deletes the date on all mounted disks, so a snapshot on
+another disk in the backup could go without ever being listed, including that
+disk's newest one.
 
-The row is now Unused Playwright Browsers. It lists only build folders that
-no file in ms-playwright/.links names through its browsers.json, the rule
-Playwright itself applies on install. Every build stays when .links is
-missing or empty, a link can't be read or points at a folder that is gone,
-a browsers.json can't be parsed, a fresh __dirlock shows an install, or a
-linked project sits in a protected folder without Full Disk Access.
+Purge now lists the startup disk's Data volume with diskutil apfs
+listSnapshots -plist and deletes with diskutil apfs deleteSnapshot -uuid: one
+snapshot, by APFS's own identifier, on one volume. It needs no password and no
+Full Disk Access, measured on macOS 27.0. diskutil deletes any snapshot it is
+given, so only a name of the form com.apple.TimeMachine.<date>, ending in
+nothing, .local or .backup, is read in, and the name and identifier are
+checked again before each call.
 
-PlaywrightBuildScanPolicy checks the shape for evaluate and reads the links
-again before every move. It refuses the folder itself, .links, __dirlock
-and anything that isn't a <browser>-<revision> folder.
+What Remove keeps is wider. The newest snapshot is now the last one APFS made,
+by transaction number, not the latest date in a name, so a clock that went
+back no longer picks the wrong one. Every .backup snapshot is kept, since Time
+Machine keeps one for each backup disk. A snapshot that is mounted, or tha
 
-Measured with Playwright 1.60 and 1.65 in a scratch folder: after one
-project moved to 1.65, the five 1.60 builds (1.15 GB) were offered and the
-five 1.65 builds (1.28 GB) stayed. Full unit run: 1899 passed, 0 failed.
-
-* fix: address the 
-
-**File**: `PurgeTests/AllowlistAuditTests.swift` (modified, +1/-1)
+**File**: `CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -94,7 +94,7 @@ struct AllowlistNoLongerSafeTests {
- 
-     @Test(arguments: [
-         "Maven Cache", "Gradle Cache", "NuGet Packages", "Cabal Packages",
--        "SBT Cache", "Playwright Browsers",
-+        "SBT Cache", "Unused Playwright Browsers",
-     ])
-     func bigDownloadStoresAreCheckFirst(label: String) {
-         let info = DevScanner.automaticSafetyInfo(forDevToolLabel: label, primaryPath: nil)
+@@ -60,7 +60,7 @@ Cloud sessions run on Linux, so they can build no Swift code. Run the three Linu
+   - Package-manager tools (#225) are the fourth exception. Purge deletes no files there either. It runs the manager's own uninstall (`brew uninstall --formula`, `npm uninstall -g`, `pipx uninstall`, `uv tool uninstall`, `cargo uninstall`) for each tool the user ticked and confirmed, one at a time, with an absolute program path, argv and no shell, through `PackageManagerUninstaller`. It never adds a flag that skips the manager's dependency checks. Names come from folders on disk, so `PackageManager.isValidPackageName` checks them first. Nothing a manager owns is ever a `FileDeleter` candidate.
+   - Homebrew cask apps (#254) are the fifth exception, and use the fourth's runner. `HomebrewCaskCatalog` reads the Caskroom link `Caskroom/<token>/<version>/<App>.app -> /Applications/<App>.app` and nothing else; an app is a cask's only when that link points at its bundle and the cask links no other app, re-read at delete time. A cask that installs several apps is never offered, because `brew uninstall --cask` removes them all. Homebrew's uninstall also runs the cask's own `uninstall` stanza (quit, launchctl, pkgutil, delete, scripts), all of it permanent, and the sheet says so. The review sheet offers two buttons when a cask app's bundle is ticked, Remove with Homebrew and Move All to Trash, and its permanent note says Homebrew deletes the app permanently. Return confirms neither. Purge runs `brew uninstall --cask <token>` through `PackageManagerUninstaller`, never `--force` or `--zap`, then `brew cleanup --scrub <token>` to drop the cask's cached download (a plain `brew cleanup` keeps it), and its own leftover review still moves the rest to the Trash. If Homebrew refuses, the app takes the ordinary Trash route and the completion screen shows Homebrew's message. Clean Safe Items and scheduled cleans never reach this.
+   - Keep Only in iCloud (#106), Finder's Remove Download, is the sixth exception. Purge deletes no files there either. `FileManager.evictUbiquitousItem(at:)` drops the copy on this Mac, and the file stays in iCloud and at its path, so opening it downloads it again. `ICloudDownloadPolicy` is the gate, and `ICloudDownloadRemover` runs it again from disk right before each eviction. The file must sit under a folder Large Files walks, be a regular file with one name (not a link, not hard-linked), be in iCloud, be uploaded, have no sync conflict, be downloaded and current, carry the APFS purgeable flag (`EF_IS_PURGEABLE`, which a Keep Downloaded file lacks), be unchanged for five minutes, and not be open in any process (`OpenFileCheck`; when `lsof` can't be read nothing is evicted). Only `PurgeStore.confirmRemoveDownloads` calls the remover, after the user picks the rows and confirms. Clean Safe Items and scheduled cleans never do. Files in iCloud Drive's own folder (`~/Library/Mobile Documents/com~apple~CloudDocs`) are offered for Keep Only in iCloud only, never for the Trash, because trashing them removes them from every device. `PurgeTests/ICloudDownloadTests.swift` checks each gate.
+-  - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's snapshots with `tmutil listlocalsnapshots /` and keeps only `com.apple.TimeMachine.*` names, so the `com.apple.os.update-*` ones are never counted or removed. It deletes each by its date stamp with `tmutil deletelocalsnapshots <stamp>`, never the volume-wide form and never `thinlocalsnapshots`. It never deletes the newest snapshot or the newest one from a backup (`LocalSnapshots.keptStamps`), and `LocalSnapshotStore.remove` reads the list again right before it deletes, so a snapshot that became one of those while the dialog was open is spared. Only the Overview row's confirmation calls it. Clean Safe Items and scheduled cleans never do. `PurgeTests/LocalSnapshotReaderTests.swift` checks the name filter and the kept snapshots, and `PurgeTests/LocalSnapshotStoreTests.swift` checks what Remove deletes and spares.
++  - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's Data volume with `diskutil apfs listSnapshots -plist` and keeps only names of the form `com.apple.TimeMachine.<date>` with nothing, `.local` or `.backup` after the date, so the `com.apple.os.update-*` ones and other tools' snapshots are never counted or removed. It deletes each one by its APFS UUID with `diskutil apfs deleteSnapshot /System/Volumes/Data -uuid <UUID> -wait`: one snapshot on one volume. It never runs `tmutil deletelocalsnapshots` or `thinlocalsnapshots`. The date form of the first deletes that date on every mounted disk, and its volume form deletes every snapshot. `diskutil` deletes any snapshot it is given, so `LocalSnapshotReader.delete` takes the fresh reading, deletes only `reading.targets(of:)`, and `isD
 ```
 
-**File**: `PurgeTests/PlaywrightBuildTests.swift` (added, +430/-0)
+**File**: `PurgeTests/LocalSnapshotReaderTests.swift` (modified, +533/-87)
 ```diff
-@@ -0,0 +1,430 @@
+@@ -4,139 +4,581 @@ import Testing
+ 
+ @Suite("Only Time Machine snapshots are counted")
+ struct LocalSnapshotReaderTests {
+-    /// `tmutil listlocalsnapshots /` on a Mac with no Time Machine snapshots: only the
+-    /// update snapshots macOS manages.
+-    private let updateSnapshotsOnly = """
+-        Snapshots for volume group containing disk /:
+-        com.apple.os.update-5203530F8BB20B9DABC5CE76A0FFE87CCC885EE69B8A5488C24B458A7555E3AB
+-        com.apple.os.update-812A4CBD06167AC3F7093454298849D8371BD030C10902FF624EB9871B6117416A494C9C37F4F7351377AE3D81F3EA01
+-        com.apple.os.update-MSUPrepareUpdate
++    /// `diskutil apfs listSnapshots -plist /System/Volumes/Data` on macOS 27.0 after
++    /// `tmutil localsnapshot`, twice.
++    private let twoOnTheDataVolume = Data("""
++        <?xml version="1.0" encoding="UTF-8"?>
++        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++        <plist version="1.0">
++        <dict>
++        	<key>Snapshots</key>
++        	<array>
++        		<dict>
++        			<key>LimitingContainerShrink</key>
++        			<true/>
++        			<key>Purgeable</key>
++        			<true/>
++        			<key>RevertTo</key>
++        			<false/>
++        			<key>RootTo</key>
++        			<false/>
++        			<key>SnapshotName</key>
++        			<string>com.apple.TimeMachine.2026-12-02-150353.local</string>
++        			<key>SnapshotUUID</key>
++        			<string>AC422A9D-14DA-4F58-88E6-7B6AF2AB16E0</string>
++        			<key>SnapshotXID</key>
++        			<integer>15380263</integer>
++        		</dict>
++        		<dict>
++        			<key>LimitingContainerShrink</key>
++        			<false/>
++        			<key>Purgeable</key>
++        			<true/>
++        			<key>RevertTo</key>
++        			<false/>
++        			<key>RootTo</key>
++        			<false/>
++        			<key>SnapshotName</key>
++        			<string>com.apple.TimeMachine.2026-12-02-150405.local</string>
++        			<key>SnapshotUUID</key>
++        			<string>187783DC-32B6-4A82-953E-608D081815D3</string>
++        			<key>SnapshotXID</key>
++        			<integer>15380286</integer>
++        		</dict>
++        	</array>
++        </dict>
++        </plist>
++        """.utf8)
+ 
+-        """
++    /// The same command on a volume with no snapshots.
++    private let none = Data("""
++        <?xml version="1.0" encoding="UTF-8"?>
++        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++        <plist version="1.0">
++        <dict>
++        	<key>Snapshots</key>
++        	<array/>
++        </dict>
++        </plist>
++        """.utf8)
+ 
+-    /// The same Mac after `tmutil localsnapshot`, twice.
+-    private let mixed = """
+-        Snapshots for volume group containing disk /:
+-        com.apple.TimeMachine.2026-10-06-112200.local
+-        com.apple.TimeMachine.2026-10-01-090503.local
+-        com.apple.os.update-5203530F8BB20B9DABC5CE76A0FFE87CCC885EE69B8A5488C24B458A7555E3AB
+-        com.apple.os.update-MSUPrepareUpdate
++    private func parse(_ entries: [SnapshotFixtures.Entry], mounted: [String] = []) -> LocalSnapshots? {
++        LocalSnapshotReader.parse(plist: SnapshotFixtures.plist(entries), mountSources: mounted, timeZone: .gmt)
++    }
++
++    private func entry(_ ending: String, order: Int) -> SnapshotFixtures.Entry {
++        SnapshotFixtures.entry(ending, order: order)
++    }
++
++    @Test func readsWhatDiskutilReports() throws {
++        let snapshots = try #require(LocalSnapshotReader.parse(plist: twoOnTheDataVolume, mountSources: [], timeZone: .gmt))
++        #expect(snapshots.all.map(\.name) == [
++            "com.apple.TimeMachine.2026-12-02-150353.local",
++            "com.apple.TimeMachine.2026-12-02-150405.local"
++        ])
++        #expect(snapshots.all.map(\.uuid) == [
++            "AC422A9D-14DA-4F58-88E6-7B6AF2AB16E0",
++            "187783DC-32B6-4A82-953E-608D081815D3"
++        ])
++        #expect(snapshots.all.map(\.xid) == [15_380_263, 15_380_286])
++        #expect(snapshots.all.allSatisfy { $0.isPurgeable && !$0.isMounted })
++        #expect(snapshots.oldest == date(2026, 12, 2, 15, 3, 53))
++        #expect(snapshots.newest == date(2026, 12, 2, 15, 4, 5))
++    }
+ 
+-        """
++    @Test func noSnapshotsIsAReadingOfNone() throws {
++        let snapshots = try #require(LocalSnapshotReader.parse(plist: none, mountSources: []))
++        #expect(snapshots.count == 0)
++        #expect(snapshots.oldest == nil)
++    }
+ 
+-    @Test func updateSnapshotsAreNotCounted() {
+-        #expect(LocalSnapshotReader.parse(updateSnapshotsOnly).count == 0)
++    /// What `diskutil` prints for a volume that isn't APFS, with exit status 0. It is
++    /// not a reading of no snapshots.
++    @Test func outputThatIsNotTheListIsNoReading() {
++        #expect(LocalSnapshotReader.parse(plist: Data("disk6s1 is not an APFS Volume\n".utf8), mountSources: []) == nil)
++        #expect(LocalSnapshotReader.parse(plist: Data(), mountSources: []) == nil)
++        le
+```
+
+**File**: `PurgeTests/LocalSnapshotStoreTests.swift` (modified, +328/-82)
+```diff
+@@ -7,43 +7,73 @@ import Testing
+ @MainActor
+ @Suite("Local snapshot removal")
+ struct LocalSnapshotStoreTests {
+-    private static let oldest = "com.apple.TimeMachine.2026-11-01-080000.local"
+-    private static let older = "com.apple.TimeMachine.2026-11-01-090000.local"
+-    private static let fromBackup = "com.apple.TimeMachine.2026-11-01-100000.backup"
+-    private static let newest = "com.apple.TimeMachine.2026-11-01-110000.local"
++    private static let oldest = "2026-11-01-080000.local"
++    private static let older = "2026-11-01-090000.local"
++    private static let fromBackup = "2026-11-01-100000.backup"
++    private static let newest = "2026-11-01-110000.local"
+ 
+-    /// A Mac's snapshots as `tmutil` would list and delete them.
+-    private final class FakeTimeMachine: @unchecked Sendable {
++    /// A Mac's snapshots as `diskutil` would list and delete them.
++    private final class FakeMac: @unchecked Sendable {
+         private let lock = NSLock()
+-        private var names: [String]
++        private var entries: [SnapshotFixtures.Entry]
++        private var mounted: Set<String> = []
+         private var readable = true
++        private var backingUp: Bool? = false
+         private var stuck: Set<String> = []
+-        private var deleted: [[String]] = []
++        private var deleted: [String] = []
++        private var afterEachDelete: (@Sendable (Int) -> Void)?
+         private var available: [Int64]
+ 
+-        init(_ names: [String], available: [Int64] = []) {
+-            self.names = names
++        /// Snapshots named by their endings, taken in the order given.
++        init(_ endings: [String], available: [Int64] = []) {
++            entries = endings.enumerated().map { SnapshotFixtures.entry($1, order: $0 + 1) }
+             self.available = available
+         }
+ 
+-        var deleteCalls: [[String]] { lock.withLock { deleted } }
++        /// The identifier of each snapshot a delete was asked for, in order.
++        var deleteCalls: [String] { lock.withLock { deleted } }
++
++        /// Runs after each delete, with how many have been asked for so far.
++        func onDelete(_ action: @escaping @Sendable (Int) -> Void) { lock.withLock { afterEachDelete = action } }
++        var names: [String] { lock.withLock { entries.map(\.name) } }
+ 
+         func failReadings() { lock.withLock { readable = false } }
++        func setBackingUp(_ value: Bool?) { lock.withLock { backingUp = value } }
+         /// Time Machine dropping a snapshot on its own.
+-        func expire(_ name: String) { lock.withLock { names.removeAll { $0 == name } } }
+-        func refuse(stamp: String) { lock.withLock { _ = stuck.insert(stamp) } }
++        func expire(_ ending: String) { lock.withLock { entries.removeAll { $0.name == SnapshotFixtures.prefix + ending } } }
++        func mount(_ ending: String) { lock.withLock { _ = mounted.insert(SnapshotFixtures.prefix + ending) } }
++        func refuse(_ ending: String) { lock.withLock { _ = stuck.insert(SnapshotFixtures.prefix + ending) } }
++        /// The same name on a new snapshot, with its own identifier.
++        func replace(_ ending: String, order: Int) {
++            lock.withLock {
++                entries.removeAll { $0.name == SnapshotFixtures.prefix + ending }
++                entries.append(SnapshotFixtures.entry(ending, order: order))
++            }
++        }
+ 
+-        func read() -> LocalSnapshots? {
++        func rename(_ ending: String, to newEnding: String) {
+             lock.withLock {
+-                readable ? LocalSnapshotReader.parse(names.joined(separator: "\n"), timeZone: .gmt) : nil
++                guard let index = entries.firstIndex(where: { $0.name == SnapshotFixtures.prefix + ending }) else { return }
++                entries[index].name = SnapshotFixtures.prefix + newEnding
+             }
+         }
+ 
+-        func delete(_ stamps: [String]) {
++        func read() -> LocalSnapshots? {
+             lock.withLock {
+-                deleted.append(stamps)
+-                names.removeAll { name in stamps.contains { !stuck.contains($0) && name.contains($0) } }
++                readable ? SnapshotFixtures.reading(entries, mounted: mounted) : nil
++            }
++        }
++
++        func isBackingUp() -> Bool? { lock.withLock { backingUp } }
++
++        func delete(_ snapshots: [LocalSnapshot]) {
++            let (count, action) = lock.withLock { () -> (Int, (@Sendable (Int) -> Void)?) in
++                deleted.append(contentsOf: snapshots.map(\.uuid))
++                let uuids = Set(snapshots.map(\.uuid))
++                entries.removeAll { uuids.contains($0.uuid) && !stuck.contains($0.name) }
++                return (deleted.count, afterEachDelete)
+             }
++            action?(count)
+         }
+ 
+         /// Free space, one figure per reading; the last one repeats.
+@@ -55,171 +85,387 @@ struct LocalSnapshotStoreTests {
+             }
+         }
+ 
++        /// What a confirmation opened now would list for these endings.
++        func
+```
+
+**File**: `PurgeTests/SnapshotDayGroupTests.swift` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
 +import Foundation
 +import Testing
 +@testable import Purge
 +
-+/// Playwright builds no installed Playwright uses (#328). Every fixture is a
-+/// throwaway home folder, laid out as Playwright lays out `ms-playwright`.
-+private enum Playwright {
-+    typealias Policy = PlaywrightBuildScanPolicy
-+
-+    static let root = "Library/Caches/ms-playwright"
-+
-+    /// `browsers.json` from playwright-core 1.65.0, trimmed to the fields Purge reads.
-+    static let browsersJSON165 = """
-+    {
-+      "comment": "Do not edit this file, use utils/roll_browser.js",
-+      "browsers": [
-+        { "name": "chromium", "revision": "1254", "installByDefault": true },
-+        { "name": "chromium-headless-shell", "revision": "1254", "installByDefault": true },
-+        { "name": "firefox", "revision": "1572", "installByDefault": true },
-+        {
-+          "name": "webkit", "revision": "2388", "installByDefault": true,
-+          "revisionOverrides": { "mac14": "2251", "mac14-arm64": "2251" }
-+        },
-+        { "name": "ffmpeg", "revision": "1013", "installByDefault": true },
-+        { "name": "winldd", "revision": "1007", "installByDefault": false },
-+        { "name": "android", "revision": "1001", "installByDefault": false }
-+      ]
-+    }
-+    """
-+
-+    static func browsersJSON(_ entries: [(String, String)]) -> String {
-+        let list = entries.map { #"{ "name": "\#($0.0)", "revision": "\#($0.1)" }"# }.joined(separator: ", ")
-+        return #"{ "browsers": [\#(list)] }"#
++/// The confirmation lists the snapshots to remove a day at a time: the day once,
++/// then each time.
++@Suite("Snapshots to remove are listed by day")
++struct SnapshotDayGroupTests {
++    private var calendar: Calendar {
++        var calendar = Calendar(identifier: .gregorian)
++        calendar.timeZone = .gmt
++        return calendar
 +    }
 +
-+    static func makeHome() throws -> URL {
-+        let url = FileManager.default.temporaryDirectory
-+            .appendingPathComponent("purge-test-328-\(UUID().uuidString)", isDirectory: true)
-+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-+        return url.standardizedFileURL
++    /// Noon on 2 December 2026.
++    private var now: Date {
++        calendar.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 12))!
 +    }
 +
-+    static func folders(_ home: URL, _ relatives: [String]) throws {
-+        for relative in relatives {
-+            try FileManager.default.createDirectory(
-+                at: home.appendingPathComponent(relative),
-+                withIntermediateDirectories: true
-+            )
++    private func groups(_ endings: [String]) -> [SnapshotDayGroup] {
++        SnapshotDayGroup.groups(of: SnapshotFixtures.reading(endings: endings).all, now: now, calendar: calendar)
++    }
++
++    private func endings(_ group: SnapshotDayGroup) -> [String] {
++        group.snapshots.map { String($0.name.dropFirst(SnapshotFixtures.prefix.count)) }
++    }
++
++    @Test func eachDayIsOneGroupOldestFirst() {
++        let groups = groups([
++            "2026-11-30-181200.local",
++            "2026-12-01-140300.local", "2026-12-01-150400.local", "2026-12-01-180100.local",
++            "2026-12-02-080200.local", "2026-12-02-090000.local", "2026-12-02-100100.local"
++        ])
++        #expect(groups.map(\.snapshots.count) == [1, 3, 3])
++        #expect(groups[1].day == String(localized: "Yesterday"))
++        #expect(groups[2].day == String(localized: "Today"))
++        #expect(endings(groups[2]) == ["2026-12-02-080200.local", "2026-12-02-090000.local", "2026-12-02-100100.local"])
++    }
++
++    /// An older day gets a short date, not a name. The date is written the way the
++    /// Mac's own language writes it, so the test formats it the same way: Arabic
++    /// writes 30 as ٣٠.
++    @Test func anOlderDayIsADate() {
++        let day = groups(["2026-11-30-181200.local"])[0].day
++        var style = Date.FormatStyle.dateTime.month(.abbreviated).day()
++        style.calendar = calendar
++        style.timeZone = calendar.timeZone
++        let november30 = calendar.date(from: DateComponents(year: 2026, month: 11, day: 30))!
++        #expect(day == november30.formatted(style))
++        #expect(day != String(localized: "Today"))
++        #expect(day != String(localized: "Yesterday"))
++    }
++
++    /// The reading is in the order APFS made the snapshots. After the clock went
++    /// back that is not the order of the times in their names, and the list still
++    /// shows one group for each day with the times in order.
++    @Test func aDayIsNeverSplitWhenTheClockWentBack() {
++        let groups = groups([
++            "2026-12-02-090000.local", "2026-12-01-180100.local",
++            "2026-12-02-080200.local", "2026-12-01-140300.local"
++        ])
++        #expect(groups.map(\.day) == [String(localized: "Yesterday"), String(localized: "Today")])
++        #expect(endings(groups[0]) == ["2026-12-01-140300.local", "2026-12-01-180100.local"])
++        #expect(endings(groups[1]) == ["2026-12-02-080200.local", "2026-12-02-090000.local"])
++    }
++
++    /// Midnight in the calendar's time zone is where one day ends.
++    @Test func midnightSplitsTheDays() {
++        let groups = groups(["2026-12-01-235900.local", "2026-12-02-000100.local"])
++        #expect(groups.map(\.day) == [String(localized: "Yesterday"), String(localized: "Today")])
++    }
++
++    /// Every snapshot handed in is listed once: grouping only arranges them.
++    @Test func groupingKeepsEverySnapshot() {
++        let all = SnapshotFixtures.reading(endings: [
++            "2026-11-30-181200.local", "2026-12-01-140300.backup", "2026-12-01-140300.local",
++            "2026-12-02-080200.local", "2026-12-02-090000.local"
++        ]).all
++        let grouped = SnapshotDayGroup.groups(of: all, now: now, calendar: calendar).flatMap(\.snapshots)
++        #expect(grouped.count == all.count)
++        #expect(Set(grouped.map(\.uuid)) == Set(all.map(\.uuid)))
++    }
++
++    @Test func noSnapshotsNoGroups() {
++        #expect(SnapshotDayGroup.groups(of: [], now: now, calendar: calendar).isEmpty)
++    }
++}
+```
+
+**File**: `PurgeTests/Support/SnapshotFixtures.swift` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++import Foundation
++@testable import Purge
++
++/// Local Time Machine snapshots for tests, built the way `diskutil` reports them.
++enum SnapshotFixtures {
++    static let prefix = "com.apple.TimeMachine."
++
++    /// One entry of `diskutil apfs listSnapshots -plist`.
++    struct Entry {
++        var name: String
++        var uuid: String
++        var xid: Int
++        var purgeable: Bool? = true
++    }
++
++    /// A valid snapshot UUID that is different for each number.
++    static func uuid(_ number: Int) -> String {
++        String(format: "00000000-0000-4000-8000-%012d", number)
++    }
++
++    /// `com.apple.TimeMachine.<ending>` taken as the `order`-th snapshot.
++    static func entry(_ ending: String, order: Int, purgeable: Bool? = true) -> Entry {
++        Entry(name: prefix + ending, uuid: uuid(order), xid: 15_380_000 + order, purgeable: purgeable)
++    }
++
++    /// The plist `diskutil apfs listSnapshots -plist` prints for these entries.
++    static func plist(_ entries: [Entry]) -> Data {
++        let snapshots = entries.map { entry -> [String: Any] in
++            var fields: [String: Any] = [
++                "LimitingContainerShrink": false,
++                "RevertTo": false,
++                "RootTo": false,
++                "SnapshotName": entry.name,
++                "SnapshotUUID": entry.uuid,
++                "SnapshotXID": entry.xid
++            ]
++            if let purgeable = entry.purgeable { fields["Purgeable"] = purgeable }
++            return fields
++        }
++        return try! PropertyListSerialization.data(fromPropertyList: ["Snapshots": snapshots], format: .xml, options: 0)
++    }
++
++    /// The reading `LocalSnapshotReader` makes of these entries.
++    static func reading(_ entries: [Entry], mounted: Set<String> = []) -> LocalSnapshots {
++        LocalSnapshotReader.parse(
++            plist: plist(entries),
++            mountSources: mounted.map { "\($0)@/dev/disk3s5" },
++            timeZone: .gmt
++        )!
++    }
++
++    /// Snapshots named by their endings, taken in the order given.
++    static func reading(endings: [String], mounted: Set<String> = []) -> LocalSnapshots {
++        reading(endings.enumerated().map { entry($1, order: $0 + 1) }, mounted: mounted)
++    }
++}
+```
+
+**File**: `README.ar.md` (modified, +1/-1)
+```diff
+@@ -177,7 +177,7 @@ shasum -a 256 -c Purgev*.dmg.sha256
+ 
+ - أجهزة محاكاة iOS وبيئات تشغيل المحاكاة، عبر أداة `simctl` في Xcode
+ - حزمة Metal Toolchain في Xcode، التي ينزّلها Xcode مجددًا عندما يحتاج إليها مشروع
+-- اللقطات المحلية لـ Time Machine. يحتفظ Purge بأحدثها وباللقطة الخاصة بآخر نسخة احتياطية
++- اللقطات المحلية لـ Time Machine. يحتفظ Purge بأحدثها، وبكل لقطة محفوظة من نسخة احتياطية، وبأي لقطة قيد الاستخدام أو يحميها macOS
+ - نماذج Apple Intelligence على macOS 27، والتي يستطيع Purge تنزيلها مجددًا
+ - أدوات سطر الأوامر وتطبيقات Homebrew، عندما تختار إزالتها بمدير الحزم الخاص بها
+ 
+```
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -167,7 +167,7 @@ Files and folders go to the Trash, and Purge never empties it. A few things can'
+ 
+ - iOS simulators and simulator runtimes, through Xcode's `simctl`
+ - Xcode's Metal Toolchain, which Xcode downloads again when a project needs it
+-- Time Machine local snapshots. Purge keeps the newest one and the one from your last backup
++- Time Machine local snapshots. Purge keeps the newest one, every one kept from a backup, and any that is in use or that macOS protects
+ - The Apple Intelligence models on macOS 27, which Purge can download again
+ - Command-line tools and Homebrew apps, when you choose to remove them with their package manager
+ 
+```
+
+**File**: `README.ru.md` (modified, +1/-1)
+```diff
+@@ -167,7 +167,7 @@ shasum -a 256 -c Purgev*.dmg.sha256
+ 
+ - Симуляторы iOS и среды выполнения симуляторов, через `simctl` из Xcode
+ - Metal Toolchain для Xcode, который Xcode скачивает снова, когда он нужен проекту
+-- Локальные снимки Time Machine. Purge оставляет самый новый снимок и снимок вашей последней резервной копии
++- Локальные снимки Time Machine. Purge оставляет самый новый снимок, все снимки, оставшиеся от резервных копий, и те, что сейчас используются или защищены macOS
+ - Модели Apple Intelligence на macOS 27, которые Purge может скачать снова
+ - Инструменты командной строки и приложения Homebrew, если вы решите удалить их через их пакетный менеджер
+ 
+```
+
+---
+
+### Incident Patch 2: `01ead736` (2026-11-29)
+**Commit Message**: feat: offer finished git worktrees and the build folders made from them (#483) (#488)
+
+* feat: offer finished git worktrees and the build folders made from them (#483)
+
+Dev Tools gets a Check First card with one row per finished linked
+worktree. A worktree is finished when its work is in the default branch
+(by ancestry or a merge-tree squash check), git status is empty, no
+commit is missing from its upstream, no stash was made on its branch,
+it is not locked, and no process or editor is using it. Xcode build
+folders built from it are listed under its row and go with it.
+
+Removal moves the worktree to the Trash, then its own folder in
+.git/worktrees, so Git forgets it. Purge never runs git worktree prune.
+Putting both back restores the worktree. Every check runs again right
+before the move.
+
+* fix: tighten the finished worktree checks from review (#483)
+
+A worktree now stays when a .git file or folder sits anywhere inside it,
+when a file is marked assume-unchanged or skip-worktree, when a rebase,
+merge or bisect is under way, when it is in iCloud or a synced folder,
+or when its HEAD moved during the check. An upstream that can't be read
+keeps it. The finish cache tells detached work
+
+**File**: `.github/workflows/site-safety-page.yml` (modified, +4/-0)
+```diff
+@@ -24,6 +24,8 @@ on:
+       - purge/Services/AgentWorktreeScanPolicy.swift
+       - purge/Services/GoModuleCacheScanPolicy.swift
+       - purge/Services/XcodeBuildFolderScanPolicy.swift
++      - purge/Services/FinishedWorktreeScanPolicy.swift
++      - purge/Services/GitWorktreeInspector.swift
+       - purge/PrivilegedHelper/MacOSInstallLeftovers.swift
+       - purge/Resources/explanations.json
+       - purge/Models/ProjectArtifactCatalog.swift
+@@ -47,6 +49,8 @@ on:
+       - purge/Services/AgentWorktreeScanPolicy.swift
+       - purge/Services/GoModuleCacheScanPolicy.swift
+       - purge/Services/XcodeBuildFolderScanPolicy.swift
++      - purge/Services/FinishedWorktreeScanPolicy.swift
++      - purge/Services/GitWorktreeInspector.swift
+       - purge/PrivilegedHelper/MacOSInstallLeftovers.swift
+       - purge/Resources/explanations.json
+       - purge/Models/ProjectArtifactCatalog.swift
+```
+
+**File**: `CLAUDE.md` (modified, +2/-0)
+```diff
+@@ -63,6 +63,7 @@ Cloud sessions run on Linux, so they can build no Swift code. Run the three Linu
+   - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's snapshots with `tmutil listlocalsnapshots /` and keeps only `com.apple.TimeMachine.*` names, so the `com.apple.os.update-*` ones are never counted or removed. It deletes each by its date stamp with `tmutil deletelocalsnapshots <stamp>`, never the volume-wide form and never `thinlocalsnapshots`. It never deletes the newest snapshot or the newest one from a backup (`LocalSnapshots.keptStamps`), and `LocalSnapshotStore.remove` reads the list again right before it deletes, so a snapshot that became one of those while the dialog was open is spared. Only the Overview row's confirmation calls it. Clean Safe Items and scheduled cleans never do. `PurgeTests/LocalSnapshotReaderTests.swift` checks the name filter and the kept snapshots, and `PurgeTests/LocalSnapshotStoreTests.swift` checks what Remove deletes and spares.
+   - Uninstall Purge (#330) is the eighth exception: the one place Purge moves its own files. `SelfUninstallPolicy` is the gate, run again from disk right before each move. The app moves only when it is the running copy's own bundle (same bundle ID, and a signature that satisfies the running process's designated requirement), a real `.app` folder and not a link, not translocated, not in a Trash, and on a writable volume. With the box ticked, the data that moves is exactly Purge's Application Support folder and its `Caches` and `HTTPStorages` folders, matched by exact path, plus a copy of its preferences plist; the defaults domain itself is cleared at quit. The data moves all or nothing (`SelfUninstallPolicy.moveAllOrNothing` puts back what already went when one item fails, and when that fails too the sheet offers no way back to a running Purge). The box is off while Launch Services knows another copy of Purge (`SelfUninstallPolicy.otherCopies`), checked again right before the move, because every copy shares that data: an Xcode build with the released bundle ID once took the installed copy's data this way. The Application Support folder moves only for the released bundle ID. Everything goes to the Trash. Only `SelfUninstaller` calls it, after the user confirms the sheet and every background part reads as off, unless the user picks Uninstall Anyway. Clean Safe Items and scheduled cleans never reach it. `PurgeTests/SelfUninstallPolicyTests.swift` and `SelfUninstallerTests.swift` check each gate.
+   - Xcode components (#132), today the Metal Toolchain, are the ninth exception. Purge deletes no files there either. `xcodebuild -deleteComponent metalToolchain` removes the download from Apple's asset store, and the `<id>.asset` folder on the row is only a handle. `XcodeBuildTool` runs `<developer dir>/usr/bin/xcodebuild` only when the selected developer directory is inside an Xcode app, never the `/usr/bin` shim (#298) and never on a Command Line Tools-only Mac. The scan launches nothing unless an `.asset` folder sits in `AssetsV2/com_apple_MobileAsset_MetalToolchain`, because `-showComponent` can mount the toolchain, and it offers the row only when `-showComponent -json` says installed and names an asset folder directly in that folder (`XcodeComponent.parseShowComponent`), and only when that folder is the only `.asset` there (`XcodeComponent.isOnlyDownload`): `-deleteComponent` takes no asset ID, so with a second download it could remove more than the row shows. `FileDeleter.removeXcodeComponent` reads `-showComponent` again right before the delete and refuses when there is no full Xcode, the component is no longer installed, the asset folder differs from the one ticked, or a second download is there. When `xcodebuild` no longer lists it and the ticked folder is gone, it is already gone: nothing is booked, and a Retry drops the row. Exit 0 is not trusted: it waits until `-showComponent` says not installed and the folder is gone, then books what the volume gave back, or the scan's size when the volume can't be read, since the folder is confirmed gone. Rows are always Check First, and the user must pick the row and confirm. Clean Safe Items and scheduled cleans never pass components to `FileDeleter`. A component path that reaches `FileDeleter` without its handle goes to `evaluate`, which refuses it. The download is shared by every account on the Mac and comes back with `xcodebuild -downloadComponent MetalToolchain` or when a build needs it; the explanation says both. `PurgeTests/XcodeComponentTests.swift`, `FileDeleterXcodeComponentTests.swift`, and `XcodeComponentStoreTests.swift` check each gate.
++- Finished worktrees (#483) go through `evaluate`, which allows a linked worktree git still lists inside home. `FinishedWorktreeScanPolicy.passesImmediateTrashBoundary` reads every listed worktree again right before the move: its work is in the default branch (by histo
+```
+
+**File**: `PurgeTests/FinishedWorktreeGroupTests.swift` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++import Testing
++@testable import Purge
++
++@Suite("The finished worktrees card's checkbox")
++struct FinishedWorktreeGroupTests {
++    private func member(_ id: String, _ selected: Bool) -> FinishedWorktreeGroup.Member {
++        .init(id: id, bytes: 10, isSelected: selected)
++    }
++
++    @Test func emptyMakesNoCard() {
++        #expect(FinishedWorktreeGroup(members: []) == nil)
++    }
++
++    @Test func ticksTheRestThenClearsAll() throws {
++        let mixed = try #require(FinishedWorktreeGroup(members: [member("a", true), member("b", false)]))
++        #expect(mixed.state == .mixed)
++        #expect(mixed.toggled() == .init(select: ["b"]))
++        #expect(mixed.bytes == 20)
++
++        let all = try #require(FinishedWorktreeGroup(members: [member("a", true), member("b", true)]))
++        #expect(all.state == .all)
++        #expect(all.toggled() == .init(deselect: ["a", "b"]))
++
++        let none = try #require(FinishedWorktreeGroup(members: [member("a", false)]))
++        #expect(none.state == .none)
++        #expect(none.toggled() == .init(select: ["a"]))
++    }
++}
+```
+
+**File**: `PurgeTests/FinishedWorktreeTests.swift` (added, +927/-0)
+```diff
+@@ -0,0 +1,927 @@
++import Foundation
++import Testing
++@testable import Purge
++
++/// Real repositories, real `git worktree add`, and the real merge strategies,
++/// so the checks read what git writes (#483).
++@Suite("A worktree is offered only when everything in it is already in the default branch")
++struct FinishedWorktreeInspectorTests {
++    private typealias Inspector = GitWorktreeInspector
++
++    private func finish(
++        _ fixture: TemporaryGitRepository,
++        _ worktree: URL,
++        gitVersion: (Int, Int)? = Inspector.installedVersion,
++        deadline: Date = .distantFuture
++    ) throws -> Inspector.Finish? {
++        let repository = try #require(Inspector.repository(at: fixture.repo.path))
++        let entries = try #require(Inspector.worktrees(ofRepository: fixture.repo.path))
++        let identity = try #require(FileIdentity(path: worktree.path))
++        let entry = try #require(entries.first { FileIdentity(path: $0.path) == identity })
++        return Inspector.finish(of: entry, in: repository, gitVersion: gitVersion, deadline: deadline)
++    }
++
++    @Test func aFastForwardedBranchIsFinished() throws {
++        let fixture = try TemporaryGitRepository.make()
++        defer { fixture.remove() }
++        let worktree = try fixture.addWorktree("wt", branch: "feature")
++        try fixture.commit("file.txt", "one\nTWO\nthree\n", in: worktree)
++        try fixture.git("merge", "-q", "--ff-only", "feature")
++
++        #expect(try finish(fixture, worktree) == .contained)
++    }
++
++    @Test(.enabled(if: GitWorktreeInspector.supportsMergeTree(GitWorktreeInspector.installedVersion)))
++    func aSquashMergedBranchIsFinished() throws {
++        let fixture = try TemporaryGitRepository.make()
++        defer { fixture.remove() }
++        let worktree = try fixture.addWorktree("wt", branch: "feature")
++        try fixture.commit("file.txt", "one\nTWO\nthree\n", in: worktree)
++        try fixture.commit("new.txt", "added\n", in: worktree)
++        try fixture.squashMerge("feature")
++        let squash = try fixture.git("rev-parse", "HEAD")
++
++        #expect(try finish(fixture, worktree) == .mergedIn(commit: squash))
++    }
++
++    /// Comparing with the default branch's tip alone conflicts once the
++    /// default branch changed the same lines later. The walk finds the squash.
++    @Test(.enabled(if: GitWorktreeInspector.supportsMergeTree(GitWorktreeInspector.installedVersion)))
++    func aSquashFoundBehindLaterChangesToTheSameLines() throws {
++        let fixture = try TemporaryGitRepository.make()
++        defer { fixture.remove() }
++        let worktree = try fixture.addWorktree("wt", branch: "feature")
++        try fixture.commit("file.txt", "one\nTWO\nthree\n", in: worktree)
++        try fixture.squashMerge("feature")
++        let squash = try fixture.git("rev-parse", "HEAD")
++        try fixture.commit("file.txt", "one\nTwo, later\nthree\n")
++
++        #expect(try finish(fixture, worktree) == .mergedIn(commit: squash))
++    }
++
++    @Test func aDetachedWorktreeInTheHistoryIsFinished() throws {
++        let fixture = try TemporaryGitRepository.make()
++        defer { fixture.remove() }
++        let worktree = try fixture.addDetachedWorktree("wt")
++        try fixture.commit("later.txt", "later\n")
++
++        #expect(try finish(fixture, worktree) == .contained)
++    }
++
++    @Test func aDetachedCommitOutsideTheHistoryIsNot() throws {
++        let fixture = try TemporaryGitRepository.make()
++        defer { fixture.remove() }
++        let worktree = try fixture.addDetachedWorktree("wt")
++        try fixture.commit("file.txt", "detached work\n", in: worktree)
++
++        #expect(try finish(fixture, worktree) == nil)
++    }
++
++    @Test func anUnmergedBranchIsNot() throws {
++        let fixture = try TemporaryGitRepository.make()
++        defer { fixture.remove() }
++        let worktree = try fixture.addWorktree("wt", branch: "feature")
++        try fixture.commit("file.txt", "one\nTWO\nthree\n", in: worktree)
++        try fixture.commit("other.txt", "main moved on\n")
++
++        #expect(try finish(fixture, worktree) == nil)
++    }
++
++    /// A squash that left part of the branch out doesn't count: merging the
++    /// branch there would still change something.
++    @Test func aSquashMissingPartOfTheBranchIsNot() throws {
++        let fixture = try TemporaryGitRepository.make()
++        defer { fixture.remove() }
++        let worktree = try fixture.addWorktree("wt", branch: "feature")
++        try fixture.commit("file.txt", "one\nTWO\nthree\n", in: worktree)
++        try fixture.commit("extra.txt", "only on the branch\n", in: worktree)
++        try fixture.commit("file.txt", "one\nTWO\nthree\n", message: "Part of feature")
++
++        #expect(try finish(fixture, worktree) == nil)
++    }
++
++    @Test func aModifiedFileKeepsIt() throws {
++        let fixture = try TemporaryGitRepository.make()
++        defer { fixture.remove() }
++        let worktree = try fixture.addDetachedWorktree("wt")
++       
+```
+
+**File**: `PurgeTests/Support/TemporaryGitRepository.swift` (added, +114/-0)
+```diff
+@@ -0,0 +1,114 @@
++import Foundation
++import Testing
++
++/// A real repository made with real `git`, for tests that read what git
++/// writes (#483). `root` holds the main checkout at `repo` and anything else
++/// the test adds next to it. The caller removes `root`, or hands a
++/// `RealHomeFolders` folder in as `root` and lets that remove it.
++struct TemporaryGitRepository {
++    let root: URL
++    let repo: URL
++
++    /// A repository with one commit of `file.txt` on `main`.
++    init(root: URL) throws {
++        self.root = root
++        repo = root.appendingPathComponent("repo", isDirectory: true)
++        try FileManager.default.createDirectory(at: repo, withIntermediateDirectories: true)
++        try git("init", "-q")
++        // The developer's own global ignores would hide the test's files.
++        try git("config", "core.excludesFile", "/dev/null")
++        try write("file.txt", "one\ntwo\nthree\n")
++        try git("add", "file.txt")
++        try git("commit", "-q", "-m", "first")
++    }
++
++    /// A repository in a new temporary folder.
++    static func make() throws -> TemporaryGitRepository {
++        let root = FileManager.default.temporaryDirectory
++            .appendingPathComponent("purge-git-\(UUID().uuidString)", isDirectory: true)
++        do {
++            return try TemporaryGitRepository(root: root)
++        } catch {
++            // No fixture comes back, so no caller can remove it.
++            try? FileManager.default.removeItem(at: root)
++            throw error
 +        }
 +    }
 +
-+    static func write(_ text: String, _ home: URL, _ relative: String) throws {
-+        let url = home.appendingPathComponent(relative)
++    func remove() {
++        try? FileManager.default.removeItem(at: root)
++    }
++
++    /// Runs git in `directory` (the main checkout by default) and returns
++    /// its output, trimmed. Fails the test when git does.
++    @discardableResult
++    func git(in directory: URL? = nil, _ arguments: String...) throws -> String {
++        try gitArguments(in: directory, arguments)
++    }
++
++    @discardableResult
++    func gitArguments(in directory: URL? = nil, _ arguments: [String]) throws -> String {
++        let process = Process()
++        process.executableURL = URL(fileURLWithPath: "/usr/bin/git")
++        process.arguments = [
++            "-C", (directory ?? repo).path,
++            "-c", "user.name=Purge Tests",
++            "-c", "user.email=tests@purge.invalid",
++            "-c", "commit.gpgsign=false",
++            "-c", "init.defaultBranch=main",
++        ] + arguments
++        // Nothing from the environment points git elsewhere.
++        process.environment = ProcessInfo.processInfo.environment.filter { !$0.key.hasPrefix("GIT_") }
++        let output = Pipe()
++        process.standardOutput = output
++        process.standardError = FileHandle.nullDevice
++        try process.run()
++        let data = output.fileHandleForReading.readDataToEndOfFile()
++        process.waitUntilExit()
++        try #require(process.terminationStatus == 0, "git \(arguments.joined(separator: " ")) failed")
++        return String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
++    }
++
++    /// Writes `text` to `name` in `directory` (the main checkout by default).
++    func write(_ name: String, _ text: String, in directory: URL? = nil) throws {
++        let url = (directory ?? repo).appendingPathComponent(name)
 +        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
 +        try Data(text.utf8).write(to: url)
 +    }
 +
-+    /// A copy of `playwright-core` at `package` (relative to home) with this
-+    /// `browsers.json`, and the link Playwright writes for it in `root`.
-+    static func install(
-+        _ home: URL,
-+        package: String,
-+        browsersJSON: String,
-+        root: String = root,
-+        linkName: String? = nil
-+    ) throws {
-+        try write(browsersJSON, home, "\(package)/browsers.json")
-+        try write(home.appendingPathComponent(package).path, home, "\(root)/.links/\(linkName ?? UUID().uuidString)")
++    /// Commits `text` as `name` in `directory`.
++    func commit(_ name: String, _ text: String, in directory: URL? = nil, message: String = "change") throws {
++        try write(name, text, in: directory)
++        try git(in: directory, "add", name)
++        try git(in: directory, "commit", "-q", "-m", message)
 +    }
 +
-+    /// A link to a copy that isn't on disk.
-+    static func danglingLink(_ home: URL, root: String = root) throws {
-+        try write(home.appendingPathComponent("gone/node_modules/playwright-core").path, home, "\(root)/.links/gone")
++    /// `git worktree add` of a new branch named `branch` at `root/<name>`.
++    func addWorktree(_ name: String, branch: String) throws -> URL {
++        let url = root.appendingPathComponent(name, isDirectory: true)
++        try git("worktree", "add", "-q", "-b", branch, url.path)
++        return url
 +    }
 +
-+    /// Two copies' worth of builds: 1.65's, plus an older Chromium and headless
-+    /// shell, Playwright's own folders, and a folder of another tool.
-+    static func layBuilds(_ home: URL, root: String = root) throws {
-+        try folders(home, [
-+            "chromium-1200", "chromium-1254", "chromium_headless_shell-1200", "chromium_headless_shell-1254",
-+            "firefox-1572", "webkit-2388", "webkit-2251", "webkit_mac14_arm64_special-2251", "ffmpeg-1011", "ffmpeg-1013",
-+            "chromium-1254/chrome-mac-arm64", "__dirlock-not", "b", "mcp-chrome-4a3f9e"
-+        ].map { "\(root)/\($0)" })
++    /// The same, detached at `commit`.
++    func addDetachedWorktree(_ name: String, at commit: String = "HEAD") throws -> URL {
++        let url = root.appendingPathComponent(name, isDirectory: true)
++        try git("worktree", "add", "-q", "--detach", url.path, commit)
++        return url
 +    }
 +
-+    static func offered(
-+        _ home: URL,
-+        _ relative: String,
-+        now: Date = Date(),
-+        access: ScanAccess = .full
-+    ) -> Bool {
-+        !Policy.refusesDeletion(home.appendingPathComponent(relative), home: home.path, now: now, access: access)
++    /// Squash-merges `branch` into `main` in the main checkout.
++    func squashMerge(_ branch: String) throws {
++        try git("merge", "-q", "--squash", branch)
++        try git("commit", "-q", "-m", "Squash \(branch)")
 +    }
 +
-+    /// The build folder names the row lists, in order.
-+    static func rows(_ home: URL, now: Date = Date(), access: ScanAccess = .full) -> [String] {
-+        let definitions = Policy.definitions(home: home, access: access, now: now)
-+        #expect(definitions.count <= 1)
-+        for definition in definitions { #expect(definition.label == Policy.label) }
-+        return definitions.flatMap(\.paths).map(\.lastPathComponent)
-+    }
-+}
-+
-+@Suite("Playwright builds (#328): only builds no link names")
-+struct PlaywrightBuildTests {
-+    typealias Policy = PlaywrightBuildScanPolicy
-+
-+    @Test
-+    func offersOnlyBuildsNoLinkNames() throws {
-+        let home = try Playwright.makeHome()
-+        defer { try? FileManager.default.removeItem(at: home) }
-+        try Playwright.layBuilds(home)
-+        try Playwright.install(hom
++    /// The objects in the repository's object folder, loose and packed.
++    func objectFileCount() -> Int {
++        let objects = repo.appendingPathComponent(".git/objects")
++        let files = FileManager.default.enumerator(at: objects, includingPropertiesForKeys: [.isRegularFileKey])?
++            .compactMap { $0 as? URL }
++            .filter
 ```
 
-**File**: `purge/Resources/explanations.json` (modified, +9/-0)
+**File**: `README.ar.md` (modified, +1/-0)
 ```diff
-@@ -845,6 +845,15 @@
-     ],
-     "kind": "packages"
-   },
-+  {
-+    "key": "playwright-unused-builds",
-+    "display_name": "Unused Playwright Browsers",
-+    "tag": "medium",
-+    "explanation": "Browser builds no Playwright install still lists. A project that never ran npx playwright install may use one. That command downloads it again.",
-+    "bundle_ids": [],
-+    "aliases": [],
-+    "kind": "packages"
-+  },
-   {
-     "key": "node-modules",
-     "display_name": "Node.js Packages",
+@@ -109,6 +109,7 @@ shasum -a 256 -c Purgev*.dmg.sha256
+ 
+ - الذاكرة المؤقتة لـ Xcode (Derived Data وArchives وDevice Support) وHomebrew وnpm وpnpm وYarn وCocoaPods وGradle وFlutter وDocker Desktop وVS Code وCursor وJetBrains وCargo وTerraform وغيرها.
+ - مجلدات بناء Xcode التي وضعها `xcodebuild -derivedDataPath` خارج Derived Data. كل مجلد منها بتصنيف «افحص أولًا» ويذكر اسم المشروع الذي بُني منه.
++- مسارات عمل Git المنتهية: مسارات العمل المرتبطة التي صار عملها في الفرع الافتراضي ولا شيء فيها غير مُودَع. كل منها بتصنيف «افحص أولًا»، ومعه مجلدات بناء Xcode التي بُنيت منه. يُنقل مسار العمل وسجل Git الخاص به إلى سلة المهملات معًا.
+ - أجهزة محاكاة iOS، وبيئات تشغيل المحاكاة، وحزمة Metal Toolchain الاختيارية في Xcode.
+ - مجلدات البناء في المشاريع التي لم تعد تعمل عليها: `node_modules`، والبيئات الافتراضية لـ Python، و`target` في Rust، ومخرجات بناء Flutter، و`Pods` وغيرها، مجمّعة حسب المشروع. تختار أنت العمر الذي يجب أن يبلغه المشروع، من شهر واحد إلى سنتين. يُحسب العمر من آخر تغيير في أي مكان في المشروع، بما في ذلك نشاط git، ولا يظهر أبدًا مشروع تعمل فيه طرفية أو خادم تطوير.
+ - مجلدات Git worktree التي تركتها أدوات البرمجة بالذكاء الاصطناعي، متى لم يعد مستودعها يدرجها.
 ```
 
-**File**: `purge/Services/BrandIconMapping.swift` (modified, +1/-0)
+**File**: `README.md` (modified, +1/-0)
 ```diff
-@@ -105,6 +105,7 @@ enum BrandIconMapping {
-         "zed": "zedindustries",
-         "electron": "electron",
-         "ms-playwright": "playwright",
-+        "playwright-unused-builds": "playwright",
-         "DerivedData": "xcode",
-         "archives": "xcode",
-         "xcode": "xcode",
+@@ -99,6 +99,7 @@ A result ending in `OK` means the file is exactly the one that was published.
+ 
+ - Caches from Xcode (Derived Data, Archives, Device Support), Homebrew, npm, pnpm, Yarn, CocoaPods, Gradle, Flutter, Docker Desktop, VS Code, Cursor, JetBrains, Cargo, Terraform and more.
+ - Xcode build folders that `xcodebuild -derivedDataPath` put outside Derived Data. Each one is Check First and names the project it was built from.
++- Finished Git worktrees: linked worktrees whose work is already in the default branch, with nothing uncommitted. Each is Check First, with the Xcode build folders built from it. The worktree and Git's entry for it go to the Trash together.
+ - iOS simulators, simulator runtimes, and Xcode's optional Metal Toolchain.
+ - Build folders in projects you no longer work on: `node_modules`, Python virtual environments, Rust `target`, Flutter build output, `Pods` and more, grouped by project. You choose how old a project must be, from 1 month to 2 years. Age counts from the last change anywhere in the project, git activity included, and a project with a terminal or dev server running in it never shows.
+ - Git worktrees that AI coding tools left behind, once their repository no longer lists them.
 ```
 
-**File**: `purge/Services/DeletionSafetyPolicy.swift` (modified, +12/-1)
+**File**: `README.ru.md` (modified, +1/-0)
 ```diff
-@@ -369,7 +369,8 @@ enum DeletionSafetyPolicy {
-             // cache), so it must never be scanned, sized, or deleted.
-             // NOTE: `~/Library/Application Support/Zed/db` is deliberately NOT listed.
-             // It is Zed's workspace state database, not a cache.
--            "\(home)/.cache/ms-playwright",
-+            // `~/.cache/ms-playwright` is not listed: a project still runs some of
-+            // its builds. `PlaywrightBuildScanPolicy` allows one build at a time.
-             "\(home)/Library/Developer/CoreSimulator/Devices",
-             // Adobe stores its heavy caches under Application Support rather than
-             // ~/Library/Caches, so the broad Caches sweep never reaches them. These
-@@ -484,6 +485,11 @@ enum DeletionSafetyPolicy {
-         // Which tool version, emulator image or Figma profile is in use can
-         // change at any time, and an unfinished install becomes old.
-         if OldToolVersionScanPolicy.refusesDeletion(url) { return false }
-+        // Which Playwright builds a project uses changes with every install. The
-+        // Dev Tools filter asks on the main thread for each build on every scan
-+        // flush, so it may reuse a read from the last few seconds. `FileDeleter`
-+        // asks off the main thread, so a move always reads the links again.
-+        if PlaywrightBuildScanPolicy.refusesDeletion(url, reuseRecentRead: Thread.isMainThread) { return false }
-         if mailRunningRefusesDeletion(url) { return false }
-         // A daemon's log stays while it runs, and a temp file until it is old.
-         if gradleLeftoverRefusesDeletion(url) { return false }
-@@ -1487,6 +1493,11 @@ enum DeletionSafetyPolicy {
-         if OldToolVersionScanPolicy.isWhitelistedPath(path, home: home) {
-             return .allow
-         }
-+        // Shape only. Whether a link still names the build is checked by
-+        // `PlaywrightBuildScanPolicy.refusesDeletion` before every move.
-+        if PlaywrightBuildScanPolicy.isWhitelistedPath(path, home: home) {
-+            return .allow
+@@ -99,6 +99,7 @@ shasum -a 256 -c Purgev*.dmg.sha256
+ 
+ - Кэши Xcode (Derived Data, Archives, Device Support), Homebrew, npm, pnpm, Yarn, CocoaPods, Gradle, Flutter, Docker Desktop, VS Code, Cursor, JetBrains, Cargo, Terraform и других.
+ - Папки сборки Xcode, которые `xcodebuild -derivedDataPath` создал вне Derived Data. Каждая помечена «Сначала проверить» и называет проект, из которого она собрана.
++- Завершённые рабочие деревья Git: связанные рабочие деревья, чья работа уже в основной ветке и где нет незакоммиченных изменений. Каждое помечено «Сначала проверить» и идёт вместе с папками сборки Xcode, собранными из него. Рабочее дерево и его запись в Git уходят в Корзину вместе.
+ - Симуляторы iOS, среды выполнения симуляторов и необязательный Metal Toolchain для Xcode.
+ - Папки сборки в проектах, с которыми вы больше не работаете: `node_modules`, виртуальные окружения Python, `target` в Rust, результаты сборки Flutter, `Pods` и другие, сгруппированные по проектам. Вы сами выбираете, насколько старым должен быть проект: от 1 месяца до 2 лет. Возраст отсчитывается от последнего изменения в любом месте проекта, включая активность в git, а проект, в котором запущен терминал или сервер разработки, не показывается никогда.
+ - Рабочие деревья git, которые оставили ИИ-инструменты для программирования, после того как они перестали значиться в своём репозитории.
+```
+
+---
+
+### Incident Patch 3: `f83fb0f1` (2026-11-30)
+**Commit Message**: fix: give each ProcessRunner run's pipes back as it returns (#500) (#501)
+
+* fix: give each ProcessRunner run's pipes back as it returns (#500)
+
+ProcessRunner made two pipes per child and never closed them; they closed
+only when their autoreleased objects were freed. A Swift concurrency
+thread never drains an autorelease pool on its own, so a clean of many
+finished worktrees, which runs dozens of git and lsof children per
+worktree from one task, reached the open-file limit (about 2,560 open,
+nearly all pipes) and spun in poll at 193% CPU.
+
+The read ends are now closed when the run ends, on every path, and the
+run sits in its own autorelease pool. A test runs 300 children from one
+task: open files grew by 600 before the fix and by 0 after.
+
+* test: measure the pipe leak above other tests' noise (#500)
+
+The open-file test counted /dev/fd with a margin of 50, which pipes from
+tests running in parallel could exceed with no leak. It now runs 1,500
+children and allows growth under 1,000: a leak adds 3,000, other tests a
+few dozen. A failed count throws instead of reading as -1. The test moves
+above the pool saturation test, whose doc comment it had split off.
+
+Against the old ProcessRunn
+
+**File**: `PurgeTests/ProcessRunnerTests.swift` (modified, +28/-0)
+```diff
+@@ -133,6 +133,34 @@ struct ProcessRunnerTests {
+         #expect(result.stdout.isEmpty)
+     }
+ 
++    /// A clean of many finished worktrees runs dozens of children per worktree from one
++    /// task (#500). A cooperative-pool thread never drains an autorelease pool on its own,
++    /// so each run must give its pipes back as it returns. The first 1.19.0 build reached
++    /// the open-file limit partway through such a clean and spun in `poll`.
++    ///
++    /// `/dev/fd` counts every open file in the test process, and other tests run at the
++    /// same time. Over 3,000 runs a leak of even one descriptor per three runs reaches the
++    /// bound and fails, while other tests hold a few dozen at most, so their pipes can't
++    /// decide the result. Every run must launch and succeed, or the count would measure
++    /// nothing.
++    @Test("Many runs from one task give their pipes back")
++    func runsGiveTheirPipesBack() async throws {
++        func openFileCount() throws -> Int {
++            try FileManager.default.contentsOfDirectory(atPath: "/dev/fd").count
 +        }
-         if gradleLeftover(at: path, home: home) != nil {
-             return .allow
-         }
-```
-
-**File**: `purge/Services/DevScanner.swift` (modified, +13/-10)
-```diff
-@@ -52,7 +52,7 @@ nonisolated final class DevScanner {
-         "Vagrant Cache": "vagrant",
-         "Zsh Cache": "zsh",
-         "Electron App Caches": "electron",
--        "Playwright Browsers": "ms-playwright",
-+        PlaywrightBuildScanPolicy.label: PlaywrightBuildScanPolicy.explanationKey,
-         "npm npx Cache": "npm-npx-cache",
-         "npm Logs": "npm-logs",
-         "Xcode Documentation Cache": "xcode-docs-cache",
-@@ -588,10 +588,15 @@ nonisolated final class DevScanner {
-     /// once the dev scan claims them.
-     nonisolated static func claimedGlobalCachePaths() -> Set<String> {
-         let home = FileManager.default.homeDirectoryForCurrentUser
--        // The JetBrains row lists each IDE folder's children rather than the folder
--        // itself, so the folder is claimed by name here to keep App Caches off it.
--        let claimedRoots = [home.appendingPathComponent("Library/Caches/JetBrains", isDirectory: true)]
--        return Set((globalCacheDefinitions().flatMap(\.paths) + claimedRoots).map { $0.standardizedFileURL.path })
-+        return Set((globalCacheDefinitions().flatMap(\.paths) + claimedRoots(home: home)).map { $0.standardizedFileURL.path })
-+    }
-+
-+    /// Folders claimed by name although no row lists them whole. The JetBrains and
-+    /// Playwright rows list entries inside their folders, so each folder is
-+    /// claimed here to keep App Caches off it. Reads nothing.
-+    nonisolated static func claimedRoots(home: URL) -> [URL] {
-+        [home.appendingPathComponent("Library/Caches/JetBrains", isDirectory: true)]
-+            + PlaywrightBuildScanPolicy.roots.map { home.appendingPathComponent($0, isDirectory: true) }
-     }
- 
-     /// `~/.gem/specs` plus each `~/.gem/ruby/<version>/cache`. Installed gems in
-@@ -835,12 +840,9 @@ nonisolated final class DevScanner {
-                 home.appendingPathComponent("Library/Application Support/discord/Code Cache", isDirectory: true),
-                 home.appendingPathComponent("Library/Application Support/Notion/Cache", isDirectory: true),
-                 home.appendingPathComponent("Library/Application Support/Figma/Cache", isDirectory: true)
--            ]),
--
--            ("Playwright Browsers", [
--                home.appendingPathComponent("Library/Caches/ms-playwright", isDirectory: true),
--                home.appendingPathComponent(".cache/ms-playwright", isDirectory: true)
-             ])
-+            // Playwright's browser folders are not a row as a whole: a project still
-+            // runs some of the builds. `PlaywrightBuildScanPolicy` offers the rest (#328).
-         ] + chromiumUserDataCacheDefinitions(home: home)
-     }
- 
-@@ -864,6 +866,7 @@ nonisolated final class DevScanner {
-             + discoverOrphanedEditorWorkspaceDefinitions(home: home, access: access)
-             + Self.oldCLIVersionDefinitions(home: home)
-             + OldToolVersionScanPolicy.definitions(home: home)
-+            + PlaywrightBuildScanPolicy.definitions(home: home, access: access)
-         // Agent worktrees are judged by reading the git dir their `.git` file points
-         // at, which is usually a repo in Documents or Desktop, and Claude Code's live
-         // inside those projects. A limited scan cannot look there without a prompt,
-```
-
-**File**: `purge/Services/PlaywrightBuildScanPolicy.swift` (added, +321/-0)
-```diff
-@@ -0,0 +1,321 @@
-+import Darwin
-+import Foundation
-+
-+/// Playwright browser builds that no Playwright which installed browsers still
-+/// names (#328).
-+///
-+/// Playwright keeps every browser it downloads in `ms-playwright`, one folder
-+/// per build (`chromium-1194`, `chromium_headless_shell-1194`, `ffmpeg-1011`).
-+/// Each copy of `playwright-core` that installs browsers writes one file to
-+/// `ms-playwright/.links`, named for the SHA-1 of its folder and holding that
-+/// folder's path. The copy's `browsers.json` names the builds it runs. On every
-+/// install Playwright deletes the build folders no link names
-+/// (`_validateInstallationCache` in playwright-core, checked in 1.65.0), unless
-+/// `PLAYWRIGHT_SKIP_BROWSER_GC` is set. Purge applies the same rule without
-+/// running Playwright, and keeps more than Playwright does:
-+///
-+/// - Every build stays while anything is unclear: `.links` is missing, empty or
-+///   can't be listed, a link file can't be read, it names a folder that isn't
-+///   there (a project on an unplugged drive, a deleted copy), or that folder's
-+///   `browsers.json` can't be read or parsed. Playwright drops such a link and
-+///   deletes the builds only it named. Purge can't tell those builds apart.
-+/// - A `browsers.json` in Desktop, Documents or another protected folder is read
-+///   only with Full Disk Access. Without it every build stays.
-+/// - A link that leads to `/Volumes`, `/Network` or `/net`, directly or through a
-+///   symlink, keeps every build and is never followed there. Reaching a removable
-+///   or network volume can ask for permission, and a share that stopped
-+///   answering would block.
-+/// - Every build stays while `__dirlock` is under an hour old. Playwright holds it
-+///   while it writes a link and downloads.
-+/// - Only folders named `<browser>-<revision>`, for a browser Playwright has ever
-+///   downloaded, are offered. `.links`, `__dirlock`, the folder itself and
-+///   anything else in it are refused.
-+///
-+/// Python, Java and .NET Playwright install through the same Node driver, so they
-+/// write links too. Java unpacks its driver into a temporary folder for each
-+/// run, so its link soon names a folder that is gone, and every build stays.
-+///
-+/// What the links can't show: launching a browser writes no link. A copy that
-+/// never ran `playwright install`, such as a second checkout that found the
-+/// builds already there, can run a build no link names, and so can a Mac that
-+/// keeps old builds on purpose with `PLAYWRIGHT_SKIP_BROWSER_GC`. The row's
-+/// text says so, and it is Check First.
-+///
-+/// `PLAYWRIGHT_BROWSERS_PATH` is ignored. Only the default folders are looked at.
-+///
-+/// The row is Check First. `isWhitelistedPath` proves only the shape, for
-+/// `evaluate`. `refusesDeletion` reads the links again, from
-+/// `isOfferedForCleanup`, which `FileDeleter` asks before every move. Only the
-+/// on-screen filter, which runs on the main thread, may reuse a read from the
-+/// last few seconds (`recentReadLifetime`).
-+nonisolated enum PlaywrightBuildScanPolicy {
-+
-+    static let label = "Unused Playwright Browsers"
-+    static let explanationKey = "playwright-unused-builds"
-+
-+    /// Where Playwright keeps browsers on a Mac, and the Linux spelling, relative
-+    /// to home.
-+    static let roots = ["Library/Caches/ms-playwright", ".cache/ms-playwright"]
-+
-+    /// Playwright's `allDownloadableDirectoriesThatEverExisted`, with dashes as
-+    /// underscores, as its folder names spell them. A folder for any other name
-+    /// is never offered, as Playwright never deletes one either.
-+    static let browserFolderNames: Set<String> = [
-+        "android",
-+        "chromium",
-+        "chromium_headless_shell",
-+        "chromium_tip_of_tree",
-+        "chromium_tip_of_tree_headless_shell",
-+        "ffmpeg",
-+        "firefox",
-+        "firefox_beta",
-+        "webkit",
-+        "winldd"
-+    ]
-+
-+    static let linksFolder = ".links"
-+    /// Playwright's install lock.
-+    static let lockName = "__dirlock"
-+    /// A lock is refreshed every few seconds while Playwright holds it. One older
-+    /// than this was left by an install that was killed.
-+    static let lockLifetime: TimeInterval = 60 * 60
-+    /// Finder may leave this in `.links`. It never names a Playwright copy.
-+    static let finderMetadataName = ".DS_Store"
-+    /// Where other volumes are mounted. A link that leads here is never followed.
-+    static let otherVolumeRoots = ["/Volumes", "/Network", "/net"]
-+    /// How long `refusesDeletion(reuseRecentRead: true)` may answer from an
-+    /// earlier read of a folder's links.
-+    static let recentReadLifetime: TimeInterval = 10
-+
-+    // MARK: Shape
-+
-+    /// The root `path` sits directly in when it is a build folder. Nil for every
-+    /// other path, including the root itself and anything inside a build.
-+    static func buildRoot(of path: String, home: String) -> String? {
-+        for relative in root
-```
-
-**File**: `purge/Services/ScanAccess.swift` (modified, +21/-0)
-```diff
-@@ -116,6 +116,27 @@ nonisolated enum ProtectedLocations {
-         return resolvingLinks(in: url.path, fileManager: fileManager) { isPath($0, inAnyOf: roots) }
-     }
- 
-+    /// `readablePath`, also stopping before a path in `otherRoots`, such as other
-+    /// volumes, before any link there is read. `stoppedAtOther` says whether one
-+    /// of those, not a protected root, stopped it.
-+    static func readablePath(
-+        of url: URL,
-+        home: URL = FileManager.default.homeDirectoryForCurrentUser,
-+        fileManager: FileManager = .default,
-+        alsoStoppingAt otherRoots: [String]
-+    ) -> (path: String?, stoppedAtOther: Bool) {
-+        let roots = resolvedRootPaths(home: home, fileManager: fileManager)
-+        var stoppedAtOther = false
-+        let path = resolvingLinks(in: url.path, fileManager: fileManager) { partial in
-+            if isPath(partial, inAnyOf: otherRoots) {
-+                stoppedAtOther = true
-+                return true
++        let runs = 3_000
++        let before = try openFileCount()
++        var succeeded = 0
++        for _ in 0..<runs {
++            if ProcessRunner.run(executablePath: "/usr/bin/true", arguments: [], timeout: 10)?.succeeded == true {
++                succeeded += 1
 +            }
-+            return isPath(partial, inAnyOf: roots)
 +        }
-+        return (path, stoppedAtOther)
++        let after = try openFileCount()
++        #expect(succeeded == runs)
++        #expect(after - before < 1_000, "open files grew from \(before) to \(after) over \(runs) runs")
 +    }
 +
-     /// `rootPaths` plus the same roots under home's resolved path. Resolved paths
-     /// are compared against these: a home under `/var` is really under
-     /// `/private/var`. Home itself is never protected, so resolving it is safe.
+     /// The second freeze, caused by the first fix: draining on two helper queues meant every
+     /// `run` blocked its thread waiting for work that needed *more* threads. Callers like
+     /// `CacheScanner.runSizeJobs` invoke this straight from Swift concurrency tasks, so those
 ```
 
----
-
-### Incident Patch 2: `87d5747a` (2026-11-10)
-**Commit Message**: fix: add the Russian text for the Apple Intelligence error details and storage units (#343) (#348)
-
-#344 and #347 merged with English and zh-Hans strings but no ru entries, so
-the translations check failed on main with 12 errors. This adds the 12 ru
-entries. No Swift code and no other language changes.
-
-**File**: `purge/ru.lproj/Localizable.strings` (modified, +12/-0)
+**File**: `purge/Utilities/ProcessRunner.swift` (modified, +22/-0)
 ```diff
-@@ -328,6 +328,8 @@
- "Consider stale after" = "Срок устаревания";
- "Containers" = "Containers";
- "Continue" = "Продолжить";
-+"Copied" = "Скопировано";
-+"Copy" = "Скопировать";
- "Copy Command" = "Скопировать команду";
- "Copy Path" = "Скопировать путь";
- "Copy Paths" = "Копировать пути";
-@@ -367,6 +369,7 @@
- "Deleted-app watcher" = "Монитор удалённых приложений";
- "Deletes its apps and data." = "Удаляет его приложения и данные.";
- "Dependencies" = "Зависимости";
-+"Details" = "Подробности";
- "Dev Tools" = "Инструменты";
- "Dev Tools not scanned yet" = "Инструменты разработчика ещё не сканировались";
- "Dev tool artifacts" = "Артефакты инструментов разработчика";
-@@ -453,6 +456,7 @@
- "From the last scan, %@ · Checking again…" = "Из прошлого сканирования, %@ · Проверяем снова…";
- "From the last scan. Purge is checking it again." = "Из последнего сканирования. Purge проверяет снова.";
- "Full Disk Access" = "Полный доступ к диску";
-+"GB" = "ГБ";
- "GarageBand projects and the sounds it downloaded. Remove sound packs in GarageBand under Sound Library." = "Проекты GarageBand и скачанные им звуки. Удалить наборы звуков можно в GarageBand в разделе «Библиотека звуков».";
- "General" = "Общие";
- "Get started" = "Начать";
-@@ -505,6 +509,7 @@
- "Items found, %lld" = "Найдено элементов: %lld";
- "Jithin" = "Jithin";
- "Jithin on X" = "Jithin в X";
-+"KB" = "КБ";
- "Keep" = "Оставить";
- "Keep %lld files only in iCloud?" = "Оставить %lld файлов только в iCloud?";
- "Keep Cleaning" = "Продолжить очистку";
-@@ -574,6 +579,7 @@
- "Looking for large files again" = "Повторный поиск больших файлов";
- "Loose files" = "Отдельные файлы";
- "Loose files · %@" = "Отдельные файлы · %@";
-+"MB" = "МБ";
- "Made with" = "Сделано с";
- "Mail & Messages" = "Почта и Сообщения";
- "Mail keeps a copy of every message and attachment here. Mail > Settings > Accounts lets you download only recent attachments, and Mailbox > Erase Junk Mail and Erase Deleted Items free space." = "Почта хранит здесь копию каждого письма и вложений. В разделе «Почта» > «Настройки» > «Учётные записи» можно скачивать только недавние вложения, а «Почтовый ящик» > «Стереть спам» и «Стереть удалённые объекты» освобождают место.";
-@@ -1038,6 +1044,7 @@
- "Show all" = "Показать все";
- "Show all items (⌥⌘1)" = "Показать все элементы (⌥⌘1)";
- "Show check-first items (⌥⌘3)" = "Показать элементы для проверки (⌥⌘3)";
-+"Show everything macOS answered" = "Показать полный ответ macOS";
- "Show in Dev Tools" = "Показать в инструментах разработчика";
- "Show in Finder" = "Показать в Finder";
- "Show in Finder\n%@" = "Показать в Finder\n%@";
-@@ -1111,6 +1118,7 @@
- "System" = "Как в системе";
- "System Data" = "Системные данные";
- "System junk" = "Системный мусор";
-+"TB" = "ТБ";
- "Terraform plugins" = "Плагины Terraform";
- "Test the schedule" = "Проверить расписание";
- "Thanks, that means a lot." = "Спасибо, это очень приятно.";
-@@ -1174,6 +1182,7 @@
- "This is a known cache folder that apps or developer tools recreate automatically." = "Это известная папка кэша, которую приложения или инструменты разработчика создают заново автоматически.";
- "This is an installed app or game. The store that installed it knows how to remove it cleanly and keep your saves, so Purge leaves that to it." = "Это установленное приложение или игра. Магазин, который его установил, умеет аккуратно удалять его, не теряя ваши сохранения, поэтому Purge оставляет это ему.";
- "This is an installed app or game. The store that installed it knows how to remove it, so Purge leaves that to it." = "Это установленное приложение или игра. Магазин, из которого они установлены, умеет их удалять, поэтому Purge оставляет это ему.";
-+"This is everything macOS answered. If you report the problem, copy it into the report." = "Это полный ответ macOS. Если будете сообщать о проблеме, скопируйте его в сообщение.";
- "This is the operating system itself, on a sealed volume nothing can change." = "Это сама операционная система, на защищённом томе, который невозможно изменить.";
- "This one couldn't be removed. Try again." = "Не удалось удалить этот элемент. Попробуйте ещё раз.";
- "This one may hold something you'd miss. If you're not sure about it, cancel and untick it." = "Здесь может быть что-то важное для вас. Если не уверены, отмените и снимите отметку.";
-@@ -1401,6 +1410,9 @@
- "macOS updates" = "обновления macOS";
- "macOS will ask you to install a profile. It stops the models from downloading again. To get them back, click Download Again. The profile is listed in System Settings > General > Device Management." = "macOS предложит установить профиль. Он не даст моделям скачиваться снова. Чтобы вернуть их, нажмите «Скачать снова». Профиль указан в «Системных настройках» > «Основные» > «Управление устройством».";
- "macOS won't let Purge move this app from where it is. Drag it to the Trash in Finder, then retry to remove what it left behind." = "macOS не позволяет Purge переместить это приложение с текущего места. Перетащите его в Корзину в Finder, а затем пов
-```
-
----
-
-### Incident Patch 3: `4304b54f` (2026-11-11)
-**Commit Message**: test: pin that the Quick Look thumbnail cache is never offered (#353) (#357)
-
-macOS seals the Quick Look thumbnail cache in the per-user cache folder.
-No app can read or delete it, even with Full Disk Access. Once it is
-moved to the Trash, the Trash can never be emptied.
-
-Purge already refuses it. These tests keep it that way for the cache
-gate, the three user-selected gates, and the uninstaller's search roots.
-They cover the macOS 11+ path, the 10.14 path, the agent's folder, and
-both spellings of /var: 20 paths.
-
-No app code changes.
-
-**File**: `PurgeTests/MissedSafeCachesTests.swift` (modified, +67/-0)
-```diff
-@@ -516,6 +516,73 @@ struct ClangModuleCacheTests {
-     }
- }
+@@ -50,11 +50,27 @@ nonisolated enum ProcessRunner {
+     /// against reintroducing the launch freeze: this must never run on the main queue.
+     ///
+     /// `environment`, when given, replaces the inherited one whole.
++    ///
++    /// Each run gives its pipes back before it returns (#500). The read ends are closed
++    /// here, and the run sits in its own autorelease pool, because a Swift concurrency
++    /// thread never drains one on its own: a clean of many worktrees ran thousands of
++    /// children from one task, reached the open-file limit, and spun.
+     static func run(
+         executablePath: String,
+         arguments: [String],
+         timeout: TimeInterval,
+         environment: [String: String]? = nil
++    ) -> Output? {
++        autoreleasepool {
++            runInPool(executablePath: executablePath, arguments: arguments, timeout: timeout, environment: environment)
++        }
++    }
++
++    private static func runInPool(
++        executablePath: String,
++        arguments: [String],
++        timeout: TimeInterval,
++        environment: [String: String]?
+     ) -> Output? {
+         #if DEBUG
+         dispatchPrecondition(condition: .notOnQueue(.main))
+@@ -79,6 +95,12 @@ nonisolated enum ProcessRunner {
+         }
  
-+// MARK: - The Quick Look thumbnail cache in the same folder
-+
-+/// macOS seals the Quick Look thumbnail cache, which sits in the per-user cache
-+/// folder next to clang's module cache. No app can read or delete it, even with
-+/// Full Disk Access, and once it is moved to the Trash the Trash can never be
-+/// emptied (#353). So no gate may accept it or the agent's folder around it.
-+@Suite("Quick Look thumbnail cache is never offered (#353)")
-+struct QuickLookThumbnailCacheTests {
-+    /// The cache where macOS 11 and later keep it, where 10.14 kept it, the
-+    /// agent's folder around it, and a file inside it.
-+    private static func sealedPaths(inCacheFolder folder: String) -> [String] {
-+        let base = folder.hasSuffix("/") ? String(folder.dropLast()) : folder
-+        return [
-+            "\(base)/com.apple.quicklook.ThumbnailsAgent",
-+            "\(base)/com.apple.quicklook.ThumbnailsAgent/com.apple.QuickLook.thumbnailcache",
-+            "\(base)/com.apple.quicklook.ThumbnailsAgent/com.apple.QuickLook.thumbnailcache/thumbnails.data",
-+            "\(base)/com.apple.QuickLook.thumbnailcache",
-+            "\(base)/com.apple.QuickLook.thumbnailcache/index.sqlite",
-+        ]
-+    }
-+
-+    /// This Mac's own cache folder and a made-up one, each under both spellings
-+    /// of `/var`.
-+    private static func everySealedPath() throws -> [String] {
-+        let real = try #require(DeletionSafetyPolicy.darwinUserCacheDirectory())
-+        let folders = DeletionSafetyPolicy.bothVarSpellings(of: real)
-+            + DeletionSafetyPolicy.bothVarSpellings(of: "/var/folders/ab/cd/C")
-+        return folders.flatMap { sealedPaths(inCacheFolder: $0) }
-+    }
-+
-+    @Test
-+    func theCacheGateRefusesIt() throws {
-+        let paths = try Self.everySealedPath()
-+        #expect(paths.count == 20)
-+        for path in paths {
-+            let url = URL(fileURLWithPath: path)
-+            #expect(DeletionSafetyPolicy.evaluate(url) != .allow, "\(path)")
-+            #expect(!DeletionSafetyPolicy.isOfferedForCleanup(url), "\(path)")
-+            #expect(!DeletionSafetyPolicy.isWhitelistedClangModuleCachePath(path), "\(path)")
-+        }
-+    }
-+
-+    /// `FileDeleter.deleteUserSelectedFiles` asks these three. The uninstaller's
-+    /// one matters most: another cleaner's uninstall is what moved this folder.
-+    @Test
-+    func theUserSelectedGatesRefuseIt() throws {
-+        for path in try Self.everySealedPath() {
-+            let url = URL(fileURLWithPath: path)
-+            #expect(!AppUninstallScanPolicy.isEligibleForUninstallDeletion(url), "\(path)")
-+            #expect(!LargeFileScanPolicy.isEligibleForDeletion(url), "\(path)")
-+            #expect(!AIModelScanPolicy.isEligibleForDeletion(url), "\(path)")
-+        }
-+    }
-+
-+    /// The uninstaller looks for leftovers only in Library folders, so it never
-+    /// lists the per-user cache folder or anything in it.
-+    @Test
-+    func theUninstallerNeverSearchesThePerUserCacheFolder() {
-+        let home = FileManager.default.homeDirectoryForCurrentUser
-+        for root in AppUninstallScanPolicy.leftoverSearchRoots(home: home) {
-+            let path = root.url.standardizedFileURL.path
-+            #expect(!path.hasPrefix("/var/"), "\(path)")
-+            #expect(!path.hasPrefix("/private/var/"), "\(path)")
-+        }
-+    }
-+}
-+
- // MARK: - Download caches, CLI versions and Caches entries
- 
- @Suite("Missed caches (#323): allowlist and entries")
+         return withExtendedLifetime((outPipe, errPipe)) {
++            // Only Purge holds the read ends, so closing them here can't touch a
++            // descriptor anyone else has reused.
++            defer {
++                try? outPipe.fileHandleForReading.close()
++                try? errPipe.fileHandleForReading.close()
++            }
+             let stdoutFD = outPipe.fileHandleForReading.fileDescriptor
+             let stderrFD = errPipe.fileHandleForReading.fileDescriptor
+             // Required: `drainReadable` keeps reading until EAGAIN, which a blocking descriptor
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #364** (2026-11-12): docs: add a Ukrainian README (@mikhmol)
-- **PR #363** (2026-11-12): fix: close four gaps in the uninstaller's leftover gates (#362) (@jithin-sabu)
-- **PR #361** (2026-11-12): docs: close the gaps left in the Chinese and Russian READMEs (@jithin-sabu)
-- **PR #360** (2026-11-12): fix: correct the Russian custom interval, admin prompt and delete sheet text (@jithin-sabu)
-- **PR #359** (2026-11-12): docs: bring the README in line with the app (#358) (@jithin-sabu)
-- **PR #357** (2026-11-11): test: pin that the Quick Look thumbnail cache is never offered (#353) (@jithin-sabu)
+- **PR #521** (2026-12-02): feat: show Logic Pro and GarageBand sound libraries in Everything else (#476) (@jithin-sabu)
+- **PR #520** (2026-12-02): fix: delete Time Machine snapshots one at a time on the startup disk (#519) (@jithin-sabu)
+- **PR #518** (2026-12-02): feat: offer Xcode's copied device logs as Check First (#478) (@jithin-sabu)
+- **PR #515** (2026-12-02): feat: one warning structure on removal confirmation sheets (#508) (@jithin-sabu)
+- **PR #514** (2026-12-01): fix: list what Purge cleans in short About rows (#513) (@jithin-sabu)
+- **PR #512** (2026-12-01): feat: open a clean's details inside the Cleaning history sheet (#507) (@jithin-sabu)
 
 ---
 
@@ -1769,31 +2311,31 @@ No app code changes.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. offer only the Playwright browser builds no installed Playwright uses
+## X. delete Time Machine snapshots one at a time on the startup disk
 
 **RULE**:
-When implementing operations in `PurgeTests/AllowlistAuditTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0385710d`: offer only the Playwright browser builds no installed Playwright uses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `46ee0177`: delete Time Machine snapshots one at a time on the startup disk. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/AllowlistAuditTests.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        "SBT Cache", "Unused Playwright Browsers",
+  - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's Data volume with `diskutil apfs listSnapshots -plist` and keeps only names of the form `com.apple.TimeMachine.<date>` with nothing, `.local` or `.backup` after the date, so the `com.apple.os.update-*` ones and other tools' snapshots are never counted or removed. It deletes each one by its APFS UUID with `diskutil apfs deleteSnapshot /System/Volumes/Data -uuid <UUID> -wait`: one snapshot on one volume. It never runs `tmutil deletelocalsnapshots` or `thinlocalsnapshots`. The date form of the first deletes that date on every mounted disk, and its volume form deletes every snapshot. `diskutil` deletes any snapshot it is given, so `LocalSnapshotReader.delete` takes the fresh reading, deletes only `reading.targets(of:)`, and `isD
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        "SBT Cache", "Playwright Browsers",
+  - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's snapshots with `tmutil listlocalsnapshots /` and keeps only `com.apple.TimeMachine.*` names, so the `com.apple.os.update-*` ones are never counted or removed. It deletes each by its date stamp with `tmutil deletelocalsnapshots <stamp>`, never the volume-wide form and never `thinlocalsnapshots`. It never deletes the newest snapshot or the newest one from a backup (`LocalSnapshots.keptStamps`), and `LocalSnapshotStore.remove` reads the list again right before it deletes, so a snapshot that became one of those while the dialog was open is spared. Only the Overview row's confirmation calls it. Clean Safe Items and scheduled cleans never do. `PurgeTests/LocalSnapshotReaderTests.swift` checks the name filter and the kept snapshots, and `PurgeTests/LocalSnapshotStoreTests.swift` checks what Remove deletes and spares.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0385710d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `46ee0177` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
