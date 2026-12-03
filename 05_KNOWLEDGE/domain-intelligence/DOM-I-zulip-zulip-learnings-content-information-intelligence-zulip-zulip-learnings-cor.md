@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T21:59:57.469Z",
+  "timestamp": "2026-12-03T19:52:27.032Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T21:59:57.469Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T19:52:27.032Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip-zulip-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `55eba7b1`  
+> **Source Version**: `86e2311e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T17:39:20.830Z  
+> **Timestamp**: 2026-12-03T19:52:11.323Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T17:39:20.824Z  
+> **Harvest Timestamp**: 2026-12-03T19:52:11.318Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26312 stars
+- **Stars / Engagement**: 26376 stars
 
 ---
 
@@ -1262,585 +1262,847 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3a4ad369` (2026-10-15)
-**Commit Message**: markdown: Fix image syntax for unpreviewable uploads rendering as text.
+### Incident Patch 1: `d116c7c6` (2026-05-06)
+**Commit Message**: cache: Add read-through helper with stale-cache race protection.
 
-Since ccabbc376c, the web app inserts `![name](url)` for uploaded
-images, but the server only renders that syntax for uploads it can
-preview as an image or audio player. Anything else, such as an image
-too large to thumbnail, showed the literal Markdown, where the older
-`[name](url)` syntax gave a working link.
+The usual read-through pattern is cache_get, miss, fetch from the
+database, and cache_set with the found value.  If a writer process
+commits a change and deletes the key (to invalidate the cache) between
+the reader's fetch and its cache_set, the reader will cache a value
+that is already stale.  That stale value stays until the next write or
+until the TTL expires.
 
-Fix this by rendering such uploads as `[name](url)` would, but with
-the alt text as plain text. That text is all an image placeholder
-keeps, so the thumbnail worker can build the same link if
-thumbnailing fails later. An uploaded video in image syntax also gets
-a video preview, as with `[name](url)`. Image syntax for URLs other
-than uploads is unchanged.
+Add read_through_cache, which closes this race by marking the slot
+before filling it, using CAS semantics:
 
-Fixes part of #40229.
+- On a miss, cache_add a sentinel.  The cas id that memcached
+  returns for it identifies this reader's claim.
+- Fetch from the database.
+- Store the value with a cas against that id.
 
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+A delete during the fetch changes the slot's cas id, as does a
+delete followed by another reader's claim.  Either way the cas
+fails, and the stale value is not cached.
 
-**File**: `api_docs/message-formatting.md` (modified, +19/-1)
+A reader that finds a sentinel already in the slot, or that loses the
+add, fetches from the database and leaves the cache alone.  A fetch
+that raises an exception releases its claim (by removing the
+sentinel), so a failed lookup does not leave the key uncacheable until
+the sentinel expires.
+
+This is enou
+
+**File**: `docs/subsystems/caching.md` (modified, +8/-0)
 ```diff
-@@ -218,7 +218,13 @@ Zulip will generate an image element with the following format:
- ```
+@@ -213,6 +213,14 @@ time when debugging, since developers don't need to think about things
+ like whether some test changed Hamlet's email address and that's why
+ login is broken.
  
- Note that the Markdown image syntax is only supported/permitted for
--uploaded images, not third-party image URLs.
-+uploaded images, not third-party image URLs. If the server can't
-+preview an uploaded file as an image (e.g., because the image is too
-+large to thumbnail), it instead renders a link to the file, as
-+`[example image](/user_uploads/path/to/example.png)` would, with the
-+alt text as plain text. (An uploaded file with a supported audio
-+`Content-Type` renders as an [audio player](#audio-players), not a
-+link.)
- 
- As with link-derived image previews, clients can recognize if an image
- was thumbnailed by its `src` attribute starting with
-@@ -384,6 +390,10 @@ previews:
- 
- ### Changes to image formatting
- 
-+**Before Zulip 14.0 (feature level ZF-7e1ae3)**, Markdown image
-+syntax that now renders as [a link to the uploaded file](#images) was
-+left as literal Markdown text.
++The backend tests don't talk to a real memcached server. They use an
++in-process cache backend, `CASCapableLocMemCache` in
++`zerver/lib/test_cache_backends.py`, which implements the memcached
++operations that `zerver/lib/cache.py` relies on. This means that the
++small amount of code in `zerver/lib/cache.py` that is specific to our
++production memcached client is only tested using mocks. If you change
++it, test it manually against memcached in the development environment.
 +
- **In Zulip 12.0** (feature level 467), limited the Markdown
- image syntax to only support uploaded images, not linking to
- third-party image URLs.
-@@ -438,6 +448,14 @@ surrounding `a` tag remains available.
- </div>
- ```
- 
-+Markdown image syntax for an uploaded video (e.g.,
-+`![example video](/user_uploads/path/to/video.mp4)`) [renders as a
-+link](#images) to the video, so Zulip may generate this preview for
-+it as well.
-+
-+**Changes**: Before Zulip 14.0 (feature level ZF-7e1ae3), Markdown
-+image syntax for an uploaded video was left as literal Markdown text.
-+
- ## Audio Players
- 
- When the Markdown media syntax is used with an uploaded file with an
+ More full-stack test suites like `test-js-with-puppeteer` or `test-api`
+ use a similar strategy (set a random `KEY_PREFIX` at the start of the
+ test run).
 ```
 
-**File**: `api_docs/unmerged.d/ZF-7e1ae3.md` (added, +4/-0)
+**File**: `zerver/lib/cache.py` (modified, +249/-2)
 ```diff
-@@ -0,0 +1,4 @@
-+* [Message formatting](/api/message-formatting#images): Markdown image
-+  syntax for an uploaded file that the server can't preview as an
-+  image or audio player now renders as a link to the file, rather
-+  than as literal Markdown text.
+@@ -17,7 +17,7 @@
+ from django.core.cache import caches
+ from django.core.cache.backends.base import BaseCache
+ from django.db.models import Q, QuerySet
+-from typing_extensions import ParamSpec
++from typing_extensions import ParamSpec, override
+ 
+ from scripts.lib.zulip_tools import DEPLOYMENTS_DIR, get_recent_deployments
+ 
+@@ -38,6 +38,16 @@
+ remote_cache_total_time = 0.0
+ remote_cache_total_requests = 0
+ 
++# Counters for the read-through mark-then-fill path in read_through_cache().
++# These are in-process only; they match the existing
++# remote_cache_total_requests convention rather than introducing a separate
++# statsd pipeline.
++_cache_fill_hit = 0
++_cache_fill_won = 0
++_cache_fill_race_detected = 0
++_cache_fill_claim_lost = 0
++_cache_fill_saw_sentinel = 0
++
+ 
+ def get_remote_cache_time() -> float:
+     return remote_cache_total_time
+@@ -47,6 +57,24 @@ def get_remote_cache_requests() -> int:
+     return remote_cache_total_requests
+ 
+ 
++def get_cache_fill_counts() -> dict[str, int]:
++    """Counters for read_through_cache outcomes.
++
++    race_detected counts misses where the reader's cas() failed (or the
++    sentinel disappeared between add and gets) -- i.e., a writer's
++    delete() landed during the fill.  A nonzero value here is the
++    point: it's a race that would previously have written a stale value
++    into the cache and is now being correctly rejected.
++    """
++    return {
++        "hit": _cache_fill_hit,
++        "won": _cache_fill_won,
++        "race_detected": _cache_fill_race_detected,
++        "claim_lost": _cache_fill_claim_lost,
++        "saw_sentinel": _cache_fill_saw_sentinel,
++    }
++
++
+ def remote_cache_stats_start() -> None:
+     global remote_cache_time_start
+     remote_cache_time_start = time.time()
+@@ -284,6 +312,10 @@ def cache_get(key: str, cache_name: str | None = None) -> Any:
+     cache_backend = get_cache_backend(cache_name)
+     ret = cache_backend.get(final_key)
+     remote_cache_stats_finish()
++    if isinstance(ret, _CacheFillSentinel):
++        # A read_through_cache fill is in progress (or recently aborted);
++        # the sentinel is an internal marker, not a value to return.
++        return None
+     return ret
+ 
+ 
+@@ -294,7 +326,11 @@ def cache_get_many(keys: list[str], cache_name: str | None = None) -> dict[str,
+     remote_cache_stats_start()
+     ret = get_cache_backend(cache_name).get_many(keys)
+     remote_cache_stats_finish()
+-    return {key.removeprefix(KEY_PREFIX): value for key, value in ret.items()}
++    return {
++        key.removeprefix(KEY_PREFIX): value
++        for key, value in ret.items()
++        if not isinstance(value, _CacheFillSentinel)
++    }
+ 
+ 
+ def safe_cache_get_many(keys: list[str], cache_name: str | None = None) -> dict[str, Any]:
+@@ -369,6 +405,217 @@ def cache_delete_many(items: Iterable[str], cache_name: str | None = None) -> No
+     remote_cache_stats_finish()
+ 
+ 
++def _get_cache_fill_sentinel() -> "_CacheFillSentinel":
++    return _CACHE_FILL_SENTINEL
++
++
++class _CacheFillSentinel:
++    """Marker stored during a read-through fill to detect concurrent invalidation.
++
++    read_through_cache() writes this value via add(get_cas=True), keeps the
++    cas id memcached returns, and later cas-commits the fetched value with
++    that cas id.  If a writer's delete() (or any other write) intervenes,
++    the slot's cas changes, and the cas-commit fails atomically -- so the
++    (potentially stale) value is not cached.  The cas id is the ownership
++    token; the sentinel value just needs to be a non-collidable placeholder.
++
++    The sentinel pickles to a stable singleton via _get_cache_fill_sentinel
++    so identity / isinstance checks work after a memcached round-trip.
++    """
++
++    __slots__ = ()
++
++    @override
++    def __reduce__(self) -> tuple[Any, tuple[Any, ...]]:
++        return (_get_cache_fill_sentinel, ())
++
++
++_CACHE_FILL_SENTINEL = _CacheFillSentinel()
++
++
++# Lifetime of the sentinel slot during a fill.  Must exceed any plausible
++# DB fetch; short enough that a crashed filler doesn't block the key for long.
++CACHE_FILL_SENTINEL_TIMEOUT = 30
++
++
++def _backend_gets(backend: BaseCache, pre_make_key: str) -> tuple[Any, int | None]:
++    """Memcached gets(); returns (None, None) on miss."""
++    if hasattr(backend, "gets"):
++        return backend.gets(pre_make_key)
++    raw_key = backend.make_key(pre_make_key)
++    return backend._cache.gets(raw_key)  # type: ignore[attr-defined] # not in stubs
++
++
++def _backend_cas(
++    backend: BaseCache, pre_make_key: str, value: Any, cas_id: int, timeout: int | None
++) -> bool:
++    """Memcached cas(): conditional set keyed on a matching cas_token."""
++    if hasattr(backend, "cas"):
++        return backend.cas(pre_make_key, value, cas_id, timeout)
++    raw_key = backend.make_key(pre_make_key)
++    return backend._cache.cas(  # type: ignore[attr-defined] # not in stubs
++        raw_key, value, cas_id, backend.get_backend_timeout(timeout)
++    )
++
++
++def _backend_add(
++    backend: B
 ```
 
-**File**: `zerver/lib/markdown/__init__.py` (modified, +12/-6)
+**File**: `zerver/tests/test_cache.py` (modified, +282/-0)
 ```diff
-@@ -2158,7 +2158,13 @@ def zulip_specific_image_changes(self, img: Element) -> Element | None:
-         # before rendering; Else, its header didn't parse as
-         # a valid image type which libvips handles.
-         if not db_data or path_id not in db_data.user_upload_previews.image_metadata:
--            return None
-+            link = Element("a")
-+            link.set("href", src)
-+            if (title := img.get("title")) is not None:
-+                link.set("title", title)
-+            alt = img.get("alt", "")
-+            link.text = markdown.util.AtomicString(alt if alt.strip() else src)
-+            return link
-         else:
-             assert path_id in db_data.user_upload_previews.image_metadata
-             metadata = db_data.user_upload_previews.image_metadata[path_id]
-@@ -2192,11 +2198,11 @@ def handleMatch(  # type: ignore[override] # https://github.com/python/mypy/issu
-     ) -> tuple[Element | str | None, int | None, int | None]:
-         ret = super().handleMatch(m, data)
-         if ret[0] is not None:
--            img, match_start, index = ret
--            assert isinstance(img, Element)
--            img = self.zulip_specific_image_changes(img)
--            if img is not None:
--                return img, match_start, index
-+            el, match_start, index = ret
-+            assert isinstance(el, Element)
-+            el = self.zulip_specific_image_changes(el)
-+            if el is not None:
-+                return el, match_start, index
-         return None, None, None
+@@ -1,23 +1,36 @@
++import threading
++from datetime import datetime, timedelta, timezone
+ from unittest.mock import Mock, patch
+ 
++import time_machine
+ from bmemcached.exceptions import MemcachedException
+ from django.conf import settings
+ from django.core.cache import caches
+ from django.db.models import QuerySet
+ from typing_extensions import override
+ 
+ from zerver.apps import flush_cache
++from zerver.lib import cache as cache_module
+ from zerver.lib.cache import (
++    _CACHE_FILL_SENTINEL,
++    CACHE_FILL_SENTINEL_TIMEOUT,
+     MEMCACHED_MAX_KEY_LENGTH,
+     InvalidCacheKeyError,
++    _CacheFillSentinel,
+     bulk_cached_fetch,
++    cache_add,
++    cache_cas,
+     cache_delete,
++    cache_delete_cas,
+     cache_delete_many,
+     cache_get,
+     cache_get_many,
++    cache_gets,
+     cache_set,
+     cache_set_many,
+     cache_with_key,
++    get_cache_fill_counts,
++    read_through_cache,
+     safe_cache_get_many,
+     safe_cache_set_many,
+     user_profile_by_id_cache_key,
+@@ -227,6 +240,60 @@ def test_set_many_cache_exception(self) -> None:
+             self.assertIn("Out of memory during read", logs.output[0])
  
  
-```
-
-**File**: `zerver/tests/test_markdown.py` (modified, +21/-2)
-```diff
-@@ -1231,7 +1231,7 @@ def test_inline_audio_preview(self) -> None:
-         with self.assertLogs(level="WARNING"):
-             message_id = self.send_message_content(f"![Audio link](/user_uploads/{path_id})")
- 
--        expected = f"<p>![Audio link]({url})</p>"
-+        expected = f'<p><a href="{url}">Audio link</a></p>'
-         self.assert_message_content_is(message_id, expected)
- 
-         # Test audio files are not previewed when the content type
-@@ -1245,9 +1245,28 @@ def test_inline_audio_preview(self) -> None:
-         )[0]
-         path_id = re.sub(r"/user_uploads/", "", url)
-         message_id = self.send_message_content(f"![Audio link](/user_uploads/{path_id})")
--        expected = f"<p>![Audio link]({url})</p>"
-+        expected = f'<p><a href="{url}">Audio link</a></p>'
-         self.assert_message_content_is(message_id, expected)
- 
-+    def test_inline_image_syntax_for_video(self) -> None:
-+        """A video upload has no ImageAttachment row, so `![...](...)`
-+        renders like `[...](...)`, including the video preview."""
-+        url = upload_message_attachment(
-+            "clip.mp4",
-+            "video/mp4",
-+            b"",
-+            self.example_user("othello"),
-+        )[0]
-+        expected = (
-+            f'<p><a href="{url}">clip.mp4</a></p>\n'
-+            '<div class="message_inline_image message_inline_video">'
-+            f'<a href="{url}" title="clip.mp4"><video preload="metadata" src="{url}"></video></a>'
-+            "</div>"
-+        )
-+        for content in [f"![clip.mp4]({url})", f"[clip.mp4]({url})"]:
-+            message_id = self.send_message_content(content)
-+            self.assert_message_content_is(message_id, expected)
++class BmemcachedBridgeTest(ZulipTestCase):
++    """The CAS helpers reach into django-bmemcached's raw client via
++    `._cache` when the backend has no gets/cas/add_cas of its own.  The
++    test suite's backend does have them, so pin the production contract
++    against a mock shaped like django-bmemcached's wrapper."""
 +
-     @override_settings(INLINE_IMAGE_PREVIEW=False)
-     def test_image_preview_enabled(self) -> None:
-         ret = image_preview_enabled()
-```
-
-**File**: `zerver/tests/test_markdown_thumbnail.py` (modified, +29/-0)
-```diff
-@@ -171,6 +171,35 @@ def test_inline_image_thumbnail_after_send(self) -> None:
-         )
-         self.assert_message_content_is(message_id, expected)
- 
-+    def test_inline_image_not_thumbnailable(self) -> None:
-+        """An image the server can't decode has no ImageAttachment
-+        row, so `![...](...)` renders as a link to it, with the alt
-+        text as plain text."""
-+        path_id = self.upload_image("corrupt.png")
-+        self.assertFalse(ImageAttachment.objects.filter(path_id=path_id).exists())
++    def _bmemcached_like_backend(self) -> Mock:
++        backend = Mock(spec=["make_key", "get_backend_timeout", "_cache"])
++        backend.make_key.side_effect = lambda key: "raw:" + key
++        backend.get_backend_timeout.return_value = 321
++        return backend
 +
-+        message_id = self.send_message_content(f"![corrupt.png](/user_uploads/{path_id})")
-+        self.assert_message_content_is(
-+            message_id, f'<p><a href="/user_uploads/{path_id}">corrupt.png</a></p>'
-+        )
-+        message = Message.objects.get(id=message_id)
-+        self.assertTrue(message.has_link)
-+        self.assertFalse(message.has_image)
-+        self.assertTrue(message.has_attachment)
++    def test_gets_cas_add_route_to_raw_client(self) -> None:
++        backend = self._bmemcached_like_backend()
++        backend._cache.gets.return_value = ("stored", 7)
++        backend._cache.cas.return_value = True
++        backend._cache.add.return_value = (True, 8)
++        with patch("zerver.lib.cache.get_cache_backend", return_value=backend):
++            self.assertEqual(cache_gets("key"), ("stored", 7))
++            backend._cache.gets.assert_called_once_with("raw:" + cache_module.KEY_PREFIX + "key")
 +
-+        message_id = self.send_message_content(f'![ ](/user_uploads/{path_id} "Title")')
-+        self.assert_message_content_is(
-+            message_id,
-+            f'<p><a href="/user_uploads/{path_id}" title="Title">/user_uploads/{path_id}</a></p>',
-+        )
++            self.assertTrue(cache_cas("key", ("value",), 7, timeout=30))
++            backend._cache.cas.assert_called_once_with(
++                "raw:" + cache_module.KEY_PREFIX + "key", ("value",), 7, 321
++            )
 +
-+        message_id = self.send_message_content(
-+            f"![**a** [b](https://example.com) `c`](/user_uploads/{path_id})"
-+        )
-+        self.assert_message_content_is(
-+            message_id, f'<p><a href="/user_uploads/{path_id}">**a** b c</a></p>'
-+        )
++            self.assertEqual(cache_add("key", _CACHE_FILL_SENTINEL, 30), (True, 8))
++            backend._cache.add.assert_called_once_with(
++                "raw:" + cache_module.KEY_PREFIX + "key", _CACHE_FILL_SENTINEL, 321, get_cas=True
++            )
 +
-     def test_thumbnail_escaping(self) -> None:
-         self.login("othello")
-         with self.captureOnCommitCallbacks(execute=True):
++            cache_delete_cas("key", 8)
++            backend._cache.delete.assert_called_once_with(
++                "raw:" + cache_module.KEY_PREFIX + "key", 8
++            )
++
++    def test_add_and_cas_log_memcached_exceptions(self) -> None:
++        backend = self._bmemcached_like_backend()
++        backend._cache.add.side_effect = MemcachedException(b"Out of memory", 130)
++        backend._cache.cas.side_effect = MemcachedException(b"Out of memory", 130)
++        backend._cache.delete.side_effect = MemcachedException(b"Out of memory", 130)
++        with (
++            patch("zerver.lib.cache.get_cache_backend", return_value=backend),
++            self.assertLogs("", level="INFO") as logs,
++        ):
++            self.assertEqual(cache_add("key", _CACHE_FILL_SENTINEL, 30), (False, None))
++            self.assertFalse(cache_cas("key", ("value",), 7))
++            cache_delete_cas("key", 7)
++        self.assert_length(logs.output, 3)
++        self.assertIn("Error while storing to cache", logs.output[0])
++        self.assertIn("Error while storing to cache", logs.output[1])
++        self.assertIn("Error while deleting from cache", logs.output[2])
++
++
+ class SafeCacheFunctionsTest(ZulipTestCase):
+     def test_safe_cache_functions_with_all_good_keys(self) -> None:
+         items = {
+@@ -439,3 +506,218 @@ def test_add_is_atomic(self) -> None:
+         self.assertTrue(self.backend.add(self.key, "first"))
+         self.assertFalse(self.backend.add(self.key, "second"))
+         self.assertEqual(self.backend.get(self.key), "first")
++
++
++class ReadThroughCacheTest(ZulipTestCase):
++    """Tests for read_through_cache() and its mark-then-fill race protection."""
++
++    @override
++    def setUp(self) -> None:
++        super().setUp()
++        self.key = "ReadThroughCacheTest:key"
++        cache_delete(self.key)
++        # Snapshot counters so assertions can compare deltas.
++        self._counts_before = get_cache_fill_counts()
++
++    def _delta(self, name: str) -> int:
++        return get_cache_fill_counts()[name] - self._counts_before[name]
++
++    def test_hit_returns_cached_value(self) -> None:
++        cache_set(self.key, "stored")
++        fetcher = Mock()
++        result = read_through_cache(self.key, fetcher)
++        self.asse
 ```
 
 ---
 
-### Incident Patch 2: `5748b941` (2026-11-23)
-**Commit Message**: add_subscribers_pill: Fix pills added while an Add is in progress.
+### Incident Patch 2: `cc4aa708` (2026-11-24)
+**Commit Message**: markdown: Fix data tables with a nested table losing their columns.
 
-When you click Add, Zulip first waits for the subscribers of any
-channel pills. The pill input stayed editable during that wait. A
-pill added then was either dropped without an error, or added even
-though you never clicked Add for it.
+Since 7bda9bb0e6, any HTML table containing another table has been
+treated as page layout and converted as blocks. A data table with a
+header row and a nested table in one of its cells therefore lost its
+columns and became one paragraph per cell. AWS cost anomaly emails
+have this structure.
 
-Fix this by locking the input and the Add button from the click
-until the request finishes, as the create forms already do. Locking
-the input takes away its focus, so we give it back afterwards.
+Such a table now stays a Markdown table, provided that it starts
+with a row of column headers and converts to a valid Markdown table
+that keeps all of its content. Tables nested inside it are converted
+as blocks, so their content lands in the enclosing cell on one line,
+as a Markdown table cell requires.
 
-Fixes #40260.
+Every other table containing a table is still converted as blocks.
+That includes a table whose <th> cells aren't a header row, such as
+a banner cell above the content of a layout table. It also includes
+a table with a header row that has, for example, a row with more
+columns than the header row, as Zulip's Markdown drops the extra
+cells.
 
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `web/src/add_group_members_pill.ts` (modified, +20/-0)
+**File**: `zerver/lib/markdown/from_html.py` (modified, +120/-4)
 ```diff
-@@ -190,13 +190,15 @@ export function set_up_handlers({
-     pill_selector,
-     button_selector,
-     spinner_selector,
-+    disabled_class,
-     action,
- }: {
-     get_pill_widget: () => CombinedPillContainer;
-     $parent_container: JQuery;
-     pill_selector: string;
-     button_selector: string;
-     spinner_selector: string;
-+    disabled_class: string;
-     action: ({
-         pill_user_ids,
-         pill_group_ids,
-@@ -214,10 +216,19 @@ export function set_up_handlers({
-     function callback(): void {
-         const pill_widget = get_pill_widget();
-         const $loading_spinner = $parent_container.find(spinner_selector);
-+        const $add_button = $parent_container.find(button_selector);
-+        const $add_button_container = $add_button.closest(".add-button-container");
-         void (async () => {
-             loading.make_indicator($loading_spinner, {
-                 height: 28, // 2em at 14px / 1em
-             });
-+            // Lock the input and the Add button until the request finishes.
-+            add_subscribers_pill.set_pill_input_disabled(
-+                $add_button_container,
-+                disabled_class,
-+                true,
-+            );
-+            $add_button.prop("disabled", true);
-             const result = await get_pill_user_ids(pill_widget);
-             // If we're no longer in the same view after fetching
-             // subscriber data, don't update the UI. We don't need
-@@ -228,6 +239,15 @@ export function set_up_handlers({
-                 return;
-             }
-             loading.destroy_indicator($loading_spinner);
-+            // If action sends a request, it locks the input and the Add
-+            // button again. The browser does not repaint in between, so
-+            // the user never sees them unlocked.
-+            add_subscribers_pill.set_pill_input_disabled(
-+                $add_button_container,
-+                disabled_class,
-+                false,
-+            );
-+            $add_button.prop("disabled", pill_widget.items().length === 0);
-             if (result.status === "failed") {
-                 return;
-             }
-```
-
-**File**: `web/src/add_subscribers_pill.ts` (modified, +34/-0)
-```diff
-@@ -273,19 +273,43 @@ export async function get_pill_user_ids(
-     };
- }
+@@ -5,12 +5,122 @@
+ from urllib.parse import urlsplit
  
-+export function set_pill_input_disabled(
-+    $add_button_container: JQuery,
-+    disabled_class: string,
-+    disabled: boolean,
-+): void {
-+    const $input = $add_button_container.find(".input");
-+    if (disabled) {
-+        $add_button_container.data("input_had_focus", $input.is(":focus"));
-+    }
-+    $add_button_container.toggleClass(disabled_class, disabled);
-+    $input.prop("contenteditable", !disabled);
-+    // Locking the input takes its focus away, so give the focus back
-+    // unless the user has moved on to something else.
-+    if (
-+        !disabled &&
-+        $add_button_container.data("input_had_focus") === true &&
-+        document.activeElement === document.body
-+    ) {
-+        $input.trigger("focus");
-+    }
-+}
+ import markdownify
+-from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning, Tag
++from bs4 import BeautifulSoup, Comment, MarkupResemblesLocatorWarning, Tag
+ from typing_extensions import override
+ 
+ from zerver.lib.markdown import get_markdown_link_for_url, sanitize_url
+ 
+ 
++def is_data_table(table: Tag) -> bool:
++    """Whether the table has a row of column headers, and converts to a
++    valid Markdown table that keeps all of its content.
++    """
 +
- export function set_up_handlers({
-     get_pill_widget,
-     $parent_container,
-     pill_selector,
-     button_selector,
-     spinner_selector,
-+    disabled_class,
-     action,
- }: {
-     get_pill_widget: () => CombinedPillContainer;
-     $parent_container: JQuery;
-     pill_selector: string;
-     button_selector: string;
-     spinner_selector: string;
-+    disabled_class: string;
-     action: ({pill_user_ids}: {pill_user_ids: number[]}) => void;
- }): void {
-     /*
-@@ -318,10 +342,15 @@ export function set_up_handlers({
-     function callback(): void {
-         const pill_widget = get_pill_widget();
-         const $loading_spinner = $parent_container.find(spinner_selector);
-+        const $add_button = $parent_container.find(button_selector);
-+        const $add_button_container = $add_button.closest(".add-button-container");
-         void (async () => {
-             loading.make_indicator($loading_spinner, {
-                 height: 28, // 2em at 14px / 1em
-             });
-+            // Lock the input and the Add button until the request finishes.
-+            set_pill_input_disabled($add_button_container, disabled_class, true);
-+            $add_button.prop("disabled", true);
-             const result = await get_pill_user_ids(pill_widget);
-             // If we're no longer in the same view after fetching
-             // subscriber data, don't update the UI. We don't need
-@@ -332,6 +361,11 @@ export function set_up_handlers({
-                 return;
-             }
-             loading.destroy_indicator($loading_spinner);
-+            // If action sends a request, it locks the input and the Add
-+            // button again. The browser does not repaint in between, so
-+            // the user never sees them unlocked.
-+            set_pill_input_disabled($add_button_container, disabled_class, false);
-+            $add_button.prop("disabled", pill_widget.items().length === 0);
-             if (result.status === "failed") {
-                 return;
-             }
++    def has_only_children(parent: Tag, names: list[str]) -> bool:
++        for child in parent.children:
++            if isinstance(child, Tag):
++                if child.name not in names:
++                    return False
++            elif not isinstance(child, Comment) and str(child).strip():
++                return False
++        return True
++
++    def get_cells(row: Tag) -> list[Tag]:
++        return row.find_all(["th", "td"], recursive=False)
++
++    def is_all_th(row: Tag) -> bool:
++        return all(cell.name == "th" for cell in get_cells(row))
++
++    def get_column_count(row: Tag) -> int | None:
++        column_count = 0
++        for cell in get_cells(row):
++            colspan = cell.get("colspan", "1")
++            # Four digits cover every colspan value that HTML allows.
++            if not isinstance(colspan, str) or not colspan.isdecimal() or len(colspan) > 4:
++                return None
++            column_count += max(1, int(colspan))
++        return column_count
++
++    own_parts = [
++        part
++        for part in table.find_all(["thead", "tbody", "tfoot", "tr", "th", "td"])
++        if part.find_parent("table") is table
++    ]
++    rows = [part for part in own_parts if part.name == "tr"]
++
++    # Apart from a <colgroup> of <col> elements before its rows, the table
++    # must hold only <thead> and <tbody> sections, rows of cells, and what
++    # is inside the cells. markdownify converts other content to text
++    # between the rows, and a stray row, section or cell inside a cell to
++    # a row or cell.
++    if not rows or not has_only_children(table, ["colgroup", "thead", "tbody", "tr"]):
++        return False
++    if not all(
++        has_only_children(colgroup, ["col"])
++        and colgroup.find_previous_sibling(["thead", "tbody", "tr"]) is None
++        for colgroup in table.find_all("colgroup", recursive=False)
++    ):
++        return False
++    for part in own_parts:
++        assert part.parent is not None
++        if part.name == "tr":
++            in_section = part.parent is table or part.parent.name in ["thead", "tbody"]
++            is_valid = in_section and has_only_children(part, ["th", "td"])
++        elif part.name in ["th", "td"]:
++            is_valid = part.parent.name == "tr"
++        else:
++            is_valid = part.parent is table and has_only_children(part, ["tr"])
++        if not is_valid:
++            return False
++
++    # A link, or a stray cell that has no table around it, can't hold a
++    # table.
++    if table.find_parent(["a", "th", "td"]) is not None:
++        return False
++    # markdownify doesn't escape "|" in text, links or images.
++    if "|" in table.get_text():
++        return False
++    for element in table.find_all(["a", "img"]):
++        if any("|" in str(value) for value in element.attrs.values()):
++            return False
++
++    header_row, *later_rows = rows
++    header_section = header_row.parent
++    assert header_section is not None
++    # Page layout tables also use <th>, for a banner spanning the table or
++    # for a cell that wraps a whole column of content, so require at least
++    # two header cells with no tables inside them.
++    if len(get_cells(header_row)) < 2 or header_row.find("table") is not None:
++        return False
++    # markdownify's convert_tr converts a row to the header row only when
++    # it is the first element of its section and is all <th> or the only
++    # row of a <thead>.
++    if header_row.find_previous_sibling() is not None:
++        return False
++    is_only_thead_row = header_section.name == "thead" and len(header_section.find_all("tr")) == 1
++    if not is_only_thead_row and not is_all_th(header_row):
++        return False
++
++    header_column_count = get_column_count(header_row)
++    if header_column_count is None:
++        return False
++    for row in later_rows:
++        # Every row needs cells, and no more columns than the header row,
++        # as Zulip's Markdown drops a row's cells beyond that.
++        column_count = get_column_count(row)
++        if column_count is None or not 1 <= column_count <= header_column_count:
++            return False
++        # markdownify starts another header at the first row of each later
++        # section, except for a <tbody> after a <thead> that doesn't start
++        # with a row of <th>.
++        if row.find_previous_sibling() is not None:
++            continue
++        assert row.parent is not None
++        if row.parent.name != "tbody" or heade
 ```
 
-**File**: `web/src/stream_edit_subscribers.ts` (modified, +17/-3)
+**File**: `zerver/tests/test_markdown.py` (modified, +309/-0)
 ```diff
-@@ -308,11 +308,20 @@ function subscribe_new_users({pill_user_ids}: {pill_user_ids: number[]}): void {
-     const $pill_widget_button_wrapper = $(".add_subscriber_button_wrapper");
-     const $add_subscriber_button = $pill_widget_button_wrapper.find(".add-subscriber-button");
-     $add_subscriber_button.prop("disabled", true);
--    $(".add_subscribers_container").addClass("add_subscribers_disabled");
-+    const $add_subscribers_container = $(".edit_subscribers_for_stream .add_subscribers_container");
-+    add_subscribers_pill.set_pill_input_disabled(
-+        $add_subscribers_container,
-+        "add_subscribers_disabled",
-+        true,
-+    );
-     buttons.show_button_loading_indicator($add_subscriber_button);
- 
-     function invite_success(raw_data: unknown): void {
--        $(".add_subscribers_container").removeClass("add_subscribers_disabled");
-+        add_subscribers_pill.set_pill_input_disabled(
-+            $add_subscribers_container,
-+            "add_subscribers_disabled",
-+            false,
-+        );
-         const data = add_user_ids_api_response_schema.parse(raw_data);
-         pill_widget.clear();
-         const subscribed_users = Object.keys(data.subscribed).map((user_id) =>
-@@ -344,7 +353,11 @@ function subscribe_new_users({pill_user_ids}: {pill_user_ids: number[]}): void {
- 
-     function invite_failure(xhr: JQuery.jqXHR): void {
-         buttons.hide_button_loading_indicator($add_subscriber_button);
--        $(".add_subscribers_container").removeClass("add_subscribers_disabled");
-+        add_subscribers_pill.set_pill_input_disabled(
-+            $add_subscribers_container,
-+            "add_subscribers_disabled",
-+            false,
-+        );
- 
-         let error_message = "Failed to subscribe user!";
-         const parsed = z
-@@ -564,6 +577,7 @@ export function initialize(): void {
-         pill_selector: ".edit_subscribers_for_stream .pill-container",
-         button_selector: ".edit_subscribers_for_stream .add-subscriber-button",
-         spinner_selector: ".edit_subscribers_for_stream .add-subscriber-loading-spinner",
-+        disabled_class: "add_subscribers_disabled",
-         action: subscribe_new_users,
-     });
- 
-```
-
-**File**: `web/src/user_group_edit_members.ts` (modified, +18/-3)
-```diff
-@@ -9,6 +9,7 @@ import render_user_group_members_table from "../templates/user_group_settings/us
- import render_user_group_subgroup_entry from "../templates/user_group_settings/user_group_subgroup_entry.hbs";
- 
- import * as add_group_members_pill from "./add_group_members_pill.ts";
-+import * as add_subscribers_pill from "./add_subscribers_pill.ts";
- import * as blueslip from "./blueslip.ts";
- import * as buttons from "./buttons.ts";
- import * as channel from "./channel.ts";
-@@ -458,10 +459,19 @@ function add_new_members({
-     const $pill_widget_button_wrapper = $(".add_member_button_wrapper");
-     const $add_member_button = $pill_widget_button_wrapper.find(".add-member-button");
-     $add_member_button.prop("disabled", true);
--    $(".add_members_container").addClass("add_members_disabled");
-+    const $add_members_container = $(".edit_members_for_user_group .add_members_container");
-+    add_subscribers_pill.set_pill_input_disabled(
-+        $add_members_container,
-+        "add_members_disabled",
-+        true,
-+    );
-     buttons.show_button_loading_indicator($add_member_button);
-     function invite_success(): void {
--        $(".add_members_container").removeClass("add_members_disabled");
-+        add_subscribers_pill.set_pill_input_disabled(
-+            $add_members_container,
-+            "add_members_disabled",
-+            false,
-+        );
-         const $check_icon = $pill_widget_button_wrapper.find(".check");
- 
-         $check_icon.removeClass("hidden-below");
-@@ -487,7 +497,11 @@ function add_new_members({
-     }
- 
-     function invite_failure(xhr?: JQuery.jqXHR): void {
--        $(".add_members_container").removeClass("add_members_disabled");
-+        add_subscribers_pill.set_pill_input_disabled(
-+            $add_members_container,
-+            "add_members_disabled",
-+            false,
-+        );
-         buttons.hide_button_loading_indicator($add_member_button);
- 
-         let error_message = "Failed to add user!";
-@@ -619,6 +633,7 @@ export function initialize(): void {
-         pill_selector: ".edit_members_for_user_group .pill-container",
-         button_selector: ".edit_members_for_user_group .add-member-button",
-         spinner_selector: ".edit_members_for_user_group .add-group-member-loading-spinner",
-+        disabled_class: "add_members_disabled",
-         action: add_new_members,
-     });
- 
+@@ -4310,3 +4310,312 @@ def test_nested_layout_tables(self) -> None:
+             convert_html_to_markdown(html),
+             "Outer layout\n\nInner layout\n\n| Name |\n| --- |\n| Alice |",
+         )
++
++    def test_table_with_header_row_and_nested_table(self) -> None:
++        # A table with a header row holds data, even when one of its cells
++        # contains another table. The nested table is converted as blocks
++        # despite having a header row of its own.
++        nested_table = (
++            "<table>"
++            "<tr><th>Region</th><th>Impact</th></tr>"
++            "<tr><td>us-east-1</td><td>$5</td></tr>"
++            "</table>"
++        )
++        # The nested table's cells are joined with two spaces.
++        expected_markdown = (
++            "| Service | Root causes |\n| --- | --- |\n| Compute | Region  Impact  us-east-1  $5 |"
++        )
++        body_row = f"<tr><td>Compute</td><td>{nested_table}</td></tr>"
++        th_row = "<tr><th>Service</th><th>Root causes</th></tr>"
++        # Cells in <thead> are column headers even when they are <td>.
++        td_row = "<tr><td>Service</td><td>Root causes</td></tr>"
++        for html in [
++            f"<table>{th_row}{body_row}</table>",
++            f"<table><tbody>{th_row}<!-- comment -->{body_row}</tbody></table>",
++            f"<table><thead>{th_row}</thead><tbody>{body_row}</tbody></table>",
++            f"<table><thead>{td_row}</thead><tbody>{body_row}</tbody></table>",
++            f"<table><thead>{th_row}</thead>{body_row}</table>",
++            f"<table><colgroup><col><col></colgroup><thead>{th_row}</thead>{body_row}</table>",
++        ]:
++            self.assertEqual(convert_html_to_markdown(html), expected_markdown)
++
++        # A second <tbody>, and a row as wide as a header row with a colspan.
++        html = (
++            "<table>"
++            '<thead><tr><th>Service</th><th colspan="2">Root causes</th></tr></thead>'
++            f"<tbody>{body_row}</tbody>"
++            "<tbody><tr><td>Storage</td><td>None</td><td>$0</td></tr></tbody>"
++            "</table>"
++        )
++        self.assertEqual(
++            convert_html_to_markdown(html),
++            "| Service | Root causes | |\n| --- | --- | --- |\n"
++            "| Compute | Region  Impact  us-east-1  $5 |\n"
++            "| Storage | None | $0 |",
++        )
++
++    def test_table_with_header_row_and_malformed_nested_table(self) -> None:
++        # Rows without cells in a nested table don't matter, as the nested
++        # table is converted as blocks.
++        html = (
++            "<table>"
++            "<tr><th>Service</th><th>Root causes</th></tr>"
++            "<tr><td>Compute</td><td>"
++            "<table><tr><p>Region: us-east-1</p><p>Impact: $5</p></tr></table>"
++            "</td></tr>"
++            "</table>"
++        )
++        self.assertEqual(
++            convert_html_to_markdown(html),
++            "| Service | Root causes |\n| --- | --- |\n| Compute | Region: us-east-1  Impact: $5 |",
++        )
++
++        # The markup of an AWS cost anomaly email: header cells that are
++        # <td> in a <thead>, a body row without a <tbody>, and a nested
++        # table whose rows hold <div>s with a <br> between the rows.
++        html = (
++            "<table>"
++            "<thead><tr><td>Service</td><td>Root causes</td></tr></thead>"
++            "<tr><td>Compute</td><td>"
++            "<table>"
++            "<tr><div>Region: us-east-1</div><div>Impact: $5</div></tr>"
++            "<br/>"
++            "<tr><div>Region: us-west-2</div><div>Impact: $3</div></tr>"
++            "</table>"
++            "</td></tr>"
++            "</table>"
++        )
++        self.assertEqual(
++            convert_html_to_markdown(html),
++            "| Service | Root causes |\n| --- | --- |\n"
++            "| Compute | Region: us-east-1  Impact: $5   Region: us-west-2  Impact: $3 |",
++        )
++
++    def test_table_with_header_row_inside_layout_table(self) -> None:
++        # Only the outermost table is layout. The table with a header row
++        # stays a Markdown table, and the table in its cell is converted
++        # as blocks.
++        html = (
++            "<table><tr><td>"
++            "Outer layout"
++            "<table>"
++            "<tr><th>Name</th><th>Teams</th></tr>"
++            "<tr><td>Alice</td><td><table><tr><td>Design</td></tr></table></td></tr>"
++            "</table>"
++            "</td></tr></table>"
++        )
++        self.assertEqual(
++            convert_html_to_markdown(html),
++            "Outer layout\n\n| Name | Teams |\n| --- | --- |\n| Alice | Design |",
++        )
++
++    def test_layout_table_with_th_that_is_not_a_header_row(self) -> None:
++        # A table containing another table is still layout when its <th>
++        # cells aren't a row of column headers that can become the header
++        # row of a Markdown table.
++        nested_table = (
++            "<table>"
++            "<tr><th>Name</th><th>Role</th></tr>"
++            "<tr><td>Alic
 ```
 
 ---
 
-### Incident Patch 3: `05effcfc` (2026-10-15)
-**Commit Message**: thumbnail: Fix `![...](...)` images vanishing when thumbnailing fails.
+### Incident Patch 3: `49f22627` (2026-10-19)
+**Commit Message**: events: Require a pydantic event in send_event_on_commit.
 
-If an uploaded image passed the header check but thumbnailing it
-later failed, the worker deleted the `![name](url)` image from the
-message, leaving no reference to the file. `[name](url)` messages
-kept their link in that case.
+Every call site now constructs an event model, so the dict overload
+on send_event_on_commit, send_event_rollback_unsafe and _event_to_dict
+is dead. Narrowing the parameter to BaseEvent makes mypy enforce that
+any new event has a declared schema in zerver/lib/event_types.py.
 
-Replace the image with the link that re-rendering the message
-produces.
+The port routing moves to _send_event_dict_rollback_unsafe, which
+takes the serialized dict, so that the on_commit callback no longer
+needs send_event_rollback_unsafe to accept one.
 
-Fixes part of #31007.
-Fixes #40229.
+Co-Authored-By: Claude Fable 5.1 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-
-**File**: `api_docs/message-formatting.md` (modified, +5/-3)
+**File**: `docs/subsystems/events-system.md` (modified, +25/-25)
 ```diff
-@@ -291,8 +291,9 @@ via an `update_message` event, with the `rendering_only: true` flag
- adjusted `rendered_content`. A client should process those events by
- just using the updated rendering. If thumbnailing failed, the same
- type of event will edit the message's rendered form to remove the
--image preview element, so no special client-side logic should be
--required to process such errors.
-+image preview element (or, for Markdown image syntax, to replace the
-+image with a link to the uploaded file), so no special client-side
-+logic should be required to process such errors.
+@@ -51,16 +51,16 @@ problems in a scalable, correct, and predictable way.
+ ## Generation system
  
- Note that in the uncommon situation that the thumbnailing system is
- backlogged, an individual message containing multiple image previews
-@@ -392,7 +393,8 @@ previews:
+ Zulip's generation system is built around a Python function,
+-`send_event_on_commit(realm, event, users)`. It accepts the realm (used for
+-sharding), the event data structure (just a Python dictionary with
+-some keys and value; `type` is always one of the keys but the rest
+-depends on the specific event) and a list of user IDs for the users
+-whose clients should receive the event. In special cases such as
+-message delivery, the list of users will instead be a list of dicts
+-mapping user IDs to user-specific data like whether that user was
+-mentioned in that message. The data passed to `send_event_on_commit` are
+-simply marshalled as JSON and placed in the `notify_tornado` RabbitMQ
+-queue to be consumed by the delivery system.
++`send_event_on_commit(realm, event, users)`. It accepts the realm (used
++for sharding), the event (an instance of one of the Pydantic models in
++`zerver/lib/event_types.py`, which declare the fields of each event
++type) and a list of user IDs for the users whose clients should receive
++the event. In special cases such as message delivery, the list of users
++will instead be a list of dicts mapping user IDs to user-specific data
++like whether that user was mentioned in that message. The data passed
++to `send_event_on_commit` are simply marshalled as JSON and placed in
++the `notify_tornado` RabbitMQ queue to be consumed by the delivery
++system.
  
- **Before Zulip 14.0 (feature level ZF-7e1ae3)**, Markdown image
- syntax that now renders as [a link to the uploaded file](#images) was
--left as literal Markdown text.
-+left as literal Markdown text. If thumbnailing an image in Markdown
-+image syntax failed after the message was sent, the image was removed.
+ Usually, this list of users is one of 3 things:
  
- **In Zulip 12.0** (feature level 467), limited the Markdown
- image syntax to only support uploaded images, not linking to
+@@ -353,25 +353,25 @@ things like database ids. So instead, we just verify the "schema"
+ of the event(s). We use a schema checker like `check_default_streams`
+ to validate the types of the data.
+ 
+-If you are creating a new event format, then you will have to
+-write your own schema checker in `event_schema.py`. Here is
+-the example relevant to our example:
++If you are creating a new event format, first declare its Pydantic
++model in `event_types.py`; `send_event_on_commit` only accepts an
++instance of one of these models, so this is also what lets you send
++the event at all. Then make a schema checker from the model in
++`event_schema.py`. Here is the example relevant to our example:
+ 
+ ```python
+-default_streams_event = event_dict_type(
+-    required_keys=[
+-        ("type", Equals("default_streams")),
+-        ("default_streams", ListType(DictType(basic_stream_fields))),
+-    ]
+-)
+-check_default_streams = make_checker(default_streams_event)
++# zerver/lib/event_types.py
++class DefaultStreamsEvent(BaseEvent):
++    type: Literal["default_streams"] = "default_streams"
++    default_streams: list[int]
++
++
++# zerver/lib/event_schema.py
++check_default_streams = make_checker(DefaultStreamsEvent)
+ ```
+ 
+-Note that `basic_stream_fields` is not shown in these docs. The
+-best way to understand how to write schema checkers is to read
+-`event_schema.py`. There is a large block comment at the top of
+-the file, and then you can skim the rest of the file to see the
+-patterns.
++The best way to understand how to write these is to skim
++`event_types.py` and `event_schema.py` to see the patterns.
+ 
+ When you create a new schema checker for a new event, you not only
+ make the `test_events` test more rigorous, you also allow our other
 ```
 
-**File**: `api_docs/unmerged.d/ZF-7e1ae3.md` (modified, +3/-1)
+**File**: `zerver/tests/test_events.py` (modified, +2/-1)
 ```diff
-@@ -1,4 +1,6 @@
- * [Message formatting](/api/message-formatting#images): Markdown image
-   syntax for an uploaded file that the server can't preview as an
-   image or audio player now renders as a link to the file, rather
--  than as literal Markdown text.
-+  than as literal Markdown text. If thumbnailing an image in Markdown
-+  image syntax fails after the message is sent, the image is now
-+  replaced with that link, rather than removed.
+@@ -261,6 +261,7 @@
+     check_user_status,
+     check_user_topic,
+ )
++from zerver.lib.event_types import HeartbeatEvent
+ from zerver.lib.events import apply_events, fetch_initial_state_data, post_process_state
+ from zerver.lib.markdown import render_message_markdown
+ from zerver.lib.mention import MentionBackend, MentionData
+@@ -1339,7 +1340,7 @@ def test_heartbeat_event(self) -> None:
+         with self.verify_action(state_change_expected=False) as events:
+             send_event_rollback_unsafe(
+                 self.user_profile.realm,
+-                create_heartbeat_event(),
++                HeartbeatEvent.model_validate(create_heartbeat_event()),
+                 [self.user_profile.id],
+             )
+         check_heartbeat("events[0]", events[0])
 ```
 
-**File**: `zerver/lib/thumbnail.py` (modified, +12/-4)
+**File**: `zerver/tests/test_message_delete.py` (modified, +1/-1)
 ```diff
-@@ -599,13 +599,21 @@ def process_inline_images_to_thumbnails(
+@@ -1027,7 +1027,7 @@ def check_delete_message_by_sender(
  
-     if to_delete and path_id in to_delete:
-         # This was not a valid thumbnail target, for some reason.
--        # Trim out the whole "message_inline_image" div, or the "image"
--        # element, since it's not going be renderable by clients
--        # either.
-+        # Trim out the whole "message_inline_image" div, since it's
-+        # not going to be renderable by clients either. Replace a
-+        # `![...](...)` image with the link that re-rendering produces
-+        # once the ImageAttachment row is deleted.
-         if inline_image_div is not None:
-             inline_image_div.decompose()
-         else:
--            placeholder_image_tag.decompose()
-+            src = placeholder_image_tag["data-original-src"]
-+            alt = placeholder_image_tag.get("alt", "")
-+            assert isinstance(src, str) and isinstance(alt, str)
-+            link = Tag(name="a", attrs={"href": src})
-+            if (title := placeholder_image_tag.get("title")) is not None:
-+                link["title"] = title
-+            link.string = alt if alt.strip() else src
-+            placeholder_image_tag.replace_with(link)
- 
-         return True, None
- 
+     def test_delete_event_sent_after_transaction_commits(self) -> None:
+         """
+-        Tests that `send_event_rollback_unsafe` is hooked to `transaction.on_commit`.
++        Tests that `send_event_on_commit` publishes the event only after the transaction commits.
+         This is important, because we don't want to end up holding locks on message rows
+         for too long if the event queue runs into a problem.
+         """
 ```
 
-**File**: `zerver/tests/test_markdown_thumbnail.py` (modified, +18/-2)
+**File**: `zerver/tests/test_reactions.py` (modified, +1/-1)
 ```diff
-@@ -383,9 +383,16 @@ def test_thumbnail_bad_inline_image(self) -> None:
-         """Test what happens if the file looks fine, but resizing later fails"""
-         path_id = self.upload_image("img.png")
-         message_id = self.send_message_content(f"Testing ![image](/user_uploads/{path_id})")
-+        blank_alt_text_message_id = self.send_message_content(
-+            f'![ ](/user_uploads/{path_id} "Title")'
-+        )
-+        formatted_alt_text_message_id = self.send_message_content(
-+            f"![`a` & **b**](/user_uploads/{path_id})"
-+        )
-         self.assert_length(ImageAttachment.objects.get(path_id=path_id).thumbnail_metadata, 0)
+@@ -1226,7 +1226,7 @@ def test_remove_event(self) -> None:
  
--        # If the image is found to be bad, we remove all trace of the preview
-+        # If the image is found to be bad, we replace it with the same
-+        # link that re-rendering the message would produce.
-         with (
-             patch.object(
-                 pyvips.Image, "thumbnail_buffer", side_effect=pyvips.Error("some bad error")
-@@ -397,7 +404,16 @@ def test_thumbnail_bad_inline_image(self) -> None:
-         self.assert_length(thumbnail_logs.output, 1)
-         self.assertIn("some bad error", thumbnail_logs.output[0])
-         self.assertFalse(ImageAttachment.objects.filter(path_id=path_id).exists())
--        self.assert_message_content_is(message_id, "<p>Testing </p>")
-+        self.assert_message_content_is(
-+            message_id, f'<p>Testing <a href="/user_uploads/{path_id}">image</a></p>'
-+        )
-+        for message in Message.objects.filter(
-+            id__in=[message_id, blank_alt_text_message_id, formatted_alt_text_message_id]
-+        ):
-+            self.assertEqual(
-+                message.rendered_content,
-+                render_message_markdown(message, message.content).rendered_content,
-+            )
+     def test_events_sent_after_transaction_commits(self) -> None:
+         """
+-        Tests that `send_event_rollback_unsafe` is hooked to `transaction.on_commit`.
++        Tests that `send_event_on_commit` publishes the event only after the transaction commits.
+         This is important, because we don't want to end up holding locks on message rows
+         for too long if the event queue runs into a problem.
+         """
+```
+
+**File**: `zerver/tests/test_submessage.py` (modified, +1/-1)
+```diff
+@@ -187,7 +187,7 @@ def test_endpoint_success(self) -> None:
  
-     def test_thumbnail_multiple_messages(self) -> None:
-         sender_user_profile = self.example_user("othello")
+     def test_submessage_event_sent_after_transaction_commits(self) -> None:
+         """
+-        Tests that `send_event_rollback_unsafe` is hooked to `transaction.on_commit`.
++        Tests that `send_event_on_commit` publishes the event only after the transaction commits.
+         This is important, because we don't want to end up holding locks on message rows
+         for too long if the event queue runs into a problem.
+         """
+```
+
+**File**: `zerver/tornado/django_api.py` (modified, +37/-39)
+```diff
+@@ -216,45 +216,33 @@ def send_notification_http(port: int, data: Mapping[str, Any]) -> None:
+ # with the schema verified in `zerver/lib/event_schema.py`.
+ #
+ # See https://zulip.readthedocs.io/en/latest/subsystems/events-system.html
+-#
+-# The event argument accepts either a Pydantic BaseEvent or a legacy
+-# dict, while we are migrating call sites. Once the migration is done,
+-# this should narrow to BaseEvent so mypy enforces that every event
+-# sent to clients has a complete, declared schema.
+-def _event_to_dict(event: Mapping[str, Any] | BaseEvent) -> Mapping[str, Any]:
+-    if isinstance(event, BaseEvent):
+-        # Plain-dict events only had the keys the caller put in them. A
+-        # Pydantic model has every declared field, so a naive model_dump()
+-        # would add "field: null" for each optional field the caller
+-        # skipped, which the dict version never sent and the OpenAPI
+-        # schema rejects. exclude_unset drops those (recursively, so
+-        # nested models behave the same way), but it also drops type/op,
+-        # which are spelled as class defaults on the event classes; put
+-        # those back.
+-        data = event.model_dump(exclude_unset=True)
+-        for name, field_info in type(event).model_fields.items():
+-            if name not in data:
+-                default = field_info.get_default(call_default_factory=True)
+-                if default is not None:
+-                    # Only the constant type/op discriminators (and the
+-                    # legacy "operation" duplicate) are spelled as class
+-                    # defaults; a default on any other field would silently
+-                    # change which fields are sent by call sites that omit
+-                    # it.
+-                    assert name in ("type", "op", "operation")
+-                    data[name] = default
+-        return data
+-    return event
++def _event_to_dict(event: BaseEvent) -> dict[str, Any]:
++    # A model has every declared field, so a naive model_dump() would
++    # add "field: null" for each optional field the caller skipped,
++    # which the OpenAPI schema rejects. exclude_unset drops those
++    # (recursively, so nested models behave the same way), but it also
++    # drops type/op, which are spelled as class defaults on the event
++    # classes; put those back.
++    data = event.model_dump(exclude_unset=True)
++    for name, field_info in type(event).model_fields.items():
++        if name not in data:
++            default = field_info.get_default(call_default_factory=True)
++            if default is not None:
++                # Only the constant type/op discriminators (and the
++                # legacy "operation" duplicate) are spelled as class
++                # defaults; a default on any other field would silently
++                # change which fields are sent by call sites that omit
++                # it.
++                assert name in ("type", "op", "operation")
++                data[name] = default
++    return data
+ 
+ 
+-def send_event_rollback_unsafe(
++def _send_event_dict_rollback_unsafe(
+     realm: Realm,
+-    event: Mapping[str, Any] | BaseEvent,
++    event: Mapping[str, Any],
+     users: Iterable[int] | Iterable[Mapping[str, Any]],
+ ) -> None:
+-    """`users` is a list of user IDs, or in some special cases like message
+-    send/update or embeds, dictionaries containing extra data."""
+-    event = _event_to_dict(event)
+     realm_ports = get_realm_tornado_ports(realm)
+     if len(realm_ports) == 1:
+         port_user_map = {realm_ports[0]: list(users)}
+@@ -272,21 +260,31 @@ def send_event_rollback_unsafe(
+         )
+ 
+ 
++def send_event_rollback_unsafe(
++    realm: Realm,
++    event: BaseEvent,
++    users: Iterable[int] | Iterable[Mapping[str, Any]],
++) -> None:
++    """`users` is a list of user IDs, or in some special cases like message
++    send/update or embeds, dictionaries containing extra data."""
++    _send_event_dict_rollback_unsafe(realm, _event_to_dict(event), users)
++
++
+ def send_event_on_commit(
+     realm: Realm,
+-    event: Mapping[str, Any] | BaseEvent,
++    event: BaseEvent,
+     users: Iterable[int] | Iterable[Mapping[str, Any]],
+ ) -> None:
+-    event = _event_to_dict(event)
++    event_dict = _event_to_dict(event)
+     if not settings.USING_RABBITMQ:
+         # In tests, round-trip the event through JSON, as happens with
+         # RabbitMQ.  zerver.lib.queue also enforces this, but the
+         # on-commit nature of the event sending makes it difficult to
+         # trace which event was at fault -- so we also check it
+         # immediately, here.
+         try:
+-            event = orjson.loads(orjson.dumps(event))
++            event_dict = orjson.loads(orjson.dumps(event_dict))
+         except TypeError:
+-            print(event)
++            print(event_dict)
+             raise
+-    transaction.on_commit(lambda: send_event_rollback_unsafe(realm, event, users))
++    transaction.on_commit(lambda: _send_event_dict_rollback_unsafe(realm, event_dict, u
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40815** (2026-11-26): message_send: Skip querying reactions and submessages of new messages. (@amanagr)
-- **PR #40811** (closed): [ai] search: Apply name-length tiebreaker to person suggestions while typing. (@Parasjain1234)
-- **PR #40800** (closed): [ai] teams import: Preserve messages sent by applications. (@sdivyanshu90)
-- **PR #40798** (closed): [ai] profile fields: Preserve calendar dates in the date picker. (@sdivyanshu90)
-- **PR #40793** (2026-11-25): [ai] people: Fix "Added user late" errors during page load and reconnect. (@evykassirer)
-- **PR #40789** (2026-11-24): [ai] message_events_util: Don't log an error for transient failures. (@evykassirer)
+- **PR #40865** (closed): popover: Add option to mark a single message as unread (@rohitkumar329)
+- **PR #40862** (closed): Mark as unread single 40848 (@arnavarya001)
+- **PR #40861** (closed): Topic tooltip fix 40026 (@arnavarya001)
+- **PR #40860** (closed): bootstrap_typeahead: Ignore selection keys during IME composition. (@Circe-Trinity)
+- **PR #40858** (closed): scim: Lower log severity for unsupported ServiceProviderConfig requests. (@AbhaySharma2009)
+- **PR #40856** (closed): [small feat]: Mark single message unread #40848 (@HafizAhmad-dev)
 
 ---
 
@@ -1860,49 +2122,38 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. markdown: Fix image syntax for unpreviewable uploads rendering as text.
+## X. cache: Add read-through helper with stale-cache race protection.
 
 **RULE**:
-When implementing operations in `api_docs/message-formatting.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/subsystems/caching.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3a4ad369`: markdown: Fix image syntax for unpreviewable uploads rendering as text.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d116c7c6`: cache: Add read-through helper with stale-cache race protection.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `api_docs/message-formatting.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/subsystems/caching.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-uploaded images, not third-party image URLs. If the server can't
-preview an uploaded file as an image (e.g., because the image is too
-large to thumbnail), it instead renders a link to the file, as
-`[example image](/user_uploads/path/to/example.png)` would, with the
-alt text as plain text. (An uploaded file with a supported audio
-`Content-Type` renders as an [audio player](#audio-players), not a
-link.)
-**Before Zulip 14.0 (feature level ZF-7e1ae3)**, Markdown image
-syntax that now renders as [a link to the uploaded file](#images) was
-left as literal Markdown text.
-
-Markdown image syntax for an uploaded video (e.g.,
-`![example video](/user_uploads/path/to/video.mp4)`) [renders as a
-link](#images) to the video, so Zulip may generate this preview for
-it as well.
-
-**Changes**: Before Zulip 14.0 (feature level ZF-7e1ae3), Markdown
-image syntax for an uploaded video was left as literal Markdown text.
+The backend tests don't talk to a real memcached server. They use an
+in-process cache backend, `CASCapableLocMemCache` in
+`zerver/lib/test_cache_backends.py`, which implements the memcached
+operations that `zerver/lib/cache.py` relies on. This means that the
+small amount of code in `zerver/lib/cache.py` that is specific to our
+production memcached client is only tested using mocks. If you change
+it, test it manually against memcached in the development environment.
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-uploaded images, not third-party image URLs.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3a4ad369` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d116c7c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

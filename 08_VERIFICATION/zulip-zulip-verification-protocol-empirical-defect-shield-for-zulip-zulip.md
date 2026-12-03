@@ -4,22 +4,22 @@
 {
   "source_repository": "zulip/zulip",
   "source_url": "https://github.com/zulip/zulip",
-  "source_version": "4b6fbb1a",
+  "source_version": "86e2311e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T13:23:34.735Z",
+  "timestamp": "2026-12-03T19:52:13.077Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zulip-zulip",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `4b6fbb1a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T13:23:34.735Z`  
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `86e2311e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T19:52:13.077Z`  
 > **Learning ID**: `learn-github-zulip-zulip`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zulip/zulip` (Commit: `4b6fbb1a`)
+- **Target Repository**: `zulip/zulip` (Commit: `86e2311e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:23:33.056Z  
+> **Harvest Timestamp**: 2026-12-03T19:52:11.318Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26350 stars
+- **Stars / Engagement**: 26376 stars
 
 ---
 
@@ -1245,193 +1245,847 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `37e4db3e` (2026-11-24)
-**Commit Message**: send_custom_email: Fix crash when sending to remote servers.
+### Incident Patch 1: `d116c7c6` (2026-05-06)
+**Commit Message**: cache: Add read-through helper with stale-cache race protection.
 
-Since 3310aed462 added --from-address, every run with
---remote-servers, including --dry-run, crashed before sending
-anything with a TypeError ("got multiple values for keyword
-argument 'from_address'"). The command always passes from_address,
-which is None unless --from-address is given, and
-send_custom_server_email passed its own.
+The usual read-through pattern is cache_get, miss, fetch from the
+database, and cache_set with the found value.  If a writer process
+commits a change and deletes the key (to invalidate the cache) between
+the reader's fetch and its cache_set, the reader will cache a value
+that is already stale.  That stale value stays until the next write or
+until the TTL expires.
 
-Remote-server emails now come from --from-address if given, and
-from BILLING_SUPPORT_EMAIL otherwise, as before.
+Add read_through_cache, which closes this race by marking the slot
+before filling it, using CAS semantics:
 
-**File**: `zerver/lib/send_email.py` (modified, +4/-1)
+- On a miss, cache_add a sentinel.  The cas id that memcached
+  returns for it identifies this reader's claim.
+- Fetch from the database.
+- Store the value with a cas against that id.
+
+A delete during the fetch changes the slot's cas id, as does a
+delete followed by another reader's claim.  Either way the cas
+fails, and the stale value is not cached.
+
+A reader that finds a sentinel already in the slot, or that loses the
+add, fetches from the database and leaves the cache alone.  A fetch
+that raises an exception releases its claim (by removing the
+sentinel), so a failed lookup does not leave the key uncacheable until
+the sentinel expires.
+
+This is enou
+
+**File**: `docs/subsystems/caching.md` (modified, +8/-0)
 ```diff
-@@ -816,8 +816,11 @@ def send_custom_server_email(
-         generate_confirmation_link_for_server_deactivation,
-     )
+@@ -213,6 +213,14 @@ time when debugging, since developers don't need to think about things
+ like whether some test changed Hamlet's email address and that's why
+ login is broken.
  
-+    # The management command always gives from_address. Its value is
-+    # None if the user does not give --from-address.
-+    from_address = options.get("from_address") or BILLING_SUPPORT_EMAIL
-     email_sender = custom_email_sender(
--        **options, dry_run=dry_run, from_address=BILLING_SUPPORT_EMAIL
-+        **(options | {"from_address": from_address}), dry_run=dry_run
-     )
- 
-     for server in remote_servers:
++The backend tests don't talk to a real memcached server. They use an
++in-process cache backend, `CASCapableLocMemCache` in
++`zerver/lib/test_cache_backends.py`, which implements the memcached
++operations that `zerver/lib/cache.py` relies on. This means that the
++small amount of code in `zerver/lib/cache.py` that is specific to our
++production memcached client is only tested using mocks. If you change
++it, test it manually against memcached in the development environment.
++
+ More full-stack test suites like `test-js-with-puppeteer` or `test-api`
+ use a similar strategy (set a random `KEY_PREFIX` at the start of the
+ test run).
 ```
 
-**File**: `zerver/tests/test_management_commands.py` (modified, +29/-0)
+**File**: `zerver/lib/cache.py` (modified, +249/-2)
 ```diff
-@@ -10,6 +10,7 @@
+@@ -17,7 +17,7 @@
+ from django.core.cache import caches
+ from django.core.cache.backends.base import BaseCache
+ from django.db.models import Q, QuerySet
+-from typing_extensions import ParamSpec
++from typing_extensions import ParamSpec, override
  
- from django.apps import apps
+ from scripts.lib.zulip_tools import DEPLOYMENTS_DIR, get_recent_deployments
+ 
+@@ -38,6 +38,16 @@
+ remote_cache_total_time = 0.0
+ remote_cache_total_requests = 0
+ 
++# Counters for the read-through mark-then-fill path in read_through_cache().
++# These are in-process only; they match the existing
++# remote_cache_total_requests convention rather than introducing a separate
++# statsd pipeline.
++_cache_fill_hit = 0
++_cache_fill_won = 0
++_cache_fill_race_detected = 0
++_cache_fill_claim_lost = 0
++_cache_fill_saw_sentinel = 0
++
+ 
+ def get_remote_cache_time() -> float:
+     return remote_cache_total_time
+@@ -47,6 +57,24 @@ def get_remote_cache_requests() -> int:
+     return remote_cache_total_requests
+ 
+ 
++def get_cache_fill_counts() -> dict[str, int]:
++    """Counters for read_through_cache outcomes.
++
++    race_detected counts misses where the reader's cas() failed (or the
++    sentinel disappeared between add and gets) -- i.e., a writer's
++    delete() landed during the fill.  A nonzero value here is the
++    point: it's a race that would previously have written a stale value
++    into the cache and is now being correctly rejected.
++    """
++    return {
++        "hit": _cache_fill_hit,
++        "won": _cache_fill_won,
++        "race_detected": _cache_fill_race_detected,
++        "claim_lost": _cache_fill_claim_lost,
++        "saw_sentinel": _cache_fill_saw_sentinel,
++    }
++
++
+ def remote_cache_stats_start() -> None:
+     global remote_cache_time_start
+     remote_cache_time_start = time.time()
+@@ -284,6 +312,10 @@ def cache_get(key: str, cache_name: str | None = None) -> Any:
+     cache_backend = get_cache_backend(cache_name)
+     ret = cache_backend.get(final_key)
+     remote_cache_stats_finish()
++    if isinstance(ret, _CacheFillSentinel):
++        # A read_through_cache fill is in progress (or recently aborted);
++        # the sentinel is an internal marker, not a value to return.
++        return None
+     return ret
+ 
+ 
+@@ -294,7 +326,11 @@ def cache_get_many(keys: list[str], cache_name: str | None = None) -> dict[str,
+     remote_cache_stats_start()
+     ret = get_cache_backend(cache_name).get_many(keys)
+     remote_cache_stats_finish()
+-    return {key.removeprefix(KEY_PREFIX): value for key, value in ret.items()}
++    return {
++        key.removeprefix(KEY_PREFIX): value
++        for key, value in ret.items()
++        if not isinstance(value, _CacheFillSentinel)
++    }
+ 
+ 
+ def safe_cache_get_many(keys: list[str], cache_name: str | None = None) -> dict[str, Any]:
+@@ -369,6 +405,217 @@ def cache_delete_many(items: Iterable[str], cache_name: str | None = None) -> No
+     remote_cache_stats_finish()
+ 
+ 
++def _get_cache_fill_sentinel() -> "_CacheFillSentinel":
++    return _CACHE_FILL_SENTINEL
++
++
++class _CacheFillSentinel:
++    """Marker stored during a read-through fill to detect concurrent invalidation.
++
++    read_through_cache() writes this value via add(get_cas=True), keeps the
++    cas id memcached returns, and later cas-commits the fetched value with
++    that cas id.  If a writer's delete() (or any other write) intervenes,
++    the slot's cas changes, and the cas-commit fails atomically -- so the
++    (potentially stale) value is not cached.  The cas id is the ownership
++    token; the sentinel value just needs to be a non-collidable placeholder.
++
++    The sentinel pickles to a stable singleton via _get_cache_fill_sentinel
++    so identity / isinstance checks work after a memcached round-trip.
++    """
++
++    __slots__ = ()
++
++    @override
++    def __reduce__(self) -> tuple[Any, tuple[Any, ...]]:
++        return (_get_cache_fill_sentinel, ())
++
++
++_CACHE_FILL_SENTINEL = _CacheFillSentinel()
++
++
++# Lifetime of the sentinel slot during a fill.  Must exceed any plausible
++# DB fetch; short enough that a crashed filler doesn't block the key for long.
++CACHE_FILL_SENTINEL_TIMEOUT = 30
++
++
++def _backend_gets(backend: BaseCache, pre_make_key: str) -> tuple[Any, int | None]:
++    """Memcached gets(); returns (None, None) on miss."""
++    if hasattr(backend, "gets"):
++        return backend.gets(pre_make_key)
++    raw_key = backend.make_key(pre_make_key)
++    return backend._cache.gets(raw_key)  # type: ignore[attr-defined] # not in stubs
++
++
++def _backend_cas(
++    backend: BaseCache, pre_make_key: str, value: Any, cas_id: int, timeout: int | None
++) -> bool:
++    """Memcached cas(): conditional set keyed on a matching cas_token."""
++    if hasattr(backend, "cas"):
++        return backend.cas(pre_make_key, value, cas_id, timeout)
++    raw_key = backend.make_key(pre_make_key)
++    return backend._cache.cas(  # type: ignore[attr-defined] # not in stubs
++        raw_key, value, cas_id, backend.get_backend_timeout(timeout)
++    )
++
++
++def _backend_add(
++    backend: B
+```
+
+**File**: `zerver/tests/test_cache.py` (modified, +282/-0)
+```diff
+@@ -1,23 +1,36 @@
++import threading
++from datetime import datetime, timedelta, timezone
+ from unittest.mock import Mock, patch
+ 
++import time_machine
+ from bmemcached.exceptions import MemcachedException
  from django.conf import settings
-+from django.core import mail
- from django.core.management import call_command, find_commands
- from django.core.management.base import BaseCommand, CommandError
- from django.db.models import Q
-@@ -18,6 +19,7 @@
+ from django.core.cache import caches
+ from django.db.models import QuerySet
  from typing_extensions import override
  
- from confirmation.models import Confirmation, generate_realm_creation_url
-+from corporate.lib.stripe import BILLING_SUPPORT_EMAIL
- from zerver.actions.create_user import do_create_user
- from zerver.actions.user_settings import do_change_user_setting
- from zerver.lib.management import ZulipBaseCommand, skip_unless_locked
-@@ -621,6 +623,33 @@ def test_custom_email_with_dry_run(self) -> None:
-         audit_logs = RealmAuditLog.objects.filter(event_type=AuditLogEventType.CUSTOM_EMAIL_SENT)
-         self.assert_length(audit_logs, 0)
+ from zerver.apps import flush_cache
++from zerver.lib import cache as cache_module
+ from zerver.lib.cache import (
++    _CACHE_FILL_SENTINEL,
++    CACHE_FILL_SENTINEL_TIMEOUT,
+     MEMCACHED_MAX_KEY_LENGTH,
+     InvalidCacheKeyError,
++    _CacheFillSentinel,
+     bulk_cached_fetch,
++    cache_add,
++    cache_cas,
+     cache_delete,
++    cache_delete_cas,
+     cache_delete_many,
+     cache_get,
+     cache_get_many,
++    cache_gets,
+     cache_set,
+     cache_set_many,
+     cache_with_key,
++    get_cache_fill_counts,
++    read_through_cache,
+     safe_cache_get_many,
+     safe_cache_set_many,
+     user_profile_by_id_cache_key,
+@@ -227,6 +240,60 @@ def test_set_many_cache_exception(self) -> None:
+             self.assertIn("Out of memory during read", logs.output[0])
  
-+    def test_custom_email_to_remote_servers(self) -> None:
-+        path = "zerver/tests/fixtures/email/custom_emails/email_base_headers_custom_test.md"
-+
-+        call_command(
-+            self.COMMAND_NAME,
-+            "--remote-servers",
-+            f"--path={path}",
-+            "--campaign-name=test_remote_servers",
-+        )
-+        self.assert_length(mail.outbox, 1)
-+        msg = mail.outbox[0]
-+        self.assertEqual(msg.to, ["remotezulipserver@zulip.com"])
-+        self.assertEqual(msg.extra_headers["From"], f"TestFrom <{BILLING_SUPPORT_EMAIL}>")
-+
-+        mail.outbox = []
-+        call_command(
-+            self.COMMAND_NAME,
-+            "--remote-servers",
-+            f"--path={path}",
-+            "--campaign-name=test_remote_servers",
-+            "--from-address=security@example.com",
-+        )
-+        self.assert_length(mail.outbox, 1)
-+        msg = mail.outbox[0]
-+        self.assertEqual(msg.to, ["remotezulipserver@zulip.com"])
-+        self.assertEqual(msg.extra_headers["From"], "TestFrom <security@example.com>")
-+
-     def test_custom_email_duplicate_prevention_by_user(self) -> None:
-         path = "zerver/tests/fixtures/email/custom_emails/email_base_headers_custom_test.md"
  
++class BmemcachedBridgeTest(ZulipTestCase):
++    """The CAS helpers reach into django-bmemcached's raw client via
++    `._cache` when the backend has no gets/cas/add_cas of its own.  The
++    test suite's backend does have them, so pin the production contract
++    against a mock shaped like django-bmemcached's wrapper."""
++
++    def _bmemcached_like_backend(self) -> Mock:
++        backend = Mock(spec=["make_key", "get_backend_timeout", "_cache"])
++        backend.make_key.side_effect = lambda key: "raw:" + key
++        backend.get_backend_timeout.return_value = 321
++        return backend
++
++    def test_gets_cas_add_route_to_raw_client(self) -> None:
++        backend = self._bmemcached_like_backend()
++        backend._cache.gets.return_value = ("stored", 7)
++        backend._cache.cas.return_value = True
++        backend._cache.add.return_value = (True, 8)
++        with patch("zerver.lib.cache.get_cache_backend", return_value=backend):
++            self.assertEqual(cache_gets("key"), ("stored", 7))
++            backend._cache.gets.assert_called_once_with("raw:" + cache_module.KEY_PREFIX + "key")
++
++            self.assertTrue(cache_cas("key", ("value",), 7, timeout=30))
++            backend._cache.cas.assert_called_once_with(
++                "raw:" + cache_module.KEY_PREFIX + "key", ("value",), 7, 321
++            )
++
++            self.assertEqual(cache_add("key", _CACHE_FILL_SENTINEL, 30), (True, 8))
++            backend._cache.add.assert_called_once_with(
++                "raw:" + cache_module.KEY_PREFIX + "key", _CACHE_FILL_SENTINEL, 321, get_cas=True
++            )
++
++            cache_delete_cas("key", 8)
++            backend._cache.delete.assert_called_once_with(
++                "raw:" + cache_module.KEY_PREFIX + "key", 8
++            )
++
++    def test_add_and_cas_log_memcached_exceptions(self) -> None:
++        backend = self._bmemcached_like_backend()
++        backend._cache.add.side_effect = MemcachedException(b"Out of memory", 130)
++        backend._cache.cas.side_effect = MemcachedException(b"Out of memory", 130)
++        backend._cache.delete.side_effect = MemcachedException(b"Out of memory", 130)
++        with (
++            patch("zerver.lib.cache.get_cache_backend", return_value=backend),
++            self.assertLogs("", level="INFO") as logs,
++        ):
++            self.assertEqual(cache_add("key", _CACHE_FILL_SENTINEL, 30), (False, None))
++            self.assertFalse(cache_cas("key", ("value",), 7))
++            cache_delete_cas("key", 7)
++        self.assert_length(logs.output, 3)
++        self.assertIn("Error while storing to cache", logs.output[0])
++        self.assertIn("Error while storing to cache", logs.output[1])
++        self.assertIn("Error while deleting from cache", logs.output[2])
++
++
+ class SafeCacheFunctionsTest(ZulipTestCase):
+     def test_safe_cache_functions_with_all_good_keys(self) -> None:
+         items = {
+@@ -439,3 +506,218 @@ def test_add_is_atomic(self) -> None:
+         self.assertTrue(self.backend.add(self.key, "first"))
+         self.assertFalse(self.backend.add(self.key, "second"))
+         self.assertEqual(self.backend.get(self.key), "first")
++
++
++class ReadThroughCacheTest(ZulipTestCase):
++    """Tests for read_through_cache() and its mark-then-fill race protection."""
++
++    @override
++    def setUp(self) -> None:
++        super().setUp()
++        self.key = "ReadThroughCacheTest:key"
++        cache_delete(self.key)
++        # Snapshot counters so assertions can compare deltas.
++        self._counts_before = get_cache_fill_counts()
++
++    def _delta(self, name: str) -> int:
++        return get_cache_fill_counts()[name] - self._counts_before[name]
++
++    def test_hit_returns_cached_value(self) -> None:
++        cache_set(self.key, "stored")
++        fetcher = Mock()
++        result = read_through_cache(self.key, fetcher)
++        self.asse
 ```
 
 ---
 
-### Incident Patch 2: `2f82739d` (2026-11-29)
-**Commit Message**: narrow: Fix 500 for narrow operands containing null bytes.
+### Incident Patch 2: `cc4aa708` (2026-11-24)
+**Commit Message**: markdown: Fix data tables with a nested table losing their columns.
 
-A narrow operand containing a null byte, for example in a search,
-made fetching messages fail with a 500, because PostgreSQL text
-can't contain null bytes. The web app showed a connection error and
-kept retrying the request.
+Since 7bda9bb0e6, any HTML table containing another table has been
+treated as page layout and converted as blocks. A data table with a
+header row and a nested table in one of its cells therefore lost its
+columns and became one paragraph per cell. AWS cost anomaly emails
+have this structure.
 
-Reject such operands with a 400, as we already do for message
-content and draft topics. The channel, topic, sender, dm,
-dm-including and mentions operators failed the same way.
+Such a table now stays a Markdown table, provided that it starts
+with a row of column headers and converts to a valid Markdown table
+that keeps all of its content. Tables nested inside it are converted
+as blocks, so their content lands in the enclosing cell on one line,
+as a Markdown table cell requires.
 
+Every other table containing a table is still converted as blocks.
+That includes a table whose <th> cells aren't a header row, such as
+a banner cell above the content of a layout table. It also includes
+a table with a header row that has, for example, a row with more
+columns than the header row, as Zulip's Markdown drops the extra
+cells.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `zerver/lib/narrow.py` (modified, +3/-0)
+**File**: `zerver/lib/markdown/from_html.py` (modified, +120/-4)
 ```diff
-@@ -128,6 +128,9 @@ def validate_terms(self) -> "NarrowParameter":
-         except ValidationError as error:
-             raise JsonableError(error.message)
+@@ -5,12 +5,122 @@
+ from urllib.parse import urlsplit
  
-+        if isinstance(self.operand, str) and "\x00" in self.operand:
-+            raise JsonableError(_("Narrow operand must not contain null bytes"))
+ import markdownify
+-from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning, Tag
++from bs4 import BeautifulSoup, Comment, MarkupResemblesLocatorWarning, Tag
+ from typing_extensions import override
+ 
+ from zerver.lib.markdown import get_markdown_link_for_url, sanitize_url
+ 
+ 
++def is_data_table(table: Tag) -> bool:
++    """Whether the table has a row of column headers, and converts to a
++    valid Markdown table that keeps all of its content.
++    """
 +
-         # whitelist the fields we care about for now
-         return self
- 
++    def has_only_children(parent: Tag, names: list[str]) -> bool:
++        for child in parent.children:
++            if isinstance(child, Tag):
++                if child.name not in names:
++                    return False
++            elif not isinstance(child, Comment) and str(child).strip():
++                return False
++        return True
++
++    def get_cells(row: Tag) -> list[Tag]:
++        return row.find_all(["th", "td"], recursive=False)
++
++    def is_all_th(row: Tag) -> bool:
++        return all(cell.name == "th" for cell in get_cells(row))
++
++    def get_column_count(row: Tag) -> int | None:
++        column_count = 0
++        for cell in get_cells(row):
++            colspan = cell.get("colspan", "1")
++            # Four digits cover every colspan value that HTML allows.
++            if not isinstance(colspan, str) or not colspan.isdecimal() or len(colspan) > 4:
++                return None
++            column_count += max(1, int(colspan))
++        return column_count
++
++    own_parts = [
++        part
++        for part in table.find_all(["thead", "tbody", "tfoot", "tr", "th", "td"])
++        if part.find_parent("table") is table
++    ]
++    rows = [part for part in own_parts if part.name == "tr"]
++
++    # Apart from a <colgroup> of <col> elements before its rows, the table
++    # must hold only <thead> and <tbody> sections, rows of cells, and what
++    # is inside the cells. markdownify converts other content to text
++    # between the rows, and a stray row, section or cell inside a cell to
++    # a row or cell.
++    if not rows or not has_only_children(table, ["colgroup", "thead", "tbody", "tr"]):
++        return False
++    if not all(
++        has_only_children(colgroup, ["col"])
++        and colgroup.find_previous_sibling(["thead", "tbody", "tr"]) is None
++        for colgroup in table.find_all("colgroup", recursive=False)
++    ):
++        return False
++    for part in own_parts:
++        assert part.parent is not None
++        if part.name == "tr":
++            in_section = part.parent is table or part.parent.name in ["thead", "tbody"]
++            is_valid = in_section and has_only_children(part, ["th", "td"])
++        elif part.name in ["th", "td"]:
++            is_valid = part.parent.name == "tr"
++        else:
++            is_valid = part.parent is table and has_only_children(part, ["tr"])
++        if not is_valid:
++            return False
++
++    # A link, or a stray cell that has no table around it, can't hold a
++    # table.
++    if table.find_parent(["a", "th", "td"]) is not None:
++        return False
++    # markdownify doesn't escape "|" in text, links or images.
++    if "|" in table.get_text():
++        return False
++    for element in table.find_all(["a", "img"]):
++        if any("|" in str(value) for value in element.attrs.values()):
++            return False
++
++    header_row, *later_rows = rows
++    header_section = header_row.parent
++    assert header_section is not None
++    # Page layout tables also use <th>, for a banner spanning the table or
++    # for a cell that wraps a whole column of content, so require at least
++    # two header cells with no tables inside them.
++    if len(get_cells(header_row)) < 2 or header_row.find("table") is not None:
++        return False
++    # markdownify's convert_tr converts a row to the header row only when
++    # it is the first element of its section and is all <th> or the only
++    # row of a <thead>.
++    if header_row.find_previous_sibling() is not None:
++        return False
++    is_only_thead_row = header_section.name == "thead" and len(header_section.find_all("tr")) == 1
++    if not is_only_thead_row and not is_all_th(header_row):
++        return False
++
++    header_column_count = get_column_count(header_row)
++    if header_column_count is None:
++        return False
++    for row in later_rows:
++        # Every row needs cells, and no more columns than the header row,
++        # as Zulip's Markdown drops a row's cells beyond that.
++        column_count = get_column_count(row)
++        if column_count is None or not 1 <= column_count <= header_column_count:
++            return False
++        # markdownify starts another header at the first row of each later
++        # section, except for a <tbody> after a <thead> that doesn't start
++        # with a row of <th>.
++        if row.find_previous_sibling() is not None:
++            continue
++        assert row.parent is not None
++        if row.parent.name != "tbody" or heade
 ```
 
-**File**: `zerver/tests/test_message_fetch.py` (modified, +10/-0)
+**File**: `zerver/tests/test_markdown.py` (modified, +309/-0)
 ```diff
-@@ -4265,6 +4265,16 @@ def test_invalid_narrow_operand_in_dict(self) -> None:
-         invalid_operands = [InvalidParam(value="", expected_error="operand cannot be blank.")]
-         self.exercise_bad_narrow_operand_using_dict_api("search", invalid_operands)
- 
-+    def test_bad_narrow_operand_with_null_bytes(self) -> None:
-+        self.login("hamlet")
-+        invalid_operands = [
-+            InvalidParam(
-+                value="Verona\x00", expected_error="Narrow operand must not contain null bytes"
-+            )
-+        ]
-+        for operator in ["search", "channel", "topic", "sender", "dm", "dm-including", "mentions"]:
-+            self.exercise_bad_narrow_operand_using_dict_api(operator, invalid_operands)
+@@ -4310,3 +4310,312 @@ def test_nested_layout_tables(self) -> None:
+             convert_html_to_markdown(html),
+             "Outer layout\n\nInner layout\n\n| Name |\n| --- |\n| Alice |",
+         )
 +
-     # The exercise_bad_narrow_operand helper method uses legacy tuple format to
-     # test bad narrow, this method uses the current dict API format
-     def exercise_bad_narrow_operand_using_dict_api(
++    def test_table_with_header_row_and_nested_table(self) -> None:
++        # A table with a header row holds data, even when one of its cells
++        # contains another table. The nested table is converted as blocks
++        # despite having a header row of its own.
++        nested_table = (
++            "<table>"
++            "<tr><th>Region</th><th>Impact</th></tr>"
++            "<tr><td>us-east-1</td><td>$5</td></tr>"
++            "</table>"
++        )
++        # The nested table's cells are joined with two spaces.
++        expected_markdown = (
++            "| Service | Root causes |\n| --- | --- |\n| Compute | Region  Impact  us-east-1  $5 |"
++        )
++        body_row = f"<tr><td>Compute</td><td>{nested_table}</td></tr>"
++        th_row = "<tr><th>Service</th><th>Root causes</th></tr>"
++        # Cells in <thead> are column headers even when they are <td>.
++        td_row = "<tr><td>Service</td><td>Root causes</td></tr>"
++        for html in [
++            f"<table>{th_row}{body_row}</table>",
++            f"<table><tbody>{th_row}<!-- comment -->{body_row}</tbody></table>",
++            f"<table><thead>{th_row}</thead><tbody>{body_row}</tbody></table>",
++            f"<table><thead>{td_row}</thead><tbody>{body_row}</tbody></table>",
++            f"<table><thead>{th_row}</thead>{body_row}</table>",
++            f"<table><colgroup><col><col></colgroup><thead>{th_row}</thead>{body_row}</table>",
++        ]:
++            self.assertEqual(convert_html_to_markdown(html), expected_markdown)
++
++        # A second <tbody>, and a row as wide as a header row with a colspan.
++        html = (
++            "<table>"
++            '<thead><tr><th>Service</th><th colspan="2">Root causes</th></tr></thead>'
++            f"<tbody>{body_row}</tbody>"
++            "<tbody><tr><td>Storage</td><td>None</td><td>$0</td></tr></tbody>"
++            "</table>"
++        )
++        self.assertEqual(
++            convert_html_to_markdown(html),
++            "| Service | Root causes | |\n| --- | --- | --- |\n"
++            "| Compute | Region  Impact  us-east-1  $5 |\n"
++            "| Storage | None | $0 |",
++        )
++
++    def test_table_with_header_row_and_malformed_nested_table(self) -> None:
++        # Rows without cells in a nested table don't matter, as the nested
++        # table is converted as blocks.
++        html = (
++            "<table>"
++            "<tr><th>Service</th><th>Root causes</th></tr>"
++            "<tr><td>Compute</td><td>"
++            "<table><tr><p>Region: us-east-1</p><p>Impact: $5</p></tr></table>"
++            "</td></tr>"
++            "</table>"
++        )
++        self.assertEqual(
++            convert_html_to_markdown(html),
++            "| Service | Root causes |\n| --- | --- |\n| Compute | Region: us-east-1  Impact: $5 |",
++        )
++
++        # The markup of an AWS cost anomaly email: header cells that are
++        # <td> in a <thead>, a body row without a <tbody>, and a nested
++        # table whose rows hold <div>s with a <br> between the rows.
++        html = (
++            "<table>"
++            "<thead><tr><td>Service</td><td>Root causes</td></tr></thead>"
++            "<tr><td>Compute</td><td>"
++            "<table>"
++            "<tr><div>Region: us-east-1</div><div>Impact: $5</div></tr>"
++            "<br/>"
++            "<tr><div>Region: us-west-2</div><div>Impact: $3</div></tr>"
++            "</table>"
++            "</td></tr>"
++            "</table>"
++        )
++        self.assertEqual(
++            convert_html_to_markdown(html),
++            "| Service | Root causes |\n| --- | --- |\n"
++            "| Compute | Region: us-east-1  Impact: $5   Region: us-west-2  Impact: $3 |",
++        )
++
++    def test_table_with_header_row_inside_layout_table(self) -> None:
++        # Only the outermost table is layout. The table with a header row
++        # stays a Markdown table, and the table in its cell is converted
++        # as blocks.
++        html = (
++            "<table><tr><td>"
++            "Outer layout"
++            "<table>"
++            "<tr><th>Name</th><th>Teams</th></tr>"
++            "<tr><td>Alice</td><td><table><tr><td>Design</td></tr></table></td></tr>"
++            "</table>"
++            "</td></tr></table>"
++        )
++        self.assertEqual(
++            convert_html_to_markdown(html),
++            "Outer layout\n\n| Name | Teams |\n| --- | --- |\n| Alice | Design |",
++        )
++
++    def test_layout_table_with_th_that_is_not_a_header_row(self) -> None:
++        # A table containing another table is still layout when its <th>
++        # cells aren't a row of column headers that can become the header
++        # row of a Markdown table.
++        nested_table = (
++            "<table>"
++            "<tr><th>Name</th><th>Role</th></tr>"
++            "<tr><td>Alic
 ```
 
 ---
 
-### Incident Patch 3: `d7c7109f` (2026-11-30)
-**Commit Message**: docs: Update Django 6.0 links to 5.2 in schema-migrations guide.
+### Incident Patch 3: `49f22627` (2026-10-19)
+**Commit Message**: events: Require a pydantic event in send_event_on_commit.
 
-**File**: `docs/subsystems/schema-migrations.md` (modified, +4/-4)
+Every call site now constructs an event model, so the dict overload
+on send_event_on_commit, send_event_rollback_unsafe and _event_to_dict
+is dead. Narrowing the parameter to BaseEvent makes mypy enforce that
+any new event has a declared schema in zerver/lib/event_types.py.
+
+The port routing moves to _send_event_dict_rollback_unsafe, which
+takes the serialized dict, so that the on_commit callback no longer
+needs send_event_rollback_unsafe to accept one.
+
+Co-Authored-By: Claude Fable 5.1 <[REDACTED_EMAIL]>
+
+**File**: `docs/subsystems/events-system.md` (modified, +25/-25)
 ```diff
-@@ -114,7 +114,7 @@ which merges the two resulting tips; you can make such a merge with
- `manage.py makemigrations --merge`. Structuring the fork this way
- makes the migration safe to cherry-pick back into the stable release
- branch. See Django's [Controlling the order of
--migrations](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#controlling-the-order-of-migrations)
-+migrations](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#controlling-the-order-of-migrations)
- for the underlying `dependencies` / `run_before` mechanics, or
- `zerver/migrations/0754_merge_20251014_1855.py` for an example of
- the merge migration that joins the forked tips.
-@@ -173,7 +173,7 @@ A canonical recent example is the trio
- `0712_alter_realm_topics_policy.py`. Many of the per-stream and
- per-realm group-permission settings follow this pattern as well.
- Django's [Migrations that add unique
--fields](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#migrations-that-add-unique-fields)
-+fields](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#migrations-that-add-unique-fields)
- documents the same structural pattern.
+@@ -51,16 +51,16 @@ problems in a scalable, correct, and predictable way.
+ ## Generation system
  
- For this sequence to be safe on the shared database, two
-@@ -593,7 +593,7 @@ def backfill(apps, schema_editor):
- See `0765_set_default_can_create_topic_group.py` for a complete
- example. The considerations:
+ Zulip's generation system is built around a Python function,
+-`send_event_on_commit(realm, event, users)`. It accepts the realm (used for
+-sharding), the event data structure (just a Python dictionary with
+-some keys and value; `type` is always one of the keys but the rest
+-depends on the specific event) and a list of user IDs for the users
+-whose clients should receive the event. In special cases such as
+-message delivery, the list of users will instead be a list of dicts
+-mapping user IDs to user-specific data like whether that user was
+-mentioned in that message. The data passed to `send_event_on_commit` are
+-simply marshalled as JSON and placed in the `notify_tornado` RabbitMQ
+-queue to be consumed by the delivery system.
++`send_event_on_commit(realm, event, users)`. It accepts the realm (used
++for sharding), the event (an instance of one of the Pydantic models in
++`zerver/lib/event_types.py`, which declare the fields of each event
++type) and a list of user IDs for the users whose clients should receive
++the event. In special cases such as message delivery, the list of users
++will instead be a list of dicts mapping user IDs to user-specific data
++like whether that user was mentioned in that message. The data passed
++to `send_event_on_commit` are simply marshalled as JSON and placed in
++the `notify_tornado` RabbitMQ queue to be consumed by the delivery
++system.
  
--- **Set [`atomic = False`](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#non-atomic-migrations)
-+- **Set [`atomic = False`](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#non-atomic-migrations)
-   on the migration class** and wrap each batch in its own
-   `transaction.atomic()`. Django's default per-migration
-   transaction would hold row locks for the entire
-@@ -672,7 +672,7 @@ window. The common cases are:
- - **A schema reshape where the intermediate state can't be read
-   correctly by either the old or new code.** For example,
-   restructuring a many-to-many relationship (Django's
--  [worked example](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#changing-a-manytomanyfield-to-use-a-through-model)
-+  [worked example](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#changing-a-manytomanyfield-to-use-a-through-model)
-   for swapping in a `through` model is a useful reference), or
-   splitting one column's data across two new columns where the
-   previous release expects the original column to be authoritative.
+ Usually, this list of users is one of 3 things:
+ 
+@@ -353,25 +353,25 @@ things like database ids. So instead, we just verify the "schema"
+ of the event(s). We use a schema checker like `check_default_streams`
+ to validate the types of the data.
+ 
+-If you are creating a new event format, then you will have to
+-write your own schema checker in `event_schema.py`. Here is
+-the example relevant to our example:
++If you are creating a new event format, first declare its Pydantic
++model in `event_types.py`; `send_event_on_commit` only accepts an
++instance of one of these models, so this is also what lets you send
++the event at all. Then make a schema checker from the model in
++`event_schema.py`. Here is the example relevant to our example:
+ 
+ ```python
+-default_streams_event = event_dict_type(
+-    required_keys=[
+-        ("type", Equals("default_streams")),
+-        ("default_streams", ListType(DictType(basic_stream_fields))),
+-    ]
+-)
+-check_default_streams = make_checker(default_streams_event)
++# zerver/lib/event_types.py
++class DefaultStreamsEvent(BaseEvent):
++    type: Literal["default_streams"] = "default_streams"
++    default_streams: list[int]
++
++
++# zerver/lib/event_schema.py
++check_default_streams = make_checker(DefaultStreamsEvent)
+ ```
+ 
+-Note that `basic_stream_fields` is not shown in these docs. The
+-best way to understand how to write schema checkers is to read
+-`event_schema.py`. There is a large block comment at the top of
+-the file, and then you can skim the rest of the file to see the
+-patterns.
++The best way to understand how to write these is to skim
++`event_types.py` and `event_schema.py` to see the patterns.
+ 
+ When you create a new schema checker for a new event, you not only
+ make the `test_events` test more rigorous, you also allow our other
+```
+
+**File**: `zerver/tests/test_events.py` (modified, +2/-1)
+```diff
+@@ -261,6 +261,7 @@
+     check_user_status,
+     check_user_topic,
+ )
++from zerver.lib.event_types import HeartbeatEvent
+ from zerver.lib.events import apply_events, fetch_initial_state_data, post_process_state
+ from zerver.lib.markdown import render_message_markdown
+ from zerver.lib.mention import MentionBackend, MentionData
+@@ -1339,7 +1340,7 @@ def test_heartbeat_event(self) -> None:
+         with self.verify_action(state_change_expected=False) as events:
+             send_event_rollback_unsafe(
+                 self.user_profile.realm,
+-                create_heartbeat_event(),
++                HeartbeatEvent.model_validate(create_heartbeat_event()),
+                 [self.user_profile.id],
+             )
+         check_heartbeat("events[0]", events[0])
+```
+
+**File**: `zerver/tests/test_message_delete.py` (modified, +1/-1)
+```diff
+@@ -1027,7 +1027,7 @@ def check_delete_message_by_sender(
+ 
+     def test_delete_event_sent_after_transaction_commits(self) -> None:
+         """
+-        Tests that `send_event_rollback_unsafe` is hooked to `transaction.on_commit`.
++        Tests that `send_event_on_commit` publishes the event only after the transaction commits.
+         This is important, because we don't want to end up holding locks on message rows
+         for too long if the event queue runs into a problem.
+         """
+```
+
+**File**: `zerver/tests/test_reactions.py` (modified, +1/-1)
+```diff
+@@ -1226,7 +1226,7 @@ def test_remove_event(self) -> None:
+ 
+     def test_events_sent_after_transaction_commits(self) -> None:
+         """
+-        Tests that `send_event_rollback_unsafe` is hooked to `transaction.on_commit`.
++        Tests that `send_event_on_commit` publishes the event only after the transaction commits.
+         This is important, because we don't want to end up holding locks on message rows
+         for too long if the event queue runs into a problem.
+         """
+```
+
+**File**: `zerver/tests/test_submessage.py` (modified, +1/-1)
+```diff
+@@ -187,7 +187,7 @@ def test_endpoint_success(self) -> None:
+ 
+     def test_submessage_event_sent_after_transaction_commits(self) -> None:
+         """
+-        Tests that `send_event_rollback_unsafe` is hooked to `transaction.on_commit`.
++        Tests that `send_event_on_commit` publishes the event only after the transaction commits.
+         This is important, because we don't want to end up holding locks on message rows
+         for too long if the event queue runs into a problem.
+         """
+```
+
+**File**: `zerver/tornado/django_api.py` (modified, +37/-39)
+```diff
+@@ -216,45 +216,33 @@ def send_notification_http(port: int, data: Mapping[str, Any]) -> None:
+ # with the schema verified in `zerver/lib/event_schema.py`.
+ #
+ # See https://zulip.readthedocs.io/en/latest/subsystems/events-system.html
+-#
+-# The event argument accepts either a Pydantic BaseEvent or a legacy
+-# dict, while we are migrating call sites. Once the migration is done,
+-# this should narrow to BaseEvent so mypy enforces that every event
+-# sent to clients has a complete, declared schema.
+-def _event_to_dict(event: Mapping[str, Any] | BaseEvent) -> Mapping[str, Any]:
+-    if isinstance(event, BaseEvent):
+-        # Plain-dict events only had the keys the caller put in them. A
+-        # Pydantic model has every declared field, so a naive model_dump()
+-        # would add "field: null" for each optional field the caller
+-        # skipped, which the dict version never sent and the OpenAPI
+-        # schema rejects. exclude_unset drops those (recursively, so
+-        # nested models behave the same way), but it also drops type/op,
+-        # which are spelled as class defaults on the event classes; put
+-        # those back.
+-        data = event.model_dump(exclude_unset=True)
+-        for name, field_info in type(event).model_fields.items():
+-            if name not in data:
+-                default = field_info.get_default(call_default_factory=True)
+-                if default is not None:
+-                    # Only the constant type/op discriminators (and the
+-                    # legacy "operation" duplicate) are spelled as class
+-                    # defaults; a default on any other field would silently
+-                    # change which fields are sent by call sites that omit
+-                    # it.
+-                    assert name in ("type", "op", "operation")
+-                    data[name] = default
+-        return data
+-    return event
++def _event_to_dict(event: BaseEvent) -> dict[str, Any]:
++    # A model has every declared field, so a naive model_dump() would
++    # add "field: null" for each optional field the caller skipped,
++    # which the OpenAPI schema rejects. exclude_unset drops those
++    # (recursively, so nested models behave the same way), but it also
++    # drops type/op, which are spelled as class defaults on the event
++    # classes; put those back.
++    data = event.model_dump(exclude_unset=True)
++    for name, field_info in type(event).model_fields.items():
++        if name not in data:
++            default = field_info.get_default(call_default_factory=True)
++            if default is not None:
++                # Only the constant type/op discriminators (and the
++                # legacy "operation" duplicate) are spelled as class
++                # defaults; a default on any other field would silently
++                # change which fields are sent by call sites that omit
++                # it.
++                assert name in ("type", "op", "operation")
++                data[name] = default
++    return data
+ 
+ 
+-def send_event_rollback_unsafe(
++def _send_event_dict_rollback_unsafe(
+     realm: Realm,
+-    event: Mapping[str, Any] | BaseEvent,
++    event: Mapping[str, Any],
+     users: Iterable[int] | Iterable[Mapping[str, Any]],
+ ) -> None:
+-    """`users` is a list of user IDs, or in some special cases like message
+-    send/update or embeds, dictionaries containing extra data."""
+-    event = _event_to_dict(event)
+     realm_ports = get_realm_tornado_ports(realm)
+     if len(realm_ports) == 1:
+         port_user_map = {realm_ports[0]: list(users)}
+@@ -272,21 +260,31 @@ def send_event_rollback_unsafe(
+         )
+ 
+ 
++def send_event_rollback_unsafe(
++    realm: Realm,
++    event: BaseEvent,
++    users: Iterable[int] | Iterable[Mapping[str, Any]],
++) -> None:
++    """`users` is a list of user IDs, or in some special cases like message
++    send/update or embeds, dictionaries containing extra data."""
++    _send_event_dict_rollback_unsafe(realm, _event_to_dict(event), users)
++
++
+ def send_event_on_commit(
+     realm: Realm,
+-    event: Mapping[str, Any] | BaseEvent,
++    event: BaseEvent,
+     users: Iterable[int] | Iterable[Mapping[str, Any]],
+ ) -> None:
+-    event = _event_to_dict(event)
++    event_dict = _event_to_dict(event)
+     if not settings.USING_RABBITMQ:
+         # In tests, round-trip the event through JSON, as happens with
+         # RabbitMQ.  zerver.lib.queue also enforces this, but the
+         # on-commit nature of the event sending makes it difficult to
+         # trace which event was at fault -- so we also check it
+         # immediately, here.
+         try:
+-            event = orjson.loads(orjson.dumps(event))
++            event_dict = orjson.loads(orjson.dumps(event_dict))
+         except TypeError:
+-            print(event)
++            print(event_dict)
+             raise
+-    transaction.on_commit(lambda: send_event_rollback_unsafe(realm, event, users))
++    transaction.on_commit(lambda: _send_event_dict_rollback_unsafe(realm, event_dict, u
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40847** (closed): settings: Remove INLINE_IMAGE_PREVIEW server setting. (@tirupatilakshmidevi6-hub)
-- **PR #40845** (2026-11-29): auth: Document that OIDC providers must verify email addresses. (@mateuszmandera)
-- **PR #40843** (closed): [40842] Fix IndexError on empty PR title and tag name (@udhayan4)
-- **PR #40841** (2026-11-30): narrow: Fix 500 for narrow operands containing null bytes. (@amanagr)
-- **PR #40840** (closed): tusd: Rename TusHTTPRequest.uri field to url. (@shubham5080)
-- **PR #40837** (closed): web: Subscribe to streams by ID (@NIKHIL2K5)
+- **PR #40865** (closed): popover: Add option to mark a single message as unread (@rohitkumar329)
+- **PR #40862** (closed): Mark as unread single 40848 (@arnavarya001)
+- **PR #40861** (closed): Topic tooltip fix 40026 (@arnavarya001)
+- **PR #40860** (closed): bootstrap_typeahead: Ignore selection keys during IME composition. (@Circe-Trinity)
+- **PR #40858** (closed): scim: Lower log severity for unsupported ServiceProviderConfig requests. (@AbhaySharma2009)
+- **PR #40856** (closed): [small feat]: Mark single message unread #40848 (@HafizAhmad-dev)
 
 ---
 
@@ -1451,34 +2105,38 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. send_custom_email: Fix crash when sending to remote servers.
+## X. cache: Add read-through helper with stale-cache race protection.
 
 **RULE**:
-When implementing operations in `zerver/lib/send_email.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/subsystems/caching.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `37e4db3e`: send_custom_email: Fix crash when sending to remote servers.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d116c7c6`: cache: Add read-through helper with stale-cache race protection.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/lib/send_email.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/subsystems/caching.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    # The management command always gives from_address. Its value is
-    # None if the user does not give --from-address.
-    from_address = options.get("from_address") or BILLING_SUPPORT_EMAIL
-        **(options | {"from_address": from_address}), dry_run=dry_run
+The backend tests don't talk to a real memcached server. They use an
+in-process cache backend, `CASCapableLocMemCache` in
+`zerver/lib/test_cache_backends.py`, which implements the memcached
+operations that `zerver/lib/cache.py` relies on. This means that the
+small amount of code in `zerver/lib/cache.py` that is specific to our
+production memcached client is only tested using mocks. If you change
+it, test it manually against memcached in the development environment.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        **options, dry_run=dry_run, from_address=BILLING_SUPPORT_EMAIL
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `37e4db3e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d116c7c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

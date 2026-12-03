@@ -2613,10 +2613,10 @@
     "repository": "zulip/zulip",
     "platform": "github",
     "sourceUrl": "https://github.com/zulip/zulip",
-    "sourceVersion": "4b6fbb1a",
+    "sourceVersion": "86e2311e",
     "license": "Apache-2.0",
-    "contentHash": "472320fc69622067e4c5e8f374edcc7db11803dcfa2f27ac9f246e07d9800483",
-    "lastHarvestedAt": "2026-12-01T13:23:34.431Z",
+    "contentHash": "74ec8abbfda5782d053e0f6bc471ec1aeef3bfa06760e25584bcca9121228b39",
+    "lastHarvestedAt": "2026-12-03T19:52:12.782Z",
     "learningId": "learn-github-zulip-zulip"
   },
   "goodrain-rainbond": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "7aae6cba",
+    "sourceVersion": "a09c39a1",
     "license": "Apache-2.0",
-    "contentHash": "f49f87a584a68ea6cd20d68158b0d0cf1f2b588e775b8f9fff804704610181a7",
-    "lastHarvestedAt": "2026-12-03T14:50:54.518Z",
+    "contentHash": "4a8a7858d7db0f13189ddbf06756e7766f7a3346636b909ccc704b57abf81210",
+    "lastHarvestedAt": "2026-12-03T19:52:17.633Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "b729e4a7",
+    "sourceVersion": "34fb513d",
     "license": "Apache-2.0",
-    "contentHash": "36dcb046205b18765203e38b75840dbe35ec7bd176c0c847cc1f6519e467c596",
-    "lastHarvestedAt": "2026-12-02T22:57:05.796Z",
+    "contentHash": "5fef0dae5b8fecf3d9b6fb64c3bcddac4a3478ae7191fce87deff62c6b3159fc",
+    "lastHarvestedAt": "2026-12-03T19:52:22.177Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -10665,8 +10665,8 @@
     "sourceUrl": "https://huggingface.co/HuggingFaceBio/Carbon-X",
     "sourceVersion": "hf-huggingfacebio-carbon-x",
     "license": "Open-Source",
-    "contentHash": "2e101c5801a38426d2437bc991d3ba9ed32d3d26e0e48714009bd85224b1a08c",
-    "lastHarvestedAt": "2026-11-28T23:10:07.345Z",
+    "contentHash": "a6f720ef92ae0b9b3702ecc6d7421feea0f840d253f920dab0f038a43503d617",
+    "lastHarvestedAt": "2026-12-03T19:52:03.515Z",
     "learningId": "learn-huggingface-huggingfacebio-carbon-x"
   },
   "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf": {

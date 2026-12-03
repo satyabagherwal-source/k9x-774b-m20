@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T19:41:57.579Z",
+  "last_updated": "2026-12-03T19:52:22.186Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4056,14 +4056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zulip-zulip",
-      "content_hash": "472320fc69622067e4c5e8f374edcc7db11803dcfa2f27ac9f246e07d9800483",
-      "verified_at": "2026-12-01T13:23:34.440Z",
+      "content_hash": "74ec8abbfda5782d053e0f6bc471ec1aeef3bfa06760e25584bcca9121228b39",
+      "verified_at": "2026-12-03T19:52:12.791Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:23:34.440Z"
+      "last_updated": "2026-12-03T19:52:12.791Z"
     },
     "goodrain/rainbond": {
       "repository": "goodrain/rainbond",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "f49f87a584a68ea6cd20d68158b0d0cf1f2b588e775b8f9fff804704610181a7",
-      "verified_at": "2026-12-03T14:50:54.526Z",
+      "content_hash": "4a8a7858d7db0f13189ddbf06756e7766f7a3346636b909ccc704b57abf81210",
+      "verified_at": "2026-12-03T19:52:17.641Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:50:54.526Z"
+      "last_updated": "2026-12-03T19:52:17.641Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "36dcb046205b18765203e38b75840dbe35ec7bd176c0c847cc1f6519e467c596",
-      "verified_at": "2026-12-02T22:57:05.808Z",
+      "content_hash": "5fef0dae5b8fecf3d9b6fb64c3bcddac4a3478ae7191fce87deff62c6b3159fc",
+      "verified_at": "2026-12-03T19:52:22.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T22:57:05.808Z"
+      "last_updated": "2026-12-03T19:52:22.185Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -16026,14 +16026,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huggingfacebio-carbon-x",
-      "content_hash": "2e101c5801a38426d2437bc991d3ba9ed32d3d26e0e48714009bd85224b1a08c",
-      "verified_at": "2026-11-28T23:10:07.354Z",
+      "content_hash": "a6f720ef92ae0b9b3702ecc6d7421feea0f840d253f920dab0f038a43503d617",
+      "verified_at": "2026-12-03T19:52:03.524Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T23:10:07.354Z"
+      "last_updated": "2026-12-03T19:52:03.524Z"
     },
     "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF": {
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",

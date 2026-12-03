@@ -15827,3 +15827,7 @@ Every entry in this ledger must capture:
 | `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `2d461dc4` | Multi-dimensional audit evidence | 2026-12-03T19:41:52.185Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `29ae34d4` | Multi-dimensional audit evidence | 2026-12-03T19:41:53.732Z |
 | `learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf` | `https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-03T19:41:57.570Z |
+| `learn-huggingface-huggingfacebio-carbon-x` | `https://huggingface.co/HuggingFaceBio/Carbon-X` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-03T19:52:03.515Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `86e2311e` | Multi-dimensional audit evidence | 2026-12-03T19:52:12.782Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `a09c39a1` | Multi-dimensional audit evidence | 2026-12-03T19:52:17.633Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `34fb513d` | Multi-dimensional audit evidence | 2026-12-03T19:52:22.177Z |

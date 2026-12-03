@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T19:42:03.111Z",
+  "last_updated": "2026-12-03T19:52:28.259Z",
   "directives": [
     {
       "id": "CD-001",
@@ -102554,6 +102554,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7B238F-build-ios-ios-.md",
       "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-179U",
+      "directive_title": "Add read-through helper with stale-cache race protection.",
+      "source_repo": "zulip/zulip",
+      "source_commit": "86e2311e",
+      "staged_file": "11_INBOX/candidate-directives/CD-179U-add-read-through-helper-with-stale-cache-race-protection.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-1B0E",
+      "directive_title": "nodeport: fix trace aggregation bypass in NAT fwd tail call",
+      "source_repo": "cilium/cilium",
+      "source_commit": "a09c39a1",
+      "staged_file": "11_INBOX/candidate-directives/CD-1B0E-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-1EIA",
+      "directive_title": "Add opt-in slot-shortage timeout for DQ and HybridDQ fallback",
+      "source_repo": "ytsaurus/ytsaurus",
+      "source_commit": "34fb513d",
+      "staged_file": "11_INBOX/candidate-directives/CD-1EIA-add-opt-in-slot-shortage-timeout-for-dq-and-hybriddq-fallback.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1I5Z",
+      "directive_title": "cache: Add read-through helper with stale-cache race protection.",
+      "source_repo": "zulip-zulip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1I5Z-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-1IZN",
+      "directive_title": "bpf: nodeport: fix trace aggregation bypass in NAT fwd tail call",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1IZN-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "B"
     }
   ]
 }

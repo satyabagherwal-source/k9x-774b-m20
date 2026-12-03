@@ -15794,3 +15794,7 @@
 | `CYCLE-20261203-NW6S` | `2026-12-03T19:41:52.180Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12085` | Yes (`3c7d2e50...`) |
 | `CYCLE-20261203-NXDR` | `2026-12-03T19:41:53.727Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12086` | Yes (`a6a044dd...`) |
 | `CYCLE-20261203-O0CD` | `2026-12-03T19:41:57.565Z` | `orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | Yes (`7fdfa351...`) |
+| `CYCLE-20261203-0ZW6` | `2026-12-03T19:52:03.510Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | Yes (`a6f720ef...`) |
+| `CYCLE-20261203-171K` | `2026-12-03T19:52:12.776Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12087` | Yes (`74ec8abb...`) |
+| `CYCLE-20261203-1ASC` | `2026-12-03T19:52:17.628Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12088` | Yes (`4a8a7858...`) |
+| `CYCLE-20261203-1EAK` | `2026-12-03T19:52:22.172Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12089` | Yes (`5fef0dae...`) |

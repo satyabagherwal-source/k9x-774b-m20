@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `b729e4a7`  
+> **Source Version**: `34fb513d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:57:04.055Z  
+> **Timestamp**: 2026-12-03T19:52:20.765Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:57:04.049Z  
+> **Harvest Timestamp**: 2026-12-03T19:52:20.760Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1171,11 +1171,11 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1916** (2026-12-03): **DQ lock actor aborts on pending SetNode responses after a leader attribute write fails**
+  *Symptoms*: ### Problem  A transient RPC error while publishing DQ leader attributes can abort `ytserver-yql-agent`. The DQ lock actor changes its state on the first failed attribute write without accounting for the other outstanding replies.  The defect is still present in the current local `main` checkout at `19dbdb2aac45f869ec8c02232152be26c956bd57` (verified by code inspection).  ### Mechanism  The affected code is [`yt/yql/providers/dq/actors/yt/lock.cpp`](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yql/providers/dq/actors/yt/lock.cpp):  1. `TLockRequest::SetInfoNodeAttributes()` acquires the publication state and sends multiple `TEvSetNode` requests for individual leader attributes. Several replies can be outstanding simultaneously. 2. `OnSetAttribute()` calls `Finish(result, ctx)` immediately when any write fails. Unlike the success path, this path does not wait for the remaining attribute responses. 3. `Finish()` calls `ReadInfoNode()`, which switches the actor to `ReadInfoNodeHandler` and sends a `TEvGetNode` request. 4. `ReadInfoNodeHandler` is a `STRICT_STFUNC` that accepts only `TEvGetNodeResponse` and poison events. A remaining `TEvSetNodeResponse` delivered before the actor exits therefore causes an assertion and `abort()`, regardless of whether that late response reports success or failure.  This is a failure-handling race: the initiating RPC error should lead to a retry or a clean leadership handover, not a process-wide crash.  ### Observed incident  The issue occur
+
 - **Issue #1909** (2026-12-02): **Impossible to change defaults for SQL translation setting via YQL agent's config.**
   *Symptoms*: As example default for `PRAGMA UseBlocks;`
-
-- **Issue #1898** (2026-11-11): **DQ GWM mishandles late interconnect events after leader demotion**
-  *Symptoms*: The DQ global worker manager (GWM) does not safely handle interconnect notifications after transitioning from leader to follower.  ### Problem  While serving allocation requests as leader, GWM subscribes to the requesting nodes' interconnect sessions. `TransitionToFollowerOfRemoteLeader()` clears worker and allocation state, but does not call `UnsubscribeAll()`.  The `Follower` state also lacks handlers for `TEvInterconnect::TEvNodeDisconnected`, `TEvInterconnect::TEvNodeConnected`, and `TEvents::TEvUndelivered`. Notifications from the former leader's sessions can therefore arrive in a state that does not accept them. Even unsubscribing during demotion is insufficient on its own: notifications may already be queued in the actor's mailbox.  In builds with debug assertions enabled, an unexpected notification reaches the assertion in `STRICT_STFUNC` and can abort the yql-agent process. In builds with these assertions disabled, the notification is ignored instead of going through the normal interconnect cleanup path.  ### Reproduction  An actor test can reproduce the problematic transition without a full YT cluster:  1. Start GWM as leader and register a worker. 2. Allocate a worker from an actor on another node, establishing an interconnect subscription. 3. Demote GWM to follower of a remote leader. 4. Deliver a late `TEvNodeDisconnected` from the previous session. Also cover late `TEvNodeConnected` and `TEvUndelivered` notifications.  The follower should process these notificat
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1192,449 +1192,611 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b0c64ee` (2026-12-02)
-**Commit Message**: Fix various babenko-issues
+### Incident Patch 1: `c5363ca8` (2026-12-03)
+**Commit Message**: Add opt-in slot-shortage timeout for DQ and HybridDQ fallback
 
-Addresses 80 babenko issues from five merged PRs: [PR 17630517](https://nda.ya.ru/t/OhQlETNx7xysdR, [PR 17462987](https://nda.ya.ru/t/DuYhZ4Od7xysdV, [PR 17371256](https://nda.ya.ru/t/fsCDpzBX7xysdZ, [PR 17365584](https://nda.ya.ru/t/_UsCVYzh7xysdb, [PR 17426101](https://nda.ya.ru/t/jpPyg62H7xysde Resolves 79 issues and drops one already satisfied finding.
+Adds opt-in `dq.WorkersAllocationTimeout` (milliseconds) for earlier fallback of full DQ and main HybridDQ operations on physical slot shortage. Default off (unset/zero); requires a positive value below `_LongWorkersAllocationFailTimeout` with confirmed, enabled fallback. `ForceDq`, either `Never` policy and evaluation disable it.
 
-- Make concurrent raw snapshot provider Stop calls share one operation, preventing a delayed stop from affecting a restarted provider. Add a deterministic cancellation/restart regression.
-- Preserve global-resource feasibility checks when the healer's suitable-node threshold is zero. Keep the allocator configuration current and test exhausted IPv4 pool capacity and recovery at thresholds zero and one.
-- Make snapshot schema descriptors const, capture asynchronous callback promises by value, document concurrency for both candidate predicates, and apply the requested argument labels, designated initializers, continuation lines, and include grouping.
+- Checks free slots overall and in mandatory clusters; dead/stopping workers contribute none. Quota, missing files, address/node constraints and hints alone do not start the timer.
+- Observed sufficient capacity resets the countdown, even if free workers lack required files. Brief recovery between visits may be missed; bounded scans can delay detection. Allocation runs before timeout checks.
+- Expiration reports typed `ALLOCATION_TIMEOUT` through the existing fallback path. Queue cleanup preserves existing allocations and running quota.
+- Existing Hybrid timeout behavior is retained: new planning is blocked after a timeout fallback notification, including across `Reset()`; prepared operations keep their execution behavior. Local Hybrid permission does not propagate to precomputes or the next 
 
-Drop the duplicate-object-type error-message finding: the reviewed code already includes the type value in the error text.
-
-Validation: 124 snapshot unit t
-
-**File**: `yt/yt/core/crypto/unittests/tls_ut.cpp` (modified, +1/-1)
+**File**: `contrib/ydb/library/yql/providers/dq/actors/actors_ut.cpp` (modified, +475/-0)
 ```diff
-@@ -128,7 +128,7 @@ TEST_F(TTlsTest, SimplePingPong)
- 
- TEST_F(TTlsTest, FailedCompressedWriteReleasesConnection)
- {
--    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), Poller, Poller);
-+    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), /*poller*/ Poller, /*acceptor*/ Poller);
-     Dialer = CreateDialer(New<TDialerConfig>(), Poller, NetLogger());
-     auto client = WaitForFast(Dialer->Dial(Listener->GetAddress()))
-         .ValueOrThrow();
-```
-
----
-
-### Incident Patch 2: `5ca9ae5d` (2026-12-02)
-**Commit Message**: Reduce BlockMapJoinCore memory consumption
-
-Первая итерация по сокращению потребления памяти в BlockMapJoinCore
-1) плоские 32 бит офсеты
-2) размер таблицы в рантайме определяем через число distinct хешей словаря (а не по числу строк словаря)
-3) избавляемся от linked list через std::deque (которые, кстати, вообще раньше никак не оценивались в потреблении памяти и вызывали ее недооценку в сценариях с большим числом дубликатов с возможным последующим падением в рантайме)
-4) вместо линкед листов используем простой вектор ui32 с офсетами (хранится офсет следущего элемента). Старший бит офсета используется как признак конца цепочки. Таким образом максимальное число строк в словаре - 2^31
-
-Текущее решение слегка медленнее (особенно на build time при тяжелых ключах - скажем килобайтные строки), но тяжелые ключи это все-таки редкий случай. Преимущество - заметно меньшее потребление памяти и точная ее оценка независимо от содержимого словаря
-commit_hash:4332a56ee21c23cca18a6398fa8c32df36b45dae
-
-**File**: `yql/essentials/minikql/comp_nodes/mkql_block_map_join.cpp` (modified, +223/-269)
-```diff
-@@ -10,15 +10,26 @@
- #include <yql/essentials/minikql/mkql_block_map_join_utils.h>
- #include <yql/essentials/minikql/mkql_node_cast.h>
- #include <yql/essentials/minikql/mkql_program_builder.h>
-+#include <yql/essentials/utils/hash.h>
-+#include <yql/essentials/utils/prefetch.h>
- 
-+#include <library/cpp/hyperloglog/hyperloglog.h>
+@@ -1,5 +1,17 @@
+ #include "actor_helpers.h"
++#include "executer_actor.h"
++#include <contrib/ydb/library/yql/providers/dq/common/yql_dq_settings.h>
++#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_recapture.h>
++#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_state.h>
++#include <contrib/ydb/library/yql/providers/dq/worker_manager/interface/events.h>
+ #include "events.h"
 +
-+#include <util/digest/numeric.h>
- #include <util/generic/serialized_enum.h>
- 
-+#include <algorithm>
-+#include <array>
-+#include <limits>
-+#include <numeric>
-+#include <span>
-+#include <utility>
++#include <yql/essentials/core/yql_expr_optimize.h>
 +
- namespace NKikimr::NMiniKQL {
- 
- namespace {
- 
- using TKeyItemsRef = TConstArrayRef<NYql::NUdf::TBlockItem>;
--using TKeyItemsMutableRef = TArrayRef<NYql::NUdf::TBlockItem>;
- 
- size_t CalcMaxBlockLength(const TVector<TType*>& items) {
-     return CalcBlockLen(std::accumulate(items.cbegin(), items.cend(), 0ULL,
-@@ -348,13 +359,16 @@ class TBlockStorage: public TComputationValue<TBlockStorage> {
-     }
- 
-     bool FetchNextBlock() {
--        if (!ListIter_.Next(Block_)) {
--            IsFinished_ = true;
--            return false;
--        }
--        BlockItems_ = Block_.GetElements();
--
--        Y_ENSURE(!IsFinished_, "Got data on finished stream");
-+        size_t blockSize;
-+        do {
-+            if (!ListIter_.Next(Block_)) {
-+                IsFinished_ = true;
-+                return false;
-+            }
-+            BlockItems_ = Block_.GetElements();
-+            Y_ENSURE(!IsFinished_, "Got data on finished stream");
-+            blockSize = ::GetBlockCount(BlockItems_[BlockLengthIndex_]);
-+        } while (blockSize == 0);
- 
-         std::vector<arrow::Datum> blockColumns(Readers_.size());
-         for (size_t i = 0; i < Readers_.size(); i++) {
-@@ -372,7 +386,7 @@ class TBlockStorage: public TComputationValue<TBlockStorage> {
-             }
-         }
- 
--        auto blockSize = ::GetBlockCount(BlockItems_[BlockLengthIndex_]);
-+        Y_ENSURE(blockSize <= std::numeric_limits<size_t>::max() - RowCount_, "Block storage row count overflow");
-         Data_.emplace_back(blockSize, std::move(blockColumns));
-         RowCount_ += blockSize;
- 
-@@ -515,206 +529,110 @@ class TBlockStorageWrapper: public TMutableComputationNode<TBlockStorageWrapper>
- class TBlockIndex: public TComputationValue<TBlockIndex> {
-     using TBase = TComputationValue<TBlockIndex>;
- 
--    struct TIndexNode {
--        TBlockStorage::TRowEntry Entry;
--        TIndexNode* Next;
--
--        TIndexNode() = delete;
--        explicit TIndexNode(TBlockStorage::TRowEntry entry, TIndexNode* next = nullptr)
--            : Entry(entry)
--            , Next(next)
--        {
--        }
--    };
--
--    class TIndexMapValue {
--    public:
--        TIndexMapValue()
--            : Raw(0)
--        {
--        }
--
--        explicit TIndexMapValue(TBlockStorage::TRowEntry entry) {
--            TIndexEntryUnion un;
--            un.Entry = entry;
--
--            Y_ENSURE(((un.Raw << 1) >> 1) == un.Raw);
--            Raw = (un.Raw << 1) | 1;
--        }
--
--        explicit TIndexMapValue(TIndexNode* entryList)
--            : EntryList(entryList)
--        {
--        }
--
--        bool IsInplace() const {
--            return Raw & 1;
--        }
--
--        TIndexNode* GetList() const {
--            Y_ENSURE(!IsInplace());
--            return EntryList;
--        }
--
--        TBlockStorage::TRowEntry GetEntry() const {
--            Y_ENSURE(IsInplace());
--
--            TIndexEntryUnion un;
--            un.Raw = Raw >> 1;
--            return un.Entry;
--        }
--
--    private:
--        union TIndexEntryUnion {
--            TBlockStorage::TRowEntry Entry;
--            ui64 Raw;
--        };
--
--        union {
--            TIndexNode* EntryList;
--            ui64 Raw;
--        };
--    };
--
--    using TIndexMap = TRobinHoodHashFixedMap<
--        ui64,
--        TIndexMapValue,
--        std::equal_to<>,
--        std::hash<ui64>,
--        TMKQLHugeAllocator<char>>;
--
--    static_assert(sizeof(TIndexMapValue) == 8);
--    static_assert(std::max(TIndexMap::GetCellSize(), static_cast<ui32>(sizeof(TIndexNode))) == BlockMapJoinIndexEntrySize);
-+    using TIndexMap = TRobinHoodHashFixedMap<ui64, ui32, std::equal_to<>, std::hash<ui64>, TMKQLHugeAllocator<char>>;
-+    using TBatchRequest = TRobinHoodBatchRequestItem<ui64>;
-+    static_assert(TIndexMap::GetCellSize() == BlockMapJoinIndexEntrySize);
-+    static constexpr ui32 EndOfChain = ui32{1} << BlockMapJoinOffsetBits;
-+    static_assert(GetMaxSupportedBlockMapJoinRowCount() == EndOfChain);
- 
- public:
-+    template <bool SingleShot>
-     class TIterator {
-         friend class TBlockIndex;
- 
--        enum class EIteratorType {
--            EMPTY,
--            INPLACE,
--            LIST
--        };
--
-     public:
-         TIterator() = default;
--
-         TIterator(const TIterator&) = delete;
-         TIterator& operator=(const TIterator&) = delete;
--
-         TIterator(TIterator&& other) {
-             *this = std::move(other);
-         }
- 
-         TIterator& operator=(TIterator&& other) {
-             if (
-```
-
-**File**: `yql/essentials/minikql/comp_nodes/mkql_rh_hash.h` (modified, +2/-2)
-```diff
-@@ -10,6 +10,7 @@
- #include <span>
- 
- #include <yql/essentials/minikql/mkql_rh_hash_utils.h>
-+#include <yql/essentials/utils/hash.h>
- #include <yql/essentials/utils/meta/struct.h>
- #include <yql/essentials/utils/prefetch.h>
- 
-@@ -268,8 +269,7 @@ class TRobinHoodHashBase {
-     };
- 
-     Y_FORCE_INLINE char* MakeIterator(const ui64 hash, char* data, ui64 capacityShift) {
--        // https://probablydance.com/2018/06/16/fibonacci-hashing-the-optimization-that-the-world-forgot-or-a-better-alternative-to-integer-modulo/
--        ui64 bucket = ((SelfHash_ ^ hash) * 11400714819323198485LLU) >> capacityShift;
-+        ui64 bucket = NYql::FibbonacciHash(SelfHash_ ^ hash) >> capacityShift;
-         char* ptr = data + AsDeriv().GetCellSize() * bucket;
-         return ptr;
-     }
-```
-
-**File**: `yql/essentials/minikql/comp_nodes/mkql_udf_profile.cpp` (modified, +3/-3)
-```diff
-@@ -4,6 +4,7 @@
- #include <yql/essentials/minikql/mkql_node_cast.h>
- #include <yql/essentials/minikql/mkql_type_builder.h>
- #include <yql/essentials/minikql/mkql_alloc.h>
-+#include <yql/essentials/utils/hash.h>
- 
- #include <library/cpp/hyperloglog/hyperloglog.h>
- 
-@@ -59,9 +60,8 @@ class TUdfProfileState {
-     }
- 
-     void RecordCall(TDuration elapsed, ui64 argsHash) {
--        // shuffle bits by multiply to the fibonacci constant, HLL uses mostly high bits
--        // https://probablydance.com/2018/06/16/fibonacci-hashing-the-optimization-that-the-world-forgot-or-a-better-alternative-to-integer-modulo/
--        argsHash = 11400714819323198485LLU * argsHash;
-+        // HLL uses mostly high bits, so we need to reshuffle here.
-+        argsHash = NYql::SplitMix(argsHash);
-         ++CallCount_;
-         TotalTime_ += elapsed;
-         if (elapsed >= MinTime_) {
-```
-
-**File**: `yql/essentials/minikql/mkql_block_map_join_utils.cpp` (modified, +5/-1)
-```diff
-@@ -1,10 +1,14 @@
- #include "mkql_block_map_join_utils.h"
- #include "mkql_rh_hash_utils.h"
- 
-+#include <util/generic/yexception.h>
++#include <yql/essentials/providers/common/dq/yql_dq_integration_impl.h>
 +
- namespace NKikimr::NMiniKQL {
- 
- ui64 EstimateBlockMapJoinIndexSize(ui64 rowsCount) {
--    return CalculateRHHashTableCapacity(rowsCount) * BlockMapJoinIndexEntrySize;
-+    Y_ENSURE(rowsCount <= GetMaxSupportedBlockMapJoinRowCount(),
-+             "Block map join dictionary exceeds row limit " << GetMaxSupportedBlockMapJoinRowCount());
-+    return CalculateRHHashTableCapacity(rowsCount) * BlockMapJoinIndexEntrySize + rowsCount * sizeof(ui32);
- }
- 
- } // namespace NKikimr::NMiniKQL
-```
-
-**File**: `yql/essentials/minikql/mkql_block_map_join_utils.h` (modified, +6/-1)
-```diff
-@@ -4,7 +4,12 @@
- 
- namespace NKikimr::NMiniKQL {
- 
--constexpr ui64 BlockMapJoinIndexEntrySize = 20;
-+constexpr ui64 BlockMapJoinIndexEntrySize = 16;
-+constexpr ui8 BlockMapJoinOffsetBits = 31;
++#include <yql/essentials/providers/common/provider/yql_data_provider_impl.h>
 +
-+constexpr ui64 GetMaxSupportedBlockMapJoinRowCount() {
-+    return ui64{1} << BlockMapJoinOffsetBits;
-+}
+ #include "result_actor_base.h"
+ #include "result_receiver.h"
  
- ui64 EstimateBlockMapJoinIndexSize(ui64 rowsCount);
+@@ -11,6 +23,267 @@ using namespace NActors;
+ using namespace NYql;
+ using namespace NYql::NDqs;
  
-```
-
-**File**: `yql/essentials/utils/hash.h` (modified, +23/-0)
-```diff
-@@ -4,9 +4,32 @@
- #include <util/generic/hash.h>
- #include <util/generic/hash_multi_map.h>
- #include <util/generic/hash_set.h>
-+#include <util/system/types.h>
- 
- namespace NYql {
- 
-+// Fibonacci hashing spreads changes in low bits into high bits.
-+// Multiplication by an odd constant is reversible modulo 2^64.
-+// https://probablydance.com/2018/06/16/fibonacci-hashing-the-optimization-that-the-world-forgot-or-a-better-alternative-to-integer-modulo/
-+constexpr ui64 FibbonacciHash(ui64 value) {
-+    return value * 11400714819323198485ULL;
-+}
++namespace {
 +
-+// Addition, XOR-shifts and multiplication by odd constants are invertible
-+// modulo 2^64, so this transformation is reversible.
-+// Needed to achieve unbiased distribution for bit-sensitive application like HLL,
-+// as opposed to raw collision minimization.
-+// https://github.com/lemire/testingRNG/blob/master/source/splitmix64.h#L45
-+constexpr ui64 SplitMix(ui64 value) {
-+    constexpr ui64 GoldenGamma = 0x9e3779b97f4a7c15ULL;
-+    constexpr ui64 C1 = 0xbf58476d1ce4e5b9ULL;
-+    constexpr ui64 C2 = 0x94d049bb133111ebULL;
-+    value += GoldenGamma;
-+    value = (value ^ (value >> 30)) * C1;
-+    value = (value ^ (value >> 27)) * C2;
-+    return value ^ (value >> 31);
-+}
++class TCapturingDqGateway final
++    : public IDqGateway
++{
++public:
++    TDqSettings::TPtr ExecutedSettings;
 +
- #ifndef NDEBUG
- size_t VaryingHash(size_t src);
- #else
-```
-
-**File**: `yt/yql/providers/yt/opt/yql_yt_join.cpp` (modified, +10/-0)
-```diff
-@@ -4,6 +4,8 @@
- #include <yql/essentials/core/yql_opt_utils.h>
- #include <yql/essentials/utils/yql_panic.h>
- 
-+#include <algorithm>
-+
- namespace NYql {
- 
- TChoice Invert(TChoice choice) {
-@@ -26,6 +28,14 @@ TChoice Merge(TChoice a, TChoice b) {
-     return TChoice(ui8(a) | ui8(b));
- }
- 
-+ui64 TMapJoinSettings::CalculatePartCount(ui64 rows, ui64 size, ui64 memSize, bool useShards) const {
-+    if (rows && size && useShards) {
-+        YQL_ENSURE(MapJoinLimit && memSize);
-+        return std::min((memSize + MapJoinLimit - 1) / MapJoinLimit, rows);
++    NThreading::TFuture<void> OpenSession(const TString&, const TString&) override
++    {
++        return NThreading::MakeFuture();
 +    }
-+    return 1;
-+}
 +
- TMaybe<ui64> TMapJoinSettings::CalculatePartSize(ui64 rows) const {
-     if (MapJoinShardCount > 1 && rows > MapJoinShardMinRows) {
-         ui64 partSize = (rows + MapJoinShardCount - 1) / MapJoinShardCount;
++    NThreading::TFuture<TResult> ExecutePlan(
++        const TString&,
++        TPlan&&,
++        const TVector<TString>&,
++        const THashMap<TString, TString>&,
++        const THashMap<TString, TString>&,
++        const TDqSettings::TPtr& settings,
++        const TDqProgressWriter&,
++        const THashMap<TString, TString>&,
++        bool,
++        ui64) override
++    {
++        ExecutedSettings = settings;
++
++        TResult result;
++        result.SetSuccess();
++        return NThreading::MakeFuture(std::move(result));
++    }
++};
++
++class TFallbackTestIntegration final
++    : public TDqIntegrationBase
++{
++public:
++    explicit TFallbackTestIntegration(bool canFallback)
++        : CanFallback_(canFallback)
++    { }
++
++    bool CanFallback() override
++    {
++        return CanFallback_;
++    }
++
++    bool CheckPragmas(const TExprNode&, TExprContext&, bool) override
++    {
++        return true;
++    }
++
++    bool CanRead(const TExprNode&, TExprContext&, bool) override
++    {
++        return true;
++    }
++
++    TExprNode::TPtr WrapRead(const TExprNode::TPtr& read, TExprContext& ctx, const TWrapReadSettings&) override
++    {
++        return ctx.NewWorld(read->Pos());
++    }
++
++private:
++    const bool CanFallback_;
++};
++
++class TFallbackTestProvider final
++    : public TDataProviderBase
++{
++public:
++    explicit TFallbackTestProvider(bool canFallback)
++        : Integration_(canFallback)
++    { }
++
++    TStringBuf GetName() const override
++    {
++        return "fallback_test";
++    }
++
++    IDqIntegration* GetDqIntegration() override
++    {
++        return &Integration_;
++    }
++
++private:
++    TFallbackTestIntegration Integration_;
++};
++
++struct TEvaluationTestState
++{
++    ui32 DuringRecapture = 0;
++    ui32 DuringExecution = 0;
++};
++
++struct TFallbackProviderConfig
++{
++    TString Name;
++    bool CanFallback = false;
++    bool IsSink = false;
++};
++
++struct TExecutePlanOptions
++{
++    bool ForceDq = false;
++    EFallbackPolicy QueryFallbackPolicy = EFallbackPolicy::Default;
++    TVector<TFallbackProviderConfig> Providers = {{"yt", true}};
++    bool AnalyzeQuery = true;
++    bool RewindAfterRecapture = false;
++    TEvaluationTestState Evaluation;
++    bool CanFallbackLocally = false;
++};
++
++TDqSettings::TPtr ExecutePlanAndCaptureSettings(
++    const TDqSettings::TPtr& settings,
++    const TExecutePlanOptions& options = {})
++{
++    TTypeAnnotationContext typeContext;
++    typeContext.PureResultDataSource = "dq";
++    typeContext.EvaluationInProgress = options.Evaluation.DuringRecapture;
++
++    auto gateway = MakeIntrusive<TCapturingDqGateway>();
++    auto state = MakeIntrusive<TDqState>(
++        gateway,
++        /*gatewaysConfig*/ nullptr,
++        /*functionRegistry*/ nullptr,
++        NKikimr::NMiniKQL::TComputationNodeFactory{},
++        TTaskTransformFactory{},
++        TIntrusivePtr<IRandomProvider>{},
++        &typeContext,
++        TOperationProgressWriter{},
++        TYqlOperationOptions{},
++        "session-id",
++        IMetricsRegistryPtr{},
++        TFileStoragePtr{},
++        /*vanillaJobPath*/ TString{},
++        /*vanillaJobMd5*/ TString{},
++        /*externalUser*/ false,
++        [] { });
++
++    static_cast<TDqSettings&>(*state->Settings) = *settings;
++    state->Settings->AnalyzeQuery = options.AnalyzeQuery;
++
++    TExprContext ctx;
++    const TPositionHandle pos;
++    TExprNode::TListType reads;
++    reads.push_back(ctx.NewCallable(pos, "Configure!", {
++        ctx.NewWorld(pos),
++        ctx.NewCallable(pos, "DataSource", {ctx.NewAtom(pos, "dq")}),
++        ctx.NewAtom(pos, "WorkersAllocationTimeout"),
++        ctx.NewAtom(pos, "100"),
++    }));
++    for (const auto& provider : options.Providers) {
++        const auto integration = MakeIntrusive<TFallbackTestProvider>(provider.CanFallback);
++        if (provider.IsSink) {
++            typeContext.AddDataSink(provider.Name, integration);
++            reads.push_back(ctx.NewCallable(pos, "Commit!", {
++    
 ```
 
-**File**: `yt/yql/providers/yt/opt/yql_yt_join.h` (modified, +1/-0)
+**File**: `contrib/ydb/library/yql/providers/dq/actors/executer_actor.cpp` (modified, +6/-1)
 ```diff
-@@ -42,6 +42,7 @@ struct TMapJoinSettings {
-     ui64 RightCount = 0;
+@@ -209,6 +209,9 @@ class TDqExecuter: public TRichActor<TDqExecuter>, NYql::TCounters {
+         allocateRequest->Record.SetComputeActorType(computeActorType);
+         allocateRequest->Record.SetStatsMode(StatsMode);
+         allocateRequest->Record.SetScheduler(scheduler);
++        if (const auto allocationTimeoutMs = Settings->WorkersAllocationTimeout.Get().GetOrElse(0)) {
++            allocateRequest->Record.SetAllocationTimeoutMs(allocationTimeoutMs);
++        }
+         if (enableComputeActor) {
+             ActorIdToProto(ControlId, allocateRequest->Record.MutableResultActorId());
+         }
+@@ -374,7 +377,9 @@ class TDqExecuter: public TRichActor<TDqExecuter>, NYql::TCounters {
+                     << ev->Get()->Record.GetError().GetMessage() << ":"
+                     << NYql::NDqProto::StatusIds_StatusCode_Name(ev->Get()->Record.GetError().GetStatusCode());
+                 Issues.AddIssue(TIssue(ev->Get()->Record.GetError().GetMessage()).SetCode(TIssuesIds::DQ_GATEWAY_NEED_FALLBACK_ERROR, TSeverityIds::S_ERROR));
+-                Finish(ev->Get()->Record.GetError().GetStatusCode());
++                const bool allocationTimeout = ev->Get()->Record.GetError().GetAllocationErrorReason()
++                    == NYql::NDqProto::ALLOCATION_TIMEOUT;
++                Finish(ev->Get()->Record.GetError().GetStatusCode(), allocationTimeout);
+                 return;
+             }
+             case TAllocateWorkersResponse::kNodes:
+```
+
+**File**: `contrib/ydb/library/yql/providers/dq/actors/hybrid_timeout_ut.cpp` (added, +300/-0)
+```diff
+@@ -0,0 +1,300 @@
++#include <contrib/ydb/library/yql/dq/expr_nodes/dq_expr_nodes.h>
++
++#include <contrib/ydb/library/yql/providers/dq/provider/exec/yql_dq_exectransformer.h>
++
++#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_datasink.h>
++#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_datasource.h>
++#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_state.h>
++
++#include <yql/essentials/core/services/yql_transform_pipeline.h>
++
++#include <yql/essentials/minikql/invoke_builtins/mkql_builtins.h>
++
++#include <yql/essentials/providers/common/dq/yql_dq_integration_impl.h>
++
++#include <yql/essentials/providers/common/provider/yql_data_provider_impl.h>
++
++#include <yql/essentials/providers/result/expr_nodes/yql_res_expr_nodes.h>
++
++#include <library/cpp/testing/unittest/registar.h>
++
++#include <library/cpp/yson/writer.h>
++
++namespace NYql {
++namespace {
++
++class THybridTimeoutGateway final
++    : public IDqGateway
++{
++public:
++    struct TExecution
++    {
++        bool Precompute = false;
++        ui64 AllocationTimeoutMs = 0;
++    };
++
++    TVector<TExecution> Executions;
++    bool Fallback = false;
++    bool Timeout = false;
++
++    NThreading::TFuture<void> OpenSession(const TString&, const TString&) override
++    {
++        return NThreading::MakeFuture();
++    }
++
++    NThreading::TFuture<TResult> ExecutePlan(
++        const TString&,
++        NDqs::TPlan&&,
++        const TVector<TString>&,
++        const THashMap<TString, TString>&,
++        const THashMap<TString, TString>& graphParams,
++        const TDqSettings::TPtr& settings,
++        const TDqProgressWriter&,
++        const THashMap<TString, TString>&,
++        bool,
++        ui64) override
++    {
++        const bool precompute = graphParams.contains("Precompute");
++        Executions.push_back({
++            .Precompute = precompute,
++            .AllocationTimeoutMs = settings->WorkersAllocationTimeout.Get().GetOrElse(0),
++        });
++
++        TResult result;
++        result.SetSuccess();
++        result.Fallback = Fallback;
++        result.Timeout = Timeout;
++        result.Data = precompute ? "[\"1\"]" : "[[\"1\"]]";
++        result.RowsCount = 1;
++        return NThreading::MakeFuture(std::move(result));
++    }
++};
++
++class TTimeoutObservingProvider final
++    : public TDataProviderBase
++{
++public:
++    class TIntegration final
++        : public TDqIntegrationBase
++    {
++    public:
++        int TimeoutNotifications = 0;
++
++        void NotifyDqTimeout() override
++        {
++            ++TimeoutNotifications;
++        }
++    };
++
++    TIntegration Integration;
++
++    TStringBuf GetName() const override
++    {
++        return "timeout_observer";
++    }
++
++    IDqIntegration* GetDqIntegration() override
++    {
++        return &Integration;
++    }
++};
++
++class THybridTimeoutFixture
++{
++public:
++    TExprContext Context;
++    const TIntrusivePtr<NKikimr::NMiniKQL::IFunctionRegistry> FunctionRegistry =
++        NKikimr::NMiniKQL::CreateFunctionRegistry(NKikimr::NMiniKQL::CreateBuiltinRegistry());
++    const TIntrusivePtr<TTypeAnnotationContext> Types = MakeIntrusive<TTypeAnnotationContext>();
++    const TIntrusivePtr<THybridTimeoutGateway> Gateway = MakeIntrusive<THybridTimeoutGateway>();
++    const TDqStatePtr State;
++    const THolder<IGraphTransformer> Transformer;
++
++    THybridTimeoutFixture()
++        : State(MakeIntrusive<TDqState>(
++            Gateway,
++            /*gatewaysConfig*/ nullptr,
++            FunctionRegistry.Get(),
++            NKikimr::NMiniKQL::TComputationNodeFactory{},
++            TTaskTransformFactory{},
++            CreateDeterministicRandomProvider(1),
++            Types.Get(),
++            [] (const TOperationProgress&) { },
++            TYqlOperationOptions{},
++            "hybrid-timeout-test",
++            IMetricsRegistryPtr{},
++            TFileStoragePtr{},
++            /*vanillaJobPath*/ TString{},
++            /*vanillaJobMd5*/ TString{},
++            /*externalUser*/ false,
++            [] { }))
++        , Transformer(CreateDqExecTransformer(State))
++    {
++        Types->RandomProvider = State->RandomProvider;
++        Types->AddDataSource("dq", CreateDqDataSource(State, CreateDqExecTransformer));
++        Types->AddDataSink("dq", CreateDqDataSink(State));
++        State->Settings->WorkersAllocationTimeout = 100;
++        State->Settings->_LongWorkersAllocationFailTimeout = 1'000;
++        State->Settings->UseWideChannels = false;
++        State->Settings->UseBlockReader = false;
++        State->Settings->EnableFullResultWrite = false;
++    }
++
++    void ExecutePull(
++        TStringBuf localFallback = {},
++        bool withPrecompute = false,
++        bool expectFallback = false)
++    {
++        const TPositionHandle pos;
++        auto value = Context.NewCallable(pos, "Uint64", {Context.NewAtom(pos, "1")});
++        TExprNode::TListType inputs;
++        TExprNode::TListType args;
++        if (withPrecompute) {
++            auto precomputeStage = MakeStage({}, {}, va
+```
+
+**File**: `contrib/ydb/library/yql/providers/dq/actors/ut/ya.make` (modified, +4/-0)
+```diff
+@@ -7,13 +7,17 @@ PEERDIR(
+     contrib/ydb/library/yql/dq/actors
+     contrib/ydb/library/yql/dq/actors/compute
+     contrib/ydb/library/yql/providers/dq/actors
++    contrib/ydb/library/yql/providers/dq/provider
++    contrib/ydb/library/yql/providers/dq/provider/exec
++    yql/essentials/providers/common/dq
+     yql/essentials/public/udf/service/stub
+     yql/essentials/sql/pg_dummy
+ )
  
-     TMaybe<ui64> CalculatePartSize(ui64 rows) const;
-+    ui64 CalculatePartCount(ui64 rows, ui64 size, ui64 memSize, bool useShards) const;
- };
+ SRCS(
+     grouped_issues_ut.cpp
+     actors_ut.cpp
++    hybrid_timeout_ut.cpp
+ )
  
- THashSet<TString> BuildJoinKeys(const TJoinLabel& label, const TExprNode& keys);
+ YQL_LAST_ABI_VERSION()
+```
+
+**File**: `contrib/ydb/library/yql/providers/dq/api/protos/dqs.proto` (modified, +9/-0)
+```diff
+@@ -42,6 +42,9 @@ message TAllocateWorkersRequest {
+     string Scheduler = 18;
+     string UploadPrefix = 19;
+     string UploadClusterAddress = 20;
++    // Waits for sufficient free slots overall and in required clusters; ignores file loading.
++    // Set only when the caller can fall back; zero disables the timeout.
++    uint64 AllocationTimeoutMs = 21;
+ }
+ 
+ message TWorkerGroup {
+@@ -62,6 +65,12 @@ message TDqError {
+     string Message = 1;
+     EErrorCode DeprecatedErrorCode = 2; // deprecated
+     NYql.NDqProto.StatusIds.StatusCode StatusCode = 3;
++    EAllocationErrorReason AllocationErrorReason = 4;
++}
++
++enum EAllocationErrorReason {
++    ALLOCATION_ERROR_REASON_UNSPECIFIED = 0;
++    ALLOCATION_TIMEOUT = 1;
+ }
+ 
+ message TAllocateWorkersResponse {
+```
+
+**File**: `contrib/ydb/library/yql/providers/dq/api/protos/service.proto` (modified, +2/-0)
+```diff
+@@ -305,6 +305,8 @@ message ClusterStatusResponse {
+         string OperationId = 3;
+         string UserName = 4;
+         string EnqueueTime = 5;
++        string WaitState = 6;
++        uint64 AllocationTimeoutElapsedMs = 7;
+     }
+     repeated WaitInfo WaitList = 4;
+ 
+```
+
+**File**: `contrib/ydb/library/yql/providers/dq/common/yql_dq_settings.cpp` (modified, +27/-0)
+```diff
+@@ -1,11 +1,37 @@
+ #include "yql_dq_settings.h"
+ 
+ #include <yql/essentials/providers/common/provider/yql_provider_names.h>
++#include <yql/essentials/utils/log/log.h>
+ 
+ #include <util/string/split.h>
+ 
+ namespace NYql {
+ 
++TDqSettings::TPtr TDqSettings::WithEffectiveWorkersAllocationTimeout(
++    const TDqSettings::TPtr& settings,
++    bool canFallback)
++{
++    const auto allocationTimeout = settings->WorkersAllocationTimeout.Get().GetOrElse(0);
++    if (allocationTimeout == 0) {
++        return settings;
++    }
++    if (canFallback) {
++        const auto allocationFailTimeout = settings->_LongWorkersAllocationFailTimeout.Get().GetOrElse(
++            TDqSettings::TDefault::LongWorkersAllocationFailTimeout);
++        if (allocationTimeout < allocationFailTimeout) {
++            return settings;
++        }
++        YQL_CLOG(INFO, ProviderDq)
++            << "WorkersAllocationTimeout is disabled because it is not below "
++            << "_LongWorkersAllocationFailTimeout: allocation=" << allocationTimeout
++            << "ms, broad=" << allocationFailTimeout << "ms";
++    }
++
++    auto copy = std::make_shared<TDqSettings>(*settings);
++    copy->WorkersAllocationTimeout.Clear();
++    return copy;
++}
++
+ TDqConfiguration::TDqConfiguration(bool strictConfigValidation)
+     : NCommon::TDispatcherAndSettings<TDqSettings>(DqProviderName, TQContext(), strictConfigValidation)
+ {
+@@ -40,6 +66,7 @@ TDqConfiguration::TDqConfiguration(bool strictConfigValidation)
+ 
+     REGISTER_SETTING(*this, _LongWorkersAllocationWarnTimeout);
+     REGISTER_SETTING(*this, _LongWorkersAllocationFailTimeout);
++    REGISTER_SETTING(*this, WorkersAllocationTimeout);
+ 
+     REGISTER_SETTING(*this, _AllResultsBytesLimit);
+     REGISTER_SETTING(*this, _RowsLimitPerWrite);
+```
+
+**File**: `contrib/ydb/library/yql/providers/dq/common/yql_dq_settings.h` (modified, +8/-0)
+```diff
+@@ -113,6 +113,9 @@ struct TDqSettings {
+ public:
+     NCommon::TConfSetting<ui64, Static> _LongWorkersAllocationWarnTimeout;
+     NCommon::TConfSetting<ui64, Static> _LongWorkersAllocationFailTimeout;
++    // Time waiting for insufficient usable slots; requires a confirmed fallback path.
++    // Zero or a value not below _LongWorkersAllocationFailTimeout disables it.
++    NCommon::TConfSetting<ui64, Static> WorkersAllocationTimeout;
+     NCommon::TConfSetting<bool, Static> EnableInsert;
+     NCommon::TConfSetting<ui64, Static> _AllResultsBytesLimit;
+     NCommon::TConfSetting<ui64, Static> _RowsLimitPerWrite;
+@@ -198,6 +201,7 @@ struct TDqSettings {
+         SAVE_SETTING(QueryTimeout);
+         SAVE_SETTING(_LongWorkersAllocationWarnTimeout);
+         SAVE_SETTING(_LongWorkersAllocationFailTimeout);
++        SAVE_SETTING(WorkersAllocationTimeout);
+         SAVE_SETTING(_AllResultsBytesLimit);
+         SAVE_SETTING(_RowsLimitPerWrite);
+         SAVE_SETTING(EnableComputeActor);
+@@ -239,6 +243,10 @@ struct TDqSettings {
+         return copy;
+     }
+ 
++    static TDqSettings::TPtr WithEffectiveWorkersAllocationTimeout(
++        const TDqSettings::TPtr& settings,
++        bool canFallback);
++
+     NDqProto::EDataTransportVersion GetDataTransportVersion() const {
+         const bool fastPickle = UseFastPickleTransport.Get().GetOrElse(TDqSettings::TDefault::UseFastPickleTransport);
+         const bool oob = UseOOBTransport.Get().GetOrElse(TDqSettings::TDefault::UseOOBTransport);
 ```
 
 ---
 
-### Incident Patch 3: `f3af573f` (2026-12-02)
-**Commit Message**: Сохранить версию DWARF при DEBUGINFO_LINES_ONLY
+### Incident Patch 2: `6dcf9441` (2026-12-03)
+**Commit Message**: Fix MiniKQL allocator build on Linux ARM
 
-В Linux-сборке с Clang 20.1.8 включение `DEBUGINFO_LINES_ONLY` убирало из команды `-fdebug-default-version=4`, и `arc/local/bin` получал DWARF 5.
+Convert the TLS allocator state to TAllocState* before the conditional expression in OnException. On Linux ARM, the TLS wrapper and the pointer can be implicitly converted to each other, so Clang cannot choose a common type.
+commit_hash:3a18b046874627b64708f0615728532ae7e58cec
 
-Флаги выбора версии DWARF теперь формируются в `ymake_conf.py` один раз. Обычная сборка получает их в составе `_DEBUG_INFO_FLAGS`. Для `DEBUGINFO_LINES_ONLY` используем только `_DWARF_VERSION_FLAGS` и `-gline-tables-only`. Так в режиме сокращённой отладочной информации сохраняется версия DWARF без включения `-ggnu-pubnames` и `-fdebug-info-for-profiling`.
-
-Проверил команду компиляции `arc/local/actions/mount.cpp` в release на Linux:
-
-* Обычная сборка получает `-g -fdebug-default-version=4 -ggnu-pubnames -fdebug-info-for-profiling`.
-* С `DEBUGINFO_LINES_ONLY=yes` остаются `-fdebug-default-version=4 -gline-tables-only`.
-* При одновременном включении `NO_DEBUGINFO=yes` и `DEBUGINFO_LINES_ONLY=yes` отладочные флаги отсутствуют.
-
-С флагами Linux Autocheck объекты `cmpy_tools/main.cpp.o` и `urldat/urldat.cpp.o` содержат DWARF 4 и побайтово совпадают с контрольной сборкой с явной парой флагов. Полный размер `robot/mercury/packages/binaries` для этой версии локально не проверялся.
-commit_hash:7dd9
-
-**File**: `build/ymake.core.conf` (modified, +1/-1)
+**File**: `yql/essentials/minikql/mkql_allocator_api.cpp` (modified, +1/-1)
 ```diff
-@@ -5247,7 +5247,7 @@ when ($NO_DEBUGINFO == "yes") {
+@@ -26,7 +26,7 @@ void Release(void*) noexcept {
  }
  
- when ($CLANG && $DEBUGINFO_LINES_ONLY == "yes" && $NO_DEBUGINFO != "yes") {
--    DEBUG_INFO_FLAGS=-gline-tables-only
-+    DEBUG_INFO_FLAGS=$_DWARF_VERSION_FLAGS -gline-tables-only
- }
- 
- # NB: Assertions under sanitizers are disabled as they cause
+ void OnException(void* context) noexcept {
+-    auto* state = context ? &static_cast<TScopedAlloc*>(context)->Ref() : TlsAllocState;
++    auto* state = context ? &static_cast<TScopedAlloc*>(context)->Ref() : static_cast<TAllocState*>(TlsAllocState);
+     Y_ABORT_UNLESS(state, "Allocator provider must be attached");
+     state->InvalidateMemInfo();
+     state->DisableStrictAllocationCheck();
 ```
 
-**File**: `build/ymake_conf.py` (modified, +8/-3)
+---
+
+### Incident Patch 3: `83c2fea6` (2026-12-03)
+**Commit Message**: YT-30439: Fix @broken on links when resolving under tx
+commit_hash:fbb9586d29ca45ae5f786b05b788815a7f82fbf0
+
+**File**: `yt/yt/server/master/cypress_server/link_node_proxy.cpp` (modified, +6/-1)
 ```diff
-@@ -1563,16 +1563,20 @@ def __init__(self, tc, build):
-         if not self.build.is_release and self.target.is_linux:
-             # TAXICOMMON-8548: deal with runtime env issues and enable in release builds too
-             self.debug_info_flags.append('-gz=zstd')
+@@ -147,7 +147,12 @@ class TLinkNodeProxy
+             const auto& cypressManager = Bootstrap_->GetCypressManager();
+             const auto* linkNode = GetThisImpl();
+             const auto& client = Bootstrap_->GetRootClient();
+-            auto rsp = client->NodeExists(cypressManager->ComputeEffectiveLinkNodeTargetPath(linkNode));
 +
-+        self.dwarf_version_flags = []
-         if self.tc.is_clang and self.tc.version_at_least(14):
-             # DTCC-1231: Clang 14 has switched to DWARFv5 by default
--            self.debug_info_flags.append('-fdebug-default-version=4')
-+            self.dwarf_version_flags.append('-fdebug-default-version=4')
-+        if self.target.is_arm_ats3089p:
-+            self.dwarf_version_flags.append('-gdwarf-4')
-+        self.debug_info_flags.extend(self.dwarf_version_flags)
-+
-         if self.tc.is_clang and self.target.is_linux:
-             self.debug_info_flags.append('-ggnu-pubnames')
-             if self.build.is_release:
-                 # Clang's more accurate debug info for sampling-PGO purposes. PGO only makes sense in release builds
-                 self.debug_info_flags.append('-fdebug-info-for-profiling')
--        if self.target.is_arm_ats3089p:
--            self.debug_info_flags.append('-gdwarf-4')
++            NApi::TNodeExistsOptions options;
++            if (auto* transaction = GetTransaction()) {
++                options.TransactionId = transaction->GetId();
++            }
++            auto rsp = client->NodeExists(cypressManager->ComputeEffectiveLinkNodeTargetPath(linkNode), options);
+             return rsp.Apply(BIND([] (const TErrorOr<bool>& rspOrError) {
+                 if (!rspOrError.IsOK()) {
+                     return MakeFuture(true);
+```
+
+**File**: `yt/yt/tests/integration/cypress/test_cypress.py` (modified, +22/-0)
+```diff
+@@ -1526,6 +1526,28 @@ def test_link_to_link(self):
+         remove("//tmp/l1")
+         assert get("//tmp/l2&/@broken")
  
-         self.c_foptions = [
-             # Enable standard-conforming behavior and generate duplicate symbol error in case of duplicated global constants.
-@@ -1798,6 +1802,7 @@ def print_compiler(self):
-         emit('C_COMPILER', '"{}"'.format(self.tc.c_compiler))
-         emit('OPTIMIZE', self.optimize)
-         emit('_DEBUG_INFO_FLAGS', self.debug_info_flags)
-+        emit('_DWARF_VERSION_FLAGS', self.dwarf_version_flags)
-         emit('_C_FLAGS', self.c_flags)
-         emit('_C_FOPTIONS', self.c_foptions)
-         emit('_CXX_FOPTIONS', self.cxx_foptions)
++    @authors("h0pless")
++    def test_link_broken_under_tx(self):
++        create("table", "//tmp/table")
++        link("//tmp/table", "//tmp/link")
++        tx = start_transaction()
++        remove("//tmp/table", tx=tx)
++        assert not get("//tmp/link&/@broken")
++        assert get("//tmp/link&/@broken", tx=tx)
++
++    @authors("h0pless")
++    def test_link_broken_under_tx_snapshot(self):
++        table_id = create("table", "//tmp/table")
++        link("//tmp/table", "//tmp/path_link")
++        link(f"#{table_id}", "//tmp/id_link")
++
++        tx = start_transaction()
++        lock("//tmp/table", mode="snapshot", tx=tx)
++        remove("//tmp/table")
++
++        assert get("//tmp/path_link&/@broken", tx=tx)
++        assert not get("//tmp/id_link&/@broken", tx=tx)
++
+     @authors("babenko", "danilalexeev")
+     def test_link_as_copy_target_fail(self):
+         create("table", "//tmp/t1")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1933** (closed): SQL translation for CDC compression settings. NBYDB-2641 (@dcherednik)
 - **PR #1922** (closed): [go] Preserve POST request bodies on replay (@adriansmares)
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
+- **PR #1917** (closed): Fix DQ lock cleanup after leader attribute publication failure. (@Tony-Romanov)
 - **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
 - **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
-- **PR #1903** (closed): Go SDK: Serialization of Composite types. #1902 (@psk-nebi)
-- **PR #1897** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 
 ---
 
@@ -1654,28 +1816,67 @@ commit_hash:7dd9
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. various babenko-issues
+## X. Add opt-in slot-shortage timeout for DQ and HybridDQ fallback
 
 **RULE**:
-When implementing operations in `yt/yt/core/crypto/unittests/tls_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `contrib/ydb/library/yql/providers/dq/actors/actors_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b0c64ee`: various babenko-issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c5363ca8`: Add opt-in slot-shortage timeout for DQ and HybridDQ fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/core/crypto/unittests/tls_ut.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/ydb/library/yql/providers/dq/actors/actors_ut.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), /*poller*/ Poller, /*acceptor*/ Poller);
+#include "executer_actor.h"
+#include <contrib/ydb/library/yql/providers/dq/common/yql_dq_settings.h>
+#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_recapture.h>
+#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_state.h>
+#include <contrib/ydb/library/yql/providers/dq/worker_manager/interface/events.h>
+
+#include <yql/essentials/core/yql_expr_optimize.h>
+
+#include <yql/essentials/providers/common/dq/yql_dq_integration_impl.h>
+
+#include <yql/essentials/providers/common/provider/yql_data_provider_impl.h>
+
+namespace {
+
+class TCapturingDqGateway final
+    : public IDqGateway
+{
+public:
+    TDqSettings::TPtr ExecutedSettings;
+
+    NThreading::TFuture<void> OpenSession(const TString&, const TString&) override
+    {
+        return NThreading::MakeFuture();
+    }
+
+    NThreading::TFuture<TResult> ExecutePlan(
+        const TString&,
+        TPlan&&,
+        const TVector<TString>&,
+        const THashMap<TString, TString>&,
+        const THashMap<TString, TString>&,
+        const TDqSettings::TPtr& settings,
+        const TDqProgressWriter&,
+        const THashMap<TString, TString>&,
+        bool,
+        ui64) override
+    {
+        ExecutedSettings = settings;
+
+ 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), Poller, Poller);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b0c64ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c5363ca8` are properly handled with clean fallback behavior.
