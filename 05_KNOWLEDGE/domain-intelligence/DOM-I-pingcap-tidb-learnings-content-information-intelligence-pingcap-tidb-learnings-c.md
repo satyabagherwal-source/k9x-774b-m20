@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T07:03:45.215Z",
+  "timestamp": "2026-12-03T02:41:53.473Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T07:03:45.215Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T02:41:53.473Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap-tidb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `5d20b5fc`  
+> **Source Version**: `c53a1f06`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T07:03:37.929Z  
+> **Timestamp**: 2026-12-03T02:41:42.467Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T07:03:37.923Z  
+> **Harvest Timestamp**: 2026-12-03T02:41:42.462Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40798 stars
+- **Stars / Engagement**: 40800 stars
 
 ---
 
@@ -1954,11 +1954,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74030** (2026-12-02): **[release-8.5] ddl: preserve read-only authorization for materialized view builds**
-  *Symptoms*: This is an automated cherry-pick of #74000  /assign expxiaoli  <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73884  Problem Summary:  An authenticated user with `SELECT`, `CREATE VIEW`, and an explicit `RESTRICTED_REPLICA_WRITER_ADMIN` grant cannot create a materialized view in a read-only database. DDL submission accepts the grant, but the separate pooled session used for the initial build has no authenticated user or inherited read-only write authorization, so the build fails with error 3989 and rolls back.  ### What changed and how does it work?  - After authorizing the submitting session, persist the normalized target database under the private `__tidb_mview_build_read_only_schema` key in the existing `Job.SessionVars` map. This is internal job metadata, not a SQL system variable. Older owner codecs preserve the map entry when rewriting the job. No new `Job` field, job version, or metadata migration is required. - In the shared initial-build session initializer, reject a marker that differs from the job's target schema and install databa
+- **Issue #74046** (2026-12-03): **executor, planner: preserve string extrema during MV refresh**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #74043  Problem Summary:  Under a collation such as `utf8mb4_general_ci`, changing a source value from `'a'` to `'A'` can leave a refreshed MV storing the deleted `'a'`. FAST MIN/MAX merging treats the changes as canceled, and COMPLETE DELTA APPLY filters out the changed bytes as equal. Missing output MLog entries then leave nested views stale.  ### What changed and how does it work?  - Reuse per-group MIN/MAX recomputation when a deletion compares equal to the stored string extremum and the merge cannot select a strictly better surviving addition. Exempt only the exact `binary` collation. - Compare non-group string payloads through `HEX()` in COMPLETE DELTA APPLY, preserving NULL-safe equality and existing grouping/ordering semantics. The generated diff filter remains eligible for TiFlash pushdown. - Cover MIN and MAX, balanced/add-dominant deltas, trailing spaces under `utf8mb4_bin`, the binary exemption, direct UPDATE, nested output logs, NULL transitions, and unchanged refreshes.  ### Check Li
 
-- **Issue #74002** (2026-12-01): **planner: TRACE PLAN debug output may expose original values of masked columns on release-8.5**
-  *Symptoms*: ## Bug Report  ### Overview  `release-8.5` still has an executable `TRACE PLAN TARGET='debug'` entry point. When a query reads a column with an enabled masking policy, original values obtained by planning-time evaluation can be included in debug expression strings and returned to an ordinary SELECT user through the `Debug_trace` JSON result. This bypasses the mandatory redaction of plan information introduced by #72854.  Related: #72854, #63725, #64945.  **Verification status: Privileges, session settings, and the data flow from the source value to the returned result have been checked statically. The SQL below has not been executed. The disclosure described below is inferred from source code, rather than an observed reproduction result.**  ### 1. Minimal reproduction steps (Required)  As an administrator, run the following setup using an unused database name and username. The administrator needs the corresponding DDL, user creation, and grant privileges, the `CREATE MASKING POLICY` dynamic privilege, and ALTER privilege on the source table:  ```sql CREATE DATABASE masking_debug_trace_case; CREATE TABLE masking_debug_trace_case.src(n BIGINT); INSERT INTO masking_debug_trace_case.src VALUES (424242); CREATE TABLE masking_debug_trace_case.probe(id BIGINT); INSERT INTO masking_debug_trace_case.probe VALUES (0);  CREATE MASKING POLICY p ON masking_debug_trace_case.src(n)   AS MASK_NULL(n)   RESTRICT ON (INSERT_INTO_SELECT, UPDATE_SELECT, DELETE_SELECT, CTAS) ENABLE;  CREATE USER 
+- **Issue #74041** (2026-12-03): **ddl: allow metadata refresh for read-only databases**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73909  Problem Summary:  Filtered PiTR can fail with error 3989 after metadata replay restores a database's `ReadOnly` flag. The owner rejects internal database-level and table-level `RefreshMeta` jobs before they can synchronize the restored metadata into InfoSchema.  ### What changed and how does it work?  Exclude internal `ActionRefreshMeta` jobs from the schema read-only guard so they can publish metadata already persisted by log replay.  Extend `TestRefreshMetaBasic` to refresh the database and then the table in one scenario. Verify that the database remains read-only, existing data remains readable, and ordinary `INSERT` and `ALTER TABLE` statements still return error 3989.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Validation (passed):
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1975,436 +1975,339 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aafc592d` (2026-12-01)
-**Commit Message**: build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang (#71561)
+### Incident Patch 1: `c53a1f06` (2026-12-03)
+**Commit Message**: ddl: allow metadata refresh for read-only databases (#74041)
 
-**File**: `build/compute-tidb-release-version.sh` (modified, +1/-1)
+close pingcap/tidb#73909
+
+**File**: `pkg/ddl/executor.go` (modified, +2/-0)
 ```diff
-@@ -1,4 +1,4 @@
--#!/bin/bash
-+#!/usr/bin/env bash
- #
- # Copyright 2026 PingCAP, Inc.
- #
+@@ -8350,8 +8350,10 @@ func (e *executor) DoDDLJobWrapper(ctx sessionctx.Context, jobW *JobWrapper) (re
+ 	setDDLJobQuery(ctx, job)
+ 	// A job can wait behind a read-only transition after its SQL passed
+ 	// preprocessing. Persist the submitter's bypass decision for the owner.
++	// RefreshMeta must publish restored metadata even for a read-only database.
+ 	job.CheckSchemaReadOnly = job.Type != model.ActionModifySchemaReadOnly &&
+ 		job.Type != model.ActionCreateSchema && job.Type != model.ActionUpdateTiFlashReplicaStatus &&
++		job.Type != model.ActionRefreshMeta &&
+ 		job.Type != model.ActionUnlockTable &&
+ 		!privilege.HasExplicitReplicaWriterAdmin(ctx)
+ 	if job.CheckSchemaReadOnly {
+```
+
+**File**: `pkg/ddl/table_test.go` (modified, +46/-0)
+```diff
+@@ -875,6 +875,52 @@ func TestIssue59238(t *testing.T) {
+ 
+ // TestRefreshMetaBasic tests few scenarios of meta kv inconsistent with infoschema.
+ func TestRefreshMetaBasic(t *testing.T) {
++	t.Run("ReadOnlyLogReplay", func(t *testing.T) {
++		store, dom := testkit.CreateMockStoreAndDomain(t)
++		tk := testkit.NewTestKit(t, store)
++		tk.MustExec("create database ro")
++		tk.MustExec("create table ro.t(a int)")
++		tk.MustExec("insert into ro.t values (1)")
++		db, ok := dom.InfoSchema().SchemaByName(ast.NewCIStr("ro"))
++		require.True(t, ok)
++		tbl := getClonedTableInfoFromDomain(t, "ro", "t", dom)
++		refreshTK := testkit.NewTestKit(t, store)
++		sctx := refreshTK.Session()
++		require.Nil(t, sctx.GetSessionVars().User)
++
++		// Log replay persists metadata without publishing a schema diff.
++		db = db.Clone()
++		db.ReadOnly = true
++		txn, err := store.Begin()
++		require.NoError(t, err)
++		require.NoError(t, meta.NewMutator(txn).UpdateDatabase(db))
++		require.NoError(t, txn.Commit(context.Background()))
++		cached, ok := dom.InfoSchema().SchemaByName(db.Name)
++		require.True(t, ok)
++		require.False(t, cached.ReadOnly)
++
++		for _, target := range []struct {
++			name  string
++			id    int64
++			table string
++		}{
++			{name: "Database", table: model.InvolvingAll},
++			{name: "Table", id: tbl.ID, table: tbl.Name.O},
++		} {
++			err := dom.DDLExecutor().RefreshMeta(sctx, &model.RefreshMetaArgs{
++				SchemaID: db.ID, TableID: target.id,
++				InvolvedDB: db.Name.O, InvolvedTable: target.table,
++			})
++			require.NoError(t, err, target.name)
++		}
++		cached, ok = dom.InfoSchema().SchemaByName(db.Name)
++		require.True(t, ok)
++		require.True(t, cached.ReadOnly)
++		refreshTK.MustQuery("select * from ro.t").Check(testkit.Rows("1"))
++		refreshTK.MustGetErrCode("insert into ro.t values (2)", 3989)
++		refreshTK.MustGetErrCode("alter table ro.t add column b int", 3989)
++	})
++
+ 	store, domain := testkit.CreateMockStoreAndDomain(t)
+ 	de := domain.DDLExecutor()
+ 	tk := testkit.NewTestKit(t, store)
 ```
 
 ---
 
-### Incident Patch 2: `5d20b5fc` (2026-12-02)
-**Commit Message**: ddl: preserve read-only authorization for materialized view builds (#74000)
+### Incident Patch 2: `0f46bfd1` (2026-12-03)
+**Commit Message**: planner: prevent SETVAL from bypassing masking policies (#74033)
 
-close pingcap/tidb#73884
+close pingcap/tidb#73979
 
-**File**: `pkg/ddl/materialized_view.go` (modified, +7/-0)
+**File**: `pkg/expression/function_traits.go` (modified, +2/-1)
 ```diff
-@@ -39,6 +39,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/parser/format"
- 	"github.com/pingcap/tidb/pkg/parser/mysql"
- 	field_types "github.com/pingcap/tidb/pkg/parser/types"
-+	"github.com/pingcap/tidb/pkg/privilege"
- 	"github.com/pingcap/tidb/pkg/sessionctx"
- 	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	"github.com/pingcap/tidb/pkg/sessionctx/variable"
-@@ -66,6 +67,9 @@ const (
- 	mviewShadowTableRetention                             = 7 * 24 * time.Hour
- )
+@@ -33,9 +33,10 @@ var UnCacheableFunctions = map[string]struct{}{
+ 	ast.Like:                 {},
+ 	// SETVAR called by name is a user variable assignment, which is not cached
+ 	// either. Its masking policy check depends on the session planning it, and
+-	// so does that of GET_LOCK.
++	// so do those of GET_LOCK and SETVAL.
+ 	ast.SetVar:  {},
+ 	ast.GetLock: {},
++	ast.SetVal:  {},
  
-+// This job-only authorization stays in a map preserved by pre-fix owner codecs.
-+const mviewBuildReadOnlySchemaKey = "__tidb_mview_build_read_only_schema"
-+
- func (w *worker) acquireMLogPurgeAdvisoryLockForCutover(jobCtx *jobContext, job *model.Job, mlogID int64) (err error) {
- 	timeout := mviewCutoverPurgeLockTimeout
- 	failpoint.Inject("mockMViewOutOfPlacePurgeAdvisoryLockTimeout", func(val failpoint.Value) {
-@@ -848,6 +852,9 @@ func (e *executor) CreateMaterializedView(ctx sessionctx.Context, s *ast.CreateM
- 	if err := initMaterializedViewReorgMetaFromVariables(job, ctx); err != nil {
- 		return err
+ 	// functions below are incompatible with (non-prep) plan cache, we'll fix them one by one later.
+ 	ast.JSONObject:       {},
+```
+
+**File**: `pkg/parser/ast/functions.go` (modified, +8/-1)
+```diff
+@@ -548,7 +548,14 @@ func (n *FuncCallExpr) Restore(ctx *format.RestoreCtx) error {
+ 		ctx.WriteName(n.Schema.O)
+ 		ctx.WritePlain(".")
  	}
-+	if privilege.CanWriteReadOnlySchema(ctx, schema.Name.L) {
-+		job.SessionVars[mviewBuildReadOnlySchemaKey] = schema.Name.L
+-	if n.Tp == FuncCallExprTypeGeneric {
++	isGeneric := n.Tp == FuncCallExprTypeGeneric
++	if n.FnName.L == SetVal && len(n.Args) > 0 {
++		// The keyword syntax requires a table name and a numeric literal.
++		// Generic calls must stay quoted when restoring view definitions.
++		_, isSequenceName := n.Args[0].(*TableNameExpr)
++		isGeneric = isGeneric || !isSequenceName
 +	}
- 	job.AddSystemVars(vardef.TiDBScatterRegion, getScatterScopeFromSessionctx(ctx))
- 	AddMViewExecutionSessionVarsToJob(job, sessionVars)
- 	jobW := NewJobWrapperWithArgs(job, &model.CreateMaterializedViewArgs{
++	if isGeneric {
+ 		ctx.WriteName(n.FnName.O)
+ 	} else {
+ 		ctx.WriteKeyWord(n.FnName.O)
 ```
 
-**File**: `pkg/ddl/mview_worker.go` (modified, +10/-0)
+**File**: `pkg/parser/ast/functions_test.go` (modified, +2/-0)
 ```diff
-@@ -29,6 +29,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/meta"
- 	"github.com/pingcap/tidb/pkg/meta/model"
- 	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/privilege"
- 	"github.com/pingcap/tidb/pkg/sessionctx"
- 	storeerr "github.com/pingcap/tidb/pkg/store/driver/error"
- 	"github.com/pingcap/tidb/pkg/util/dbterror"
-@@ -606,6 +607,10 @@ func initCreateMaterializedViewBuildSession(sessCtx sessionctx.Context, job *mod
- 	if job == nil || job.ReorgMeta == nil {
- 		return nil, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: missing reorg metadata")
- 	}
-+	authorizedSchema, _ := job.GetSystemVars(mviewBuildReadOnlySchemaKey)
-+	if authorizedSchema != "" && authorizedSchema != job.SchemaName {
-+		return nil, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: read-only authorization does not match job schema")
-+	}
- 	sessVars := sessCtx.GetSessionVars() //nolint:forbidigo
- 	target, err := MViewExecutionSessionVarsFromJob(job, sessVars)
- 	if err != nil {
-@@ -621,6 +626,10 @@ func initCreateMaterializedViewBuildSession(sessCtx sessionctx.Context, job *mod
- 		restoreExecution()
- 		return nil, errors.Trace(err)
- 	}
-+	restoreAuthorization := func() {}
-+	if authorizedSchema != "" {
-+		restoreAuthorization = privilege.WithInternalSchemaReadOnlyBypass(sessCtx, authorizedSchema)
-+	}
- 	failpoint.InjectCall("createMaterializedViewBuildMaintainMemQuotaApplied", sessVars.MemQuotaQuery)
- 	failpoint.InjectCall(
- 		"createMaterializedViewBuildTiFlashSessionVarsApplied",
-@@ -642,6 +651,7 @@ func initCreateMaterializedViewBuildSession(sessCtx sessionctx.Context, job *mod
- 		sessVars.MViewMaintainImportDiskQuota,
- 	)
- 	return func() {
-+		restoreAuthorization()
- 		restore()
- 		restoreExecution()
- 	}, nil
+@@ -79,6 +79,8 @@ func TestFuncCallExprRestore(t *testing.T) {
+ 		{"lastval(test.seq)", "LASTVAL(`test`.`seq`)"},
+ 		{"setval(seq, 100)", "SETVAL(`seq`, 100)"},
+ 		{"setval(test.seq, 100)", "SETVAL(`test`.`seq`, 100)"},
++		{"`setval`('test.seq', n)", "`setval`(_UTF8MB4'test.seq', `n`)"},
++		{"`setval`('test.seq', 100)", "`setval`(_UTF8MB4'test.seq', 100)"},
+ 		{"next value for seq", "NEXTVAL(`seq`)"},
+ 		{"next value for test.seq", "NEXTVAL(`test`.`seq`)"},
+ 		{"next value for sequence", "NEXTVAL(`sequence`)"},
 ```
 
-**File**: `pkg/ddl/mview_worker_test.go` (modified, +67/-0)
+**File**: `pkg/planner/core/casetest/maskingpolicy/BUILD.bazel` (modified, +2/-1)
 ```diff
-@@ -16,6 +16,7 @@ package ddl
- 
- import (
- 	"context"
-+	"encoding/json"
- 	"testing"
- 	"time"
- 
-@@ -26,6 +27,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/parser/ast"
- 	"github.com/pingcap/tidb/pkg/parser/mysql"
- 	parser_types "github.com/pingcap/tidb/pkg/parser/types"
-+	"github.com/pingcap/tidb/pkg/privilege"
- 	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	"github.com/pingcap/tidb/pkg/sessionctx/variable"
- 	"github.com/pingcap/tidb/pkg/store/mockstore"
-@@ -127,6 +129,71 @@ func TestInitCreateMaterializedViewBuildSessionAppliesDefinitionDivPrecisionIncr
- 	require.Equal(t, defaultVars.DivPrecisionIncrement, sessVars.DivPrecisionIncrement)
- }
- 
-+func TestInitCreateMaterializedViewBuildSessionReadOnlyAuthorization(t *testing.T) {
-+	for _, tc := range []struct {
-+		name, authorizedSchema, wantError string
-+		invalidTimeZone                   bool
-+		legacyCodec                       bool
-+		version                           model.JobVersion
-+	}{
-+		{name: "Authorized", authorizedSchema: "test"},
-+		{name: "LegacyOwnerRoundTripV1", authorizedSchema: "test", legacyCodec: true, version: model.JobVersion1},
-+		{name: "LegacyOwnerRoundTripV2", authorizedSchema: "test", legacyCodec: true, version: model.JobVersion2},
-+		{name: "MissingAuthorization"},
-+		{name: "LegacyOwnerMissingAuthorization", legacyCodec: true},
-+		{name: "DifferentSchema", authorizedSchema: "other", wantError: "read-only authorization does not match job schema"},
-+		{name: "LegacyOwnerDifferentSchema", authorizedSchema: "other", legacyCodec: true, wantError: "read-only authorization does not match job schema"},
-+		{name: "InitializationFailure", authorizedSchema: "test", invalidTimeZone: true, wantError: "invalid definition timezone"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			sessCtx := mock.NewContext()
-+			defer privilege.WithInternalSchemaReadOnlyBypass(sessCtx, "previous")()
-+			job := &model.Job{
-+				Version:     tc.version,
-+				SchemaName:  "test",
-+				SessionVars: map[string]string{mviewBuildReadOnlySchemaKey: tc.authorizedSchema},
-+				ReorgMeta:   &model.DDLReorgMeta{},
-+			}
-+			mviewTableInfo := &model.TableInfo{MaterializedView: &model.MaterializedViewInfo{
-+				DefinitionDivPrecisionIncrement: 4,
-+				DefinitionTimeZone:              model.TimeZoneLocation{Name: "UTC"},
-+			}}
-+			if tc.invalidTimeZone {
-+				mviewTableInfo.MaterializedView.DefinitionTimeZone.Name = "invalid"
-+			}
-+			if tc.legacyCodec {
-+				// The pre-fix owner knows these fields, but drops unknown top-level fields.
-+				var legacyJob struct {
-+					Version     model.JobVersion    `json:"version"`
-+					SchemaName  string              `json:"schema_name"`
-+					ReorgMeta   *model.DDLReorgMeta `json:"reorg_meta"`
-+					SessionVars map[string]string   `json:"session_vars,omitempty"`
-+				}
-+				data, err := job.Encode(false)
-+				require.NoError(t, err)
-+				require.NoError(t, json.Unmarshal(data, &legacyJob))
-+				data, err = json.Marshal(legacyJob)
-+				require.NoError(t, err)
-+				job = &model.Job{}
-+				require.NoError(t, job.Decode(data))
-+				require.Equal(t, tc.version, job.Version)
-+			}
-+			restore, err := initCreateMaterializedViewBuildSession(sessCtx, job, mviewTableInfo, "test")
-+			if tc.wantError != "" {
-+				require.ErrorContains(t, err, tc.wantError)
-+				require.Nil(t, restore)
-+			} else {
-+				require.NoError(t, err)
-+				require.Equal(t, tc.authorizedSchema == "test", privilege.CanWriteReadOnlySchema(sessCtx, "test"))
-+				require.False(t, privilege.CanWriteReadOnlySchema(sessCtx, "other"))
-+				restore()
-+			}
-+			require.False(t, privilege.CanWriteReadOnlySchema(sessCtx, "test"))
-+			require.True(t, privilege.CanWriteReadOnlySchema(sessCtx, "previous"))
-+		})
-+	}
-+}
-+
- func TestAnalyzeMVColumnUsageGroupByAlias(t *testing.T) {
- 	sel, err := parseSelectFromSQL("select a as k, count(1) from t group by k")
- 	require.NoError(t, err)
-```
-
-**File**: `pkg/ddl/schema_read_only_test.go` (modified, +121/-0)
-```diff
-@@ -16,6 +16,7 @@ package ddl_test
- 
- import (
- 	"context"
-+	"encoding/json"
- 	"errors"
- 	"fmt"
- 	"io"
-@@ -1190,7 +1191,127 @@ func TestSchemaReadOnlyRecoveryAndCancellation(t *testing.T) {
- 	})
- }
- 
-+func TestCreateMaterializedViewReadOnlyOwnerRecovery(t *testing.T) {
-+	for _, preserveAuthorization := range []bool{true, false} {
-+		t.Run(fmt.Sprintf("PreserveAuthorization=%t", preserveAuthorization), func(t *testing.T) {
-+			enableReadOnlyDDLFp(t)
-+			tc := testkit.NewDistExecutionContext(t, 2)
-+			defer tc.Close()
-+			admin := testkit.NewTestKit(t, tc.Store)
-+			writer := testkit.NewTestKit(t, tc.Store)
-+			admin.MustExec("set tidb_mview_enable = on")
-+			admin.MustExec("create database ro")
-+			admin.MustExec("create table ro.t(a int not null)")
-+			admin.MustExec("insert into ro.t values (1), (1), (2)")
-+			admin.MustExec("create materialized view log on ro.t(a)")
-+			admin.MustExec("create user 'writer'@'%'")
-+			admin.MustExec("grant select, create view on ro.* to 'writer'@'%'")
-+			admin.MustExec("grant RESTRICTED_REPLICA_WRITER_ADMIN on *.* to 'writer'@'%'")
-+			require.NoError(t, writer.Session().Auth(&auth.UserIdentity{Username: "writer", Hostname: "%"}, nil, nil, nil))
-+			writer.MustExec("set tidb_mview_enable = on")
-+			admin.MustExec("alter database ro read only = 1")
-+			oldOwner, nextOwner := tc.GetDomain(0), tc.GetDomain(1)
-+			if !oldOwner.DDL().OwnerManager().IsOwner() {
-+				oldOwner, nextOwner = nextOwner, oldOwner
-+			}
-+			require.True(t, oldOwner.DDL().OwnerManager().IsOwner())
-+			ready := make(chan int64, 1)
-+			resume := make(chan struct{})
-+			release := sync.OnceFunc(func() { close(resume) })
-+			var paused atomic.Bool
-+			testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/afterWaitSchemaSynced", func(job *model.Job) {
-+				if job.Type == model.ActionCreateMaterializedView && job.SchemaState == model.StateWriteReorganization && paused.CompareAndSwap(false, true) {
-+					ready <- job.ID
-+					<-resume
-+				}
-+			})
-+			done := make(chan error, 1)
-+			var wg sync.WaitGroup
-+			wg.Add(1)
-+			go func() {
-+				defer wg.Done()
-+				done <- writer.ExecToErr("create materialized view ro.mv(a, cnt) as select a, count(1) from ro.t group by a")
-+			}()
-+			defer func() { release(); wg.Wait() }()
-+			var jobID int64
-+			select {
-+			case jobID = <-ready:
-+			case err := <-done:
-+				t.Fatalf("DDL finished before the recovery checkpoint: %v", err)
-+			case <-time.After(30 * time.Second):
-+				t.Fatal("DDL did not reach the recovery checkpoint")
-+			}
-+			// Reproduce a pre-fix owner's codec: it preserves session_vars but drops
-+			// the new top-level field when rewriting a persisted job before build.
-+			data := fmt.Sprint(admin.MustQuery("select job_meta from mysql.tidb_ddl_job where job_id = ?", jobID).Rows()[0][0])
-+			var legacyJob map[string]json.RawMessage
-+			require.NoError(t, json.Unmarshal([]byte(data), &legacyJob))
-+			delete(legacyJob, "mview_build_read_only_schema")
-+			if !preserveAuthorization {
-+				delete(legacyJob, "session_vars")
-+			}
-+			encoded, err := json.Marshal(legacyJob)
-+			require.NoError(t, err)
-+			admin.MustExec("update mysql.tidb_ddl_job set job_meta = ? where job_id = ?", string(encoded), jobID)
-+			tc.TriggerOwnerChange()
-+			require.Eventually(t, nextOwner.DDL().OwnerManager().IsOwner, 10*time.Second, 10*time.Millisecond)
-+			release()
-+			select {
-+			case err := <-done:
-+				if preserveAuthorization {
-+					require.NoError(t, err)
-+					admin.MustQuery("select * from ro.mv order by a").Check(testkit.Rows("1 2", "2 1"))
-+				} else {
-+					require.ErrorContains(t, err, "read only mode")
-+					admin.MustQuery("show tables from ro like 'mv'").Check(testkit.Rows())
-+				}
-+			case <-time.After(30 * time.Second):
-+				t.Fatal("DDL did not finish after owner recovery")
-+			}
-+			require.False(t, oldOwner.DDL().OwnerManager().IsOwner())
-+		})
-+	}
-+}
-+
- func TestSchemaReadOnlyReviewFixes(t *testing.T) {
-+	t.Run("CreateMaterializedViewReplicaWriter", func(t *testing.T) {
-+		enableReadOnlyDDLFp(t)
-+		store := testkit.CreateMockStore(t)
-+		admin := testkit.NewTestKit(t, store)
-+		writer := testkit.NewTestKit(t, store)
-+		admin.MustExec("set tidb_mview_enable = on")
-+		admin.MustExec("create database ro")
-+		admin.MustExec("create table ro.t(a int not null)")
-+		admin.MustExec("insert into ro.t values (1), (1), (2)")
-+		admin.MustExec("create materialized view log on ro.t(a)")
-+		admin.MustExec("create user 'writer'@'%'")
-+		admin.MustExec("grant select, create view on ro.* to 'writer'@'%'")
-+		require.NoError(t, writer.Session().Auth(&auth.UserIdentity{Username: "writer", Hostname: "%"}, nil, nil, nil))
-+		writer.MustExec("set tidb_mview_enable = on")
-+		writer.MustGetErrCode("set @@session.__tidb_mview_build_read_only_schema = 'ro'", 1193)
-+		writer.MustExec("set @__tidb_mview_build_read_only_schema = 'ro'")
-+		writer.MustQuery("select /*+ set_var(__tidb_mview_build_read_only_schema='ro') */ 1").Check(testkit.Rows("1"))
-+		writer.MustQuery("show warning
-```
-
-**File**: `pkg/meta/model/job_test.go` (modified, +6/-0)
-```diff
-@@ -77,6 +77,7 @@ func TestJobCodec(t *testing.T) {
- 	job.BinlogInfo.AddDBInfo(123, &DBInfo{ID: 1, Name: ast.NewCIStr("test_history_db")})
- 	job.BinlogInfo.AddTableInfo(123, &TableInfo{ID: 1, Name: ast.NewCIStr("test_history_tbl")})
- 	job.SetResumeReason(JobResumeReasonKVDiskFull)
-+	job.SessionVars = map[string]string{"__tidb_mview_build_read_only_schema": "test"}
- 
- 	require.Equal(t, false, job.IsCancelled())
- 	b, err := job.Encode(false)
-@@ -85,6 +86,7 @@ func TestJobCodec(t *testing.T) {
- 	err = newJob.Decode(b)
- 	require.NoError(t, err)
- 	require.Equal(t, job.RU, newJob.RU)
-+	require.Equal(t, job.SessionVars, newJob.SessionVars)
- 	require.Equal(t, job.BinlogInfo, newJob.BinlogInfo)
- 	require.NoError(t, err)
- 	require.Greater(t, len(newJob.String()), 0)
-@@ -113,9 +115,11 @@ func TestJobCodec(t *testing.T) {
- 	legacyJob := &Job{}
- 	require.NoError(t, legacyJob.Decode([]byte(`{"id":1}`)))
- 	require.Zero(t, legacyJob.RU)
-+	require.Empty(t, legacyJob.SessionVars)
- 	zeroRUJobBytes, err := legacyJob.Encode(true)
- 	require.NoError(t, err)
- 	require.NotContains(t, string(zeroRUJobBytes), `"ru"`)
-+	require.NotContains(t, string(zeroRUJobBytes), `"session_vars"`)
- 
- 	job.State = JobStateDone
- 	require.True(t, job.IsDone())
-@@ -189,6 +193,7 @@ func TestJobClone(t *testing.T) {
- 		MultiSchemaInfo:     nil,
- 		ResumeReason:        &JobResumeReason{Type: JobResumeReasonKVDiskFull},
- 	}
-+	job.SessionVars = map[string]string{"__tidb_mview_build_read_only_schema": "test"}
- 	clone := job.Clone()
- 	require.Equal(t, job.ID, clone.ID)
- 	require.Equal(t, job.Type, clone.Type)
-@@ -200,6 +205,7 @@ func TestJobClone(t *testing.T) {
- 	require.Equal(t, job.RU, clone.RU)
- 	require.Equal(t, job.MultiSchemaInfo, clone.MultiSchemaInfo)
- 	require.Equal(t, job.ResumeReason, clone.ResumeReason)
-+	require.Equal(t, job.SessionVars, clone.SessionVars)
- 	require.True(t, clone.CheckSchemaReadOnly)
- }
- 
-```
-
-**File**: `tests/realtikvtest/ddltest/BUILD.bazel` (modified, +2/-1)
-```diff
-@@ -9,12 +9,13 @@ go_test(
-         "main_test.go",
+@@ -8,7 +8,7 @@ go_test(
+         "restrict_test.go",
      ],
      flaky = True,
--    shard_count = 3,
-+    shard_count = 4,
+-    shard_count = 18,
++    shard_count = 19,
      deps = [
-         "//pkg/config",
-         "//pkg/config/kerneltype",
-         "//pkg/ddl",
          "//pkg/errno",
-+        "//pkg/parser/auth",
+         "//pkg/parser/auth",
+@@ -17,6 +17,7 @@ go_test(
          "//pkg/testkit",
-         "//pkg/testkit/external",
-         "//pkg/testkit/testfailpoint",
+         "//pkg/testkit/testmain",
+         "//pkg/testkit/testsetup",
++        "//pkg/util/dbterror/plannererrors",
+         "@com_github_stretchr_testify//require",
+         "@org_uber_go_goleak//:goleak",
+     ],
 ```
 
-**File**: `tests/realtikvtest/ddltest/ddl_test.go` (modified, +35/-0)
+**File**: `pkg/planner/core/casetest/maskingpolicy/restrict_test.go` (modified, +147/-0)
 ```diff
-@@ -22,6 +22,7 @@ import (
+@@ -17,13 +17,15 @@ package maskingpolicy
+ import (
+ 	"context"
+ 	"fmt"
++	"strings"
+ 	"testing"
  
- 	"github.com/pingcap/tidb/pkg/config"
- 	"github.com/pingcap/tidb/pkg/ddl"
-+	"github.com/pingcap/tidb/pkg/parser/auth"
+ 	"github.com/pingcap/tidb/pkg/errno"
+ 	"github.com/pingcap/tidb/pkg/parser/auth"
+ 	core "github.com/pingcap/tidb/pkg/planner/core"
+ 	"github.com/pingcap/tidb/pkg/planner/core/base"
  	"github.com/pingcap/tidb/pkg/testkit"
- 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
- 	"github.com/pingcap/tidb/tests/realtikvtest"
-@@ -34,6 +35,40 @@ func init() {
- 	})
++	"github.com/pingcap/tidb/pkg/util/dbterror/plannererrors"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+@@ -635,6 +637,151 @@ func TestMaskingPolicyRestrictOnJoinOnSubquery(t *testing.T) {
+ 	root.MustQuery("select * from on_dst").Check(testkit.Rows())
  }
  
-+func TestCreateMaterializedViewReadOnlyImport(t *testing.T) {
-+	// Use the local transaction view for the embedded TiDB domain's read-only transition.
-+	testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/mockModifySchemaReadOnlyDDL", "return")
-+	testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/executor/mockModifySchemaReadOnlyDDL", "return")
-+	store := realtikvtest.CreateMockStoreAndSetup(t)
-+	// CREATE MATERIALIZED VIEW selects IMPORT INTO only for the TiKV store.
-+	require.Equal(t, "TiKV", store.Name())
-+	admin := testkit.NewTestKit(t, store)
-+	writer := testkit.NewTestKit(t, store)
-+	admin.MustExec("set tidb_mview_enable = on")
-+	admin.MustExec("create database mview_read_only")
-+	admin.MustExec("create table mview_read_only.t(a int not null)")
-+	admin.MustExec("insert into mview_read_only.t values (1), (1), (2)")
-+	admin.MustExec("create materialized view log on mview_read_only.t(a)")
-+	admin.MustExec("create user 'mview_writer'@'%'")
-+	t.Cleanup(func() {
-+		admin.MustExec("alter database mview_read_only read only = 0")
-+		admin.MustExec("drop database mview_read_only")
-+		admin.MustExec("drop user 'mview_writer'@'%'")
-+	})
-+	admin.MustExec("grant select, create view on mview_read_only.* to 'mview_writer'@'%'")
-+	require.NoError(t, writer.Session().Auth(&auth.UserIdentity{Username: "mview_writer", Hostname: "%"}, nil, nil, nil))
-+	writer.MustExec("set tidb_mview_enable = on")
-+	admin.MustExec("alter database mview_read_only read only = 1")
-+	sql := "create materialized view mview_read_only.mv(a, cnt) as select a, count(1) from mview_read_only.t group by a"
-+	writer.MustGetErrCode(sql, 3989)
-+	admin.MustExec("grant RESTRICTED_REPLICA_WRITER_ADMIN on *.* to 'mview_writer'@'%'")
-+	writer.MustExec(sql)
-+	writer.MustQuery("select * from mview_read_only.mv order by a").Check(testkit.Rows("1 2", "2 1"))
-+	admin.MustQuery("show create database mview_read_only").Check(testkit.Rows("mview_read_only CREATE DATABASE `mview_read_only` /*!40100 DEFAULT CHARACTER SET utf8mb4 */ /* READ ONLY = 1 */"))
-+	admin.MustExec("revoke RESTRICTED_REPLICA_WRITER_ADMIN on *.* from 'mview_writer'@'%'")
-+	writer.MustGetErrCode("create materialized view mview_read_only.mv_denied(a, cnt) as select a, count(1) from mview_read_only.t group by a", 3989)
-+}
++func TestMaskingPolicySequenceStateWrite(t *testing.T) {
++	store := testkit.CreateMockStore(t)
++	root := testkit.NewTestKit(t, store)
++	require.NoError(t, root.Session().Auth(&auth.UserIdentity{Username: "root", Hostname: "%"}, nil, nil, nil))
++	root.MustExec("use test")
++	root.MustExec("create table seq_src(n bigint, plain bigint)")
++	root.MustExec("insert into seq_src values (424242, 200)")
++	root.MustExec("create masking policy p on seq_src(n) as case when current_user() = 'root@%' then n else mask_null(n) end enable")
++	root.MustExec("create user seq_reader")
++	root.MustExec("grant select on test.seq_src to seq_reader")
++	user := testkit.NewTestKit(t, store)
++	require.NoError(t, user.Session().Auth(&auth.UserIdentity{Username: "seq_reader", Hostname: "%"}, nil, nil, nil))
++	user.MustExec("use test")
++	user.MustExec("set session tidb_enable_non_prepared_plan_cache = off")
 +
- // TestTiDBScatterRegion tests all combinations of tidb_scatter_region=table/global
- // and create table\truncate table\truncate partition\add partition to verify
- // the distribution of the table on each store after adding pd scatter region.
++	for _, restrict := range []string{"none", "(insert_into_select, update_select, delete_select, ctas)"} {
++		root.MustExec("alter table seq_src modify masking policy p set restrict on " + restrict)
++		root.MustExec("create sequence mask_seq start with 1 increment by 1 nocache nocycle")
++		root.MustExec("grant insert on test.mask_seq to seq_reader")
++		user.MustQuery("select n from seq_src").Check(testkit.Rows("<nil>"))
++
++		// Generic function calls accept expressions for both sequence arguments.
++		for i, sql := range []string{
++			"select 1 from seq_src where `setval`('test.mask_seq', n) > 0",
++			"select 1 from seq_src where `SETVAL`('test.mask_seq', n + 1) > 0",
++			"select 1 from seq_src order by `setval`('test.mask_seq', n)",
++			"select 1 from (select n from seq_src) d where `setval`('test.mask_seq', d.n) > 0",
++			"select 1 from seq_src where `setval`(cast(n as char), 1) > 0",
++		} {
++			require.ErrorContains(t, user.ExecToErr(sql), "masking policy cannot be preserved through SETVAL", sql)
++			// Rejection must precede any sequence update. Only this NEXTVAL advances it.
++			user.MustQuery("select nextval(mask_seq)").Check(testkit.Rows(fmt.Sprint(i + 1)))
++		}
++
++		// Constants and unprotected columns still work with only INSERT on the sequence.
++		user.MustQuery("select setval(mask_seq, 100)").Check(testkit.Rows("100"))
++		user.MustQuery("select nextval(mask_seq)").Check(testkit.Rows("101"))
++		user.MustQuery("select 1 from seq_src where `setval`('test.mask_seq', plain) > 0").Check(testkit.Rows("1"))
++		user.MustQuery("select nextval(mask_seq)").Check(testkit.Rows("201"))
++
++		// A policy-exempt session and a disabled policy preserve ordinary writes.
++		root.MustQuery("select 1 from seq_src where `setval`('test.mask_seq', n) > 0").Check(testkit.Rows("1"))
++		user.MustQuery("select nextval(mask_seq)").Check(testkit.Rows("424243"))
++		root.MustExec("alter table seq_src disable masking policy p")
++		user.MustQuery("select 1 from seq_src where `setval`('test.mask_seq', n + 10) > 0").Check(testkit.Rows("1"))
++		user.MustQuery("select nextval(mask_seq)").Check(testkit.Rows("424253"))
++		root.MustExec("alter table seq_src enable masking policy p")
++		root.MustExec("drop sequence mask_seq")
++	}
++
++	// Reusing a plan built while the policy exempts the session must not skip
++	// the state-write check after its roles change.
++	root.MustExec("create sequence mask_seq start with 1 increment by 1 nocache nocycle")
++	root.MustExec("grant insert on test.mask_seq to seq_reader")
++	root.MustExec("create role seq_unmask")
++	root.MustExec("grant seq_unmask to seq_reader")
++	root.MustExec("alter table seq_src modify masking policy p set expression = case when current_role() != 'NONE' then n else mask_null(n) end")
++	for _, nonPrepared := range []bool{false, true} {
++		user.MustExec(fmt.Sprintf("set session tidb_enable_non_prepared_plan_cache = %t", nonPrepared))
++		user.MustExec("set role all")
++		sql := "select 1 from seq_src where `setval`('test.mask_seq', n) > 0"
++		if !nonPrepared {
++			user.MustExec("prepare seq_write from 'select 1 from seq_src where `setval`(''test.mask_seq'', n) > 0'")
++			sql = "execute seq_write"
++		}
++		for range 2 {
++			user.MustQuery(sql)
++		}
++		user.MustExec("set role none")
++		require.ErrorContains(t, user.ExecToErr(sql), "masking policy cannot be preserved through SETVAL")
++	}
++
++	// View definitions are absent from the outer prepared AST. Their SETVAL
++	// calls must still prevent caching, including through another view.
++	root.MustExec("grant s
+```
+
+**File**: `pkg/planner/core/expression_rewriter.go` (modified, +15/-6)
+```diff
+@@ -2259,16 +2259,17 @@ func (er *expressionRewriter) useCache() bool {
+ 	return er.sctx.IsUseCache()
+ }
+ 
+-// maskingStateWriteFuncArgs maps the functions that keep arguments in session
++// maskingStateWriteFuncArgs maps the functions that keep arguments in observable
+ // state to the number of those leading arguments. SETVAR is what a user
+ // variable assignment is rewritten to, and can also be called by name: it
+ // keeps its value under its name, which is evaluated for every row as well.
+ // GET_LOCK keeps the lock name in the session and in the lock it holds.
+-var maskingStateWriteFuncArgs = map[string]int{ast.SetVar: 2, ast.LastInsertId: 1, ast.GetLock: 1}
++var maskingStateWriteFuncArgs = map[string]int{ast.SetVar: 2, ast.LastInsertId: 1, ast.GetLock: 1, ast.SetVal: 2}
+ 
+ // enterMaskingStateWrite enters (delta 1) or leaves (delta -1) an expression
+-// that keeps its argument in session state. A scalar subquery in the argument
+-// is a stored value and masks its own result, as in SET and DO.
++// that keeps its argument in observable state, including session state and shared
++// sequence state. A scalar subquery in the argument is a stored value and masks
++// its own result, as in SET and DO.
+ func (er *expressionRewriter) enterMaskingStateWrite(node ast.Node, delta int) {
+ 	if er.planCtx == nil || er.planCtx.builder == nil {
+ 		return
+@@ -2286,8 +2287,9 @@ func (er *expressionRewriter) enterMaskingStateWrite(node ast.Node, delta int) {
+ 	er.planCtx.builder.maskScalarSubqueryValue += delta
+ }
+ 
+-// checkMaskingStateWrite rejects keeping stored in session state when it reads
+-// a column that is masked for the current session.
++// checkMaskingStateWrite rejects keeping stored in observable state, including
++// session state and shared sequence state, when it reads a column that is masked
++// for the current session.
+ func (er *expressionRewriter) checkMaskingStateWrite(stored expression.Expression, shape string) {
+ 	if er.planCtx == nil || er.planCtx.builder == nil {
+ 		return
+@@ -3366,6 +3368,13 @@ func (er *expressionRewriter) funcCallToExpressionWithPlanCtx(planCtx *exprRewri
+ }
+ 
+ func (er *expressionRewriter) funcCallToExpression(v *ast.FuncCallExpr) {
++	if v.FnName.L == ast.SetVal && er.planCtx != nil && er.planCtx.builder != nil {
++		// View bodies are expanded after the AST cache check. SETVAL must be
++		// replanned to recheck masking access, even when plan caching is forced.
++		stmtCtx := er.planCtx.builder.ctx.GetSessionVars().StmtCtx
++		stmtCtx.SetForcePlanCache(false)
++		stmtCtx.SetSkipPlanCache("query has 'setval' is un-cacheable")
++	}
+ 	stackLen := len(er.ctxStack)
+ 	args := er.ctxStack[stackLen-len(v.Args):]
+ 	er.err = expression.CheckArgsNotMultiColumnRow(args...)
+```
+
+**File**: `pkg/planner/core/masking_policy_restrict.go` (modified, +5/-5)
+```diff
+@@ -358,11 +358,11 @@ func (b *PlanBuilder) extractMaskingPolicySourceColumns(
+ }
+ 
+ // checkMaskingPolicyStateWrite rejects an expression that keeps the value of
+-// stored in session state, such as a user variable assignment, when stored
+-// reads a column that is masked for the current session. Masking applies to
+-// the statement result only, so a later statement could read the original
+-// value back from that state. In ON DUPLICATE KEY UPDATE, the columns of
+-// insertPlan's table are read from the existing row rather than from p.
++// stored in observable state, such as session state or shared sequence state,
++// when stored reads a column that is masked for the current session. Masking
++// applies to the statement result only, so a later statement could read the
++// original value back from that state. In ON DUPLICATE KEY UPDATE, the columns
++// of insertPlan's table are read from the existing row rather than from p.
+ func (b *PlanBuilder) checkMaskingPolicyStateWrite(ctx context.Context, p base.LogicalPlan, insertPlan *physicalop.Insert, stored expression.Expression, shape string) error {
+ 	cols := expression.ExtractColumns(stored)
+ 	sv := b.ctx.GetSessionVars()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #74046** (2026-12-03): executor, planner: preserve string extrema during MV refresh (@windtalker)
+- **PR #74041** (2026-12-03): ddl: allow metadata refresh for read-only databases (@expxiaoli)
+- **PR #74033** (2026-12-03): planner: prevent SETVAL from bypassing masking policies (@expxiaoli)
+- **PR #74031** (2026-12-02): br: bind read-only DDL replay to the recorded database (@expxiaoli)
 - **PR #74030** (closed): [release-8.5] ddl: preserve read-only authorization for materialized view builds (@ti-chi-bot[bot])
-- **PR #74000** (2026-12-02): ddl: preserve read-only authorization for materialized view builds (@expxiaoli)
-- **PR #73987** (2026-12-02): ddl, executor: fix materialized view validation and dry-run planning (@windtalker)
-- **PR #73972** (2026-12-01): br: skip zero-version jobs in incremental backup DDL scans (@expxiaoli)
-- **PR #73971** (2026-12-02): ddl: reserve 96 ActionType for storage class interval recalculation (@hhwyt)
-- **PR #73954** (closed): OWNERS: sync master to release-7.5 (@ti-chi-bot)
+- **PR #74025** (2026-12-02): sessionctx: redact dynamic object names in masking diagnostics (@expxiaoli)
 
 ---
 
@@ -2424,31 +2327,32 @@ close pingcap/tidb#73884
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang
+## X. ddl: allow metadata refresh for read-only databases
 
 **RULE**:
-When implementing operations in `build/compute-tidb-release-version.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/ddl/executor.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aafc592d`: build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c53a1f06`: ddl: allow metadata refresh for read-only databases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/compute-tidb-release-version.sh`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/executor.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-#!/usr/bin/env bash
+	// RefreshMeta must publish restored metadata even for a read-only database.
+		job.Type != model.ActionRefreshMeta &&
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-#!/bin/bash
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aafc592d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c53a1f06` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

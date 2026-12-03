@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-8L3T",
-    "timestamp": "2026-12-01T13:50:42.137Z",
-    "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-    "contentHash": "f69e229cf29b0d8433febaeb5a42d97640945fc90b75478a6e916fb9915cdf6d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-8M3G",
-    "timestamp": "2026-12-01T13:50:43.420Z",
-    "repository": "cachix/devenv",
-    "learningId": "learn-github-cachix-devenv",
-    "contentHash": "dcf868a64eb22c14710604e45ee2f573dd9f7480f2602020c1ce7d1754597be2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-8QBU",
-    "timestamp": "2026-12-01T13:50:48.906Z",
-    "repository": "pubkey/rxdb",
-    "learningId": "learn-github-pubkey-rxdb",
-    "contentHash": "95eadc4d2f4a8f3cac6890e6c9e10e6b4bcef12b7d82b3a51a51f485a99aa6bc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-SEFE",
     "timestamp": "2026-12-01T14:06:06.602Z",
     "repository": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -7490,6 +7445,51 @@
     "repository": "kividbio/kividb",
     "learningId": "learn-github-kividbio-kividb",
     "contentHash": "bf86fcc50ebb56eca4bf6e1f7b25a250caed87de2f7b047ae5d2cafd5d239776",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-7WUJ",
+    "timestamp": "2026-12-03T02:41:40.363Z",
+    "repository": "fb55/htmlparser2",
+    "learningId": "learn-github-fb55-htmlparser2",
+    "contentHash": "92f636b26f238214dd1f304f23079ddaedda3cfd1a3ba968b073820902019bdd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-7WYX",
+    "timestamp": "2026-12-03T02:41:40.521Z",
+    "repository": "0xCUB3/wBlock",
+    "learningId": "learn-github-0xcub3-wblock",
+    "contentHash": "68babadf18b2de5eeaa879cb90bfbce1bc7e531c26fe5c0c3a3d43c032b8cb55",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-7ZLP",
+    "timestamp": "2026-12-03T02:41:43.933Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "1bed0e9d0939a4bf2393548f77591ed2661639847f2faba811dd7a8c692f33db",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

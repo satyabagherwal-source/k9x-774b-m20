@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T02:28:26.702Z",
-  "total_records": 3196,
+  "last_updated": "2026-12-03T02:41:53.949Z",
+  "total_records": 3198,
   "domains": {
     "A": {
       "total": 31,
@@ -41,7 +41,7 @@
       ]
     },
     "B": {
-      "total": 30,
+      "total": 32,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -72,7 +72,9 @@
         "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-core-invariants",
         "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants",
         "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants",
-        "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants"
+        "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants",
+        "domain_intelligence-product-intelligence-0xcub3-wblock-core-invariants",
+        "domain_intelligence-product-intelligence-0xcub3-wblock-learnings-core-invariants"
       ]
     },
     "C": {
@@ -13244,8 +13246,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "d95eb5f896bf276ba9deca6f26447eeba07a49ee54b3f1e033a8ee2f6ceeff9b",
-      "created_at": "2026-12-02T07:03:39.858Z"
+      "content_hash": "5096dbd3caf7da707f4f6d1f8ffc44f0ccf6813a9c396828f94ac36cb41a09a7",
+      "created_at": "2026-12-03T02:41:44.575Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -13313,8 +13315,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "9d021a58f9d74ea7fcc115be6e2628ad6c4a59460d29390f551f5b9bce936edb",
-      "created_at": "2026-12-02T07:03:45.665Z"
+      "content_hash": "e6e10bb510625ecaf4594315fa7c07c3a3d64ffdb8b0be91242ca0a1bf4b2c3f",
+      "created_at": "2026-12-03T02:41:53.949Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -25580,8 +25582,8 @@
       "title": "Technical Construction Intelligence: fb55-htmlparser2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-htmlparser2-learnings-technical-construction-intelligence-fb55-htmlparser2-.md",
       "repository": "fb55-htmlparser2-learnings",
-      "content_hash": "b3ccf894e6f52015f298a18805d10bfb46a5ee947f3071bf77385252540777d4",
-      "created_at": "2026-11-28T01:55:06.622Z"
+      "content_hash": "dfca30cfdb179ff12ff3c1318094318983801b9472876e25ca59ee1dccd6c4af",
+      "created_at": "2026-12-03T02:41:50.961Z"
     },
     "domain_intelligence-architecture-intelligence-openziti-zrok-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openziti-zrok-learnings-core-invariants",
@@ -54972,6 +54974,24 @@
       "repository": "RevenueCat/purchases-ios",
       "content_hash": "bf4c84d96f29cb1aeffe1fab4534815460a981dcc483a1cb89f04964063bd7b1",
       "created_at": "2026-12-03T02:08:50.841Z"
+    },
+    "domain_intelligence-product-intelligence-0xcub3-wblock-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-0xcub3-wblock-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: 0xCUB3/wBlock Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-0xcub3-wblock-product-intelligence-0xcub3-wblock-core-invariants.md",
+      "repository": "0xCUB3/wBlock",
+      "content_hash": "5fe6f0d1422a8d0930eb09a4a4582d3e0396c885c6abdfdf149789276deaea10",
+      "created_at": "2026-12-03T02:41:41.196Z"
+    },
+    "domain_intelligence-product-intelligence-0xcub3-wblock-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-0xcub3-wblock-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: 0xcub3-wblock-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-0xcub3-wblock-learnings-product-intelligence-0xcub3-wblock-learnings-core-invari.md",
+      "repository": "0xcub3-wblock-learnings",
+      "content_hash": "f5cb78fa88f0eacb935b08b562ecdee0137b2e94627eff6f57fb6d01f9208c25",
+      "created_at": "2026-12-03T02:41:52.417Z"
     }
   }
 }

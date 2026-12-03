@@ -15554,3 +15554,6 @@ Every entry in this ledger must capture:
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `fbe170c3` | Multi-dimensional audit evidence | 2026-12-03T02:08:56.911Z |
 | `learn-github-lxml-lxml` | `https://github.com/lxml/lxml` | `b0e0b563` | Multi-dimensional audit evidence | 2026-12-03T02:18:38.029Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `5e993c45` | Multi-dimensional audit evidence | 2026-12-03T02:28:20.312Z |
+| `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `5f3d888f` | Multi-dimensional audit evidence | 2026-12-03T02:41:40.368Z |
+| `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `2c948bd4` | Multi-dimensional audit evidence | 2026-12-03T02:41:40.526Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `c53a1f06` | Multi-dimensional audit evidence | 2026-12-03T02:41:43.938Z |

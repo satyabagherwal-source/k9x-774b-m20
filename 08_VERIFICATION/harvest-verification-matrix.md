@@ -15521,3 +15521,6 @@
 | `CYCLE-20261203-1TU0` | `2026-12-03T02:08:56.904Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11887` | Yes (`3fde5817...`) |
 | `CYCLE-20261203-EA88` | `2026-12-03T02:18:38.024Z` | `lxml/lxml` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11888` | Yes (`887d9539...`) |
 | `CYCLE-20261203-QRIR` | `2026-12-03T02:28:20.307Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11889` | Yes (`bf86fcc5...`) |
+| `CYCLE-20261203-7WUJ` | `2026-12-03T02:41:40.363Z` | `fb55/htmlparser2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11890` | Yes (`92f636b2...`) |
+| `CYCLE-20261203-7WYX` | `2026-12-03T02:41:40.521Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11891` | Yes (`68babadf...`) |
+| `CYCLE-20261203-7ZLP` | `2026-12-03T02:41:43.933Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11892` | Yes (`1bed0e9d...`) |

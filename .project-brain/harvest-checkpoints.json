@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T02:28:20.321Z",
+  "last_updated": "2026-12-03T02:41:43.948Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "6541fa0c28014e859a33a60e0dd059d2a9054258d8343fc7d980fff219237d5f",
-      "verified_at": "2026-12-02T07:03:39.336Z",
+      "content_hash": "1bed0e9d0939a4bf2393548f77591ed2661639847f2faba811dd7a8c692f33db",
+      "verified_at": "2026-12-03T02:41:43.947Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:03:39.336Z"
+      "last_updated": "2026-12-03T02:41:43.947Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -13956,14 +13956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-0xcub3-wblock",
-      "content_hash": "98b763b94cad1990e449eb6c969cc81bdc0ba7b1d8849c0c6939890d4222cda4",
-      "verified_at": "2026-11-28T04:57:41.290Z",
+      "content_hash": "68babadf18b2de5eeaa879cb90bfbce1bc7e531c26fe5c0c3a3d43c032b8cb55",
+      "verified_at": "2026-12-03T02:41:40.535Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T04:57:41.290Z"
+      "last_updated": "2026-12-03T02:41:40.535Z"
     },
     "ArchiveBox/ArchiveBox": {
       "repository": "ArchiveBox/ArchiveBox",
@@ -14091,14 +14091,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fb55-htmlparser2",
-      "content_hash": "1f16faa8a661dfa30bd20e263ed17c9616e46ee8918ea5abf9a8379be3a1b492",
-      "verified_at": "2026-11-28T01:54:51.200Z",
+      "content_hash": "92f636b26f238214dd1f304f23079ddaedda3cfd1a3ba968b073820902019bdd",
+      "verified_at": "2026-12-03T02:41:40.378Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T01:54:51.200Z"
+      "last_updated": "2026-12-03T02:41:40.378Z"
     },
     "inikulin/parse5": {
       "repository": "inikulin/parse5",

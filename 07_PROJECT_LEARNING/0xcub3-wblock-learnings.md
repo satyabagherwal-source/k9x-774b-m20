@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source**: github ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
-> **Source Version**: `943134a1`  
+> **Source Version**: `2c948bd4`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T04:57:40.012Z  
+> **Timestamp**: 2026-12-03T02:41:39.032Z  
 > **Learning ID**: `learn-github-0xcub3-wblock`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:57:40.006Z  
+> **Harvest Timestamp**: 2026-12-03T02:41:38.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Free, open-source Safari ad blocker for macOS, iOS, iPadOS and visionOS. Up to 750,000 rules, custom filter lists, userscripts and userstyles. No subscription.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3283 stars
+- **Stars / Engagement**: 3305 stars
 
 ---
 
@@ -71,6 +71,32 @@ public enum WBEngine {
         static func last() -> EngineError {
             EngineError(errorDescription: wbe_last_error().map { String(cString: $0) } ?? "wbe failed")
         }
+    }
+
+    static func lastError() -> Error {
+        wbe_last_error_is_cancelled() ? CancellationError() : EngineError.last()
+    }
+
+    /// Cooperative cancellation token shared across threads into Rust plan/compile calls.
+    public final class Cancellation: @unchecked Sendable {
+        fileprivate let handle: OpaquePointer
+
+        public init() {
+            handle = wbe_cancel_new()!
+        }
+
+        deinit {
+            wbe_cancel_free(handle)
+        }
+
+        public func cancel() {
+            wbe_cancel(handle)
+        }
+    }
+
+    /// Caps total worker threads per process (`0` restores automatic core count).
+    public static func setMaxThreads(_ maxThreads: Int) {
+        wbe_set_max_threads(max(0, maxThreads))
     }
 
     /// Changes whenever the engine's outputs change for the same input.
@@ -126,8 +152,11 @@ public enum WBEngine {
         /// The engine's message for `capacity`, nil when the plan fits.
         public let capacityMessage: String?
 
-        public init(requestJSON: String) throws {
-            guard let raw = wbe_plan_new(Self.withFileKeys(requestJSON)) else { throw EngineError.last() }
+        public init(requestJSON: String, hasFileKeys: Bool = false, cancellation: Cancellation? = nil) throws {
+            let payload = hasFileKeys ? requestJSON : Self.withFileKeys(requestJSON)
+            guard let raw = wbe_plan_new(payload, cancellation?.handle) else {
+                throw WBEngine.lastError()
+            }
             // `raw` has no owner until `handle` is set, and a throw here skips
             // `deinit`, so it is freed on that path.
             let capacity: Capacity?
@@ -174,7 +203,7 @@ public enum WBEngine {
         /// `path|inode|size|mtime`, which changes when the file is replaced or
         /// written. Read it before the file, so a change in between leaves the
         /// key stale rather than current.
-        static func fileKey(_ path: String) -> String? {
+        public static func fileKey(_ path: String) -> String? {
             var info = stat()
             guard stat(path, &info) == 0 else { return nil }
             return "\(path)|\(info.st_ino)|\(info.st_size)|\(info.st_mtimespec.tv_sec).\(info.st_mtimespec.tv_nsec)"
@@ -199,14 +228,19 @@ public enum WBEngine {
         /// Compiles the blocker unless `knownFingerprint` is the fingerprint its
         /// output has now (`compiled.stats.fingerprint`); then nil, and nothing
         /// was compiled.
-        public func compileTarget(_ target: Int, extras: String, knownFingerprint: UInt64?) throws -> Compiled? {
+        public func compileTarget(
+            _ target: Int,
+            extras: String,
+            knownFingerprint: UInt64?,
+            cancellation: Cancellation? = nil
+        ) throws -> Compiled? {
             guard target >= 0 else {
                 throw EngineError(errorDescription: "target index out of bounds")
             }
             guard let result = wbe_plan_compile_target(
-                handle, target, extras, knownFingerprint != nil, knownFingerprint ?? 0
+                handle, target, extras, knownFingerprint != nil, knownFingerprint ?? 0, cancellation?.handle
             ) else {
-                throw EngineError.last()
+                throw WBEngine.lastError()
             }
             if wbe_compile_unchanged(result) {
                 wbe_compile_free(result)
@@ -261,28 +295,7 @@ public enum WBEngine {
         private let handle: OpaquePointer
 
         /// Maps the engine that starts `offset` bytes into the file at `path`.
-        /// Replace the file by rename; never write it in place while open.
-        public init(path: String, offset: Int) throws {
-            guard let handle = wbe_engine_open(path, offset) else { throw EngineError.last() }
-            self.handle = handle
-        }
-
-        deinit { wbe_engine_free(handle) }
-
-        /// `{"hide":[..],"procedural":[..],"scriptlets":[[name, args..]],"generichide":bool}`.
-        /// `topUrl` is the page embedding a subframe, nil for a top frame.
-        public func lookup(url: String, topUrl: String? = nil) throws -> Data {
-            guard let json = wbe_engine_lookup(handle, url, topUrl) else { throw EngineError.last() }
-            defer { wbe_string_free(json) }
-            return Data(bytes: json, count: strlen(json))
-        }
-    }
-
-    /// The registrable domain (eTLD+1) of `host`, or nil for a public suffix.
-    public static func registrableDomain(of host: String) -> String? {
-        guard let root = wbe_registrable_domain(host) else { return nil }
-        defer { wbe_string_free(root) }
-        return String(cString
+        /// Replace the file by rename; neve
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/include/wbe.h`
@@ -315,18 +328,30 @@ public enum WBEngine {
 extern "C" {
 #endif
 
+typedef struct WbeCancel WbeCancel;
 typedef struct WbeCompileResult WbeCompileResult;
 typedef struct WbeEngine WbeEngine;
 typedef struct WbePlan WbePlan;
 
 const char *wbe_last_error(void);
+/* True when the calling thread's last failed wbe call stopped due to cancellation. */
+bool wbe_last_error_is_cancelled(void);
+
+/* Cooperative cancellation handle shared across threads. */
+WbeCancel *wbe_cancel_new(void);
+void wbe_cancel(const WbeCancel *cancel);
+void wbe_cancel_free(WbeCancel *cancel);
+
+/* Caps total threads per process (0 restores automatic core count). */
+void wbe_set_max_threads(size_t max_threads);
 
 /* Changes whenever the engine's outputs change for the same input. */
 uint32_t wbe_output_version(void);
 
 /* PlanRequest JSON contains safari, lists, targets, and optional cosmetics.
- * Each list may provide text or a UTF-8 file path. The plan owns its inputs. */
-WbePlan *wbe_plan_new(const char *request_json);
+ * Each list may provide text or a UTF-8 file path. The plan owns its inputs.
+ * cancel may be NULL. */
+WbePlan *wbe_plan_new(const char *request_json, const WbeCancel *cancel);
 /* When the packing exceeds the limits, these return the capacity JSON
  * {"rules":L,"bytes":B,"slots":[{"rules":r,"bytes":b},..]} (slots in target
  * order) and the message for it; otherwise NULL. An over-capacity plan still
@@ -337,11 +362,13 @@ const char *wbe_plan_capacity_message(const WbePlan *plan);
 /* extras_json is an array of {"text":..., "trusted":...}. The result's
  * stats JSON additionally contains admitted counts keyed by list ID. */
 /* Compiles blocker `target` unless has_known_fingerprint and its fingerprint is
- * known_fingerprint; then wbe_compile_unchanged is true and nothing was compiled. */
+ * known_fingerprint; then wbe_compile_unchanged is true and nothing was compiled.
+ * cancel may be NULL. */
 WbeCompileResult *wbe_plan_compile_target(const WbePlan *plan, size_t target,
                                           const char *extras_json,
                                           bool has_known_fingerprint,
-                                          uint64_t known_fingerprint);
+                                          uint64_t known_fingerprint,
+                                          const WbeCancel *cancel);
 bool wbe_compile_unchanged(const WbeCompileResult *result);
 /* The fingerprint wbe_plan_compile_target compares with a known one for blocker
  * `target` compiled with extras_json. On an invalid target or extras it returns
@@ -419,7 +446,7 @@ use std::collections::hash_map::DefaultHasher;
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::collections::BTreeMap;
 use std::ops::{Deref, Range};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::hash::{Hash, Hasher};
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -678,7 +705,7 @@ impl ParseCache {
     }
 }
 
-/// The packing decided for one set
+/// The packing decided f
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/ast.rs`
@@ -1191,6 +1218,80 @@ fn compile_cmd(args: &[String]) {
 
 ```
 
+### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/cancel.rs`
+```
+//! Cooperative cancellation for plan construction and target compilation.
+//!
+//! A `CancelToken` wraps an `Arc<AtomicBool>` carried ambiently on the current
+//! thread and inherited by helper threads spawned by `parallel_indices` and
+//! `compile_blocker`. When set, workers stop pulling new work and the calling
+//! thread unwinds with a private `Cancelled` payload caught by the FFI guard.
+
+use std::cell::RefCell;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+
+#[cfg(all(not(target_arch = "wasm32"), panic = "abort"))]
+compile_error!("wbe cancellation requires panic = \"unwind\"");
+
+/// Private unwind marker raised via `std::panic::resume_unwind` (never printing
+/// the panic hook) and caught by the FFI boundary.
+pub(crate) struct Cancelled;
+
+#[derive(Clone, Default)]
+pub(crate) struct CancelToken(Arc<AtomicBool>);
+
+impl CancelToken {
+    pub(crate) fn new() -> Self {
+        Self(Arc::new(AtomicBool::new(false)))
+    }
+
+    pub(crate) fn cancel(&self) {
+        self.0.store(true, Ordering::Release);
+    }
+
+    #[inline]
+    pub(crate) fn is_cancelled(&self) -> bool {
+        self.0.load(Ordering::Acquire)
+    }
+}
+
+thread_local! {
+    static ACTIVE_CANCEL: RefCell<Option<CancelToken>> = const { RefCell::new(None) };
+}
+
+#[inline]
+pub(crate) fn current() -> Option<CancelToken> {
+    ACTIVE_CANCEL.with(|cell| cell.borrow().clone())
+}
+
+#[inline]
+pub(crate) fn is_cancelled() -> bool {
+    ACTIVE_CANCEL.with(|cell| cell.borrow().as_ref().is_some_and(CancelToken::is_cancelled))
+}
+
+#[inline]
+pub(crate) fn check() {
+    #[cfg(not(target_arch = "wasm32"))]
+    if is_cancelled() {
+        std::panic::resume_unwind(Box::new(Cancelled));
+    }
+}
+
+pub(crate) fn with_token<R>(token: Option<CancelToken>, f: impl FnOnce() -> R) -> R {
+    struct Restore(Option<CancelToken>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            ACTIVE_CANCEL.with(|cell| *cell.borrow_mut() = self.0.take());
+        }
+    }
+    let previous = ACTIVE_CANCEL.with(|cell| cell.replace(token));
+    let _guard = Restore(previous);
+    f()
+}
+
+```
+
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/compile/cosmetic.rs`
 ```
 //! Cosmetic hides and exceptions to Safari `css-display-none` rules.
@@ -1198,12 +1299,8 @@ fn compile_cmd(args: &[String]) {
 //! Model: uBO's cosmetic-filtering.js. A filter's key is its selector plus its
 //! `:matches-path()` argument. On a page, every exception applicable to the page
 //! removes its key from every hide applicable to the page, generic or specific.
-//!
-//! Only generic hides (no site named) compile natively: a hide scoped to sites
-//! costs WebKit a rule to compile on every apply, and the wBlock Scripts
-//! extension applies it per page from the runtime engine instead, with the
-//! key's exceptions. When a key's exceptions cannot be expressed natively,
-//! every hide and exception of the key goes to `runtime`.
+//! Exceptions are resolved here when each page they touch can be expressed
+//! natively. Otherwise every hide and exception with that key goes to `runtime`.
 
 use super::{CompileOptions, Stats, Tier, Tiered};
 use crate::ast::{CosmeticBody, CosmeticRule, DomainMatcher};
@@ -1214,16 +1311,11 @@ use std::collections::{BTreeMap, BTreeSet};
 /// (`MAX_SELECTORS_PER_RULE`).
 const GROUP_SIZE: usize = 250;
 
+/// Host part of a url-filter that matches any host.
+const ANY_HOST: &str = r"[^\/]+";
+
 /// A selector and the `:matches-path()` argument it is scoped to.
 type Key<'a> = (&'a str, Option<&'a str>);
-
-/// The hides and exceptions of one key, with whether Safari takes the selector.
-#[derive(Default)]
-struct Group<'a> {
-    native: bool,
-    hides: Vec<&'a CosmeticRule>,
-    exceptions: Vec<&'a CosmeticRule>,
-}
 
 pub(super) fn compile(
     rules: &[&CosmeticRule],
@@ -1233,66 +1325,155 @@ pub(super) fn compile(
     stats: &mut Stats,
 ) {
     let safari = opts.safari;
-    // Each selector's verdict depends on it alone, so they are worked out in
-    // parallel; the rest is in rule order.
-    let verdicts = super::parallel_indices(rules.len(), |i| match &rules[i].body {
-        CosmeticBody::Hide(selector) => Some(verdict(selector, safari)),
+    // Each rule's verdict and scope depend on the rule alone, so they are
+    // worked out in parallel; the rest is in rule order.
+    let decided = super::parallel_indices(rules.len(), |i| match &rules[i].body {
+        CosmeticBody::Hide(selector) => {
+            let verdict = verdict(selector, safari);
+            let scope = if verdict == Verdict::Native {
+                Scope::of(rules[i])
+            } else {
+                None
+            };
+            Some((verdict, scope))
+        }
         CosmeticBody::Procedural(_) | CosmeticBody::Style(_) => None,
     });
-    let mut groups: BTreeMap<Key, Group> = BTreeMap::new();
     let mut runtime_lines = BTreeSet::new();
-    for (rule, verdict) in rules.iter().zip(verdicts) {
-        let (selector, verdict) = match (&rule.body, verdict) {
-            (CosmeticBody::Hide(selector), Some(verdict)) => (selector, verdict),
+    let mut entries: Vec<Entry> = decided
+        .into_iter()
+        .zip(rules)
+        .filter_map(|(decided, rule)| match (decided, &rule.body) {
+            (Some((Verdict::Invalid, _)), _) => {
+                stats.drop("invalid cosmetic selector");
+                None
+            }
+            (Some((_, scope)), CosmeticBody::Hide(selector)) => {
+                let key = (selector.as_str(), rule.matches_path.as_deref());
+                Some(Entry { rule, key, scope })
+            }
             _ => {
                 runtime_lines.insert(rule.raw.as_str());
-                continue;
+                None
             }
-        };
-        if verdict == Verdict::Invalid {
-            stats.drop("invalid cosmetic selector");
-            continue;
-        }
-        let group = groups.entry((selector.as_str(), rule.matches_path.as_deref())).or_default();
-        group.native = verdict == Verdict::Native;
-        if rule.exception {
-            group.exceptions.push(rule);
-        } else {
-            group.hides.push(rule);
+        })
+        .collect();
+    // Each key's hides, then its exceptions, both in rule order.
+    entries.sort_by(|a, b| (a.key, a.rule.exception).cmp(&(b.key, b.rule.exception)));
+    let keys: Vec<&[Entry]> = entries.chunk_by(|a, b| a.key == b.key).collect();
+    let resolved_all = super::parallel_indices(keys.len(), |i| {
+        let (hs, es) = keys[i].split_at(keys[i].partition_point(|e| !e.rule.exception));
+        resolve(hs, es)
+    });
+    let mut resolved: Vec<(&str, Vec<(Tier, Trigger)>)> = Vec::new();
+    for (entries, triggers) in keys.into_iter().zip(resolved_all) {
+        match triggers {
+            Some(triggers) => resolved.push((entries[0].key.0, triggers)),
+            None => runtime_lines.extend(entries.iter().map(|e| e.rule.raw.as_str())),
         }
     }
 
-    // A specific copy of a generic hide goes to the runtime with the other
-    // specific hides: `$generichide` cancels only the generic one.
-    let mut native: BTreeMap<Trigger, BTreeSet<&str>> = BTreeMap::new();
-    for (key, group) in &groups {
-        let (triggers, to_runtime) = resolve(key.1, group);
-        for trigger in triggers {
-            native.entry(trigger).or_default().insert(key.0);
+    // A specific copy of a generic hide is kept: `$generichide` cancels only
+    // the generic one.
+    let mut groups: BTreeMap<(Tier, &Trigger), BTreeSet<&str>> = BTreeMap::new();
+    for (selector, triggers) in &resolved {
+        for (tier, trigger) in triggers {
+            groups.entry((*tier, trigger)).or_default().insert(selector);
         }
-        runtime_lines.extend(to_runtime.into_iter().map(|r| r.raw.as_str()));
     }
-    for (trigger, selectors) in native {
-        let selectors: Vec<&str> = selectors.into_iter().collect();
-        out.extend(selectors.chunks(GROUP_SIZE).map(|chunk| Tiered {
-            tier: Tier::GenericHide,
-            rule: WkRule {
+    // Domain-scoped groups with the same selectors are one rule over the
+    // union of their domains.
+    let mut domain_groups: BTreeMap<(Tier, Vec<&str>), Vec<String>> = BTreeMap::new();
+    let mut groups: Vec<((Tier, Trigger), Vec<&str>)> = groups
+        .into_iter()
+        .filter_map(|((tier, trigger), selectors)| {
+            let selectors = selectors.into_iter().collect();
+            match trigger {
+                Trigger::IfDomain(d) => {
+                    domain_groups.entry((tier, selectors)).or_default().extend_from_slice(d);
+                    None
+                }
+                _ => Some(((tier, trigger.clone()), selectors)),
+            }
+        })
+        .collect();
+    groups.extend(domain_groups.into_iter().map(|((tier, selectors), mut d)| {
+        d.sort();
+        d.dedup();
+        ((tier, Trigger::IfDomain(d)), selectors)
+    }));
+    groups.sort();
+    let emitted = super::parallel_indices(groups.len(), |g| {
+        let ((_, trigger), selectors) = &groups[g];
+        selectors
+            .chunks(GROUP_SIZE)
+            .map(|chunk| WkRule {
                 trigger: trigger.to_trigger(),
                 action: WkAction::CssDisplayNone {
                     selector: chunk.join(", "),
                 },
-            },
-        }));
+            })
+            .collect::<Vec<WkRule>>()
+    });
+    for (((tier, _), _), rules) in groups.iter().zip(emitted) {
+        out.extend(rules.into_iter().map(|rule| Tiered { tier: *tier, rule }));
     }
 
     runtime.extend(runtime_lines.into_iter().map(str::to_string));
 }
 
-/// One Safari trigger of a generic hide.
+/// A hide or exception that reached the compiler. `scope: None` means the
+/// rule needs the runtime (regex domain, entity exclusion, or a selector Safari
+/// cannot take).
+struct Entry<'a> {
+    rule: &'a CosmeticRule,
+    key: Key<'a>,
+    scope: Option<Scope<'a>>,
+}
+
+/// Domain and path conditions of a rule, split by kind.
+#[derive(Clone, Default)]
+struct Scope<'a> {
+    hosts: Vec<&'a str>,
+    entities: Vec<&'a str>,
+    excludes: Vec<&'a str>,
+    path: Option<&'a str>,
+}
+
+impl<'a> Scope<'a> {
+    fn of(rule: &'a CosmeticRule) -> Option<Self> {
+        let mut scope = Scope {
+            path: rule.matches_path.as_deref(),
+            ..Self::default()
+        };
+        for matcher in &rule.domains.include {
+            match matcher {
+                DomainMatcher::Hostname(h) if h.is_ascii() => scope.hosts.push(h),
+                DomainMatcher::Entity(e) if e.is_ascii() => scope.entities.push(e),
+                _ => return None,
+            }
+        }
+        for matcher in &rule.domains.exclude {
+            match matcher {
+                DomainMatcher::Hostname(h) if h.is_ascii() => scope.excludes.push(h),
+                _ => return None,
+            }
+        }
+        Some(scope)
+    }
+
+    fn is_generic(&self) -> bool {
+        self.hosts.is_empty() && self.entities.is_empty()
+    }
+}
+
+/// One Safari trigger. `Generic` and `Unless` apply to every page, so they
+/// are generic hides. The rest are specific.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 enum Trigger {
     Generic,
     Unless(Vec<String>),
+    IfDomain(Vec<String>),
     Url(String),
 }
 
@@ -1305,6 +1486,7 @@ impl Trigger {
         match self {
             Trigger::Generic => return trigger,
             Trigger::Unless(d) => trigger.unless_domain = Some(d.clone()),
+            Trigger::IfDomain(d) => trigger.if_domain = Some(d.clone()),
             Trigger::Url(r) => {
                 trigger.url_filter = r.clone();
                 trigger.url_filter_is_case_sensitive = Some(true);
@@ -1317,137 +1499,72 @@ impl Trigger {
     }
 }
 
-/// The hostnames of a domain list, or `None` if it has an entity or regex.
-fn hostnames(matchers: &[DomainMatcher]) -> Option<Vec<&str>> {
-    matchers
-        .iter()
-        .map(|m| match m {
-            DomainMatcher::Hostname(h) => Some(h.as_str()),
-            _ => None,
-        })
-        .collect()
-}
-
-/// Resolves the hides and exceptions of one key: the native triggers of its
-/// generic hides, and the rules that go to the runtime. The runtime gets the
-/// hides that name sites, and the key's exceptions with them so they lift
-/// those hides too.
-fn resolve<'a>(path: Option<&str>, group: &Group<'a>) -> (Vec<Trigger>, Vec<&'a CosmeticRule>) {
-    let everything = || (Vec::new(), group.hides.iter().chain(&group.exceptions).copied().collect());
-    if !group.native {
-        return everything();
-    }
-    let mut excepted: Vec<&str> = Vec::new();
-    for exception in &group.exceptions {
-        let Some(hosts) = hostnames(&exception.domains.include).filter(|_| exception.domains.exclude.is_empty()) else {
-            return everything();
-        };
-        if hosts.is_empty() {
-            // A generic exception lifts the key everywhere.
-            return (Vec::new(), Vec::new());
+/// Resolves the hides and exceptions of one key. Returns the triggers the
+/// hides keep, or `None` when the key must go to the runtime.
+fn resolve(hides: &[Entry], exceptions: &[Entry]) -> Option<Vec<(Tier, Trigger)>> {
+    let mut excepted_hosts = Vec::new();
+    let mut global = false;
+    for exception in exceptions {
+        let scope = exception.scope.as_ref()?;
+        if !scope.entities.is_empty() || !scope.excludes.is_empty() {
+            return None;
         }
-        excepted.extend(hosts);
+        if scope.hosts.is_empty() {
+            global = true;
+        }
+        excepted_hosts.extend(&scope.hosts);
+    }
+    if global {
+        return Some(Vec::new());
     }
     // uBO compiles a negated hostname of a hide as an exception on that
     // hostname, so it lifts every hide of the key there.
-    for hide in &group.hides {
-        let Some(hosts) = hostnames(&hide.domains.exclude) else {
-            return everything();
-        };
-        excepted.extend(hosts);
+    for hide in hides {
+        excepted_hosts.extend(&hide.scope.as_ref()?.excludes);
     }
-    let (generic, specific): (Vec<&CosmeticRule>, Vec<&CosmeticRule>) =
-        group.hides.iter().partition(|h| h.domains.include.is_empty());
-    let trigger = match (generic.is_empty(), path, excepted.is_empty()) {
-        (true, ..) => None,
-        (false, None, true) => Some(Trigger::Generic),
-        (false, None, false) => Some(Trigger::Unless(domains(&excepted))),
-        (false, Some(path), true) => match url_regex(path) {
-            Some(regex) => Some(Trigger::Url(regex)),
-            None => return everything(),
-        },
-        (false, Some(_), false) => return everything(),
-    };
-    let mut to_runtime = Vec::new();
-    if !specific.is_empty() {
-        to_runtime.extend(specific);
-        to_runtime.extend(&group.exceptions);
-        // The runtime needs the negations of the generic hides as exceptions.
-        to_runtime.extend(generic.iter().filter(|h| !h.domains.exclude.is_empty()));
-    }
-    (trigger.into_iter().collect(), to_runtime)
-}
 
-fn domains(hosts: &[&str]) -> Vec<String> {
-    let mut out: Vec<String> = hosts.iter().map(|h| format!("*{h}")).collect();
-    out.sort();
-    out.dedup();
-    out
-}
-
-/// A url-filter for a `:matches-path()` argument on any host. uBO tests the
-/// argument against `pathname + search`, case-sensitively and unanchored, so
-/// it must match after the host and before any fragment. uBO matches it
-/// against each frame's own URL, which is what a document load's url-filter
-/// tests; `if-top-url` would follow the tab's page instead.
-fn url_regex(path: &str) -> Option<String> {
-    let head = r"^[^:]+:\/\/[^\/]+";
-    let re = if path.starts_with('/') {
-        // The argument may start at the pathname's leading slash.
-        format!(r"{head}(:[^\/#]*)?(\/[^#]*)?{}", plain_path(path)?)
-    } else {
-        format!(r"{head}(:[^\/#]*)?\/[^#]*{}", plain_path(path)?)
-    };
-    super::regex::webkit_accepts(&re).then_some(re)
-}
-
-/// uBO's `regexFromString` for a plain `:matches-path()` argument, in the
-/// url-filter subset Safari accepts. Regex arguments and characters that
-/// would need other escaping go to the runtime. A `#` would reach into the
-/// fragment, which uBO never tests.
-fn plain_path(path: &str) -> Option<String> {
-    let regex = path
-        .strip_prefix('/')
-        .and_then(|rest| rest.rsplit_once('/'))
-        .is_some_and(|(body, flags)| !body.is_empty() && flags.chars().all(|c| "imu".contains(c)));
-    if regex {
-        return None;
-    }
-    let mut out = String::new();
-    for c in path.chars() {
-        match c {
-            c if c.is_ascii_alphanumeric() || "-_%=&~,;:'\"<>@! ".contains(c) => out.push(c),
-            '/' | '.' | '?' | '+' | '*' => {
-                out.push('\\');
-                out.push(c);
+    let mut triggers = Vec::new();
+    for hide in hides {
+        let mut scope = hide.scope.clone()?;
+        if scope.is_generic() {
+            scope.excludes = excepted_hosts.clone();
+        } else {
+            scope.excludes.clear();
+            if !excepted_hosts.is_empty() {
+                if !scope.entities.is_empty() {
+                    return None;
+                }
+                let had_hosts = !scope.hosts.is_empty();
+                for host in &scope.hosts {
+                    if excepted_hosts.iter().any(|x| within(host, x)) {
+                        continue;
+                    }
+                    if excepted_hosts.iter().any(|x| within(x, host)) {
+                        // Pages under the excepted host would need an unless-domain
+                        // on a domain-specific trigger, which Safari cannot combine.
+                        return None;
+                    }
+                }
+                scope
+                    .hosts
+                    .retain(|host| !excepted_hosts.iter().any(|x| within(host, x)));
+                if had_hosts && scope.hosts.is_empty() {
+                    continue;
+                }
             }
-            _ => return None,
         }
+        triggers.extend(scope_triggers(&scope)?);
     }
-    Some(out)
+    Some(triggers)
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Verdict {
-    /// Plain CSS that this Safari accepts.
-    Native,
-    /// Valid CSS that this Safari rejects. A JS runtime can still apply it.
-    NeedsJs,
-    /// Not CSS, or not a selector WebKit knows. Dropped.
-    Invalid,
+/// `child` is `parent` or one of its subdomains.
+fn within(child: &str, parent: &str) -> bool {
+    child == parent || child.strip_suffix(parent).is_some_and(|p| p.ends_with('.'))
 }
 
-/// Checks a selector with the same parser brave/adblock-rust uses for its
-/// `css-validation` feature. A selector that only the permissive dialect
-/// accepts (`:lang()`, `:dir()`) is valid for JS, so it needs the runtime.
-/// Version gates follow AdGuard's CosmeticRule (`:has()` 16.4, `:is()` 14).
-fn verdict(selector: &str, safari: SafariVersion) -> Verdict {
-    let Some((permissive, js_only)) = css::canonical(selector, css::Dialect::Permissive) else {
-        return Verdict::Invalid;
-    };
-    // Without a JS-only pseudo-class, WebKit's dialect parses it the same way.
-    let webkit = match js_only {
-        true => css::canonical(selector, css::Dialect::Web
+/// The triggers that express a scope natively, or `None` if Safari cannot.
+/// uBO matches entities
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/compile/mod.rs`
@@ -1474,32 +1591,34 @@ use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub enum Tier {
-    /// Hides that name no site. Hides scoped to sites are the runtime's.
     GenericHide = 0,
-    /// `$generichide` and `$elemhide`: cancel the native hides.
-    HideException = 1,
+    /// `$generichide`: cancels generic hides only.
+    GenericHideException = 1,
+    SpecificHide = 2,
+    /// `$elemhide` (and `$specifichide`, widened): cancels all hides.
+    ElemHideException = 3,
     /// `$denyallow`: the block, then its exclusions.
-    DenyallowBlock = 2,
+    DenyallowBlock = 4,
     /// The exclusions of a `$denyallow` block. Each cancels only the blocks
     /// before it, so they sit ahead of every other block.
-    DenyallowException = 3,
+    DenyallowException = 5,
     /// Blocks with no page domains, which `$genericblock` lifts.
-    GenericBlock = 4,
+    GenericBlock = 6,
     /// `$genericblock`: cancels the generic blocks before it on the page's
     /// subresources, leaving its hides and the blocks after it in place.
-    GenericBlockException = 5,
-    Block = 6,
-    Exception = 7,
+    GenericBlockException = 7,
+    Block = 8,
+    Exception = 9,
     /// `$important` with `$denyallow`: the block, then its exclusions.
-    ImportantDenyallowBlock = 8,
+    ImportantDenyallowBlock = 10,
     /// The exclusions of an important `$denyallow` block, ahead of every
     /// other important block for the same reason.
-    ImportantDenyallowException = 9,
-    ImportantBlock = 10,
+    ImportantDenyallowException = 11,
+    ImportantBlock = 12,
     /// AdGuard `$important` exceptions override important blocks.
-    ImportantException = 11,
+    ImportantException = 13,
     /// `@@...$document`: cancels everything on the page.
-    DocumentException = 12,
+    DocumentException = 14,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1576,32 +1695,49 @@ pub(super) struct DomainSpan {
     domains: Vec<String>,
     /// Written as `if-top-url` regexes (`regex::host_top_url`).
     top: bool,
+    /// True once `dedupe_and_merge` appends domains past what `arena[head..tail]` holds.
+    dirty: bool,
+    /// Serialized key and array for a dirty span, filled once before rendering.
+    cached_json: Vec<u8>,
 }
 
 impl DomainSpan {
-    /// The condition's key and value, as written.
-    fn json(&self) -> (&'static [u8], Vec<u8>) {
-        let value = if self.top {
-            let urls: Vec<String> = self
-                .domains
-                .iter()
-                .map(|d| regex::host_top_url(d).expect("ASCII domain"))
-                .collect();
-            serde_json::to_vec(&urls)
+    /// Writes the condition's key and value directly into `out`.
+    pub(super) fn write_json_parts(top: bool, domains: &[String], out: &mut Vec<u8>) {
+        if top {
+            out.extend_from_slice(b",\"if-top-url\":");
+            write_top_url_array(domains, out);
         } else {
-            serde_json::to_vec(&self.domains)
-        };
-        let key: &[u8] = if self.top { b",\"if-top-url\":" } else { b",\"if-domain\":" };
-        (key, value.expect("domains serialize"))
+            out.extend_from_slice(b",\"if-domain\":");
+            serde_json::to_writer(&mut *out, domains).expect("domains serialize");
+        }
     }
+
+    fn write_json(&self, out: &mut Vec<u8>) {
+        Self::write_json_parts(self.top, &self.domains, out);
+    }
+}
+
+pub(super) fn write_top_url_array(domains: &[String], out: &mut Vec<u8>) {
+    out.push(b'[');
+    for (i, d) in domains.iter().enumerate() {
+        if i > 0 {
+            out.push(b',');
+        }
+        let url = regex::host_top_url(d).expect("ASCII domain");
+        serde_json::to_writer(&mut *out, &url).expect("top URL serializes");
+    }
+    out.push(b']');
 }
 
 pub(crate) use network::{split_host, surviving, Context as NetworkContext};
 
 /// Tiers in output order.
-const TIERS: [Tier; 13] = [
+const TIERS: [Tier; 15] = [
     Tier::GenericHide,
-    Tier::HideException,
+    Tier::GenericHideException,
+    Tier::SpecificHide,
+    Tier::ElemHideException,
     Tier::DenyallowBlock,
     Tier::DenyallowException,
     Tier::GenericBlock,
@@ -1661,25 +1797,27 @@ impl Emitted {
     fn render(&self, entry: &Entry, out: &mut Vec<u8>) {
         let arena = &self.arenas[entry.arena as usize];
         match &entry.domain {
-            None => out.extend_from_slice(&arena[entry.start..entry.end]),
-            Some(span) => {
-                let (key, value) = span.json();
+            Some(span) if span.dirty => {
                 out.extend_from_slice(&arena[entry.start..span.head]);
-                out.extend_from_slice(key);
-                out.extend_from_slice(&value);
+                if span.cached_json.is_empty() {
+                    span.write_json(out);
+                } else {
+                    out.extend_from_slice(&span.cached_json);
+                }
                 out.extend_from_slice(&arena[span.tail..entry.end]);
             }
+            None | Some(_) => out.extend_from_slice(&arena[entry.start..entry.end]),
         }
     }
 
     /// The bytes `render` writes for `entry`.
     fn rendered_len(&self, entry: &Entry) -> usize {
         match &entry.domain {
-            None => entry.end - entry.start,
-            Some(span) => {
-                let (key, value) = span.json();
-                (span.head - entry.start) + key.len() + value.len() + (entry.end - span.tail)
+            Some(span) if span.dirty => {
+                debug_assert!(!span.cached_json.is_empty());
+                (span.head - entry.start) + span.cached_json.len() + (entry.end - span.tail)
             }
+            None | Some(_) => entry.end - entry.start,
         }
     }
 
@@ -1715,22 +1853,7 @@ impl Emitted {
             }
             for (i, entry) in self.entries.iter_mut().enumerate().filter(|(_, e)| e.tier == tier) {
                 if let Some(span) = entry.domain.as_deref().filter(|s| s.top) {
-                    entry.shape.set_page(prune::Page::If(span.domains.iter().map(|d| prune::domain_host(d)).collect()));
-                }
-                if tier == Tier::GenericHide {
-                    seen.add_hide(&entry.shape);
-                } else if !entry.shape.ignore {
-                    seen.add(&entry.shape);
-                } else if !seen.overlaps(&entry.shape, matches!(tier, Tier::HideException | Tier::DocumentException)) {
-                    continue;
-                }
-                order.push(i);
-            }
-        }
-        // Sized up front so the output is never copied to grow.
-        let front = network_front.as_str();
-        let front = &front[1..front.len() - 1];
-        let size = order.iter().map(|&i| self.rendered_len(&self.entries[i]) + 1).sum::<usiz
+                  
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/compile/network.rs`
@@ -2000,298 +2123,17 @@ fn compile_rule(
         let pag
 ```
 
-### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/compile/prune.rs`
-```
-//! Drops `ignore-previous-rules` that cancel nothing. WebKit applies one to
-//! the earlier rules of its own list that match the same load, so an ignore
-//! no earlier rule can match together with it changes no verdict, yet it
-//! still costs compile time. #836 copies exceptions into every blocker whose
-//! blocks they might lift, and shards keep all of a list's exceptions.
-//!
-//! The test errs toward keeping. Two triggers are disjoint only when their
-//! resource types, load types or load contexts share nothing, their page
-//! conditions provably exclude each other, or both url-filters are anchored
-//! at hosts that cannot be the same. Everything else, including any
-//! url-filter not anchored at a whole host, overlaps.
-//!
-//! Host anchors: `^[a-z]+://([a-z0-9._-]+\.)?host` or `^[a-z]+://host`, then `/`,
-//! `:`, `[/:?#]`, `\?` or `$`. In an http, https, ws or wss URL the text
-//! between `//` and the first `/` or `:` (the authority, up to a port or
-//! password) holds no `?` or `#`, so such a filter matches only when that
-//! text is `host` or ends in `.host` (or is exactly `host`). Two anchors meet
-//! exactly when one host is the other or, where subdomains match, a
-//! subdomain of it. Separator classes (`[^a-zA-Z0-9_.%-]`) can match `@` in
-//! a user name, so they do not end an anchor. The same holds for `if-top-url`
-//! and `unless-top-url` regexes, which `regex::host_top_url` writes in this
-//! form. `if-domain` compiles to an unanchored regex in WebKit, so it is any
-//! page.
-
-use crate::webkit::{WkLoadContext, WkLoadType, WkResourceType, WkTrigger};
-use rustc_hash::{FxHashMap, FxHashSet};
-
-use super::regex::{EXACT_START, HOST_START};
-/// What may follow a host for the filter to end the host there.
-const HOST_ENDS: [&str; 5] = ["[/:?#]", "/", ":", "\\?", "$"];
-
-/// A host a url-filter or top-URL regex is anchored at. `star` when its
-/// subdomains match too.
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub(crate) struct Host {
-    name: Box<str>,
-    star: bool,
-}
-
-/// The pages a trigger fires on.
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub(crate) enum Page {
-    Any,
-    /// Only pages on one of these hosts.
-    If(Box<[Host]>),
-    /// Every page except some on these hosts (a subset of the excluded ones).
-    Unless(Box<[Host]>),
-}
-
-/// What `prune` needs of one rule.
-#[derive(Clone, Debug)]
-pub(crate) struct Shape {
-    pub(crate) ignore: bool,
-    /// None when the url-filter is not anchored at a whole host.
-    url: Option<Host>,
-    types: u16,
-    load: u8,
-    context: u8,
-    page: Page,
-}
-
-const ALL_TYPES: u16 = (1 << 13) - 1;
-
-fn type_bit(t: WkResourceType) -> u16 {
-    1 << t as u16
-}
-
-impl Shape {
-    pub(crate) fn new(
-        ignore: bool,
-        url: &str,
-        types: Option<&[WkResourceType]>,
-        load: Option<&[WkLoadType]>,
-        context: Option<&[WkLoadContext]>,
-        page: Page,
-    ) -> Shape {
-        Shape {
-            ignore,
-            url: anchor(url).map(|(host, _)| host),
-            types: types.map_or(ALL_TYPES, |t| t.iter().fold(0, |m, &t| m | type_bit(t))),
-            load: load.map_or(3, |l| l.iter().fold(0, |m, &l| m | 1 << l as u8)),
-            context: context.map_or(3, |c| c.iter().fold(0, |m, &c| m | 1 << c as u8)),
-            page,
-        }
-    }
-
-    pub(crate) fn of_trigger(ignore: bool, t: &WkTrigger) -> Shape {
-        let page = if let Some(urls) = &t.if_top_url {
-            if_page(urls.iter().map(String::as_str))
-        } else if let Some(urls) = &t.unless_top_url {
-            unless_page(urls.iter().map(String::as_str))
-        } else if let Some(domains) = &t.unless_domain {
-            Page::Unless(domains.iter().map(|d| domain_host(d)).collect())
-        } else {
-            // if-domain, if-frame-url and unless-frame-url: any page.
-            Page::Any
-        };
-        Shape::new(
-            ignore,
-            &t.url_filter,
-            t.resource_type.as_deref(),
-            t.load_type.as_deref(),
-            t.load_context.as_deref(),
-            page,
-        )
-    }
-
-    /// The shape with its page condition replaced.
-    pub(crate) fn set_page(&mut self, page: Page) {
-        self.page = page;
-    }
-}
-
-/// `if-top-url` regexes: any page when one of them is not a host anchor.
-pub(crate) fn if_page<'a>(urls: impl Iterator<Item = &'a str>) -> Page {
-    urls.map(|u| anchor(u).map(|(host, _)| host))
-        .collect::<Option<Box<[Host]>>>()
-        .map_or(Page::Any, Page::If)
-}
-
-/// `unless-top-url` regexes. Only a regex that matches every page of its
-/// host (nothing after the host) may stand for that host; the rest are left
-/// out, which leaves fewer pages excluded.
-pub(crate) fn unless_page<'a>(urls: impl Iterator<Item = &'a str>) -> Page {
-    Page::Unless(urls.filter_map(anchor).filter(|(_, whole)| *whole).map(|(host, _)| host).collect())
-}
-
-/// An `if-domain`/`unless-domain` entry: `*host` also matches subdomains.
-pub(crate) fn domain_host(entry: &str) -> Host {
-    match entry.strip_prefix('*') {
-        Some(name) => Host { name: name.into(), star: true },
-        None => Host { name: entry.into(), star: false },
-    }
-}
-
-/// The host `filter` is anchored at, and whether nothing but the host's end
-/// follows it.
-fn anchor(filter: &str) -> Option<(Host, bool)> {
-    let (rest, star) = match filter.strip_prefix(HOST_START) {
-        Some(rest) => (rest, true),
-        None => (filter.strip_prefix(EXACT_START)?, false),
-    };
-    let bytes = rest.as_bytes();
-    let mut name = String::new();
-    let mut i = 0;
-    while i < bytes.len() {
-        match bytes[i] {
-            b'\\' if bytes.get(i + 1) == Some(&b'.') => {
-                name.push('.');
-                i += 2;
-            }
-            b @ (b'a'..=b'z' | b'0'..=b'9' | b'-') => {
-                name.push(b as char);
-                i += 1;
-            }
-            // A case-sensitive filter can name an uppercase host, which no
-            // URL has; as lowercase it matches more, which is safe.
-            b @ b'A'..=b'Z' => {
-                name.push(b.to_ascii_lowercase() as char);
-                i += 1;
-            }
-            _ => break,
-        }
-    }
-    let tail = &rest[i..];
-    if name.is_empty() || name.starts_with('.') || name.ends_with('.') || name.contains("..") {
-        return None;
-    }
-    HOST_ENDS.iter().any(|e| tail.starts_with(e)).then(|| (Host { name: name.into(), star }, tail == "[/:?#]"))
-}
-
-/// `host` and each parent of it: `a.b.c`, `b.c`, `c`.
-fn labels(host: &str) -> impl Iterator<Item = &str> {
-    std::iter::once(host).chain(host.match_indices('.').map(|(i, _)| &host[i + 1..]))
-}
-
-/// Whether one URL host can match both anchors.
-fn hosts_meet(a: &Host, b: &Host) -> bool {
-    let under = |x: &Host, y: &Host| {
-        y.star && x.name.len() > y.name.len() && x.name.ends_with(&*y.name)
-            && x.name.as_bytes()[x.name.len() - y.name.len() - 1] == b'.'
-    };
-    a.name == b.name || under(a, b) || under(b, a)
-}
-
-/// Whether `unless` excludes every page `host` matches.
-fn covered(host: &Host, unless: &[Host]) -> bool {
-    unless.iter().any(|u| {
-        u.name == host.name && (u.star || !host.star)
-            || u.star && host.name.len() > u.name.len() && host.name.ends_with(&*u.name)
-                && host.name.as_bytes()[host.name.len() - u.name.len() - 1] == b'.'
-    })
-}
-
-fn pages_meet(a: &Page, b: &Page) -> bool {
-    match (a, b) {
-        (Page::Any, _) | (_, Page::Any) | (Page::Unless(_), Page::Unless(_)) => true,
-        (Page::If(a), Page::If(b)) => a.iter().any(|x| b.iter().any(|y| hosts_meet(x, y))),
-        (Page::If(hosts), Page::Unless(unless)) | (Page::Unless(unless), Page::If(hosts)) => {
-            !hosts.iter().all(|h| covered(h, unless))
-        }
-    }
-}
-
-const ANY_PAGE: u32 = u32::MAX;
-
-/// A rule without its url, with its page interned in `Pages`.
-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
-struct Sig {
-    types: u16,
-    load: u8,
-    context: u8,
-    page: u32,
-}
-
-fn insert_sig(set: &mut FxHashSet<Sig>, sig: Sig) -> bool {
-    if sig.page != ANY_PAGE && set.contains(&Sig { page: ANY_PAGE, ..sig }) {
-        return false;
-    }
-    set.insert(sig)
-}
-
-/// Interned page conditions and which pairs of them meet.
-#[derive(Default)]
-struct Pages {
-    ids: FxHashMap<Page, u32>,
-    list: Vec<Page>,
-    meets: FxHashMap<(u32, u32), bool>,
-}
-
-impl Pages {
-    fn sig(&mut self, shape: &Shape) -> Sig {
-        let page = match &shape.page {
-            Page::Any => ANY_PAGE,
-            page => match self.ids.get(page) {
-                Some(&id) => id,
-                None => {
-                    let id = self.list.len() as u32;
-                    self.ids.insert(page.clone(), id);
-                    self.list.push(page.clone());
-                    id
-                }
-            },
-        };
-        Sig { types: shape.types, load: shape.load, context: shape.context, page }
-    }
-
-    fn meet(&mut self, a: Sig, b: Sig) -> bool {
-        if a.types & b.types == 0 || a.load & b.load == 0 || a.context & b.context == 0 {
-            return false;
-        }
-        if a.page == ANY_PAGE || b.page == ANY_PAGE {
-            return true;
-        }
-        let (lo, hi) = (a.page.min(b.page), a.page.max(b.page));
-        let list = &self.list;
-        if lo == hi {
-            return !matches!(&list[lo as usize], Page::If(hosts) if hosts.is_empty());
-        }
-        if matches!((&list[lo as usize], &list[hi as usize]), (Page::Unless(_), Page::Unless(_))) {
-            return true;
-        }
-        *self.meets.entry((lo, hi)).or_insert_with(|| pages_meet(&list[lo as usize], &list[hi as usize]))
-    }
-}
-
-/// The rules seen so far, indexed by the host their url-filter is anchored at.
-#[derive(Default)]
-pub(crate) struct Seen {
-    pages: Pages,
-    /// Every rule's signature.
-    all: FxHashSet<Sig>,
-    /// Rules not anchored at a host.
-    floating: FxHashSet<Sig>,
-    /// Cosmetic hides, which only the page exceptions meant for them cancel.
-    hides: FxHashSet<Sig>,
-    /// Host -
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1173** (2026-11-27): **[BUG] youtube ads not blocked when accessed though webapp**
-  *Symptoms*: ### Describe the bug  i use wblock on my iphone. i really love that in safari it can block the ads on youtube aswell. when i save the youtube website to the homescreen that i can use it as a webapp the blocking of the ads before a video stops working.   ### To reproduce  Steps to reproduce the behavior: 1. Go to youtube.com on safari 2. the ads before videos are blocked, the video starts right away 3. save youtube to the homescreen, keep the 'open as webapp'-toggle enabled 4. open the newly created youtube webapp from the homescren 5. play a video 6. see that there are ads again...:(  ### Expected behavior  youtube ads should not be played in the webapp as well. it should not matter how i access youtube (though the website in safari or the bookmark from the homescreen) that ads are blocked.   ### Screenshot or video  _No response_  ### Environment  - OS: iOS 27.2.1 - wBlock Version: 3.2.3   ### Troubleshooting checklist  - [x] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [x] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [x] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [x] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or
+- **Issue #1184** (2026-12-01): **[BUG] Youtube videos bug out when clicking**
+  *Symptoms*: ### Describe the bug  Basically, when I play a video, if I click to pause or play or exit fullscreen (any clicking really), the website doesn't respond. The space bar and keyboard shortcuts continue to work but clicking just stops working almost completely.   ### To reproduce  Steps to reproduce the behavior: 1. Go full screen 2. Press play 3. try to pause with mouse (will work once or twice then bug out)  ### Expected behavior  _No response_  ### Screenshot or video  _No response_  ### Environment  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [ ] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [ ] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
 
-- **Issue #1167** (2026-11-26): **[BUG] Cloudflare Turnstile challenges fail in Safari unless wBlock is completely disabled**
-  *Symptoms*: ### Describe the bug  Safari is unable to pass Cloudflare Turnstile verification screens while wBlock is active. Testing on the [Turnstile Troubleshooter](https://debug.challenges.cloudflare.com/) fails verification and returns the following error: `Turnstile Failed Despite Passing All Checks`. Disabling the wBlock extension completely in Safari settings is currently the only way to pass the challenge.  Whitelisting all cloudflare.com domains and the target domain inside wBlock does not resolve the problem. Disabling filters or content blockers for the specific site via Safari's per-website settings also has no effect. I've also disabledThe Safari Web Inspector Console shows that wBlock detects the challenge and skips its content script: `[wBlock] Cloudflare challenge context detected - skipping content script.` Despite skipping the content script, the extension still interferes with Turnstile verification as long as it remains enabled globally.  Enabled filters: - AdGuard Base Filter - AdGuard Tracking Protection Filter - AdGuard URL Tracking Protection Filter - Actually Legitimate URL Shortener Tool - Dandelion Sprout's Anti-Malware List - Online Malicious URL Blocklist - Peter Lowe's Blocklist - HaGeZi Multi Pro Mini - AdGuard Cookie Notice - AdGuard Popups - AdGuard Mobile App Banners - AdGuard Other Annoyances - AdGuard Widgets - AdGuard Warning Removal List - Bypass Paywalls Clean Filter - AdGuard Experimental Filter - HaGeZi Referral Allowlist - AdGuard Allowlist  Enab
+- **Issue #1180** (2026-11-30): **[BUG] Publish native, advanced, and DNR rules as one generation**
+  *Symptoms*: ### Describe the bug  Apply and auto-update can leave wBlock serving a mixture of old and new rules when preparation fails or is cancelled. Apply writes declarativeNetRequest (DNR) output before native compilation finishes. Each of the five native content blocker targets publishes its output and sidecars as it compiles, and Apply publishes the advanced engine before requesting Safari reloads. Atomic writes protect each file individually. Safari's native request handler opens the current target filename, and DNR readers open the page, redirect and count files individually. The DNR completion record helps the next writer spot an incomplete write.  A later Safari reload can pick up a newly written target after the original Apply stopped. Background rebuilds can also report prepared rule counts after reload failures. Safari activates each content blocker identifier separately, so cancellation during the reload sequence is a second place where the active rules can be split across generations.  ### To reproduce  This is a source review finding. Use a signed build with all five blockers enabled to exercise the failure paths.  - Record the current DNR, native target and advanced snapshot identities. Change the selected lists and start Apply Changes. - Inject a failure or cancel after DNR publication and the first target write, before the remaining targets or advanced snapshot finish. Check what each reader can open and request a fresh Safari reload. - In a separate run, cancel after 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2308,583 +2150,1640 @@ pub(crate) struct Seen {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d35480a2` (2026-11-27)
-**Commit Message**: feat(ui): use pause.fill icon with active blue fill on Pause Blocking toolbar button (#1171)
+### Incident Patch 1: `a8b42c76` (2026-11-30)
+**Commit Message**: fix(ios,dnr): share SuspensionGuard across shields, release DNR FileLock during generation, fix bare-TLD redirect collision
 
-**File**: `wBlock/SettingsView.swift` (modified, +25/-14)
+- Unify SuspensionShield onto SuspensionGuard.shared so the process opens at
+  most one performExpiringActivity at a time instead of deadlocking nested
+  FileLocks behind apply/auto-update shields on Foundation's serial queue
+  (fixes 'expiring activity did not start in time' publish failures and
+  multi-minute update stalls on iOS/iPadOS).
+- Move DNR source extraction, rule generation, and JSON encoding outside
+  RemoveParamDNRRuleGenerator's App Group FileLock so flock is held only for
+  the millisecond atomic file commit (fixes 0xDEAD10CC termination on suspend).
+- Separate exact-domain and strict-parent-domain lookups in RedirectDNRRules
+  so host-less redirect directives do not collide with unrelated plain
+  exceptions on shared bare TLDs like 'com' (eliminates redirectAllowRule CPU
+  blowup).
+- Add regression tests in test_file_lock_suspension.swift (serial queue),
+  test_dnr_generation_state.swift (unlocked generation + imminent suspension),
+  and test_redirect_dnr_rules.swift (bare-TLD non-collision).
+
+**File**: `scripts/test_dnr_generation_state.swift` (modified, +49/-0)
 ```diff
-@@ -1613,43 +1613,54 @@ struct PauseBlockingButton: View {
-     @ObservedObject var filterManager: AppFilterManager
-     var allowsComponentMenu: Bool = true
+@@ -88,6 +88,55 @@ struct DNRGenerationStateTests {
+         _ = try save()
+         expectEqual(RemoveParamDNRRuleGenerator.cleanSavedPageURL(pageURL, containerURL: container),
+                     "https://example.com/?keep=1", "schema invalidation replaces stale selectors")
++
++        // Extraction, rule generation, and JSON encoding must run outside the app
++        // group flock so iOS cannot suspend the process while holding a lock across
++        // multi-second CPU/IO work (0xDEAD10CC).
++        try "||example.com^$removeparam=utm_source\n||unlocked.example^$removeparam=gclid\n".write(
++            to: source, atomically: true, encoding: .utf8
++        )
++        let lockURL = container.appendingPathComponent(RemoveParamDNRRuleGenerator.saveLockFilename)
++        var lockWasFreeBeforeCommit = false
++        _ = try RemoveParamDNRRuleGenerator.saveRules(
++            for: [filter],
++            disabledSites: [],
++            blockedCount: false,
++            groupIdentifier: "unused",
++            containerURL: container,
++            suspension: nil,
++            beforeCommit: {
++                let probe = FileLock(filePath: lockURL.path, suspension: nil)!
++                lockWasFreeBeforeCommit = probe.tryLock()
++                probe.unlock()
++            }
++        )
++        expectEqual(lockWasFreeBeforeCommit, true, "app group flock must not be held during DNR extraction/generation/encoding")
++        expectEqual(try rulesText().contains("gclid"), true, "unlocked generation still commits the new rule")
++
++        // If suspension becomes imminent before commit, saveRules refuses cleanly
++        // without corrupting the previously saved rules.
++        try "||example.com^$removeparam=utm_source\n||never-written.example^$removeparam=ref\n".write(
++            to: source, atomically: true, encoding: .utf8
++        )
++        let expiringGuard = SuspensionGuard { body in
++            Thread.detachNewThread { body(true) }
++        }
++        var caughtImminent = false
++        do {
++            _ = try RemoveParamDNRRuleGenerator.saveRules(
++                for: [filter],
++                disabledSites: [],
++                blockedCount: false,
++                groupIdentifier: "unused",
++                containerURL: container,
++                suspension: expiringGuard
++            )
++        } catch let error as FileLockError {
++            caughtImminent = (error == .suspensionImminent(filename: RemoveParamDNRRuleGenerator.saveLockFilename))
++        }
++        expectEqual(caughtImminent, true, "imminent suspension refuses commit with suspensionImminent")
++        expectEqual(try rulesText().contains("gclid"), true, "refused commit preserves previously saved rules")
++
+         print("ok")
+     }
  
--    private func toggle(isPaused: Bool) {
--        if !isPaused {
-+    private func setPaused(_ pause: Bool) {
-+        if pause {
-             Haptics.play(.paused)
+```
+
+**File**: `scripts/test_file_lock_suspension.swift` (modified, +95/-0)
+```diff
+@@ -206,6 +206,101 @@ struct FileLockSuspensionTest {
+         contendedHolder.unlock()
+         expect(system.waitForActivities(0), "typed error tests leave no activity open")
+ 
++        // Serial performExpiringActivity queue (mirrors iOS Foundation's serial queue):
++        // a long-lived SuspensionShield and nested FileLocks share ONE activity so
++        // locks inside apply or auto-update never deadlock behind the shield.
++        final class SerialSystem: @unchecked Sendable {
++            private let queue = DispatchQueue(label: "test.serial.expiring-activity")
++            let condition = NSCondition()
++            var bodies: [@Sendable (Bool) -> Void] = []
++            var openActivities = 0
++            var totalStarted = 0
++            var noBackgroundTime = false
++
++            func begin(_ body: @escaping @Sendable (Bool) -> Void) {
++                condition.lock()
++                let expiredAtOnce = noBackgroundTime
++                bodies.append(body)
++                openActivities += 1
++                totalStarted += 1
++                condition.unlock()
++                queue.async { [self] in
++                    body(expiredAtOnce)
++                    condition.lock(); openActivities -= 1; condition.broadcast(); condition.unlock()
++                }
++            }
++
++            func expire() {
++                condition.lock()
++                let body = bodies.last!
++                openActivities += 1
++                condition.unlock()
++                Thread.detachNewThread { [self] in
++                    body(true)
++                    condition.lock(); openActivities -= 1; condition.broadcast(); condition.unlock()
++                }
++            }
++
++            func waitForActivities(_ count: Int, timeout: TimeInterval = 2) -> Bool {
++                condition.lock(); defer { condition.unlock() }
++                let deadline = Date().addingTimeInterval(timeout)
++                while openActivities != count { if !condition.wait(until: deadline) { return false } }
++                return true
++            }
++        }
++
++        let serialSystem = SerialSystem()
++        let sharedGuard = SuspensionGuard(startTimeout: 0.5, maxStartTimeout: 0.5, beginActivity: serialSystem.begin)
++        let shieldExpirations = Counter()
++        let shield = SuspensionShield(reason: "apply", suspension: sharedGuard) {
++            shieldExpirations.increment()
++        }
++        expect(!shield.isExpired, "shield starts active")
++        expect(serialSystem.totalStarted == 1, "shield opens one activity")
++
++        // Nested FileLock.withLock and a nested SuspensionShield must succeed immediately
++        // on the serial queue without submitting a second expiring activity.
++        let nestedShieldExpirations = Counter()
++        let nestedShield = SuspensionShield(reason: "nested", suspension: sharedGuard) {
++            nestedShieldExpirations.increment()
++        }
++        let nestedLockResult: Int = try! FileLock.withLock(at: lockFileURL, timeout: 0.5, suspension: sharedGuard) { 42 }
++        expect(nestedLockResult == 42, "nested FileLock succeeds immediately inside active SuspensionShield on serial queue")
++        expect(serialSystem.totalStarted == 1, "nested shield and FileLock reuse the single open activity")
++
++        // Expiring the shared activity notifies both shields once and refuses new locks.
++        serialSystem.expire()
++        let expireWaitDeadline = Date().addingTimeInterval(1)
++        while (shieldExpirations.value < 1 || nestedShieldExpirations.value < 1) && Date() < expireWaitDeadline {
++            Thread.sleep(forTimeInterval: 0.01)
++        }
++        expect(shield.isExpired && nestedShield.isExpired, "both shields observe expiration")
++        expect(shieldExpirations.value == 1, "outer shield expiration fires exactly once")
++        expect(nestedShieldExpirations.value == 1, "nested shield expiration fires exactly once")
++        do {
++            try FileLock.withLock(at: lockFileURL, timeout: 0.5, suspension: sharedGuard) {}
++            expect(false, "locks refused while shared shield activity is expiring")
++        } catch let error as FileLockError {
++            expect(error == .suspensionImminent(filename: "typed.lock"), "refused with suspensionImminent, got \(error)")
++        } catch {
++            expect(false, "unexpected error: \(error)")
++        }
++        nestedShield.release()
++        shield.release()
++        expect(serialSystem.waitForActivities(0), "releasing both shields closes the shared activity")
++
++        // Creating a shield when no background time is available notifies expiration once and leaves 0 activities.
++        serialSystem.noBackgroundTime = true
++        let immediateExpirations = Counter()
++        let immediateShield = SuspensionShield(reason: "no-time", suspension: sharedGuard) {
++            immediateExpirations.increment()
++        }
++        Thread.sleep(forTimeInterval: 0.05)
++        expect(immediateShield.
+```
+
+**File**: `scripts/test_redirect_dnr_rules.swift` (modified, +19/-0)
+```diff
+@@ -412,6 +412,25 @@ struct RedirectDNRRuleTests {
+         let emittedRaw = customGenerated.rules.first { $0.action.redirect?.regexSubstitution == #"https://new.example/\2/\1"# }
+         expect(emittedRaw != nil, "raw regex redirect mixes \\2 and $1 cleanly")
+         expectEqual(emittedRaw?.condition.resourceTypes, nil, "all-requests redirect leaves resourceTypes nil")
++
++        // Regression test: host-less `$redirect` directives with `.com` domains must NOT
++        // collide on the bare `"com"` TLD with thousands of unrelated `.com` plain exceptions.
++        let directiveDomains = (["imdb.com"] + (1...30).map { "stream-\($0).com" }).joined(separator: "|")
++        var tldLines = [
++            "*$media,redirect=noopmp3-0.1s,domain=\(directiveDomains),3p",
++            "@@||media-imdb.com^$media,domain=imdb.com",
++            "@@||sub-media.example^$media,domain=m.imdb.com"
++        ]
++        for i in 0..<1500 {
++            tldLines.append("@@||cdn-\(i).example.com^$media,domain=unrelated-\(i).com|other-\(i).com")
++        }
++        let tldSource = tldLines.joined(separator: "\n")
++        let tldStart = Date()
++        let tldGenerated = RemoveParamDNRRuleGenerator.generateRules(from: "", redirectSources: [tldSource])
++        let tldElapsed = Date().timeIntervalSince(tldStart)
++        let tldAllows = tldGenerated.rules.filter { $0.action.type == "allow" }
++        expectEqual(tldAllows.count, 2, "only imdb.com and m.imdb.com exceptions emit allow rules (no bare TLD collisions)")
++        expect(tldElapsed < 2.0, "host-less redirect domain matching completes without bare-TLD blowup (took \(tldElapsed)s)")
+     }
+ 
+     static func expect(_ condition: Bool, _ message: String) {
+```
+
+**File**: `wBlockCoreService/FileLock.swift` (modified, +149/-21)
+```diff
+@@ -129,8 +129,13 @@ final class FileLock {
+     }
+ }
+ 
+-/// Counts the app group locks this process holds and keeps a
+-/// suspension-deferring activity open while the count is above zero.
++/// Counts the app group locks and suspension shields this process holds and
++/// keeps a single suspension-deferring activity open while any holder is active.
++///
++/// Foundation's `performExpiringActivity` runs callbacks on a serial queue on
++/// iOS, so opening a second activity while a long-lived shield already blocks
++/// that queue deadlocks every nested `FileLock`. Sharing one ref-counted
++/// activity across both locks and shields avoids that deadlock completely.
+ final class SuspensionGuard: @unchecked Sendable {
+     enum EnterResult: Equatable {
+         case acquired
+@@ -151,25 +156,28 @@ final class SuspensionGuard: @unchecked Sendable {
+     static let shared: SuspensionGuard? = nil
+     #endif
+ 
+-    /// Default start wait for non-blocking `tryLock()` calls.
++    /// Default start wait for non-blocking `tryLock()` calls and shields.
+     private static let defaultStartTimeout: TimeInterval = 1
+     /// Upper bound for waiting on `performExpiringActivity` during a timed lock.
+     private static let defaultMaxStartTimeout: TimeInterval = 5
+-    /// How long an expired activity waits for held locks before letting go.
++    /// How long an expired activity waits for held locks and shields before letting go.
+     private static let unwindTimeout: TimeInterval = 3
+ 
+     private let startTimeout: TimeInterval
+     private let maxStartTimeout: TimeInterval
+     private let beginActivity: BeginActivity
+     private let condition = NSCondition()
+-    private var held = 0
++    private var heldLocks = 0
++    private var shields: [UUID: @Sendable () -> Void] = [:]
+     private var activityOpen = false
+     private var activityStarted = false
+     private var expired = false
+     /// Bumped whenever an activity is opened or abandoned, so a callback from an
+     /// abandoned activity that starts late does nothing.
+     private var generation = 0
+ 
++    private var totalHeld: Int { heldLocks + shields.count }
++
+     init(
+         startTimeout: TimeInterval = defaultStartTimeout,
+         maxStartTimeout: TimeInterval = defaultMaxStartTimeout,
+@@ -193,11 +201,56 @@ final class SuspensionGuard: @unchecked Sendable {
+         condition.lock()
+         defer { condition.unlock() }
+         // Counted first, so a newly started activity sees the lock it covers.
+-        held += 1
++        heldLocks += 1
+         let maxDeadline = Date().addingTimeInterval(maxStartTimeout)
+         let deadline = limit.map { min($0, maxDeadline) }
+             ?? Date().addingTimeInterval(startTimeout)
+ 
++        let result = waitForActivityLocked(deadline: deadline)
++        if result != .acquired {
++            heldLocks -= 1
++            condition.broadcast()
++        }
++        return result
++    }
++
++    func leave() {
++        condition.lock()
++        heldLocks -= 1
++        condition.broadcast()
++        condition.unlock()
++    }
++
++    /// Registers a long-lived shield on the shared activity. Returns `.acquired`
++    /// while the activity is live, `.suspensionImminent` if suspension is already
++    /// in progress, or `.startTimedOut` if the activity did not start in time.
++    func enterShield(
++        id: UUID,
++        timeout: TimeInterval? = nil,
++        onExpiration: @escaping @Sendable () -> Void
++    ) -> EnterResult {
++        condition.lock()
++        defer { condition.unlock() }
++        shields[id] = onExpiration
++        let deadline = Date().addingTimeInterval(timeout ?? startTimeout)
++        let result = waitForActivityLocked(deadline: deadline)
++        if result != .acquired {
++            shields.removeValue(forKey: id)
++            condition.broadcast()
++        }
++        return result
++    }
++
++    func leaveShield(id: UUID) {
++        condition.lock()
++        if shields.removeValue(forKey: id) != nil {
++            condition.broadcast()
++        }
++        condition.unlock()
++    }
++
++    /// Must be called with `condition` locked and the caller already counted in `totalHeld`.
++    private func waitForActivityLocked(deadline: Date) -> EnterResult {
+         while true {
+             let watched: Int
+             if !activityOpen {
+@@ -217,8 +270,6 @@ final class SuspensionGuard: @unchecked Sendable {
+ 
+             if activityStarted && generation == watched {
+                 guard !expired, activityOpen else {
+-                    held -= 1
+-                    condition.broadcast()
+                     return .suspensionImminent
+                 }
+                 return .acquired
+@@ -229,32 +280,109 @@ final class SuspensionGuard: @unchecked Sendable {
+                     activityOpen = false
+                     generation += 1
+                 }
+-                held -= 1
+-                condition.broadcast()
+                 return .startTimedOut
+             }
+             // Another waiter aban
+```
+
+**File**: `wBlockCoreService/RedirectDNRRules.swift` (modified, +51/-21)
+```diff
+@@ -304,21 +304,27 @@ extension RemoveParamDNRRuleGenerator {
+         let allDirectives = Array(parsedSources.joined())
+         let exactDirectiveHosts = Set(allDirectives.compactMap { anchoredHost($0.pattern) })
+         let directiveHosts = Set(exactDirectiveHosts.flatMap { selfAndParents(of: $0).map(String.init) })
+-        var hostlessDirectiveDomains = Set<String>()
++        var hostlessDirectiveExactDomains = Set<String>()
++        var hostlessDirectiveParentDomains = Set<String>()
+         for directive in allDirectives where anchoredHost(directive.pattern) == nil {
+             for option in directive.options where option.name == "domain" || option.name == "from" {
+                 guard let scope = option.value.flatMap(redirectDomainScope), let included = scope.included else { continue }
+                 for domain in included {
+-                    hostlessDirectiveDomains.formUnion(selfAndParents(of: domain).map(String.init))
++                    hostlessDirectiveExactDomains.insert(domain)
++                    hostlessDirectiveParentDomains.formUnion(selfAndParents(of: domain).map(String.init))
+                 }
+             }
          }
--        Task { await filterManager.setBlockingPaused(!isPaused) }
-+        Task { await filterManager.setBlockingPaused(pause) }
+         for plain in plainExceptions {
+             if let host = anchoredHost(plain.dropFirst(2)) {
+                 let touchesDirectiveHost = directiveHosts.contains(host)
+                     || selfAndParents(of: host).contains { exactDirectiveHosts.contains(String($0)) }
+-                let touchesHostlessDomain = !hostlessDirectiveDomains.isEmpty
+-                    && plainMentionsDomain(plain, in: hostlessDirectiveDomains)
++                let touchesHostlessDomain = !hostlessDirectiveExactDomains.isEmpty
++                    && plainMentionsDomain(
++                        plain,
++                        exactDirectiveDomains: hostlessDirectiveExactDomains,
++                        parentDirectiveDomains: hostlessDirectiveParentDomains
++                    )
+                 guard touchesDirectiveHost || touchesHostlessDomain else { continue }
+             }
+             guard let line = RedirectLine(plain) else { continue }
+@@ -332,10 +338,14 @@ extension RemoveParamDNRRuleGenerator {
+         // Redirect exceptions are few, and each is weighed against every
+         // directive. A directive looks up covering plain exceptions by its
+         // pattern/host/parents, and narrower plain exceptions by host or domain.
++        // Separate exact and strict-parent domain maps prevent unrelated sites
++        // from colliding on a shared bare TLD (like `com`).
+         var redirectExceptions: [RedirectException] = []
+         var plainAt: [String: [RedirectException]] = [:]
+-        var narrowPlainByHost: [String: [RedirectException]] = [:]
+-        var narrowPlainByDomain: [String: [RedirectException]] = [:]
++        var narrowPlainExceptions: [RedirectException] = []
++        var narrowPlainByHost: [String: [Int]] = [:]
++        var narrowPlainByExactDomain: [String: [Int]] = [:]
++        var narrowPlainByStrictParentDomain: [String: [Int]] = [:]
+         for line in exceptions where !badfilters.contains(line.identity) {
+             guard let exception = RedirectException(line) else { continue }
+             guard exception.isPlain else {
+@@ -344,15 +354,18 @@ extension RemoveParamDNRRuleGenerator {
+             }
+             plainAt[exception.pattern.host ?? exception.pattern.text, default: []].append(exception)
+             if !exception.pattern.text.isEmpty {
++                let narrowIndex = narrowPlainExceptions.count
++                narrowPlainExceptions.append(exception)
+                 if let host = exception.pattern.host {
+                     for parent in selfAndParents(of: host) {
+-                        narrowPlainByHost[String(parent), default: []].append(exception)
++                        narrowPlainByHost[String(parent), default: []].append(narrowIndex)
+                     }
+                 }
+                 if let domains = exception.excepted {
+                     for domain in domains {
+-                        for parent in selfAndParents(of: domain) {
+-                            narrowPlainByDomain[String(parent), default: []].append(exception)
++                        narrowPlainByExactDomain[domain, default: []].append(narrowIndex)
++                        for parent in selfAndParents(of: domain).dropFirst() {
++                            narrowPlainByStrictParentDomain[String(parent), default: []].append(narrowIndex)
+                         }
+                     }
+                 }
+@@ -405,17 +418,28 @@ extension RemoveParamDNRRuleGenerator {
+                 // `@@||wide.example/keep.js$script` against `||wide.example^$script,redirect=noopjs`)
+                 // cannot be subtracted from the redirect condition, so emit a higher-priority
+                 // DNR `allow` rule for the overlapping subset.
+-                let narrowCandidates: [RedirectException]
++                var narrowIndices: [Int] = []
+    
+```
+
+**File**: `wBlockCoreService/RemoveParamDNRRuleGenerator.swift` (modified, +125/-76)
+```diff
+@@ -353,7 +353,7 @@ public enum RemoveParamDNRRuleGenerator {
+     /// their file is emptied.
+     private static let generationLock = NSLock()
+     /// Serializes writers across processes. The app and the extension can both save.
+-    private static let saveLockFilename = ".remove-param-dnr-rules.lock"
++    static let saveLockFilename = ".remove-param-dnr-rules.lock"
+     private static let saveLockTimeoutSeconds: TimeInterval = 5
+ 
+     public static func saveRules(
+@@ -363,6 +363,28 @@ public enum RemoveParamDNRRuleGenerator {
+         groupIdentifier: String,
+         regexRedirects: [RegexRedirectPreference.Rule]? = nil,
+         containerURL explicitContainerURL: URL? = nil
++    ) throws -> Summary {
++        try saveRules(
++            for: filters,
++            disabledSites: disabledSites,
++            blockedCount: blockedCount,
++            groupIdentifier: groupIdentifier,
++            regexRedirects: regexRedirects,
++            containerURL: explicitContainerURL,
++            suspension: SuspensionGuard.shared,
++            beforeCommit: nil
++        )
++    }
++
++    static func saveRules(
++        for filters: [FilterList],
++        disabledSites: [String],
++        blockedCount: Bool,
++        groupIdentifier: String,
++        regexRedirects: [RegexRedirectPreference.Rule]? = nil,
++        containerURL explicitContainerURL: URL? = nil,
++        suspension: SuspensionGuard?,
++        beforeCommit: (() -> Void)? = nil
+     ) throws -> Summary {
+         generationLock.lock()
+         defer { generationLock.unlock() }
+@@ -372,92 +394,121 @@ public enum RemoveParamDNRRuleGenerator {
+             throw CocoaError(.fileNoSuchFile)
+         }
+         let resolvedRegexRedirects = regexRedirects ?? RegexRedirectPreference.rules(groupIdentifier: groupIdentifier)
+-        return try FileLock.withLock(
+-            at: containerURL.appendingPathComponent(saveLockFilename, isDirectory: false),
+-            timeout: saveLockTimeoutSeconds
+-        ) {
+-            try saveRulesLocked(
+-                for: filters,
+-                disabledSites: disabledSites,
+-                blockedCount: blockedCount,
+-                regexRedirects: resolvedRegexRedirects,
+-                containerURL: containerURL
+-            )
+-        }
+-    }
++        let lockURL = containerURL.appendingPathComponent(saveLockFilename, isDirectory: false)
+ 
+-    private static func saveRulesLocked(
+-        for filters: [FilterList],
+-        disabledSites: [String],
+-        blockedCount: Bool,
+-        regexRedirects: [RegexRedirectPreference.Rule],
+-        containerURL: URL
+-    ) throws -> Summary {
++        // Extract filter lines, generate rules, and encode JSON outside the app
++        // group flock so iOS cannot suspend the process while a file lock is
++        // held across multi-second CPU/IO work (0xDEAD10CC).
+         let inputKey = generationInputKey(
+             for: filters,
+             disabledSites: disabledSites,
+             blockedCount: blockedCount,
+-            regexRedirects: regexRedirects,
++            regexRedirects: resolvedRegexRedirects,
+             containerURL: containerURL
+         )
+         if let saved = savedGeneration(containerURL: containerURL), saved.inputKey == inputKey,
+            rulesFilesExist(containerURL: containerURL) {
+-            // The rules are unchanged. Carve-outs also depend on the redirect status
+-            // file, which changes without any input here, so they are rechecked.
+-            let carveOuts = saveRedirectCarveOutLines(saved.carveOutLines, containerURL: containerURL)
+-            return saved.summary.withRedirectCarveOuts(carveOuts)
++            if let reused = try FileLock.withLock(
++                at: lockURL,
++                timeout: saveLockTimeoutSeconds,
++                suspension: suspension,
++                { () -> Summary? in
++                    guard let current = savedGeneration(containerURL: containerURL),
++                          current.inputKey == inputKey,
++                          rulesFilesExist(containerURL: containerURL)
++                    else { return nil }
++                    // The rules are unchanged. Carve-outs also depend on the redirect status
++                    // file, which changes without any input here, so they are rechecked.
++                    let carveOuts = saveRedirectCarveOutLines(current.carveOutLines, containerURL: containerURL)
++                    return current.summary.withRedirectCarveOuts(carveOuts)
++                }
++            ) {
++                return reused
++            }
+         }
+ 
+         let extracted = extractedDNRSourceRules(
+             for: filters,
+             containerURL: containerURL,
+             includeBlockedCount: blockedCount
+         )
+-
+         let generated = generateRules(
+             from: extracted.removeParam,
+             redirectSources: extracted.redirectSources,
+             scopedRedirectSources: extracted.scopedRedirectSources,
+-            regexRedir
+```
+
+**File**: `wBlockCoreService/SharedAutoUpdateManager.swift` (modified, +0/-66)
+```diff
+@@ -254,72 +254,6 @@ public struct ContentBlockerLimitError: LocalizedError, Sendable {
+     public var errorDescription: String? { message }
+ }
+ 
+-#if os(iOS)
+-/// Defers suspension while a process holds kernel file locks in the app group
+-/// container. iOS kills any process that suspends while holding one
+-/// (0xDEAD10CC). When suspension becomes imminent, `onExpiration` runs and
+-/// `isExpired` flips so the holder can unwind; the callback then waits briefly
+-/// for `release()` before letting the system suspend the process.
+-///
+-/// `performExpiringActivity` takes its assertion on a background queue, so
+-/// `init` waits until the callback has started. Otherwise lock work that
+-/// begins right after `init` can run before the assertion exists.
+-public final class SuspensionShield: @unchecked Sendable {
+-    private static let expirationUnwindTimeout: TimeInterval = 3
+-    private static let startTimeout: TimeInterval = 1
+-
+-    private let condition = NSCondition()
+-    private var started = false
+-    private var expired = false
+-    private var released = false
+-
+-    public init(reason: String, onExpiration: @escaping @Sendable () -> Void = {}) {
+-        ProcessInfo.processInfo.performExpiringActivity(withReason: reason) { [weak self] isExpired in
+-            guard let self else { return }
+-            if isExpired {
+-                // Runs immediately when no background time is available,
+-                // otherwise concurrently with the blocked call below.
+-                self.update { $0.started = true; $0.expired = true }
+-                onExpiration()
+-                self.waitUntilReleased(timeout: Self.expirationUnwindTimeout)
+-            } else {
+-                // The assertion holds for as long as this invocation blocks.
+-                self.update { $0.started = true }
+-                self.waitUntilReleased()
+-            }
+-        }
+-        condition.lock()
+-        let deadline = Date().addingTimeInterval(Self.startTimeout)
+-        while !started && condition.wait(until: deadline) {}
+-        condition.unlock()
+-    }
+-
+-    public var isExpired: Bool {
+-        condition.lock()
+-        defer { condition.unlock() }
+-        return expired
+-    }
+-
+-    public func release() {
+-        update { $0.released = true }
+-    }
+-
+-    private func update(_ change: (SuspensionShield) -> Void) {
+-        condition.lock()
+-        change(self)
+-        condition.broadcast()
+-        condition.unlock()
+-    }
+-
+-    private func waitUntilReleased(timeout: TimeInterval? = nil) {
+-        condition.lock()
+-        defer { condition.unlock() }
+-        let deadline = timeout.map { Date().addingTimeInterval($0) } ?? .distantFuture
+-        while !released && condition.wait(until: deadline) {}
+-    }
+-}
+-#endif
+-
+ /// Actor to ensure we don't run overlapping auto-updates from multiple extension
+ /// entry points concurrently.
+ /// Moving average of what a blocker costs to compile and reload, measured on each real rebuild.
+```
+
+---
+
+### Incident Patch 2: `235d125d` (2026-11-30)
+**Commit Message**: Polish native Basic/Advanced UI, add sensible haptics, and fix adblock-tester 99/100
+
+- Convert BasicFiltersView and BasicExtrasView to native insetGrouped List on
+  iOS (grouped gray background with native white cards, collapsed top hero
+  margin, single refresh indicator) and grouped Form on macOS.
+- Wire BasicExtrasView rows to open UserScriptInfoView on tap, inline the
+  disclosure chevron and responsive Beta badge, and span inline settings pills
+  across full row width.
+- Clean up FiltersRuleCapacityCard to remove repeated counts/words and display
+  enabled filter count; simplify filter row metadata to one compact line while
+  keeping full detail in FilterInfoView.
+- Restore native StatsCardsView count summary at the top of Advanced
+  Userscripts.
+- Add sensible Apple-HIG haptics for disclosures, checkmarks, toolbar actions,
+  removals, undo/redo, and site/redirect mutations.
+- Add targeted @@||...-rule exceptions for adblock-tester.com and
+  checkadblock.ru (embeddedCompatibilityRulesVersion 18) so uBO Privacy's
+  gtag/js shim does not reduce adblock-tester.com from 100/100 to 99/100.
+
+**File**: `scripts/test_filter_list_presentation.swift` (modified, +12/-0)
+```diff
+@@ -98,6 +98,18 @@ struct FilterListPresentationTests {
+         downloaded.downloadedIDs = [changed.id]
+         let downloadedText = try await FilterListPresentation.prepare(downloaded).rowText[changed.id]!
+         precondition(downloadedText.name == "Alpha" && downloadedText.metadata.contains("123"), "Row text follows the refreshed snapshot")
++
++        var verbose = a
++        verbose.isSelected = true
++        verbose.rawSourceRuleCount = 24_118
++        verbose.sourceRuleCount = 23_668
++        verbose.uniqueRuleCount = 23_481
++        verbose.version = "Mon, 30 Nov 2026 06:12:11 +0000"
++        var verboseInput = input([verbose])
++        verboseInput.downloadedIDs = [verbose.id]
++        let verboseMeta = try await FilterListPresentation.prepare(verboseInput).rowText[verbose.id]!.metadata
++        precondition(verboseMeta.contains("23,481") && !verboseMeta.contains("expanded") && !verboseMeta.contains("Mon, 30 Nov"),
++                     "Filter row metadata should stay compact without triple counts or raw timestamp versions: \(verboseMeta)")
+         precondition(all.rowText[regional.id]!.languages == "Deutsch, français" && all.rowText[a.id]!.languages.isEmpty)
+         let disabled = try await FilterListPresentation.prepare(input([changed, b], enabled: true))
+         precondition(ids(disabled).isEmpty)
+```
+
+**File**: `scripts/test_redirect_dnr_rules.swift` (modified, +20/-0)
+```diff
+@@ -269,6 +269,26 @@ struct RedirectDNRRuleTests {
+         let data = try Data(contentsOf: container.appendingPathComponent(RemoveParamDNRRuleGenerator.rulesFilename))
+         let scopedRules = try JSONDecoder().decode([Rule].self, from: data)
+         expect(scopedRules.contains { $0.condition.urlFilter == "||cdn.example/lib.js" && $0.action.redirect?.extensionPath != nil }, "a scoped list's exception is not global")
++
++        // Built-in compatibility redirect-rule exceptions keep adblock-tester.com
++        // out of global gtag/js stand-ins and carve-outs so native blocks score 100/100.
++        try "||googletagmanager.com/gtag/js$script,xhr,redirect=googletagmanager_gtm.js:5\n"
++            .write(to: container.appendingPathComponent("Test.txt"), atomically: true, encoding: .utf8)
++        _ = try RemoveParamDNRRuleGenerator.saveRules(for: [filter], disabledSites: [], blockedCount: false, groupIdentifier: "unused", containerURL: container)
++        let gtmData = try Data(contentsOf: container.appendingPathComponent(RemoveParamDNRRuleGenerator.rulesFilename))
++        let gtmRules = try JSONDecoder().decode([Rule].self, from: gtmData)
++        let gtm = gtmRules.first { $0.condition.urlFilter == "||googletagmanager.com/gtag/js" && $0.action.redirect?.extensionPath != nil }
++        expect(gtm != nil, "uBO privacy gtag redirect rule is saved")
++        expectEqual(
++            gtm?.condition.excludedDomains,
++            ["adblock-tester.com", "checkadblock.ru"],
++            "compatibility redirect-rule exceptions exclude adblock-tester.com and checkadblock.ru"
++        )
++        expectEqual(
++            gtm.flatMap(RemoveParamDNRRuleGenerator.carveOutLine(for:)),
++            "@@||googletagmanager.com/gtag/js$script,xmlhttprequest,domain=~adblock-tester.com|~checkadblock.ru,important",
++            "carve-out excludes adblock-tester.com and checkadblock.ru"
++        )
+     }
+ 
+     static func uriTransformRules() {
+```
+
+**File**: `wBlock/BasicExtrasView.swift` (modified, +234/-146)
+```diff
+@@ -11,11 +11,19 @@ struct BasicExtrasView: View {
+     let onRefresh: () async -> Void
+     let onSwitchToAdvanced: () -> Void
+ 
++    private struct ScriptActionSelection: Identifiable {
++        let id: UUID
++        let action: UserScriptContextMenuAction
++    }
++
+     private static let rememberedAlsoOnScriptIDsKey = "wBlock.basicRememberedAlsoOnScriptIDs"
+     @State private var downloadingScriptIDs = Set<UUID>()
+     @State private var pendingBetaScript: UserScript?
++    @State private var selectedScriptInfo: UserScript?
++    @State private var selectedScriptAction: ScriptActionSelection?
++    @State private var selectedScriptSettings: ScriptActionSelection?
++    @State private var selectedScriptPatterns: ScriptActionSelection?
+     @State private var rememberedAlsoOnScriptIDs: Set<UUID> = BasicExtrasView.readRememberedAlsoOnScriptIDs()
+-    @Environment(\.colorScheme) private var colorScheme
+ 
+     private static var sharedDefaults: UserDefaults {
+         UserDefaults(suiteName: GroupIdentifier.shared.value) ?? .standard
+@@ -100,6 +108,7 @@ struct BasicExtrasView: View {
+     }
+ 
+     private func removeAlsoOnScript(_ script: UserScript) {
++        Haptics.play(.tap)
+         var next = rememberedAlsoOnScriptIDs
+         next.remove(script.id)
+         saveRememberedAlsoOnScriptIDs(next)
+@@ -114,90 +123,122 @@ struct BasicExtrasView: View {
      }
  
      var body: some View {
-         let isPaused = !filterManager.pausedComponents.isEmpty
-         let title: LocalizedStringKey = isPaused ? "Resume Blocking" : "Pause Blocking"
-+        let pauseBinding = Binding(
-+            get: { isPaused },
-+            set: { newValue in
-+                guard newValue != isPaused else { return }
-+                setPaused(newValue)
-+            }
-+        )
-         #if os(macOS)
--        return Button {
--            toggle(isPaused: isPaused)
--        } label: {
--            Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
-+        return Toggle(isOn: pauseBinding) {
-+            Label(title, systemImage: "pause.fill")
-         }
-+        .toggleStyle(.button)
-         .help(title)
-         .disabled(filterManager.isReloadBusy)
-         #else
-         if allowsComponentMenu {
--            Menu {
-+            let menu = Menu {
-                 Section("Pause Blocking") { PauseBlockingControls(filterManager: filterManager) }
-             } label: {
--                Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
-+                Label(title, systemImage: "pause.fill")
-             } primaryAction: {
--                toggle(isPaused: isPaused)
-+                setPaused(!isPaused)
-             }
-             // A tap pauses or resumes; a long press opens the menu.
-             .menuIndicator(.hidden)
-             .help(title)
-             .disabled(filterManager.isReloadBusy)
-+
-+            if isPaused {
-+                menu.buttonStyle(.borderedProminent)
-+            } else {
-+                menu
-+            }
-         } else {
--            Button {
--                toggle(isPaused: isPaused)
--            } label: {
--                Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
-+            Toggle(isOn: pauseBinding) {
-+                Label(title, systemImage: "pause.fill")
-             }
-+            .toggleStyle(.button)
-             .help(title)
-             .disabled(filterManager.isReloadBusy)
-         }
-```
-
----
-
-### Incident Patch 2: `943134a1` (2026-11-27)
-**Commit Message**: fix(ios): reconcile iPadOS floating tab bar safe area before first frame (#1168)
-
-**File**: `wBlock/AppTabView.swift` (modified, +81/-3)
-```diff
-@@ -82,13 +82,19 @@ struct AppTabView<Filters: View, Userscripts: View, Settings: View, Accessory: V
-         if #available(iOS 18.0, *) {
-             TabView(selection: $selection.value) {
-                 Tab("Filters", systemImage: "list.bullet.rectangle", value: 0) {
--                    NavigationStack { filters }
-+                    NavigationStack {
-+                        filters.background(tabBarLayoutReconciler)
+-        ScrollView {
+-            VStack(alignment: .leading, spacing: 20) {
+-                let protection = featuredScripts(in: .protection)
+-                if !protection.isEmpty {
+-                    groupSection(title: "Protection", scripts: protection)
+-                }
+-
+-                let video = featuredScripts(in: .video)
+-                if !video.isEmpty {
+-                    groupSection(title: "Video", scripts: video)
+-                }
+-
+-                let reading = featuredScripts(in: .reading)
+-                if !reading.isEmpty {
+-                    groupSection(title: "Reading", scripts: reading)
+-                }
+-
+-                if !alsoOnScripts.isEmpty {
+-                    groupSection(title: "Also on", scripts: alsoOnScripts, allowsRemove: true)
++        extrasContainer
++            .infoPresentation(item: $selectedScriptInfo) { script in
++                UserScriptInfoView(
++                    scriptId: script.id,
++                    userScriptManager: userScriptManager,
++                    onDownload: {
++                        handleToggle(script, enabled: true)
++                    },
++                    onAction: macOSWindowAction { action in
++                        let routed = ScriptActionSelection(id: script.id, action: action)
++                        switch action {
++                        case .settings: selectedScriptSettings = routed
++                        case .matchPatterns: selectedScriptPatterns = routed
++                        default: selectedScriptAction = routed
++                        }
 +                    }
-                 }
-                 Tab(secondTabTitle, systemImage: "doc.text.fill", value: 1) {
--                    NavigationStack { userscripts }
-+                    NavigationStack {
-+                        userscripts.background(tabBarLayoutReconciler)
-+                    }
-                 }
-                 Tab("Settings", systemImage: "gear", value: 2) {
--                    NavigationStack { settings }
-+                    NavigationStack {
-+                        settings.background(tabBarLayoutReconciler)
-+                    }
-                 }
-             }
-         } else if #available(iOS 16.0, *) {
-@@ -120,6 +126,14 @@ struct AppTabView<Filters: View, Userscripts: View, Settings: View, Accessory: V
-             }
-         }
-     }
-+
-+    @available(iOS 18.0, *)
-+    private var tabBarLayoutReconciler: some View {
-+        FloatingTabBarLayoutReconciler()
-+            .frame(width: 0, height: 0)
-+            .allowsHitTesting(false)
-+            .accessibilityHidden(true)
-+    }
-     #endif
- 
-     #if os(macOS)
-@@ -172,6 +186,70 @@ extension AppTabView where Accessory == EmptyView {
- }
- 
- #if os(iOS)
-+/// Reconciles iPadOS 18+ floating tab bar safe-area integration on initial
-+/// launch. SwiftUI's `TabHostingController` is initially laid out by
-+/// `UITabBarController` before its child `NavigationStack` registers, leaving
-+/// `safeAreaInsets.top` inflated by the floating tab bar height (pushing both
-+/// the navigation toolbar and scroll content down until `didBecomeActive`
-+/// triggers a bar layout pass). Toggling `setTabBarHidden` once without
-+/// animation before the first frame forces `UITabBarController` to recompute
-+/// its integrated bar layout immediately (#1168).
-+@available(iOS 18.0, *)
-+private struct FloatingTabBarLayoutReconciler: UIViewControllerRepresentable {
-+    func makeUIViewController(context: Context) -> ReconcilerViewController {
-+        ReconcilerViewController()
-+    }
-+
-+    func updateUIViewController(_ uiViewController: ReconcilerViewController, context: Context) {
-+        uiViewController.reconcileIfNeeded()
-+    }
-+
-+    final class ReconcilerViewController: UIViewController {
-+        private var didReconcile = false
-+
-+        override func loadView() {
-+            let emptyView = UIView(frame: .zero)
-+            emptyView.isUserInteractionEnabled = false
-+            emptyView.isHidden = true
-+            view = emptyView
-+        }
-+
-+        override func viewWillAppear(_ animated: Bool) {
-+            super.viewWillAppear(animated)
-+            reconcileIfNeeded()
-+        }
-+
-+        override func viewDidLayoutSubviews() {
-+            super.viewDidLayoutSubviews()
-+            reconcileIfNeeded()
-+        }
-+
-+        override func viewDidAppear(_ animated: Bool) {
-+            super.viewDidAppear(animated)
-+            reconcileIfNeeded()
-+            didReconcile = true
-+        }
-+
-+        func reconcileIfNeeded() {
-+            guard !didReconcile,
-+                  let tabBarController = tabBarController,
-+                  let selected = tabBarController.selectedViewController,
-+                  !tabBarController.isTabBarHidden,
-+                  selected.children.contains(where: { $0 is UINavigationController }),
-+                  selected.view.safeAreaInsets.top > tabBarController.view.safeAreaInsets.top + 1
-+            else { return }
-+
-+            didReconcile = true
-+            UIView.performWithoutAnimation {
-+                tabBarController.setTabBarHidden(true, animated: false)
-+                tabBarController.view.layoutIfNeeded()
-+                tabBarController.setTabBarHidden(false, animated: false)
-+                tabBarController.view.layoutIfNeeded()
++                )
 +            }
-+        }
-+    }
-+}
-+
- private struct TabBottomAccessoryCompat<Accessory: View>: ViewModifier {
-     let isEnabled: Bool
-     let accessory: () -> Accessory
++            .infoPresentation(item: $selectedScriptSettings) { selection in
++                UserScriptSettingsView(scriptID: selection.id, userScriptManager: userScriptManager)
++                    .infoSheetPresentationCompat()
++            }
++            .infoPresentation(item: $selectedScriptPatterns) { selection in
++                if let script = userScriptManager.userScript(withId: selection.id) {
++                    ScriptMatchPatternsSheet(script: script)
++                        .infoSheetPresentationCompat()
+                 }
+-
+-                Button {
+-                    onSwitchToAdvanced()
+-                } label: {
+-                    Text("Show All Userscripts")
+-                        .font(.footnote.weight(.medium))
+-                        .foregroundStyle(.secondary)
+-                        .frame(maxWidth: .infinity)
+-                        .padding(.vertical, 6)
++            }
++            .sheet(item: $selectedScriptAction) { selection in
++                UserScriptContentView(
++                    scriptId: selection.id,
++                    userScriptManager: userScriptManager,
++                    startsEditing: selection.action == .editContent,
++                    metadataOnly: selection.action == .editInfo
++                )
++            }
++            .alert("Enable Beta Feature?", isPresented: Binding(
++                get: { pendingBetaScript != nil },
++                set: { if !$0 { pendingBetaScript = nil } }
++            ), presenting: pendingBetaScript) { script in
++                Button("Cancel", role: .cancel) { pendingBetaScript = nil }
++                Button("Enable") {
++                    pendingBetaScript = nil
++                    BetaUserscriptWarning.acknowledge()
++                    setScriptEnabled(script, enabled: true)
+                 }
+-                .buttonStyle(.plain)
+-                .noFocusRingCompat()
++            } message: { _ in
++           
 ```
 
----
-
-### Incident Patch 3: `0632d0a4` (2026-11-27)
-**Commit Message**: fix(auto-update): fix iPad foreground catch-up, metadata refresh, and applied count banner
-
-**File**: `scripts/proofs/PolicyProbe.swift` (modified, +25/-0)
+**File**: `wBlock/BasicFiltersView.swift` (modified, +201/-164)
 ```diff
-@@ -171,6 +171,31 @@ final class ResumeCount: @unchecked Sendable { var count = 0 }
-           let result = ImportMetadataReview.userProvided(edited, automatic: automatic)
-           return ["override": result != nil, "cleared": result == ""]
-         }
-+      case "persistedRunActive":
-+        return values.map { e -> Values in
-+          [
-+            "active": SharedAutoUpdateManager.isPersistedRunActive(
-+              persistedIsRunning: e.b("persisted"),
-+              runningSince: Int64(e.n("runningSince")),
-+              lastCheck: Int64(e.n("lastCheck")),
-+              now: TimeInterval(e.n("now")),
-+              staleInterval: TimeInterval(e.n("stale"))
-+            )
-+          ]
-+        }
-+      case "filterDueCheck":
-+        return values.map { e -> Values in
-+          [
-+            "due": SharedAutoUpdateManager.isFilterDueForCheck(
-+              force: e.b("force"),
-+              hasPendingRevision: e.b("pending"),
-+              lastChecked: Int64(e.n("lastChecked")),
-+              expirySeconds: e.b("hasExpiry") ? TimeInterval(e.n("expiry")) : nil,
-+              intervalSeconds: TimeInterval(e.n("interval")),
-+              now: TimeInterval(e.n("now"))
-+            )
-+          ]
-+        }
-       case "custom", "remote":
-         return values.map { e -> Values in
-           if suite == "custom" {
-```
-
-**File**: `scripts/proofs/policies.mjs` (modified, +42/-0)
-```diff
-@@ -211,6 +211,48 @@ decision('importReview', booleans('present','same','blank'),
-     m.law('an untouched field stays automatic', ({present}) => present.not(), o => o.override.not().and(o.cleared.not())),
-   ], e => ({override: e.present}));
- 
-+// SharedAutoUpdateManager.isPersistedRunActive: a stale flag left by a killed process stops counting as running.
-+decision('persistedRunActive', {persisted:bool, runningSince:nat, lastCheck:nat, now:nat, stale:nat},
-+  ({persisted,runningSince,lastCheck,now,stale}) => {
-+    const started = when(runningSince.gt(0), runningSince, lastCheck);
-+    return {active: persisted.and(now.atMost(started.plus(stale)))};
-+  }, m => [
-+    m.law('cleared flag is never active', ({persisted}) => persisted.not(), o => o.active.not()),
-+    m.law('stale runningSince expires', ({runningSince,now,stale}) => runningSince.gt(0).and(now.gt(runningSince.plus(stale))), o => o.active.not()),
-+    m.law('legacy flag without runningSince expires by lastCheck', ({runningSince,lastCheck,now,stale}) => runningSince.eq(0).and(now.gt(lastCheck.plus(stale))), o => o.active.not()),
-+    m.law('recent running flag stays active', ({persisted,runningSince,now,stale}) => persisted.and(runningSince.gt(0), now.atMost(runningSince.plus(stale))), o => o.active),
-+  ], [
-+    e => ({active: e.persisted.or(e.persisted.not())}),
-+    e => ({active: e.persisted}),
-+    e => ({active: e.persisted.and(e.runningSince.eq(0).or(e.now.atMost(e.runningSince.plus(e.stale))))}),
-+    e => ({active: e.persisted.and(e.persisted.not())}),
-+  ]);
-+
-+// SharedAutoUpdateManager.isFilterDueForCheck: non-forced checks honor short list expiry for partial-run resume,
-+// but never skip a list past the user's configured auto-update interval.
-+decision('filterDueCheck', {force:bool, pending:bool, hasExpiry:bool, lastChecked:nat, expiry:nat, interval:nat, now:nat},
-+  ({force,pending,hasExpiry,lastChecked,expiry,interval,now}) => {
-+    const effective = when(interval.gt(0), min(expiry, interval), expiry);
-+    return {due: force.or(pending, lastChecked.eq(0), hasExpiry.not(), now.atLeast(lastChecked.plus(effective)))};
-+  }, m => [
-+    m.law('forced runs always check every list', ({force}) => force, o => o.due),
-+    m.law('pending revisions always check', ({pending}) => pending, o => o.due),
-+    m.law('never-checked lists always check', ({lastChecked}) => lastChecked.eq(0), o => o.due),
-+    m.law('lists without expiry always check', ({hasExpiry}) => hasExpiry.not(), o => o.due),
-+    m.law('lists are never skipped past configured interval', ({interval,lastChecked,now}) => interval.gt(0).and(now.atLeast(lastChecked.plus(interval))), o => o.due),
-+    m.law('recently checked lists within both expiry and interval are skipped',
-+      ({force,pending,lastChecked,hasExpiry,expiry,interval,now}) =>
-+        force.not().and(pending.not(), lastChecked.gt(0), hasExpiry, now.lt(lastChecked.plus(expiry)), interval.eq(0).or(now.lt(lastChecked.plus(interval)))),
-+      o => o.due.not()),
-+  ], [
-+    e => ({due: e.pending.or(e.lastChecked.eq(0), e.hasExpiry.not(), e.now.atLeast(e.lastChecked.plus(when(e.interval.gt(0), min(e.expiry, e.interval), e.expiry))))}),
-+    e => ({due: e.force.or(e.lastChecked.eq(0), e.hasExpiry.not(), e.now.atLeast(e.lastChecked.plus(when(e.interval.gt(0), min(e.expiry, e.interval), e.expiry))))}),
-+    e => ({due: e.force.or(e.pending, e.hasExpiry.not(), e.now.atLeast(e.lastChecked.plus(when(e.interval.gt(0), min(e.expiry, e.interval), e.expiry))))}),
-+    e => ({due: e.force.or(e.pending, e.lastChecked.eq(0), e.now.atLeast(e.lastChecked.plus(when(e.interval.gt(0), min(e.expiry, e.interval), e.expiry))))}),
-+    e => ({due: e.force.or(e.pending, e.lastChecked.eq(0), e.hasExpiry.not(), e.now.atLeast(e.lastChecked.plus(e.expiry)))}),
-+    e => ({due: e.force.or(e.force.not())}),
-+  ]);
-+
- export const upload = rule('deferred uploads').inputs({take:bool,syncing:bool,trigger:nat}).state({pending:0,kind:0,value:0});
- const uploadStep = ({take,syncing,trigger,pending}) => ({
-   pending:when(take,0,when(syncing,trigger.plus(1),pending)), kind:when(take,2,when(syncing,1,0)),
-```
-
-**File**: `scripts/proofs/verify.mjs` (modified, +18/-0)
-```diff
-@@ -81,6 +81,24 @@ for (const e of flags(["custom", "userName", "titlePresent", "titleBlank", "user
-     version: o.versionUnknown ? "Unknown" : "2025.1",
-   }));
- for (const e of flags(["present", "same", "blank"])) decision("importReview", [e]);
-+{
-+  const values = [];
-+  for (const persisted of [false, true])
-+    for (const runningSince of [0, 50, 90, 110])
-+      for (const lastCheck of [0, 50, 90, 110])
-+        for (const stale of [0, 10, 50])
-+          values.push({ persisted, runningSince, lastCheck, now: 100, stale });
-+  decision("persistedRunActive", values);
-+}
-+{
-+  const values = [];
-+  for (const e of flags(["force", "pending", "hasExpiry"]))
-+    for (const lastChecked of [0, 50, 90, 100])
-+      for (const expiry of [5, 20, 60])
-+        for (const interval of [0, 10, 40])
-+          values.push({ ...e, lastChecked, expiry, interval, now: 100 });
-+  decision("filterDueCheck", values);
-+}
- for (const e of flags(["tomb", "local", "remote", "existed"]))
-   for (const deletedAt of [0, 99, 100, 101])
-     for (const remoteAt of [0, 99, 100, 101]) decision("custom", [{ ...e, deletedAt, remoteAt }]);
-```
-
-**File**: `scripts/test_apply_progress_presentation.swift` (modified, +10/-0)
-```diff
-@@ -142,6 +142,16 @@ import Foundation
-     precondition(
-       ApplyProgressPresentation.make(from: vm.state).progress == 1
-         && vm.state.phases.allSatisfy { $0.status == .complete })
-+    precondition(ApplyProgressPresentation.appliedBannerTitle(filterUpdates: 0, scriptUpdates: 0) == String(localized: "Changes Applied"))
-+    precondition(ApplyProgressPresentation.appliedBannerTitle(filterUpdates: -2, scriptUpdates: 0) == String(localized: "Changes Applied"))
-+    precondition(ApplyProgressPresentation.appliedBannerTitle(filterUpdates: 1, scriptUpdates: 0) == String(localized: "1 Update Applied"))
-+    precondition(ApplyProgressPresentation.appliedBannerTitle(filterUpdates: 0, scriptUpdates: 1) == String(localized: "1 Update Applied"))
-+    precondition(
-+      ApplyProgressPresentation.appliedBannerTitle(filterUpdates: 21, scriptUpdates: 0)
-+        == String.localizedStringWithFormat(String(localized: "%d Updates Applied"), 21))
-+    precondition(
-+      ApplyProgressPresentation.appliedBannerTitle(filterUpdates: 2, scriptUpdates: 1)
-+        == String.localizedStringWithFormat(String(localized: "%d Updates Applied"), 3))
-     print("PASS: progress formatting, numeric boundaries, accessibility, and setters")
-   }
- }
-```
-
-**File**: `wBlock/AppDelegate.swift` (modified, +88/-58)
-```diff
-@@ -77,8 +77,18 @@ class AppDelegate: NSObject {
-     /// SwiftUI's delegate adaptor wraps this object, so `UIApplication.shared.delegate`
-     /// is not an `AppDelegate` on iOS.
-     private(set) static weak var current: AppDelegate?
--    var filterManager: AppFilterManager?
-+    private var filterManagerWaiters: [CheckedContinuation<AppFilterManager, Never>] = []
-+    var filterManager: AppFilterManager? {
-+        didSet {
-+            guard let filterManager, !filterManagerWaiters.isEmpty else { return }
-+            let waiters = filterManagerWaiters
-+            filterManagerWaiters = []
-+            waiters.forEach { $0.resume(returning: filterManager) }
-+        }
-+    }
-     var hasPendingApplyNotification = false
-+    /// Trigger saved when a foreground catch-up was skipped for an upgrade rebuild or active apply.
-+    private var deferredForegroundCatchUpTrigger: String?
- 
-     override init() {
-         super.init()
-@@ -113,6 +123,16 @@ class AppDelegate: NSObject {
-     private let backgroundProcessingIdentifier = "com.alexanderskula.wblock.filter-processing"
- 
-     #endif
-+
-+    nonisolated static func shouldDeferForegroundCatchUp(skipReason: String) -> Bool {
-+        skipReason == "awaiting_app_upgrade" || skipReason == "foreground_apply"
-+    }
-+
-+    func triggerDeferredForegroundCatchUpIfNeeded() {
-+        guard let trigger = deferredForegroundCatchUpTrigger else { return }
-+        deferredForegroundCatchUpTrigger = nil
-+        runForegroundAutoUpdate(trigger: trigger, forceWhenOverdue: true, logSchedule: false)
-+    }
- }
- 
- private extension AppDelegate {
-@@ -137,6 +157,70 @@ private extension AppDelegate {
-         )
+@@ -145,6 +145,7 @@ struct BasicFiltersView: View {
      }
  
-+    private func waitForFilterManagerReady() async {
-+        let manager: AppFilterManager = if let filterManager {
-+            filterManager
-+        } else {
-+            await withCheckedContinuation { filterManagerWaiters.append($0) }
-+        }
-+        await manager.waitUntilReady()
-+    }
+     private func removeAlsoOnFilter(_ filter: FilterList) {
++        Haptics.play(.tap)
+         var next = rememberedAlsoOnFilterIDs
+         next.remove(filter.id)
+         saveRememberedAlsoOnFilterIDs(next)
+@@ -213,51 +214,26 @@ struct BasicFiltersView: View {
+     }
+ 
+     var body: some View {
+-        ScrollView {
+-            VStack(alignment: .leading, spacing: 20) {
+-                heroSection
+-                    .background(ScrollOffsetTracker())
+-
+-                coreTrioSection
+-
+-                annoyancesSection
+-
+-                moreSection
+-
+-                footerSection
++        basicFiltersContainer
++            .coordinateSpace(name: "basicFiltersScroll")
++            .onPreferenceChange(BasicScrollOffsetKey.self) { offset in
++                scrollOffset = offset
++                onHeroVisibilityChange(offset < 110)
++            }
++            .infoPresentation(item: $peekBundle) { bundle in
++                BasicBundlePeekView(
++                    bundle: bundle,
++                    filterManager: filterManager,
++                    state: bundle.state(in: filterManager.filterLists),
++                    onToggle: { turnOn in
++                        toggleBundle(bundle, turnOn: turnOn)
++                    },
++                    onResetToRecommended: {
++                        resetBundleToRecommended(bundle)
++                    }
++                )
++                .id(bundle.id)
+             }
+-            .padding(.horizontal, 16)
+-            .padding(.top, 4)
+-            .padding(.bottom, 28)
+-            .frame(maxWidth: 680)
+-            .frame(maxWidth: .infinity)
+-        }
+-        .background(alignment: .top) {
+-            ProtectionAtmosphereWash(tone: healthStatus.tone, scrollFade: atmosphereFade)
+-        }
+-        .coordinateSpace(name: "basicFiltersScroll")
+-        .onPreferenceChange(BasicScrollOffsetKey.self) { offset in
+-            scrollOffset = offset
+-            onHeroVisibilityChange(offset < 110)
+-        }
+-        .refreshable {
+-            guard !filterManager.isLoading else { return }
+-            await filterManager.checkForUpdates(scope: .filters, presentation: .refresh, autoApply: true)
+-        }
+-        .infoPresentation(item: $peekBundle) { bundle in
+-            BasicBundlePeekView(
+-                bundle: bundle,
+-                filterManager: filterManager,
+-                state: bundle.state(in: filterManager.filterLists),
+-                onToggle: { turnOn in
+-                    toggleBundle(bundle, turnOn: turnOn)
+-                },
+-                onResetToRecommended: {
+-                    resetBundleToRecommended(bundle)
+-                }
+-            )
+-            .id(bundle.id)
+-        }
+         .infoPresentation(item: $unownedSheetItem) { _ in
+             ScopedBundleListsSheet(
+                 title: String(localized: "Also on"),
+@@ -311,6 +287,78 @@ struct BasicFiltersView: View {
+         }
+     }
+ 
++    // MARK: - Native Container
 +
-+    /// Runs foreground catch-up once the filter manager finishes launch setup so progress
-+    /// updates are connected and an upgrade rebuild is not racing the scheduler. If skipped
-+    /// for an upgrade rebuild or foreground apply, remembers the trigger to run right after.
-+    private func runForegroundAutoUpdate(
-+        trigger: String,
-+        forceWhenOverdue: Bool,
-+        logSchedule: Bool
-+    ) {
-+        #if os(macOS)
-+        guard !HeadlessLaunch.isHeadlessProcess else { return }
++    @ViewBuilder
++    private var basicFiltersContainer: some View {
++        #if os(iOS)
++        ZStack(alignment: .top) {
++            Color(uiColor: .systemGroupedBackground)
++                .ignoresSafeArea()
++            ProtectionAtmosphereWash(tone: healthStatus.tone, scrollFade: atmosphereFade)
++            List {
++                basicFiltersSections
++            }
++            .unifiedTabListStyle()
++            .modifier(BasicFiltersTopMarginCompat())
++            .hideEditorBackgroundCompat()
++            .refreshable {
++                guard !filterManager.isLoading else { return }
++                // Let the pull-to-refresh control dismiss immediately so the
++                // Hero's progress ring is the single indicator during refresh.
++                Task {
++                    await filterManager.checkForUpdates(scope: .filters, presentation: .refresh, autoApply: true)
++                }
++            }
++        }
++        #else
++        ZStack(alignment: .top) {
++            ProtectionAtmosphereWash(tone: healthStatus.tone, scrollFade: atmosphereFade)
++            Form {
++                basicFiltersSections
++            }
++            .groupedFormStyleCompat()
++            .hideEditorBackgroundCompat()
++        }
 +        #endif
-+        guard !BlockingPauseStore.isPaused(.filters) else { return }
-+
-+        // The catch-up recompiles every list. At the UI's inherited priority it
-+        // stalled scrolling for seconds right after launch, so it yields the CPU.
-+        Task(priority: .utility) {
-+            await self.waitForFilterManagerReady()
-+            let status = await SharedAutoUpdateManager.shared.nextScheduleStatus()
-+            let isDueSoon = status.remaining.map { $0 < self.dueSoonThresholdSeconds } ?? false
-+            let shouldForce: Bool
-+            let catchUpReason: AutoUpdateDiagnosticResult?
-+            if forceWhenOverdue {
-+                shouldForce = status.isOverdue || (isDueSoon && !status.isRunning)
-+                catchUpReason = shouldForce ? (status.isOverdue ? .overdue : .dueSoon) : nil
-+            } else {
-+                let oneHourInSeconds: TimeInterval = 3600
-+                let isSignificantlyOverdue = status.remaining == 0
-+                    && status.scheduledAt.map { Date().timeIntervalSince($0) > oneHourInSeconds } ?? false
-+                shouldForce = isSignificantlyOverdue && !status.isRunning
-+                catchUpReason = shouldForce ? .overdue : nil
-+            }
-+
-+            let outcome: SharedAutoUpdateManager.AutoUpdateRunOutcome
-+            if shouldForce {
-+                os_log("App active with overdue/due update (%{public}@) - forcing update", type: .info, trigger)
-+                outcome = await self.runForcedAutoUpdate(trigger: trigger)
-+            } else {
-+                outcome = await SharedAutoUpdateManager.shared.maybeRunAutoUpdate(trigger: trigger)
-+            }
-+
-+            if case .skipped(let reason) = outcome {
-+                if Self.shouldDeferForegroundCatchUp(skipReason: reason) {
-+                    await MainActor.run { self.deferredForegroundCatchUpTrigger = trigger }
-+                }
-+            } else if let catchUpReason {
-+                await ProtobufDataManager.shared.recordAutoUpdateForegroundCatchUp(reason: catchUpReason)
-+            }
-+
-+            await self.showOverLimitFailure(after: outcome)
-+            if logSchedule {
-+                await ConcurrentLogManager.shared.info(.autoUpdate, scheduleMessage(from: status), metadata: [:])
-+            }
-+        }
 +    }
 +
-     @MainActor
-     func configuredAutoUpdateIntervalHours(defaultValue: Double = 6.0, minimum: Double = 1.0) -> Double {
-         let storedInterval = ProtobufDataManager.shared.autoUpdate
-```
-
-**File**: `wBlock/AppFilterManager+ApplyPipeline.swift` (modified, +9/-1)
-```diff
-@@ -290,7 +290,15 @@ extension AppFilterManager {
-             // when the run was cancelled before it committed. A refused commit keeps the
-             // run's counts on screen instead (see saveRuleCounts).
-             refreshRuleCountsFromStore()
--            Task { await SharedAutoUpdateManager.shared.endForegroundWork() }
-+            let shouldTriggerDeferredCatchUp = lastApplySucceeded && !hasError
-+            Task {
-+                await SharedAutoUpdateManager.shared.endForegroundWork()
-+                if shouldTriggerDeferredCatchUp {
-+                    await MainActor.run {
-+                        AppDelegate.current?.triggerDeferredForegroundCatchUpIfNeeded()
-+                    }
-+                }
++    @ViewBuilder
++    private var basicFiltersSections: some View {
++        if dynamicTypeSize.isAccessibilitySize {
++            Section {
++                heroSection
++                    .background(ScrollOffsetTracker())
++                    .frame(maxWidth: .infinity)
++                    .unifiedTabCardSectionRow()
 +            }
-         }
-         ApplyCancellation.reset()
-         let applyTask = Task {
++
++            Section {
++                stackedCoreRows
++            }
++        } else {
++            Section {
++                VStack(spacing: 16) {
++                    heroSection
++                        .background(ScrollOffsetTracker())
++                        .frame(maxWidth: .infinity)
++
++                    coreTr
 ```
 
-**File**: `wBlock/AppFilterManager+RuleCounts.swift` (modified, +1/-0)
+**File**: `wBlock/ContentView.swift` (modified, +92/-63)
 ```diff
-@@ -86,6 +86,7 @@ extension AppFilterManager {
-     func refreshRuleCountsOnForeground() async {
-         _ = await dataManager.refreshFromDiskIfModified()
-         refreshRuleCountsFromStore()
-+        await adoptPersistedDownloadMetadata()
+@@ -533,7 +533,10 @@ struct ContentView: View {
+         return ApplyChangesButton(
+             isDisabled: isBusy,
+             hasPendingChanges: hasPendingChanges,
+-            onTap: applyPendingChanges,
++            onTap: {
++                Haptics.play(.tap)
++                applyPendingChanges()
++            },
+             onBusyTap: filterManager.showBackgroundApplyProgress
+         ) {
+             #if os(iOS)
+@@ -667,11 +670,14 @@ struct ContentView: View {
+ 
+     private var basicUpdateToolbarButton: some View {
+         let isBusy = filterManager.isLoading || filterManager.isAutoUpdateRunning
++        let heroShowsProgress = tabSelection.value == 0 && isBasicHeroVisible
+         return ApplyChangesButton(
+             isDisabled: isBusy,
+             hasPendingChanges: false,
++            showsSpinner: !heroShowsProgress,
+             onTap: {
+                 guard !filterManager.isLoading else { return }
++                Haptics.play(.tap)
+                 Task { await filterManager.checkForUpdates(scope: .all, presentation: .refresh, autoApply: true) }
+             },
+             onBusyTap: filterManager.showBackgroundApplyProgress
+@@ -875,31 +881,34 @@ struct ContentView: View {
+             ? .secondary
+             : (capacityFraction > 0.8 ? .orange : .primary)
+         let capacityColor: Color = capacityFraction > 0.9 ? .red : (capacityFraction > 0.8 ? .orange : .secondary)
+-        let conversionText: String? = !filtersPaused && sourceRulesCount > 0 && hasAppliedFilters
+-            ? LocalizedStrings.format(
+-                "%@ → %@ Safari rules",
+-                comment: "Rule capacity popover: source rule count converted to Safari rule count",
+-                sourceRulesCount.formatted(),
+-                appliedSafariRulesCount.formatted()
++        let enabledText = String.localizedStringWithFormat(
++            NSLocalizedString("%@ enabled", comment: "Count of enabled filter lists in capacity summary"),
++            enabledListsCount.formatted()
++        )
++        let sourceSummaryText: String? = !filtersPaused && sourceRulesCount > 0 && hasAppliedFilters && sourceRulesCount != appliedSafariRulesCount
++            ? String.localizedStringWithFormat(
++                NSLocalizedString("%@ source rules", comment: "Pre-conversion source rule count summary"),
++                sourceRulesCount.formatted()
+             )
+             : nil
+-        let capacityText: String? = filtersPaused
+-            ? nil
+-            : "\(usedRules.formatted()) / \(totalCapacity.formatted()) rules (\(LocalizedFormatting.percent(capacityFraction)))"
++        let limitText: String? = filtersPaused ? nil : "/ \(totalCapacity.formatted())"
++        let percentText: String? = filtersPaused ? nil : LocalizedFormatting.percent(capacityFraction)
+ 
+         return Button {
+             showingCapacityPopover = true
+         } label: {
+             FiltersRuleCapacityCard(
+                 title: title,
+                 valueText: valueText,
++                limitText: limitText,
+                 valueColor: valueColor,
+                 showsRuleLimitWarning: shouldShowRuleLimitIndicator,
++                enabledText: enabledText,
+                 hidingRules: hidingRules,
+                 usedRules: usedRules,
+                 totalCapacity: totalCapacity,
+-                conversionText: conversionText,
+-                capacityText: capacityText,
++                sourceSummaryText: sourceSummaryText,
++                percentText: percentText,
+                 capacityColor: capacityColor
+             )
+         }
+@@ -1344,14 +1353,13 @@ struct FilterRowView: View, Equatable {
+                         .fixedSize(horizontal: false, vertical: true)
+                 }
+ 
+-                // One metadata line: rule count, version, and update time. The
+-                // Info sheet carries the full detail.
++                // One crisp metadata line: active/source rule count and relative update time.
++                // Full source/expanded/version breakdown lives in the Info sheet.
+                 if !text.metadata.isEmpty {
+                     Text(text.metadata)
+-                        .font(.caption2)
+-                        .foregroundStyle(.gray)
+-                        .lineLimit(2)
+-                        .fixedSize(horizontal: false, vertical: true)
++                        .font(.caption2.monospacedDigit())
++                        .foregroundStyle(.secondary)
++                        .lineLimit(1)
+                 }
+             }
+             Spacer(minLength: 0)
+@@ -2730,13 +2738,15 @@ struct RuleTypeCapacityBar: View {
+ private struct FiltersRuleCapacityCard: View {
+     let title: LocalizedStringKey
+     let valueText: String
++    let limitText: String?
+     let valueColor: Color
+     let showsRuleLimitWarning: Bool
++    let enabledText: String
+     let hidingRules: Int
+     let usedRules: Int
+     let totalCapacity: Int
+-    let conversionText: String?
+-    let capacityText: String?
+```
+
+**File**: `wBlock/ElementZapperSettingsView.swift` (modified, +2/-0)
+```diff
+@@ -240,6 +240,7 @@ struct ElementZapperSettingsView: View {
+         guard !isMutating else { return }
+         let currentRules = ruleManager.rules(for: domain)
+         guard index < currentRules.count, currentRules[index] == rule else { return }
++        Haptics.play(.tap)
+         let version = beginMutation(invalidateUndo: true)
+         let undo = UndoEntry(
+             rule: rule,
+@@ -268,6 +269,7 @@ struct ElementZapperSettingsView: View {
+             pendingUndo = nil
+             return
+         }
++        Haptics.play(.toggle)
+         let version = beginMutation(invalidateUndo: false)
+         let insertIndex: Int
+         if let nextRule = undo.nextRule, let nextIndex = currentRules.firstIndex(of: nextRule) {
+```
+
+**File**: `wBlock/FilterInfoView.swift` (modified, +9/-1)
+```diff
+@@ -110,7 +110,15 @@ struct FilterInfoView: View {
+                 InfoMetadataRow(title: "Type", value: NSLocalizedString("Filters", comment: "Content type"), valueStyle: .typeBadge)
+                 if isDownloaded || isRemote { InfoMetadataRow.downloadStatus(isDownloaded) }
+                 if liveFilter.isSelected, let submitted = liveFilter.uniqueRuleCount {
+-                    InfoMetadataRow(title: "Source Rules", value: submitted.formatted())
++                    let ruleDetail: String = {
++                        if let total = liveFilter.sourceRuleCount, total > submitted {
++                            return "\(submitted.formatted()) / \(total.formatted())"
++                        }
++                        return submitted.formatted()
++                    }()
++                    InfoMetadataRow(title: "Source Rules", value: ruleDetail)
++                } else if let total = liveFilter.sourceRuleCount, total > 0 {
++                    InfoMetadataRow(title: "Source Rules", value: total.formatted())
+                 }
+                 if isDownloaded, !liveFilter.version.isEmpty { InfoMetadataRow(title: "Version", value: liveFilter.version) }
+                 if let size = cachedByteCount {
+```
+
+**File**: `wBlock/FilterListPresentation.swift` (modified, +13/-21)
+```diff
+@@ -29,35 +29,27 @@ struct FilterListPresentation: Sendable {
+             let updated = HTTPModifiedDate.date(from: lastModified) ?? filter.lastUpdated
+             metadata = filter.isRemoteURL && !isDownloaded ? "" : ContentRowMetadata.summary([
+                 Self.ruleCountSummary(filter),
+-                Self.appliedSummary(filter),
+-                ContentRowMetadata.versionLabel(filter.version),
+                 ContentRowMetadata.updatedLabel(updated),
+             ])
+         }
+ 
+-        /// Source rules the last apply handed to the converter (#742), shown
+-        /// when rules another list already supplied were left out. Apply
+-        /// clears the count of every list it left out, so the text follows
+-        /// the last apply rather than the switch, which changes nothing until
+-        /// the next one.
+-        private static func appliedSummary(_ filter: FilterList) -> String? {
+-            guard let applied = filter.uniqueRuleCount,
+-                  applied < filter.sourceRuleCount ?? 0 else { return nil }
+-            return String.localizedStringWithFormat(
+-                NSLocalizedString("%@ applied", comment: "Source rules this list added to the last apply after duplicates in other lists were removed"),
+-                applied.formatted()
+-            )
+-        }
+-
+         private static func ruleCountSummary(_ filter: FilterList) -> String? {
+             if filter.isCustom && !filter.isInlineUserList && filter.isSelected && filter.sourceRuleCount == nil {
+                 return NSLocalizedString("Not Downloaded", comment: "Filter has no local content")
+             }
+-            if let rawCount = filter.rawSourceRuleCount, let expandedCount = filter.sourceRuleCount, rawCount != expandedCount {
+-                return String.localizedStringWithFormat(
+-                    NSLocalizedString("%@ source → %@ expanded rules", comment: "Filter rule expansion summary"),
+-                    rawCount.formatted(), expandedCount.formatted()
+-                )
++            if filter.isSelected, let applied = filter.uniqueRuleCount {
++                if applied == 0, (filter.sourceRuleCount ?? 0) > 0 {
++                    return String.localizedStringWithFormat(
++                        NSLocalizedString("%@ applied", comment: "Source rules this list added to the last apply after duplicates in other lists were removed"),
++                        applied.formatted()
++                    )
++                }
++                if applied > 0 {
++                    return String.localizedStringWithFormat(
++                        NSLocalizedString("%@ rules", comment: "Filter rule count summary"),
++                        applied.formatted()
++                    )
++                }
+             }
+             if let count = filter.sourceRuleCount, count > 0 {
+                 return String.localizedStringWithFormat(
+```
+
+---
+
+### Incident Patch 3: `d97ca7d8` (2026-11-30)
+**Commit Message**: fix(ios,auto-update): harden FileLock suspension wait, atomic filter publish, and failure diagnostics
+
+**File**: `scripts/test_file_lock_suspension.swift` (modified, +76/-0)
+```diff
+@@ -130,6 +130,82 @@ struct FileLockSuspensionTest {
+         expect(!stalledLock.tryLock(), "a second attempt is refused the same way")
+         expect(stalledBegins.value == 2, "an abandoned activity is reopened on the next attempt")
+ 
++        // A timed lock waits past the short tryLock start timeout up to its own deadline.
++        let slowGuardian = SuspensionGuard(startTimeout: 0.15, maxStartTimeout: 2) { body in
++            Thread.detachNewThread {
++                Thread.sleep(forTimeInterval: 0.35)
++                body(false)
++            }
++        }
++        let slowLock = FileLock(filePath: otherPath, suspension: slowGuardian)!
++        expect(!slowLock.tryLock(), "tryLock still respects the short start timeout")
++        expect(slowLock.lock(before: Date().addingTimeInterval(1.5)), "timed lock waits for a slow activity start up to its deadline")
++        slowLock.unlock()
++
++        // When one waiter abandons a stalled activity, a concurrent waiter with time left retries and succeeds.
++        let attemptCount = Counter()
++        let retryGuardian = SuspensionGuard(startTimeout: 0.15, maxStartTimeout: 2) { body in
++            attemptCount.increment()
++            let attempt = attemptCount.value
++            if attempt == 1 { return }
++            Thread.detachNewThread { body(false) }
++        }
++        let shortWaiterDone = DispatchSemaphore(value: 0)
++        var longWaiterSucceeded = false
++        let longWaiterDone = DispatchSemaphore(value: 0)
++        Thread.detachNewThread {
++            let shortLock = FileLock(filePath: path, suspension: retryGuardian)!
++            expect(!shortLock.lock(before: Date().addingTimeInterval(0.15)), "first waiter times out on stalled attempt")
++            shortWaiterDone.signal()
++        }
++        Thread.sleep(forTimeInterval: 0.03)
++        Thread.detachNewThread {
++            let longLock = FileLock(filePath: otherPath, suspension: retryGuardian)!
++            longWaiterSucceeded = longLock.lock(before: Date().addingTimeInterval(1.5))
++            longLock.unlock()
++            longWaiterDone.signal()
++        }
++        expect(shortWaiterDone.wait(timeout: .now() + 2) == .success, "short waiter finishes")
++        expect(longWaiterDone.wait(timeout: .now() + 2) == .success, "long waiter finishes")
++        expect(longWaiterSucceeded, "concurrent waiter recovers after an abandoned activity")
++        expect(attemptCount.value == 2, "second attempt opened after the stalled first was abandoned")
++
++        // FileLock.withLock distinguishes suspension refusal, slow activity start, and flock contention.
++        let lockFileURL = directory.appendingPathComponent("typed.lock")
++        system.noBackgroundTime = true
++        do {
++            try FileLock.withLock(at: lockFileURL, timeout: 0.5, suspension: guardian) {}
++            expect(false, "withLock must fail when suspension is imminent")
++        } catch let error as FileLockError {
++            expect(error == .suspensionImminent(filename: "typed.lock"), "reports suspensionImminent, got \(error)")
++        } catch {
++            expect(false, "unexpected error: \(error)")
++        }
++        system.noBackgroundTime = false
++
++        let fastStalled = SuspensionGuard(startTimeout: 0.1, maxStartTimeout: 0.1) { _ in }
++        do {
++            try FileLock.withLock(at: lockFileURL, timeout: 0.5, suspension: fastStalled) {}
++            expect(false, "withLock must fail when activity never starts")
++        } catch let error as FileLockError {
++            expect(error == .suspensionStartTimedOut(filename: "typed.lock"), "reports suspensionStartTimedOut, got \(error)")
++        } catch {
++            expect(false, "unexpected error: \(error)")
++        }
++
++        let contendedHolder = FileLock(filePath: lockFileURL.path, suspension: nil)!
++        expect(contendedHolder.tryLock(), "holder acquires typed lock")
++        do {
++            try FileLock.withLock(at: lockFileURL, timeout: 0.15, suspension: guardian) {}
++            expect(false, "withLock must fail on contention")
++        } catch let error as FileLockError {
++            expect(error == .contendedTimedOut(filename: "typed.lock"), "reports contendedTimedOut, got \(error)")
++        } catch {
++            expect(false, "unexpected error: \(error)")
++        }
++        contendedHolder.unlock()
++        expect(system.waitForActivities(0), "typed error tests leave no activity open")
++
+         print("file lock suspension: ok")
+     }
+ }
+```
+
+**File**: `scripts/test_filter_download_processor.swift` (modified, +3/-0)
+```diff
+@@ -315,6 +315,9 @@ struct FilterDownloadProcessorTests {
+             )
+             fatalError("publication with an unwritable revision store must fail")
+         } catch {
++            let described = LogErrorDescriber.describe(error)
++            expect(described.contains("Failed to publish filter:"),
++                   "failed publication must preserve the underlying cause, got: \(described)")
+             let leftovers = try FileManager.default.contentsOfDirectory(atPath: blockedContainerURL.path)
+                 .filter { $0.hasPrefix(".pending-filter-") && $0.hasSuffix(".txt") }
+             expectEqual(leftovers, [], "a failed publication must remove its staged file")
+```
+
+**File**: `wBlock/AppDelegate.swift` (modified, +2/-1)
+```diff
+@@ -216,7 +216,8 @@ private extension AppDelegate {
+ 
+             await self.showOverLimitFailure(after: outcome)
+             if logSchedule {
+-                await ConcurrentLogManager.shared.info(.autoUpdate, scheduleMessage(from: status), metadata: [:])
++                let postRunStatus = await SharedAutoUpdateManager.shared.nextScheduleStatus()
++                await ConcurrentLogManager.shared.info(.autoUpdate, scheduleMessage(from: postRunStatus), metadata: [:])
+             }
+         }
+     }
+```
+
+**File**: `wBlockCoreService/FileLock.swift` (modified, +112/-35)
+```diff
+@@ -9,6 +9,26 @@ import Foundation
+ /// from suspending. Once suspension is imminent it refuses new locks, and the
+ /// process suspends as soon as the held ones are released. macOS has no API
+ /// for this, so there the guard is nil.
++enum FileLockError: Error, LocalizedError, Equatable {
++    case openFailed(filename: String, code: POSIXErrorCode)
++    case suspensionImminent(filename: String)
++    case suspensionStartTimedOut(filename: String)
++    case contendedTimedOut(filename: String)
++
++    var errorDescription: String? {
++        switch self {
++        case let .openFailed(filename, code):
++            return "Could not open lock \(filename): \(String(cString: strerror(code.rawValue)))"
++        case .suspensionImminent(let filename):
++            return "Lock \(filename) refused: suspension imminent"
++        case .suspensionStartTimedOut(let filename):
++            return "Lock \(filename) refused: expiring activity did not start in time"
++        case .contendedTimedOut(let filename):
++            return "Lock \(filename) timed out waiting for another holder"
++        }
++    }
++}
++
+ final class FileLock {
+     private let fileDescriptor: Int32
+     private let suspension: SuspensionGuard?
+@@ -28,7 +48,7 @@ final class FileLock {
+     /// One attempt; false when another holder has it or suspension is imminent.
+     func tryLock() -> Bool {
+         if isLocked { return true }
+-        guard suspension?.enter() ?? true else { return false }
++        guard suspension?.enter(before: nil) ?? .acquired == .acquired else { return false }
+         guard acquireKernelLock() else {
+             suspension?.leave()
+             return false
+@@ -40,17 +60,33 @@ final class FileLock {
+     /// Waits for the lock until `limit`; false when it was not acquired. The
+     /// suspension count is taken once for the whole wait, not on every poll.
+     func lock(before limit: Date) -> Bool {
+-        if isLocked { return true }
+-        guard suspension?.enter() ?? true else { return false }
++        (try? acquire(before: limit, filename: "")) != nil
++    }
++
++    private func acquire(before limit: Date, filename: String) throws {
++        if isLocked { return }
++        if let suspension {
++            switch suspension.enter(before: limit) {
++            case .acquired:
++                break
++            case .suspensionImminent:
++                throw FileLockError.suspensionImminent(filename: filename)
++            case .startTimedOut:
++                throw FileLockError.suspensionStartTimedOut(filename: filename)
++            }
++        }
+         while !acquireKernelLock() {
+-            guard Date() < limit, suspension?.isRefusing != true else {
++            if suspension?.isRefusing == true {
++                suspension?.leave()
++                throw FileLockError.suspensionImminent(filename: filename)
++            }
++            guard Date() < limit else {
+                 suspension?.leave()
+-                return false
++                throw FileLockError.contendedTimedOut(filename: filename)
+             }
+             usleep(10_000)
+         }
+         isLocked = true
+-        return true
      }
  
-     /// Commits the in-memory counts to the store. Callers await it, so the store leads
+     private func acquireKernelLock() -> Bool {
+@@ -67,13 +103,19 @@ final class FileLock {
+     }
+ 
+     /// Runs `body` holding the lock at `url`, creating its directory if needed.
+-    static func withLock<T>(at url: URL, timeout: TimeInterval, _ body: () throws -> T) throws -> T {
++    static func withLock<T>(
++        at url: URL,
++        timeout: TimeInterval,
++        suspension: SuspensionGuard? = SuspensionGuard.shared,
++        _ body: () throws -> T
++    ) throws -> T {
+         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+-        guard let lock = FileLock(filePath: url.path) else {
+-            throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
++        let filename = url.lastPathComponent
++        guard let lock = FileLock(filePath: url.path, suspension: suspension) else {
++            throw FileLockError.openFailed(filename: filename, code: POSIXErrorCode(rawValue: errno) ?? .EIO)
+         }
+         let limit = timeout.isFinite ? Date().addingTimeInterval(timeout) : .distantFuture
+-        guard lock.lock(before: limit) else { throw POSIXError(.ETIMEDOUT) }
++        try lock.acquire(before: limit, filename: filename)
+         defer { lock.unlock() }
+         return try body()
+     }
+@@ -82,6 +124,12 @@ final class FileLock {
+ /// Counts the app group locks this process holds and keeps a
+ /// suspension-deferring activity open while the count is above zero.
+ final class SuspensionGuard: @unchecked Sendable {
++    enum EnterResult: Equatable {
++        case acquired
++        case suspensionImminent
++        case startTimedOut
++    }
++
+     /// Starts an expiring activity and calls `body(false)` on another thread,
+     /// holding its assertion until that call returns. `body(true)` comes
+     /// instead, or concurrentl
 ```
 
-**File**: `wBlock/AppFilterManager.swift` (modified, +43/-15)
+**File**: `wBlockCoreService/FilterDownloadProcessor.swift` (modified, +48/-35)
 ```diff
-@@ -576,6 +576,7 @@ class AppFilterManager: ObservableObject {
+@@ -27,10 +27,21 @@ public enum FilterDownloadProcessor {
+         }
+     }
  
-         self.pausedComponents = BlockingPauseStore.pausedComponents()
-         self.isBlockingPaused = !self.pausedComponents.isEmpty
-+        SharedAutoUpdateManager.runProgressHandler = { [weak self] in self?.showAutoUpdateProgress($0) }
-         registerResumeRequestObserver()
-         registerFilterUpdateRequestObserver()
+-    private enum ProcessingError: Error {
++    private enum ProcessingError: Error, LocalizedError {
+         case invalidContent
+         case decodingFailed
+-        case publicationFailed
++        case publicationFailed(underlying: Error)
++
++        var errorDescription: String? {
++            switch self {
++            case .invalidContent:
++                return "Downloaded content is not a valid filter list"
++            case .decodingFailed:
++                return "Downloaded filter list could not be decoded"
++            case .publicationFailed(let underlying):
++                return "Failed to publish filter: \(LogErrorDescriber.describe(underlying))"
++            }
++        }
+     }
  
-@@ -922,7 +923,6 @@ class AppFilterManager: ObservableObject {
-     @discardableResult
-     func setup() -> Task<Void, Never>? {
-         filterUpdater.filterListManager = self
--        SharedAutoUpdateManager.runProgressHandler = { [weak self] in self?.showAutoUpdateProgress($0) }
- 
-         // Load filter lists from protobuf data manager. Keep the in-memory
-         // boundary unique even when older or concurrent data supplies repeats.
-@@ -1289,8 +1289,12 @@ class AppFilterManager: ObservableObject {
-         var lists = filterLists
-         var changed = false
-         for index in lists.indices {
--            guard let newer = stored[lists[index].id], let date = newer.lastUpdated,
--                  date > (lists[index].lastUpdated ?? .distantPast) else { continue }
-+            guard let newer = stored[lists[index].id], let date = newer.lastUpdated else { continue }
-+            let hasNewerDate = date > (lists[index].lastUpdated ?? .distantPast)
-+            let hasMetadataChange = newer.version != lists[index].version
-+                || newer.sourceRuleCount != lists[index].sourceRuleCount
-+                || newer.uniqueRuleCount != lists[index].uniqueRuleCount
-+            guard hasNewerDate || (date == lists[index].lastUpdated && hasMetadataChange) else { continue }
-             lists[index].version = newer.version
-             lists[index].lastUpdated = date
-             lists[index].sourceRuleCount = newer.sourceRuleCount
-@@ -1304,23 +1308,47 @@ class AppFilterManager: ObservableObject {
- 
-     private func showAutoUpdateProgress(_ progress: SharedAutoUpdateManager.RunProgress) {
-         let sheet = applyProgressViewModel
--        if progress == .finished {
-+        if case .finished(let completion) = progress {
-             guard isAutoUpdateRunning else { return }
-             isAutoUpdateRunning = false
-             refreshRuleCountsFromStore()
--            Task { await adoptPersistedDownloadMetadata() }
--            if autoApplyWaitingForAutoUpdate {
--                // Hand the open sheet to the rebuild instead of closing it and
--                // floating a second "Applying filters" card over the app.
--                autoApplyWaitingForAutoUpdate = false
--                if hasUnappliedChanges, !isLoading, !isApplyInFlight, !pausedComponents.contains(.filters) {
--                    Task { await self.performFilterUpdate(checkForUpdates: false, downloadMissing: true) }
-+            let shouldFollowUpApply = autoApplyWaitingForAutoUpdate
-+            autoApplyWaitingForAutoUpdate = false
-+            let ownedSheet = autoUpdateOwnsProgressSheet
-+            let wasWatching = showingApplyProgressSheet
-+            Task { @MainActor [weak self] in
-+                guard let self else { return }
-+                await self.adoptPersistedDownloadMetadata()
-+                if shouldFollowUpApply,
-+                   self.hasUnappliedChanges, !self.isLoading, !self.isApplyInFlight, !self.pausedComponents.contains(.filters) {
-+                    // Hand the open sheet to the rebuild instead of closing it and
-+                    // floating a second "Applying filters" card over the app.
-+                    await self.performFilterUpdate(checkForUpdates: false, downloadMissing: true)
-                     return
+     /// A list after normalization and include expansion, ready to stage.
+@@ -85,42 +96,44 @@ public enum FilterDownloadProcessor {
+             PendingFilterUpdateRevisions.filename,
+             isDirectory: false
+         )
+-        guard PendingFilterUpdateRevisions.markDownloaded(
+-            filterID: uuid,
+-            etag: etag,
+-            lastModified: lastModified,
+-            version: updatedFilter.version.isEmpty ? nil : updatedFilter.version,
+-            sourceSHA256: sourceSHA256,
+-            sourceFilename: filename,
+-            stagedFilename: stagedFileURL.lastPathComponent,
+-            storeURL: revisionStoreURL,
+-            publish: {
+-                // Clear stale delta state before exposing a new source. If writing
+-                // the new baseline later fails, future updates safely use a full fetch.
+-                if FileManager.default.fileExists(atPath: baselineURL.path) {
+-                    do {
+-                        try FileManager.default.removeItem(at: baselineURL)
+-                    } catch {
+-                        try FilterArtifactStorage.write(Data(), to: baselineURL)
++        do {
++            try PendingFilterUpdateRevisions.markDownloadedThrowing(
++                filterID: uuid,
++                etag: etag,
++                lastModified: lastModified,
++                version: updatedFilter.version.isEmpty ? nil : updatedFilter.version,
++                sourceSHA256: sourceSHA256,
++                sourceFilename: filename,
++                stagedFilename: stagedFileURL.lastPathComponent,
++                storeURL: revisionStoreURL,
++                publish: {
++                    // Clear stale delta state before exposing a new source. If writing
++                    // the new baseline later fails, future updates safely use a full fetch.
++                    if FileManager.default.fileExists(atPath: baselineURL.path) {
++                        do {
++                            try FileManager.default.removeItem(at: baselineURL)
++                        } catch {
++                            try FilterArtifactStorage.write(Data(), to: baselineURL)
++                        }
+                     }
+-                }
+-                if FileManager.default.fileExists(atPath: fileURL.path) {
+-                    // mmap'd by wbe; replace only by atomic rename
+-                    _ = try FileManager.default.replaceItemAt(fileURL, withItemAt: stagedFileURL)
+-                } else {
+-                    try FileManager.default.moveItem(at: stagedFileURL, to: fileURL)
+-                }
+-                if !filter.isCustom { FilterArtifactStorage.excludeFromBackup(fileURL) }
+-                if let baselineData {
+-                    do {
+-                        try FilterArtifactStorage.write(baselineData, to: baselineURL, sharingBlocksWith: fileURL)
+-                    } catch {
+-                        try? FileManager.default.removeItem(at: baselineURL)
++                    // mmap'd by wbe; replace atomically with POSIX rename(2) in the same
++                    // container instead of FileManager.replaceItemAt, which creates a temp
++                    // directory that can fail inside App Group containers on iOS.
++                    guard rename(stagedFileURL.path, fileURL.path) == 0 else {
++                        throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
++                    }
++                    if !filter.isCustom { FilterArtifactStorage.excludeFromBackup(fileURL) }
++                    if let baselineData {
++                        do {
++                            try FilterArtifactStorage.write(baselineData, to: baselineURL, sharingBlocksWith: fileURL)
++                        } catch {
++                            try? FileManager.default.removeItem(at: baselineURL)
++                        }
+                     }
                  }
 -            }
--            if autoUpdateOwnsProgressSheet {
--                sheet.updateIsLoading(false)
--                showingApplyProgressSheet = false
-+                if ownedSheet {
-+                    let updatedFilters = completion?.updatedFilters ?? 0
-+                    let updatedScripts = completion?.updatedScripts ?? 0
-+                    let failedScripts = completion?.failedScripts ?? 0
-+                    sheet.updateFilterUpdatesFound(updatedFilters)
-+                    sheet.updateScriptsUpdateResult(updated: updatedScripts, failed: failedScripts)
-+                    let totalUpdated = updatedFilters + updatedScripts
-+                    if let completion, totalUpdated > 0 {
-+                        sheet.markFinished()
-+                        self.showingApplyProgressSheet = false
-+                        if !wasWatching,
-+                           UserDefaults.standard.string(forKey: AppMode.storageKey) == AppMode.advanced.rawValue,
-+                           !sheet.state.resultNeedsAttention, self.failedReloadTargets.isEmpty {
-+                            self.showingAppliedBanner = true
-+                        }
-+                    } else {
-+                        sheet.updateIsLoading(false)
-+                        self.showingApplyProgres
+-        ) != nil else {
+-            throw ProcessingError.publicationFailed
++            )
++        } catch {
++            throw ProcessingError.publicationFailed(underlying: error)
+         }
+ 
+         return (filter: updatedFilter, strippedDirectives: strippedDirectives)
+```
+
+**File**: `wBlockCoreService/PendingFilterUpdateRevisions.swift` (modified, +49/-32)
+```diff
+@@ -63,7 +63,7 @@ public enum PendingFilterUpdateRevisions {
+     public static let filename = "pending-filter-update-revisions.json"
+ 
+     private static let lock = NSLock()
+-    private static let fileLockTimeoutSeconds: TimeInterval = 2
++    private static let fileLockTimeoutSeconds: TimeInterval = 5
+     private static let digestCacheLock = NSLock()
+     /// SHA-256 digests keyed by path, size, and mtime of the opened file.
+     /// Writers replace files by rename, so a changed file has a new key.
+@@ -115,6 +115,35 @@ public enum PendingFilterUpdateRevisions {
+         storeURL: URL,
+         publish: () throws -> Void = {}
+     ) -> Revision? {
++        try? markDownloadedThrowing(
++            filterID: filterID,
++            etag: etag,
++            lastModified: lastModified,
++            version: version,
++            sourceSHA256: sourceSHA256,
++            sourceFilename: sourceFilename,
++            stagedFilename: stagedFilename,
++            token: token,
++            now: now,
++            storeURL: storeURL,
++            publish: publish
++        )
++    }
++
++    @discardableResult
++    public static func markDownloadedThrowing(
++        filterID: String,
++        etag: String? = nil,
++        lastModified: String? = nil,
++        version: String? = nil,
++        sourceSHA256: String? = nil,
++        sourceFilename: String? = nil,
++        stagedFilename: String? = nil,
++        token: String = UUID().uuidString,
++        now: TimeInterval = Date().timeIntervalSince1970,
++        storeURL: URL,
++        publish: () throws -> Void = {}
++    ) throws -> Revision {
+         let revision = Revision(
+             filterID: filterID,
+             token: token,
+@@ -128,24 +157,20 @@ public enum PendingFilterUpdateRevisions {
+         )
+         lock.lock()
+         defer { lock.unlock() }
+-        do {
+-            try withFileLock(for: storeURL) {
+-                let previous = loadStateUnlocked(from: storeURL)
+-                var next = previous
+-                next.revisionsByFilterID[filterID] = revision
+-                try saveStateUnlocked(next, to: storeURL)
+-                do {
+-                    // Keep apply snapshots blocked until the matching source is visible.
+-                    try publish()
+-                } catch {
+-                    try saveStateUnlocked(previous, to: storeURL)
+-                    throw error
+-                }
++        try withFileLock(for: storeURL) {
++            let previous = loadStateUnlocked(from: storeURL)
++            var next = previous
++            next.revisionsByFilterID[filterID] = revision
++            try saveStateUnlocked(next, to: storeURL)
++            do {
++                // Keep apply snapshots blocked until the matching source is visible.
++                try publish()
++            } catch {
++                try? saveStateUnlocked(previous, to: storeURL)
++                throw error
+             }
+-            return revision
+-        } catch {
+-            return nil
+         }
++        return revision
+     }
+ 
+     public static func contains(
+@@ -444,21 +469,13 @@ public enum PendingFilterUpdateRevisions {
+         guard let stagedFilename = safeFilename(revision.stagedFilename) else { return false }
+         let stagedURL = directory.appendingPathComponent(stagedFilename, isDirectory: false)
+         guard sha256Hex(of: stagedURL) == expectedDigest else { return false }
+-        do {
+-            if FileManager.default.fileExists(atPath: sourceURL.path) {
+-                _ = try FileManager.default.replaceItemAt(sourceURL, withItemAt: stagedURL)
+-            } else {
+-                try FileManager.default.moveItem(at: stagedURL, to: sourceURL)
+-            }
+-            let baselineURL = directory.appendingPathComponent(
+-                "diff-baseline-\(sourceFilename)",
+-                isDirectory: false
+-            )
+-            try? FileManager.default.removeItem(at: baselineURL)
+-            return sha256Hex(of: sourceURL) == expectedDigest
+-        } catch {
+-            return false
+-        }
++        guard rename(stagedURL.path, sourceURL.path) == 0 else { return false }
++        let baselineURL = directory.appendingPathComponent(
++            "diff-baseline-\(sourceFilename)",
++            isDirectory: false
++        )
++        try? FileManager.default.removeItem(at: baselineURL)
++        return sha256Hex(of: sourceURL) == expectedDigest
+     }
+ 
+     private static func hasSourceIdentity(_ revision: Revision) -> Bool {
+```
+
+**File**: `wBlockCoreService/SharedAutoUpdateManager.swift` (modified, +3/-2)
+```diff
+@@ -2132,13 +2132,14 @@ public actor SharedAutoUpdateManager {
+         func recordFailure(filterName: String, error: Error) {
+             hadErrors = true
+             errorCount += 1
+-            failures.append("\(filterName): \(error.localizedDescription)")
++            let described = LogErrorDescriber.describe(error)
++            failures.append("\(filterName): \(described)")
+             os_log(
+                 "Update fetch error for %{public}@ – %{public}@",
+                 log: log,
+                 type: .error,
+                 filterName,
+-                error.localizedDescription
++                described
+             )
+         }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1188** (2026-12-02): feat: unify global protection defaults, Site Overrides ledger, and Safari popover controls (@0xCUB3)
+- **PR #1186** (2026-12-01): perf: optimize dynamic content scripts (@huseyinbal05)
+- **PR #1185** (2026-12-01): perf: optimize apply, compile, and site toggles (@huseyinbal05)
+- **PR #1183** (2026-11-30): feat: add Disable Ambient Mode toggle for Tube Cleaner (@0xCUB3)
+- **PR #1182** (2026-11-30): Apply design-engineering polish across macOS, iOS, iPadOS, and extension UI (@0xCUB3)
 - **PR #1165** (2026-11-24): Skip unchanged DNR rule parsing, Safari API dumps, and cache retention on sync (@huseyinbal05)
-- **PR #1161** (2026-11-24): Share one WBEngine.Plan across blockers with zapper rules and mid-apply writes (@huseyinbal05)
-- **PR #1159** (2026-11-23): perf(engine): trim runtime cold-start regex heap, iframe scan and exclusions (@huseyinbal05)
-- **PR #1158** (2026-11-23): perf(engine): read strict hosts from list lines and trim prune allocations (@huseyinbal05)
-- **PR #1154** (2026-11-23): Speed up the filter download and update pipeline (@huseyinbal05)
-- **PR #1153** (2026-11-23): Simplify onboarding to 2-step Express Setup and replace mode naming with Show All Lists (@0xCUB3)
 
 ---
 
@@ -2904,65 +3803,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): use pause.fill icon with active blue fill on Pause Blocking toolbar button
+## X. ios,dnr): share SuspensionGuard across shields, release DNR FileLock during gene
 
 **RULE**:
-When implementing operations in `wBlock/SettingsView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/test_dnr_generation_state.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d35480a2`: ui): use pause.fill icon with active blue fill on Pause Blocking toolbar button. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a8b42c76`: ios,dnr): share SuspensionGuard across shields, release DNR FileLock during generation, fix bare-TLD redirect collision. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `wBlock/SettingsView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/test_dnr_generation_state.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    private func setPaused(_ pause: Bool) {
-        if pause {
-        Task { await filterManager.setBlockingPaused(pause) }
-        let pauseBinding = Binding(
-            get: { isPaused },
-            set: { newValue in
-                guard newValue != isPaused else { return }
-                setPaused(newValue)
+
+        // Extraction, rule generation, and JSON encoding must run outside the app
+        // group flock so iOS cannot suspend the process while holding a lock across
+        // multi-second CPU/IO work (0xDEAD10CC).
+        try "||example.com^$removeparam=utm_source\n||unlocked.example^$removeparam=gclid\n".write(
+            to: source, atomically: true, encoding: .utf8
+        )
+        let lockURL = container.appendingPathComponent(RemoveParamDNRRuleGenerator.saveLockFilename)
+        var lockWasFreeBeforeCommit = false
+        _ = try RemoveParamDNRRuleGenerator.saveRules(
+            for: [filter],
+            disabledSites: [],
+            blockedCount: false,
+            groupIdentifier: "unused",
+            containerURL: container,
+            suspension: nil,
+            beforeCommit: {
+                let probe = FileLock(filePath: lockURL.path, suspension: nil)!
+                lockWasFreeBeforeCommit = probe.tryLock()
+                probe.unlock()
             }
         )
-        return Toggle(isOn: pauseBinding) {
-            Label(title, systemImage: "pause.fill")
-        .toggleStyle(.button)
-            let menu = Menu {
-                Label(title, systemImage: "pause.fill")
-                setPaused(!isPaused)
-
-            if isPaused {
-                menu.buttonStyle(.borderedProminent)
-            } else {
-                menu
-            }
-            Toggle(isOn: pauseBinding) {
-                Label(title, systemImage: "pause.fill")
-            .toggleStyle(.button)
+        expectEqual(lockWasFreeBeforeCommit, true, "app group flock must not be held during DNR extraction/generation/encoding")
+        expectEqual(try rulesText().contains("gclid"), true, "unlock
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    private func toggle(isPaused: Bool) {
-        if !isPaused {
-        Task { await filterManager.setBlockingPaused(!isPaused) }
-        return Button {
-            toggle(isPaused: isPaused)
-        } label: {
-            Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
-            Menu {
-                Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
-                toggle(isPaused: isPaused)
-            Button {
-                toggle(isPaused: isPaused)
-            } label: {
-                Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d35480a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a8b42c76` are properly handled with clean fallback behavior.

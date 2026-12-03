@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T02:28:23.711Z",
-    "lastVerified": "2026-12-03T02:28:23.711Z",
+    "lastChecked": "2026-12-03T02:41:47.664Z",
+    "lastVerified": "2026-12-03T02:41:47.664Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T01:57:28.345Z",
+    "lastChecked": "2026-12-03T02:41:43.956Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T01:57:28.345Z"
+    "lastVerified": "2026-12-03T02:41:43.956Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -833,9 +833,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-02T21:50:01.064Z",
+    "lastChecked": "2026-12-03T02:41:38.843Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-02T21:50:01.064Z"
+    "lastVerified": "2026-12-03T02:41:38.843Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1117,14 +1117,14 @@
     "officialUrl": "https://github.com/pingcap/tidb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T07:03:37.923Z",
-    "lastVerified": "2026-12-02T07:03:37.923Z",
+    "lastChecked": "2026-12-03T02:41:42.462Z",
+    "lastVerified": "2026-12-03T02:41:42.462Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "6541fa0c28014e859a33a60e0dd059d2a9054258d8343fc7d980fff219237d5f",
+    "contentHash": "1bed0e9d0939a4bf2393548f77591ed2661639847f2faba811dd7a8c692f33db",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5138,9 +5138,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-02T00:05:35.818Z",
+    "lastChecked": "2026-12-03T02:41:28.817Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-02T00:05:35.818Z"
+    "lastVerified": "2026-12-03T02:41:28.817Z"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
     "name": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -7216,12 +7216,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "oracle-devrel-oracle-ai-developer-hub": {
-    "name": "oracle-devrel/oracle-ai-developer-hub",
+    "name": "oracle-ai-developer-hub",
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
     "sourceType": "github",
     "technology": "Jupyter Notebook",
-    "lastChecked": "2026-12-02T05:44:16.046Z",
-    "lastVerified": "2026-12-02T05:44:16.046Z",
+    "lastChecked": "2026-12-03T02:41:41.510Z",
+    "lastVerified": "2026-12-03T02:41:41.510Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
@@ -7230,7 +7230,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9905c582"
   },
   "bgreenwell-doxx": {
     "name": "doxx",
@@ -10114,5 +10115,29 @@
     "lastChecked": "2026-12-03T02:28:07.211Z",
     "revisionIdentifier": "c727d3a7",
     "lastVerified": "2026-12-03T02:28:07.211Z"
+  },
+  "fb55-htmlparser2": {
+    "name": "htmlparser2",
+    "officialUrl": "https://github.com/fb55/htmlparser2",
+    "lastChecked": "2026-12-03T02:41:31.378Z",
+    "revisionIdentifier": "bb3a487b",
+    "lastVerified": "2026-12-03T02:41:31.378Z"
+  },
+  "0xcub3-wblock": {
+    "name": "0xCUB3/wBlock",
+    "officialUrl": "https://github.com/0xCUB3/wBlock",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-03T02:41:38.844Z",
+    "lastVerified": "2026-12-03T02:41:38.844Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-0xcub3-wblock",
+    "contentHash": "68babadf18b2de5eeaa879cb90bfbce1bc7e531c26fe5c0c3a3d43c032b8cb55",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

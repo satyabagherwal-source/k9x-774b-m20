@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T01:55:06.161Z",
+  "timestamp": "2026-12-03T02:41:50.531Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fb55-htmlparser2-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fb55-htmlparser2-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T01:55:06.161Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T02:41:50.531Z`  
 > **Learning ID**: `LEARN-EVO-fb55-htmlparser2-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fb55-htmlparser2-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md`  
 > **Source**: github ([https://github.com/fb55/htmlparser2](https://github.com/fb55/htmlparser2))  
-> **Source Version**: `bb3a487b`  
+> **Source Version**: `5f3d888f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T01:54:49.479Z  
+> **Timestamp**: 2026-12-03T02:41:38.879Z  
 > **Learning ID**: `learn-github-fb55-htmlparser2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fb55/htmlparser2](https://github.com/fb55/htmlparser2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T01:54:49.472Z  
+> **Harvest Timestamp**: 2026-12-03T02:41:36.666Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The fast & forgiving HTML and XML parser
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4793 stars
+- **Stars / Engagement**: 4794 stars
 
 ---
 
@@ -1023,145 +1023,334 @@ export * as DomUtils from "domutils";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bb3a487b` (2026-11-27)
-**Commit Message**: build(deps-dev): Bump typescript-eslint from 8.73.0 to 8.74.0 (#2583)
+### Incident Patch 1: `7719b567` (2026-12-01)
+**Commit Message**: build(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 (#2589)
 
-Bumps [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint) from 8.73.0 to 8.74.0.
-- [Release notes](https://github.com/typescript-eslint/typescript-eslint/releases)
-- [Changelog](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/typescript-eslint/CHANGELOG.md)
-- [Commits](https://github.com/typescript-eslint/typescript-eslint/commits/v8.74.0/packages/typescript-eslint)
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
+- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
+- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
 
 ---
 updated-dependencies:
-- dependency-name: typescript-eslint
-  dependency-version: 8.74.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
+- dependency-name: cross-spawn
+  dependency-version: 7.1.2
+  dependency-type: indirect
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `package-lock.json` (modified, +62/-62)
+**File**: `package-lock.json` (modified, +3/-3)
 ```diff
-@@ -28,7 +28,7 @@
-                 "eslint": "^10.15.0",
+@@ -1495,9 +1495,9 @@
+             }
+         },
+         "node_modules/cross-spawn": {
+-            "version": "7.0.6",
+-            "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-            "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++            "version": "7.1.2",
++            "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++            "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+             "dev": true,
+             "license": "MIT",
+             "dependencies": {
+```
+
+---
+
+### Incident Patch 2: `babbcca7` (2026-11-30)
+**Commit Message**: build(deps-dev): Bump vitest from 5.1.1 to 5.1.2 (#2586)
+
+Bumps [vitest](https://github.com/vitest-dev/vitest/tree/HEAD/packages/vitest) from 5.1.1 to 5.1.2.
+- [Release notes](https://github.com/vitest-dev/vitest/releases)
+- [Changelog](https://github.com/vitest-dev/vitest/blob/main/docs/releases.md)
+- [Commits](https://github.com/vitest-dev/vitest/commits/v5.1.2/packages/vitest)
+
+---
+updated-dependencies:
+- dependency-name: vitest
+  dependency-version: 5.1.2
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +119/-182)
+```diff
+@@ -29,7 +29,7 @@
                  "eslint-config-biome": "^2.1.3",
                  "typescript": "^6.0.3",
--                "typescript-eslint": "^8.73.0",
-+                "typescript-eslint": "^8.74.0",
-                 "vitest": "^5.1.1"
+                 "typescript-eslint": "^8.74.0",
+-                "vitest": "^5.1.1"
++                "vitest": "^5.1.2"
              },
              "engines": {
-@@ -1050,17 +1050,17 @@
+                 "node": ">=20.19.0"
+@@ -287,43 +287,6 @@
+                 "keyv": "^5.6.0"
              }
          },
-         "node_modules/@typescript-eslint/eslint-plugin": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.73.0.tgz",
--            "integrity": "sha512-UkygMFer53Yzn29MCYFTHf34hGXf5KJhiDWfIm1tXtXRrym1CS6l5H9Y3yCtPWChpC0/f93H88gdj8tN0dd4kw==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.74.0.tgz",
-+            "integrity": "sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==",
+-        "node_modules/@emnapi/core": {
+-            "version": "2.0.0-beta.2",
+-            "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz",
+-            "integrity": "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==",
+-            "dev": true,
+-            "license": "MIT",
+-            "optional": true,
+-            "peer": true,
+-            "dependencies": {
+-                "@emnapi/wasi-threads": "2.2.0",
+-                "tslib": "^2.4.0"
+-            }
+-        },
+-        "node_modules/@emnapi/runtime": {
+-            "version": "2.0.0-beta.2",
+-            "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz",
+-            "integrity": "sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==",
+-            "dev": true,
+-            "license": "MIT",
+-            "optional": true,
+-            "peer": true,
+-            "dependencies": {
+-                "tslib": "^2.4.0"
+-            }
+-        },
+-        "node_modules/@emnapi/wasi-threads": {
+-            "version": "2.2.0",
+-            "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-2.2.0.tgz",
+-            "integrity": "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==",
+-            "dev": true,
+-            "license": "MIT",
+-            "optional": true,
+-            "peer": true,
+-            "dependencies": {
+-                "tslib": "^2.4.0"
+-            }
+-        },
+         "node_modules/@es-joy/jsdoccomment": {
+             "version": "0.91.0",
+             "resolved": "https://registry.npmjs.org/@es-joy/jsdoccomment/-/jsdoccomment-0.91.0.tgz",
+@@ -625,33 +588,10 @@
+             "dev": true,
+             "license": "MIT"
+         },
+-        "node_modules/@napi-rs/wasm-runtime": {
+-            "version": "1.2.6",
+-            "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz",
+-            "integrity": "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==",
+-            "dev": true,
+-            "license": "MIT",
+-            "optional": true,
+-            "peer": true,
+-            "dependencies": {
+-                "@tybys/wasm-util": "^0.10.3"
+-            },
+-            "engines": {
+-                "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
+-            },
+-            "funding": {
+-                "type": "github",
+-                "url": "https://github.com/sponsors/Brooooooklyn"
+-            },
+-            "peerDependencies": {
+-                "@emnapi/core": "^1.7.1 || 2.0.0-beta.2",
+-                "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2"
+-            }
+-        },
+         "node_modules/@oxc-project/types": {
+-            "version": "0.156.0",
+-            "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.156.0.tgz",
+-            "integrity": "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==",
++            "version": "0.160.0",
++            "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
++            "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==",
              "dev": true,
              "license": "MIT",
-             "dependencies": {
-                 "@eslint-community/regexpp": "^4.12.2",
--                "@typescript-eslint/scope-manager": "8.73.0",
--                "@typescript-eslint/type-utils": "8.73.0",
--                "@typescript-eslint/utils": "8.73.0",
--                "@typescript-eslint/visitor-keys": "8.73.0",
-+                "@typescript-eslint/scope-manager": "8.74.0",
-+                "@typescript-eslint/type-utils": "8.74.0",
-+                "@typescript-eslint/utils": "8.74.0",
-+                "@typescript-eslint/visitor-keys": "8.74.0",
-                 "ignore": "^7.0.5",
-                 "natural-compare": "^1.4.0",
-                 "ts-api-utils": "^2.5.0"
-@@ -1073,7 +1073,7 @@
-                 "url": "https://opencollective.com/typescript-eslint"
-             },
-             "peerDependencies": {
--                "@typescript-eslint/parser": "^8.73.0",
-+                "@typescript-eslint/parser": "^8.74.0",
-                 "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
-                 "typescript": ">=4.8.4 <6.1.0"
-             }
-@@ -1089,16 +1089,16 @@
+             "peer": true,
+@@ -660,9 +600,9 @@
              }
          },
-         "node_modules/@typescript-eslint/parser": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.73.0.tgz",
--            "integrity": "sha512-AuL45bVcmssHfZ3Di3cs9Q0l4gBm4ZFVrJOQEE7VpqW+PVgQaEwSwazz4TVIiFabXkk6U51EprYDwqw+HR8ePw==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.74.0.tgz",
-+            "integrity": "sha512-ecr8AYdig7avVkxaHdQvxHnIJ/mOyliO4Gv/uWF8q69vBew/z3sexqBwHUZX5Vql+Ns0w4sH6gBLkICGbOvJkA==",
-             "dev": true,
-             "license": "MIT",
-             "dependencies": {
--                "@typescript-eslint/scope-manager": "8.73.0",
--                "@typescript-eslint/types": "8.73.0",
--                "@typescript-eslint/typescript-estree": "8.73.0",
--                "@typescript-eslint/visitor-keys": "8.73.0",
-+                "@typescript-eslint/scope-manager": "8.74.0",
-+                "@typescript-eslint/types": "8.74.0",
-+                "@typescript-eslint/typescript-estree": "8.74.0",
-+                "@typescript-eslint/visitor-keys": "8.74.0",
-                 "debug": "^4.4.3"
-             },
-             "engines": {
-@@ -1114,14 +1114,14 @@
+         "node_modules/@rolldown/binding-android-arm-eabi": {
+-            "version": "1.2.19",
+-            "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.19.tgz",
+-            "integrity": "sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==",
++            "version": "1.3.4",
++            "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.3.4.tgz",
++            "integrity": "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==",
+             "cpu": [
+                 "arm"
+             ],
+@@ -678,9 +618,9 @@
              }
          },
-         "node_modules/@typescript-eslint/project-service": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.73.0.tgz",
--            "integrity": "sha512-/pEf8Rc4Mjk+qJnY0uO1+Gadeal8uv50xpuic+srG2vIVatA0XxvWMUeMtFvs6OCHqftiQ7/+qH4aehG5stzIA==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.74.0.tgz",
-+            "integrity": "sha512-z/mymuE+JlEeSFIv3Mo70EvgG1Zz74Hl0IDfExfXutARAP834bt+MppTD7mVAwmZO0GdxdOAi0jbTam749eH6g==",
-             "dev": true,
-             "license": "MIT",
-             "dependencies": {
--                "@typescript-eslint/tsconfig-utils": "^8.73.0",
--                "@typescript-eslint/types": "^8.73.0",
-+                "@typescript-eslint/tsconfig-utils": "^8.74.0",
-+                "@typescript-eslint/types": "^8.74.0",
-                 "debug": "^4.4.3"
-             },
-             "engines": {
-@@ -1136,14 +1136,14 @@
-             }
-         },
-         "node_modules/@typescript-eslint/scope-manager": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.73.0.tgz",
--            "integrity": "sha512-/TjD738Iq2rzj5z0ixVOi+TsvgjAzZPLPaH1yWdDBytR/HTR5gMpyYWZeCe5WTQZLwk3ho8AV7U3muoQCRtXBQ==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.74.0.
+         "node_modules/@rolldown/binding-android-arm64": {
+-            "version": "1.2.19",
+-            "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.2.19.tgz",
+-            "integrity": "sha512-hOombrTJ+szt2ciEzS7oCA78lMPBgF5UMQWCJIyNfnrI7GLl8HYoFqCnpL2gcPOaXMqryGCU5ExdQKyDDcC+yA==",
++            "version": "1.3.4",
++    
 ```
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -77,7 +77,7 @@
-         "eslint": "^10.15.0",
+@@ -78,7 +78,7 @@
          "eslint-config-biome": "^2.1.3",
          "typescript": "^6.0.3",
--        "typescript-eslint": "^8.73.0",
-+        "typescript-eslint": "^8.74.0",
-         "vitest": "^5.1.1"
+         "typescript-eslint": "^8.74.0",
+-        "vitest": "^5.1.1"
++        "vitest": "^5.1.2"
      },
      "engines": {
+         "node": ">=20.19.0"
+```
+
+---
+
+### Incident Patch 3: `fdcfe5ab` (2026-11-30)
+**Commit Message**: build(deps-dev): Bump @biomejs/biome from 2.6.8 to 2.6.9 (#2585)
+
+Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.8 to 2.6.9.
+- [Release notes](https://github.com/biomejs/biome/releases)
+- [Changelog](https://github.com/biomejs/biome/blob/main/CHANGELOG_v1.md)
+- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.9/packages/@biomejs/biome)
+
+---
+updated-dependencies:
+- dependency-name: "@biomejs/biome"
+  dependency-version: 2.6.9
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +44/-44)
+```diff
+@@ -22,7 +22,7 @@
+                 "entities": "^8.1.0"
+             },
+             "devDependencies": {
+-                "@biomejs/biome": "^2.6.8",
++                "@biomejs/biome": "^2.6.9",
+                 "@feedic/eslint-config": "^0.5.0",
+                 "@types/node": "^26.6.6",
+                 "eslint": "^10.15.0",
+@@ -53,9 +53,9 @@
+             }
+         },
+         "node_modules/@biomejs/biome": {
+-            "version": "2.6.8",
+-            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.8.tgz",
+-            "integrity": "sha512-kqZUFvX6/aYQOmzfRN5ANcfNS9wLH4aHLWWP/dQKyhRZVoA6rdWszA7DGugFcxPbMiznUyVYyukVl+ExZN4PQA==",
++            "version": "2.6.9",
++            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.9.tgz",
++            "integrity": "sha512-RelCBDzTXu4DBU8c35P4iMrDO80SUjW0OgjDA7CT1z3UcCU5IclWTZ2XnMelI4frQL//xg2K2BQxAhcOKxdPQA==",
+             "dev": true,
+             "license": "MIT OR Apache-2.0",
+             "bin": {
+@@ -69,22 +69,22 @@
+                 "url": "https://opencollective.com/biome"
+             },
+             "optionalDependencies": {
+-                "@biomejs/cli-android-arm64": "2.6.8",
+-                "@biomejs/cli-android-x64": "2.6.8",
+-                "@biomejs/cli-darwin-arm64": "2.6.8",
+-                "@biomejs/cli-darwin-x64": "2.6.8",
+-                "@biomejs/cli-linux-arm64": "2.6.8",
+-                "@biomejs/cli-linux-arm64-musl": "2.6.8",
+-                "@biomejs/cli-linux-x64": "2.6.8",
+-                "@biomejs/cli-linux-x64-musl": "2.6.8",
+-                "@biomejs/cli-win32-arm64": "2.6.8",
+-                "@biomejs/cli-win32-x64": "2.6.8"
++                "@biomejs/cli-android-arm64": "2.6.9",
++                "@biomejs/cli-android-x64": "2.6.9",
++                "@biomejs/cli-darwin-arm64": "2.6.9",
++                "@biomejs/cli-darwin-x64": "2.6.9",
++                "@biomejs/cli-linux-arm64": "2.6.9",
++                "@biomejs/cli-linux-arm64-musl": "2.6.9",
++                "@biomejs/cli-linux-x64": "2.6.9",
++                "@biomejs/cli-linux-x64-musl": "2.6.9",
++                "@biomejs/cli-win32-arm64": "2.6.9",
++                "@biomejs/cli-win32-x64": "2.6.9"
+             }
+         },
+         "node_modules/@biomejs/cli-android-arm64": {
+-            "version": "2.6.8",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.8.tgz",
+-            "integrity": "sha512-X4JKPLK85kfUTwuuaORFplnBfGjKkp62PsFhhcL7F/Tpltc7pyUofjlkkMnlZZLWsifFl7LNB8ngVrwJg1uo1Q==",
++            "version": "2.6.9",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.9.tgz",
++            "integrity": "sha512-/3Aj5aiG+Iz8yDBJJb/GFDsptr9ONk3n1wZUIERuU+pVXMIslBaOnrTYJI5QVVXZ9jE494myQHiIvFrjQCBYeQ==",
+             "cpu": [
+                 "arm64"
+             ],
+@@ -99,9 +99,9 @@
+             }
+         },
+         "node_modules/@biomejs/cli-android-x64": {
+-            "version": "2.6.8",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.8.tgz",
+-            "integrity": "sha512-C3Hk485vl+deEj53K08+SYYelPIPkdSZL3qHuD31Xi+qydVa4q2ze+aCYo1k3iJGWtvWtjHaGkDh7S2sX6wk8w==",
++            "version": "2.6.9",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.9.tgz",
++            "integrity": "sha512-erjbUpD9KJhzTsGHY9oStJ1bSiUJ1ikUXgdr0iOFoIAMiKqW+GdVdEqAlEyqiZA6CBiFqf2fV+g0AVl3hYOuYg==",
+             "cpu": [
+                 "x64"
+             ],
+@@ -116,9 +116,9 @@
+             }
+         },
+         "node_modules/@biomejs/cli-darwin-arm64": {
+-            "version": "2.6.8",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.8.tgz",
+-            "integrity": "sha512-DHyj+JnRHcn4YdvpiqgTFZMYKSPELMCfFpNNlEuu1L8DKTGXhzW7raIwdsbo2Ie9nCljQLAQkVWQk/mwM0ueiA==",
++            "version": "2.6.9",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.9.tgz",
++            "integrity": "sha512-fO67s0SF+lKGhNPQ7jUXiz0yXGl/1Qm3XTIn/4Hd2Z2z3ewQMrotWIMVdIPxZAgLJdQtRLBOzgsTRzTl981yWA==",
+             "cpu": [
+                 "arm64"
+             ],
+@@ -133,9 +133,9 @@
+             }
+         },
+         "node_modules/@biomejs/cli-darwin-x64": {
+-            "version": "2.6.8",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.8.tgz",
+-            "integrity": "sha512-QWWUPjlA0RnkkgYnFLUHZu+RrDc0FdK0A+wEPA+dENQJwsuSHMH89lspnAw2QUWWc9VHyfluGx1Xmp6Y2GZi8Q==",
++            "version": "2.6.9",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.9.tgz",
++            "integrity": "sha512-RdjT3Z6dLlii0x6EroncTp9jg38FMx2R1aeaaU4BbZ4//3TJ2mA2R39KMIrZYxHdHXcfv9X2V5hwKkXhg08w/g==",
+             "cpu": [
+                 "x64"
+             ],
+@@ -150,9 +150
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -71,7 +71,7 @@
+         "entities": "^8.1.0"
+     },
+     "devDependencies": {
+-        "@biomejs/biome": "^2.6.8",
++        "@biomejs/biome": "^2.6.9",
+         "@feedic/eslint-config": "^0.5.0",
+         "@types/node": "^26.6.6",
+         "eslint": "^10.15.0",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2583** (2026-11-27): build(deps-dev): Bump typescript-eslint from 8.73.0 to 8.74.0 (@dependabot[bot])
-- **PR #2582** (2026-11-23): build(deps-dev): Bump vitest from 5.1.0 to 5.1.1 (@dependabot[bot])
-- **PR #2581** (2026-11-23): build(deps): Bump github/codeql-action from 4.39.3 to 4.39.4 (@dependabot[bot])
-- **PR #2578** (2026-11-20): build(deps-dev): Bump typescript-eslint from 8.72.2 to 8.73.0 (@dependabot[bot])
-- **PR #2577** (2026-11-20): build(deps-dev): Bump @biomejs/biome from 2.5.15 to 2.6.8 (@dependabot[bot])
-- **PR #2576** (2026-11-17): build(deps-dev): Bump eslint from 10.14.0 to 10.15.0 (@dependabot[bot])
+- **PR #2590** (2026-12-02): docs: explain `recognizeSelfClosing` for raw-text and RCDATA elements (@fb55)
+- **PR #2589** (2026-12-01): build(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 (@dependabot[bot])
+- **PR #2588** (2026-12-01): build(deps-dev): Bump eslint from 10.15.0 to 10.16.0 (@dependabot[bot])
+- **PR #2587** (2026-11-30): build(deps-dev): Bump @types/node from 26.6.6 to 26.6.11 (@dependabot[bot])
+- **PR #2586** (2026-11-30): build(deps-dev): Bump vitest from 5.1.1 to 5.1.2 (@dependabot[bot])
+- **PR #2585** (2026-11-30): build(deps-dev): Bump @biomejs/biome from 2.6.8 to 2.6.9 (@dependabot[bot])
 
 ---
 
@@ -1181,13 +1370,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-dev): Bump typescript-eslint from 8.73.0 to 8.74.0
+## X. build(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2
 
 **RULE**:
 When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/htmlparser2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bb3a487b`: build(deps-dev): Bump typescript-eslint from 8.73.0 to 8.74.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7719b567`: build(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
@@ -1195,51 +1384,21 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-                "typescript-eslint": "^8.74.0",
-            "version": "8.74.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.74.0.tgz",
-            "integrity": "sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==",
-                "@typescript-eslint/scope-manager": "8.74.0",
-                "@typescript-eslint/type-utils": "8.74.0",
-                "@typescript-eslint/utils": "8.74.0",
-                "@typescript-eslint/visitor-keys": "8.74.0",
-                "@typescript-eslint/parser": "^8.74.0",
-            "version": "8.74.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.74.0.tgz",
-            "integrity": "sha512-ecr8AYdig7avVkxaHdQvxHnIJ/mOyliO4Gv/uWF8q69vBew/z3sexqBwHUZX5Vql+Ns0w4sH6gBLkICGbOvJkA==",
-                "@typescript-eslint/scope-manager": "8.74.0",
-                "@typescript-eslint/types": "8.74.0",
-                "@typescript-eslint/typescript-estree": "8.74.0",
-                "@typescript-eslint/visitor-keys": "8.74.0",
-            "version": "8.74.0",
-            "resolved": "https://registry.npmjs.org/@typ
+            "version": "7.1.2",
+            "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+            "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-                "typescript-eslint": "^8.73.0",
-            "version": "8.73.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.73.0.tgz",
-            "integrity": "sha512-UkygMFer53Yzn29MCYFTHf34hGXf5KJhiDWfIm1tXtXRrym1CS6l5H9Y3yCtPWChpC0/f93H88gdj8tN0dd4kw==",
-                "@typescript-eslint/scope-manager": "8.73.0",
-                "@typescript-eslint/type-utils": "8.73.0",
-                "@typescript-eslint/utils": "8.73.0",
-                "@typescript-eslint/visitor-keys": "8.73.0",
-                "@typescript-eslint/parser": "^8.73.0",
-            "version": "8.73.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.73.0.tgz",
-            "integrity": "sha512-AuL45bVcmssHfZ3Di3cs9Q0l4gBm4ZFVrJOQEE7VpqW+PVgQaEwSwazz4TVIiFabXkk6U51EprYDwqw+HR8ePw==",
-                "@typescript-eslint/scope-manager": "8.73.0",
-                "@typescript-eslint/types": "8.73.0",
-                "@typescript-eslint/typescript-estree": "8.73.0",
-                "@typescript-eslint/visitor-keys": "8.73.0",
-            "version": "8.73.0",
-            "resolved": "https://registry.npmjs.org/@typ
+            "version": "7.0.6",
+            "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+            "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bb3a487b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7719b567` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

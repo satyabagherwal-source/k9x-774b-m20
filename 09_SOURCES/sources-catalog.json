@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "5d20b5fc",
+    "sourceVersion": "c53a1f06",
     "license": "Apache-2.0",
-    "contentHash": "6541fa0c28014e859a33a60e0dd059d2a9054258d8343fc7d980fff219237d5f",
-    "lastHarvestedAt": "2026-12-02T07:03:39.326Z",
+    "contentHash": "1bed0e9d0939a4bf2393548f77591ed2661639847f2faba811dd7a8c692f33db",
+    "lastHarvestedAt": "2026-12-03T02:41:43.938Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -9273,10 +9273,10 @@
     "repository": "0xCUB3/wBlock",
     "platform": "github",
     "sourceUrl": "https://github.com/0xCUB3/wBlock",
-    "sourceVersion": "943134a1",
+    "sourceVersion": "2c948bd4",
     "license": "GPL-3.0",
-    "contentHash": "98b763b94cad1990e449eb6c969cc81bdc0ba7b1d8849c0c6939890d4222cda4",
-    "lastHarvestedAt": "2026-11-28T04:57:41.282Z",
+    "contentHash": "68babadf18b2de5eeaa879cb90bfbce1bc7e531c26fe5c0c3a3d43c032b8cb55",
+    "lastHarvestedAt": "2026-12-03T02:41:40.526Z",
     "learningId": "learn-github-0xcub3-wblock"
   },
   "archivebox-archivebox": {
@@ -9363,10 +9363,10 @@
     "repository": "fb55/htmlparser2",
     "platform": "github",
     "sourceUrl": "https://github.com/fb55/htmlparser2",
-    "sourceVersion": "bb3a487b",
+    "sourceVersion": "5f3d888f",
     "license": "MIT",
-    "contentHash": "1f16faa8a661dfa30bd20e263ed17c9616e46ee8918ea5abf9a8379be3a1b492",
-    "lastHarvestedAt": "2026-11-28T01:54:51.189Z",
+    "contentHash": "92f636b26f238214dd1f304f23079ddaedda3cfd1a3ba968b073820902019bdd",
+    "lastHarvestedAt": "2026-12-03T02:41:40.368Z",
     "learningId": "learn-github-fb55-htmlparser2"
   },
   "inikulin-parse5": {
