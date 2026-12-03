@@ -15752,3 +15752,6 @@
 | `CYCLE-20261203-TCNI` | `2026-12-03T17:54:08.334Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12060` | Yes (`0d56e91d...`) |
 | `CYCLE-20261203-TGO3` | `2026-12-03T17:54:13.539Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12061` | Yes (`2ed5f3c8...`) |
 | `CYCLE-20261203-TI5Q` | `2026-12-03T17:54:15.470Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12062` | Yes (`49b8480b...`) |
+| `CYCLE-20261203-7DEE` | `2026-12-03T18:05:02.486Z` | `InternScience/Sage-A1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | Yes (`e60653c3...`) |
+| `CYCLE-20261203-7EIC` | `2026-12-03T18:05:03.924Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`ede63a2a...`) |
+| `CYCLE-20261203-7KTR` | `2026-12-03T18:05:12.111Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12063` | Yes (`ccfd767c...`) |

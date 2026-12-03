@@ -15785,3 +15785,6 @@ Every entry in this ledger must capture:
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `5970af86` | Multi-dimensional audit evidence | 2026-12-03T17:54:08.339Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `02d17331` | Multi-dimensional audit evidence | 2026-12-03T17:54:13.544Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `7b96570b` | Multi-dimensional audit evidence | 2026-12-03T17:54:15.475Z |
+| `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-12-03T18:05:02.492Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `4a27eafb` | Multi-dimensional audit evidence | 2026-12-03T18:05:03.931Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `805e1a07` | Multi-dimensional audit evidence | 2026-12-03T18:05:12.117Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T17:54:15.485Z",
+  "last_updated": "2026-12-03T18:05:12.128Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "77d428e6cfb63b24f73c10a68a9ee6050e9273861ea6f13ec8d1aa0255a12d89",
-      "verified_at": "2026-12-02T15:28:22.865Z",
+      "content_hash": "ede63a2a1452e3c84d11260306d95f9660f55ee8d11fb5b0064d4f56ad3aaea1",
+      "verified_at": "2026-12-03T18:05:03.946Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T15:28:22.865Z"
+      "last_updated": "2026-12-03T18:05:03.946Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "f647d599c97affc3667a4ff4db1700be273f03da2e1a19d4896d4f133732764a",
-      "verified_at": "2026-12-01T11:42:50.272Z",
+      "content_hash": "ccfd767c29ad067da3f6e42280c8e467f6ab8d2f16b66f7858241cbab5dc15ed",
+      "verified_at": "2026-12-03T18:05:12.128Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:42:50.272Z"
+      "last_updated": "2026-12-03T18:05:12.128Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",
@@ -15786,14 +15786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-internscience-sage-a1-5",
-      "content_hash": "15fc3ab20e67621a342f3f80d4a1fc113e783465d68633ec896940c552e9a6dd",
-      "verified_at": "2026-11-28T21:17:11.178Z",
+      "content_hash": "e60653c3ce669c5fc922991979ca66eb2ab1019236ecbdf0741463baeffebe03",
+      "verified_at": "2026-12-03T18:05:02.503Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:17:11.178Z"
+      "last_updated": "2026-12-03T18:05:02.503Z"
     },
     "RecursiveSI/flint": {
       "repository": "RecursiveSI/flint",

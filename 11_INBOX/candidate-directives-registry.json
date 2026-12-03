@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T17:54:22.367Z",
+  "last_updated": "2026-12-03T18:05:19.081Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,11 +3678,11 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-LXVB",
+      "id": "CD-7OCI",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "yvgude-lean-ctx-learnings",
+      "source_repo": "sharkdp-bat-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-LXVB-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7OCI-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -102045,6 +102045,37 @@
       "source_repo": "open-policy-agent-opa-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-TNHA-server-ignore-get-request-bodies-on-the-compile-filters-api.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-7L4L",
+      "directive_title": "Fix sync lock sometimes still held after sync command returns",
+      "source_repo": "laurent22/joplin",
+      "source_commit": "805e1a07",
+      "staged_file": "11_INBOX/candidate-directives/CD-7L4L-fix-sync-lock-sometimes-still-held-after-sync-command-returns.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A97824",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-bat",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A97824-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-7Q7D",
+      "directive_title": "CLI: Fix sync lock sometimes still held after sync command returns",
+      "source_repo": "laurent22-joplin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7Q7D-cli-fix-sync-lock-sometimes-still-held-after-sync-command-returns.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",

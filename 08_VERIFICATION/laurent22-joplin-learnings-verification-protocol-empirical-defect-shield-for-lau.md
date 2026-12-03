@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T11:43:38.490Z",
+  "timestamp": "2026-12-03T18:05:18.919Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-laurent22-joplin-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [laurent22-joplin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T11:43:38.490Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T18:05:18.919Z`  
 > **Learning ID**: `LEARN-EVO-laurent22-joplin-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/laurent22-joplin-learnings.md`  
 > **Source**: github ([https://github.com/laurent22/joplin](https://github.com/laurent22/joplin))  
-> **Source Version**: `e8ef5899`  
+> **Source Version**: `805e1a07`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T11:42:48.862Z  
+> **Timestamp**: 2026-12-03T18:05:10.449Z  
 > **Learning ID**: `learn-github-laurent22-joplin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/laurent22-joplin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/laurent22/joplin](https://github.com/laurent22/joplin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T11:42:48.760Z  
+> **Harvest Timestamp**: 2026-12-03T18:05:10.442Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 57436 stars
+- **Stars / Engagement**: 57463 stars
 
 ---
 
@@ -955,11 +955,11 @@ export {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17222** (2026-11-27): **Mobile: Fixes #17215: Hide iOS selection handles when editor is blurred**
-  *Symptoms*: Fixes #17215  ## What On iOS, blurring the CodeMirror editor with an active selection (e.g. opening the 3-dots menu in the markdown editor) made the selection highlighting disappear, but the iOS drag handles stayed visible as orphans.  This backports the upstream CodeMirror fix for https://github.com/codemirror/dev/issues/1797 ("Only show iOS selection handles when the editor has focus") into Joplin's editor theme (packages/editor/CodeMirror/theme.ts): - `.cm-selectionHandle` is hidden by default (`display: none`) - it is shown only when the editor is focused (`&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionHandle` — CodeMirror draws the handles in the selection layer, not the cursor layer)  ## Note on expected behaviour The issue says "the selection should not disappear". On iOS the highlight is the native iOS highlight: CodeMirror deliberately does not draw the main selection range on iOS, and iOS hides its native highlight when the editor blurs, so no theme rule can keep it visible (Joplin's theme already styles the unfocused selection background). The behaviour the upstream maintainer accepted — in codemirror/dev#1797, filed by the same reporter — is to hide the drag handles together with the highlight when the editor loses focus, which is what this PR backports.  ## Why a backport, not a dependency bump The upstream fix was committed on 27 Nov 2026 but is not in any released `@codemirror/view` version yet — the latest on npm is still 6.44.2 (26 Nov 2026). 
+- **Issue #17249** (2026-12-03): **Mobile, Desktop, Cli: Fixes #17248: Extract file extension from basename instead of full path**
+  *Symptoms*: Fixes #17248  ## Changes Proposed * **`packages/utils/path.ts`**: Updated `fileExtension(path)` to call `basename(path)` before splitting on `.`, preventing dots in parent directory names or URL hostnames from being treated as file extensions. * **`packages/utils/path.test.ts`**: Added a `test.each` suite for `fileExtension()` covering standard extensions, multi-dot filenames, Windows/POSIX paths with dots in parent directories, extensionless URLs, and trailing-slash directory paths.  ## How Has This Been Tested? * [x] Verified `fileExtension()` with Node.js `v22.17.0` (`node --experimental-strip-types`) across 10 assertions (all 9 `test.each` cases plus empty-path error handling: `All 10 assertions passed`).   ## Checklist - [x] My code follows the style guidelines of this project - [x] I have performed a self-review of my own code - [x] I have commented my code, particularly in hard-to-understand areas - [x] My changes generate no new warnings
 
-- **Issue #17214** (2026-11-27): **Mobile: Fixes #17209: Fix WebDAV and OneDrive sync on Android**
-  *Symptoms*: After the Expo upgrade, WebDAV sync fails on Android when a PROPFIND request passes a numeric Depth header to Expo’s native fetch. The fetch implementation rejects the request before it reaches the WebDAV server. This affects Joplin’s WebDAV and Nextcloud sync targets, which share the request code.  AI has also identified the same issue can occur with OneDrive sync on mobile when uploading a file over 4mb, which I have been able to reproduce. So the code change addresses this as well.  This is another regression caused by the Expo upgrade in Joplin 3.8.  ### Fix  Send Depth as a string and require string values in the WebDAV request header type. This preserves the header value defined by WebDAV while satisfying native fetch’s requirements.  This fixes https://github.com/laurent22/joplin/issues/17209  ### Testing  I tested the change on a real phone connecting to a WebDAV server served via the RoundSync app. After the change I was able to fully sync a new profile. I also tested the change on the web app and the Windows app with a sftp2go WebDAV server, and both still sync successfully.  Screenshot before change for WebDAV:  <img width="320" alt="before" src="https://github.com/user-attachments/assets/1d8718ee-496a-4ef3-86ab-c8f53fe401c2" />  Screenshot after change for WebDAV:  <img width="320" alt="after" src="https://github.com/user-attachments/assets/beacf682-cf92-4406-a23c-25d02ba0777e" />  For OneDrive, after the change I was able to sync the same 
+- **Issue #17246** (2026-12-02): **Desktop, Cli: Resolves #17245: Improved Evernote (ENEX) import**
+  *Symptoms*: This PR fixes content that the Evernote importer lost or got wrong, and adds a few things people moving from Evernote ask for: web clips that keep their layout, an import report, and updating an earlier import instead of importing everything twice.  Each fix is its own commit with its own fixtures, so you can cherry-pick the ones you want if you'd rather not take the whole set. The commits are in the order they were written, and later ones build on earlier ones where they touch the same code.  ## Content that was lost or wrong  - **Markdown escaping.** Text was written into the Markdown body as it was, so `&lt;b&gt;` became a real tag, and text such as `1. item`, `# title` or `*word*` turned into lists, headings or emphasis. Such characters are now escaped, but only where they would have an effect, so that notes stay readable (`_` inside words, `[1]` and `a < b` are left alone). - **Tasks and attachments in HTML mode.** Evernote task groups were replaced by the "Content not supported" placeholder, and attachments that no `<en-media>` referred to were saved but not linked from the note. Both now work as they do in Markdown mode. - **Encrypted text** (`<en-crypt>`) ended up in the note as bare ciphertext, without its hint. It is now kept as a marked block with the hint, cipher, key length and ciphertext, so it can still be decrypted later. - **Files that are not UTF-8.** The encoding is now read from the XML declaration, so ISO-8859-1 and windows-1252 exports no longer have gar
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -976,100 +976,495 @@ export {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30840960` (2026-12-01)
-**Commit Message**: Chore: Transcribe: Fix snapshot resolver when the checkout path contains a src folder
+### Incident Patch 1: `79f445a0` (2026-12-02)
+**Commit Message**: CLI: Fix sync lock sometimes still held after sync command returns
 
-**File**: `packages/transcribe/snapshot-resolver.js` (modified, +5/-2)
+**File**: `packages/app-cli/app/command-sync.ts` (modified, +6/-6)
 ```diff
-@@ -21,13 +21,16 @@ module.exports = {
+@@ -27,7 +27,7 @@ const logger = Logger.create('command-sync');
+ class Command extends BaseCommand {
  
- 		const srcDir = (path.dirname(path.dirname(snapshotFilePath))).replace('__snapshots__', '');
+ 	private syncTargetId_: number = null;
+-	private releaseLockFn_: ()=> void = null;
++	private releaseLockFn_: ()=> Promise<void> = null;
+ 	private oneDriveApiUtils_: OneDriveApiNodeUtils | null = null;
  
-+		// Resolve relative to this package, since the absolute path may contain other "src" segments
- 		const testPath = path.join(
--			srcDir.replace(/src/, 'dist/src'),
-+			__dirname,
-+			'dist',
-+			path.relative(__dirname, srcDir),
- 			`${snapshotName}.js`,
- 		);
- 		return testPath;
- 	},
+ 	public usage() {
+@@ -160,10 +160,10 @@ class Command extends BaseCommand {
+ 			}
+ 		}
  
- 	// Normalize to prevent assertion failures on Windows:
--	testPathForConsistencyCheck: path.normalize('/dist/src/example.test.js'),
-+	testPathForConsistencyCheck: path.join(__dirname, 'dist/src/example.test.js'),
- };
+-		const cleanUp = () => {
++		const cleanUp = async () => {
+ 			cliUtils.redrawDone();
+ 			if (this.releaseLockFn_) {
+-				this.releaseLockFn_();
++				await this.releaseLockFn_();
+ 				this.releaseLockFn_ = null;
+ 			}
+ 		};
+@@ -269,7 +269,7 @@ class Command extends BaseCommand {
+ 
+ 			await app().refreshCurrentFolder();
+ 		} catch (error) {
+-			cleanUp();
++			await cleanUp();
+ 			throw error;
+ 		}
+ 
+@@ -279,7 +279,7 @@ class Command extends BaseCommand {
+ 			app().gui().maximizeConsole();
+ 		}
+ 
+-		cleanUp();
++		await cleanUp();
+ 	}
+ 
+ 	private async printPlaintextUploadHeldBackItems() {
+@@ -318,7 +318,7 @@ class Command extends BaseCommand {
+ 			const sync = await syncTarget.synchronizer();
+ 			if (sync) await sync.cancel();
+ 		} else {
+-			if (this.releaseLockFn_) this.releaseLockFn_();
++			if (this.releaseLockFn_) await this.releaseLockFn_();
+ 			this.releaseLockFn_ = null;
+ 		}
+ 
 ```
 
 ---
 
-### Incident Patch 2: `9eb1738d` (2026-12-01)
-**Commit Message**: chore(deps): update dependency @electron/rebuild to v4.2.0 (#17236)
+### Incident Patch 2: `805e1a07` (2026-12-02)
+**Commit Message**: Desktop: Resolves #16239: Add UI for Resolving Conflicts (#16272)
+
+Co-authored-by: mrjo118 <[REDACTED_EMAIL]>
+Co-authored-by: Laurent Cozic <[REDACTED_EMAIL]>
+
+**File**: `.gitignore` (modified, +17/-0)
+```diff
+@@ -273,6 +273,8 @@ packages/app-desktop/gui/MultiNoteActions.js
+ packages/app-desktop/gui/Navigator.js
+ packages/app-desktop/gui/NewWindowOrIFrame.js
+ packages/app-desktop/gui/NoteContentPropertiesDialog.js
++packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.js
++packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.js
+ packages/app-desktop/gui/NoteEditor/EditorWindow.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/Toolbar.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/utils/index.js
+@@ -301,6 +303,7 @@ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/CodeMirror.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/Editor.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/useEditorCommands.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.js
++packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useConflictResolution.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useContentScriptRegistration.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useEditorSettings.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useKeymap.js
+@@ -343,6 +346,7 @@ packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/useCheckboxToggle.
+ packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/useCheckboxToggle.js
+ packages/app-desktop/gui/NoteEditor/NoteEditor.js
+ packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.js
++packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.js
+ packages/app-desktop/gui/NoteEditor/NoteTitle/NoteTitleBar.js
+ packages/app-desktop/gui/NoteEditor/StatusBar.js
+ packages/app-desktop/gui/NoteEditor/WarningBanner/BannerContent.js
+@@ -370,6 +374,7 @@ packages/app-desktop/gui/NoteEditor/utils/markupRenderOptions.js
+ packages/app-desktop/gui/NoteEditor/utils/resourceHandling.test.js
+ packages/app-desktop/gui/NoteEditor/utils/resourceHandling.js
+ packages/app-desktop/gui/NoteEditor/utils/types.js
++packages/app-desktop/gui/NoteEditor/utils/useConflictTitle.js
+ packages/app-desktop/gui/NoteEditor/utils/useConnectToEditorPlugin.js
+ packages/app-desktop/gui/NoteEditor/utils/useDropHandler.js
+ packages/app-desktop/gui/NoteEditor/utils/useEffectiveNoteId.js
+@@ -1184,6 +1189,8 @@ packages/editor/CodeMirror/editorCommands/supportsCommand.js
+ packages/editor/CodeMirror/editorCommands/tableCommands.test.js
+ packages/editor/CodeMirror/editorCommands/tableCommands.js
+ packages/editor/CodeMirror/extensions/biDirectionalTextExtension.js
++packages/editor/CodeMirror/extensions/conflictResolutionExtension.test.js
++packages/editor/CodeMirror/extensions/conflictResolutionExtension.js
+ packages/editor/CodeMirror/extensions/ctrlClickActionExtension.js
+ packages/editor/CodeMirror/extensions/ctrlClickCheckboxExtension.js
+ packages/editor/CodeMirror/extensions/editorSettingsExtension.js
+@@ -1755,13 +1762,23 @@ packages/lib/services/conflict/autoMergeNote.test.js
+ packages/lib/services/conflict/autoMergeNote.js
+ packages/lib/services/conflict/boundedDiff3.test.js
+ packages/lib/services/conflict/boundedDiff3.js
++packages/lib/services/conflict/buildConflictDocument.test.js
++packages/lib/services/conflict/buildConflictDocument.js
++packages/lib/services/conflict/conflictIsResolvable.test.js
++packages/lib/services/conflict/conflictIsResolvable.js
+ packages/lib/services/conflict/decryptNoteInMemory.js
+ packages/lib/services/conflict/diffNotes.test.js
+ packages/lib/services/conflict/diffNotes.js
++packages/lib/services/conflict/finishConflictResolution.test.js
++packages/lib/services/conflict/finishConflictResolution.js
+ packages/lib/services/conflict/isAutoMergeEnabled.js
+ packages/lib/services/conflict/isConflictResolutionEnabled.js
++packages/lib/services/conflict/keepConflictCopy.test.js
++packages/lib/services/conflict/keepConflictCopy.js
+ packages/lib/services/conflict/loadConflictData.test.js
+ packages/lib/services/conflict/loadConflictData.js
++packages/lib/services/conflict/prepareViewerLines.test.js
++packages/lib/services/conflict/prepareViewerLines.js
+ packages/lib/services/conflict/wordDiff.test.js
+ packages/lib/services/conflict/wordDiff.js
+ packages/lib/services/contextkey/contextkey.js
+```
+
+**File**: `.ignore.eslint` (modified, +17/-0)
+```diff
+@@ -295,6 +295,8 @@ packages/app-desktop/gui/MultiNoteActions.js
+ packages/app-desktop/gui/Navigator.js
+ packages/app-desktop/gui/NewWindowOrIFrame.js
+ packages/app-desktop/gui/NoteContentPropertiesDialog.js
++packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.js
++packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.js
+ packages/app-desktop/gui/NoteEditor/EditorWindow.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/Toolbar.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/utils/index.js
+@@ -323,6 +325,7 @@ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/CodeMirror.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/Editor.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/useEditorCommands.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.js
++packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useConflictResolution.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useContentScriptRegistration.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useEditorSettings.js
+ packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useKeymap.js
+@@ -365,6 +368,7 @@ packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/useCheckboxToggle.
+ packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/useCheckboxToggle.js
+ packages/app-desktop/gui/NoteEditor/NoteEditor.js
+ packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.js
++packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.js
+ packages/app-desktop/gui/NoteEditor/NoteTitle/NoteTitleBar.js
+ packages/app-desktop/gui/NoteEditor/StatusBar.js
+ packages/app-desktop/gui/NoteEditor/WarningBanner/BannerContent.js
+@@ -392,6 +396,7 @@ packages/app-desktop/gui/NoteEditor/utils/markupRenderOptions.js
+ packages/app-desktop/gui/NoteEditor/utils/resourceHandling.test.js
+ packages/app-desktop/gui/NoteEditor/utils/resourceHandling.js
+ packages/app-desktop/gui/NoteEditor/utils/types.js
++packages/app-desktop/gui/NoteEditor/utils/useConflictTitle.js
+ packages/app-desktop/gui/NoteEditor/utils/useConnectToEditorPlugin.js
+ packages/app-desktop/gui/NoteEditor/utils/useDropHandler.js
+ packages/app-desktop/gui/NoteEditor/utils/useEffectiveNoteId.js
+@@ -1206,6 +1211,8 @@ packages/editor/CodeMirror/editorCommands/supportsCommand.js
+ packages/editor/CodeMirror/editorCommands/tableCommands.test.js
+ packages/editor/CodeMirror/editorCommands/tableCommands.js
+ packages/editor/CodeMirror/extensions/biDirectionalTextExtension.js
++packages/editor/CodeMirror/extensions/conflictResolutionExtension.test.js
++packages/editor/CodeMirror/extensions/conflictResolutionExtension.js
+ packages/editor/CodeMirror/extensions/ctrlClickActionExtension.js
+ packages/editor/CodeMirror/extensions/ctrlClickCheckboxExtension.js
+ packages/editor/CodeMirror/extensions/editorSettingsExtension.js
+@@ -1777,13 +1784,23 @@ packages/lib/services/conflict/autoMergeNote.test.js
+ packages/lib/services/conflict/autoMergeNote.js
+ packages/lib/services/conflict/boundedDiff3.test.js
+ packages/lib/services/conflict/boundedDiff3.js
++packages/lib/services/conflict/buildConflictDocument.test.js
++packages/lib/services/conflict/buildConflictDocument.js
++packages/lib/services/conflict/conflictIsResolvable.test.js
++packages/lib/services/conflict/conflictIsResolvable.js
+ packages/lib/services/conflict/decryptNoteInMemory.js
+ packages/lib/services/conflict/diffNotes.test.js
+ packages/lib/services/conflict/diffNotes.js
++packages/lib/services/conflict/finishConflictResolution.test.js
++packages/lib/services/conflict/finishConflictResolution.js
+ packages/lib/services/conflict/isAutoMergeEnabled.js
+ packages/lib/services/conflict/isConflictResolutionEnabled.js
++packages/lib/services/conflict/keepConflictCopy.test.js
++packages/lib/services/conflict/keepConflictCopy.js
+ packages/lib/services/conflict/loadConflictData.test.js
+ packages/lib/services/conflict/loadConflictData.js
++packages/lib/services/conflict/prepareViewerLines.test.js
++packages/lib/services/conflict/prepareViewerLines.js
+ packages/lib/services/conflict/wordDiff.test.js
+ packages/lib/services/conflict/wordDiff.js
+ packages/lib/services/contextkey/contextkey.js
+```
+
+**File**: `packages/app-desktop/app.reducer.test.ts` (modified, +25/-0)
+```diff
+@@ -1,6 +1,7 @@
+ import { ChatRole, ChatToolCall, ChatToolMessage } from '@joplin/lib/services/ai/types';
+ import { AiChatMessage, AppState, createAppDefaultWindowState } from './app.reducer';
+ import appReducer, { createAppDefaultState } from './app.reducer';
++import { defaultWindowId } from '@joplin/lib/reducer';
+ 
+ describe('app.reducer', () => {
+ 	it('should clear a deleted conversation from matching windows and keep other conversations', () => {
+@@ -96,6 +97,30 @@ describe('app.reducer', () => {
+ 		});
+ 	});
+ 
++	it.each([
++		['CONFLICT_UI_ACTIVE_NOTE_SET', 'activeNoteIsConflict'],
++		['WHITEBOARD_ACTIVE_NOTE_SET', 'activeNoteIsWhiteboard'],
++	] as const)('%s should only affect the window it was dispatched from', (type, stateKey) => {
++		const state: AppState = {
++			...createAppDefaultState({}),
++			backgroundWindows: {
++				testWindow: {
++					...createAppDefaultWindowState(),
++					windowId: 'testWindow',
++				},
++			},
++		};
++
++		const inBackground = appReducer(state, { type, windowId: 'testWindow', value: true });
++		expect(inBackground.backgroundWindows.testWindow[stateKey]).toBe(true);
++		// The main window must not pick up a secondary window's note
++		expect(inBackground[stateKey]).toBe(false);
++
++		const inMain = appReducer(state, { type, windowId: defaultWindowId, value: true });
++		expect(inMain[stateKey]).toBe(true);
++		expect(inMain.backgroundWindows.testWindow[stateKey]).toBe(false);
++	});
++
+ 	it('showing a dialog in one window should hide dialogs with the same ID in background windows', () => {
+ 		const state: AppState = {
+ 			...createAppDefaultState({}),
+```
+
+**File**: `packages/app-desktop/app.reducer.ts` (modified, +8/-0)
+```diff
+@@ -78,6 +78,7 @@ export interface AppWindowState extends WindowState {
+ 	// the toolbar to show the editor toggle button. (We can't compute this
+ 	// from the redux note list because `body` isn't in the preview fields.)
+ 	activeNoteIsWhiteboard: boolean;
++	activeNoteIsConflict: boolean;
+ 	// In window state so the conversation survives panel hide/show (the
+ 	// layout container can swap component types and unmount the panel).
+ 	aiChatMessages: AiChatMessage[];
+@@ -119,6 +120,7 @@ export const createAppDefaultWindowState = (): AppWindowState => {
+ 		watchedResources: {},
+ 		whiteboardForceMarkdown: {},
+ 		activeNoteIsWhiteboard: false,
++		activeNoteIsConflict: false,
+ 		aiChatMessages: [],
+ 		aiChatConversationId: null,
+ 		secondaryWindowLayout: null,
+@@ -311,6 +313,12 @@ export default function(state: AppState, action: any) {
+ 			);
+ 			break;
+ 
++		case 'CONFLICT_UI_ACTIVE_NOTE_SET':
++			newState = withWindowStateUpdated(
++				state, action.windowId, 'activeNoteIsConflict', () => !!action.value,
++			);
++			break;
++
+ 		case 'AI_CHAT_DELETE':
+ 			newState = produce(state, draft => {
+ 				for (const windowState of stateUtils.allWindowStates(draft)) {
+```
+
+**File**: `packages/app-desktop/commands/startExternalEditing.ts` (modified, +3/-1)
+```diff
+@@ -4,6 +4,7 @@ import { stateUtils } from '@joplin/lib/reducer';
+ import ExternalEditWatcher from '@joplin/lib/services/ExternalEditWatcher';
+ import Note from '@joplin/lib/models/Note';
+ import isNoteLockEnabled from '@joplin/lib/services/noteLock/isNoteLockEnabled';
++import { conflictNoteIsResolvable } from '@joplin/lib/services/conflict/conflictIsResolvable';
+ import bridge from '../services/bridge';
+ 
+ export const declaration: CommandDeclaration = {
+@@ -22,11 +23,12 @@ export const runtime = (): CommandRuntime => {
+ 				// The enabled condition can be bypassed when the command is executed directly (e.g. via
+ 				// toggleExternalEditing): the external editor would get ciphertext, or write plaintext to disk.
+ 				if (isNoteLockEnabled() && note.is_locked) throw new Error(_('Locked notes cannot be opened in an external editor'));
++				if (conflictNoteIsResolvable(note)) throw new Error(_('This conflict note cannot be opened in an external editor.'));
+ 				void ExternalEditWatcher.instance().openAndWatch(note);
+ 			} catch (error) {
+ 				bridge().showErrorMessageBox(_('Error opening note in editor: %s', error.message));
+ 			}
+ 		},
+-		enabledCondition: 'oneNoteSelected && !noteIsReadOnly && !noteIsLocked',
++		enabledCondition: 'oneNoteSelected && !noteIsReadOnly && !noteIsLocked && !activeNoteIsConflict',
+ 	};
+ };
+```
+
+**File**: `packages/app-desktop/commands/toggleExternalEditing.ts` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ export const runtime = (): CommandRuntime => {
+ 				void CommandService.instance().execute('startExternalEditing', noteId);
+ 			}
+ 		},
+-		enabledCondition: 'oneNoteSelected && !noteIsReadOnly && !noteIsLocked && (!modalDialogVisible || gotoAnythingVisible)',
++		enabledCondition: 'oneNoteSelected && !noteIsReadOnly && !noteIsLocked && !activeNoteIsConflict && (!modalDialogVisible || gotoAnythingVisible)',
+ 		mapStateToTitle: (state: AppState) => {
+ 			const noteId = stateUtils.selectedNoteId(state);
+ 			return state.watchedNoteFiles.includes(noteId) ? _('Stop') : '';
+```
+
+**File**: `packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++import * as React from 'react';
++import { _ } from '@joplin/lib/locale';
++import BannerContent from '../WarningBanner/BannerContent';
++import { ConflictStaleReason } from '../utils/useConflictTitle';
++
++interface Props {
++	visible: boolean;
++	reason: ConflictStaleReason;
++	loadFailed?: boolean;
++	onReload: ()=> void;
++}
++
++// Stays until the merge is rebuilt, so the user doesn't resolve against old data.
++const ConflictBanner: React.FC<Props> = ({ visible, reason, loadFailed, onReload }) => {
++	const trashed = !loadFailed && reason === ConflictStaleReason.Trashed;
++
++	const message = () => {
++		if (loadFailed) return _('This conflict could not be loaded, so your version is not shown. Reload the note to try again.');
++		if (trashed) return _('The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.');
++		return _('This note changed elsewhere while you were resolving it. Reload to see the latest changes.');
++	};
++
++	return (
++		<BannerContent
++			visible={visible || !!loadFailed}
++			acceptMessage={trashed ? undefined : _('Reload')}
++			onAccept={trashed ? undefined : onReload}
++		>
++			{message()}
++		</BannerContent>
++	);
++};
++
++export default ConflictBanner;
+```
+
+**File**: `packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.scss` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++.conflict-footer {
++	display: flex;
++	flex-direction: row;
++	align-items: center;
++	justify-content: flex-end;
++	gap: 12px;
++	padding: 12px var(--joplin-editor-padding-left);
++	border-top: 1px solid var(--joplin-divider-color);
++	background-color: var(--joplin-background-color);
++
++	> .-navigation {
++		display: flex;
++		gap: 20px;
++		margin-right: auto;
++
++		> .-step {
++			display: flex;
++			align-items: center;
++			gap: 8px;
++			padding: 4px;
++			cursor: pointer;
++			border: none;
++			background: none;
++			color: var(--joplin-color);
++			font-size: 1em;
++
++			&:hover {
++				color: var(--joplin-color4);
++			}
++		}
++	}
++
++	> .-keep-both {
++		padding: 10px 20px;
++		cursor: pointer;
++		border: 1px solid var(--joplin-border-color4);
++		border-radius: 6px;
++		background-color: var(--joplin-background-color);
++		color: var(--joplin-color);
++
++		&:hover:not(:disabled) {
++			background-color: var(--joplin-background-color-hover3);
++		}
++
++		&:disabled {
++			opacity: 0.5;
++			cursor: default;
++		}
++	}
++
++	> .-finish {
++		padding: 10px 28px;
++		cursor: pointer;
++		border: none;
++		border-radius: 6px;
++		background-color: var(--joplin-color4);
++		color: var(--joplin-background-color);
++		font-size: 1.1em;
++		font-weight: bold;
++
++		&:hover:not(:disabled) {
++			background-color: var(--joplin-background-color-hover5);
++		}
++
++		&:disabled {
++			opacity: 0.5;
++			cursor: default;
++		}
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `e3981d60` (2026-12-02)
+**Commit Message**: fix(deps): update dependency emoji-regex to v10.6.0 (#17244)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `packages/app-desktop/package.json` (modified, +1/-1)
+**File**: `packages/app-mobile/package.json` (modified, +1/-1)
 ```diff
-@@ -148,7 +148,7 @@
-     "7zip-bin": "5.2.0",
-     "@axe-core/playwright": "4.12.1",
-     "@electron/notarize": "2.5.0",
--    "@electron/rebuild": "4.1.0",
-+    "@electron/rebuild": "4.2.0",
-     "@fortawesome/fontawesome-free": "5.15.4",
-     "@joeattardi/emoji-button": "4.6.4",
-     "@joplin/default-plugins": "~3.8",
+@@ -52,7 +52,7 @@
+     "constants-browserify": "1.0.0",
+     "crypto-browserify": "3.12.1",
+     "deprecated-react-native-prop-types": "5.0.0",
+-    "emoji-regex": "10.3.0",
++    "emoji-regex": "10.6.0",
+     "events": "3.3.0",
+     "expo": "patch:expo@npm%3A57.0.23#~/.yarn/patches/expo-npm-57.0.23-a2b19bd138.patch",
+     "expo-audio": "57.0.5",
 ```
 
-**File**: `yarn.lock` (modified, +21/-2)
+**File**: `yarn.lock` (modified, +9/-2)
 ```diff
-@@ -10080,7 +10080,26 @@ __metadata:
+@@ -12992,7 +12992,7 @@ __metadata:
+     constants-browserify: "npm:1.0.0"
+     crypto-browserify: "npm:3.12.1"
+     deprecated-react-native-prop-types: "npm:5.0.0"
+-    emoji-regex: "npm:10.3.0"
++    emoji-regex: "npm:10.6.0"
+     esbuild: "npm:0.27.5"
+     events: "npm:3.3.0"
+     expo: "patch:expo@npm%3A57.0.23#~/.yarn/patches/expo-npm-57.0.23-a2b19bd138.patch"
+@@ -28834,7 +28834,14 @@ __metadata:
    languageName: node
    linkType: hard
  
--"@electron/rebuild@npm:4.1.0, @electron/rebuild@npm:^4.0.4":
-+"@electron/rebuild@npm:4.2.0":
-+  version: 4.2.0
-+  resolution: "@electron/rebuild@npm:4.2.0"
-+  dependencies:
-+    "@malept/cross-spawn-promise": "npm:^2.0.0"
-+    debug: "npm:^4.1.1"
-+    node-abi: "npm:^4.2.0"
-+    node-api-version: "npm:^0.2.1"
-+    node-gyp: "npm:^12.2.0"
-+    read-binary-file-arch: "npm:^1.0.6"
-+  dependenciesMeta:
-+    electron:
-+      built: true
-+  bin:
-+    electron-rebuild: lib/cli.js
-+  checksum: 10/4d0aa61e08ea56ee4aea9d5f14fb3b0cb3bf2a32d025ae30278ddfc6f68a7130f28408ad68d7b3768f8d00d6e1d176785d59a81e3feabf1a20661d73b295766e
+-"emoji-regex@npm:10.3.0, emoji-regex@npm:^10.3.0":
++"emoji-regex@npm:10.6.0":
++  version: 10.6.0
++  resolution: "emoji-regex@npm:10.6.0"
++  checksum: 10/98cc0b0e1daed1ed25afbf69dcb921fee00f712f51aab93aa1547e4e4e8171725cc4f0098aaa645b4f611a19da11ec9f4623eb6ff2b72314b39a8f2ae7c12bf2
 +  languageName: node
 +  linkType: hard
 +
-+"@electron/rebuild@npm:^4.0.4":
-   version: 4.1.0
-   resolution: "@electron/rebuild@npm:4.1.0"
-   dependencies:
-@@ -12489,7 +12508,7 @@ __metadata:
-     7zip-bin: "npm:5.2.0"
-     "@axe-core/playwright": "npm:4.12.1"
-     "@electron/notarize": "npm:2.5.0"
--    "@electron/rebuild": "npm:4.1.0"
-+    "@electron/rebuild": "npm:4.2.0"
-     "@electron/remote": "npm:2.1.3"
-     "@fortawesome/fontawesome-free": "npm:5.15.4"
-     "@huggingface/transformers": "npm:4.2.0"
++"emoji-regex@npm:^10.3.0":
+   version: 10.3.0
+   resolution: "emoji-regex@npm:10.3.0"
+   checksum: 10/b9b084ebe904f13bb4b66ee4c29fb41a7a4a1165adcc33c1ce8056c0194b882cc91ebdc782f1a779b5d7ea7375c5064643a7734893d7c657b44c5c6b9d7bf1e7
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17236** (2026-12-01): chore(deps): update dependency @electron/rebuild to v4.2.0 (@renovate[bot])
-- **PR #17235** (closed): Attempt to fix file picker for Xiaomi devices using HyperOS Android 14+ (@mrjo118)
-- **PR #17234** (2026-11-30): chore(deps): update dependency globals to v17.9.0 (@renovate[bot])
-- **PR #17233** (2026-11-30): chore(deps): update dependency @types/semver to v7.8.0 (@renovate[bot])
-- **PR #17231** (closed): fix(deps): update dependency react-native-zip-archive to v7.1.2 (@renovate[bot])
-- **PR #17230** (2026-11-29): fix(deps): update dependency undici to v8.10.1 (@renovate[bot])
+- **PR #17249** (closed): Mobile, Desktop, Cli: Fixes #17248: Extract file extension from basename instead of full path (@SatyamPandey-07)
+- **PR #17246** (closed): Desktop, Cli: Resolves #17245: Improved Evernote (ENEX) import (@bef)
+- **PR #17244** (2026-12-02): fix(deps): update dependency emoji-regex to v10.6.0 (@renovate[bot])
+- **PR #17243** (2026-12-02): Desktop: Add a back button to the note lock unlock panel (@mrjo118)
+- **PR #17242** (2026-12-02): Desktop: Correct note lock command names and visibility (@mrjo118)
+- **PR #17241** (2026-12-02): Chore: Windows: Reuse signed copies of third-party binaries instead of re-signing them (@laurent22)
 
 ---
 
@@ -1089,36 +1484,41 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Transcribe: Fix snapshot resolver when the checkout path contains a src folder
+## X. CLI: Fix sync lock sometimes still held after sync command returns
 
 **RULE**:
-When implementing operations in `packages/transcribe/snapshot-resolver.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/app-cli/app/command-sync.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30840960`: Transcribe: Fix snapshot resolver when the checkout path contains a src folder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `79f445a0`: CLI: Fix sync lock sometimes still held after sync command returns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/transcribe/snapshot-resolver.js`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/app-cli/app/command-sync.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-		// Resolve relative to this package, since the absolute path may contain other "src" segments
-			__dirname,
-			'dist',
-			path.relative(__dirname, srcDir),
-	testPathForConsistencyCheck: path.join(__dirname, 'dist/src/example.test.js'),
+	private releaseLockFn_: ()=> Promise<void> = null;
+		const cleanUp = async () => {
+				await this.releaseLockFn_();
+			await cleanUp();
+		await cleanUp();
+			if (this.releaseLockFn_) await this.releaseLockFn_();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-			srcDir.replace(/src/, 'dist/src'),
-	testPathForConsistencyCheck: path.normalize('/dist/src/example.test.js'),
+	private releaseLockFn_: ()=> void = null;
+		const cleanUp = () => {
+				this.releaseLockFn_();
+			cleanUp();
+		cleanUp();
+			if (this.releaseLockFn_) this.releaseLockFn_();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30840960` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `79f445a0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

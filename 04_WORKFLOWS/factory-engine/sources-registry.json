@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T17:54:19.245Z",
-    "lastVerified": "2026-12-03T17:54:19.245Z",
+    "lastChecked": "2026-12-03T18:05:15.956Z",
+    "lastVerified": "2026-12-03T18:05:15.956Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T17:24:11.911Z",
-    "lastVerified": "2026-12-03T17:24:11.911Z",
+    "lastChecked": "2026-12-03T18:05:14.110Z",
+    "lastVerified": "2026-12-03T18:05:14.110Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -491,14 +491,14 @@
     "officialUrl": "https://github.com/laurent22/joplin",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-01T11:42:48.760Z",
-    "lastVerified": "2026-12-01T11:42:48.760Z",
+    "lastChecked": "2026-12-03T18:05:10.442Z",
+    "lastVerified": "2026-12-03T18:05:10.442Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-laurent22-joplin",
-    "contentHash": "f647d599c97affc3667a4ff4db1700be273f03da2e1a19d4896d4f133732764a",
+    "contentHash": "ccfd767c29ad067da3f6e42280c8e467f6ab8d2f16b66f7858241cbab5dc15ed",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -987,9 +987,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-03T13:07:13.295Z",
+    "lastChecked": "2026-12-03T18:05:09.019Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-03T13:07:13.295Z"
+    "lastVerified": "2026-12-03T18:05:09.019Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1003,12 +1003,12 @@
     "officialUrl": "https://github.com/sharkdp/bat",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T15:28:21.247Z",
-    "lastVerified": "2026-12-02T15:28:21.247Z",
+    "lastChecked": "2026-12-03T18:05:02.644Z",
+    "lastVerified": "2026-12-03T18:05:02.644Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "77d428e6cfb63b24f73c10a68a9ee6050e9273861ea6f13ec8d1aa0255a12d89",
+    "contentHash": "ede63a2a1452e3c84d11260306d95f9660f55ee8d11fb5b0064d4f56ad3aaea1",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -5469,9 +5469,9 @@
   "apache-zookeeper": {
     "name": "zookeeper",
     "officialUrl": "https://github.com/apache/zookeeper",
-    "lastChecked": "2026-12-02T21:08:23.147Z",
+    "lastChecked": "2026-12-03T18:05:11.492Z",
     "revisionIdentifier": "2b86687b",
-    "lastVerified": "2026-12-02T21:08:23.147Z"
+    "lastVerified": "2026-12-03T18:05:11.492Z"
   },
   "cloudwego-volo": {
     "name": "volo",
@@ -6437,9 +6437,9 @@
   "kubeshark-kubeshark": {
     "name": "kubeshark",
     "officialUrl": "https://github.com/kubeshark/kubeshark",
-    "lastChecked": "2026-12-02T22:37:13.213Z",
+    "lastChecked": "2026-12-03T18:05:06.582Z",
     "revisionIdentifier": "b79aa01a",
-    "lastVerified": "2026-12-02T22:37:13.213Z"
+    "lastVerified": "2026-12-03T18:05:06.582Z"
   },
   "postgresml-postgresml": {
     "name": "postgresml",
@@ -12310,6 +12310,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
     "contentHash": "dbd1ef64ab39d76b28fad57eb03756e3e570872ee3efebf460cd5aa876636cbc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-internscience-sage-a1.5": {
+    "name": "InternScience/Sage-A1.5",
+    "officialUrl": "https://huggingface.co/InternScience/Sage-A1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T18:05:01.529Z",
+    "lastVerified": "2026-12-03T18:05:01.529Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-internscience-sage-a1-5",
+    "contentHash": "e60653c3ce669c5fc922991979ca66eb2ab1019236ecbdf0741463baeffebe03",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

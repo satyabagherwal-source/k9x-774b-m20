@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T17:54:15.481Z",
-  "total_cycles_completed": 14929,
-  "total_learnings_persisted": 14929,
-  "total_rules_promoted": 13073,
+  "last_updated": "2026-12-03T18:05:12.124Z",
+  "total_cycles_completed": 14932,
+  "total_learnings_persisted": 14932,
+  "total_rules_promoted": 13075,
   "history": [
-    {
-      "timestamp": "2026-12-03T03:55:11.873Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T04:05:51.516Z",
-      "repository": "u-root/u-root",
-      "learningId": "learn-github-u-root-u-root",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T04:15:26.547Z",
-      "repository": "kubearmor/KubeArmor",
-      "learningId": "learn-github-kubearmor-kubearmor",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T04:25:04.214Z",
       "repository": "Dicklesworthstone/destructive_command_guard",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T17:54:15.481Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T18:05:02.499Z",
+      "repository": "InternScience/Sage-A1.5",
+      "learningId": "learn-huggingface-internscience-sage-a1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T18:05:03.941Z",
+      "repository": "sharkdp/bat",
+      "learningId": "learn-github-sharkdp-bat",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T18:05:12.124Z",
+      "repository": "laurent22/joplin",
+      "learningId": "learn-github-laurent22-joplin",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

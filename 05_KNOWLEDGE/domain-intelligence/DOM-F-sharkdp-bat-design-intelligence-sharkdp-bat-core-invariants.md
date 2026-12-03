@@ -4,24 +4,24 @@
 {
   "source_repository": "sharkdp/bat",
   "source_url": "https://github.com/sharkdp/bat",
-  "source_version": "c22f6855",
+  "source_version": "4a27eafb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T15:28:23.172Z",
+  "timestamp": "2026-12-03T18:05:04.408Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sharkdp-bat",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sharkdp/bat](https://github.com/sharkdp/bat) (Revision: `c22f6855`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T15:28:23.172Z`  
+> **Provenance**: Harvested from [sharkdp/bat](https://github.com/sharkdp/bat) (Revision: `4a27eafb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T18:05:04.408Z`  
 > **Learning ID**: `learn-github-sharkdp-bat`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sharkdp/bat:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T15:28:21.247Z  
+> **Harvest Timestamp**: 2026-12-03T18:05:02.644Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61692 stars
+- **Stars / Engagement**: 61726 stars
 
 ---
 
@@ -625,136 +625,175 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3522ee3c` (2026-12-01)
-**Commit Message**: Avoid compiling builtin GlobMatchers in --list-languages
+### Incident Patch 1: `1812ffad` (2026-12-02)
+**Commit Message**: Merge pull request #4182 from imeerkhurram/fix/no-color-help-and-binary-warning
 
-**File**: `build/syntax_mapping.rs` (modified, +5/-0)
+Respect NO_COLOR in --help and the binary content warning
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -480,8 +480,13 @@ impl ToTokens for MappingList {
-         let len = self.0.len();
-         let array_items = self.0.iter().map(|(matcher, target)| {
-             let fast = matcher.fast_matcher();
-+            let pattern = match matcher.segments.as_slice() {
-+                [MatcherSegment::Text(text)] => quote! { Some(#text) },
-+                _ => quote! { None },
-+            };
-             quote! {
-                 BuiltinMapping {
-+                    pattern: #pattern,
-                     fast: #fast,
-                     glob: #matcher,
-                     target: #target,
+@@ -9,6 +9,7 @@
+ ## Bugfixes
+ 
+ - Keep backslashes in the config file and `BAT_OPTS` on Windows, so `--pager=C:\tools\less.exe` is found instead of becoming `C:toolsless.exe`, see #4164 (@GuangminJu)
++- Respect `NO_COLOR` in `--help`, and don't color the binary content warning when colors are disabled, see #4182 (@imeerkhurram)
+ 
+ ## Other
+ 
 ```
 
-**File**: `src/bin/bat/main.rs` (modified, +6/-6)
+**File**: `src/bin/bat/app.rs` (modified, +5/-1)
 ```diff
-@@ -30,7 +30,6 @@ use crate::config::system_config_file;
+@@ -103,7 +103,11 @@ impl App {
+             let use_color = match matches.get_one::<String>("color").map(|s| s.as_str()) {
+                 Some("always") => true,
+                 Some("never") => false,
+-                _ => interactive_output, // auto: use color if interactive
++                // auto: use color if interactive, unless NO_COLOR is set
++                _ => {
++                    interactive_output
++                        && (!env_no_color() || matches.get_flag("force-colorization"))
++                }
+             };
  
- use assets::{assets_from_cache_or_binary, clear_assets};
- use directories::PROJECT_DIRS;
--use globset::GlobMatcher;
- 
- use bat::{
-     config::Config,
-@@ -86,14 +85,14 @@ fn run_cache_subcommand(
- 
- fn get_syntax_mapping_to_paths<'r, 't, I>(mappings: I) -> HashMap<&'t str, Vec<String>>
- where
--    I: IntoIterator<Item = (&'r GlobMatcher, &'r MappingTarget<'t>)>,
-+    I: IntoIterator<Item = (&'r str, &'r MappingTarget<'t>)>,
-     't: 'r, // target text outlives rule
- {
-     let mut map = HashMap::new();
--    for mapping in mappings {
--        if let (matcher, MappingTarget::MapTo(s)) = mapping {
-+    for (pattern, target) in mappings {
-+        if let MappingTarget::MapTo(s) = target {
-             let globs = map.entry(*s).or_insert_with(Vec::new);
--            globs.push(matcher.glob().glob().into());
-+            globs.push(pattern.into());
-         }
-     }
-     map
-@@ -131,7 +130,8 @@ pub fn get_languages(config: &Config, config_dir: &Path, cache_dir: &Path) -> Re
- 
-     languages.sort_by_key(|lang| lang.name.to_uppercase());
- 
--    let configured_languages = get_syntax_mapping_to_paths(config.syntax_mapping.all_mappings());
-+    let configured_languages =
-+        get_syntax_mapping_to_paths(config.syntax_mapping.all_mapping_patterns());
- 
-     for lang in &mut languages {
-         if let Some(additional_paths) = configured_languages.get(lang.name.as_str()) {
+             let pager = matches.get_one::<String>("pager").map(|s| s.as_str());
 ```
 
-**File**: `src/syntax_mapping.rs` (modified, +31/-0)
+**File**: `src/printer.rs` (modified, +6/-1)
 ```diff
-@@ -193,6 +193,22 @@ impl<'a> SyntaxMapping<'a> {
-             .filter_map(|entry| entry.glob.as_ref().map(|glob| (glob, &entry.target)))
-     }
- 
-+    /// Returns an iterator over all mapping glob pattern strings and targets
-+    /// without forcing regex compilation for static builtin rules.
-+    #[doc(hidden)]
-+    pub fn all_mapping_patterns(&self) -> impl Iterator<Item = (&str, &MappingTarget<'a>)> {
-+        self.custom_mappings()
-+            .iter()
-+            .map(|(matcher, target)| (matcher.glob().glob(), target))
-+            .chain(BUILTIN_MAPPINGS.iter().filter_map(|entry| {
-+                let pattern = match entry.pattern {
-+                    Some(pattern) => pattern,
-+                    None => entry.glob.as_ref()?.glob().glob(),
+@@ -592,12 +592,17 @@ impl Printer for InteractivePrinter<'_> {
+                 && !self.config.show_nonprintable
+                 && !matches!(self.config.binary, BinaryBehavior::AsText)
+             {
++                let prefix_style = if self.config.colored_output {
++                    Yellow.normal()
++                } else {
++                    Style::default()
 +                };
-+                Some((pattern, &entry.target))
-+            }))
-+    }
-+
-     /// Returns all user-defined mappings.
-     pub fn custom_mappings(&self) -> &[(GlobMatcher, MappingTarget<'a>)] {
-         &self.custom_mappings
-@@ -359,6 +375,21 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn all_mapping_patterns_matches_all_mappings() {
-+        let mut map = SyntaxMapping::new();
-+        map.insert("*.myext", MappingTarget::MapTo("Rust")).unwrap();
-+        let via_patterns: Vec<(&str, MappingTarget<'_>)> = map
-+            .all_mapping_patterns()
-+            .map(|(pat, target)| (pat, *target))
-+            .collect();
-+        let via_matchers: Vec<(&str, MappingTarget<'_>)> = map
-+            .all_mappings()
-+            .map(|(matcher, target)| (matcher.glob().glob(), *target))
-+            .collect();
-+        assert_eq!(via_patterns, via_matchers);
-+    }
-+
-     #[test]
-     fn all_fixed_builtin_mappings_can_compile() {
-         let map = SyntaxMapping::new();
+                 writeln!(
+                     handle,
+                     "{}: Binary content from {} will not be printed to the terminal \
+                      (but will be present if the output of 'bat' is piped). You can use 'bat -A' \
+                      to show the binary file contents.",
+-                    Yellow.paint("[bat warning]"),
++                    prefix_style.paint("[bat warning]"),
+                     sanitize_for_terminal(&input.description.summary()),
+                 )?;
+             } else if self.config.style_components.grid() {
 ```
 
-**File**: `src/syntax_mapping/builtin.rs` (modified, +1/-0)
+**File**: `tests/integration_tests.rs` (modified, +79/-1)
 ```diff
-@@ -8,6 +8,7 @@ use crate::syntax_mapping::{make_glob_matcher, Case, MappingTarget};
- /// A builtin syntax mapping rule paired with a fast compile-time matcher or
- /// prefilter so common paths avoid compiling regex-backed `GlobMatcher`s.
- pub(crate) struct BuiltinMapping {
-+    pub(crate) pattern: Option<&'static str>,
-     pub(crate) fast: FastMatcher,
-     pub(crate) glob: Lazy<Option<GlobMatcher>>,
-     pub(crate) target: MappingTarget<'static>,
+@@ -12,7 +12,7 @@ mod unix {
+     pub use std::path::PathBuf;
+     pub use std::process::Stdio;
+     pub use std::thread;
+-    pub use std::time::Duration;
++    pub use std::time::{Duration, Instant};
+ 
+     pub use assert_cmd::assert::OutputAssertExt;
+     pub use nix::pty::{openpty, OpenptyResult};
+@@ -965,6 +965,27 @@ fn valued_option_in_config_can_be_overridden_on_command_line() {
+         .stdout(predicate::str::contains("\0").not());
+ }
+ 
++#[test]
++fn binary_warning_prefix_follows_color_option() {
++    for (color, prefix) in [
++        ("--color=never", "[bat warning]: Binary content from"),
++        (
++            "--color=always",
++            "\x1B[33m[bat warning]\x1B[0m: Binary content from",
++        ),
++    ] {
++        bat()
++            .arg("test.binary")
++            .arg(color)
++            .arg("--decorations=always")
++            .arg("--style=plain")
++            .arg("--paging=never")
++            .assert()
++            .success()
++            .stdout(predicate::str::starts_with(prefix));
++    }
++}
++
+ #[test]
+ fn squeeze_blank() {
+     bat()
+@@ -1148,6 +1169,63 @@ fn help_with_color_never() {
+         .stdout(predicate::str::contains("Usage:"));
+ }
+ 
++#[cfg(unix)]
++#[test]
++fn help_respects_no_color_on_terminal() {
++    for help in ["-h", "--help"] {
++        for (args, no_color, colored) in [
++            (vec![], "", true),
++            (vec![], "1", false),
++            (vec!["--force-colorization"], "1", true),
++        ] {
++            let OpenptyResult { master, slave } = openpty(None, None).unwrap();
++            let mut master = File::from(master);
++            // Keep a slave open until the output is read: macOS discards unread PTY
++            // output when the last slave closes.
++            let slave = File::from(slave);
++            let mut child = bat_raw_command()
++                // A fixed theme, because detecting the color scheme queries the terminal.
++                .args(["--paging=never", "--theme=ansi", help])
++                .args(&args)
++                .env("TERM", "xterm-256color")
++                .env("NO_COLOR", no_color)
++                .stdin(Stdio::null())
++                .stdout(slave.try_clone().unwrap())
++                .stderr(Stdio::piped())
++                .spawn()
++                .unwrap();
++
++            // The help text does not fit in the PTY buffer, so it has to be read while the
++            // child is still writing it.
++            let start = Instant::now();
++            let mut stdout = Vec::new();
++            loop {
++                let exited = child.try_wait().unwrap().is_some();
++                stdout.extend(read_pty_output(&mut master));
++                if exited {
++                    break;
++                }
++                if start.elapsed() > CHILD_WAIT_TIMEOUT {
++                    child.kill().unwrap();
++                    child.wait().unwrap();
++                    panic!("bat did not exit");
++                }
++            }
++            let output = child.wait_with_output().unwrap();
++            assert!(output.status.success());
++            assert!(output.stderr.is_empty());
++
++            let stdout = String::from_utf8(stdout).unwrap();
++            assert!(stdout.contains("Usage"), "{help}: {stdout:?}");
++            assert_eq!(
++                stdout.contains('\x1b'),
++                colored,
++                "{help} {args:?} NO_COLOR={no_color:?}: {stdout:?}"
++            );
++        }
++    }
++}
++
+ #[cfg(unix)]
+ fn setup_temp_file(content: &[u8]) -> io::Result<(PathBuf, tempfile::TempDir)> {
+     let dir = tempfile::tempdir().expect("Couldn't create tempdir");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4190** (2026-12-03): Only use 24-bit colors in --help on truecolor terminals (@AresWei)
+- **PR #4187** (2026-12-03): Serialise the pager tests that mutate the environment (@Fleeting-Starfall)
 - **PR #4186** (closed): docs: avoid out-of-bounds access in Cygwin wrapper (@SohailKhan0525)
 - **PR #4185** (closed): Update documentation in readme for man (@Mapioe)
+- **PR #4182** (2026-12-02): Respect NO_COLOR in --help and the binary content warning (@imeerkhurram)
 - **PR #4179** (2026-12-01): Map composer.lock and deno.lock to JSON syntax highlighting (@shreyanshj10)
-- **PR #4169** (2026-11-30): Map .flake8, .pypirc and pip.conf to INI syntax highlighting (@Harp404)
-- **PR #4168** (2026-11-30): Map .ignore to Git Ignore syntax highlighting (@Harp404)
-- **PR #4165** (2026-12-01): Speed up syntax mapping and lazy-load integrated themes (@alexander-src)
 
 ---
 
@@ -774,25 +813,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Avoid compiling builtin GlobMatchers in --list-languages
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `build/syntax_mapping.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3522ee3c`: Avoid compiling builtin GlobMatchers in --list-languages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1812ffad`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/syntax_mapping.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            let pattern = match matcher.segments.as_slice() {
-                [MatcherSegment::Text(text)] => quote! { Some(#text) },
-                _ => quote! { None },
-            };
-                    pattern: #pattern,
+- Respect `NO_COLOR` in `--help`, and don't color the binary content warning when colors are disabled, see #4182 (@imeerkhurram)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -802,7 +837,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3522ee3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1812ffad` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

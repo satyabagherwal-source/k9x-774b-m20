@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T17:54:23.245Z",
+  "last_updated": "2026-12-03T18:05:19.980Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T16:13:32.049Z",
@@ -323,7 +323,7 @@
       "staged_for_review": 1
     },
     "sharkdp-bat-learnings.md": {
-      "processed_at": "2026-12-02T15:28:29.636Z",
+      "processed_at": "2026-12-03T18:05:16.196Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1548,7 +1548,7 @@
       "staged_for_review": 0
     },
     "hf-internscience-sage-a1.5-learnings.md": {
-      "processed_at": "2026-11-28T21:17:22.943Z",
+      "processed_at": "2026-12-03T18:05:17.874Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2068,7 +2068,7 @@
       "staged_for_review": 0
     },
     "laurent22-joplin-learnings.md": {
-      "processed_at": "2026-12-01T11:43:38.120Z",
+      "processed_at": "2026-12-03T18:05:18.615Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4318,7 +4318,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7362,
+  "total_dossiers_evaluated": 7365,
   "total_canonical_promoted": 697,
-  "total_staged_for_review": 5577
+  "total_staged_for_review": 5579
 }

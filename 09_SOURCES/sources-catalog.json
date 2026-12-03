@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "c22f6855",
+    "sourceVersion": "4a27eafb",
     "license": "Apache-2.0",
-    "contentHash": "77d428e6cfb63b24f73c10a68a9ee6050e9273861ea6f13ec8d1aa0255a12d89",
-    "lastHarvestedAt": "2026-12-02T15:28:22.855Z",
+    "contentHash": "ede63a2a1452e3c84d11260306d95f9660f55ee8d11fb5b0064d4f56ad3aaea1",
+    "lastHarvestedAt": "2026-12-03T18:05:03.931Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "e8ef5899",
+    "sourceVersion": "805e1a07",
     "license": "NOASSERTION",
-    "contentHash": "f647d599c97affc3667a4ff4db1700be273f03da2e1a19d4896d4f133732764a",
-    "lastHarvestedAt": "2026-12-01T11:42:50.263Z",
+    "contentHash": "ccfd767c29ad067da3f6e42280c8e467f6ab8d2f16b66f7858241cbab5dc15ed",
+    "lastHarvestedAt": "2026-12-03T18:05:12.117Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {
@@ -10505,8 +10505,8 @@
     "sourceUrl": "https://huggingface.co/InternScience/Sage-A1.5",
     "sourceVersion": "hf-internscience-sage-a1.5",
     "license": "Open-Source",
-    "contentHash": "15fc3ab20e67621a342f3f80d4a1fc113e783465d68633ec896940c552e9a6dd",
-    "lastHarvestedAt": "2026-11-28T21:17:11.172Z",
+    "contentHash": "e60653c3ce669c5fc922991979ca66eb2ab1019236ecbdf0741463baeffebe03",
+    "lastHarvestedAt": "2026-12-03T18:05:02.492Z",
     "learningId": "learn-huggingface-internscience-sage-a1-5"
   },
   "hf-recursivesi-flint": {
