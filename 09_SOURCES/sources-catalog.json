@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "d4ef4ca7",
+    "sourceVersion": "b17b5b29",
     "license": "Apache-2.0",
-    "contentHash": "bcc1d1b3cbf9bb7481d1056db4726614e3d8829916a964b922b2c2bb86ce273e",
-    "lastHarvestedAt": "2026-12-02T16:35:34.156Z",
+    "contentHash": "1a73ba516c6589c94904fa254cfeced26caca669c34ca29dfec5ce0a59ee021a",
+    "lastHarvestedAt": "2026-12-03T13:17:46.883Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -4863,10 +4863,10 @@
     "repository": "infracost/infracost",
     "platform": "github",
     "sourceUrl": "https://github.com/infracost/infracost",
-    "sourceVersion": "810220b6",
+    "sourceVersion": "05ef0994",
     "license": "Apache-2.0",
-    "contentHash": "9c3dd4355972ae38f75d3e2cd78c492eb3ee9289254a5ace764594f38884311c",
-    "lastHarvestedAt": "2026-12-02T17:58:34.489Z",
+    "contentHash": "76184258cac1515f066e1a4bbb3c763078fa53742e667f23a2e5704ee6908742",
+    "lastHarvestedAt": "2026-12-03T13:17:42.127Z",
     "learningId": "learn-github-infracost-infracost"
   },
   "apache-shardingsphere": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "907fc05d",
+    "sourceVersion": "370337a8",
     "license": "Apache-2.0",
-    "contentHash": "826a81b1cdd6cc96b51cb08452924a8e3a71e184e376e49f39e62c0869b2706a",
-    "lastHarvestedAt": "2026-12-02T10:18:17.842Z",
+    "contentHash": "c2c4280560cbb903f28a4b4678e72035bdd8279128b22a1b1186c04b1d10ee42",
+    "lastHarvestedAt": "2026-12-03T13:17:35.751Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {

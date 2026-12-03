@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T00:25:30.593Z",
+  "timestamp": "2026-12-03T13:17:51.457Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-folly-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-folly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T00:25:30.593Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T13:17:51.457Z`  
 > **Learning ID**: `LEARN-EVO-facebook-folly-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from facebook-folly-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `681c93b4`  
+> **Source Version**: `370337a8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T00:25:14.196Z  
+> **Timestamp**: 2026-12-03T13:17:34.327Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:25:14.189Z  
+> **Harvest Timestamp**: 2026-12-03T13:17:34.199Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30574 stars
+- **Stars / Engagement**: 30577 stars
 
 ---
 
@@ -2414,475 +2414,753 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f23aea9a` (2026-11-29)
-**Commit Message**: F14: retry copyFinds setup until required layout observed
+### Incident Patch 1: `d4a80c30` (2026-12-02)
+**Commit Message**: GILAwareManualExecutor crashes when drive() waits on a thread that does not hold the GIL
 
 Summary:
-The copyFindsKeyOverflowedFromEmptyChunk tests assert a precise table
-layout (an empty chunk with outbound overflow), but ASAN builds perform
-spurious rehashes with 1/size() probability on inserts past the initial
-reserve, which can move the overflowed key home and destroy that layout.
-Rebuild the table until the required shape is observed (bounded attempts)
-instead of assuming the first attempt has it. The copy-correctness checks
-are unchanged.
+`GILAwareManualExecutor::drive()` releases the GIL while it waits by calling `PyEval_SaveThread()` unconditionally, and re-takes it in a destructor. A thread that does not hold the GIL (a C++ thread in an embedding process, a Cython `nogil` block destroying the executor with keep-alives outstanding, any process without libpython) aborts or segfaults once the queue is empty. On CPython 3.13 and older, a daemon thread woken in `drive()` after the interpreter began finalizing is ended by CPython with an unwind that destructor cannot pass, and the process aborts.
 
-___
+**Impact:** process crashes.
 
-landed-with-radar-review
+**Fix:** wait through `ScopedGILRelease`, which releases only a GIL this thread holds and parks a thread CPython would end; only the executor knows it is about to wait. On 3.11 and older `ScopedGILRelease` still accepts a thread that released the GIL once a subinterpreter has existed, so the executor also requires `attachedThreadState()`: there a thread holding the GIL through a thread state other than its `PyGILState` one now waits holding it, which no in-tree caller does, rather than crash in a `n
 
-Differential Revision: D134993963
-
-fbshipit-source-id: b5336e161df47e26d7c4353f956f604897f579ec
-
-**File**: `folly/container/test/F14MapTest.cpp` (modified, +40/-20)
+**File**: `folly/python/BUCK` (modified, +1/-0)
 ```diff
-@@ -1088,31 +1088,51 @@ template <typename M>
- void runCopyFindsKeyOverflowedFromEmptyChunk() {
-   // Four chunks for every policy: with an identity hash, multiples of 4 share
-   // chunk 0, so once it is full (12 or 14 slots) the rest overflow out of it.
-+  //
-+  // ASAN builds perform spurious rehashes with 1/size() probability on
-+  // inserts past the initial reserve, which can move the overflowed key back
-+  // into its home chunk and destroy the layout below. Rebuild until the
-+  // required shape is observed instead of assuming the first attempt has it.
-   M map;
--  map.reserve(32);
--  for (uint64_t key = 0; key < 60; key += 4) {
--    map[key];
--  }
--  // Chunk 0 is now empty but still counts the overflowed key 56.
--  for (uint64_t key = 0; key < 56; key += 4) {
--    map.erase(key);
--  }
--  for (uint64_t key = 1; key < 32; ++key) {
--    if (key % 4 != 0) {
-+#if FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
-+  F14TableStats stats;
-+  int constexpr kMaxSetupAttempts = 10;
-+  int attempt = 0;
-+#endif
-+  for (;;) {
-+    map = M{};
-+    map.reserve(32);
-+    for (uint64_t key = 0; key < 60; key += 4) {
-       map[key];
-     }
--  }
-+    // Chunk 0 is now empty but still counts the overflowed key 56.
-+    for (uint64_t key = 0; key < 56; key += 4) {
-+      map.erase(key);
-+    }
-+    for (uint64_t key = 1; key < 32; ++key) {
-+      if (key % 4 != 0) {
-+        map[key];
-+      }
-+    }
- #if FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
--  auto stats = F14TableStats::compute(map);
--  ASSERT_EQ(stats.chunkCount, std::size_t{4});
--  if (!FOLLY_F14_PERTURB_INSERTION_ORDER) {
--    // The layout the test relies on: one chunk is empty while it still counts
--    // the overflowed key.  Debug builds randomise placement, so it is only
--    // guaranteed without that.
--    ASSERT_GE(stats.chunkOccupancyHisto.at(0), 1);
--    ASSERT_GE(stats.chunkOutboundOverflowHisto.size(), std::size_t{2});
--  }
-+    stats = F14TableStats::compute(map);
-+    ASSERT_EQ(stats.chunkCount, std::size_t{4});
-+    if (FOLLY_F14_PERTURB_INSERTION_ORDER) {
-+      // Debug builds randomise placement, so the layout below is not
-+      // guaranteed there.
-+      break;
-+    }
-+    if (stats.chunkOccupancyHisto.at(0) >= 1 &&
-+        stats.chunkOutboundOverflowHisto.size() >= std::size_t{2}) {
-+      break;
-+    }
-+    ASSERT_LT(attempt, kMaxSetupAttempts)
-+        << "could not establish an empty chunk with outbound overflow";
-+    ++attempt;
-+#else
-+    break;
- #endif
-+  }
- 
-   M copy{map};
-   EXPECT_EQ(copy.size(), map.size());
+@@ -14,6 +14,7 @@ fb_dirsync_cpp_library(
+     use_raw_headers = True,
+     xplat_impl = folly_xplat_library,
+     deps = [
++        ":scoped_gil_release",
+         ":weak",
+         "//folly:scope_guard",
+     ],
 ```
 
-**File**: `folly/container/test/F14SetTest.cpp` (modified, +40/-20)
+**File**: `folly/python/GILAwareManualExecutor.cpp` (modified, +28/-8)
 ```diff
-@@ -1037,31 +1037,51 @@ template <typename S>
- void runCopyFindsKeyOverflowedFromEmptyChunk() {
-   // Four chunks for every policy: with an identity hash, multiples of 4 share
-   // chunk 0, so once it is full (12 or 14 slots) the rest overflow out of it.
-+  //
-+  // ASAN builds perform spurious rehashes with 1/size() probability on
-+  // inserts past the initial reserve, which can move the overflowed key back
-+  // into its home chunk and destroy the layout below. Rebuild until the
-+  // required shape is observed instead of assuming the first attempt has it.
-   S set;
--  set.reserve(32);
--  for (uint64_t key = 0; key < 60; key += 4) {
--    set.insert(key);
--  }
--  // Chunk 0 is now empty but still counts the overflowed key 56.
--  for (uint64_t key = 0; key < 56; key += 4) {
--    set.erase(key);
--  }
--  for (uint64_t key = 1; key < 32; ++key) {
--    if (key % 4 != 0) {
-+#if FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
-+  F14TableStats stats;
-+  int constexpr kMaxSetupAttempts = 10;
-+  int attempt = 0;
-+#endif
-+  for (;;) {
-+    set = S{};
-+    set.reserve(32);
-+    for (uint64_t key = 0; key < 60; key += 4) {
-       set.insert(key);
-     }
--  }
-+    // Chunk 0 is now empty but still counts the overflowed key 56.
-+    for (uint64_t key = 0; key < 56; key += 4) {
-+      set.erase(key);
-+    }
-+    for (uint64_t key = 1; key < 32; ++key) {
-+      if (key % 4 != 0) {
-+        set.insert(key);
-+      }
-+    }
- #if FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
--  auto stats = F14TableStats::compute(set);
--  ASSERT_EQ(stats.chunkCount, std::size_t{4});
--  if (!FOLLY_F14_PERTURB_INSERTION_ORDER) {
--    // The layout the test relies on: one chunk is empty while it still counts
--    // the overflowed key.  Debug builds randomise placement, so it is only
--    // guaranteed without that.
--    ASSERT_GE(stats.chunkOccupancyHisto.at(0), 1);
--    ASSERT_GE(stats.chunkOutboundOverflowHisto.size(), std::size_t{2});
--  }
-+    stats = F14TableStats::compute(set);
-+    ASSERT_EQ(stats.chunkCount, std::size_t{4});
-+    if (FOLLY_F14_PERTURB_INSERTION_ORDER) {
-+      // Debug builds randomise placement, so the layout below is not
-+      // guaranteed there.
-+      break;
-+    }
-+    if (stats.chunkOccupancyHisto.at(0) >= 1 &&
-+        stats.chunkOutboundOverflowHisto.size() >= std::size_t{2}) {
-+      break;
-+    }
-+    ASSERT_LT(attempt, kMaxSetupAttempts)
-+        << "could not establish an empty chunk with outbound overflow";
-+    ++attempt;
-+#else
-+    break;
- #endif
-+  }
+@@ -16,6 +16,9 @@
  
-   S copy{set};
-   EXPECT_EQ(copy.size(), set.size());
-```
-
----
-
-### Incident Patch 2: `6f6e650c` (2026-11-30)
-**Commit Message**: F14: report per-chunk stats; assert overflow shape directly
-
-Summary:
-F14TableStats only exposes histograms, so the copyFinds tests could only
-check the required setup shape (an empty chunk with outbound overflow)
-indirectly. Add per-chunk occupancy and overflow counters to the stats
-and use them for a direct any-of check in the setup-retry condition.
-
-Reviewed By: dtolnay
-
-Differential Revision: D134994976
-
-fbshipit-source-id: bf610b5baf52b5e21841b6cd20fa546021877787
-
-**File**: `folly/container/detail/F14Table.h` (modified, +21/-0)
-```diff
-@@ -37,6 +37,7 @@
- #include <folly/Portability.h>
+ #include <folly/python/GILAwareManualExecutor.h>
+ 
++#include <optional>
++
++#include <folly/python/ScopedGILRelease.h>
+ #include <folly/python/Weak.h>
+ 
  #include <folly/ScopeGuard.h>
- #include <folly/Traits.h>
-+#include <folly/Utility.h>
- #include <folly/functional/Invoke.h>
- #include <folly/lang/Align.h>
- #include <folly/lang/Assume.h>
-@@ -121,6 +122,19 @@
+@@ -28,28 +31,36 @@ namespace folly {
+ namespace python {
+ namespace {
  
- namespace folly {
+-// Releases the GIL while the executor waits for work. Unlocks the caller's
+-// lock before re-acquiring the GIL, to avoid deadlock if another GIL-owning
+-// thread is calling add. No-op where there is no interpreter.
++// Releases the GIL, if this thread holds it, while the executor waits for
++// work. Unlocks the caller's lock before re-acquiring the GIL, to avoid
++// deadlock if another GIL-owning thread is calling add. No-op where there is
++// no interpreter.
+ class ReleaseGILWhileWaiting {
+  public:
+ #if defined(__APPLE__) && (TARGET_OS_SIMULATOR || TARGET_OS_IPHONE)
+   explicit ReleaseGILWhileWaiting(std::unique_lock<std::mutex>&) {}
+ #else
+   explicit ReleaseGILWhileWaiting(std::unique_lock<std::mutex>& lock)
+-      : lock_(lock), pyThreadState_(PyEval_SaveThread()) {}
+-  ~ReleaseGILWhileWaiting() {
+-    lock_.unlock();
+-    PyEval_RestoreThread(pyThreadState_);
++      : lock_(lock) {
++    // On 3.11 and older, once a subinterpreter has existed, `ScopedGILRelease`
++    // also accepts a thread that has released the GIL, such as one destroying
++    // this executor in a Cython `nogil` block. Here waiting while holding the
++    // GIL is the lesser risk, so require an attached thread state as well.
++    if (attachedThreadState() != nullptr) {
++      gilRelease_.emplace();
++    }
+   }
++  ~ReleaseGILWhileWaiting() { lock_.unlock(); }
+   ReleaseGILWhileWaiting(const ReleaseGILWhileWaiting&) = delete;
+   ReleaseGILWhileWaiting& operator=(const ReleaseGILWhileWaiting&) = delete;
+   ReleaseGILWhileWaiting(ReleaseGILWhileWaiting&&) = delete;
+   ReleaseGILWhileWaiting& operator=(ReleaseGILWhileWaiting&&) = delete;
  
-+/// F14ChunkStats
-+///
-+/// Per-chunk occupancy and overflow counters backing F14TableStats, packed
-+/// into 2 bytes: occupancy and hosted overflow share a byte (neither exceeds
-+/// 15) and outbound overflow occupies its own byte (it saturates at 254).
-+///
-+struct F14ChunkStats {
-+  std::uint8_t occupancy : 4;
-+  std::uint8_t hostedOverflow : 4;
-+  std::uint8_t outboundOverflow;
-+};
-+static_assert(sizeof(F14ChunkStats) == 2);
-+
- struct F14TableStats {
-   char const* policy;
-   std::size_t size{0};
-@@ -130,6 +144,7 @@ struct F14TableStats {
-   std::vector<std::size_t> chunkOccupancyHisto;
-   std::vector<std::size_t> chunkOutboundOverflowHisto;
-   std::vector<std::size_t> chunkHostedOverflowHisto;
-+  std::vector<F14ChunkStats> chunkStats;
-   std::vector<std::size_t> keyProbeLengthHisto;
-   std::vector<std::size_t> missProbeLengthHisto;
-   std::size_t totalBytes{0};
-@@ -3095,6 +3110,7 @@ class F14Table : public Policy {
-     std::size_t n1 = 0;
-     std::size_t n2 = 0;
-     auto cc = bucket_count() == 0 ? 0 : chunkCount();
-+    stats.chunkStats.reserve(cc);
-     for (std::size_t ci = 0; ci < cc; ++ci) {
-       ChunkPtr chunk = chunkAt(ci);
-       FOLLY_SAFE_DCHECK(chunk->eof() == (ci == 0), "");
-@@ -3111,6 +3127,11 @@ class F14Table : public Policy {
-       histoAt(
-           stats.chunkOutboundOverflowHisto, chunk->outboundOverflowCount())++;
-       histoAt(stats.chunkHostedOverflowHisto, chunk->hostedOverflowCount())++;
-+      stats.chunkStats.push_back(
-+          F14ChunkStats{
-+              to_narrow(chunkOccupied),
-+              to_narrow(chunk->hostedOverflowCount()),
-+              to_narrow(chunk->outboundOverflowCount())});
+  private:
+   std::unique_lock<std::mutex>& lock_;
+-  PyThreadState* pyThreadState_;
++  // Destroyed after the destructor body, so the GIL is re-acquired only once
++  // the caller's lock is released.
++  std::optional<ScopedGILRelease> gilRelease_;
+ #endif
+ };
  
-       while (iter.hasNext()) {
-         auto ii = iter.next();
-```
-
-**File**: `folly/container/test/F14MapTest.cpp` (modified, +7/-2)
-```diff
-@@ -1122,8 +1122,13 @@ void runCopyFindsKeyOverflowedFromEmptyChunk() {
-       // guaranteed there.
-       break;
-     }
--    if (stats.chunkOccupancyHisto.at(0) >= 1 &&
--        stats.chunkOutboundOverflowHisto.size() >= std::size_t{2}) {
-+    bool const hasEmptyChunkWithOverflow = std::any_of(
-+        stats.chunkStats.begin(),
-+        stats.chunkStats.end(),
-+        [](F14ChunkStats const& chunk) {
-+          return chunk.occupancy == 0 && chunk.outboundOverflow > 0;
-+        });
-+    if (hasEmptyChunkWithOverflow) {
-       break;
-     }
-     ASSERT_LT(attempt, kMaxSetupAttempts)
-```
-
-**File**: `folly/container/test/F14SetTest.cpp` (modified, +8/-2)
-```diff
-@@ -25,6 +25,7 @@ FOLLY_GNU_DISABLE_WARNING("-Wdeprecated-declarations")
- #include <folly/container/F14Set.h>
- // clang-format on
- 
-+#include <algorithm>
- #include <list>
- #include <numeric>
- #include <random>
-@@ -1071,8 +1072,13 @@ void runCopyFindsKeyOverflowedFromEmptyChunk() {
-       // guaranteed there.
-       break;
-     }
--    if (stats.chunkOccupancyHisto.at(0) >= 1 &&
--        stats.chunkOutboundOverflowHisto.size() >= std::size_t{2}) {
-+    bool const hasEmptyChunkWithOverflow = std::any_of(
-+        stats.chunkStats.begin(),
-+        stats.chunkStats.end(),
-+        [](F14ChunkStats const& chunk) {
-+          return chunk.occupancy == 0 && chunk.outboundOverflow > 0;
-+        });
-+    if (hasEmptyChunkWithOverflow) {
-       break;
-     }
-     ASSERT_LT(attempt, kMaxSetupAttempts)
-```
-
----
-
-### Incident Patch 3: `8e21137a` (2026-11-30)
-**Commit Message**: Use staged requires constraints for Poly construction
-
-Summary: Direct `requires` model checks re-enter Poly construction. Stage a readiness probe before constraint satisfaction, then replace concrete-type constructor and assignment SFINAE while preserving forwarding and model validation.
-
-Reviewed By: yfeldblum
-
-Differential Revision: D135127388
-
-fbshipit-source-id: 4b00eac2fb4928c8c4cd8767eca8e6c2e7746cf7
-
-**File**: `folly/Poly-inl.h` (modified, +8/-4)
-```diff
-@@ -44,7 +44,8 @@ inline Poly<I>& PolyVal<I>::operator=(PolyVal that) noexcept {
+@@ -70,14 +81,23 @@ void GILAwareManualExecutor::add(Func callback) {
+   cv_.notify_one();
  }
  
- template <class I>
--template <class T, std::enable_if_t<ModelsInterface<T, I>::value, int>>
-+template <class T, bool Ready>
-+  requires(Ready && ModelsInterface<T, I>::value)
- inline PolyVal<I>::PolyVal(T&& t) {
-   using U = std::decay_t<T>;
-   static_assert(
-@@ -81,7 +82,8 @@ inline PolyVal<I>::PolyVal(Poly<I2> that) {
- }
- 
- template <class I>
--template <class T, std::enable_if_t<ModelsInterface<T, I>::value, int>>
-+template <class T, bool Ready>
-+  requires(Ready && ModelsInterface<T, I>::value)
- inline Poly<I>& PolyVal<I>::operator=(T&& t) {
-   *this = PolyVal(static_cast<T&&>(t));
-   return static_cast<Poly<I>&>(*this);
-@@ -160,7 +162,8 @@ inline Poly<I>& PolyRef<I>::operator=(PolyRef const& that) noexcept {
- }
- 
- template <class I>
--template <class T, std::enable_if_t<ModelsInterface<T, I>::value, int>>
-+template <class T, bool Ready>
-+  requires(Ready && ModelsInterface<T, I>::value)
- inline PolyRef<I>::PolyRef(T&& t) noexcept {
-   _data_()->pobj_ =
-       const_cast<void*>(static_cast<void const*>(std::addressof(t)));
-@@ -180,7 +183,8 @@ inline PolyRef<I>::PolyRef(Poly<I2>&& that) noexcept(
- }
- 
- template <class I>
--template <class T, std::enable_if_t<ModelsInterface<T, I>::value, int>>
-+template <class T, bool Ready>
-+  requires(Ready && ModelsInterface<T, I>::value)
- inline Poly<I>& PolyRef<I>::operator=(T&& t) noexcept {
-   *this = PolyRef(static_cast<T&&>(t));
-   return static_cast<Poly<I>&>(*this);
-```
-
-**File**: `folly/Poly.h` (modified, +14/-14)
-```diff
-@@ -448,12 +448,12 @@ struct PolyVal : PolyImpl<I> {
- 
-   /**
-    * Construct a Poly<I> from a concrete type that satisfies the I concept
--   * \note This uses SFINAE rather than a `requires`-clause: `ModelsInterface`
--   *     checks whether `Poly<I>` is constructible from `T`, which recurses
--   *     into this constructor. SFINAE tolerates that, but constraint
--   *     satisfaction rejects it as depending on itself.
-+   * \note The defaulted readiness probe precedes constraint checking so a
-+   *     recursive construction probe can reject an incomplete
-+   * `ModelsInterface`.
-    */
--  template <class T, std::enable_if_t<ModelsInterface<T, I>::value, int> = 0>
-+  template <class T, bool Ready = requires { ModelsInterface<T, I>::value; }>
-+    requires(Ready && ModelsInterface<T, I>::value)
-   /* implicit */ PolyVal(T&& t);
- 
-   /**
-@@ -467,9 +467,9 @@ struct PolyVal : PolyImpl<I> {
-   /**
-    * Assign to this `Poly<I>` from a concrete type that satisfies the `I`
-    * concept.
--   * \note Uses SFINAE for the same reason as the converting constructor.
-    */
--  template <class T, std::enable_if_t<ModelsInterface<T, I>::value, int> = 0>
-+  template <class T, bool Ready = requires { ModelsInterface<T, I>::value; }>
-+    requires(Ready && ModelsInterface<T, I>::value)
-   Poly<I>& operator=(T&& t);
- 
-   /**
-@@ -525,12 +525,12 @@ struct PolyRef : private PolyImpl<I> {
-   /**
-    * Construct a `Poly<I>` from a concrete type that satisfies concept `I`.
-    * \post `!poly_empty(*this)`
--   * \note This uses SFINAE rather than a `requires`-clause: `ModelsInterface`
--   *     checks whether `Poly<I>` is constructible from `T`, which recurses
--   *     into this constructor. SFINAE tolerates that, but constraint
--   *     satisfaction rejects it as depending on itself.
-+   * \note The defaulted readiness probe precedes constraint checking so a
-+   *     recursive construction probe can reject an incomplete
-+   * `ModelsInterface`.
-    */
--  template <class T, std::enable_if_t<ModelsInterface<T, I>::value, int> = 0>
-+  template <class T, bool Ready = requires { ModelsInterface<T, I>::value; }>
-+    requires(Ready && ModelsInterface<T, I>::value)
-   /* implicit */ PolyRef(T&& t) noexcept;
- 
-   /**
-@@ -555,9 +555,9 @@ struct PolyRef : private PolyImpl<I> {
-   /**
-    * Assign to a `Poly<I>` from a concrete type that satisfies concept `I`.
-    * \post `!poly_empty(*this)`
--   * \note Uses SFINAE for the same reason as the converting constructor.
-    */
--  template <class T, std::enable_if_t<ModelsInterface<T, I>::value, int> = 0>
-+  template <class T, bool Ready = requires { ModelsInterface<T, I>::value; }>
-+    requires(Ready && ModelsInterface<T, I>::value)
-   Poly<I>& operator=(T&& t) noexcept;
- 
-   /**
-```
-
-**File**: `folly/test/PolyTest.cpp` (modified, +33/-0)
-```diff
-@@ -396,6 +396,39 @@ TEST(Poly, Singular) {
-   EXPECT_EQ(typeid(foo_), poly_type(p));
- }
- 
-+namespace {
-+struct recursive_foo : foo_ {
-+  using foo_::foo_;
-+  recursive_foo(Poly<Foo> const&) = delete;
-+};
-+} // namespace
-+
-+TEST(Poly, RecursiveConstruction) {
-+  const recursive_foo source{42};
-+  Poly<Foo> p = source;
-+  int i = 1;
-+  p.foo(i);
-+  EXPECT_EQ(43, i);
-+  EXPECT_EQ(typeid(recursive_foo), poly_type(p));
-+
-+  p = recursive_foo{68};
-+  i = 1;
-+  p.foo(i);
-+  EXPECT_EQ(69, i);
-+
-+  recursive_foo first{42};
-+  recursive_foo second{68};
-+  Poly<Foo&> r = first;
-+  EXPECT_EQ(&first, &poly_cast<recursive_foo>(r));
-+  r = second;
-+  EXPECT_EQ(&second, &poly_cast<recursive_foo>(r));
-+
-+  static_assert(std::is_constructible_v<Poly<Foo>, recursive_foo>);
-+  static_assert(std::is_assignable_v<Poly<Foo>&, recursive_foo const&>);
-+  static_assert(!std::is_constructible_v<Poly<Foo>, int>);
-+  static_assert(!std::is_assignable_v<Poly<Foo>&, int>);
++void GILAwareManualExecutor::waitForWaitingDrivers(size_t count) {
++  std::unique_lock lock(lock_);
++  waitingDriversCv_.wait(lock, [&] { return waitingDrivers_ == count; });
 +}
 +
- namespace {
- struct FooBar : PolyExtends<Foo> {
-   template <class Base>
+ void GILAwareManualExecutor::waitBeforeDrive() {
+   std::unique_lock lock(lock_);
+   if (!funcs_.empty()) {
+     return;
+   }
+ 
+   ReleaseGILWhileWaiting gilRelease(lock);
++  ++waitingDrivers_;
++  waitingDriversCv_.notify_all();
+   cv_.wait(lock, [&] { return !funcs_.empty(); });
++  --waitingDrivers_;
++  waitingDriversCv_.notify_all();
+ }
+ 
+ void GILAwareManualExecutor::driveImpl() {
+```
+
+**File**: `folly/python/GILAwareManualExecutor.h` (modified, +10/-0)
+```diff
+@@ -67,13 +67,23 @@ class GILAwareManualExecutor
+         std::memory_order_relaxed));
+   }
+ 
++  /**
++   * Blocks until exactly `count` threads are waiting in drive() for work.
++   * Lets a test know, without timing, that drive() found the queue empty or
++   * that a driver it woke has stopped waiting.
++   */
++  void waitForWaitingDrivers(size_t count);
++
+  private:
+   void waitBeforeDrive();
+   void driveImpl();
+ 
+   std::mutex lock_;
+   std::queue<Func> funcs_;
+   std::condition_variable cv_;
++  // Guarded by `lock_`.
++  size_t waitingDrivers_{0};
++  std::condition_variable waitingDriversCv_;
+ 
+   std::atomic<size_t> keepAliveCount_{0};
+ };
+```
+
+**File**: `folly/python/test/BUCK` (modified, +37/-0)
+```diff
+@@ -143,6 +143,43 @@ fb_dirsync_cpp_unittest(
+     ],
+ )
+ 
++fb_dirsync_cpp_unittest(
++    name = "gil_aware_manual_executor_test",
++    srcs = [
++        "GILAwareManualExecutorTest.cpp",
++    ],
++    supports_static_listing = False,
++    target_compatible_with = ["fbcode//opensource/macros:broken-in-oss"],
++    xplat_impl = folly_xplat_cxx_test,
++    deps = [
++        "fbsource//third-party/python:python",
++        "fbsource//third-party/python:python-for-embedding",  # @manual
++        "//folly/portability:gtest",
++        "//folly/portability:sys_syscall",
++        "//folly/portability:unistd",
++        "//folly/python:gil_aware_manual_executor",
++    ],
++)
++
++fb_dirsync_cpp_unittest(
++    name = "gil_aware_manual_executor_python312_test",
++    srcs = [
++        "GILAwareManualExecutorTest.cpp",
++    ],
++    modifiers = ["ovr_config//third-party/python/constraints:3.12"],
++    supports_static_listing = False,
++    target_compatible_with = ["fbcode//opensource/macros:broken-in-oss"],
++    xplat_impl = folly_xplat_cxx_test,
++    deps = [
++        "fbsource//third-party/python:python",
++        "fbsource//third-party/python:python-for-embedding",  # @manual
++        "//folly/portability:gtest",
++        "//folly/portability:sys_syscall",
++        "//folly/portability:unistd",
++        "//folly/python:gil_aware_manual_executor",
++    ],
++)
++
+ fb_dirsync_cpp_unittest(
+     name = "IOBufExtTest",
+     srcs = [
+```
+
+**File**: `folly/python/test/GILAwareManualExecutorTest.cpp` (added, +248/-0)
+```diff
+@@ -0,0 +1,248 @@
++/*
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include <folly/python/GILAwareManualExecutor.h>
++
++#include <atomic>
++#include <cstdio>
++#include <cstdlib>
++#include <thread>
++
++#include <Python.h>
++
++#include <folly/portability/GTest.h>
++#include <folly/portability/SysSyscall.h>
++#include <folly/portability/Unistd.h>
++
++#if defined(__linux__)
++#include <fcntl.h>
++#include <sys/prctl.h>
++#endif
++
++namespace folly::python::test {
++
++class GILAwareManualExecutorTest : public testing::Test {
++ protected:
++  void SetUp() override { gstate_ = PyGILState_Ensure(); }
++
++  void TearDown() override { PyGILState_Release(gstate_); }
++
++ private:
++  PyGILState_STATE gstate_{PyGILState_UNLOCKED};
++};
++
++TEST_F(GILAwareManualExecutorTest, DriveReleasesHeldGILWhileWaiting) {
++  GILAwareManualExecutor executor;
++  bool ran = false;
++  std::thread producer([&] {
++    // Can only acquire the GIL once `drive` has released it.
++    auto gstate = PyGILState_Ensure();
++    executor.add([&] { ran = true; });
++    PyGILState_Release(gstate);
++  });
++
++  executor.drive();
++  producer.join();
++
++  EXPECT_TRUE(ran);
++}
++
++TEST_F(GILAwareManualExecutorTest, DriveWaitsOnThreadWithoutGIL) {
++  GILAwareManualExecutor executor;
++  bool ran = false;
++  std::thread driver([&] { executor.drive(); });
++  executor.waitForWaitingDrivers(1);
++
++  executor.add([&] { ran = true; });
++  driver.join();
++
++  EXPECT_TRUE(ran);
++}
++
++TEST_F(GILAwareManualExecutorTest, DriveWaitsAfterThisThreadReleasedGIL) {
++  GILAwareManualExecutor executor;
++  bool ran = false;
++  std::thread producer([&] {
++    executor.waitForWaitingDrivers(1);
++    executor.add([&] { ran = true; });
++  });
++
++  // The shape of a Cython `nogil` block: this thread has a thread state but
++  // has released the GIL.
++  auto* savedState = PyEval_SaveThread();
++  executor.drive();
++  PyEval_RestoreThread(savedState);
++  producer.join();
++
++  EXPECT_TRUE(ran);
++}
++
++TEST_F(GILAwareManualExecutorTest, DriveReleasesLockBeforeReacquiringGIL) {
++  GILAwareManualExecutor executor;
++  int ran = 0;
++  std::thread producer([&] {
++    auto gstate = PyGILState_Ensure();
++    executor.add([&] { ++ran; });
++    // The woken driver now waits for the GIL this thread holds; it must not
++    // hold the executor's lock while it does.
++    executor.waitForWaitingDrivers(0);
++    executor.add([&] { ++ran; });
++    PyGILState_Release(gstate);
++  });
++
++  executor.drive();
++  producer.join();
++
++  EXPECT_EQ(ran, 2);
++}
++
++// The thread is parked only where pthread_exit unwinds (glibc).
++#if defined(__GLIBC__)
++namespace {
++
++// A thread waits in `drive()` while the interpreter begins finalizing, then a
++// task wakes it, so it re-takes the GIL during finalization.
++std::atomic<long> driverThreadId{0};
++std::atomic<bool> driveReturned{false};
++GILAwareManualExecutor* finalizingExecutor = nullptr;
++bool taskBeforeFinalization = false;
++
++void driveUntilTask() {
++  driverThreadId = ::syscall(SYS_gettid);
++  auto gstate = PyGILState_Ensure();
++  finalizingExecutor->drive();
++  driveReturned = true;
++  PyGILState_Release(gstate);
++}
++
++// The driver's /proc syscall file, opened before the child stops being
++// dumpable, which makes its /proc files unreadable to a non-root user.
++int driverSyscallFile = -1;
++
++// The syscall the driver is blocked in, or -1 while it runs.
++long driverSyscall() {
++  char line[64] = {};
++  if (::pread(driverSyscallFile, line, sizeof(line) - 1, 0) <= 0) {
++    return -1;
++  }
++  char* end = nullptr;
++  const long number = std::strtol(line, &end, 10);
++  return end == line ? -1 : number;
++}
++
++// Whether the driver sits in the park, the wait CPython 3.14 and
++// `ScopedGILRelease` both use for a thread CPython will not let run on.
++bool driverParked() {
++  // The `pause` syscall is x86-only; aarch64 and riscv64 pause() uses ppoll.
++#if defined(SYS_pause)
++  return driverSyscall() == SYS_pause;
++#else
++  return driverSyscall() == SYS_ppoll;
++#endif
++}
++
++// Nothing can wait for another thread to enter a syscall, so this polls the
++// driver's syscall file, and `driveReturned` with it, until `done`; no outcome
++// depends on how long it takes.
++template <typename Done>
++void pollDriverUntil(Done done) {
++  while (!done()) {
++    std::this_thread::yield();
++  }
++}
++
++// Returns once the driver is parked or has run on; if it aborts instead, so
++// does this process.
++void waitForDriverOutcome
+```
+
+---
+
+### Incident Patch 2: `370337a8` (2026-12-03)
+**Commit Message**: fix(map-util): format enum keys as underlying value on fmt 9 too (#2763)
+
+Summary:
+Fixes https://github.com/meta/folly/issues/2761.
+
+This PR drops the `FMT_VERSION >= 100000` check from `detail::map_util_format_key_t` in `folly/container/MapUtil.h`.
+
+On stock fmt 9.1, `fmt::is_formattable<enum class>` is already `false`. With the check gone, `get_or_throw` formats such keys as their underlying value there too, instead of failing to compile. Formattable enums and fmt 10+ are unaffected.
+
+**Tested** on Ubuntu 24.04, GCC 13, system fmt 9.1.0, RelWithDebInfo + ASAN/UBSAN:
+
+- Before: `container_map_util_test` fails to compile.
+- After: all 27 cases pass, including `MapUtil.getOrThrowEnumKey`.
+
+Pull Request resolved: https://github.com/meta/folly/pull/2763
+
+Reviewed By: r-barnes
+
+Differential Revision: D135443459
+
+Pulled By: yfeldblum
+
+fbshipit-source-id: 229a91fa90363c3caea5c6a52630cf03db1daa10
+
+**File**: `folly/container/MapUtil.h` (modified, +1/-2)
+```diff
+@@ -39,8 +39,7 @@ namespace detail {
+ 
+ template <typename Key>
+ using map_util_format_key_t = typename std::conditional_t<
+-    FMT_VERSION >= 100000 && std::is_enum_v<Key> &&
+-        !fmt::is_formattable<Key>::value,
++    std::is_enum_v<Key> && !fmt::is_formattable<Key>::value,
+     std::underlying_type<Key>,
+     std::type_identity<const Key&>>::type;
+ 
+```
+
+---
+
+### Incident Patch 3: `05b5057a` (2026-12-02)
+**Commit Message**: Add facebook::di, and build clang-only projects on GitHub Actions
+
+Summary:
+📚 Context: `facebook::di` (`fbcode/common/di`) is being open-sourced with ShipIt. It needs clang >= 21, which neither the Ubuntu runners nor the getdeps Sandcastle jobs build with.
+
+📦 This diff
+- `[github.actions] clang_version` installs that clang in a Linux job from the apt.llvm.org repository, whose key file must hold exactly its published key (fingerprint `6084F3CF…AF4F7421`), and builds with it (`CC`/`CXX`). A version that isn't a plain major version, or a non-Linux workflow, fails the generation. Golden fixture `di_linux`.
+- `manifests/di`: folly and googletest, the ShipIt layout (`public_tld/` → root, `fbcode/common/di` → `di/`) with `rewrite_includes`, as the ShipIt config has it, and clang 22: apt.llvm.org serves only 22 and 23.
+- DI's generated Linux workflow, and its line in `update-all-github-actions.sh`.
+- Owner `di` (comms_platform_accounts) skips Sandcastle, with a test; the determinator test lists `di` as a folly dependent.
+
+Reviewed By: bigfootjon
+
+Differential Revision: D135664726
+
+fbshipit-source-id: 6df34eca11441635331653880a237d8e1cabec0d
+
+**File**: `tool/fbcode_builder/getdeps/manifest.py` (modified, +1/-0)
+```diff
+@@ -124,6 +124,7 @@
+             "build_type": OPTIONAL,
+             "sccache": OPTIONAL,
+             "timeout_minutes": OPTIONAL,
++            "clang_version": OPTIONAL,
+         },
+     },
+     "crate.pathmap": {"optional_section": True},
+```
+
+**File**: `tool/fbcode_builder/getdeps/templates/workflow.yml.j2` (modified, +14/-0)
+```diff
+@@ -82,6 +82,20 @@ jobs:
+       run: brew install llvm
+ <% endif %>
+ 
++<% if clang_version %>
++    - name: Install clang <<clang_version>>
++      run: |
++        wget -qO /tmp/llvm.asc https://apt.llvm.org/llvm-snapshot.gpg.key
++        <# The file must hold exactly one key, apt.llvm.org's: apt trusts every key in it. #>
++        keys=$(gpg --show-keys --with-colons /tmp/llvm.asc | awk -F: '$1 == "pub" { pub = 1 } $1 == "fpr" && pub { print $10; pub = 0 }')
++        test "$keys" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
++        sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg /tmp/llvm.asc
++        codename=$(lsb_release -cs)
++        echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/$codename/ llvm-toolchain-$codename-<<clang_version>> main" | sudo tee /etc/apt/sources.list.d/llvm.list
++        sudo apt-get update
++        sudo apt-get install -y clang-<<clang_version>>
++<% endif %>
++
+ <% if free_up_disk and not is_windows %>
+     <# Pre-build disk cleanup (linux/darwin only) #>
+     - name: Show disk space at start
+```
+
+**File**: `tool/fbcode_builder/getdeps/test/fixtures/expected/di_linux/getdeps_linux.yml` (added, +158/-0)
+```diff
+@@ -0,0 +1,158 @@
++# Copyright (c) Meta Platforms, Inc. and affiliates.
++#
++# This source code is licensed under the license found in the
++# LICENSE file in the root directory of this source tree.
++
++# This file was @generated by getdeps.py
++
++name: linux
++
++on:
++  push:
++    branches:
++    - main
++  pull_request:
++    branches:
++    - main
++
++permissions:
++  contents: read  #  to fetch code (actions/checkout)
++  actions: read  #  to query GitHub Actions cache usage
++
++jobs:
++  build:
++    runs-on: ubuntu-24.04
++    timeout-minutes: 90
++    env:
++      CC: clang-22
++      CXX: clang++-22
++      SCCACHE_GHA_ENABLED: "on"
++    steps:
++
++    - name: Show runner info
++      run: |
++        echo "CPU cores: $(nproc)"
++        cat /proc/cpuinfo | grep 'model name' | head -1
++        free -h
++
++    - uses: actions/checkout@v6
++
++    - name: Set up sccache
++      uses: mozilla-actions/sccache-action@v0.0.10
++      with:
++        version: "v0.14.0"
++
++    - name: Install clang 22
++      run: |
++        wget -qO /tmp/llvm.asc https://apt.llvm.org/llvm-snapshot.gpg.key
++        keys=$(gpg --show-keys --with-colons /tmp/llvm.asc | awk -F: '$1 == "pub" { pub = 1 } $1 == "fpr" && pub { print $10; pub = 0 }')
++        test "$keys" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
++        sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg /tmp/llvm.asc
++        codename=$(lsb_release -cs)
++        echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/$codename/ llvm-toolchain-$codename-22 main" | sudo tee /etc/apt/sources.list.d/llvm.list
++        sudo apt-get update
++        sudo apt-get install -y clang-22
++
++    - name: Show disk space at start
++      run: df -h
++    - name: Free up disk space
++      run: sudo rm -rf /usr/local/lib/android
++    - name: Show disk space after freeing up
++      run: df -h
++
++    - name: Update system package info
++      run: sudo --preserve-env=http_proxy apt-get update
++    - name: Install system deps
++      run: sudo --preserve-env=http_proxy python3 tool/fbcode_builder/getdeps.py --allow-system-packages install-system-deps --recursive di && sudo --preserve-env=http_proxy python3 tool/fbcode_builder/getdeps.py --allow-system-packages install-system-deps --recursive patchelf
++
++    - id: paths
++      name: Query paths
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages query-paths --recursive --src-dir=. di  >> "$GITHUB_OUTPUT"
++
++    - name: Fetch ninja
++      if: ${{ steps.paths.outputs.ninja_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests ninja
++    - name: Fetch cmake
++      if: ${{ steps.paths.outputs.cmake_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests cmake
++    - name: Fetch boost
++      if: ${{ steps.paths.outputs.boost_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests boost
++    - name: Fetch fast_float
++      if: ${{ steps.paths.outputs.fast_float_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests fast_float
++    - name: Fetch fmt
++      if: ${{ steps.paths.outputs.fmt_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests fmt
++    - name: Fetch gflags
++      if: ${{ steps.paths.outputs.gflags_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests gflags
++    - name: Fetch glog
++      if: ${{ steps.paths.outputs.glog_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests glog
++    - name: Fetch libatomic
++      if: ${{ steps.paths.outputs.libatomic_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests libatomic
++    - name: Fetch libdwarf
++      if: ${{ steps.paths.outputs.libdwarf_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests libdwarf
++    - name: Fetch libevent
++      if: ${{ steps.paths.outputs.libevent_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests libevent
++    - name: Fetch openssl
++      if: ${{ steps.paths.outputs.openssl_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests openssl
++    - name: Fetch zstd
++      if: ${{ steps.paths.outputs.zstd_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests zstd
++    - name: Fetch googletest
++      if: ${{ steps.paths.outputs.googletest_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests googletest
++    - name: Fetch zlib
++      if: ${{ steps.paths.outputs.zlib_SOURCE }}
++      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests zlib
++    - name: Fetch autoconf
++      if: ${{ steps.paths.outputs.autoconf_SOURCE }}
++  
+```
+
+**File**: `tool/fbcode_builder/getdeps/test/workflow_generator_test.py` (modified, +31/-0)
+```diff
+@@ -160,6 +160,15 @@ def _run(args: argparse.Namespace) -> None:
+             "allow_system_packages": True,
+         },
+     ),
++    (
++        "di_linux",
++        "di",
++        {
++            "os_types": ["linux"],
++            "free_up_disk": True,
++            "allow_system_packages": True,
++        },
++    ),
+ ]
+ 
+ 
+@@ -216,3 +225,25 @@ def test_openr(self) -> None:
+ 
+     def test_rebalancer_linux(self) -> None:
+         self._check_scenario(*_SCENARIOS[3])
++
++    def test_di_linux(self) -> None:
++        self._check_scenario(*_SCENARIOS[4])
++
++    def test_clang_version_rejects_other_oses(self) -> None:
++        with tempfile.TemporaryDirectory() as tmp:
++            args = _make_args(
++                "di",
++                tmp,
++                os_types=["darwin"],
++                scratch_path=os.fspath(Path(tmp, "scratch")),
++            )
++            with self.assertRaisesRegex(SystemExit, "only applies to Linux"):
++                _run(args)
++
++    def test_clang_version_is_a_major_version(self) -> None:
++        self.assertEqual(
++            workflow_generator._checked_clang_version("di", "21", True), "21"
++        )
++        for version in ["21.1", "021", "0", "\uff12\uff11"]:
++            with self.assertRaisesRegex(SystemExit, "must be a major version"):
++                workflow_generator._checked_clang_version("di", version, True)
+```
+
+**File**: `tool/fbcode_builder/getdeps/workflow_generator.py` (modified, +29/-0)
+```diff
+@@ -90,6 +90,9 @@ def gh(key):
+         rust_version = gh("rust_version") or "stable"
+         use_sccache = gh("sccache") != "off"
+         use_homebrew_llvm = build_opts.is_darwin()
++        clang_version = _checked_clang_version(
++            manifest.name, gh("clang_version"), build_opts.is_linux()
++        )
+         override_build_type = args.build_type or gh("build_type")
+         timeout_minutes = gh("timeout_minutes") or "60"
+         if run_tests:
+@@ -131,6 +134,7 @@ def gh(key):
+             rust_version=rust_version,
+             use_sccache=use_sccache,
+             use_homebrew_llvm=use_homebrew_llvm,
++            clang_version=clang_version,
+             override_build_type=override_build_type,
+             timeout_minutes=timeout_minutes,
+             tests_arg=tests_arg,
+@@ -156,6 +160,7 @@ def _build_render_context(  # noqa: C901
+         rust_version: str,
+         use_sccache: bool,
+         use_homebrew_llvm: bool,
++        clang_version: str | None,
+         override_build_type,
+         timeout_minutes,
+         tests_arg: str,
+@@ -176,6 +181,9 @@ def _build_render_context(  # noqa: C901
+         if use_homebrew_llvm:
+             env_lines.append("CC: /opt/homebrew/opt/llvm/bin/clang")
+             env_lines.append("CXX: /opt/homebrew/opt/llvm/bin/clang++")
++        if clang_version:
++            env_lines.append(f"CC: clang-{clang_version}")
++            env_lines.append(f"CXX: clang++-{clang_version}")
+         if use_sccache:
+             env_lines.append('SCCACHE_GHA_ENABLED: "on"')
+ 
+@@ -314,6 +322,7 @@ def cmake_arg_for(name):
+             "is_windows": build_opts.is_windows(),
+             "use_sccache": use_sccache,
+             "use_homebrew_llvm": use_homebrew_llvm,
++            "clang_version": clang_version,
+             "free_up_disk": build_opts.free_up_disk,
+             "free_up_disk_before_build": args.free_up_disk_before_build,
+             "system_deps": system_deps,
+@@ -442,6 +451,26 @@ def _render_workflow(ctx: dict) -> str:
+     return re.sub(r"\n{3,}", "\n\n", rendered)
+ 
+ 
++def _checked_clang_version(
++    project: str, version: str | None, is_linux: bool
++) -> str | None:
++    """The apt.llvm.org major version a project that needs a newer clang than
++    the runner's compiler, e.g. for C++26 features, builds with."""
++    if version is None:
++        return None
++    if not re.fullmatch(r"[1-9][0-9]*", version):
++        raise SystemExit(
++            f"{project}: [github.actions] clang_version must be a major version "
++            f"such as 21, not {version!r}"
++        )
++    if not is_linux:
++        raise SystemExit(
++            f"{project}: [github.actions] clang_version installs clang from "
++            "apt.llvm.org, so it only applies to Linux workflows"
++        )
++    return version
++
++
+ def _parse_per_package_defines(values):
+     """Parse a list of `package=json` strings into a dict of dicts."""
+     result = {}
+```
+
+**File**: `tool/fbcode_builder/manifests/di` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++[manifest]
++name = di
++fbsource_path = fbcode/common/di
++shipit_project = di
++shipit_fbcode_builder = true
++shipit_fbcode_builder_layout = tool
++
++[git]
++repo_url = https://github.com/meta/di.git
++
++[build]
++builder = cmake
++# ShipIt rewrites #include <common/di/...> to <di/...> on export.
++rewrite_includes = true
++
++[dependencies]
++folly
++
++[dependencies.test=on]
++googletest
++
++[cmake.defines.test=on]
++BUILD_TESTS=ON
++
++[cmake.defines.test=off]
++BUILD_TESTS=OFF
++
++# The library needs clang >= 21: C++26 structured-binding packs. apt.llvm.org
++# serves only its last two releases, 22 and 23.
++[github.actions]
++clang_version = 22
++# folly and its dependencies build from source on a cold cache.
++timeout_minutes = 90
++
++[shipit.pathmap]
++fbcode/common/di/public_tld = .
++fbcode/common/di = di
++
++[shipit.strip]
++^fbcode/common/di/(.*/)?(BUCK|PACKAGE)$
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2763** (closed): fix(map-util): format enum keys as underlying value on fmt 9 too (@sinhaparth5)
 - **PR #2759** (closed): Pack capacityScale in PackedSizeAndChunkShift to avoid cold chunks_[0] loads in clearImpl (@suyashmahar)
 - **PR #2757** (closed): Fix Subprocess.cpp build with clang and glibc >= 2.40 fortify (@adiroy28852)
 - **PR #2756** (2026-11-18): Re-sync with internal repository (@meta-codesync[bot])
 - **PR #2755** (closed): Fix dead fmt format-syntax link in logging docs (@farisbasha)
-- **PR #2742** (closed): Handle signed overflow in checked_div and checked_mod (@ZainnQureshii)
-- **PR #2741** (closed): Split the chunk header into F14ChunkHeader; the empty chunk is a real header object (#2741) (@DenisYaroshevskiy)
+- **PR #2743** (closed): Preserve aliased values in small_vector resize (@astunm)
 
 ---
 
@@ -2902,84 +3180,31 @@ fbshipit-source-id: 4b00eac2fb4928c8c4cd8767eca8e6c2e7746cf7
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. F14: retry copyFinds setup until required layout observed
+## X. GILAwareManualExecutor crashes when drive() waits on a thread that does not hold
 
 **RULE**:
-When implementing operations in `folly/container/test/F14MapTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/python/BUCK`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f23aea9a`: F14: retry copyFinds setup until required layout observed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4a80c30`: GILAwareManualExecutor crashes when drive() waits on a thread that does not hold the GIL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/container/test/F14MapTest.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/python/BUCK`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  //
-  // ASAN builds perform spurious rehashes with 1/size() probability on
-  // inserts past the initial reserve, which can move the overflowed key back
-  // into its home chunk and destroy the layout below. Rebuild until the
-  // required shape is observed instead of assuming the first attempt has it.
-#if FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
-  F14TableStats stats;
-  int constexpr kMaxSetupAttempts = 10;
-  int attempt = 0;
-#endif
-  for (;;) {
-    map = M{};
-    map.reserve(32);
-    for (uint64_t key = 0; key < 60; key += 4) {
-    // Chunk 0 is now empty but still counts the overflowed key 56.
-    for (uint64_t key = 0; key < 56; key += 4) {
-      map.erase(key);
-    }
-    for (uint64_t key = 1; key < 32; ++key) {
-      if (key % 4 != 0) {
-        map[key];
-      }
-    }
-    stats = F14TableStats::compute(map);
-    ASSERT_EQ(stats.chunkCount, std::size_t{4});
-    if (FOLLY_F14_PERTURB_INSERTION_ORDER) {
-      // Debug builds randomise placement, so the layout below is not
-      // guaranteed there.
-      break;
-    }
-    if (stats.chunkOccupancyHisto.at(0) >= 1 &&
-        stats.chunkOutboundOverflowHisto.size() >= std::size_t{2}) {
-      break;
-    }
-    ASSERT_LT(attempt, kMaxSe
+        ":scoped_gil_release",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  map.reserve(32);
-  for (uint64_t key = 0; key < 60; key += 4) {
-    map[key];
-  }
-  // Chunk 0 is now empty but still counts the overflowed key 56.
-  for (uint64_t key = 0; key < 56; key += 4) {
-    map.erase(key);
-  }
-  for (uint64_t key = 1; key < 32; ++key) {
-    if (key % 4 != 0) {
-  }
-  auto stats = F14TableStats::compute(map);
-  ASSERT_EQ(stats.chunkCount, std::size_t{4});
-  if (!FOLLY_F14_PERTURB_INSERTION_ORDER) {
-    // The layout the test relies on: one chunk is empty while it still counts
-    // the overflowed key.  Debug builds randomise placement, so it is only
-    // guaranteed without that.
-    ASSERT_GE(stats.chunkOccupancyHisto.at(0), 1);
-    ASSERT_GE(stats.chunkOutboundOverflowHisto.size(), std::size_t{2});
-  }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f23aea9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4a80c30` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

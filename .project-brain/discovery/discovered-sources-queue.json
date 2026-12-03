@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T13:07:57.059Z",
+  "updated_at": "2026-12-03T13:18:24.524Z",
   "stats": {
-    "total_discovered": 13761,
-    "approved_pending_harvest": 13064,
+    "total_discovered": 13767,
+    "approved_pending_harvest": 13069,
     "harvested_count": 0,
-    "rejected_count": 697,
+    "rejected_count": 698,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13094,
+      "COMMUNITY_AND_EXPERT": 13099,
       "OFFICIAL_DOCUMENTATION": 378,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
-      "SECURITY_ADVISORIES": 85,
+      "SECURITY_ADVISORIES": 86,
       "LEGAL_AND_REGULATORY": 2,
       "RESEARCH_AND_ACADEMIA": 13
     }
@@ -297893,6 +297893,131 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
         "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-CDEFDD4C7964": {
+      "id": "SRC-CDEFDD4C7964",
+      "url": "https://github.com/meta/folly/issues/2761",
+      "title": "https://github.com/meta/folly/issues/2761",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T13:17:50.901Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-folly-learnings.md",
+        "fileName": "facebook-folly-learnings.md"
+      }
+    },
+    "SRC-B9FD0C173015": {
+      "id": "SRC-B9FD0C173015",
+      "url": "https://github.com/meta/folly/pull/2763",
+      "title": "https://github.com/meta/folly/pull/2763",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T13:17:51.037Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-folly-learnings.md",
+        "fileName": "facebook-folly-learnings.md"
+      }
+    },
+    "SRC-7E93BFDCE3B8": {
+      "id": "SRC-7E93BFDCE3B8",
+      "url": "http://apt.llvm.org/$codename",
+      "title": "http://apt.llvm.org/$codename",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T13:17:51.186Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-folly-learnings.md",
+        "fileName": "facebook-folly-learnings.md"
+      }
+    },
+    "SRC-776AC6A8E286": {
+      "id": "SRC-776AC6A8E286",
+      "url": "https://github.com/meta/di.git",
+      "title": "https://github.com/meta/di.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T13:17:51.290Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-folly-learnings.md",
+        "fileName": "facebook-folly-learnings.md"
+      }
+    },
+    "SRC-FCD7C2FABD35": {
+      "id": "SRC-FCD7C2FABD35",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-4074",
+      "title": "https://nvd.nist.gov/vuln/detail/CVE-2016-4074",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T13:18:24.405Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infracost-infracost-learnings.md",
+        "fileName": "infracost-infracost-learnings.md"
+      }
+    },
+    "SRC-F2609E88F6E1": {
+      "id": "SRC-F2609E88F6E1",
+      "url": "https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64",
+      "title": "https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T13:18:24.524Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infracost-infracost-learnings.md",
+        "fileName": "infracost-infracost-learnings.md"
       }
     }
   }

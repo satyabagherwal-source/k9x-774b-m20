@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T13:07:57.365Z",
-  "total_records": 3234,
+  "last_updated": "2026-12-03T13:18:26.020Z",
+  "total_records": 3235,
   "domains": {
     "A": {
       "total": 31,
@@ -89,7 +89,7 @@
       ]
     },
     "D": {
-      "total": 1172,
+      "total": 1173,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1262,7 +1262,8 @@
         "DOM-D-00DDA49A",
         "DOM-D-A9C40460",
         "DOM-D-3EEF0580",
-        "DOM-D-DD8625BE"
+        "DOM-D-DD8625BE",
+        "DOM-D-13A02C7A"
       ]
     },
     "E": {
@@ -15029,8 +15030,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-technical-construction-intelligence-risingwavelabs-ris.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "36fa253f083be7a98ba5f7cafb80641a5c61de06a1cda8b231a0b81bae6599c1",
-      "created_at": "2026-12-01T06:26:13.265Z"
+      "content_hash": "7d9c1e6860bd0dbb561dd93bc705dc87af15590aad3791d382b234e1e2babcd4",
+      "created_at": "2026-12-03T13:17:47.399Z"
     },
     "DOM-D-683CD8F2": {
       "record_id": "DOM-D-683CD8F2",
@@ -15098,8 +15099,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-learnings-technical-construction-intelligence-risingwa.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "158571b4c008ec1959d3134843b76f3391bb91d8f58bfe2206c86e3e965d1cbb",
-      "created_at": "2026-12-01T06:26:18.881Z"
+      "content_hash": "9bd1fd3393be3f8cd49c90deca24731cbd7a58b4721a877d7b1162de39cb8488",
+      "created_at": "2026-12-03T13:18:26.020Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -18308,8 +18309,8 @@
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "6cdc5bfcca6ffdddd30e774653e4d9d9eeed9a32b8ecb0307b9d4b4c038b8dd4",
-      "created_at": "2026-12-01T00:25:16.549Z"
+      "content_hash": "3f1db5445021dec0e5bbb871b53bc51362b21c8f88311cfae61da5ad6160944b",
+      "created_at": "2026-12-03T13:17:36.308Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants",
@@ -18335,8 +18336,8 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-learnings-architecture-intelligence-facebook-folly-learnings-core.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "d635327233768431caa12df39e9dc5b1c23a811dd198209aa8e736045d21eef6",
-      "created_at": "2026-12-01T00:25:31.072Z"
+      "content_hash": "4aafa1a32f1edcb58f09d416dd6ba4b30596172809b15923714a9259977e655a",
+      "created_at": "2026-12-03T13:17:51.871Z"
     },
     "DOM-D-5DB2A72D": {
       "record_id": "DOM-D-5DB2A72D",
@@ -38382,8 +38383,8 @@
       "title": "Content & Information Intelligence: infracost/infracost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-infracost-infracost-content-information-intelligence-infracost-infracost-core-in.md",
       "repository": "infracost/infracost",
-      "content_hash": "94e1333986ebff88fe74ed1ba3d67e3a5059b8f9a71d3a61f2ad61ef912ecb81",
-      "created_at": "2026-12-02T17:58:35.132Z"
+      "content_hash": "9db9fdaba03e0ab0dbc719bb4ad2fd4d3aa556e5b5394d728c94cc7070c9401d",
+      "created_at": "2026-12-03T13:17:42.420Z"
     },
     "domain_intelligence-content-information-intelligence-infracost-infracost-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-infracost-infracost-learnings-core-invariants",
@@ -38391,8 +38392,8 @@
       "title": "Content & Information Intelligence: infracost-infracost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-infracost-infracost-learnings-content-information-intelligence-infracost-infraco.md",
       "repository": "infracost-infracost-learnings",
-      "content_hash": "6eb61bd89f57a905b4b5d4f28e5e59de73ab2df3c7741d13336a73800fa081de",
-      "created_at": "2026-12-02T17:58:39.456Z"
+      "content_hash": "fd3f7be59c8164bf940a46b7cb1f2bac8c8f85ccfd38b688cc4b35f30b7b91d3",
+      "created_at": "2026-12-03T13:18:24.871Z"
     },
     "domain_intelligence-design-intelligence-a2ui-project-a2ui-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-a2ui-project-a2ui-core-invariants",
@@ -55622,6 +55623,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-03T13:07:54.734Z"
+    },
+    "DOM-D-13A02C7A": {
+      "record_id": "DOM-D-13A02C7A",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): infracost/infracost",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  \n> **Source**: github ([https://github.com/infracost/infracost](https://github.com/infracost/infracost))  \n> **Source Version**: `05ef0994`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "eb2eb5ec7d456807ed748f19749d8db0f7d6e03b06ca312cde4d796f05ed6240",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  \n> **Source**: github ([https://github.com/infrac -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  \n> **Source**: github ([https://github.com/infrac",
+      "provenance": {
+        "source_uri": "project://infracost-infracost/infracost-infracost-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T13:17:52.317Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (infracost-infracost)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of infracost-infracost"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T13:18:24.029Z"
     }
   }
 }

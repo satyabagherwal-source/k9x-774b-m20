@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T13:07:22.288Z",
-  "total_cycles_completed": 14848,
-  "total_learnings_persisted": 14848,
-  "total_rules_promoted": 13011,
+  "last_updated": "2026-12-03T13:17:46.889Z",
+  "total_cycles_completed": 14851,
+  "total_learnings_persisted": 14851,
+  "total_rules_promoted": 13013,
   "history": [
-    {
-      "timestamp": "2026-12-02T21:19:41.724Z",
-      "repository": "prof18/feed-flow",
-      "learningId": "learn-github-prof18-feed-flow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T21:19:49.413Z",
-      "repository": "citusdata/citus",
-      "learningId": "learn-github-citusdata-citus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T21:30:31.596Z",
-      "repository": "yshrsmz/BuildKonfig",
-      "learningId": "learn-github-yshrsmz-buildkonfig",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T21:30:41.678Z",
       "repository": "StarRocks/starrocks",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T13:07:22.288Z",
       "repository": "pixeltable/pixeltable",
       "learningId": "learn-github-pixeltable-pixeltable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T13:17:35.757Z",
+      "repository": "meta/folly",
+      "learningId": "learn-github-meta-folly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T13:17:42.133Z",
+      "repository": "infracost/infracost",
+      "learningId": "learn-github-infracost-infracost",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T13:17:46.889Z",
+      "repository": "risingwavelabs/risingwave",
+      "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

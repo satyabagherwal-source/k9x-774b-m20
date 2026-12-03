@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-03T13:07:54.766Z",
+  "updated_at": "2026-12-03T13:18:24.062Z",
   "statistics": {
-    "total_nodes": 697,
+    "total_nodes": 698,
     "total_edges": 273,
     "domain_distribution": {
-      "D": 407,
+      "D": 408,
       "M": 1,
       "H": 145,
       "J": 23,
@@ -15553,6 +15553,28 @@
       ],
       "created_at": "2026-12-03T13:07:54.766Z",
       "updated_at": "2026-12-03T13:07:54.766Z"
+    },
+    "DOM-D-13A02C7A": {
+      "id": "DOM-D-13A02C7A",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): infracost/infracost",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  \n> **Source**: github ([https://github.com/infrac -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  \n> **Source**: github ([https://github.com/infrac",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://infracost-infracost/infracost-infracost-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T13:17:52.317Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (infracost-infracost)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-03T13:18:24.062Z",
+      "updated_at": "2026-12-03T13:18:24.062Z"
     }
   },
   "edges": [

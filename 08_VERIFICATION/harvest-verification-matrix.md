@@ -15667,3 +15667,7 @@
 | `CYCLE-20261203-KGZC` | `2026-12-03T13:07:17.880Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | Yes (`a8ddec2b...`) |
 | `CYCLE-20261203-KKDI` | `2026-12-03T13:07:22.278Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12004` | Yes (`4511482b...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T13:07:54.769Z` | `aws-aws-cdk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-DD8625BE` [Domain D] | Yes (`c05149f7...`) |
+| `CYCLE-20261203-XPQ9` | `2026-12-03T13:17:35.745Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12005` | Yes (`c2c42805...`) |
+| `CYCLE-20261203-XUNE` | `2026-12-03T13:17:42.122Z` | `infracost/infracost` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/infracost-infracost-learnings.md` | Yes (`76184258...`) |
+| `CYCLE-20261203-XYBI` | `2026-12-03T13:17:46.878Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12006` | Yes (`1a73ba51...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T13:18:24.066Z` | `infracost-infracost` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-13A02C7A` [Domain D] | Yes (`eb2eb5ec...`) |

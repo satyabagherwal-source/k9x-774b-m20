@@ -15700,3 +15700,7 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `dc647e9d` | Multi-dimensional audit evidence | 2026-12-03T13:07:17.884Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `887ec8ea` | Multi-dimensional audit evidence | 2026-12-03T13:07:22.283Z |
 | `learn-dom-d-dd8625be` | `project://aws-aws-cdk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | 2026-12-03T13:07:54.769Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `370337a8` | Multi-dimensional audit evidence | 2026-12-03T13:17:35.751Z |
+| `learn-github-infracost-infracost` | `https://github.com/infracost/infracost` | `05ef0994` | Multi-dimensional audit evidence | 2026-12-03T13:17:42.127Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `b17b5b29` | Multi-dimensional audit evidence | 2026-12-03T13:17:46.883Z |
+| `learn-dom-d-13a02c7a` | `project://infracost-infracost` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infracost-infracost-learnings.md` | 2026-12-03T13:18:24.066Z |

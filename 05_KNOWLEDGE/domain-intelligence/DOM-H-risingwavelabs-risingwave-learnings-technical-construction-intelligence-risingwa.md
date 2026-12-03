@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T06:26:18.537Z",
+  "timestamp": "2026-12-03T13:18:25.602Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-risingwavelabs-risingwave-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [risingwavelabs-risingwave-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T06:26:18.537Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T13:18:25.602Z`  
 > **Learning ID**: `LEARN-EVO-risingwavelabs-risingwave-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from risingwavelabs-risingwave-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `32611bb1`  
+> **Source Version**: `b17b5b29`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T06:26:11.504Z  
+> **Timestamp**: 2026-12-03T13:17:45.500Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T06:26:11.499Z  
+> **Harvest Timestamp**: 2026-12-03T13:17:45.494Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9435 stars
+- **Stars / Engagement**: 9439 stars
 
 ---
 
@@ -1105,1275 +1105,494 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2eb7dc3c` (2026-11-30)
-**Commit Message**: fix(pgwire): reject malformed frontend requests without panicking (#28032)
+### Incident Patch 1: `b17b5b29` (2026-12-03)
+**Commit Message**: fix(optimizer): simplify filter predicates before eliminating the filter (#28071)
 
-**File**: `src/utils/pgwire/src/pg_message.rs` (modified, +374/-45)
+Signed-off-by: StandingMan <[REDACTED_EMAIL]>
+
+**File**: `e2e_test/batch/basic/cte.slt.part` (modified, +36/-0)
 ```diff
-@@ -28,6 +28,9 @@ use crate::pg_field_descriptor::PgFieldDescriptor;
- use crate::pg_response::StatementType;
- use crate::types::{Format, Row};
- 
-+// Maximum startup packet size excluding the length word, matching PostgreSQL.
-+const MAX_STARTUP_PACKET_LENGTH: i32 = 10000;
+@@ -127,3 +127,39 @@ with cte as (
+     2 as col
+ )
+ select cte.col from cte;
 +
- /// Messages that can be sent from pg client to server. Implement `read`.
- #[derive(Debug)]
- pub enum FeMessage {
-@@ -151,7 +154,7 @@ pub struct FeCancelMessage {
- 
- impl FeCancelMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
--        if buf.remaining() < 8 {
-+        if buf.remaining() != 8 {
-             return Err(Error::new(
-                 ErrorKind::InvalidInput,
-                 format!(
-@@ -171,8 +174,9 @@ impl FeCancelMessage {
- 
- impl FeDescribeMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
--        let kind = buf.get_u8();
-+        let kind = buf.try_get_u8()?;
-         let name = read_null_terminated(&mut buf)?;
-+        ensure_empty(&buf)?;
- 
-         Ok(FeMessage::Describe(FeDescribeMessage { kind, name }))
-     }
-@@ -200,24 +204,38 @@ impl FeBindMessage {
-         let portal_name = read_null_terminated(&mut buf)?;
-         let statement_name = read_null_terminated(&mut buf)?;
- 
--        let len = buf.get_i16();
--        let param_format_codes = (0..len).map(|_| buf.get_i16()).collect();
-+        let len = read_count(&mut buf, 2)?;
-+        let param_format_codes = (0..len)
-+            .map(|_| buf.try_get_i16())
-+            .collect::<std::result::Result<Vec<_>, _>>()?;
- 
-         // Read Params
--        let len = buf.get_i16();
-+        let len = read_count(&mut buf, 4)?;
-         let params = (0..len)
-             .map(|_| {
--                let val_len = buf.get_i32();
-+                let val_len = buf.try_get_i32()?;
-                 if val_len == -1 {
--                    None
-+                    Ok(None)
-                 } else {
--                    Some(buf.copy_to_bytes(val_len as usize))
-+                    let val_len = usize::try_from(val_len).map_err(|_| {
-+                        Error::new(ErrorKind::InvalidInput, "invalid parameter length")
-+                    })?;
-+                    if val_len > buf.remaining() {
-+                        return Err(Error::new(
-+                            ErrorKind::InvalidInput,
-+                            "parameter length exceeds remaining payload",
-+                        ));
-+                    }
-+                    Ok(Some(buf.copy_to_bytes(val_len)))
-                 }
-             })
--            .collect();
-+            .collect::<Result<Vec<_>>>()?;
- 
--        let len = buf.get_i16();
--        let result_format_codes = (0..len).map(|_| buf.get_i16()).collect();
-+        let len = read_count(&mut buf, 2)?;
-+        let result_format_codes = (0..len)
-+            .map(|_| buf.try_get_i16())
-+            .collect::<std::result::Result<Vec<_>, _>>()?;
-+        ensure_empty(&buf)?;
- 
-         Ok(FeMessage::Bind(FeBindMessage {
-             param_format_codes,
-@@ -232,7 +250,8 @@ impl FeBindMessage {
- impl FeExecuteMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
-         let portal_name = read_null_terminated(&mut buf)?;
--        let max_rows = buf.get_i32();
-+        let max_rows = buf.try_get_i32()?;
-+        ensure_empty(&buf)?;
- 
-         Ok(FeMessage::Execute(FeExecuteMessage {
-             portal_name,
-@@ -245,9 +264,12 @@ impl FeParseMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
-         let statement_name = read_null_terminated(&mut buf)?;
-         let sql_bytes = read_null_terminated(&mut buf)?;
--        let nparams = buf.get_i16();
-+        let nparams = read_count(&mut buf, 4)?;
- 
--        let type_ids: Vec<i32> = (0..nparams).map(|_| buf.get_i32()).collect();
-+        let type_ids = (0..nparams)
-+            .map(|_| buf.try_get_i32())
-+            .collect::<std::result::Result<Vec<_>, _>>()?;
-+        ensure_empty(&buf)?;
- 
-         Ok(FeMessage::Parse(FeParseMessage {
-             statement_name,
-@@ -260,6 +282,7 @@ impl FeParseMessage {
- impl FePasswordMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
-         let password = read_null_terminated(&mut buf)?;
-+        ensure_empty(&buf)?;
- 
-         Ok(FeMessage::Password(FePasswordMessage { password }))
-     }
-@@ -294,16 +317,17 @@ fn get_sql_from_bytes(sql_bytes: &[u8]) -> Result<&str> {
- 
- impl FeCloseMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
--        let kind = buf.get_u8();
-+        let kind = buf.try_get_u8()?;
-         let name = read_null_terminated(&mut buf)?;
-+        ensure_empty(&buf)?;
-         Ok(FeMessage::Close(FeCloseMessage { kind, name }))
-     }
- }
- 
- #[derive(Clone)]
- pub struct FeMessageHeader {
-     pub tag: u8,
--    pub payload_len: i32,
-+    pub payload_len: usize,
- }
- 
- impl FeMessage {
-@@ -312,7 +336,13 @@ impl FeMessage {
-         let tag = stream.read_u8().await?;
-         let len = stream.read_i32().await?;
- 
--        let payload_len = len - 4
-```
-
-**File**: `src/utils/pgwire/src/pg_protocol.rs` (modified, +195/-18)
-```diff
-@@ -17,7 +17,6 @@ use std::collections::HashMap;
- use std::io::ErrorKind;
- use std::panic::AssertUnwindSafe;
- use std::pin::Pin;
--use std::str::Utf8Error;
- use std::sync::{Arc, LazyLock, Weak};
- use std::time::{Duration, Instant};
- use std::{io, str};
-@@ -198,13 +197,18 @@ struct PortalData<P> {
- /// Truncate 0 from C string in Bytes and stringify it (returns slice, no allocations).
- ///
- /// PG protocol strings are always C strings.
--pub fn cstr_to_str(b: &Bytes) -> Result<&str, Utf8Error> {
-+pub fn cstr_to_str(b: &Bytes) -> PsqlResult<&str> {
-     let without_null = if b.last() == Some(&0) {
-         &b[..b.len() - 1]
-     } else {
-         &b[..]
-     };
--    std::str::from_utf8(without_null)
-+    std::str::from_utf8(without_null).map_err(|err| {
-+        PsqlError::protocol_error(format!(
-+            "invalid UTF-8 in protocol string: {}",
-+            err.as_report()
-+        ))
-+    })
- }
- 
- fn get_redacted_and_truncated_sql(
-@@ -681,7 +685,7 @@ where
-             PgProtocolState::Authentication | PgProtocolState::Regular => {
-                 self.stream.read_header().await?;
-                 let guard = if let Some(ref header) = self.stream.read_header {
--                    let payload_len = std::cmp::max(header.payload_len, 0) as u64;
-+                    let payload_len = header.payload_len as u64;
-                     let (reason, guard) = self.message_memory_manager.add(payload_len);
-                     if let Some(reason) = reason {
-                         // Release the memory ASAP.
-@@ -716,6 +720,9 @@ where
-     }
- 
-     async fn process_ssl_msg(&mut self) -> PsqlResult<()> {
-+        if self.stream.is_ssl_connection().await {
-+            return Err(PsqlError::protocol_error("SSL is already established"));
-+        }
-         if let Some(context) = self.tls_context.as_ref() {
-             // If got and ssl context, say yes for ssl connection.
-             // Construct ssl stream and replace with current one.
-@@ -1002,9 +1009,9 @@ where
-     }
- 
-     async fn process_parse_msg(&mut self, mut msg: FeParseMessage) -> PsqlResult<()> {
--        let sql = Arc::from(cstr_to_str(&msg.sql_bytes).unwrap());
-+        let sql = Arc::from(cstr_to_str(&msg.sql_bytes)?);
-         let session = self.session.clone().unwrap();
--        let statement_name = cstr_to_str(&msg.statement_name).unwrap().to_owned();
-+        let statement_name = cstr_to_str(&msg.statement_name)?.to_owned();
-         let type_ids = std::mem::take(&mut msg.type_ids);
-         // The inner_process_parse_msg can be slow. Release potential large FeParseMessage early.
-         drop(msg);
-@@ -1083,8 +1090,8 @@ where
-     }
- 
-     fn process_bind_msg(&mut self, msg: FeBindMessage) -> PsqlResult<()> {
--        let statement_name = cstr_to_str(&msg.statement_name).unwrap().to_owned();
--        let portal_name = cstr_to_str(&msg.portal_name).unwrap().to_owned();
-+        let statement_name = cstr_to_str(&msg.statement_name)?.to_owned();
-+        let portal_name = cstr_to_str(&msg.portal_name)?.to_owned();
-         let session = self.session.clone().unwrap();
- 
-         if self.portal_store.contains_key(&portal_name) {
-@@ -1138,7 +1145,7 @@ where
-     }
- 
-     async fn process_execute_msg(&mut self, msg: FeExecuteMessage) -> PsqlResult<()> {
--        let portal_name = cstr_to_str(&msg.portal_name).unwrap().to_owned();
-+        let portal_name = cstr_to_str(&msg.portal_name)?.to_owned();
-         let row_max = msg.max_rows as usize;
-         drop(msg);
-         let session = self.session.clone().unwrap();
-@@ -1180,12 +1187,14 @@ where
-     }
- 
-     fn process_describe_msg(&mut self, msg: FeDescribeMessage) -> PsqlResult<()> {
--        let name = cstr_to_str(&msg.name).unwrap().to_owned();
-+        let name = cstr_to_str(&msg.name)?.to_owned();
-         let session = self.session.clone().unwrap();
-         //  b'S' => Statement
-         //  b'P' => Portal
- 
--        assert!(msg.kind == b'S' || msg.kind == b'P');
-+        if !matches!(msg.kind, b'S' | b'P') {
-+            return Err(PsqlError::protocol_error("invalid Describe message kind"));
-+        }
-         if msg.kind == b'S' {
-             let prepare_statement = self.get_statement(&name)?;
- 
-@@ -1227,8 +1236,10 @@ where
-     }
- 
-     fn process_close_msg(&mut self, msg: FeCloseMessage) -> PsqlResult<()> {
--        let name = cstr_to_str(&msg.name).unwrap().to_owned();
--        assert!(msg.kind == b'S' || msg.kind == b'P');
-+        let name = cstr_to_str(&msg.name)?.to_owned();
-+        if !matches!(msg.kind, b'S' | b'P') {
-+            return Err(PsqlError::protocol_error("invalid Close message kind"));
-+        }
-         if msg.kind == b'S' {
-             if name.is_empty() {
-                 self.unnamed_prepare_statement = None;
-@@ -1504,11 +1515,14 @@ where
-     async fn upgrade_to_ssl(&mut self, ssl_ctx: &SslContextRef) -> PsqlResult<()> {
-         let mut stream = self.stream.lock().await;
- 
-+        if matches!(&*stream, PgStreamInner::Ssl(_)) {
-+            return Err(PsqlErr
-```
-
-**File**: `src/utils/pgwire/src/pg_server.rs` (modified, +87/-5)
-```diff
-@@ -438,33 +438,36 @@ pub async fn handle_connection<S, SM>(
-         .await;
- }
- #[cfg(test)]
--mod tests {
-+pub(crate) mod tests {
-     use std::sync::{Arc, Mutex};
-     use std::time::{Duration, Instant};
- 
--    use bytes::Bytes;
-+    use bytes::{BufMut, Bytes, BytesMut};
-     use futures::StreamExt;
-     use futures::stream::BoxStream;
-     use risingwave_common::id::DatabaseId;
-     use risingwave_common::types::DataType;
-     use risingwave_common::util::tokio_util::sync::CancellationToken;
-     use risingwave_sqlparser::ast::Statement;
-+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
-+    use tokio::net::{TcpListener, TcpStream};
-     use tokio_postgres::NoTls;
- 
-     use crate::error::PsqlResult;
-     use crate::memory_manager::MessageMemoryManager;
-+    use crate::net::Address;
-     use crate::pg_field_descriptor::PgFieldDescriptor;
-     use crate::pg_message::TransactionStatus;
-     use crate::pg_protocol::ConnectionContext;
-     use crate::pg_response::{PgResponse, RowSetResult, StatementType};
-     use crate::pg_server::{
-         BoxedError, ExecContext, ExecContextGuard, Session, SessionId, SessionManager,
--        UserAuthenticator, pg_serve,
-+        UserAuthenticator, handle_connection, pg_serve,
-     };
-     use crate::types;
-     use crate::types::Row;
- 
--    struct MockSessionManager {
-+    pub(crate) struct MockSessionManager {
-         authenticator: UserAuthenticator,
-         session_id: SessionId,
-         cancelled: Arc<Mutex<Vec<SessionId>>>,
-@@ -480,7 +483,7 @@ mod tests {
-         }
-     }
- 
--    struct MockSession {
-+    pub(crate) struct MockSession {
-         authenticator: UserAuthenticator,
-         id: SessionId,
-     }
-@@ -770,6 +773,85 @@ mod tests {
-         do_test_query("127.0.0.1:10000", "host=localhost port=10000").await;
-     }
- 
-+    #[tokio::test]
-+    async fn test_malformed_startup_requests_keep_server_accepting_connections() {
-+        tokio::time::timeout(Duration::from_secs(10), async {
-+            let mut packets = Vec::new();
-+            for len in [8, 12, 17] {
-+                let mut packet = BytesMut::new();
-+                packet.put_i32(len);
-+                packet.put_i32(80877102);
-+                packet.resize(len as usize, 0);
-+                packets.push(packet.freeze());
-+            }
-+            for len in [i32::MIN, -1, 0, 7, i32::MAX] {
-+                packets.push(Bytes::copy_from_slice(&len.to_be_bytes()));
-+            }
-+            for code in [80877103, 80877104, 0] {
-+                let mut packet = BytesMut::new();
-+                packet.put_i32(9);
-+                packet.put_i32(code);
-+                packet.put_u8(0);
-+                packets.push(packet.freeze());
-+            }
-+            let connections = packets.len() + 1;
-+            let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+            let addr = listener.local_addr().unwrap();
-+            let server = tokio::spawn(async move {
-+                let session_mgr = Arc::new(MockSessionManager::default());
-+                // Handle malformed requests followed by a normal query connection.
-+                for _ in 0..connections {
-+                    let (stream, peer_addr) = listener.accept().await.unwrap();
-+                    handle_connection(
-+                        stream,
-+                        session_mgr.clone(),
-+                        Arc::new(Address::Tcp(peer_addr)),
-+                        ConnectionContext {
-+                            tls_config: None,
-+                            sql_option_redaction: None,
-+                            message_memory_manager: MessageMemoryManager::new(
-+                                u64::MAX,
-+                                u64::MAX,
-+                                u64::MAX,
-+                            )
-+                            .into(),
-+                            stream_flush_threshold_bytes: 64 * 1024,
-+                        },
-+                    )
-+                    .await;
-+                }
-+            });
++statement ok
++create table t (c0 int);
 +
-+            for packet in packets {
-+                let mut stream = TcpStream::connect(addr).await.unwrap();
-+                stream.write_all(&packet).await.unwrap();
-+                stream.flush().await.unwrap();
-+                // The complete malformed frame must be rejected while the client stays open.
-+                match stream.read(&mut [0]).await {
-+                    Ok(0) => {}
-+                    // Rejecting a header before reading its body can reset the connection.
-+                    Err(err) if err.kind() == std::io::ErrorKind::ConnectionReset => {}
-+                    result => panic!("expected connection closure, got {result:?}"),
-+                }
-+            }
++query I
++with q as (select (c0 > null::int)::int as c0 from t)
++select c0 from q where false
++union all
++select c0 from q where true;
++----
 +
-+            let (client, connection) = tokio_postgres::connect(
-+                &format!("host=127.0.0.1 port={} user=mock", addr.port()),
-+                NoTls,
-+            )
-+            .await
-+            .unwrap();
-+            let connection = tokio::spa
-```
-
----
-
-### Incident Patch 2: `55b97ed5` (2026-12-01)
-**Commit Message**: feat(meta): remove manual subscription requirement for cross-database MVs (#27195)
-
-**File**: `e2e_test/backfill/cross_db/cross_db_mv.slt` (modified, +0/-24)
-```diff
-@@ -28,18 +28,6 @@ select distinct on (k) k, v
- from t_order
- order by k, ts desc, id desc;
- 
--statement ok
--set database to d2;
--
--statement ok
--set database to d1;
--
--statement ok
--create subscription sub from t1 with(retention = '1D');
--
--statement ok
--create subscription sub_order from mv_order_src with(retention = '1D');
--
- statement ok
- insert into t_order values (2, 1, 20, '2026-01-02 00:00:00');
- 
-@@ -104,9 +92,6 @@ set database to d1;
- statement ok
- create table t_rate_limit(v1 int);
- 
--statement ok
--create subscription sub_rate_limit from t_rate_limit with(retention = '1D');
--
- statement ok
- set database to d2;
- 
-@@ -164,15 +149,6 @@ drop materialized view mv_order_dst;
- statement ok
- set database to d1;
- 
--statement ok
--drop subscription sub_order;
--
--statement ok
--drop subscription sub_rate_limit;
--
--statement ok
--drop subscription sub;
--
- statement ok
- drop materialized view mv_order_src;
- 
-```
-
-**File**: `e2e_test/streaming/cross_db_mv.slt` (modified, +7/-26)
-```diff
-@@ -19,21 +19,8 @@ insert into t1 select * from generate_series(1, 10000);
- statement ok
- set database to d2;
- 
--# requires log store to support cross-db mv
--statement error
--create materialized view mv1 as select * from d1.public.t1;
--
--statement ok
--set database to d1;
--
--statement ok
--create subscription sub from t1 with(retention = '1D');
--
- statement ok
--create subscription sub2 from t1 with(retention = '1D');
--
--statement ok
--set database to d2;
-+create schema s2;
- 
- query ok
- select count(*) from d1.public.t1;
-@@ -49,16 +36,17 @@ select count(*) from mv1;
- 10000
- 
- statement ok
--create table t2(v2 int);
-+create table s2.t2(v2 int);
- 
- statement ok
--insert into t2 select * from generate_series(1, 100);
-+insert into s2.t2 select * from generate_series(1, 100);
- 
- statement ok
--create materialized view mv2 as select t2.v2 from d1.public.t1 join t2 on t1.v1 = t2.v2;
-+create materialized view s2.mv2 as
-+select t2.v2 from d1.public.t1 join s2.t2 on t1.v1 = t2.v2;
- 
- query ok
--select count(*) from mv2;
-+select count(*) from s2.mv2;
- ----
- 100
- 
-@@ -69,21 +57,14 @@ set database to d1;
- statement error
- drop table t1 cascade;
- 
--statement ok
--drop subscription sub2;
--
--# requires at least one active subscription to maintain log store.
--statement error
--drop subscription sub;
--
- statement ok
- set database to d2;
- 
- statement ok
- drop materialized view mv1;
- 
- statement ok
--drop materialized view mv2;
-+drop schema s2 cascade;
- 
- statement ok
- set database to d1;
-```
-
-**File**: `proto/catalog.proto` (modified, +5/-1)
-```diff
-@@ -248,7 +248,7 @@ message Subscription {
-   uint32 id = 1;
-   string name = 2;
-   string definition = 3;
--  uint64 retention_seconds = 6;
-+  optional uint64 retention_seconds = 6;
-   uint32 database_id = 8;
-   uint32 schema_id = 9;
-   uint32 dependent_table_id = 10;
-@@ -259,6 +259,10 @@ message Subscription {
-   optional string created_at_cluster_version = 16;
- 
-   SubscriptionState subscription_state = 19;
++statement ok
++insert into t values (1);
 +
-+  // Set only for the internal subscription that keeps an upstream cross-database
-+  // materialized view's change log alive for a downstream streaming job.
-+  optional uint32 cross_db_downstream_job_id = 20;
- }
- 
- message ConnectionParams {
-```
-
-**File**: `src/frontend/src/catalog/subscription_catalog.rs` (modified, +7/-14)
-```diff
-@@ -14,15 +14,12 @@
- 
- use risingwave_common::catalog::{TableId, UserId};
- pub use risingwave_common::id::SubscriptionId;
--use risingwave_common::id::{DatabaseId, SchemaId};
-+use risingwave_common::id::{DatabaseId, JobId, SchemaId};
- use risingwave_common::util::epoch::Epoch;
- use risingwave_pb::catalog::PbSubscription;
- use risingwave_pb::catalog::subscription::PbSubscriptionState;
- 
- use super::OwnedByUserCatalog;
--use crate::WithOptions;
--use crate::error::{ErrorCode, Result};
--use crate::handler::util::convert_interval_to_u64_seconds;
- 
- #[derive(Clone, Debug, PartialEq, Eq, Hash)]
- #[cfg_attr(test, derive(Default))]
-@@ -37,7 +34,10 @@ pub struct SubscriptionCatalog {
-     pub definition: String,
- 
-     /// The retention seconds of the subscription.
--    pub retention_seconds: u64,
-+    pub retention_seconds: Option<u64>,
++query IT
++with q as (select (c0 > null::int)::int as c0 from t)
++select c0, pg_typeof(c0) from (
++    select c0 from q where false
++    union all
++    select c0 from q where true
++) u;
++----
++NULL integer
 +
-+    /// The downstream job owning an internal cross-database subscription.
-+    pub cross_db_downstream_job_id: Option<JobId>,
- 
-     /// The database id
-     pub database_id: DatabaseId,
-@@ -68,15 +68,6 @@ pub enum SubscriptionState {
- }
- 
- impl SubscriptionCatalog {
--    pub fn set_retention_seconds(&mut self, properties: &WithOptions) -> Result<()> {
--        let retention_seconds_str = properties.get("retention").ok_or_else(|| {
--            ErrorCode::InternalError("Subscription retention time not set.".to_owned())
--        })?;
--        let retention_seconds = convert_interval_to_u64_seconds(retention_seconds_str)?;
--        self.retention_seconds = retention_seconds;
--        Ok(())
--    }
--
-     pub fn create_sql(&self) -> String {
-         self.definition.clone()
-     }
-@@ -99,6 +90,7 @@ impl SubscriptionCatalog {
-                 SubscriptionState::Init => PbSubscriptionState::Init.into(),
-                 SubscriptionState::Created => PbSubscriptionState::Created.into(),
-             },
-+            cross_db_downstream_job_id: self.cross_db_downstream_job_id,
-         }
-     }
- }
-@@ -110,6 +102,7 @@ impl From<&PbSubscription> for SubscriptionCatalog {
-             name: prost.name.clone(),
-             definition: prost.definition.clone(),
-             retention_seconds: prost.retention_seconds,
-+            cross_db_downstream_job_id: prost.cross_db_downstream_job_id,
-             database_id: prost.database_id,
-             schema_id: prost.schema_id,
-             dependent_table_id: prost.dependent_table_id,
++query BT
++with q as (select c0 > null::int as c0 from t)
++select c0, pg_typeof(c0) from (
++    select c0 from q where false
++    union all
++    select c0 from q where true
++) u;
++----
++NULL boolean
++
++statement ok
++drop table t;
 ```
 
-**File**: `src/frontend/src/catalog/system_catalog/rw_catalog/rw_subscriptions.rs` (modified, +3/-2)
+**File**: `src/frontend/planner_test/tests/testdata/input/common_table_expressions.yaml` (modified, +11/-0)
 ```diff
-@@ -28,7 +28,7 @@ struct RwSubscription {
-     schema_name: String,
-     owner: UserId,
-     definition: String,
--    retention_seconds: i64,
-+    retention_seconds: Option<i64>,
-     acl: Vec<String>,
-     initialized_at: Option<Timestamptz>,
-     created_at: Option<Timestamptz>,
-@@ -51,14 +51,15 @@ fn read_rw_subscriptions_info(reader: &SysCatalogReaderImpl) -> Result<Vec<RwSub
-         .flat_map(|schema| {
-             schema
-                 .iter_subscription_with_acl(current_user)
-+                .filter(|subscription| subscription.cross_db_downstream_job_id.is_none())
-                 .map(|subscription| RwSubscription {
-                     id: subscription.id,
-                     name: subscription.name.clone(),
-                     schema_id: schema.id(),
-                     schema_name: schema.name(),
-                     owner: subscription.owner,
-                     definition: subscription.definition.clone(),
--                    retention_seconds: subscription.retention_seconds as i64,
-+                    retention_seconds: subscription.retention_seconds.map(|v| v as i64),
-                     acl: get_acl_items(subscription.id, false, &users, username_map),
-                     initialized_at: subscription
-                         .initialized_at_epoch
+@@ -35,3 +35,14 @@
+   expected_outputs:
+   - logical_plan
+   - stream_plan
++- name: Preserve the CTE projection type when eliminating a true filter
++  sql: |
++    create table t (c0 int);
++    with q as (
++      select cast(t.c0 > cast(null as int) as int) as c0 from t
++    )
++    select c0 from q where false
++    union all
++    select c0 from q where true;
++  expected_outputs:
++  - batch_plan
 ```
 
-**File**: `src/frontend/src/handler/create_subscription.rs` (modified, +9/-6)
+**File**: `src/frontend/planner_test/tests/testdata/input/logical_scan_predicate_eliminate.yaml` (modified, +8/-0)
 ```diff
-@@ -22,8 +22,8 @@ use super::{HandlerArgs, RwPgResponse};
- use crate::catalog::subscription_catalog::{
-     SubscriptionCatalog, SubscriptionId, SubscriptionState,
- };
--use crate::error::Result;
--use crate::handler::util::reject_internal_table_dependency;
-+use crate::error::{ErrorCode, Result};
-+use crate::handler::util::{convert_interval_to_u64_seconds, reject_internal_table_dependency};
- use crate::scheduler::streaming_manager::CreatingStreamingJobInfo;
- use crate::session::SessionImpl;
- use crate::{Binder, OptimizerContext, OptimizerContextRef};
-@@ -50,12 +50,17 @@ pub fn create_subscription_catalog(
-     )?;
-     reject_internal_table_dependency(dependent_table.as_ref(), "CREATE SUBSCRIPTION")?;
-     let dependent_table_id = dependent_table.id;
-+    let retention = context.with_options().get("retention").ok_or_else(|| {
-+        ErrorCode::InternalError("Subscription retention time not set.".to_owned())
-+    })?;
-+    let retention_seconds = convert_interval_to_u64_seconds(retention)?;
+@@ -12,6 +12,14 @@
+   - logical_plan
+   - batch_plan
  
--    let mut subscription_catalog = SubscriptionCatalog {
-+    let subscription_catalog = SubscriptionCatalog {
-         id: SubscriptionId::placeholder(),
-         name: subscription_name,
-         definition,
--        retention_seconds: 0,
-+        retention_seconds: Some(retention_seconds),
-+        cross_db_downstream_job_id: None,
-         database_id: subscription_database_id,
-         schema_id: subscription_schema_id,
-         dependent_table_id,
-@@ -67,8 +72,6 @@ pub fn create_subscription_catalog(
-         subscription_state: SubscriptionState::Init,
-     };
- 
--    subscription_catalog.set_retention_seconds(context.with_options())?;
--
-     Ok(subscription_catalog)
- }
++- name: Simplify a child filter before removing its true parent
++  sql: |
++    select b from (
++      select b from (values (true), (false)) as v(b) where b and not b
++    ) as s where true;
++  expected_outputs:
++  - optimized_logical_plan_for_stream
++
+ # Since condition will be decomposed, this is something
+ # we could take advantages of.
+ - id: non_trivial_optimizable_case
+```
+
+**File**: `src/frontend/planner_test/tests/testdata/output/common_table_expressions.yaml` (modified, +15/-0)
+```diff
+@@ -86,3 +86,18 @@
+         │ └─StreamTableScan { table: t, columns: [t.v, t.c, t._row_id], stream_scan_type: SnapshotBackfill, stream_key: [t._row_id], pk: [_row_id], dist: UpstreamHashShard(t._row_id) }
+         └─StreamExchange { dist: HashShard(*VALUES*_0.column_0) }
+           └─StreamValues { rows: [['cn':Varchar, 'China':Varchar, 0:Int64], ['us':Varchar, 'United States':Varchar, 1:Int64]] }
++- name: Preserve the CTE projection type when eliminating a true filter
++  sql: |
++    create table t (c0 int);
++    with q as (
++      select cast(t.c0 > cast(null as int) as int) as c0 from t
++    )
++    select c0 from q where false
++    union all
++    select c0 from q where true;
++  batch_plan: |-
++    BatchUnion { all: true }
++    ├─BatchValues { rows: [] }
++    └─BatchExchange { order: [], dist: Single }
++      └─BatchProject { exprs: [(t.c0 > null:Int32)::Int32 as $expr1] }
++        └─BatchScan { table: t, columns: [t.c0], distribution: SomeShard }
+```
+
+**File**: `src/frontend/planner_test/tests/testdata/output/explain_dot_format.yaml` (modified, +37/-37)
+```diff
+@@ -73,7 +73,7 @@
+         1 [ label = "StreamProject\lid: \"180\"\lexprs: [\"Coalesce(t1.b, 0:Int32) as $expr1\",\"Coalesce(t1.b, 0:Int32) as $expr2\",\"Coalesce(t1.b, 0:Int32) as $expr3\",\"Coalesce(t1.b, 0:Int32) as $expr4\",\"Coalesce(t1.b, 0:Int32) as $expr5\",\"Coalesce(t1.b, 0:Int32) as $expr6\",\"Coalesce(t1.b, 0:Int32) as $expr7\",\"Coalesce(t1.b, 0:Int32) as $expr8\",\"Coalesce(t1.b, 0:Int32) as $expr9\",\"Coalesce(t1.b, 0:Int32) as $expr10\",\"Coalesce(t1.b, 0:Int32) as $expr11\",\"Coalesce(t1.b, 0:Int32) as $expr12\",\"Coalesce(t1.b, 0:Int32) as $expr13\",\"Coalesce(t1.b, 0:Int32) as $expr14\",\"Coalesce(t1.b, 0:Int32) as $expr15\",\"Coalesce(t1.b, 0:Int32) as $expr16\",\"Coalesce(t1.b, 0:Int32) as $expr17\",\"Coalesce(t1.b, 0:Int32) as $expr18\",\"t1._row_id\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\",\"t1.b\",\"t1.a\",\"t1.b\"]\l" ]
+         2 [ label = "StreamHashJoin\lid: \"179\"\ltype: \"LeftOuter\"\lpredicate: \"t1.a IS NOT DISTINCT FROM t1.a AND t1.b IS NOT DISTINCT FROM t1.b\"\l" ]
+         3 [ label = "StreamExchange\lid: \"1\"\ldist: \"HashShard(t1.a, t1.b)\"\l" ]
+-        4 [ label = "StreamTableScan\lid: \"12447\"\ltable: \"t1\"\lcolumns: [\"a\",\"b\",\"_row_id\"]\l" ]
++        4 [ label = "StreamTableScan\lid: \"12429\"\ltable: \"t1\"\lcolumns: [\"a\",\"b\",\"_row_id\"]\l" ]
+         5 [ label = "StreamExchange\lid: \"178\"\ldist: \"HashShard(t1.a, t1.b)\"\l" ]
+         6 [ label = "StreamFilter\lid: \"177\"\lpredicate: \"((((((IsNotNull(t1.a) OR IsNotNull(t1.b)) OR (IsNotNull(t1.a) OR IsNotNull(t1.b))) OR ((IsNotNull(t1.b) OR IsNotNull(t1.b)) OR (IsNotNull(t1.a) OR IsNotNull(t1.b)))) OR (((IsNotNull(t1.b) OR IsNotNull(t1.a)) OR (IsNotNull(t1.b) OR IsNotNull(t1.b))) OR ((IsNotNull(t1.a) OR IsNotNull(t1.b)) OR (IsNotNull(t1.b) OR IsNotNull(t1.a))))) OR ((((IsNotNull(t1.b) OR IsNotNull(t1.b)) OR (IsNotNull(t1.a) OR IsNotNull(t1.b))) OR ((IsNotNull(t1.b) OR IsNotNull(t1.a)) OR (IsNotNull(t1.b) OR IsNotNull(t1.b)))) OR (((IsNotNull(t1.a) OR IsNotNull(t1.b)) OR (IsNotNull(t1.b) OR IsNotNull(t1.a))) OR ((IsNotNull(t1.b) OR IsNotNull(t1.b)) OR (IsNotNull(t1.a) OR IsNotNull(t1.b)))))) OR (((((IsNotNull(t1.b) OR IsNotNull(t1.a)) OR (IsNotNull(t1.b) OR IsNotNull(t1.b))) OR ((IsNotNull(t1.a) OR IsNotNull(t1.b)) OR (IsNotNull(t1.b) OR IsNotNull(t1.a)))) OR (((IsNotNull(t1.b) OR IsNotNull(t1.b)) OR (IsNotNull(t1.a) OR IsNotNull(t1.b))) OR ((IsNotNull(t1.b) OR IsNotNull(t1.a)) OR (IsNotNull(t1.b) OR IsNotNull(t1.b))))) OR (((IsNotNull(t1.a) OR IsNotNull(t1.b)) OR (IsNotNull(t1.b) OR IsNotNull(t1.a))) OR (IsNotNull(t1.b) OR IsNotNull(t1.b)))))\"\l" ]
+         7 [ label = "StreamHashJoin\lid: \"176\"\ltype: \"FullOuter\"\lpredicate: \"t1.a IS NOT DISTINCT FROM t1.a AND t1.b IS NOT DISTINCT FROM t1.b\"\l" ]
+@@ -131,162 +131,162 @@
+         59 [ label = "StreamProject\lid: \"4\"\lexprs: [\"t1.a\",\"t1.b\"]\l" ]
+         60 [ label = "StreamHashAgg\lid: \"3\"\lgroup_key: [\"t1.a\",\"t1.b\"]\laggs: [\"count\"]\l" ]
+         61 [ label = "StreamExchange\lid: \"2\"\ldist: \"HashShard(t1.a, t1.b)\"\l" ]
+-        62 [ label = "StreamTableScan\lid: \"12488\"\ltable: \"t1\"\lcolumns: [\"a\",\"b\",\"_row_id\"]\l" ]
++        62 [ label = "StreamTableScan\lid: \"12470\"\ltable: \"t1\"\lcolumns: [\"a\",\"b\",\"_row_id\"]\l" ]
+         63 [ label = "StreamExchange\lid: \"6\"\ldist: \"HashShard(t2.c)\"\l" ]
+-        64 [ label = "StreamTableScan\lid: \"12494\"\ltable: \"t2\"\lcolumns: [\"c\"]\l" ]
++        64 [ label = "StreamTableScan\lid: \"12476\"\ltable: \"t2\"\lcolumns: [\"c\"]\l" ]
+         65 [ label = "StreamProject\lid: \"15\"\lexprs: [\"t1.a\",\"t1.b\",\"t1.b\"]\l" ]
+         66 [ label = "StreamHashJoin\lid: \"14\"\ltype: \"Inner\"\lpredicate: \"t1.a = t2.c\"\l" ]
+         67 [ label = "StreamExchange\lid: \"12\"\ldist: \"HashShard(t1.a)\"\l" ]
+         68 [ label = "StreamProject\lid: \"11\"\lexprs: [\"t1.a\",\"t1.b\"]\l" ]
+         69 [ label = "StreamHashAgg\lid: \"10\"\lgroup_key: [\"t1.a\",\"t1.b\"]\laggs: [\"count\"]\l" ]
+         70 [ label = "StreamExchange\lid: \"9\"\ldist: \"HashShard(t1.a, t1.b)\"\l" ]
+-        71 [ label = "StreamTableScan\lid: \"12503\"\ltable: \"t1\"\lcolumns: [\"a\",\"b\",\"_row_id\"]\l" ]
++        71 [ label = "StreamTableScan\lid: \"12485\"\ltable: \"t1\"\lcolumns: [\"a\",\"b\",\"_row_id\"]\l" ]
+         72 [ label = "StreamExchange\lid: \"13\"\ldist: \"HashShard(t2.c)\"\l" ]
+-        73 [ label = "StreamTableScan\lid: \"12509\"\ltable: \"t2\"\lcolumns: [\"c\"]\l" ]
++        73 [ label = "StreamTableScan\lid: \"12491\"\ltable: \"t2\"\lcolumns: [\"c\"]\l" ]
+    
+```
+
+**File**: `src/frontend/planner_test/tests/testdata/output/logical_scan_predicate_eliminate.yaml` (modified, +8/-0)
+```diff
+@@ -12,6 +12,14 @@
+     └─LogicalFilter { predicate: Not((t1.c1 > 1:Int32)) AND (t1.c1 > 1:Int32) }
+       └─LogicalScan { table: t1, columns: [t1.c1, t1.c2, t1.c3, t1._row_id, t1._rw_timestamp, t1._rw_vnode] }
+   batch_plan: 'BatchValues { rows: [] }'
++- name: Simplify a child filter before removing its true parent
++  sql: |
++    select b from (
++      select b from (values (true), (false)) as v(b) where b and not b
++    ) as s where true;
++  optimized_logical_plan_for_stream: |-
++    LogicalFilter { predicate: false:Boolean }
++    └─LogicalValues { rows: [[true:Boolean], [false:Boolean]], schema: Schema { fields: [*VALUES*_0.column_0:Boolean] } }
+ - id: non_trivial_optimizable_case
+   before:
+   - create_table
+```
+
+**File**: `src/frontend/src/optimizer/logical_optimization.rs` (modified, +1/-1)
+```diff
+@@ -558,7 +558,7 @@ static LOGICAL_FILTER_EXPRESSION_SIMPLIFY: LazyLock<OptimizationStage> = LazyLoc
+     OptimizationStage::new(
+         "Logical Filter Expression Simplify",
+         vec![LogicalFilterExpressionSimplifyRule::create()],
+-        ApplyOrder::TopDown,
++        ApplyOrder::BottomUp,
+     )
+ });
  
 ```
 
-**File**: `src/frontend/src/handler/declare_cursor.rs` (modified, +25/-4)
+**File**: `src/frontend/src/optimizer/plan_node/generic/join.rs` (modified, +14/-2)
 ```diff
-@@ -66,30 +66,51 @@ pub async fn handle_declare_subscription_cursor(
-             Binder::resolve_schema_qualified_name(db_name, &sub_name)?;
-         session.get_subscription_by_name(sub_schema_name, &sub_name)?
-     };
-+    let retention_seconds = match (
-+        subscription.cross_db_downstream_job_id,
-+        subscription.retention_seconds,
-+    ) {
-+        (Some(_), _) => {
-+            return Err(ErrorCode::InvalidInputSyntax(
-+                "internal cross-database subscriptions cannot be used by cursors".to_owned(),
-+            )
-+            .into());
-+        }
-+        (None, Some(retention_seconds)) => retention_seconds,
-+        (None, None) => {
-+            return Err(ErrorCode::InternalError(
-+                "user subscription has no retention time".to_owned(),
-+            )
-+            .into());
+@@ -678,14 +678,26 @@ pub fn push_down_join_condition(
+     ty: JoinType,
+     push_temporal_predicate: bool,
+ ) -> (Condition, Condition) {
+-    push_down_to_inputs(
++    let (left, right) = push_down_to_inputs(
+         on_condition,
+         left_col_num,
+         right_col_num,
+         can_push_left_from_on(ty),
+         can_push_right_from_on(ty),
+         push_temporal_predicate,
+-    )
++    );
++
++    let fold_null_equality = |condition: Condition| {
++        if condition.conjunctions.iter().any(|expr| {
++            expr.as_eq_const()
++                .is_some_and(|(_, constant)| constant.is_null())
++        }) {
++            Condition::false_cond()
++        } else {
++            condition
 +        }
 +    };
-     // Start the first query of cursor, which includes querying the table and querying the subscription's logstore
-     let start_rw_timestamp = match rw_timestamp {
-         risingwave_sqlparser::ast::Since::TimestampMsNum(start_rw_timestamp) => {
--            check_cursor_unix_millis(start_rw_timestamp, subscription.retention_seconds)?;
-+            check_cursor_unix_millis(start_rw_timestamp, retention_seconds)?;
-             Some(convert_unix_millis_to_logstore_u64(start_rw_timestamp))
-         }
-         risingwave_sqlparser::ast::Since::ProcessTime => Some(Epoch::now().0),
-         risingwave_sqlparser::ast::Since::Begin => {
--            let min_unix_millis =
--                Epoch::now().as_unix_millis() - subscription.retention_seconds * 1000;
-+            let min_unix_millis = Epoch::now().as_unix_millis() - retention_seconds * 1000;
-             let subscription_build_millis = subscription.created_at_epoch.unwrap().as_unix_millis();
-             let min_unix_millis = std::cmp::max(min_unix_millis, subscription_build_millis);
-             Some(convert_unix_millis_to_logstore_u64(min_unix_millis))
-         }
-         risingwave_sqlparser::ast::Since::Full => None,
-     };
-+    let subscription_schema_id = subscription.schema_id;
-+    let subscription_name = subscription.name.clone();
-     // Create cursor based on the response
-     if let Err(e) = session
-         .get_cursor_manager()
-         .add_subscription_cursor(
-             cursor_name.real_value(),
-             start_rw_timestamp,
-             subscription.dependent_table_id,
--            subscription,
-+            retention_seconds,
-+            subscription_schema_id,
-+            subscription_name,
-             &handler_args,
-         )
-         .await
-```
-
-**File**: `src/frontend/src/handler/show.rs` (modified, +2/-2)
-```diff
-@@ -442,7 +442,7 @@ struct ShowCreateObjectRow {
- #[fields(style = "Title Case")]
- struct ShowSubscriptionRow {
-     name: ObjectNameField,
--    retention_seconds: i64,
-+    retention_seconds: Option<i64>,
++    (fold_null_equality(left), fold_null_equality(right))
  }
  
- #[derive(Fields)]
-@@ -619,7 +619,7 @@ pub async fn handle_show_object(
-                     .iter_subscription_with_acl(&current_user)
-                     .map(|t| ShowSubscriptionRow {
-                         name: with_schema_name(&schema.name, &t.name),
--                        retention_seconds: t.retention_seconds as i64,
-+                        retention_seconds: t.retention_seconds.map(|v| v as i64),
-                     })
-                     .collect()
-             });
+ /// Try to split and pushdown `predicate` into a join's left/right child.
 ```
 
 ---
 
-### Incident Patch 3: `f17dbbbb` (2026-11-30)
-**Commit Message**: fix(frontend): preserve snapshot scan keys through predicate pull-up (#28068)
+### Incident Patch 2: `e12a8ad2` (2026-12-02)
+**Commit Message**: build: speed up local RisingWave compilation (#28224)
 
-**File**: `ci/scripts/run-backfill-tests.sh` (modified, +2/-0)
+**File**: `Makefile.toml` (modified, +10/-3)
 ```diff
-@@ -335,6 +335,8 @@ test_snapshot_backfill() {
+@@ -497,12 +497,19 @@ fi
  
-   sqllogictest -p 4566 -d dev 'e2e_test/backfill/snapshot_backfill/distinct_on_join_double_insert.slt'
- 
-+  sqllogictest -p 4566 -d dev 'e2e_test/backfill/snapshot_backfill/filtered_union.slt'
+ [[ -z "${RISEDEV_RUSTFLAGS}" ]] || export RUSTFLAGS="${RISEDEV_RUSTFLAGS}"
+ echo + RUSTFLAGS="${RUSTFLAGS:-<not set>}"
+-echo + cargo build -p risedev
+-cargo build -p risedev
 +
-   kill_cluster
++packages=(-p risingwave_cmd_all)
++# RiseDev consumers expect host binaries in target/debug, even for release or sanitizer builds.
++if [[ -n "${USE_SYSTEM_RISINGWAVE}" || "${RISINGWAVE_BUILD_PROFILE}" != dev || -n "${RISEDEV_BUILD_TARGET_DIR}" ]]; then
++  echo + cargo build -p risedev
++  cargo build -p risedev
++else
++  packages+=(-p risedev)
++fi
+ 
+ if [[ -z "${USE_SYSTEM_RISINGWAVE}" ]]; then
+   set -xe
+-  cargo build -p risingwave_cmd_all \
++  cargo build "${packages[@]}" \
+     ${BUILD_HDFS_BACKEND_CMD} \
+     ${BUILD_HUMMOCK_TRACE_CMD} \
+     --profile "${RISINGWAVE_BUILD_PROFILE}" \
+```
+
+**File**: `src/common/src/hash/dispatcher.rs` (modified, +40/-3)
+```diff
+@@ -74,7 +74,9 @@ pub trait HashKeyDispatcher: Sized {
+         if self.data_types().len() <= MAX_GROUP_KEYS_ON_STACK {
+             self.dispatch_by_key_size::<StackNullBitmap>()
+         } else {
+-            self.dispatch_by_key_size::<HeapNullBitmap>()
++            // Keys that need a heap bitmap already exceed the fixed-size key's column limit.
++            // Dispatch directly to avoid instantiating executors for impossible combinations.
++            self.dispatch_impl::<hash::KeySerialized<HeapNullBitmap>>()
+         }
+     }
+ 
+@@ -104,6 +106,7 @@ fn hash_key_size(data_type: &DataType) -> HashKeySize {
  }
  
-```
-
-**File**: `e2e_test/backfill/snapshot_backfill/filtered_union.slt` (added, +162/-0)
-```diff
-@@ -0,0 +1,162 @@
-+# Preserve the physical scan key through predicate pull-up under UNION ALL.
-+statement ok
-+SET RW_IMPLICIT_FLUSH = true;
-+
-+statement ok
-+SET streaming_parallelism = 2;
-+
-+statement ok
-+SET streaming_use_snapshot_backfill = true;
-+
-+statement ok
-+CREATE TABLE union_input (id int PRIMARY KEY, k int, v int);
-+
-+statement ok
-+INSERT INTO union_input VALUES (1, 1, 10), (2, -1, 20), (3, 2, -30);
-+
-+# Storage PK is (v, id), while the logical stream key is id.
-+statement ok
-+CREATE MATERIALIZED VIEW union_ordered AS SELECT * FROM union_input ORDER BY v;
-+
-+statement ok
-+CREATE MATERIALIZED VIEW union_plain AS SELECT * FROM union_input;
-+
-+statement ok
-+SET streaming_use_snapshot_backfill = false;
-+
-+statement ok
-+CREATE MATERIALIZED VIEW union_arrangement AS
-+SELECT id, k FROM union_ordered WHERE k > 0
-+UNION ALL
-+SELECT id, k FROM union_plain;
-+
-+statement ok
-+SET streaming_use_snapshot_backfill = true;
-+
-+statement ok
-+SET BACKGROUND_DDL = true;
-+
-+# k is not a PK column, so this exercises the residual predicate path.
-+# v is hidden in the union output but must remain part of the scan key.
-+statement ok
-+CREATE MATERIALIZED VIEW union_snapshot WITH (backfill_rate_limit = 0) AS
-+SELECT id, k FROM union_ordered WHERE k > 0
-+UNION ALL
-+SELECT id, k FROM union_plain;
-+
-+query T retry 4 backoff 1s
-+SELECT backfill_type FROM rw_catalog.rw_ddl_progress;
-+----
-+SNAPSHOT_BACKFILL
-+
-+# Change both predicate membership and the physical row identity during backfill.
-+statement ok
-+UPDATE union_input SET k = -1, v = 40 WHERE id = 1;
-+
-+statement ok
-+UPDATE union_input SET k = 2, v = -50 WHERE id = 2;
-+
-+statement ok
-+DELETE FROM union_input WHERE id = 3;
-+
-+statement ok
-+INSERT INTO union_input VALUES (4, 3, 60);
-+
-+statement ok
-+ALTER MATERIALIZED VIEW union_snapshot SET backfill_rate_limit = default;
-+
-+statement ok
-+wait;
-+
-+query II rowsort
-+SELECT * FROM union_snapshot;
-+----
-+1 -1
-+2 2
-+2 2
-+4 3
-+4 3
-+
-+query II rowsort
-+SELECT * FROM union_arrangement;
-+----
-+1 -1
-+2 2
-+2 2
-+4 3
-+4 3
-+
-+# The leading physical PK predicate exercises the direct scan-range path.
-+statement ok
-+CREATE MATERIALIZED VIEW union_range WITH (backfill_rate_limit = 0) AS
-+SELECT id, k FROM union_ordered WHERE v > 0
-+UNION ALL
-+SELECT id, k FROM union_plain;
-+
-+query T retry 4 backoff 1s
-+SELECT backfill_type FROM rw_catalog.rw_ddl_progress;
-+----
-+SNAPSHOT_BACKFILL
-+
-+statement ok
-+UPDATE union_input SET v = -40 WHERE id = 1;
-+
-+statement ok
-+UPDATE union_input SET v = 50 WHERE id = 2;
-+
-+statement ok
-+ALTER MATERIALIZED VIEW union_range SET backfill_rate_limit = default;
-+
-+statement ok
-+wait;
-+
-+query II rowsort
-+SELECT * FROM union_range;
-+----
-+1 -1
-+2 2
-+2 2
-+4 3
-+4 3
-+
-+# Verify subsequent streaming updates still use the right row identity.
-+statement ok
-+UPDATE union_input SET k = 5, v = 80 WHERE id = 1;
-+
-+query II rowsort
-+SELECT * FROM union_snapshot;
-+----
-+1 5
-+1 5
-+2 2
-+2 2
-+4 3
-+4 3
-+
-+query II rowsort
-+SELECT * FROM union_range;
-+----
-+1 5
-+1 5
-+2 2
-+2 2
-+4 3
-+4 3
-+
-+statement ok
-+DROP MATERIALIZED VIEW union_range;
-+
-+statement ok
-+DROP MATERIALIZED VIEW union_snapshot;
-+
-+statement ok
-+DROP MATERIALIZED VIEW union_arrangement;
-+
-+statement ok
-+DROP MATERIALIZED VIEW union_plain;
-+
-+statement ok
-+DROP MATERIALIZED VIEW union_ordered;
-+
-+statement ok
-+DROP TABLE union_input;
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/input/snapshot_scan_key.yaml` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
-+# ORDER BY v puts v before the logical stream key id in the storage primary key.
-+- id: setup
-+  sql: |
-+    create table t (id int primary key, k int, v int);
-+    create materialized view ordered_mv as select * from t order by v;
-+    create materialized view plain_mv as select * from t;
-+  expected_outputs: []
-+
-+- name: snapshot backfill preserves expanded key when pulling up a residual predicate
-+  before:
-+    - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = true;
-+    explain (verbose) create materialized view downstream as
-+    select id from ordered_mv where k > 0
-+    union all
-+    select id from plain_mv;
-+  expected_outputs:
-+    - explain_output
-+
-+- name: snapshot backfill preserves expanded key when pushing down a scan range
-+  before:
-+    - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = true;
-+    select id, k from ordered_mv where v > 0
-+    union all
-+    select id, k from plain_mv;
-+  expected_outputs:
-+    - stream_plan
-+
-+- name: arrangement backfill keeps the logical key when pulling up a residual predicate
-+  before:
-+    - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = false;
-+    select id, k from ordered_mv where k > 0
-+    union all
-+    select id, k from plain_mv;
-+  expected_outputs:
-+    - stream_plan
-+
-+- name: arrangement backfill keeps the logical key when pulling up a primary key predicate
-+  before:
-+    - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = false;
-+    select id, k from ordered_mv where v > 0
-+    union all
-+    select id, k from plain_mv;
-+  expected_outputs:
-+    - stream_plan
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/input/vector_search.yaml` (modified, +7/-0)
-```diff
-@@ -62,6 +62,13 @@
-     create table items (id int primary key, unindexed timestamptz, name string, embedding vector(3)) append only;
-     create index vector_index on items using flat (embedding) include (name) with (distance_type = 'inner_product');
-   expected_outputs: []
-+- before:
-+    - create_table_and_index
-+  name: a vector index cannot be consumed by an ordinary streaming scan
-+  sql: |
-+    SELECT * FROM vector_index;
-+  expected_outputs:
-+    - stream_error
- - before:
-     - create_table_and_index
-   sql: |
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/snapshot_scan_key.yaml` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+# This file is automatically generated. See `src/frontend/planner_test/README.md` for more information.
-+- id: setup
-+  sql: |
-+    create table t (id int primary key, k int, v int);
-+    create materialized view ordered_mv as select * from t order by v;
-+    create materialized view plain_mv as select * from t;
-+- name: snapshot backfill preserves expanded key when pulling up a residual predicate
-+  before:
-+  - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = true;
-+    explain (verbose) create materialized view downstream as
-+    select id from ordered_mv where k > 0
-+    union all
-+    select id from plain_mv;
-+  explain_output: |
-+    StreamMaterialize { columns: [id, ordered_mv.id(hidden), ordered_mv.v(hidden), $src(hidden)], stream_key: [ordered_mv.id, ordered_mv.v, $src], pk_columns: [ordered_mv.id, ordered_mv.v, $src], pk_conflict: NoCheck }
-+    └─StreamUnion { all: true }
-+      ├─StreamExchange { dist: HashShard(ordered_mv.id, ordered_mv.v, 0:Int32) }
-+      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.id, ordered_mv.v, 0:Int32] }
-+      │   └─StreamFilter { predicate: (ordered_mv.k > 0:Int32) }
-+      │     └─StreamTableScan { table: ordered_mv, columns: [ordered_mv.id, ordered_mv.v, ordered_mv.k], stream_scan_type: SnapshotBackfill, stream_key: [ordered_mv.id, ordered_mv.v], pk: [v, id], dist: UpstreamHashShard(ordered_mv.id) }
-+      └─StreamExchange { dist: HashShard(plain_mv.id, null:Int32, 1:Int32) }
-+        └─StreamProject { exprs: [plain_mv.id, plain_mv.id, null:Int32, 1:Int32] }
-+          └─StreamTableScan { table: plain_mv, columns: [plain_mv.id], stream_scan_type: SnapshotBackfill, stream_key: [plain_mv.id], pk: [id], dist: UpstreamHashShard(plain_mv.id) }
-+- name: snapshot backfill preserves expanded key when pushing down a scan range
-+  before:
-+  - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = true;
-+    select id, k from ordered_mv where v > 0
-+    union all
-+    select id, k from plain_mv;
-+  stream_plan: |-
-+    StreamMaterialize { columns: [id, k, ordered_mv.id(hidden), ordered_mv.v(hidden), $src(hidden)], stream_key: [ordered_mv.id, ordered_mv.v, $src], pk_columns: [ordered_mv.id, ordered_mv.v, $src], pk_conflict: NoCheck }
-+    └─StreamUnion { all: true }
-+      ├─StreamExchange { dist: HashShard(ordered_mv.id, ordered_mv.v, 0:Int32) }
-+      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.k, ordered_mv.id, ordered_mv.v, 0:Int32] }
-+      │   └─StreamFilter { predicate: (ordered_mv.v > 0:Int32) }
-+      │     └─StreamTableScan { table: ordered_mv, columns: [ordered_mv.id, ordered_mv.k, ordered_mv.v], pk_scan_range: v > Some(Int32(0)), stream_scan_type: SnapshotBackfill, stream_key: [ordered_mv.id, ordered_mv.v], pk: [v, id], dist: UpstreamHashShard(ordered_mv.id) }
-+      └─StreamExchange { dist: HashShard(plain_mv.id, null:Int32, 1:Int32) }
-+        └─StreamProject { exprs: [plain_mv.id, plain_mv.k, plain_mv.id, null:Int32, 1:Int32] }
-+          └─StreamTableScan { table: plain_mv, columns: [plain_mv.id, plain_mv.k], stream_scan_type: SnapshotBackfill, stream_key: [plain_mv.id], pk: [id], dist: UpstreamHashShard(plain_mv.id) }
-+- name: arrangement backfill keeps the logical key when pulling up a residual predicate
-+  before:
-+  - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = false;
-+    select id, k from ordered_mv where k > 0
-+    union all
-+    select id, k from plain_mv;
-+  stream_plan: |-
-+    StreamMaterialize { columns: [id, k, $src(hidden)], stream_key: [id, $src], pk_columns: [id, $src], pk_conflict: NoCheck }
-+    └─StreamUnion { all: true }
-+      ├─StreamExchange { dist: HashShard(ordered_mv.id, 0:Int32) }
-+      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.k, 0:Int32] }
-+      │   └─StreamFilter { predicate: (ordered_mv.k > 0:Int32) }
-+      │     └─StreamTableScan { table: ordered_mv, columns: [ordered_mv.id, ordered_mv.k, ordered_mv.v], stream_scan_type: ArrangementBackfill, stream_key: [ordered_mv.id], pk: [v, id], dist: UpstreamHashShard(ordered_mv.id) }
-+      └─StreamExchange { dist: HashShard(plain_mv.id, 1:Int32) }
-+        └─StreamProject { exprs: [plain_mv.id, plain_mv.k, 1:Int32] }
-+          └─StreamTableScan { table: plain_mv, columns: [plain_mv.id, plain_mv.k], stream_scan_type: ArrangementBackfill, stream_key: [plain_mv.id], pk: [id], dist: UpstreamHashShard(plain_mv.id) }
-+- name: arrangement backfill keeps the logical key when pulling up a primary key predicate
-+  before:
-+  - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = false;
-+    select id, k from ordered_mv where v > 0
-+    union all
-+    select id, k from plain_mv;
-+  stream_plan: |-
-+    StreamMaterialize { columns: [id, k, $src(hidden)], stream_key: [id, $src], pk_columns: [id, $src], pk_conflict: NoCheck }
-+    └─StreamUnion { all: true }
-+      ├─StreamExchange { dist: HashShard(ordered_mv.id, 0:Int32) }
-+      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.k, 0:Int32] }
-+      │   └─Stre
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/vector_search.yaml` (modified, +8/-0)
-```diff
-@@ -142,6 +142,14 @@
-   sql: |
-     create table items (id int primary key, unindexed timestamptz, name string, embedding vector(3)) append only;
-     create index vector_index on items using flat (embedding) include (name) with (distance_type = 'inner_product');
-+- name: a vector index cannot be consumed by an ordinary streaming scan
-+  before:
-+  - create_table_and_index
-+  sql: |
-+    SELECT * FROM vector_index;
-+  stream_error: |-
-+    Not supported: table "vector_index" cannot be read by a streaming scan
-+    HINT: Read from the upstream table or materialized view instead.
- - before:
-   - create_table_and_index
-   sql: |
-```
-
-**File**: `src/frontend/src/catalog/table_catalog.rs` (modified, +10/-0)
-```diff
-@@ -388,6 +388,16 @@ impl TableCatalog {
-         self.table_type == TableType::Internal
-     }
+ const MAX_FIXED_SIZE_KEY_ELEMENTS: usize = 8;
++const _: () = assert!(MAX_FIXED_SIZE_KEY_ELEMENTS <= MAX_GROUP_KEYS_ON_STACK);
  
-+    /// Whether an ordinary streaming table scan can consume this relation.
-+    /// Executor state tables are not exposed as upstream streaming relations, and
-+    /// vector indexes use specialized storage and search operators instead of table scans.
-+    pub fn supports_streaming_scan(&self) -> bool {
-+        matches!(
-+            self.table_type,
-+            TableType::Table | TableType::MaterializedView | TableType::Index
-+        )
-+    }
-+
-     pub fn is_mview(&self) -> bool {
-         self.table_type == TableType::MaterializedView
-     }
-```
-
-**File**: `src/frontend/src/optimizer/plan_node/generic/table_scan.rs` (modified, +70/-8)
-```diff
-@@ -27,7 +27,6 @@ use super::GenericPlanNode;
- use crate::TableCatalog;
- use crate::catalog::ColumnId;
- use crate::catalog::index_catalog::{TableIndex, VectorIndex};
--use crate::catalog::table_catalog::TableType;
- use crate::expr::{Expr, ExprImpl, ExprRewriter, ExprVisitor, FunctionCall, InputRef};
- use crate::optimizer::optimizer_context::OptimizerContextRef;
- use crate::optimizer::property::{FunctionalDependencySet, Order, WatermarkColumns};
-@@ -52,6 +51,7 @@ pub struct TableScan {
-     pub table_indexes: Vec<Arc<TableIndex>>,
-     pub vector_indexes: Vec<Arc<VectorIndex>>,
-     /// Table column indices used as the stream key of this scan operator.
-+    /// `None` means no known key; `Some(vec![])` means at most one row.
-     table_scan_stream_key: Option<Vec<usize>>,
-     /// The pushed down predicates. It refers to column indexes of the table.
-     pub predicate: Condition,
-@@ -282,6 +282,7 @@ impl TableScan {
-         };
+ /// Calculate what kind of hash key should be used given the key data types.
+ ///
+@@ -142,9 +145,9 @@ pub fn calc_hash_key_kind(data_types: &[DataType]) -> HashKeyKind {
  
-         let new_predicate = self.predicate.clone().rewrite_expr(&mut rewriter);
-+        let table_scan_stream_key = Some(index_table_catalog.stream_key());
+ #[cfg(test)]
+ mod tests {
++    use std::any::TypeId;
  
-         Self::new(
-             new_output_col_idx,
-@@ -291,23 +292,29 @@ impl TableScan {
-             self.ctx.clone(),
-             new_predicate,
-             self.as_of.clone(),
-+            table_scan_stream_key,
-         )
-     }
- 
--    /// Create a `LogicalScan` node. Used internally by optimizer.
-+    /// Create a fresh batch scan, retaining keys for logical uniqueness inference.
-+    /// Do not use this to rebuild a scan after stream rewriting; preserve its key instead.
-     #[allow(clippy::too_many_arguments)]
--    pub(crate) fn new(
--        output_col_idx: Vec<usize>, // the column index in the table
-+    pub(crate) fn new_for_batch(
-+        output_col_idx: Vec<usize>,
-         table_catalog: Arc<TableCatalog>,
-         table_indexes: Vec<Arc<TableIndex>>,
-         vector_indexes: Vec<Arc<VectorIndex>>,
-         ctx: OptimizerContextRef,
--        predicate: Condition, // refers to column indexes of the table
-+        predicate: Condition,
-         as_of: Option<AsOf>,
-     ) -> Self {
--        let table_scan_stream_key = (!matches!(table_catalog.table_type, TableType::Internal))
-+        // Internal catalogs do not declare a logical row key: an empty catalog key
-+        // or the distribution columns alone must not imply uniqueness. Vector
-+        // indexes likewise do not expose rows through an ordinary streaming scan.
-+        let table_scan_stream_key = table_catalog
-+            .supports_streaming_scan()
-             .then(|| table_catalog.stream_key());
--        Self::new_inner(
-+        Self::new(
-             output_col_idx,
-             table_catalog,
-             table_indexes,
-@@ -319,7 +326,11 @@ impl TableScan {
-         )
-     }
- 
--    pub(crate) fn new_inner(
-+    /// Create a scan with an explicit stream key in table-column coordinates.
-+    /// Pass `None` for internal-table scans without a known logical stream key.
-+    /// When rebuilding a scan of the same table, preserve its existing key.
-+    #[allow(clippy::too_many_arguments)]
-+    pub(crate) fn new(
-         output_col_idx: Vec<usize>, // the column index in the table
-         table_catalog: Arc<TableCatalog>,
-         table_indexes: Vec<Arc<TableIndex>>,
-@@ -452,3 +463,54 @@ impl TableScan {
-         ColumnDesc::get_id_to_op_idx_mapping(&table_catalog.columns, Some(output_col_idx))
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use risingwave_common::types::DataType;
-+
+-    use super::{HashKeyKind, calc_hash_key_kind};
+-    use crate::types::DataType;
 +    use super::*;
-+    use crate::catalog::table_catalog::TableType;
-+    use crate::optimizer::optimizer_context::OptimizerContext;
-+    use crate::optimizer::plan_node::utils::TableCatalogBuilder;
+ 
+     fn all_data_types() -> Vec<DataType> {
+         vec![
+@@ -184,4 +187,38 @@ mod tests {
+         compare_key_kinds(&[7], HashKeyKind::KeySerialized);
+         compare_key_kinds(&[1, 7], HashKeyKind::KeySerialized);
+     }
 +
-+    #[tokio::test]
-+    async fn test_batch_scan_key_functional_dependency() {
-+        let mut builder = TableCatalogBuilder::default();
-+        builder.add_column(&Field::with_name(DataType::Int32, "v"));
-+        builder.add_column(&Field::with_name(DataType::Int32, "w"));
-+        let mut table = builder.build(vec![], 0);
++    #[test]
++    fn test_dispatch_key_type_at_column_limits() {
++        struct KeyType<'a>(&'a [DataType]);
 +
-+        for (table_type, distribution_key, expected_key) in [
-+            (TableType::Internal, vec![], None),
-+            (TableType::Internal, vec![0], None),
-+            (TableType::MaterializedView, vec![], Some(vec![])),
-+            (TableType::Table, vec![0], Some(vec![0])),
-+            (TableType::Index, vec![0], Some(vec![0])),
-+            (TableType::VectorIndex, vec![0], None),
-+        ] {
-+            table.table_type = table_type;
-+            table.distribution_key = distribution_key;
-+            let scan = TableScan::new_for_batch(
-+                vec![0, 1],
-+                Arc::new(table.clone()),
-+                vec![],
-+                vec![],
-+                OptimizerContext::mock(),
-+                Condition::true_cond(),
-+                None,
-+            );
++        impl HashKeyDispatcher for KeyType<'_> {
++            type Output = TypeId;
 +
-+            assert_eq!(scan.stream_key(), expected_key);
-+            // Only an explicit empty key (e.g. a global aggregate MV) implies at most
-+        
++            fn dispatch_impl<K: HashKey>(self) -> Self::Output {
++                TypeId::of::<K>()
++            }
++
++            fn data_types(&self) -> &[DataType] {
++                self.0
++            }
++        }
++
++        let columns = vec![DataType::Boolean; MAX_GROUP_KEYS_ON_STACK + 1];
++        let key_type = |width| KeyType(&columns[..width]).dispatch();
++
++        assert_eq!(key_type(8), TypeId::of::<hash::Key64<StackNullBitmap>>());
++        assert_eq!(
++            key_type(9),
++            TypeId::of::<hash::KeySerialized<StackNullBitmap>>()
++        );
++        assert_eq!(
++            key_type(MAX_GROUP_KEYS_ON_STACK),
++            TypeId::of::<hash::KeySerialized<StackNullBitmap>>()
++        );
++        assert_eq!(
++            key_type(MAX_GROUP_KEYS_ON_STACK + 1),
++            TypeId::of::<hash::KeySerialized<HeapNullBitmap>>()
++        );
++    }
+ }
+```
+
+**File**: `src/storage/src/hummock/sstable/builder.rs` (modified, +2/-3)
+```diff
+@@ -691,9 +691,8 @@ impl<W: SstableWriter, F: FilterBuilder> SstableBuilder<W, F> {
+             }
+         }
+ 
+-        let writer_output = self
+-            .writer
+-            .finish(meta)
++        // Boxed so that the writer's finish future does not inflate the builder future.
++        let writer_output = Box::pin(self.writer.finish(meta))
+             .instrument_await("sstable_writer_finish".verbose())
+             .await?;
+         // The timestamp is only used during full GC.
+```
+
+**File**: `src/storage/src/hummock/sstable/writer.rs` (modified, +86/-46)
+```diff
+@@ -12,11 +12,14 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++use std::future::{Future, ready};
+ use std::sync::Arc;
+ 
+ use bytes::Bytes;
+ use fail::fail_point;
+ use foyer::HybridCacheProperties;
++use futures::TryFutureExt;
++use futures::future::Either;
+ use risingwave_hummock_sdk::HummockSstableObjectId;
+ use risingwave_object_store::object::ObjectStreamingUploader;
+ use tokio::task::JoinHandle;
+@@ -31,17 +34,24 @@ use crate::hummock::{
+ };
+ 
+ /// A consumer of SST data.
+-#[async_trait::async_trait]
+ pub trait SstableWriter: Send {
+     type Output;
+ 
+     /// Write an SST block to the writer.
+-    async fn write_block(&mut self, block: &[u8], meta: &BlockMeta) -> HummockResult<()>;
++    fn write_block(
++        &mut self,
++        block: &[u8],
++        meta: &BlockMeta,
++    ) -> impl Future<Output = HummockResult<()>> + Send;
+ 
+-    async fn write_block_bytes(&mut self, block: Bytes, meta: &BlockMeta) -> HummockResult<()>;
++    fn write_block_bytes(
++        &mut self,
++        block: Bytes,
++        meta: &BlockMeta,
++    ) -> impl Future<Output = HummockResult<()>> + Send;
+ 
+     /// Finish writing the SST.
+-    async fn finish(self, meta: SstableMeta) -> HummockResult<Self::Output>;
++    fn finish(self, meta: SstableMeta) -> impl Future<Output = HummockResult<Self::Output>> + Send;
+ 
+     /// Get the length of data that has already been written.
+     fn data_len(&self) -> usize;
+@@ -66,18 +76,25 @@ impl From<&SstableBuilderOptions> for InMemWriter {
+     }
+ }
+ 
+-#[async_trait::async_trait]
+ impl SstableWriter for InMemWriter {
+     type Output = (Bytes, SstableMeta);
+ 
+-    async fn write_block(&mut self, block: &[u8], _meta: &BlockMeta) -> HummockResult<()> {
++    fn write_block(
++        &mut self,
++        block: &[u8],
++        _meta: &BlockMeta,
++    ) -> impl Future<Output = HummockResult<()>> + Send {
+         self.buf.extend_from_slice(block);
+-        Ok(())
++        ready(Ok(()))
+     }
+ 
+-    async fn write_block_bytes(&mut self, block: Bytes, _meta: &BlockMeta) -> HummockResult<()> {
++    fn write_block_bytes(
++        &mut self,
++        block: Bytes,
++        _meta: &BlockMeta,
++    ) -> impl Future<Output = HummockResult<()>> + Send {
+         self.buf.extend_from_slice(&block);
+-        Ok(())
++        ready(Ok(()))
+     }
+ 
+     async fn finish(mut self, meta: SstableMeta) -> HummockResult<Self::Output> {
+@@ -170,30 +187,45 @@ impl BatchUploadWriter {
+             tracker: options.tracker,
+         }
+     }
++
++    fn cache_block(&mut self, block: Bytes, meta: &BlockMeta) -> HummockResult<()> {
++        self.block_info
++            .push(Block::decode(block, meta.uncompressed_size as usize)?);
++        Ok(())
++    }
+ }
+ 
+-#[async_trait::async_trait]
++// Block writes only buffer data, so they return ready futures. An `async` body would capture
++// `&mut self`, and rustc would have to prove `SstableStore: Sync` again for every such future.
+ impl SstableWriter for BatchUploadWriter {
+     type Output = JoinHandle<HummockResult<()>>;
+ 
+-    async fn write_block(&mut self, block: &[u8], meta: &BlockMeta) -> HummockResult<()> {
++    fn write_block(
++        &mut self,
++        block: &[u8],
++        meta: &BlockMeta,
++    ) -> impl Future<Output = HummockResult<()>> + Send {
+         self.buf.extend_from_slice(block);
+-        if let CachePolicy::Fill(_) = self.policy {
+-            self.block_info.push(Block::decode(
+-                Bytes::from(block.to_vec()),
+-                meta.uncompressed_size as usize,
+-            )?);
+-        }
+-        Ok(())
++        let result = if let CachePolicy::Fill(_) = self.policy {
++            self.cache_block(Bytes::from(block.to_vec()), meta)
++        } else {
++            Ok(())
++        };
++        ready(result)
+     }
+ 
+-    async fn write_block_bytes(&mut self, block: Bytes, meta: &BlockMeta) -> HummockResult<()> {
++    fn write_block_bytes(
++        &mut self,
++        block: Bytes,
++        meta: &BlockMeta,
++    ) -> impl Future<Output = HummockResult<()>> + Send {
+         self.buf.extend_from_slice(&block);
+-        if let CachePolicy::Fill(_) = self.policy {
+-            self.block_info
+-                .push(Block::decode(block, meta.uncompressed_size as usize)?);
+-        }
+-        Ok(())
++        let result = if let CachePolicy::Fill(_) = self.policy {
++            self.cache_block(block, meta)
++        } else {
++            Ok(())
++        };
++        ready(result)
+     }
+ 
+     async fn finish(mut self, meta: SstableMeta) -> HummockResult<Self::Output> {
+@@ -275,35 +307,43 @@ impl StreamingUploadWriter {
+             tracker: options.tracker,
+         }
+     }
++
++    /// Returns the upload future directly instead of wrapping it in an `async` body, so the
++    /// future only borrows the uploader and does not capture `&mut self`. The upload future is
++    /// boxed so that it does not inflate the futures of the SST builders that await it.
++    fn upload_block(
++     
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #28204** (2026-12-01): chore: bump main branch version to 3.3.0-alpha (@risingwave-ci)
-- **PR #28189** (closed): chore(deps): Bump zstd from 0.13.3 to 0.14.4 (@dependabot[bot])
-- **PR #28186** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
-- **PR #28185** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
-- **PR #28181** (2026-11-26): chore(deps): Bump axum-server from 0.8.0 to 0.9.2 (@dependabot[bot])
-- **PR #28180** (closed): chore(deps): Bump jiff from 0.2.35 to 0.2.43 (@dependabot[bot])
+- **PR #28250** (2026-12-03): fix(cdc): backport SQL Server CDC LSN mapping lock fix (@zwang28)
+- **PR #28249** (closed): fix(cdc): defer engine shutdown until source tasks finish starting (@zwang28)
+- **PR #28244** (closed): fix(cdc): backport engine startup cancellation when the reader is dropped (@zwang28)
+- **PR #28241** (2026-12-03): fix(cdc): backport Debezium task management timeout default (@zwang28)
+- **PR #28240** (closed): fix(cdc): force-close SQL Server JDBC before streaming starts (@zwang28)
+- **PR #28238** (2026-12-03): fix(cdc): stop embedded tasks under backpressure (@zwang28)
 
 ---
 
@@ -2393,73 +1612,66 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pgwire): reject malformed frontend requests without panicking
+## X. optimizer): simplify filter predicates before eliminating the filter
 
 **RULE**:
-When implementing operations in `src/utils/pgwire/src/pg_message.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e_test/batch/basic/cte.slt.part`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2eb7dc3c`: pgwire): reject malformed frontend requests without panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b17b5b29`: optimizer): simplify filter predicates before eliminating the filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/utils/pgwire/src/pg_message.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/batch/basic/cte.slt.part`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Maximum startup packet size excluding the length word, matching PostgreSQL.
-const MAX_STARTUP_PACKET_LENGTH: i32 = 10000;
 
-        if buf.remaining() != 8 {
-        let kind = buf.try_get_u8()?;
-        ensure_empty(&buf)?;
-        let len = read_count(&mut buf, 2)?;
-        let param_format_codes = (0..len)
-            .map(|_| buf.try_get_i16())
-            .collect::<std::result::Result<Vec<_>, _>>()?;
-        let len = read_count(&mut buf, 4)?;
-                let val_len = buf.try_get_i32()?;
-                    Ok(None)
-                    let val_len = usize::try_from(val_len).map_err(|_| {
-                        Error::new(ErrorKind::InvalidInput, "invalid parameter length")
-                    })?;
-                    if val_len > buf.remaining() {
-                        return Err(Error::new(
-                            ErrorKind::InvalidInput,
-                            "parameter length exceeds remaining payload",
-                        ));
-                    }
-                    Ok(Some(buf.copy_to_bytes(val_len)))
-            .collect::<Result<Vec<_>>>()?;
-        let len = read_count(&mut buf, 2)?;
-        let result_format_codes = (0..len)
-            .map(
+statement ok
+create table t (c0 int);
+
+query I
+with q as (select (c0 > null::int)::int as c0 from t)
+select c0 from q where false
+union all
+select c0 from q where true;
+----
+
+statement ok
+insert into t values (1);
+
+query IT
+with q as (select (c0 > null::int)::int as c0 from t)
+select c0, pg_typeof(c0) from (
+    select c0 from q where false
+    union all
+    select c0 from q where true
+) u;
+----
+NULL integer
+
+query BT
+with q as (select c0 > null::int as c0 from t)
+select c0, pg_typeof(c0) from (
+    select c0 from q where false
+    union all
+    select c0 from q where true
+) u;
+----
+NULL boolean
+
+statement ok
+drop table t;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if buf.remaining() < 8 {
-        let kind = buf.get_u8();
-        let len = buf.get_i16();
-        let param_format_codes = (0..len).map(|_| buf.get_i16()).collect();
-        let len = buf.get_i16();
-                let val_len = buf.get_i32();
-                    None
-                    Some(buf.copy_to_bytes(val_len as usize))
-            .collect();
-        let len = buf.get_i16();
-        let result_format_codes = (0..len).map(|_| buf.get_i16()).collect();
-        let max_rows = buf.get_i32();
-        let nparams = buf.get_i16();
-        let type_ids: Vec<i32> = (0..nparams).map(|_| buf.get_i32()).collect();
-        let kind = buf.get_u8();
-    pub payload_len: i32,
-        let payload_len = len - 4
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2eb7dc3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b17b5b29` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T13:07:57.365Z",
+  "last_updated": "2026-12-03T13:18:26.286Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29725,
+  "total_items": 29730,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229144,8 +229144,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "d4ef4ca7",
-      "content_hash": "bcc1d1b3cbf9bb7481d1056db4726614e3d8829916a964b922b2c2bb86ce273e",
+      "source_version": "b17b5b29",
+      "content_hash": "1a73ba516c6589c94904fa254cfeced26caca669c34ca29dfec5ce0a59ee021a",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -229213,6 +229213,11 @@
           "number": 11808,
           "title": "stop reporting successful NATS JetStream acks as failures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12006,
+          "title": "simplify filter predicates before eliminating the filter",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229220,7 +229225,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T16:35:33.896Z",
+      "verified_at": "2026-12-03T13:17:46.583Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229262,10 +229267,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-technical-construction-intelligence-risingwavelabs-ris.md",
       "title": "Technical Construction Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "32611bb1",
-      "content_hash": "36fa253f083be7a98ba5f7cafb80641a5c61de06a1cda8b231a0b81bae6599c1",
+      "source_version": "b17b5b29",
+      "content_hash": "7d9c1e6860bd0dbb561dd93bc705dc87af15590aad3791d382b234e1e2babcd4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T06:26:13.265Z"
+      "persisted_at": "2026-12-03T13:17:47.399Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave",
@@ -229274,10 +229279,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "d4ef4ca7",
-      "content_hash": "5e06a14e2862a5fbd93f16006a818b8ec142918e535cad482708725a5d3fa506",
+      "source_version": "b17b5b29",
+      "content_hash": "d3fa64bf81d1de6687c04db8a1f13bebca1cded026d30302bda729138bf7e9d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:35:34.856Z"
+      "persisted_at": "2026-12-03T13:17:47.633Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -229323,9 +229328,9 @@
       "title": "Technical Construction Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "158571b4c008ec1959d3134843b76f3391bb91d8f58bfe2206c86e3e965d1cbb",
+      "content_hash": "9bd1fd3393be3f8cd49c90deca24731cbd7a58b4721a877d7b1162de39cb8488",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T06:26:18.881Z"
+      "persisted_at": "2026-12-03T13:18:26.020Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave-lear",
@@ -229335,9 +229340,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs-risingwave-learnings",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2899d0651b15a9a94a347d41d4f5f0aac68d827e3af79e6a203c23b875e64ca",
+      "content_hash": "06c32d75658e932219263d9f95e6cea2199f4e046906210ab8e386a295e2f6bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:35:39.810Z"
+      "persisted_at": "2026-12-03T13:18:26.286Z"
     },
     "learn-github-zvec-ai-zvec-grep": {
       "learning_id": "learn-github-zvec-ai-zvec-grep",
@@ -240388,8 +240393,8 @@
       "slug": "facebook-folly",
       "platform": "github",
       "source_url": "https://github.com/facebook/folly",
-      "source_version": "907fc05d",
-      "content_hash": "826a81b1cdd6cc96b51cb08452924a8e3a71e184e376e49f39e62c0869b2706a",
+      "source_version": "370337a8",
+      "content_hash": "c2c4280560cbb903f28a4b4678e72035bdd8279128b22a1b1186c04b1d10ee42",
       "dossier_path": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "promoted_rules": [
@@ -240452,6 +240457,11 @@
           "number": 11755,
           "title": "Match bionic's free_aligned_sized declaration on Android",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12005,
+          "title": "GILAwareManualExecutor crashes when drive() waits on a thread that does not hold",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240459,7 +240469,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T10:18:17.409Z",
+      "verified_at": "2026-12-03T13:17:35.452Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240501,10 +240511,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "repository": "meta/folly",
-      "source_version": "681c93b4",
-      "content_hash": "6cdc5bfcca6ffdddd30e774653e4d9d9eeed9a32b8ecb0307b9d4b4c038b8dd4",
+      "source_version": "370337a8",
+      "content_hash": "3f1db5445021dec0e5bbb871b53bc51362b21c8f88311cfae61da5ad6160944b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T00:25:16.549Z"
+      "persisted_at": "2026-12-03T13:17:36.308Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meta-folly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-folly",
@@ -240513,10 +240523,10 @@
       "relative_path": "08_VERIFICATION/facebook-folly-verification-protocol-empirical-defect-shield-for-meta-folly.md",
       "title": "Verification Protocol: Empirical Defect Shield for meta/folly",
       "repository": "meta/folly",
-      "source_version": "907fc05d",
-      "content_hash": "f1b9245628a2a11c5b21e89fa3209feae9bb0744c2db03ea4c6f4891bc2fac3a",
+      "source_version": "370337a8",
+      "content_hash": "f3af4ffaa66f5d989f6db0e19c4c457662ed554175e7647cf66745b731bd75e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:18:19.006Z"
+      "persisted_at": "2026-12-03T13:17:36.538Z"
     },
     "learn-github-gkd-kit-gkd": {
       "learning_id": "learn-github-gkd-kit-gkd",
@@ -240767,9 +240777,9 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "d635327233768431caa12df39e9dc5b1c23a811dd198209aa8e736045d21eef6",
+      "content_hash": "4aafa1a32f1edcb58f09d416dd6ba4b30596172809b15923714a9259977e655a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T00:25:31.072Z"
+      "persisted_at": "2026-12-03T13:17:51.871Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-folly-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-folly-learnings",
@@ -240779,9 +240789,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for facebook-folly-learnings",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "d354db28bf26f970c4a34010da69100ff800cb1a6bb508e87423128c8b60bc8c",
+      "content_hash": "bbc0b748c39c6f7d03786187fa459d4ab95a1f972b6ac1e31b948446987a7cd9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:20:29.264Z"
+      "persisted_at": "2026-12-03T13:17:52.106Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin",
@@ -321914,8 +321924,8 @@
       "slug": "infracost-infracost",
       "platform": "github",
       "source_url": "https://github.com/infracost/infracost",
-      "source_version": "810220b6",
-      "content_hash": "9c3dd4355972ae38f75d3e2cd78c492eb3ee9289254a5ace764594f38884311c",
+      "source_version": "05ef0994",
+      "content_hash": "76184258cac1515f066e1a4bbb3c763078fa53742e667f23a2e5704ee6908742",
       "dossier_path": "07_PROJECT_LEARNING/infracost-infracost-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infracost-infracost-learnings.md",
       "promoted_rules": [
@@ -321945,7 +321955,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T17:58:34.113Z",
+      "verified_at": "2026-12-03T13:17:41.823Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321987,10 +321997,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-infracost-infracost-content-information-intelligence-infracost-infracost-core-in.md",
       "title": "Content & Information Intelligence: infracost/infracost Core Invariants",
       "repository": "infracost/infracost",
-      "source_version": "810220b6",
-      "content_hash": "94e1333986ebff88fe74ed1ba3d67e3a5059b8f9a71d3a61f2ad61ef912ecb81",
+      "source_version": "05ef0994",
+      "content_hash": "9db9fdaba03e0ab0dbc719bb4ad2fd4d3aa556e5b5394d728c94cc7070c9401d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T17:58:35.132Z"
+      "persisted_at": "2026-12-03T13:17:42.420Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infracost-infracost": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infracost-infracost",
@@ -322100,9 +322110,9 @@
       "title": "Content & Information Intelligence: infracost-infracost-learnings Core Invariants",
       "repository": "infracost-infracost-learnings",
       "source_version": "HEAD",
-      "content_hash": "6eb61bd89f57a905b4b5d4f28e5e59de73ab2df3c7741d13336a73800fa081de",
+      "content_hash": "fd3f7be59c8164bf940a46b7cb1f2bac8c8f85ccfd38b688cc4b35f30b7b91d3",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T17:58:39.456Z"
+      "persisted_at": "2026-12-03T13:18:24.871Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infracost-infracost-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infracost-infracost-learnings",
@@ -411243,6 +411253,70 @@
       "content_hash": "dae5e3ce6709062fa228372f34ee6c4357044496aa8e5ad094652bb0631b7036",
       "domain_letter": "E",
       "persisted_at": "2026-12-03T13:07:27.436Z"
+    },
+    "rule-12005": {
+      "learning_id": "rule-12005",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12005,
+      "title": "GILAwareManualExecutor crashes when drive() waits on a thread that does not hold",
+      "source_url": "https://github.com/facebook/folly",
+      "source_version": "370337a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T13:17:35.452Z"
+    },
+    "candidate_directive-gilawaremanualexecutor-crashes-when-drive-waits-on-a-thread-that-does-not-hold": {
+      "item_id": "candidate_directive-gilawaremanualexecutor-crashes-when-drive-waits-on-a-thread-that-does-not-hold",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y1Z0-gilawaremanualexecutor-crashes-when-drive-waits-on-a-thread-that-does-not-hold.md",
+      "title": "GILAwareManualExecutor crashes when drive() waits on a thread that does not hold",
+      "repository": "facebook-folly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0f36435d1b096933cd2c7b423b0a3fcec504f2167c1781dc20c2a0e774c33948",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T13:17:51.616Z"
+    },
+    "rule-12006": {
+      "learning_id": "rule-12006",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12006,
+      "title": "simplify filter predicates before eliminating the filter",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "b17b5b29",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T13:17:46.583Z"
+    },
+    "candidate_directive-simplify-filter-predicates-before-eliminating-the-filter": {
+      "item_id": "candidate_directive-simplify-filter-predicates-before-eliminating-the-filter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XYJ8-simplify-filter-predicates-before-eliminating-the-filter.md",
+      "title": "simplify filter predicates before eliminating the filter",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "b17b5b29",
+      "content_hash": "d1aa6d4295bb1cdd6085f85f7c66b78e2e4e41b339a3f53bcf4855f7cca3dc8f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T13:17:47.157Z"
+    },
+    "candidate_directive-optimizer-simplify-filter-predicates-before-eliminating-the-filter": {
+      "item_id": "candidate_directive-optimizer-simplify-filter-predicates-before-eliminating-the-filter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YSB2-optimizer-simplify-filter-predicates-before-eliminating-the-filter.md",
+      "title": "optimizer): simplify filter predicates before eliminating the filter",
+      "repository": "risingwavelabs-risingwave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "259f1849b7616c0f5c81988b7214c2c19850996efe64a0858454a4b2b95ec0c6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T13:18:25.743Z"
     }
   },
   "ai-builder-brain": {
