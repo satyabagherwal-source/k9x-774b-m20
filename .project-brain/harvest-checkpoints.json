@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T04:05:51.520Z",
+  "last_updated": "2026-12-03T04:15:26.551Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9261,14 +9261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubearmor-kubearmor",
-      "content_hash": "14a249e5bbb1be25de3cb4bd1ab5877f41bee27c877fd459722f099a48ba0604",
-      "verified_at": "2026-11-28T02:31:04.125Z",
+      "content_hash": "14b918115d960c67b7435859ea3d5f04383054a892555747346712faab6b6a8b",
+      "verified_at": "2026-12-03T04:15:26.550Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T02:31:04.125Z"
+      "last_updated": "2026-12-03T04:15:26.550Z"
     },
     "callstack/agent-device": {
       "repository": "callstack/agent-device",

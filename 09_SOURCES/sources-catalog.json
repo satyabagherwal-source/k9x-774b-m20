@@ -6093,10 +6093,10 @@
     "repository": "kubearmor/KubeArmor",
     "platform": "github",
     "sourceUrl": "https://github.com/kubearmor/KubeArmor",
-    "sourceVersion": "e0318232",
+    "sourceVersion": "0745763c",
     "license": "Apache-2.0",
-    "contentHash": "14a249e5bbb1be25de3cb4bd1ab5877f41bee27c877fd459722f099a48ba0604",
-    "lastHarvestedAt": "2026-11-28T02:31:04.115Z",
+    "contentHash": "14b918115d960c67b7435859ea3d5f04383054a892555747346712faab6b6a8b",
+    "lastHarvestedAt": "2026-12-03T04:15:26.486Z",
     "learningId": "learn-github-kubearmor-kubearmor"
   },
   "callstack-agent-device": {

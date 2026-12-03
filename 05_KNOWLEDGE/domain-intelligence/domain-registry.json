@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T04:06:05.417Z",
+  "last_updated": "2026-12-03T04:15:39.792Z",
   "total_records": 3201,
   "domains": {
     "A": {
@@ -9934,8 +9934,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "35b37db8d20aaefa02f66041856a72e7d817ff005454ea952f779b8081cbf6f2",
-      "created_at": "2026-12-03T02:18:48.088Z"
+      "content_hash": "bb2cc448d3d9c71acc5693f9914b86c38bc2905caa7f05d6843e463e90588d49",
+      "created_at": "2026-12-03T04:15:39.792Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12592,8 +12592,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "77db639520b4b13b34ebc9ad1872ad56d19149227882adb14023ddf496a3979d",
-      "created_at": "2026-12-03T04:06:05.417Z"
+      "content_hash": "78fe8ef76b8b40e7654ec786f80dfb6ad4808c11fde282c1bbc41aa283ae3319",
+      "created_at": "2026-12-03T04:15:38.747Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -33668,8 +33668,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor/KubeArmor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-deployment-operations-intelligence-kubearmor-kubearmor-core-.md",
       "repository": "kubearmor/KubeArmor",
-      "content_hash": "d1bbda2ca6b83be1456519bb1a5a7494bbabfbe837fe38d952583b95075bb894",
-      "created_at": "2026-11-28T02:31:04.412Z"
+      "content_hash": "8f51b10cf08a5734c88d46f4d28c2a6e172933fbb6ea0ab8ab5d3b9f230614f7",
+      "created_at": "2026-12-03T04:15:27.060Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants",
@@ -33677,8 +33677,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor-kubearmor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-learnings-deployment-operations-intelligence-kubearmor-kubea.md",
       "repository": "kubearmor-kubearmor-learnings",
-      "content_hash": "7455e2aa645f3abe22cca174b85fea8fe06cfe4aad11d162c1f01719f1e4b45d",
-      "created_at": "2026-11-28T02:31:43.674Z"
+      "content_hash": "a5c80f5c78ffc40c38faf7224aeb088cfbd5f9703856bee771ab8f6500ffc62a",
+      "created_at": "2026-12-03T04:15:37.284Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv",

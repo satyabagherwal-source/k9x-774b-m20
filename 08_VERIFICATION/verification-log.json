@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-6YQE",
-    "timestamp": "2026-12-01T14:45:25.718Z",
-    "repository": "HemmingwayAI/Hemmingway-1",
-    "learningId": "learn-huggingface-altworld-hemmingway-1",
-    "contentHash": "38936e984f975e5ff1c60469a6b6fbe67864b1baf8baffe13300af7112636bf2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-78GL",
     "timestamp": "2026-12-01T14:45:38.325Z",
     "repository": "trufflesecurity/trufflehog",
@@ -7492,6 +7477,21 @@
     "contentHash": "0dc8fc8d1e1fdacda0e9fb1b3e82c3ba91d1e4b04bc0b51c3d8fbf3b83aa18eb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-KHZL",
+    "timestamp": "2026-12-03T04:15:26.481Z",
+    "repository": "kubearmor/KubeArmor",
+    "learningId": "learn-github-kubearmor-kubearmor",
+    "contentHash": "14b918115d960c67b7435859ea3d5f04383054a892555747346712faab6b6a8b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

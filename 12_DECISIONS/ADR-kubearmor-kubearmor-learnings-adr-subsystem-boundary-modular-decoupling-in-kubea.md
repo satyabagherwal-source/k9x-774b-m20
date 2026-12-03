@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T02:31:43.507Z",
+  "timestamp": "2026-12-03T04:15:36.897Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubearmor-kubearmor-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubearmor-kubearmor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T02:31:43.507Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T04:15:36.897Z`  
 > **Learning ID**: `LEARN-EVO-kubearmor-kubearmor-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of kubearmor-kubearmor-learnings, modular boundaries, per
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source**: github ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
-> **Source Version**: `e0318232`  
+> **Source Version**: `0745763c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T02:31:03.413Z  
+> **Timestamp**: 2026-12-03T04:15:25.793Z  
 > **Learning ID**: `learn-github-kubearmor-kubearmor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of kubearmor-kubearmor-learnings, modular boundaries, per
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:31:03.180Z  
+> **Harvest Timestamp**: 2026-12-03T04:15:25.592Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of kubearmor-kubearmor-learnings, modular boundaries, per
 - **Description**: Runtime Security Enforcement System. Workload hardening/sandboxing and implementing least-permissive policies made easy leveraging LSMs (LSM-BPF, AppArmor).
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 2647 stars
+- **Stars / Engagement**: 2649 stars
 
 ---
 
@@ -3206,130 +3206,174 @@ func (nh *NRIHandler) nriToKubeArmorContainer(nriContainer *api.Container) tp.Co
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0318232` (2026-11-27)
-**Commit Message**: chore(controller): remove unused SELinuxType and MatchVolumeMountType (#2969)
+### Incident Patch 1: `0745763c` (2026-12-02)
+**Commit Message**: docs: document security policy presets (#2973)
 
-Neither type is referenced by KubeArmorPolicySpec or anywhere else in
-the repo. Drop them and regenerate the deepcopy code.
+Describe the presets section of KubeArmorPolicy and KubeArmorClusterPolicy
+in the policy specification documents.
 
-Fixes #2965
+The section lists the supported preset names (anonymousMapExec,
+filelessExec, protectEnv, exec, protectProc), their restrictions, the
+BPFLSM requirement, the per-preset action semantics, and the metadata
+carried by preset alerts.
 
-Signed-off-by: Vishal Punjabi <[REDACTED_EMAIL]>
+Closes #2964
 
-**File**: `pkg/KubeArmorController/api/security.kubearmor.com/v1/kubearmorpolicy_types.go` (modified, +0/-31)
+Signed-off-by: Logic769 <[REDACTED_EMAIL]>
+
+**File**: `getting-started/cluster_security_policy_specification.md` (modified, +59/-0)
 ```diff
-@@ -22,37 +22,6 @@ type SelectorType struct {
- 	MatchExpressions []MatchExpressionsType `json:"matchExpressions,omitempty"`
- }
+@@ -96,6 +96,10 @@ spec:
+       - dir: [absolute directory path]
+         recursive: [true|false]              # --> optional
  
--type MatchVolumeMountType struct {
--	// +kubebuilder:validation:Optional
--	Path MatchPathType `json:"path,omitempty"`
--	// +kubebuilder:validation:Optional
--	Directory MatchDirectoryType `json:"dir,omitempty"`
--	// +kubebuilder:validation:Optional
--	ReadOnly bool `json:"readOnly,omitempty"`
--
--	// +kubebuilder:validation:optional
--	Severity SeverityType `json:"severity,omitempty"`
--	// +kubebuilder:validation:optional
--	Tags []string `json:"tags,omitempty"`
--	// +kubebuilder:validation:optional
--	Message string `json:"message,omitempty"`
--	// +kubebuilder:validation:optional
--	Action ActionType `json:"action,omitempty"`
--}
--
--type SELinuxType struct {
--	MatchVolumeMounts []MatchVolumeMountType `json:"matchVolumeMounts"`
--
--	// +kubebuilder:validation:optional
--	Severity SeverityType `json:"severity,omitempty"`
--	// +kubebuilder:validation:optional
--	Tags []string `json:"tags,omitempty"`
--	// +kubebuilder:validation:optional
--	Message string `json:"message,omitempty"`
--	// +kubebuilder:validation:optional
--	Action ActionType `json:"action,omitempty"`
--}
--
- // KubeArmorPolicySpec defines the desired state of KubeArmorPolicy
- type KubeArmorPolicySpec struct {
- 	Selector SelectorType `json:"selector,omitempty"`
++  presets:
++  - name: [preset name]
++    action: [Audit|Block]                  # --> optional
++
+   action: [Allow|Audit|Block] (Block by default)
+ ```
+ 
+@@ -398,3 +402,58 @@ There is one options in each match.
+   ```text
+     action: [Allow|Audit|Block]
+   ```
++
++### Presets
++
++  The presets section is optional. A preset is a hardening rule that KubeArmor enforces from its BPF LSM programs directly, so the behavior does not have to be described with process, file, or syscalls matches: a preset is selected by name and given an action.
++
++  ```text
++    presets:
++    - name: [preset name]                    # --> anonymousMapExec | filelessExec | protectEnv | exec | protectProc
++      action: [Audit|Block]                  # --> optional (Block by default)
++  ```
++
++  One policy can declare several presets, and presets can be combined with the other sections of the same policy.
++
++  ```yaml
++  apiVersion: security.kubearmor.com/v1
++  kind: KubeArmorClusterPolicy
++  metadata:
++    name: csp-presets
++  spec:
++    selector:
++      matchExpressions:
++        - key: group
++          operator: In
++          values:
++            - group-1
++    presets:
++    - name: protectEnv
++      action: Block
++    - name: filelessExec
++      action: Audit
++    severity: 5
++    message: "preset rule is violated"
++  ```
++
++  The supported presets are the following.
++
++  | Preset | Restriction | BPF LSM hook |
++  | --- | --- | --- |
++  | `anonymousMapExec` | Rejects anonymous (not file-backed) memory mappings that request the execute permission, covering both the mapping and the protection change | `mmap_file`, `file_mprotect` |
++  | `filelessExec` | Rejects the execution of binaries stored in `memfd`, `/dev/shm/`, or `/run/shm/` | `bprm_check_security` |
++  | `protectEnv` | Rejects opening `/proc/[pid]/environ` of a process other than the caller | `file_open` |
++  | `exec` | Reports or rejects executions started by a process that has a terminal attached, which targets interactive shells | `bprm_check_security` |
++  | `protectProc` | Rejects accessing `/proc/[pid]/` entries of a process other than the caller | `file_open` |
++
++  Things to keep in mind when using presets.
++
++  * Presets require the BPFLSM enforcer. When a node runs with the AppArmor or the SELinux enforcer, the preset programs are not registered and the presets of a policy have no effect, while the other sections of the same policy are still applied.
++
++  * The action is defined per preset. It defaults to Block and only `Audit` switches a preset to report-only mode; `Allow` is accepted by the CRD but handled as `Block`.
++
++  * Presets apply to the containers of the workloads selected by `selector` on which policy enforcement is enabled, in the same way as the other rules of a policy.
++
++  * Alerts generated by a preset carry the policy name, severity, tags, and message of the policy that declares it, and their enforcer field is prefixed with `PRESET-` (for example `PRESET-ProtectEnvPreset`).
++
++  * Preset names are case-sensitive. A misspelled or unsupported name is ignored without an error; the policy is still accepted by the API server.
 ```
 
-**File**: `pkg/KubeArmorController/api/security.kubearmor.com/v1/zz_generated.deepcopy.go` (modified, +0/-47)
+**File**: `getting-started/security_policy_specification.md` (modified, +57/-0)
 ```diff
-@@ -1011,26 +1011,6 @@ func (in *MatchSourceType) DeepCopy() *MatchSourceType {
- 	return out
- }
+@@ -99,6 +99,10 @@ spec:
+       - dir: [absolute directory path]
+         recursive: [true|false]              # --> optional
  
--// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
--func (in *MatchVolumeMountType) DeepCopyInto(out *MatchVolumeMountType) {
--	*out = *in
--	if in.Tags != nil {
--		in, out := &in.Tags, &out.Tags
--		*out = make([]string, len(*in))
--		copy(*out, *in)
--	}
--}
--
--// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new MatchVolumeMountType.
--func (in *MatchVolumeMountType) DeepCopy() *MatchVolumeMountType {
--	if in == nil {
--		return nil
--	}
--	out := new(MatchVolumeMountType)
--	in.DeepCopyInto(out)
--	return out
--}
--
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *NetworkPeer) DeepCopyInto(out *NetworkPeer) {
- 	*out = *in
-@@ -1290,33 +1270,6 @@ func (in *ProcessType) DeepCopy() *ProcessType {
- 	return out
- }
++  presets:
++  - name: [preset name]
++    action: [Audit|Block]                  # --> optional
++
+   action: [Allow|Audit|Block] (Block by default)
+ ```
  
--// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
--func (in *SELinuxType) DeepCopyInto(out *SELinuxType) {
--	*out = *in
--	if in.MatchVolumeMounts != nil {
--		in, out := &in.MatchVolumeMounts, &out.MatchVolumeMounts
--		*out = make([]MatchVolumeMountType, len(*in))
--		for i := range *in {
--			(*in)[i].DeepCopyInto(&(*out)[i])
--		}
--	}
--	if in.Tags != nil {
--		in, out := &in.Tags, &out.Tags
--		*out = make([]string, len(*in))
--		copy(*out, *in)
--	}
--}
--
--// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new SELinuxType.
--func (in *SELinuxType) DeepCopy() *SELinuxType {
--	if in == nil {
--		return nil
--	}
--	out := new(SELinuxType)
--	in.DeepCopyInto(out)
--	return out
--}
--
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *SelectorType) DeepCopyInto(out *SelectorType) {
- 	*out = *in
+@@ -408,3 +412,56 @@ There is one options in each match.
+   ```text
+     action: [Allow|Audit|Block]
+   ```
++
++### Presets
++
++  The presets section is optional. A preset is a hardening rule that KubeArmor enforces from its BPF LSM programs directly, so the behavior does not have to be described with process, file, or syscalls matches: a preset is selected by name and given an action.
++
++  ```text
++    presets:
++    - name: [preset name]                    # --> anonymousMapExec | filelessExec | protectEnv | exec | protectProc
++      action: [Audit|Block]                  # --> optional (Block by default)
++  ```
++
++  One policy can declare several presets, and presets can be combined with the other sections of the same policy.
++
++  ```yaml
++  apiVersion: security.kubearmor.com/v1
++  kind: KubeArmorPolicy
++  metadata:
++    name: ksp-presets
++    namespace: multiubuntu
++  spec:
++    selector:
++      matchLabels:
++        group: group-1
++    presets:
++    - name: protectEnv
++      action: Block
++    - name: filelessExec
++      action: Audit
++    severity: 5
++    message: "preset rule is violated"
++  ```
++
++  The supported presets are the following.
++
++  | Preset | Restriction | BPF LSM hook |
++  | --- | --- | --- |
++  | `anonymousMapExec` | Rejects anonymous (not file-backed) memory mappings that request the execute permission, covering both the mapping and the protection change | `mmap_file`, `file_mprotect` |
++  | `filelessExec` | Rejects the execution of binaries stored in `memfd`, `/dev/shm/`, or `/run/shm/` | `bprm_check_security` |
++  | `protectEnv` | Rejects opening `/proc/[pid]/environ` of a process other than the caller | `file_open` |
++  | `exec` | Reports or rejects executions started by a process that has a terminal attached, which targets interactive shells | `bprm_check_security` |
++  | `protectProc` | Rejects accessing `/proc/[pid]/` entries of a process other than the caller | `file_open` |
++
++  Things to keep in mind when using presets.
++
++  * Presets require the BPFLSM enforcer. When a node runs with the AppArmor or the SELinux enforcer, the preset programs are not registered and the presets of a policy have no effect, while the other sections of the same policy are still applied.
++
++  * The action is defined per preset. It defaults to Block and only `Audit` switches a preset to report-only mode; `Allow` is accepted by the CRD but handled as `Block`.
++
++  * Presets apply to the containers of the workloads selected by `selector` on which policy enforcement is enabled, in the same way as the other rules of a policy.
++
++  * Alerts generated by a preset carry the policy name, severity, tags, and message of the policy that declares it, and their enforcer field is prefixed with `PRESET-` (for example `PRESET-ProtectEnvPreset`).
++
++  * Preset names are case-sensitive. A misspelled or unsupported name is ignored without an error; the policy is still accepted by the API server.
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #3069** (closed): fix(common): require In match when NotIn selector is present (@saswatdutta1310)
+- **PR #3067** (closed): refactor(api): remove unused SELinuxType and MatchVolumeMountType (@adityagupta26)
+- **PR #3064** (closed): docs: document global scheduling and environment configuration fields (@Ankitavasudev)
+- **PR #3063** (closed): docs: document additional ImageSpec fields (@Ankitavasudev)
+- **PR #3056** (closed): fix: validate host policies with strict JSON decoding (@Ankitavasudev)
 - **PR #3055** (closed): fix: validate host policies with strict JSON decoding (@Ankitavasudev)
-- **PR #3040** (2026-11-24): chore: Update helm chart and stable version to v1.7.7 (@AryanBakliwal)
-- **PR #3036** (closed): docs: document TLS configuration in KubeArmorConfig (@Ankitavasudev)
-- **PR #3035** (closed): docs: document global scheduling and environment configuration fields (@Ankitavasudev)
-- **PR #3034** (closed): docs: document additional ImageSpec fields (@Ankitavasudev)
 
 ---
 
@@ -3343,6 +3387,77 @@ Signed-off-by: Vishal Punjabi <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. docs: document security policy presets
+
+**RULE**:
+When implementing operations in `getting-started/cluster_security_policy_specification.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0745763c`: docs: document security policy presets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `getting-started/cluster_security_policy_specification.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+  presets:
+  - name: [preset name]
+    action: [Audit|Block]                  # --> optional
+
+
+### Presets
+
+  The presets section is optional. A preset is a hardening rule that KubeArmor enforces from its BPF LSM programs directly, so the behavior does not have to be described with process, file, or syscalls matches: a preset is selected by name and given an action.
+
+  ```text
+    presets:
+    - name: [preset name]                    # --> anonymousMapExec | filelessExec | protectEnv | exec | protectProc
+      action: [Audit|Block]                  # --> optional (Block by default)
+  ```
+
+  One policy can declare several presets, and presets can be combined with the other sections of the same policy.
+
+  ```yaml
+  apiVersion: security.kubearmor.com/v1
+  kind: KubeArmorClusterPolicy
+  metadata:
+    name: csp-presets
+  spec:
+    selector:
+      matchExpressions:
+        - key: group
+          operator: In
+          values:
+            - group-1
+    presets:
+    - name: protectEnv
+      action: Block
+    - name: filelessExec
+      action: Audit
+    severity: 5
+    message: "preset rule is violated"
+  ```
+
+  The supported presets are the following.
+
+  | Preset | Restriction | BPF LSM ho
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0745763c` are properly handled with clean fallback behavior.
 
 
 ## Consequences

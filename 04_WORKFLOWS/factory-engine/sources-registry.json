@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T04:06:01.138Z",
-    "lastVerified": "2026-12-03T04:06:01.138Z",
+    "lastChecked": "2026-12-03T04:15:36.211Z",
+    "lastVerified": "2026-12-03T04:15:36.211Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -288,12 +288,12 @@
     "lastVerified": "2026-12-03T03:22:29.553Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T03:33:02.418Z",
-    "lastVerified": "2026-12-03T03:33:02.418Z",
+    "lastChecked": "2026-12-03T04:15:36.204Z",
+    "lastVerified": "2026-12-03T04:15:36.204Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -302,7 +302,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "be17b607"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -624,8 +625,8 @@
     "officialUrl": "https://github.com/qdrant/qdrant",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T07:13:03.032Z",
-    "lastVerified": "2026-12-02T07:13:03.032Z",
+    "lastChecked": "2026-12-03T04:15:33.785Z",
+    "lastVerified": "2026-12-03T04:15:33.785Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-qdrant-qdrant",
@@ -1534,9 +1535,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-02T23:28:03.142Z",
+    "lastChecked": "2026-12-03T04:15:31.223Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-02T23:28:03.142Z"
+    "lastVerified": "2026-12-03T04:15:31.223Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -1854,12 +1855,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "higress-group-higress": {
-    "name": "higress-group/higress",
+    "name": "higress",
     "officialUrl": "https://github.com/higress-group/higress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T08:57:17.872Z",
-    "lastVerified": "2026-12-02T08:57:17.872Z",
+    "lastChecked": "2026-12-03T04:15:28.879Z",
+    "lastVerified": "2026-12-03T04:15:28.879Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-higress-group-higress",
@@ -1868,7 +1869,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f5432d27"
   },
   "projectdiscovery-nuclei": {
     "name": "nuclei",
@@ -5832,11 +5834,21 @@
     "lastVerified": "2026-12-02T22:26:23.637Z"
   },
   "kubearmor-kubearmor": {
-    "name": "KubeArmor",
+    "name": "kubearmor/KubeArmor",
     "officialUrl": "https://github.com/kubearmor/KubeArmor",
-    "lastChecked": "2026-12-02T01:59:53.123Z",
-    "revisionIdentifier": "e0318232",
-    "lastVerified": "2026-12-02T01:59:53.123Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-03T04:15:25.592Z",
+    "lastVerified": "2026-12-03T04:15:25.592Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kubearmor-kubearmor",
+    "contentHash": "14b918115d960c67b7435859ea3d5f04383054a892555747346712faab6b6a8b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
     "name": "nomic-ai/nomic-embed-text-v1.5",
@@ -10322,5 +10334,19 @@
     "lastChecked": "2026-12-03T04:05:51.134Z",
     "revisionIdentifier": "b8f3dff0",
     "lastVerified": "2026-12-03T04:05:51.134Z"
+  },
+  "wooorm-parse-entities": {
+    "name": "parse-entities",
+    "officialUrl": "https://github.com/wooorm/parse-entities",
+    "lastChecked": "2026-12-03T04:15:23.687Z",
+    "revisionIdentifier": "07f0abed",
+    "lastVerified": "2026-12-03T04:15:23.687Z"
+  },
+  "nalexn-viewinspector": {
+    "name": "ViewInspector",
+    "officialUrl": "https://github.com/nalexn/ViewInspector",
+    "lastChecked": "2026-12-03T04:15:26.212Z",
+    "revisionIdentifier": "4d5e732c",
+    "lastVerified": "2026-12-03T04:15:26.212Z"
   }
 }

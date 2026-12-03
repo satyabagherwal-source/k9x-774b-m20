@@ -15543,3 +15543,4 @@
 | `CYCLE-20261203-GET2` | `2026-12-03T03:44:16.118Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11905` | Yes (`ec7340cb...`) |
 | `CYCLE-20261203-UGS3` | `2026-12-03T03:55:11.859Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11906` | Yes (`3ade3ba3...`) |
 | `CYCLE-20261203-86BZ` | `2026-12-03T04:05:51.503Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11907` | Yes (`0dc8fc8d...`) |
+| `CYCLE-20261203-KHZL` | `2026-12-03T04:15:26.481Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md` | Yes (`14b91811...`) |
