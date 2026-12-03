@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source**: github ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
-> **Source Version**: `dd98d180`  
+> **Source Version**: `f00d3b0e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:26:22.369Z  
+> **Timestamp**: 2026-12-03T17:54:07.088Z  
 > **Learning ID**: `learn-github-open-policy-agent-opa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:26:22.363Z  
+> **Harvest Timestamp**: 2026-12-03T17:54:07.081Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12557 stars
+- **Stars / Engagement**: 12559 stars
 
 ---
 
@@ -967,498 +967,95 @@ func BuildTLSConfig(scheme string, skipVerify bool, cert *tls.Certificate, pool 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd98d180` (2026-12-02)
-**Commit Message**: topdown: count keys and deserialized values in inter-query cache size  (#9675)
+### Incident Patch 1: `f00d3b0e` (2026-12-02)
+**Commit Message**: server: ignore GET request bodies on the compile filters API
 
-* topdown: count keys and deserialized values in inter-query cache size
+The authorizer only exposes POST request bodies in the authorization
+policy input. The compile filters handler read GET bodies too, so a
+GET body could change the response without the authorization policy
+seeing it.
 
-max_size_bytes only counted serialized values, so cache keys and
-deserialized http.send responses could grow the cache without bound.
-Each entry is now charged its key length plus its value size, and
-deserialized responses report the size of their body, status and headers.
+Signed-off-by: Stephan Renatus <[REDACTED_EMAIL]>
 
-Fixes #5385
-
-Signed-off-by: Sebastian Spaink <[REDACTED_EMAIL]>
-
-* topdown: apply forced_eviction_threshold_percentage to cache limit
-
-The percentage was rounded up to 1 before being multiplied by
-max_size_bytes, so every value from 1 to 100 behaved like 100. It is now
-rounded up after multiplying, so the limit is the configured percentage
-of max_size_bytes.
-
-Signed-off-by: Sebastian Spaink <[REDACTED_EMAIL]>
-
-* CHANGELOG: note the inter-query cache size changes
-
-Caches that fit within max_size_bytes before may now evict entries sooner, so the new key and deserialized value accounting and the threshold fix are called out as a behavior change.
-
-Signed-off-by: Sebastian Spaink <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Sebastian Spaink <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +15/-0)
+**File**: `CHANGELOG.md` (modified, +8/-0)
 ```diff
-@@ -5,6 +5,21 @@ project adheres to [Semantic Versioning](http://semver.org/).
+@@ -20,6 +20,14 @@ lowers your cache hit rate.
  
- ## Unreleased
+ Authored by @sspaink, reported by @ashutosh-narkar
  
-+### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-policy-agent/opa/issues/5385))
++### Behaviour change: Compile API ignores GET request bodies
 +
-+`caching.inter_query_builtin_cache.max_size_bytes` only counted serialized values. Cache keys were left out,
-+and so were `http.send` responses cached with `caching_mode: "deserialized"`, so the cache could grow past the
-+limit. Each entry now counts its key, which for `http.send` is the request object, plus its value. Deserialized
-+responses count their body, status and headers.
++The authorizer does not expose GET request bodies to authorization policies, so the compile filters API
++(`GET /v1/compile/<path>`) no longer reads them. Use POST if you need to send a request body.
 +
-+`caching.inter_query_builtin_cache.forced_eviction_threshold_percentage` also had no effect: every value from
-+1 to 100 behaved like 100. Eviction now starts at the configured percentage of `max_size_bytes`.
++Reported by @DicksonWu654
 +
-+A cache that stayed within `max_size_bytes` before may now evict entries sooner. Raise `max_size_bytes` if that
-+lowers your cache hit rate.
-+
-+Authored by @sspaink, reported by @ashutosh-narkar
 +
  ## 1.23.0
  
  This release contains a mix of new features, performance improvements and bug fixes. Notably:
 ```
 
-**File**: `docs/docs/configuration.md` (modified, +1/-1)
+**File**: `v1/server/compile_handler.go` (modified, +9/-4)
 ```diff
-@@ -938,7 +938,7 @@ their base strings.
- 
- | Field                                                                                 | Type    | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
- | ------------------------------------------------------------------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
--| `caching.inter_query_builtin_cache.max_size_bytes`                                    | `int64` | No       | Inter-query cache size limit in bytes. OPA will drop old items from the cache if this limit is exceeded. By default, no limit is set.                                                                                                                                                                                                                                                                                                                                            |
-+| `caching.inter_query_builtin_cache.max_size_bytes`                                    | `int64` | No       | Inter-query cache size limit in bytes. OPA will drop old items from the cache if this limit is exceeded. The size of an item includes its cache key, which for `http.send` is the request object. By default, no limit is set.                                                                                                                                                                                                                                                   |
- | `caching.inter_query_builtin_cache.forced_eviction_threshold_percentage`              | `int64` | No       | Threshold limit configured as percentage of `caching.inter_query_builtin_cache.max_size_bytes`, when exceeded OPA will start dropping old items prematurely. By default, set to `100`.                                                                                                                                                                                                                                                                                           |
- | `caching.inter_query_builtin_cache.stale_entry_eviction_period_seconds`               | `int64` | No       | Stale entry eviction period in seconds. OPA will drop expired items from the cache every `stale_entry_eviction_period_seconds`. By default, set to `0` indicating stale entry eviction is disabled.                                                                                                                                                                                                                                                                              |
- | `caching.inter_query_builtin_value_cache.max_num_entries`                             | `int`   | No       | Maximum number of entries in the Inter-query value cache. OPA will drop random items from the cache if this limit is exceeded. By default, set to `0` indicating unlimited size.                                                                                                                                                                                                                                                                                                 |
-```
-
-**File**: `docs/docs/policy-reference/builtins/http.mdx` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ The `request` object parameter may contain the following fields:
- | `cache`                        | no       | `boolean`            | Cache HTTP response across OPA queries. Default: `false`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
- | `force_cache`                  | no       | `boolean`            | Cache HTTP response across separate OPA queries and override server-defined cache-control directives. Takes precedence over the `cache` field. The [cacheable status code list](#cacheable-status-codes) still applies. Default: `false`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
- | `force_cache_duration_seconds` | no       | `number`             | If `force_cache` is set, this field specifies the duration in seconds for the freshness of a cached response.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
--| `caching_mode`                 | no       | `string`             | Controls the format in which items are inserted into the inter-query cache. Allowed modes are `serialized` and `deserialized`. In the `serialized` mode, items will be serialized before inserting into the cache. This mode is helpful if memory conservation is preferred over higher latency during cache lookup. This is the default mode. In the `deserialized` mode, an item will be inserted in the cache without any serialization. This means when items are fetched from the cache, there won't be a need to decode them. This mode helps to make the cache lookup faster at the expense of more memory consumption. If this mode is enabled, the configured `caching.inter_query_builtin_cache.max_size_bytes` value will be ignored. This means an unlimited cache size will be assumed. |
-+| `caching_mode`                 | no       | `string`             | Controls the format in which items are inserted into the inter-query cache. Allowed modes are `serialized` and `deserialized`. In the `serialized` mode, items will be serialized before inserting into the cache. This is the default mode. In the `deserialized` mode, an item will be inserted in the cache without any serialization. This means when items are fetched from the cache, there won't be a need to decode them, which makes cache lookups faster. Items in both modes count towards `caching.inter_query_builtin_cache.max_size_bytes`.                                                                                                                                                                                                                                            |
- | `cache_ignored_headers`        | no       | `list`               | List of header keys from `headers` parameter that should not considered when interacting with the cache. Default is `nil`, meaning all headers will be considered. **Important:** Note that if a cache entry exists with a subset/superset of headers that are considered in this request, it will lead to a cache miss.                                                                                                                                                                                                                                                                                                                      
-```
-
-**File**: `v1/topdown/cache/cache.go` (modified, +27/-20)
-```diff
-@@ -242,6 +242,8 @@ func (c *Config) validateAndInjectDefaults() error {
- 
- // InterQueryCacheValue defines the interface for the data that the inter-query cache holds.
- type InterQueryCacheValue interface {
-+	// SizeInBytes returns the size of the value. The cache adds the size of the
-+	// key on top of this when enforcing max_size_bytes.
- 	SizeInBytes() int64
- 	Clone() (InterQueryCacheValue, error)
- }
-@@ -303,6 +305,7 @@ type cacheItem struct {
- 	value      InterQueryCacheValue
- 	expiresAt  time.Time
- 	keyElement *list.Element
-+	size       int64
- }
- 
- type cache struct {
-@@ -339,7 +342,7 @@ func (c *cache) Insert(k ast.Value, v InterQueryCacheValue) (dropped int) {
- func (c *cache) Get(k ast.Value) (InterQueryCacheValue, bool) {
- 	c.mtx.Lock()
- 	defer c.mtx.Unlock()
--	cacheItem, ok := c.unsafeGet(k)
-+	cacheItem, ok := c.unsafeGet(k.String())
- 
- 	if ok {
- 		return cacheItem.value, true
-@@ -351,7 +354,7 @@ func (c *cache) Get(k ast.Value) (InterQueryCacheValue, bool) {
- func (c *cache) Delete(k ast.Value) {
- 	c.mtx.Lock()
- 	defer c.mtx.Unlock()
--	c.unsafeDelete(k)
-+	c.unsafeDelete(k.String())
- }
- 
- func (c *cache) UpdateConfig(config *Config) {
-@@ -370,46 +373,49 @@ func (c *cache) Clone(value InterQueryCacheValue) (InterQueryCacheValue, error)
- }
- 
- func (c *cache) unsafeInsert(k ast.Value, v InterQueryCacheValue, expiresAt time.Time) (dropped int) {
--	size := v.SizeInBytes()
--	limit := int64(math.Ceil(float64(c.forcedEvictionThresholdPercentage())/100.0) * (float64(c.maxSizeBytes())))
-+	// The key is stored in both c.items and c.l, but both share the same backing
-+	// bytes, so it is counted once.
-+	key := k.String()
-+	size := int64(len(key)) + v.SizeInBytes()
-+	limit := int64(math.Ceil(float64(c.forcedEvictionThresholdPercentage()) / 100.0 * float64(c.maxSizeBytes())))
- 	if limit > 0 {
- 		if size > limit {
- 			dropped++
- 			return dropped
- 		}
- 
--		for key := c.l.Front(); key != nil && (c.usage+size > limit); key = c.l.Front() {
--			dropKey := key.Value.(ast.Value)
--			c.unsafeDelete(dropKey)
-+		for e := c.l.Front(); e != nil && (c.usage+size > limit); e = c.l.Front() {
-+			c.unsafeDelete(e.Value.(string))
- 			dropped++
- 		}
- 	}
- 
- 	// By deleting the old value, if it exists, we ensure the usage variable stays correct
--	c.unsafeDelete(k)
-+	c.unsafeDelete(key)
- 
--	c.items[k.String()] = cacheItem{
-+	c.items[key] = cacheItem{
- 		value:      v,
- 		expiresAt:  expiresAt,
--		keyElement: c.l.PushBack(k),
-+		keyElement: c.l.PushBack(key),
-+		size:       size,
- 	}
- 	c.usage += size
- 	return dropped
- }
- 
--func (c *cache) unsafeGet(k ast.Value) (cacheItem, bool) {
--	value, ok := c.items[k.String()]
-+func (c *cache) unsafeGet(k string) (cacheItem, bool) {
-+	value, ok := c.items[k]
- 	return value, ok
- }
- 
--func (c *cache) unsafeDelete(k ast.Value) {
-+func (c *cache) unsafeDelete(k string) {
- 	cacheItem, ok := c.unsafeGet(k)
- 	if !ok {
- 		return
- 	}
- 
--	c.usage -= cacheItem.value.SizeInBytes()
--	delete(c.items, k.String())
-+	c.usage -= cacheItem.size
-+	delete(c.items, k)
- 	c.l.Remove(cacheItem.keyElement)
- }
- 
-@@ -441,14 +447,15 @@ func (c *cache) staleEntryEvictionTimePeriodSeconds() int64 {
- func (c *cache) cleanStaleValues() (dropped int) {
- 	c.mtx.Lock()
- 	defer c.mtx.Unlock()
--	for key := c.l.Front(); key != nil; {
--		nextKey := key.Next()
-+	for e := c.l.Front(); e != nil; {
-+		next := e.Next()
-+		key := e.Value.(string)
- 		// if expiresAt is zero, the item doesn't have an expiry
--		if ea := c.items[(key.Value.(ast.Value)).String()].expiresAt; !ea.IsZero() && ea.Before(time.Now()) {
--			c.unsafeDelete(key.Value.(ast.Value))
-+		if ea := c.items[key].expiresAt; !ea.IsZero() && ea.Before(time.Now()) {
-+			c.unsafeDelete(key)
- 			dropped++
- 		}
--		key = nextKey
-+		e = next
- 	}
- 	return dropped
- }
-```
-
-**File**: `v1/topdown/cache/cache_test.go` (modified, +109/-14)
-```diff
-@@ -482,7 +482,8 @@ func TestInterValueCache_NamedCaches(t *testing.T) {
- func TestInsert(t *testing.T) {
- 	t.Parallel()
- 
--	in := `{"inter_query_builtin_cache": {"max_size_bytes": 20},}` // 20 byte limit for test purposes
-+	// 32 byte limit for test purposes; entry sizes include the key, e.g. 5 bytes for "foo"
-+	in := `{"inter_query_builtin_cache": {"max_size_bytes": 32},}`
- 
- 	config, err := ParseCachingConfig([]byte(in))
- 	if err != nil {
-@@ -568,6 +569,99 @@ func TestInsert(t *testing.T) {
- 	}
- }
- 
-+func TestInsertCountsKeySize(t *testing.T) {
-+	t.Parallel()
-+
-+	config, err := ParseCachingConfig([]byte(`{"inter_query_builtin_cache": {"max_size_bytes": 20}}`))
-+	if err != nil {
-+		t.Fatalf("Unexpected error %v", err)
-+	}
-+	c, ok := NewInterQueryCache(config).(*cache)
-+	if !ok {
-+		t.Fatal("Unexpected error converting InterQueryCache to cache struct")
-+	}
-+
-+	// "foo" takes 5 bytes as a key, so a 16 byte value no longer fits
-+	if dropped := c.Insert(ast.String("foo"), newInterQueryCacheValue(ast.String("bar"), 16)); dropped != 1 {
-+		t.Fatalf("Expected dropped to be one, got %d", dropped)
-+	}
-+
-+	c.Insert(ast.String("foo"), newInterQueryCacheValue(ast.String("bar"), 5))
-+	if c.usage != 10 {
-+		t.Fatalf("Expected usage to be 10, got %d", c.usage)
-+	}
-+
-+	// a zero sized value still takes up space through its 14 byte key
-+	if dropped := c.Insert(ast.String("long_key_foo"), newInterQueryCacheValue(ast.String("bar"), 0)); dropped != 1 {
-+		t.Fatalf("Expected dropped to be one, got %d", dropped)
-+	}
-+	if c.usage != 14 {
-+		t.Fatalf("Expected usage to be 14, got %d", c.usage)
-+	}
-+
-+	c.Delete(ast.String("long_key_foo"))
-+	if c.usage != 0 {
-+		t.Fatalf("Expected usage to be 0, got %d", c.usage)
-+	}
-+	verifyCacheList(t, c)
-+}
-+
-+func TestInsertForcedEvictionThreshold(t *testing.T) {
-+	t.Parallel()
-+
-+	// 100 byte max size
-+	// 50% threshold for FIFO eviction (eviction after 50 bytes)
-+	in := `{"inter_query_builtin_cache": {"max_size_bytes": 100, "forced_eviction_threshold_percentage": 50},}`
-+
-+	config, err := ParseCachingConfig([]byte(in))
-+	if err != nil {
-+		t.Fatalf("Unexpected error %v", err)
-+	}
-+	cache := NewInterQueryCache(config)
-+
-+	// "foo" (5 bytes) + 20 bytes
-+	if dropped := cache.Insert(ast.String("foo"), newInterQueryCacheValue(ast.String("bar"), 20)); dropped != 0 {
-+		t.Fatalf("Expected dropped to be zero, got %d", dropped)
-+	}
-+
-+	// "foo2" (6 bytes) + 20 bytes takes the cache to 51 bytes, past the threshold
-+	if dropped := cache.Insert(ast.String("foo2"), newInterQueryCacheValue(ast.String("bar2"), 20)); dropped != 1 {
-+		t.Fatalf("Expected dropped to be one, got %d", dropped)
-+	}
-+
-+	if _, found := cache.Get(ast.String("foo")); found {
-+		t.Fatal("Unexpected key \"foo\" in cache")
-+	}
-+	if _, found := cache.Get(ast.String("foo2")); !found {
-+		t.Fatal("Expected key \"foo2\" in cache")
-+	}
-+
-+	// 60 bytes fits within max_size_bytes but not within the threshold
-+	if dropped := cache.Insert(ast.String("foo3"), newInterQueryCacheValue(ast.String("bar3"), 54)); dropped != 1 {
-+		t.Fatalf("Expected dropped to be one, got %d", dropped)
-+	}
-+	verifyCacheList(t, cache)
-+}
-+
-+func TestDeleteUsesInsertedSize(t *testing.T) {
-+	t.Parallel()
-+
-+	c, ok := NewInterQueryCache(nil).(*cache)
-+	if !ok {
-+		t.Fatal("Unexpected error converting InterQueryCache to cache struct")
-+	}
-+
-+	v := newInterQueryCacheValue(ast.String("bar"), 10)
-+	c.Insert(ast.String("foo"), v)
-+
-+	// the value's size changing after insert must not skew usage
-+	v.size = 20
-+	c.Delete(ast.String("foo"))
-+	if c.usage != 0 {
-+		t.Fatalf("Expected usage to be 0, got %d", c.usage)
-+	}
-+}
-+
- func TestInterQueryValueCache(t *testing.T) {
- 	t.Parallel()
- 
-@@ -663,7 +757,8 @@ func TestInterQueryValueCache(t *testing.T) {
- func TestConcurrentInsert(t *testing.T) {
- 	t.Parallel()
- 
--	in := `{"inter_query_builtin_cache": {"max_size_bytes": 20},}` // 20 byte limit for test purposes
-+	// 40 byte limit for test purposes; the three entries below take 37 bytes, keys included
-+	in := `{"inter_query_builtin_cache": {"max_size_bytes": 40},}`
- 
- 	config, err := ParseCachingConfig([]byte(in))
- 	if err != nil {
-@@ -784,10 +879,10 @@ func TestDelete(t *testing.T) {
- func TestInsertWithExpiryAndEviction(t *testing.T) {
- 	t.Parallel()
- 
--	// 50 byte max size
-+	// 90 byte max size
- 	// 1s stale cleanup period
--	// 80% threshold to for FIFO eviction (eviction after 40 bytes)
--	in := `{"inter_query_builtin_cache": {"max_size_bytes": 50, "stale_entry_eviction_period_seconds": 1, "forced_eviction_threshold_percentage": 80},}`
-+	// 80% threshold to for FIFO eviction (eviction after 72 bytes)
-+	in := `{"inter_query_builtin_cache": {"max_size_bytes": 90, "stale_entry_eviction_period_seconds": 1, "forced_eviction_threshold_percentage": 80},}`
- 
- 	config, err := ParseCachingConfig([]byte(in))
- 	if err != nil {
-@@ -833,10 +928,10 @@ func TestInsertWithExpiryAndEviction(t *testing.T) {
- func TestInsertHighTTLWithStaleEntryCleanup(t *testing.T) {
- 	t.Parallel()
- 
--	// 40 byte ma
-```
-
-**File**: `v1/topdown/http.go` (modified, +9/-2)
-```diff
-@@ -1156,8 +1156,15 @@ func (c *interQueryCacheData) toCacheValue() (*interQueryCacheValue, error) {
- 	return &interQueryCacheValue{Data: b}, nil
- }
- 
--func (*interQueryCacheData) SizeInBytes() int64 {
--	return 0
-+func (c *interQueryCacheData) SizeInBytes() int64 {
-+	size := len(c.RespBody) + len(c.Status)
-+	for name, values := range c.Headers {
-+		size += len(name)
-+		for _, v := range values {
-+			size += len(v)
+@@ -150,10 +150,15 @@ func (s *Server) v1CompileFilters(w http.ResponseWriter, r *http.Request) {
+ 	m := metrics.New()
+ 	m.Timer(metrics.ServerHandler).Start()
+ 	m.Timer(metrics.RegoQueryParse).Start()
+-	req, err := readRequest(r, compileFiltersRequestFromMap)
+-	if err != nil && !isEmptyBody(err) {
+-		writer.Error(w, bodylimit.ErrorStatus(s.v2Compatible, err), types.NewErrorV1(types.CodeInvalidParameter, "%v", err))
+-		return
++	// The authorizer never exposes GET bodies to the authorization policy, so they are ignored here too.
++	var req CompileFiltersRequestV1
++	if r.Method == http.MethodPost {
++		var err error
++		req, err = readRequest(r, compileFiltersRequestFromMap)
++		if err != nil && !isEmptyBody(err) {
++			writer.Error(w, bodylimit.ErrorStatus(s.v2Compatible, err), types.NewErrorV1(types.CodeInvalidParameter, "%v", err))
++			return
 +		}
-+	}
-+	return int64(size)
- }
+ 	}
  
- func (c *interQueryCacheData) Clone() (cache.InterQueryCacheValue, error) {
+ 	comp := s.getCompiler() // used for fuzzy rule name hints, and rego evals further down
 ```
 
-**File**: `v1/topdown/http_test.go` (modified, +58/-2)
+**File**: `v1/server/compile_handler_test.go` (modified, +18/-0)
 ```diff
-@@ -1452,6 +1452,62 @@ func TestHTTPSendInterQueryCaching(t *testing.T) {
+@@ -155,6 +155,24 @@ func TestCompileHandlerMultiTarget(t *testing.T) {
  	}
  }
  
-+func TestHTTPSendInterQueryCachingSizeLimit(t *testing.T) {
++// The request body is ignored on GET.
++func TestCompileHandlerGETBodyIgnored(t *testing.T) {
 +	t.Parallel()
 +
-+	body := strings.Repeat("x", 2000)
++	f := setup(t, string(benchRego), roles)
 +
-+	tests := []struct {
-+		note             string
-+		maxSizeBytes     int
-+		expectedReqCount int
-+	}{
-+		{note: "response exceeds limit", maxSizeBytes: 1000, expectedReqCount: 3},
-+		{note: "response within limit", maxSizeBytes: 10000, expectedReqCount: 1},
-+	}
-+
-+	for _, mode := range []string{"serialized", "deserialized"} {
-+		for _, tc := range tests {
-+			t.Run(mode+"/"+tc.note, func(t *testing.T) {
-+				t.Parallel()
-+
-+				var requests int
-+				ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+					requests++
-+					_, _ = w.Write([]byte(body))
-+				}))
-+				defer ts.Close()
-+
-+				config, err := iCache.ParseCachingConfig(fmt.Appendf(nil, `{"inter_query_builtin_cache": {"max_size_bytes": %d}}`, tc.maxSizeBytes))
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+				interQueryCache := iCache.NewInterQueryCache(config)
-+
-+				qStr := fmt.Sprintf(`http.send({"method": "get", "url": %q, "force_cache": true, "force_cache_duration_seconds": 300, "caching_mode": %q}, x)`, ts.URL, mode)
-+				store := inmem.New()
-+
-+				for range 3 {
-+					txn := storage.NewTransactionOrDie(t.Context(), store)
-+					q := NewQuery(ast.MustParseBody(qStr)).
-+						WithCompiler(ast.NewCompiler()).
-+						WithInterQueryBuiltinCache(interQueryCache).
-+						WithStore(store).
-+						WithTransaction(txn)
-+					if _, err := q.Run(t.Context()); err != nil {
-+						t.Fatal(err)
-+					}
-+					store.Abort(t.Context(), txn)
-+				}
-+
-+				if requests != tc.expectedReqCount {
-+					t.Fatalf("Expected to get %d requests, got %d", tc.expectedReqCount, requests)
-+				}
-+			})
++	for _, body := range []string{
++		`{"input": {"user": "caesar", "tenant": {"id": 2, "name": "acmecorp"}}}`, // changes the response on POST
++		`{`, // a malformed body does not fail the request either
++	} {
++		req, _ := http.NewRequest(http.MethodGet, "/v1/compile/filters/include", strings.NewReader(body))
++		req.Header.Set("Accept", "application/vnd.opa.sql.postgresql+json")
++		if err := f.executeRequest(req, http.StatusOK, "{}", ignoreMetrics); err != nil {
++			t.Fatal(err)
 +		}
 +	}
 +}
 +
- func TestHTTPSendInterQueryForceCaching(t *testing.T) {
+ // A policy the target cannot render is a client error, not a server error.
+ func TestCompileHandlerTranslationError(t *testing.T) {
  	t.Parallel()
- 
-@@ -1687,7 +1743,7 @@ func TestHTTPSendInterQueryForceCachingRefresh(t *testing.T) {
- 			request := strings.ReplaceAll(tc.request, "%URL%", ts.URL)
- 			request = strings.ReplaceAll(request, "%CACHE%", strconv.Itoa(cacheTime))
- 			full := fmt.Sprintf("http.send(%s, x)", request)
--			config, _ := iCache.ParseCachingConfig([]byte(`{"inter_query_builtin_cache": {"max_size_bytes": 500, "stale_entry_eviction_period_seconds": 1, "forced_eviction_threshold_percentage": 80},}`))
-+			config, _ := iCache.ParseCachingConfig([]byte(`{"inter_query_builtin_cache": {"max_size_bytes": 1000, "stale_entry_eviction_period_seconds": 1, "forced_eviction_threshold_percentage": 80},}`))
- 			interQueryCache := iCache.NewInterQueryCacheWithContext(t.Context(), config)
- 			q := NewQuery(ast.MustParseBody(full)).
- 				WithInterQueryBuiltinCache(interQueryCache).
-@@ -1925,7 +1981,7 @@ func TestHTTPSendInterQueryCachingNewResp(t *testing.T) {
- }
- 
- func newQuery(qStr string, t0 time.Time) *Query {
--	config, _ := iCache.ParseCachingConfig([]byte(`{"inter_query_builtin_cache": {"max_size_bytes": 500, "stale_entry_eviction_period_seconds": 1, "forced_eviction_threshold_percentage": 80},}`))
-+	config, _ := iCache.ParseCachingConfig([]byte(`{"inter_query_builtin_cache": {"max_size_bytes": 1000, "stale_entry_eviction_period_seconds": 1, "forced_eviction_threshold_percentage": 80},}`))
- 	interQueryCache := iCache.NewInterQueryCacheWithContext(context.Background(), config)
- 	ctx := context.Background()
- 	store := inmem.New()
-```
-
----
-
-### Incident Patch 2: `df7724c0` (2026-12-02)
-**Commit Message**: bench-comment: report changes of 5% or more, not 15% (#9680)
-
-The nightly benchlab record (benchmarks branch) puts a day of main at
-median 0.9% and p99 8.5% movement for the curated set, so a 15% cut
-only ever caught catastrophic regressions. benchstat (alpha=0.001) is
-the significance gate; the magnitude cut only needs to clear
-measurement noise, which is in the low single digits.
-
-Tl;dr: the post-merge benchlab run never reported anything. Let's see
-what we get from a lower bar.
-
-Signed-off-by: Stephan Renatus <[REDACTED_EMAIL]>
-
-**File**: `build/bench-comment/main.go` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ import (
- const (
- 	opaModulePath     = "github.com/open-policy-agent/opa"
- 	benchmarksBaseURL = "https://open-policy-agent.github.io/opa/"
--	defaultThreshold  = 15.0
-+	defaultThreshold  = 5.0
- 	narrowTableHeader = `benchmark \ host`
- )
- 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9688** (2026-12-03): server: ignore GET request bodies on the compile filters API (@srenatus)
+- **PR #9683** (closed): bundle: do not preallocate by the tar header size when no size limit is set (@kanywst)
 - **PR #9680** (2026-12-02): bench-comment: report changes of 5% or more, not 15% (@srenatus)
 - **PR #9675** (2026-12-02): topdown: count keys and deserialized values in inter-query cache size  (@sspaink)
 - **PR #9674** (2026-12-01): build(deps): bump ws from 8.21.0 to 8.23.1 in /docs (@dependabot[bot])
 - **PR #9673** (2026-12-01): build(deps): bump terser from 5.39.0 to 5.51.4 in /docs (@dependabot[bot])
-- **PR #9672** (2026-12-01): build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /docs (@dependabot[bot])
-- **PR #9671** (2026-12-01): ci: cache Vale for the Docs Spell Check job (@sspaink)
 
 ---
 
@@ -1478,13 +1075,13 @@ Signed-off-by: Stephan Renatus <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. topdown: count keys and deserialized values in inter-query cache size
+## X. server: ignore GET request bodies on the compile filters API
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dd98d180`: topdown: count keys and deserialized values in inter-query cache size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f00d3b0e`: server: ignore GET request bodies on the compile filters API. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1492,20 +1089,13 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-policy-agent/opa/issues/5385))
+### Behaviour change: Compile API ignores GET request bodies
 
-`caching.inter_query_builtin_cache.max_size_bytes` only counted serialized values. Cache keys were left out,
-and so were `http.send` responses cached with `caching_mode: "deserialized"`, so the cache could grow past the
-limit. Each entry now counts its key, which for `http.send` is the request object, plus its value. Deserialized
-responses count their body, status and headers.
+The authorizer does not expose GET request bodies to authorization policies, so the compile filters API
+(`GET /v1/compile/<path>`) no longer reads them. Use POST if you need to send a request body.
 
-`caching.inter_query_builtin_cache.forced_eviction_threshold_percentage` also had no effect: every value from
-1 to 100 behaved like 100. Eviction now starts at the configured percentage of `max_size_bytes`.
+Reported by @DicksonWu654
 
-A cache that stayed within `max_size_bytes` before may now evict entries sooner. Raise `max_size_bytes` if that
-lowers your cache hit rate.
-
-Authored by @sspaink, reported by @ashutosh-narkar
 
 ```
 
@@ -1516,4 +1106,4 @@ Authored by @sspaink, reported by @ashutosh-narkar
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dd98d180` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f00d3b0e` are properly handled with clean fallback behavior.

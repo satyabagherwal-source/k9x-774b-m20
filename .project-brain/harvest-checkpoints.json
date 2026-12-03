@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T17:44:07.546Z",
+  "last_updated": "2026-12-03T17:54:15.485Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "4836d04f931ebd8dcdd2ce3ef9302d473dba1daa4bde2330447f2cb3e5b28e62",
-      "verified_at": "2026-12-03T12:57:27.262Z",
+      "content_hash": "2ed5f3c8d6f673baeaa134249de3a6b65b437c7bf8938066b972fc1a7259ade3",
+      "verified_at": "2026-12-03T17:54:13.553Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:57:27.262Z"
+      "last_updated": "2026-12-03T17:54:13.553Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "ea645a86682a97fe69d14ff9c5ccd9c4c6a3cabfa104b948d252233904122089",
-      "verified_at": "2026-12-02T20:57:33.631Z",
+      "content_hash": "49b8480bd282c77b2e4843f60389af00d1b907503aae63df10368ecb68692659",
+      "verified_at": "2026-12-03T17:54:15.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T20:57:33.631Z"
+      "last_updated": "2026-12-03T17:54:15.484Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "afcd7b1d3df60c07821b69b8827563e8f17c6c1a871d19df8fd4a1fb0002f02e",
-      "verified_at": "2026-12-02T22:26:23.120Z",
+      "content_hash": "b3a7efff124448a039f9cd6469d54fcfac0374eb3be0c2b88d9d9d81063d2cae",
+      "verified_at": "2026-12-03T17:54:08.087Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T22:26:23.120Z"
+      "last_updated": "2026-12-03T17:54:08.087Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",
@@ -15501,14 +15501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-appwrite-appwrite",
-      "content_hash": "bff3e7ae06fbac5048408b36c76528c87878d60961c03bc1dd0a02d2c75ab0fa",
-      "verified_at": "2026-12-01T11:32:16.620Z",
+      "content_hash": "0d56e91de29947f4923715a61e9b07b5c2ad19e2c79b01274588a034a80a8b89",
+      "verified_at": "2026-12-03T17:54:08.349Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:32:16.620Z"
+      "last_updated": "2026-12-03T17:54:08.349Z"
     },
     "expo/expo": {
       "repository": "expo/expo",
@@ -15771,14 +15771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b",
-      "content_hash": "1bf62bf919257ffaf8c3ca0edf94e6e376433097a86772a19709d0e00364c56a",
-      "verified_at": "2026-11-28T21:08:26.083Z",
+      "content_hash": "dbd1ef64ab39d76b28fad57eb03756e3e570872ee3efebf460cd5aa876636cbc",
+      "verified_at": "2026-12-03T17:53:58.748Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:08:26.083Z"
+      "last_updated": "2026-12-03T17:53:58.748Z"
     },
     "InternScience/Sage-A1.5": {
       "repository": "InternScience/Sage-A1.5",

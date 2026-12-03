@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T17:44:14.283Z",
+  "last_updated": "2026-12-03T17:54:22.682Z",
   "total_records": 3251,
   "domains": {
     "A": {
@@ -10512,8 +10512,8 @@
       "title": "Architecture Intelligence: appwrite/appwrite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-appwrite-appwrite-architecture-intelligence-appwrite-appwrite-core-invariants.md",
       "repository": "appwrite/appwrite",
-      "content_hash": "746aa7942baebe08a3f07900a4ea740ebd420f8ee8ef8a551b826f77bb00068c",
-      "created_at": "2026-12-01T11:32:17.174Z"
+      "content_hash": "0dea2a3ecaec1b430904406c4466728cb84e771cd1ab5871c1343ccad9e41db5",
+      "created_at": "2026-12-03T17:54:09.066Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-core-invariants",
@@ -10581,8 +10581,8 @@
       "title": "Architecture Intelligence: appwrite-appwrite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-appwrite-appwrite-learnings-architecture-intelligence-appwrite-appwrite-learning.md",
       "repository": "appwrite-appwrite-learnings",
-      "content_hash": "c59db94d4eb566e7278080bd349509c6722b3d76fb76981c15258efce27ca49b",
-      "created_at": "2026-12-01T11:32:29.921Z"
+      "content_hash": "45a8561bc9bef676e5a8f018d39561fc8050eb5b57e6e057f03aeaddcc05b3b9",
+      "created_at": "2026-12-03T17:54:20.938Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -11283,8 +11283,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "40af9dd3a4ce517ba75a5f295c1489d2c3553b715f07614ba10cdb6d642c8edb",
-      "created_at": "2026-12-02T22:26:23.655Z"
+      "content_hash": "924e5b23801010b46b79b98061bab50cdb7d77ddf493a56516e7f0b3a76f5ee1",
+      "created_at": "2026-12-03T17:54:08.714Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -11352,8 +11352,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "7050152c0cbcf6ced0b9fdd6ba66b9497995e7eb77081887209d65f8d2f793c2",
-      "created_at": "2026-12-02T22:26:34.210Z"
+      "content_hash": "bc3dc9c13ea2d959f4be49529100ca7931dff21819a6eefe9742e64b9e2cbd2d",
+      "created_at": "2026-12-03T17:54:22.682Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -17509,8 +17509,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "f83a44db117c12801ee7a6d5c956de3647d4f48ab73b5f82017b2a076a9bd326",
-      "created_at": "2026-12-02T20:57:34.097Z"
+      "content_hash": "c40ba9f00d288f02a8895c775216aad87e9bd05cd8c5567488ea503ca0617611",
+      "created_at": "2026-12-03T17:54:16.112Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25509,8 +25509,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "d327f917497565c674d4f5409492ca437010758905146278e7c5c61131ccc0c9",
-      "created_at": "2026-12-03T12:57:27.910Z"
+      "content_hash": "fc2cff6ae656f4dde1bd8899142dfad8a5cbaab2273f4c113313078f46866f53",
+      "created_at": "2026-12-03T17:54:14.255Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -29249,8 +29249,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-c.md",
       "repository": "XHToken/Spark-X2.6-4B",
-      "content_hash": "268c06d051830d548dd1222c963c9a612a4b0e2e534448e6bae50014fc5c2a73",
-      "created_at": "2026-11-28T21:08:26.313Z"
+      "content_hash": "20dfc5414a07b6865051fa27bce629b6f8f0054602cb5ddce01c9bd5acc36f8d",
+      "created_at": "2026-12-03T17:53:59.054Z"
     },
     "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants",
@@ -29267,8 +29267,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-learnings-research-knowledge-intelligence-hf-xhtoken-sp.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-learnings",
-      "content_hash": "aaba8fbca8985ce1519e4d565a7d69f85cf7fb864c1027e773e376dbe28c085f",
-      "created_at": "2026-11-28T21:08:38.942Z"
+      "content_hash": "409a5a1ef8d35a21da43fa6a79daf6adc04a9ec2db49ea9ad325e4d8fbcf27a6",
+      "created_at": "2026-12-03T17:54:19.808Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants",

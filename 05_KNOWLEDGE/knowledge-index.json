@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T17:44:14.511Z",
+  "last_updated": "2026-12-03T17:54:23.010Z",
   "total_verified_learnings": 9202,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29875,
+  "total_items": 29883,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114501,10 +114501,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-appwrite-appwrite-architecture-intelligence-appwrite-appwrite-core-invariants.md",
       "title": "Architecture Intelligence: appwrite/appwrite Core Invariants",
       "repository": "appwrite/appwrite",
-      "source_version": "c2b67ea4",
-      "content_hash": "746aa7942baebe08a3f07900a4ea740ebd420f8ee8ef8a551b826f77bb00068c",
+      "source_version": "5970af86",
+      "content_hash": "0dea2a3ecaec1b430904406c4466728cb84e771cd1ab5871c1343ccad9e41db5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T11:32:17.174Z"
+      "persisted_at": "2026-12-03T17:54:09.066Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-appwrite-appwrite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-appwrite-appwrite",
@@ -114513,10 +114513,10 @@
       "relative_path": "08_VERIFICATION/appwrite-appwrite-verification-protocol-empirical-defect-shield-for-appwrite-app.md",
       "title": "Verification Protocol: Empirical Defect Shield for appwrite/appwrite",
       "repository": "appwrite/appwrite",
-      "source_version": "c2b67ea4",
-      "content_hash": "f80dd0bbf594bc4ac563f8f687a5409db0dc542ec518bbe7e96c6e57451462cb",
+      "source_version": "5970af86",
+      "content_hash": "12e0b4cbd3ee0028645df5c4ca11acb142c6c165827b0d8b191812983039fd59",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:32:17.715Z"
+      "persisted_at": "2026-12-03T17:54:09.652Z"
     },
     "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411": {
       "item_id": "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411",
@@ -114574,9 +114574,9 @@
       "title": "Architecture Intelligence: appwrite-appwrite-learnings Core Invariants",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "c59db94d4eb566e7278080bd349509c6722b3d76fb76981c15258efce27ca49b",
+      "content_hash": "45a8561bc9bef676e5a8f018d39561fc8050eb5b57e6e057f03aeaddcc05b3b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T11:32:29.921Z"
+      "persisted_at": "2026-12-03T17:54:20.938Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-appwrite-appwrite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-appwrite-appwrite-learnings",
@@ -114586,9 +114586,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for appwrite-appwrite-learnings",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b3695f07a21af86455d6326dac8e0b0e707344a53ae295ff3caa4ea289f57a7",
+      "content_hash": "7f70db40acf0ee2486e3a04d92ef7f75eb8eddc29c6f9124e73bad7a24c583bf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:32:30.388Z"
+      "persisted_at": "2026-12-03T17:54:21.458Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -214687,10 +214687,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "repository": "open-policy-agent/opa",
-      "source_version": "dd98d180",
-      "content_hash": "40af9dd3a4ce517ba75a5f295c1489d2c3553b715f07614ba10cdb6d642c8edb",
+      "source_version": "f00d3b0e",
+      "content_hash": "924e5b23801010b46b79b98061bab50cdb7d77ddf493a56516e7f0b3a76f5ee1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:26:23.655Z"
+      "persisted_at": "2026-12-03T17:54:08.714Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa",
@@ -215198,9 +215198,9 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "7050152c0cbcf6ced0b9fdd6ba66b9497995e7eb77081887209d65f8d2f793c2",
+      "content_hash": "bc3dc9c13ea2d959f4be49529100ca7931dff21819a6eefe9742e64b9e2cbd2d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:26:34.210Z"
+      "persisted_at": "2026-12-03T17:54:22.682Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning",
@@ -215210,9 +215210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-opa-learnings",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c49a44ec7fdbf10fbad6840433100b9c1aa02cf5a97e7a63795c4bfc1a78036",
+      "content_hash": "b171ca4d4750e240da2a82798e2098280a89bb2342fadfb01e7ac8998f546152",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:26:34.459Z"
+      "persisted_at": "2026-12-03T17:54:23.010Z"
     },
     "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
@@ -237602,8 +237602,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "ba4357fd",
-      "content_hash": "ea645a86682a97fe69d14ff9c5ccd9c4c6a3cabfa104b948d252233904122089",
+      "source_version": "7b96570b",
+      "content_hash": "49b8480bd282c77b2e4843f60389af00d1b907503aae63df10368ecb68692659",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -237701,6 +237701,11 @@
           "number": 11663,
           "title": "Return NULL for element_at at Long.MIN_VALUE",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12062,
+          "title": "Run Flyway migration tests on shared test databases",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237708,7 +237713,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T20:57:33.330Z",
+      "verified_at": "2026-12-03T17:54:15.106Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237750,10 +237755,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "ba4357fd",
-      "content_hash": "f83a44db117c12801ee7a6d5c956de3647d4f48ab73b5f82017b2a076a9bd326",
+      "source_version": "7b96570b",
+      "content_hash": "c40ba9f00d288f02a8895c775216aad87e9bd05cd8c5567488ea503ca0617611",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T20:57:34.097Z"
+      "persisted_at": "2026-12-03T17:54:16.112Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -237762,10 +237767,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "ba4357fd",
-      "content_hash": "f0de29eaa1ce6f80de8651c6d140f7eb8648d9aded9ed4524fbdd31ec1614dde",
+      "source_version": "7b96570b",
+      "content_hash": "4e59c9e255d3a218237129e88b4b9d76bbba6e69916a6a1ca4ac69668b66195f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:57:34.318Z"
+      "persisted_at": "2026-12-03T17:54:16.431Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -268373,8 +268378,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "105b4f8f",
-      "content_hash": "4836d04f931ebd8dcdd2ce3ef9302d473dba1daa4bde2330447f2cb3e5b28e62",
+      "source_version": "02d17331",
+      "content_hash": "2ed5f3c8d6f673baeaa134249de3a6b65b437c7bf8938066b972fc1a7259ade3",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -268462,6 +268467,11 @@
           "number": 12001,
           "title": "update rust crate asn1 to 0.25",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12061,
+          "title": "extract ClientConfig::check_quic() method",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268469,7 +268479,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T12:57:26.943Z",
+      "verified_at": "2026-12-03T17:54:13.227Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268511,10 +268521,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "105b4f8f",
-      "content_hash": "d327f917497565c674d4f5409492ca437010758905146278e7c5c61131ccc0c9",
+      "source_version": "02d17331",
+      "content_hash": "fc2cff6ae656f4dde1bd8899142dfad8a5cbaab2273f4c113313078f46866f53",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T12:57:27.910Z"
+      "persisted_at": "2026-12-03T17:54:14.255Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -268523,10 +268533,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "105b4f8f",
-      "content_hash": "49c359de88f9a98633f785dd8cf77a17b739c0eeddfd0d094b19f88a5fca5be3",
+      "source_version": "02d17331",
+      "content_hash": "6c8d8ee7b53e29fee47581b1a0c795afd64a8a682cbcf4b56fcd3b97d50210cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:57:28.236Z"
+      "persisted_at": "2026-12-03T17:54:14.524Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -279928,8 +279938,8 @@
       "slug": "appwrite-appwrite",
       "platform": "github",
       "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "c2b67ea4",
-      "content_hash": "bff3e7ae06fbac5048408b36c76528c87878d60961c03bc1dd0a02d2c75ab0fa",
+      "source_version": "5970af86",
+      "content_hash": "0d56e91de29947f4923715a61e9b07b5c2ad19e2c79b01274588a034a80a8b89",
       "dossier_path": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "promoted_rules": [
@@ -279967,6 +279977,11 @@
           "number": 11554,
           "title": "test(database): overflow a real PostgreSQL column for the limit mapping",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12060,
+          "title": "peek a version and value under one lock; test the user's own hit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279974,7 +279989,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T11:32:16.319Z",
+      "verified_at": "2026-12-03T17:54:07.968Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286357,7 +286372,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B",
       "source_version": "hf-xhtoken-spark-x2.6-4b",
-      "content_hash": "1bf62bf919257ffaf8c3ca0edf94e6e376433097a86772a19709d0e00364c56a",
+      "content_hash": "dbd1ef64ab39d76b28fad57eb03756e3e570872ee3efebf460cd5aa876636cbc",
       "dossier_path": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md",
       "promoted_rules": [],
@@ -286366,7 +286381,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:08:25.805Z",
+      "verified_at": "2026-12-03T17:53:58.351Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286383,9 +286398,9 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B Core Invariants",
       "repository": "XHToken/Spark-X2.6-4B",
       "source_version": "hf-xhtoken-spark-x2.6-4b",
-      "content_hash": "268c06d051830d548dd1222c963c9a612a4b0e2e534448e6bae50014fc5c2a73",
+      "content_hash": "20dfc5414a07b6865051fa27bce629b6f8f0054602cb5ddce01c9bd5acc36f8d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T21:08:26.313Z"
+      "persisted_at": "2026-12-03T17:53:59.054Z"
     },
     "rule-9003": {
       "learning_id": "rule-9003",
@@ -286556,9 +286571,9 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-learnings Core Invariants",
       "repository": "hf-xhtoken-spark-x2.6-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "aaba8fbca8985ce1519e4d565a7d69f85cf7fb864c1027e773e376dbe28c085f",
+      "content_hash": "409a5a1ef8d35a21da43fa6a79daf6adc04a9ec2db49ea9ad325e4d8fbcf27a6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T21:08:38.942Z"
+      "persisted_at": "2026-12-03T17:54:19.808Z"
     },
     "learn-huggingface-sensenova-sensenova-loop-9b": {
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b",
@@ -323896,10 +323911,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/appwrite-appwrite-agent-contract-appwrite-appwrite-autonomous-specialist-persona.md",
       "title": "Agent Contract: appwrite/appwrite Autonomous Specialist Persona",
       "repository": "appwrite/appwrite",
-      "source_version": "c2b67ea4",
-      "content_hash": "e37b82f2d3c50587fd75a5d870ee8167f355c84562d1a6e8bec4fa2f4613a8fc",
+      "source_version": "5970af86",
+      "content_hash": "ffee0d0f9a4a2958a0c3896c830a4494c4ed24053d7a72dbbb965a69edcad043",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T11:32:17.474Z"
+      "persisted_at": "2026-12-03T17:54:09.341Z"
     },
     "rule-9768": {
       "learning_id": "rule-9768",
@@ -323985,9 +324000,9 @@
       "title": "Agent Contract: appwrite-appwrite-learnings Autonomous Specialist Persona",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5b3dd807aed18afcf9c1c51c9f8bbe554ecf3f1c0a7cf31caeb72fdeabcc247",
+      "content_hash": "a897c0e52c05216b509ffda863e867b3a0ccd5b3d53c155ca30e77a315bb4cfd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T11:32:30.167Z"
+      "persisted_at": "2026-12-03T17:54:21.220Z"
     },
     "rule-9770": {
       "learning_id": "rule-9770",
@@ -413459,6 +413474,108 @@
       "content_hash": "86e58ead881872dc8c8441a33197039540ca9b9d66252fed4558fe2d07cf1007",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T17:44:12.774Z"
+    },
+    "rule-12060": {
+      "learning_id": "rule-12060",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12060,
+      "title": "peek a version and value under one lock; test the user's own hit",
+      "source_url": "https://github.com/appwrite/appwrite",
+      "source_version": "5970af86",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T17:54:07.968Z"
+    },
+    "candidate_directive-ignore-get-request-bodies-on-the-compile-filters-api": {
+      "item_id": "candidate_directive-ignore-get-request-bodies-on-the-compile-filters-api",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TCQF-ignore-get-request-bodies-on-the-compile-filters-api.md",
+      "title": "ignore GET request bodies on the compile filters API",
+      "repository": "open-policy-agent/opa",
+      "source_version": "f00d3b0e",
+      "content_hash": "09a0d35684a7913bfef528bda8422423ee1884a72129d8c40333cb9a11e3f6c1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T17:54:08.440Z"
+    },
+    "rule-12061": {
+      "learning_id": "rule-12061",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12061,
+      "title": "extract ClientConfig::check_quic() method",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "02d17331",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T17:54:13.227Z"
+    },
+    "candidate_directive-extract-clientconfig-check_quic-method": {
+      "item_id": "candidate_directive-extract-clientconfig-check_quic-method",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TGXE-extract-clientconfig-check_quic-method.md",
+      "title": "extract ClientConfig::check_quic() method",
+      "repository": "rustls/rustls",
+      "source_version": "02d17331",
+      "content_hash": "844355bf55c6fc9eac2df38bd16c540c19ebb07ee129edbf9b00747baa5ef315",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T17:54:13.880Z"
+    },
+    "rule-12062": {
+      "learning_id": "rule-12062",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12062,
+      "title": "Run Flyway migration tests on shared test databases",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "7b96570b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T17:54:15.106Z"
+    },
+    "candidate_directive-run-flyway-migration-tests-on-shared-test-databases": {
+      "item_id": "candidate_directive-run-flyway-migration-tests-on-shared-test-databases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TIEV-run-flyway-migration-tests-on-shared-test-databases.md",
+      "title": "Run Flyway migration tests on shared test databases",
+      "repository": "trinodb/trino",
+      "source_version": "7b96570b",
+      "content_hash": "e40a8760970689d33a76ef01b233453515b5255bfc8b8f4d7ff4a0cf3b0f4712",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T17:54:15.805Z"
+    },
+    "candidate_directive-cache-peek-a-version-and-value-under-one-lock-test-the-user-s-own-hit": {
+      "item_id": "candidate_directive-cache-peek-a-version-and-value-under-one-lock-test-the-user-s-own-hit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TM61-cache-peek-a-version-and-value-under-one-lock-test-the-user-s-own-hit.md",
+      "title": "cache): peek a version and value under one lock; test the user's own hit",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "106aa7a408975f110fe4aecec14243409b99b4b07c151314afe6b2d67902b3d4",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-03T17:54:20.671Z"
+    },
+    "candidate_directive-server-ignore-get-request-bodies-on-the-compile-filters-api": {
+      "item_id": "candidate_directive-server-ignore-get-request-bodies-on-the-compile-filters-api",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TNHA-server-ignore-get-request-bodies-on-the-compile-filters-api.md",
+      "title": "server: ignore GET request bodies on the compile filters API",
+      "repository": "open-policy-agent-opa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d64c75a9fca4d3b47d8b2b174386270b5a307cb78e0f092ae01ba04279cffd50",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T17:54:22.367Z"
     }
   },
   "ai-builder-brain": {

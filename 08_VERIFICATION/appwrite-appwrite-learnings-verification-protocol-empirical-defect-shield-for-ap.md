@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T11:32:29.452Z",
+  "timestamp": "2026-12-03T17:54:20.520Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-appwrite-appwrite-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [appwrite-appwrite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T11:32:29.452Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T17:54:20.520Z`  
 > **Learning ID**: `LEARN-EVO-appwrite-appwrite-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source**: github ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
-> **Source Version**: `c2b67ea4`  
+> **Source Version**: `5970af86`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T11:32:15.222Z  
+> **Timestamp**: 2026-12-03T17:54:06.681Z  
 > **Learning ID**: `learn-github-appwrite-appwrite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T11:32:15.216Z  
+> **Harvest Timestamp**: 2026-12-03T17:54:06.675Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58705 stars
+- **Stars / Engagement**: 58810 stars
 
 ---
 
@@ -2111,254 +2111,228 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f180f6c2` (2026-12-01)
-**Commit Message**: test(database): overflow a real PostgreSQL column for the limit mapping
-
-The out-of-range test injected driver errors through a transform, which
-fails at prepare time, outside the update's error mapping. Increment an
-INTEGER at its maximum instead so the server raises 22003, and assert the
-22008 mapping in the processException unit test.
+### Incident Patch 1: `f3f3ff77` (2026-12-03)
+**Commit Message**: fix(cache): peek a version and value under one lock; test the user's own hit
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `crates/utopia/database/src/adapter/sql/errors.rs` (modified, +4/-0)
+**File**: `crates/appwrite/users/tests/shadow.rs` (modified, +12/-7)
 ```diff
-@@ -381,6 +381,10 @@ mod tests {
-         assert_eq!(mapped(&mysql, driver("HY000", 3887, "invalid capture group name")), regex);
-         assert_eq!(mapped(&mysql, driver("22S02", 3617, "Latitude 100 is out of range")), spatial);
-         let postgres = adapter(Engine::Postgres).await;
-+        assert_eq!(
-+            mapped(&postgres, driver("22008", 7, "timestamp out of range")),
-+            (Kind::Limit, "Datetime field overflow".to_owned())
-+        );
-         assert_eq!(
-             mapped(&postgres, driver("2201B", 7, "invalid regular expression: parentheses () not balanced")),
-             regex
+@@ -89,7 +89,7 @@ fn effects(commands: &Commands) -> Vec<String> {
+ struct CountingCache {
+     inner: Memory,
+     writes: AtomicUsize,
+-    hits: AtomicUsize,
++    hits: Mutex<Vec<String>>,
+ }
+ 
+ impl CountingCache {
+@@ -101,16 +101,17 @@ impl CountingCache {
+         self.writes.fetch_add(1, Ordering::Relaxed);
+     }
+ 
+-    fn hits(&self) -> usize {
+-        self.hits.load(Ordering::Relaxed)
++    /// The keys loads found, in order.
++    fn hits(&self) -> Vec<String> {
++        self.hits.lock().unwrap().clone()
+     }
+ }
+ 
+ impl Adapter for CountingCache {
+     async fn load(&self, key: &str, ttl: i64, hash: &str) -> utopia_cache::Result<Option<CacheValue>> {
+         let loaded = self.inner.load(key, ttl, hash).await?;
+         if loaded.is_some() {
+-            self.hits.fetch_add(1, Ordering::Relaxed);
++            self.hits.lock().unwrap().push(key.to_owned());
+         }
+         Ok(loaded)
+     }
+@@ -448,18 +449,22 @@ async fn a_shadow_read_is_served_from_the_cache_a_live_read_filled() {
+ 
+     let (status, _) = send(&shadowed, "GET", "/v1/users/u1", "").await;
+     assert_eq!(status, 200);
+-    assert_eq!(cache.hits(), 0, "a cold shadow read found cached documents");
++    assert_eq!(cache.hits(), Vec::<String>::new(), "a cold shadow read found cached documents");
+ 
+     let live = platform(&pools, cache.clone(), fake_redis(Commands::default()), None).await;
+     let (status, _) = send(&live, "GET", "/v1/users/u1", "").await;
+     assert_eq!(status, 200);
+     settle().await;
+ 
+     let filled = cache.writes();
+-    let before = cache.hits();
++    let before = cache.hits().len();
+     let (status, body) = send(&shadowed, "GET", "/v1/users/u1", "").await;
+     assert_eq!(status, 200, "{body}");
+-    assert!(cache.hits() > before, "the shadow read missed the documents the live read cached");
++    let hits = cache.hits().split_off(before);
++    assert!(
++        hits.iter().any(|key| key.contains(":users:u1")),
++        "the shadow read missed the user the live read cached: {hits:?}"
++    );
+     assert_eq!(cache.writes(), filled, "the shadow read wrote to the cache");
+     remove_databases("cached");
+ }
 ```
 
-**File**: `crates/utopia/database/tests/sql_documents.rs` (modified, +22/-20)
+**File**: `crates/utopia/cache/src/memory.rs` (modified, +5/-5)
 ```diff
-@@ -2630,30 +2630,32 @@ mod postgres_statement {
+@@ -142,11 +142,11 @@ impl Adapter for Memory {
+     }
+ 
+     async fn peek_versioned(&self, key: &str) -> Result<Option<Snapshot>> {
+-        let Some(version) = self.with(|store| store.get(key).and_then(|e| e.version.clone())) else {
+-            return Ok(None);
+-        };
+-        let value = self.load(key, i64::MAX, "").await?;
+-        Ok(Some(Snapshot { version, value }))
++        Ok(self.with(|store| {
++            let entry = store.get(key)?;
++            let version = entry.version.clone()?;
++            Some(Snapshot { version, value: hit(&entry.data) })
++        }))
+     }
+ 
+     async fn compare_and_swap(&self, key: &str, data: &Value, hash: &str, version: &str) -> Result<Option<String>> {
+```
+
+---
+
+### Incident Patch 2: `7be105ad` (2026-12-03)
+**Commit Message**: revert: keep the compat PostgreSQL durable
+
+Turning off fsyncs did not change the PostgreSQL shard's time (run 47140431033 took the same time per file as 47132079429), so its cases are not bound by the server's disk.
+
+**File**: `tests/compat/database/services.sh` (modified, +1/-4)
+```diff
+@@ -67,12 +67,9 @@ mysql_up() {
+ case "${1:-up}" in
+ up)
+     if ! docker ps --format '{{.Names}}' | grep -qx compat-database-postgres; then
+-        # Off durability, as for MariaDB and MySQL below: the cases are DDL-heavy.
+         docker run -d --rm --network "$network" --name compat-database-postgres \
+-            --tmpfs /var/lib/postgresql:rw \
+             -e POSTGRES_USER=root -e POSTGRES_PASSWORD=password -e POSTGRES_DB=root \
+-            -p 16432:5432 "$image" postgres -c max_connections=500 \
+-            -c fsync=off -c synchronous_commit=off -c full_page_writes=off >/dev/null
++            -p 16432:5432 "$image" postgres -c max_connections=500 >/dev/null
+     fi
+     if ! docker ps --format '{{.Names}}' | grep -qx compat-database-redis; then
+         docker run -d --rm --network "$network" --name compat-database-redis \
+```
+
+---
+
+### Incident Patch 3: `efb2d60e` (2026-12-03)
+**Commit Message**: fix(extension): guard the stateless email handlers and keep a refused call off the builder's state
+
+The stateless! macro still registered its handlers as plain extern "C" functions. A call from another coroutine could also change the state around a builder in use before reaching with(): the malformed flag of a JSON dialect, setExecutor()'s closure, and a pointer into a property. Those now check first, as with() does.
+
+**File**: `crates/extension/src/emails_validators.rs` (modified, +10/-4)
+```diff
+@@ -111,12 +111,18 @@ macro_rules! stateless {
+         const $methods: &[Method] = &[
+             Method {
+                 name: "getDescription",
+-                handler: $description,
++                handler: guarded!($description),
+                 flags: PUBLIC,
+                 params: &[],
+                 returns: MAY_BE_STRING,
+             },
+-            Method { name: "isValid", handler: $is_valid, flags: PUBLIC, params: VALUE, returns: MAY_BE_BOOL },
++            Method {
++                name: "isValid",
++                handler: guarded!($is_valid),
++                flags: PUBLIC,
++                params: VALUE,
++                returns: MAY_BE_BOOL,
++            },
+             Method { name: "isArray", handler: guarded!(is_array), flags: PUBLIC, params: &[], returns: MAY_BE_BOOL },
+             Method {
+                 name: "getType",
+@@ -127,11 +133,11 @@ macro_rules! stateless {
+             },
+         ];
+ 
+-        extern "C" fn $description(_: &mut ExecuteData, retval: &mut Zval) {
++        fn $description(_: &mut ExecuteData, retval: &mut Zval) {
+             set_literal(retval, &$literal);
+         }
+ 
+-        extern "C" fn $is_valid(ex: &mut ExecuteData, retval: &mut Zval) {
++        fn $is_valid(ex: &mut ExecuteData, retval: &mut Zval) {
+             let Some(value) = value_arg(ex, concat!("Utopia\\Emails\\Validator\\", $name, "::isValid")) else {
+                 return;
+             };
+```
+
+**File**: `crates/extension/src/query/builder.rs` (modified, +19/-2)
+```diff
+@@ -328,6 +328,10 @@ impl<D: Dialect + Text> State<D> {
+ 
+     /// A pointer to `property` as PHP holds it, for `$this->pendingQueries[] = $query` and the like.
+     fn share(&self, property: Property) -> *mut Zval {
++        if self.foreign() {
++            // No pointer: PHP then writes through the property handlers, which change nothing.
++            return busy::<D, _>(|_| std::ptr::null_mut());
++        }
+         let value = match property {
+             Property::Bindings => self.bound().unwrap_or_else(|_| empty()),
+             Property::PendingQueries => self.pending().unwrap_or_else(|_| empty()),
+@@ -359,12 +363,20 @@ impl<D: Dialect + Text> State<D> {
          }
      }
  
-+    /// An increment past the column's range fails on the server (22003),
-+    /// which the adapter reports as a limit; 22008 maps the same way
-+    /// (`errors.rs`).
-     #[utopia_async::test]
-     async fn an_out_of_range_write_is_a_limit_error() {
-         let Some(fx) = fx(Engine::Postgres, "bdocs_pg_limit", false).await else { return };
-         fx.create_table("scores", &[("value", Col::Int)]).await;
--        let c = collection("scores", vec![]);
--        for (state, message, expected) in [
--            ("22003", "integer out of range", "Numeric value out of range"),
--            ("22008", "timestamp out of range", "Datetime field overflow"),
--        ] {
--            support::fail_next(&fx.adapter, "UPDATE", engine_error(state, 7, message));
--            let error = fx
--                .adapter
--                .update_documents(
--                    &c,
--                    &doc(vec![("value", op(Operator::increment(1, None)))]),
--                    vec![doc(vec![("$id", s("first")), ("$sequence", s("1"))])],
--                    &[],
--                )
--                .await
--                .unwrap_err();
--            assert_eq!(error.kind(), utopia_database::Kind::Limit);
--            assert_eq!(error.message(), expected);
--            assert_eq!(error.previous().map(|p| p.kind()), Some(utopia_database::Kind::Driver));
--        }
-+        let c = collection("scores", vec![Attribute::integer("value")]);
-+        let created = fx
-+            .adapter
-+            .create_document(&c, support::document("first", vec![("value", Value::Int(i64::from(i32::MAX)))]))
-+            .await
-+            .unwrap();
-+        let error = fx
-+            .adapter
-+            .update_documents(
-+                &c,
-+                &doc(vec![("value", op(Operator::increment(1, None)))]),
-+                vec![doc(vec![("$id", s("first")), ("$sequence", created.get("$sequence").cloned().unwrap())])],
-+                &[],
-+            )
-+            .await
-+            .unwrap_err();
-+        assert_eq!(error.kind(), utopia_database::Kind::Limit, "{}", error.message());
-+        assert_eq!(error.message(), "Numeric value out of range");
-+        assert_eq!(error.previous().map(|p| p.kind()), Some(utopia_database::Kind::Driver));
-     }
- }
- 
-```
-
----
-
-### Incident Patch 2: `076c2afe` (2026-12-01)
-**Commit Message**: fix(console): drop the Sites analytics CSP note, Edge widens the policy itself
-
-Edge adds the tracker to the site's own Content-Security-Policy headers and meta tags, and events now go through the site's host, so the card's connect-src hint pointed at an address the tracker no longer calls. The docs keep the advice for hand-added script tags.
-
-**File**: `apps/console/src/components/pages/projects/$projectId/sites/settings/AnalyticsCard.tsx` (modified, +1/-21)
-```diff
-@@ -6,13 +6,10 @@ import { Button } from '@/components/ui/button'
- import { Label } from '@/components/ui/label'
- import { Switch } from '@/components/ui/switch'
- import { useSyncStateFromServer } from '@/hooks/use-sync-state-from-server'
--import { getProjectApiEndpoint, sdk } from '@/lib/appwrite/sdk'
-+import { sdk } from '@/lib/appwrite/sdk'
- import { useT } from '@/lib/i18n/translate'
- import { getErrorMessage } from '@/lib/utils/error-formatting'
- 
--const codeClassName =
--  'rounded bg-muted/80 px-1.5 py-0.5 font-mono text-[12px] text-foreground/90'
--
- interface AnalyticsCardProps {
-   projectId: string | null | undefined
-   siteId: string | null | undefined
-@@ -99,23 +96,6 @@ export function AnalyticsCard({ projectId, siteId, site }: AnalyticsCardProps) {
-             className="shrink-0"
-           />
-         </div>
--        {enabled && projectId ? (
--          <div className="mt-4 rounded-lg border border-border bg-muted/30 px-4 py-3">
--            <p className="text-[12px] text-muted-foreground">
--              {t(
--                'If your site sets a Content-Security-Policy, in a header or a <meta> tag, add these sources. Otherwise the browser blocks the tracker and no data is recorded.',
--              )}
--            </p>
--            <div className="mt-2 flex flex-col items-start gap-1.5">
--              <code className={codeClassName}>
--                script-src https://sdk.appwrite.io
--              </code>
--              <code className={codeClassName}>
--                connect-src {new URL(getProjectApiEndpoint(projectId)).origin}
--              </code>
--            </div>
--          </div>
--        ) : null}
-       </div>
-       <div className="px-6 py-4 border-t border-border bg-muted/30 flex items-center justify-between gap-4">
-         <Button
-```
-
-**File**: `apps/console/src/content/docs/products/analytics/web/index.markdoc` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ The script reads its settings from the `data-` attributes of its own tag.
- | `data-track-downloads` | Optional. `true` turns on [download tracking](#downloads). |
- | `data-respect-dnt` | Optional. `false` also tracks visitors who have [Do Not Track](#do-not-track) turned on. |
- 
--If your site sets a Content Security Policy, allow `https://sdk.appwrite.io` in `script-src` and your Appwrite endpoint in `connect-src`.
-+If your site sets a Content Security Policy, allow `https://sdk.appwrite.io` in `script-src` and your Appwrite endpoint in `connect-src`. Sites hosted on Appwrite Sites with Analytics turned on don't need this: Appwrite updates the site's policy to allow the tracker. A policy that uses `'strict-dynamic'` still blocks the tracker.
- 
- Open your site. Within a few seconds, the install page shows **Event received**, and the visit appears on the property's dashboard.
- 
-```
-
-**File**: `apps/console/src/lib/i18n/dictionaries/he/sites.ts` (modified, +0/-2)
-```diff
-@@ -697,8 +697,6 @@ export const heSitesDictionary: Record<string, string> = {
-   'Checked from {n} regions': 'נבדק מ-{n} אזורים',
-   'Tracked pageviews and events are billed as analytics usage, which adds up quickly on a high-traffic site.':
-     'צפיות בדפים ואירועים שנמדדים מחויבים כשימוש באנליטיקה, והעלות מצטברת מהר באתר עם תנועה גבוהה.',
--  'If your site sets a Content-Security-Policy, in a header or a <meta> tag, add these sources. Otherwise the browser blocks the tracker and no data is recorded.':
--    'אם האתר שלכם מגדיר Content-Security-Policy, בכותרת או בתגית <meta>, הוסיפו את המקורות האלה. אחרת הדפדפן חוסם את סקריפט המעקב ולא נאספים נתונים.',
-   'Enable analytics': 'הפעלת אנליטיקה',
-   'Production domains only. Preview deployments are not tracked.':
-     'דומיינים של סביבת הייצור בלבד. פריסות תצוגה מקדימה אינן נמדדות.',
-```
-
-**File**: `apps/console/src/lib/i18n/dictionaries/ja/sites.ts` (modified, +0/-2)
-```diff
-@@ -658,8 +658,6 @@ export const jaSitesDictionary: Record<string, string> = {
-   'Checked from {n} regions': '{n} リージョンから確認',
-   'Tracked pageviews and events are billed as analytics usage, which adds up quickly on a high-traffic site.':
-     '計測されたページビューとイベントはアナリティクスの使用量として課金されます。トラフィックの多いサイトでは料金がすぐに増えます。',
--  'If your site sets a Content-Security-Policy, in a header or a <meta> tag, add these sources. Otherwise the browser blocks the tracker and no data is recorded.':
--    'サイトでヘッダーまたは <meta> タグによって Content-Security-Policy を設定している場合は、以下のソースを追加してください。追加しないとブラウザーがトラッカーをブロックし、データは記録されません。',
-   'Enable analytics': 'アナリティクスを有効化',
-   'Production domains only. Preview deployments are not tracked.':
-     '本番ドメインのみが対象です。プレビューデプロイは計測されません。',
-```
-
----
-
-### Incident Patch 3: `79433896` (2026-12-01)
-**Commit Message**: fix(extension): throw Domain's URL exception when its message has a NUL byte
-
-`new Utopia\Domains\Domain("http://a\0b")` raised `Error: cannot throw
-Exception: string contains a NUL byte` instead of the `Exception` PHP's
-class threw, because ext-php-rs's PhpException::new takes a C string.
-The email validators catch `\Exception` around `new Email()`, so
-`EmailCorporate`, `EmailDomain`, `EmailLocal` and `EmailNotDisposable`
-threw on such input instead of returning false.
-
-Both bindings now build the exception object with the message as a PHP
-string (`emails::throwable`), which `Email` already did for its own.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/extension/src/domains.rs` (modified, +1/-2)
-```diff
-@@ -5,7 +5,6 @@
- 
- use std::cell::Cell;
- 
--use ext_php_rs::exception::PhpException;
- use ext_php_rs::prelude::*;
- use ext_php_rs::zend::ce;
- 
-@@ -105,7 +104,7 @@ impl Domain {
- 
-     pub fn __construct(domain: PhpString<'_>) -> PhpResult<Self> {
-         let domain = utopia_domains::Domain::new(domain.bytes())
--            .map_err(|error| PhpException::new(error.to_string(), 0, ce::exception()))?;
-+            .map_err(|error| crate::emails::throwable(ce::exception(), error.to_string().as_bytes()))?;
-         Ok(Self { domain, set: Cell::new(0) })
-     }
- 
-```
-
-**File**: `crates/extension/src/emails.rs` (modified, +10/-5)
-```diff
-@@ -57,17 +57,22 @@ pub(crate) fn thrown() -> PhpResult<()> {
-     }
- }
- 
--/// `error` as the exception PHP throws for it, its message byte for byte.
--fn exception(error: &Error) -> PhpException {
--    let class = ClassEntry::try_find(error.php_class()).unwrap_or_else(ce::exception);
--    match construct(class, &mut [string(error.message())])
-+/// `new $class($message)` as the exception to throw, its message byte for byte: one with a NUL
-+/// byte or that is not UTF-8 too, which `PhpException::new` cannot throw.
-+pub(crate) fn throwable(class: &'static ClassEntry, message: &[u8]) -> PhpException {
-+    match construct(class, &mut [string(message)])
-         .and_then(|object| object.into_zval(false).map_err(PhpException::from))
-     {
--        Ok(object) => PhpException::new(error.to_string(), 0, class).with_object(object),
-+        Ok(object) => PhpException::new(String::from_utf8_lossy(message).into_owned(), 0, class).with_object(object),
-         Err(failed) => failed,
-     }
- }
- 
-+/// `error` as the exception PHP throws for it, its message byte for byte.
-+fn exception(error: &Error) -> PhpException {
-+    throwable(ClassEntry::try_find(error.php_class()).unwrap_or_else(ce::exception), error.message())
-+}
++    /// Whether another coroutine's call is using the builder: this one must then change nothing
++    /// the builder holds, the state around it included.
++    fn foreign(&self) -> bool {
++        self.holder.get().is_some_and(|holder| !holder.is_null() && !engine::on_stack(holder))
++    }
 +
- /// A PHP string the binding made.
- pub struct Text(pub(crate) Vec<u8>);
- 
+     /// Runs `work` on the builder: the one the crate lent when an override is running. A call
+     /// from another coroutine while the builder is in use throws an `Error` instead, and its
+     /// work runs on a builder of its own that is then dropped.
+     fn with<T>(&self, work: impl FnOnce(&mut Builder<D>) -> T) -> T {
++        if self.foreign() {
++            return busy(work);
++        }
+         let _held = match self.holder.get() {
+-            Some(holder) if !holder.is_null() && !engine::on_stack(holder) => return busy(work),
+             Some(_) => None,
+             None => {
+                 self.holder.set(Some(engine::frame()));
+@@ -389,7 +401,9 @@ impl<D: Dialect + Text> State<D> {
+         // One that is not UTF-8 fails the statement; it is kept a character a byte, for a
+         // step called on its own to hand the bytes back.
+         String::from_utf8(bytes.to_vec()).unwrap_or_else(|error| {
+-            self.malformed.set(true);
++            if !self.foreign() {
++                self.malformed.set(true);
++            }
+             wide(error.as_bytes()).into_owned()
+         })
+     }
+@@ -5931,6 +5945,9 @@ macro_rules! builder_class {
+                 self_: &'a mut ZendClassObject<$class>,
+                 executor: Callback<'_>,
+             ) -> &'a mut ZendClassObject<$class> {
++                if self_.0.foreign() {
++                    return busy::<$dialect, _>(|_| self_);
++                }
+                 *self_.0.executor.borrow_mut() = Some(executor.0.shallow_clone());
+                 self_
+             }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16363** (2026-12-01): refactor(database): run the SQL adapters on native Rust drivers instead of a PDO port (@ChiragAgg5k)
-- **PR #16362** (2026-12-01): feat(extension): packages/emails' validators, opt-in (@ChiragAgg5k)
-- **PR #16361** (2026-12-01): test(extension): compare the two coroutine endings without their order (@ChiragAgg5k)
-- **PR #16360** (2026-12-01): fix(console): drop the Sites analytics CSP note (@lohanidamodar)
-- **PR #16359** (2026-12-01): docs(analytics): document dateRange units and the echoed range (@ChiragAgg5k)
-- **PR #16358** (2026-12-01): fix(schedule): re-read a project before deleting its schedule as orphaned (@abnegate)
+- **PR #16522** (2026-12-03): fix(rust): read the shared versioned cache in shadow mode, writing nothing (@ChiragAgg5k)
+- **PR #16521** (2026-12-03): feat(rust): let an edition supply a role's scopes (@ChiragAgg5k)
+- **PR #16520** (2026-12-03): refactor(extension): one panic guard, builder re-entry check, stub check (@ChiragAgg5k)
+- **PR #16519** (2026-12-03): refactor(database): typed Timestamp in utopia-database, core's datetime copy removed (@ChiragAgg5k)
+- **PR #16518** (2026-12-03): refactor(php-std): put PCRE2, filter, hashes and YAML behind features (@ChiragAgg5k)
+- **PR #16517** (2026-12-03): refactor(appwrite): shadow pub/sub guard, typed abuse parts, named route labels, route drift test (@ChiragAgg5k)
 
 ---
 
@@ -2378,34 +2352,48 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(database): overflow a real PostgreSQL column for the limit mapping
+## X. cache): peek a version and value under one lock; test the user's own hit
 
 **RULE**:
-When implementing operations in `crates/utopia/database/src/adapter/sql/errors.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/appwrite/users/tests/shadow.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f180f6c2`: test(database): overflow a real PostgreSQL column for the limit mapping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3f3ff77`: cache): peek a version and value under one lock; test the user's own hit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/utopia/database/src/adapter/sql/errors.rs`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/users/tests/shadow.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        assert_eq!(
-            mapped(&postgres, driver("22008", 7, "timestamp out of range")),
-            (Kind::Limit, "Datetime field overflow".to_owned())
-        );
+    hits: Mutex<Vec<String>>,
+    /// The keys loads found, in order.
+    fn hits(&self) -> Vec<String> {
+        self.hits.lock().unwrap().clone()
+            self.hits.lock().unwrap().push(key.to_owned());
+    assert_eq!(cache.hits(), Vec::<String>::new(), "a cold shadow read found cached documents");
+    let before = cache.hits().len();
+    let hits = cache.hits().split_off(before);
+    assert!(
+        hits.iter().any(|key| key.contains(":users:u1")),
+        "the shadow read missed the user the live read cached: {hits:?}"
+    );
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    hits: AtomicUsize,
+    fn hits(&self) -> usize {
+        self.hits.load(Ordering::Relaxed)
+            self.hits.fetch_add(1, Ordering::Relaxed);
+    assert_eq!(cache.hits(), 0, "a cold shadow read found cached documents");
+    let before = cache.hits();
+    assert!(cache.hits() > before, "the shadow read missed the documents the live read cached");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f180f6c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3f3ff77` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

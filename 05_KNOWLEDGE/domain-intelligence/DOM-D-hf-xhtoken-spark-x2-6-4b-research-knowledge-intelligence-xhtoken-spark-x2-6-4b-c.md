@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B",
   "source_version": "hf-xhtoken-spark-x2.6-4b",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T21:08:26.312Z",
+  "timestamp": "2026-12-03T17:53:59.053Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [XHToken/Spark-X2.6-4B](https://huggingface.co/XHToken/Spark-X2.6-4B) (Revision: `hf-xhtoken`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T21:08:26.312Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T17:53:59.053Z`  
 > **Learning ID**: `learn-huggingface-xhtoken-spark-x2-6-4b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/XHToken/Spark-X2.6-4B](https://huggingface.co/XHToken/Spark-X2.6-4B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T21:08:25.369Z  
+> **Harvest Timestamp**: 2026-12-03T17:53:57.831Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 32726 downloads | 1088 likes
+- **Stars / Engagement**: 29191 downloads | 977 likes
 
 ---
 

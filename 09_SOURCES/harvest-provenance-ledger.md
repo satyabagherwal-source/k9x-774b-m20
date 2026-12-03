@@ -15780,3 +15780,8 @@ Every entry in this ledger must capture:
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `e6b0e7cd` | Multi-dimensional audit evidence | 2026-12-03T17:34:08.589Z |
 | `learn-huggingface-recursivesi-flint` | `https://huggingface.co/RecursiveSI/flint` | `hf-recursi` | Multi-dimensional audit evidence | 2026-12-03T17:43:50.816Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `b716f09c` | Multi-dimensional audit evidence | 2026-12-03T17:44:07.537Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b` | `https://huggingface.co/XHToken/Spark-X2.6-4B` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-03T17:53:58.738Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `f00d3b0e` | Multi-dimensional audit evidence | 2026-12-03T17:54:08.017Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `5970af86` | Multi-dimensional audit evidence | 2026-12-03T17:54:08.339Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `02d17331` | Multi-dimensional audit evidence | 2026-12-03T17:54:13.544Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `7b96570b` | Multi-dimensional audit evidence | 2026-12-03T17:54:15.475Z |

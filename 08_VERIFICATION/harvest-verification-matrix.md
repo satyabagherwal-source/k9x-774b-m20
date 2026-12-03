@@ -15747,3 +15747,8 @@
 | `CYCLE-20261203-3MX4` | `2026-12-03T17:34:08.584Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12058` | Yes (`89f0b8e6...`) |
 | `CYCLE-20261203-G462` | `2026-12-03T17:43:50.810Z` | `RecursiveSI/flint` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md` | Yes (`a9522713...`) |
 | `CYCLE-20261203-GH2K` | `2026-12-03T17:44:07.532Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12059` | Yes (`0a357e01...`) |
+| `CYCLE-20261203-T58T` | `2026-12-03T17:53:58.733Z` | `XHToken/Spark-X2.6-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md` | Yes (`dbd1ef64...`) |
+| `CYCLE-20261203-TCEI` | `2026-12-03T17:54:08.010Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md` | Yes (`b3a7efff...`) |
+| `CYCLE-20261203-TCNI` | `2026-12-03T17:54:08.334Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12060` | Yes (`0d56e91d...`) |
+| `CYCLE-20261203-TGO3` | `2026-12-03T17:54:13.539Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12061` | Yes (`2ed5f3c8...`) |
+| `CYCLE-20261203-TI5Q` | `2026-12-03T17:54:15.470Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12062` | Yes (`49b8480b...`) |

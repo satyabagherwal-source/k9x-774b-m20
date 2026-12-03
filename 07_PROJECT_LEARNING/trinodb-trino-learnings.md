@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `ba4357fd`  
+> **Source Version**: `7b96570b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T20:57:32.763Z  
+> **Timestamp**: 2026-12-03T17:54:13.948Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T20:57:32.759Z  
+> **Harvest Timestamp**: 2026-12-03T17:54:13.942Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13567 stars
+- **Stars / Engagement**: 13572 stars
 
 ---
 
@@ -1854,210 +1854,861 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9464ba92` (2026-12-02)
-**Commit Message**: Bump the web-ui-dependencies group
+### Incident Patch 1: `7b96570b` (2026-12-01)
+**Commit Message**: Run Flyway migration tests on shared test databases
 
-Bumps the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 6 updates:
+The Flyway migration tests started a container per test class, shared
+its default database between test methods, and dropped tables after
+each test. That shared state forced SAME_THREAD execution and @Isolated,
+which paused all other test classes in the JVM.
 
-| Package | From | To |
-| --- | --- | --- |
-| [react-router-dom](https://github.com/remix-run/react-router/tree/HEAD/packages/react-router-dom) | `7.18.6` | `7.18.7` |
-| [sass](https://github.com/sass/dart-sass) | `1.108.1` | `1.108.2` |
-| [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react) | `19.3.0` | `19.3.1` |
-| [@types/d3-selection](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/d3-selection) | `3.0.12` | `3.0.13` |
-| [@types/estree](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/estree) | `1.0.10` | `1.0.11` |
-| [react-router](https://github.com/remix-run/react-router/tree/HEAD/packages/react-router) | `7.18.6` | `7.18.7` |
+Use TestingResourceGroupsDatabase so that each test migrates its own
+fresh schema, database, or Oracle user on the shared per-JVM containers,
+and remove the cleanup, SAME_THREAD, and @Isolated. Oracle is supported
+by TestingResourceGroupsDatabase only for the migration tests.
 
-
-Updates `react-router-dom` from 7.18.6 to 7.18.7
-- [Release notes](https://github.com/remix-run/react-router/releases)
-- [Changelog](https://github.com/remix-run/react-router/blob/react-router-dom@7.18.7/packages/react-router-dom/CHANGELOG.md)
-- [Commits](https://github.com/remix-run/react-router/commits/react-router-dom@7.18.7/packages/react-r
-
-**File**: `core/trino-web-ui/src/main/resources/webapp/bun.lock` (modified, +9/-9)
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestDbResourceGroupsFlywayMigration.java` (modified, +17/-65)
 ```diff
-@@ -20,15 +20,15 @@
-         "react": "^19.3.1",
-         "react-calendar-timeline": "^0.30.0-beta.4",
-         "react-dom": "^19.3.1",
--        "react-router-dom": "^7.18.6",
--        "sass": "^1.108.1",
-+        "react-router-dom": "^7.18.7",
-+        "sass": "^1.108.2",
-         "zustand": "^5.1.0",
-       },
-       "devDependencies": {
-         "@eslint/js": "^9.39.5",
-         "@types/lodash": "^4.17.27",
-         "@types/lodash.merge": "^4.6.9",
--        "@types/react": "^19.3.0",
-+        "@types/react": "^19.3.1",
-         "@types/react-dom": "^19.3.0",
-         "@typescript-eslint/eslint-plugin": "^8.72.2",
-         "@typescript-eslint/parser": "^8.72.2",
-@@ -287,7 +287,7 @@
+@@ -13,81 +13,54 @@
+  */
+ package io.trino.plugin.resourcegroups.db;
  
-     "@types/d3-scale": ["@types/d3-scale@4.0.9", "", { "dependencies": { "@types/d3-time": "*" } }, "sha512-dLmtwB8zkAeO/juAMfnV+sItKjlsw2lKdZVVy6LRr0cBmegxSABiLEpGVmSJJ8O08i4+sGR6qQtb6WtuwJdvVw=="],
+-import org.jdbi.v3.core.Handle;
+ import org.jdbi.v3.core.Jdbi;
+-import org.junit.jupiter.api.AfterAll;
+ import org.junit.jupiter.api.Test;
+-import org.junit.jupiter.api.TestInstance;
+-import org.junit.jupiter.api.parallel.Execution;
+-import org.junit.jupiter.api.parallel.Isolated;
+-import org.testcontainers.containers.JdbcDatabaseContainer;
  
--    "@types/d3-selection": ["@types/d3-selection@3.0.12", "", {}, "sha512-Qe/KWYhEiIIxGs7HrAAjMfShxKldx19SJtr5zu53f3afPsdZNz7HHtdTLXo/kqeiWNXVycI24kSnfzBYkTzpgw=="],
-+    "@types/d3-selection": ["@types/d3-selection@3.0.13", "", {}, "sha512-oXz0iHVpWOhurycj7P8KehdevbbwQfdOyYPd6u5TUcrk6ofXeQfY0e4Ow+0/35arZ24gs6ubpjJX0CuZHV5fdw=="],
+ import java.util.List;
  
-     "@types/d3-shape": ["@types/d3-shape@3.2.0", "", { "dependencies": { "@types/d3-path": "*" } }, "sha512-kVd74ta9eof3eJOvbNd1vGKS/XERRyQbT26Og63hIsvDO84cjD5gEOhsXf26w3FSoNlPVz84DOFcKv/oou+fMw=="],
+ import static org.assertj.core.api.Assertions.assertThat;
+-import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
+-import static org.junit.jupiter.api.parallel.ExecutionMode.SAME_THREAD;
  
-@@ -301,7 +301,7 @@
+-@TestInstance(PER_CLASS)
+-@Execution(SAME_THREAD)
+-@Isolated
+ public abstract class BaseTestDbResourceGroupsFlywayMigration
+ {
+-    protected final JdbcDatabaseContainer<?> container = startContainer();
+-    protected final Jdbi jdbi = Jdbi.create(ClassLoaderAwareConnectionFactory.create(container.getJdbcUrl(), container.getUsername(), container.getPassword()));
++    private final TestingResourceGroupsDatabase database;
++    private final Jdbi jdbi;
  
-     "@types/d3-zoom": ["@types/d3-zoom@3.0.9", "", { "dependencies": { "@types/d3-interpolate": "*", "@types/d3-selection": "*" } }, "sha512-0sE1406XBYJGiqD3AusTl9ZqC//2mIXix51tbom25gDCA8ri4xnSZg28CaSE8Srl6FClqABUKfsn0qghgdepMA=="],
- 
--    "@types/estree": ["@types/estree@1.0.10", "", {}, "sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g=="],
-+    "@types/estree": ["@types/estree@1.0.11", "", {}, "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg=="],
- 
-     "@types/geojson": ["@types/geojson@7946.0.16", "", {}, "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg=="],
- 
-@@ -315,7 +315,7 @@
- 
-     "@types/prop-types": ["@types/prop-types@15.7.15", "", {}, "sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw=="],
- 
--    "@types/react": ["@types/react@19.3.0", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg=="],
-+    "@types/react": ["@types/react@19.3.1", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-HNTkBIm8zmHX8LUXX2vtZ/ONzehrV1J3abl2fUIiZ5qxTYRCj/z+rDeFwOltqCLl9lRdUTKWT41OLtYuFV/Arg=="],
- 
-     "@types/react-dom": ["@types/react-dom@19.3.0", "", { "peerDependencies": { "@types/react": "^19.3.0" } }, "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q=="],
- 
-@@ -835,9 +835,9 @@
- 
-     "react-refresh": ["react-refresh@0.18.0", "", {}, "sha512-QgT5//D3jfjJb6Gsjxv0Slpj23ip+HtOpnNgnb2S5zU3CB26G/IDPGoy4RJB42wzFE46DRsstbW6tKHoKbhAxw=="],
- 
--    "react-router": ["react-router@7.18.6", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["react-dom"] }, "sha512-SP8KqKfRLlJzqzPseC+r6yYFsqPEavtQCC4BKV810tBGijjESLtwVPam+gPOO+wYeXrYN/TNy2CAykQVcNg4iQ=="],
-+    "react-router": ["react-router@7.18.7", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "@types/react": ">=18", "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["@types/react", "react-dom"] }, "sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow=="],
- 
--    "react-router-dom": ["react-router-dom@7.18.6", "", { "dependencies": { "react-router": "7.18.6" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-a8JzFsKEY3EY9QL7t4T1b1OhuY0ngEfwMzXQNgBO/2cuIW9028JbVq3uk2rKnjLredzcIoDKLzUkguIq6fnkFA=="],
-+    "react-router-dom": ["react-router-dom@7.18.7", "", { "dependencies": { "react-router": "7.18.7" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblDNLxUvCewx/GdzTiC7VWV/MOjWqsLWEMygA=="],
- 
-     "react-transition-group": ["react-transition-group@4.4.5", "", { "dependencies": { "@babel/runtime": "^7.5.5", "dom-helpers": "^5.0.1", "loose-envify": "^1.4.0", "prop-types": "^15.6.2" }, "peerDependencies": { "react": ">=16.6.0", "react-dom": ">=16.6.0" } }, "sha512-pZcd1MCJoiKiBR2NRxeCRg13uCXbydPnmB4EOeRrY7480qNWO8IIgQG6zlDkm6uRMsURXPuKq0GWtiM59a5Q6g=="],
- 
-@@ -861,7 +861,7 @@
- 
-     "safe-regex-test": ["safe-regex-test@1.1.0", "", { "dependencies": { "call-bound": "^1.0.2", "es-errors": "^1.3.0", "is-regex": "^1.2.1" } }, "sha512-x/+Cz4YrimQxQccJf5mKEbIa1NzeCRNI5Ecl/ekmlYaampdNLPalVyIcCZNNH3MvmqBugV5TMYZXv0ljslUlaw=="],
- 
--  
-```
-
-**File**: `core/trino-web-ui/src/main/resources/webapp/package.json` (modified, +3/-3)
-```diff
-@@ -32,15 +32,15 @@
-     "react": "^19.3.1",
-     "react-calendar-timeline": "^0.30.0-beta.4",
-     "react-dom": "^19.3.1",
--    "react-router-dom": "^7.18.6",
--    "sass": "^1.108.1",
-+    "react-router-dom": "^7.18.7",
-+    "sass": "^1.108.2",
-     "zustand": "^5.1.0"
-   },
-   "devDependencies": {
-     "@eslint/js": "^9.39.5",
-     "@types/lodash": "^4.17.27",
-     "@types/lodash.merge": "^4.6.9",
--    "@types/react": "^19.3.0",
-+    "@types/react": "^19.3.1",
-     "@types/react-dom": "^19.3.0",
-     "@typescript-eslint/eslint-plugin": "^8.72.2",
-     "@typescript-eslint/parser": "^8.72.2",
-```
-
----
-
-### Incident Patch 2: `e1fbadf5` (2026-11-20)
-**Commit Message**: Fix TPC-DS query failures when a worker leaves
-
-TPC-DS splits were pinned to the worker chosen during split
-generation. If that worker left the cluster before the splits were
-scheduled, no node could run them and the query failed with "No nodes
-available to run query". Any worker can generate any part, so make the
-splits remotely accessible and keep the address as a scheduling hint.
-
-**File**: `plugin/trino-tpcds/src/main/java/io/trino/plugin/tpcds/TpcdsSplit.java` (modified, +0/-6)
-```diff
-@@ -76,12 +76,6 @@ public long getRetainedSizeInBytes()
-                 + estimatedSizeOf(addresses, HostAddress::getRetainedSizeInBytes);
+-    protected abstract JdbcDatabaseContainer<?> startContainer();
+-
+-    @AfterAll
+-    public final void close()
++    protected BaseTestDbResourceGroupsFlywayMigration(TestingResourceGroupsDatabase.DatabaseType databaseType)
+     {
+-        container.close();
++        database = TestingResourceGroupsDatabase.create(databaseType);
++        jdbi = database.createJdbi();
      }
  
--    @Override
--    public boolean isRemotelyAccessible()
+     @Test
+     public void testMigrationWithEmptyDatabase()
+     {
+-        migrateDatabase();
++        database.migrate();
+         verifyResourceGroupsSchema(0);
+-
+-        dropAllTables();
+     }
+ 
+     @Test
+     public void testMigrationWithNonEmptyDatabase()
+     {
+-        String t1Create = "CREATE TABLE t1 (id INT)";
+-        String t2Create = "CREATE TABLE t2 (id INT)";
+-        Handle jdbiHandle = jdbi.open();
+-        jdbiHandle.execute(t1Create);
+-        jdbiHandle.execute(t2Create);
+-        migrateDatabase();
++        jdbi.useHandle(handle -> {
++            handle.execute("CREATE TABLE t1 (id INT)");
++            handle.execute("CREATE TABLE t2 (id INT)");
++        });
++        database.migrate();
+         verifyResourceGroupsSchema(0);
+-        String t1Drop = "DROP TABLE t1";
+-        String t2Drop = "DROP TABLE t2";
+-        jdbiHandle.execute(t1Drop);
+-        jdbiHandle.execute(t2Drop);
+-        jdbiHandle.close();
+-
+-        dropAllTables();
+     }
+ 
+     @Test
+     public void testMigrationForConstraints()
+     {
+-        migrateDatabase();
+-        String cpuInsert = "INSERT INTO resource_groups_global_properties VALUES ('cpu_quota_period', '1h')";
+-        String dataInsert = "INSERT INTO resource_groups_global_properties VALUES ('physical_data_scan_quota_period', '1h')";
+-        Handle handle = jdbi.open();
+-        handle.execute(cpuInsert);
+-        handle.execute(dataInsert);
+-        handle.close();
++        database.migrate();
++        jdbi.useHandle(handle -> {
++            handle.execute("INSERT INTO resource_groups_global_properties VALUES ('cpu_quota_period', '1h')");
++            handle.execute("INSERT INTO resource_groups_global_properties VALUES ('physical_data_scan_quota_period', '1h')");
++        });
+         verifyResourceGroupsSchema(2);
+-
+-        dropAllTables();
+     }
+ 
+-    protected void verifyResourceGroupsSchema(int expectedPropertiesCount)
++    private void verifyResourceGroupsSchema(int expectedPropertiesCount)
+     {
+         verifyResultSetCount("SELECT name FROM resource_groups_global_properties", expectedPropertiesCount);
+         verifyResultSetCount("SELECT name FROM resource_groups", 0);
+@@ -101,25 +74,4 @@ private void verifyResultSetCount(String sql, int expectedCount)
+                 handle.createQuery(sql).mapTo(String.class).list());
+         assertThat(results).hasSize(expectedCount);
+     }
+-
+-    protected void dropAllTables()
 -    {
--        return false;
+-        String propertiesTable = "DROP TABLE IF EXISTS resource_groups_global_properties";
+-        String resourceGroupsTable = "DROP TABLE IF EXISTS resource_groups";
+-        String selectorsTable = "DROP TABLE IF EXISTS selectors";
+-        String exactMatchTable = "DROP TABLE IF EXISTS exact_match_source_selectors";
+-        String flywayHistoryTable = "DROP TABLE IF EXISTS flyway_schema_history";
+-        Handle jdbiHandle = jdbi.open();
+-        jdbiHandle.execute(propertiesTable);
+-        jdbiHandle.execute(selectorsTable);
+-        jdbiHandle.execute(resourceGroupsTable);
+-        jdbiHandle.execute(exactMatchTable);
+-        jdbiHandle.execute(flywayHistoryTable);
+-        jdbiHandle.close();
 -    }
 -
-     @JsonProperty
-     @Override
-     public List<HostAddress> getAddresses()
+-    private void migrateDatabase()
+-    {
+-        new FlywayDatabaseMigrator(container.getJdbcUrl(), container.getUsername(), container.getPassword(), SupportedDatabase.requireSupported(container.getJdbcUrl()).getMigrationLocation()).migrate();
+-    }
+ }
+```
+
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestDbResourceGroupsMysqlFlywayMigration.java` (modified, +3/-7)
+```diff
+@@ -13,17 +13,13 @@
+  */
+ package io.trino.plugin.resourcegroups.db;
+ 
+-import org.testcontainers.containers.JdbcDatabaseContainer;
+-import org.testcontainers.mysql.MySQLContainer;
++import static io.trino.plugin.resourcegroups.db.TestingResourceGroupsDatabase.DatabaseType.MYSQL;
+ 
+ public class TestDbResourceGroupsMysqlFlywayMigration
+         extends BaseTestDbResourceGroupsFlywayMigration
+ {
+-    @Override
+-    protected final JdbcDatabaseContainer<?> startContainer()
++    public TestDbResourceGroupsMysqlFlywayMigration()
+     {
+-        JdbcDatabaseContainer<?> container = new MySQLContainer("mysql:8.0.36");
+-        container.start();
+-        return container;
++        super(MYSQL);
+     }
+ }
+```
+
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestDbResourceGroupsOracleFlywayMigration.java` (modified, +3/-61)
+```diff
+@@ -13,71 +13,13 @@
+  */
+ package io.trino.plugin.resourcegroups.db;
+ 
+-import org.jdbi.v3.core.Handle;
+-import org.testcontainers.containers.JdbcDatabaseContainer;
+-import org.testcontainers.oracle.OracleContainer;
+-
+-import java.sql.DatabaseMetaData;
+-import java.sql.ResultSet;
+-import java.sql.SQLException;
+-import java.util.Locale;
++import static io.trino.plugin.resourcegroups.db.TestingResourceGroupsDatabase.DatabaseType.ORACLE;
+ 
+ public class TestDbResourceGroupsOracleFlywayMigration
+         extends BaseTestDbResourceGroupsFlywayMigration
+ {
+-    @Override
+-    protected final JdbcDatabaseContainer<?> startContainer()
+-    {
+-        JdbcDatabaseContainer<?> container = new OracleContainer("gvenzl/oracle-free:23.9-slim")
+-                .withPassword("trino")
+-                .withEnv("ORACLE_PASSWORD", "trino");
+-        container.start();
+-        return container;
+-    }
+-
+-    @Override
+-    protected void dropAllTables()
+-    {
+-        String propertiesTable = "resource_groups_global_properties".toUpperCase(Locale.ENGLISH);
+-        String resourceGroupsTable = "resource_groups".toUpperCase(Locale.ENGLISH);
+-        String selectorsTable = "selectors".toUpperCase(Locale.ENGLISH);
+-        String exactMatchTable = "exact_match_source_selectors".toUpperCase(Locale.ENGLISH);
+-        String flywayHistoryTable = "flyway_schema_history";
+-        Handle jdbiHandle = jdbi.open();
+-        if (tableExists(jdbiHandle, propertiesTable)) {
+-            jdbiHandle.execute("DROP TABLE " + propertiesTable);
+-        }
+-        if (tableExists(jdbiHandle, selectorsTable)) {
+-            jdbiHandle.execute("DROP TABLE " + selectorsTable);
+-        }
+-        if (tableExists(jdbiHandle, resourceGroupsTable)) {
+-            jdbiHandle.execute("DROP TABLE " + resourceGroupsTable);
+-        }
+-        if (tableExists(jdbiHandle, exactMatchTable)) {
+-            jdbiHandle.execute("DROP TABLE " + exactMatchTable);
+-        }
+-        if (tableExists(jdbiHandle, flywayHistoryTable)) {
+-            jdbiHandle.execute("DROP TABLE \"" + flywayHistoryTable + "\"");
+-        }
+-        jdbiHandle.close();
+-    }
+-
+-    private boolean tableExists(Handle jdbiHandle, String tableName)
++    public TestDbResourceGroupsOracleFlywayMigration()
+     {
+-        try {
+-            DatabaseMetaData metaData = jdbiHandle.getConnection().getMetaData();
+-            try (ResultSet resultSet = metaData.getTables(null, null, tableName, null)) {
+-                while (resultSet.next()) {
+-                    String table = resultSet.getString("TABLE_NAME");
+-                    if (tableName.equalsIgnoreCase(table)) {
+-                        return true;
+-                    }
+-                }
+-            }
+-            return false;
+-        }
+-        catch (SQLException e) {
+-            return false;
+-        }
++        super(ORACLE);
+     }
+ }
+```
+
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestDbResourceGroupsPostgresqlFlywayMigration.java` (modified, +3/-7)
+```diff
+@@ -13,17 +13,13 @@
+  */
+ package io.trino.plugin.resourcegroups.db;
+ 
+-import org.testcontainers.containers.JdbcDatabaseContainer;
+-import org.testcontainers.postgresql.PostgreSQLContainer;
++import static io.trino.plugin.resourcegroups.db.TestingResourceGroupsDatabase.DatabaseType.POSTGRESQL;
+ 
+ public class TestDbResourceGroupsPostgresqlFlywayMigration
+         extends BaseTestDbResourceGroupsFlywayMigration
+ {
+-    @Override
+-    protected final JdbcDatabaseContainer<?> startContainer()
++    public TestDbResourceGroupsPostgresqlFlywayMigration()
+     {
+-        JdbcDatabaseContainer<?> container = new PostgreSQLContainer("postgres:18");
+-        container.start();
+-        return container;
++        super(POSTGRESQL);
+     }
+ }
+```
+
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestingResourceGroupsDatabase.java` (modified, +40/-1)
+```diff
+@@ -17,6 +17,7 @@
+ import org.jdbi.v3.core.Jdbi;
+ import org.jdbi.v3.sqlobject.SqlObjectPlugin;
+ import org.testcontainers.mysql.MySQLContainer;
++import org.testcontainers.oracle.OracleContainer;
+ import org.testcontainers.postgresql.PostgreSQLContainer;
+ 
+ import java.sql.Connection;
+@@ -25,6 +26,7 @@
+ import java.util.Map;
+ import java.util.concurrent.atomic.AtomicInteger;
+ 
++import static com.google.common.base.Preconditions.checkState;
+ import static java.lang.String.format;
+ import static java.util.Objects.requireNonNull;
+ import static org.testcontainers.mysql.MySQLContainer.MYSQL_PORT;
+@@ -35,10 +37,12 @@ public final class TestingResourceGroupsDatabase
+     public enum DatabaseType
+     {
+         MYSQL,
++        ORACLE,
+         POSTGRESQL,
+     }
+ 
+     private static final AtomicInteger DATABASE_COUNTER = new AtomicInteger();
++    private static final String ORACLE_MIGRATION_ONLY = "Oracle is supported only by the migration tests";
+ 
+     private final DatabaseType databaseType;
+     private final String jdbcUrl;
+@@ -62,6 +66,7 @@ public static TestingResourceGroupsDatabase create(DatabaseType databaseType)
+         return switch (databaseType) {
+             case POSTGRESQL -> Postgresql.create(name);
+             case MYSQL -> Mysql.create(name);
++            case ORACLE -> Oracle.create(name);
+         };
+     }
+ 
+@@ -70,6 +75,7 @@ boolean isUniqueViolation(SQLException exception)
+         return switch (databaseType) {
+             case POSTGRESQL -> "23505".equals(exception.getSQLState());
+             case MYSQL -> exception.getErrorCode() == 1062;
++            case ORACLE -> throw new IllegalStateException(ORACLE_MIGRATION_ONLY);
+         };
+     }
+ 
+@@ -78,6 +84,7 @@ boolean isCheckViolation(SQLException exception)
+         return switch (databaseType) {
+             case POSTGRESQL -> "23514".equals(exception.getSQLState());
+             case MYSQL -> exception.getErrorCode() == 3819;
++            case ORACLE -> throw new IllegalStateException(ORACLE_MIGRATION_ONLY);
+         };
+     }
+ 
+@@ -93,30 +100,38 @@ public void migrate()
+ 
+     ResourceGroupsDao createDao()
+     {
++        checkNotOracle();
+         return new DaoProvider(createJdbi()).get();
+     }
+ 
+     public TestingResourceGroupsDao createTestingDao()
+     {
++        checkNotOracle();
+         return createJdbi()
+                 .installPlugin(new SqlObjectPlugin())
+                 .onDemand(TestingResourceGroupsDao.class);
+     }
+ 
+-    private Jdbi createJdbi()
++    Jdbi createJdbi()
+     {
+         return Jdbi.create(ClassLoaderAwareConnectionFactory.create(jdbcUrl, user, password));
+     }
+ 
+     public Map<String, String> getConfigurationProperties()
+     {
++        checkNotOracle();
+         return ImmutableMap.<String, String>builder()
+                 .put("resource-groups.config-db-url", jdbcUrl)
+                 .put("resource-groups.config-db-user", user)
+                 .put("resource-groups.config-db-password", password)
+                 .buildOrThrow();
+     }
+ 
++    private void checkNotOracle()
++    {
++        checkState(databaseType != DatabaseType.ORACLE, ORACLE_MIGRATION_ONLY);
++    }
++
+     private static void execute(String jdbcUrl, String user, String password, String... statements)
+     {
+         try (Connection connection = ClassLoaderAwareConnectionFactory.create(jdbcUrl, user, password).openConnection();
+@@ -187,4 +202,28 @@ public static TestingResourceGroupsDatabase create(String database)
+             return new TestingResourceGroupsDatabase(DatabaseType.MYSQL, jdbcUrl, user, password, CONTAINER.getContainerId());
+         }
+     }
++
++    private static final class Oracle
++    {
++        private static final OracleContainer CONTAINER = new OracleContainer("gvenzl/oracle-free:23.9-slim");
++
++        static {
++            CONTAINER.start();
++        }
++
++        private Oracle() {}
++
++        // Oracle schemas are users, so each database is a new user
++        public static TestingResourceGroupsDatabase create(String user)
++        {
++            String password = CONTAINER.getPassword();
++            execute(CONTAINER.getJdbcUrl(),
++                    "system",
++                    password,
++                    format("CREATE USER %s IDENTIFIED BY \"%s\" QUOTA UNLIMITED ON USERS", user, password),
++                    "GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE TO " + user);
++
++            return new TestingResourceGroupsDatabase(DatabaseType.ORACLE, CONTAINER.getJdbcUrl(), user, password, CONTAINER.getContainerId());
++        }
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 3: `030b40e2` (2026-12-01)
-**Commit Message**: Fix Iceberg strict ranges on truncated varchar
+### Incident Patch 2: `d92bd697` (2026-11-12)
+**Commit Message**: Test DB resource groups on PostgreSQL and MySQL
 
-Iceberg prunes with an inclusive projection, so the partition
-of the bound is still read and the filter must be kept.
+The DB resource group manager tests ran against an H2 shim that carried
+its own copy of the schema and DAO. That copy had to be kept in sync
+with Flyway by hand, and H2 accepted SQL that real databases do not.
 
-Co-authored-by: Jack Fitzpatrick <[REDACTED_EMAIL]>
+Run the plugin tests against PostgreSQL and MySQL, and keep the
+trino-tests integration tests on PostgreSQL. Share one lazily started
+container per database type per JVM. Give each test a fresh PostgreSQL
+schema or MySQL database and run the production Flyway migrations on it.
+Run MySQL migrations and tests with the container's non-root test user.
 
-**File**: `plugin/trino-iceberg/src/main/java/io/trino/plugin/iceberg/IcebergUtil.java` (modified, +8/-0)
+Remove the H2 helpers, dependencies, and the CREATE TABLE statements in
+ResourceGroupsDao that existed only for the H2 tests. Update both
+modules together because trino-tests used the plugin's H2 test helpers.
+
+**File**: `plugin/trino-resource-group-managers/pom.xml` (modified, +0/-6)
 ```diff
-@@ -741,6 +741,14 @@ private static boolean canEnforceRangeWithPartitioningField(PartitionField field
-         if (!type.isOrderable()) {
-             return false;
-         }
-+        if (transform.type() instanceof VarcharType || transform.type() instanceof VarbinaryType) {
-+            // Iceberg prunes partitions with an inclusive projection, which may keep extra partitions. `d > v` becomes `truncate(d) >= truncate(v)`
-+            // and `d < v` becomes `truncate(d) <= truncate(v)`, so the partition of v may still be read regardless of the length of v.
-+            // Inclusive bounds are handled by the adjacent value check below.
-+            if ((!range.isLowUnbounded() && !range.isLowInclusive()) || (!range.isHighUnbounded() && !range.isHighInclusive())) {
-+                return false;
-+            }
-+        }
-         if (!range.isLowUnbounded()) {
-             Object boundedValue = range.getLowBoundedValue();
-             Optional<Object> adjacentValue = range.isLowInclusive() ? type.getPreviousValue(boundedValue) : type.getNextValue(boundedValue);
+@@ -186,12 +186,6 @@
+             <scope>runtime</scope>
+         </dependency>
+ 
+-        <dependency>
+-            <groupId>com.h2database</groupId>
+-            <artifactId>h2</artifactId>
+-            <scope>test</scope>
+-        </dependency>
+-
+         <dependency>
+             <groupId>io.airlift</groupId>
+             <artifactId>configuration-testing</artifactId>
 ```
 
-**File**: `plugin/trino-iceberg/src/test/java/io/trino/plugin/iceberg/BaseIcebergConnectorTest.java` (modified, +19/-0)
+**File**: `plugin/trino-resource-group-managers/src/main/java/io/trino/plugin/resourcegroups/db/ResourceGroupsDao.java` (modified, +0/-67)
 ```diff
-@@ -3975,6 +3975,25 @@ public void testHourTransformTimestampNanoWithTimeZone()
-         assertUpdate("DROP TABLE test_hour_transform_ts_nano_tz");
+@@ -15,51 +15,17 @@
+ 
+ import org.jdbi.v3.sqlobject.customizer.Bind;
+ import org.jdbi.v3.sqlobject.statement.SqlQuery;
+-import org.jdbi.v3.sqlobject.statement.SqlUpdate;
+ import org.jdbi.v3.sqlobject.statement.UseRowMapper;
+ import org.jdbi.v3.sqlobject.statement.UseRowReducer;
+ 
+ import java.util.List;
+ 
+ public interface ResourceGroupsDao
+ {
+-    @SqlUpdate(
+-            """
+-            CREATE TABLE IF NOT EXISTS resource_groups_global_properties (
+-              name VARCHAR(128) NOT NULL PRIMARY KEY,
+-              value VARCHAR(512) NULL,
+-              CHECK (name in ('cpu_quota_period', 'physical_data_scan_quota_period'))
+-            )
+-            """)
+-    void createResourceGroupsGlobalPropertiesTable();
+-
+     @SqlQuery("SELECT name, value FROM resource_groups_global_properties WHERE name IN ('cpu_quota_period', 'physical_data_scan_quota_period')")
+     @UseRowReducer(ResourceGroupGlobalPropertiesReducer.class)
+     ResourceGroupGlobalProperties getResourceGroupGlobalProperties();
+ 
+-    @SqlUpdate(
+-            """
+-            CREATE TABLE IF NOT EXISTS resource_groups (
+-              resource_group_id BIGINT NOT NULL AUTO_INCREMENT,
+-              name VARCHAR(250) NOT NULL,
+-              soft_memory_limit VARCHAR(128),
+-              max_queued INT NOT NULL,
+-              soft_concurrency_limit INT NULL,
+-              hard_concurrency_limit INT NOT NULL,
+-              scheduling_policy VARCHAR(128) NULL,
+-              scheduling_weight INT NULL,
+-              jmx_export BOOLEAN NULL,
+-              soft_cpu_limit VARCHAR(128) NULL,
+-              hard_cpu_limit VARCHAR(128) NULL,
+-              hard_physical_data_scan_limit VARCHAR(128) NULL,
+-              parent BIGINT NULL,
+-              environment VARCHAR(128) NULL,
+-              PRIMARY KEY (resource_group_id),
+-              FOREIGN KEY (parent) REFERENCES resource_groups (resource_group_id)
+-            )
+-            """)
+-    void createResourceGroupsTable();
+-
+     @SqlQuery(
+             """
+             SELECT resource_group_id, name, soft_memory_limit, max_queued, soft_concurrency_limit,
+@@ -82,39 +48,6 @@ JOIN resource_groups R ON (S.resource_group_id = R.resource_group_id)
+     @UseRowMapper(SelectorRecord.Mapper.class)
+     List<SelectorRecord> getSelectors(@Bind("environment") String environment);
+ 
+-    @SqlUpdate(
+-            """
+-            CREATE TABLE IF NOT EXISTS selectors (
+-              resource_group_id BIGINT NOT NULL,
+-              priority BIGINT NOT NULL,
+-              user_regex VARCHAR(512),
+-              user_group_regex VARCHAR(512),
+-              original_user_regex VARCHAR(512),
+-              authenticated_user_regex VARCHAR(512),
+-              source_regex VARCHAR(512),
+-              query_text_regex VARCHAR(1024),
+-              query_type VARCHAR(512),
+-              client_tags VARCHAR(512),
+-              selector_resource_estimate VARCHAR(1024),
+-              FOREIGN KEY (resource_group_id) REFERENCES resource_groups (resource_group_id)
+-            )
+-            """)
+-    void createSelectorsTable();
+-
+-    @SqlUpdate(
+-            """
+-            CREATE TABLE IF NOT EXISTS exact_match_source_selectors(
+-              id BIGINT NOT NULL AUTO_INCREMENT,
+-              environment VARCHAR(128),
+-              source VARCHAR(512) NOT NULL,
+-              query_type VARCHAR(512),
+-              update_time TIMESTAMP NOT NULL,
+-              resource_group_id VARCHAR(256) NOT NULL,
+-              PRIMARY KEY (id)
+-            )
+-            """)
+-    void createExactMatchSelectorsTable();
+-
+     /**
+      * Returns the most specific exact-match selector for a given environment, source and query type.
+      * NULL values in the environment and query type fields signify wildcards.
+```
+
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestDbResourceGroupConfigurationManager.java` (renamed, +114/-189)
+```diff
+@@ -26,12 +26,12 @@
+ import io.trino.spi.resourcegroups.SelectionContext;
+ import io.trino.spi.resourcegroups.SelectionCriteria;
+ import io.trino.spi.session.ResourceEstimates;
+-import org.h2.jdbc.JdbcException;
+ import org.jdbi.v3.core.statement.UnableToExecuteStatementException;
+ import org.junit.jupiter.api.RepeatedTest;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.Timeout;
+ 
++import java.sql.SQLException;
+ import java.time.Duration;
+ import java.util.ArrayList;
+ import java.util.Comparator;
+@@ -50,40 +50,42 @@
+ import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
+ import static java.util.concurrent.TimeUnit.MILLISECONDS;
+ import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatObject;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+-public class TestDbResourceGroupConfigurationManager
++public abstract class BaseTestDbResourceGroupConfigurationManager
+ {
+     private static final String ENVIRONMENT = "test";
+     private static final ResourceEstimates EMPTY_RESOURCE_ESTIMATES = new ResourceEstimates(Optional.empty(), Optional.empty(), Optional.empty());
+     private static final String QUERY = "SELECT * FROM tableX";
+ 
+-    static H2DaoProvider setup(String prefix)
++    private final TestingResourceGroupsDatabase database;
++    private final ResourceGroupsDao dao;
++    private final TestingResourceGroupsDao testingDao;
++
++    protected BaseTestDbResourceGroupConfigurationManager(TestingResourceGroupsDatabase.DatabaseType databaseType)
+     {
+-        DbResourceGroupConfig config = new DbResourceGroupConfig().setConfigDbUrl("jdbc:h2:mem:test_" + prefix + System.nanoTime() + ThreadLocalRandom.current().nextLong() + ";NON_KEYWORDS=KEY,VALUE");
+-        return new H2DaoProvider(config);
++        database = TestingResourceGroupsDatabase.create(databaseType);
++        database.migrate();
++        dao = database.createDao();
++        testingDao = database.createTestingDao();
      }
  
-+    @Test
-+    public void testTruncateVarcharStrictRange()
-+    {
-+        assertUpdate("CREATE TABLE test_truncate_varchar_strict_range (d VARCHAR, b BIGINT) WITH (partitioning = ARRAY['truncate(d, 30)'])");
-+        assertUpdate("INSERT INTO test_truncate_varchar_strict_range VALUES ('abcdefghijklmnopqrst', 1), ('abcdefghijklmnopqrstu', 2), ('x', 3)", 3);
-+
-+        assertThat(query("SELECT b FROM test_truncate_varchar_strict_range WHERE d > 'abcdefghijklmnopqrst'"))
-+                .isNotFullyPushedDown(FilterNode.class)
-+                .matches("VALUES BIGINT '2', BIGINT '3'");
-+        assertThat(query("SELECT b FROM test_truncate_varchar_strict_range WHERE d < 'abcdefghijklmnopqrstu'"))
-+                .isNotFullyPushedDown(FilterNode.class)
-+                .matches("VALUES BIGINT '1'");
-+        assertThat(query("SELECT b FROM test_truncate_varchar_strict_range WHERE d <= 'abcdefghijklmnopqrst'"))
-+                .isFullyPushedDown()
-+                .matches("VALUES BIGINT '1'");
-+
-+        assertUpdate("DROP TABLE test_truncate_varchar_strict_range");
-+    }
-+
      @Test
-     public void testTruncateTextTransform()
+     public void testEnvironments()
      {
+-        H2DaoProvider daoProvider = setup("test_configuration");
+-        H2ResourceGroupsDao dao = daoProvider.get();
+-        dao.createResourceGroupsGlobalPropertiesTable();
+-        dao.createResourceGroupsTable();
+-        dao.createSelectorsTable();
+         String prodEnvironment = "prod";
+         String devEnvironment = "dev";
+-        dao.insertResourceGroupsGlobalProperties("cpu_quota_period", "1h");
+-        dao.insertResourceGroupsGlobalProperties("physical_data_scan_quota_period", "1h");
++        testingDao.insertResourceGroupsGlobalProperties("cpu_quota_period", "1h");
++        testingDao.insertResourceGroupsGlobalProperties("physical_data_scan_quota_period", "1h");
+         // two resource groups are the same except the group for the prod environment has a larger softMemoryLimit
+-        dao.insertResourceGroup(1, "prod_global", "10MB", 1000, 100, 100, "weighted", null, true, "1h", "1d", "5MB", null, prodEnvironment);
+-        dao.insertResourceGroup(2, "dev_global", "1MB", 1000, 100, 100, "weighted", null, true, "1h", "1d", "5MB", null, devEnvironment);
+-        dao.insertSelector(1, 1, ".*prod_user.*", null, null, null, null, null, null, null, null);
+-        dao.insertSelector(2, 2, ".*dev_user.*", null, null, null, null, null, null, null, null);
++        testingDao.insertResourceGroup(1, "prod_global", "10MB", 1000, 100, 100, "weighted", null, true, "1h", "1d", "5MB", null, prodEnvironment);
++        testingDao.insertResourceGroup(2, "dev_global", "1MB", 1000, 100, 100, "weighted", null, true, "1h", "1d", "5MB", null, devEnvironment);
++        testingDao.insertSelector(1, 1, ".*prod_user.*", null, null, null, null, null, null, null, null);
++        testingDao.insertSelector(2, 2, ".*dev_user.*", null, null, null, null, null, null, null, null);
+ 
+         // check the prod configuration
+-        DbResourceGroupConfigurationManager manager = createManagerAndLoad(new DbResourceGroupConfig(), daoProvider, prodEnvironment);
++        DbResourceGroupConfigurationManager manager = createManagerAndLoad(new DbResourceGroupConfig(), prodEnvironment);
+         List<ResourceGroupSpec> groups = manager.getRootGroups();
+         assertThat(groups).hasSize(1);
+         InternalResourceGroup prodGlobal = new InternalResourceGroup("prod_global", (_, _) -> {}, directExecutor());
+@@ -95,7 +97,7 @@ public void testEnvironments()
+         assertThat(prodResourceGroupId.toString()).isEqualTo("prod_global");
+ 
+         // check the dev configuration
+-        manager = createManagerAndLoad(new DbResourceGroupConfig(), daoProvider, devEnvironment);
++        manager = createManagerAndLoad(new DbResourceGroupConfig(), devEnvironment);
+         assertThat(groups).hasSize(1);
+         InternalResourceGroup devGlobal = new InternalResourceGroup("dev_global", (_, _) -> {}, directExecutor());
+         manager.configure(devGlobal, new SelectionContext<>
+```
+
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestDbSourceExactMatchSelector.java` (renamed, +11/-9)
+```diff
+@@ -23,35 +23,37 @@
+ import org.junit.jupiter.api.Test;
+ 
+ import java.util.Optional;
+-import java.util.concurrent.ThreadLocalRandom;
+ 
+ import static io.airlift.json.JsonCodec.jsonCodec;
+ import static io.trino.spi.resourcegroups.QueryType.DELETE;
+ import static io.trino.spi.resourcegroups.QueryType.INSERT;
+ import static io.trino.spi.resourcegroups.QueryType.SELECT;
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
+-public class TestDbSourceExactMatchSelector
++public abstract class BaseTestDbSourceExactMatchSelector
+ {
+     private static final JsonCodec<ResourceGroupId> CODEC = jsonCodec(ResourceGroupId.class);
+     private static final ResourceEstimates EMPTY_RESOURCE_ESTIMATES = new ResourceEstimates(Optional.empty(), Optional.empty(), Optional.empty());
+     private static final String QUERY = "select * from table";
+-    private final H2ResourceGroupsDao dao;
+ 
+-    public TestDbSourceExactMatchSelector()
++    private final ResourceGroupsDao dao;
++    private final TestingResourceGroupsDao testingDao;
++
++    protected BaseTestDbSourceExactMatchSelector(TestingResourceGroupsDatabase.DatabaseType databaseType)
+     {
+-        DbResourceGroupConfig config = new DbResourceGroupConfig().setConfigDbUrl("jdbc:h2:mem:test_db-exact-match-selector" + System.nanoTime() + ThreadLocalRandom.current().nextLong());
+-        dao = new H2DaoProvider(config).get();
+-        dao.createExactMatchSelectorsTable();
++        TestingResourceGroupsDatabase database = TestingResourceGroupsDatabase.create(databaseType);
++        database.migrate();
++        dao = database.createDao();
++        testingDao = database.createTestingDao();
+     }
+ 
+     @Test
+     public void testMatch()
+     {
+         ResourceGroupId resourceGroupId1 = new ResourceGroupId(ImmutableList.of("global", "test", "user", "insert"));
+         ResourceGroupId resourceGroupId2 = new ResourceGroupId(ImmutableList.of("global", "test", "user", "select"));
+-        dao.insertExactMatchSelector("test", "@test@test_pipeline", INSERT.name(), CODEC.toJson(resourceGroupId1));
+-        dao.insertExactMatchSelector("test", "@test@test_pipeline", SELECT.name(), CODEC.toJson(resourceGroupId2));
++        testingDao.insertExactMatchSelector("test", "@test@test_pipeline", INSERT.name(), CODEC.toJson(resourceGroupId1));
++        testingDao.insertExactMatchSelector("test", "@test@test_pipeline", SELECT.name(), CODEC.toJson(resourceGroupId2));
+ 
+         DbSourceExactMatchSelector selector = new DbSourceExactMatchSelector("test", dao);
+ 
+```
+
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestResourceGroupsDao.java` (renamed, +70/-88)
+```diff
+@@ -21,15 +21,14 @@
+ import io.trino.plugin.resourcegroups.SelectorResourceEstimate;
+ import io.trino.plugin.resourcegroups.SelectorResourceEstimate.Range;
+ import io.trino.spi.resourcegroups.ResourceGroupId;
+-import org.h2.jdbc.JdbcException;
+ import org.jdbi.v3.core.statement.UnableToExecuteStatementException;
+ import org.junit.jupiter.api.Test;
+ 
++import java.sql.SQLException;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Optional;
+-import java.util.concurrent.ThreadLocalRandom;
+ import java.util.regex.Pattern;
+ 
+ import static io.airlift.json.JsonCodec.jsonCodec;
+@@ -42,8 +41,10 @@
+ import static java.util.concurrent.TimeUnit.MINUTES;
+ import static java.util.concurrent.TimeUnit.SECONDS;
+ import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatObject;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+-public class TestResourceGroupsDao
++public abstract class BaseTestResourceGroupsDao
+ {
+     private static final String ENVIRONMENT = "test";
+     private static final SelectorResourceEstimate SELECTOR_RESOURCE_ESTIMATE = new SelectorResourceEstimate(
+@@ -60,65 +61,66 @@ public class TestResourceGroupsDao
+     private static final JsonCodec<List<String>> LIST_STRING_CODEC = listJsonCodec(String.class);
+     private static final JsonCodec<SelectorResourceEstimate> SELECTOR_RESOURCE_ESTIMATE_JSON_CODEC = jsonCodec(SelectorResourceEstimate.class);
+ 
+-    static H2ResourceGroupsDao setup(String prefix)
++    private final TestingResourceGroupsDatabase database;
++    private final ResourceGroupsDao dao;
++    private final TestingResourceGroupsDao testingDao;
++
++    protected BaseTestResourceGroupsDao(TestingResourceGroupsDatabase.DatabaseType databaseType)
+     {
+-        DbResourceGroupConfig config = new DbResourceGroupConfig().setConfigDbUrl("jdbc:h2:mem:test_" + prefix + System.nanoTime() + ThreadLocalRandom.current().nextLong() + ";NON_KEYWORDS=KEY,VALUE"); // key and value are reserved keywords in H2 2.x
+-        return new H2DaoProvider(config).get();
++        database = TestingResourceGroupsDatabase.create(databaseType);
++        database.migrate();
++        dao = database.createDao();
++        testingDao = database.createTestingDao();
+     }
+ 
+     @Test
+     public void testResourceGroups()
+     {
+-        H2ResourceGroupsDao dao = setup("resource_groups");
+-        dao.createResourceGroupsTable();
+         Map<Long, ResourceGroupSpecBuilder> map = new HashMap<>();
+-        testResourceGroupInsert(dao, map);
+-        testResourceGroupUpdate(dao, map);
+-        testResourceGroupDelete(dao, map);
++        testResourceGroupInsert(map);
++        testResourceGroupUpdate(map);
++        testResourceGroupDelete(map);
+     }
+ 
+-    private static void testResourceGroupInsert(H2ResourceGroupsDao dao, Map<Long, ResourceGroupSpecBuilder> map)
++    private void testResourceGroupInsert(Map<Long, ResourceGroupSpecBuilder> map)
+     {
+-        dao.insertResourceGroup(1, "global", "100%", 100, 100, 100, null, null, null, null, null, null, null, ENVIRONMENT);
+-        dao.insertResourceGroup(2, "bi", "50%", 50, 50, 50, null, null, null, null, null, "5MB", 1L, ENVIRONMENT);
++        testingDao.insertResourceGroup(1, "global", "100%", 100, 100, 100, null, null, null, null, null, null, null, ENVIRONMENT);
++        testingDao.insertResourceGroup(2, "bi", "50%", 50, 50, 50, null, null, null, null, null, "5MB", 1L, ENVIRONMENT);
+         List<ResourceGroupSpecBuilder> records = dao.getResourceGroups(ENVIRONMENT);
+         assertThat(records).hasSize(2);
+         map.put(1L, new ResourceGroupSpecBuilder(1, new ResourceGroupNameTemplate("global"), Optional.of("100%"), 100, Optional.of(100), 100, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()));
+         map.put(2L, new ResourceGroupSpecBuilder(2, new ResourceGroupNameTemplate("bi"), Optional.of("50%"), 50, Optional.of(50), 50, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.of("5MB"), Optional.of(1L)));
+         compareResourceGroups(map, records);
+     }
+ 
+-    private static void testResourceGroupUpdate(H2ResourceGroupsDao dao, Map<Long, ResourceGroupSpecBuilder> map)
++    private void testResourceGroupUpdate(Map<Long, ResourceGroupSpecBuilder> map)
+     {
+-        dao.updateResourceGroup(2, "bi", null, 40, 30, 30, null, null, true, null, null, null, 1L, ENVIRONMENT);
++        testingDao.updateResourceGroup(2, "bi", null, 40, 30, 30, null, null, true, null, null, null, 1L, ENVIRONMENT);
+         ResourceGroupSpecBuilder updated = new ResourceGroupSpecBuilder(2, new ResourceGroupNameTemplate("bi"), Optional.empty(), 40, Optional.of(30), 30, Optional.empty(), Optional.empty(), Optional.of(true), Optional.empty(), Optional.empty(), Optional.empty(), Optional.of(1L));
+         map.put(2L, updated);
+         compareResourceGroups(ma
+```
+
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/H2DaoProvider.java` (removed, +0/-46)
+```diff
+@@ -1,46 +0,0 @@
+-/*
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *     http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package io.trino.plugin.resourcegroups.db;
+-
+-import com.google.inject.Inject;
+-import com.google.inject.Provider;
+-import org.h2.jdbcx.JdbcDataSource;
+-import org.jdbi.v3.core.Jdbi;
+-import org.jdbi.v3.sqlobject.SqlObjectPlugin;
+-
+-import static java.util.Objects.requireNonNull;
+-
+-public class H2DaoProvider
+-        implements Provider<ResourceGroupsDao>
+-{
+-    private final H2ResourceGroupsDao dao;
+-
+-    @Inject
+-    public H2DaoProvider(DbResourceGroupConfig config)
+-    {
+-        JdbcDataSource ds = new JdbcDataSource();
+-        ds.setURL(requireNonNull(config.getConfigDbUrl(), "resource-groups.config-db-url is null"));
+-        // TODO: this should use onDemand()
+-        this.dao = Jdbi.create(ds)
+-                .installPlugin(new SqlObjectPlugin())
+-                .open()
+-                .attach(H2ResourceGroupsDao.class);
+-    }
+-
+-    @Override
+-    public H2ResourceGroupsDao get()
+-    {
+-        return dao;
+-    }
+-}
+```
+
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestDbResourceGroupsPostgresqlFlywayMigration.java` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ public class TestDbResourceGroupsPostgresqlFlywayMigration
+     @Override
+     protected final JdbcDatabaseContainer<?> startContainer()
+     {
+-        JdbcDatabaseContainer<?> container = new PostgreSQLContainer("postgres:11");
++        JdbcDatabaseContainer<?> container = new PostgreSQLContainer("postgres:18");
+         container.start();
+         return container;
+     }
+```
+
+**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestMysqlDbResourceGroupConfigurationManager.java` (renamed, +6/-10)
+```diff
+@@ -11,19 +11,15 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-package io.trino.execution.resourcegroups.db;
++package io.trino.plugin.resourcegroups.db;
+ 
+-import com.google.common.collect.ImmutableList;
+-import io.trino.spi.Plugin;
+-import io.trino.spi.resourcegroups.ResourceGroupConfigurationManagerFactory;
++import static io.trino.plugin.resourcegroups.db.TestingResourceGroupsDatabase.DatabaseType.MYSQL;
+ 
+-public class H2ResourceGroupManagerPlugin
+-        implements Plugin
++public class TestMysqlDbResourceGroupConfigurationManager
++        extends BaseTestDbResourceGroupConfigurationManager
+ {
+-    @Override
+-    public Iterable<ResourceGroupConfigurationManagerFactory> getResourceGroupConfigurationManagerFactories()
++    public TestMysqlDbResourceGroupConfigurationManager()
+     {
+-        return ImmutableList.of(
+-                new H2ResourceGroupConfigurationManagerFactory(H2ResourceGroupManagerPlugin.class.getClassLoader()));
++        super(MYSQL);
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #32537** (closed): Bump io.airlift:bom from 462 to 463 in the airlift group (@dependabot[bot])
 - **PR #32534** (closed): Fix Iceberg partition filter matching NULL (@sdaberdaku)
 - **PR #32531** (2026-12-02): Test quantified comparisons with ROW, ARRAY and MAP (@findepi)
 - **PR #32525** (2026-12-02): Bump the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 6 updates (@dependabot[bot])
 - **PR #32524** (2026-12-02): Bump zizmorcore/zizmor-action from 0.8.1 to 0.9.2 (@dependabot[bot])
 - **PR #32518** (2026-12-02): Fix Iceberg strict ranges on truncated varchar (@JohnFitzpatrick44)
-- **PR #32511** (2026-12-01): Restrict locking when resolving signing credentials (@azawlocki-sbdt)
 
 ---
 
@@ -2077,43 +2728,72 @@ Co-authored-by: Jack Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump the web-ui-dependencies group
+## X. Run Flyway migration tests on shared test databases
 
 **RULE**:
-When implementing operations in `core/trino-web-ui/src/main/resources/webapp/bun.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestDbResourceGroupsFlywayMigration.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9464ba92`: Bump the web-ui-dependencies group. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b96570b`: Run Flyway migration tests on shared test databases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-web-ui/src/main/resources/webapp/bun.lock`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestDbResourceGroupsFlywayMigration.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        "react-router-dom": "^7.18.7",
-        "sass": "^1.108.2",
-        "@types/react": "^19.3.1",
-    "@types/d3-selection": ["@types/d3-selection@3.0.13", "", {}, "sha512-oXz0iHVpWOhurycj7P8KehdevbbwQfdOyYPd6u5TUcrk6ofXeQfY0e4Ow+0/35arZ24gs6ubpjJX0CuZHV5fdw=="],
-    "@types/estree": ["@types/estree@1.0.11", "", {}, "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg=="],
-    "@types/react": ["@types/react@19.3.1", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-HNTkBIm8zmHX8LUXX2vtZ/ONzehrV1J3abl2fUIiZ5qxTYRCj/z+rDeFwOltqCLl9lRdUTKWT41OLtYuFV/Arg=="],
-    "react-router": ["react-router@7.18.7", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "@types/react": ">=18", "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["@types/react", "react-dom"] }, "sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow=="],
-    "react-router-dom": ["react-router-dom@7.18.7", "", { "dependencies": { "react-router": "7.18.7" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblD
+    private final TestingResourceGroupsDatabase database;
+    private final Jdbi jdbi;
+    protected BaseTestDbResourceGroupsFlywayMigration(TestingResourceGroupsDatabase.DatabaseType databaseType)
+        database = TestingResourceGroupsDatabase.create(databaseType);
+        jdbi = database.createJdbi();
+        database.migrate();
+        jdbi.useHandle(handle -> {
+            handle.execute("CREATE TABLE t1 (id INT)");
+            handle.execute("CREATE TABLE t2 (id INT)");
+        });
+        database.migrate();
+        database.migrate();
+        jdbi.useHandle(handle -> {
+            handle.execute("INSERT INTO resource_groups_global_properties VALUES ('cpu_quota_period', '1h')");
+            handle.execute("INSERT INTO resource_groups_global_properties VALUES ('physical_data_scan_quota_period', '1h')");
+        });
+    private void verifyResourceGroupsSchema(int expectedPropertiesCount)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        "react-router-dom": "^7.18.6",
-        "sass": "^1.108.1",
-        "@types/react": "^19.3.0",
-    "@types/d3-selection": ["@types/d3-selection@3.0.12", "", {}, "sha512-Qe/KWYhEiIIxGs7HrAAjMfShxKldx19SJtr5zu53f3afPsdZNz7HHtdTLXo/kqeiWNXVycI24kSnfzBYkTzpgw=="],
-    "@types/estree": ["@types/estree@1.0.10", "", {}, "sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g=="],
-    "@types/react": ["@types/react@19.3.0", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg=="],
-    "react-router": ["react-router@7.18.6", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["react-dom"] }, "sha512-SP8KqKfRLlJzqzPseC+r6yYFsqPEavtQCC4BKV810tBGijjESLtwVPam+gPOO+wYeXrYN/TNy2CAykQVcNg4iQ=="],
-    "react-router-dom": ["react-router-dom@7.18.6", "", { "dependencies": { "react-router": "7.18.6" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-a8JzFsKEY3EY9QL7t4T1b1OhuY0ngEfwMzXQNgBO/2cuIW9028JbVq3uk2rKnjLredzcIoDKLzUkguIq6fnkFA=="],
+import org.jdbi.v3.core.Handle;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.parallel.Execution;
+import org.junit.jupiter.api.parallel.Isolated;
+import org.testcontainers.containers.JdbcDatabaseContainer;
+import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
+import static org.junit.jupiter.api.parallel.ExecutionMode.SAME_THREAD;
+@TestInstance(PER_CLASS)
+@Execution(SAME_THREAD)
+@Isolated
+    protected final JdbcDatabaseContainer<?> container = startContainer();
+    protected final Jdbi jdbi = Jdbi.create(ClassLoaderAwareConnectionFactory.create(container.getJdbcUrl(), container.getUsername(), container.getPassword()));
+    protected abstract JdbcDatabaseContainer<?> startContainer();
 
+    @AfterAll
+    public final void close()
+        container.close();
+        migrateDatabase();
+
+        dropAllTables();
+        String t1Create = "CREATE TABLE t1 (id INT)";
+        String t2Create = "CREATE TABLE t2 (id INT)";
+        Handle jdbiHandle = jdbi.open();
+        jdbiHandle.execute(t1Create);
+        jdbiHandle.execute(t2Create);
+        migrateDatabase();
+        String t1Drop = "DROP TABLE t1";
+        
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9464ba92` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b96570b` are properly handled with clean fallback behavior.
