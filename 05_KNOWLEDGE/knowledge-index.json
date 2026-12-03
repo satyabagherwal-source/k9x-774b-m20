@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T18:37:27.195Z",
+  "last_updated": "2026-12-03T18:47:47.430Z",
   "total_verified_learnings": 9202,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29908,
+  "total_items": 29912,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216648,8 +216648,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "f36e4cea",
-      "content_hash": "fcdb3a0d9c15ae0582e64d6fd5a5fa108d810517c0d4c857d25cd9561388b5f2",
+      "source_version": "403d1161",
+      "content_hash": "a864cda1d5f987774506ad3fa762b5b15a89b0d689c277af485b4e3a2eef39c9",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -216742,6 +216742,11 @@
           "number": 11856,
           "title": "fix ConnectivityGrid empty host on synchronous pool failure",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12073,
+          "title": "publish coalesced host updates before the loop polls for new events",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216749,7 +216754,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T23:18:27.094Z",
+      "verified_at": "2026-12-03T18:47:30.910Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216791,10 +216796,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "f36e4cea",
-      "content_hash": "bf1d4b826985c8ddafc4723e9bc50fa2b2d413935d354435a4d676b6c1bbe93d",
+      "source_version": "403d1161",
+      "content_hash": "db0e3b2014a35fbb116a415b52959be96ab03092861d8648dfb235e49dcfe4b7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T23:18:28.042Z"
+      "persisted_at": "2026-12-03T18:47:31.972Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -216803,10 +216808,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "f36e4cea",
-      "content_hash": "fca88221904c71b04ace54f1eba4ad7a5c12feac076d4b4dbf5455ec89d71400",
+      "source_version": "403d1161",
+      "content_hash": "1e5c49105dca94561b51be8dec03580b760beb978d8a73ac966fb4f392c3c17b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:18:28.323Z"
+      "persisted_at": "2026-12-03T18:47:32.274Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -217222,9 +217227,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2c5147390f031f81cc5598b7a940291a50496be94e8bad048f6563221ca5dcf",
+      "content_hash": "b8312429e9f35a696e2594ecf2ef1e4c68e48a5ffef87aebbfae0176213619f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T23:18:33.317Z"
+      "persisted_at": "2026-12-03T18:47:45.091Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -217234,9 +217239,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5780fb8b25a9bb7a7e8751ef321b7d3a21944bc9139cadb99713b5356aa11e8",
+      "content_hash": "cbe31db64b607a11eca8a3dfefa0a34b336bb1b75dbb20596a3f6d57c7f3d7cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:18:33.595Z"
+      "persisted_at": "2026-12-03T18:47:45.352Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -221664,8 +221669,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "cd7ded4d",
-      "content_hash": "92f100f1394104460de51cd56f8542cce5c794a4d9361d39e80093c36a5f3fe7",
+      "source_version": "0bc1142b",
+      "content_hash": "8b66b7870162333ec44bc9f83ab858894843c1ff3cc68fa9ad70669e253d6cfd",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222035,7 +222040,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T16:37:05.253Z",
+      "verified_at": "2026-12-03T18:47:38.570Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239982,10 +239987,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "ce602dd7",
-      "content_hash": "a05163fdae166cddb4ef456ef840122b2ab92099865fe5c5b34cda5c05bafd07",
+      "source_version": "f161acfb",
+      "content_hash": "5d85e140670133b90cade58ed985cdac3f2fe825d1dc992b5110f7498d528c0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:50:11.816Z"
+      "persisted_at": "2026-12-03T18:47:40.592Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -240055,9 +240060,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "817b79a08bb407e07a170dcff8aa4374e6d257df4cad0c492a881c86bd3a066a",
+      "content_hash": "6ab961c8f4247c6e9b10297e9cf8380ae522734143ab23bc3391a3b41fc9224b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:50:18.271Z"
+      "persisted_at": "2026-12-03T18:47:47.430Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -243053,13 +243058,13 @@
       "item_id": "candidate_directive-update-lock-file",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-V7UX-update-lock-file.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q69C-update-lock-file.md",
       "title": "update lock file",
       "repository": "dathere/qsv",
-      "source_version": "6a6e0645",
-      "content_hash": "f27598a22bce17053755b924b4189d962e9ed1bdc84cbfc37d9eb5957b7094fc",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-02T14:23:58.093Z"
+      "source_version": "0bc1142b",
+      "content_hash": "0e5e515032110cf672d02e1961134f7de80f98899cfcb47506e6ec44e39385d8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T18:47:39.319Z"
     },
     "learn-huggingface-qwen-qwen-image-2-1-turbo": {
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1-turbo",
@@ -244863,10 +244868,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "cd7ded4d",
-      "content_hash": "1b99e5f531e0c286a92671cafd6113a5d6c3666beb917bc87689bc76dd06f734",
+      "source_version": "0bc1142b",
+      "content_hash": "ec0a6b91515e832c24c5f7428ee9ab6728d17dd0ab607f5acfba8b069e3587d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T16:37:06.378Z"
+      "persisted_at": "2026-12-03T18:47:39.700Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants",
@@ -287355,7 +287360,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
       "source_version": "hf-minimaxai-minimax-m3.1-flash",
-      "content_hash": "33716010f82839849d1d09af406747b1b2b3cb7a942e28ec1ed7a785ddb3ddd3",
+      "content_hash": "0aa9e08ed0645664ffd9d603dc5a2b761f1abb2aaf3c8aa8e06cfdd14ae3a55f",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md",
       "promoted_rules": [],
@@ -287364,7 +287369,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:59:42.473Z",
+      "verified_at": "2026-12-03T18:47:19.797Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287381,9 +287386,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-M3.1-Flash Core Invariants",
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
       "source_version": "hf-minimaxai-minimax-m3.1-flash",
-      "content_hash": "1daa218ebf1c8c67919d755399be9d434d1dacae15b203bb935262116462152d",
+      "content_hash": "52d8a8d85ea10b76b1d476fe2d2ddfaae2a828401c34f697dfff5d42310ad37b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T21:59:43.171Z"
+      "persisted_at": "2026-12-03T18:47:20.529Z"
     },
     "rule-9017": {
       "learning_id": "rule-9017",
@@ -287509,9 +287514,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-m3.1-flash-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-m3.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "712aab656269f34c7bcce50a232c6811ac60f85cd917110b940285b9a50c1152",
+      "content_hash": "21ce7eb2e30260073058ce92fb62ce08439eb6c7f21f3f4e7e5760deff7e101b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T21:59:56.594Z"
+      "persisted_at": "2026-12-03T18:47:43.971Z"
     },
     "candidate_directive-libkb-stubbed-chain-links-can-no-longer-overwrite-full-links-or-crash-the-servi": {
       "item_id": "candidate_directive-libkb-stubbed-chain-links-can-no-longer-overwrite-full-links-or-crash-the-servi",
@@ -345919,10 +345924,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "5107fd6b",
-      "content_hash": "10871330ba0cdecbb543f8708f4f43a10ac7ffb5b96414cc9b10bad013cc0851",
+      "source_version": "f161acfb",
+      "content_hash": "26fa84a31d34be20dff4bd775a38b00c27e837eedddb3f4f68e3fa94a8e7a8a0",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T16:39:54.339Z"
+      "persisted_at": "2026-12-03T18:47:40.331Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -345932,9 +345937,9 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "4333478a9e156e1d5a38f39faf281b70d4381f3d67414719b24dd42fb3aadf17",
+      "content_hash": "38bd8f29a77064478414c2069c1950a78257dabce0f23dcbd3b3b8eb0ce0baf5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T16:39:59.998Z"
+      "persisted_at": "2026-12-03T18:47:47.156Z"
     },
     "rule-10291": {
       "learning_id": "rule-10291",
@@ -413946,6 +413951,56 @@
       "content_hash": "ad7499b0ee58b786e3aecd98e2bbb6c33dc7b97f5664f6ab481002d03b053898",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T18:36:53.925Z"
+    },
+    "rule-12073": {
+      "learning_id": "rule-12073",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12073,
+      "title": "publish coalesced host updates before the loop polls for new events",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "403d1161",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:47:30.910Z"
+    },
+    "candidate_directive-publish-coalesced-host-updates-before-the-loop-polls-for-new-events": {
+      "item_id": "candidate_directive-publish-coalesced-host-updates-before-the-loop-polls-for-new-events",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0BV-publish-coalesced-host-updates-before-the-loop-polls-for-new-events.md",
+      "title": "publish coalesced host updates before the loop polls for new events",
+      "repository": "envoyproxy/envoy",
+      "source_version": "403d1161",
+      "content_hash": "6bb8d1e9a9ee68b57f5c2d82cdd8920935f73cfe72e747155fe18b01f71ed6cc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T18:47:31.633Z"
+    },
+    "candidate_directive-37160-docdb-normalize-cosine-vectors-and-build-new-vector-index-chunks-with": {
+      "item_id": "candidate_directive-37160-docdb-normalize-cosine-vectors-and-build-new-vector-index-chunks-with",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QC1Z-37160-docdb-normalize-cosine-vectors-and-build-new-vector-index-chunks-with.md",
+      "title": "[#37160] DocDB: Normalize cosine vectors and build new vector index chunks with",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b0803355a5baedb3673e5bf66509ee3fac08883bdd1f8e284012186011a8b2a2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T18:47:46.829Z"
+    },
+    "candidate_directive-dfp-publish-coalesced-host-updates-before-the-loop-polls-for-new-events": {
+      "item_id": "candidate_directive-dfp-publish-coalesced-host-updates-before-the-loop-polls-for-new-events",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QAGM-dfp-publish-coalesced-host-updates-before-the-loop-polls-for-new-events.md",
+      "title": "dfp: publish coalesced host updates before the loop polls for new events",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "48919d31235f6c7bb629fae152ec3d148c4a0f036cbe6742e2c72363c98ef39d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T18:47:44.764Z"
     }
   },
   "ai-builder-brain": {

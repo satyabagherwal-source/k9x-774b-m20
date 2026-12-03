@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T18:37:26.659Z",
+  "last_updated": "2026-12-03T18:47:46.829Z",
   "directives": [
     {
       "id": "CD-001",
@@ -13471,15 +13471,15 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-V7UX",
+      "id": "CD-Q69C",
       "directive_title": "update lock file",
       "source_repo": "dathere/qsv",
-      "source_commit": "6a6e0645",
-      "staged_file": "11_INBOX/candidate-directives/CD-V7UX-update-lock-file.md",
+      "source_commit": "0bc1142b",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q69C-update-lock-file.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-02",
-      "domain_letter": "G"
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
     },
     {
       "id": "CD-REV-CDAEFD",
@@ -102237,6 +102237,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-Q0BV",
+      "directive_title": "publish coalesced host updates before the loop polls for new events",
+      "source_repo": "envoyproxy/envoy",
+      "source_commit": "403d1161",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q0BV-publish-coalesced-host-updates-before-the-loop-polls-for-new-events.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-QC1Z",
+      "directive_title": "[#37160] DocDB: Normalize cosine vectors and build new vector index chunks with",
+      "source_repo": "yugabyte-yugabyte-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QC1Z-37160-docdb-normalize-cosine-vectors-and-build-new-vector-index-chunks-with.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QAGM",
+      "directive_title": "dfp: publish coalesced host updates before the loop polls for new events",
+      "source_repo": "envoyproxy-envoy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QAGM-dfp-publish-coalesced-host-updates-before-the-loop-polls-for-new-events.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-2B6BD0",
+      "directive_title": "[#37160] DocDB: Normalize cosine vectors and build new vector index chunks with",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yugabyte-yugabyte-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2B6BD0--37160-docdb-normalize-cosine-vectors-an.md",
+      "staged_date": "2026-12-03"
     }
   ]
 }

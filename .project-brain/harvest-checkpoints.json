@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T18:36:48.976Z",
+  "last_updated": "2026-12-03T18:47:39.698Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "92f100f1394104460de51cd56f8542cce5c794a4d9361d39e80093c36a5f3fe7",
-      "verified_at": "2026-12-03T16:37:05.645Z",
+      "content_hash": "8b66b7870162333ec44bc9f83ab858894843c1ff3cc68fa9ad70669e253d6cfd",
+      "verified_at": "2026-12-03T18:47:38.962Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T16:37:05.645Z"
+      "last_updated": "2026-12-03T18:47:38.962Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "6b0382d69b96620fc5fe2a82c3af0aae01674c633212ff392eb26a4568c8d1f4",
-      "verified_at": "2026-12-02T21:50:11.042Z",
+      "content_hash": "df113c2160643a463f5991c01f288df44d4dd30acc6a67acd94f772bc0bfb423",
+      "verified_at": "2026-12-03T18:47:39.697Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T21:50:11.042Z"
+      "last_updated": "2026-12-03T18:47:39.697Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "fcdb3a0d9c15ae0582e64d6fd5a5fa108d810517c0d4c857d25cd9561388b5f2",
-      "verified_at": "2026-12-02T23:18:27.454Z",
+      "content_hash": "a864cda1d5f987774506ad3fa762b5b15a89b0d689c277af485b4e3a2eef39c9",
+      "verified_at": "2026-12-03T18:47:31.291Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T23:18:27.454Z"
+      "last_updated": "2026-12-03T18:47:31.291Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -15891,14 +15891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-m3-1-flash",
-      "content_hash": "33716010f82839849d1d09af406747b1b2b3cb7a942e28ec1ed7a785ddb3ddd3",
-      "verified_at": "2026-11-28T21:59:42.837Z",
+      "content_hash": "0aa9e08ed0645664ffd9d603dc5a2b761f1abb2aaf3c8aa8e06cfdd14ae3a55f",
+      "verified_at": "2026-12-03T18:47:20.219Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:59:42.837Z"
+      "last_updated": "2026-12-03T18:47:20.219Z"
     },
     "NomaDamas/CozyClay": {
       "repository": "NomaDamas/CozyClay",

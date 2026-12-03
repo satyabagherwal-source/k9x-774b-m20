@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-GTPG",
-    "timestamp": "2026-12-02T04:52:54.244Z",
-    "repository": "restatedev/restate",
-    "learningId": "learn-github-restatedev-restate",
-    "contentHash": "a4707966fb9f3ab20a8c586dea22b5fed72cad0fd95c4163148b88b5aeb474ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-GXZE",
-    "timestamp": "2026-12-02T04:52:59.786Z",
-    "repository": "Tencent-TDS/KuiklyUI",
-    "learningId": "learn-github-tencent-tds-kuiklyui",
-    "contentHash": "ef880545ab0d14feb01f61f701c6c4188f3d84fdcaabd0537e19a0267538796b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-SYNZ",
-    "timestamp": "2026-12-02T05:02:20.543Z",
-    "repository": "unsloth/embeddinggemma-2-GGUF",
-    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-    "contentHash": "1a3c9b229122c65241c1cdc0ad084d0f03ef6e829ca539dbdf64835baeae217b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-T7SH",
-    "timestamp": "2026-12-02T05:02:32.369Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "f61fddaeeaf9260fa06b262f14134fb047b433036541c035895bbfbd785a0d7d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-TACP",
     "timestamp": "2026-12-02T05:02:35.689Z",
     "repository": "volcengine/OpenViking",
@@ -7490,6 +7430,66 @@
     "repository": "temporalio/temporal",
     "learningId": "learn-github-temporalio-temporal",
     "contentHash": "188504c51971fcd4fab1952986a5820267b3d2fab1a5f9aa8bd2b378a75f37ba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-PRIK",
+    "timestamp": "2026-12-03T18:47:20.204Z",
+    "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
+    "contentHash": "0aa9e08ed0645664ffd9d603dc5a2b761f1abb2aaf3c8aa8e06cfdd14ae3a55f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-Q024",
+    "timestamp": "2026-12-03T18:47:31.276Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "a864cda1d5f987774506ad3fa762b5b15a89b0d689c277af485b4e3a2eef39c9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-Q5Z6",
+    "timestamp": "2026-12-03T18:47:38.946Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "8b66b7870162333ec44bc9f83ab858894843c1ff3cc68fa9ad70669e253d6cfd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-Q6JK",
+    "timestamp": "2026-12-03T18:47:39.680Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "df113c2160643a463f5991c01f288df44d4dd30acc6a67acd94f772bc0bfb423",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

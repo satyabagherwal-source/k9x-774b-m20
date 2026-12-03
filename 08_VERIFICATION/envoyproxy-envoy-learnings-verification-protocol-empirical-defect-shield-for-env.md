@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T23:18:32.884Z",
+  "timestamp": "2026-12-03T18:47:44.617Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T23:18:32.884Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T18:47:44.617Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `f36e4cea`  
+> **Source Version**: `403d1161`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T23:18:26.017Z  
+> **Timestamp**: 2026-12-03T18:47:29.780Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:18:26.012Z  
+> **Harvest Timestamp**: 2026-12-03T18:47:29.774Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29342 stars
+- **Stars / Engagement**: 29345 stars
 
 ---
 
@@ -1070,692 +1070,825 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5545187a` (2026-12-02)
-**Commit Message**: http: fix ConnectivityGrid empty host on synchronous pool failure (#49468)
+### Incident Patch 1: `f521ea5d` (2026-12-03)
+**Commit Message**: dfp: publish coalesced host updates before the loop polls for new events (#49781)
 
-Fix `ConnectivityGrid::newStream()` and missing host attribution in
-`ConnPoolImplBase::newStreamImpl()` when an initial HTTP/3 connection
-attempt fails synchronously (spotted by @paul-r-gall during review of
-#49157).
+## Description
 
-When an initial pool attempt in `ConnectivityGrid::newStream()` fails
-inline under the `newStream()` call stack (for example,
-`Http3ConnPoolImpl` returning
-`ConnectionResult::FailedToCreateConnection` when SDS TLS secrets are
-not yet loaded), `WrapperCallbacks::onConnectionAttemptFailed()` can
-start an asynchronous failover attempt on the Happy Eyeballs alternate
-HTTP/3 pool or the HTTP/2 TCP pool and return without notifying the
-caller. Previously, `ConnectivityGrid::newStream()` checked
-`StreamCreationResult::ImmediateResult` from the single pool and
-returned `nullptr` to the caller while `WrapperCallbacks` remained alive
-waiting on the failover attempt. If the downstream stream reset or timed
-out before that failover attempt completed, the caller had no
-`Cancellable*` handle to cancel `WrapperCallbacks`, leaving
-`inner_callbacks_` as a dangling pointer when the failover attempt later
-comple
+`ProxyFilterIntegrationTest.ReloadClusterAndAttachToCache` flakes on
+main since #49570. The dynamic forward proxy cluster queues its host set
+publish on a zero delay timer, and that timer runs in the next event
+loop pass after the file events the pass's poll returns. When the main
+thread is slow to reach that pass, the CDS update the test writes after
+its first request runs first and replaces the cluster with the publish
+still pending. The worker never gets the host in its host set, so the
+reload does not drain the pool the first request opened to it, and the
+wait for the upstream disconnect times out.
 
-**File**: `source/common/conn_pool/conn_pool_base.cc` (modified, +3/-2)
+This PR schedules the publish for the current pass instead, so it runs
+before the loop polls for new events. DNS results already queued in the
+pass still share one publish. A new integration test holds the main
+thread in the pass that handles the DNS result while the request
+completes and the CDS update is written. It fails on every run without
+the change.
+
+A review asked to also drain the pools of hosts with a pending publish
+from the cluster's destructor, which would cover a cluster 
+
+**File**: `source/extensions/clusters/dynamic_forward_proxy/cluster.cc` (modified, +7/-2)
 ```diff
-@@ -448,10 +448,11 @@ ConnectionPool::Cancellable* ConnPoolImplBase::newStreamImpl(AttachContext& cont
-                  result == ConnectionResult::LoadShed),
-             fmt::format("Failed to create expected connection: {}", *this));
-   if (result == ConnectionResult::FailedToCreateConnection) {
--    // This currently only happens for HTTP/3 if secrets aren't yet loaded.
-+    // This can happen when instantiateActiveClient() returns nullptr (e.g. HTTP/3 secrets aren't
-+    // yet loaded, or createConnection() fails such as on network namespace bind failures).
-     // Trigger connection failure.
-     pending->cancel(Envoy::ConnectionPool::CancelPolicy::CloseExcess);
--    onPoolFailure(nullptr, absl::string_view(),
-+    onPoolFailure(host_, absl::string_view(),
-                   ConnectionPool::PoolFailureReason::LocalConnectionFailure, context);
-     return nullptr;
-   } else if (result == ConnectionResult::LoadShed) {
+@@ -384,7 +384,12 @@ void Cluster::queueHostUpdate(const Upstream::HostVector& hosts_added,
+     pending_hosts_removed_.push_back(host);
+   }
+   if (!host_update_flush_->enabled()) {
+-    host_update_flush_->scheduleCallbackNextIteration();
++    // Publish at the end of this event loop pass, after the events the pass already holds, so the
++    // DNS results among them share one publish. Publishing before the loop polls for new events
++    // keeps an event that becomes ready later, such as a cluster update, from destroying the
++    // cluster with the publish pending, which would leave the pools that requests opened to these
++    // hosts through the host map undrained.
++    host_update_flush_->scheduleCallbackCurrentIteration();
+   }
+ }
+ 
+@@ -395,7 +400,7 @@ void Cluster::flushHostUpdates() {
+   pending_hosts_removed_.clear();
+   if (!added.empty() || !removed.empty()) {
+     // updatePriorityState rebuilds the full host set from host_map_, so one call publishes every
+-    // change queued since the last pass, as one update per worker.
++    // change queued since the last publish, as one update per worker.
+     updatePriorityState(added, removed);
+   }
+ }
 ```
 
-**File**: `source/common/http/conn_pool_grid.cc` (modified, +26/-26)
+**File**: `source/extensions/clusters/dynamic_forward_proxy/cluster.h` (modified, +3/-3)
 ```diff
-@@ -68,8 +68,7 @@ ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::~ConnectionAttem
-   }
- }
- 
--ConnectivityGrid::StreamCreationResult
--ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::newStream() {
-+void ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::newStream() {
-   ASSERT(!parent_.grid_.isPoolHttp3(pool()) || parent_.stream_options_.can_use_http3_);
-   Http::ResponseDecoder& decoder = parent_.decoder_;
-   if (parent_.decoder_handle_ != nullptr) {
-@@ -81,16 +80,15 @@ ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::newStream() {
-       RELEASE_ASSERT(!Runtime::runtimeFeatureEnabled(
-                          "envoy.reloadable_features.abort_when_accessing_dead_decoder"),
-                      error_msg);
--      return StreamCreationResult::ImmediateResult;
-+      return;
-     }
-   }
- 
-   auto* cancellable = pool().newStream(decoder, *this, parent_.stream_options_);
-   if (cancellable == nullptr) {
--    return StreamCreationResult::ImmediateResult;
-+    return;
-   }
-   cancellable_ = cancellable;
--  return StreamCreationResult::StreamCreationPending;
- }
- 
- void ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::onPoolFailure(
-@@ -100,14 +98,13 @@ void ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::onPoolFailu
-   parent_.onConnectionAttemptFailed(this, reason, transport_failure_reason, host);
- }
- 
--ConnectivityGrid::StreamCreationResult
--ConnectivityGrid::WrapperCallbacks::attemptSecondHttp3Connection() {
-+void ConnectivityGrid::WrapperCallbacks::attemptSecondHttp3Connection() {
-   has_tried_http3_alternate_address_ = true;
-   auto attempt =
-       std::make_unique<ConnectionAttemptCallbacks>(*this, *grid_.getOrCreateHttp3AlternativePool());
-   LinkedList::moveIntoList(std::move(attempt), connection_attempts_);
-   // Kick off a new stream attempt.
--  return connection_attempts_.front()->newStream();
-+  connection_attempts_.front()->newStream();
- }
- 
- bool ConnectivityGrid::WrapperCallbacks::shouldAttemptSecondHttp3Connection() {
-@@ -139,7 +136,7 @@ void ConnectivityGrid::WrapperCallbacks::onConnectionAttemptFailed(
-     return;
-   }
-   ENVOY_LOG(trace, "{} pool failed to create connection to host '{}'.",
--            describePool(attempt->pool()), host->hostname());
-+            describePool(attempt->pool()), host != nullptr ? host->hostname() : "unknown");
-   grid_.dispatcher_.deferredDelete(attempt->removeFromList(connection_attempts_));
- 
-   if (grid_.isPoolHttp3(attempt->pool())) {
-@@ -166,8 +163,8 @@ void ConnectivityGrid::WrapperCallbacks::onConnectionAttemptFailed(
-     return;
-   }
- 
--  // If the next connection attempt does not immediately fail, let it proceed.
--  if (tryAnotherConnection().has_value()) {
-+  // If there is another pool to try, let that attempt proceed and handle completion/failure.
-+  if (tryAnotherConnection()) {
-     return;
-   }
- 
-@@ -208,8 +205,7 @@ void ConnectivityGrid::WrapperCallbacks::deleteThis() {
-   grid_.dispatcher_.deferredDelete(removeFromList(grid_.wrapped_callbacks_));
- }
- 
--ConnectivityGrid::StreamCreationResult
--ConnectivityGrid::WrapperCallbacks::newStream(ConnectionPool::Instance& pool) {
-+void ConnectivityGrid::WrapperCallbacks::newStream(ConnectionPool::Instance& pool) {
-   ENVOY_LOG(trace, "{} pool attempting to create a new stream to host '{}'.", describePool(pool),
-             grid_.origin_.hostname_);
-   if (Runtime::runtimeFeatureEnabled(
-@@ -223,7 +219,7 @@ ConnectivityGrid::WrapperCallbacks::newStream(ConnectionPool::Instance& pool) {
-     next_attempt_timer_->enableTimer(grid_.next_attempt_duration_);
-   }
-   // Note that in the case of immediate attempt/failure, newStream will delete this.
--  return connection_attempts_.front()->newStream();
-+  connection_attempts_.front()->newStream();
- }
- 
- void ConnectivityGrid::WrapperCallbacks::onConnectionAttemptReady(
-@@ -274,7 +270,9 @@ void ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::cancel(
-     Envoy::ConnectionPool::CancelPolicy cancel_policy) {
-   auto cancellable = cancellable_;
-   cancellable_ = nullptr; // Prevent repeated cancellations.
--  cancellable->cancel(cancel_policy);
-+  if (cancellable != nullptr) {
-+    cancellable->cancel(cancel_policy);
-+  }
- }
- 
- void ConnectivityGrid::WrapperCallbacks::cancel(Envoy::ConnectionPool::CancelPolicy cancel_policy) {
-@@ -301,21 +299,21 @@ void ConnectivityGrid::WrapperCallbacks::onNextAttemptTimer() {
-     attemptSecondHttp3Connection();
-   }
- }
--std::optional<ConnectivityGrid::StreamCreationResult>
--ConnectivityGrid::WrapperCallbacks::tryAnotherConnection() {
-+bool ConnectivityGrid::WrapperCallbacks::tryAnotherConnection() {
-   if (grid_.destroying_) {
--    return {};
-+    return false;
-   }
-   if (has_attempted_http2_) {
--    // If there are no other pools to try, return an empty optional.
--    return {};
-+    // If there are no other pools to try, return false.
-+    return false;
-   }
-   // Create a new connection attempt for the next pool. If we 
-```
-
-**File**: `source/common/http/conn_pool_grid.h` (modified, +6/-11)
-```diff
-@@ -38,11 +38,6 @@ class ConnectivityGrid : public ConnectionPool::Instance,
-     std::vector<Http::Protocol> protocols_;
-   };
- 
--  enum class StreamCreationResult {
--    ImmediateResult,
--    StreamCreationPending,
--  };
--
-   // This is a class which wraps a caller's connection pool callbacks to
-   // auto-retry pools in the case of connection failure.
-   //
-@@ -70,7 +65,7 @@ class ConnectivityGrid : public ConnectionPool::Instance,
-       ~ConnectionAttemptCallbacks() override;
-       void deleteIsPending() override {}
- 
--      StreamCreationResult newStream();
-+      void newStream();
- 
-       // ConnectionPool::Callbacks
-       void onPoolFailure(ConnectionPool::PoolFailureReason reason,
-@@ -98,12 +93,12 @@ class ConnectivityGrid : public ConnectionPool::Instance,
-     void cancel(Envoy::ConnectionPool::CancelPolicy cancel_policy) override;
- 
-     // Attempt to create a new stream for pool.
--    StreamCreationResult newStream(ConnectionPool::Instance& pool);
-+    void newStream(ConnectionPool::Instance& pool);
- 
-     // Called on pool failure or timeout to kick off another connection attempt.
--    // Returns the StreamCreationResult if there is a failover pool and a
--    // connection has been attempted, an empty optional otherwise.
--    std::optional<StreamCreationResult> tryAnotherConnection();
-+    // Returns true if there is a failover pool and a connection has been
-+    // attempted, false otherwise.
-+    bool tryAnotherConnection();
- 
-     // This timer is registered when an initial HTTP/3 attempt is started.
-     // The timeout for TCP failover and HTTP/3 happy eyeballs are the same, so
-@@ -136,7 +131,7 @@ class ConnectivityGrid : public ConnectionPool::Instance,
-     bool shouldAttemptSecondHttp3Connection();
-     // This kicks off an HTTP/3 happy eyeballs attempt, connecting to the second
-     // address in the host's address list.
--    ConnectivityGrid::StreamCreationResult attemptSecondHttp3Connection();
-+    void attemptSecondHttp3Connection();
- 
-   private:
-     // Removes this from the owning list, deleting it.
-```
-
-**File**: `test/common/http/conn_pool_grid_test.cc` (modified, +233/-4)
-```diff
-@@ -725,12 +725,20 @@ TEST_F(ConnectivityGridTest, ParallelH3NoTcp) {
- 
-   // Expect both pools to get a new stream attempt.
-   EXPECT_CALL(*grid_->http3Pool(), newStream).WillOnce(Return(&cancel_));
--  EXPECT_CALL(*grid_->alternate(), newStream).WillOnce(Return(nullptr));
-+  EXPECT_CALL(*grid_->alternate(), newStream)
-+      .WillOnce(
-+          [&](Http::ResponseDecoder&, ConnectionPool::Callbacks& callbacks,
-+              const ConnectionPool::Instance::StreamOptions&) -> ConnectionPool::Cancellable* {
-+            callbacks.onPoolReady(encoder_, host_, info_, std::nullopt);
-+            return nullptr;
-+          });
-+  EXPECT_CALL(cancel_, cancel(_));
-+  EXPECT_CALL(callbacks_.pool_ready_, ready());
-   EXPECT_CALL(*grid_->http2Pool(), newStream).Times(0);
- 
--  grid_->newStream(decoder_, callbacks_,
--                   {/*can_send_early_data=*/false,
--                    /*can_use_http3_=*/true});
-+  EXPECT_EQ(nullptr, grid_->newStream(decoder_, callbacks_,
-+                                      {/*can_send_early_data=*/false,
-+                                       /*can_use_http3_=*/true}));
- }
- 
- // Test all three connections in parallel, H3 failing and TCP connecting.
-@@ -1921,6 +1929,227 @@ TEST_F(ConnectivityGridTest, DestroyGridWithActiveH2Attempts) {
-   grid.reset();
- }
- 
-+TEST_F(ConnectivityGridTest, ImmediateH3FailureWithPendingHappyEyeballsCancelAvoidsUaf) {
-+  TestScopedRuntime scoped_runtime;
-+  scoped_runtime.mergeValues({{"envoy.reloadable_features.http3_happy_eyeballs", "true"}});
-+
-+  initialize();
-+  grid_->alternate_immediate_ = false;
-+  addHttp3AlternateProtocol();
-+  grid_->getOrCreateHttp3Pool();
-+
-+  EXPECT_CALL(*grid_->http3Pool(), newStream)
-+      .WillOnce(
-+          [&](Http::ResponseDecoder&, ConnectionPool::Callbacks& callbacks,
-+              const ConnectionPool::Instance::StreamOptions&) -> ConnectionPool::Cancellable* {
-+            callbacks.onPoolFailure(ConnectionPool::PoolFailureReason::LocalConnectionFailure,
-+                                    "h3 immediate failure", host_);
-+            return nullptr;
-+          });
-+
-+  auto caller_callbacks = std::make_unique<NiceMock<ConnPoolCallbacks>>();
-+  EXPECT_CALL(caller_callbacks->pool_failure_, ready()).Times(0);
-+  EXPECT_CALL(caller_callbacks->pool_ready_, ready()).Times(0);
-+
-+  ConnectionPool::Cancellable* cancel = grid_->newStream(decoder_, *caller_callbacks,
-+                                                         {/*can_send_early_data_=*/false,
-+                                                          /*can_use_http3_=*/true});
-+  ASSERT_NE(cancel, nullptr);
-+  EXPECT_NE(grid_->alternate(), nullptr);
-+  EXPECT_EQ(grid_->http2Pool(), nullptr);
-+
-+  // Downstream resets/cancels while the Happy Eyeballs alternate H3 attempt is still pending,
-+  // then destroys caller_callbacks.
-+  EXPECT_CALL(cancel_, cancel(Envoy::ConnectionPool::CancelPolicy::Default));
-+  cancel->cancel(Envoy::ConnectionPool::CancelPolicy::Default);
-+  caller_callbacks.reset();
-+  grid_.reset();
-+}
-+
-+TEST_F(ConnectivityGridTest, ImmediateH3FailureWithPendingHappyEyeballsSucceedsLater) {
-+  TestScopedRuntime scoped_runtime;
-+  scoped_runtime.mergeValues({{"envoy.reloadable_features.http3_happy_eyeballs", "true"}});
-+
-+  initialize();
-+  grid_->alternate_immediate_ = false;
-+  addHttp3AlternateProtocol();
-+  grid_->getOrCreateHttp3Pool();
-+
-+  EXPECT_CALL(*grid_->http3Pool(), newStream)
-+      .WillOnce(
-+          [&](Http::ResponseDecoder&, ConnectionPool::Callbacks& callbacks,
-+              const ConnectionPool::Instance::StreamOptions&) -> ConnectionPool::Cancellable* {
-+            callbacks.onPoolFailure(ConnectionPool::PoolFailureReason::LocalConnectionFailure,
-+                                    "h3 immediate failure", host_);
-+            return nullptr;
-+          });
-+
-+  ConnectionPool::Cancellable* cancel = grid_->newStream(decoder_, callbacks_,
-+                                                         {/*can_send_early_data_=*/false,
-+                                                          /*can_use_http3_=*/true});
-+  ASSERT_NE(cancel, nullptr);
-+  ASSERT_NE(grid_->alternate(), nullptr);
-+  ASSERT_EQ(grid_->callbackSize(), 1);
-+
-+  EXPECT_CALL(callbacks_.pool_ready_, ready());
-+  grid_->callbacks(0)->onPoolReady(encoder_, host_, info_, std::nullopt);
-+}
-+
-+TEST_F(ConnectivityGridTest, ImmediateH3FailureWithPendingTcpFallbackCancelAvoidsUaf) {
-+  TestScopedRuntime scoped_runtime;
-+  scoped_runtime.mergeValues({{"envoy.reloadable_features.http3_happy_eyeballs", "false"}});
-+
-+  initialize();
-+  addHttp3AlternateProtocol();
-+  grid_->getOrCreateHttp3Pool();
-+
-+  EXPECT_CALL(*grid_->http3Pool(), newStream)
-+      .WillOnce(
-+          [&](Http::ResponseDecoder&, ConnectionPool::Callbacks& callbacks,
-+              const ConnectionPool::Instance::StreamOptions&) -> ConnectionPool::Cancellable* {
-+            callbacks.onPoolFailure(ConnectionPool::PoolFailureReason::LocalConnectionFailure,
-+                               
-```
-
-**File**: `test/common/http/http3/conn_pool_test.cc` (modified, +1/-0)
-```diff
-@@ -221,6 +221,7 @@ TEST_F(Http3ConnPoolImplTest, FailWithSecretsBecomeEmpty) {
-                             {/*can_send_early_data_=*/false,
-                              /*can_use_http3_=*/true}),
-             nullptr);
-+  EXPECT_EQ(callbacks.host_, host_);
- }
- 
- void Http3ConnPoolImplTest::createNewStream() {
-```
-
----
-
-### Incident Patch 2: `bdb6f08a` (2026-12-02)
-**Commit Message**: dfp: coalesce cluster host-set updates once per main loop pass (#49570)
-
-**Commit Message:** dfp: coalesce cluster host-set updates once per main
-loop pass
-
-**Additional Description:**
-
-The dynamic forward proxy cluster currently calls `updatePriorityState`
-for every DNS host add or remove. Each call rebuilds the cluster's full
-host set and publishes it to every worker, so a cluster that resolves
-many new hostnames at a high rate spends its main thread on O(N)
-rebuilds, one per DNS result.
-
-This queues the added and removed hosts and publishes them once per main
-thread loop pass. `updatePriorityState` rebuilds from `host_map_`, so a
-single call covers every change queued since the last pass. A host added
-and removed within the same pass is published as removed only, so
-workers drain any connection pool they opened to it through the host
-map. Host selection reads `host_map_`, which is still updated
-immediately, so routing is unaffected; membership stats and the workers'
-host set view can lag by at most one loop pass.
-
-Clusters with outlier detection or health checking keep publishing once
-per DNS result: those attach per-host monitors from the member update
-callback, which has to ru
-
-**File**: `changelogs/current/minor_behavior_changes/dynamic_forward_proxy__coalesce-host-updates.rst` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+The dynamic forward proxy cluster now publishes host additions and removals from DNS results once
-+per main thread event loop pass instead of once per DNS result, so a cluster that resolves many new
-+hostnames at a high rate does far fewer full host set rebuilds on the main thread. Host selection
-+by the cluster's load balancer reads the cluster's host map, which is still updated immediately.
-+Membership stats and the workers' host set view may lag by at most one event loop pass, and
-+``membership_change`` and ``cluster_manager.cluster_updated`` count once per publish rather than
-+once per DNS result. Connection pools of a removed host are drained when the pending publish runs.
-+A drain that reaches a worker before the pending publish, such as Envoy Mobile's on a network
-+change, and a strict override host pick miss hosts added since the last publish, and updating or
-+removing the cluster cancels the pending publish, so pools to those hosts close only on idle
-+timeout. Clusters with outlier detection or health checking keep publishing once per DNS result.
-+This behavior can be reverted by setting the runtime guard
-+``envoy.reloadable_features.dfp_cluster_coalesce_host_updates`` to ``false``.
-```
-
-**File**: `source/common/runtime/runtime_features.cc` (modified, +1/-0)
-```diff
-@@ -57,6 +57,7 @@ RUNTIME_GUARD(envoy_reloadable_features_conn_pool_grid_early_return_on_teardown)
- RUNTIME_GUARD(envoy_reloadable_features_connectivity_grid_prevent_double_h2_scheduled);
- RUNTIME_GUARD(envoy_reloadable_features_decouple_explicit_drain_pools_and_dns_refresh);
- RUNTIME_GUARD(envoy_reloadable_features_default_client_tls_max_version_is_1_3);
-+RUNTIME_GUARD(envoy_reloadable_features_dfp_cluster_coalesce_host_updates);
- RUNTIME_GUARD(envoy_reloadable_features_direct_local_reply_flush_saved_response_metadata);
- RUNTIME_GUARD(envoy_reloadable_features_disallow_quic_client_udp_mmsg);
- RUNTIME_GUARD(envoy_reloadable_features_disallow_redirect_prefix_rewrite_with_path_match_policy);
-```
-
-**File**: `source/extensions/clusters/dynamic_forward_proxy/cluster.cc` (modified, +55/-2)
-```diff
-@@ -346,11 +346,60 @@ absl::Status Cluster::onDnsHostAddOrUpdate(
-   Upstream::HostVector hosts_removed;
-   RETURN_IF_NOT_OK(addOrUpdateHost(host, host_info, hosts_added, hosts_removed));
-   if (!hosts_added.empty() || !hosts_removed.empty()) {
--    updatePriorityState(hosts_added, hosts_removed);
-+    if (coalesceHostUpdates()) {
-+      queueHostUpdate(hosts_added, hosts_removed);
-+    } else {
-+      updatePriorityState(hosts_added, hosts_removed);
-+    }
-   }
-   return absl::OkStatus();
- }
- 
-+bool Cluster::coalesceHostUpdates() {
-+  // Outlier detection and health checking attach per-host state from the member update callback,
-+  // which has to run before the DNS cache wakes the requests waiting on the host. Publishing
-+  // immediately also keeps them from seeing a host removed that was never published to them, and
-+  // the health checker does not check the session it looks up for a removed host.
-+  if (Runtime::runtimeFeatureEnabled(
-+          "envoy.reloadable_features.dfp_cluster_coalesce_host_updates") &&
-+      outlierDetector() == nullptr && healthChecker() == nullptr) {
-+    if (host_update_flush_ == nullptr) {
-+      host_update_flush_ =
-+          main_thread_dispatcher_.createSchedulableCallback([this]() { flushHostUpdates(); });
-+    }
-+    return true;
-+  }
-+  // Keep queueing until the scheduled flush runs, so every publish carries its exact delta.
-+  return host_update_flush_ != nullptr && host_update_flush_->enabled();
-+}
-+
-+void Cluster::queueHostUpdate(const Upstream::HostVector& hosts_added,
-+                              const Upstream::HostVector& hosts_removed) {
-+  ASSERT(main_thread_dispatcher_.isThreadSafe());
-+  pending_hosts_added_.insert(hosts_added.begin(), hosts_added.end());
-+  for (const auto& host : hosts_removed) {
-+    // A host added and removed before the next publish is not added, but is still published as
-+    // removed: workers may have opened connection pools to it through the host map.
-+    pending_hosts_added_.erase(host);
-+    pending_hosts_removed_.push_back(host);
-+  }
-+  if (!host_update_flush_->enabled()) {
-+    host_update_flush_->scheduleCallbackNextIteration();
-+  }
-+}
-+
-+void Cluster::flushHostUpdates() {
-+  Upstream::HostVector added(pending_hosts_added_.begin(), pending_hosts_added_.end());
-+  Upstream::HostVector removed = std::move(pending_hosts_removed_);
-+  pending_hosts_added_.clear();
-+  pending_hosts_removed_.clear();
-+  if (!added.empty() || !removed.empty()) {
-+    // updatePriorityState rebuilds the full host set from host_map_, so one call publishes every
-+    // change queued since the last pass, as one update per worker.
-+    updatePriorityState(added, removed);
-+  }
-+}
-+
- void Cluster::updatePriorityState(const Upstream::HostVector& hosts_added,
-                                   const Upstream::HostVector& hosts_removed) {
-   Upstream::PriorityStateManager priority_state_manager(*this, local_info_, nullptr);
-@@ -377,7 +426,11 @@ void Cluster::onDnsHostRemove(const std::string& host) {
-     host_map_.erase(host);
-     ENVOY_LOG(debug, "removing dfproxy cluster host '{}'", host);
-   }
--  updatePriorityState({}, hosts_removed);
-+  if (coalesceHostUpdates()) {
-+    queueHostUpdate({}, hosts_removed);
-+  } else {
-+    updatePriorityState({}, hosts_removed);
-+  }
- }
- 
- Upstream::HostSelectionResponse
-```
-
-**File**: `source/extensions/clusters/dynamic_forward_proxy/cluster.h` (modified, +14/-0)
-```diff
-@@ -12,6 +12,8 @@
- #include "source/extensions/common/dynamic_forward_proxy/cluster_store.h"
- #include "source/extensions/common/dynamic_forward_proxy/dns_cache.h"
- 
-+#include "absl/container/flat_hash_set.h"
-+
- namespace Envoy {
- namespace Extensions {
- namespace Clusters {
-@@ -248,6 +250,13 @@ class Cluster : public Upstream::BaseDynamicClusterImpl,
+@@ -250,9 +250,9 @@ class Cluster : public Upstream::BaseDynamicClusterImpl,
    void updatePriorityState(const Upstream::HostVector& hosts_added,
                             const Upstream::HostVector& hosts_removed)
        ABSL_LOCKS_EXCLUDED(host_map_lock_);
-+  // True if host-set changes are queued and published once per main-loop pass instead of once per
-+  // DNS result (dfp_cluster_coalesce_host_updates). Never true with outlier detection or health
-+  // checking. Creates the flush callback on first use.
-+  bool coalesceHostUpdates();
-+  void queueHostUpdate(const Upstream::HostVector& hosts_added,
-+                       const Upstream::HostVector& hosts_removed);
-+  void flushHostUpdates() ABSL_LOCKS_EXCLUDED(host_map_lock_);
- 
-   const Extensions::Common::DynamicForwardProxy::DnsCacheManagerSharedPtr dns_cache_manager_;
-   const Extensions::Common::DynamicForwardProxy::DnsCacheSharedPtr dns_cache_;
-@@ -269,6 +278,11 @@ class Cluster : public Upstream::BaseDynamicClusterImpl,
-   mutable absl::Mutex host_map_lock_;
-   HostInfoMap host_map_ ABSL_GUARDED_BY(host_map_lock_);
- 
-+  // Main thread only. Created lazily by coalesceHostUpdates().
-+  Event::SchedulableCallbackPtr host_update_flush_;
-+  absl::flat_hash_set<Upstream::HostSharedPtr> pending_hosts_added_;
-+  Upstream::HostVector pending_hosts_removed_;
-+
-   mutable absl::Mutex cluster_map_lock_;
-   ClusterInfoMap cluster_map_ ABSL_GUARDED_BY(cluster_map_lock_);
- 
+-  // True if host-set changes are queued and published once per main-loop pass instead of once per
+-  // DNS result (dfp_cluster_coalesce_host_updates). Never true with outlier detection or health
+-  // checking. Creates the flush callback on first use.
++  // True if host-set changes are queued and published together at the end of the main-loop pass
++  // instead of once per DNS result (dfp_cluster_coalesce_host_updates). Never true with outlier
++  // detection or health checking. Creates the flush callback on first use.
+   bool coalesceHostUpdates();
+   void queueHostUpdate(const Upstream::HostVector& hosts_added,
+                        const Upstream::HostVector& hosts_removed);
 ```
 
-**File**: `test/extensions/clusters/dynamic_forward_proxy/BUILD` (modified, +2/-0)
+**File**: `test/extensions/clusters/dynamic_forward_proxy/cluster_test.cc` (modified, +3/-1)
 ```diff
-@@ -36,6 +36,8 @@ envoy_extension_cc_test(
-         "//test/mocks/server:instance_mocks",
-         "//test/mocks/server:options_mocks",
-         "//test/mocks/ssl:ssl_mocks",
-+        "//test/mocks/upstream:health_checker_mocks",
-+        "//test/mocks/upstream:host_mocks",
-         "//test/mocks/upstream:load_balancer_context_mock",
-         "//test/mocks/upstream:load_balancer_mocks",
-         "//test/mocks/upstream:priority_set_mocks",
+@@ -396,7 +396,9 @@ TEST_F(ClusterTest, CoalescedAddsPublishOnce) {
+   makeTestHost("host2:0", "1.2.3.5");
+   makeTestHost("host3:0", "1.2.3.6");
+ 
+-  EXPECT_CALL(*host_update_flush_, scheduleCallbackNextIteration());
++  // The publish runs at the end of the current loop pass, before the loop polls for new events.
++  EXPECT_CALL(*host_update_flush_, scheduleCallbackCurrentIteration());
++  EXPECT_CALL(*host_update_flush_, scheduleCallbackNextIteration()).Times(0);
+   EXPECT_CALL(*this, onMemberUpdateCb(_, _)).Times(0);
+   for (const std::string host : {"host1:0", "host2:0", "host3:0"}) {
+     EXPECT_TRUE(update_callbacks_->onDnsHostAddOrUpdate(host, host_map_[host]).ok());
 ```
 
-**File**: `test/extensions/clusters/dynamic_forward_proxy/cluster_test.cc` (modified, +201/-1)
+**File**: `test/extensions/filters/http/dynamic_forward_proxy/BUILD` (modified, +2/-0)
 ```diff
-@@ -17,6 +17,8 @@
- #include "test/mocks/server/instance.h"
- #include "test/mocks/server/options.h"
- #include "test/mocks/ssl/mocks.h"
-+#include "test/mocks/upstream/health_checker.h"
-+#include "test/mocks/upstream/host.h"
- #include "test/mocks/upstream/load_balancer.h"
- #include "test/mocks/upstream/load_balancer_context.h"
- #include "test/mocks/upstream/priority_set.h"
-@@ -25,9 +27,11 @@
- #include "test/test_common/status_utility.h"
+@@ -133,6 +133,7 @@ envoy_extension_cc_test(
+     deps = [
+         ":modify_host_filter_lib",
+         ":test_resolver_lib",
++        "//source/common/common:cleanup_lib",
+         "//source/extensions/clusters/dns:dns_cluster_lib",
+         "//source/extensions/clusters/dynamic_forward_proxy:cluster",
+         "//source/extensions/filters/http/dynamic_forward_proxy:config",
+@@ -145,6 +146,7 @@ envoy_extension_cc_test(
+         "//test/test_common:registry_lib",
+         "//test/test_common:test_runtime_lib",
+         "//test/test_common:threadsafe_singleton_injector_lib",
++        "@abseil-cpp//absl/synchronization",
+         "@envoy_api//envoy/config/bootstrap/v3:pkg_cc_proto",
+         "@envoy_api//envoy/config/cluster/v3:pkg_cc_proto",
+         "@envoy_api//envoy/extensions/filters/network/http_connection_manager/v3:pkg_cc_proto",
+```
+
+**File**: `test/extensions/filters/http/dynamic_forward_proxy/proxy_filter_integration_test.cc` (modified, +46/-0)
+```diff
+@@ -4,6 +4,7 @@
+ #include "envoy/extensions/transport_sockets/quic/v3/quic_transport.pb.h"
+ #include "envoy/extensions/transport_sockets/tls/v3/cert.pb.h"
+ 
++#include "source/common/common/cleanup.h"
+ #include "source/common/tls/context_config_impl.h"
+ #include "source/common/tls/ssl_socket.h"
+ 
+@@ -17,6 +18,8 @@
  #include "test/test_common/test_runtime.h"
+ #include "test/test_common/threadsafe_singleton_injector.h"
  
-+using testing::_;
- using testing::AtLeast;
- using testing::DoAll;
- using testing::InSequence;
-+using testing::NiceMock;
- using testing::Return;
- using testing::SizeIs;
- using testing::StrictMock;
-@@ -40,7 +44,13 @@ namespace DynamicForwardProxy {
- class ClusterTest : public testing::Test,
-                     public Extensions::Common::DynamicForwardProxy::DnsCacheManagerFactory {
- public:
--  void initialize(const std::string& yaml_config, bool uses_tls) {
-+  void initialize(const std::string& yaml_config, bool uses_tls, bool coalesce = false) {
-+    scoped_runtime_.mergeValues({{"envoy.reloadable_features.dfp_cluster_coalesce_host_updates",
-+                                  coalesce ? "true" : "false"}});
-+    if (coalesce) {
-+      host_update_flush_ = new NiceMock<Event::MockSchedulableCallback>(
-+          &server_context_.dispatcher_, &host_update_flush_destroyed_);
-+    }
-     envoy::config::cluster::v3::Cluster cluster_config =
-         Upstream::parseClusterFromV3Yaml(yaml_config);
-     envoy::extensions::clusters::dynamic_forward_proxy::v3::ClusterConfig config;
-@@ -158,7 +168,10 @@ class ClusterTest : public testing::Test,
-   MOCK_METHOD(void, onMemberUpdateCb,
-               (const Upstream::HostVector& hosts_added, const Upstream::HostVector& hosts_removed));
- 
-+  TestScopedRuntime scoped_runtime_;
-   NiceMock<Server::Configuration::MockServerFactoryContext> server_context_;
-+  NiceMock<testing::MockFunction<void()>> host_update_flush_destroyed_;
-+  Event::MockSchedulableCallback* host_update_flush_{};
-   Stats::TestUtil::TestStore& stats_store_ = server_context_.store_;
-   Api::ApiPtr api_{Api::createApiForTest(stats_store_)};
-   Ssl::MockContextManager ssl_context_manager_;
-@@ -376,6 +389,193 @@ TEST_F(ClusterTest, BasicFlow) {
-   EXPECT_EQ(nullptr, lb_->chooseHost(setHostAndReturnContext("host1:0")).host);
++#include "absl/synchronization/notification.h"
++
+ using testing::Eq;
+ using testing::Ge;
+ using testing::HasSubstr;
+@@ -857,6 +860,49 @@ TEST_P(ProxyFilterIntegrationTest, ReloadClusterAndAttachToCache) {
+   EXPECT_EQ(1, test_server_->counter("dns_cache.foo.host_added")->value());
  }
  
-+// With coalescing, several DNS results in one loop pass publish one host-set update.
-+TEST_F(ClusterTest, CoalescedAddsPublishOnce) {
-+  initialize(default_yaml_config_, false, true);
-+  makeTestHost("host1:0", "1.2.3.4");
-+  makeTestHost("host2:0", "1.2.3.5");
-+  makeTestHost("host3:0", "1.2.3.6");
++// Verify that a cluster reload that is ready by the time the main thread finishes the event loop
++// pass in which it handled a DNS result still drains the connection pool that a request opened to
++// the new host.
++TEST_P(ProxyFilterIntegrationTest, ReloadClusterReadyInDnsResultPass) {
++  Network::OverrideAddrInfoDnsResolverFactory factory;
++  Registry::InjectFactory<Network::DnsResolverFactory> inject_factory(factory);
++  Registry::InjectFactory<Network::DnsResolverFactory>::forceAllowDuplicates();
 +
-+  EXPECT_CALL(*host_update_flush_, scheduleCallbackNextIteration());
-+  EXPECT_CALL(*this, onMemberUpdateCb(_, _)).Times(0);
-+  for (const std::string host : {"host1:0", "host2:0", "host3:0"}) {
-+    EXPECT_TRUE(update_callbacks_->onDnsHostAddOrUpdate(host, host_map_[host]).ok());
++  initializeWithArgs();
++  // Hold the main thread in the event loop pass in which it handles the DNS result. The worker
++  // serves the request meanwhile, through the cluster's host map.
++  // Shared, so that the main thread can still be leaving the wait when the test body returns.
++  auto release_main_thread = std::make_shared<absl::Notification>();
++  Network::TestResolver::setAfterResolveCallback(
++      [release_main_thread]() { release_main_thread->WaitForNotification(); });
++  Cleanup release_on_exit([release_main_thread]() {
++    Network::TestResolver::setAfterResolveCallback(nullptr);
++    if (!release_main_thread->HasBeenNotified()) {
++      release_main_thread->Notify();
++    }
++  });
++
++  codec_client_ = makeHttpConnection(lookupPort("http"));
++  auto response = codec_client_->makeHeaderOnlyRequest(default_request_headers_);
++  test_server_->waitForCounter("dns_cache.foo.dns_query_attempt", Eq(1));
++  Network::TestResolver::unblockResolve();
++  waitForNextUpstreamRequest();
++  upstream_request_->encodeHeaders(default_response_headers_, true);
++  ASSERT_TRUE(response->waitForEndStream());
++  EXPECT_EQ("200", response->headers().getStatusValue());
++
++  // Write the cluster update before the main thread polls for events again.
++  cluster_.mutable_circuit_breakers()->add_thresholds()->mutable_max_connections()->set_value(100);
++  cds_helper_.setCds({cluster_});
++  release_main_thread->Notify();
++  test_server_->waitForCounter("cluster_manager.cluster_modified", Eq(1));
++  test_server_->waitForGauge("cluster_manager.warming_clusters", Eq(0));
++
++  // The reload drains the pool of the old cluster's host, which closes the idle connection.
++  ASSERT_TRUE(fake_upstream_connection_->waitForDisconnect());
++  fake_upstream_connection_.reset();
++}
++
+ // Verify that we expire hosts.
+ TEST_P(ProxyFilterWithSimtimeIntegrationTest, RemoveHostViaTTL) {
+   initializeWithArgs();
+```
+
+**File**: `test/extensions/filters/http/dynamic_forward_proxy/test_resolver.cc` (modified, +1/-0)
+```diff
+@@ -6,6 +6,7 @@ namespace Network {
+ absl::Mutex TestResolver::resolution_mutex_;
+ std::list<absl::AnyInvocable<void(std::optional<std::string> dns_override)>>
+     TestResolver::blocked_resolutions_;
++std::function<void()> TestResolver::after_resolve_callback_;
+ 
+ REGISTER_FACTORY(TestResolverFactory, DnsResolverFactory);
+ 
+```
+
+**File**: `test/extensions/filters/http/dynamic_forward_proxy/test_resolver.h` (modified, +24/-1)
+```diff
+@@ -1,5 +1,8 @@
+ #pragma once
+ 
++#include <functional>
++#include <utility>
++
+ #include "envoy/network/dns_resolver.h"
+ 
+ #include "source/common/api/os_sys_calls_impl.h"
+@@ -34,10 +37,29 @@ class TestResolver : public GetAddrInfoDnsResolver {
+     }
+   }
+ 
++  // Sets a callback that runs once, on the dispatcher thread right after the callback of the next
++  // completed resolution returns, so it runs in the same event loop pass as that callback.
++  static void setAfterResolveCallback(std::function<void()> after_resolve) {
++    absl::MutexLock guard(resolution_mutex_);
++    after_resolve_callback_ = std::move(after_resolve);
 +  }
-+  EXPECT_EQ(0UL, cluster_->prioritySet().hostSetsPerPriority()[0]->hosts().size());
-+  // Requests already see the new hosts before the publish.
-+  EXPECT_CALL(*host_map_["host1:0"], touch());
-+  EXPECT_EQ("1.2.3.4:0",
-+            lb_->chooseHost(setHostAndReturnContext("host1:0")).host->address()->asString());
 +
-+  testing::Mock::VerifyAndClearExpectations(this);
-+  EXPECT_CALL(*this, onMemberUpdateCb(SizeIs(3), SizeIs(0)));
-+  host_update_flush_->invokeCallback();
-+  EXPECT_EQ(3UL, cluster_->prioritySet().hostSetsPerPriority()[0]->hosts().size());
-+}
-+
-+// A host added and removed in the same pass is published only as removed, so workers drain any
-+// connection pools they opened to it through the host map.
-+TEST_F(ClusterTest, CoalescedAddThenRemove) {
-+  initialize(default_yaml_config_, false, true);
-+  makeTestHost("host1:0", "1.2.3.4");
-+
-+  EXPECT_CALL(*this, onMemberUpdateCb(_, _)).Times(0);
-+  EXPECT_TRUE(update_callbacks_->onDnsHostAddOrUpdate("host1:0", host_map_["host1:0"]).ok());
-+  update_callbacks_->onDnsHostRemove("host1:0");
-+  testing::Mock::VerifyAndClearExpectations(this);
-+
-+  EXPECT_CALL(*this, onMemberUpdateCb(SizeIs(0), SizeIs(1)));
-+  host_update_flush_->invokeCallback();
-+  EXPECT_EQ(0UL, cluster_->prioritySet().hostSetsPerPriority()[0]->hosts().size());
-+  EXPECT_EQ(nullptr, lb_->chooseHost(setHostAndReturnContext("host1:0")).host);
-+}
-+
-+// An address change that replaces a published host publishes the old host as removed and the new
-+// host as added in one update.
-+TEST_F(ClusterTest, CoalescedReplace) {
-+  initialize(R"EOF(
-+name: name
-+connect_timeout: 0.25s
-+cluster_type:
-+  name: dynamic_forward_proxy
-+  typed_config:
-+    "@type": type.googleapis.com/envoy.extensions.clusters.dynamic_forward_proxy.v3.ClusterConfig
-+    skip_draining_on_resolution: false
-+    dns_cache_config:
-+      name: foo
-+      dns_lookup_family: AUTO
-+)EOF",
-+             false, true);
-+  makeTestHost("host1:0", "1.2.3.4");
-+
-+  EXPECT_CALL(*this, onMemberUpdateCb(SizeIs(1), SizeIs(0)));
-+  EXPECT_TRUE(update_callbacks
+   ActiveDnsQuery* resolve(const std::string& dns_name, DnsLookupFamily dns_lookup_family,
+                           ResolveCb callback) override {
++    ResolveCb wrapped_callback = [callback](ResolutionStatus status, absl::string_view details,
++                                            std::list<DnsResponse>&& response) {
++      callback(status, details, std::move(response));
++      std::function<void()> after_resolve;
++      {
++        absl::MutexLock guard(resolution_mutex_);
++        after_resolve = std::exchange(after_resolve_callback_, nullptr);
++      }
++      if (after_resolve) {
++        after_resolve();
++      }
++    };
+     std::unique_ptr<PendingQuery> new_query =
+-        std::make_unique<PendingQuery>(dns_name, dns_lookup_family, callback);
++        std::make_unique<PendingQuery>(dns_name, dns_lookup_family, std::move(wrapped_callback));
+     PendingQuery* raw_new_query = new_query.get();
+     absl::MutexLock guard(resolution_mutex_);
+     blocked_resolutions_.push_back(
+@@ -57,6 +79,7 @@ class TestResolver : public GetAddrInfoDnsResolver {
+   static absl::Mutex resolution_mutex_;
+   static std::list<absl::AnyInvocable<void(std::optional<std::string> dns_override)>>
+       blocked_resolutions_ ABSL_GUARDED_BY(resolution_mutex_);
++  static std::function<void()> after_resolve_callback_ ABSL_GUARDED_BY(resolution_mutex_);
+ };
+ 
+ class TestResolverFactory : public DnsResolverFactory, public Logger::Loggable<Logger::Id::dns> {
 ```
 
 ---
 
-### Incident Patch 3: `f36e4cea` (2026-12-02)
-**Commit Message**: ci/deflake: Pass `--` before `-l trace` (#49773)
+### Incident Patch 2: `35bc1427` (2026-12-03)
+**Commit Message**: xds: Clarify the tests of the xDS failover crash on shutdown (#49761)
 
-The deflake target passes `--test_arg="-l trace"`, but the log level is
-only
-applied when it follows `--` (see `bazel/README.md`), so deflake runs
-have had
-no trace logs, and a failing run shows only the assertion.
+Follow up to #49741, for the review of it by @ravenblackx:
 
-The `--` has to come after `--gtest_filter`: passed before it, through
-the
-`bazel-args` input, the filter is not consumed and the test binary
-rejects it.
+- **The names of the tests** that were added now say what is expected:
+- `ShutdownWithPrimaryStreamAfterPrimaryFailure` ->
+`ShutdownWithPrimaryStreamAfterPrimaryFailureDoesNotCrash`
+- `FailoverEstablishedOnTimerAfterPrimaryTwoFailures` ->
+`FailoverNotEstablishedUntilTimerAfterPrimaryTwoFailures`
+- `EstablishNewStreamBeforeFailoverConnectTimer` ->
+`EstablishNewStreamBeforeTimerDisablesTimerAndConnectsToFailover`
+- `CloseStreamBeforeFailoverConnectTimer` ->
+`CloseStreamBeforeTimerDisablesTimerAndDoesNotConnectToFailover`
+- **The integration test says that it is a regression test**, and where
+Envoy crashed before the fix. It also now has a validation of its own:
+that there is no connection to the failover once the server has shut
+down. That is only validated for EnvoyGrpc: a GoogleGrpc client may
+connect when it is created, so with it there can be a connection to the
+failover from before the shutdown.
+- **The integration test is no longer skipped for GoogleGrpc.** It was
+EnvoyGrpc that crashed, as it establishes a stream using the thread
+local cluster, whi
 
-Testing: `ProxyFilterIntegrationTest.ReloadClusterAndAttachToCache/IPv6`
-deflaked on RBE with and without the change. Without it the failing run
-has
-no log lines, with it the failing runs carry the full trace.
-
-Risk Level: low (CI only)
-
-Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
-
-**File**: `ci/do_ci.sh` (modified, +1/-0)
+**File**: `test/extensions/config_subscription/grpc/grpc_mux_failover_test.cc` (modified, +3/-3)
 ```diff
-@@ -641,6 +641,7 @@ case $CI_TARGET in
-             "${BAZEL_BUILD_OPTIONS[@]}"
-             --test_arg=--gtest_filter="$ENVOY_DEFLAKE_TEST"
-             --runs_per_test="${ENVOY_DEFLAKE_RUNS}"
-+            --test_arg=--
-             --test_arg="-l trace"
-             --cache_test_results=no)
-         if [[ -n "$ENVOY_DEFLAKE_JOBS" ]]; then
+@@ -725,7 +725,7 @@ TEST_F(GrpcMuxFailoverTest, CloseStreamWhenConnectedToFailover) {
+ 
+ // Validates that the failover stream is not established from the callback of
+ // the primary stream that observes the second failure, but once the timer expires.
+-TEST_F(GrpcMuxFailoverTest, FailoverEstablishedOnTimerAfterPrimaryTwoFailures) {
++TEST_F(GrpcMuxFailoverTest, FailoverNotEstablishedUntilTimerAfterPrimaryTwoFailures) {
+   connectingToPrimary();
+ 
+   EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(true));
+@@ -744,7 +744,7 @@ TEST_F(GrpcMuxFailoverTest, FailoverEstablishedOnTimerAfterPrimaryTwoFailures) {
+ 
+ // Validates that a call to establishNewStream before the timer expires
+ // disables the timer and establishes the failover stream.
+-TEST_F(GrpcMuxFailoverTest, EstablishNewStreamBeforeFailoverConnectTimer) {
++TEST_F(GrpcMuxFailoverTest, EstablishNewStreamBeforeTimerDisablesTimerAndConnectsToFailover) {
+   connectingToPrimary();
+ 
+   EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(true));
+@@ -762,7 +762,7 @@ TEST_F(GrpcMuxFailoverTest, EstablishNewStreamBeforeFailoverConnectTimer) {
+ 
+ // Validates that closing the stream before the timer expires disables the
+ // timer, so that the failover stream is not established after it.
+-TEST_F(GrpcMuxFailoverTest, CloseStreamBeforeFailoverConnectTimer) {
++TEST_F(GrpcMuxFailoverTest, CloseStreamBeforeTimerDisablesTimerAndDoesNotConnectToFailover) {
+   connectingToPrimary();
+ 
+   EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(true));
+```
+
+**File**: `test/extensions/config_subscription/grpc/xds_failover_integration_test.cc` (modified, +22/-9)
+```diff
+@@ -369,14 +369,16 @@ TEST_P(XdsFailoverAdsIntegrationTest, StartupPrimaryNotResponding) {
+   validateAllXdsResponsesAndDataplaneRequest(failover_xds_stream_.get());
+ }
+ 
+-// Validates that Envoy can be shut down while a stream to the primary is open, after a failure
+-// of the primary and before the primary responded. The stream is closed as the server shuts
+-// down, which is the second consecutive failure of the primary, and at that point a stream to
+-// the failover cannot be established.
+-TEST_P(XdsFailoverAdsIntegrationTest, ShutdownWithPrimaryStreamAfterPrimaryFailure) {
+-  // With EnvoyGrpc a stream is established using the thread local cluster, which is being
+-  // destroyed when the stream is closed.
+-  SKIP_IF_GRPC_CLIENT(Grpc::ClientType::GoogleGrpc);
++// Regression test: validates that Envoy does not crash, and does not connect to the failover,
++// when it is shut down while a stream to the primary is open, after a failure of the primary and
++// before the primary responded.
++//
++// The stream is closed as the server shuts down, which is the second consecutive failure of the
++// primary, and so what triggers the failover. With EnvoyGrpc a stream is established using the
++// thread local cluster, which is being destroyed at that point: establishing the stream to the
++// failover from the callback of the primary stream, as was done, crashed. GoogleGrpc does not use
++// the thread local cluster, and is run to validate that the shutdown is the same for it.
++TEST_P(XdsFailoverAdsIntegrationTest, ShutdownWithPrimaryStreamAfterPrimaryFailureDoesNotCrash) {
+   initialize();
+ 
+   // Expect a connection to the primary. Reject the connection immediately.
+@@ -391,10 +393,21 @@ TEST_P(XdsFailoverAdsIntegrationTest, ShutdownWithPrimaryStreamAfterPrimaryFailu
+   createXdsConnection();
+   ASSERT_TRUE(xds_connection_->waitForNewStream(*dispatcher_, xds_stream_));
+ 
+-  // Shut the server down with the stream open.
++  // Shut the server down with the stream open. This is where Envoy crashed before the fix: there
++  // is no other failure to expect here, the validation is that the server shuts down, and that
++  // the test gets past this.
+   test_server_.reset();
+   ASSERT_TRUE(xds_connection_->waitForDisconnect());
+   xds_connection_.reset();
++
++  // The connection to the failover is deferred, and is not made once the server is shutting down,
++  // so a failure is expected here. Setting smaller timeout to avoid long execution times.
++  // This is only validated for EnvoyGrpc: a GoogleGrpc client may connect when it is created,
++  // so with it there can be a connection to the failover from before the shutdown.
++  if (clientType() == Grpc::ClientType::EnvoyGrpc) {
++    EXPECT_FALSE(failover_xds_upstream_->waitForHttpConnection(
++        *dispatcher_, failover_xds_connection_, std::chrono::seconds(1)));
++  }
+ }
+ 
+ // Validates that when there's a failover defined, and the primary returns a
+```
+
+---
+
+### Incident Patch 3: `eec824dd` (2026-12-03)
+**Commit Message**: stats: build explicit tag names and tags only when creating a stat (#49793)
+
+Commit Message: stats: build explicit tag names and tags only when
+creating a stat
+
+Additional Description:
+In the explicit-tags mode, every lookup of a stat built its
+tag-extracted name and merged the scope tags with the stat's own tags,
+although only the flat name is needed to find an existing stat. The
+tag-extracted name and the tags are only needed when the stat is
+created, so most of that work was thrown away on every lookup.
+
+- `TagStatNameJoiner`: the explicit-tags constructor now joins only the
+flat name. The tag-extracted name is joined on first use, and the
+effective tags are built on first use too. When only the scope tags or
+only the stat's own tags are present, that span is returned as is
+instead of being copied.
+- `ThreadLocalStoreImpl::safeMakeStat` takes the joiner and reads the
+tag-extracted name and tags only when it creates a stat.
+- `TaggedCodeStatsImpl`: with an empty prefix (the router, ext_authz and
+ratelimit call sites), the precomputed names are used directly instead
+of building two joiners per counter.
+
+The legacy tag-extraction mode is unaffected.
+
+Benchmark (`-c opt`, `//test/co
+
+**File**: `source/common/http/codes.cc` (modified, +12/-1)
+```diff
+@@ -300,6 +300,17 @@ void TaggedCodeStatsImpl::incCounter(Stats::Scope& scope,
+ 
+ void TaggedCodeStatsImpl::incCounter(Stats::Scope& scope, Stats::StatName prefix,
+                                      CodeStatName leaf) const {
++  if (prefix.empty()) {
++    // Most callers pass no prefix. The joiners below would only hand back the names as they are,
++    // so use them directly and skip building the joiners on every charge.
++    if (leaf.tag_.first.empty()) {
++      scope.counterFromStatName(leaf.name_).inc();
++    } else {
++      scope.counterFromTaggedName(leaf.base_name_, Stats::StatNameTagSpan{leaf.tag_}, leaf.name_)
++          .inc();
++    }
++    return;
++  }
+   incCounter(scope, {prefix, leaf.base_name_},
+              leaf.tag_.first.empty() ? Stats::StatNameTagSpan{} : Stats::StatNameTagSpan{leaf.tag_},
+              {prefix, leaf.name_});
+@@ -397,7 +408,7 @@ void TaggedCodeStatsImpl::chargeBasicResponseStat(Stats::Scope& scope, Stats::St
+   ASSERT(&symbol_table_ == &scope.symbolTable());
+ 
+   // Build a dynamic stat for the response code and increment it.
+-  incCounter(scope, {prefix, basic_rq_names_.completed()});
++  incCounter(scope, prefix, basic_rq_names_.completed());
+ 
+   if (!exclude_http_code_stats) {
+     const CodeStatName rq_group = basic_rq_names_.statusClass(response_code);
+```
+
+**File**: `source/common/stats/tag_utility.cc` (modified, +38/-16)
+```diff
+@@ -28,7 +28,7 @@ StatNameVec nameAndTags(StatName tagged_prefix, StatName name, StatNameTagSpan n
+ TagStatNameJoiner::TagStatNameJoiner(StatName prefix, StatName stat_name,
+                                      std::optional<StatNameTagSpan> stat_name_tags,
+                                      SymbolTable& symbol_table)
+-    : stat_name_tags_(stat_name_tags) {
++    : tag_extracted_name_joined_(true), stat_name_tags_(stat_name_tags) {
+   prefix_joiner_.join({prefix, stat_name}, symbol_table);
+   tag_extracted_name_ = prefix_joiner_.statName();
+ 
+@@ -43,24 +43,16 @@ TagStatNameJoiner::TagStatNameJoiner(StatName prefix, StatName stat_name,
+ TagStatNameJoiner::TagStatNameJoiner(StatName prefix, StatNameTagSpan prefix_tags,
+                                      StatName tagged_prefix, StatName name,
+                                      StatNameTagSpan name_tags, StatName tagged_name,
+-                                     SymbolTable& symbol_table) {
+-  // The final tag-extracted name never includes tag values: it is the scope's tag-extracted
+-  // prefix joined with the stat's tag-extracted name.
+-  prefix_joiner_.join({prefix, name}, symbol_table);
+-  tag_extracted_name_ = prefix_joiner_.statName();
+-
+-  // Effective tags = prefix tags (inherited from the scope) + name tags (provided by the
+-  // caller). These are copied into effective_tags_, owned by this Joiner; the underlying symbols
+-  // must remain valid (in the symbol table) for the Joiner's lifetime.
+-  effective_tags_.reserve(prefix_tags.size() + name_tags.size());
+-  effective_tags_.insert(effective_tags_.end(), prefix_tags.begin(), prefix_tags.end());
+-  effective_tags_.insert(effective_tags_.end(), name_tags.begin(), name_tags.end());
+-
+-  if (effective_tags_.empty()) {
++                                     SymbolTable& symbol_table)
++    : prefix_(prefix), name_(name), prefix_tags_(prefix_tags), name_tags_(name_tags),
++      symbol_table_(&symbol_table) {
++  // Only the flat name is joined here, as it is all a lookup of an existing stat needs. The
++  // tag-extracted name and the effective tags are built on first use.
++  if (prefix_tags.empty() && name_tags.empty()) {
+     // No tags: the tagged prefix and tagged name are strictly the same as the tag-extracted
+     // prefix and tag-extracted name, respectively. In this case we can skip joining and just
+     // reuse the tag-extracted name as the tagged (full) name.
+-    name_with_tags_ = tag_extracted_name_;
++    name_with_tags_ = tagExtractedName();
+     return;
+   }
+ 
+@@ -86,6 +78,36 @@ TagStatNameJoiner::TagStatNameJoiner(StatName prefix, StatNameTagSpan prefix_tag
+   name_with_tags_ = full_name_joiner_.statName();
+ }
+ 
++StatName TagStatNameJoiner::tagExtractedName() const {
++  if (!tag_extracted_name_joined_) {
++    // The final tag-extracted name never includes tag values: it is the scope's tag-extracted
++    // prefix joined with the stat's tag-extracted name.
++    prefix_joiner_.join({prefix_, name_}, *symbol_table_);
++    tag_extracted_name_ = prefix_joiner_.statName();
++    tag_extracted_name_joined_ = true;
++  }
++  return tag_extracted_name_;
++}
++
++std::optional<StatNameTagSpan> TagStatNameJoiner::effectiveTags() const {
++  if (stat_name_tags_.has_value()) {
++    return stat_name_tags_;
++  }
++  if (prefix_tags_.empty()) {
++    return name_tags_.empty() ? std::nullopt : std::optional<StatNameTagSpan>(name_tags_);
++  }
++  if (name_tags_.empty()) {
++    return prefix_tags_;
++  }
++  // Effective tags = prefix tags (inherited from the scope) + name tags (provided by the caller).
++  if (effective_tags_.empty()) {
++    effective_tags_.reserve(prefix_tags_.size() + name_tags_.size());
++    effective_tags_.insert(effective_tags_.end(), prefix_tags_.begin(), prefix_tags_.end());
++    effective_tags_.insert(effective_tags_.end(), name_tags_.begin(), name_tags_.end());
++  }
++  return StatNameTagSpan(effective_tags_);
++}
++
+ bool isTagValueValid(absl::string_view name) {
+   return Config::doesTagNameValueMatchInvalidCharRegex(name);
+ }
+```
+
+**File**: `source/common/stats/tag_utility.h` (modified, +20/-17)
+```diff
+@@ -51,9 +51,10 @@ class TagStatNameJoiner {
+   StatName nameWithTags() const { return name_with_tags_; }
+ 
+   /**
+-   * @return StatName the stat name without the tags appended.
++   * @return StatName the stat name without the tags appended. For the explicit-tags constructor
++   * this is joined on first use, as only a stat that has to be created needs it.
+    */
+-  StatName tagExtractedName() const { return tag_extracted_name_; }
++  StatName tagExtractedName() const;
+ 
+   /**
+    * @return the optional effective tags. std::nullopt (no explicit tags) is preserved so that
+@@ -63,21 +64,22 @@ class TagStatNameJoiner {
+    * the legacy constructor stores the caller-owned span directly (`stat_name_tags_`); the
+    * explicit-tags constructor derives and owns them in `effective_tags_`.
+    */
+-  std::optional<StatNameTagSpan> effectiveTags() const {
+-    if (stat_name_tags_.has_value()) {
+-      return stat_name_tags_;
+-    }
+-    if (!effective_tags_.empty()) {
+-      return StatNameTagSpan(effective_tags_);
+-    }
+-    return std::nullopt;
+-  }
++  std::optional<StatNameTagSpan> effectiveTags() const;
+ 
+ private:
++  // Set only by the explicit-tags constructor, for the tag-extracted name and the effective tags
++  // that are built on first use.
++  StatName prefix_;
++  StatName name_;
++  StatNameTagSpan prefix_tags_;
++  StatNameTagSpan name_tags_;
++  const SymbolTable* symbol_table_{};
++
+   // TODO(snowp): This isn't really "tag extracted", but we'll use this for the sake of consistency
+   // until we can change the naming convention throughout.
+-  StatName tag_extracted_name_;
+-  StatNameJoiner prefix_joiner_;
++  mutable StatName tag_extracted_name_;
++  mutable bool tag_extracted_name_joined_{};
++  mutable StatNameJoiner prefix_joiner_;
+   StatNameJoiner full_name_joiner_;
+   StatName name_with_tags_;
+ 
+@@ -86,10 +88,11 @@ class TagStatNameJoiner {
+   // lifetime. effectiveTags() returns this directly when set.
+   std::optional<StatNameTagSpan> stat_name_tags_;
+ 
+-  // Set only by the explicit-tags constructor: the inherited (prefix) tags followed by this
+-  // element's own (name) tags, owned (copied) by this joiner. effectiveTags() returns a span over
+-  // this when it is non-empty.
+-  StatNameTagVec effective_tags_;
++  // Built by effectiveTags() for the explicit-tags constructor when both the inherited (prefix)
++  // tags and this element's own (name) tags are present: the prefix tags followed by the name
++  // tags, owned (copied) by this joiner. When only one of them is present it is returned as is.
++  // The prefix and name tags must outlive this joiner.
++  mutable StatNameTagVec effective_tags_;
+ };
+ 
+ bool isTagNameValid(absl::string_view name);
+```
+
+**File**: `source/common/stats/thread_local_store.cc` (modified, +7/-8)
+```diff
+@@ -609,11 +609,12 @@ bool ThreadLocalStoreImpl::checkAndRememberRejection(StatName name,
+ 
+ template <class StatType>
+ StatType& ThreadLocalStoreImpl::ScopeImpl::safeMakeStat(
+-    StatName full_stat_name, StatName name_no_tags, std::optional<StatNameTagSpan> stat_name_tags,
++    const TagUtility::TagStatNameJoiner& joiner,
+     StatNameHashMap<RefcountPtr<StatType>>& central_cache_map,
+     StatsMatcher::FastResult fast_reject_result, StatNameStorageSet& central_rejected_stats,
+     MakeStatFn<StatType> make_stat, StatRefMap<StatType>* tls_cache,
+     StatNameHashSet* tls_rejected_stats, StatType& null_stat) {
++  const StatName full_stat_name = joiner.nameWithTags();
+ 
+   if (tls_rejected_stats != nullptr &&
+       tls_rejected_stats->find(full_stat_name) != tls_rejected_stats->end()) {
+@@ -641,6 +642,7 @@ StatType& ThreadLocalStoreImpl::ScopeImpl::safeMakeStat(
+     return null_stat;
+   } else {
+     // Stat creation here. Check limits.
++    const std::optional<StatNameTagSpan> stat_name_tags = joiner.effectiveTags();
+     RefcountPtr<StatType> stat;
+     if constexpr (std::is_same_v<StatType, Counter>) {
+       if (limits_.max_counters.has_value() &&
+@@ -672,7 +674,7 @@ StatType& ThreadLocalStoreImpl::ScopeImpl::safeMakeStat(
+     }
+     // The allocator keeps the tags a stat was created with, so extract only for a name it lacks.
+     if (stat == nullptr) {
+-      StatNameTagHelper tag_helper(parent_, name_no_tags, stat_name_tags);
++      StatNameTagHelper tag_helper(parent_, joiner.tagExtractedName(), stat_name_tags);
+       stat = make_stat(parent_.alloc_, full_stat_name, tag_helper.tagExtractedName(),
+                        tag_helper.statNameTags());
+     }
+@@ -765,8 +767,7 @@ Counter& ThreadLocalStoreImpl::ScopeImpl::getOrCreateCounterBase(
+ 
+   const CentralCacheEntrySharedPtr& central_cache = centralCacheNoThreadAnalysis();
+   return safeMakeStat<Counter>(
+-      final_stat_name, joiner.tagExtractedName(), joiner.effectiveTags(), central_cache->counters_,
+-      fast_reject_result, central_cache->rejected_stats_,
++      joiner, central_cache->counters_, fast_reject_result, central_cache->rejected_stats_,
+       [](Allocator& allocator, StatName name, StatName tag_extracted_name, StatNameTagSpan tags)
+           -> CounterSharedPtr { return allocator.makeCounter(name, tag_extracted_name, tags); },
+       tls_cache, tls_rejected_stats, parent_.null_counter_);
+@@ -863,8 +864,7 @@ ThreadLocalStoreImpl::ScopeImpl::getOrCreateGaugeBase(const TagUtility::TagStatN
+ 
+   const CentralCacheEntrySharedPtr& central_cache = centralCacheNoThreadAnalysis();
+   Gauge& gauge = safeMakeStat<Gauge>(
+-      final_stat_name, joiner.tagExtractedName(), joiner.effectiveTags(), central_cache->gauges_,
+-      fast_reject_result, central_cache->rejected_stats_,
++      joiner, central_cache->gauges_, fast_reject_result, central_cache->rejected_stats_,
+       [import_mode](Allocator& allocator, StatName name, StatName tag_extracted_name,
+                     StatNameTagSpan tags) -> GaugeSharedPtr {
+         return allocator.makeGauge(name, tag_extracted_name, tags, import_mode);
+@@ -1041,8 +1041,7 @@ TextReadout& ThreadLocalStoreImpl::ScopeImpl::getOrCreateTextReadoutBase(
+ 
+   const CentralCacheEntrySharedPtr& central_cache = centralCacheNoThreadAnalysis();
+   return safeMakeStat<TextReadout>(
+-      final_stat_name, joiner.tagExtractedName(), joiner.effectiveTags(),
+-      central_cache->text_readouts_, fast_reject_result, central_cache->rejected_stats_,
++      joiner, central_cache->text_readouts_, fast_reject_result, central_cache->rejected_stats_,
+       [](Allocator& allocator, StatName name, StatName tag_extracted_name,
+          StatNameTagSpan tags) -> TextReadoutSharedPtr {
+         return allocator.makeTextReadout(name, tag_extracted_name, tags);
+```
+
+**File**: `source/common/stats/thread_local_store.h` (modified, +5/-7)
+```diff
+@@ -435,20 +435,18 @@ class ThreadLocalStoreImpl : Logger::Loggable<Logger::Id::stats>, public StoreRo
+      * allocator, or creating it. Without explicit tags, extraction and make_stat are skipped
+      * when the allocator already has the full name.
+      *
+-     * @param full_stat_name the full name of the stat with appended tags.
+-     * @param name_no_tags the full name without appended tags, used for extraction when needed
+-     *     or as the tag-extracted name when explicit tags are supplied.
+-     * @param stat_name_tags optional explicit tags. A present but empty span is explicit;
+-     *     extraction occurs only when absent and the allocator lacks the full name.
++     * @param joiner the joined names of the stat. Its full name with appended tags is the cache
++     *     key; its tag-extracted name and optional explicit tags are read only to create the stat.
++     *     A present but empty tag span is explicit; extraction occurs only when the tags are
++     *     absent and the allocator lacks the full name.
+      * @param central_cache_map a map from name to the desired object in the central cache.
+      * @param make_stat a function to obtain the stat on a cache miss when tags are explicit
+      *     or the allocator lookup misses.
+      * @param tls_ref possibly null reference to a cache entry for this stat, which will be
+      *     used if non-empty, or filled in if empty (and non-null).
+      */
+     template <class StatType>
+-    StatType& safeMakeStat(StatName full_stat_name, StatName name_no_tags,
+-                           std::optional<StatNameTagSpan> stat_name_tags,
++    StatType& safeMakeStat(const TagUtility::TagStatNameJoiner& joiner,
+                            StatNameHashMap<RefcountPtr<StatType>>& central_cache_map,
+                            StatsMatcher::FastResult fast_reject_result,
+                            StatNameStorageSet& central_rejected_stats,
+```
+
+**File**: `test/common/http/BUILD` (modified, +4/-0)
+```diff
+@@ -250,9 +250,13 @@ envoy_cc_benchmark_binary(
+     srcs = ["codes_speed_test.cc"],
+     deps = [
+         "//source/common/http:codes_lib",
++        "//source/common/stats:allocator_lib",
+         "//source/common/stats:isolated_store_lib",
+         "//source/common/stats:stats_lib",
++        "//source/common/stats:tag_producer_lib",
++        "//source/common/stats:thread_local_store_lib",
+         "@benchmark",
++        "@envoy_api//envoy/config/metrics/v3:pkg_cc_proto",
+     ],
+ )
+ 
+```
+
+**File**: `test/common/http/codes_speed_test.cc` (modified, +132/-0)
+```diff
+@@ -6,11 +6,15 @@
+ #include <string>
+ #include <vector>
+ 
++#include "envoy/config/metrics/v3/stats.pb.h"
+ #include "envoy/stats/stats.h"
+ 
+ #include "source/common/http/codes.h"
++#include "source/common/stats/allocator.h"
+ #include "source/common/stats/isolated_store_impl.h"
+ #include "source/common/stats/symbol_table.h"
++#include "source/common/stats/tag_producer_impl.h"
++#include "source/common/stats/thread_local_store.h"
+ 
+ #include "benchmark/benchmark.h"
+ 
+@@ -96,6 +100,90 @@ template <class SymbolTableClass> class CodeUtilitySpeedTest {
+   const Stats::StatName vhost_name_;
+ };
+ 
++// Charges the response stats to a ThreadLocalStoreImpl as the server does, with a tagged cluster
++// scope, in either the explicit-tags or the tag-extraction mode.
++class StoreCodeStatsSpeedTest {
++public:
++  explicit StoreCodeStatsSpeedTest(bool explicit_tags)
++      : alloc_(symbol_table_), store_(alloc_), pool_(symbol_table_), from_az_(pool_.add("from_az")),
++        req_vcluster_name_(pool_.add("req_vcluster_name")),
++        test_cluster_(pool_.add("test-cluster")), test_vhost_(pool_.add("test-vhost")),
++        to_az_(pool_.add("to_az")), vhost_name_(pool_.add("vhost_name")) {
++    store_.setTagProducer(Stats::TagProducerImpl::createTagProducer(
++                              envoy::config::metrics::v3::StatsConfig(), Stats::TagVector())
++                              .value());
++    store_.setUseExplicitTags(explicit_tags);
++    if (explicit_tags) {
++      code_stats_ = std::make_unique<Http::TaggedCodeStatsImpl>(symbol_table_);
++    } else {
++      code_stats_ = std::make_unique<Http::CodeStatsImpl>(symbol_table_);
++    }
++    cluster_scope_ = store_.createScopeWithTaggedName(
++        "cluster", {Stats::TagStringView{"envoy.cluster_name", "test-cluster"}},
++        "cluster.test-cluster.");
++  }
++
++  void addResponse(uint64_t code, bool canary, bool internal_request,
++                   Stats::StatName request_vhost_name = Stats::StatName(),
++                   Stats::StatName request_vcluster_name = Stats::StatName(),
++                   Stats::StatName from_az = Stats::StatName(),
++                   Stats::StatName to_az = Stats::StatName()) {
++    Http::CodeStats::ResponseStatInfo info{*store_.rootScope(),
++                                           *cluster_scope_,
++                                           Stats::StatName(),
++                                           code,
++                                           internal_request,
++                                           request_vhost_name,
++                                           Stats::StatName(),
++                                           request_vcluster_name,
++                                           from_az,
++                                           to_az,
++                                           canary};
++
++    code_stats_->chargeResponseStat(info, false);
++  }
++
++  void addResponses() {
++    addResponse(201, false, false);
++    addResponse(301, false, true);
++    addResponse(401, false, false);
++    addResponse(501, false, true);
++    addResponse(200, true, true);
++    addResponse(300, false, false);
++    addResponse(500, true, false);
++    addResponse(200, false, false, test_vhost_, test_cluster_);
++    addResponse(200, false, false, Stats::StatName(), Stats::StatName(), from_az_, to_az_);
++  }
++
++  void responseTiming() {
++    Http::CodeStats::ResponseTimingInfo info{*store_.rootScope(),
++                                             *cluster_scope_,
++                                             Stats::StatName(),
++                                             std::chrono::milliseconds(5),
++                                             true,
++                                             true,
++                                             vhost_name_,
++                                             Stats::StatName(),
++                                             req_vcluster_name_,
++                                             from_az_,
++                                             to_az_};
++    code_stats_->chargeResponseTiming(info);
++  }
++
++  Stats::SymbolTableImpl symbol_table_;
++  Stats::Allocator alloc_;
++  Stats::ThreadLocalStoreImpl store_;
++  Stats::ScopeSharedPtr cluster_scope_;
++  std::unique_ptr<Http::CodeStats> code_stats_;
++  Stats::StatNamePool pool_;
++  const Stats::StatName from_az_;
++  const Stats::StatName req_vcluster_name_;
++  const Stats::StatName test_cluster_;
++  const Stats::StatName test_vhost_;
++  const Stats::StatName to_az_;
++  const Stats::StatName vhost_name_;
++};
++
+ } // namespace Http
+ } // namespace Envoy
+ 
+@@ -144,3 +232,47 @@ static void BM_ResponseTimingRealSymtabWithPrefix(benchmark::State& state) {
+   }
+ }
+ BENCHMARK(BM_ResponseTimingRealSymtabWithPrefix);
++
++// NOLINTNEXTLINE(readability-identifier-naming)
++static void BM_AddResponsesStoreTagExtraction(benchmark::State& state) {
++  Envoy::Http::StoreCodeStatsSpeedTest context(false);
++
++  for (auto _ : state) {
++    UNREFERENCED_PARAMETER(_);
++   
+```
+
+**File**: `test/common/stats/tag_utility_test.cc` (modified, +6/-1)
+```diff
+@@ -101,7 +101,12 @@ TEST_F(TagUtilityTest, TagAwareInheritedPlusOwnTags) {
+   EXPECT_EQ("cluster.rq", symbol_table_.toString(joiner.tagExtractedName()));
+   EXPECT_EQ("cluster.foo.rq.method.get", symbol_table_.toString(joiner.nameWithTags()));
+   ASSERT_TRUE(joiner.effectiveTags().has_value());
+-  EXPECT_EQ(2, joiner.effectiveTags()->size());
++  ASSERT_EQ(2, joiner.effectiveTags()->size());
++  // Scope tags come first.
++  EXPECT_EQ("cluster_name", symbol_table_.toString((*joiner.effectiveTags())[0].first));
++  EXPECT_EQ("foo", symbol_table_.toString((*joiner.effectiveTags())[0].second));
++  EXPECT_EQ("method", symbol_table_.toString((*joiner.effectiveTags())[1].first));
++  EXPECT_EQ("get", symbol_table_.toString((*joiner.effectiveTags())[1].second));
+ }
+ 
+ // An empty operand makes the join a no-op, and the joiner references the other name directly
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49773** (2026-12-02): ci/deflake: Pass `--` before `-l trace` (@phlax)
-- **PR #49772** (2026-12-02): repokitteh: Label PRs that target a release branch (@phlax)
-- **PR #49770** (closed): dfp: Drain the pools of unpublished hosts when the cluster is destroyed (@phlax)
-- **PR #49759** (2026-12-01): deps: Bump `bazel-registry` -> 8840d10 (+envoy-examples) (@dependency-envoy[bot])
-- **PR #49749** (2026-12-01): mobile/ci: Remove the release validation workflow (@phlax)
-- **PR #49747** (2026-12-01): deps: Bump `bazel-registry` -> 7795bf6 (+envoy_toolshed) (@dependency-envoy[bot])
+- **PR #49808** (2026-12-03): deps: Bump toolshed actions -> actions-v0.4.37 (@dependency-envoy[bot])
+- **PR #49802** (2026-12-03): deps: Bump `bazel-registry` -> 81bc9d3 (+envoy-examples) (@dependency-envoy[bot])
+- **PR #49798** (2026-12-03): [bp/v1.40] ext_proc: Do not send the request headers on after a local response has started (#49416) (@jwendell)
+- **PR #49796** (2026-12-03): ci/scorecard: Bump scorecard-action to v2.6.0 (@phlax)
+- **PR #49793** (2026-12-03): stats: build explicit tag names and tags only when creating a stat (@wbpcode)
+- **PR #49790** (2026-12-03): dynamic_modules: defer every upstream bridge response send made during a module hook (@agrawroh)
 
 ---
 
@@ -1775,34 +1908,38 @@ Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. http: fix ConnectivityGrid empty host on synchronous pool failure
+## X. dfp: publish coalesced host updates before the loop polls for new events
 
 **RULE**:
-When implementing operations in `source/common/conn_pool/conn_pool_base.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `source/extensions/clusters/dynamic_forward_proxy/cluster.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5545187a`: http: fix ConnectivityGrid empty host on synchronous pool failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f521ea5d`: dfp: publish coalesced host updates before the loop polls for new events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `source/common/conn_pool/conn_pool_base.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `source/extensions/clusters/dynamic_forward_proxy/cluster.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    // This can happen when instantiateActiveClient() returns nullptr (e.g. HTTP/3 secrets aren't
-    // yet loaded, or createConnection() fails such as on network namespace bind failures).
-    onPoolFailure(host_, absl::string_view(),
+    // Publish at the end of this event loop pass, after the events the pass already holds, so the
+    // DNS results among them share one publish. Publishing before the loop polls for new events
+    // keeps an event that becomes ready later, such as a cluster update, from destroying the
+    // cluster with the publish pending, which would leave the pools that requests opened to these
+    // hosts through the host map undrained.
+    host_update_flush_->scheduleCallbackCurrentIteration();
+    // change queued since the last publish, as one update per worker.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    // This currently only happens for HTTP/3 if secrets aren't yet loaded.
-    onPoolFailure(nullptr, absl::string_view(),
+    host_update_flush_->scheduleCallbackNextIteration();
+    // change queued since the last pass, as one update per worker.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5545187a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f521ea5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

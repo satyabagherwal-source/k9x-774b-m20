@@ -15771,3 +15771,7 @@
 | `CYCLE-20261203-C4SY` | `2026-12-03T18:36:44.242Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12071` | Yes (`bc99b9cb...`) |
 | `CYCLE-20261203-C8G2` | `2026-12-03T18:36:48.962Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12072` | Yes (`188504c5...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T18:37:26.178Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-2F4C5675` [Domain H] | Yes (`d4a0c302...`) |
+| `CYCLE-20261203-PRIK` | `2026-12-03T18:47:20.204Z` | `MiniMaxAI/MiniMax-M3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md` | Yes (`0aa9e08e...`) |
+| `CYCLE-20261203-Q024` | `2026-12-03T18:47:31.276Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12073` | Yes (`a864cda1...`) |
+| `CYCLE-20261203-Q5Z6` | `2026-12-03T18:47:38.946Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`8b66b787...`) |
+| `CYCLE-20261203-Q6JK` | `2026-12-03T18:47:39.680Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12074` | Yes (`df113c21...`) |

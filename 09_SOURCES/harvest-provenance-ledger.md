@@ -15804,3 +15804,7 @@ Every entry in this ledger must capture:
 | `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `4aaf47d6` | Multi-dimensional audit evidence | 2026-12-03T18:36:44.248Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `624f45c6` | Multi-dimensional audit evidence | 2026-12-03T18:36:48.967Z |
 | `learn-dom-h-2f4c5675` | `project://react-hook-form-react-hook-form` | `4aaf47d6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-03T18:37:26.178Z |
+| `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-03T18:47:20.208Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `403d1161` | Multi-dimensional audit evidence | 2026-12-03T18:47:31.281Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0bc1142b` | Multi-dimensional audit evidence | 2026-12-03T18:47:38.952Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `f161acfb` | Multi-dimensional audit evidence | 2026-12-03T18:47:39.685Z |

@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "cd7ded4d",
+    "sourceVersion": "0bc1142b",
     "license": "NOASSERTION",
-    "contentHash": "92f100f1394104460de51cd56f8542cce5c794a4d9361d39e80093c36a5f3fe7",
-    "lastHarvestedAt": "2026-12-03T16:37:05.634Z",
+    "contentHash": "8b66b7870162333ec44bc9f83ab858894843c1ff3cc68fa9ad70669e253d6cfd",
+    "lastHarvestedAt": "2026-12-03T18:47:38.952Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "ce602dd7",
+    "sourceVersion": "f161acfb",
     "license": "NOASSERTION",
-    "contentHash": "6b0382d69b96620fc5fe2a82c3af0aae01674c633212ff392eb26a4568c8d1f4",
-    "lastHarvestedAt": "2026-12-02T21:50:11.034Z",
+    "contentHash": "df113c2160643a463f5991c01f288df44d4dd30acc6a67acd94f772bc0bfb423",
+    "lastHarvestedAt": "2026-12-03T18:47:39.685Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "f36e4cea",
+    "sourceVersion": "403d1161",
     "license": "Apache-2.0",
-    "contentHash": "fcdb3a0d9c15ae0582e64d6fd5a5fa108d810517c0d4c857d25cd9561388b5f2",
-    "lastHarvestedAt": "2026-12-02T23:18:27.445Z",
+    "contentHash": "a864cda1d5f987774506ad3fa762b5b15a89b0d689c277af485b4e3a2eef39c9",
+    "lastHarvestedAt": "2026-12-03T18:47:31.281Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -10575,8 +10575,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
     "sourceVersion": "hf-minimaxai-minimax-m3.1-flash",
     "license": "Open-Source",
-    "contentHash": "33716010f82839849d1d09af406747b1b2b3cb7a942e28ec1ed7a785ddb3ddd3",
-    "lastHarvestedAt": "2026-11-28T21:59:42.827Z",
+    "contentHash": "0aa9e08ed0645664ffd9d603dc5a2b761f1abb2aaf3c8aa8e06cfdd14ae3a55f",
+    "lastHarvestedAt": "2026-12-03T18:47:20.208Z",
     "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash"
   },
   "nomadamas-cozyclay": {

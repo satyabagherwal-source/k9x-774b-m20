@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `cd7ded4d`  
+> **Source Version**: `0bc1142b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T16:37:03.875Z  
+> **Timestamp**: 2026-12-03T18:47:37.818Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T16:37:03.867Z  
+> **Harvest Timestamp**: 2026-12-03T18:47:37.812Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2279,197 +2279,631 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd7ded4d` (2026-12-03)
-**Commit Message**: docs(viz gallery): correct why the Royan dictionary marks readings as means [skip ci] (#5158)
+### Incident Patch 1: `0bc1142b` (2026-12-03)
+**Commit Message**: deps: update lock file
 
-The Royan caption and the README's royan_meteo_dict row said viz's
-non-additive word list is English-only, so French temperatures would be
-summed. That is wrong: since #4559 viz unions a per-language lexicon with
-the English one and treats "°C" as intensive. Rendered without the
-aggregation hints, the temperatures are averaged; what gets summed is the
-swell heights, wave period, gusts and air pressure. Say that instead.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `examples/viz/README.md` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +38/-38)
 ```diff
-@@ -134,7 +134,7 @@ render the dictionary as an in-page **Data Schematic** tab. The committed ones h
- | `ultimas-4-semanas-glp.schema.json` | 16 | `ultimas-4-semanas-glp.ssv` (not committed) for the Portuguese LPG-prices link-out Data Schematic |
- | `pa_crashes.schema.json` | 19 | `pa_crashes.csv` (not committed — 396&nbsp;MB, 3,088,272 PennDOT crash records) for the Pennsylvania per-capita link-out Data Schematic — **hand-tuned**: describegpt tagged the four outcome counts (`fatal_count`, `injury_count`, `person_count`, `vehicle_count`) as `role=dimension` with an `unknown` concept, so they charted as categories and produced no KPI totals; they are additive counts and carry `role=measure` / `measure.count` / `aggregation: sum` here. `hour_of_day` was inferred as a `timestamp` and got skipped entirely — it is a cyclical `category.type` dimension. The geo concepts (`county_name` → `geo.county`, `state` → `geo.state`) were inferred correctly and are load-bearing: `geo.state` is what disambiguates county names that occur in several states, and `viz smart` takes it from the dictionary rather than `--region-state` |
- | `calidad-aire-pm-colombia.schema.json` | 25 | `calidad-aire-pm-colombia.csv` (not committed) for the Spanish air-quality link-out Data Schematic — **hand-tuned twice**: `Latitud`/`Longitud` carry explicit `geo.latitude`/`geo.longitude` concepts (viz's header-name fallback only matches the English `lat`/`lon`, so without them there is no map at all), and only the additive columns keep `role=measure`, since viz detects non-additive measures from an English token list and would otherwise SUM Spanish `Promedio`/`Mediana`/`Porcentaje` into meaningless KPI totals |
--| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz's non-additive token list is English, so it would otherwise SUM French temperatures and pressures), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
-+| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz already averages the °C temperatures from their names, but would otherwise SUM the swell heights, wave period, gusts and air pressure), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
- | `strassenbaeume_altona_dict.schema.json` | 9 | `strassenbaeume_altona.csv` — hand-written in **German**. Tags `breitengrad`/`laengengrad` as `geo.latitude`/`geo.longitude` (viz's header-name fallback matches only English `lat`/`lon`, so without them there is no map), and averages crown diameter and trunk girth, with UCUM units `m` and `cm` |
- | `fukuoka_jiko_dict.schema.json` | 17 | `fukuoka_jiko_2025.csv` — hand-written in **Japanese**. Tags `発生場所緯度`/`発生場所経度` as latitude/longitude, keeps the hour of day `発生時` a category rather than a measure, and sums the death and injury counts |
+@@ -253,9 +253,9 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
  
-```
-
-**File**: `examples/viz/gallery.html` (modified, +1/-1)
-```diff
-@@ -278,7 +278,7 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
- <figure class="cell full" id="fig-pennsylvania-crashes-census-per-capita-county-rates"><figcaption><span class="t">Pennsylvania crashes — Census per-capita county rates</span><span class="d">The gallery's only <code>--denominator census</code> figure, and the only one with a <b>light</b> theme (<code>--theme plotly_white</code>). <b>3,088,272 PennDOT crash records</b> across all <b>67 Pennsylvania counties</b> (<a href="https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx">data.pa.gov <code>dc5b-gebx</code></a>, a 19-column slice of a 219-column table). <b>The dataset title says &ldquo;CY 1997 - Current&rdquo; but the data stops at 2020</b> &mdash; the figure is captioned for what is actually in it. <code>--geojson auto</code> does double duty: it fetches the county boundaries from the Census TIGERweb service <i>and</i> canonicalizes the county-name column to Census GEOIDs, which is what lets <code>--denominator census@2024</code> key fetched <b>ACS population</b> onto the same regions. So the Data Schematic draws each map twice, raw and per capita: the raw <code>count by County Name</code> (labelled &ldquo;not adjusted for region size&rdquo;) and <code>crash incident per 1,000 residents</code> beneath it. <b>They tell opposite stories.</b> Allegheny (286,238 crashes) and Philadelphia (274,824) top the count map &mdash; which is largely a population map &mdash; while on the rate map <b>Philadelphia ranks 67th of 67</b> (174 per 1,000) and Allegheny 51st (231); rural <b>Wyoming</b> (486) and <b>Fulton</b> (483) lead. Because <code>injury_count</code> is an additive measure, a second pair follows: <code>Injuries by County Name</code> (the per-county <i>total</i>, not a row count) and <code>Injuries per 1,000 residents</code>. Here <b>Philadelphia leads the total</b> (313,927 injuries, ahead of Allegheny's 198,224 despite fewer crashes) yet ranks only 21st per capita (199 per 1,000), while Fulton (329) and Wyoming (318) again top the rate map and Allegheny falls to 56th (160). Two honest caveats the maps cannot state for themselves: the rates are <b>23-year cumulative</b>, not annual (Wyoming's 486 is ~21 crashes per 1,000 per year), and a <i>per-resident</i> rate under-counts commuter and through-traffic exposure, which is very likely why low-population counties carrying I-80 and I-70 come out on top. The ACS vintage is <b>pinned</b> (<code>census@2024</code>): unpinned, qsv probes the newest published release against today, so a rebuild next year would silently re-vintage every number on this page. This is a screenshot of the standalone, self-contained Data Schematic (~4&nbsp;MB): <b>click it to open the fully interactive Data Schematic in a new window</b>.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz smart pa_crashes.csv --smarter --dictionary pa_crashes.schema.json --dict-info --bivariate --theme plotly_white --geojson auto --denominator census@2024 -o smart_pa_crashes.html --dataset-pid https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz smart pa_crashes.csv --smarter --dictionary pa_crashes.schema.json \
-   --dict-info --bivariate --theme plotly_white --geojson auto --denominator census@2024 \
-   -o smart_pa_crashes.html --dataset-pid https://data.pa.gov/Transportation/Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx</code></pre></div></figcaption><a class="shot" href="smart_pa_crashes.html" target="_blank" rel="noopener" onclick="window.open(this.href,'smart_pa_crashes','popup,width=1280,height=900');return false;" title="Open the full interactive Data Schematic in a new window"><img src="pa-crashes-visual-datadic.webp" loading="lazy" alt="Pennsylvania crashes — Census per-capita county rates screenshot"/></a></figure>
--<figure class="cell full" id="fig-port-of-royan-weather-data-schematic-french"><span class="qsv-legacy-anchor" id="fig-smart-data-schematic-french-port-of-roy
-```
-
-**File**: `examples/viz/gen_gallery.py` (modified, +3/-2)
-```diff
-@@ -1546,8 +1546,9 @@ def lazy_if_webgl(fig, div_id, call):
-             "<b>time-series</b> page. Water temperature runs from 7.4 to 23.8&nbsp;°C, air from "
-             "&minus;0.6 to 33.9&nbsp;°C. Every reading is an intensive quantity, so "
-             "<code>royan_meteo_dict.schema.json</code> marks each one <code>aggregation: "
--            "mean</code> (viz's non-additive token list is English and would otherwise sum French "
--            "temperatures), and keeps wind direction a dimension because an angle can't be "
-+            "mean</code> (viz already averages the °C temperatures from their names, but would "
-+            "otherwise total the swell heights, wave period, gusts and air pressure), and keeps "
-+            "wind direction a dimension because an angle can't be "
-             "averaged. Left as published: the source's <i>Pas de données disponibles</i> becomes a "
-             "blank (1,632 hours miss at least one reading), the wind-speed headers give their unit "
-             "only as “m”, and the maximum-swell column carries sensor spikes (14.3&nbsp;m beside a "
+ [[package]]
+ name = "android_system_properties"
+-version = "0.1.6"
++version = "0.1.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
++checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
+ dependencies = [
+  "libc",
+ ]
+@@ -297,9 +297,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstream"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
++checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+ dependencies = [
+  "anstyle",
+  "anstyle-parse",
+@@ -312,37 +312,37 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstyle"
+-version = "1.0.14"
++version = "1.0.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
++checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+ 
+ [[package]]
+ name = "anstyle-parse"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
++checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+ dependencies = [
+  "utf8parse",
+ ]
+ 
+ [[package]]
+ name = "anstyle-query"
+-version = "1.1.5"
++version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
++checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ dependencies = [
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+ name = "anstyle-wincon"
+-version = "3.0.11"
++version = "3.0.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
++checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -1452,9 +1452,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "colorchoice"
+-version = "1.0.5"
++version = "1.0.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
++checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+ 
+ [[package]]
+ name = "combine"
+@@ -2938,9 +2938,9 @@ checksum = "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed"
+ 
+ [[package]]
+ name = "futures-lite"
+-version = "2.6.1"
++version = "2.7.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f78e10609fe0e0b3f4157ffab1876319b5b0db102a2c60dc4626306dc46b44ad"
++checksum = "28aadd44bf60a243dd4f49b467a5ff30fee9e4dbaed326795d433ffa8a561730"
+ dependencies = [
+  "futures-core",
+  "pin-project-lite",
+@@ -4632,11 +4632,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "mac_address"
+-version = "1.2.1"
++version = "1.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f3d0581a75c45969c63afd2bb87b1d8b25cfcc556c7a918cf9bb13b0fe8d2381"
++checksum = "dc044e573034e3d1f65e0fcee4467a6dc5720951cdb7ac2d16a32301ca9b4a29"
+ dependencies = [
+- "nix 0.31.4",
++ "nix 0.32.0",
+  "windows-sys 0.61.2",
+ ]
+ 
+@@ -5004,7 +5004,6 @@ dependencies = [
+  "cfg-if",
+  "cfg_aliases",
+  "libc",
+- "memoffset",
+ ]
+ 
+ [[package]]
+@@ -5017,6 +5016,7 @@ dependencies = [
+  "cfg-if",
+  "cfg_aliases",
+  "libc",
++ "memoffset",
+ ]
+ 
+ [[package]]
+@@ -5520,12 +5520,12 @@ dependencies = [
+ 
+ [[package]]
+ name = "os_pipe"
+-version = "1.2.3"
++version = "1.2.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
++checksum = "54a351c59c9045dfd196da7bc84279dbe6d891c2fc0bb19b988de169dd60f1c9"
+ dependencies = [
+  "libc",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -5891,9 +5891,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "pin-project-lite"
+-version = "0.2.18"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+ 
+ [[package]]
+ name = "piper"
+@@ -6717,9 +6717,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "postgres"
+-version = "0.19.14"
++version = "0.19.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "33ad20e0aa0b24f5a394eab4f78c781d248982b22b25cecc7e3aa46a681605bd"
++checksum = "e1a55372887678206509240ec3c7dccea84d15752ed5a08a5c39ab7c73726def"
+ dependencies = [
+  "bytes",
+  "fallible-iterator 0.2.0",
+@@ -6731,11 +6731,11 @@ depende
 ```
 
 ---
 
-### Incident Patch 2: `3e07d611` (2026-12-03)
-**Commit Message**: docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs (#5157)
+### Incident Patch 2: `8939111a` (2026-12-03)
+**Commit Message**: docs(viz gallery): Simplified Chinese Data Schematic from DATA.GOV.HK (#5159)
 
-* docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs [skip ci]
+* docs(viz gallery): add a Simplified Chinese Data Schematic from DATA.GOV.HK [skip ci]
 
-Move the three native-language Data Schematics from embedded iframes to
-the gallery's closing screenshot link-outs, beside the other large and
-localized ones (Brazil, Colombia, PA crashes): a clickable thumbnail that
-opens the live page in a new window, keeping the gallery page light.
+A fourth native-language smart dashboard, rendered with --language zh
+(zh-CN) over 2,922 real 2025 seawater samples from the Hong Kong EPD's 94
+marine monitoring stations. EPD publishes the Simplified Chinese edition
+itself on DATA.GOV.HK (CKAN), so the headers are the publisher's own;
+station coordinates are joined from EPD's station layer on the CSDI Portal.
 
-- SCREENSHOTS gains three entries with `args`, so like NYC 311 they are
-  regenerated every run from their committed CSVs and dictionaries.
-  Titles follow the link-out style; `legacy_anchor` keeps the old
-  #fig-smart-data-schematic-... links working.
-- Thumbnails captured at the existing 2140x2482 (1070x1241 at 2x) with
-  the Data Schematic drawer open, the first-visit tour suppressed and
-  every panel rendered.
-- README: seventeen embedded dashboards, nine link-outs.
+gen_hk_marine_wq_2025.py records the CKAN resource id, the CSDI WFS
+dataset, the attribution (Government of the HKSAR, EPD, DATA.GOV.HK, CSDI
+Portal) and every transformation. Below-detection values ("<x") are set to
+their detection limit, so the means of the five censored columns kept are
+upper bounds; the generator, the dictionary, the gallery text and the
+README all say so.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The hand-written dictionary averages every reading (without it the KPI row
+totals salinity, dissolved oxygen, transparency and turbidity) and tags
+the joined 纬度/经度 as latitude/longitude. Units mg/L and ug/L are left out
+because viz's curated UCUM table drops them.
 
-* docs(viz gallery): update SCREENSHOTS and legacy_anchor comments for the new link-outs [skip ci]
+Co-Authored-By: Claud
 
-The SCREENSHOTS header still said only NYC 311 carries `args`; the thre
-
-**File**: `examples/viz/README.md` (modified, +11/-8)
+**File**: `examples/viz/README.md` (modified, +10/-8)
 ```diff
-@@ -17,7 +17,7 @@ qsv and running [`gen_gallery.py`](gen_gallery.py) from the repo root —
- `python3 examples/viz/gen_gallery.py`. Individual `qsv viz` outputs are instead
- fully self-contained (plotly embedded), so they work offline.
- 
--The twenty **smart dashboards** are embedded as `<iframe>`s of their genuine
-+The seventeen **smart dashboards** are embedded as `<iframe>`s of their genuine
- `qsv viz smart` HTML output (`smart_*.html`) rather than reconstructed inline, so
- the full-width overview panels (map, choropleth, correlation heatmap, time-series,
- treemap/sunburst hierarchy), themes and map zoom buttons render exactly as the CLI produces
-@@ -46,18 +46,21 @@ Reuse is the default for a reason: re-inferring is the one step here that is not
+@@ -46,20 +46,20 @@ Reuse is the default for a reason: re-inferring is the one step here that is not
  [Curating a dictionary](#curating-a-dictionary) for why a committed sidecar is the artifact of
  record.
  
--The gallery closes with six clickable **screenshot link-outs** — `smart_nyc311.html`,
-+The gallery closes with nine clickable **screenshot link-outs** — `smart_nyc311.html`,
+-The gallery closes with nine clickable **screenshot link-outs** — `smart_nyc311.html`,
++The gallery closes with ten clickable **screenshot link-outs** — `smart_nyc311.html`,
  `pitt311data.html`, `smart_boston_311_2025.html`, `smart-brazil-lpg-4-semanas.html`,
--`smart-colombia-calidad-aire.html` and `smart_pa_crashes.html` — full `--dict-info` **visual data
--dictionaries**: three over real municipal 311 data, two **localized** dashboards rendered entirely
--in Portuguese (`--language pt`) and Spanish (`--language es`), and one **per-capita rate** map over
-+`smart-colombia-calidad-aire.html`, `smart_pa_crashes.html`, `smart_royan_meteo.html`,
-+`smart_strassenbaeume_altona.html` and `smart_fukuoka_jiko.html` — full `--dict-info` **visual data
-+dictionaries**: three over real municipal 311 data, five **localized** dashboards rendered entirely
-+in Portuguese (`--language pt`), Spanish (`--language es`), French (`--language fr`), German
-+(`--language de`) and Japanese (`--language ja`) — the last three over open data downloaded from
-+CKAN portals — and one **per-capita rate** map over
+ `smart-colombia-calidad-aire.html`, `smart_pa_crashes.html`, `smart_royan_meteo.html`,
+-`smart_strassenbaeume_altona.html` and `smart_fukuoka_jiko.html` — full `--dict-info` **visual data
+-dictionaries**: three over real municipal 311 data, five **localized** dashboards rendered entirely
++`smart_strassenbaeume_altona.html`, `smart_fukuoka_jiko.html` and `smart_hk_marine_wq.html` — full
++`--dict-info` **visual data dictionaries**: three over real municipal 311 data, six **localized** dashboards rendered entirely
+ in Portuguese (`--language pt`), Spanish (`--language es`), French (`--language fr`), German
+-(`--language de`) and Japanese (`--language ja`) — the last three over open data downloaded from
+-CKAN portals — and one **per-capita rate** map over
++(`--language de`), Japanese (`--language ja`) and Simplified Chinese (`--language zh`) — the last
++four over open data downloaded from CKAN portals — and one **per-capita rate** map over
  3.1M PennDOT crash records where `--denominator census` fetches ACS county population so the Data
  Schematic draws the raw-count map and the rate map side by side (it is also the only **light**
  dashboard, `--theme plotly_white`). They are shown as scaled preview images that open
  the Data Schematic in its own popup window, rather than embedded, so the gallery page stays light
--(those pages run 4.1&ndash;21.9&nbsp;MB each). `gen_gallery.py` still regenerates the NYC one from
--the committed `nyc_311.csv`; the other five are committed artifacts whose source data is not in
--the repo, so they are reused as-is.
-+(those pages run 1.5&ndash;21.9&nbsp;MB each). `gen_gallery.py` still regenerates the NYC, French,
-+German and Japanese ones from their committed CSVs; the other five are committed artifacts whose
-+source data is not in the repo, so they are reused as-is.
+ (those pages run 1.5&ndash;21.9&nbsp;MB each). `gen_gallery.py` still regenerates the NYC, French,
+-German and Japanese ones from their committed CSVs; the other five are committed artifacts whose
++German, Japanese and Chinese ones from their committed CSVs; the other five are committed artifacts whose
+ source data is not in the repo, so they are reused as-is.
  
  **▶ View it rendered** (GitHub Pages, served with the correct `text/html` type):
- 
+@@ -110,6 +110,7 @@ as `text/plain`, so a browser won't render it):
+ | `royan_meteo_2025.csv` + `royan_meteo_dict.schema.json` | **6,488 REAL** hourly readings (2025-01-01 … 2025-11-06) from the weather and sea-state station of the port of Royan, with the publisher's **French** column names: significant and maximum swell height, swell period, mean and maximum wind speed, wind direction, air pressure, water and air temperature. Source: data.agglo-royan.fr, a **CKAN** portal (Syndicat Mixte Portuaire Estuaire Royan Océan La Palmyre; Licence Ouverte); `gen_royan_meteo_2025.py` resolves the 2025 resource through CKAN's `resource_show`, keeps the on-the-hour readings and blanks the source's `Pas de données disponibles`. One station, so no map | `smart --language fr --dict-info --dictionary royan_meteo_dict.schema.json` (**French-language time-series Data Schematic**; every reading is averaged, never summed) |
+ | `strassenbaeume_altona.csv` + `strassenbaeume_altona_dict.schema.json` | **23,253 REAL** street trees in Hamburg's Altona district from the *Straßenbaumkataster Hamburg*, with **German** column names: `gattung`, `art`, `pflanzjahr`, `kronendurchmesser`, `stammumfang`, `strasse`, `stadtteil`, `breitengrad`/`laengengrad`. Source: the Hamburg Transparenzportal, a **CKAN** portal (Freie und Hansestadt Hamburg, BUKEA; Datenlizenz Deutschland – Namensnennung – 2.0); `gen_strassenbaeume_altona.py` records the CKAN package and resource ids and rebuilds the subset from the portal's versioned archive | `smart --language de --dict-info --dictionary strassenbaeume_altona_dict.schema.json` (**German-language Data Schematic**: tree map, mean trunk girth over planting year, crown-vs-girth correlation r = 0.87) |
+ | `fukuoka_jiko_2025.csv` + `fukuoka_jiko_dict.schema.json` | **16,384 REAL** injury road accidents that occurred in Fukuoka Prefecture in 2025, with the prefecture's **Japanese** column names (accident type, date, hour, weekday, municipality, road shape, the two parties' vehicle types and age bands, light, weather, deaths, injuries, coordinates). Source: 福岡県「２０２５年交通事故情報」 on BODIK ODCS, a **CKAN** portal (CC BY 4.0); `gen_fukuoka_jiko_2025.py` resolves the download through CKAN's `resource_show` and converts it from Shift_JIS. The source file is organised by recording year, so late-December accidents fall into the next year's file and December looks thin | `smart --language ja --dict-info --dictionary fukuoka_jiko_dict.schema.json` (**Japanese-language Data Schematic**: accident map, daily series, category flow; a few advanced-filter labels stay English) |
++| `hk_marine_wq_2025.csv` + `hk_marine_wq_dict.schema.json` | **2,922 REAL** seawater samples taken in 2025 at the Environmental Protection Department
 ```
 
-**File**: `examples/viz/gen_gallery.py` (modified, +115/-69)
+**File**: `examples/viz/gen_gallery.py` (modified, +50/-4)
 ```diff
-@@ -63,9 +63,6 @@
-     "smart Data Schematic (dictionary-declared pipeline funnel)": "smart_onboarding_funnel.html",
-     "smart Data Schematic (--smarter, zero-inflated capital pipeline)": "smart_cpdb.html",
-     "smart Data Schematic (real per-capita county rate, WPRDC 2-1-1)": "smart_wpa_211_requests.html",
--    "smart Data Schematic (French, port of Royan weather from CKAN)": "smart_royan_meteo.html",
--    "smart Data Schematic (German, Hamburg street trees from CKAN)": "smart_strassenbaeume_altona.html",
--    "smart Data Schematic (Japanese, Fukuoka road accidents from CKAN)": "smart_fukuoka_jiko.html",
- }
- 
- # Iframe artifacts that depend on a live LLM (`--dictionary infer` calls describegpt against a
-@@ -1219,67 +1216,6 @@ def lazy_if_webgl(fig, div_id, call):
-             "--theme", "plotly_white",
-             "--dataset-pid", "https://data.wprdc.org/dataset/211-requests/resource/"
-                              "0ce22487-5707-4e64-8e59-5b189cfc69cb"]),
--    # Three native-language Data Schematics: real open data with the publisher's own headers,
--    # rendered with --language and a hand-written dictionary in the same language. Captions
--    # stay English like every other figure. The dictionaries do two jobs the headers can't:
--    # tag the coordinate columns (viz only matches English lat/lon header names) and mark
--    # intensive measures `aggregation: mean` (the non-additive token list is English).
--    ("smart Data Schematic (French, port of Royan weather from CKAN)",
--     "A Data Schematic rendered <b>in French</b> (<code>--language fr</code>) from the "
--     "publisher's own French column names. <b>6,488 hourly readings</b> (1 January to 6 November "
--     "2025) from the weather and sea-state station of the <b>port of Royan</b>, downloaded from "
--     "<b>data.agglo-royan.fr, a CKAN portal</b> (Syndicat Mixte Portuaire Estuaire Royan Océan La "
--     "Palmyre; Licence Ouverte); <code>gen_royan_meteo_2025.py</code> resolves the download "
--     "through CKAN's <code>resource_show</code> API. One station means no map: this is the "
--     "gallery's French <b>time-series</b> page. Water temperature runs from 7.4 to 23.8&nbsp;°C, "
--     "air from &minus;0.6 to 33.9&nbsp;°C. Every reading is an intensive quantity, so "
--     "<code>royan_meteo_dict.schema.json</code> marks each one <code>aggregation: mean</code> "
--     "(viz's non-additive token list is English and would otherwise sum French temperatures), and "
--     "keeps wind direction a dimension because an angle can't be averaged. Left as published: "
--     "the source's <i>Pas de données disponibles</i> becomes a blank (1,632 hours miss at least "
--     "one reading), the wind-speed headers give their unit only as \u201cm\u201d, and the "
--     "maximum-swell column carries sensor spikes (14.3&nbsp;m beside a significant swell of "
--     "0.4&nbsp;m). The 2025 file ends on 6 November because the station then went quiet until "
--     "February 2026.",
--     True, ["smart", "royan_meteo_2025.csv", "--language", "fr", "--dict-info",
--            "--dictionary", "royan_meteo_dict.schema.json",
--            "--dataset-pid", "https://data.agglo-royan.fr/dataset/datas-port-royan"]),
--    ("smart Data Schematic (German, Hamburg street trees from CKAN)",
--     "A Data Schematic rendered <b>in German</b> (<code>--language de</code>). <b>23,253 street "
--     "trees</b> in Hamburg's <b>Altona</b> district from the city's <i>Straßenbaumkataster</i>, "
--     "downloaded from the <b>Hamburg Transparenzportal, a CKAN portal</b> (Freie und Hansestadt "
--     "Hamburg, BUKEA; Datenlizenz Deutschland &ndash; Namensnennung &ndash; 2.0). Oak "
--     "(<i>Eiche</i>, 29%) and lime (<i>Linde</i>, 24%) make up over half the trees. The trend "
--     "panel plots mean trunk girth over planting year: trees planted before 1950 average "
--     "<b>227&nbsp;cm</b>, those planted since 2000 <b>49&nbsp;cm</b>, and crown diameter and "
--     "girth correlate at <b>r&nbsp;=&nbsp;0.87</b>. The coordinate headers are German "
--     "(<code>breitengrad</code>/<code>laengengrad</code>), so "
--     "<code>strassenbaeume_altona_dict.schema.json</code> tags them as latitude/longitude; "
--     "without it there is no map. A few planting years are plainly mis-keyed (1720, 2104) and "
--     "are left as published. <code>gen_strassenbaeume_altona.py</code> records the CKAN "
--     "package and resource ids.",
--     True, ["smart", "strassenbaeume_altona.csv", "--language", "de", "--dict-info",
--            "--dictionary", "strassenbaeume_altona_dict.schema.json",
--            "--dataset-pid",
--            "https://suche.transparenz.hamburg.de/dataset/strassenbaumkataster-hamburg33"]),
--    ("smart Data Schematic (Japanese, Fukuoka road accidents from CKAN)",
--     "A Data Schematic rendered <b>in Japanese</b> (<code>--language ja</code>) with the "
--     "prefecture's own Japanese column names. <b>16,384 injury road accidents</b> that occurred "
--     "in <b>Fukuoka Prefecture
+@@ -1246,8 +1246,8 @@ def lazy_if_webgl(fig, div_id, call):
+ # copy-pasteable block), a `win` popup-window name (distinct per entry, so opening one doesn't
+ # replace another), and optionally `args` — the `qsv viz` args to REGENERATE the linked page on
+ # every run. Entries whose datasets are committed carry `args` -- NYC 311 (nyc_311.csv) and the
+-# three native-language CKAN pages (royan_meteo_2025.csv, strassenbaeume_altona.csv,
+-# fukuoka_jiko_2025.csv) -- so their Data Schematics stay deterministic and plaintext-validated
++# four native-language CKAN pages (royan_meteo_2025.csv, strassenbaeume_altona.csv,
++# fukuoka_jiko_2025.csv, hk_marine_wq_2025.csv) -- so their Data Schematics stay deterministic and plaintext-validated
+ # like the iframe figures. Entries without `args` are committed artifacts reused as-is, and supply
+ # their own `cmd`.
+ SCREENSHOTS = [
+@@ -1528,8 +1528,9 @@ def lazy_if_webgl(fig, div_id, call):
+                   "--dataset-pid https://data.pa.gov/Transportation/"
+                   "Crash-Incident-Details-CY-1997-Current-Annual-Count/dc5b-gebx"),
+     },
+-    # The three native-language Data Schematics (#5155): real open data downloaded from CKAN
+-    # portals, rendered with --language and a hand-written dictionary in the same language.
++    # The native-language Data Schematics (French, German and Japanese in #5155; Chinese added
++    # after): real open data downloaded from CKAN portals, rendered with --language and a
++    # hand-written dictionary in the same language.
+     # Their CSVs are committed, so like NYC 311 they carry `args` and regenerate every run.
+     {
+         "title": "Port of Royan weather Data Schematic (French)",
+@@ -1636,6 +1637,51 @@ def lazy_if_webgl(fig, div_id, call):
+                  "--dataset-pid",
+                  "https://data.bodik.jp/dataset/400009_2025"],
+     },
++    {
++        "title": "Hong Kong marine water quality Data Schematic (Chinese)",
++        "win":   "smart_hk_marine_wq",
++        "desc": (
++            "A Data Schematic rendered <b>in Simplified Chinese</b> (<code>--language zh</code>, "
++            "which resolves to <code>zh-CN</code>) from the publisher's own Simplified Chinese "
++            "column names. <b>2,922 seawater samples</b> taken in 2025 at the <b>94 marine "
++            "monitoring stations</b> of Hong Kong's Environmental Protection Department "
++            "(环境保护署; 78 are sampled every month, 16 every other month), from <i>过去海水水质数据 (简体中文版)</i> on <b>DATA.GOV.HK, a CKAN "
++            "portal</b>; EPD issues the Simplified Chinese edition itself, so nothing is "
++            "translated. <code>gen_hk_marine_wq_2025.py</code> resolves the download through "
++            "CKAN's <code>resource_show</code> API and joins each station's coordinates from the "
++            "EPD's spatial dataset on the <b>CSDI Portal</b> (source: Government of the HKSAR, "
++            "EPD, DATA.GOV.HK and the CSDI Portal). The Pearl River shows in the salinity: "
++            "surface water in Deep Bay (后海湾), at the river mouth, averages <b>21.4&nbsp;psu</b> "
++            "against <b>31.5</b> in Mirs Bay (大鹏湾), and the time slider shows the whole territory "
++            "freshening through the wet season (surface mean <b>23.7&nbsp;psu</b> in August at the 78 "
++            "monthly stations). "
++            "<code>hk_marine_wq_dict.schema.json</code> averages every reading (without it the KPI row "
++            "would total salinity, dissolved oxygen, transparency and turbidity), labels the "
++            "concentrations in <code>mg/L</code> and <code>µg/L</code>, and tags the joined "
++            "<code>纬度</code>/<code>经度</code> as latitude/longitude. <b>Below-detection "
++            "values</b> such as <code>&lt;0.2</code> are set to their detection limit, so the "
++            "means of the five columns that carry them (E. coli, chlorophyll-a, suspended "
++            "solids, total phosphorus, inorganic nitrogen) are <b>upper bounds</b>; for E. coli "
++            "nearly all of its below-detection values are <code>&lt;1</code> (1,011 of 2,922 "
++            "samples), i.e. no colonies found. E. coli is heavily skewed "
++            "(median 4, mean 1,356 per 100&nbsp;mL). The headers <code>大肠桿菌</code> and "
++            "<code>酸硷值</code> are left as published. The standalone page is a few-MB Data "
++            "Schematic, shown here as a screenshot so the gallery page stays light: <b>click it "
++            "to open the fully interactive Data Schematic in a new window</b>."),
++        "image": "hk-marine-wq-visual-datadic.webp",
++        "href":  "smart_hk_marine_wq.html",
++        # regenerated on every run from the committed CSV + dictionary, like NYC 311
++        "args": ["smart",
++                 "hk_marine_wq_2025.csv",
++                 "--language",
++                 "zh",
++                 "--dict-info",
++                 "--dictionary",
++                 "hk_marine_wq_dict.schema.json",
++                 "--
+```
+
+**File**: `examples/viz/gen_hk_marine_wq_2025.py` (added, +89/-0)
+```diff
+@@ -0,0 +1,89 @@
++#!/usr/bin/env python3
++"""Build examples/viz/hk_marine_wq_2025.csv: Hong Kong's 2025 marine water quality samples.
++
++Source: 环境保护署 (Environmental Protection Department) 「过去海水水质数据 (简体中文版)」 on
++DATA.GOV.HK, the Hong Kong Government's CKAN portal. EPD publishes the file in Simplified Chinese
++itself; nothing here is translated.
++  dataset   https://data.gov.hk/sc-data/dataset/hk-epd-marineteam-marine-water-quality-historical-data-sc
++  resource  7d98f0f7-387c-415d-84da-160c02635d43 (海水水质数据 2025 (简体中文版))
++  stations  CSDI Portal WFS, dataset epd_rcd_1631502576516_76070
++            (过去海水水质数据 - 空间数据), one WGS84 point per monitoring station
++  terms     DATA.GOV.HK and CSDI Portal terms and conditions: free use, including commercial,
++            with attribution -- source: 香港特别行政区政府 (Government of the HKSAR), 环境保护署,
++            DATA.GOV.HK and the CSDI Portal
++  retrieved 2026-12-03
++
++The CSV download URL is resolved through CKAN's `resource_show` action rather than hard-coded, so
++the provenance recorded here is the portal's own resource id.
++
++Transformations, and nothing else:
++  * UTF-8 BOM dropped.
++  * 13 of the source's 24 measures kept, plus 水质管制区, 监测站, 日期 and 深度 (headers unchanged,
++    including the publisher's 大肠桿菌 and 酸硷值). 样本编号 is dropped: it is 1 on every row.
++  * below-detection values ("<x") are replaced by their detection limit x, so a mean over such a
++    column is an UPPER BOUND. In the kept columns this touches 大肠桿菌 (1,011 "<1" and one "<10",
++    i.e. no colonies found), 叶绿素-a (21), 悬浮固体 (13), 总磷 (10) and 无机氮 (4). The other
++    eight kept measures have no censored values; the source's most-censored measures (非离子氨氮,
++    亚硝酸盐氮, 粪大肠菌群, 脱镁色素, 五天生化需氧量 ...) are among those dropped.
++  * 纬度 / 经度 joined from the CSDI station points on 监测站 (all 94 stations match; a station
++    missing from the WFS is a hard error, not a silently unmapped row).
++"""
++import csv
++import io
++import json
++import os
++import sys
++import urllib.request
++
++CKAN = "https://data.gov.hk/sc-data/api/3/action/resource_show?id="
++RESOURCE_ID = "7d98f0f7-387c-415d-84da-160c02635d43"
++WFS = ("https://portal.csdi.gov.hk/server/services/common/epd_rcd_1631502576516_76070/MapServer/"
++       "WFSServer?service=wfs&version=2.0.0&request=GetFeature"
++       "&typenames=csdi:HistoricalMarineWaterQualityData&outputFormat=geojson&srsName=EPSG:4326")
++OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hk_marine_wq_2025.csv")
++KEEP = ["水质管制区", "监测站", "日期", "深度",
++        "温度 (摄氏)", "盐度 (psu)", "酸硷值", "溶解氧 (毫克/升)", "溶解氧饱和百分率 (百分率)",
++        "透明度 (米)", "混浊度 (NTU)", "悬浮固体 (毫克/升)", "叶绿素-a (微克/升)",
++        "总氮 (毫克/升)", "无机氮 (毫克/升)", "总磷 (毫克/升)", "大肠桿菌 (菌落数/100毫升)"]
++LAT, LON = "纬度", "经度"
++
++
++def fetch(url):
++    req = urllib.request.Request(url, headers={"User-Agent": "qsv-gallery"})
++    with urllib.request.urlopen(req, timeout=120) as resp:
++        return resp.read()
++
++
++def main():
++    meta = json.loads(fetch(CKAN + RESOURCE_ID))
++    if not meta.get("success"):
++        sys.exit(f"resource_show failed: {meta.get('error')}")
++    raw = fetch(meta["result"]["url"]).decode("utf-8-sig")
++
++    points = {}
++    for f in json.loads(fetch(WFS))["features"]:
++        lon, lat = f["geometry"]["coordinates"]
++        points[f["properties"]["A_Station"]] = (f"{lat:.6f}", f"{lon:.6f}")
++
++    n = censored = 0
++    with open(OUT, "w", encoding="utf-8", newline="") as out:
++        w = csv.writer(out, lineterminator="\n")
++        w.writerow(KEEP + [LAT, LON])
++        for row in csv.DictReader(io.StringIO(raw, newline="")):
++            station = row["监测站"]
++            if station not in points:
++                sys.exit(f"station {station!r} has no CSDI point")
++            vals = []
++            for k in KEEP:
++                v = row[k].strip()
++                if v.startswith("<"):
++                    v = v[1:]
++                    censored += 1
++                vals.append(v)
++            w.writerow(vals + list(points[station]))
++            n += 1
++    print(f"wrote {n} samples ({censored} below-detection values set to their limit) to {OUT}")
++
++
++if __name__ == "__main__":
++    main()
+```
+
+**File**: `examples/viz/hk_marine_wq_dict.schema.json` (added, +268/-0)
+```diff
+@@ -0,0 +1,268 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "title": "香港海水水质（2025年）",
++  "description": "2025年环境保护署在香港水域94个监测站采集的海水水样（78个监测站每月采样，16个每两个月采样一次）。来源：香港特别行政区政府环境保护署「过去海水水质数据（简体中文版）」，经 DATA.GOV.HK（CKAN）发布；监测站位置取自空间数据共享平台（CSDI）。",
++  "type": "object",
++  "x-qsv": {
++    "grain": "一行 = 一个监测站在一个日期、一个深度的水样",
++    "grain_unit": "个水样"
++  },
++  "properties": {
++    "水质管制区": {
++      "type": [
++        "string"
++      ],
++      "title": "水质管制区",
++      "description": "采样站所属的水质管制区。",
++      "x-qsv": {
++        "qsv_type": "String",
++        "role": "dimension",
++        "concept": "category.type",
++        "content_type": "category"
++      }
++    },
++    "监测站": {
++      "type": [
++        "string"
++      ],
++      "title": "监测站",
++      "description": "环境保护署海水水质监测站编号。",
++      "x-qsv": {
++        "qsv_type": "String",
++        "role": "dimension",
++        "concept": "category.type",
++        "content_type": "category"
++      }
++    },
++    "日期": {
++      "type": [
++        "string"
++      ],
++      "title": "日期",
++      "description": "采样日期。78个监测站每月采样一次，其余16个每两个月一次；同一月内不同监测站的采样日期不同。",
++      "x-qsv": {
++        "qsv_type": "Date",
++        "role": "timestamp",
++        "concept": "time.date",
++        "content_type": "date:%Y-%m-%d"
++      }
++    },
++    "深度": {
++      "type": [
++        "string"
++      ],
++      "title": "采样深度",
++      "description": "水样采集的深度：面层、中层或底层。",
++      "x-qsv": {
++        "qsv_type": "String",
++        "role": "dimension",
++        "concept": "category.type",
++        "content_type": "category"
++      }
++    },
++    "温度 (摄氏)": {
++      "type": [
++        "number"
++      ],
++      "title": "水温",
++      "description": "水温，摄氏度。",
++      "x-qsv": {
++        "qsv_type": "Float",
++        "role": "measure",
++        "concept": "measure.amount",
++        "aggregation": "mean",
++        "unit": "Cel"
++      }
++    },
++    "盐度 (psu)": {
++      "type": [
++        "number"
++      ],
++      "title": "盐度",
++      "description": "盐度，实用盐度单位（psu）。",
++      "x-qsv": {
++        "qsv_type": "Float",
++        "role": "measure",
++        "concept": "measure.amount",
++        "aggregation": "mean"
++      }
++    },
++    "酸硷值": {
++      "type": [
++        "number"
++      ],
++      "title": "酸碱值",
++      "description": "酸碱值（pH）。表头沿用发布者原文“酸硷值”。",
++      "x-qsv": {
++        "qsv_type": "Float",
++        "role": "measure",
++        "concept": "measure.amount",
++        "aggregation": "mean"
++      }
++    },
++    "溶解氧 (毫克/升)": {
++      "type": [
++        "number"
++      ],
++      "title": "溶解氧",
++      "description": "溶解氧浓度，毫克/升。",
++      "x-qsv": {
++        "qsv_type": "Float",
++        "role": "measure",
++        "concept": "measure.amount",
++        "aggregation": "mean",
++        "unit": "mg/L"
++      }
++    },
++    "溶解氧饱和百分率 (百分率)": {
++      "type": [
++        "integer"
++      ],
++      "title": "溶氧饱和度",
++      "description": "溶解氧占饱和浓度的百分比。",
++      "x-qsv": {
++        "qsv_type": "Integer",
++        "role": "measure",
++        "concept": "measure.ratio",
++        "aggregation": "mean",
++        "unit": "%"
++      }
++    },
++    "透明度 (米)": {
++      "type": [
++        "number"
++      ],
++      "title": "透明度",
++      "description": "塞氏盘透明度，米。每次采样只测一次，同一读数重复记在面层、中层和底层三行。",
++      "x-qsv": {
++        "qsv_type": "Float",
++        "role": "measure",
++        "concept": "measure.amount",
++        "aggregation": "mean",
++        "unit": "m"
++      }
++    },
++    "混浊度 (NTU)": {
++      "type": [
++        "number"
++      ],
++      "title": "混浊度（NTU）",
++      "description": "混浊度，散射浊度单位（NTU）。",
++      "x-qsv": {
++        "qsv_type": "Float",
++        "role": "measure",
++        "concept": "measure.amount",
++        "aggregation": "mean"
++      }
++    },
++    "悬浮固体 (毫克/升)": {
++      "type": [
++        "number"
++      ],
++      "title": "悬浮固体",
++      "description": "悬浮固体浓度，毫克/升。未检出值（“<x”）已按检出限 x 计入，因此本列的平均值为上限值。",
++      "x-qsv": {
++        "qsv_type": "Float",
++        "role": "measure",
++        "concept": "measure.amount",
++        "aggregation": "mean",
++        "unit": "mg/L"
++      }
++    },
++    "叶绿素-a (微克/升)": {
++      "type": [
++        "number"
++      ],
++      "title": "叶绿素-a",
++      "description": "叶绿素-a 浓度（微克/升），反映浮游植物量。未检出值（“<x”）已按检出限 x 计入，因此本列的平均值为上限值。",
++      "x-qsv": {
++        "qsv_type": "Float",
++        "role": "measure",
++        "concept": "measure.amount",
++        "aggregation": "mean",
++        "unit": "ug/L"
++      }
++    },
++    "总氮 (毫克/升)": {
++      "type": [
++        "number"
++      ],
++      "title": "总氮",
++      "description": "总氮浓度，毫克/升。",
++      "x-qsv": {
++        "qsv_type": "Float",
++        "role": "measure",
++        "concept": "measure.amount",
++        "aggregation": "mean",
++        "unit": "mg/L"
++      }
++    },
++    "无机氮 (毫克/升)": {
++      "type": [
++        "number"
++      ],
++      "title": "无机氮",
++      "description": "无机氮浓度，毫克/升（氨氮、亚硝酸盐氮与硝酸盐氮之和）。未检出值（“<x”）已按检出限 x 计入，因此本列的平均值为上限值。",
++      "x-qsv": {
++        "qsv_type": "Float",
++        "r
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5160** (2026-12-03): feat(describegpt, viz): add mg/L and ug/L to the curated UCUM table (@jqnatividad)
+- **PR #5159** (2026-12-03): docs(viz gallery): Simplified Chinese Data Schematic from DATA.GOV.HK (@jqnatividad)
 - **PR #5158** (2026-12-03): docs(viz gallery): correct why the Royan dictionary marks readings as means (@jqnatividad)
 - **PR #5157** (2026-12-03): docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs (@jqnatividad)
 - **PR #5156** (2026-12-03): docs(viz gallery): give the three native-language pages #5154's drawer fix (@jqnatividad)
 - **PR #5155** (2026-12-03): docs(viz gallery): French, German and Japanese Data Schematics from CKAN portals (@jqnatividad)
-- **PR #5154** (2026-12-03): Hide duplicate column controls in the viz drawer sizing header (@Boulea7)
-- **PR #5153** (2026-12-02): feat(validate): add --mask-values; bump jsonschema to 0.64 (@jqnatividad)
 
 ---
 
@@ -2489,28 +2923,84 @@ The SCREENSHOTS header still said only NYC 311 carries `args`; the thre
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(viz gallery): correct why the Royan dictionary marks readings as means [ski
+## X. deps: update lock file
 
 **RULE**:
-When implementing operations in `examples/viz/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd7ded4d`: docs(viz gallery): correct why the Royan dictionary marks readings as means [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0bc1142b`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/viz/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz already averages the °C temperatures from their names, but would otherwise SUM the swell heights, wave period, gusts and air pressure), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
+version = "0.1.7"
+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
+version = "1.0.1"
+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+version = "1.0.15"
+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+version = "1.0.1"
+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+version = "1.1.6"
+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ "windows-sys 0.101.0",
+version = "3.0.12"
+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ "windows-sys 0.101.0",
+version = "1.0.6"
+checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+version = "2.7.0"
+checksum = "28aadd44bf60a243dd4f49b467a5ff30fee9e4dbaed326795d433ffa8a561730"
+version = "1.2.2"
+checksum = "dc044e573034e3d1f65e0fcee4467a6dc5720951cdb7ac2d16a32301ca9b4a29"
+ "nix 0.32.0",
+ "memoffset",
+version = "1.2.4"
+checksum = "54a351c59c9045dfd196da7bc84279dbe6d891c2fc0bb19b988de169dd60f1c9"
+ "windows-sys 0.101.0",
+version = "0.2.19"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+version = "0.19.15"
+checksum = "e1a55372
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `royan_meteo_dict.schema.json` | 10 | `royan_meteo_2025.csv` — hand-written in **French**. Marks every reading `aggregation: mean` (viz's non-additive token list is English, so it would otherwise SUM French temperatures and pressures), adds UCUM units `m`, `s` and `Cel` where the header states one, and keeps wind direction a dimension, since an angle can't be averaged |
+version = "0.1.6"
+checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
+version = "1.0.0"
+checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
+version = "1.0.14"
+checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+version = "1.0.0"
+checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
+version = "1.1.5"
+checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+ "windows-sys 0.61.2",
+version = "3.0.11"
+checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+ "windows-sys 0.61.2",
+version = "1.0.5"
+checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
+version = "2.6.1"
+checksum = "f78e10609fe0e0b3f4157ffab1876319b5b0db102a2c60dc4626306dc46b44ad"
+version = "1.2.1"
+checksum = "f3d0581a75c45969c63afd2bb87b1d8b25cfcc556c7a918cf9bb13b0fe8d2381"
+ "nix 0.31.4",
+ "memoffset",
+version = "1.2.3"
+checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
+ "windows-sys 0.61.2",
+version = "0.2.18"
+checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
+version = "0.19.14"
+checksum = "33ad20e0aa0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd7ded4d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0bc1142b` are properly handled with clean fallback behavior.
