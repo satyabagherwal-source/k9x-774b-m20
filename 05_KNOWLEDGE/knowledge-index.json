@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T03:44:25.279Z",
+  "last_updated": "2026-12-03T03:55:21.986Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29445,
+  "total_items": 29447,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "462fb97fabd11d3adf17f8a09beaeb13588b831851fdd7935004a7839926da11",
+      "content_hash": "d937f300ef54a182ba0aae9d630439198c26c75dc456e7865e83b6876b6b05c4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T01:57:40.555Z"
+      "persisted_at": "2026-12-03T03:55:19.417Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff89454bbdf29a32e1c228f27f500dd9a148b463e69e84d150824f4ff8778a55",
+      "content_hash": "c095228113c957873c5f2bff4cc085bdb224a13cd1663bc05d2972c5b5e44dd1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:57:40.734Z"
+      "persisted_at": "2026-12-03T03:55:19.690Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -225013,8 +225013,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "c9a10def",
-      "content_hash": "073daaaf1ad8eb8a960d233f54010aadd592c0cc80488eb4278bfcc9a03db23a",
+      "source_version": "dfb98ab8",
+      "content_hash": "3ade3ba3576424d4c33c489cf44294406538d75162d53ed52daa7b4122129b9f",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -225092,6 +225092,11 @@
           "number": 11738,
           "title": "unblock the screenshot capture if scaling panics",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11906,
+          "title": "bound the filesystem sync in SafeUnmount",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225099,7 +225104,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T08:35:43.474Z",
+      "verified_at": "2026-12-03T03:55:11.482Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225141,10 +225146,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "c9a10def",
-      "content_hash": "252fa81e158c21490020177fea279e4b568cc0d3a797ad5812f9dbc81e25459f",
+      "source_version": "dfb98ab8",
+      "content_hash": "50a59cb692486be9f4783926ba200c24d6400164e223a61f0391d72f8a3612e3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T08:35:44.267Z"
+      "persisted_at": "2026-12-03T03:55:12.623Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -225153,10 +225158,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "c9a10def",
-      "content_hash": "ec27318d0e9b6a9c399503f48320c38d388672eb9bededb05304d82a175402d6",
+      "source_version": "dfb98ab8",
+      "content_hash": "652972cb59d8503abac5d2f53afe4efd15eb70fc1c757989ba728553939533e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:35:44.484Z"
+      "persisted_at": "2026-12-03T03:55:12.932Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -225684,9 +225689,9 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "57e5c9241d3a42c8c508f401305d594aee43879be5e81c6472879392957bfb3d",
+      "content_hash": "77b4015033c7a29241a57a306830d24a30a27b00e84037c902a06c8fb60a68d3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T08:35:49.832Z"
+      "persisted_at": "2026-12-03T03:55:17.042Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings",
@@ -225696,9 +225701,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs-talos-learnings",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d5b2c3a03ae4521535d2c69cbe707bb942b52db762c7ea00f206a7555da473b",
+      "content_hash": "38f60b7e0a6cec0cb0fc06212a4a181beda5f1e4b56036b62cfee295966171af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:35:50.060Z"
+      "persisted_at": "2026-12-03T03:55:17.372Z"
     },
     "learn-huggingface-bigscience-bloom": {
       "learning_id": "learn-huggingface-bigscience-bloom",
@@ -242376,9 +242381,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce96ba1d6c2f1adec13e81be60025d74292906b0e82f90526bd532b3ea5edf50",
+      "content_hash": "a600657546639f537f495e4a4f34f62d1e6212bb4e86d8a94fa1c27606f73298",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:01:56.469Z"
+      "persisted_at": "2026-12-03T03:55:21.986Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -399649,13 +399654,13 @@
       "item_id": "candidate_directive-index-stop-failing-a-file-for-records-that-name-nothing",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NBMF-index-stop-failing-a-file-for-records-that-name-nothing.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UM44-index-stop-failing-a-file-for-records-that-name-nothing.md",
       "title": "index): stop failing a file for records that name nothing",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "959e37867a81c36e722a2d709fcfeedf797c5d93014c1beb7354af278fe106f4",
+      "content_hash": "573e1f0365a6ae55fbb8708a3c4ee136ef7350aa1ed2bbeae807e75d4dd3ad7b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T01:57:40.123Z"
+      "persisted_at": "2026-12-03T03:55:18.779Z"
     },
     "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -399665,9 +399670,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "480bc9f8b224d9f54c4da3b680922a2b34af00fcf0f63718871b5fa9e70aa06f",
+      "content_hash": "413ab30ab7a49a42104cb0d5772e6c34c032041d2aa3e5edde1986bd49910f1c",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T01:57:40.338Z"
+      "persisted_at": "2026-12-03T03:55:19.092Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -407153,6 +407158,32 @@
       "content_hash": "401457b991e0e087f77aa0966302199197cbd431cb99e5e6fc24dd6d5716070d",
       "domain_letter": "L",
       "persisted_at": "2026-12-03T03:44:21.081Z"
+    },
+    "rule-11906": {
+      "learning_id": "rule-11906",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11906,
+      "title": "bound the filesystem sync in SafeUnmount",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "dfb98ab8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:55:11.482Z"
+    },
+    "candidate_directive-bound-the-filesystem-sync-in-safeunmount": {
+      "item_id": "candidate_directive-bound-the-filesystem-sync-in-safeunmount",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UKJ6-bound-the-filesystem-sync-in-safeunmount.md",
+      "title": "bound the filesystem sync in SafeUnmount",
+      "repository": "siderolabs-talos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "71114f8f0e8739978fb8da88af41eed4c1a9af96cd0eebb93e16fb782c3a765a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T03:55:16.730Z"
     }
   },
   "ai-builder-brain": {

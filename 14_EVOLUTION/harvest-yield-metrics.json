@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T03:44:16.130Z",
-  "total_cycles_completed": 14729,
-  "total_learnings_persisted": 14729,
-  "total_rules_promoted": 12905,
+  "last_updated": "2026-12-03T03:55:11.873Z",
+  "total_cycles_completed": 14730,
+  "total_learnings_persisted": 14730,
+  "total_rules_promoted": 12906,
   "history": [
-    {
-      "timestamp": "2026-12-02T10:18:17.851Z",
-      "repository": "meta/folly",
-      "learningId": "learn-github-meta-folly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T10:18:22.736Z",
       "repository": "nats-io/nats.go",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-03T03:44:16.130Z",
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T03:55:11.873Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

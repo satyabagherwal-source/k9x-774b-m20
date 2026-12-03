@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T03:33:13.737Z",
+  "updated_at": "2026-12-03T03:55:16.245Z",
   "stats": {
-    "total_discovered": 13368,
-    "approved_pending_harvest": 12703,
+    "total_discovered": 13369,
+    "approved_pending_harvest": 12704,
     "harvested_count": 0,
     "rejected_count": 665,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12727,
+      "COMMUNITY_AND_EXPERT": 12728,
       "OFFICIAL_DOCUMENTATION": 357,
       "STANDARDS_AND_SPECIFICATIONS": 179,
       "ENGINEERING_BLOGS": 7,
@@ -289471,6 +289471,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/run-llama-llama_index-learnings.md",
         "fileName": "run-llama-llama_index-learnings.md"
+      }
+    },
+    "SRC-B1638089B024": {
+      "id": "SRC-B1638089B024",
+      "url": "https://github.com/siderolabs/image-factory/pull/646",
+      "title": "https://github.com/siderolabs/image-factory/pull/646",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:55:16.245Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
+        "fileName": "siderolabs-talos-learnings.md"
       }
     }
   }

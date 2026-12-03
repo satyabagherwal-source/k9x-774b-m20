@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T03:44:20.014Z",
-    "lastVerified": "2026-12-03T03:44:20.014Z",
+    "lastChecked": "2026-12-03T03:55:15.797Z",
+    "lastVerified": "2026-12-03T03:55:15.797Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T03:12:34.318Z",
-    "lastVerified": "2026-12-03T03:12:34.318Z",
+    "lastChecked": "2026-12-03T03:55:12.383Z",
+    "lastVerified": "2026-12-03T03:55:12.383Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -541,8 +541,8 @@
     "officialUrl": "https://github.com/VectifyAI/PageIndex",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-02T06:54:23.493Z",
-    "lastVerified": "2026-12-02T06:54:23.493Z",
+    "lastChecked": "2026-12-03T03:55:09.648Z",
+    "lastVerified": "2026-12-03T03:55:09.648Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vectifyai-pageindex",
@@ -1399,9 +1399,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-02T23:08:17.043Z",
+    "lastChecked": "2026-12-03T03:55:07.166Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-02T23:08:17.043Z"
+    "lastVerified": "2026-12-03T03:55:07.166Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -1683,14 +1683,14 @@
     "officialUrl": "https://github.com/siderolabs/talos",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T08:33:38.644Z",
-    "lastVerified": "2026-12-02T08:33:38.644Z",
+    "lastChecked": "2026-12-03T03:55:09.923Z",
+    "lastVerified": "2026-12-03T03:55:09.923Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "073daaaf1ad8eb8a960d233f54010aadd592c0cc80488eb4278bfcc9a03db23a",
+    "contentHash": "3ade3ba3576424d4c33c489cf44294406538d75162d53ed52daa7b4122129b9f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5711,12 +5711,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nezhahq-nezha": {
-    "name": "nezhahq/nezha",
+    "name": "nezha",
     "officialUrl": "https://github.com/nezhahq/nezha",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T01:40:23.213Z",
-    "lastVerified": "2026-12-02T01:40:23.213Z",
+    "lastChecked": "2026-12-03T03:54:57.148Z",
+    "lastVerified": "2026-12-03T03:54:57.148Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nezhahq-nezha",
@@ -5725,7 +5725,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "741abd42"
   },
   "hf-openai-community-gpt2": {
     "name": "openai-community/gpt2",
@@ -10293,5 +10294,19 @@
     "lastChecked": "2026-12-03T03:43:57.762Z",
     "revisionIdentifier": "772133d9",
     "lastVerified": "2026-12-03T03:43:57.762Z"
+  },
+  "syntax-tree-hast-util-to-html": {
+    "name": "hast-util-to-html",
+    "officialUrl": "https://github.com/syntax-tree/hast-util-to-html",
+    "lastChecked": "2026-12-03T03:54:59.561Z",
+    "revisionIdentifier": "a28501a8",
+    "lastVerified": "2026-12-03T03:54:59.561Z"
+  },
+  "paololeonardi-waterfallgrid": {
+    "name": "WaterfallGrid",
+    "officialUrl": "https://github.com/paololeonardi/WaterfallGrid",
+    "lastChecked": "2026-12-03T03:55:02.093Z",
+    "revisionIdentifier": "c7c08652",
+    "lastVerified": "2026-12-03T03:55:02.093Z"
   }
 }

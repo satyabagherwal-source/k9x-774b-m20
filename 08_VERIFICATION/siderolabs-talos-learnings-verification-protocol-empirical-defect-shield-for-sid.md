@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T08:35:49.461Z",
+  "timestamp": "2026-12-03T03:55:16.539Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-siderolabs-talos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [siderolabs-talos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T08:35:49.461Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T03:55:16.539Z`  
 > **Learning ID**: `LEARN-EVO-siderolabs-talos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `c9a10def`  
+> **Source Version**: `dfb98ab8`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T08:35:42.380Z  
+> **Timestamp**: 2026-12-03T03:55:10.092Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T08:33:38.644Z  
+> **Harvest Timestamp**: 2026-12-03T03:55:09.923Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11621 stars
+- **Stars / Engagement**: 11627 stars
 
 ---
 
@@ -2162,11 +2162,13 @@ func a
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15165** (2026-12-01): **fix: exclude virtual IPs from etcd listen addresses**
-  *Symptoms*: VIPs were only excluded from the etcd advertised addresses, but listen subnets default to the advertised subnets, so the node holding the VIP also listened on it. Since #14943 etcd is restarted when its arguments change, so every VIP move restarted etcd, which released the VIP again, and the control plane nodes kept restarting etcd in a loop until quorum was lost.  VIPs are now excluded from the listen subnets as well. Without explicitly configured listen subnets etcd still listens on the wildcard address, as before.  #15163 doesn't cover this: the deprecated VIP is still part of the routed node addresses, and IPv4 VIPs aren't marked as deprecated at all.  Fixes #15121 
+- **Issue #15170** (2026-12-02): **fix: validate imager profile sector size, extensions and embedded config**
+  *Symptoms*: This replicates some of the validation changes made in image-factory earlier: https://github.com/siderolabs/image-factory/pull/646  Validate the profile before the build starts:  * accept only 512 and 4096 as the disk image sector size * reject duplicate system extensions * require the embedded machine configuration to be well-formed YAML 
+  **Post-Mortem & Fix Analysis**:
+  > Future work should be keeping a strict list of extensions and validating these, both in schematics in the factory and here in the imager.
 
-- **Issue #15163** (2026-12-01): **fix: assign IPv6 VIP as deprecated**
-  *Symptoms*: Assign the IPv6 VIP with zero preferred lifetime (and infinite valid lifetime), so that the kernel marks it as deprecated, and never selects it as the source address for the outgoing connections (RFC 6724, rule 3), e.g. when kube-proxy masquerades the traffic. As the VIP might move to another node at any moment, using it as the source address breaks the connections and the routing of the replies.  The deprecated VIP still accepts incoming connections.  AddressDeprecated flag is now managed by Talos: the address spec controller translates it into the address lifetimes.  Fixes #14945 
+- **Issue #15169** (2026-12-02): **fix: ignore dashboard footer clicks outside its row**
+  *Symptoms*: There's a mouse event handling bug in the talosctl dashboard. If you click somewhere in the middle of the screen, the dashboard will switch to another tab, if the X position matches the X_min;X_max range of a tab's text in the footer, regardless of the Y position.  This PR fixes it.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2183,552 +2185,831 @@ func a
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c216cc98` (2026-12-01)
-**Commit Message**: fix: unblock the screenshot capture if scaling panics
+### Incident Patch 1: `7851c3d3` (2026-12-01)
+**Commit Message**: fix: bound the filesystem sync in SafeUnmount
 
-Addresses https://github.com/siderolabs/talos/pull/15162#discussion_r4755595363
+The filesystem was synced before the unmount timeout started, so a sync
+blocked on an unresponsive filesystem (an unreachable NFS server, a
+wedged rbd device) hung the unmount forever, e.g. `unmountPodMounts` on
+shutdown, without the timeout or the force unmount ever kicking in.
 
-Signed-off-by: Maja Bojarska <[REDACTED_EMAIL]>
+Sync and unmount under the same timeout, skip the sync on the force
+attempt (so that NFS aborts the pending requests), and detach the
+mount with MNT_DETACH if it still can't be unmounted.
 
-**File**: `internal/app/hypervisord/screenshot.go` (modified, +2/-0)
-```diff
-@@ -71,6 +71,8 @@ func (s *Service) scaledScreenshot(
- 	ctx context.Context, identity domain.Domain, maxWidth, maxHeight int, srv grpc.ServerStreamingServer[common.Data],
- ) error {
- 	r, w := io.Pipe()
-+	defer r.Close() //nolint:errcheck // Unblocks the capture if scaling panics; a no-op after CloseWithError.
-+
- 	captured := make(chan struct{})
- 
- 	var writerErr error
-```
-
-**File**: `internal/app/hypervisord/screenshot_test.go` (modified, +43/-0)
-```diff
-@@ -12,8 +12,10 @@ import (
- 	"image"
- 	"image/png"
- 	"io"
-+	"math/rand/v2"
- 	"sync/atomic"
- 	"testing"
-+	"time"
- 
- 	"github.com/cosi-project/runtime/pkg/state"
- 	libvirt "github.com/digitalocean/go-libvirt"
-@@ -336,6 +338,47 @@ func (s failingStream) Context() context.Context { return s.ctx }
- 
- func (failingStream) Send(*common.Data) error { return errors.New("broken stream") }
- 
-+// panickingStream is a Screenshot stream whose every Send panics.
-+type panickingStream struct {
-+	failingStream
-+}
-+
-+func (panickingStream) Send(*common.Data) error { panic("send panicked") }
-+
-+// TestScreenshotScaledPanic checks that a panic while scaling ends the capture, rather than leaving it blocked.
-+func TestScreenshotScaledPanic(t *testing.T) {
-+	st := setup(t)
-+	createScreenshotVM(t, st)
-+
-+	// Noise does not compress, so the scaled image fills a chunk, and is sent, while the capture is still writing.
-+	img := image.NewGray(image.Rect(0, 0, 1024, 1024))
-+	for i := range img.Pix {
-+		img.Pix[i] = uint8(rand.Uint32())
-+	}
-+
-+	data := encodePNG(t, img)
-+	captureErr := make(chan error, 1)
-+
-+	service := hypervisord.NewService(st, zap.NewNop(), nil, hypervisord.WithScreenshotConnector(func(_ context.Context, _ domain.Domain, w io.Writer) error {
-+		_, err := w.Write(data)
-+		captureErr <- err
-+
-+		return err
-+	}))
-+
-+	require.Panics(t, func() {
-+		service.Screenshot(&machine.VirtualMachineScreenshotRequest{Name: "vm1", MaxWidth: 1000}, //nolint:errcheck
-+			panickingStream{failingStream{ctx: t.Context()}})
-+	})
-+
-+	select {
-+	case err := <-captureErr:
-+		require.ErrorIs(t, err, io.ErrClosedPipe)
-+	case <-time.After(10 * time.Second):
-+		t.Fatal("the capture is still blocked")
-+	}
-+}
-+
- // A failed send maps to the same status whether or not the screenshot is scaled.
- func TestScreenshotSendError(t *testing.T) {
- 	st := setup(t)
-```
-
----
-
-### Incident Patch 2: `1cc3cec1` (2026-12-01)
-**Commit Message**: fix: bound the height of screenshots for scaling
-
-Limit height of input screenshots (from VM) to 16384 (same as current
-max width).
-
-Addresses https://github.com/siderolabs/talos/pull/15162#discussion_r4755595353
-
-Signed-off-by: Maja Bojarska <[REDACTED_EMAIL]>
-
-**File**: `internal/app/hypervisord/screenshot.go` (modified, +1/-1)
-```diff
-@@ -124,7 +124,7 @@ func screenshotError(err error) error {
- 		return nil
- 	case errors.Is(err, pngscale.ErrUnsupported):
- 		return status.Errorf(codes.FailedPrecondition, "scale virtual machine screenshot: %v", err)
--	case errors.Is(err, pngscale.ErrTooWide):
-+	case errors.Is(err, pngscale.ErrTooLarge):
- 		return status.Errorf(codes.ResourceExhausted, "scale virtual machine screenshot: %v", err)
- 	case errors.Is(err, pngscale.ErrMalformed):
- 		return status.Errorf(codes.Internal, "scale virtual machine screenshot: %v", err)
-```
-
-**File**: `internal/app/hypervisord/screenshot_test.go` (modified, +9/-0)
-```diff
-@@ -28,6 +28,8 @@ import (
- 	"github.com/siderolabs/talos/internal/pkg/graphics/png/pngscale"
- 	"github.com/siderolabs/talos/internal/pkg/graphics/png/pngstream"
- 	"github.com/siderolabs/talos/internal/pkg/libvirt/domain"
-+	"github.com/siderolabs/talos/internal/pkg/pngscale"
-+	"github.com/siderolabs/talos/internal/pkg/pngscale/pngstream"
- 	"github.com/siderolabs/talos/pkg/machinery/api/common"
- 	"github.com/siderolabs/talos/pkg/machinery/api/machine"
- 	talosclient "github.com/siderolabs/talos/pkg/machinery/client"
-@@ -115,6 +117,11 @@ func encodePNG(t *testing.T, img image.Image) []byte {
- 	return buf.Bytes()
- }
- 
-+// tooLargePNG is the header of an RGB image too large to scale: Shrink rejects it before reading further.
-+func tooLargePNG(width, height int) []byte {
-+	return pngstream.AppendHeader(nil, pngstream.Header{Width: width, Height: height, BitDepth: 8, ColorType: pngstream.ColorRGB})
-+}
-+
- const nativeWidth, nativeHeight = 1280, 720
- 
- // nativePNG is a grayscale screenshot at the native size the tests capture.
-@@ -184,6 +191,8 @@ func TestScreenshotScaledErrors(t *testing.T) {
- 		{"malformed", []byte("\x89PNG\r\n\x1a\nmalformed"), nil, codes.Internal, true},
- 		{"truncated", native[:len(native)/2], nil, codes.Internal, false},
- 		{"unsupported", encodePNG(t, image.NewGray16(image.Rect(0, 0, nativeWidth, nativeHeight))), nil, codes.FailedPrecondition, true},
-+		{"too wide", tooLargePNG(pngscale.MaxWidth+1, 100), nil, codes.ResourceExhausted, true},
-+		{"too tall", tooLargePNG(200, pngscale.MaxHeight+1), nil, codes.ResourceExhausted, true},
- 	} {
- 		t.Run(tt.name, func(t *testing.T) {
- 			st := setup(t)
-```
-
-**File**: `internal/integration/hypervisor/virtual_machine_screenshot.go` (modified, +1/-0)
-```diff
-@@ -108,6 +108,7 @@ func (suite *ScreenshotSuite) TestScreenshotVideoEnabled() {
- 	suite.Require().NoError(err)
- 	suite.Require().NoError(header.Check(), "QEMU's screenshot PNG layout is no longer supported by scaling: %+v", header)
- 	suite.Require().LessOrEqual(header.Width, pngscale.MaxWidth, "screenshot must not be too wide to scale")
-+	suite.Require().LessOrEqual(header.Height, pngscale.MaxHeight, "screenshot must not be too tall to scale")
- 
- 	suite.assertScreenshotScaled(nodeCtx, name)
- }
-```
-
-**File**: `internal/pkg/graphics/png/internal/pngtest/pngtest.go` (modified, +6/-1)
-```diff
-@@ -67,8 +67,13 @@ func Encode(t testing.TB, img image.Image, level png.CompressionLevel) []byte {
- 
- // Header is a PNG 100 pixels high holding only a signature and an IHDR chunk, which may be invalid.
- func Header(width uint32, depth, colorType, interlace byte) []byte {
-+	return HeaderSized(width, 100, depth, colorType, interlace)
-+}
-+
-+// HeaderSized is a PNG holding only a signature and an IHDR chunk, which may be invalid.
-+func HeaderSized(width, height uint32, depth, colorType, interlace byte) []byte {
- 	return pngstream.AppendHeader(nil, pngstream.Header{
--		Width: int(width), Height: 100, BitDepth: depth, ColorType: colorType, Interlace: interlace,
-+		Width: int(width), Height: int(height), BitDepth: depth, ColorType: colorType, Interlace: interlace,
- 	})
- }
- 
-```
-
-**File**: `internal/pkg/graphics/png/pngscale/pngscale.go` (modified, +21/-9)
-```diff
-@@ -24,12 +24,15 @@ var (
- 	// ErrUnsupported reports a PNG layout which Shrink does not decode, see pngstream.
- 	ErrUnsupported = pngstream.ErrUnsupported
- 
--	// ErrTooWide reports an image wider than MaxWidth.
--	ErrTooWide = errors.New("PNG image is too wide to scale")
-+	// ErrTooLarge reports an image wider than MaxWidth or taller than MaxHeight.
-+	ErrTooLarge = errors.New("PNG image is too large to scale")
- )
- 
--// MaxWidth bounds the width of an image which is decoded to be scaled, as its rows are held in memory.
--const MaxWidth = 16384
-+// Bounds of an image which is decoded to be scaled: its rows are held in memory, and the work grows with its area.
-+const (
-+	MaxWidth  = 16384
-+	MaxHeight = 16384
-+)
- 
- // Shrink copies the PNG image read from r to w, scaled down to fit within maxWidth × maxHeight as
- // scale.Fit does. An image which already fits is copied unchanged, without being decoded.
-@@ -50,14 +53,10 @@ func Shrink(r io.Reader, w io.Writer, maxWidth, maxHeight int) error {
- 	}
- 
- 	// Decode checks the header too, but only after NewEncoder has written to w.
--	if err = h.Check(); err != nil {
-+	if err = checkScalable(h); err != nil {
- 		return err
- 	}
- 
--	if h.Width > MaxWidth {
--		return fmt.Errorf("%w: %d pixels", ErrTooWide, h.Width)
--	}
--
- 	enc, err := pngstream.NewEncoder(w, pngstream.Header{Width: width, Height: height, BitDepth: 8, ColorType: h.ColorType})
- 	if err != nil {
- 		return err
-@@ -81,3 +80,16 @@ func Shrink(r io.Reader, w io.Writer, maxWidth, maxHeight int) error {
- 
- 	return err
- }
-+
-+// checkScalable returns an error if an image with header h is not decoded, or too large to scale.
-+func checkScalable(h pngstream.Header) error {
-+	if err := h.Check(); err != nil {
-+		return err
-+	}
-+
-+	if h.Width > MaxWidth || h.Height > MaxHeight {
-+		return fmt.Errorf("%w: %d×%d pixels", ErrTooLarge, h.Width, h.Height)
-+	}
-+
-+	return nil
-+}
-```
-
-**File**: `internal/pkg/graphics/png/pngscale/pngscale_test.go` (modified, +2/-1)
-```diff
-@@ -129,7 +129,8 @@ func TestShrinkUnsupported(t *testing.T) {
- 		{"RGBA", pngtest.Header(100, 8, 6, 0), pngscale.ErrUnsupported},
- 		{"palette", pngtest.Header(100, 8, 3, 0), pngscale.ErrUnsupported},
- 		{"interlaced", pngtest.Header(100, 8, 2, 1), pngscale.ErrUnsupported},
--		{"too wide", pngtest.Header(pngscale.MaxWidth+1, 8, 2, 0), pngscale.ErrTooWide},
-+		{"too wide", pngtest.Header(pngscale.MaxWidth+1, 8, 2, 0), pngscale.ErrTooLarge},
-+		{"too tall", pngtest.HeaderSized(100, pngscale.MaxHeight+1, 8, 2, 0), pngscale.ErrTooLarge},
- 	} {
- 		t.Run(tt.name, func(t *testing.T) {
- 			var out bytes.Buffer
-```
-
----
-
-### Incident Patch 3: `41162141` (2026-12-01)
-**Commit Message**: fix: assign IPv6 VIP as deprecated
-
-Assign the IPv6 VIP with zero preferred lifetime (and infinite valid
-lifetime), so that the kernel marks it as deprecated, and never selects
-it as the source address for the outgoing connections (RFC 6724,
-rule 3), e.g. when kube-proxy masquerades the traffic. As the VIP might
-move to another node at any moment, using it as the source address
-breaks the connections and the routing of the replies.
-
-The deprecated VIP still accepts incoming connections.
-
-AddressDeprecated flag is now managed by Talos: the address spec
-controller translates it into the address lifetimes.
-
-Fixes #14945
+Fixes #14554
+Fixes #14990
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `internal/pkg/mount/v3/unmount.go` (modified, +107/-58)
 ```diff
-@@ -89,7 +89,7 @@ require (
- 	github.com/hashicorp/go-multierror v1.1.1
- 	github.com/insomniacslk/dhcp v0.0.0-20261014062924-c6bb46ad3f3a
- 	github.com/jeromer/syslogparser v1.1.0
--	github.com/jsimonetti/rtnetlink/v2 v2.3.0
-+	github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4
- 	github.com/jxskiss/base62 v1.1.0
- 	github.com/klauspost/compress v1.20.5
- 	github.com/klauspost/cpuid/v2 v2.4.2
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -1113,8 +1113,8 @@ github.com/jsimonetti/rtnetlink v0.0.0-20210525051524-4cc836578190/go.mod h1:NmK
- github.com/jsimonetti/rtnetlink v0.0.0-20211022192332-93da33804786/go.mod h1:v4hqbTdfQngbVSZJVWUhGE/lbTFf9jb+ygmNUDQMuOs=
- github.com/jsimonetti/rtnetlink v1.3.5 h1:hVlNQNRlLDGZz31gBPicsG7Q53rnlsz1l1Ix/9XlpVA=
- github.com/jsimonetti/rtnetlink v1.3.5/go.mod h1:0LFedyiTkebnd43tE4YAkWGIq9jQphow4CcwxaT2Y00=
--github.com/jsimonetti/rtnetlink/v2 v2.3.0 h1:RcO6g+rsiPuHB5oGXi4V1Gnq1FW3wY/OeJFxq/mDoEA=
--github.com/jsimonetti/rtnetlink/v2 v2.3.0/go.mod h1:vhjO1m9rZR3EhuoaiTJy+pTfcFn2911lLXs2++/syos=
-+github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4 h1:bOElLQ/XjZGP+By6yJO+q3nDIku/u4bQ3VA4jaD2LoA=
-+github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4/go.mod h1:3aqLpPnePE99AHTbvqKUaoxBIhs2M6ZXm2etzuGO5d4=
- github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=
- github.com/json-iterator/go v1.1.12/go.mod h1:e30LSqwooZae/UwlEbR2852Gd8hjQvJoHmT4TnhNGBo=
- github.com/jstemmer/go-junit-report v0.0.0-20190106144839-af01ea7f8024/go.mod h1:6v2b51hI/fHJwM22ozAgKL4VKDeJcHhJFhtBdhmNjmU=
-```
-
-**File**: `hack/release.toml` (modified, +11/-0)
-```diff
-@@ -1340,6 +1340,17 @@ features:
- When several configs match the same link, their settings are merged.
- They are merged in this order, later ones overriding earlier ones: configs matching by a selector, then by link alias, then by exact link name.
- Avoid selectors that set the same setting of a link to different values.
-+"""
-+
-+    [notes.ipv6_vip]
-+        title = "IPv6 Virtual IP"
-+        description = """\
-+Talos now announces an IPv6 Layer 2 virtual IP with an unsolicited Neighbor Advertisement when the VIP moves to another node,
-+the same way gratuitous ARP is sent for an IPv4 VIP, so the neighbors no longer keep sending the traffic to the previous VIP owner.
-+
-+The IPv6 VIP is now assigned without duplicate address detection (`nodad`), as the uniqueness is guaranteed by the election,
-+and as deprecated (preferred lifetime 0), so that it is never picked as the source address for outgoing connections
-+(e.g. when `kube-proxy` masquerades the traffic), while it still accepts incoming connections.
- """
+@@ -13,6 +13,7 @@ import (
+ 	"path/filepath"
+ 	"strconv"
+ 	"strings"
++	"sync/atomic"
+ 	"time"
  
- [make_deps]
-```
-
-**File**: `internal/app/machined/pkg/controllers/network/address_spec.go` (modified, +15/-0)
-```diff
-@@ -30,6 +30,9 @@ import (
- 	"github.com/siderolabs/talos/pkg/machinery/resources/network"
- )
- 
-+// infiniteLifetime is the address lifetime value meaning 'forever' (INFINITY_LIFE_TIME).
-+const infiniteLifetime = 0xffffffff
-+
- // AddressSpecController applies network.AddressSpec to the actual interfaces.
- type AddressSpecController struct{}
- 
-@@ -244,6 +247,17 @@ func (ctrl *AddressSpecController) syncAddress(ctx context.Context, r controller
- 			logger.Info("removed address", zap.Stringer("address", address.TypedSpec().Address), zap.String("link", address.TypedSpec().LinkName))
- 		}
- 
-+		// the kernel derives the permanent and deprecated flags from the address lifetimes:
-+		// the address is permanent with the infinite valid lifetime, and it is deprecated with the zero preferred lifetime
-+		var cacheInfo rtnetlink.CacheInfo
-+
-+		if expectedFlags&nethelpers.AddressFlags(nethelpers.AddressDeprecated) != 0 {
-+			cacheInfo = rtnetlink.CacheInfo{
-+				Preferred: 0,
-+				Valid:     infiniteLifetime,
-+			}
-+		}
-+
- 		// add address
- 		if err := conn.Address.New(&rtnetlink.AddressMessage{
- 			Family:       uint8(address.TypedSpec().Family),
-@@ -255,6 +269,7 @@ func (ctrl *AddressSpecController) syncAddress(ctx context.Context, r controller
- 				Address:   address.TypedSpec().Address.Addr().AsSlice(),
- 				Local:     address.TypedSpec().Address.Addr().AsSlice(),
- 				Broadcast: addressutil.BroadcastAddr(address.TypedSpec().Address),
-+				CacheInfo: cacheInfo,
- 				Flags:     uint32(expectedFlags),
- 				Priority:  address.TypedSpec().Priority,
- 			},
-```
-
-**File**: `internal/app/machined/pkg/controllers/network/address_spec_test.go` (modified, +134/-1)
-```diff
-@@ -412,7 +412,7 @@ func (suite *AddressSpecSuite) TestAnnounceIPv6() {
- 		Family:          nethelpers.FamilyInet6,
- 		Scope:           nethelpers.ScopeGlobal,
- 		ConfigLayer:     network.ConfigOperator,
--		Flags:           nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD),
-+		Flags:           nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD | nethelpers.AddressDeprecated),
- 		AnnounceWithARP: true,
- 	}
- 
-@@ -448,6 +448,7 @@ func (suite *AddressSpecSuite) TestAnnounceIPv6() {
- 		existing := findLinkAddress(asrt, vethName, netip.PrefixFrom(vip, vip.BitLen()).String())
- 		if asrt.NotNil(existing) {
- 			asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_NODAD, "expected nodad flag")
-+			asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_DEPRECATED, "expected deprecated flag")
- 		}
- 	}, 3*time.Second, 10*time.Millisecond)
- 
-@@ -460,6 +461,138 @@ func (suite *AddressSpecSuite) TestAnnounceIPv6() {
- 	suite.Destroy(address)
+ 	"golang.org/x/sys/unix"
+@@ -41,66 +42,129 @@ func trySyncMount(target string) error {
+ 	return nil
  }
  
-+// TestDeprecated verifies that the deprecated address is not picked as the source address for the outgoing connections.
-+func (suite *AddressSpecSuite) TestDeprecated() {
-+	dummyInterface := uniqueDummyInterface()
+-func unmountLoop(ctx context.Context, printer func(string, ...any), target string, flags int, timeout time.Duration, extraMessage string) (bool, error) {
+-	errCh := make(chan error, 1)
++// Unmount timeouts, variables to be overridden in tests.
++var (
++	// unmountTimeout bounds the regular unmount attempt, including the filesystem sync.
++	unmountTimeout = 90 * time.Second
++	// unmountForceTimeout bounds the unmount attempt with the force flag.
++	unmountForceTimeout = 10 * time.Second
++)
+ 
+-	// we need to try to sync fs before
+-	if err := trySyncMount(target); err != nil {
+-		printer("sync failed: %s", err)
+-	}
++// unmountLoop runs a single unmount attempt in the background, waiting for it for up to timeout.
++//
++// If sync is set, the filesystem is synced before unmounting. The sync blocks for as long as the
++// backing storage doesn't respond (e.g. an unreachable NFS server or a wedged block device), so it
++// runs under the same timeout as the unmount.
++//
++// It returns false if the attempt timed out. A syscall stuck in the kernel can't be interrupted, so
++// the attempt is abandoned: if it is still syncing, it skips the unmount once the sync returns, as
++// by then the caller has moved on (and might have detached the target).
++//
++//nolint:gocyclo
++func unmountLoop(ctx context.Context, printer func(string, ...any), target string, flags int, sync bool, timeout time.Duration, extraMessage string) (bool, error) {
++	var abandoned atomic.Bool
 +
-+	conn, err := rtnetlink.Dial(nil)
-+	suite.Require().NoError(err)
-+
-+	defer conn.Close() //nolint:errcheck
-+
-+	suite.Require().NoError(
-+		conn.Link.New(
-+			&rtnetlink.LinkMessage{
-+				Type: unix.ARPHRD_ETHER,
-+				Attributes: &rtnetlink.LinkAttributes{
-+					Name: dummyInterface,
-+					MTU:  1400,
-+					Info: &rtnetlink.LinkInfo{
-+						Kind: "dummy",
-+					},
-+				},
-+			},
-+		),
-+	)
-+
-+	iface, err := net.InterfaceByName(dummyInterface)
-+	suite.Require().NoError(err)
-+
-+	defer conn.Link.Delete(uint32(iface.Index)) //nolint:errcheck
-+
-+	suite.Require().NoError(conn.Link.Set(&rtnetlink.LinkMessage{
-+		Index:  uint32(iface.Index),
-+		Flags:  unix.IFF_UP,
-+		Change: unix.IFF_UP,
-+	}))
-+
-+	// unit tests from concurrent CI jobs might share the network namespace, so use a unique prefix
-+	prefix := fmt.Sprintf("fd00:%x:%x::", rand.Uint32N(0x10000), rand.Uint32N(0x10000))
-+
-+	primary := netip.MustParsePrefix(prefix + "1/64")
-+	vip := netip.MustParsePrefix(prefix + "98/128")
-+
-+	// the VIP shares a longer prefix with the destination, so it wins the source address selection (RFC 6724, rule 8),
-+	// unless it is deprecated (rule 3)
-+	destination := netip.MustParseAddr(prefix + "99")
-+
-+	primarySpec := network.NewAddressSpec(network.NamespaceName, network.AddressID(dummyInterface, primary))
-+	*primarySpec.TypedSpec() = network.AddressSpecSpec{
-+		Address:     primary,
-+		LinkName:    dummyInterface,
-+		Family:      nethelpers.FamilyInet6,
-+		Scope:       nethelpers.ScopeGlobal,
-+		ConfigLayer: network.ConfigDefault,
-+		Flags:       nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD),
-+	}
-+
-+	vipSpec := network.NewAddressSpec(network.NamespaceName, network.AddressID(dummyInterface, vip))
-+	*vipSpec.TypedSpec() = network.AddressSpecSpec{
-+		Address:     vip,
-+		LinkName:    dummyInterface,
-+		Family:      nethelpers.FamilyInet6,
-+		Scope:       nethelpers.ScopeGlobal,
-+		ConfigLayer: network.ConfigOperator,
-+		Flags:       nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD),
-+	}
-+
-+	suite.Create(primarySpec)
-+	suite.Create(vipSpec)
-+
-+	sourceAddress := func(asrt *assert.Assertions) netip.Addr {
-+		// connecting UDP socket doesn't send anything, but it picks the source address
-+		udpConn, err := net.DialUDP("udp6", nil, net.UDPAddrFromAddrPort(netip.AddrPortFrom(destination, 9)))
-+		if !asrt.NoError(err) {
-+			return netip.Addr{}
++	syncCh := make(chan error, 1)
++	errCh := make(chan error, 1)
+ 
+ 	go func() {
++		if sync {
++			syncCh <- trySyncMount(target)
 +		}
 +
-+		defer udpConn.Close() //nolint:errcheck
-+
-+		return udpConn.LocalAddr().(*net.UDPAddr).AddrPort().Addr() //nolint:forcetypeassert
-+	}
-+
-+	suite.Assert().EventuallyWithT(func(collect *assert.CollectT) {
-+		asrt := assert.New(collect)
-+
-+		assertLinkAddress(asrt, dummyInterface, primary.String())
-+		assertLinkAddress(asrt, dummyInterface, vip.String())
-+
-+		asrt.Equal(vip.Addr(), sourceAddress(asrt))
-+	}, 3*time.Second, 10*time.Millisecond)
-+
-+	// mark the VIP as deprecated
-+	ctest.UpdateWithConflicts(suite, vipSpec, func(r *network.AddressSpec) error {
-+		r.TypedSpec().Flags |= nethelpers.AddressFlags(nethelpers.AddressDeprecated)
-+
-+		return nil
-+	})
-+
-+	suite.Assert().EventuallyWithT(func(collect *assert.CollectT) {
-+		asrt := assert.New(collect)
-+
-+		existing := findLinkAddress(asrt, dummyInterface, vip.String())
-+		if !asrt.NotNil(existing) {
++		if abandoned.Load() {
 +			return
 +		}
 +
-+		asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_DEPRECATED, "expected deprecated flag")
-+		asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_PERMANENT, "expected permanent flag")
-+		asrt.Zero(existing.Attributes.CacheInfo.Preferred)
-+		asrt.EqualValues(uint32(0xffffffff), existing.Attributes.CacheInfo.Valid)
+ 		errCh <- unix.Unmount(target, flags)
+ 	}()
+ 
++	defer abandoned.Store(true)
 +
-+		asrt.Equal(primary.Addr(), sourceAddress(asrt))
-+	}, 3*time.Second, 10*time.Millisecond)
++	syncing := sync
+ 	start := time.Now()
+ 
+ 	progressTicker := time.NewTicker(timeout / 5)
+ 	defer progressTicker.Stop()
+ 
+-unmountLoop:
+ 	for {
+ 		select {
+ 		case <-ctx.Done():
+ 			return true, ctx.Err()
++		case err := <-syncCh:
++			syncing = false
 +
-+	// the deprecated address should not be re-created on reconcile
-+	existing :=
++			if err != nil {
++				printer("sync failed: %s", err)
++			}
+ 		case err := <-errCh:
+ 			return true, err
+ 		case <-progressTicker.C:
+ 			timeLeft := timeout - time.Since(start)
+ 
+ 			if timeLeft <= 0 {
+-				break unmountLoop
++				return false, nil
+ 			}
+ 
+-			printer("unmounting %s%s is taking longer than expected, still waiting for %s", target, extraMessage, timeLeft)
++			if syncing {
++				printer("syncing %s before unmounting is taking longer than expected, still waiting for %s", target, timeLeft)
++			} else {
++				printer("unmounting %s%s is taking longer than expected, still waiting for %s", target, extraMessage, timeLeft)
++			}
+ 		}
+ 	}
++}
++
++// unmountWithForce unmounts target, retrying with the force flag if the regular unmount doesn't complete in time.
++//
++// hung reports whether the regular unmount timed out, i.e. the filesystem doesn't respond. It is false
++// if the context is canceled during the forced attempt, so that the caller doesn't detach the target.
++func unmountWithForce(ctx context.Context, printer func(string, ...any), target string) (hung bool, err error) {
++	ok, err := unmountLoop(ctx, printer, target, 0, true, unmountTimeout, "")
++	if ok {
++		// the unmount syscall completed within the timeout: a hung unmount is the only case
++		// the force flag can help with, otherwise the result (success or e.g. EBUSY) is final.
++		return false, err
++	}
++
++	// The sync is skipped: it is likely what hangs, and an unmount with the force flag aborts
++	// the pending requests of a network filesystem (e.g. NFS), which unblocks it.
++	printer("unmounting %s with force", target)
++
++	ok, err = unmountLoop(ctx, printer, target, unix.MNT_FORCE, false, unmountForceTimeout, " with force flag")
+ 
+-	return false, nil
++	switch {
++	case !ok:
++		return true, fmt.Errorf("unmounting %s with force flag timed out", target)
++	case err != nil && ctx.Err() != nil:
++		// the caller is aborting the operation: report the cancellation, the mount shouldn't be detached
++		return false, err
++	default:
++		// any error (including EINVAL if the hung unmount has already removed the target from the mount tree)
++		// is left for the caller to handle by detaching the target
++		return true, err
++	}
+ }
+ 
+-// SafeUnmount unmounts the target path, first without force, then with force if the first attempt fails.
++// SafeUnmount unmounts the target path, making sure that unmounting has a finite operation timeout.
+ //
+-// It makes sure that unmounting has a finite operation timeout.
++// The filesystem is synced and unmounted first. If that doesn't complete in time (the filesystem
++// doesn't respond, e.g. an unreachable NFS server or a wedged block device), it is unmounted with
++// the force flag, and if that fails as well, it is detached with MNT_DETACH: it leaves the
++// mount tree immediately (so t
 ```
 
-**File**: `internal/app/machined/pkg/controllers/network/operator/vip.go` (modified, +6/-0)
+**File**: `internal/pkg/mount/v3/unmount_internal_test.go` (added, +161/-0)
 ```diff
-@@ -112,6 +112,12 @@ func (vip *VIP) AddressSpecs() []network.AddressSpecSpec {
- 		// * if the previous leader still holds the address for a moment, DAD would fail, and the address
- 		//   would stay in the 'dadfailed' state on the new leader
- 		flags |= nethelpers.AddressFlags(nethelpers.AddressNoDAD)
+@@ -0,0 +1,161 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
 +
-+		// mark the VIP as deprecated (preferred lifetime 0), so that the kernel never picks it as the source address
-+		// for the outgoing connections (RFC 6724, rule 3), e.g. when masquerading the traffic: the VIP might move
-+		// to another node at any moment, breaking the connections and the routing of the replies;
-+		// the VIP still accepts the incoming connections
-+		flags |= nethelpers.AddressFlags(nethelpers.AddressDeprecated)
++//go:build linux
++
++package mount
++
++import (
++	"bufio"
++	"context"
++	"fmt"
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"golang.org/x/sys/unix"
++)
++
++// mountHungFUSE mounts a FUSE filesystem without a server on target.
++//
++// The init request is never answered, so any operation on the filesystem (e.g. opening it to
++// sync it before unmounting) blocks until the connection is aborted by an unmount with
++// the force flag.
++func mountHungFUSE(t *testing.T, target string) {
++	t.Helper()
++
++	fuseFD, err := unix.Open("/dev/fuse", unix.O_RDWR|unix.O_CLOEXEC, 0)
++	if err != nil {
++		t.Skipf("FUSE is not available: %v", err)
++	}
++
++	t.Cleanup(func() { unix.Close(fuseFD) }) //nolint:errcheck
++
++	if err = unix.Mount("hung", target, "fuse", 0, fmt.Sprintf("fd=%d,rootmode=40000,user_id=0,group_id=0", fuseFD)); err != nil {
++		if err == unix.ENODEV {
++			t.Skip("FUSE is not available")
++		}
++
++		require.NoError(t, err)
++	}
++
++	t.Cleanup(func() { unix.Unmount(target, unix.MNT_DETACH) }) //nolint:errcheck
++}
++
++func isMountPoint(t *testing.T, target string) bool {
++	t.Helper()
++
++	f, err := os.Open("/proc/self/mounts")
++	require.NoError(t, err)
++
++	defer f.Close() //nolint:errcheck
++
++	scanner := bufio.NewScanner(f)
++	for scanner.Scan() {
++		if fields := strings.Fields(scanner.Text()); len(fields) >= 2 && fields[1] == target {
++			return true
++		}
++	}
++
++	require.NoError(t, scanner.Err())
++
++	return false
++}
++
++// shortenUnmountTimeouts overrides the package-level unmount timeouts for the duration of the test.
++func shortenUnmountTimeouts(t *testing.T) {
++	t.Helper()
++
++	origTimeout, origForceTimeout := unmountTimeout, unmountForceTimeout
++	unmountTimeout, unmountForceTimeout = time.Second, time.Second
++
++	t.Cleanup(func() { unmountTimeout, unmountForceTimeout = origTimeout, origForceTimeout })
++}
++
++//nolint:paralleltest // overrides package-level timeouts
++func TestSafeUnmountHungFilesystem(t *testing.T) {
++	if os.Geteuid() != 0 {
++		t.Skip("requires root for mount operations")
++	}
++
++	shortenUnmountTimeouts(t)
++
++	for _, test := range []struct {
++		name      string
++		recursive bool
++	}{
++		{name: "target"},
++		{name: "submount", recursive: true},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			target := t.TempDir()
++			hung := target
++
++			if test.recursive {
++				require.NoError(t, unix.Mount("tmpfs", target, "tmpfs", 0, ""))
++				t.Cleanup(func() { unix.Unmount(target, unix.MNT_DETACH) }) //nolint:errcheck
++
++				hung = filepath.Join(target, "sub")
++				require.NoError(t, os.Mkdir(hung, 0o755))
++			}
++
++			mountHungFUSE(t, hung)
++
++			var messages []string
++
++			printer := func(format string, args ...any) {
++				messages = append(messages, fmt.Sprintf(format, args...))
++				t.Logf(format, args...)
++			}
++
++			require.NoError(t, SafeUnmount(t.Context(), printer, target, test.recursive, false))
++
++			assert.False(t, isMountPoint(t, hung))
++			assert.False(t, isMountPoint(t, target))
++
++			assert.Contains(t, messages, fmt.Sprintf("unmounting %s with force", hung))
++			assert.Contains(t, messages, fmt.Sprintf("lazily detaching %s", hung))
++		})
++	}
++}
++
++//nolint:paralleltest // overrides package-level timeouts
++func TestSafeUnmountHungFilesystemCanceled(t *testing.T) {
++	if os.Geteuid() != 0 {
++		t.Skip("requires root for mount operations")
++	}
++
++	shortenUnmountTimeouts(t)
++
++	target := t.TempDir()
++
++	mountHungFUSE(t, target)
++
++	ctx, cancel := context.WithCancel(t.Context())
++	t.Cleanup(cancel)
++
++	var messages []string
++
++	printer := func(format string, args ...any) {
++		msg := fmt.Sprintf(format, args...)
++		messages = append(messages, msg)
++		t.Logf("%s", msg)
++
++		// abort the operation once the regular unmount timed out
++		if msg == fmt.Sprintf("unmounting %s with force", target) {
++			cancel()
++		}
++	}
++
++	// the forced attempt fails (EBUSY: the abandoned sync still holds the mount) or observes
++	// the cancellation, either way the target must not be detached on cancellation
++	require.Error(t, SafeUnmount(ctx, printer, target, false, false))
++
++	assert.True(t, isMountPoint(t, target))
++	assert.NotContains(t, messages, fmt.Sprintf("lazily detaching %s", target))
++}
+```
+
+---
+
+### Incident Patch 2: `24f3accf` (2026-12-01)
+**Commit Message**: fix: exclude VIPs from etcd listen addresses
+
+VIPs were already excluded from the etcd advertised addresses, but
+not from the listen addresses, which default to the advertised
+subnets. With the reworked etcd lifecycle, a change of the listen
+addresses restarts etcd, so a VIP moving in or out of the node caused
+an etcd restart loop on all control plane nodes.
+
+Set etcd advertisedSubnets in the qemu-encrypted-vip integration
+test, so that the VIP falls into the etcd listen subnets.
+
+Fixes #15121
+
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/ci.yaml` (modified, +2/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # THIS FILE WAS AUTOMATICALLY GENERATED BY KRES, PLEASE DO NOT EDIT.
+ #
+-# Generated on 2026-11-25T12:09:19Z by kres 68b15ff.
++# Generated on 2026-12-01T16:30:52Z by kres 4fab10f.
+ 
+ concurrency:
+   group: ${{ github.head_ref || github.run_id }}
+@@ -5090,6 +5090,7 @@ jobs:
+           QEMU_EXTRA_DISKS_SIZE: "10240"
+           QEMU_EXTRA_DISKS_TAGS: disk0
+           WITH_CONFIG_PATCH: '@hack/test/patches/image-verification.yaml'
++          WITH_CONFIG_PATCH_CONTROLPLANE: '@hack/test/patches/etcd-advertised-subnets.yaml'
+           WITH_CONFIG_PATCH_WORKER: '@hack/test/patches/ephemeral-nvme.yaml:@hack/test/patches/dm-raid-module.yaml'
+           WITH_DISK_ENCRYPTION: "true"
+           WITH_KUBESPAN: "true"
+```
+
+**File**: `.github/workflows/integration-qemu-triggered.yaml` (modified, +2/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # THIS FILE WAS AUTOMATICALLY GENERATED BY KRES, PLEASE DO NOT EDIT.
+ #
+-# Generated on 2026-11-12T13:55:43Z by kres 21c7ef2.
++# Generated on 2026-12-01T16:30:52Z by kres 4fab10f.
+ 
+ concurrency:
+   group: ${{ github.head_ref || github.run_id }}
+@@ -60,6 +60,7 @@ jobs:
+             qemuExtraDisksTags: disk0
+             variant: encrypted-vip
+             withConfigPatch: '@hack/test/patches/image-verification.yaml'
++            withConfigPatchControlPlane: '@hack/test/patches/etcd-advertised-subnets.yaml'
+             withConfigPatchWorker: '@hack/test/patches/ephemeral-nvme.yaml:@hack/test/patches/dm-raid-module.yaml'
+             withDiskEncryption: "true"
+             withKubespan: "true"
+```
+
+**File**: `.kres.yaml` (modified, +1/-0)
+```diff
+@@ -597,6 +597,7 @@ spec:
+             withKubespan: "true"
+             withConfigPatch: "@hack/test/patches/image-verification.yaml"
+             withConfigPatchWorker: "@hack/test/patches/ephemeral-nvme.yaml:@hack/test/patches/dm-raid-module.yaml"
++            withConfigPatchControlPlane: "@hack/test/patches/etcd-advertised-subnets.yaml"
+             qemuExtraDisks: "4"
+             qemuExtraDisksDrivers: "virtiofs,ide,nvme"
+             qemuExtraDisksTags: "disk0"
+```
+
+**File**: `hack/test/patches/etcd-advertised-subnets.yaml` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++apiVersion: v1alpha1
++kind: EtcdMemberConfig
++# the subnet covers the virtual IP as well, which should be ignored by etcd (both advertised and listen addresses)
++advertisedSubnets:
++  - 172.20.1.0/24
+```
+
+**File**: `internal/app/machined/pkg/controllers/etcd/config.go` (modified, +12/-8)
+```diff
+@@ -6,6 +6,7 @@ package etcd
+ 
+ import (
+ 	"context"
++	"slices"
+ 
+ 	"github.com/cosi-project/runtime/pkg/controller"
+ 	"github.com/cosi-project/runtime/pkg/controller/generic/transform"
+@@ -50,28 +51,31 @@ func NewConfigController() *ConfigController {
+ 			TransformFunc: func(ctx context.Context, r controller.Reader, logger *zap.Logger, machineConfig *config.MachineConfig, cfg *etcd.Config) error {
+ 				memberConfig := machineConfig.Config().EtcdMemberConfig()
+ 
+-				cfg.TypedSpec().AdvertiseValidSubnets = memberConfig.AdvertisedSubnets()
+-				cfg.TypedSpec().AdvertiseExcludeSubnets = nil
+-				cfg.TypedSpec().ListenValidSubnets = memberConfig.ListenSubnets()
+-				cfg.TypedSpec().ListenExcludeSubnets = nil
++				// filter out any virtual IPs: they float between the machines, so etcd should neither advertise them,
++				// nor listen on them (the change of the listen addresses restarts etcd)
++				var vips []string
+ 
+-				// filter out any virtual IPs, they can't be node IPs either
+ 				for _, device := range machineConfig.Config().Machine().Network().Devices() {
+ 					if device.VIPConfig() != nil {
+-						cfg.TypedSpec().AdvertiseExcludeSubnets = append(cfg.TypedSpec().AdvertiseExcludeSubnets, device.VIPConfig().IP())
++						vips = append(vips, device.VIPConfig().IP())
+ 					}
+ 
+ 					for _, vlan := range device.Vlans() {
+ 						if vlan.VIPConfig() != nil {
+-							cfg.TypedSpec().AdvertiseExcludeSubnets = append(cfg.TypedSpec().AdvertiseExcludeSubnets, vlan.VIPConfig().IP())
++							vips = append(vips, vlan.VIPConfig().IP())
+ 						}
+ 					}
+ 				}
+ 
+ 				for _, doc := range machineConfig.Config().NetworkVirtualIPConfigs() {
+-					cfg.TypedSpec().AdvertiseExcludeSubnets = append(cfg.TypedSpec().AdvertiseExcludeSubnets, doc.VIP().String())
++					vips = append(vips, doc.VIP().String())
+ 				}
+ 
++				cfg.TypedSpec().AdvertiseValidSubnets = memberConfig.AdvertisedSubnets()
++				cfg.TypedSpec().AdvertiseExcludeSubnets = vips
++				cfg.TypedSpec().ListenValidSubnets = memberConfig.ListenSubnets()
++				cfg.TypedSpec().ListenExcludeSubnets = slices.Clone(vips)
++
+ 				cfg.TypedSpec().Image = memberConfig.Image()
+ 
+ 				memberExtraArgs := memberConfig.ExtraArgs()
+```
+
+**File**: `internal/app/machined/pkg/controllers/etcd/config_test.go` (modified, +4/-0)
+```diff
+@@ -142,6 +142,7 @@ func (suite *ConfigSuite) TestReconcile() {
+ 				AdvertiseValidSubnets:   nil,
+ 				AdvertiseExcludeSubnets: []string{"10.0.0.4"},
+ 				ListenValidSubnets:      nil,
++				ListenExcludeSubnets:    []string{"10.0.0.4"},
+ 			},
+ 		},
+ 		{
+@@ -161,6 +162,7 @@ func (suite *ConfigSuite) TestReconcile() {
+ 				AdvertiseValidSubnets:   nil,
+ 				AdvertiseExcludeSubnets: []string{"10.0.0.4"},
+ 				ListenValidSubnets:      nil,
++				ListenExcludeSubnets:    []string{"10.0.0.4"},
+ 			},
+ 		},
+ 		{
+@@ -183,6 +185,7 @@ func (suite *ConfigSuite) TestReconcile() {
+ 				AdvertiseValidSubnets:   []string{"10.0.0.0/8", "192.168.0.0/24"},
+ 				AdvertiseExcludeSubnets: []string{"10.0.0.4"},
+ 				ListenValidSubnets:      []string{"10.0.0.0/8", "192.168.0.0/24"},
++				ListenExcludeSubnets:    []string{"10.0.0.4"},
+ 			},
+ 		},
+ 		{
+@@ -203,6 +206,7 @@ func (suite *ConfigSuite) TestReconcile() {
+ 				AdvertiseValidSubnets:   []string{"10.0.0.0/8", "192.168.0.0/24"},
+ 				AdvertiseExcludeSubnets: []string{"10.0.0.4"},
+ 				ListenValidSubnets:      []string{"10.0.0.0/8", "192.168.0.0/24"},
++				ListenExcludeSubnets:    []string{"10.0.0.4"},
+ 			},
+ 		},
+ 	} {
+```
+
+**File**: `internal/app/machined/pkg/controllers/etcd/spec.go` (modified, +2/-1)
+```diff
+@@ -186,7 +186,8 @@ func (ctrl *SpecController) Run(ctx context.Context, r controller.Runtime, _ *za
+ 			}
+ 		}
+ 
+-		if len(listenCIDRs) > 0 {
++		// the excluded subnets alone don't change the default of listening on all addresses
++		if len(etcdConfig.TypedSpec().ListenValidSubnets) > 0 {
+ 			listenPeerIPs, err = net.FilterIPs(routedAddrs, listenCIDRs)
+ 			if err != nil {
+ 				return fmt.Errorf("error filtering IPs: %w", err)
+```
+
+**File**: `internal/app/machined/pkg/controllers/etcd/spec_test.go` (modified, +57/-0)
+```diff
+@@ -201,6 +201,63 @@ func (suite *SpecSuite) TestReconcile() {
+ 				},
+ 			},
+ 		},
++		{
++			name: "defaults with vip",
++			cfg: etcd.ConfigSpec{
++				Image: "foo/bar:v1.0.0",
++				AdvertiseExcludeSubnets: []string{
++					"192.168.1.50",
++				},
++				ListenExcludeSubnets: []string{
++					"192.168.1.50",
++				},
++			},
++			expected: etcd.SpecSpec{
++				Name:  "worker1",
++				Image: "foo/bar:v1.0.0",
++				AdvertisedAddresses: []netip.Addr{
++					netip.MustParseAddr("10.0.0.5"),
++				},
++				ListenPeerAddresses: []netip.Addr{
++					netip.IPv4Unspecified(),
++				},
++				ListenClientAddresses: []netip.Addr{
++					netip.IPv4Unspecified(),
++				},
++			},
++		},
++		{
++			name: "advertised with vip",
++			cfg: etcd.ConfigSpec{
++				Image: "foo/bar:v1.0.0",
++				AdvertiseValidSubnets: []string{
++					"192.168.0.0/16",
++				},
++				AdvertiseExcludeSubnets: []string{
++					"192.168.1.50",
++				},
++				ListenValidSubnets: []string{
++					"192.168.0.0/16",
++				},
++				ListenExcludeSubnets: []string{
++					"192.168.1.50",
++				},
++			},
++			expected: etcd.SpecSpec{
++				Name:  "worker1",
++				Image: "foo/bar:v1.0.0",
++				AdvertisedAddresses: []netip.Addr{
++					netip.MustParseAddr("192.168.1.1"),
++				},
++				ListenPeerAddresses: []netip.Addr{
++					netip.MustParseAddr("192.168.1.1"),
++				},
++				ListenClientAddresses: []netip.Addr{
++					netip.MustParseAddr("127.0.0.1"),
++					netip.MustParseAddr("192.168.1.1"),
++				},
++			},
++		},
+ 	} {
+ 		suite.Run(tt.name, func() {
+ 			etcdConfig := etcd.NewConfig(etcd.NamespaceName, etcd.ConfigID)
+```
+
+---
+
+### Incident Patch 3: `01106c77` (2026-12-01)
+**Commit Message**: fix: validate imager profile sector size, extensions and embedded config
+
+An arbitrary diskSectorSize was passed down to the GPT writer, which
+does not handle a sector smaller than the GPT header.
+
+Validate the profile before the build starts:
+
+* accept only 512 and 4096 as the disk image sector size
+* reject duplicate system extensions
+* require the embedded machine configuration to be well-formed YAML
+
+This matches the schematic validation added to Image Factory in
+siderolabs/image-factory@c09ed1ed49c284ac8a6b2410d3edbc8533971242.
+
+Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
+
+**File**: `pkg/imager/profile/input.go` (modified, +12/-0)
+```diff
+@@ -79,6 +79,18 @@ type ContainerAsset struct {
+ 	OCIPath string `yaml:"ociPath,omitempty"`
+ }
+ 
++// source returns the location the container asset is actually loaded from.
++func (c *ContainerAsset) source() string {
++	switch {
++	case c.TarballPath != "":
++		return c.TarballPath
++	case c.OCIPath != "":
++		return c.OCIPath
++	default:
++		return c.ImageRef
++	}
++}
++
+ // SecureBootAssets describes secureboot assets.
+ type SecureBootAssets struct {
+ 	// SecureBoot signing key & cert.
+```
+
+**File**: `pkg/imager/profile/profile.go` (modified, +44/-0)
+```diff
+@@ -8,6 +8,7 @@ package profile
+ import (
+ 	"errors"
+ 	"io"
++	"strings"
+ 
+ 	"github.com/siderolabs/gen/xerrors"
+ 	"github.com/siderolabs/go-pointer"
+@@ -114,6 +115,13 @@ func (p *Profile) Validate() error {
+ 		if p.Output.ImageOptions.Bootloader == BootLoaderKindNone {
+ 			return xerrors.NewTagged[InvalidInputTag](errors.New("bootloader cannot be 'none' for disk image output"))
+ 		}
++
++		// the sector size is passed down to the GPT writer, which doesn't handle arbitrary values
++		switch sectorSize := p.Output.ImageOptions.DiskSectorSize; sectorSize {
++		case 0, 512, 4096: // zero means "use the default" (512)
++		default:
++			return xerrors.NewTaggedf[InvalidInputTag]("invalid disk sector size %d: must be 512 or 4096", sectorSize)
++		}
+ 	case OutKindInstaller:
+ 		if len(p.Customization.MetaContents) > 0 {
+ 			return xerrors.NewTaggedf[UnsupportedTag]("customization of meta partition is not supported for %s output", p.Output.Kind)
+@@ -133,6 +141,42 @@ func (p *Profile) Validate() error {
+ 	case OutKindUKI:
  	}
  
- 	return []network.AddressSpecSpec{
++	// Each extension is extracted and compressed into the image separately, so a
++	// repeated extension only costs build time and image size.
++	seenExtensions := make(map[string]struct{}, len(p.Input.SystemExtensions))
++
++	for _, ext := range p.Input.SystemExtensions {
++		source := ext.source()
++		if source == "" {
++			continue
++		}
++
++		if _, seen := seenExtensions[source]; seen {
++			return xerrors.NewTaggedf[InvalidInputTag]("duplicate system extension %q", source)
++		}
++
++		seenExtensions[source] = struct{}{}
++	}
++
++	// Only check that the embedded machine configuration is well-formed YAML (it might
++	// contain several documents), the contents are not validated.
++	if p.Customization.EmbeddedMachineConfiguration != "" {
++		dec := yaml.NewDecoder(strings.NewReader(p.Customization.EmbeddedMachineConfiguration))
++
++		for {
++			var document any
++
++			err := dec.Decode(&document)
++			if errors.Is(err, io.EOF) {
++				break
++			}
++
++			if err != nil {
++				return xerrors.NewTaggedf[InvalidInputTag]("invalid embedded machine configuration: %w", err)
++			}
++		}
++	}
++
+ 	return nil
+ }
+ 
 ```
 
-**File**: `pkg/machinery/config/schemas/config.schema.json` (modified, +1/-1)
+**File**: `pkg/imager/profile/profile_test.go` (modified, +121/-0)
 ```diff
-@@ -7336,7 +7336,7 @@
-         "kind",
-         "name"
-       ],
--      "description": "Layer2VIPConfig is a config document to configure virtual IP using Layer 2 (Ethernet) advertisement.\\nVirtual IP configuration should be used only on controlplane nodes to provide virtual IP for Kubernetes API server.\\nAny other use cases are not supported and may lead to unexpected behavior.\\nVirtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4.\\n"
-+      "description": "Layer2VIPConfig is a config document to configure virtual IP using Layer 2 (Ethernet) advertisement.\\nVirtual IP configuration should be used only on controlplane nodes to provide virtual IP for Kubernetes API server.\\nAny other use cases are not supported and may lead to unexpected behavior.\\nVirtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4,\\nand unsolicited Neighbor Advertisements for IPv6.\\nIPv6 virtual IP is assigned as deprecated (preferred lifetime 0), so it is never used as the source address for the outgoing connections.\\n"
-     },
-     "network.LinkAliasConfigV1Alpha1": {
-       "properties": {
-```
-
-**File**: `pkg/machinery/config/types/network/layer2_vip.go` (modified, +3/-1)
-```diff
-@@ -44,7 +44,9 @@ var (
- //	description: |
- //	 Virtual IP configuration should be used only on controlplane nodes to provide virtual IP for Kubernetes API server.
- //	 Any other use cases are not supported and may lead to unexpected behavior.
--//	 Virtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4.
-+//	 Virtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4,
-+//	 and unsolicited Neighbor Advertisements for IPv6.
-+//	 IPv6 virtual IP is assigned as deprecated (preferred lifetime 0), so it is never used as the source address for the outgoing connections.
- //	examples:
- //	  - value: exampleLayer2VIPConfigV1Alpha1()
- //	alias: Layer2VIPConfig
+@@ -14,6 +14,7 @@ import (
+ 
+ 	"github.com/blang/semver/v4"
+ 	"github.com/siderolabs/gen/maps"
++	"github.com/siderolabs/gen/xerrors"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/siderolabs/talos/pkg/imager/profile"
+@@ -133,3 +134,123 @@ func TestSDBootEnrollKeysMergePreservesImageOptions(t *testing.T) {
+ 	require.Equal(t, origDiskSize, base.Output.ImageOptions.DiskSize)
+ 	require.Equal(t, origDiskFormat, base.Output.ImageOptions.DiskFormat)
+ }
++
++func TestValidate(t *testing.T) {
++	t.Parallel()
++
++	for _, test := range []struct {
++		name string
++
++		mutate func(p *profile.Profile)
++
++		expectedError string
++	}{
++		{
++			name:   "default",
++			mutate: func(*profile.Profile) {},
++		},
++		{
++			name: "sector size 512",
++			mutate: func(p *profile.Profile) {
++				p.Output.ImageOptions.DiskSectorSize = 512
++			},
++		},
++		{
++			name: "sector size 4096",
++			mutate: func(p *profile.Profile) {
++				p.Output.ImageOptions.DiskSectorSize = 4096
++			},
++		},
++		{
++			name: "sector size too small",
++			mutate: func(p *profile.Profile) {
++				p.Output.ImageOptions.DiskSectorSize = 1
++			},
++			expectedError: "invalid disk sector size 1: must be 512 or 4096",
++		},
++		{
++			name: "sector size unsupported",
++			mutate: func(p *profile.Profile) {
++				p.Output.ImageOptions.DiskSectorSize = 2048
++			},
++			expectedError: "invalid disk sector size 2048: must be 512 or 4096",
++		},
++		{
++			name: "distinct extensions",
++			mutate: func(p *profile.Profile) {
++				p.Input.SystemExtensions = []profile.ContainerAsset{
++					{ImageRef: "ghcr.io/siderolabs/amd-ucode:20240101"},
++					{ImageRef: "ghcr.io/siderolabs/gvisor:20240101"},
++					{ImageRef: "ghcr.io/siderolabs/gvisor:20240101", OCIPath: "/tmp/one"},
++					{ImageRef: "ghcr.io/siderolabs/gvisor:20240101", TarballPath: "/tmp/two.tar"},
++				}
++			},
++		},
++		{
++			name: "duplicate extension image",
++			mutate: func(p *profile.Profile) {
++				p.Input.SystemExtensions = []profile.ContainerAsset{
++					{ImageRef: "ghcr.io/siderolabs/amd-ucode:20240101"},
++					{ImageRef: "ghcr.io/siderolabs/gvisor:20240101"},
++					{ImageRef: "ghcr.io/siderolabs/amd-ucode:20240101"},
++				}
++			},
++			expectedError: `duplicate system extension "ghcr.io/siderolabs/amd-ucode:20240101"`,
++		},
++		{
++			name: "duplicate extension OCI path",
++			mutate: func(p *profile.Profile) {
++				p.Input.SystemExtensions = []profile.ContainerAsset{
++					{ImageRef: "one", OCIPath: "/tmp/ext"},
++					{ImageRef: "two", OCIPath: "/tmp/ext"},
++				}
++			},
++			expectedError: `duplicate system extension "/tmp/ext"`,
++		},
++		{
++			name: "embedded config",
++			mutate: func(p *profile.Profile) {
++				p.Customization.EmbeddedMachineConfiguration = "version: v1alpha1\nmachine:\n  type: worker\n---\napiVersion: v1alpha1\nkind: HostnameConfig\n"
++			},
++		},
++		{
++			name: "embedded config malformed",
++			mutate: func(p *profile.Profile) {
++				p.Customization.EmbeddedMachineConfiguration = "version: v1alpha1\nmachine: [\n"
++			},
++			expectedError: "invalid embedded machine configuration",
++		},
++		{
++			name: "embedded config malformed second document",
++			mutate: func(p *profile.Profile) {
++				p.Customization.EmbeddedMachineConfiguration = "version: v1alpha1\n---\n\tkind: foo\n"
++			},
++			expectedError: "invalid embedded machine configuration",
++		},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			t.Parallel()
++
++			p := profile.Default["metal"].DeepCopy()
++
++			p.Arch = constants.ArchAmd64
++			p.Version = "1.15.0"
++
++			p.Input.FillDefaults(p.Arch, p.Version, false)
++			p.Output.FillDefaults(p.Arch, p.Version, false)
++
++			test.mutate(&p)
++
++			err := p.Validate()
++
++			if test.expectedError == "" {
++				require.NoError(t, err)
++
++				return
++			}
++
++			require.ErrorContains(t, err, test.expectedError)
++			require.True(t, xerrors.TagIs[profile.InvalidInputTag](err))
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15170** (2026-12-02): fix: validate imager profile sector size, extensions and embedded config (@fire833)
+- **PR #15169** (2026-12-02): fix: ignore dashboard footer clicks outside its row (@majabojarska)
+- **PR #15168** (2026-12-02): fix: bound the filesystem sync in SafeUnmount (@smira)
+- **PR #15167** (2026-12-02): fix: exclude VIPs from etcd listen addresses (@smira)
 - **PR #15165** (closed): fix: exclude virtual IPs from etcd listen addresses (@oscrx)
-- **PR #15163** (2026-12-01): fix: assign IPv6 VIP as deprecated (@smira)
-- **PR #15162** (2026-12-01): feat: server-side VM screenshot scaling (@majabojarska)
-- **PR #15161** (2026-12-01): feat: update to runc 1.6.0 (@smira)
-- **PR #15160** (2026-12-01): feat: add state_since to VirtualMachineStatusSpec (@Slessi)
-- **PR #15158** (2026-12-01): feat: remove unused device-mapper devices on machined exit (@smira)
+- **PR #15164** (2026-12-02): fix: bind maintenance API to the SideroLink interface (@smira)
 
 ---
 
@@ -2748,32 +3029,65 @@ Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. unblock the screenshot capture if scaling panics
+## X. bound the filesystem sync in SafeUnmount
 
 **RULE**:
-When implementing operations in `internal/app/hypervisord/screenshot.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/pkg/mount/v3/unmount.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c216cc98`: unblock the screenshot capture if scaling panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7851c3d3`: bound the filesystem sync in SafeUnmount. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/hypervisord/screenshot.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/pkg/mount/v3/unmount.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	defer r.Close() //nolint:errcheck // Unblocks the capture if scaling panics; a no-op after CloseWithError.
+	"sync/atomic"
+// Unmount timeouts, variables to be overridden in tests.
+var (
+	// unmountTimeout bounds the regular unmount attempt, including the filesystem sync.
+	unmountTimeout = 90 * time.Second
+	// unmountForceTimeout bounds the unmount attempt with the force flag.
+	unmountForceTimeout = 10 * time.Second
+)
+// unmountLoop runs a single unmount attempt in the background, waiting for it for up to timeout.
+//
+// If sync is set, the filesystem is synced before unmounting. The sync blocks for as long as the
+// backing storage doesn't respond (e.g. an unreachable NFS server or a wedged block device), so it
+// runs under the same timeout as the unmount.
+//
+// It returns false if the attempt timed out. A syscall stuck in the kernel can't be interrupted, so
+// the attempt is abandoned: if it is still syncing, it skips the unmount once the sync returns, as
+// by then the caller has moved on (and might have detached the target).
+//
+//nolint:gocyclo
+func unmountLoop(ctx context.Context, printer func(string, ...any), target string, flags int, sync bool, timeout time.Duration, extraMessage string) (bool, error) {
+	var abandoned atomic.Bool
 
+	syncCh := make(chan error, 1)
+	errCh := make(chan
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+func unmountLoop(ctx context.Context, printer func(string, ...any), target string, flags int, timeout time.Duration, extraMessage string) (bool, error) {
+	errCh := make(chan error, 1)
+	// we need to try to sync fs before
+	if err := trySyncMount(target); err != nil {
+		printer("sync failed: %s", err)
+	}
+unmountLoop:
+				break unmountLoop
+			printer("unmounting %s%s is taking longer than expected, still waiting for %s", target, extraMessage, timeLeft)
+	return false, nil
+// SafeUnmount unmounts the target path, first without force, then with force if the first attempt fails.
+// It makes sure that unmounting has a finite operation timeout.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c216cc98` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7851c3d3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

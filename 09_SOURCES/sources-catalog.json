@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "c9a10def",
+    "sourceVersion": "dfb98ab8",
     "license": "MPL-2.0",
-    "contentHash": "073daaaf1ad8eb8a960d233f54010aadd592c0cc80488eb4278bfcc9a03db23a",
-    "lastHarvestedAt": "2026-12-02T08:35:43.758Z",
+    "contentHash": "3ade3ba3576424d4c33c489cf44294406538d75162d53ed52daa7b4122129b9f",
+    "lastHarvestedAt": "2026-12-03T03:55:11.865Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {

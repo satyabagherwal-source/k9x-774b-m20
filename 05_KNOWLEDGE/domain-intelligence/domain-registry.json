@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T03:44:24.975Z",
+  "last_updated": "2026-12-03T03:55:21.986Z",
   "total_records": 3201,
   "domains": {
     "A": {
@@ -13906,8 +13906,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "252fa81e158c21490020177fea279e4b568cc0d3a797ad5812f9dbc81e25459f",
-      "created_at": "2026-12-02T08:35:44.267Z"
+      "content_hash": "50a59cb692486be9f4783926ba200c24d6400164e223a61f0391d72f8a3612e3",
+      "created_at": "2026-12-03T03:55:12.623Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -14028,8 +14028,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "57e5c9241d3a42c8c508f401305d594aee43879be5e81c6472879392957bfb3d",
-      "created_at": "2026-12-02T08:35:49.832Z"
+      "content_hash": "77b4015033c7a29241a57a306830d24a30a27b00e84037c902a06c8fb60a68d3",
+      "created_at": "2026-12-03T03:55:17.042Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -18851,8 +18851,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "ce96ba1d6c2f1adec13e81be60025d74292906b0e82f90526bd532b3ea5edf50",
-      "created_at": "2026-12-03T03:01:56.469Z"
+      "content_hash": "a600657546639f537f495e4a4f34f62d1e6212bb4e86d8a94fa1c27606f73298",
+      "created_at": "2026-12-03T03:55:21.986Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -53990,8 +53990,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "480bc9f8b224d9f54c4da3b680922a2b34af00fcf0f63718871b5fa9e70aa06f",
-      "created_at": "2026-12-03T01:57:40.338Z"
+      "content_hash": "413ab30ab7a49a42104cb0d5772e6c34c032041d2aa3e5edde1986bd49910f1c",
+      "created_at": "2026-12-03T03:55:19.092Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",
