@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T07:16:09.886Z",
-  "total_cycles_completed": 14769,
-  "total_learnings_persisted": 14769,
-  "total_rules_promoted": 12937,
+  "last_updated": "2026-12-03T07:27:07.986Z",
+  "total_cycles_completed": 14773,
+  "total_learnings_persisted": 14773,
+  "total_rules_promoted": 12941,
   "history": [
-    {
-      "timestamp": "2026-12-02T13:01:24.066Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T13:01:26.204Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T13:14:48.798Z",
-      "repository": "EL4CTEO/fast-anything",
-      "learningId": "learn-github-el4cteo-fast-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T13:24:22.332Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T13:24:28.559Z",
       "repository": "dragonflyoss/dragonfly",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-03T07:16:09.886Z",
       "repository": "wzh4869/AppPorts",
       "learningId": "learn-github-wzh4869-appports",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T07:26:57.718Z",
+      "repository": "scrapinghub/dateparser",
+      "learningId": "learn-github-scrapinghub-dateparser",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T07:26:59.670Z",
+      "repository": "mikelikesdesign/SwiftUI-experiments",
+      "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T07:27:02.665Z",
+      "repository": "kumahq/kuma",
+      "learningId": "learn-github-kumahq-kuma",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T07:27:07.986Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

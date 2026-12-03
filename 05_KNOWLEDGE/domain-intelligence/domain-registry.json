@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T07:16:23.032Z",
-  "total_records": 3211,
+  "last_updated": "2026-12-03T07:27:16.949Z",
+  "total_records": 3213,
   "domains": {
     "A": {
       "total": 31,
@@ -1950,7 +1950,7 @@
       ]
     },
     "H": {
-      "total": 781,
+      "total": 783,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2732,7 +2732,9 @@
         "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-learnings",
         "DOM-H-E43BA3BD",
         "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari"
       ]
     },
     "I": {
@@ -25781,8 +25783,8 @@
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "repository": "databendlabs/databend",
-      "content_hash": "1d932ceac24e9c526086374bbb9f2c010d48a23898c2ebe49bc0587a611013db",
-      "created_at": "2026-12-02T11:19:18.802Z"
+      "content_hash": "b40fae2592627a4c12aa7b39fde950885a2eb79d5dc807835118f821e948a7a4",
+      "created_at": "2026-12-03T07:27:08.740Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants",
@@ -42241,8 +42243,8 @@
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "d43e9b3d5e5bc14c145c997e04b2ee304a4f369acf9e5ca61b6c43c777468f1f",
-      "created_at": "2026-12-01T03:03:06.188Z"
+      "content_hash": "2ce130d12bf0c316f4b0d3c0ed0c56e748c19f965ec1d226fa701df36576eac2",
+      "created_at": "2026-12-03T07:27:03.405Z"
     },
     "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants",
@@ -42250,8 +42252,8 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-learnings-architecture-intelligence-kumahq-kuma-learnings-core-invar.md",
       "repository": "kumahq-kuma-learnings",
-      "content_hash": "53a3383c2457b5779839b1cb3123ee6818bf7c4418bebea935dea34931a1e1d8",
-      "created_at": "2026-12-01T03:03:43.689Z"
+      "content_hash": "6e5a7ac2e29c2a347ee7eb3fed88833fdba04a55a880ba8903975e44baffa094",
+      "created_at": "2026-12-03T07:27:16.949Z"
     },
     "DOM-F-0B02F7F4": {
       "record_id": "DOM-F-0B02F7F4",
@@ -49549,8 +49551,8 @@
       "title": "Architecture Intelligence: mikelikesdesign/SwiftUI-experiments Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikelikesdesign-swiftui-experiments-architecture-intelligence-mikelikesdesign-sw.md",
       "repository": "mikelikesdesign/SwiftUI-experiments",
-      "content_hash": "52a6ddb66e5f3a4ef48a9d8c9b3c0fd0ad7e8d31dd066d06c670d593a47e9a12",
-      "created_at": "2026-11-28T11:47:38.814Z"
+      "content_hash": "599ded66b1979fb45a4467cb24b34c0243a1019c2b2a2559d3086b18577bddd9",
+      "created_at": "2026-12-03T07:27:00.396Z"
     },
     "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv": {
       "record_id": "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv",
@@ -49558,8 +49560,8 @@
       "title": "Architecture Intelligence: mikelikesdesign-swiftui-experiments-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikelikesdesign-swiftui-experiments-learnings-architecture-intelligence-mikelike.md",
       "repository": "mikelikesdesign-swiftui-experiments-learnings",
-      "content_hash": "cdd76e029ab8d46d37ebc9cc780371121ef6b488b78eeb82c1b5031b5ef8c4e8",
-      "created_at": "2026-11-28T11:47:45.222Z"
+      "content_hash": "9e4ec1ae26f8bc60f44b533dd0fd46df888998157d9de33bcf6be39064d6c83e",
+      "created_at": "2026-12-03T07:27:14.517Z"
     },
     "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-core-invariants",
@@ -55260,6 +55262,24 @@
       "repository": "lancedb-lancedb-learnings",
       "content_hash": "afcfb0feda9c8161b9a06b5f262fd945199cafe48a6bfc736befb5f9d5de8b4d",
       "created_at": "2026-12-03T06:56:22.779Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: scrapinghub/dateparser Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-technical-construction-intelligence-scrapinghub-dateparse.md",
+      "repository": "scrapinghub/dateparser",
+      "content_hash": "9bf331a9bc32e0957c1095b584179f6cf2fc63ce7cc8f53a05d2cab0bb51b6b1",
+      "created_at": "2026-12-03T07:26:58.626Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: scrapinghub-dateparser-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-learnings-technical-construction-intelligence-scrapinghub.md",
+      "repository": "scrapinghub-dateparser-learnings",
+      "content_hash": "00d240210b33a8b4e734178b04bda16f2f9809eb2e501c6fcf919030ce536ed2",
+      "created_at": "2026-12-03T07:27:13.151Z"
     }
   }
 }

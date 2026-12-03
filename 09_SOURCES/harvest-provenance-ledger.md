@@ -15617,3 +15617,7 @@ Every entry in this ledger must capture:
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `46126df7` | Multi-dimensional audit evidence | 2026-12-03T07:16:04.153Z |
 | `learn-github-miso-belica-justext` | `https://github.com/miso-belica/justext` | `b0444fbc` | Multi-dimensional audit evidence | 2026-12-03T07:16:06.594Z |
 | `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `5cfbf022` | Multi-dimensional audit evidence | 2026-12-03T07:16:09.880Z |
+| `learn-github-scrapinghub-dateparser` | `https://github.com/scrapinghub/dateparser` | `6fddb15f` | Multi-dimensional audit evidence | 2026-12-03T07:26:57.710Z |
+| `learn-github-mikelikesdesign-swiftui-experiments` | `https://github.com/mikelikesdesign/SwiftUI-experiments` | `3af0984d` | Multi-dimensional audit evidence | 2026-12-03T07:26:59.663Z |
+| `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `a4854073` | Multi-dimensional audit evidence | 2026-12-03T07:27:02.658Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `37dee804` | Multi-dimensional audit evidence | 2026-12-03T07:27:07.980Z |

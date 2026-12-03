@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T07:16:09.889Z",
+  "last_updated": "2026-12-03T07:27:07.991Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5121,14 +5121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kumahq-kuma",
-      "content_hash": "4088df458d4554db17365b7ba943ff7efcd2641b4dc2abdc6f9a733cdb200cd4",
-      "verified_at": "2026-12-01T03:03:05.685Z",
+      "content_hash": "0a4364b86d69297aa616c8be0a9da93fcca0005a57c650be273eb58c807b7f03",
+      "verified_at": "2026-12-03T07:27:02.668Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T03:03:05.685Z"
+      "last_updated": "2026-12-03T07:27:02.668Z"
     },
     "cilium/cilium": {
       "repository": "cilium/cilium",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "66c85d1845ea129c6289349f24bf38943409991e6837f439d5a979f50411e9f1",
-      "verified_at": "2026-12-02T11:19:18.312Z",
+      "content_hash": "79640b3cd15476133955e78a21ca0336902424528c730c5ec89f8f840694b1eb",
+      "verified_at": "2026-12-03T07:27:07.990Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:19:18.312Z"
+      "last_updated": "2026-12-03T07:27:07.990Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -14691,14 +14691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikelikesdesign-swiftui-experiments",
-      "content_hash": "be6ddd5ab7a5433e72da62dc776f11964902f435abe312d1f0a88d473cda5616",
-      "verified_at": "2026-11-28T11:47:38.348Z",
+      "content_hash": "48145aa87b0067c67220570258a229a8de8af26ed857336c5d02800e86594af0",
+      "verified_at": "2026-12-03T07:26:59.674Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T11:47:38.348Z"
+      "last_updated": "2026-12-03T07:26:59.674Z"
     },
     "jsonld-java/jsonld-java": {
       "repository": "jsonld-java/jsonld-java",
@@ -14931,14 +14931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-scrapinghub-dateparser",
-      "content_hash": "15027ec342508d5739229361153c379c1484ecd48a59e2dca2ce9c26d4b984b6",
-      "verified_at": "2026-11-20T22:57:17.509Z",
+      "content_hash": "52973b9f6f080faa69cb4fcf4958171ea136f84c0de980885b7b676be3d4bc5b",
+      "verified_at": "2026-12-03T07:26:57.721Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-20T22:57:17.509Z"
+      "last_updated": "2026-12-03T07:26:57.721Z"
     },
     "google/closure-compiler": {
       "repository": "google/closure-compiler",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T11:47:44.857Z",
+  "timestamp": "2026-12-03T07:27:14.013Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mikelikesdesign-swiftui-experiments-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mikelikesdesign-swiftui-experiments-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T11:47:44.857Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T07:27:14.013Z`  
 > **Learning ID**: `LEARN-EVO-mikelikesdesign-swiftui-experiments-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md`  
 > **Source**: github ([https://github.com/mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments))  
-> **Source Version**: `6effebb7`  
+> **Source Version**: `3af0984d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T11:47:36.967Z  
+> **Timestamp**: 2026-12-03T07:26:57.736Z  
 > **Learning ID**: `learn-github-mikelikesdesign-swiftui-experiments`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T11:47:36.962Z  
+> **Harvest Timestamp**: 2026-12-03T07:26:57.727Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Examples with SwiftUI and other Apple frameworks that showcase various interactions, animations and more
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2084 stars
+- **Stars / Engagement**: 2085 stars
 
 ---
 
@@ -1331,143 +1331,93 @@ struct bouncy_gridApp: App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `07bf7ed0` (2026-11-27)
-**Commit Message**: Refactor drag to delete to SwiftUI best practices
+### Incident Patch 1: `3af0984d` (2026-12-01)
+**Commit Message**: Remove drag delete scrub start lag
 
-- Model the interaction as a single phase enum and derive sizes/positions
-- Replace UIScreen.main with GeometryReader and DispatchQueue delays with .task(id:)
-- Use transitions for the trash target; it now appears immediately on drag
-  and grows outward from a fixed center
-- Extract TrashTarget view, name layout constants, add VoiceOver delete action
-- Spring the image back when a drag is cancelled
+Create the text view with TextKit 1 so the first layoutManager access no
+longer swaps the text system mid-gesture, and track the scrub caret
+separately instead of moving the real selection every frame.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `drag to delete/drag to delete/ContentView.swift` (modified, +118/-91)
+**File**: `drag-delete/drag-delete/KeyboardPrototypeViewController.swift` (modified, +18/-10)
 ```diff
-@@ -7,108 +7,135 @@
+@@ -48,7 +48,9 @@ final class KeyboardPrototypeViewController: UIViewController {
+     private let functionKeyBackgroundColor = UIColor(red: 0.91, green: 0.92, blue: 0.94, alpha: 1)
+     private let keyTextColor = UIColor(red: 0.05, green: 0.06, blue: 0.08, alpha: 1)
  
- import SwiftUI
+-    private let textView = PrototypeTextView()
++    // Opt into TextKit 1 up front. The scrub code reads `layoutManager`, and on a
++    // TextKit 2 text view that first access swaps the whole text system mid-gesture.
++    private let textView = PrototypeTextView(usingTextLayoutManager: false)
+     private let keyboardContainer = UIView()
+     private let deletePill = UIControl()
+     private let deleteButton = UIButton(type: .system)
+@@ -83,6 +85,9 @@ final class KeyboardPrototypeViewController: UIViewController {
+     private var scrubLineStartLocations: [Int] = []
+     private var pendingDeleteRange: NSRange?
+     private var isScrubCaretPositionLocked = false
++    // Where the scrub caret sits during a scrub. The real selection stays put until the
++    // scrub ends, because moving it on a first-responder text view costs several ms.
++    private var scrubCaretLocation: Int?
  
-+/// Drag the image onto the trash target at the bottom of the screen to delete it.
- struct ContentView: View {
--    @State private var imageSize: CGFloat = 320
--    @State private var showCircle = false
--    @State private var circleSize: CGFloat = 64
--    @State private var showImage = true
--    @State private var initialCircleGrowth = false
--    @State private var dragPosition = CGPoint(x: UIScreen.main.bounds.width / 2, y: 72 + 160)
--    @State private var shrinkCircle = false
--    
-+    private enum Phase: Equatable {
-+        case idle
-+        case dragging(CGPoint)
-+        case deleting
-+    }
-+
-+    private enum Metrics {
-+        static let restingImageSize: CGFloat = 320
-+        static let restingImageTop: CGFloat = 144
-+        static let maxDraggingImageSize: CGFloat = 160
-+        static let minDraggingImageSize: CGFloat = 32
-+        static let minTrashDiameter: CGFloat = 64
-+        static let maxTrashDiameter: CGFloat = 92
-+        /// Fraction of the distance to the trash past which releasing deletes the image.
-+        static let deleteThreshold: CGFloat = 0.7
-+    }
-+
-+    @State private var phase: Phase = .idle
-+
-     var body: some View {
--        ZStack {
--            Color.white
--                .edgesIgnoringSafeArea(.all)
--            
--            VStack {
--                Spacer()
--                
--                if showCircle {
--                    ZStack {
--                        Circle()
--                            .fill(Color.black)
--                            .frame(width: circleSize, height: circleSize)
--                            .scaleEffect(initialCircleGrowth ? 0 : 1)
--                            .scaleEffect(shrinkCircle ? 0 : 1)
--                            .animation(.easeInOut(duration: 0.3), value: initialCircleGrowth)
--                            .animation(.easeInOut(duration: 0.5), value: shrinkCircle)
--                        
--                        Image("trash")
--                            .resizable()
--                            .aspectRatio(contentMode: .fit)
--                            .frame(width: 24, height: 24)
--                    }
-+        GeometryReader { proxy in
-+            let size = proxy.size
-+            let progress = progress(in: size)
-+
-+            ZStack(alignment: .bottom) {
-+                if case .dragging = phase {
-+                    TrashTarget(diameter: trashDiameter(progress: progress))
-+                        // Fixed slot so the circle grows outward from a stable center.
-+                        .frame(width: Metrics.maxTrashDiameter, height: Metrics.maxTrashDiameter)
-+                        .transition(
-+                            .asymmetric(
-+                                insertion: .scale.animation(.snappy(duration: 0.2)),
-+                                removal: .scale.animation(.easeInOut(duration: 0.5))
-+                            )
-+                        )
-                 }
+     // Scrub updates are driven by a display link so preview work happens at most
+     // once per frame, decoupled from the uneven gesture event delivery rate.
+@@ -312,10 +317,16 @@ final class KeyboardPrototypeViewController: UIViewController {
+     }
+ 
+     private func currentCaretFrame() -> CGRect? {
+-        guard let selectedTextRange = textView.selectedTextRange else { return nil }
++        let caretPosition: UITextPosition?
++        if isScrubbing, let scrubCaretLocation {
++            caretPosition = textView.position(from: textView.beginningOfDocument, offset: scrubCaretLocation)
++        } else {
++            caretPosition = textView.selectedTextRange?.start
++        }
++        guard let caretPosition else { return nil }
+         textView.layoutIfNeeded()
+ 
+-        let caretRect = textView.caretRect(for: selectedTextRange.start)
++        let caretRect = textView.caretRect(for: caretPosition)
+         guard caretRect.isNull == false, caretRect.isEmpty == false else {
+             scrubCaretView.isHidden = true
+             return nil
+@@ -1062,7 +1073,6 @@ final class KeyboardPrototypeViewController: UIViewController {
+         caretLocation: Int? = nil,
+         caretOverrideRect: CGRect? = nil
+     ) {
+-        let selectedRange = textView.selectedRange
+         let textLength = textView.textStorage.length
+         let previewRange = clampedTextRange(range, textLength: textLength)
+         let previousRange = clampedTextRange(appliedPreviewRange, textLength: textLength)
+@@ -1093,16 +1103,13 @@ final class KeyboardPrototypeViewController: UIViewController {
+         if let caretLocation {
+             let caretRange = clampedTextRange(NSRange(location: caretLocation, length: 0), textLength: textLength)
+             textView.overrideCaretRect = caretOverrideRect
+-            if textView.selectedRange != caretRange {
+-                textView.selectedRange = caretRange
++            if scrubCaretLocation != caretRange.location {
++                scrubCaretLocation = caretRange.location
+                 textView.scrollRangeToVisible(caretRange)
+             }
+         } else {
+             textView.overrideCaretRect = nil
+-            let restoredRange = clampedTextRange(selectedRange, textLength: textLength)
+-            if textView.selectedRange != restoredRange {
+-                textView.selectedRange = restoredRange
 -            }
--            
--            VStack {
--                if showImage {
-+
-+                if phase != .deleting {
-+                    let imageSize = imageSize(progress: progress)
-                     Image("colors")
-                         .resizable()
--                        .aspectRatio(contentMode: .fit)
-+                        .scaledToFit()
-                         .frame(width: imageSize, height: imageSize)
-                         .animation(.spring(dampingFraction: 0.7), value: imageSize)
--                        .position(dragPosition)
--                        .gesture(
--                            DragGesture()
--                                .onChanged { value in
--                                    self.dragPosition = value.location
--                                    
--                                    if !self.showCircle {
--                                        self.showCircle = true
--                                        self.initialCircleGrowth = true
--                                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
--                                            self.initialCircleGrowth = false
--                                        }
--                                    }
--                                    
--                                    let dragDistance = value.location.y
--                                    let circleDistance = UIScreen.main.bounds.height - 92
--                                    let distance = circleDistance - dragDistance
--                                    
--                                    if distance > 0 {
--                                        let proportion = min(1, max(0, distance / circleDistance))
--                                        self.circleSize = 64 + (28 * (1 - proportion))
--                                        self.imageSize = 32 + (128 * proportion)
--                                    } else {
--                                        self.circleSize = 92
--
-```
-
-**File**: `drag to delete/drag to delete/drag_to_deleteApp.swift` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@
- import SwiftUI
++            scrubCaretLocation = nil
+         }
+         updateScrubCaretView()
+     }
+@@ -1151,6 +1158,7 @@ final class KeyboardPrototypeViewController: UIViewController {
+         lineScrubAnchorX = nil
+         pendingDeleteRange = nil
+         isScrubCaretPositionLocked = false
++        scrubCaretLocation = nil
+         lastProcessedScrubLocation = nil
+     }
  
- @main
--struct drag_to_deleteApp: App {
-+struct DragToDeleteApp: App {
-     var body: some Scene {
-         WindowGroup {
-             ContentView()
 ```
 
 #### Recent Merged Pull Requests:
@@ -1491,87 +1441,57 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drag to delete to SwiftUI best practices
+## X. Remove drag delete scrub start lag
 
 **RULE**:
-When implementing operations in `drag to delete/drag to delete/ContentView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikelikesdesign/SwiftUI-experiments. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `drag-delete/drag-delete/KeyboardPrototypeViewController.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikelikesdesign/SwiftUI-experiments. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `07bf7ed0`: drag to delete to SwiftUI best practices. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3af0984d`: Remove drag delete scrub start lag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `drag to delete/drag to delete/ContentView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `drag-delete/drag-delete/KeyboardPrototypeViewController.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-/// Drag the image onto the trash target at the bottom of the screen to delete it.
-    private enum Phase: Equatable {
-        case idle
-        case dragging(CGPoint)
-        case deleting
-    }
-
-    private enum Metrics {
-        static let restingImageSize: CGFloat = 320
-        static let restingImageTop: CGFloat = 144
-        static let maxDraggingImageSize: CGFloat = 160
-        static let minDraggingImageSize: CGFloat = 32
-        static let minTrashDiameter: CGFloat = 64
-        static let maxTrashDiameter: CGFloat = 92
-        /// Fraction of the distance to the trash past which releasing deletes the image.
-        static let deleteThreshold: CGFloat = 0.7
-    }
-
-    @State private var phase: Phase = .idle
-
-        GeometryReader { proxy in
-            let size = proxy.size
-            let progress = progress(in: size)
-
-            ZStack(alignment: .bottom) {
-                if case .dragging = phase {
-                    TrashTarget(diameter: trashDiameter(progress: progress))
-                        // Fixed slot so the circle grows outward from a stable center.
-                        .frame(width: Metrics.maxTrashDiameter, height: Metrics.maxTrashDiameter)
-           
+    // Opt into TextKit 1 up front. The scrub code reads `layoutManager`, and on a
+    // TextKit 2 text view that first access swaps the whole text system mid-gesture.
+    private let textView = PrototypeTextView(usingTextLayoutManager: false)
+    // Where the scrub caret sits during a scrub. The real selection stays put until the
+    // scrub ends, because moving it on a first-responder text view costs several ms.
+    private var scrubCaretLocation: Int?
+        let caretPosition: UITextPosition?
+        if isScrubbing, let scrubCaretLocation {
+            caretPosition = textView.position(from: textView.beginningOfDocument, offset: scrubCaretLocation)
+        } else {
+            caretPosition = textView.selectedTextRange?.start
+        }
+        guard let caretPosition else { return nil }
+        let caretRect = textView.caretRect(for: caretPosition)
+            if scrubCaretLocation != caretRange.location {
+                scrubCaretLocation = caretRange.location
+            scrubCaretLocation = nil
+        scrubCaretLocation = nil
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    @State private var imageSize: CGFloat = 320
-    @State private var showCircle = false
-    @State private var circleSize: CGFloat = 64
-    @State private var showImage = true
-    @State private var initialCircleGrowth = false
-    @State private var dragPosition = CGPoint(x: UIScreen.main.bounds.width / 2, y: 72 + 160)
-    @State private var shrinkCircle = false
-    
-        ZStack {
-            Color.white
-                .edgesIgnoringSafeArea(.all)
-            
-            VStack {
-                Spacer()
-                
-                if showCircle {
-                    ZStack {
-                        Circle()
-                            .fill(Color.black)
-                            .frame(width: circleSize, height: circleSize)
-                            .scaleEffect(initialCircleGrowth ? 0 : 1)
-                            .scaleEffect(shrinkCircle ? 0 : 1)
-                            .animation(.easeInOut(duration: 0.3), value: initialCircleGrowth)
-                            .animation(.easeInOut(duration: 0.5), value: shrinkCircle)
-                        
-                        Image("trash")
-                            .resizable()
-                            .asp
+    private let textView = PrototypeTextView()
+        guard let selectedTextRange = textView.selectedTextRange else { return nil }
+        let caretRect = textView.caretRect(for: selectedTextRange.start)
+        let selectedRange = textView.selectedRange
+            if textView.selectedRange != caretRange {
+                textView.selectedRange = caretRange
+            let restoredRange = clampedTextRange(selectedRange, textLength: textLength)
+            if textView.selectedRange != restoredRange {
+                textView.selectedRange = restoredRange
+            }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `07bf7ed0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3af0984d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

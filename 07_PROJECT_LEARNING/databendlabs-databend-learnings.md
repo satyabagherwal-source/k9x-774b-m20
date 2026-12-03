@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `745305c0`  
+> **Source Version**: `37dee804`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T11:19:16.966Z  
+> **Timestamp**: 2026-12-03T07:27:06.302Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T11:19:16.961Z  
+> **Harvest Timestamp**: 2026-12-03T07:27:06.295Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9513 stars
+- **Stars / Engagement**: 9514 stars
 
 ---
 
@@ -1196,11 +1196,11 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #21302** (2026-12-03): **ci: separate read-only PR checks from labeling**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  [PR Assistant failed before any job started](https://github.com/databendlabs/databend/actions/runs/47046020316) because the default Actions policy blocks `pull_request_target`. Run the same five metadata checks on `pull_request` with read-only permissions. A contributor now sees the failure in Checks rather than a bot comment.  Type/backport labels and the Dependabot hold remain in a separate `PR Labels` workflow that uses default-branch code. This PR does not change event policy: automatic labels stay blocked unless an applicable policy allows that workflow. Until then, maintainers can add and remove `hold-ci` manually to release a Dependabot PR.  Validated locally: 23 Python validator tests, 14 Node title/CI lifecycle tests, and `actionlint` on both PR workflows.  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [x] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open 
+
 - **Issue #21288** (2026-12-02): **fix(query): avoid dropping final exchange blocks on close race**
   *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Fixes a silent data-loss TOCTOU race in `ExchangeQueueReceiver::is_closed()` when the last producer enqueues its final block(s) and drops its sender concurrently with `ExchangeRecvTransform` or `HashSendSource` checking for EOF.  - Remove `ExchangeQueueReceiver::is_closed()`, which checked `self.receiver.is_empty() && self.receiver.is_closed()` in two separate steps. - Track `receiver_finished: bool` in `ExchangeRecvTransform`, setting it only when `recv_block()` returns `Ok(None)` (atomic empty-and-closed observation from `async_channel::Receiver::recv`). - Let `HashSendSource` rely directly on `recv_block()` returning `Ok(None)` to finish and close the receiver. - Add concurrent send-and-close regression unit tests for both `ExchangeRecvTransform` and `HashSendSource`, plus a test verifying local input draining after receiver EOF.  ```text main (TOCTOU race — drops final block(s)):   consumer: receiver.is_empty() == true                                            producer: try_send(last_block) -> drop(last_sender)   consumer: receiver.is_closed() == true             -> skips recv_block(), calls receiver.close() (drains & discards last_block) -> Event::Finished  this PR (atomic EOF via recv_block):   consumer: recv_block().await -> Ok(Some(last_block)) -> delivers last_block             recv_block().await -> Ok(None)             -> receiver_finish
-
-- **Issue #21287** (2026-12-02): **refactor(query): feed lazy prune segments synchronously**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  **Simplify:** ```text main:   read:     Vec<SegmentLocation> -> on_init (try_send)     -> async_channel -> LazySegmentReceiverSource (AsyncSourcer)   mutation: Vec<SegmentLocation> -> GlobalIORuntime::spawn -> async_channel -> LazySegmentReceiverSource (AsyncSourcer)  this PR:   Vec<SegmentLocation> -> LazySegmentQueue -> LazySegmentReceiverSource (SyncSource) ```  ## Tests  - [x] Unit Test - [ ] Logic Test - [x] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [x] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: claude-fable-5-2, gpt-6.2-astra  ## AI assistance  - AI usage: An AI coding agent drafted the `LazySegmentReceiverSource` refactor, unit tests, and local release A/B benchmark script. - Responsible human: @dqhl76 - [x] The responsible human has read every line of this diff and can explain each change  <!-- Reviewable:start --> - - - This change is [<img src="https://reviewable.io
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1217,877 +1217,633 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `745305c0` (2026-12-02)
-**Commit Message**: fix(query): pin partition keys to the session time zone (#21212)
+### Incident Patch 1: `0a34a9cc` (2026-12-02)
+**Commit Message**: fix(query): publish lineage of transaction writes only on commit (#21286)
 
-* fix(query): reject session-dependent partition keys
+* fix(query): publish lineage of transaction writes only on commit
 
-Partition values were computed in the writer's session, mainly its time
-zone, and compared in the reader's, so filtered reads, UPDATE and DELETE
-could miss rows. PARTITION BY now rejects keys that depend on session
-settings, and time functions accept an explicit time zone argument, such
-as to_yyyymmdd(ts, 'UTC'). DATE overloads of calendar functions no longer
-count as session dependent.
+Lineage of a write in an explicit transaction was published when the
+statement finished, so a rolled-back or failed transaction still left a
+live edge, and could replace the process of an earlier committed write
+with the same mapping. Defer the serialized lineage in the transaction
+buffer, publish it after the commit succeeds, and discard it with the
+buffer on rollback or failure.
 
-Tables defined before this check keep their keys; pruning skips the
-session-dependent ones.
+* fix(query): defer only lineage of writes buffered in the transaction
 
-Fixes #21165
+Deferring every edge while a transaction was active dropped the lineage
+of writes that take effect at once, such as a stage export or an Iceberg
+insert, on rollback. Defer an edge only when its target table has a write
+buffered in the session transaction, and publish the others when the
+statement finishes, as before.
 
-* fix(query): allow variant path partition keys
+* test(query): give the transaction lineage suite its own Iceberg catalog
 
-Only the variant functions that read the session are context dependent, map access is allowed in partition keys, and the cast check follows the evaluator's nullable and variant cast dispatch.
+check/06 drops the shared Iceberg catalog before check/13 runs, so the
+transaction suite's Iceberg table was gone by its assertions. Create a
+catalog and database of its own in setup/13 and drop them at th
 
-* fix(query): pin partition keys to the session time zone
-
-Instead of rejecting time functions of a TIMESTAMP that read the session
-time zone, PARTITION BY rewrites them into their overloads with the time
-zone of the session that defines the key, such as to_date(ts) into
-to_date(ts, 'Asia/Shanghai'). CAST(ts AS DATE) and date_trunc(unit,
-
-**File**: `src/query/expression/src/cast_plan.rs` (modified, +20/-0)
+**File**: `src/query/service/src/interpreters/common/lineage_log.rs` (modified, +89/-2)
 ```diff
-@@ -136,6 +136,26 @@ impl CastPlan {
-         }
-     }
- 
-+    /// Whether partition keys can use this cast across sessions. Keep composite
-+    /// conversions conservative until their context independence is established.
-+    pub(crate) fn is_context_independent(&self, registry: &FunctionRegistry) -> bool {
-+        match &self.step {
-+            // A NULL cast does not read the function context.
-+            CastStep::Identity | CastStep::Null => true,
-+            CastStep::Function { call, value_call } => {
-+                !registry.is_context_dependent(&call.id)
-+                    && !registry.is_context_dependent(&value_call.id)
-+            }
-+            CastStep::Nullable(inner)
-+            | CastStep::FromNullable(inner)
-+            | CastStep::ToNullable(inner) => inner.is_context_independent(registry),
-+            CastStep::Chain(steps) => steps
-+                .iter()
-+                .all(|step| step.is_context_independent(registry)),
-+            _ => false,
-+        }
-+    }
-+
-     /// Whether the step runs a function that returns NULL for some non-NULL values, to a
-     /// destination that is not nullable, so that a NULL is an error.
-     pub fn rejects_null(&self) -> bool {
-```
-
-**File**: `src/query/expression/src/expression.rs` (modified, +29/-0)
-```diff
-@@ -24,7 +24,9 @@ use enum_as_inner::EnumAsInner;
- use serde::Deserialize;
+@@ -28,6 +28,7 @@ use databend_common_sql::QueryLineageColumn;
+ use databend_common_sql::QueryLineageKind;
+ use databend_common_sql::QueryLineageRelation;
+ use databend_common_sql::QueryLineageRelationKind;
++use databend_storages_common_table_meta::table_id_ranges::is_temp_table_id;
+ use log::info;
+ use log::warn;
  use serde::Serialize;
+@@ -36,6 +37,7 @@ use sha2::Sha256;
  
-+use crate::FunctionKind;
- use crate::Symbol;
-+use crate::cast_plan::resolve_cast_plan;
- use crate::function::Function;
- use crate::function::FunctionID;
- use crate::function::FunctionRegistry;
-@@ -979,6 +981,33 @@ impl<Index: ColumnIndex> Expr<Index> {
+ use crate::sessions::QueryContext;
+ use crate::sessions::TableContextProgress;
++use crate::sessions::TableContextSession;
+ use crate::sessions::convert_query_log_timestamp;
+ 
+ const LINEAGE_LOG_TARGET: &str = "databend::log::lineage";
+@@ -207,19 +209,46 @@ pub fn log_query_lineage(ctx: &Arc<QueryContext>) {
+             },
+         };
+ 
++        let txn_mgr = ctx.txn_mgr();
++        let mut txn_mgr = txn_mgr.lock();
++        let mut deferred = Vec::new();
++        let mut published = Vec::new();
+         for edge in build_semantic_edges(lineage) {
++            // A write to a table of the default catalog reaches the table only when the session
++            // transaction commits, so keep its lineage, with this statement's process, until then;
++            // a rollback discards it. This holds for a write that changes nothing as well. Other
++            // targets, e.g. a stage or an external catalog table, are written independently of
++            // the session transaction and keep their lineage.
++            let in_txn = txn_mgr.is_active() && commits_with_session_txn(&edge.target);
+             match serialize_upsert_edge(edge, process.clone()) {
+-                Ok(json) => info!(target: LINEAGE_LOG_TARGET, "{}", json),
++                Ok(json) if in_txn => deferred.push(json),
++                Ok(json) => published.push(json),
+                 Err(err) => warn!("Failed to serialize query lineage log: {:?}", err),
+             }
          }
++        txn_mgr.defer_lineage_logs(deferred);
++        drop(txn_mgr);
++        publish_lineage_logs(published);
      }
  
-+    /// Whether this expression can be compared across function contexts.
-+    /// Unknown dispatch (such as composite casts) is conservatively not trusted.
-+    #[recursive::recursive]
-+    pub fn is_context_independent(&self, registry: &FunctionRegistry) -> bool {
-+        match self {
-+            Expr::ColumnRef(_) | Expr::Constant(_) => true,
-+            Expr::Cast(cast) => {
-+                resolve_cast_plan(cast.expr.data_type(), &cast.dest_type, registry)
-+                    .is_some_and(|plan| plan.is_context_independent(registry))
-+                    && cast.expr.is_context_independent(registry)
-+            }
-+            Expr::FunctionCall(call) => {
-+                registry
-+                    .get_property(&call.function.signature.name)
-+                    .is_some_and(|property| {
-+                        property.kind == FunctionKind::Scalar && !property.non_deterministic
-+                    })
-+                    && !registry.is_context_dependent(&call.id)
-+                    && call
-+                        .args
-+                        .iter()
-+                        .all(|arg| arg.is_context_independent(registry))
-+            }
-+            Expr::LambdaFunctionCall(_) => false,
+     for json in ctx.take_pending_lineage_logs() {
+         info!(target: LINEAGE_LOG_TARGET, "{}", json);
+     }
+ }
+ 
++/// Whether a write to `target` in an active transaction commits with it. Every table write of the
++/// default catalog goes through the session catalog, which buffers it in the transaction.
++fn commits_with_session_txn(target: &LineageEndpoint) -> bool {
++    target.catalog_type == Some("DEFAULT")
++}
++
++/// Publish lineage that a committed transaction deferred, see `log_query_lineage`.
++pub fn publish_lineage_logs(logs: impl IntoIterator<Item = String>) {
++    for json in logs {
++        info!(target: LINEAGE_LOG_TARGET, "{}", json);
++    }
++}
++
+ /// Record an id-addressed object tombstone for asynchronous lineage cleanup.
+ /// The history transform is replay-safe, so this log must not affect the DDL result.
+ pub fn log_lineage_object_deletion(ctx: &Arc<QueryContext>, object_id: u64) {
+@@ -259,9 +288,14 @@ pub(crate) fn build_semantic_edges(lineage: QueryLineage) -> Vec<SemanticLineage
+     let mut entries = Vec::new();
+ 
+     for lineage_target in lineage.targets {
++        if is_temp_table(&lineage_target.relation) {
++            continue;
 +        }
-+    }
-+
-     pub fn is_deterministic(&self, registry: &FunctionRegistry) -> bool {
-         struct Deterministic<'a> {
-             non_deterministic: bool,
-```
-
-**File**: `src/query/functions/src/scalars/mod.rs` (modified, +2/-1)
-```diff
-@@ -55,7 +55,8 @@ pub use string::ALL_STRING_FUNC_NAMES;
- pub use string::PURE_STRING_FUNC_NAMES;
- 
- pub fn register(registry: &mut FunctionRegistry) {
--    registry.register_context_dependent(variant::register);
-+    // Only the variant functions that read the session are context dependent.
-+    variant::register(registry);
-     databend_functions_scalar_decimal::register_decimal_minus(registry);
-     arithmetic::register(registry);
-     // register basic arithmetic operation (+ - * / %)
-```
-
-**File**: `src/query/functions/src/scalars/timestamp/src/date_extract.rs` (modified, +102/-22)
-```diff
-@@ -45,6 +45,7 @@ use databend_common_timezone::wall_clock_is_monotonic;
- 
- use crate::fixed_offset::FixedOffset;
- use crate::fixed_offset::local_dates;
-+use crate::timezone_arg::register_timestamp_with_timezone;
- 
- /// Projection of a timestamp onto a calendar number, such as `to_year`.
- pub(super) trait ToNumber {
-@@ -90,12 +91,19 @@ fn timestamp_to_u32_domain<T: ToNumber<Output = u32>>(
-     ctx: &FunctionContext,
-     domain: &SimpleDomain<i64>,
- ) -> FunctionDomain<UInt32Type> {
--    if !tz_wall_clock_single_segment(&ctx.tz, domain.min, domain.max) {
-+    timestamp_to_u32_domain_in::<T>(&ctx.tz, domain)
-+}
-+
-+fn timestamp_to_u32_domain_in<T: ToNumber<Output = u32>>(
-+    tz: &Tz,
-+    domain: &SimpleDomain<i64>,
-+) -> FunctionDomain<UInt32Type> {
-+    if !tz_wall_clock_single_segment(tz, domain.min, domain.max) {
-         return FunctionDomain::Full;
-     }
-     FunctionDomain::Domain(SimpleDomain {
--        min: ToNumberImpl::eval_timestamp::<T>(domain.min, &ctx.tz),
--        max: ToNumberImpl::eval_timestamp::<T>(domain.max, &ctx.tz),
-+        min: ToNumberImpl::eval_timestamp::<T>(domain.min, tz),
-+        max: ToNumberImpl::eval_timestamp::<T>(domain.max, tz),
-     })
+         let target = endpoint_from_relation(lineage.kind, false, &lineage_target.relation);
+         for lineage_source in lineage_target.sources {
+-            if is_ignored_system_source(&lineage_source.relation) {
++            if is_ignored_system_source(&lineage_source.relation)
++                || is_temp_table(&lineage_source.relation)
++            {
+                 continue;
+             }
+             let source = endpoint_from_relation(lineage.kind, true, &lineage_source.relation);
+@@ -294,6 +328,13 @@ pub(crate) fn build_semantic_edges(lineage: QueryLineage) -> Vec<SemanticLineage
+     entries
  }
  
-@@ -413,7 +421,7 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
-         );
++/// A temporary table belongs to one session and is gone when the session ends. Its id is also
++/// only unique within the session, as every session allocates temporary table ids from the same
++/// range, so it cannot address a lineage object.
++fn is_temp_table(relation: &QueryLineageRelation) -> bool {
++    relation.catalog_type == Some(CatalogType::Default) && relation.id.is_some_and(is_temp_table_id)
++}
++
+ fn is_ignored_system_source(relation: &QueryLineageRelation) -> bool {
+     relation.catalog_type == Some(CatalogType::Default)
+         && relation.catalog.eq_ignore_ascii_case("default")
+@@ -523,6 +564,7 @@ mod tests {
+     use databend_common_sql::LineageSource;
+     use databend_common_sql::LineageTarget;
+     use databend_common_sql::QueryLineageColumnEdge;
++    use databend_storages_common_table_meta::table_id_ranges::TEMP_TBL_ID_BEGIN;
+ 
+     use super::*;
+ 
+@@ -668,6 +710,19 @@ mod tests {
+         assert!(build_log_entries(lineage, process("query-1", 1)).is_empty());
      }
  
--    // date
-+    // date: calendar fields of a DATE do not depend on the session.
-     registry.register_passthrough_nullable_1_arg::<DateType, UInt32Type, _>(
-         "to_yyyymm",
-         date_to_u32_domain::<ToYYYYMM>,
-@@ -493,7 +501,31 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
-             ToNumberImpl::eval_date::<ToWeekOfYear>(val)
-         }),
-     );
--    // timestamp
-+    // timestamp: seconds since the epoch are read from UTC microseconds, not the session.
-+    registry.register_1_arg::<TimestampType, Int64Type, _>(
-+        "to_unix_timestamp",
-+        |_, _| FunctionDomain::Full,
-+        |val, _| val.div_euclid(MICROS_PER_SEC),
-+    );
-+    registry.register_1_arg::<TimestampType, Float64Type, _>(
-+        "epoch",
-+        |_, domain| {
-+            FunctionDomain::Domain(SimpleDomain::<F64> {
-+                min: (domain.min as f64 / 1_000_000f64).into(),
-+                max: (domain.max as f64 / 1_000_000f64).into(),
-+            })
-+        },
-+        |val, _| (val as f64 / 1_000_000f64).into(),
-+    );
-+
-+    // timestamp: calendar fields are read in the session time zone.
-+    registry.register_context_dependent(register_timestamp);
-+
-+    // timestamp with an explicit time zone
-+    register_with_timezone(registry);
-+}
-+
-+fn register_timestamp(registry: &mut FunctionRegistry) {
-     registry.register_1_arg::<TimestampType, UInt32Type, _>(
-         "to_yyyymm",
-         timestamp_to_u32_domain::<ToYYYYMM>,
-@@ -582,23 +614,6 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
-         |_, _| FunctionDomain::Full,
-         |val, ctx| ToNumberImpl::eval_timestamp::<ToWeekOfYear>(val, &ctx.func_ctx.tz),
-     );
--    registry.register_1_arg::<TimestampType, Int64Type, _>(
--        "to_unix_timestamp",
--        |_, _| FunctionDomain::Full,
--        |val, _| val.div_euclid(MICROS_PER_SEC),
--    );
--
--    registry.register_1_arg::<TimestampType, Float64Type, _>(
--        "epoch",
--        |_, domain| {
--            FunctionDomain::Domain(SimpleDomain::<F64> {
--                min: (domain.min as f64 / 1_000_000f64).into(),
--                max: (domain.max as f64 / 1_000_000f64).into(),
--            })
--        },
--        |val, _| (val as f64 / 1_000_000f64).into(),
--    );
--
-     registry.register_passthrough_nullable_1_arg::<TimestampType, UInt8Type, _>(
-         "to_hour",
-         |_, _| FunctionDomain::Full,
-@@ -616,6 +631,71 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
-     );
- }
- 
-+/// to_*(timestamp, time_zone) -> number
-+fn register_with_timezone(registry: &mut FunctionRegistry) {
-+    register_timestamp_with_timezone::<UInt32Type, _, _>(
-+        registry,
-+        "to_yyyymm",
-+        timestamp_to_u32_domain_in::<ToYYYYMM>,
-+        eval_number::<ToYYYYMM>,
-+    );
-+    register_timestamp_with_timezone::<UInt32Type, _, _>(
-+        registry,
-+        "to_yyyymmdd",
-+        timestamp_to_u32_domain_in::<ToYYYYMMDD>,
-+        eval_number::<ToYYYYMMDD>,
-+    );
-+
-+    macro_rules! register_full_domain {
-+        ($($name:literal => $output:ty, $field:ty;)*) => {
-+            $(register_timestamp_with_timezone::<$output, _, _>(
-+                registry,
-+                $name,
-+                |_, _| FunctionDomain::Full,
-+                eval_number::<$field>,
-+            );)*
-+        };
-+    }
-+    register_full_domain! {
-+        "to_yyyymmddhh" => UInt64Type, ToYYYYMMDDHH;
-+        "to_yyyymmddhhmmss" => UInt64Type, ToYYYYMMDDHHMMSS;
-+        "to_year" => UInt16Type, ToYear;
-+        "to_iso_year" => UInt16Type, ToISOYear;
-+        "to_quarter" => UInt8Type, ToQuarter;
-+        "to_month" => UInt8Type, ToMonth;
-+        "to_day_of_year" => UInt16Type, ToDay
++    #[test]
++    fn test_build_log_entries_skips_temp_tables() {
++        let temp = relation("temp", Some(TEMP_TBL_ID_BEGIN));
++        let table = relation("table", Some(10));
++        let edges = || vec![edge(1, "
 ```
 
-**File**: `src/query/functions/src/scalars/timestamp/src/date_round.rs` (modified, +146/-73)
+**File**: `src/query/service/src/interpreters/common/mod.rs` (modified, +1/-0)
 ```diff
-@@ -32,6 +32,7 @@ use databend_common_expression::types::date::check_date;
- use databend_common_expression::types::date::clamp_date;
- use databend_common_expression::types::date::date_from_days;
- use databend_common_expression::types::number::Int64Type;
-+use databend_common_expression::types::number::SimpleDomain;
- use databend_common_expression::types::timestamp::MICROS_PER_SEC;
- use databend_common_expression::types::timestamp::TIMESTAMP_MAX;
- use databend_common_expression::types::timestamp::TIMESTAMP_MIN;
-@@ -43,8 +44,10 @@ use databend_common_timezone::fast_utc_from_local;
+@@ -39,6 +39,7 @@ pub(crate) use lineage_log::build_semantic_edges;
+ pub(crate) use lineage_log::lineage_enabled;
+ pub use lineage_log::log_lineage_object_deletion;
+ pub use lineage_log::log_query_lineage;
++pub use lineage_log::publish_lineage_logs;
+ pub(crate) use lineage_log::serialize_delete_edge;
+ pub(crate) use lineage_log::serialize_upsert_edge;
+ pub use log::*;
+```
+
+**File**: `src/query/service/src/interpreters/interpreter_txn_commit.rs` (modified, +5/-1)
+```diff
+@@ -34,6 +34,7 @@ use log::info;
+ use log::warn;
  
- use crate::date_arithmetic::last_day_of_year_month;
- use crate::date_extract::calendar_monotonicity;
-+use crate::date_extract::tz_wall_clock_single_segment;
- use crate::fixed_offset::FixedOffset;
- use crate::fixed_offset::MICROS_PER_DAY;
-+use crate::timezone_arg::register_timestamp_with_timezone;
+ use crate::interpreters::Interpreter;
++use crate::interpreters::common::publish_lineage_logs;
+ use crate::interpreters::hook::execute_deferred_table_hooks;
+ use crate::pipelines::PipelineBuildResult;
+ use crate::sessions::QueryContext;
+@@ -130,16 +131,19 @@ pub async fn commit_transaction(ctx: Arc<QueryContext>) -> Result<Option<PostCom
+             )
+         };
+         commit_with_backoff(ctx.clone(), &tenant, req).await?;
+-        let (need_purge_files, tables_need_purge, table_hooks, txn_id) = {
++        let (need_purge_files, tables_need_purge, table_hooks, txn_id, lineage_logs) = {
+             let txn_mgr = ctx.txn_mgr();
+             let mut txn_mgr = txn_mgr.lock();
+             (
+                 txn_mgr.need_purge_files(),
+                 txn_mgr.table_need_purge(),
+                 txn_mgr.take_table_hooks(),
+                 txn_mgr.txn_id().to_string(),
++                txn_mgr.take_lineage_logs(),
+             )
+         };
++        // The writes are committed, so their deferred lineage is now true.
++        publish_lineage_logs(lineage_logs);
+         // set_auto_commit only changed the state. Clear the actual buffer before any
+         // post-commit work, and finish the guard before handing tasks to another context.
+         drop(guard);
+```
+
+**File**: `src/query/storages/common/session/src/transaction.rs` (modified, +34/-0)
+```diff
+@@ -108,6 +108,9 @@ pub struct TxnBuffer {
+     table_hooks: BTreeMap<(String, u64), TxnTableHook>,
+     // Only successfully buffered writes contribute.
+     table_deltas: HashMap<u64, TxnTableDelta>,
++    // Serialized lineage of statements that wrote in this transaction. It is published only
++    // after the commit succeeds, and discarded with the buffer on rollback or failure.
++    lineage_logs: Vec<String>,
  
- #[derive(Clone, Copy)]
- enum Round {
-@@ -336,7 +339,7 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
-         );
+     // TODO doc this
+     table_tnx_begin_timestamps: HashMap<u64, DateTime<Utc>>,
+@@ -556,6 +559,14 @@ impl TxnManager {
+         std::mem::take(&mut self.txn_buffer.need_purge_files)
      }
  
--    // timestamp -> timestamp
-+    // timestamp -> timestamp, in the session time zone
-     register_timestamp_round(registry, "to_start_of_second", Round::Second);
-     register_timestamp_round(registry, "to_start_of_minute", Round::Minute);
-     register_timestamp_round(registry, "to_start_of_five_minutes", Round::FiveMinutes);
-@@ -349,34 +352,39 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
-     register_timestamp_round(registry, "to_start_of_hour", Round::Hour);
-     register_timestamp_round(registry, "to_start_of_day", Round::Day);
-     register_timestamp_round(registry, "time_slot", Round::TimeSlot);
--    crate::date_time_slice::register(registry);
-+    // Its DATE overloads read week_start.
-+    registry.register_context_dependent(crate::date_time_slice::register);
- 
-     // date | timestamp -> date
-     registry.register_aliases("to_monday", &["to_start_of_iso_week"]);
--    rounder_functions_helper::<ToLastMonday>(registry, "to_monday");
-+    rounder_functions_helper_with_timezone::<ToLastMonday>(registry, "to_monday");
-+    // The second argument of `to_start_of_week` is the week mode, not a time zone.
-     rounder_functions_helper::<ToLastSunday>(registry, "to_start_of_week");
--    rounder_functions_helper::<ToStartOfMonth>(registry, "to_start_of_month");
--    rounder_functions_helper::<ToStartOfQuarter>(registry, "to_start_of_quarter");
--    rounder_functions_helper::<ToStartOfYear>(registry, "to_start_of_year");
--    rounder_functions_helper::<ToStartOfISOYear>(registry, "to_start_of_iso_year");
--    rounder_functions_helper::<ToLastOfWeek>(registry, "to_last_of_week");
--    rounder_functions_helper::<ToLastOfMonth>(registry, "to_last_of_month");
--    rounder_functions_helper::<ToLastOfQuarter>(registry, "to_last_of_quarter");
--    rounder_functions_helper::<ToLastOfYear>(registry, "to_last_of_year");
--    rounder_functions_helper::<ToPreviousMonday>(registry, "to_previous_monday");
--    rounder_functions_helper::<ToPreviousTuesday>(registry, "to_previous_tuesday");
--    rounder_functions_helper::<ToPreviousWednesday>(registry, "to_previous_wednesday");
--    rounder_functions_helper::<ToPreviousThursday>(registry, "to_previous_thursday");
--    rounder_functions_helper::<ToPreviousFriday>(registry, "to_previous_friday");
--    rounder_functions_helper::<ToPreviousSaturday>(registry, "to_previous_saturday");
--    rounder_functions_helper::<ToPreviousSunday>(registry, "to_previous_sunday");
--    rounder_functions_helper::<ToNextMonday>(registry, "to_next_monday");
--    rounder_functions_helper::<ToNextTuesday>(registry, "to_next_tuesday");
--    rounder_functions_helper::<ToNextWednesday>(registry, "to_next_wednesday");
--    rounder_functions_helper::<ToNextThursday>(registry, "to_next_thursday");
--    rounder_functions_helper::<ToNextFriday>(registry, "to_next_friday");
--    rounder_functions_helper::<ToNextSaturday>(registry, "to_next_saturday");
--    rounder_functions_helper::<ToNextSunday>(registry, "to_next_sunday");
-+    rounder_functions_helper_with_timezone::<ToStartOfMonth>(registry, "to_start_of_month");
-+    rounder_functions_helper_with_timezone::<ToStartOfQuarter>(registry, "to_start_of_quarter");
-+    rounder_functions_helper_with_timezone::<ToStartOfYear>(registry, "to_start_of_year");
-+    rounder_functions_helper_with_timezone::<ToStartOfISOYear>(registry, "to_start_of_iso_year");
-+    rounder_functions_helper_with_timezone::<ToLastOfWeek>(registry, "to_last_of_week");
-+    rounder_functions_helper_with_timezone::<ToLastOfMonth>(registry, "to_last_of_month");
-+    rounder_functions_helper_with_timezone::<ToLastOfQuarter>(registry, "to_last_of_quarter");
-+    rounder_functions_helper_with_timezone::<ToLastOfYear>(registry, "to_last_of_year");
-+    rounder_functions_helper_with_timezone::<ToPreviousMonday>(registry, "to_previous_monday");
-+    rounder_functions_helper_with_timezone::<ToPreviousTuesday>(registry, "to_previous_tuesday");
-+    rounder_functions_helper
-```
-
-**File**: `src/query/functions/src/scalars/timestamp/src/datetime.rs` (modified, +28/-3)
-```diff
-@@ -88,6 +88,7 @@ use crate::date_conversion::calc_date_to_timestamp;
- use crate::date_format::pg_format_to_strftime;
- use crate::fixed_offset::local_dates;
- use crate::interval::civil_date_to_days;
-+use crate::timezone_arg::register_timestamp_with_timezone;
- 
- const MONTHS_PER_YEAR: i64 = 12;
- const YEARS_PER_CENTURY: i64 = 100;
-@@ -121,7 +122,7 @@ pub fn register(registry: &mut FunctionRegistry) {
- 
-     // cast([date | timestamp] AS [uint8 | int8 | ...])
-     // to_[uint8 | int8 | ...]([date | timestamp])
--    registry.register_context_dependent(crate::date_extract::register_cast);
-+    crate::date_extract::register_cast(registry);
- 
-     // [add | subtract]_[years | months | days | hours | minutes | seconds]([date | timestamp], number)
-     // date_[add | sub]([year | quarter | month | week | day | hour | minute | second], [date | timestamp], number)
-@@ -136,10 +137,11 @@ pub fn register(registry: &mut FunctionRegistry) {
-     crate::date_conversion::register_real_time_functions(registry);
- 
-     // to_*([date | timestamp]) -> number
--    registry.register_context_dependent(crate::date_extract::register);
-+    // Only the overloads that read the session are registered as context dependent.
-+    crate::date_extract::register(registry);
- 
-     // to_*([date | timestamp]) -> [date | timestamp]
--    registry.register_context_dependent(crate::date_round::register);
-+    crate::date_round::register(registry);
- 
-     // [date | timestamp] +/- number
-     registry.register_context_dependent(crate::date_arithmetic::register_timestamp_add_sub);
-@@ -153,6 +155,9 @@ pub fn register(registry: &mut FunctionRegistry) {
-     register_date_from_parts(registry);
-     registry.register_context_dependent(register_timestamp_from_parts);
-     registry.register_context_dependent(register_timestamp_tz_from_parts);
-+
-+    // to_date(timestamp, time_zone)
-+    register_timestamp_to_date_with_timezone(registry);
- }
- 
- /// The casts between dates, timestamps and their numeric and string forms.
-@@ -1166,6 +1171,26 @@ fn timestamp_domain_to_date_domain(
-     })
- }
- 
-+fn register_timestamp_to_date_with_timezone(registry: &mut FunctionRegistry) {
-+    register_timestamp_with_timezone::<DateType, _, _>(
-+        registry,
-+        "to_date",
-+        |tz, domain| {
-+            if !wall_clock_is_monotonic(tz, domain.min, domain.max) {
-+                return FunctionDomain::MayThrow;
-+            }
-+            let (Ok(min), Ok(max)) = (
-+                timestamp_to_date_days(domain.min, tz),
-+                timestamp_to_date_days(domain.max, tz),
-+            ) else {
-+                return FunctionDomain::MayThrow;
-+            };
-+            FunctionDomain::Domain(SimpleDomain { min, max })
-+        },
-+        timestamp_to_date_days,
-+    );
-+}
-+
- fn timestamp_to_date_days(value: i64, tz: &Tz) -> Result<i32, String> {
-     let components = components_from_timestamp(value, tz);
-     days_from_components(components.year, components.month, components.day)
-```
-
-**File**: `src/query/functions/src/scalars/timestamp/src/lib.rs` (modified, +3/-0)
-```diff
-@@ -31,6 +31,9 @@ mod date_round;
- mod date_time_slice;
- mod fixed_offset;
- mod timestamp_ntz;
-+mod timezone_arg;
-+
-+pub use timezone_arg::TIMEZONE_ARGUMENT_FUNCTIONS;
- 
- pub mod datetime;
- pub mod interval;
-```
-
-**File**: `src/query/functions/src/scalars/timestamp/src/timezone_arg.rs` (added, +168/-0)
-```diff
-@@ -0,0 +1,168 @@
-+// Copyright 2021 Datafuse Labs
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! Overloads such as `to_yyyymmdd(ts, 'Asia/Shanghai')`, which read the time zone from
-+//! their last argument instead of the session. Their results do not depend on the
-+//! session, so they can be used as partition keys.
-+
-+use chrono_tz::Tz;
-+use databend_common_expression::EvalContext;
-+use databend_common_expression::FunctionDomain;
-+use databend_common_expression::FunctionRegistry;
-+use databend_common_expression::Value;
-+use databend_common_expression::types::ArgType;
-+use databend_common_expression::types::StringType;
-+use databend_common_expression::types::TimestampType;
-+use databend_common_expression::types::number::SimpleDomain;
-+use databend_common_expression::types::string::StringDomain;
-+use databend_common_expression::vectorize_with_builder_1_arg;
-+use databend_common_expression::vectorize_with_builder_2_arg;
-+
-+/// Functions registered with a `(timestamp, time_zone)` overload by
-+/// [`register_timestamp_with_timezone`], by canonical name.
-+pub const TIMEZONE_ARGUMENT_FUNCTIONS: &[&str] = &[
-+    "to_date",
-+    // date_extract
-+    "to_yyyymm",
-+    "to_yyyymmdd",
-+    "to_yyyymmddhh",
-+    "to_yyyymmddhhmmss",
-+    "to_year",
-+    "to_iso_year",
-+    "to_quarter",
-+    "to_month",
-+    "to_day_of_year",
-+    "to_day_of_month",
-+    "to_day_of_week",
-+    "dayofweek",
-+    "yearweek",
-+    "millennium",
-+    "to_week_of_year",
-+    "to_hour",
-+    "to_minute",
-+    "to_second",
-+    // date_round
-+    "to_start_of_second",
-+    "to_start_of_minute",
-+    "to_start_of_five_minutes",
-+    "to_start_of_ten_minutes",
-+    "to_start_of_fifteen_minutes",
-+    "to_start_of_hour",
-+    "to_start_of_day",
-+    "time_slot",
-+    "to_monday",
-+    "to_start_of_month",
-+    "to_start_of_quarter",
-+    "to_start_of_year",
-+    "to_start_of_iso_year",
-+    "to_last_of_week",
-+    "to_last_of_month",
-+    "to_last_of_quarter",
-+    "to_last_of_year",
-+    "to_previous_monday",
-+    "to_previous_tuesday",
-+    "to_previous_wednesday",
-+    "to_previous_thursday",
-+    "to_previous_friday",
-+    "to_previous_saturday",
-+    "to_previous_sunday",
-+    "to_next_monday",
-+    "to_next_tuesday",
-+    "to_next_wednesday",
-+    "to_next_thursday",
-+    "to_next_friday",
-+    "to_next_saturday",
-+    "to_next_sunday",
-+];
-+
-+/// Register `name(Timestamp, String)`, which evaluates `eval` in the time zone named by
-+/// the second argument.
-+///
-+/// `calc_domain` is used only when that argument is a valid constant. Callers register it
-+/// outside `register_context_dependent`, since it does not read the session, and list
-+/// `name` in [`TIMEZONE_ARGUMENT_FUNCTIONS`].
-+pub(crate) fn register_timestamp_with_timezone<O, D, E>(
-+    registry: &mut FunctionRegistry,
-+    name: &str,
-+    calc_domain: D,
-+    eval: E,
-+) where
-+    O: ArgType,
-+    D: Fn(&Tz, &SimpleDomain<i64>) -> FunctionDomain<O> + Copy + Send + Sync + 'static,
-+    E: Fn(i64, &Tz) -> Result<O::Scalar, String> + Copy + Send + Sync + 'static,
-+{
-+    registry.register_passthrough_nullable_2_arg::<TimestampType, StringType, O, _, _>(
-+        name,
-+        move |_, domain, tz| match constant_timezone(tz) {
-+            Some(tz) => calc_domain(&tz, domain),
-+            None => FunctionDomain::MayThrow,
-+        },
-+        move |ts, tz, ctx| eval_with_timezone::<O, E>(ts, tz, ctx, eval),
-+    );
-+}
-+
-+/// The time zone named by a constant argument.
-+pub(crate) fn constant_timezone(domain: &StringDomain) -> Option<Tz> {
-+    (domain.max.as_ref() == Some(&domain.min))
-+        .then(|| domain.min.parse().ok())
-+        .flatten()
-+}
-+
-+fn eval_with_timezone<O, E>(
-+    ts: Value<TimestampType>,
-+    tz: Value<StringType>,
-+    ctx: &mut EvalContext,
-+    eval: E,
-+) -> Value<O>
-+where
-+    O: ArgType,
-+    E: Fn(i64, &Tz) -> Result<O::Scalar, String> + Copy + Send + Sync,
-+{
-+    // A constant time zone is parsed once.
-+    if let Value::Scalar(name) = &tz
-+        && let Ok(tz) = name.parse::<Tz>()
-+    {
-+        return vectorize_with_builder_1_arg::<TimestampType, O>(move |ts, output, ctx| {
-+            push_result::<O>(eval(ts, &tz), output, ctx)
-+        })(ts, ctx);
++    pub fn defer_lineage_logs(&mut self, logs: impl IntoIterator<Item = String>) {
++        self.txn_buffer.lineage_logs.extend(logs);
 +    }
 +
-+    vectorize_with_builder_2_arg::<TimestampType, StringType, O>(move |ts, tz, output, ctx| {
-+        if let Some(validity) = &ctx.validity
-+            && !validity.get_bit(O::builder_len(output))
-+        {
-+            O::push_default(output);
-+            
++    pub fn take_lineage_logs(&mut self) -> Vec<String> {
++        std::mem::take(&mut self.txn_buffer.lineage_logs)
++    }
++
+     pub fn defer_table_purge(&mut self, table_info: TableInfo) {
+         self.txn_buffer
+             .tables_need_purge
+@@ -657,6 +668,29 @@ mod tests {
+         assert_eq!(table, "tbl");
+     }
+ 
++    #[test]
++    fn test_deferred_lineage_logs_follow_the_transaction() {
++        let txn_mgr = TxnManager::init();
++        let mut txn_mgr = txn_mgr.lock();
++
++        txn_mgr.begin();
++        txn_mgr.defer_lineage_logs(["rolled-back".to_string()]);
++        txn_mgr.clear();
++        assert!(txn_mgr.take_lineage_logs().is_empty());
++
++        txn_mgr.begin();
++        txn_mgr.defer_lineage_logs(["failed".to_string()]);
++        txn_mgr.set_fail();
++        assert!(txn_mgr.take_lineage_logs().is_empty());
++        txn_mgr.clear();
++
++        txn_mgr.begin();
++        txn_mgr.defer_lineage_logs(["first".to_string()]);
++        txn_mgr.defer_lineage_logs(["second".to_string()]);
++        assert_eq!(txn_mgr.take_lineage_logs(), vec!["first", "second"]);
++        assert!(txn_mgr.take_lineage_logs().is_empty());
++    }
++
+     #[test]
+     fn test_transaction_preserves_first_lvt_fence() {
+         let tenant = Tenant::new_literal("tenant");
+```
+
+**File**: `tests/lineage/sqllogic/check/13_transaction.test` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++# Transaction coverage corresponds to setup/13_transaction.test.
++
++query TI rowsort
++SELECT 'rollback_dst', count(*) FROM lineage_history_txn.rollback_dst
++UNION ALL SELECT 'commit_dst', count(*) FROM lineage_history_txn.commit_dst
++UNION ALL SELECT 'fail_dst', count(*) FROM lineage_history_txn.fail_dst
++UNION ALL SELECT 'kept_dst', count(*) FROM lineage_history_txn.kept_dst
++UNION ALL SELECT 'mixed_dst', count(*) FROM lineage_history_txn.mixed_dst
++----
++commit_dst 1
++fail_dst 0
++kept_dst 1
++mixed_dst 0
++rollback_dst 0
++
++# Only committed writes have lineage. The committed edge keeps its own statement's process.
++query TTB rowsort
++SELECT target_name, lineage_kind,
++       query_info['query_text']::STRING = 'INSERT INTO lineage_history_txn.' || target_name
++           || ' SELECT a FROM lineage_history_txn.src'
++FROM system_history.lineage_history
++WHERE target_database = 'lineage_history_txn'
++----
++commit_dst DML 1
++empty_kept_dst DML 1
++kept_dst DML 1
++
++# Stage exports and the Iceberg write took effect and keep their lineage after a rollback or a
++# failure, while the rolled-back mixed_dst write has none.
++query TTT rowsort
++SELECT target_object_type, coalesce(target_catalog, ''), target_name
++FROM system_history.lineage_history
++WHERE source_database = 'lineage_history_txn'
++  AND source_name = 'src'
++  AND (target_object_type = 'STAGE' OR target_catalog = 'lineage_history_txn_catalog')
++----
++STAGE (empty) lineage_history_txn_fail_stage
++STAGE (empty) lineage_history_txn_mixed_stage
++STAGE (empty) lineage_history_txn_rollback_stage
++TABLE lineage_history_txn_catalog txn_dst
++
++query I rowsort
++SELECT count(*) > 0 FROM list_stage(location => '@lineage_history_txn_rollback_stage')
++UNION ALL SELECT count(*) > 0 FROM list_stage(location => '@lineage_history_txn_fail_stage')
++UNION ALL SELECT count(*) > 0 FROM list_stage(location => '@lineage_history_txn_mixed_stage')
++UNION ALL SELECT count(*) = 1 FROM lineage_history_txn_catalog.lineage_txn_db.txn_dst
++----
++1
++1
++1
++1
++
++# Writes to temporary tables recorded no lineage.
++query I
++SELECT count(*)
++FROM system_history.lineage_history
++WHERE target_database = 'lineage_history_txn'
++  AND target_name IN ('temp_dst', 'temp_ctas')
++----
++0
++
++statement ok
++DROP STAGE lineage_history_txn_rollback_stage
++
++statement ok
++DROP STAGE lineage_history_txn_fail_stage
++
++statement ok
++DROP STAGE lineage_history_txn_mixed_stage
++
++statement ok
++USE CATALOG lineage_history_txn_catalog
++
++statement ok
++DROP TABLE lineage_txn_db.txn_dst
++
++statement ok
++DROP DATABASE lineage_txn_db
++
++statement ok
++USE CATALOG default
++
++statement ok
++DROP CATALOG lineage_history_txn_catalog
++
++statement ok
++DROP DATABASE lineage_history_txn
+```
+
+**File**: `tests/lineage/sqllogic/setup/13_transaction.test` (added, +237/-0)
+```diff
+@@ -0,0 +1,237 @@
++# Writes buffered in an explicit transaction reach their tables only when it commits, so their
++# lineage is published at commit and discarded on rollback or failure. A stage export or an
++# external catalog write takes effect at once and keeps its lineage either way.
++
++statement ok
++DROP DATABASE IF EXISTS lineage_history_txn
++
++statement ok
++CREATE DATABASE lineage_history_txn
++
++statement ok
++CREATE TABLE lineage_history_txn.src(a INT)
++
++statement ok
++INSERT INTO lineage_history_txn.src VALUES (1)
++
++statement ok
++CREATE TABLE lineage_history_txn.rollback_dst(x INT)
++
++statement ok
++CREATE TABLE lineage_history_txn.commit_dst(x INT)
++
++statement ok
++CREATE TABLE lineage_history_txn.fail_dst(x INT)
++
++statement ok
++CREATE TABLE lineage_history_txn.kept_dst(x INT)
++
++statement ok
++CREATE TABLE lineage_history_txn.mixed_dst(x INT)
++
++statement ok
++CREATE TABLE lineage_history_txn.empty_dst(x INT)
++
++statement ok
++CREATE TABLE lineage_history_txn.empty_kept_dst(x INT)
++
++statement ok
++CREATE TABLE lineage_history_txn.empty_merge_dst(x INT)
++
++statement ok
++BEGIN
++
++statement ok
++INSERT INTO lineage_history_txn.rollback_dst SELECT a FROM lineage_history_txn.src
++
++statement ok
++ROLLBACK
++
++statement ok
++BEGIN
++
++statement ok
++INSERT INTO lineage_history_txn.commit_dst SELECT a FROM lineage_history_txn.src
++
++statement ok
++COMMIT
++
++# A failed statement fails the transaction, which discards the earlier write and its lineage.
++statement ok
++BEGIN
++
++statement ok
++INSERT INTO lineage_history_txn.fail_dst SELECT a FROM lineage_history_txn.src
++
++statement error
++SELECT 1 / 0
++
++statement ok
++COMMIT
++
++# A rolled-back write with the same mapping must not replace the committed write's process.
++statement ok
++INSERT INTO lineage_history_txn.kept_dst SELECT a FROM lineage_history_txn.src
++
++statement ok
++BEGIN
++
++statement ok
++INSERT INTO lineage_history_txn.kept_dst SELECT a FROM lineage_history_txn.src WHERE a > 0
++
++statement ok
++ROLLBACK
++
++# A write that changes nothing commits nothing to the table, but it still belongs to the
++# transaction: a rollback discards its lineage, and it must not replace a committed write's process.
++statement ok
++BEGIN
++
++statement ok
++INSERT INTO lineage_history_txn.empty_dst SELECT a FROM lineage_history_txn.src WHERE false
++
++statement ok
++ROLLBACK
++
++statement ok
++INSERT INTO lineage_history_txn.empty_kept_dst SELECT a FROM lineage_history_txn.src
++
++statement ok
++BEGIN
++
++statement ok
++INSERT INTO lineage_history_txn.empty_kept_dst SELECT a FROM lineage_history_txn.src WHERE a < 0
++
++statement ok
++ROLLBACK
++
++statement ok
++BEGIN
++
++statement ok
++MERGE INTO lineage_history_txn.empty_merge_dst AS t
++USING lineage_history_txn.src AS s
++ON t.x = s.a
++WHEN MATCHED THEN UPDATE SET x = s.a
++
++statement ok
++ROLLBACK
++
++# A stage export writes its files at once, so a rollback keeps both the files and their lineage.
++statement ok
++DROP STAGE IF EXISTS lineage_history_txn_rollback_stage
++
++statement ok
++CREATE STAGE lineage_history_txn_rollback_stage
++
++statement ok
++BEGIN
++
++statement ok
++COPY INTO @lineage_history_txn_rollback_stage FROM (SELECT a FROM lineage_history_txn.src)
++FILE_FORMAT = (TYPE = CSV)
++
++statement ok
++ROLLBACK
++
++# So does a failed transaction after the export.
++statement ok
++DROP STAGE IF EXISTS lineage_history_txn_fail_stage
++
++statement ok
++CREATE STAGE lineage_history_txn_fail_stage
++
++statement ok
++BEGIN
++
++statement ok
++COPY INTO @lineage_history_txn_fail_stage FROM (SELECT a FROM lineage_history_txn.src)
++FILE_FORMAT = (TYPE = CSV)
++
++statement error
++SELECT 1 / 0
++
++statement ok
++ROLLBACK
++
++# In one transaction, a rollback discards the lineage of the buffered table write only.
++statement ok
++DROP STAGE IF EXISTS lineage_history_txn_mixed_stage
++
++statement ok
++CREATE STAGE lineage_history_txn_mixed_stage
++
++statement ok
++BEGIN
++
++statement ok
++INSERT INTO lineage_history_txn.mixed_dst SELECT a FROM lineage_history_txn.src
++
++statement ok
++COPY INTO @lineage_history_txn_mixed_stage FROM (SELECT a FROM lineage_history_txn.src)
++FILE_FORMAT = (TYPE = CSV)
++
++statement ok
++ROLLBACK
++
++# An Iceberg write commits in its own catalog at once. The catalog is this suite's own, so its
++# lifetime does not depend on the other suites.
++statement ok
++DROP CATALOG IF EXISTS lineage_history_txn_catalog
++
++statement ok
++CREATE CATALOG lineage_history_txn_catalog
++TYPE = ICEBERG
++CONNECTION = (
++    TYPE = 'rest'
++    ADDRESS = 'http://127.0.0.1:8181'
++    WAREHOUSE = 's3://iceberg-tpch/'
++    "s3.region" = 'us-east-1'
++    "s3.endpoint" = 'http://127.0.0.1:9002'
++    "s3.access-key-id" = 'admin'
++    "s3.secret-access-key" = 'password'
++)
++
++statement ok
++USE CATALOG lineage_history_txn_catalog
++
++statement ok
++DROP DATABASE IF EXISTS lineage_txn_db
++
++statement ok
++CREATE DATABASE lineage_txn_db
++
++statement ok
++CREATE TABLE lineage_txn_db.txn_dst(x INT)
++
++statement ok
++USE CATALOG default
++
++statement ok
++BEGIN
++
++statement ok
++INSERT INTO lineage_hist
 ```
 
 ---
 
-### Incident Patch 2: `365e2810` (2026-12-02)
-**Commit Message**: fix(query): avoid dropping final exchange blocks on close race (#21288)
+### Incident Patch 2: `ea4e2c0c` (2026-12-03)
+**Commit Message**: fix(mysql): handle Connector/J session variable probes (#21200)
 
-**File**: `src/query/service/src/servers/flight/v1/exchange/broadcast_recv_transform.rs` (modified, +163/-4)
+* fix(mysql): handle Connector/J session variable probes
+
+* fix(mysql): keep Connector/J matching prefix-based
+
+**File**: `src/query/service/src/servers/mysql/mysql_federated.rs` (modified, +1/-1)
 ```diff
-@@ -44,6 +44,9 @@ pub struct ExchangeRecvTransform {
-     id: NodeIndex,
-     tasks: SyncTaskSet,
-     receiver: Arc<ExchangeQueueReceiver>,
-+    /// Set only after `recv_block()` returns `Ok(None)`, avoiding any race between
-+    /// checking empty and closed on the underlying channel.
-+    receiver_finished: bool,
-     handle: Option<SyncTaskHandle<'static, Result<Option<DataBlock>>>>,
-     coalescer: BlockCoalescer,
- }
-@@ -59,6 +62,7 @@ impl ExchangeRecvTransform {
-         let output = OutputPort::create();
-         let processor = ProcessorPtr::create(Box::new(Self {
-             receiver,
-+            receiver_finished: false,
-             input: input.clone(),
-             output: output.clone(),
-             tasks: SyncTaskSet::new(worker_id, waker),
-@@ -85,6 +89,7 @@ impl Processor for ExchangeRecvTransform {
-         if self.output.is_finished() {
-             self.input.finish();
-             self.receiver.close();
-+            self.receiver_finished = true;
- 
-             return Ok(Event::Finished);
-         }
-@@ -99,21 +104,24 @@ impl Processor for ExchangeRecvTransform {
-                 return Ok(Event::NeedConsume);
-             }
- 
--            if self.handle.is_none() && !self.receiver.is_closed() {
-+            if self.handle.is_none() && !self.receiver_finished {
-                 let receiver = self.receiver.clone();
-                 let recv_fut = Box::pin(async move { receiver.recv_block().await });
-                 self.handle = Some(self.tasks.spawn(self.id, recv_fut));
-             }
- 
-             if let Some(mut handle) = self.handle.take() {
-                 match handle.poll(matches!(cause, EventCause::Other)) {
--                    Poll::Ready(Ok(None)) => {}
-+                    Poll::Ready(Ok(None)) => {
-+                        self.receiver_finished = true;
-+                    }
-                     Poll::Ready(Ok(Some(data_block))) => {
-                         self.coalescer.push(data_block)?;
-                         continue;
-                     }
-                     Poll::Ready(Err(cause)) => {
-                         self.receiver.close();
-+                        self.receiver_finished = true;
-                         return Err(cause);
-                     }
-                     Poll::Pending => {
-@@ -128,7 +136,7 @@ impl Processor for ExchangeRecvTransform {
-                 continue;
-             }
- 
--            if self.input.is_finished() && self.handle.is_none() {
-+            if self.input.is_finished() && self.receiver_finished {
-                 if self.coalescer.flush()? {
-                     continue;
-                 }
-@@ -146,8 +154,9 @@ impl Processor for ExchangeRecvTransform {
-     fn details_status(&self) -> Option<String> {
-         let (coalescing_rows, coalescing_bytes) = self.coalescer.buffered();
-         Some(format!(
--            "handle_pending={}, coalescing_rows={}, coalescing_bytes={}",
-+            "handle_pending={}, receiver_finished={}, coalescing_rows={}, coalescing_bytes={}",
-             self.handle.is_some(),
-+            self.receiver_finished,
-             coalescing_rows,
-             coalescing_bytes,
-         ))
-@@ -157,3 +166,153 @@ impl Processor for ExchangeRecvTransform {
-         self.id = id;
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::sync::Barrier;
-+
-+    use databend_common_base::runtime::Thread;
-+    use databend_common_expression::DataSchema;
-+    use databend_common_expression::FromData;
-+    use databend_common_expression::types::UInt64Type;
-+    use databend_common_pipeline::core::WakeCallback;
-+    use databend_common_pipeline::core::port::connect;
-+    use petgraph::stable_graph::NodeIndex;
-+
-+    use super::*;
-+    use crate::servers::flight::v1::network::inbound::ExchangeReceiveChannels;
-+    use crate::servers::flight::v1::network::outbound::BlockSender;
-+    use crate::servers::flight::v1::network::outbound::create_local_block_senders;
-+
-+    struct ThreadWake(std::thread::Thread);
-+
-+    impl WakeCallback for ThreadWake {
-+        fn wake(&self, _id: NodeIndex, _worker_id: usize) -> Result<()> {
-+            self.0.unpark();
-+            Ok(())
-+        }
-+    }
-+
-+    fn block_of(value: u64) -> DataBlock {
-+        DataBlock::new_from_columns(vec![UInt64Type::from_data(vec![value])])
-+    }
-+
-+    fn drain_transform(item: &PipeItem, downstream: &Arc<InputPort>) -> Result<usize> {
-+        let mut total_rows = 0;
-+        let mut cause = EventCause::Other;
-+        loop {
-+            downstream.set_need_data();
-+            // SAFETY: ports are connected and this test drives the processor exclusively.
-+            match unsafe { item.processor.event(cause)? } {
-+                Event::NeedConsume => {
-+                    assert!(downstream.has_data());
-+                    let block = downstream.pull_data().unwrap()?;
-+                    total_rows += block.num_rows();
-+                    cause = EventCause::Output(0);
-+                }
-+                Event::NeedData => {
-+            
+@@ -203,7 +203,7 @@ impl MySQLFederated {
+                         MySQLFederated::select_variable_data_block,
+                     ),
+                     (
+-                        Regex::new("(?i)^(/\\* mysql-connector-java(.*))").unwrap(),
++                        Regex::new(r"(?i)^/\* mysql-connector-j").unwrap(),
+                         MySQLFederated::select_variable_data_block,
+                     ),
+                 ]
 ```
 
-**File**: `src/query/service/src/servers/flight/v1/exchange/hash_send_source.rs` (modified, +89/-7)
+**File**: `src/query/service/tests/it/servers/mysql/mysql_federated.rs` (modified, +31/-0)
 ```diff
-@@ -78,7 +78,7 @@ impl Processor for HashSendSource {
-             return Ok(Event::NeedConsume);
-         }
+@@ -15,6 +15,37 @@
+ use databend_common_expression::block_debug::assert_blocks_eq;
+ use databend_query::servers::MySQLFederated;
  
--        if self.handle.is_none() && !self.receiver.is_closed() {
-+        if self.handle.is_none() {
-             let receiver = self.receiver.clone();
-             let recv_fut = Box::pin(async move { receiver.recv_block().await });
-             self.handle = Some(self.tasks.spawn(self.id, recv_fut));
-@@ -88,6 +88,7 @@ impl Processor for HashSendSource {
-             match handle.poll(matches!(cause, EventCause::Other)) {
-                 Poll::Ready(Ok(None)) => {
-                     self.output.finish();
-+                    self.receiver.close();
-                     return Ok(Event::Finished);
-                 }
-                 Poll::Ready(Ok(Some(data_block))) => {
-@@ -104,16 +105,97 @@ impl Processor for HashSendSource {
-             };
-         }
- 
--        if self.handle.is_none() {
--            self.output.finish();
--            self.receiver.close();
--            return Ok(Event::Finished);
--        }
--
-         Ok(Event::NeedData)
-     }
- 
-     fn set_id(&mut self, id: NodeIndex) {
-         self.id = id;
-     }
- }
++#[test]
++fn test_mysql_connector_j_session_variables() {
++    let federated = MySQLFederated::create();
++    let query = concat!(
++        "/* mysql-connector-j-9.7.0 (Revision: 0aade1f13bcc98faf7dda5c02e782481eb291f62) */",
++        "SELECT @@session.auto_increment_increment AS auto_increment_increment, ",
++        "@@character_set_client AS character_set_client, ",
++        "@@max_allowed_packet AS max_allowed_packet",
++    );
++    let (schema, block) = federated
++        .check(query)
++        .expect("Connector/J session variable probe should use the federated response");
 +
-+#[cfg(test)]
-+mod tests {
-+    use std::sync::Barrier;
-+
-+    use databend_common_base::runtime::Thread;
-+    use databend_common_expression::DataSchema;
-+    use databend_common_expression::FromData;
-+    use databend_common_expression::types::UInt64Type;
-+    use databend_common_pipeline::core::InputPort;
-+    use databend_common_pipeline::core::WakeCallback;
-+    use databend_common_pipeline::core::port::connect;
-+    use petgraph::stable_graph::NodeIndex;
-+
-+    use super::*;
-+    use crate::servers::flight::v1::network::inbound::ExchangeReceiveChannels;
-+    use crate::servers::flight::v1::network::outbound::BlockSender;
-+    use crate::servers::flight::v1::network::outbound::create_local_block_senders;
-+
-+    struct ThreadWake(std::thread::Thread);
-+
-+    impl WakeCallback for ThreadWake {
-+        fn wake(&self, _id: NodeIndex, _worker_id: usize) -> Result<()> {
-+            self.0.unpark();
-+            Ok(())
-+        }
-+    }
-+
-+    fn block_of(value: u64) -> DataBlock {
-+        DataBlock::new_from_columns(vec![UInt64Type::from_data(vec![value])])
-+    }
-+
-+    #[test]
-+    fn test_hash_send_source_concurrent_send_and_close_drops_no_blocks() -> Result<()> {
-+        let schema = Arc::new(DataSchema::empty());
-+        for iter in 0..500u64 {
-+            let channels = ExchangeReceiveChannels::new(1);
-+            let senders = create_local_block_senders(&channels);
-+            let receiver = ExchangeQueueReceiver::create(&schema, channels.receivers[0].clone());
-+            drop(channels);
-+
-+            let waker = ExecutorWaker::create();
-+            waker.bind(Arc::new(ThreadWake(std::thread::current())));
-+            let item = HashSendSource::create_item(0, receiver, waker);
-+            let downstream = InputPort::create();
-+            // SAFETY: ports are connected before driving the processor.
-+            unsafe {
-+                connect(&downstream, &item.outputs_port[0]);
-+            }
-+
-+            let barrier = Arc::new(Barrier::new(2));
-+            let producer_barrier = barrier.clone();
-+            let producer = Thread::spawn(move || {
-+                producer_barrier.wait();
-+                futures::executor::block_on(async {
-+                    senders[0].send_block(block_of(iter)).await.unwrap();
-+                    senders[0].send_block(block_of(iter + 1)).await.unwrap();
-+                });
-+                drop(senders);
-+            });
-+
-+            barrier.wait();
-+            let mut total_rows = 0;
-+            let mut cause = EventCause::Other;
-+            loop {
-+                downstream.set_need_data();
-+                // SAFETY: ports are connected and this test drives the processor exclusively.
-+                match unsafe { item.processor.event(cause)? } {
-+                    Event::NeedConsume => {
-+                        assert!(downstream.has_data());
-+                        total_rows += downstream.pull_data().unwrap()?.num_rows();
-+                        cause = EventCause::Output(0);
-+                    }
-+                    Event::NeedData => {
-+                        std::thread::park();
-+                        cause = EventCause::Other;
-+                    }
-+                    Event::Finished => break,
-+                    other => panic!("unexpected HashSendSource event: {other:?}"),
-+                }
-+            }
-+            producer.join().unwrap();
-+            assert_eq!(total_rows, 2, "dropped block on iteration {iter}");
-+        }
-+        Ok(())
-+    }
++    let names: Vec<_> = schema.fields().iter().map(|f| f.name().as_str()).collect();
++    assert_eq!(names, [
++        "auto_increment_increment",
++        "character_set_client",
++        "max_allowed_packet",
++    ]);
++    assert_blocks_eq(
++        vec![
++            "+----------+----------+-------------+",
++            "| Column 0 | Column 1 | Column 2    |",
++            "+----------+----------+-------------+",
++            "| '0'      | '0'      | '134217728' |",
++            "+----------+----------+-------------+",
++        ],
++        &[block],
++    );
 +}
-```
-
-**File**: `src/query/service/src/servers/flight/v1/network/inbound/exchange_queue.rs` (modified, +0/-7)
-```diff
-@@ -149,11 +149,6 @@ impl ExchangeQueueReceiver {
-         close_queue(&self.receiver);
-     }
- 
--    /// Whether no queued blocks remain and no more can arrive.
--    pub fn is_closed(&self) -> bool {
--        self.receiver.is_empty() && self.receiver.is_closed()
--    }
--
-     /// Wait for the next block, returning `None` after the queue is drained and closed.
-     pub async fn recv_block(&self) -> Result<Option<DataBlock>, ErrorCode> {
-         match self.receiver.recv().await {
-@@ -280,7 +275,6 @@ mod tests {
-             senders[0].send_block(DataBlock::empty()).await.unwrap();
-             drop(senders);
- 
--            assert!(!receiver.is_closed());
-             assert!(
-                 receiver
-                     .recv_block()
-@@ -289,7 +283,6 @@ mod tests {
-                     .unwrap()
-                     .is_some()
-             );
--            assert!(receiver.is_closed());
-             assert!(
-                 receiver
-                     .recv_block()
++
+ #[test]
+ fn test_mysql_federated() -> anyhow::Result<()> {
+     let federated = MySQLFederated::create();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #21302** (2026-12-03): ci: separate read-only PR checks from labeling (@bohutang)
 - **PR #21288** (2026-12-02): fix(query): avoid dropping final exchange blocks on close race (@dqhl76)
 - **PR #21287** (2026-12-02): refactor(query): feed lazy prune segments synchronously (@dqhl76)
+- **PR #21286** (2026-12-02): fix(query): publish lineage of transaction writes only on commit (@youngsofun)
 - **PR #21284** (closed): chore(deps): bump cookie from 0.18.1 to 0.18.3 in /benchmark (@dependabot[bot])
 - **PR #21283** (closed): chore(deps): bump cookie from 0.18.1 to 0.18.3 (@dependabot[bot])
-- **PR #21279** (2026-12-01): refactor(query): avoid redundant expression tree copies (@KKould)
-- **PR #21278** (2026-12-02): feat(query): capture lineage for nested statements and table clones (@youngsofun)
 
 ---
 
@@ -2107,47 +1863,47 @@ to_date(ts, 'Asia/Shanghai'). CAST(ts AS DATE) and date_trunc(unit,
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): pin partition keys to the session time zone
+## X. query): publish lineage of transaction writes only on commit
 
 **RULE**:
-When implementing operations in `src/query/expression/src/cast_plan.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/service/src/interpreters/common/lineage_log.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `745305c0`: query): pin partition keys to the session time zone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a34a9cc`: query): publish lineage of transaction writes only on commit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/expression/src/cast_plan.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/service/src/interpreters/common/lineage_log.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Whether partition keys can use this cast across sessions. Keep composite
-    /// conversions conservative until their context independence is established.
-    pub(crate) fn is_context_independent(&self, registry: &FunctionRegistry) -> bool {
-        match &self.step {
-            // A NULL cast does not read the function context.
-            CastStep::Identity | CastStep::Null => true,
-            CastStep::Function { call, value_call } => {
-                !registry.is_context_dependent(&call.id)
-                    && !registry.is_context_dependent(&value_call.id)
-            }
-            CastStep::Nullable(inner)
-            | CastStep::FromNullable(inner)
-            | CastStep::ToNullable(inner) => inner.is_context_independent(registry),
-            CastStep::Chain(steps) => steps
-                .iter()
-                .all(|step| step.is_context_independent(registry)),
-            _ => false,
-        }
-    }
-
+use databend_storages_common_table_meta::table_id_ranges::is_temp_table_id;
+use crate::sessions::TableContextSession;
+        let txn_mgr = ctx.txn_mgr();
+        let mut txn_mgr = txn_mgr.lock();
+        let mut deferred = Vec::new();
+        let mut published = Vec::new();
+            // A write to a table of the default catalog reaches the table only when the session
+            // transaction commits, so keep its lineage, with this statement's process, until then;
+            // a rollback discards it. This holds for a write that changes nothing as well. Other
+            // targets, e.g. a stage or an external catalog table, are written independently of
+            // the session transaction and keep their lineage.
+            let in_txn = txn_mgr.is_active() && commits_with_session_txn(&edge.target);
+                Ok(json) if in_txn => deferred.push(json),
+                Ok(json) => published.push(json),
+        txn_mgr.defer_lineage_logs(deferred);
+        drop(txn_mgr);
+        publish_lineage_logs(published);
+/// Whether a write to `target` in an active transaction commits with it. Every table write of the
+/// default catalog goes through the session catalog, which buff
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                Ok(json) => info!(target: LINEAGE_LOG_TARGET, "{}", json),
+            if is_ignored_system_source(&lineage_source.relation) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `745305c0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a34a9cc` are properly handled with clean fallback behavior.

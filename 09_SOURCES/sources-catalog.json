@@ -3333,10 +3333,10 @@
     "repository": "kumahq/kuma",
     "platform": "github",
     "sourceUrl": "https://github.com/kumahq/kuma",
-    "sourceVersion": "ccd3434b",
+    "sourceVersion": "a4854073",
     "license": "Apache-2.0",
-    "contentHash": "4088df458d4554db17365b7ba943ff7efcd2641b4dc2abdc6f9a733cdb200cd4",
-    "lastHarvestedAt": "2026-12-01T03:03:05.677Z",
+    "contentHash": "0a4364b86d69297aa616c8be0a9da93fcca0005a57c650be273eb58c807b7f03",
+    "lastHarvestedAt": "2026-12-03T07:27:02.658Z",
     "learningId": "learn-github-kumahq-kuma"
   },
   "cilium-cilium": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "745305c0",
+    "sourceVersion": "37dee804",
     "license": "Apache-2.0",
-    "contentHash": "66c85d1845ea129c6289349f24bf38943409991e6837f439d5a979f50411e9f1",
-    "lastHarvestedAt": "2026-12-02T11:19:18.304Z",
+    "contentHash": "79640b3cd15476133955e78a21ca0336902424528c730c5ec89f8f840694b1eb",
+    "lastHarvestedAt": "2026-12-03T07:27:07.980Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -9763,10 +9763,10 @@
     "repository": "mikelikesdesign/SwiftUI-experiments",
     "platform": "github",
     "sourceUrl": "https://github.com/mikelikesdesign/SwiftUI-experiments",
-    "sourceVersion": "6effebb7",
+    "sourceVersion": "3af0984d",
     "license": "MIT",
-    "contentHash": "be6ddd5ab7a5433e72da62dc776f11964902f435abe312d1f0a88d473cda5616",
-    "lastHarvestedAt": "2026-11-28T11:47:38.339Z",
+    "contentHash": "48145aa87b0067c67220570258a229a8de8af26ed857336c5d02800e86594af0",
+    "lastHarvestedAt": "2026-12-03T07:26:59.663Z",
     "learningId": "learn-github-mikelikesdesign-swiftui-experiments"
   },
   "jsonld-java-jsonld-java": {
@@ -9923,10 +9923,10 @@
     "repository": "scrapinghub/dateparser",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapinghub/dateparser",
-    "sourceVersion": "ce8c4390",
+    "sourceVersion": "6fddb15f",
     "license": "BSD-3-Clause",
-    "contentHash": "15027ec342508d5739229361153c379c1484ecd48a59e2dca2ce9c26d4b984b6",
-    "lastHarvestedAt": "2026-11-20T22:57:17.502Z",
+    "contentHash": "52973b9f6f080faa69cb4fcf4958171ea136f84c0de980885b7b676be3d4bc5b",
+    "lastHarvestedAt": "2026-12-03T07:26:57.710Z",
     "learningId": "learn-github-scrapinghub-dateparser"
   },
   "google-closure-compiler": {

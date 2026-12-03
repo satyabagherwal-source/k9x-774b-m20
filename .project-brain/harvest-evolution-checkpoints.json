@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T07:16:23.518Z",
+  "last_updated": "2026-12-03T07:27:17.522Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T04:54:20.853Z",
@@ -718,7 +718,7 @@
       "staged_for_review": 1
     },
     "kumahq-kuma-learnings.md": {
-      "processed_at": "2026-12-01T03:03:41.627Z",
+      "processed_at": "2026-12-03T07:27:15.129Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3233,7 +3233,7 @@
       "staged_for_review": 1
     },
     "scrapinghub-dateparser-learnings.md": {
-      "processed_at": "2026-11-20T22:57:29.581Z",
+      "processed_at": "2026-12-03T07:27:12.056Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4068,7 +4068,7 @@
       "staged_for_review": 1
     },
     "mikelikesdesign-swiftui-experiments-learnings.md": {
-      "processed_at": "2026-11-28T11:47:44.666Z",
+      "processed_at": "2026-12-03T07:27:13.777Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4293,7 +4293,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7197,
+  "total_dossiers_evaluated": 7200,
   "total_canonical_promoted": 689,
-  "total_staged_for_review": 5432
+  "total_staged_for_review": 5435
 }

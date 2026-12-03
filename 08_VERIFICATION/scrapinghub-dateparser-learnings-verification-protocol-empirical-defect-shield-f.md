@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-20T22:57:29.732Z",
+  "timestamp": "2026-12-03T07:27:12.650Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-scrapinghub-dateparser-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [scrapinghub-dateparser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-20T22:57:29.732Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T07:27:12.650Z`  
 > **Learning ID**: `LEARN-EVO-scrapinghub-dateparser-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md`  
 > **Source**: github ([https://github.com/scrapinghub/dateparser](https://github.com/scrapinghub/dateparser))  
-> **Source Version**: `ce8c4390`  
+> **Source Version**: `6fddb15f`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-20T22:57:16.574Z  
+> **Timestamp**: 2026-12-03T07:26:55.991Z  
 > **Learning ID**: `learn-github-scrapinghub-dateparser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapinghub/dateparser](https://github.com/scrapinghub/dateparser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T22:57:16.569Z  
+> **Harvest Timestamp**: 2026-12-03T07:26:55.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: python parser for human readable dates
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 2867 stars
+- **Stars / Engagement**: 2866 stars
 
 ---
 
@@ -75,7 +75,7 @@ import warnings
 from collections import OrderedDict
 from collections.abc import Callable, Mapping
 from datetime import MINYEAR, datetime, timedelta, tzinfo
-from datetime import timezone as dt_timezone
+from datetime import UTC as dt_UTC
 from typing import TYPE_CHECKING, Any, Literal, TypeVar
 
 import regex as re
@@ -259,7 +259,7 @@ def _now(settings: "Settings", tz: tzinfo | None = None) -> datetime:
         return datetime.now(tz).replace(tzinfo=None)
     if "local" in settings.TIMEZONE.lower():
         return datetime.now()
-    utc_now = datetime.now(dt_timezone.utc)
+    utc_now = datetime.now(dt_UTC)
     return apply_timezone(utc_now, settings.TIMEZONE).replace(tzinfo=None)
 
 
@@ -373,6 +373,7 @@ def registry(cls: type[_T]) -> type[_T]:
         return staticmethod(constructor)
 
     get_key = getattr(cls, "get_key", None)
+    if not (isinst
 ```
 
 ### Core Architecture Module: `dateparser/utils/strptime.py`
@@ -827,6 +828,7 @@ from ._parts_of_day import PartOfDay as PartOfDay
 from ._parts_of_day import PartsOfDay as PartsOfDay
 from .conf import Settings, apply_settings
 from .date import DateDataParser as DateDataParser
+from .freshness_date_parser import RelativeDelta as RelativeDelta
 
 _default_parser = DateDataParser()
 
@@ -921,7 +923,7 @@ from enum import Enum
 import regex as re
 
 
-class PartOfDay(str, Enum):
+class PartOfDay(str, Enum):  # noqa: UP042
     """Part of the day that a date string refers to, e.g. ``"tonight"``.
 
     See :attr:`DateData.part_of_day <dateparser.date.DateData.part_of_day>`.
@@ -1212,7 +1214,7 @@ class non_gregorian_parser(_parser):
 ```
 import re
 import unicodedata
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from convertdate import french_republican
@@ -1283,9 +1285,7 @@ class _french_republican_parser:
         year = int(match["year"]) if match["year"] else _roman_to_int(match["roman"])
         if not year:
             raise ValueError(datestring)
-        now = settings.RELATIVE_BASE or datetime.now(tz=timezone.utc).replace(
-            tzinfo=None
-        )
+        now = settings.RELATIVE_BASE or datetime.now(tz=UTC).replace(tzinfo=None)
         _, now_month, now_day = french_republican.from_gregorian(
             now.year, now.month, now.day
         )
@@ -1333,11 +1333,11 @@ class HijriCalendar(CalendarBase):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1587** (2026-11-20): **Fix search_dates losing the date after a symbol-wrapped number**
-  *Symptoms*: Fix `search_dates` losing the date after a symbol-wrapped number  `translate_search` keeps any token containing a digit, so the chunk for "Paid $20 on January 5, 2024" becomes "$20 january 5, 2024". That chunk does not parse as a whole, and `split_off_leading_number()` only split the leading number off when it was purely digits, so "$20" (and "50%", "20$", …) never got split off and the date after it was lost — or misparsed, e.g. "50% on January 5" as the year 2050:  ```python search_dates("Paid $20 on January 5, 2024", languages=["en"], settings=s) # before: [('2024', datetime(2024, 6, 15, 0, 0))] # after:  [('on January 5, 2024', datetime(2024, 1, 5, 0, 0))] search_dates("Paid $20 on Jan 5", languages=["en"], settings=s) # before: [('$20', datetime(2024, 6, 20, 0, 0)), ('Jan', datetime(2024, 1, 15, 0, 0))] # after:  [('on Jan 5', datetime(2024, 1, 5, 0, 0))] ```  The fix strips leading/trailing non-alphanumeric characters from the leading token before the digit check in `split_off_leading_number()`, and splits off the stripped number, so the rest of the chunk can still be found. The stripped number itself is only kept when it parses as a date on its own, and tokens with internal non-digits (e.g. the decimals of "-58.5") are unaffected.  Adds regression tests for "$20", "50%" and "20$" in `tests/test_search.py` (`tests/test_search.py`: 481 passed).  Fixes #1582. 
+- **Issue #1619** (2026-12-01): **fix: resolve AmbiguousTimeError when comparing time-only dates during DST fall-back**
+  *Symptoms*: Fixes #1617.  ### Problem  In `_parser._correct_for_time_frame`, parsing a time-only string (e.g. `"1:30am"`) with `RELATIVE_BASE` set calls `tz.utcoffset(dateobj.replace(tzinfo=None))`. When `tz` is a `pytz` DST timezone and the wall time falls inside a repeated daylight-saving fall-back hour (such as `2020-11-01 01:30` in `America/Los_Angeles` or `2020-10-25 02:30` in `Europe/Berlin`), `pytz`'s `DstTzInfo.utcoffset()` calls `localize(dt, is_dst=None)` and raises an uncaught `pytz.AmbiguousTimeError`.  ### Change  - In `dateparser/parser.py`, catch `pytz.AmbiguousTimeError` around `tz.utcoffset(naive_dateobj)` and fall back to `tz.utcoffset(naive_dateobj, is_dst=False)` (standard time), matching `localize_timezone()`'s default `tz.localize(dt)` behavior rather than dropping the offset to UTC (`timedelta(0)`), which would invert past/future comparisons near the transition. - Added parameterized regression tests in `tests/test_date_parser.py` covering both negative-offset (`America/Los_Angeles`) and positive-offset (`Europe/Berlin`) repeated DST hours with `PREFER_DATES_FROM` set to `"past"` and `"future"`.  ### Verification  - Confirmed the new tests fail with `pytz.AmbiguousTimeError` on `master` before the fix. - `pytest -q tests/test_date_parser.py tests/test_parser.py`: 1020 passed, 3 xfailed, 450 subtests passed. - `ruff check`, `ruff format --check`, and `mypy`: clean.
 
-- **Issue #1586** (2026-11-19): **Find dates after a number wrapped in symbols in search_dates**
-  *Symptoms*: ## Summary  Fixes #1582.  When a sentence contains a number with a symbol in front of it (or after it), `search_dates` stopped finding the date that follows:  ```python search_dates("Paid 20 on January 5, 2024", languages=["en"], settings=s) # [('on January 5, 2024', datetime(2024, 1, 5, 0, 0))] search_dates("Paid $20 on January 5, 2024", languages=["en"], settings=s) # [('2024', datetime(2024, 6, 15, 0, 0))]          <- date lost search_dates("Paid $20 on Jan 5", languages=["en"], settings=s) # [('$20', datetime(2024, 6, 20)), ('Jan', datetime(2024, 1, 15))]  <- mangled ```  As analysed in the issue: `translate_search` keeps any token containing a digit, so the chunk becomes `"$20 january 5, 2024"`, and `_ExactLanguageSearch.split_off_leading_number` — the step that would split the leading number off — only did so when `number.isdigit()`, which `"$20"` fails.  ## Change  One spot, in `split_off_leading_number` (`dateparser/search/search.py`): strip leading/trailing non-word characters from the token before the digit check, so `$20`, `20$`, `50%`, `€20`, `#20` etc. count as leading numbers just like a bare `20`. The split itself still uses the full original token, and all other conditions (token equality with the original text, the remainder must parse as a date) are unchanged.  After the fix:  ```python search_dates("Paid $20 on January 5, 2024", languages=["en"], settings=s) # contains ('on January 5, 2024', datetime(2024, 1, 5, 0, 0)) search_dates("Paid $20 on Jan 5", lang
+- **Issue #1618** (2026-12-01): **Do not raise AmbiguousTimeError for a time in the repeated DST hour**
+  *Symptoms*: Fixes #1617  With a timezone-aware `RELATIVE_BASE`, `_correct_for_time_frame` looks up the UTC offset of a time-only date with `tz.utcoffset()` on its naive wall time. For a time in the hour a DST change repeats, pytz raises `AmbiguousTimeError`, and `parse()` let it through: with `TIMEZONE="America/Los_Angeles"`, `PREFER_DATES_FROM="past"` and a base of 2020-11-01 12:00, `"0:30am"` and `"2:30am"` parsed but `"1:30am"` raised.  The lookup now uses the second occurrence (standard time) of such a time, which is what pytz's `localize()` gives by default and how dateparser localizes elsewhere. Catching the error and keeping the default offset of 0, as for `NonExistentTimeError` next to it, would compare against the wrong instant by the zone's whole offset.  Tests: `test_time_only_in_repeated_dst_hour_with_timezone_aware_relative_base` parses `"1:30am"` on 2021-11-07 (Los Angeles repeats 1:00–2:00) with `past` and `future`, including a base inside the repeated hour; three of its four cases raise `AmbiguousTimeError` on master. `pytest` (25770 passed), ruff check/format and `mypy` (tox's pinned 2.3.1) pass.  - [x] I have read the [contributing guide](https://dateparser.readthedocs.io/en/latest/contributing.html) and [set up pre-commit](https://pre-commit.com/#quick-start). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1354,293 +1354,133 @@ class HijriCalendar(CalendarBase):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d294e2ad` (2026-11-18)
-**Commit Message**: Fix OverflowError localizing dates at the year 1 and 9999 edges (#1516)
+### Incident Patch 1: `7149351f` (2026-12-01)
+**Commit Message**: Document that STRICT_PARSING and REQUIRE_PARTS only affect absolute parsers (#1542)
 
-**File**: `dateparser/utils/__init__.py` (modified, +9/-2)
-```diff
-@@ -8,7 +8,7 @@
- import warnings
- from collections import OrderedDict
- from collections.abc import Callable, Mapping
--from datetime import datetime, tzinfo
-+from datetime import MINYEAR, datetime, timedelta, tzinfo
- from datetime import timezone as dt_timezone
- from typing import TYPE_CHECKING, Any, Literal, TypeVar
- 
-@@ -138,7 +138,14 @@ def localize_timezone(date_time: datetime, tz_string: str) -> datetime:
-     tz = get_timezone_from_tz_string(tz_string)
- 
-     if hasattr(tz, "localize"):
--        date_time = tz.localize(date_time)
-+        try:
-+            date_time = tz.localize(date_time)
-+        except OverflowError:
-+            # pytz computes the UTC equivalent, which can fall outside the
-+            # supported year range near its edges. The offset of a date 1
-+            # day closer to the middle of the range is the same.
-+            shift = timedelta(days=1 if date_time.year == MINYEAR else -1)
-+            date_time = tz.localize(date_time + shift) - shift
-     else:
-         date_time = date_time.replace(tzinfo=tz)
- 
-```
+* Document that STRICT_PARSING and REQUIRE_PARTS only affect absolute parsers (#828)
 
-**File**: `tests/test_utils.py` (modified, +16/-0)
+Relative dates such as "90 days" are always resolved to a complete date,
+so these settings do not discard them. Document it, along with the
+PARSERS=['absolute-time'] workaround, and add tests covering it.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* Address review: scope STRICT_PARSING/REQUIRE_PARTS note, drop test
+
+- State only which parsers the settings apply to (absolute-time,
+  no-spaces-time) instead of enumerating exceptions, since
+  negative-timestamp and custom-formats ignore these settings too.
+- Point to the PARSERS setting's own filtering example instead of
+  suggesting PARSERS=['absolute-time'], which also disables
+  custom-formats and timestamps.
+- Move the note after the REQUIRE_PARTS examples, since it covers
+  both settings.
+- Drop the unneeded doctest +SKIP marker and the search_dates
+  sentence (settings always apply to it).
+- Drop the added test, since it locks in behavior that may change.
+
+Co-Authored-By: Claude Sonnet 5 <[REDACTED_EMAIL]>
+
+* Drop inaccurate rationale from STRICT_PA
+
+**File**: `docs/settings.rst` (modified, +4/-0)
 ```diff
-@@ -320,3 +320,19 @@ def test_generate_time_span_without_base_date_or_settings_deprecated() -> None:
-             datetime(2020, 1, 1),
-             datetime(2020, 1, 31),
-         )
+@@ -197,6 +197,10 @@ For example, assuming current date is `June 16, 2019`:
+     >>> parse('March 12, 2012', settings={'REQUIRE_PARTS': ['day', 'month', 'year']})
+     datetime.datetime(2012, 3, 12, 0, 0)
+ 
++.. note:: ``STRICT_PARSING`` and ``REQUIRE_PARTS`` only apply to dates handled by the
++   ``absolute-time`` and ``no-spaces-time`` parsers. To only accept dates handled by
++   those parsers, filter the ``PARSERS`` setting as described below.
 +
-+
-+@pytest.mark.parametrize(
-+    ("date", "tz_string", "offset"),
-+    [
-+        (datetime(1, 1, 1), "Asia/Tokyo", timedelta(hours=9, minutes=19)),
-+        (datetime(9999, 12, 31, 23), "America/New_York", timedelta(hours=-5)),
-+        (datetime(9999, 12, 31, 23), "Australia/Sydney", timedelta(hours=11)),
-+    ],
-+)
-+def test_localize_timezone_range_edges(
-+    date: datetime, tz_string: str, offset: timedelta
-+) -> None:
-+    tzaware_dt = localize_timezone(date, tz_string)
-+    assert tzaware_dt.replace(tzinfo=None) == date
-+    assert tzaware_dt.utcoffset() == offset
+ ``IGNORE_SURROUNDING_TEXT``: defaults to ``False``. By default, the whole input string
+ must be a date, so a date wrapped in surrounding text is not parsed. When this setting
+ is enabled and the whole string could not be parsed as a date, dateparser retries
 ```
 
 ---
 
-### Incident Patch 2: `f549799c` (2026-11-18)
-**Commit Message**: Fix parsing ISO 8601 dates with hour precision (#1576)
+### Incident Patch 2: `5d9c1a7f` (2026-12-01)
+**Commit Message**: Fix parser._settings leaking across unrelated items in search_dates (#1384)
 
-* Fix parsing ISO 8601 dates with hour precision
+* Fix parser._settings leaking across unrelated items in search_dates
 
-Normalize complete extended ISO dates with an hour-only time before parsing. Preserve timezone handling and leave other numeric input unchanged. Add parsing, timezone-settings, and normalization regression coverage.\n\nResolves #914.
+DateSearchWithDetection.search_parse reuses a single DateDataParser
+instance across every substring in the text, and every candidate split
+explored when a substring fails to parse whole. parse_item mutated
+parser._settings to add RELATIVE_BASE when chaining a date off a
+previous one, but that mutation persisted on the shared parser object
+for every subsequent, unrelated item and candidate split, since
+nothing reset it back.
 
-* Drop specific ISO hour example from README key features
+This was mostly invisible because split-recursion started each
+candidate from an empty chain, so relative-base chaining silently
+depended on whatever RELATIVE_BASE happened to be left over from
+processing a prior item, rather than genuinely finding the relevant
+preceding date. Two changes fix this at the root:
 
----------
+- parse_item now always explicitly sets parser._settings from the
+  pristine settings for every parse: with RELATIVE_BASE when chaining
+  applies, or the base settings otherwise. No mutation carries over
+  between calls.
+- The split-recursion path is seeded with the outer chain of
+  already-parsed dates (slic
 
-Co-authored-by: Lar367 <[REDACTED_EMAIL]>
-
-**File**: `dateparser/date.py` (modified, +6/-0)
+**File**: `tests/test_search.py` (modified, +37/-0)
 ```diff
-@@ -118,6 +118,10 @@ def __getattr__(name: str) -> Any:
- RE_SANITIZE_DECIMAL_COMMA = re.compile(
-     r"(?<=\d:\d{2}:\d{2}),(?=(\d{3,})(\s*[ap]\.?m\b)?)", flags=re.I
- )
-+RE_SANITIZE_ISO_HOUR = re.compile(
-+    r"^([0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]))"
-+    r"(?=Z?$|[+-][0-9]{2}:?[0-9]{2}$)"
-+)
- RE_SANITIZE_ON = re.compile(r"^.*?on:\s+(.*)")
- RE_SANITIZE_APOSTROPHE = re.compile("|".join(APOSTROPHE_LOOK_ALIKE_CHARS))
- RE_SANITIZE_DASH = re.compile("|".join(DASH_LOOK_ALIKE_CHARS))
-@@ -247,6 +251,8 @@ def sanitize_date(date_string: str) -> str:
-         r"\1.\2.\3 ", date_string
-     )  # extra '.' and 'u' interferes with parsing relative fractional dates
-     date_string = sanitize_spaces(date_string)
-+    # Expand the hour-only format emitted by GNU date --iso-8601=hours.
-+    date_string = RE_SANITIZE_ISO_HOUR.sub(r"\1:00", date_string)
-     date_string = RE_SANITIZE_PERIOD.sub("", date_string)
-     date_string = _RE_ROMAN_YEAR.sub(_roman_year_to_digits, date_string)
-     four_digits = _RE_FOUR_DIGITS.search(date_string)
-```
-
-**File**: `tests/test_date.py` (modified, +17/-0)
-```diff
-@@ -1642,6 +1642,23 @@ def test_sanitize_date_roman_numeral_years(self) -> None:
-         ):
-             self.assertEqual(date.sanitize_date(date_string), date_string)
- 
-+    @parameterized.expand(
-+        [
-+            param("2021-04-29T06+02:00", "2021-04-29T06:00+02:00"),
-+            param("2021-04-29T00Z", "2021-04-29T00:00Z"),
-+            param("2021-04-29T23", "2021-04-29T23:00"),
-+            param("2021-04-29T24+02:00", "2021-04-29T24+02:00"),
-+            param("2021-04-29T6+02:00", "2021-04-29T6+02:00"),
-+            param("2021-04-29T06:30+02:00", "2021-04-29T06:30+02:00"),
-+            param("2021-04-29T06:30:45Z", "2021-04-29T06:30:45Z"),
-+            param("2021-04-29 06", "2021-04-29 06"),
-+            param("2021-04-29T0612", "2021-04-29T0612"),
-+            param("2021-04-29T06 words", "2021-04-29T06 words"),
-+        ]
-+    )
-+    def test_sanitize_iso_hour_precision(self, date_string: str, expected: str) -> None:
-+        assert date.sanitize_date(date_string) == expected
-+
-     def test_sanitize_date_decimal_comma(self) -> None:
-         self.assertEqual(date.sanitize_date("06:38:49,946"), "06:38:49.946")
-         self.assertEqual(date.sanitize_date("06:38:49,12 June"), "06:38:49,12 June")
-```
-
-**File**: `tests/test_date_parser.py` (modified, +43/-0)
-```diff
-@@ -1097,6 +1097,49 @@ def test_last_day_of_february_moved_to_another_year(
-         self.then_date_was_parsed_by_date_parser()
-         self.then_date_obj_exactly_is(expected)
- 
-+    @parameterized.expand(
-+        [
-+            param("2021-04-29T06+02:00", datetime(2021, 4, 29, 6), 120),
-+            param("2021-04-29T06-03:30", datetime(2021, 4, 29, 6), -210),
-+            param("2021-04-29T00Z", datetime(2021, 4, 29), 0),
-+            param("2021-04-29T23+0530", datetime(2021, 4, 29, 23), 330),
-+            param("2021-04-29T06", datetime(2021, 4, 29, 6), None),
-+            param("2021-04-29T06Z", datetime(2021, 4, 29, 6), 0),
-+            param("2021-04-29T06+00:00", datetime(2021, 4, 29, 6), 0),
-+        ]
-+    )
-+    def test_iso_hour_precision(
-+        self, date_string: str, expected: datetime, offset_minutes: int | None
-+    ) -> None:
-+        if offset_minutes is not None:
-+            expected = expected.replace(
-+                tzinfo=timezone(timedelta(minutes=offset_minutes))
-+            )
-+        assert parse(date_string, languages=["en"]) == expected
-+
-+    @parameterized.expand(
-+        [
-+            param({}, datetime(2021, 4, 29, 6, tzinfo=timezone(timedelta(hours=2)))),
-+            param(
-+                {"TO_TIMEZONE": "UTC"}, datetime(2021, 4, 29, 4, tzinfo=timezone.utc)
-+            ),
-+            param({"RETURN_AS_TIMEZONE_AWARE": False}, datetime(2021, 4, 29, 6)),
-+        ]
-+    )
-+    def test_iso_hour_precision_uses_timezone_settings(
-+        self, parser_settings: dict[str, Any], expected: datetime
-+    ) -> None:
-+        for languages in [None, ["en"], ["fr"]]:
-+            with self.subTest(languages=languages):
-+                assert (
-+                    parse(
-+                        "2021-04-29T06+02:00",
-+                        languages=languages,
-+                        settings=parser_settings,
-+                    )
-+                    == expected
-+                )
-+
-     def test_date_is_parsed_when_skip_tokens_are_supplied(self) -> None:
-         self.given_parser(
-             settings={"SKIP_TOKENS": ["de"], "RELATIVE_BASE": datetime(2015, 2, 12)}
-```
-
----
-
-### Incident Patch 3: `4c42b4d1` (2026-11-18)
-**Commit Message**: Require tzlocal 3.0+ to fix local timezone offsets (#1506)
-
-**File**: `dateparser/utils/__init__.py` (modified, +1/-4)
-```diff
-@@ -209,10 +209,7 @@ def apply_timezone_from_settings(
-         if "local" not in settings.TIMEZONE.lower():
-             date_obj = apply_timezone(date_obj, settings.TIMEZONE)
-     elif "local" in settings.TIMEZONE.lower():
--        if hasattr(tz, "localize"):
--            date_obj = tz.localize(date_obj)
--        else:
--            date_obj = date_obj.replace(tzinfo=tz)
-+        date_obj = date_obj.replace(tzinfo=tz)
-     else:
-         date_obj = localize_timezone(date_obj, settings.TIMEZONE)
- 
-```
-
-**File**: `pyproject.toml` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ dependencies = [
-     "python-dateutil>=2.7.0",
-     "pytz>=2024.2",
-     "regex>=2024.9.11",
--    "tzlocal>=0.2",
-+    "tzlocal>=3.0",
- ]
- 
- [project.optional-dependencies]
-```
-
-**File**: `tests/test_utils.py` (modified, +22/-0)
-```diff
-@@ -9,6 +9,7 @@
- from parameterized import param, parameterized
- from pytz import UnknownTimeZoneError, utc
- from pytz.tzinfo import BaseTzInfo
-+from tzlocal import reload_localzone
- 
- import dateparser
- from dateparser.conf import settings
-@@ -322,6 +323,27 @@ def test_generate_time_span_without_base_date_or_settings_deprecated() -> None:
+@@ -919,6 +919,43 @@ def test_splitting_of_not_parsed(
          )
+         self.assertEqual([date[:2] for date in result], expected)
  
- 
-+@pytest.mark.parametrize(
-+    ("date_string", "offset"),
-+    [("15 January 2024 12:00", 1), ("15 June 2024 12:00", 2)],
-+)
-+def test_local_timezone_offset(
-+    date_string: str, offset: int, monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    monkeypatch.setenv("TZ", "Europe/Warsaw")
-+    reload_localzone()
-+    try:
-+        date_obj = dateparser.parse(
-+            date_string,
-+            settings={"TIMEZONE": "local", "RETURN_AS_TIMEZONE_AWARE": True},
++    def test_no_relative_base_leak_across_split_candidates(self) -> None:
++        """The first date of a text must not inherit RELATIVE_BASE left over
++        from a different, unrelated candidate split explored earlier for the
++        same substring.
++        """
++        text = "March 3, 2001, April 9 2001, May 10, June, 14 2002, July 2"
++
++        result = search_dates(text, languages=["en"])
++        self.assertEqual(
++            result,
++            [
++                ("March 3", datetime.datetime(today.year, 3, 3, 0, 0)),
++                ("2001, April", datetime.datetime(2001, 4, 3, 0, 0)),
++                ("9 2001", datetime.datetime(2001, 9, 3, 0, 0)),
++                ("May 10", datetime.datetime(2001, 5, 10, 0, 0)),
++                ("June, 14", datetime.datetime(2001, 6, 14, 0, 0)),
++                ("2002, July", datetime.datetime(2002, 7, 14, 0, 0)),
++            ],
 +        )
-+    finally:
-+        monkeypatch.undo()
-+        reload_localzone()
-+    assert date_obj is not None
-+    assert date_obj.utcoffset() == timedelta(hours=offset)
 +
++        result = search_dates(
++            text,
++            languages=["en"],
++            settings={"RELATIVE_BASE": datetime.datetime(2000, 1, 1)},
++        )
++        self.assertEqual(
++            result,
++            [
++                ("March 3", datetime.datetime(2000, 3, 3, 0, 0)),
++                ("2001, April", datetime.datetime(2001, 4, 1, 0, 0)),
++                ("9 2001", datetime.datetime(2001, 9, 1, 0, 0)),
++                ("May 10", datetime.datetime(2000, 5, 10, 0, 0)),
++                ("June, 14", datetime.datetime(2000, 6, 14, 0, 0)),
++                ("2002, July", datetime.datetime(2002, 7, 1, 0, 0)),
++            ],
++        )
 +
- @pytest.mark.parametrize(
-     ("date", "tz_string", "offset"),
-     [
-```
-
-**File**: `tox.ini` (modified, +1/-10)
-```diff
-@@ -29,15 +29,7 @@ deps =
-     python-dateutil==2.7.0
-     pytz==2024.2
-     regex==2024.9.11
--    tzlocal==0.2
--# tzlocal 0.2 contains invalid string escapes, which the pytest configuration
--# turns into an error. Installers that byte-compile, pip included, absorb that
--# warning before pytest starts, but the ones that do not turn it into an
--# import-time SyntaxError, so ignore that one message for the environments
--# pinned to it. No category: it is a DeprecationWarning up to Python 3.11 and a
--# SyntaxWarning from 3.12 on.
--set_env =
--    PYTEST_ADDOPTS = -W "ignore:invalid escape sequence"
-+    tzlocal==3.0
- 
- [testenv:min-all]
- basepython = {[testenv:min]basepython}
-@@ -47,7 +39,6 @@ deps =
-     convertdate==2.2.1
-     hijridate==2.3.0
-     langdetect==1.0.0
--set_env = {[testenv:min]set_env}
- 
- [testenv:scripts]
- deps =
+     @parameterized.expand(
+         [
+             # Arabic
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1587** (closed): Fix search_dates losing the date after a symbol-wrapped number (@tony1233200)
-- **PR #1586** (closed): Find dates after a number wrapped in symbols in search_dates (@tony1233200)
-- **PR #1585** (2026-11-17): 1.5.1 release (@serhii73)
-- **PR #1584** (closed): Parse Bengali future durations ending in পর or পরে (@shrohan2003)
-- **PR #1583** (closed): Find a date after a number with a symbol, e.g. "$20", in search_dates (@hemtilva)
-- **PR #1581** (2026-11-13): Do not raise ValueError for digits that int() does not know (@serhii73)
+- **PR #1619** (closed): fix: resolve AmbiguousTimeError when comparing time-only dates during DST fall-back (@kevincommits)
+- **PR #1618** (closed): Do not raise AmbiguousTimeError for a time in the repeated DST hour (@AnvitDevadiga)
+- **PR #1616** (2026-12-02): Bump the github-actions group with 2 updates (@dependabot[bot])
+- **PR #1615** (2026-12-01): Add the actionlint pre-commit hook and cancel superseded CI runs (@yamilmaud)
+- **PR #1612** (2026-12-01): Enable branch coverage, upload test results and use Codecov OIDC (@yamilmaud)
+- **PR #1608** (2026-12-01): Parse Bengali future durations ending in পর or পরে (@yamilmaud)
 
 ---
 
@@ -1660,40 +1500,34 @@ Co-authored-by: Lar367 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. OverflowError localizing dates at the year 1 and 9999 edges
+## X. Document that STRICT_PARSING and REQUIRE_PARTS only affect absolute parsers
 
 **RULE**:
-When implementing operations in `dateparser/utils/__init__.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapinghub/dateparser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/settings.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapinghub/dateparser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d294e2ad`: OverflowError localizing dates at the year 1 and 9999 edges. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7149351f`: Document that STRICT_PARSING and REQUIRE_PARTS only affect absolute parsers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `dateparser/utils/__init__.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/settings.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from datetime import MINYEAR, datetime, timedelta, tzinfo
-        try:
-            date_time = tz.localize(date_time)
-        except OverflowError:
-            # pytz computes the UTC equivalent, which can fall outside the
-            # supported year range near its edges. The offset of a date 1
-            # day closer to the middle of the range is the same.
-            shift = timedelta(days=1 if date_time.year == MINYEAR else -1)
-            date_time = tz.localize(date_time + shift) - shift
+.. note:: ``STRICT_PARSING`` and ``REQUIRE_PARTS`` only apply to dates handled by the
+   ``absolute-time`` and ``no-spaces-time`` parsers. To only accept dates handled by
+   those parsers, filter the ``PARSERS`` setting as described below.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-from datetime import datetime, tzinfo
-        date_time = tz.localize(date_time)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d294e2ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7149351f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

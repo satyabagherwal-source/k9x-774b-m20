@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T07:16:13.569Z",
-    "lastVerified": "2026-12-03T07:16:13.569Z",
+    "lastChecked": "2026-12-03T07:27:11.833Z",
+    "lastVerified": "2026-12-03T07:27:11.833Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T06:43:58.752Z",
+    "lastChecked": "2026-12-03T07:27:03.519Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T06:43:58.752Z"
+    "lastVerified": "2026-12-03T07:27:03.519Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -918,8 +918,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T02:51:24.782Z",
-    "lastVerified": "2026-12-03T02:51:24.782Z",
+    "lastChecked": "2026-12-03T07:26:58.769Z",
+    "lastVerified": "2026-12-03T07:26:58.769Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -2124,12 +2124,12 @@
     "officialUrl": "https://github.com/databendlabs/databend",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T11:19:16.961Z",
-    "lastVerified": "2026-12-02T11:19:16.961Z",
+    "lastChecked": "2026-12-03T07:27:06.295Z",
+    "lastVerified": "2026-12-03T07:27:06.295Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "66c85d1845ea129c6289349f24bf38943409991e6837f439d5a979f50411e9f1",
+    "contentHash": "79640b3cd15476133955e78a21ca0336902424528c730c5ec89f8f840694b1eb",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -3082,11 +3082,21 @@
     "lastVerified": "2026-12-01T18:01:44.480Z"
   },
   "kumahq-kuma": {
-    "name": "kuma",
+    "name": "kumahq/kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
-    "lastChecked": "2026-12-02T12:51:35.981Z",
-    "revisionIdentifier": "ccd3434b",
-    "lastVerified": "2026-12-02T12:51:35.981Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-03T07:27:00.894Z",
+    "lastVerified": "2026-12-03T07:27:00.894Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kumahq-kuma",
+    "contentHash": "0a4364b86d69297aa616c8be0a9da93fcca0005a57c650be273eb58c807b7f03",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -7040,9 +7050,9 @@
   "jhspetersson-fselect": {
     "name": "fselect",
     "officialUrl": "https://github.com/jhspetersson/fselect",
-    "lastChecked": "2026-12-02T05:02:16.883Z",
+    "lastChecked": "2026-12-03T07:26:48.292Z",
     "revisionIdentifier": "b6241e09",
-    "lastVerified": "2026-12-02T05:02:16.883Z"
+    "lastVerified": "2026-12-03T07:26:48.292Z"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
     "name": "unsloth/embeddinggemma-2-GGUF",
@@ -10740,6 +10750,40 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 8,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "scrapinghub-dateparser": {
+    "name": "scrapinghub/dateparser",
+    "officialUrl": "https://github.com/scrapinghub/dateparser",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-03T07:26:55.844Z",
+    "lastVerified": "2026-12-03T07:26:55.844Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-scrapinghub-dateparser",
+    "contentHash": "52973b9f6f080faa69cb4fcf4958171ea136f84c0de980885b7b676be3d4bc5b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mikelikesdesign-swiftui-experiments": {
+    "name": "mikelikesdesign/SwiftUI-experiments",
+    "officialUrl": "https://github.com/mikelikesdesign/SwiftUI-experiments",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-03T07:26:57.727Z",
+    "lastVerified": "2026-12-03T07:26:57.727Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
+    "contentHash": "48145aa87b0067c67220570258a229a8de8af26ed857336c5d02800e86594af0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }
