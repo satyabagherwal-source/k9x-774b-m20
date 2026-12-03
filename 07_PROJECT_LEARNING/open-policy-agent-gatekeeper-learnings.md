@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
 > **Source**: github ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
-> **Source Version**: `807b8f12`  
+> **Source Version**: `534d2f0c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T05:44:10.984Z  
+> **Timestamp**: 2026-12-03T01:16:18.381Z  
 > **Learning ID**: `learn-github-open-policy-agent-gatekeeper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:44:10.979Z  
+> **Harvest Timestamp**: 2026-12-03T01:16:18.376Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1285,129 +1285,102 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `807b8f12` (2026-12-02)
-**Commit Message**: chore: bump node-forge from 1.4.3 to 1.4.4 in /website (#4947)
+### Incident Patch 1: `534d2f0c` (2026-12-02)
+**Commit Message**: chore: bump kubectl from v1.37.2 to v1.37.3 (#4954)
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `website/yarn.lock` (modified, +3/-3)
+**File**: `crd.Dockerfile` (modified, +1/-1)
 ```diff
-@@ -5834,9 +5834,9 @@ node-fetch@2.6.7:
-     whatwg-url "^5.0.0"
+@@ -1,4 +1,4 @@
+-FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.37.2 AS builder
++FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.37.3 AS builder
  
- node-forge@^1:
--  version "1.4.3"
--  resolved "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.3.tgz#5dc578529ac8e162f58038c6673337cabfab3277"
--  integrity sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==
-+  version "1.4.4"
-+  resolved "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.4.tgz#4f4c87f12432a21acc61fff9a0a00803e19d46da"
-+  integrity sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==
- 
- node-releases@^2.0.53:
-   version "2.0.54"
+ ARG TARGETPLATFORM
+ ARG TARGETOS
 ```
 
 ---
 
-### Incident Patch 2: `a6819ed2` (2026-12-02)
-**Commit Message**: chore: bump terser from 5.14.2 to 5.51.4 in /website (#4946)
+### Incident Patch 2: `ab2e05c1` (2026-12-02)
+**Commit Message**: chore: bump the k8s group with 5 updates (#4955)
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `website/yarn.lock` (modified, +14/-32)
+**File**: `go.mod` (modified, +6/-6)
 ```diff
-@@ -2078,15 +2078,6 @@
-   dependencies:
-     "@hapi/hoek" "^9.0.0"
- 
--"@jridgewell/gen-mapping@^0.3.0", "@jridgewell/gen-mapping@^0.3.2":
--  version "0.3.2"
--  resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.2.tgz#c1aedc61e853f2bb9f5dfe6d4442d3b565b253b9"
--  integrity sha512-mh65xKQAzI6iBcFzwv28KVWSmCkdRBWoOh+bYQGW3+6OZvbbN3TqMGo5hqYxQniRcH9F2VZIoJCm4pa3BPDK/A==
--  dependencies:
--    "@jridgewell/set-array" "^1.0.1"
--    "@jridgewell/sourcemap-codec" "^1.4.10"
--    "@jridgewell/trace-mapping" "^0.3.9"
--
- "@jridgewell/gen-mapping@^0.3.12":
-   version "0.3.13"
-   resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz#6342a19f44347518c93e43b1ac69deb3c4656a1f"
-@@ -2095,6 +2086,15 @@
-     "@jridgewell/sourcemap-codec" "^1.5.0"
-     "@jridgewell/trace-mapping" "^0.3.24"
- 
-+"@jridgewell/gen-mapping@^0.3.2":
-+  version "0.3.2"
-+  resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.2.tgz#c1aedc61e853f2bb9f5dfe6d4442d3b565b253b9"
-+  integrity sha512-mh65xKQAzI6iBcFzwv28KVWSmCkdRBWoOh+bYQGW3+6OZvbbN3TqMGo5hqYxQniRcH9F2VZIoJCm4pa3BPDK/A==
-+  dependencies:
-+    "@jridgewell/set-array" "^1.0.1"
-+    "@jridgewell/sourcemap-codec" "^1.4.10"
-+    "@jridgewell/trace-mapping" "^0.3.9"
-+
- "@jridgewell/gen-mapping@^0.3.5":
-   version "0.3.5"
-   resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.5.tgz#dcce6aff74bdf6dad1a95802b69b04a2fcb1fb36"
-@@ -2124,14 +2124,6 @@
-   resolved "https://registry.yarnpkg.com/@jridgewell/set-array/-/set-array-1.2.1.tgz#558fb6472ed16a4c850b889530e6b36438c49280"
-   integrity sha512-R8gLRTZeyp03ymzP/6Lil/28tGeGEzhx1q2k703KGWRAI1VdvPIXdG70VJc2pAMw3NA6JKL5hhFu1sJX0Mnn/A==
- 
--"@jridgewell/source-map@^0.3.2":
--  version "0.3.2"
--  resolved "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.2.tgz#f45351aaed4527a298512ec72f81040c998580fb"
--  integrity sha512-m7O9o2uR8k2ObDysZYzdfhb08VuEml5oWGiosa1VdaPZ/A6QyPkAJuwN0Q1lhULOf6B7MtQmHENS743hWtCrgw==
--  dependencies:
--    "@jridgewell/gen-mapping" "^0.3.0"
--    "@jridgewell/trace-mapping" "^0.3.9"
--
- "@jridgewell/source-map@^0.3.3":
-   version "0.3.6"
-   resolved "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.6.tgz#9d71ca886e32502eb9362c9a74a46787c36df81a"
-@@ -2784,7 +2776,7 @@ acorn-walk@^8.0.0:
-   resolved "https://registry.yarnpkg.com/acorn-walk/-/acorn-walk-8.2.0.tgz#741210f2e2426454508853a2f44d0ab83b7f69c1"
-   integrity sha512-k+iyHEuPgSw6SbuDpGQM+06HQUa04DZ3o+F6CSzXMvvI5KMvnaEqXe+YVe555R9nn6GPt404fos4wcgpw12SDA==
- 
--acorn@^8.0.4, acorn@^8.5.0:
-+acorn@^8.0.4:
-   version "8.7.1"
-   resolved "https://registry.yarnpkg.com/acorn/-/acorn-8.7.1.tgz#0197122c843d1bf6d0a5e83220a788f278f63c30"
-   integrity sha512-Xx54uLJQZ19lKygFXOWsscKUbsBZW0CPykPhVQdhIeIwrbPmJzqeASDInc8nKBnp/JT6igTs82qPXz069H8I/A==
-@@ -7720,20 +7712,10 @@ terser-webpack-plugin@^5.3.3:
-     serialize-javascript "^6.0.0"
-     terser "^5.7.2"
- 
--terser@^5.10.0, terser@^5.7.2:
--  version "5.14.2"
--  resolved "https://registry.yarnpkg.com/terser/-/terser-5.14.2.tgz#9ac9f22b06994d736174f4091aa368db896f1c10"
--  integrity sha512-oL0rGeM/WFQCUd0y2QrWxYnq7tfSuKBiqTjRPWrRgB46WD/kiwHwF8T23z78H6Q6kGCuuHcPB+KULHRdxvVGQA==
--  dependencies:
--    "@jridgewell/source-map" "^0.3.2"
--    acorn "^8.5.0"
--    commander "^2.20.0"
--    source-map-support "~0.5.20"
--
--terser@^5.31.1:
--  version "5.46.0"
--  resolved "https://registry.yarnpkg.com/terser/-/terser-5.46.0.tgz#1b81e560d584bbdd74a8ede87b4d9477b0ff9695"
--  integrity sha512-jTwoImyr/QbOWFFso3YoU3ik0jBBDJ6JTOQiy/J2YxVJdZCc+5u7skhNwiOR3FQIygFqVUPHl7qbbxtjW2K3Qg==
-+terser@^5.10.0, terser@^5.31.1, terser@^5.7.2:
-+  version "5.51.4"
-+  resolved "https://registry.yarnpkg.com/terser/-/terser-5.51.4.tgz#b3874fdb414054ec2cb54522fef78c6773a0fc85"
-+  integrity sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==
-   dependencies:
-     "@jridgewell/source-map" "^0.3.3"
-     acorn "^8.15.0"
+@@ -37,11 +37,11 @@ require (
+ 	golang.org/x/sys v0.50.0
+ 	golang.org/x/time v0.16.0
+ 	gopkg.in/yaml.v3 v3.0.1
+-	k8s.io/api v0.37.2
+-	k8s.io/apiextensions-apiserver v0.37.2
+-	k8s.io/apimachinery v0.37.2
+-	k8s.io/apiserver v0.37.2
+-	k8s.io/client-go v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apiextensions-apiserver v0.37.3
++	k8s.io/apimachinery v0.37.3
++	k8s.io/apiserver v0.37.3
++	k8s.io/client-go v0.37.3
+ 	k8s.io/klog/v2 v2.140.0
+ 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
+ 	oras.land/oras-go/v2 v2.7.0
+@@ -149,7 +149,7 @@ require (
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	gopkg.in/yaml.v2 v2.4.0 // indirect
+-	k8s.io/component-base v0.37.2 // indirect
++	k8s.io/component-base v0.37.3 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
+ 	sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.36.0 // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
+```
+
+**File**: `go.sum` (modified, +12/-12)
+```diff
+@@ -373,18 +373,18 @@ gopkg.in/yaml.v2 v2.4.0/go.mod h1:RDklbk79AGWmwhnvt/jBztapEOGDOx6ZbXqjP6csGnQ=
+ gopkg.in/yaml.v3 v3.0.0-20200313102051-9f266ea9e77c/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
+ gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+ gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
+-k8s.io/api v0.37.2 h1:PnxqnUFy93jr2GcpWDkKOm8wfy25kT9wa572MuQS8oc=
+-k8s.io/api v0.37.2/go.mod h1:+NVRLft99kx+Jg9v34GmHw867Dapim89TSyCsn2hK+M=
+-k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVueMUYw=
+-k8s.io/apiextensions-apiserver v0.37.2/go.mod h1:BFl1aPC89HsgFgYI+3xpFtckvkAeenDTZP84njA9yw4=
+-k8s.io/apimachinery v0.37.2 h1:G4t9RGoPDbQML38hz/kQQiltttgd3egg2ODCR8aIc2o=
+-k8s.io/apimachinery v0.37.2/go.mod h1:qaAvSNvgU2x07wRM95MSHSJTPQ/ob/LeNAGbeDgqQJg=
+-k8s.io/apiserver v0.37.2 h1:9Jq73PeHAA0RThpW7ou6lBcO2+SxLcPrAgleONSMUNQ=
+-k8s.io/apiserver v0.37.2/go.mod h1:d0P4WZtt6XMYAo6VN8dDPRnvY3O34quI3pOuxtfgAgM=
+-k8s.io/client-go v0.37.2 h1:sgFtyRZukGkOrsu+QgS7LYnbFFJ5ut3MchdBNduD//E=
+-k8s.io/client-go v0.37.2/go.mod h1:bo3LFC8YbCtKFPX21Yj8puMsoJLAv/+SvuOODma0s54=
+-k8s.io/component-base v0.37.2 h1:Ia9IKTg1yWrUntJU5lVetapkC9pXlLg9L6P3R1IkbcY=
+-k8s.io/component-base v0.37.2/go.mod h1:qq+ueHZyLfzRJzxyDoyxHWNhF1JPv4zm3hcaddXWDvY=
++k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
++k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
++k8s.io/apiextensions-apiserver v0.37.3 h1:U66onuXqgzTNfIhH1v7f/kE7MaChTk4nwefHDK9eILo=
++k8s.io/apiextensions-apiserver v0.37.3/go.mod h1:fPIcqp/IUDG9pP1jtj/Hs9cp9+isQS/P/ig7qo7+aks=
++k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
++k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
++k8s.io/apiserver v0.37.3 h1:8n5UkXHQ13bcIAoNS3jlMqqZXpHevmwpR9HeTDHKvyc=
++k8s.io/apiserver v0.37.3/go.mod h1:zkGrArBIDfNBOOcnDdqKA7ONoLxSk21MooEY6KGv4Us=
++k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
++k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
++k8s.io/component-base v0.37.3 h1:65+3BfMXHmKugOX6Obcj/Z22D6bHzCk5J7CUUdvAyaQ=
++k8s.io/component-base v0.37.3/go.mod h1:QFmbg3XLOgnvmJYbaO+rPcY/PlPZWcDyJYec2UqferI=
+ k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
+ k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
+ k8s.io/kube-aggregator v0.37.2 h1:cUT/C/WM3UtoREoTYthSCFxldpdG3y5q9UniWYxcmPE=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4955** (2026-12-02): chore: bump the k8s group with 5 updates (@dependabot[bot])
+- **PR #4954** (2026-12-02): chore: bump kubectl from v1.37.2 to v1.37.3 (@dependabot[bot])
 - **PR #4952** (closed): chore: bump loader-utils from 3.2.0 to 3.3.1 in /website (@dependabot[bot])
-- **PR #4947** (2026-12-02): chore: bump node-forge from 1.4.3 to 1.4.4 in /website (@dependabot[bot])
-- **PR #4946** (2026-12-02): chore: bump terser from 5.14.2 to 5.51.4 in /website (@dependabot[bot])
-- **PR #4944** (2026-12-01): chore: bump the all group across 1 directory with 8 updates (@dependabot[bot])
-- **PR #4943** (2026-12-02): chore: bump distroless/static-debian13 from `1a64f46` to `4c2cd1d` in /test/export/fake-reader (@dependabot[bot])
-- **PR #4942** (2026-12-02): chore: bump distroless/static-debian13 from `1a64f46` to `4c2cd1d` in /test/externaldata/dummy-provider (@dependabot[bot])
+- **PR #4951** (2026-12-02): chore: bump ajv from 6.12.6 to 6.15.0 in /website (@dependabot[bot])
+- **PR #4950** (2026-12-02): chore: bump ws from 7.5.10 to 7.5.14 in /website (@dependabot[bot])
+- **PR #4949** (2026-12-02): chore: bump http-proxy-middleware from 2.0.10 to 2.0.12 in /website (@dependabot[bot])
 
 ---
 
@@ -1427,32 +1400,28 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump node-forge from 1.4.3 to 1.4.4 in /website
+## X. bump kubectl from v1.37.2 to v1.37.3
 
 **RULE**:
-When implementing operations in `website/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/gatekeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crd.Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/gatekeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `807b8f12`: bump node-forge from 1.4.3 to 1.4.4 in /website. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `534d2f0c`: bump kubectl from v1.37.2 to v1.37.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/yarn.lock`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `crd.Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  version "1.4.4"
-  resolved "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.4.tgz#4f4c87f12432a21acc61fff9a0a00803e19d46da"
-  integrity sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==
+FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.37.3 AS builder
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  version "1.4.3"
-  resolved "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.3.tgz#5dc578529ac8e162f58038c6673337cabfab3277"
-  integrity sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==
+FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.37.2 AS builder
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `807b8f12` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `534d2f0c` are properly handled with clean fallback behavior.

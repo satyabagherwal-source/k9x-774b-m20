@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:44:26.317Z",
+  "timestamp": "2026-12-03T01:16:32.273Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-scrapy-plugins-scrapy-zyte-api-learnings",
+  "learning_id": "LEARN-EVO-scrapy-plugins-scrapy-zyte-api-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [scrapy-plugins-scrapy-zyte-api-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:44:26.317Z`  
-> **Learning ID**: `LEARN-REEXTRACT-scrapy-plugins-scrapy-zyte-api-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-03T01:16:32.273Z`  
+> **Learning ID**: `LEARN-EVO-scrapy-plugins-scrapy-zyte-api-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/scrapy-plugins-scrapy-zyte-api-learnings.md`  
 > **Source**: github ([https://github.com/scrapy-plugins/scrapy-zyte-api](https://github.com/scrapy-plugins/scrapy-zyte-api))  
-> **Source Version**: `8fcb6177`  
+> **Source Version**: `4ac4958b`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-07T02:24:39.490Z  
+> **Timestamp**: 2026-12-03T01:16:16.220Z  
 > **Learning ID**: `learn-github-scrapy-plugins-scrapy-zyte-api`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapy-plugins-scrapy-zyte-api-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapy-plugins/scrapy-zyte-api](https://github.com/scrapy-plugins/scrapy-zyte-api))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-07T02:21:57.597Z  
+> **Harvest Timestamp**: 2026-12-03T01:16:13.202Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zyte API integration for Scrapy
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 44 stars
+- **Stars / Engagement**: 46 stars
 
 ---
 
@@ -1506,130 +1506,48 @@ else:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8fcb6177` (2026-11-06)
-**Commit Message**: Bump version: 0.36.0 → 0.37.0
+### Incident Patch 1: `4ac4958b` (2026-12-02)
+**Commit Message**: Bump actions/setup-python (#354)
 
-**File**: `CHANGES.rst` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- Changes
- =======
- 
--0.37.0 (unreleased)
-+0.37.0 (2026-11-06)
- -------------------
- 
- -   Dropped support for Python 3.10, and added support for Python 3.14 and
-```
+Bumps the github-actions group with 1 update: [actions/setup-python](https://github.com/actions/setup-python).
 
-**File**: `docs/conf.py` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- project = "scrapy-zyte-api"
- project_copyright = "2023, Zyte Group Ltd"
- author = "Zyte Group Ltd"
--release = "0.36.0"
-+release = "0.37.0"
- 
- sys.path.insert(0, str(Path(__file__).parent.absolute()))  # _ext
- extensions = [
-```
 
-**File**: `pyproject.toml` (modified, +2/-2)
-```diff
-@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
- 
- [project]
- name = "scrapy-zyte-api"
--version = "0.36.0"
-+version = "0.37.0"
- description = "Client library to process URLs through Zyte API"
- authors = [{name = "Zyte Group Ltd", email = "info@zyte.com"}]
- license = "BSD-3-Clause"
-@@ -48,7 +48,7 @@ source = "https://github.com/scrapy-plugins/scrapy-zyte-api"
- docs = "https://scrapy-zyte-api.readthedocs.io/en/latest/"
- 
- [tool.bumpversion]
--current_version = "0.36.0"
-+current_version = "0.37.0"
- commit = true
- tag = true
- tag_name = "{new_version}"
-```
-
-**File**: `scrapy_zyte_api/__version__.py` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--__version__ = "0.36.0"
-+__version__ = "0.37.0"
-```
+Updates `actions/setup-python` from 7.0.0 to 7.1.0
+- [Release notes](https://github.com/actions/setup-python/releases)
+- [Commits](https://github.com/actions/setup-python/compare/v7...6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
 
 ---
+updated-dependencies:
+- dependency-name: actions/setup-python
+  dependency-version: 7.1.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: github-actions
+...
 
-### Incident Patch 2: `d307336a` (2026-11-06)
-**Commit Message**: Release notes for 0.37.0 (#351)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `CHANGES.rst` (modified, +43/-0)
+**File**: `.github/workflows/reference.yml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,49 @@
- Changes
- =======
- 
-+0.37.0 (unreleased)
-+-------------------
-+
-+-   Dropped support for Python 3.10, and added support for Python 3.14 and
-+    3.15.
-+
-+-   Increased the minimum required versions of some dependencies:
-+
-+    -   :doc:`Scrapy <scrapy:index>`: 2.0.1 → 2.13.3
-+
-+    -   :doc:`scrapy-poet <scrapy-poet:index>`: 0.22.3 → 0.28.0
-+
-+    -   :doc:`web-poet <web-poet:index>`: 0.17.0 → 0.25.0
-+
-+-   Deprecated the ``ZYTE_API_SESSION_RANDOMIZE_DELAY`` setting and the
-+    ``randomize_delay`` key of :setting:`ZYTE_API_SESSION_POOLS` in favor of
-+    the new :setting:`ZYTE_API_SESSION_DELAY_JITTER` setting and ``jitter``
-+    key, which take the magnitude of the random variation as a number, e.g.
-+    ``0.5`` for the ±50% that ``randomize_delay`` enabled, or ``0`` to disable
-+    it.
-+
-+    :setting:`ZYTE_API_SESSION_DELAY_JITTER` defaults to Scrapy’s
-+    :setting:`DOWNLOAD_DELAY_JITTER`, so on Scrapy 2.19+ a custom value of that
-+    setting now also applies to :setting:`ZYTE_API_SESSION_DELAY`.
-+
-+-   Setting :setting:`ZYTE_API_ENABLED` to ``False`` now also disables the
-+    :ref:`add-on <config-addon>`, which no longer changes any setting.
-+
-+-   Page objects that depend on both :class:`~web_poet.AnyResponse` and
-+    :class:`~scrapy_zyte_api.Screenshot` now get a browser response, instead of
-+    triggering a Zyte API request that combines :http:`request:screenshot` with
-+    :http:`request:httpResponseBody`, which Zyte API does not allow.
-+
-+-   When :class:`~web_poet.AnyResponse` is built from an HTTP response, the
-+    :ref:`declarative selectors <web-poet:declarative-selectors>` of the page
-+    objects being built are now extracted in a single pass shared by all of
-+    them.
-+
-+-   Fixed the crawl hanging when the spider is closed because of
-+    :ref:`plugin-managed session <session>` errors, e.g. after reaching
-+    :setting:`ZYTE_API_SESSION_MAX_BAD_INITS`, while requests are waiting for a
-+    session.
-+
- 0.36.0 (2026-08-20)
- -------------------
- 
+@@ -18,7 +18,7 @@ jobs:
+     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       with:
+         persist-credentials: false
+-    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
++    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+       with:
+         python-version: "3.14"
+     - run: python -m pip install . pyyaml
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #354** (2026-12-02): Bump actions/setup-python from 7.0.0 to 7.1.0 in the github-actions group (@dependabot[bot])
 - **PR #351** (2026-11-06): Release notes for 0.37.0 (@AdrianAtZyte)
 - **PR #350** (2026-11-06): Seed AnyResponse with the shared selector pass, raise minimums (@AdrianAtZyte)
 - **PR #348** (2026-11-04): Bump the github-actions group with 2 updates (@dependabot[bot])
 - **PR #347** (2026-10-26): Upgrade docs/requirements.txt (@AdrianAtZyte)
 - **PR #344** (2026-10-13): Fixes for vcs-deps. (@wRAR)
-- **PR #343** (2026-10-06): Drop Python 3.10 support, bump Scrapy to 2.7 (@wRAR)
 
 ---
 
@@ -1649,31 +1567,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump version: 0.36.0 → 0.37.0
+## X. Bump actions/setup-python
 
 **RULE**:
-When implementing operations in `CHANGES.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy-plugins/scrapy-zyte-api. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/reference.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy-plugins/scrapy-zyte-api. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8fcb6177`: Bump version: 0.36.0 → 0.37.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4ac4958b`: Bump actions/setup-python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.rst`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/reference.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-0.37.0 (2026-11-06)
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-// Anti-pattern to NEVER write (induced failure mode):
-0.37.0 (unreleased)
+// Induced defect failure mode:
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8fcb6177` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4ac4958b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T01:05:39.803Z",
+  "last_updated": "2026-12-03T01:16:27.859Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "c60843b186016ebaa6d8c0787f29a82838d507a9db89f2b9ef58be9ebb50141a",
-      "verified_at": "2026-12-02T08:46:02.448Z",
+      "content_hash": "2e9cda0777ae0aa510f429c899e3f3015c917c496e949b76d697364e9f849e85",
+      "verified_at": "2026-12-03T01:16:27.858Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:46:02.448Z"
+      "last_updated": "2026-12-03T01:16:27.858Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -10191,14 +10191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
-      "content_hash": "9b56e5aeab9555ef35a1c41cfa721eb41e0450e574f0ee33914507f18a7cac1b",
-      "verified_at": "2026-12-02T05:44:12.447Z",
+      "content_hash": "2d51d4de57a6a2caa77e2625cc7044e08de95de3c721ba122a87454af7219db4",
+      "verified_at": "2026-12-03T01:16:19.714Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T05:44:12.447Z"
+      "last_updated": "2026-12-03T01:16:19.714Z"
     },
     "chakra-ui/chakra-ui": {
       "repository": "chakra-ui/chakra-ui",
@@ -13821,14 +13821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-scrapy-plugins-scrapy-zyte-api",
-      "content_hash": "a4e4dd2eb5e1e85f6bd7597c6495be6e16e0f270d9b4cd2aa9a35e288fd1dc85",
-      "verified_at": "2026-11-07T02:24:41.080Z",
+      "content_hash": "27cb71f7d355b6a7794ca1cd7c3359cf08c1626b4b58fae1810a2fdd25651be1",
+      "verified_at": "2026-12-03T01:16:17.176Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-07T02:24:41.080Z"
+      "last_updated": "2026-12-03T01:16:17.176Z"
     },
     "yannickl/DynamicColor": {
       "repository": "yannickl/DynamicColor",

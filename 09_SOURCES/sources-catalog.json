@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "453b59dc",
+    "sourceVersion": "b16c93b1",
     "license": "MIT",
-    "contentHash": "01b5cc8b2a5e77d1f30cac595c5bb7a6e1a31c923c048c121aae65708ab7f731",
-    "lastHarvestedAt": "2026-12-02T04:24:15.762Z",
+    "contentHash": "2e9cda0777ae0aa510f429c899e3f3015c917c496e949b76d697364e9f849e85",
+    "lastHarvestedAt": "2026-12-03T01:16:27.850Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -6753,10 +6753,10 @@
     "repository": "open-policy-agent/gatekeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "sourceVersion": "807b8f12",
+    "sourceVersion": "534d2f0c",
     "license": "Apache-2.0",
-    "contentHash": "9b56e5aeab9555ef35a1c41cfa721eb41e0450e574f0ee33914507f18a7cac1b",
-    "lastHarvestedAt": "2026-12-02T05:44:12.437Z",
+    "contentHash": "2d51d4de57a6a2caa77e2625cc7044e08de95de3c721ba122a87454af7219db4",
+    "lastHarvestedAt": "2026-12-03T01:16:19.706Z",
     "learningId": "learn-github-open-policy-agent-gatekeeper"
   },
   "chakra-ui-chakra-ui": {
@@ -9183,10 +9183,10 @@
     "repository": "scrapy-plugins/scrapy-zyte-api",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapy-plugins/scrapy-zyte-api",
-    "sourceVersion": "8fcb6177",
+    "sourceVersion": "4ac4958b",
     "license": "BSD-3-Clause",
-    "contentHash": "a4e4dd2eb5e1e85f6bd7597c6495be6e16e0f270d9b4cd2aa9a35e288fd1dc85",
-    "lastHarvestedAt": "2026-11-07T02:24:41.065Z",
+    "contentHash": "27cb71f7d355b6a7794ca1cd7c3359cf08c1626b4b58fae1810a2fdd25651be1",
+    "lastHarvestedAt": "2026-12-03T01:16:17.167Z",
     "learningId": "learn-github-scrapy-plugins-scrapy-zyte-api"
   },
   "yannickl-dynamiccolor": {

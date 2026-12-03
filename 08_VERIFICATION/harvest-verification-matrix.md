@@ -15501,3 +15501,6 @@
 | `CYCLE-20261203-E9X0` | `2026-12-03T00:54:38.772Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11870` | Yes (`a255c3bf...`) |
 | `CYCLE-20261203-EHEO` | `2026-12-03T00:54:48.480Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11871` | Yes (`7420143a...`) |
 | `CYCLE-20261203-SFYH` | `2026-12-03T01:05:39.785Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11872` | Yes (`8b9134fe...`) |
+| `CYCLE-20261203-63RE` | `2026-12-03T01:16:17.162Z` | `scrapy-plugins/scrapy-zyte-api` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6592` | Yes (`27cb71f7...`) |
+| `CYCLE-20261203-65PW` | `2026-12-03T01:16:19.700Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11873` | Yes (`2d51d4de...`) |
+| `CYCLE-20261203-6C05` | `2026-12-03T01:16:27.845Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11874` | Yes (`2e9cda07...`) |

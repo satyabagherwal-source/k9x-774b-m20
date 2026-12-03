@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T00:54:54.573Z",
+  "updated_at": "2026-12-03T01:16:34.724Z",
   "stats": {
-    "total_discovered": 13211,
-    "approved_pending_harvest": 12548,
+    "total_discovered": 13224,
+    "approved_pending_harvest": 12561,
     "harvested_count": 0,
     "rejected_count": 663,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12578,
-      "OFFICIAL_DOCUMENTATION": 351,
+      "COMMUNITY_AND_EXPERT": 12590,
+      "OFFICIAL_DOCUMENTATION": 352,
       "STANDARDS_AND_SPECIFICATIONS": 177,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 83,
@@ -286031,6 +286031,292 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
         "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-449414097719": {
+      "id": "SRC-449414097719",
+      "url": "https://github.com/scrapy-plugins/scrapy-zyte-api",
+      "title": "https://github.com/scrapy-plugins/scrapy-zyte-api",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:31.468Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-zyte-api-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-zyte-api-learnings.md"
+      }
+    },
+    "SRC-BD65DD04100E": {
+      "id": "SRC-BD65DD04100E",
+      "url": "https://github.com/scrapy/scrapy/blob/0b9d8da09dd2cb1b74ddf025107e6f584839fbff/scrapy/utils/defer.py",
+      "title": "https://github.com/scrapy/scrapy/blob/0b9d8da09dd2cb1b74ddf025107e6f584839fbff/scrapy/utils/defer.py",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:31.558Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-zyte-api-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-zyte-api-learnings.md"
+      }
+    },
+    "SRC-9B70FB375E49": {
+      "id": "SRC-9B70FB375E49",
+      "url": "https://docs.zyte.com/zyte-api/usage/reference.html",
+      "title": "https://docs.zyte.com/zyte-api/usage/reference.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:31.662Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-zyte-api-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-zyte-api-learnings.md"
+      }
+    },
+    "SRC-2123769ED765": {
+      "id": "SRC-2123769ED765",
+      "url": "https://quotes.toscrape.com/",
+      "title": "https://quotes.toscrape.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:31.748Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-zyte-api-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-zyte-api-learnings.md"
+      }
+    },
+    "SRC-D142438E884C": {
+      "id": "SRC-D142438E884C",
+      "url": "https://books.toscrape.com/",
+      "title": "https://books.toscrape.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:31.838Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-zyte-api-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-zyte-api-learnings.md"
+      }
+    },
+    "SRC-FC7589E14590": {
+      "id": "SRC-FC7589E14590",
+      "url": "https://github.com/actions/setup-python",
+      "title": "https://github.com/actions/setup-python",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:31.923Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-zyte-api-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-zyte-api-learnings.md"
+      }
+    },
+    "SRC-FB316107F3F7": {
+      "id": "SRC-FB316107F3F7",
+      "url": "https://github.com/actions/setup-python/releases",
+      "title": "https://github.com/actions/setup-python/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:32.024Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-zyte-api-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-zyte-api-learnings.md"
+      }
+    },
+    "SRC-26D76B3E013E": {
+      "id": "SRC-26D76B3E013E",
+      "url": "https://github.com/actions/setup-python/compare/v7...6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "title": "https://github.com/actions/setup-python/compare/v7...6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:32.115Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-zyte-api-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-zyte-api-learnings.md"
+      }
+    },
+    "SRC-B4BC961C2E14": {
+      "id": "SRC-B4BC961C2E14",
+      "url": "https://github.com/isaacs/minimatch/security/advisories/GHSA-cf2h-",
+      "title": "https://github.com/isaacs/minimatch/security/advisories/GHSA-cf2h-",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:34.274Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+        "fileName": "tursodatabase-limbo-learnings.md"
+      }
+    },
+    "SRC-2A6BFFD5D1C2": {
+      "id": "SRC-2A6BFFD5D1C2",
+      "url": "https://github.com/isaacs/minimatch/security/advisories/GHSA-",
+      "title": "https://github.com/isaacs/minimatch/security/advisories/GHSA-",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:34.362Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+        "fileName": "tursodatabase-limbo-learnings.md"
+      }
+    },
+    "SRC-5BC4F2458FBD": {
+      "id": "SRC-5BC4F2458FBD",
+      "url": "https://github.com/isaacs/m",
+      "title": "https://github.com/isaacs/m",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:34.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+        "fileName": "tursodatabase-limbo-learnings.md"
+      }
+    },
+    "SRC-A4E91FE69D40": {
+      "id": "SRC-A4E91FE69D40",
+      "url": "https://github.com/isaacs/minimatch/commit/fbeb54c948d2e22f9e7d174aa8efe",
+      "title": "https://github.com/isaacs/minimatch/commit/fbeb54c948d2e22f9e7d174aa8efe",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:34.557Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+        "fileName": "tursodatabase-limbo-learnings.md"
+      }
+    },
+    "SRC-B8E3C8E986E3": {
+      "id": "SRC-B8E3C8E986E3",
+      "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
+      "title": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:16:34.724Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+        "fileName": "tursodatabase-limbo-learnings.md"
       }
     }
   }

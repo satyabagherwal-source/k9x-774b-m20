@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T01:05:51.648Z",
-  "total_records": 3188,
+  "last_updated": "2026-12-03T01:16:35.354Z",
+  "total_records": 3190,
   "domains": {
     "A": {
       "total": 30,
@@ -1408,7 +1408,7 @@
       ]
     },
     "G": {
-      "total": 525,
+      "total": 527,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1934,7 +1934,9 @@
         "domain_intelligence-architecture-intelligence-zacharee-bifrost-core-invariants",
         "domain_intelligence-architecture-intelligence-zacharee-bifrost-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-core-invariants",
-        "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-core-invariants",
+        "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-learnings-core-invarian"
       ]
     },
     "H": {
@@ -9397,10 +9399,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "aa22cbeb1dd955c823c2440f12338bf41bc6d7ab83ac338c7d70acd345fcefdd",
-      "created_at": "2026-12-02T08:46:02.943Z"
+      "content_hash": "1623f7a09b4bbf496a392485b318a4e7d73515fc807c90963cdcd07b74cccc31",
+      "created_at": "2026-12-03T01:16:28.354Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -21761,8 +21763,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "repository": "open-policy-agent/gatekeeper",
-      "content_hash": "7fafb21f3e3712729fe57cede5aca5b80e577097bdb5545953057bccef01ced4",
-      "created_at": "2026-12-02T05:44:13.085Z"
+      "content_hash": "aa50f35ae903e4ed48202dcad4a51c8e74f0adb393cbf144c9811cec374d203b",
+      "created_at": "2026-12-03T01:16:20.250Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants",
@@ -21839,8 +21841,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-learnings-quality-verification-intelligence-open-po.md",
       "repository": "open-policy-agent-gatekeeper-learnings",
-      "content_hash": "55ae6d5dab03d58d916e5625b3549de2b2aecfa3b0ee8f35061f0b8c923d850f",
-      "created_at": "2026-12-02T05:44:26.427Z"
+      "content_hash": "ad9334c99acd14bbb3658cf44290c2ae22d86a6b6323573fa3556fdbe616e327",
+      "created_at": "2026-12-03T01:16:33.623Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants",
@@ -24860,8 +24862,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "7bccf8eeb5e251e763898782e91246062a3daa55b37d9c3de43709921404b362",
-      "created_at": "2026-11-30T19:53:30.139Z"
+      "content_hash": "7a2aeafaff5bbd6c304a37961bff529f4f45b64233a6426dbff63c52f862ee4e",
+      "created_at": "2026-12-03T01:16:35.354Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -54892,6 +54894,24 @@
       "repository": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings",
       "content_hash": "c4de58d740e3200e3d514eb52d67bc8cc3ea452770c12c2cbe398602152c7d42",
       "created_at": "2026-12-03T00:30:39.878Z"
+    },
+    "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: scrapy-plugins/scrapy-zyte-api Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-scrapy-plugins-scrapy-zyte-api-architecture-intelligence-scrapy-plugins-scrapy-z.md",
+      "repository": "scrapy-plugins/scrapy-zyte-api",
+      "content_hash": "b7c6b865b0779845403d3f996ed5defc9b9afc7ec30132fa9d7ac29c9d377442",
+      "created_at": "2026-12-03T01:16:17.672Z"
+    },
+    "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-learnings-core-invarian": {
+      "record_id": "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-learnings-core-invarian",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: scrapy-plugins-scrapy-zyte-api-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-scrapy-plugins-scrapy-zyte-api-learnings-architecture-intelligence-scrapy-plugin.md",
+      "repository": "scrapy-plugins-scrapy-zyte-api-learnings",
+      "content_hash": "2eefbf17f1b62bb2ab1de5226658087e298ebe425bbe6ac86e55e2c6d273067c",
+      "created_at": "2026-12-03T01:16:32.624Z"
     }
   }
 }

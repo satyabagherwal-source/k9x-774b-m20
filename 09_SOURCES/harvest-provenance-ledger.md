@@ -15534,3 +15534,6 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `17b2ba24` | Multi-dimensional audit evidence | 2026-12-03T00:54:38.777Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `b1b0a302` | Multi-dimensional audit evidence | 2026-12-03T00:54:48.484Z |
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `ff2f099b` | Multi-dimensional audit evidence | 2026-12-03T01:05:39.790Z |
+| `learn-github-scrapy-plugins-scrapy-zyte-api` | `https://github.com/scrapy-plugins/scrapy-zyte-api` | `4ac4958b` | Multi-dimensional audit evidence | 2026-12-03T01:16:17.167Z |
+| `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `534d2f0c` | Multi-dimensional audit evidence | 2026-12-03T01:16:19.706Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `b16c93b1` | Multi-dimensional audit evidence | 2026-12-03T01:16:27.850Z |

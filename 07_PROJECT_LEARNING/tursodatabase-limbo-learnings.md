@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `453b59dc`  
+> **Source Version**: `b16c93b1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T04:24:14.440Z  
+> **Timestamp**: 2026-12-03T01:16:26.560Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T04:24:14.436Z  
+> **Harvest Timestamp**: 2026-12-03T01:16:26.555Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25415 stars
+- **Stars / Engagement**: 25428 stars
 
 ---
 
@@ -1432,16 +1432,13 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12881** (2026-12-01): **postgres: store pg_enum in a table of the database**
-  *Symptoms*: PostgreSQL keeps the labels of an enum type in pg_enum. A query on pg_enum failed with 42P01, so tools could not read the labels of an enum.  pg_enum is now a catalog of the frontend, like pg_description. It has a stored table with the columns and the indexes that PostgreSQL gives it, and an overlay that the statements of the user read. The statements of the engine write the stored table.  CREATE TYPE ... AS ENUM inserts a row for each label. The oid of a label is the next rowid of the table, never below 16384. DROP TYPE deletes the rows of the type. The gap test for pg_enum loses its gap label.  The parser knows pg_enum as a catalog table, so a query that names it finds the overlay. A GRANT on it changes nothing, as on pg_description and pg_class.  Tests: a new database has the table, empty. CREATE TYPE writes the rows, DROP TYPE deletes them, and the name can be used again.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #13012** (2026-12-02): **postgres/tests: unlock the gap test for dropping a foreign key column**
+  *Symptoms*: A merge on main made DROP COLUMN drop the REFERENCES clause with the column. The gap test for E-123 still expected the old SQLSTATE 42601 error, so it failed in CI.  The test is now a normal test. It checks the PostgreSQL result: the drop succeeds, the foreign key is gone, and user 1 can be deleted.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
   **Post-Mortem & Fix Analysis**:
-  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  Review cancelled: the pull request was closed.  <!-- autofixer:contributor-review-state:eyJ2ZXJzaW9uIjoxLCJyZXZpZXdzIjpbeyJoZWFkU2hhIjoiMTYwNTA0Y2E5MDliYTc1ZGM3MWNiZDlmZjkzM2Q0NzFlMWFjZGQxZCIsImF1ZGl0ZWRBdCI6IjIwMjYtMTItMDFUMTk6NDE6NDAuMzI4WiIsInZlcmRpY3QiOiJyZXF1ZXN0X2NoYW5nZXMiLCJyZWNvbW1lbmRhdGlvbiI6eyJ2YWx1ZSI6Im5lZWRzX2h1bWFuIiwicmVhc29uIjoicGdfZW51bSBtdXN0IG5vdCByZXR1cm4gd3JvbmcgcmVzdWx0cy4gRWl0aGVyIG1ha2UgQ1JFQVRFIFRZUEUgLi4uIEFTIEVOVU0sIEFMVEVSIFRZUEUgYW5kIERST1AgVFlQRSB3cml0ZSB0aGUgdGFibGUgaW4gdGhpcyBwdWxsIHJlcXVlc3QsIG9yIGtlZXAgdGhlIHF1ZXJ5IGFuIGVycm9yIHVudGlsIHRoZXkgZG8uIEFzIGl0IHN0YW5kcywgdGhlIENJIGNvbmZvcm1hbmNlIGdhcCB0ZXN0IHBnLWVudW0gZmFpbHMuIn0sImZpbmRpbmdzIjpbeyJzZXZlcml0eSI6ImJsb2NrZXIiLCJmaWxlIjoicG9zdGdyZXMvZnJvbnRlbmQvY2F0YWxvZ190YWJsZS5ycyIsImxpbmUiOjUyLCJwcm9ibGVtIjoiQWZ0ZXIgQ1JFQVRFIFRZUEUgbW9vZCBBUyBFTlVNICgnc2FkJywnb2snKSwgU0VMRUNUIGVudW1sYWJlbCBGUk9NIHBnX2VudW0gcmV0dXJucy
-  > autofixer comment about old pg databases: ignoring.
+  > Closing: this was already fixed elsewhere.
 
-- **Issue #12873** (2026-12-01): **ast: parse CREATE TYPE name AS ENUM**
-  *Symptoms*: Parses `CREATE TYPE name AS ENUM ('sad' = 3, 'ok', 'happy' = 7) [IDENTITY n]`.  - A label can give the integer a column stores for it. A label without an id gets the id after the one before it, and the first gets 1. The list can be empty. - `IDENTITY n` is a number that tells an enum type from every other enum type and stays the same when its labels change. A statement does not have to give one. - `CreateTypeBody::Enum` holds the labels and the identity. The statement parses and writes back to the same SQL. - The schema does not accept the type yet. It refuses it with 0A000 (feature not supported), not a parse error.  The postgres translator does not produce this body, so tursopg is not affected.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  A maintainer asked Autofixer to review this pull request. The review of `0dcf83588b09` is [here](https://github.com/tursodatabase/turso/pull/12873#pullrequestreview-6141242559).  **Verdict: nothing blocking found.**  <sub>Automated review by Autofixer; maintainers decide what to merge.</sub>  <!-- autofixer:contributor-review:0dcf83588b097a118dca4c3b58505c8d2fccaee3 --> <!-- autofixer:contributor-review-state:eyJ2ZXJzaW9uIjoxLCJyZXZpZXdzIjpbeyJoZWFkU2hhIjoiNWFjYTI3N2RhMDc1NzAyNTE1MzY0OThlMDg4MWQ1ZDNhNjcwOGIxYiIsImF1ZGl0ZWRBdCI6IjIwMjYtMTItMDFUMTk6MzI6NTAuNTA1WiIsInZlcmRpY3QiOiJyZXF1ZXN0X2NoYW5nZXMiLCJyZWNvbW1lbmRhdGlvbiI6eyJ2YWx1ZSI6Im5lZWRzX2h1bWFuIiwicmVhc29uIjoiTW92ZSB0aGUgRU5VTSByZWZ1c2FsIGludG8gdGhlIENSRUFURSBUWVBFIHRyYW5zbGF0aW9uIHN0ZXAsIHNvIGl0IHJ1bnMgYmVmb3JlIGFueSB3cml0ZS4gQWxzbywgYSBtYWludGFpbmVyIG11c3QgYXBwcm92ZSB0aGUgbmV3IFNRTGl0ZS1kaWFsZWN0IHN5bnRheCAoYCdsYWJlbCcgPSBpZGAsIGBJREVOVElUW
+- **Issue #13009** (2026-12-02): **fix CI on main: ast-grep rest patterns and stale E-123 gap test**
+  *Symptoms*: ## Background  CI on main runs the ast-grep rules in the clippy job. One rule is `no-rest-in-ast-patterns`. The nextest job runs the PostgreSQL gap tests. A gap test asserts the old, wrong behavior of tursopg.  ## Problem  Run 46949133247 on main (7d38ad9606) failed in two jobs:  * clippy: three `..` patterns on `ast::Expr` in `core/translate/optimizer/constraints.rs` came from the merge of 205ab0f6ad. The rule rejects them. * nextest: `gap_e_123_...drop_of_the_column_of_a_foreign_key_to_another_schema` expects SQLSTATE 42601. Commit 4cfd4a4012 made `DROP COLUMN` drop the `REFERENCES` clause, so the statement now succeeds.  The two merges did not conflict, so each passed CI alone.  ## Solution  * Name every field of `FunctionCall`, `InList` and `SubqueryResult` in the three patterns. No behavior change. * Replace the gap test with a normal test. It drops the column, checks the rows, and deletes user 1 as PostgreSQL does.  ## Results  * `scripts/lint/run.sh`: exit 0. * `cargo fmt --check`: exit 0. * `cargo test -p turso_pg_tests --test integration_tests -- cross_schema_foreign_keys`: 99 passed, 0 failed, and the new test is among them. * Not run: the full nextest suite and clippy.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1458,797 +1455,376 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f7591b76` (2026-12-01)
-**Commit Message**: Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one struct' from app/turso-github-handyman
+### Incident Patch 1: `5ea6ae88` (2026-12-02)
+**Commit Message**: Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/javascript/differential' from app/dependabot
 
-While Turso reads the rows of `sqlite_schema`,
-`Schema::handle_schema_row` collects the indexes and views that it can
-only build after all rows are read. Each schema reader passed the five
-collections for them one by one, and three structs held the same set.
-This pull request puts them in one struct, `UnbuiltViewsAndIndexes`. It
-removes 194 lines and adds 100.
+Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.4 to
+11.0.10. <details> <summary>Release notes</summary> <p><em>Sourced from
+<a href="https://github.com/isaacs/minimatch/releases">minimatch's
+releases</a>.</em></p> <blockquote> <h2>v11.0.7</h2> <ul> <li>Quadratic
+compile time for long wildcard patterns (regression in 11.0.0
+<code>mergeRows</code>)</li> </ul> <p>Fixes GHSA-cf2h-pxjq-68xw: <a
+href="https://github.com/isaacs/minimatch/security/advisories/GHSA-cf2h-
+pxjq-68xw">https://github.com/isaacs/minimatch/security/advisories/GHSA-
+cf2h-pxjq-68xw</a></p> </blockquote> </details> <details>
+<summary>Commits</summary> <ul> <li><a href="https://github.com/isaacs/m
+inimatch/commit/07a8e3dd983528cea7f9d7b47757f0e0edd17bc6"><code>07a8e3d<
+/code></a> 11.0.10</li> <li><a href="https://github.com/isaacs/minimatch
+/commit/1c1198638b1df8fa0d688b55380bbfbe59fee908"><code>1c11986</code></
+a> cache: copy options to an object with no prototype</li> <li><a href="
+https://github.com/isaacs/minimatch/commit/fbeb54c948d2e22f9e7d174aa8efe
+878dac54c68"><code>fbeb5
 
-## Why here
-`core/schema` had no earlier cleanup. Six code paths read schema rows:
-opening a database, the load steps in `core/schema/load.rs`, the reparse
-after an extension loads, the `ParseSchema` instruction, the MVCC
-(multi-version concurrency control) schema rebuild, and the tests. Each
-of them repeated the same five locals and the same 13-argument and
-9-argument calls.
-
-## Changes
-- `core/schema.rs`: a new public struct, `UnbuiltViewsAndIndexes`, holds
-three things. These are the indexes stored with SQL, the automatic
-indexes by table, and `UnbuiltViews`. `UnbuiltViews` holds the view rows
-and the root pages of the state tables and state table indexes of
-materialized views.
-  - `UnbuiltViewsAndIndexes
-
-**File**: `core/connection.rs` (modified, +3/-15)
+**File**: `serverless/javascript/differential/package-lock.json` (modified, +10/-10)
 ```diff
-@@ -2848,11 +2848,7 @@ impl Connection {
-             // tables/indices/views from initial parse. We only need to pick up
-             // entries that previously failed (e.g. virtual tables whose module
-             // wasn't loaded yet). "Already exists" errors are expected and skipped.
--            let mut from_sql_indexes = crate::alloc::vec![];
--            let mut automatic_indices = HashMap::default();
--            let mut dbsp_state_roots = HashMap::default();
--            let mut dbsp_state_index_roots = HashMap::default();
--            let mut materialized_view_info = HashMap::default();
-+            let mut unbuilt = crate::schema::UnbuiltViewsAndIndexes::default();
- 
-             let attached_resolver = |name: &str| -> Option<usize> {
-                 self.qualifiers
-@@ -2866,11 +2862,7 @@ impl Connection {
-                     *root_page,
-                     sql.as_deref(),
-                     &syms,
--                    &mut from_sql_indexes,
--                    &mut automatic_indices,
--                    &mut dbsp_state_roots,
--                    &mut dbsp_state_index_roots,
--                    &mut materialized_view_info,
-+                    &mut unbuilt,
-                     &attached_resolver,
-                     self.db.dialect().as_ref(),
-                 ) {
-@@ -2888,11 +2880,7 @@ impl Connection {
-                 self.dialect().as_ref(),
-                 &syms,
-                 &[],
--                materialized_view_info,
--                dbsp_state_roots,
--                dbsp_state_index_roots,
--                from_sql_indexes,
--                automatic_indices,
-+                unbuilt,
-                 false,
-             ) {
-                 Ok(()) => {}
-```
-
-**File**: `core/mvcc/database/mod.rs` (modified, +3/-16)
-```diff
-@@ -10351,12 +10351,7 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> MvStore<Clock, A> {
-             .new_schema(connection.db.experimental_custom_types_enabled())?;
-         fresh.schema_version = schema_cookie;
-         Self::rehydrate_table_valued_functions(&mut fresh, preserved_table_valued_functions);
--        let mut from_sql_indexes = crate::alloc::vec![];
--        let mut automatic_indices = HashMap::default();
--        let mut dbsp_state_roots: HashMap<String, i64> = HashMap::default();
--        let mut dbsp_state_index_roots: HashMap<String, i64> = HashMap::default();
--        let mut materialized_view_info: HashMap<String, crate::schema::StoredView> =
--            HashMap::default();
-+        let mut unbuilt = crate::schema::UnbuiltViewsAndIndexes::default();
-         let syms = connection.syms.read();
-         let mv_store = connection.db.get_mv_store().clone();
- 
-@@ -10381,11 +10376,7 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> MvStore<Clock, A> {
-                 root_page,
-                 row.sql,
-                 &syms,
--                &mut from_sql_indexes,
--                &mut automatic_indices,
--                &mut dbsp_state_roots,
--                &mut dbsp_state_index_roots,
--                &mut materialized_view_info,
-+                &mut unbuilt,
-                 &attached_resolver,
-                 connection.dialect().as_ref(),
-             )?;
-@@ -10394,11 +10385,7 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> MvStore<Clock, A> {
-             connection.dialect().as_ref(),
-             &syms,
-             type_sqls,
--            materialized_view_info,
--            dbsp_state_roots,
--            dbsp_state_index_roots,
--            from_sql_indexes,
--            automatic_indices,
-+            unbuilt,
-             mv_store.is_some(),
-         )?;
- 
-```
-
-**File**: `core/schema.rs` (modified, +75/-78)
-```diff
-@@ -153,7 +153,7 @@ use crate::{bail_parse_error, LimboError, MvCursor, Pager, SymbolTable, ValueRef
- use bitflags::bitflags;
- use column_info::{ColumnInfo, NewColumnInfoParams};
- use core::fmt;
--use rustc_hash::{FxBuildHasher, FxHashMap as HashMap, FxHashSet as HashSet};
-+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
- use std::collections::VecDeque;
- use std::sync::OnceLock;
- use tracing::trace;
-@@ -1042,16 +1042,36 @@ pub(crate) fn check_type_param_use(
- /// its SQL text and its root page.
- pub type StoredView = (NamespaceId, String, i64);
- 
--/// Accumulators for schema loading - kept separate to avoid moving through state variants
--struct MakeFromBtreeAccumulators {
-+/// The indexes and views that [`Schema::handle_schema_row`] met in the schema
-+/// rows. They are built after all rows are read, by
-+/// [`Schema::populate_types_views_then_indices`].
-+pub struct UnbuiltViewsAndIndexes {
-+    /// Indexes stored with their CREATE INDEX statement.
-     from_sql_indexes: Vec<UnparsedFromSqlIndex>,
-+    /// Automatic indexes, by table name: index name and root page.
-     automatic_indices: HashMap<String, Vec<(String, i64)>>,
--    /// Store DBSP state table root pages: view_name -> dbsp_state_root_page
-+    views: UnbuiltViews,
-+}
-+
-+impl Default for UnbuiltViewsAndIndexes {
-+    fn default() -> Self {
-+        Self {
-+            from_sql_indexes: crate::alloc::vec![],
-+            automatic_indices: HashMap::default(),
-+            views: UnbuiltViews::default(),
-+        }
-+    }
-+}
-+
-+/// Views met in the schema rows, with the roots of their state tables.
-+#[derive(Debug, Clone, Default)]
-+struct UnbuiltViews {
-+    /// The views, by view key: namespace, SQL and root page.
-+    view_info: HashMap<String, StoredView>,
-+    /// DBSP state table root pages: view_name -> dbsp_state_root_page
-     dbsp_state_roots: HashMap<String, i64>,
--    /// Store DBSP state table index root pages: view_name -> dbsp_state_index_root_page
-+    /// DBSP state table index root pages: view_name -> dbsp_state_index_root_page
-     dbsp_state_index_roots: HashMap<String, i64>,
--    /// The deferred views met, by view key: namespace, SQL and root page
--    view_info: HashMap<String, StoredView>,
- }
- 
- /// Phase tracking for async schema loading
-@@ -1088,7 +1108,7 @@ pub enum MakeFromBtreePhase {
- pub struct MakeFromBtreeState {
-     phase: MakeFromBtreePhase,
-     cursor: Option<BTreeCursor>,
--    accumulators: Option<MakeFromBtreeAccumulators>,
-+    unbuilt: Option<UnbuiltViewsAndIndexes>,
-     read_tx_active: bool,
-     /// Backing tables left to walk during the
-     /// `PopulatingSequencesRewind`/`PopulatingSequencesFetch` phases.
-@@ -1111,7 +1131,7 @@ impl MakeFromBtreeState {
-         Self {
-             phase: MakeFromBtreePhase::Init,
-             cursor: None,
--            accumulators: None,
-+            unbuilt: None,
-             read_tx_active: false,
-             sequence_sources: vec![],
-             sequence_cursor: None,
-@@ -1126,7 +1146,7 @@ impl MakeFromBtreeState {
-             self.read_tx_active = false;
-         }
-         self.cursor = None;
--        self.accumulators = None;
-+        self.unbuilt = None;
-     }
- }
- 
-@@ -1332,8 +1352,9 @@ pub struct Schema {
-     namespace_names_loaded: bool,
- 
-     /// The views met before the names of the namespaces were
--    /// loaded, built once they are.
--    pending_views: Option<PendingViews>,
-+    /// loaded, built once they are. A view body names tables by their
-+    /// namespace, so a view cannot be built until the names are known.
-+    pending_views: Option<UnbuiltViews>,
- 
-     /// What the dialect loaded from its own tables, such as the classes and
-     /// roles of the PostgreSQL frontend. The steps of
-@@ -1348,16 +1369,6 @@ pub struct Schema {
- /// `ALTER ... OWNER TO` names a kind.
- pub use crate::ast::RelationKind;
- 
--/// Views the loader read before the names of the namespaces,
--/// with the roots of their state tables. A view body names tables by their
--/// namespace, so a view cannot be built until the names are known.
--#[derive(Debug, Clone, Default)]
--struct PendingViews {
--    view_info: HashMap<String, StoredView>,
--    dbsp_state_roots: HashMap<String, i64>,
--    dbsp_state_index_roots: HashMap<String, i64>,
--}
--
- /// The objects of one namespace, by name.
- #[derive(Debug, Default)]
- pub struct NamespaceSchema {
-@@ -1708,12 +1719,7 @@ impl Schema {
-         }
-         self.namespace_names_loaded = true;
-         if let Some(pending) = self.pending_views.take() {
--            self.populate_views(
--                dialect,
--                pending.view_info,
--                pending.dbsp_state_roots,
--                pending.dbsp_state_index_roots,
--            )?;
-+            self.populate_views(dialect, pending)?;
-         }
-         Ok(())
-     }
-@@ -3512,13 +3518,7 @@ impl Schema {
-                     pager.begin_read_tx()?;
-                     state.read_tx_active = true;
- 
--                    state.accumulators = Some(MakeFro
-```
-
-**File**: `core/schema/load.rs` (modified, +4/-36)
-```diff
-@@ -4,16 +4,14 @@
- use crate::connection::Connection;
- use crate::namespace::NamespaceId;
- use crate::schema::{
--    Schema, Sequence, SequencesByNamespace, StoredView, TURSO_NAMESPACES_TABLE_NAME,
-+    Schema, Sequence, SequencesByNamespace, UnbuiltViewsAndIndexes, TURSO_NAMESPACES_TABLE_NAME,
-     TURSO_TYPES_TABLE_NAME,
- };
- use crate::statement::StatementOrigin;
- use crate::sync::Arc;
- use crate::types::{IOResult, IOResultOr};
--use crate::util::UnparsedFromSqlIndex;
- use crate::vdbe::Row;
- use crate::{turso_assert, LimboError, Result, Statement};
--use rustc_hash::FxHashMap as HashMap;
- use std::collections::VecDeque;
- 
- /// One part of reading a schema from the database file. A step runs
-@@ -97,19 +95,11 @@ pub struct SchemaLoad {
-     type_sqls: Vec<String>,
- }
- 
--struct UnbuiltViewsAndIndexes {
--    from_sql_indexes: crate::alloc::Vec<UnparsedFromSqlIndex>,
--    automatic_indices: HashMap<String, crate::alloc::Vec<(String, i64)>>,
--    dbsp_state_roots: HashMap<String, i64>,
--    dbsp_state_index_roots: HashMap<String, i64>,
--    materialized_view_info: HashMap<String, StoredView>,
--}
--
- impl SchemaLoad {
-     pub(crate) fn new(schema: Arc<Schema>) -> Self {
-         Self {
-             schema,
--            unbuilt: Some(UnbuiltViewsAndIndexes::new()),
-+            unbuilt: Some(UnbuiltViewsAndIndexes::default()),
-             type_sqls: Vec::new(),
-         }
-     }
-@@ -123,20 +113,6 @@ impl SchemaLoad {
-     }
- }
- 
--impl UnbuiltViewsAndIndexes {
--    fn new() -> Self {
--        Self {
--            from_sql_indexes:
--                <crate::alloc::Vec<_> as crate::alloc::TursoTryWithCapacityExt>::try_with_capacity_ext(10)
--                    .expect(crate::alloc::ALLOC_ERR_MSG),
--            automatic_indices: HashMap::with_capacity_and_hasher(10, Default::default()),
--            dbsp_state_roots: HashMap::default(),
--            dbsp_state_index_roots: HashMap::default(),
--            materialized_view_info: HashMap::default(),
--        }
--    }
--}
--
- /// Runs the steps of a schema load one after the other. It holds what is
- /// the same for every step: preparing each statement against the schema read
- /// so far, yielding on I/O, and passing the rows to the step.
-@@ -338,11 +314,7 @@ impl LoadStep for SchemaRows {
-             root_page,
-             sql,
-             &self.conn.syms.read(),
--            &mut unbuilt.from_sql_indexes,
--            &mut unbuilt.automatic_indices,
--            &mut unbuilt.dbsp_state_roots,
--            &mut unbuilt.dbsp_state_index_roots,
--            &mut unbuilt.materialized_view_info,
-+            unbuilt,
-             &attached_database_id,
-             self.conn.db.dialect().as_ref(),
-         )
-@@ -653,11 +625,7 @@ impl LoadStep for ViewsAndIndexes {
-             self.conn.db.dialect().as_ref(),
-             &self.conn.syms.read(),
-             &load.type_sqls,
--            unbuilt.materialized_view_info,
--            unbuilt.dbsp_state_roots,
--            unbuilt.dbsp_state_index_roots,
--            unbuilt.from_sql_indexes,
--            unbuilt.automatic_indices,
-+            unbuilt,
-             self.conn.mv_store().is_some(),
-         )?;
-         Ok(None)
-```
-
-**File**: `core/vdbe/execute.rs` (modified, +3/-15)
-```diff
-@@ -15622,11 +15622,7 @@ fn op_parse_schema_step(state: &mut ProgramState, conn: &Arc<Connection>) -> Ins
-                 conn.with_database_schema_mut(db, |schema| {
-                     let attached_resolver =
-                         |alias: &str| qualifiers.database_id(&crate::util::normalize_ident(alias));
--                    let mut from_sql_indexes = crate::alloc::Vec::try_with_capacity_ext(10)?;
--                    let mut automatic_indices = crate::HashMap::default();
--                    let mut dbsp_state_roots = crate::HashMap::default();
--                    let mut dbsp_state_index_roots = crate::HashMap::default();
--                    let mut materialized_view_info = crate::HashMap::default();
-+                    let mut unbuilt = crate::schema::UnbuiltViewsAndIndexes::default();
-                     for row in &rows {
-                         schema.handle_schema_row(
-                             &row.ty,
-@@ -15635,11 +15631,7 @@ fn op_parse_schema_step(state: &mut ProgramState, conn: &Arc<Connection>) -> Ins
-                             row.root_page,
-                             row.sql.as_deref(),
-                             &syms,
--                            &mut from_sql_indexes,
--                            &mut automatic_indices,
--                            &mut dbsp_state_roots,
--                            &mut dbsp_state_index_roots,
--                            &mut materialized_view_info,
-+                            &mut unbuilt,
-                             &attached_resolver,
-                             dialect.as_ref(),
-                         )?;
-@@ -15661,11 +15653,7 @@ fn op_parse_schema_step(state: &mut ProgramState, conn: &Arc<Connection>) -> Ins
-                         dialect.as_ref(),
-                         &syms,
-                         &[],
--                        materialized_view_info,
--                        dbsp_state_roots,
--                        dbsp_state_index_roots,
--                        from_sql_indexes,
--                        automatic_indices,
-+                        unbuilt,
-                         has_mv_store,
-                     )
-                 })??;
-```
-
-**File**: `tests/integration/native_extension.rs` (modified, +1/-5)
-```diff
-@@ -1450,11 +1450,7 @@ fn native_module_creation_and_reload_receive_sql_arguments_as_core_values() {
-                 "create virtual table reloaded using argument_module{args}"
-             )),
-             &conn.syms.read(),
--            &mut turso_core::alloc::vec![],
--            &mut turso_core::HashMap::default(),
--            &mut turso_core::HashMap::default(),
--            &mut turso_core::HashMap::default(),
--            &mut turso_core::HashMap::default(),
-+            &mut turso_core::schema::UnbuiltViewsAndIndexes::default(),
-             &|_| None,
-             &SqliteDialect,
-         )
-```
-
-**File**: `tests/integration/schema.rs` (modified, +6/-30)
-```diff
-@@ -119,11 +119,7 @@ fn test_schema_loading_accepts_generated_columns() {
-             2,
-             Some("CREATE TABLE t1(a INTEGER, b AS (a*2))"),
-             &SymbolTable::default(),
--            &mut vec![],
--            &mut HashMap::default(),
--            &mut HashMap::default(),
--            &mut HashMap::default(),
--            &mut HashMap::default(),
-+            &mut UnbuiltViewsAndIndexes::default(),
-             &|_| None,
-             &SqliteDialect,
-         )
-@@ -144,11 +140,7 @@ fn test_schema_row_vtab_with_nonzero_root_page_is_corrupt() {
-         2,
-         Some("CREATE VIRTUAL TABLE v1 USING somemodule"),
-         &SymbolTable::default(),
--        &mut vec![],
--        &mut HashMap::default(),
--        &mut HashMap::default(),
--        &mut HashMap::default(),
--        &mut HashMap::default(),
-+        &mut UnbuiltViewsAndIndexes::default(),
-         &|_| None,
-         &SqliteDialect,
-     );
-@@ -172,11 +164,7 @@ fn test_schema_row_with_zero_root_page_takes_virtual_table_path() {
-         0,
-         Some("CREATE VIRTUAL TABLE v1 USING nosuchmodule"),
-         &SymbolTable::default(),
--        &mut vec![],
--        &mut HashMap::default(),
--        &mut HashMap::default(),
--        &mut HashMap::default(),
--        &mut HashMap::default(),
-+        &mut UnbuiltViewsAndIndexes::default(),
-         &|_| None,
-         &SqliteDialect,
-     );
-@@ -195,11 +183,7 @@ fn test_schema_row_with_zero_root_page_rejects_malformed_sql() {
-         0,
-         Some("CREATE VIRTUAL TABLE v1 USING"),
-         &SymbolTable::default(),
--        &mut vec![],
--        &mut HashMap::default(),
--        &mut HashMap::default(),
--        &mut HashMap::default(),
--        &mut HashMap::default(),
-+        &mut UnbuiltViewsAndIndexes::default(),
-         &|_| None,
-         &SqliteDialect,
-     );
-@@ -221,11 +205,7 @@ fn test_schema_row_table_with_virtual_table_substring_is_btree() {
-             2,
-             Some("CREATE TABLE t1(x TEXT DEFAULT 'create virtual table')"),
-             &SymbolTable::default(),
--            &mut vec![],
--            &mut HashMap::default(),
--            &mut HashMap::default(),
--            &mut HashMap::default(),
--            &mut HashMap::default(),
-+            &mut UnbuiltViewsAndIndexes::default(),
-             &|_| None,
-             &SqliteDialect,
-         )
-@@ -248,11 +228,7 @@ fn test_named_unique_constraint_propagates_through_schema() {
-             1,
-             Some(table_sql),
-             &SymbolTable::default(),
--            &mut vec![],
--            &mut HashMap::default(),
--            &mut HashMap::default(),
--            &mut HashMap::default(),
--            &mut HashMap::default(),
-+            &mut UnbuiltViewsAndIndexes::default(),
-             &|_| None,
-             &SqliteDialect,
-         )
+@@ -29,10 +29,10 @@
+     },
+     "../../../bindings/javascript/packages/native": {
+       "name": "@tursodatabase/database",
+-      "version": "0.9.0-pre.2",
++      "version": "0.9.0-pre.8",
+       "license": "MIT",
+       "dependencies": {
+-        "@tursodatabase/database-common": "^0.9.0-pre.2"
++        "@tursodatabase/database-common": "^0.9.0-pre.8"
+       },
+       "devDependencies": {
+         "@napi-rs/cli": "^3.1.5",
+@@ -41,7 +41,7 @@
+         "drizzle-kit": "^0.31.4",
+         "drizzle-orm": "^0.45.2",
+         "typescript": "^5.9.2",
+-        "vitest": "^4.1.11"
++        "vitest": "^4.1.12"
+       }
+     },
+     "node_modules/@isaacs/fs-minipass": {
+@@ -58,9 +58,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.0.3",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
++      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -1339,13 +1339,13 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.4",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
+-      "integrity": "sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
++        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+         "brace-expansion": "^5.0.12"
+       },
+       "engines": {
 ```
 
 ---
 
-### Incident Patch 2: `95a96990` (2026-12-01)
-**Commit Message**: Merge 'core/schema: build pragma tables once per process' from Jordan McQueen
+### Incident Patch 2: `280ebc4c` (2026-12-02)
+**Commit Message**: Merge 'testing/conformance: override tar to 8 to fix the pax header parser' from Pekka Enberg
+
+## Background
+
+The JavaScript conformance tests in `testing/conformance/javascript` use
+ava as the test runner. ava 6.4.1 depends on `@vercel/nft`, which
+depends on `@mapbox/node-pre-gyp`, which depends on `tar@^7.4.0`. The
+lockfile had tar 7.5.22. `@vercel/nft` uses node-pre-gyp only to find
+the path of a native binary. It does not pack or extract archives.
 
 ## Problem
 
-Every `Database::open` built the `pragma_*` virtual tables again. For
-each PRAGMA, it parsed the column definitions, formatted the table name,
-and then deep-cloned the table that it had just built. These tables hold
-no state of a database. In a samply profile of in-memory opens, 58% of
-the samples were in `schema_builder`, and most of those were building
-the pragma tables. The rest built `json_each`, `json_tree` and
-`sqlite_schema`, which this PR still builds for each database.
+tar 7.x reads a pax extended header one line at a time and does not use
+the record lengths. A file name that contains a newline lets an archive
+drop the real record and inject a forged path, size or linkpath (GHSA-
+rgjp-p5j7-w36x, Dependabot alert #802). Fifteen more tar advisories are
+open for the same lockfile (alerts #787 to #803). tar 8.0.2 is the first
+release that fixes all of them.
 
-`Schema::register_internal_vtab` also deep-cloned each table that it had
-just wrapped, such as `json_each`.
+Dependabot cannot make the update. No node-pre-gyp release accepts tar
+8, and no ava release removes the dependency. The only update path that
+npm finds is a downgrade of ava from 6.4.1 to 5.3.1.
 
 ## Solution
 
-`pragma_tables()` builds the tables once per process and stores them in
-a `OnceLock`. Every schema gets a clone of each `Arc<Table>`.
-`register_internal_vtab` inserts the wrapped table and does not clone
-it.
+Add an npm override in `testing/conformance/javascript/package.json`
+that replaces tar 7.x with `^8.0.2`. The lockfile now has t
 
-The internal virtual tables (`json_each`, `json_tree`, and others) are
-still built for each database. They hold a `crate::sync::RwLock`, and
-under shuttle that lock must not live from one execution to the next.
-
-## Why sharing is safe
-
-- The shared tables contain only plain data: strings, `Col
-
-**File**: `core/schema.rs` (modified, +3/-4)
+**File**: `testing/conformance/javascript/package-lock.json` (modified, +7/-52)
 ```diff
-@@ -2192,10 +2192,9 @@ impl Schema {
-         let vtab = crate::vtab::VirtualTable::wrap_internal_table(table)?;
-         let name = vtab.name.clone();
-         let lookup_name = normalize_ident(&name);
--        objects.tables.insert(
--            lookup_name,
--            Arc::new(Table::Virtual(Arc::new((*vtab).clone()))),
--        );
-+        objects
-+            .tables
-+            .insert(lookup_name, Arc::new(Table::Virtual(vtab)));
-         Ok(name)
-     }
- 
+@@ -18,10 +18,10 @@
+     },
+     "../../../bindings/javascript/packages/native": {
+       "name": "@tursodatabase/database",
+-      "version": "0.9.0-pre.2",
++      "version": "0.9.0-pre.8",
+       "license": "MIT",
+       "dependencies": {
+-        "@tursodatabase/database-common": "^0.9.0-pre.2"
++        "@tursodatabase/database-common": "^0.9.0-pre.8"
+       },
+       "devDependencies": {
+         "@napi-rs/cli": "^3.1.5",
+@@ -30,7 +30,7 @@
+         "drizzle-kit": "^0.31.4",
+         "drizzle-orm": "^0.45.2",
+         "typescript": "^5.9.2",
+-        "vitest": "^4.1.11"
++        "vitest": "^4.1.12"
+       }
+     },
+     "../../../serverless/javascript": {
+@@ -44,17 +44,6 @@
+         "typescript": "^5.9.2"
+       }
+     },
+-    "node_modules/@isaacs/fs-minipass": {
+-      "version": "4.0.1",
+-      "dev": true,
+-      "license": "ISC",
+-      "dependencies": {
+-        "minipass": "^7.0.4"
+-      },
+-      "engines": {
+-        "node": ">=18.0.0"
+-      }
+-    },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+       "version": "1.0.3",
+       "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+@@ -1673,17 +1662,6 @@
+         "node": ">=16 || 14 >=14.17"
+       }
+     },
+-    "node_modules/minizlib": {
+-      "version": "3.1.0",
+-      "dev": true,
+-      "license": "MIT",
+-      "dependencies": {
+-        "minipass": "^7.1.2"
+-      },
+-      "engines": {
+-        "node": ">= 18"
+-      }
+-    },
+     "node_modules/mkdirp-classic": {
+       "version": "0.5.3",
+       "license": "MIT"
+@@ -2232,20 +2210,13 @@
+       }
+     },
+     "node_modules/tar": {
+-      "version": "7.5.22",
+-      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.22.tgz",
+-      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
++      "version": "8.0.5",
++      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
++      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+-      "dependencies": {
+-        "@isaacs/fs-minipass": "^4.0.0",
+-        "chownr": "^3.0.0",
+-        "minipass": "^7.1.2",
+-        "minizlib": "^3.1.0",
+-        "yallist": "^5.0.0"
+-      },
+       "engines": {
+-        "node": ">=18"
++        "node": ">=22"
+       }
+     },
+     "node_modules/tar-fs": {
+@@ -2274,14 +2245,6 @@
+         "node": ">=6"
+       }
+     },
+-    "node_modules/tar/node_modules/chownr": {
+-      "version": "3.0.0",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=18"
+-      }
+-    },
+     "node_modules/temp-dir": {
+       "version": "3.0.0",
+       "dev": true,
+@@ -2507,14 +2470,6 @@
+         "node": ">=10"
+       }
+     },
+-    "node_modules/yallist": {
+-      "version": "5.0.0",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=18"
+-      }
+-    },
+     "node_modules/yargs": {
+       "version": "17.7.2",
+       "dev": true,
 ```
 
-**File**: `core/schema/builtin.rs` (modified, +22/-12)
+**File**: `testing/conformance/javascript/package.json` (modified, +2/-1)
 ```diff
-@@ -3,7 +3,7 @@
- 
- use super::{SchemaBuilder, Table};
- use crate::pragma::PragmaVirtualTable;
--use crate::sync::Arc;
-+use crate::sync::{Arc, OnceLock};
- use crate::vtab::{VirtualTable, VirtualTableType};
- use turso_ext::VTabKind;
- 
-@@ -29,11 +29,8 @@ fn builtin_catalog(
-     mut builder: SchemaBuilder,
-     enable_custom_types: bool,
- ) -> crate::Result<SchemaBuilder> {
--    for vtab in pragma_vtabs()? {
--        builder = builder.table(
--            vtab.name.to_owned(),
--            Arc::new(Table::Virtual(Arc::new((*vtab).clone()))),
--        );
-+    for (name, table) in pragma_tables()? {
-+        builder = builder.table(name.clone(), Arc::clone(table));
-     }
- 
-     #[cfg(feature = "json")]
-@@ -54,22 +51,35 @@ fn builtin_catalog(
-     Ok(builder)
+@@ -22,6 +22,7 @@
+     "@libsql/client": "^0.15.15"
+   },
+   "overrides": {
+-    "glob@>=10 <14": "^14.0.3"
++    "glob@>=10 <14": "^14.0.3",
++    "tar@>=7 <8": "^8.0.2"
+   }
  }
- 
--/// Build a `VirtualTable` for each PRAGMA table-valued function.
--fn pragma_vtabs() -> crate::Result<Vec<Arc<VirtualTable>>> {
--    PragmaVirtualTable::functions()
-+/// The `pragma_*` virtual tables, by name. They hold no state of a database,
-+/// so every schema shares them. A schema change that alters a shared table
-+/// copies it first, with `Arc::make_mut`.
-+fn pragma_tables() -> crate::Result<&'static [(String, Arc<Table>)]> {
-+    // Built once per process: building them parses the column definitions
-+    // of every PRAGMA, which was most of the time of opening an empty
-+    // in-memory database.
-+    static TABLES: OnceLock<Vec<(String, Arc<Table>)>> = OnceLock::new();
-+    if let Some(tables) = TABLES.get() {
-+        return Ok(tables);
-+    }
-+    let tables = PragmaVirtualTable::functions()
-         .into_iter()
-         .map(|(tab, columns)| {
--            Ok(Arc::new(VirtualTable {
-+            let vtab = VirtualTable {
-                 name: format!("pragma_{}", tab.pragma_name),
-                 columns: VirtualTable::columns_from_definitions(&columns)?,
-                 kind: VTabKind::TableValuedFunction,
-                 vtab_type: VirtualTableType::Pragma(tab),
-                 vtab_id: 0,
-                 is_droppable: false,
-                 innocuous: true,
--            }))
-+            };
-+            Ok((vtab.name.clone(), Arc::new(Table::Virtual(Arc::new(vtab)))))
-         })
--        .collect()
-+        .collect::<crate::Result<Vec<_>>>()?;
-+    // `OnceLock` rather than `LazyLock`, so a failed build returns its error.
-+    // Threads that race here build the same tables; the first one wins.
-+    Ok(TABLES.get_or_init(|| tables))
- }
- 
- #[cfg(test)]
-```
-
-**File**: `tests/integration/database_open.rs` (modified, +50/-0)
-```diff
-@@ -1,3 +1,4 @@
-+use crate::common::limbo_exec_rows;
- use std::sync::atomic::AtomicBool;
- use std::sync::atomic::AtomicUsize;
- use std::sync::atomic::Ordering;
-@@ -2359,3 +2360,52 @@ mod explicit_page_size {
-         );
-     }
- }
-+
-+/// Every database shares the built-in `pragma_*` tables, which the first
-+/// opens in a process build while they race. Each database must still
-+/// describe its own tables through them.
-+#[test]
-+fn databases_opened_at_once_each_see_their_own_table_info() {
-+    const THREADS: usize = 8;
-+    const DATABASES_PER_THREAD: usize = 20;
-+    let start = Arc::new(std::sync::Barrier::new(THREADS));
-+    let threads: Vec<_> = (0..THREADS)
-+        .map(|thread| {
-+            let start = Arc::clone(&start);
-+            std::thread::spawn(move || {
-+                start.wait();
-+                for database in 0..DATABASES_PER_THREAD {
-+                    let db = Database::open(
-+                        Arc::new(turso_core::MemoryIO::new()),
-+                        ":memory:",
-+                        OpenOptions::new(Arc::new(SqliteDialect)).flags(OpenFlags::Create),
-+                    )
-+                    .unwrap();
-+                    let conn = db
-+                        .connect(ConnectOpts::new(SessionRole::Superuser))
-+                        .unwrap();
-+                    let columns: Vec<String> = (0..=thread % 3)
-+                        .map(|column| format!("c{thread}_{database}_{column}"))
-+                        .collect();
-+                    conn.execute(format!("CREATE TABLE t ({})", columns.join(", ")))
-+                        .unwrap();
-+                    let names: Vec<_> = limbo_exec_rows(
-+                        &conn,
-+                        "SELECT name FROM pragma_table_info('t') ORDER BY cid",
-+                    )
-+                    .into_iter()
-+                    .flatten()
-+                    .collect();
-+                    let expected: Vec<_> = columns
-+                        .into_iter()
-+                        .map(rusqlite::types::Value::Text)
-+                        .collect();
-+                    assert_eq!(names, expected, "thread {thread}, database {database}");
-+                }
-+            })
-+        })
-+        .collect();
-+    for thread in threads {
-+        thread.join().unwrap();
-+    }
-+}
 ```
 
 ---
 
-### Incident Patch 3: `0f39eb09` (2026-12-01)
-**Commit Message**: Merge 'core/translate/optimizer: build each kind of WHERE constraint in one place' from app/turso-github-handyman
+### Incident Patch 3: `7097e838` (2026-12-02)
+**Commit Message**: Merge 'fix CI on main: ast-grep rest patterns and stale E-123 gap test' from Nikita Sivukhin
 
-`table_constraints_from_where_clause` in
-`core/translate/optimizer/constraints.rs` collects the constraints that
-the WHERE clause puts on one table. It wrote the same 18-line
-`Constraint` literal ten times, and `find_best_index_for_constraint`
-wrote the same `RangeConstraintRef` literal three times. This pull
-request builds each of them in one place. The file is 198 lines shorter,
-and the function goes from about 676 lines to about 520.
+## Background
 
-## Why here
+CI on main runs the ast-grep rules in the clippy job. One rule is `no-
+rest-in-ast-patterns`. The nextest job runs the PostgreSQL gap tests. A
+gap test asserts the old, wrong behavior of tursopg.
 
-This function runs for every table of every statement that has a WHERE
-clause, and it decides which indexes the planner can use. Its six copies
-of the binary-term case were hard to compare, so it was hard to see that
-the LHS and RHS cases are the same rule.
+## Problem
 
-## Changes
+Run 46949133247 on main (7d38ad9606) failed in two jobs:
 
-- Binary terms (`t.a = 5`, `5 > t.b`, `f(t.a) = ?`): one loop over the
-two sides of the term replaces six copies (column, rowid and expression
-of the table, once for the LHS and once for the RHS). The loop keeps the
-order of `main`: the LHS constraint is pushed before the RHS one. A
-column or rowid of another table still gives no constraint and is not
-tried
+* clippy: three `..` patterns on `ast::Expr` in
+`core/translate/optimizer/constraints.rs` came from the merge of
+205ab0f6ad. The rule rejects them.
+* nextest:
+`gap_e_123_...drop_of_the_column_of_a_foreign_key_to_another_schema`
+expects SQLSTATE 42601. Commit 4cfd4a4012 made `DROP COLUMN` drop the
+`REFERENCES` clause, so the statement now succeeds.
 
-**File**: `core/translate/optimizer/constraints.rs` (modified, +177/-375)
+The two merges did not conflict, so each passed CI alone.
+
+## Solution
+
+* Name every field of `FunctionCall`, `InList` and `SubqueryResult` in
+the three patterns. No behavior change.
+* Replace the gap test with a normal test. It drops the column, checks
+the rows, and deletes user 1 as PostgreSQL does.
+
+## Results
+
+* `scripts/lint/run.sh`: exit 0.
+* `cargo fmt --check`: exit 0.
+* `cargo test -p turso_pg_tests --test integration_tests --
+cross_schema_foreign_keys`: 99 pa
+
+**File**: `core/translate/optimizer/constraints.rs` (modified, +17/-7)
 ```diff
-@@ -910,233 +910,90 @@ pub fn table_constraints_from_where_clause(
-             let changes_within_statement = |constraining_expr: &ast::Expr| {
-                 expr_contains_function_that_changes_within_statement(constraining_expr, resolver)
-             };
--            // If either the LHS or RHS of the constraint is a column from the table, add the constraint.
--            match lhs {
--                ast::Expr::Column { table, column, .. } => {
--                    if *table == table_reference.internal_id {
--                        let table_column = &table_reference.table.columns()[*column];
--                        cs.constraints.push(Constraint {
--                            where_clause_pos: (i, BinaryExprSide::Rhs),
--                            operator,
--                            table_col_pos: Some(*column),
--                            expr: None,
--                            constraining_expr: None,
--                            lhs_mask: table_mask_from_expr(rhs, table_references, subqueries)?,
--                            selectivity: estimate_constraint_selectivity(
--                                schema,
--                                table_reference,
--                                Some(table_column),
--                                operator,
--                                null_matching(rhs),
--                                index_for_column(*column),
--                                params,
--                                false,
--                            ),
--                            usable: true,
--                            outer_join_compatible,
--                            is_rowid: false,
--                            comparison_affinity: cmp_aff,
--                            null_matching: null_matching(rhs),
--                            collation: cmp_collation,
--                            constraining_expr_changes_within_statement: changes_within_statement(
--                                rhs,
--                            )?,
--                        });
-+            // A side of the term that is a column of the table, its rowid, or
-+            // an expression of only this table is constrained by the other
-+            // side. When the constrained side is the RHS, the operator is
-+            // reversed: `5 > t.b` constrains `t.b < 5`.
-+            for (constrained, constraining, side, constraint_operator) in [
-+                (lhs, rhs, BinaryExprSide::Rhs, operator),
-+                (rhs, lhs, BinaryExprSide::Lhs, opposite_cmp_op(operator)),
-+            ] {
-+                let (table_col_pos, expr, is_rowid, table_column, index) = match constrained {
-+                    ast::Expr::Column { table, column, .. } => {
-+                        if *table != table_reference.internal_id {
-+                            continue;
-+                        }
-+                        (
-+                            Some(*column),
-+                            None,
-+                            false,
-+                            Some(&table_reference.table.columns()[*column]),
-+                            index_for_column(*column),
-+                        )
-                     }
--                }
--                ast::Expr::RowId { table, .. } => {
--                    if *table == table_reference.internal_id {
--                        let (col, col_pos) = if let Some(alias) = rowid_alias_column {
--                            (Some(&table_reference.table.columns()[alias]), Some(alias))
--                        } else {
--                            (None, None)
--                        };
--                        cs.constraints.push(Constraint {
--                            where_clause_pos: (i, BinaryExprSide::Rhs),
--                            operator,
--                            table_col_pos: col_pos,
--                            expr: None,
--                            constraining_expr: None,
--                            lhs_mask: table_mask_from_expr(rhs, table_references, subqueries)?,
--                            selectivity: estimate_constraint_selectivity(
--                                schema,
--                                table_reference,
--                                col,
--                                operator,
--                                null_matching(rhs),
--                                None,
--                                params,
--                                true,
--                            ),
--                            usable: true,
--                            outer_join_compatible,
--                            is_rowid: true,
--                            comparison_affinity: cmp_aff,
--                            null_matching: null_matching(rhs),
--                            collation: cmp_collation,
--                            constraining_expr_changes_within_statement: changes_within_statement(
--                                rhs,
--                            )?,
--                        });
-+                    as
+@@ -1664,11 +1664,17 @@ fn null_test(expr: &ast::Expr) -> Option<(&ast::Expr, bool)> {
+ /// Port of SQLite's `sqlite3ExprIsIIF` (expr.c).
+ fn iif_condition(expr: &ast::Expr) -> Option<&ast::Expr> {
+     let (condition, otherwise) = match unwrap_parens(expr).unwrap_or(expr) {
+-        ast::Expr::FunctionCall { name, args, .. }
+-            if matches!(
+-                Func::resolve_function(name.as_str(), args.len()),
+-                Ok(Some(Func::Scalar(ScalarFunc::Iif)))
+-            ) =>
++        ast::Expr::FunctionCall {
++            name,
++            args,
++            distinctness: _distinctness,
++            order_by: _order_by,
++            within_group: _within_group,
++            filter_over: _filter_over,
++        } if matches!(
++            Func::resolve_function(name.as_str(), args.len()),
++            Ok(Some(Func::Scalar(ScalarFunc::Iif)))
++        ) =>
+         {
+             match args.as_slice() {
+                 [condition, _] => (condition, None),
+@@ -1729,15 +1735,19 @@ fn expr_implies_not_null(expr: &ast::Expr, operand: &ast::Expr, when_not_null: b
+     match expr {
+         // `x IN (...)` and `x NOT IN (...)` are NULL for a NULL x, unless the
+         // list is empty.
+-        ast::Expr::InList { lhs, rhs, .. } => !rhs.is_empty() && implies(lhs, true),
++        ast::Expr::InList {
++            lhs,
++            rhs,
++            not: _not,
++        } => !rhs.is_empty() && implies(lhs, true),
+ 
+         // A subquery can return no rows. `x IN (...)` is then FALSE for a
+         // NULL x, and `x NOT IN (...)` is TRUE.
+         ast::Expr::SubqueryResult {
+             lhs: Some(lhs),
+             not_in: false,
+             query_type: ast::SubqueryType::In { .. },
+-            ..
++            subquery_id: _subquery_id,
+         } => !when_not_null && implies(lhs, true),
+ 
+         // `x BETWEEN y AND z` can be FALSE when one of its inputs is NULL.
+```
+
+**File**: `postgres/tests/integration/postgres/cross_schema_foreign_keys/schema_changes.rs` (modified, +6/-14)
+```diff
+@@ -379,26 +379,18 @@ fn gap_e_122_tursopg_returns_wrong_result_alter_table_adds_a_column_that_referen
+     );
+ }
+ 
+-// E-123: DROP COLUMN of a foreign key column
+-// tursopg: SQLSTATE 42601, the column cannot be dropped because the foreign
+-// key names it.
+-// PostgreSQL: drops the column and its foreign key. After that, user 1 can be
+-// deleted.
+ #[turso_macros::test]
+-fn gap_e_123_tursopg_returns_wrong_result_drop_of_the_column_of_a_foreign_key_to_another_schema(
+-    db: TempDatabase,
+-) {
++fn drop_of_the_column_of_a_foreign_key_to_another_schema_drops_the_foreign_key(db: TempDatabase) {
+     // GIVEN: users 1 and 2 in `auth`, and profile 10 of user 1 in `public`.
+     let conn = connect_to_users_and_profiles(&db);
+ 
+     // WHEN: the column `user_id` of `profiles` is dropped.
+-    let error = conn
+-        .execute("ALTER TABLE profiles DROP COLUMN user_id")
+-        .unwrap_err();
++    conn.execute("ALTER TABLE profiles DROP COLUMN user_id")
++        .unwrap();
+ 
+-    // THEN: the statement fails, and the column and the foreign key stay.
+-    assert_eq!(error.sqlstate, "42601");
+-    assert_eq!(rows(&conn, "SELECT id, user_id FROM profiles"), "10|1");
++    // THEN: the column is gone, and user 1 can be deleted.
++    assert_eq!(rows(&conn, "SELECT id FROM profiles"), "10");
++    conn.execute("DELETE FROM auth.users WHERE id = 1").unwrap();
+ }
+ 
+ // E-124: ALTER TABLE SET SCHEMA
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12881** (2026-12-01): postgres: store pg_enum in a table of the database (@glommer)
-- **PR #12873** (2026-12-01): ast: parse CREATE TYPE name AS ENUM (@glommer)
-- **PR #12871** (2026-12-01): postgres/conformance: add gap tests for enums (@glommer)
-- **PR #12860** (2026-12-01): core/schema: keep the unbuilt views and indexes of a schema load in one struct (@turso-github-handyman[bot])
-- **PR #12853** (2026-12-01): core/translate: write CDC rows of v1 and v2 with one function (@turso-github-handyman[bot])
-- **PR #12848** (2026-12-01): core/translate/optimizer: build each kind of WHERE constraint in one place (@turso-github-handyman[bot])
+- **PR #13012** (closed): postgres/tests: unlock the gap test for dropping a foreign key column (@glommer)
+- **PR #13009** (2026-12-02): fix CI on main: ast-grep rest patterns and stale E-123 gap test (@sivukhin)
+- **PR #12991** (2026-12-02): testing/conformance: override tar to 8 to fix the pax header parser (@penberg)
+- **PR #12985** (2026-12-02): core/translate/optimizer: pass the join order search inputs as one struct (@turso-github-handyman[bot])
+- **PR #12984** (2026-12-02): core: make CREATE TABLE AS and view column names unique like a subquery (@LeMikaelF)
+- **PR #12983** (closed): core/io: cut per-I/O heap allocations and unused locks (@jmqd)
 
 ---
 
@@ -2268,44 +1844,46 @@ tried
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one s
+## X. Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/jav
 
 **RULE**:
-When implementing operations in `core/connection.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `serverless/javascript/differential/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f7591b76`: Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one struct' from app/turso-github-handyman. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5ea6ae88`: Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/javascript/differential' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/connection.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `serverless/javascript/differential/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            let mut unbuilt = crate::schema::UnbuiltViewsAndIndexes::default();
-                    &mut unbuilt,
-                unbuilt,
+      "version": "0.9.0-pre.8",
+        "@tursodatabase/database-common": "^0.9.0-pre.8"
+        "vitest": "^4.1.12"
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+      "version": "11.0.10",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            let mut from_sql_indexes = crate::alloc::vec![];
-            let mut automatic_indices = HashMap::default();
-            let mut dbsp_state_roots = HashMap::default();
-            let mut dbsp_state_index_roots = HashMap::default();
-            let mut materialized_view_info = HashMap::default();
-                    &mut from_sql_indexes,
-                    &mut automatic_indices,
-                    &mut dbsp_state_roots,
-                    &mut dbsp_state_index_roots,
-                    &mut materialized_view_info,
-                materialized_view_info,
-                dbsp_state_roots,
-                dbsp_state_index_roots,
-                from_sql_indexes,
-                automatic_indices,
+      "version": "0.9.0-pre.2",
+        "@tursodatabase/database-common": "^0.9.0-pre.2"
+        "vitest": "^4.1.11"
+      "version": "1.0.3",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
+      "version": "11.0.4",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
+      "integrity": "sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==",
+        "@isaacs/nonrecursive-glob-match": "^1.0.3",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f7591b76` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5ea6ae88` are properly handled with clean fallback behavior.
