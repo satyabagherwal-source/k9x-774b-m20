@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T21:54:12.361Z",
+  "last_updated": "2026-12-03T22:08:13.346Z",
   "total_records": 3267,
   "domains": {
     "A": {
@@ -10000,8 +10000,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "62ba5a39074950473d9674b8b37f0da7c054cc29af6e533543411237c2a61dfd",
-      "created_at": "2026-12-03T20:03:30.564Z"
+      "content_hash": "2a89ad18266b238023d191ab9ae9538768805872bdeee6b85e91a19ee6e1b58e",
+      "created_at": "2026-12-03T22:08:13.346Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12685,8 +12685,8 @@
       "title": "Technical Construction Intelligence: openreplay/openreplay Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-technical-construction-intelligence-openreplay-openreplay-.md",
       "repository": "openreplay/openreplay",
-      "content_hash": "540e1cf41598b86364f8df4191ee5c2173ad3070d2040ed23f422a7ed96fa097",
-      "created_at": "2026-12-01T15:36:36.350Z"
+      "content_hash": "76642355e36b4a216227a174a6e0c7adf9e3e2adebe82e041d99372a209bd2a0",
+      "created_at": "2026-12-03T22:08:06.672Z"
     },
     "domain_intelligence-architecture-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crate-crate-core-invariants",
@@ -12763,8 +12763,8 @@
       "title": "Technical Construction Intelligence: openreplay-openreplay-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-learnings-technical-construction-intelligence-openreplay-o.md",
       "repository": "openreplay-openreplay-learnings",
-      "content_hash": "be02bb2718875bff945ff8c41d72a510cd6d66c52be844950fe70230f6b67bcd",
-      "created_at": "2026-12-01T15:36:45.977Z"
+      "content_hash": "94b43e127d462ecd88f9278c7a6192937582d207c89a7883d989a48113f143a3",
+      "created_at": "2026-12-03T22:08:12.008Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-core-invariants",
@@ -18926,8 +18926,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-research-knowledge-intelligence.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-      "content_hash": "83aaa933618cf3ec28cfd8d45df32944b320461f9d4543876e20d71c69d3a628",
-      "created_at": "2026-11-29T01:15:27.987Z"
+      "content_hash": "359da68c826fe33fedc9f0e8ec6b689afc80b70940c24acd964737cea71fb768",
+      "created_at": "2026-12-03T22:07:57.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -18935,8 +18935,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-learnings-research-knowledge-in.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings",
-      "content_hash": "e400618c1cb4b833ef1fd398777c0d02be00d47857a88a9b535e0ef31409e8dc",
-      "created_at": "2026-11-29T01:15:45.195Z"
+      "content_hash": "ac13837a9e046dd4b5f14f921c9a024812d69427ee46e0ba27822d724881bb0c",
+      "created_at": "2026-12-03T22:08:10.213Z"
     },
     "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-core-invariants",

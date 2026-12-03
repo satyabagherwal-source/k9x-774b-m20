@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T21:54:04.195Z",
-  "total_cycles_completed": 15013,
-  "total_learnings_persisted": 15013,
-  "total_rules_promoted": 13128,
+  "last_updated": "2026-12-03T22:08:06.062Z",
+  "total_cycles_completed": 15015,
+  "total_learnings_persisted": 15015,
+  "total_rules_promoted": 13129,
   "history": [
-    {
-      "timestamp": "2026-12-03T10:46:11.825Z",
-      "repository": "webdriverio/webdriverio",
-      "learningId": "learn-github-webdriverio-webdriverio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T10:59:58.982Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T11:00:01.184Z",
       "repository": "DevExpress/testcafe",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T21:54:04.195Z",
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T22:07:57.434Z",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T22:08:06.062Z",
+      "repository": "openreplay/openreplay",
+      "learningId": "learn-github-openreplay-openreplay",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -15841,3 +15841,5 @@
 | `CYCLE-20261203-DIHZ` | `2026-12-03T21:53:45.959Z` | `openbmb/MiniCPM-OCR-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-ocr-1.0-learnings.md` | Yes (`d7d04d8d...`) |
 | `CYCLE-20261203-DKH9` | `2026-12-03T21:53:48.525Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12111` | Yes (`c5dc201c...`) |
 | `CYCLE-20261203-DWK6` | `2026-12-03T21:54:04.182Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12112` | Yes (`a9c338d6...`) |
+| `CYCLE-20261203-VRHQ` | `2026-12-03T22:07:57.422Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`e9dccba2...`) |
+| `CYCLE-20261203-VY5F` | `2026-12-03T22:08:06.051Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12113` | Yes (`f4521226...`) |

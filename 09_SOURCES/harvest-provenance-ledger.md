@@ -15874,3 +15874,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm-ocr-1-0` | `https://huggingface.co/openbmb/MiniCPM-OCR-1.0` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-03T21:53:45.965Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `c7c2d52a` | Multi-dimensional audit evidence | 2026-12-03T21:53:48.531Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `8390a3a5` | Multi-dimensional audit evidence | 2026-12-03T21:54:04.188Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-03T22:07:57.428Z |
+| `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `7b09a9b0` | Multi-dimensional audit evidence | 2026-12-03T22:08:06.056Z |

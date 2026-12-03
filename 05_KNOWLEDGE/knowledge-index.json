@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T21:54:12.693Z",
+  "last_updated": "2026-12-03T22:08:13.609Z",
   "total_verified_learnings": 9205,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30016,
+  "total_items": 30019,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "62ba5a39074950473d9674b8b37f0da7c054cc29af6e533543411237c2a61dfd",
+      "content_hash": "2a89ad18266b238023d191ab9ae9538768805872bdeee6b85e91a19ee6e1b58e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T20:03:30.564Z"
+      "persisted_at": "2026-12-03T22:08:13.346Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba2e3269c18102c5103712b526ee0495ca6e1d2d866a9c8643b75ea4ca8c395b",
+      "content_hash": "acfb8bdb799a6b6eee4b73440f6474558d6addf60967c8985ff2109cadebe71b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:03:30.864Z"
+      "persisted_at": "2026-12-03T22:08:13.609Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220778,8 +220778,8 @@
       "slug": "openreplay-openreplay",
       "platform": "github",
       "source_url": "https://github.com/openreplay/openreplay",
-      "source_version": "7a3e864c",
-      "content_hash": "0b019d4e999c5dc00015be6b47c9c95a3f7a95454dfa9e6f3c6a4a4dcd80acf9",
+      "source_version": "7b09a9b0",
+      "content_hash": "f452122666213966487aa145765767093842a22869afceff07d954223db6ec8c",
       "dossier_path": "07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
       "promoted_rules": [
@@ -220812,6 +220812,11 @@
           "number": 11600,
           "title": "update dependency i18next to v26 [security]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12113,
+          "title": "strip -ee from ClickHouse marker",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220819,7 +220824,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T15:36:35.304Z",
+      "verified_at": "2026-12-03T22:08:05.699Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220861,10 +220866,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-technical-construction-intelligence-openreplay-openreplay-.md",
       "title": "Technical Construction Intelligence: openreplay/openreplay Core Invariants",
       "repository": "openreplay/openreplay",
-      "source_version": "7a3e864c",
-      "content_hash": "540e1cf41598b86364f8df4191ee5c2173ad3070d2040ed23f422a7ed96fa097",
+      "source_version": "7b09a9b0",
+      "content_hash": "76642355e36b4a216227a174a6e0c7adf9e3e2adebe82e041d99372a209bd2a0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T15:36:36.350Z"
+      "persisted_at": "2026-12-03T22:08:06.672Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay",
@@ -220873,10 +220878,10 @@
       "relative_path": "08_VERIFICATION/openreplay-openreplay-verification-protocol-empirical-defect-shield-for-openrepl.md",
       "title": "Verification Protocol: Empirical Defect Shield for openreplay/openreplay",
       "repository": "openreplay/openreplay",
-      "source_version": "7a3e864c",
-      "content_hash": "c57aab7fe91f626a768a464e512adcd85e9edae059ce5de3fe34618564a509df",
+      "source_version": "7b09a9b0",
+      "content_hash": "c1285c7e94ee54ea4b2b18cf34c2827854a25b34fe5d3df68f4c3af0ce1ad39d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:36:36.655Z"
+      "persisted_at": "2026-12-03T22:08:06.916Z"
     },
     "learn-github-crate-crate": {
       "learning_id": "learn-github-crate-crate",
@@ -221082,9 +221087,9 @@
       "title": "Technical Construction Intelligence: openreplay-openreplay-learnings Core Invariants",
       "repository": "openreplay-openreplay-learnings",
       "source_version": "HEAD",
-      "content_hash": "be02bb2718875bff945ff8c41d72a510cd6d66c52be844950fe70230f6b67bcd",
+      "content_hash": "94b43e127d462ecd88f9278c7a6192937582d207c89a7883d989a48113f143a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T15:36:45.977Z"
+      "persisted_at": "2026-12-03T22:08:12.008Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay-learning",
@@ -221094,9 +221099,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openreplay-openreplay-learnings",
       "repository": "openreplay-openreplay-learnings",
       "source_version": "HEAD",
-      "content_hash": "9417ede2e28876fea27e52ce1a5186b91f605ed526bdc342f013ad862aae3a95",
+      "content_hash": "57ad67252f715e7c9edb5ecf3c8897141860aeccc506722c810bd11204263376",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:36:46.279Z"
+      "persisted_at": "2026-12-03T22:08:12.259Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b",
@@ -242854,7 +242859,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
-      "content_hash": "ea1252e546dc4798f4385f86d6579dcc7cfe40b9f11e7c34de4c68c297d47681",
+      "content_hash": "e9dccba284512732b5567bdf1f97a8bfa60aaef829d92bc11f1894a987817776",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md",
       "promoted_rules": [],
@@ -242863,7 +242868,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T01:15:27.501Z",
+      "verified_at": "2026-12-03T22:07:57.038Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242880,9 +242885,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
-      "content_hash": "83aaa933618cf3ec28cfd8d45df32944b320461f9d4543876e20d71c69d3a628",
+      "content_hash": "359da68c826fe33fedc9f0e8ec6b689afc80b70940c24acd964737cea71fb768",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T01:15:27.987Z"
+      "persisted_at": "2026-12-03T22:07:57.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -242892,9 +242897,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "e400618c1cb4b833ef1fd398777c0d02be00d47857a88a9b535e0ef31409e8dc",
+      "content_hash": "ac13837a9e046dd4b5f14f921c9a024812d69427ee46e0ba27822d724881bb0c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T01:15:45.195Z"
+      "persisted_at": "2026-12-03T22:08:10.213Z"
     },
     "learn-github-sqldelight-sqldelight": {
       "learning_id": "learn-github-sqldelight-sqldelight",
@@ -367053,13 +367058,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FPR1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-W3J2-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f56b92f5d70ceb23103463c1537c89ac19629c4c40178d14f9c1df7efe73e0f5",
+      "content_hash": "d3eaf880d77a4190d6cddf5efb5861fd62ed33c5d47b8b822b7b3f28b5d612ce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T20:03:30.211Z"
+      "persisted_at": "2026-12-03T22:08:13.026Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -415559,6 +415564,44 @@
       "content_hash": "61da51ea59421453616f5f46e12cd5d52349f07ec9f9ccec431e3c3742a647b0",
       "domain_letter": "K",
       "persisted_at": "2026-12-03T21:54:09.707Z"
+    },
+    "rule-12113": {
+      "learning_id": "rule-12113",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12113,
+      "title": "strip -ee from ClickHouse marker",
+      "source_url": "https://github.com/openreplay/openreplay",
+      "source_version": "7b09a9b0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T22:08:05.699Z"
+    },
+    "candidate_directive-strip-ee-from-clickhouse-marker": {
+      "item_id": "candidate_directive-strip-ee-from-clickhouse-marker",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VYEK-strip-ee-from-clickhouse-marker.md",
+      "title": "strip -ee from ClickHouse marker",
+      "repository": "openreplay/openreplay",
+      "source_version": "7b09a9b0",
+      "content_hash": "df2b62033c5f2bbb9b171204d38d3f01412f1a624fc089b4d8afdfb7a2c09710",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T22:08:06.381Z"
+    },
+    "candidate_directive-helm-strip-ee-from-clickhouse-marker": {
+      "item_id": "candidate_directive-helm-strip-ee-from-clickhouse-marker",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W2HK-helm-strip-ee-from-clickhouse-marker.md",
+      "title": "helm): strip -ee from ClickHouse marker",
+      "repository": "openreplay-openreplay-learnings",
+      "source_version": "HEAD",
+      "content_hash": "70a5e3300fa8ad7d87a31146555cddd84008f71ae29463feca5d0e2c13d1c89b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T22:08:11.672Z"
     }
   },
   "ai-builder-brain": {

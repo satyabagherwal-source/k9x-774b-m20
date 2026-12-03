@@ -3323,10 +3323,10 @@
     "repository": "openreplay/openreplay",
     "platform": "github",
     "sourceUrl": "https://github.com/openreplay/openreplay",
-    "sourceVersion": "7a3e864c",
+    "sourceVersion": "7b09a9b0",
     "license": "NOASSERTION",
-    "contentHash": "0b019d4e999c5dc00015be6b47c9c95a3f7a95454dfa9e6f3c6a4a4dcd80acf9",
-    "lastHarvestedAt": "2026-12-01T15:36:35.665Z",
+    "contentHash": "f452122666213966487aa145765767093842a22869afceff07d954223db6ec8c",
+    "lastHarvestedAt": "2026-12-03T22:08:06.056Z",
     "learningId": "learn-github-openreplay-openreplay"
   },
   "kumahq-kuma": {
@@ -11425,8 +11425,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
     "license": "Open-Source",
-    "contentHash": "ea1252e546dc4798f4385f86d6579dcc7cfe40b9f11e7c34de4c68c297d47681",
-    "lastHarvestedAt": "2026-11-29T01:15:27.755Z",
+    "contentHash": "e9dccba284512732b5567bdf1f97a8bfa60aaef829d92bc11f1894a987817776",
+    "lastHarvestedAt": "2026-12-03T22:07:57.428Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b"
   },
   "hf-liquidai-lfm3-omni-2b": {

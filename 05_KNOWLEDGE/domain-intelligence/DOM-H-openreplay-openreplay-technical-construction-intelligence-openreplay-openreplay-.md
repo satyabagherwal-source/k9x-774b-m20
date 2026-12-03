@@ -4,24 +4,24 @@
 {
   "source_repository": "openreplay/openreplay",
   "source_url": "https://github.com/openreplay/openreplay",
-  "source_version": "7a3e864c",
+  "source_version": "7b09a9b0",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-01T15:36:36.037Z",
+  "timestamp": "2026-12-03T22:08:06.381Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-openreplay-openreplay",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [openreplay/openreplay](https://github.com/openreplay/openreplay) (Revision: `7a3e864c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-01T15:36:36.037Z`  
+> **Provenance**: Harvested from [openreplay/openreplay](https://github.com/openreplay/openreplay) (Revision: `7b09a9b0`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T22:08:06.381Z`  
 > **Learning ID**: `learn-github-openreplay-openreplay`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from openreplay/openreplay:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:36:33.971Z  
+> **Harvest Timestamp**: 2026-12-03T22:08:04.502Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Session replay, cobrowsing and product analytics you can self-host. Best for reproducing issues and iterating on your product.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13211 stars
+- **Stars / Engagement**: 13225 stars
 
 ---
 
@@ -1090,132 +1090,227 @@ def api_key_authorizer(token):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `11bb0755` (2026-12-01)
-**Commit Message**: chore(deps): update dependency i18next to v26 [security] (#5214)
+### Incident Patch 1: `635a8251` (2026-12-02)
+**Commit Message**: fix(helm): strip -ee from ClickHouse marker
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+EE migrations set openreplay_version to v1.26.0-ee, but the migration
+folders are named 1.26.0. A rerun after a failed EE migration looked
+for a 1.26.0-ee folder, found none, and aborted, so EE installs could
+not resume. Strip the suffix before matching folders.
 
-**File**: `frontend/package.json` (modified, +1/-1)
+**File**: `scripts/helmcharts/openreplay/files/clickhouse.sh` (modified, +2/-0)
 ```diff
-@@ -48,7 +48,7 @@
-     "fflate": "^0.8.3",
-     "fzstd": "^0.1.1",
-     "html-to-image": "^1.11.13",
--    "i18next": "^24.2.3",
-+    "i18next": "^26.0.0",
-     "i18next-browser-languagedetector": "^8.2.0",
-     "i18next-resources-to-backend": "^1.2.3",
-     "jspdf": "4.2.1",
+@@ -81,7 +81,9 @@ function migration_versions_from_markers() {
+         IFS=',' read -r -a migration_versions <<< "$requested"
+         return 0
+     fi
++    # EE markers carry a -ee suffix (v1.26.0-ee); folders do not (1.26.0).
+     base="${db_version#v}"
++    base="${base%-ee}"
+     if [[ "$state" != "-1" ]]; then
+         if [[ ! -d "${clickhousedir}/${base}" ]]; then
+             echo "ERROR: ClickHouse is mid-migration at ${db_version} step ${state}, but this release has no ${base} migration."
 ```
 
-**File**: `frontend/yarn.lock` (modified, +7/-9)
+**File**: `scripts/helmcharts/test_clickhouse_migrate.sh` (modified, +26/-0)
 ```diff
-@@ -1552,7 +1552,7 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -160,5 +160,31 @@ run_migrate "$(requested v1.22.0)"
+ if [ "$RC" -ne 0 ] && [ ! -s "$STUB/ran" ]; then pass "C7 unknown in-progress version fails without running steps"; else
+   fail "C7 rc=$RC ran=$(head -3 "$STUB/ran" | tr '\n' ' ')"; fi
  
--"@babel/runtime@npm:^7.10.1, @babel/runtime@npm:^7.11.1, @babel/runtime@npm:^7.12.0, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.18.0, @babel/runtime@npm:^7.18.3, @babel/runtime@npm:^7.20.0, @babel/runtime@npm:^7.23.2, @babel/runtime@npm:^7.24.4, @babel/runtime@npm:^7.24.7, @babel/runtime@npm:^7.26.10, @babel/runtime@npm:^7.27.6, @babel/runtime@npm:^7.28.4, @babel/runtime@npm:^7.28.6, @babel/runtime@npm:^7.29.2, @babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.8.7, @babel/runtime@npm:^7.9.2":
-+"@babel/runtime@npm:^7.10.1, @babel/runtime@npm:^7.11.1, @babel/runtime@npm:^7.12.0, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.18.0, @babel/runtime@npm:^7.18.3, @babel/runtime@npm:^7.20.0, @babel/runtime@npm:^7.23.2, @babel/runtime@npm:^7.24.4, @babel/runtime@npm:^7.24.7, @babel/runtime@npm:^7.27.6, @babel/runtime@npm:^7.28.4, @babel/runtime@npm:^7.28.6, @babel/runtime@npm:^7.29.2, @babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.8.7, @babel/runtime@npm:^7.9.2":
-   version: 7.29.7
-   resolution: "@babel/runtime@npm:7.29.7"
-   checksum: 10c1/337357500e14981de1b44dfd301bc01f2f66f29066e582cab0a5ff3c38066b1f7c5715391fd4dc78e60e940900c20956cbd905d0df55f6ada1ac41ccb067b0b3
-@@ -7773,17 +7773,15 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"i18next@npm:^24.2.3":
--  version: 24.2.3
--  resolution: "i18next@npm:24.2.3"
--  dependencies:
--    "@babel/runtime": "npm:^7.26.10"
-+"i18next@npm:^26.0.0":
-+  version: 26.7.2
-+  resolution: "i18next@npm:26.7.2"
-   peerDependencies:
--    typescript: ^5
-+    typescript: ^5 || ^6 || ^7
-   peerDependenciesMeta:
-     typescript:
-       optional: true
--  checksum: 10c1/9e093ddcb4948aac156f178d27dc67ebdae2aacebfacdac82352b9e76756e0ee3178281d5b029eba94b40bb53f9683594c39ba31dac4c841aadec9477c7eb691
-+  checksum: 10c1/c0aff5fb7368f334bf439944ee39f81609aa72d2a282bab2a36a3c45d23f88b8788a3cebf45d3de800b4bc05f519f5a1d4ff33c10ede619ffee69293f9e1118c
-   languageName: node
-   linkType: hard
- 
-@@ -10579,7 +10577,7 @@ __metadata:
-     fzstd: "npm:^0.1.1"
-     globals: "npm:^16.5.0"
-     html-to-image: "npm:^1.11.13"
--    i18next: "npm:^24.2.3"
-+    i18next: "npm:^26.0.0"
-     i18next-browser-languagedetector: "npm:^8.2.0"
-     i18next-resources-to-backend: "npm:^1.2.3"
-     jest: "npm:^29.7.0"
++# EE tree: markers carry a -ee suffix (v1.26.0-ee), folders do not (1.26.0).
++CHDIR="$(cd "${HERE}/../../ee/scripts/schema/db/init_dbs/clickhouse" && pwd)"
++sed "s#^clickhousedir=.*#clickhousedir=${CHDIR}#" "$SCRIPT" >"$WORK/clickhouse.sh"
++versions="$(ls "$CHDIR" | grep -v '^create$' | sort -V)"
++top="v$(tail -n1 <<<"$versions")-ee"
++
++# E1: EE mid-migration at v1.26.0-ee step 3: resume at 1.26.0/4.
++new_stub v1.26.0-ee 3
++run_migrate "$(requested v1.25.0)"
++if [ "$RC" -eq 0 ] && [ "$(first_ran)" = "1.26.0/4.sql" ] && [ "$(markers)" = "$top/-1" ]; then
++  pass "E1 EE mid-migration v1.26.0-ee/3 resumes at 1.26.0/4"; else
++  fail "E1 rc=$RC first=$(first_ran) markers=$(markers)"; fi
++
++# E2: EE v1.26.0-ee done: next version from step 0.
++new_stub v1.26.0-ee -1
++run_migrate "$(requested v1.25.0)"
++if [ "$RC" -eq 0 ] && [ "$(first_ran)" = "1.27.0/0.sql" ] && [ "$(markers)" = "$top/-1" ]; then
++  pass "E2 EE v1.26.0-ee done: runs 1.27.0 from step 0"; else
++  fail "E2 rc=$RC first=$(first_ran) markers=$(markers)"; fi
++
++# E3: EE already at the newest version.
++new_stub "$top" -1
++run_migrate "$(requested v1.25.0)"
++if [ "$RC" -eq 0 ] && [ ! -s "$STUB/ran" ]; then pass "E3 EE at $top: runs nothing"; else
++  fail "E3 rc=$RC ran=$(head -3 "$STUB/ran" | tr '\n' ' ')"; fi
++
+ echo
+ [ "$fails" -eq 0 ] && echo "ALL PASS" || { echo "$fails FAILED"; exit 1; }
 ```
 
 ---
 
-### Incident Patch 2: `40a2138c` (2026-12-01)
-**Commit Message**: chore(deps): update dependency react-router to v7.18.4 [security] (#5272)
+### Incident Patch 2: `5357aa8c` (2026-12-02)
+**Commit Message**: fix(helm): keep S3 endpoint empty for IAM roles
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+With endpoint, accessKey and secretKey all empty (IRSA), 659c5cf3f made
+the chart render AWS_ENDPOINT=https://s3.<region>.amazonaws.com. The Go
+services set that endpoint on the whole aws-sdk-go v1 session, so the
+STS AssumeRoleWithWebIdentity call goes to S3 and fails with 405
+MethodNotAllowed. Assist/replay requests then fail to load files.
 
-**File**: `frontend/yarn.lock` (modified, +6/-3)
+Render an empty endpoint again in that case. ASSETS_ORIGIN keeps its
+own regional fallback. The vault upload job only passes --endpoint
+when one is set, since an empty value broke the aws cli arguments.
+
+**File**: `.github/tests/helm-chart-guards.sh` (modified, +28/-0)
 ```diff
-@@ -11701,18 +11701,21 @@ __metadata:
-   linkType: hard
+@@ -110,5 +110,33 @@ kafka_containers() {
+ [[ $(kafka_containers --set kafkaMigration.enabled=false) -eq 0 ]] &&
+   ok "e3/kafkaMigration.enabled=false skips kafka" || ko "e3/kafkaMigration.enabled=false still runs kafka"
  
- "react-router@npm:^7.18.2":
--  version: 7.18.2
--  resolution: "react-router@npm:7.18.2"
-+  version: 7.18.7
-+  resolution: "react-router@npm:7.18.7"
-   dependencies:
-     cookie: "npm:^1.0.1"
-     set-cookie-parser: "npm:^2.6.0"
-   peerDependencies:
-+    "@types/react": ">=18"
-     react: ">=18"
-     react-dom: ">=18"
-   peerDependenciesMeta:
-+    "@types/react":
-+      optional: true
-     react-dom:
-       optional: true
--  checksum: 10c1/3ac6f1ad2546debc8f78f785742b7fd1dc35fedfe6672da1017fbeb9ea116cc080953de172d97bbd0d1035bb9cad90fa523d6e52979394c00e416a4116e1f839
-+  checksum: 10c1/35d58356fffb4ce01ede49388b6db2b69a0bcc6c2aba5f577519a62e4399c73309653119257083ae733558a4f9ac897f7fd14b6ae9ace205747ea2eaa2f08866
-   languageName: node
-   linkType: hard
++# (f) S3 endpoint per auth mode. With IAM roles (IRSA) endpoint and keys
++# are empty. AWS_ENDPOINT must stay empty then: aws-sdk-go v1 applies it to
++# the STS client too, so AssumeRoleWithWebIdentity hits S3 and gets 405.
++s3_env() {
++  or_render --set vault.enabled=true "$@" |
++    yq '(.spec.template.spec.containers[].env[]?, .spec.jobTemplate.spec.template.spec.containers[].env[]?)
++        | select(.name == "AWS_ENDPOINT" or .name == "S3_HOST" or .name == "ASSETS_ORIGIN")
++        | .name + "=" + (.value // "")' | grep =
++}
++irsa=(--set global.s3.endpoint= --set global.s3.accessKey= --set global.s3.secretKey=)
++out=$(s3_env "${irsa[@]}")
++bad=$(grep -E '^(AWS_ENDPOINT|S3_HOST)=.+' <<<"$out" | sort -u)
++[[ -n $out && -z $bad ]] && ok "f1/IRSA renders empty S3 endpoint" ||
++  ko "f1/IRSA renders S3 endpoint: $(tr '\n' ' ' <<<"$bad")"
++[[ $(grep -c '^ASSETS_ORIGIN=https://s3.us-east-1.amazonaws.com/sessions-assets$' <<<"$out") -ge 1 &&
++  $(grep -c '^ASSETS_ORIGIN=' <<<"$out") -eq $(grep -c '^ASSETS_ORIGIN=https://s3.us-east-1' <<<"$out") ]] &&
++  ok "f2/IRSA keeps regional ASSETS_ORIGIN" || ko "f2/IRSA ASSETS_ORIGIN: $(grep ASSETS <<<"$out" | sort -u | tr '\n' ' ')"
++vault=$(or_render --set vault.enabled=true --set global.enterpriseEditionLicense=x "${irsa[@]}" |
++  yq 'select(.kind == "Job") | .spec.template.spec.containers[] | select(.name == "vault-s3-upload") | .args[0] // .command[-1]')
++grep -q 'aws s3 cp' <<<"$vault" && ! grep -q -- '--endpoint \${AWS_ENDPOINT}' <<<"$vault" &&
++  ok "f3/IRSA vault upload skips empty --endpoint" || ko "f3/vault upload passes --endpoint unguarded"
++out=$(s3_env --set global.s3.endpoint=https://s3.example.com)
++[[ -z $(grep -E '^(AWS_ENDPOINT|S3_HOST)=' <<<"$out" | grep -v '=https://s3.example.com$') ]] &&
++  ok "f4/explicit endpoint passes through" || ko "f4/explicit endpoint not used everywhere"
++out=$(s3_env --set global.s3.endpoint= --set global.s3.accessKey=k --set global.s3.secretKey=s)
++[[ -z $(grep -E '^AWS_ENDPOINT=' <<<"$out" | grep -v '=https://s3.us-east-1.amazonaws.com$') ]] &&
++  ok "f5/static keys keep regional AWS_ENDPOINT" || ko "f5/static keys AWS_ENDPOINT changed"
++
+ echo "---"
+ [[ $fails -eq 0 ]] && echo "ALL PASS" || { echo "$fails FAILED"; exit 1; }
+```
+
+**File**: `scripts/helmcharts/openreplay/templates/_helpers.tpl` (modified, +1/-3)
+```diff
+@@ -35,12 +35,10 @@ ingress-nginx: &ingress-nginx
+   {{- else -}}
+     {{-  .Values.global.s3.endpoint -}}
+   {{- end -}}
+-{{/* Endpoint wil be empty if used with aws iam roles*/}}
+ {{- else if and .Values.global.s3.accessKey .Values.global.s3.secretKey -}}
+   {{- printf "https://s3.%s.amazonaws.com" .Values.global.s3.region -}}
+-{{- else -}}
+-  {{- printf "https://s3.%s.amazonaws.com" .Values.global.s3.region -}}
+ {{- end -}}
++{{/* Empty with IAM roles (IRSA): aws-sdk-go v1 would send STS calls to it. */}}
+ {{- end -}}
  
+ {{/*
+```
+
+**File**: `scripts/helmcharts/openreplay/templates/job.yaml` (modified, +1/-1)
+```diff
+@@ -556,7 +556,7 @@ spec:
+         - |
+           while true; do
+           [[ -f /opt/openreplay/vault_creds.txt ]] && {
+-            aws s3 cp --endpoint ${AWS_ENDPOINT} /opt/openreplay/vault_creds.txt s3://${VAULT_BUCKET}/vault/
++            aws s3 cp ${AWS_ENDPOINT:+--endpoint $AWS_ENDPOINT} /opt/openreplay/vault_creds.txt s3://${VAULT_BUCKET}/vault/
+             exit 0
+           } || {
+             [[ -f /opt/openreplay/err.txt ]] && {
 ```
 
 ---
 
-### Incident Patch 3: `0eda7840` (2026-12-01)
-**Commit Message**: fix(chalice): fixed 422 payload exception
+### Incident Patch 3: `bef70c07` (2026-12-03)
+**Commit Message**: fix(player): apply CSS-in-JS rules in Safari replays (#5298)
 
-**File**: `api/or_dependencies.py` (modified, +3/-1)
+* fix(player): apply CSS-in-JS rules in Safari replays
+
+The replay iframe is sandboxed without allow-scripts, and WebKit never
+fires `load` on a <style> element inside such a frame. The player only
+waited for that event in OnloadStyleSheet.fromStyleElement before
+applying queued insertRule calls, so sheets built through the CSSOM
+(styled-components in speedy mode, Emotion) replayed with zero rules in
+Safari and the page rendered unstyled.
+
+The stylesheet owner is also announced while the node is still detached,
+so checking node.sheet once is not enough. Keep the load event as the
+primary path and also poll for node.sheet every 16 ms for up to 10 s,
+resolving as soon as the node is attached.
+
+* player: trim style sheet poll comment
+
+---------
+
+Co-authored-by: nick-delirium <[REDACTED_EMAIL]>
+
+**File**: `player/src/web/managers/DOM/VirtualDOM.ts` (modified, +21/-0)
 ```diff
-@@ -36,7 +36,9 @@ async def custom_route_handler(request: Request) -> Response:
-                 # 422 validation exception
-                 logger.warning(
-                     f"!!! 422 exception when calling: {sanitize(request.method, max_length=16)} {sanitize(str(request.url))}")
--                logger.warning(exc.errors())
-+                # "input"/"ctx" hold the raw request payload (before SecretStr wrapping), never log them
-+                logger.warning([{k: v for k, v in e.items() if k not in ("input", "ctx")}
-+                                for e in exc.errors()])
-                 for e in exc.errors():
-                     if e.get("msg", "").endswith("must be alphanumeric"):
-                         return JSONResponse(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+@@ -490,6 +490,9 @@ export class OnloadVRoot extends PromiseQueue<VRoot> {
+ 
+ export type StyleElement = HTMLStyleElement | SVGStyleElement;
+ 
++const STYLE_SHEET_POLL_INTERVAL_MS = 16;
++const STYLE_SHEET_POLL_TIMEOUT_MS = 10000;
++
+ /**
+  * CSSStyleSheet wrapper that collects all the insertRule/deleteRule calls
+  * and then applies them when the sheet is ready
+@@ -498,14 +501,32 @@ export class OnloadStyleSheet extends PromiseQueue<CSSStyleSheet> {
+   static fromStyleElement(node: StyleElement) {
+     return new OnloadStyleSheet(
+       new Promise((resolve, reject) => {
++        let settled = false;
+         node.addEventListener('load', () => {
++          if (settled) return;
++          settled = true;
+           const { sheet } = node;
+           if (sheet) {
+             resolve(sheet);
+           } else {
+             reject('Style node onload: sheet is null');
+           }
+         });
++        // WebKit never fires `load` on a <style> in the sandboxed replay frame
++        // (no allow-scripts), so also poll until the node is attached.
++        const startedAt = Date.now();
++        const pollForSheet = () => {
++          if (settled) return;
++          if (node.sheet) {
++            settled = true;
++            resolve(node.sheet);
++            return;
++          }
++          if (Date.now() - startedAt < STYLE_SHEET_POLL_TIMEOUT_MS) {
++            setTimeout(pollForSheet, STYLE_SHEET_POLL_INTERVAL_MS);
++          }
++        };
++        pollForSheet();
+       }),
+     );
+   }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5281** (2026-12-01): refactor(chalice): upgraded dependencies (@tahayk)
-- **PR #5280** (2026-12-01): ui: cards owner filter, spot owner counts (@nick-delirium)
-- **PR #5279** (2026-12-01): Backend security patches (@zavorotynskiy)
-- **PR #5278** (2026-12-01): feat(api): cards mine filter (@shekarsiri)
-- **PR #5277** (2026-12-01): Updated patch build from main 11bb075540f06a6d0e8f4ac4d4ed8cabb5296bc2 (@estradino)
-- **PR #5276** (2026-12-01): fix(chalice): fixed 422 payload exception (@tahayk)
+- **PR #5309** (2026-12-03): feat(user-retention): initial API changes (@tahayk)
+- **PR #5307** (2026-12-03): ui: audit report footers break between sentences, AI tag beside the text (@nick-delirium)
+- **PR #5306** (2026-12-03): Updated patch build from main bef70c07643a9a9fae2babe54ee21d6767adcd7e (@estradino)
+- **PR #5303** (2026-12-03): tracker, player: fix blank replays from batches flushed before auth (@nick-delirium)
+- **PR #5302** (2026-12-03): chore(deps): update oven/bun docker tag to v1.4.5 (dev) (@renovate[bot])
+- **PR #5300** (2026-12-03): chore(deps): update dependency bun to v1.4.5 (dev) (@renovate[bot])
 
 ---
 
@@ -1235,31 +1330,32 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency i18next to v26 [security]
+## X. helm): strip -ee from ClickHouse marker
 
 **RULE**:
-When implementing operations in `frontend/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/helmcharts/openreplay/files/clickhouse.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `11bb0755`: deps): update dependency i18next to v26 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `635a8251`: helm): strip -ee from ClickHouse marker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/helmcharts/openreplay/files/clickhouse.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "i18next": "^26.0.0",
+    # EE markers carry a -ee suffix (v1.26.0-ee); folders do not (1.26.0).
+    base="${base%-ee}"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "i18next": "^24.2.3",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `11bb0755` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `635a8251` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T21:54:04.200Z",
+  "last_updated": "2026-12-03T22:08:06.066Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5106,14 +5106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openreplay-openreplay",
-      "content_hash": "0b019d4e999c5dc00015be6b47c9c95a3f7a95454dfa9e6f3c6a4a4dcd80acf9",
-      "verified_at": "2026-12-01T15:36:35.676Z",
+      "content_hash": "f452122666213966487aa145765767093842a22869afceff07d954223db6ec8c",
+      "verified_at": "2026-12-03T22:08:06.066Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:36:35.676Z"
+      "last_updated": "2026-12-03T22:08:06.066Z"
     },
     "kumahq/kuma": {
       "repository": "kumahq/kuma",
@@ -17166,14 +17166,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
-      "content_hash": "ea1252e546dc4798f4385f86d6579dcc7cfe40b9f11e7c34de4c68c297d47681",
-      "verified_at": "2026-11-29T01:15:27.762Z",
+      "content_hash": "e9dccba284512732b5567bdf1f97a8bfa60aaef829d92bc11f1894a987817776",
+      "verified_at": "2026-12-03T22:07:57.437Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T01:15:27.762Z"
+      "last_updated": "2026-12-03T22:07:57.437Z"
     },
     "meta/folly": {
       "repository": "meta/folly",

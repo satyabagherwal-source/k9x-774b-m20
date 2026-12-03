@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T21:54:08.078Z",
-    "lastVerified": "2026-12-03T21:54:08.078Z",
+    "lastChecked": "2026-12-03T22:08:09.658Z",
+    "lastVerified": "2026-12-03T22:08:09.658Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -299,12 +299,12 @@
     "lastVerified": "2026-12-03T03:22:29.553Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T21:22:36.691Z",
-    "lastVerified": "2026-12-03T21:22:36.691Z",
+    "lastChecked": "2026-12-03T22:08:08.934Z",
+    "lastVerified": "2026-12-03T22:08:08.934Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -313,7 +313,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "205eefa9"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -627,9 +628,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-03T17:11:28.532Z",
+    "lastChecked": "2026-12-03T22:08:03.800Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-03T17:11:28.532Z"
+    "lastVerified": "2026-12-03T22:08:03.800Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -1063,9 +1064,9 @@
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-12-03T02:28:09.729Z",
+    "lastChecked": "2026-12-03T22:08:01.314Z",
     "revisionIdentifier": "549d8f57",
-    "lastVerified": "2026-12-03T02:28:09.729Z"
+    "lastVerified": "2026-12-03T22:08:01.314Z"
   },
   "provablehq-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -2297,14 +2298,14 @@
     "officialUrl": "https://github.com/openreplay/openreplay",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-01T15:36:33.971Z",
-    "lastVerified": "2026-12-01T15:36:33.971Z",
+    "lastChecked": "2026-12-03T22:08:04.502Z",
+    "lastVerified": "2026-12-03T22:08:04.502Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openreplay-openreplay",
-    "contentHash": "0b019d4e999c5dc00015be6b47c9c95a3f7a95454dfa9e6f3c6a4a4dcd80acf9",
+    "contentHash": "f452122666213966487aa145765767093842a22869afceff07d954223db6ec8c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2728,9 +2729,9 @@
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
     "officialUrl": "https://github.com/Rigellute/spotify-tui",
-    "lastChecked": "2026-12-02T19:13:25.276Z",
+    "lastChecked": "2026-12-03T22:07:53.769Z",
     "revisionIdentifier": "c4dcf6b9",
-    "lastVerified": "2026-12-02T19:13:25.276Z"
+    "lastVerified": "2026-12-03T22:07:53.769Z"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
     "name": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -6886,9 +6887,9 @@
   "libsql-libsql": {
     "name": "libsql",
     "officialUrl": "https://github.com/libsql/libsql",
-    "lastChecked": "2026-12-03T01:05:44.730Z",
+    "lastChecked": "2026-12-03T22:08:06.327Z",
     "revisionIdentifier": "a1d031cb",
-    "lastVerified": "2026-12-03T01:05:44.730Z"
+    "lastVerified": "2026-12-03T22:08:06.327Z"
   },
   "domcyrus-rustnet": {
     "name": "domcyrus/rustnet",
@@ -12767,6 +12768,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
     "contentHash": "d7d04d8d7046b604e567230425b77d96a401a96079c94b7a5842cc473d3b8d1a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b": {
+    "name": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T22:07:56.445Z",
+    "lastVerified": "2026-12-03T22:07:56.445Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
+    "contentHash": "e9dccba284512732b5567bdf1f97a8bfa60aaef829d92bc11f1894a987817776",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
