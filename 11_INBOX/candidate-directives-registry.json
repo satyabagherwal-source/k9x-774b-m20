@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T00:54:56.570Z",
+  "last_updated": "2026-12-03T01:05:51.296Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,14 +68061,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-DQQK",
+      "id": "CD-SNGW",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DQQK-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SNGW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-02",
+      "date_staged": "2026-12-03",
       "domain_letter": "H"
     },
     {
@@ -89545,14 +89545,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-DRRN",
+      "id": "CD-SOU7",
       "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DRRN-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SOU7-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-02",
+      "date_staged": "2026-12-03",
       "domain_letter": "G"
     },
     {
@@ -97350,6 +97350,44 @@
       "source_repo": "clickhouse-clickhouse",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BBCC4E-empirical-invariant-guard-in-job-configs.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-SMBE",
+      "directive_title": "Empirical Invariant Guard in peripheral.rs",
+      "source_repo": "embassy-rs-embassy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SMBE-empirical-invariant-guard-in-peripheral-rs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-ACBAEF",
+      "directive_title": "Empirical Invariant Guard in peripheral.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "embassy-rs-embassy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-ACBAEF-empirical-invariant-guard-in-peripheral-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-9339CA",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9339CA-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-17751C",
+      "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-17751C-send-custom-email-fix-crash-when-sending.md",
       "staged_date": "2026-12-03"
     }
   ]

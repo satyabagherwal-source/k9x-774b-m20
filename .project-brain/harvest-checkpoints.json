@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T00:54:48.494Z",
+  "last_updated": "2026-12-03T01:05:39.803Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "70c19d812804e232e8310775936f5438b1a5d424fe39337902b9a0bf1e97d128",
-      "verified_at": "2026-12-01T22:22:08.807Z",
+      "content_hash": "8b9134fe37273a92c9f9158d155f0a7a4b2ddc138f264b0d91d123bd745137f3",
+      "verified_at": "2026-12-03T01:05:39.802Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:22:08.808Z"
+      "last_updated": "2026-12-03T01:05:39.802Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",

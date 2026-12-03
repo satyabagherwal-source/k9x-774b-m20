@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T00:54:52.161Z",
-    "lastVerified": "2026-12-03T00:54:52.161Z",
+    "lastChecked": "2026-12-03T01:05:47.225Z",
+    "lastVerified": "2026-12-03T01:05:47.225Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -96,9 +96,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-02T20:16:41.789Z",
+    "lastChecked": "2026-12-03T01:05:42.332Z",
     "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-02T20:16:41.789Z"
+    "lastVerified": "2026-12-03T01:05:42.332Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T00:17:53.041Z",
-    "lastVerified": "2026-12-03T00:17:53.041Z",
+    "lastChecked": "2026-12-03T01:05:47.215Z",
+    "lastVerified": "2026-12-03T01:05:47.215Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -415,8 +415,8 @@
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T05:33:49.418Z",
-    "lastVerified": "2026-12-02T05:33:49.418Z",
+    "lastChecked": "2026-12-03T01:05:39.644Z",
+    "lastVerified": "2026-12-03T01:05:39.644Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -4511,14 +4511,14 @@
     "officialUrl": "https://github.com/embassy-rs/embassy",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T22:22:07.412Z",
-    "lastVerified": "2026-12-01T22:22:07.412Z",
+    "lastChecked": "2026-12-03T01:05:37.942Z",
+    "lastVerified": "2026-12-03T01:05:37.942Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "70c19d812804e232e8310775936f5438b1a5d424fe39337902b9a0bf1e97d128",
+    "contentHash": "8b9134fe37273a92c9f9158d155f0a7a4b2ddc138f264b0d91d123bd745137f3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6686,9 +6686,9 @@
   "libsql-libsql": {
     "name": "libsql",
     "officialUrl": "https://github.com/libsql/libsql",
-    "lastChecked": "2026-12-02T04:15:31.822Z",
+    "lastChecked": "2026-12-03T01:05:44.730Z",
     "revisionIdentifier": "a1d031cb",
-    "lastVerified": "2026-12-02T04:15:31.822Z"
+    "lastVerified": "2026-12-03T01:05:44.730Z"
   },
   "domcyrus-rustnet": {
     "name": "domcyrus/rustnet",
@@ -9863,5 +9863,19 @@
     "lastChecked": "2026-12-03T00:54:26.138Z",
     "revisionIdentifier": "494a3635",
     "lastVerified": "2026-12-03T00:54:26.138Z"
+  },
+  "scrapy-plugins-scrapy-deltafetch": {
+    "name": "scrapy-deltafetch",
+    "officialUrl": "https://github.com/scrapy-plugins/scrapy-deltafetch",
+    "lastChecked": "2026-12-03T01:05:34.643Z",
+    "revisionIdentifier": "a8caf39d",
+    "lastVerified": "2026-12-03T01:05:34.643Z"
+  },
+  "krzysztofzablocki-inject": {
+    "name": "Inject",
+    "officialUrl": "https://github.com/krzysztofzablocki/Inject",
+    "lastChecked": "2026-12-03T01:05:37.072Z",
+    "revisionIdentifier": "67e3ee9a",
+    "lastVerified": "2026-12-03T01:05:37.072Z"
   }
 }

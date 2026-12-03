@@ -4,24 +4,24 @@
 {
   "source_repository": "embassy-rs/embassy",
   "source_url": "https://github.com/embassy-rs/embassy",
-  "source_version": "e6b95f7f",
+  "source_version": "ff2f099b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T22:22:09.123Z",
+  "timestamp": "2026-12-03T01:05:40.163Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-embassy-rs-embassy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `e6b95f7f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T22:22:09.123Z`  
+> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `ff2f099b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T01:05:40.163Z`  
 > **Learning ID**: `learn-github-embassy-rs-embassy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from embassy-rs/embassy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T22:22:07.412Z  
+> **Harvest Timestamp**: 2026-12-03T01:05:37.942Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10172 stars
+- **Stars / Engagement**: 10180 stars
 
 ---
 
@@ -1449,13 +1449,15 @@ unsafe fn bounce_chunks_inout(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7709** (2026-12-01): **stm32/adc: read VREFINT_CAL unaligned**
-  *Symptoms*: On U3, U5 and WBA leads to panics in debug builds due to the factory calibration `VREFINT_CAL` being at an odd address (0x0BFA_07A5 on U5). Reading it through the PAC register does an aligned `read_volatile::<u16>`, which is undefined behaviour and thus panics in debug builds, so `VrefInt::calibrated_value()` and `Calibration::read()` were unusable there. Now we read the word with `read_unaligned` instead.  Tested on a NUCLEO-U575ZI-Q: debug builds panicked before and now read the same value as a release build of the previous code.
+- **Issue #7713** (2026-12-02): **crypto: add poly drivers for ssh**
+  *Symptoms*: verified with openssh.
   **Post-Mortem & Fix Analysis**:
-  > 👋 Hi @basil-huber, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read!   This pull request is a **draft**, so it isn't in the [review queue](https://bot.embassy.dev) yet. Mark it as **ready for review** when you'd like someone to look at it.
+  > This pull request is a **draft**, so it isn't in the [review queue](https://bot.embassy.dev) yet. Mark it as **ready for review** when you'd like someone to look at it.
 
-- **Issue #7707** (2026-12-01): **stm32/Wba clear stradioclkon, Low-Power achieved**
-  *Symptoms*: I was trying to achieve the lowest-possible power consumption on a Nucleo-WBA65 for the longest time. A lot of the inspiration was taken from the ST HAL (STM32CubeWBA). Some of the additions: - Setting the appropriate power table for the BLE stack (stm32-wpan) - STRADIOCLKON: The datasheet references needing to clear this bit upon the device waking up from STOP modes. This ended up being the fix. - Adding `enable_smps` and `radio_pa_from_vdd11` to help in lowering power consumption - Updating the BLE advertiser low-power example for `stm32wba6`  Here's a couple of the plots showing the improvments (using a STLINK-V3PWR): <img width="1800" height="1080" alt="fig1_before_after_current" src="https://github.com/user-attachments/assets/59834615-fbd9-486c-b016-f9a1bf364028" /> 
+- **Issue #7712** (2026-12-01): **wpan: update to `stm32wb-hci` 0.22.0**
+  *Symptoms*: update to `stm32wb-hci` 0.22.0 to add support for STM32CubeWB v1.25.0. STM32CubeWBA v1.11.0 is blocked by `stm32-bindings`
+  **Post-Mortem & Fix Analysis**:
+  > 👋 Hi @OueslatiGhaith, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read! 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1472,204 +1474,139 @@ unsafe fn bounce_chunks_inout(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94175b6d` (2026-11-30)
-**Commit Message**: usb-synopsys-otg: fix ISO OUT frame parity
+### Incident Patch 1: `922b1244` (2026-12-02)
+**Commit Message**: Merge pull request #7698 from Moritz-Schmidt/stm32-fix-can-mailbox-full
 
-The hardware cares about the parity. When starting receiving we'd start
-it for the next frame's parity, if no packet arrived in that frame
-we'd just hang.
+embassy-stm32: fix: CAN write removes messages with lower priority when mailbox is full
 
-Instead, handle the incomplete isochronous OUT interrupt, and restart
-receiving for the next frame, forever, until a packet arrives.
-
-**File**: `embassy-usb-synopsys-otg/CHANGELOG.md` (modified, +1/-0)
+**File**: `embassy-stm32/src/can/fd/peripheral.rs` (modified, +2/-1)
 ```diff
-@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Fixed: A driver created after a previous one was dropped no longer panics at start.
- - Fixed: An isochronous IN packet that the host does not poll for in the frame it was armed for is sent in the next frames, up to one service interval, and then dropped. Before, it stayed in the FIFO with the frame parity flipped, which left the FIFO and the core out of step on some cores, and the writer could wait for room in the FIFO forever.
- - Changed: `write_transfer` on an isochronous IN endpoint returns once the host has collected the packet, or it was dropped.
-+- Fixed: An isochronous OUT endpoint receives packets in any frame. Before, it only took them in frames of the parity it was armed for, so with a service interval of an even number of frames it stopped after the first packet, and with one frame the first packet was lost half of the time.
- - Fixed: A bus reset or a new SETUP during a control transfer no longer leaves the device unresponsive.
- - Fixed: The status stage of a control transfer no longer clears NAK on EP0 OUT while the next SETUP is in the RX FIFO, which made the interrupt handler panic.
+@@ -204,7 +204,8 @@ impl Registers {
+             let header_reg = mailbox.header.read();
+             let old_id = make_id(header_reg.id().bits(), header_reg.xtd().bits());
  
+-            *id > old_id
++            // If the new frame has a lower ID (higher priority) than the existing one, it can be sent
++            *id < old_id
+         } else {
+             true
+         }
 ```
 
-**File**: `embassy-usb-synopsys-otg/src/lib.rs` (modified, +31/-0)
+**File**: `tests/stm32/src/bin/fdcan.rs` (modified, +13/-0)
 ```diff
-@@ -234,6 +234,36 @@ where
-             state.ep_states[ep_num].in_waker.wake();
+@@ -152,6 +152,19 @@ async fn main(_spawner: Spawner) {
+     run_split_can_tests(&mut tx, &mut rx, &options).await;
+     run_split_can_tests(&mut tx2, &mut rx2, &options).await;
+ 
++    // re-condigure the CAN interfaces to normal mode and test mailbox full behavior
++    #[cfg(feature = "fdcan")]
++    {
++        let can = can::Can::join(tx, rx).into_config_mode();
++        let can2 = can::Can::join(tx2, rx2).into_config_mode();
++
++        let mut can = can.into_normal_mode();
++        let mut can2 = can2.into_normal_mode();
++
++        run_mailbox_full_test(&mut can).await;
++        run_mailbox_full_test(&mut can2).await;
++    }
++
+     info!("Test OK");
+     cortex_m::asm::bkpt();
+ }
+```
+
+**File**: `tests/stm32/src/can_common.rs` (modified, +27/-6)
+```diff
+@@ -55,11 +55,11 @@ pub async fn run_can_tests<'d>(can: &mut can::Can<'d>, options: &TestOptions) {
+         // Try filling up the RX FIFO0 buffers
+         //let tx_frame = if 0 != (i & 0x01) {
+         let tx_frame = if i < options.max_buffered / 2 {
+-            info!("Transmitting standard frame {}", i);
+-            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
+-        } else {
+             info!("Transmitting extended frame {}", i);
+             can::frame::Frame::new_extended(0x1232344, &[i; 1]).unwrap()
++        } else {
++            info!("Transmitting standard frame {}", i);
++            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
+         };
+         can.write(&tx_frame).await;
+     }
+@@ -85,11 +85,11 @@ pub async fn run_split_can_tests<'d>(tx: &mut can::CanTx<'d>, rx: &mut can::CanR
+         // Try filling up the RX FIFO0 buffers
+         //let tx_frame = if 0 != (i & 0x01) {
+         let tx_frame = if i < options.max_buffered / 2 {
+-            info!("Transmitting standard frame {}", i);
+-            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
+-        } else {
+             info!("Transmitting extended frame {}", i);
+             can::frame::Frame::new_extended(0x1232344, &[i; 1]).unwrap()
++        } else {
++            info!("Transmitting standard frame {}", i);
++            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
+         };
+         tx.write(&tx_frame).await;
+     }
+@@ -107,3 +107,24 @@ pub async fn run_split_can_tests<'d>(tx: &mut can::CanTx<'d>, rx: &mut can::CanR
          }
      }
-+
-+    // Incomplete isochronous OUT transfer: raised at the end of a periodic frame in which an isochronous OUT
-+    // endpoint was armed for that frame, but got no packet.
-+    if ints.ipxfr_incompisoout() {
-+        r.gintsts().write(|w| w.set_ipxfr_incompisoout(true));
-+        let frame_is_odd = r.dsts().read().fnsof() & 0x01 == 1;
-+
-+        // The core only takes a packet in a frame of the parity the endpoint is armed for, and the host sends one
-+        // every service interval, in frames of its choosing. Keep the endpoint armed for the next frame instead:
-+        // otherwise, with a service interval of an even number of frames, the parity never matches again, and with
-+        // one frame, the first packet is lost when the host starts in a frame of the other parity.
-+        for ep_num in 0..ep_count {
-+            state.mutex.lock(|| {
-+                let doepctl = r.doepctl(ep_num).read();
-+                if doepctl.eptyp() == vals::Eptyp::ISOCHRONOUS
-+                    && doepctl.epena()
-+                    && doepctl.eonum_dpid() == frame_is_odd
-+                {
-+                    trace!("No packet at EOF for iso OUT ep: {}", ep_num);
-+                    r.doepctl(ep_num).modify(|w| {
-+                        if frame_is_odd {
-+                            w.set_sd0pid_sevnfrm(true);
-+                        } else {
-+                            w.set_soddfrm(true);
-+                        }
-+                    });
-+                }
-+            });
-+        }
-+    }
  }
- 
- /// Reads a received packet from the RX FIFO into `buf`.
-@@ -1172,6 +1202,7 @@ where
-             w.set_srqim(true);
-             w.set_otgint(true);
-             w.set_iisoixfrm(true);
-+            w.set_ipxfrm_iisooxfrm(true);
-         });
-     }
- 
-```
-
----
-
-### Incident Patch 2: `6d6dc2d0` (2026-12-01)
-**Commit Message**: Merge pull request #7705 from anapeksha/fix/cyw43-ap-supplicant-reset
-
-cyw43: disable station supplicant before AP startup
-
-**File**: `cyw43/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -50,7 +50,7 @@ bt-hci-transport = { version = "0.1.0", optional = true }
- [dev-dependencies]
- embassy-crypto-rustcrypto = { version = "0.1.0", path = "../embassy-crypto-rustcrypto", features = ["embassy-crypto-hmac-sha1", "embassy-crypto-aes128-ecb"] }
- 
--[target.'cfg(target_os = "linux")'.dev-dependencies]
-+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dev-dependencies]
- critical-section = { version = "1.1", features = ["std"] }
- embassy-time = { version = "0.5.1", path = "../embassy-time", features = ["std", "generic-queue-8"] }
- 
-```
-
-**File**: `cyw43/src/control.rs` (modified, +52/-0)
-```diff
-@@ -585,6 +585,8 @@ impl<'a> Control<'a> {
-         // Temporarily set wifi down
-         self.down().await;
- 
-+        self.set_iovar_u32x2("bsscfg:sup_wpa", 0, 0).await;
 +
-         // Turn off APSTA mode
-         self.set_iovar_u32("apsta", 0).await;
- 
-@@ -979,6 +981,56 @@ mod psk_event_tests {
-         request
-     }
- 
-+    #[test]
-+    fn ap_clears_station_supplicant_before_enabling_ap() {
-+        for auth in [ApAuth::Open, ApAuth::Wpa2, ApAuth::Wpa3, ApAuth::Wpa2Wpa3] {
-+            let mut state: crate::State = crate::State::new();
-+            let (runner, _device) = ch::new(&mut state.net.ch, HardwareAddress::Ethernet([0; 6]), crate::MTU);
-+            let mut control = Control::new(
-+                runner.state_runner(),
-+                &state.net.events,
-+                &state.ioctl_state,
-+                &state.net.secure_network,
-+            );
-+            let ioctl = &state.ioctl_state;
-+            let mut cx = Context::from_waker(Waker::noop());
-+            let mut ap = pin!(control.start_ap_with("test-ap", None, auth, 1));
-+            let mut supplicant_enabled = true;
-+            let mut resets = 0;
-+            let mut ap_enabled = false;
-+            let mut completed = false;
-+            for _ in 0..32 {
-+                if ap.as_mut().poll(&mut cx).is_ready() {
-+                    assert!(ap_enabled);
-+                    assert_eq!(resets, 1);
-+                    completed = true;
-+                    break;
-+                }
-+                let request = pending_ioctl(ioctl, &mut cx);
-+                assert!(request.kind == IoctlType::Set);
-+                assert_eq!(request.iface, 0);
-+                {
-+                    let data = ioctl.request();
-+                    let data = &data[..request.len];
-+                    if matches!(request.cmd, Ioctl::SetVar) && data.starts_with(b"bsscfg:sup_wpa\0") {
-+                        assert!(!ap_enabled);
-+                        assert_eq!(&data[b"bsscfg:sup_wpa\0".len()..], &[0; 8]);
-+                        supplicant_enabled = false;
-+                        resets += 1;
-+                    }
-+                    if matches!(request.cmd, Ioctl::SetAp) {
-+                        assert_eq!(data, &1u32.to_le_bytes());
-+                        assert!(!supplicant_enabled, "station supplicant still enabled at SetAp");
-+                        ap_enabled = true;
-+                    }
-+                }
-+                ioctl.ioctl_done(&[]);
-+            }
-+            assert!(completed, "AP startup did not complete within the ioctl budget");
-+            assert!(ioctl.is_idle());
-+        }
++#[cfg(feature = "fdcan")]
++pub async fn run_mailbox_full_test<'d>(can: &mut can::Can<'d>) {
++    // Fill up the mailbox with 3 frames. The mailbox can hold 3 frames.
++    for i in 0..3 {
++        let tx_frame = can::frame::Frame::new_standard(0x200 + i as u16, &[i; 1]).unwrap();
++        can.write(&tx_frame).await;
 +    }
 +
-     fn poll_to_join_events(
-         mut join: core::pin::Pin<&mut impl Future<Output = Result<(), JoinError>>>,
-         ioctl: &IoctlState,
++    // Try to send one more frame with a lower ID (higher priority) than the existing ones.
++    // Expected: Remove a frame with a lower priority and send the new frame. Return the removed frame to the caller.
++    let tx_frame = can::frame::Frame::new_standard(0x100, &[0xFF; 1]).unwrap();
++    let result = can.write(&tx_frame).await;
++    assert!(result.is_some());
++
++    // try to send one more frame with a higher ID (lower priority) than the existing ones.
++    // Expected: Wait until ther's free space in the mailbox, then send the frame. This should timeout.
++    let tx_frame = can::frame::Frame::new_standard(0x300, &[0xFF; 1]).unwrap();
++    let result = embassy_time::with_timeout(embassy_time::Duration::from_millis(100), can.write(&tx_frame)).await;
++    assert!(result.is_err());
++}
 ```
 
 ---
 
-### Incident Patch 3: `19be6b06` (2026-11-30)
-**Commit Message**: rp/usb: fix control transfers with a control max packet size less than 64.
+### Incident Patch 2: `4c5637e3` (2026-12-02)
+**Commit Message**: fix stm32 can test arbitration problem
 
-**File**: `embassy-rp/CHANGELOG.md` (modified, +1/-0)
+**File**: `tests/stm32/src/can_common.rs` (modified, +3/-3)
 ```diff
-@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Add `pac-defmt` and `pac-debug` Cargo features, which implement `defmt::Format` and `Debug` for PAC types.
- - USB device: a control transfer stage now ends when the bus is suspended, so the suspend is not missed.
- - USB device: honour `EndpointConfig::buffers >= 2` on bulk endpoints of up to 64 bytes with hardware double buffering.
-+- USB device: fix control transfers with a control endpoint max packet size below 64.
- - All drivers now use the shared `embassy_rp::mode::{Mode, Blocking, Async}` instead of per-module copies.
- - Add `embassy_rp::time::Hertz`.
- - GPIO: rename `get_level` to `level` and `get_output_level` to `output_level`.
-```
-
-**File**: `embassy-rp/src/usb/device.rs` (modified, +1/-1)
-```diff
-@@ -1089,7 +1089,7 @@ impl<'d, T: Instance> driver::Bus for Bus<'d, T> {
+@@ -55,11 +55,11 @@ pub async fn run_can_tests<'d>(can: &mut can::Can<'d>, options: &TestOptions) {
+         // Try filling up the RX FIFO0 buffers
+         //let tx_frame = if 0 != (i & 0x01) {
+         let tx_frame = if i < options.max_buffered / 2 {
+-            info!("Transmitting standard frame {}", i);
+-            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
+-        } else {
+             info!("Transmitting extended frame {}", i);
+             can::frame::Frame::new_extended(0x1232344, &[i; 1]).unwrap()
++        } else {
++            info!("Transmitting standard frame {}", i);
++            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
+         };
+         can.write(&tx_frame).await;
      }
- 
-     fn control_max_packet_size(&self) -> usize {
--        64
-+        usize::from(self.control_max_packet_size.min(64))
-     }
- 
-     async fn control_data_out(&mut self, buf: &mut [u8]) -> Result<usize, EndpointError> {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7713** (2026-12-02): crypto: add poly drivers for ssh (@xoviat)
+- **PR #7712** (2026-12-01): wpan: update to `stm32wb-hci` 0.22.0 (@OueslatiGhaith)
+- **PR #7710** (2026-12-02): nrf/gpiote: clear inherited latched events on nRF52 (@felipebalbi)
 - **PR #7709** (2026-12-01): stm32/adc: read VREFINT_CAL unaligned (@basil-huber)
 - **PR #7707** (2026-12-01): stm32/Wba clear stradioclkon, Low-Power achieved (@leftger)
 - **PR #7706** (closed): cyw43: avoid logging credential-bearing control payloads (@anapeksha)
-- **PR #7705** (2026-12-01): cyw43: disable station supplicant before AP startup (@anapeksha)
-- **PR #7702** (2026-12-01): net: update xarxa (@Dirbaio)
-- **PR #7701** (2026-12-01): usb: add HIL tests, many fixes. (@Dirbaio)
 
 ---
 
@@ -1689,31 +1626,32 @@ cyw43: disable station supplicant before AP startup
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. usb-synopsys-otg: fix ISO OUT frame parity
+## X. Empirical Invariant Guard in peripheral.rs
 
 **RULE**:
-When implementing operations in `embassy-usb-synopsys-otg/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-stm32/src/can/fd/peripheral.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94175b6d`: usb-synopsys-otg: fix ISO OUT frame parity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `922b1244`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-usb-synopsys-otg/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-stm32/src/can/fd/peripheral.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fixed: An isochronous OUT endpoint receives packets in any frame. Before, it only took them in frames of the parity it was armed for, so with a service interval of an even number of frames it stopped after the first packet, and with one frame the first packet was lost half of the time.
+            // If the new frame has a lower ID (higher priority) than the existing one, it can be sent
+            *id < old_id
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            *id > old_id
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94175b6d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `922b1244` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

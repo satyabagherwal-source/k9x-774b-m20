@@ -15533,3 +15533,4 @@ Every entry in this ledger must capture:
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `91ab3464` | Multi-dimensional audit evidence | 2026-12-03T00:54:32.135Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `17b2ba24` | Multi-dimensional audit evidence | 2026-12-03T00:54:38.777Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `b1b0a302` | Multi-dimensional audit evidence | 2026-12-03T00:54:48.484Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `ff2f099b` | Multi-dimensional audit evidence | 2026-12-03T01:05:39.790Z |

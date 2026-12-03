@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T00:54:56.875Z",
+  "last_updated": "2026-12-03T01:05:51.648Z",
   "total_records": 3188,
   "domains": {
     "A": {
@@ -9003,8 +9003,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "6b373eac9536b295762c99993168bc9b7b03bb7cae8628bcd1dcf31f4bbd09d9",
-      "created_at": "2026-12-02T23:58:16.256Z"
+      "content_hash": "3d137e3ae52d91b76f04bc259e38a56e9f90369ad01710585a880a2cc61d1bd8",
+      "created_at": "2026-12-03T01:05:51.648Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9921,8 +9921,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "85f7c5d97ae9617efa66c294558b0e1e9d77cd17b4a633b6983eae057f8d0840",
-      "created_at": "2026-12-02T23:58:14.939Z"
+      "content_hash": "66699fb0f295f6a8d12e7062409be41a7d8ce510f77372b30455c4e49c2b77ba",
+      "created_at": "2026-12-03T01:05:49.838Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11001,8 +11001,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "1dd49bbf43de83c010b44af1643bb130ae6654428dd13f21a72acc6fa0441931",
-      "created_at": "2026-12-01T22:22:09.416Z"
+      "content_hash": "a5eb0e9ad0f5bf6d660c59f4b05b638d5f6b89eb056e576b56e8903cdcd42056",
+      "created_at": "2026-12-03T01:05:40.480Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -11046,8 +11046,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "a9d528b55991a7936770461116d4ac9e4dc428cb49514f516cd68823e990ecae",
-      "created_at": "2026-12-01T22:22:22.003Z"
+      "content_hash": "ded6b84f081c2db7b25a27874db9701f309c0a9fef4e303dfb3cc1e087e4e727",
+      "created_at": "2026-12-03T01:05:48.363Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",

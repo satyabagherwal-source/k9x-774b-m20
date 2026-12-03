@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T23:58:15.880Z",
+  "timestamp": "2026-12-03T01:05:51.129Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T23:58:15.880Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T01:05:51.129Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 

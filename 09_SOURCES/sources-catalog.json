@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "e6b95f7f",
+    "sourceVersion": "ff2f099b",
     "license": "Apache-2.0",
-    "contentHash": "70c19d812804e232e8310775936f5438b1a5d424fe39337902b9a0bf1e97d128",
-    "lastHarvestedAt": "2026-12-01T22:22:08.795Z",
+    "contentHash": "8b9134fe37273a92c9f9158d155f0a7a4b2ddc138f264b0d91d123bd745137f3",
+    "lastHarvestedAt": "2026-12-03T01:05:39.790Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {

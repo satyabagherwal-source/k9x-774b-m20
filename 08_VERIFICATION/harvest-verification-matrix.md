@@ -15500,3 +15500,4 @@
 | `CYCLE-20261203-E4SJ` | `2026-12-03T00:54:32.131Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11869` | Yes (`da139faa...`) |
 | `CYCLE-20261203-E9X0` | `2026-12-03T00:54:38.772Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11870` | Yes (`a255c3bf...`) |
 | `CYCLE-20261203-EHEO` | `2026-12-03T00:54:48.480Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11871` | Yes (`7420143a...`) |
+| `CYCLE-20261203-SFYH` | `2026-12-03T01:05:39.785Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11872` | Yes (`8b9134fe...`) |
