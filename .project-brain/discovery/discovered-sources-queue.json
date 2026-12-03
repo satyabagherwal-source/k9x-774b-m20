@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T18:57:48.093Z",
+  "updated_at": "2026-12-03T19:07:57.708Z",
   "stats": {
-    "total_discovered": 13974,
-    "approved_pending_harvest": 13272,
+    "total_discovered": 13975,
+    "approved_pending_harvest": 13273,
     "harvested_count": 0,
     "rejected_count": 702,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 13296,
-      "OFFICIAL_DOCUMENTATION": 385,
+      "OFFICIAL_DOCUMENTATION": 386,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 89,
@@ -302544,6 +302544,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
         "fileName": "mattermost-mattermost-learnings.md"
+      }
+    },
+    "SRC-CC550E00B739": {
+      "id": "SRC-CC550E00B739",
+      "url": "https://docs.github.co/",
+      "title": "https://docs.github.co/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T19:07:57.708Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
+        "fileName": "prometheus-prometheus-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "NervJS/taro",
   "source_url": "https://github.com/NervJS/taro",
-  "source_version": "2639a8e5",
+  "source_version": "0881da7f",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-01T12:43:29.477Z",
+  "timestamp": "2026-12-03T19:07:41.505Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nervjs-taro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NervJS/taro](https://github.com/NervJS/taro) (Revision: `2639a8e5`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-01T12:43:29.477Z`  
+> **Provenance**: Harvested from [NervJS/taro](https://github.com/NervJS/taro) (Revision: `0881da7f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T19:07:41.505Z`  
 > **Learning ID**: `learn-github-nervjs-taro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NervJS/taro` (Commit: `2639a8e5`)
+- **Target Repository**: `NervJS/taro` (Commit: `0881da7f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T12:43:27.895Z  
+> **Harvest Timestamp**: 2026-12-03T19:07:39.685Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 开放式跨端跨框架解决方案，支持使用 React/Vue 等框架来开发微信/京东/百度/支付宝/字节跳动/ QQ 小程序/H5/React Native 等应用。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 37764 stars
+- **Stars / Engagement**: 37768 stars
 
 ---
 
@@ -1206,15 +1206,11 @@ pub fn init_git(project_name: &str, project_path: &str) -> anyhow::Result<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #19686** (2026-11-23): **【Bug 反馈】React 适配层 AppWrapper.unmount 缺少 idx 越界保护，splice(-1, 1) 误删无关元素树，导致自定义 tabbar / 整页点击静默失效**
-  *Symptoms*: ### 请先确认  - [x] 我已搜索并确定这个提交不是重复的  ### Taro 版本  v4  ### 相关领域  运行时  ### 使用框架  React  ### 相关平台  - [ ] 所有平台 - [ ] Web 端（H5） - [ ] 移动端（React-Native） - [ ] 鸿蒙（Harmony） - [ ] 鸿蒙容器（Harmony Hybrid） - [ ] ASCF 元服务 - [ ] 快应用（QuickApp） - [ ] 所有小程序 - [x] 微信小程序 - [ ] 企业微信小程序 - [ ] 京东小程序 - [ ] 百度小程序 - [ ] 支付宝小程序 - [ ] 支付宝 IOT 小程序 - [ ] 头条小程序 - [ ] QQ 小程序 - [ ] 钉钉小程序 - [ ] 飞书小程序 - [ ] 快手小程序  ### 小程序基础库版本  _No response_  ### 问题描述  Taro 4.3.0（React）编译到微信小程序时，使用 `tabBar.custom: true` 自定义 tabBar，页面跳转（`navigateTo` / `switchTab` / `navigateBack`）过程中偶发以下现象：  - 自定义 tabBar 点击完全失效（无任何响应） - 严重时**整个页面的点击/跳转全部失效**，但页面滚动始终正常 - 通过 Console 直接调用 `wx.switchTab` API 可以临时恢复，恢复后再点击又会失效 - 无固定规律，开发者工具与真机均可复现  经排查，根因在 React 适配层 `AppWrapper` 的 mount/unmount 实现：`unmount` 在 `findIndex` 扑空时执行 `splice(-1, 1)`，按 JS 数组语义会**误删 `elements` 数组的最后一棵元素树**（最近挂载、与本次操作无关的 tabbar 树或页面树），导致渲染层与逻辑层元素树失同步，后续点击在事件派发时被静默丢弃。       ### 复现链接  无  ### 复现步骤  1. Taro 4.3.0 + React 项目，`app.config.ts` 中 `tabBar.custom: true`，自定义 tabBar 内按钮调用 `Taro.switchTab` 2. 正常业务操作：在 tab 页与普通页之间反复跳转（`navigateTo` → `navigateBack`、`switchTab`），尤其关注**进入普通页面的瞬间**（此时框架会挂载/卸载 custom-tab-bar 组件实例） 3. 由于是时序竞态，需要多轮操作；我们在真实项目中原本为「每次必现」，打补丁后完全不再复现  > 注：竞态窗口取决于 `unmount` 与 React flush 的先后，难以做成确定性的最小复现仓库。如需要，我们可以提供带探针的复现工程或运行时插桩补丁。  ### 环境信息  ```bash - Taro：4.3.0（CLI 与全部 @tarojs/* 依赖） - 框架：React 18.3.1 - 平台：weapp（微信小程序） - 基础库：3.17.6；微信开发者工具（macOS）与 iOS / Android 真机均复现 ```  ### 开源贡献  - [ ] 我愿意修复这个错误。请参考 [(贡献指南)](https://github.com/NervJS/taro/blob/main/CONTRIBUTING.md)
-  **Post-Mortem & Fix Analysis**:
-  > 根因分析  `@tarojs/plugin-framework-react/dist/runtime.js` 中 `AppWrapper`（`createReactApp` 内）：  ```ts mount (pageComponent, id, cb) {   const pageWrapper = connectReactPage(react, id)(pageComponent)   const key = id + pageKeyId()   const page = () => h(pageWrapper, { key, tid: id })   this.pages.push(page)       // ① 元素先进暂存队列   this.forceUpdate(...)       // ② 下一次 render() 才真正压入 this.elements（异步 flush） }  unmount (id, cb) {   const elements = this.elements   const idx = elements.findIndex(item => item.props.tid === id)   elements.splice(idx, 1)     // ③ 无 idx === -1 保护；splice(-1, 1) 删除最后一项   this.forceUpdate(cb) }  render () {   const { pages, elements } = this   while (pages.length > 0) {     const page = pages.pop()     elements.push(page())     // ④ elements 在这里才被填充   }   ... } ```  最小修复（一行守卫，我们已通过 patch-package 应用并验证，原「必现」流程完全不再复现）：  ```diff  unmount (id, cb) {    const elements = this.elements    const idx = elements.findIndex(item => item.props.tid === id) +  if (idx === -1) return t
+- **Issue #19703** (2026-12-03): **fix(h5): preserve zero in media query descriptors**
+  *Symptoms*: ### 问题与场景  maxWidth: 0 等条件被真值判断过滤，导致 matchMedia 收到空查询。  ### 方案  保留显式的数值 0，覆盖六个尺寸条件和新旧监听模式。 
 
-- **Issue #19581** (2026-11-02): **[Vue3] Vue 3.5.31+ 文本框 v-model 更新时报 getRootNode is not a function**
-  *Symptoms*: ### 请先确认  - [x] 我已搜索并确定这个提交不是重复的  ### Taro 版本  v3  ### 相关领域  None  ### 使用框架  Vue3  ### 相关平台  - [ ] 所有平台 - [ ] Web 端（H5） - [ ] 移动端（React-Native） - [ ] 鸿蒙（Harmony） - [ ] 鸿蒙容器（Harmony Hybrid） - [ ] ASCF 元服务 - [ ] 快应用（QuickApp） - [ ] 所有小程序 - [x] 微信小程序 - [ ] 企业微信小程序 - [ ] 京东小程序 - [ ] 百度小程序 - [ ] 支付宝小程序 - [ ] 支付宝 IOT 小程序 - [ ] 头条小程序 - [ ] QQ 小程序 - [ ] 钉钉小程序 - [ ] 飞书小程序 - [ ] 快手小程序  ### 小程序基础库版本  _No response_  ### 问题描述  ### 相关平台 微信小程序  ### 复现仓库 / 版本 - @tarojs/taro、@tarojs/runtime、@tarojs/plugin-framework-vue3：3.6.36 - 同样核对过 3.6.40 和 4.1.7 的 TaroNode，仍没有 getRootNode - vue：3.5.43（package.json 写的是 ^3.2.24，安装时升到了 3.5.43） - 开发者工具：Windows，lib 3.17.2  ### 复现步骤 1. Taro 3 + Vue 3 项目，依赖 vue@^3.2.24，实际安装 Vue >= 3.5.31 2. 页面使用文本框 v-model，例如 `<input v-model.trim="name" />` 3. 输入，或由脚本把值写回该字段（如识别图片后回填） 4. 微信开发者工具预览  ### 期望结果 输入框正常更新，不报错。  ### 实际结果 逻辑层报错，输入框更新中断，回填的值显示不出来：  TypeError: MiniProgramError t1.getRootNode is not a function     at beforeUpdate (appservice.getmainpackagebundle.js)  ### 原因 Vue 3.5.31（2026-03-25，#14196，commit 959ded2）在文本框 v-model 的 beforeUpdate 里，把原来的 `document.activeElement` 改成了：  const rootNode = el.getRootNode() if (   (rootNode instanceof Document || rootNode instanceof ShadowRoot) &&   rootNode.activeElement === el &&   el.type !== 'range' ) { ... }  Taro 模拟节点没有 getRootNode。小程序逻辑层也没有 Document、ShadowRoot。Vue 3.5.0 到 3.5.30 仍使用 document.activeElement，不会触发这个报错。  编译产物里 getRootNode 只出现在 Vue 的 vModelText.beforeUpdate。单选、复选不走这段逻辑。  ### 临时处理 在非 H5 入口给 TaroElement.prototype 补 g
-  **Post-Mortem & Fix Analysis**:
-  > 3.6.36 taro3版本为什么不更新这个 
+- **Issue #19701** (2026-12-03): **fix(h5): match video context IDs literally**
+  *Symptoms*: ### 问题与场景  createVideoContext 对 clip:1 等合法 ID 拼接不合法 CSS 选择器并抛错。  ### 方案  在现有页面/组件查找范围内按 ID 字面值匹配。5 项回归覆盖标点、空格、普通 ID、同名跨页节点和缺失目标。 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1231,74 +1227,281 @@ pub fn init_git(project_name: &str, project_path: &str) -> anyhow::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2639a8e5` (2026-12-01)
-**Commit Message**: fix(runtime): preserve class tokens without arguments (#19698)
+### Incident Patch 1: `0881da7f` (2026-12-03)
+**Commit Message**: fix(h5): cancel pending intersection observer registrations (#19680)
 
-Co-authored-by: lanqing431 <[REDACTED_EMAIL]>
-Co-authored-by: OpenAI Codex <[REDACTED_EMAIL]>
-
-**File**: `packages/taro-runtime/src/dom/class-list.ts` (modified, +4/-0)
+**File**: `packages/taro-h5/__tests__/wxml/intersectionObserver.test.ts` (modified, +136/-1)
 ```diff
-@@ -19,6 +19,8 @@ export class ClassList {
+@@ -31,7 +31,7 @@ class MockIntersectionObserver {
    }
+ }
  
-   add () {
-+    if (arguments.length === 0) return
+-describe('H5 IntersectionObserver target lookup', () => {
++describe('H5 IntersectionObserver', () => {
+   let container: HTMLElement
+   const originalIntersectionObserver = window.IntersectionObserver
+ 
+@@ -78,4 +78,139 @@ describe('H5 IntersectionObserver target lookup', () => {
+     jest.runAllTimers()
+     expect(MockIntersectionObserver.instances[0].observed).toEqual([document.getElementById('child')])
+   })
 +
-     let index = 0
-     let updated = false
- 
-@@ -42,6 +44,8 @@ export class ClassList {
-   }
- 
-   remove () {
-+    if (arguments.length === 0) return
++  test.each([false, true])('cancels pending observations with observeAll=%s', observeAll => {
++    const callback = jest.fn()
++    const observer = new TaroH5IntersectionObserver(container, { observeAll }).relativeToViewport()
++    observer.observe('.item', callback)
++    observer.disconnect()
++    jest.runAllTimers()
 +
-     let i = 0
-     let updated = false
- 
++    const instance = MockIntersectionObserver.instances[0]
++    instance.trigger(container)
++    instance.trigger(document.getElementById('child')!)
++    expect(instance.observed).toEqual([])
++    expect(callback).not.toHaveBeenCalled()
++  })
++
++  test('can disconnect repeatedly before registration', () => {
++    const observer = new TaroH5IntersectionObserver(container).relativeToViewport()
++    observer.observe('#child', jest.fn())
++    observer.disconnect()
++    observer.disconnect()
++    jest.runAllTimers()
++
++    expect(MockIntersectionObserver.instances[0].observed).toEqual([])
++  })
++
++  test('can start a new observation without reviving a cancelled one', () => {
++    const cancelled = jest.fn()
++    const current = jest.fn()
++    const observer = new TaroH5IntersectionObserver(container).relativeToViewport()
++    observer.observe('#child', cancelled)
++    observer.disconnect()
++    observer.observe('#child', current)
++    jest.runAllTimers()
++
++    const instance = MockIntersectionObserver.instances[0]
++    const child = document.getElementById('child')!
++    instance.trigger(child)
++    expect(instance.observed).toEqual([child])
++    expect(cancelled).not.toHaveBeenCalled()
++    expect(current).toHaveBeenCalledTimes(1)
++  })
++
++  test('does not attach a pending observation to a replacement observer', () => {
++    const callback = jest.fn()
++    const observer = new TaroH5IntersectionObserver(container).relativeToViewport()
++    observer.observe('#child', callback)
++    observer.relativeToViewport({ bottom: 100 })
++    jest.runAllTimers()
++
++    for (const instance of MockIntersectionObserver.instances) {
++      expect(instance.observed).toEqual([])
++      instance.trigger(document.getElementById('child')!)
++    }
++    expect(callback).not.toHaveBeenCalled()
++  })
++
++  test('only registers the new observation after replacing the relative node', () => {
++    const cancelled = jest.fn()
++    const current = jest.fn()
++    const observer = new TaroH5IntersectionObserver(container).relativeToViewport()
++    observer.observe('#child', cancelled)
++    observer.relativeToViewport({ bottom: 100 })
++    observer.observe('#scope', current)
++    jest.runAllTimers()
++
++    const [previous, replacement] = MockIntersectionObserver.instances
++    expect(previous.observed).toEqual([])
++    expect(replacement.observed).toEqual([container])
++    replacement.trigger(document.getElementById('child')!)
++    replacement.trigger(container)
++    expect(cancelled).not.toHaveBeenCalled()
++    expect(current).toHaveBeenCalledTimes(1)
++  })
++
++  test('only observes the first selector when called twice before registration', () => {
++    const first = jest.fn()
++    const second = jest.fn()
++    const observer = new TaroH5IntersectionObserver(container).relativeToViewport()
++    observer.observe('#scope', first)
++    observer.observe('#child', second)
++    jest.runAllTimers()
++
++    const instance = MockIntersectionObserver.instances[0]
++    expect(instance.observed).toEqual([container])
++    instance.trigger(container)
++    instance.trigger(document.getElementById('child')!)
++    expect(first).toHaveBeenCalledTimes(1)
++    expect(second).not.toHaveBeenCalled()
++  })
++
++  test('cancels all pending registrations after repeated observe calls', () => {
++    const observer = new TaroH5IntersectionObserver(container).relativeToViewport()
++    observer.observe('#scope', jest.fn())
++    observer.observe('#child', jest.fn())
++    observer.disconnect()
++    jest.runAllTimers()
++
++    expect(MockIntersectionObserver.instances[0].observed).toEqual([])
++  })
++
++  test('does not cancel pending observations on another instance', () => {
++    const observer = new TaroH5IntersectionObserver(container).relativeToViewport()
++    const other = new TaroH5IntersectionObserver(container).relativeToViewport()
++    const callback = jest.fn()
++    observer.observe('#scope', jest.fn())
++    other.observe('#child', callback)
++    observer.disconnect()
++    jest.runAllTimers()
++
++    const [cancelled, active] = MockIntersectionObserver.instances
++    const child = document.getElementById('child')!
++    expect(cancelled.observed).toEqual([])
++    expect(active.observed
 ```
 
-**File**: `packages/taro-runtime/tests/class.spec.ts` (modified, +22/-0)
+**File**: `packages/taro-h5/src/api/wxml/IntersectionObserver.ts` (modified, +5/-0)
 ```diff
-@@ -72,6 +72,28 @@ describe('Class', () => {
-       expect(div.className).toBe('')
-     })
+@@ -23,6 +23,8 @@ export class TaroH5IntersectionObserver implements Taro.IntersectionObserver {
+   private _observerInst: IntersectionObserver
+   // 监控中的选择器
+   private _listeners: TListener[] = []
++  // disconnect 后使尚未执行的 nextTick 注册失效
++  private _observeVersion = 0
+   // 参照区域
+   private _root: Element | null
+   // 用来扩展（或收缩）参照节点布局区域的边界
+@@ -83,6 +85,7 @@ export class TaroH5IntersectionObserver implements Taro.IntersectionObserver {
+   }
  
-+    describe.each(['add', 'remove'] as const)('%s without tokens', (method) => {
-+      test.each(['', 'kept', 'kept undefined'])('preserves the class list %j', (className) => {
-+        const div = document.createElement('div')
-+        div.className = className
-+        const classList = div.classList
-+        const length = classList.length
-+        const tokens: string[] = []
+   public disconnect (): void {
++    this._observeVersion++
+     if (this._observerInst) {
+       let listener
+       while ((listener = this._listeners.pop())) {
+@@ -110,7 +113,9 @@ export class TaroH5IntersectionObserver implements Taro.IntersectionObserver {
+       nodeList = [selfMatch || container.querySelector(targetSelector)]
+     }
+ 
++    const observeVersion = this._observeVersion
+     Taro.nextTick(() => {
++      if (observeVersion !== this._observeVersion || this._listeners.length) return
+       nodeList.forEach(element => {
+         if (!element) return
+         this._observerInst.observe(element)
+```
+
+---
+
+### Incident Patch 2: `ec4ab4ea` (2026-12-03)
+**Commit Message**: fix(h5): match video context IDs literally (#19702)
+
+* fix(h5): match video context IDs literally
+
+* fix(h5): preserve null for missing video context
+
+**File**: `packages/taro-h5/__tests__/media/video-context.test.ts` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++import { Current } from '@tarojs/runtime'
++import { createVideoContext } from '@tarojs/taro-h5'
 +
-+        classList[method](...tokens)
++describe('createVideoContext ID lookup', () => {
++  const previous = Current.page
++  afterEach(() => {
++    Current.page = previous
++    document.body.replaceChildren()
++  })
 +
-+        expect(div.className).toBe(className)
-+        expect(classList.value).toBe(className)
-+        expect(classList.length).toBe(length)
++  it.each(['clip', 'clip:1', 'clip"one', 'clip[1]', 'clip one'])('finds a literal ID %s in the current page', id => {
++    const page = document.createElement('div')
++    page.id = '/video-test'
++    const otherPage = document.createElement('div')
++    const other = document.createElement('taro-video-core')
++    other.id = id
++    otherPage.appendChild(other)
++    const video = document.createElement('taro-video-core')
++    video.id = id
++    page.appendChild(video)
++    document.body.append(otherPage, page)
++    Current.page = { path: page.id }
++    expect(createVideoContext(id)).toBe(video)
++  })
 +
-+        classList[method]()
++  it('returns null when the current page has no matching video', () => {
++    const page = document.createElement('div')
++    page.id = '/video-test'
++    const video = document.createElement('taro-video-core')
++    video.id = 'missing'
++    document.body.append(video, page)
++    Current.page = { path: page.id }
++    expect(createVideoContext('missing')).toBeNull()
++  })
++})
+```
+
+**File**: `packages/taro-h5/src/api/media/video/index.ts` (modified, +4/-1)
+```diff
+@@ -15,7 +15,10 @@ export * from './getVideoInfo'
+ export const createVideoContext: typeof Taro.createVideoContext = (id, inst) => {
+   const el = findDOM(inst) as HTMLVideoElement
+   // TODO HTMLVideoElement to VideoContext
+-  return el?.querySelector(`taro-video-core[id=${id}]`) as unknown as Taro.VideoContext
++  const video = el
++    ? Array.from(el.querySelectorAll('taro-video-core[id]')).find(video => video.id === id) ?? null
++    : undefined
++  return video as unknown as Taro.VideoContext
+ }
+ 
+ export const compressVideo = /* @__PURE__ */ temporarilyNotSupport('compressVideo')
+```
+
+---
+
+### Incident Patch 3: `a089017e` (2026-12-03)
+**Commit Message**: fix(h5): preserve zero in media query descriptors (#19704)
+
+* fix(h5): preserve zero in media query descriptors
+
+* fix(h5): retain explicit zero constraints
+
+**File**: `packages/taro-h5/__tests__/wxml/mediaQueryObserver.test.ts` (modified, +6/-0)
+```diff
+@@ -53,6 +53,12 @@ describe.each(['modern', 'legacy'])('MediaQueryObserver with %s listeners', mode
+     else Reflect.deleteProperty(window, 'matchMedia')
+   })
+ 
++  test.each(['width', 'minWidth', 'maxWidth', 'height', 'minHeight', 'maxHeight'])('retains an explicit zero for %s', key => {
++    observer.observe({ [key]: 0 }, jest.fn())
++    const cssName = key.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase())
++    expect(window.matchMedia).toHaveBeenCalledWith(`(${cssName}: 0px)`)
++  })
 +
-+        expect(div.className).toBe(className)
-+        expect(classList.value).toBe(className)
-+        expect(classList.length).toBe(length)
-+      })
-+    })
-+
-     test('trigger toggle function', () => {
-       const div = document.createElement('div')
-       div.classList.toggle('test')
+   test('reports the initial state and changes until disconnected', () => {
+     const callback = jest.fn()
+     observer.observe(narrow, callback)
+```
+
+**File**: `packages/taro-h5/src/api/wxml/MediaQueryObserver.ts` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ function generateMediaQueryStr (descriptor: Taro.MediaQueryObserver.descriptor)
+   for (const item of descriptorMenu) {
+     if (
+       item !== 'orientation' &&
+-      descriptor[item] &&
++      (descriptor[item] || descriptor[item] === 0) &&
+       Number(descriptor[item]) >= 0
+     ) {
+       mediaQueryArr.push(`(${(toKebabCase(item))}: ${Number(descriptor[item])}px)`)
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #19708** (2026-11-29): fix(h5): report actual Audio playback position (@Jarvis636431)
+- **PR #19704** (2026-12-03): fix(h5): preserve zero in media query descriptors (@Jarvis636431)
+- **PR #19702** (2026-12-03): fix(h5): match video context IDs literally (@Jarvis636431)
 - **PR #19698** (2026-12-01): fix(runtime): preserve class tokens when add or remove receives no arguments (@lanqing431)
 - **PR #19696** (2026-11-28): refactor(runner): extract shared bundler layer into @tarojs/runner-utils (@Amour1688)
 - **PR #19695** (2026-11-26): refactor(runner-utils): extract shared bundler utilities from webpack5-runner (@Amour1688)
-- **PR #19691** (2026-11-29): feat(h5): support hideHomeButton on H5 (@officialasishkumar)
-- **PR #19687** (2026-11-23): fix(react): skip the splice in AppWrapper.unmount when the page is not found (@farisbasha)
 
 ---
 
@@ -1318,34 +1521,61 @@ Co-authored-by: OpenAI Codex <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtime): preserve class tokens without arguments
+## X. h5): cancel pending intersection observer registrations
 
 **RULE**:
-When implementing operations in `packages/taro-runtime/src/dom/class-list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/taro-h5/__tests__/wxml/intersectionObserver.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2639a8e5`: runtime): preserve class tokens without arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0881da7f`: h5): cancel pending intersection observer registrations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-runtime/src/dom/class-list.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-h5/__tests__/wxml/intersectionObserver.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    if (arguments.length === 0) return
+describe('H5 IntersectionObserver', () => {
 
-    if (arguments.length === 0) return
+  test.each([false, true])('cancels pending observations with observeAll=%s', observeAll => {
+    const callback = jest.fn()
+    const observer = new TaroH5IntersectionObserver(container, { observeAll }).relativeToViewport()
+    observer.observe('.item', callback)
+    observer.disconnect()
+    jest.runAllTimers()
 
+    const instance = MockIntersectionObserver.instances[0]
+    instance.trigger(container)
+    instance.trigger(document.getElementById('child')!)
+    expect(instance.observed).toEqual([])
+    expect(callback).not.toHaveBeenCalled()
+  })
+
+  test('can disconnect repeatedly before registration', () => {
+    const observer = new TaroH5IntersectionObserver(container).relativeToViewport()
+    observer.observe('#child', jest.fn())
+    observer.disconnect()
+    observer.disconnect()
+    jest.runAllTimers()
+
+    expect(MockIntersectionObserver.instances[0].observed).toEqual([])
+  })
+
+  test('can start a new observation without reviving a cancelled one', () => {
+    const cancelled = jest.fn()
+    const current = jest.fn()
+    const observer = new TaroH5IntersectionObserver(container).relativeToViewport()
+    observer.observe('#child', 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+describe('H5 IntersectionObserver target lookup', () => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2639a8e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0881da7f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -15812,3 +15812,8 @@ Every entry in this ledger must capture:
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `a025877b` | Multi-dimensional audit evidence | 2026-12-03T18:57:25.950Z |
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `bb260302` | Multi-dimensional audit evidence | 2026-12-03T18:57:33.280Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `7ce79aa2` | Multi-dimensional audit evidence | 2026-12-03T18:57:41.229Z |
+| `learn-huggingface-comfy-org-fibo-2-0` | `https://huggingface.co/Comfy-Org/Fibo-2.0` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-03T19:07:36.581Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `0881da7f` | Multi-dimensional audit evidence | 2026-12-03T19:07:41.175Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `c003f226` | Multi-dimensional audit evidence | 2026-12-03T19:07:44.576Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `bc7bc294` | Multi-dimensional audit evidence | 2026-12-03T19:07:50.776Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2245f9c8` | Multi-dimensional audit evidence | 2026-12-03T19:07:51.308Z |

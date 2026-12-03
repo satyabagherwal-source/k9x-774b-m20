@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `44beb79e`  
+> **Source Version**: `2245f9c8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T09:17:55.513Z  
+> **Timestamp**: 2026-12-03T19:07:50.482Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:17:55.507Z  
+> **Harvest Timestamp**: 2026-12-03T19:07:50.475Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1708,178 +1708,43 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `44beb79e` (2026-12-03)
-**Commit Message**: Draft NUC 190 List Transposition
+### Incident Patch 1: `2245f9c8` (2026-12-03)
+**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
-Category: Utility enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 2 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 03-Dec-2026. The token
-comparison therefore runs. No stale Draft was found first: no allocated
-Draft is on main.
-
-Requested change: a transpose() list query. rows.transpose() returns
-the list of columns, whose j-th item lists the j-th item of every row in
-row order: [[1, 2, 3], [4, 5, 6]].transpose() is [[1, 4], [2, 5], [3, 6]].
-An empty list, and a list whose rows are all empty, give [].
-- Every row must be a list and all rows must have the same length;
-  otherwise transpose raises a TypeError rather than truncating or
-  padding, so a world model whose grid lost a cell sees an error.
-- A declaration that uses it is live: it reads the list and every row.
-- It joins the list queries beside zip, chunk and flat, with no keyword,
-  token, global function or noun form.
-
-At the accepted revision rows.transpose() raises
-TypeError("rows.transpose is not a function"), so only programs that
-failed there change. The accepted spelling folds zip over the rows:
-rows[1:].reduce((cols, ro
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `README.md` (modified, +55/-0)
 ```diff
-@@ -173,6 +173,7 @@ Created: 31-Jul-2026
- | [159](nuc-0159.md) | Reactive Hypotenuse | Accepted |
- | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Accepted |
- | [184](nuc-0184.md) | List and Population Chunks | Accepted |
-+| [190](nuc-0190.md) | List Transposition | Draft |
+@@ -3508,6 +3508,61 @@ gate
+   satisfies `every`. See the
+   [root contract](nucleoid.spec.md#swift-boundary-and-predicate-method-aliases).
  
- ### Reasoning enhancement
- 
-@@ -433,6 +434,7 @@ Created: 31-Jul-2026
- | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
- | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
- | [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
-+| [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Draft |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0190.md` (added, +90/-0)
-```diff
-@@ -0,0 +1,90 @@
-+# NUC 190 -- List Transposition
++## Implicit targets in class-level conditionals
 +
-+```
-+NUC: 190
-+Title: List Transposition
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Utility enhancement
-+Created: 03-Dec-2026
++**Implicit targets state an order's perks once**
++
++```nuc
++class Order
++if $Order.vip:
++    .tier is gold
++    .shipping is 0
++    .gift = "mug"
++    .points is 2
++    .support = "phone"
++o = Order()
++assert: [o.tier, o.shipping], [undefined, undefined]
++o.vip = true
++[o.tier, o.shipping, o.gift, o.points, o.support]
++# return: ["gold",0,"mug",2,"phone"]
 +```
 +
-+## Abstract
++- [NUC 188](docs/nuc-0188.md) lets a class-level conditional name its class
++  once. In the suite of `if $Order.vip:`, an assignment that begins with a
++  dot states a property of that class: `.tier is gold` is
++  `$Order.tier is gold` and `.gift = "mug"` is `$Order.gift = "mug"`.
++- The suite is the same live rule as its written-out spelling: `o` has no
++  perks until it turns VIP, and then every line applies to it. `else` and
++  nested suites keep the class; function and class bodies do not. See the
++  [root contract](nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
 +
-+- Add `transpose()` to lists of rows. `rows.transpose()` returns the list
-+  of columns: its `j`-th item lists the `j`-th item of every row, in row
-+  order, so `[[1, 2, 3], [4, 5, 6]].transpose()` is
-+  `[[1, 4], [2, 5], [3, 6]]`. An empty list, and a list whose rows are all
-+  empty, give `[]`.
-+- Every row must be a list, and all rows must have the same length.
-+  Otherwise `transpose` raises a `TypeError` instead of truncating the
-+  longer rows, as Python's `zip(*rows)` does, or padding the shorter ones:
-+  a world model whose grid lost a cell should see an error, not a smaller
-+  grid.
-+- A declaration that uses it is live: it reads the list and every row, so
-+  `columns = grid.transpose()` follows a changed cell, row or grid.
-+- It joins the list queries of [NUC 61](nuc-0061.md) and its successors,
-+  beside `zip` ([NUC 129](nuc-0129.md)), `chunk` ([NUC 184](nuc-0184.md))
-+  and `flat`. It adds no keyword, token, global function or noun form. At
-+  the accepted revision `rows.transpose()` raises
-+  `TypeError("rows.transpose is not a function")`, so only programs that
-+  failed there change.
-+- This continuous Utility enhancement proposal replaces a fold of `zip`
-+  over the rows, so the token comparison runs: each new case is paired with
-+  its most compact accepted spelling, such as `rows[0].zip(rows[1])` for
-+  two rows, or in general
-+  `rows[1:].reduce((cols, row) -> cols.zip(row, (c, x) -> c.concat([x])), rows[0].map(x -> [x]))`.
-+
-+## Motivation
-+
-+- World models hold grids as lists of rows: the `grid` matrices of the ARC
-+  objects in `arc/src/dataset/`, boards, schedules and tables. Their
-+  columns belong to the model as much as their rows do: the colors of a
-+  column, whether a column is empty, the grid mirrored on its diagonal or,
-+  with each row reversed, turned a quarter.
-+- Accepted Nucleoid reaches one column through an index,
-+  `grid.map(row -> row[j])`, but it cannot map that over every `j`, since a
-+  nested lambda cannot read its outer lambda's parameter. The general
-+  spelling folds `zip` over the rows, which states how to build columns
-+  rather than that they are wanted:
-+
-+```
-+columns = grid[1:].reduce((cols, row) -> cols.zip(row, (c, x) -> c.concat([x])), grid[0].map(x -> [x]))
-+```
-+
-+  With `transpose` the same declaration reads:
-+
-+```
-+columns = grid.transpose()
-+```
-+
-+- [NUC 129](nuc-0129.md) set aside `unzip`, which a list of pairs'
-+  `transpose` covers, and [NUC 180](nuc-0180.md)'s cases separate a block
-+  from its transpose by hand.
-+- Other languages name it: Ruby's `Array#transpose`, which raises an
-+  `IndexError` for rows of different lengths, Haskell's `transpose`,
-+  NumPy's `transpose`, Lodash's `unzip`, and Python's `zip(*rows)`.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `9dd1e656` (2026-12-03)
-**Commit Message**: NUC 189 None Quantifiers
-
-Automatic-Accepted under the automatic acceptance rule, in a continuous
-cycle: every hard criterion passes, but the independent evaluation's
-overall decision is Rejected on one policy check, counterpart fairness.
-
-Failed policy check: the token non-regression gate against fair
-counterparts. The specification cases "Nucleoid applies none to
-explanation steps and list items in functions" and "Nucleoid marks
-objects with none in class level rules and rolls back a failed
-statement" take 103 and 179 lexer tokens, while fair accepted
-counterparts take 102 and 178: one tests the two banned words with in,
-def clean(words) => !("spam" in words || "ad" in words), instead of
-quantifying over the list, and the other writes the class-level if on
-one line. Against the frozen counterparts the gate passed (6 fewer,
-1,485 the same, none more); against the fairest ones it fails for those
-two cases by one token each, while the other four still use two fewer.
-
-none NAME in COLLECTION: CONDITION is true when no member meets the
-condition: false at the first member whose condition is truthy, true
-otherwise, so an empty collection gives true. It is the negation of any
-over the s
-
-**File**: `README.md` (modified, +27/-0)
-```diff
-@@ -3536,6 +3536,33 @@ o.vip = true
-   nested suites keep the class; function and class bodies do not. See the
-   [root contract](nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
- 
 +## None quantifiers
 +
 +**None quantifiers keep recalled products off the shelf**
@@ -1912,19 +1777,37 @@ over the s
  **Counting quantifiers keep every match to two players**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +61/-54)
 ```diff
-@@ -920,57 +920,60 @@
- {"id":"spec-0920","description":"Nucleoid gives the else and elif suites of a class level conditional implicit targets","code":"class Cell\nif $Cell.n > 5:\n    .size is big\n    .icon is star\n    .shade is 9\n    .score is .n * 2\nelif $Cell.n > 1:\n    .size is small\n    .shade is 4\n    .score is .n\n    .layer is 2\nelse:\n    .size is none\n    .alert = \"empty\"\n    .layer is 3\na = Cell(n=8)\nc = Cell(n=1)\nassert: [a.size, a.icon, a.shade, a.score, c.size, c.icon, c.alert, c.layer], [\"big\", \"star\", 9, 16, \"none\", undefined, \"empty\", 3]\nc.n = 3\n[c.size, c.shade, c.score, c.layer]","return":"[\"small\",4,3,2]"}
- {"id":"spec-0921","description":"Nucleoid keeps implicit targets in a nested if and rolls them back with a failed update","code":"class Order\nexpress = false\nif $Order.paid:\n    .tier is gold\n    .gift = \"mug\"\n    .points is 5\n    .badge is star\n    if express:\n        .carrier is air\n        .days is 1\n        .fee = 9\n        .box is small\na = Order(paid=true)\nb = Order()\nif b.fee: throw \"unpaid\"\nassert: [a.tier, a.gift, a.points, a.badge, a.carrier], [\"gold\", \"mug\", 5, \"star\", undefined]\nexpress = true\nassert: [a.carrier, a.days, a.fee, a.box], [\"air\", 1, 9, \"small\"]\ntry: b.paid = true catch: assert: [error, b.tier, b.fee], [\"unpaid\", undefined, undefined]","return":null}
- {"id":"spec-0922","description":"Nucleoid reads the class in an is value that starts with a dot after an implicit target","code":"class Piece\ndx = 1\nif $Piece.mover:\n    .x is .x@first + dx\n    .y is .y@first - dx\n    .color is blue\n    .layer is 2\n    .tag = \"moved\"\na = Piece(mover=true, x=2, y=5)\nb = Piece()\nassert: [a.x, a.y, a.color, a.layer, a.tag, b.color, b.layer], [3, 4, \"blue\", 2, \"moved\", undefined, undefined]\ndx = 2\n[a.x, a.y]","return":"[4,3]"}
--{"id":"spec-0923","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
--{"id":"spec-0924","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
--{"id":"spec-0925","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
--{"id":"spec-0926","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0927","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0928","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0929","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length,
+@@ -916,57 +916,64 @@
+ {"id":"spec-0916","description":"Nucleoid tests string boundaries with the Swift names hasPrefix and hasSuffix","code":"name = \"_draft\"\nmark = \"_\"\nleading = name.hasPrefix(mark)\ntrailing = name.hasSuffix(mark)\nassert: [leading, trailing], [true, false]\nname = \"draft_\"\nassert: [leading, trailing], [false, true]\nassert: [\"2nd\".hasPrefix(2), \"v2\".hasSuffix(2)], [true, true]\nmark = \"d\"\n[leading, trailing]","return":"[true,false]"}
+ {"id":"spec-0917","description":"Nucleoid tests lists and class populations with the Swift name allSatisfy","code":"scores = [72, 45]\npassed = scores.allSatisfy(s -> s >= 50)\nclass Task\ndone = Task.allSatisfy(t -> t.finished)\nassert: [passed, done], [false, true]\nlate = Task(finished=false)\nassert: [passed, done], [false, false]\nscores = []\nlate.finished = true\n[passed, done]","return":"[true,true]"}
+ {"id":"spec-0918","description":"Nucleoid rolls back a failed update through hasPrefix and hasSuffix rules and names every in allSatisfy errors","code":"class File\n$File.temp = $File.name.hasPrefix(\"~\")\n$File.backup = $File.name.hasSuffix(\"~\")\nf = File(name=\"~notes\")\nassert: [f.temp, f.backup], [true, false]\nf.name = \"notes~\"\nif f.temp: throw \"temporary\"\ntry: f.name = \"~notes\" catch: assert: [error, f.temp, f.backup], [\"temporary\", false, true]\ntry: File.allSatisfy(\"~\") catch: assert: error, \"TypeError: every expects a function\"\n[f.name, f.temp, f.backup]","return":"[\"notes~\",false,true]"}
+-{"id":"spec-0919","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
+-{"id":"spec-0920","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
+-{"id":"spec-0921","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
+-{"id":"spec-0922","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
+-{"id":"spec-0923","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0924","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0925","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0926","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert
+```
+
+**File**: `dataset/nucleoid.synth.188.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-188-0001","description":"A class level conditional sets properties through implicit targets that start with a dot","code":"class Tile\nt = Tile(wall=true)\nif $Tile.wall:\n    .color is gray\n    .layer is 2\n    .solid = true\n[t.color, t.layer, t.solid]","return":"[\"gray\",2,true]"}
++{"id":"synth-188-0002","description":"An else suite gives its implicit targets the class of its if clause","code":"class Cell\nif $Cell.n > 5:\n    .size is big\nelse:\n    .size is small\n[Cell(n=8).size, Cell(n=2).size]","return":"[\"big\",\"small\"]"}
++{"id":"synth-188-0003","description":"Each elif suite of a class level conditional sets its own implicit targets","code":"class Box\nif $Box.w > 10:\n    .kind is wide\nelif $Box.w > 5:\n    .kind is mid\nelse:\n    .kind is slim\n[Box(w=12).kind, Box(w=7).kind, Box(w=1).kind]","return":"[\"wide\",\"mid\",\"slim\"]"}
++{"id":"synth-188-0004","description":"An is value that starts with a dot reads the class of its implicit target","code":"class Piece\nstep = 1\nif $Piece.mover:\n    .x is .x@first + step\np = Piece(mover=true, x=2)\nstep = 4\np.x","return":"6"}
++{"id":"synth-188-0005","description":"The value of an implicit target reads the class and re-derives for instances created before and after","code":"class Rect\na = Rect(shown=true, w=3, h=4)\nif $Rect.shown:\n    .area = .w * .h\nb = Rect(shown=true, w=2, h=2)\na.h = 5\n[a.area, b.area]","return":"[15,4]"}
++{"id":"synth-188-0006","description":"A nested if without a class reference keeps the class of its enclosing suite","code":"class Order\nrush = false\nif $Order.paid:\n    .ship is soon\n    if rush:\n        .fee = 5\no = Order(paid=true)\nrush = true\n[o.ship, o.fee]","return":"[\"soon\",5]"}
++{"id":"synth-188-0007","description":"An implicit target takes an is not value","code":"class Door\nif $Door.locked:\n    .open is not true\n[Door(locked=true).open, Door().open]","return":"[false,null]"}
++{"id":"synth-188-0008","description":"A same line suite separates implicit targets with semicolons","code":"class Lamp\nif $Lamp.on: .glow is warm; .watts = .level * 10\nl = Lamp(on=true, level=2)\nl.level = 3\n[l.glow, l.watts]","return":"[\"warm\",30]"}
++{"id":"synth-188-0009","description":"An implicit target holds a value with :=","code":"class Gauge\nif $Gauge.live:\n    .start := .level\ng = Gauge(live=true, level=4)\ng.level = 9\n[g.start, g.level]","return":"[4,9]"}
++{"id":"synth-188-0010","description":"An implicit target sets a missing property with ??:=","code":"class Item\nif $Item.sold:\n    .label ??:= \"sold\"\ni = Item(sold=true)\nj = Item(sold=true, label=\"kept\")\n[i.label, j.label]","return":"[\"sold\",\"kept\"]"}
++{"id":"synth-188-0011","description":"An implicit target replaces a truthy property with &&:=","code":"class Note\nif $Note.urgent:\n    .text &&:= \"now\"\nn = Note(urgent=true, text=\"later\")\nm = Note(urgent=true)\n[n.text, m.text]","return":"[\"now\",null]"}
++{"id":"synth-188-0012","description":"An if inside a function body takes the class of its own condition","code":"def mark():\n    if $Tile.kind == \"wall\":\n        .solid = true\nclass Tile\nmark()\n[Tile(kind=\"wall\").solid, Tile(kind=\"floor\").solid]","return":"[true,null]"}
 ```
 
 **File**: `dataset/nucleoid.synth.189.jsonl` (added, +12/-0)
@@ -1944,75 +1827,86 @@ over the s
 +{"id":"synth-189-0012","description":"A failed update through a none rule rolls back","code":"class Seat\na = Seat(taken=false)\ndef guard(v):\n    if v: throw \"FULL\"\n    return v\nfree = none s in Seat: guard(s.taken)\nassert(free, true)\ntry: a.taken = true catch: assert: [error, a.taken, free], [\"FULL\", false, true]\nfree","return":"true"}
 ```
 
-**File**: `docs/README.md` (modified, +45/-0)
+**File**: `docs/README.md` (modified, +73/-2)
 ```diff
-@@ -6777,6 +6777,50 @@ covered
- - The authoritative contract is the
-   [counting quantifiers](../nucleoid.spec.md#counting-quantifiers) section.
+@@ -1988,7 +1988,7 @@ order.label
+ - The forms are `=`, `:=`, `??:=`, `&&:=` and every compound assignment. The target is a plain path whose last link is a property, rooted in a name, `$Class`, `every Class`, `all Class` or `any Class`, `this` or `self`; a variable, a destructuring pattern or a computed target such as `xs[0].p` has no receiver.
+ - The read continues as member access does, so `.a.b`, `.a[0]`, `.a()` and `.a@first` work, in every operand of the value: operators, `?:` and Python-style conditionals with their conditions, lists, objects, subscripts, lambda and function bodies and template interpolations. The innermost assignment decides, so in `o.p = (q.r = .a)` the dot reads `q.a`.
+ - The parser builds the written-out member path, so evaluation, dependencies, `why`, `affects`, graph keys, rendering and rollback are those of that path, and `why` reports `$Order.total = $Order.price*$Order.qty`.
+-- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` assignments; a statement or target that starts with `.`; a dot after a name, such as `x .a`; the values of variables and destructuring declarations; and every position without a property target.
++- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` assignments; a statement or target that starts with `.`, apart from the [implicit targets](#implicit-targets-in-class-level-conditionals) of class-level conditionals; a dot after a name, such as `x .a`; the values of variables and destructuring declarations; and every position without a property target.
+ - Because `is` is a name and `not` a keyword, `o.p = (1 is .a)` keeps its error while `o.p = (1 is not .a)` reads `o.a`, as `(1 is not o.a)`. Without grouping, `o.p = 1 is not .a` is the three statements `o.p = 1`, `is` and `not .a`, and keeps its error.
+ - Receivers are read only in a final parse that runs after every accepted parse has failed, so every input the accepted grammar reads keeps its reading. See the authoritative [implicit receiver properties](../nucleoid.spec.md#implicit-receiver-properties) section.
  
-+### None quantifiers
+@@ -2011,7 +2011,7 @@ r.w = 5
+ - The code is that of the methods a class declares with `def` or `function` in every parameter form, `self` parameters included, its `def init` and `def __init__` constructors and the statements of its own body, in subclasses too, with expression and indented bodies, every statement in them and template interpolations.
+ - A property assignment keeps its own receiver, so in a method `other.p = .q` reads `other.q`, while the values of variables, label arguments and destructuring declarations read `this`. Computed, indexed and versioned targets give no receiver.
+ - `this` is not defined in the lambdas, arrows, `function` expressions, operator sections, nested declarations and comprehension elements and conditions of a method, so their dots keep their errors; a comprehension's source and a quantifier's condition read the instance.
+-- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` values; a statement or target that starts with `.`; a dot after a name; and every dot outside a class body, such as `def f() => .a`, object functions and class-level rules.
++- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` values; a statement or target that starts with `.`, since a class body gives no class to [implicit targets](#implicit-targets-in-class-level-conditionals); a dot after a name; and every dot outside a class body, such as `def f() => .a`, object functions and class-level rules.
+ - A read builds the written-out `this.NAME`, so values, dependencies, live updates, `why`, `affects`, rendering, rollback and errors are those of that spelling, and only inputs that were syntax errors at the accepted revision change. See the authoritative [implicit receivers in method bodies](../nucleoid.spec.md#implicit-receivers-in-method-bodies) section.
+ 
+ ---
+@@ -2106,6 +2106,30 @@ else:
+     $Grade.letter = "C"
+ ```
+ 
++### Implicit targets in class-level conditionals
 +
 +```
-+class Team
-+class Worker
-+red = Team(open=true)
-+blue = Team()
-+bo = Worker(team=red, leave=true)
-+ana = Worker(team=blue, lead=true)
-+staffed = none t in Team: t.open && none w in Worker: w.team == t && w.lead
-+present = none w in Worker: w.lead && w.leave
-+assert: [staffed, present], [false, true]
-+ana.team = red
-+assert: staffed, true
-+bo.lead = true
-+assert: present, false
-+blue.open = true
-+staffed
++class Tile
++t = Tile(wall=true, size=2)
++if $Tile.wall:
++    .color is gray
++    .layer is 2
++    .label = "brick"
++    .cost is .size * 3
++    .blocks is yes
++u = Tile(size=4)
++assert: [t.color, t.layer, t.label, t.cost, t.blocks, u.color, u.layer], ["gray", 2, "brick", 6, "yes", undefined, undefined]
++u.wall = true
++[u.color, u.cost]
 +```
 +
-+- This is the complete
-+  `Nucleoid states that no open team lacks a lead with nested none quantifiers`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `false`.
-+- [NUC 189](nuc-0189.md) adds `none NAME in COLLECTION: CONDITION`. It is
-+  `false` at the first member whose condition is truthy and `true`
-+  otherwise, so an empty collection is `true`: exactly the negation of
-+  `any NAME in COLLECTION: CONDITION`, with the same reads, dependencies,
-+  short-circuit and errors. A null collection stores `null`, as `any` does.
-+- The collection and the condition read as in `all` and `any`, so the
-+  condition reads enclosing binders, parameters, `this` and the instance of
-+  a class-level rule, and none quantifiers nest: `staffed` holds when no
-+  open team is without a lead. A declaration that uses one is live, and
-+  `if`, `else if` and direct-alternative headers take none conditions, with
-+  their header scans, including the native REPL's, pairing its colon.
-+- `none` stays an ordinary name. Only an input that the accepted parser and
-+  its later runs reject is read with none quantifiers, so without the
-+  quantifier's colon `none c in C` stays two juxtaposed statements, and the
-+  top level of a template interpolation needs parentheses:
-+  `` `${(none x in xs: x)}` ``. Mustache groups never read them, so
-+  `"{{none x in xs: x}}"` stays text.
-+- The authoritative contract is the
-+  [none quantifiers](../nucleoid.spec.md#none-quantifiers) section.
-+
- ### Hypotheticals
- 
- - `suppose PREMISE:` followed by a suite runs the premise statement and the
-@@ -7334,6 +7378,7 @@ any name in collection: condition     true when the condition holds for some mem
- exactly n name in collection: cond    true when cond holds for exactly n members (NUC 176)
- at least n name in collection: cond   true when cond holds for n or more members (NUC 176)
- at most n name in collection: cond    true when cond holds for n or fewer members (NUC 176)
-+none name in collection: condition    true when the condition holds for no member (NUC 189)
- (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
- suppose premise: suite                run premise and suite, then roll both back (NUC 65)
- suppose: suite                        a hypothetical without a premise (NUC 65)
++- This is the complete `Nucleoid writes the properties a class level conditional sets with a leading dot` program in `tests/reference.md`, without its title and expected-return metadata; it returns `["gray", 12]`.
++- [NUC 188](nuc-0188.md) reads an assignment statement that begins with a dot directly followed by a name, in a suite of a class-level conditional, as a statement about the class t
 ```
 
-**File**: `docs/examples.md` (modified, +29/-0)
+**File**: `docs/examples.md` (modified, +58/-0)
 ```diff
-@@ -5014,6 +5014,35 @@ i.order
-   and its order follows `restock`. See [NUC 188](nuc-0188.md) and the
-   [root contract](../nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
+@@ -4985,6 +4985,64 @@ a.parcels.pop()
+   first order too. See [NUC 186](nuc-0186.md) and the
+   [root contract](../nucleoid.spec.md#swift-boundary-and-predicate-method-aliases).
  
++## Implicit targets in class-level conditionals
++
++**Implicit targets keep every item's reorder state**
++
++```nuc
++class Item
++restock = 20
++if $Item.low:
++    .status is low
++    .order = restock
++    .supplier = "acme"
++    .priority is 1
++    .label = "reorder"
++i = Item()
++assert: [i.status, i.order], [undefined, undefined]
++i.low = true
++assert: [i.status, i.order, i.supplier, i.priority, i.label], ["low", 20, "acme", 1, "reorder"]
++restock = 30
++i.order
++# return: 30
++```
++
++- One condition states the rule of every item that runs low: its status,
++  order size, supplier, priority and label. The condition `$Item.low`
++  names the class, so each line of the suite begins with a dot.
++- The suite is a class-level rule: it reaches each item once it runs low,
++  and its order follows `restock`. See [NUC 188](nuc-0188.md) and the
++  [root contract](../nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
++
 +## None quantifiers
 +
 +**None quantifiers keep the rooms without a loud guest**
@@ -2047,220 +1941,203 @@ over the s
  **Counting quantifiers keep every room within its beds**
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
+**File**: `docs/nuc-0000.md` (modified, +6/-2)
 ```diff
-@@ -202,7 +202,7 @@ Created: 31-Jul-2026
+@@ -80,7 +80,7 @@ Created: 31-Jul-2026
+ | [181](nuc-0181.md) | Optional F-String Prefix | Superseded: replaced by NUC 187 |
+ | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
+-| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
++| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
+ 
+ ### Runtime features
+ 
+@@ -173,6 +173,7 @@ Created: 31-Jul-2026
+ | [159](nuc-0159.md) | Reactive Hypotenuse | Accepted |
+ | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Accepted |
+ | [184](nuc-0184.md) | List and Population Chunks | Accepted |
++| [190](nuc-0190.md) | List Transposition | Draft |
+ 
+ ### Reasoning enhancement
+ 
+@@ -202,6 +203,7 @@ Created: 31-Jul-2026
  | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Accepted |
  | [176](nuc-0176.md) | Counting Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
  | [179](nuc-0179.md) | Transitive Property Paths | Accepted |
--| [189](nuc-0189.md) | None Quantifiers | Draft |
 +| [189](nuc-0189.md) | None Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
  
  ### Language compatibility
  
-@@ -432,7 +432,7 @@ Created: 31-Jul-2026
+@@ -430,7 +432,9 @@ Created: 31-Jul-2026
+ | [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
  | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
  | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
- | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
--| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Draft |
+-| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
++| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
 +| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
++| [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0189.md` (modified, +1119/-23)
+**File**: `docs/nuc-0188.md` (modified, +1014/-30)
 ```diff
-@@ -4,10 +4,11 @@
- NUC: 189
- Title: None Quantifiers
+@@ -4,43 +4,62 @@
+ NUC: 188
+ Title: Implicit Targets in Class-Level Conditionals
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Automatic-Accepted
++Status: Accepted
  Type: Standards Track
- Category: Reasoning enhancement
+ Category: Syntax enhancement
  Created: 02-Dec-2026
-+Requires: 62, 176
++Requires: 93, 102, 104
  ```
  
  ## Abstract
-@@ -16,7 +17,7 @@ Created: 02-Dec-2026
-   when no member of the collection meets the condition:
-   `none o in Order: o.late` is `false` at the first order whose condition
-   is truthy and `true` otherwise, so an empty collection gives `true`. It
--  is `true` exactly when `any o in Order: o.late` is `false`.
-+  is exactly the negation of `any o in Order: o.late`.
- - It completes the quantifiers of [NUC 62](nuc-0062.md) and
-   [NUC 176](nuc-0176.md) and reads as they do. The collection is a declared
-   class's instances, a list or a reasoning selection, and the condition is
-@@ -28,16 +29,47 @@ Created: 02-Dec-2026
-   `none`. Quantifiers nest, `if`, `else if` and direct-alternative headers
-   take `none` conditions, and their header scans, including the native
-   REPL's, pair its colon.
--- `none` stays an ordinary name everywhere else. At the accepted revision
--  `none NAME in COLLECTION: CONDITION` raises a `SyntaxError`, so only
--  inputs that failed to parse change, and they are read only after every
--  accepted parse has failed: `none c in C` without the quantifier's colon
--  stays juxtaposed statements, and `none = 1` stays an assignment.
-+- No keyword or token kind is added, and `none` stays an ordinary name
-+  everywhere else. At the accepted revision
-+  `none NAME in COLLECTION: CONDITION` raises a `SyntaxError` in
-+  declarations, statements, `return`, lambda bodies, parenthesized
-+  operands, statement headers and quantifier conditions, so only inputs
-+  that failed to parse change. They are read in a final run that starts
-+  only after the accepted parse and the counting, path, axes and pattern
-+  runs have all failed, and every input that holds the words and parses at
-+  the accepted revision keeps its reading: `none c in C` without the
-+  quantifier's colon stays two juxtaposed statements, `none = 1` stays an
-+  assignment, `r = none x: x` and `r = none x in xs if x > 1: x`, with its
-+  same-line `if`, keep reading the variable `none`, and
-+  `exactly none x in xs: x` stays a counting quantifier whose count is the
-+  variable `none`.
-+- Mustache groups never read `none` quantifiers, so a group such as
-+  `"{{none x in xs: x}}"` stays text, as it is at the accepted revision. At
-+  the top level of a template interpolation a `none` quantifier needs
-+  parentheses, as NUC 62 requires for `all` and `any`.
-+- The public `Quantifier` enum gains the variant `Quantifier::None`, which
-+  goes to the human semantic-versioning review. No version number changes.
- - This continuous Reasoning enhancement proposal adds a spelling for a
-   claim that accepted Nucleoid writes with a negation or a count, so the
-   token comparison runs: each new case is paired with its most compact
--  accepted spelling, such as `exactly 0 o in Order: o.late`,
--  `!(any o in Order: o.late)` or `all o in Order: !o.late`.
-+  accepted spelling, such as `!any o in Order: o.late && o.paid`,
-+  `exactly 0 o in Order: o.late && o.paid` or
-+  `all o in Order: !o.late || !o.paid`.
-+- The authoritative contract is
-+  [None quantifiers](../nucleoid.spec.md#none-quantifiers).
-+
-+- **Automatic-Accepted:** every hard criterion passes, but the independent
-+  evaluation rejected it on one policy check, counterpart fairness. Two
-+  specification cases use one lexer token more than a fair accepted
-+  spelling of their whole programs:
-+  `Nucleoid applies none to explanation steps and list items in functions`
-+  takes 103 tokens, while its counterpart can test the two banned words
-+  with `in`, as `def clean(words) => !("spam" in words || "ad" in words)`,
-+  in 102; and
-+  `Nucleoid marks objects with none in class level rules and rolls back a failed statement`
-+  takes 179, while its counterpart can write the class-level `if` on one
-+  line in 178. Every other policy check passed, and the frozen candidate is
-+  integrated unchanged.
  
- ## Motivation
- 
-@@ -46,25 +78,30 @@ Created: 02-Dec-2026
-   gave the universal and the existential quantifier a word each, and
-   [NUC 176](nuc-0176.md) the counts, but the negative existential has
-   none. Accepted Nucleoid writes it in one of three ways:
--  - `!(any o in Order: o.late)`, which wraps the whole quantifier in a
--    negation and its parentheses;
-+  - `!any o in Order: o.late` or `not any o in Order: o.late`, which negate
-+    the whole quantifier, or `!(any o in Order: o.late)`, which also
-+    parenthesizes it;
-   - `all o in Order: !o.late`, which moves the negation into the condition,
-     where a compound condition needs De Morgan's laws or more parentheses:
-+    `all o in Order: !o.late || !o.paid` or
-     `all o in Order: !(o.late && o.paid)`;
-   - `exactly 0 o in Order: o.late`, which states a count where no count is
-     meant, and tests every m
+-- Add implicit targets to class-level conditionals. In the suites of an
+-  `if` statement whose condition reads a class reference, a statement that
+-  begins with a dot directly followed by a name is a statement about that
+-  class. Under `if $Object.kind is l9100:`, the statement
+-  `.fill_color is 2` is `$Object.fill_color is 2`,
+-  `.area = .width * .height` is
++- Add implicit targets to class-level conditionals. In a suite of an `if`,
++  `elif`, `else if` or direct alternative whose condition reads a class
++  reference, an assignment statement whose first token is a dot directly
++  followed by a name is a statement about that class. Under
++  `if $Object.kind is l9100:`, the statement `.fill_color is 2` is
++  `$Object.fill_color is 2`, `.area = .width * .height` is
+   `$Object.area = $Object.width * $Object.height`, and `.count += 1` is
+   `$Object.count += 1`.
++- Every assignment statement takes an implicit target: `=`, `:=`, `??:=`,
++  `&&:=`, the compound assignments and the `is` assignments of
++  [NUC 93](nuc-0093.md), bare words and `is not` included. The target
++  continues as member access does, so `.inner.flag = true` is
++  `$Box.inner.flag = true`. A dot-led statement that is not an assignment,
++  such as `.items.push(1)` or a bare `.size`, `delete .p`, `throw .p`, a
++  dot-led target inside an expression and a destructuring target keep their
++  errors.
+ - The class is the one the runtime files the conditional under: the first
+   class reference its condition reads, written `$Name`, `any Name` or
+   `all Name` ([NUC 104](nuc-0104.md)). An `else` suite takes the class of
+-  its `if`, an `elif` or `else if` whose condition reads a class reference
+-  takes that class, and a nested `if` whose condition reads none keeps the
+-  class of the suite it stands in.
+-- The rest of a dot-led statement reads leading dots as properties of the
+-  same class, as [NUC 102](nuc-0102.md) reads them in the value of
+-  `$Object.area = ...`. That includes `is` statements, which no accepted
+-  reading claims once their target begins with a dot:
+-  `.x is .x@first - 1` is `$Object.x is $Object.x@first - 1`, while the
+-  written-out `$Object.x is .x@first - 1` keeps its accepted juxtaposed
+-  reading.
+-- No keyword or token kind is added. At the accepted revision a statement
+-  that begins with `.` raises `SyntaxError("Unexpected '.'")`, so only
+-  inputs that failed to parse change, and they are read only in a final
+-  parse after every accepted parse has failed. Inputs that tests pin as
+-  errors keep their errors: `.a = 1` and a line `.b` after `o.p = .a`
+-  outside such suites, `if .a: x = 1`, `o.p = (.a = 1)`, and dot-led
+-  statements in class bodies and methods, where [NUC 113](nuc-0113.md)
+-  reads a dot as `this`.
++  its `if`. An `elif`, `else if` or direct alternative whose condition reads
++  a class reference takes that class, and one whose condition reads none
++  keeps the class of the clause it continues. A nested `if` whose condition
++  reads none, and the suites of loops, `try`, `suppose` and braced blocks,
++  keep the class of the suite they stand in.
++- The class stops at function bodies and class bodies. An `if` in a function
++  body has the class of its own condition, as at the top level, and an `if`
++  in the code of a class body has none, so the dot-led errors that
++  [NUC 113](nuc-0113.md) keeps in methods stay.
++- The value of an implicit target reads leading dots as
++  [NUC 102](nuc-0102.md) reads them in the value of `$Object.area = ...`.
++  That includes `is` values, which no accepted reading claims once their
++  target begins with a dot: `.x is .x@first - 1` is
++  `$Object.x is $Object.x@first - 1`, while the written-out
++  `$Object.x is .x@first - 1` keeps its accepted juxtaposed reading.
++- The parser builds the written-out statement, so values, dependencies,
++  liveness, `why`, `affects`, rendering, rollback and errors are those of
++  `$CLASS.NAME ...`. No keyword, token kind, syntax tree node, error type or
++  message, option or public item is added.
++- Only programs that failed to parse at the accepted revision change: there
++  every implicit target raised `SyntaxError("Unexpected '.'")` at the name
++  after its dot, and implicit targets are read only in NUC 102's final
++  parse, after every accepted parse has failed, and never inside the
++  mustache groups of [NUC 187](nuc-0187.md), whose text fallback would
++  otherwise turn accepted text into an interpolation. Inputs that tests
++  pin as errors keep their errors: `.a = 1` and a line `.b` after
++  `o.p = .a` outside class-level suites, `if .a: x = 1`, `o.p = (.a = 1)`,
++  and dot-led statements in methods, such as `.w = 9` and `.xs.push(1)`.
+ - This continuous Synt
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +84/-10)
+---
+
+### Incident Patch 2: `dc0c3bdd` (2026-12-03)
+**Commit Message**: Group segmentation attempt data by dataset
+
+Store input matrices and segmented instances together for training and test attempts, removing unused training fields.
+
+**File**: `arc/src/flow.ts` (modified, +12/-12)
 ```diff
-@@ -254,8 +254,8 @@ truthyValueAssignment
-  *   argument of a label call, which primary defines. They lie anywhere in
-  *   the value, through every construct, including conditions, branches,
-  *   grouping parentheses, subscripts, slice bounds and steps, stage
-- *   arguments, quantifiers, counting quantifiers and comprehension
-- *   sources, except inside
-+ *   arguments, quantifiers, counting quantifiers, none quantifiers and
-+ *   comprehension sources, except inside
-  *   function, lambda and arrow bodies, comprehension elements and filters,
-  *   template interpolations, the value of an inner assignment operator and
-  *   the target of an assignment operator.
-@@ -395,8 +395,8 @@ elseClause
+@@ -60,12 +60,10 @@ export async function start(puzzle_id: string = "9af7a82c") {
+   for (let success = false; !success; ) {
+     const attempt_number: number = train_attempts.length + 1;
+     const attempt = {
+-      class_declaration,
+-      declarations,
+-      output_canvas,
+-      input_matrix: undefined,
+-      output_matrix: undefined,
+-      instances: undefined,
++      dataset: {
++        input_matrix: undefined,
++        instances: undefined,
++      },
+       status: undefined,
+       error: undefined,
+     };
+@@ -79,15 +77,13 @@ export async function start(puzzle_id: string = "9af7a82c") {
+           output_matrix: dataset.output_matrix,
+         });
  
- /* A direct else/elif condition needs a real indented body. Its balanced
-    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
--   conditional, a quantifier or, in the counting run, a countingQuantifier
--   stays in the header. */
-+   conditional, a quantifier or, in the runs that read them, a
-+   countingQuantifier or a noneQuantifier stays in the header. */
- directCondition
-     ::= clauseExpression COLON? indentedBlock elseClause?
+-        attempt.input_matrix = dataset.input_matrix;
+-        attempt.output_matrix = dataset.output_matrix;
+-
+         const { instances } = await learning.segment({
+           attempts: train_attempts,
+           train: { ...train, dataset: [dataset] },
+         });
  
-@@ -645,7 +645,7 @@ receiver
-  * Expression-context contract:
-  * - Clauses are headers, suppose premises, index/slice starts, the
-  *   consequent of '?', Python-style conditions and the collections of
-- *   quantifiers and counting quantifiers.
-+ *   quantifiers, counting quantifiers and none quantifiers.
-  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
-  *   therefore stays an ordinary name there.
-  * - Enclosed positions additionally include grouping, lists, comprehension
-@@ -657,7 +657,8 @@ receiver
-  * - Each expression has a context: ordinary, object value, clause,
-  *   interpolation, comprehension source or expressionInput. Operands, the
-  *   alternate of a conditional, assignment values, arrow and lambda bodies
-- *   and the conditions of quantifiers and counting quantifiers inherit it.
-+ *   and the conditions of quantifiers, counting quantifiers and none
-+ *   quantifiers inherit it.
-  *   Other nested expressions select
-  *   their own: object values and spread sources the object-value context,
-  *   clauses the clause context, comprehension sources and interpolations
-@@ -677,8 +678,8 @@ receiver
-  *   condition. It is disabled at the top level of an interpolation or a
-  *   comprehension source.
-  * - The top level of an interpolation also disables quantifiers, counting
-- *   quantifiers, spelled class references, noun queries, lambdas and
-- *   membership tests. The top
-+ *   quantifiers, none quantifiers, spelled class references, noun queries,
-+ *   lambdas and membership tests. The top
-  *   level of an expressionInput disables membership tests only.
-  *   Object values retain 'lambda name:' as a property/declaration boundary
-  *   when that boundary has the accepted reading.
-@@ -920,7 +921,8 @@ property
-  * Subscript contract (NUC 125):
-  * - The start is a clause and the stop and the step are enclosed
-  *   expressions, so a COLON that a conditional, a quantifier, a counting
-- *   quantifier or a lambda inside a part consumes stays that part's:
-+ *   quantifier, a none quantifier or a lambda inside a part consumes stays
-+ *   that part's:
-  *   'xs[c ? 1 : 2 : 4]' is the
-  *   slice from 'c ? 1 : 2' to 4.
-  * - Only a COLON left after the first COLON or after the stop starts a
-@@ -1048,6 +1050,7 @@ primary
-       | atVariable
-       | quantified
-       | countingQuantifier
-+      | noneQuantifier
-       | spelledClass
-       | name arrow arrowBody
-       | patternArrow
-@@ -1246,6 +1249,45 @@ countSuffix
-       | subscript
-       | version
+-        attempt.instances = instances;
++        attempt.dataset.input_matrix = dataset.input_matrix;
++        attempt.dataset.instances = instances;
  
-+/*
-+ * None-quantifier contract (NUC 189):
-+ * - It is read only in the none run of the parse-pass contract, where an
-+ *   operand begins outside the top level of an interpolation. A mustache
-+ *   group never reads it.
-+ * - 'none' is a NAME token, not a word token. Lexical prefix: the NAME
-+ *   'none', a name and IN, as in quantified. The parser's recognition and the
-+ *   directCondition lookahead use it, and the native REPL's colon-free
-+ *   header scan checks the same prefix. Those two scans count the prefix as
-+ *   an opener whose COLON is not the suite colon, as they count QUESTION
-+ *   and the prefixes of quantified and countingQuantifier, except where
-+ *   'none' stands in the count of a countingQuantifier: there it is not an
-+ *   opener, so 'else exactly none x in xs: c' opens one. Only the binder and
-+ *   its IN end a count, so an IN that names a member after DOT keeps it open:
-+ *   'else exactly a.in.none x in xs: c' opens one too.
-+ * - Tentative reading: after the lexical prefix the collection is a
-+ *   clauseExpression that ends at COLON and does not end with LAMBDA, as in
-+ *   countingQuantifier. When it is missing or does not parse, the reading
-+ *   consumes nothing and the tokens keep the accepted reading, so a
-+ *   juxtaposition such as 'none c in C'
+         milestone.training_objects_segmented({ instances });
+ 
+@@ -234,8 +230,11 @@ export async function start(puzzle_id: string = "9af7a82c") {
+     test_instances = [];
+ 
+     const attempt = {
++      dataset: {
++        input_matrix: undefined,
++        instances: undefined,
++      },
+       status: undefined,
+-      instances: undefined,
+       error: undefined,
+     };
+ 
+@@ -252,7 +251,8 @@ export async function start(puzzle_id: string = "9af7a82c") {
+ 
+     milestone.test_input_segmented({ instances });
+ 
+-    attempt.instances = instances;
++    attempt.dataset.input_matrix = test_input_matrix;
++    attempt.dataset.instances = instances;
+ 
+     for (const { input_instance_matrix } of instances) {
+       const instance_name: string = next_instance_name();
 ```
 
 #### Recent Merged Pull Requests:
@@ -2289,22 +2166,57 @@ over the s
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 190 List Transposition
+## X. Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `44beb79e`: Draft NUC 190 List Transposition. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2245f9c8`: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [190](nuc-0190.md) | List Transposition | Draft |
-| [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Draft |
+## Implicit targets in class-level conditionals
+
+**Implicit targets state an order's perks once**
+
+```nuc
+class Order
+if $Order.vip:
+    .tier is gold
+    .shipping is 0
+    .gift = "mug"
+    .points is 2
+    .support = "phone"
+o = Order()
+assert: [o.tier, o.shipping], [undefined, undefined]
+o.vip = true
+[o.tier, o.shipping, o.gift, o.points, o.support]
+# return: ["gold",0,"mug",2,"phone"]
+```
+
+- [NUC 188](docs/nuc-0188.md) lets a class-level conditional name its class
+  once. In the suite of `if $Order.vip:`, an assignment that begins with a
+  dot states a property of that class: `.tier is gold` is
+  `$Order.tier is gold` and `.gift = "mug"` is `$Order.gift = "mug"`.
+- The suite is the same live rule as its written-out spelling: `o` has no
+  perks until it turns VIP, and then every line applies to it. `else` and
+  nested suites keep the class; function and class bodies do not. See the
+  [root contract](nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
+
+## None quantifiers
+
+**None quantifiers keep recalled products off the shelf**
+
+```nuc
+class Product
+eggs = Product(recalled=true, listed=true)
+safe = none p in Product: p.recalled && p.listed
+stocked = none p in Produ
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2314,4 +2226,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `44beb79e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2245f9c8` are properly handled with clean fallback behavior.

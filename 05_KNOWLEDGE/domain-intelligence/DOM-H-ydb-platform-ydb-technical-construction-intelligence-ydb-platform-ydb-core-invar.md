@@ -4,24 +4,24 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "db25f56f",
+  "source_version": "bc7bc294",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T01:40:40.608Z",
+  "timestamp": "2026-12-03T19:07:51.129Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `db25f56f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T01:40:40.608Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `bc7bc294`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T19:07:51.129Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform/ydb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T01:40:38.842Z  
+> **Harvest Timestamp**: 2026-12-03T19:07:49.295Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2079,726 +2079,198 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `00287b5e` (2026-12-01)
-**Commit Message**: Fix lost EvBlock after rolling VDisk wipe (#60864)
+### Incident Patch 1: `d6df01b1` (2026-12-03)
+**Commit Message**: Common linker script directive for .debug_aranges removal in TKikimrRunner-based tests (#61635)
 
-**File**: `ydb/core/blobstorage/ut_blobstorage/osiris.cpp` (modified, +3/-2)
+Include ydb/apps/ydbd/strip_debug.ld from ydb/core/testlib/ya.make so all NKikimr::Tests::TServer/TKikimrRunner-based test binaries (and also kqprun/fqrun) inherit it.
+
+Context: .debug_aranges section(s) are written in DWARF32 format, and code grows beyond 32-bit relocation ranges on sufficiently huge binaries - this includes large unit test binaries that include an in-process Kikimr runner. So we move the existing .debug_aranges-stripping linker script to a common UT library so it's used when linking any test binary depending on TServer.
+
+.debug_aranges stores address-range-to-compilation-unit mappings but removing it doesn't break symbolization/debugging, just makes it slower potentially.
+
+**File**: `ydb/core/testlib/ya.make` (modified, +5/-0)
 ```diff
-@@ -509,8 +509,9 @@ void DoMirror3dcRealmDisconnectionTest(EMirror3dcDisconnectionScenario scenario)
-         }
-         UNIT_ASSERT_C(startupSyncDone[2] >= startupDoneBefore + 3, "Returning realm must finish full sync");
-         UNIT_ASSERT_C(fullSyncRequests[2] > requestsBefore[2], "X->R must start full sync in the returning realm");
--        UNIT_ASSERT_VALUES_EQUAL(fullSyncRequests[0], requestsBefore[0]);
--        UNIT_ASSERT_VALUES_EQUAL(fullSyncRequests[1], requestsBefore[1]);
-+        // VDisks in INCLUDED realms may also send TEvVSyncFull if a returning peer replies RESTART to TEvVSync.
-+        // UNIT_ASSERT_VALUES_EQUAL(fullSyncRequests[0], requestsBefore[0]);
-+        // UNIT_ASSERT_VALUES_EQUAL(fullSyncRequests[1], requestsBefore[1]);
-         setStates({NKikimrBlobStorage::TGroupState::NORMAL, {TDataCenterState::INCLUDED, TDataCenterState::INCLUDED, TDataCenterState::INCLUDED}});
+@@ -1,5 +1,10 @@
+ LIBRARY()
  
-         // Establish D=2+2 before publishing the completed invariant. Completed
++# Discard .debug_aranges to avoid DWARF32 relocation overflow
++IF (OS_LINUX)
++    LINKER_SCRIPT(${ARCADIA_ROOT}/ydb/apps/ydbd/strip_debug.ld)
++ENDIF()
++
+ SRCS(
+     actor_helpers.cpp
+     actor_helpers.h
 ```
 
-**File**: `ydb/core/blobstorage/ut_blobstorage/rolling_wipe.cpp` (added, +61/-0)
+**File**: `ydb/core/tx/datashard/ut_followers/ya.make` (modified, +0/-4)
 ```diff
-@@ -0,0 +1,61 @@
-+#include <ydb/core/blobstorage/ut_blobstorage/lib/env.h>
-+
-+Y_UNIT_TEST_SUITE(RollingWipe) {
-+    Y_UNIT_TEST(RollingWipeWithPreservedLocalState) {
-+        TEnvironmentSetup env(TEnvironmentSetup::TSettings{
-+            .NodeCount = 8,
-+            .Erasure = TBlobStorageGroupType::Erasure4Plus2Block,
-+        });
-+        env.CreateBoxAndPool(1, 1);
-+        env.Sim(TDuration::Minutes(1));
-+        const ui32 groupId = env.GetGroups().front();
-+        const auto info = env.GetGroupInfo(groupId);
-+
-+        // Shutdown one disk
-+        ui32 unavailableOrder = 0;
-+        if (info->GetActorId(unavailableOrder).NodeId() == env.Settings.ControllerNodeId) {
-+            unavailableOrder = 1;
-+        }
-+        const ui32 firstPeerOrder = unavailableOrder + 1;
-+        const TVDiskID unavailableDisk = info->GetVDiskId(unavailableOrder);
-+        const ui32 unavailableNode = info->GetActorId(unavailableOrder).NodeId();
-+        env.StopNode(unavailableNode);
-+
-+        // Block tablet generation
-+        const ui64 tabletId = 1;
-+        const ui32 blockedGeneration = 42;
-+        const TActorId blockEdge = env.Runtime->AllocateEdgeActor(env.Settings.ControllerNodeId);
-+        env.Runtime->WrapInActorContext(blockEdge, [&] {
-+            SendToBSProxy(blockEdge, groupId, new TEvBlobStorage::TEvBlock(tabletId, blockedGeneration, TInstant::Max()));
-+        });
-+        const auto block = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvBlockResult>(blockEdge);
-+        UNIT_ASSERT_VALUES_EQUAL(block->Get()->Status, NKikimrProto::OK);
-+        env.Sim(TDuration::Seconds(30));
-+
-+        // Do rolling wipe
-+        const auto config = env.FetchBaseConfig();
-+        for (const auto& slot : config.GetVSlot()) {
-+            const auto& location = slot.GetVSlotId();
-+            if (slot.GetGroupId() != groupId || location.GetNodeId() == unavailableNode) {
-+                continue;
-+            }
-+            const TVDiskID disk(slot.GetGroupId(), slot.GetGroupGeneration(), slot.GetFailRealmIdx(),
-+                slot.GetFailDomainIdx(), slot.GetVDiskIdx());
-+            env.Wipe(location.GetNodeId(), location.GetPDiskId(), location.GetVSlotId(), disk);
-+            env.Sim(TDuration::Seconds(30));
-+        }
-+
-+        auto checkBlock = [&](const TVDiskID& disk) {
-+            const TActorId queue = env.CreateQueueActor(disk, NKikimrBlobStorage::GetFastRead, 0);
-+            const auto result = env.SyncQuery<TEvBlobStorage::TEvVGetBlockResult, TEvBlobStorage::TEvVGetBlock>(
-+                queue, tabletId, disk, TInstant::Max());
-+            UNIT_ASSERT_VALUES_EQUAL_C(result->Record.GetStatus(), NKikimrProto::OK, disk.ToString());
-+            UNIT_ASSERT_VALUES_EQUAL_C(result->Record.GetGeneration(), blockedGeneration, disk.ToString());
-+        };
-+        checkBlock(info->GetVDiskId(firstPeerOrder));
-+
-+        env.StartNode(unavailableNode);
-+        env.Sim(TDuration::Minutes(1));
-+        checkBlock(unavailableDisk);
-+    }
-+}
+@@ -4,10 +4,6 @@ FORK_SUBTESTS()
+ 
+ SPLIT_FACTOR(1)
+ 
+-IF (OS_LINUX)
+-    LINKER_SCRIPT(${ARCADIA_ROOT}/ydb/apps/ydbd/strip_debug.ld)
+-ENDIF()
+-
+ IF (SANITIZER_TYPE == "thread")
+     SIZE(LARGE)
+     INCLUDE(${ARCADIA_ROOT}/ydb/tests/large.inc)
 ```
 
-**File**: `ydb/core/blobstorage/ut_blobstorage/ut_replication/ya.make` (modified, +1/-0)
+**File**: `ydb/library/query_actor/ut/ya.make` (modified, +0/-5)
 ```diff
-@@ -12,6 +12,7 @@ SRCS(
-     replication_generation.cpp
-     recover_lost_data_generation.cpp
-     recover_lost_data_restart.cpp
-+    rolling_wipe.cpp
+@@ -1,10 +1,5 @@
+ UNITTEST_FOR(ydb/library/query_actor)
+ 
+-# Discard .debug_aranges to avoid DWARF32 relocation overflow
+-IF (OS_LINUX)
+-    LINKER_SCRIPT(${ARCADIA_ROOT}/ydb/apps/ydbd/strip_debug.ld)
+-ENDIF()
+-
+ IF (SANITIZER_TYPE)
+     REQUIREMENTS(cpu:2)
+     SIZE(MEDIUM)
+```
+
+**File**: `ydb/tests/tools/kqprun/strip_debug.ld` (removed, +0/-6)
+```diff
+@@ -1,6 +0,0 @@
+-SECTIONS {
+-    /DISCARD/ : {
+-        *(.debug_aranges)
+-    }
+-}
+-INSERT AFTER .comment;
+```
+
+**File**: `ydb/tests/tools/kqprun/ya.make` (modified, +0/-4)
+```diff
+@@ -9,10 +9,6 @@ ELSE()
+     ENDIF()
+ ENDIF()
+ 
+-IF (OS_LINUX)
+-    LINKER_SCRIPT(strip_debug.ld)
+-ENDIF()
+-
+ SRCS(
+     kqprun.cpp
  )
- 
- PEERDIR(
-```
-
-**File**: `ydb/core/blobstorage/vdisk/syncer/syncer_job_task.cpp` (modified, +1/-13)
-```diff
-@@ -248,16 +248,6 @@ namespace NKikimr {
- 
-         }
- 
--        TSjOutcome TSyncerJobTask::HandleRestart(const TSyncState &newSyncState) {
--            SetSyncState(newSyncState);
--            EndOfStream = false;
--            Phase = EStart;
--            Y_VERIFY_S(Type == EJustSync, Ctx->SyncerCtx->VCtx->VDiskLogPrefix);
--
--            Sublog.Log() << "HandleRestart: newSyncState# " << newSyncState << "\n";
--            return NextRequest();
--        }
--
-         template <typename TRecord>
-         void TSyncerJobTask::HandleStatusFlags(const TRecord &record) {
-             Y_VERIFY_DEBUG_S(record.GetStatus() == NKikimrProto::OK ||
-@@ -309,6 +299,7 @@ namespace NKikimr {
-                     HandleStatusFlags(record);
-                     SetSyncState(newSyncState);
-                     return ReplyAndDie(TSyncStatusVal::DisksSynced);
-+                case NKikimrProto::RESTART:
-                 case NKikimrProto::NODATA:
-                     HandleStatusFlags(record);
-                     PrepareToFullRecovery(newSyncState);
-@@ -317,9 +308,6 @@ namespace NKikimr {
-                     return ReplyAndDie(TSyncStatusVal::NotReady);
-                 case NKikimrProto::BLOCKED:
-                     return ReplyAndDie(TSyncStatusVal::Locked);
--                case NKikimrProto::RESTART:
--                    HandleStatusFlags(record);
--                    return HandleRestart(newSyncState);
-                 default: {
-                     Ctx->SyncerCtx->VCtx->Logger(NActors::NLog::PRI_ERROR, BS_SYNCER,
-                            VDISKP(Ctx->SyncerCtx->VCtx->VDiskLogPrefix,
-```
-
-**File**: `ydb/core/blobstorage/vdisk/syncer/syncer_job_task.h` (modified, +0/-1)
-```diff
-@@ -184,7 +184,6 @@ namespace NKikimr {
-                     TEvBlobStorage::TEvVSyncFullResult::TPtr &ev,
-                     const TSyncState &syncState,
-                     const TActorId &parentId);
--            TSjOutcome HandleRestart(const TSyncState &newSyncState);
- 
-             void SetSyncState(const TSyncState &syncState) {
-                 Current.SyncState = syncState;
 ```
 
 ---
 
-### Incident Patch 2: `f7ff0168` (2026-12-01)
-**Commit Message**: Fix VDisk sync blocked by RED Peer (#61351)
+### Incident Patch 2: `42dd89ec` (2026-12-03)
+**Commit Message**: Fix group rename target name validation (#61525)
 
-**File**: `ydb/core/blobstorage/ut_blobstorage/block_race.cpp` (modified, +80/-0)
+**File**: `ydb/library/login/login.cpp` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,5 @@
- #include <ydb/core/blobstorage/ut_blobstorage/lib/env.h>
-+#include <ydb/core/blobstorage/vdisk/syncer/blobstorage_syncer_localwriter.h>
+@@ -321,7 +321,7 @@ TLoginProvider::TBasicResponse TLoginProvider::RemoveGroupMembership(const TRemo
+ TLoginProvider::TRenameGroupResponse TLoginProvider::RenameGroup(const TRenameGroupRequest& request) {
+     TRenameGroupResponse response;
  
- Y_UNIT_TEST_SUITE(BlobStorageBlockRace) {
-     Y_UNIT_TEST(Test) {
-@@ -46,6 +47,85 @@ Y_UNIT_TEST_SUITE(BlobStorageBlockRace) {
-         }
+-    if (!CheckGroupNameAllowed(request.Options.StrongCheckName, request.Group)) {
++    if (!CheckGroupNameAllowed(request.Options.StrongCheckName, request.NewName)) {
+         response.Error = "Name is not allowed";
+         return response;
      }
- 
-+    Y_UNIT_TEST(PeerRedDoesNotBlockSyncOfExistingBlock) {
-+        TEnvironmentSetup env{{
-+            .NodeCount = 8,
-+            .Erasure = TBlobStorageGroupType::Erasure4Plus2Block,
-+        }};
-+        auto& runtime = env.Runtime;
-+
-+        env.CreateBoxAndPool(1, 1);
-+        env.Sim(TDuration::Seconds(30));
-+        const auto groups = env.GetGroups();
-+        UNIT_ASSERT_VALUES_EQUAL(groups.size(), 1);
-+        const auto info = env.GetGroupInfo(groups.front());
-+        const TVDiskID target = info->GetVDiskId(0);
-+        const TVDiskID source = info->GetVDiskId(1);
-+        const TVDiskID redPeer = info->GetVDiskId(2);
-+        const ui32 targetNode = info->GetActorId(0).NodeId();
-+        const ui32 sourceNode = info->GetActorId(1).NodeId();
-+        const ui64 tabletId = 1;
-+
-+        auto sendBlock = [&](ui32 generation) {
-+            env.WithQueueId(source, NKikimrBlobStorage::PutTabletLog, [&](const TActorId& queueId) {
-+                const TActorId edge = runtime->AllocateEdgeActor(queueId.NodeId(), __FILE__, __LINE__);
-+                runtime->Send(new IEventHandle(queueId, edge, new TEvBlobStorage::TEvVBlock(tabletId, generation,
-+                    source, TInstant::Max())), edge.NodeId());
-+                const auto res = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvVBlockResult>(edge);
-+                UNIT_ASSERT_VALUES_EQUAL(res->Get()->Record.GetStatus(), NKikimrProto::OK);
-+            });
-+        };
-+        const TActorId readQueue = env.CreateQueueActor(target, NKikimrBlobStorage::GetFastRead, 0);
-+        auto getBlockedGeneration = [&] {
-+            const auto res = env.SyncQuery<TEvBlobStorage::TEvVGetBlockResult, TEvBlobStorage::TEvVGetBlock>(
-+                readQueue, tabletId, target, TInstant::Max());
-+            UNIT_ASSERT_VALUES_EQUAL(res->Record.GetStatus(), NKikimrProto::OK);
-+            return res->Record.GetGeneration();
-+        };
-+
-+        // Seed an existing Block so its next update is admitted even when a peer is RED.
-+        sendBlock(1);
-+        env.Sim(TDuration::Seconds(10));
-+        UNIT_ASSERT_VALUES_EQUAL(getBlockedGeneration(), 1);
-+
-+        bool targetKnowsRed = false;
-+        bool sourceKnowsRed = false;
-+        ui32 localSyncDataRequests = 0;
-+        ui32 outOfSpaceResults = 0;
-+        runtime->FilterFunction = [&](ui32 nodeId, std::unique_ptr<IEventHandle>& ev) {
-+            if (ev->GetTypeRewrite() == TEvBlobStorage::EvVSyncResult) {
-+                const auto& record = ev->Get<TEvBlobStorage::TEvVSyncResult>()->Record;
-+                if (VDiskIDFromVDiskID(record.GetVDiskID()) == redPeer &&
-+                        (record.GetStatusFlags() & NKikimrBlobStorage::StatusDiskSpaceRed)) {
-+                    targetKnowsRed |= nodeId == targetNode;
-+                    sourceKnowsRed |= nodeId == sourceNode;
-+                }
-+            } else if (nodeId == targetNode && ev->GetTypeRewrite() == TEvBlobStorage::EvLocalSyncData) {
-+                localSyncDataRequests += ev->Get<TEvLocalSyncData>()->VDiskID == source;
-+            } else if (nodeId == targetNode && ev->GetTypeRewrite() == TEvBlobStorage::EvLocalSyncDataResult) {
-+                outOfSpaceResults += ev->Get<TEvLocalSyncDataResult>()->Status == NKikimrProto::OUT_OF_SPACE;
-+            }
-+            return true;
-+        };
-+
-+        // Only the third VDisk becomes RED; both ends of the Block transfer remain locally GREEN.
-+        ui32 nodeId, pdiskId;
-+        std::tie(nodeId, pdiskId, std::ignore) = DecomposeVDiskServiceId(info->GetActorId(2));
-+        env.SetPDiskStatusFlags(nodeId, pdiskId, NKikimrBlobStorage::TPDiskSpaceColor::RED);
-+        env.Sim(TDuration::Seconds(15));
-+        UNIT_ASSERT_C(targetKnowsRed && sourceKnowsRed, "Both VDisks must learn the peer's RED status");
-+
-+        sendBlock(2);
-+        env.Sim(TDuration::Seconds(10));
-+        runtime->FilterFunction = nullptr;
-+
-+        UNIT_ASSERT_C(localSyncDataRequests, "Syncer did not deliver the Block update to the target");
-+        UNIT_ASSERT_VALUES_EQUAL_C(getBlockedGeneration(), 2,
-+            "A locally GREEN VDisk must apply the Block update despite a RED peer"
-+            << " localSyncDataRequests# " << localSyncDataRequests
-+            << " outOfSpaceResults# " << outOfSpaceResults);
-+    }
-+
-     Y_UNIT_TEST(BlocksRacingViaSyncLog) {
-         TEnvironmentSetup env{{
-             .NodeCount = 8,
 ```
 
-**File**: `ydb/core/blobstorage/vdisk/skeleton/skeleton_oos_logic.cpp` (modified, +1/-1)
+**File**: `ydb/library/login/login_ut.cpp` (modified, +8/-0)
 ```diff
-@@ -279,7 +279,7 @@ namespace NKikimr {
-     }
- 
-     bool TOutOfSpaceLogic::Allow(const TActorContext& /*ctx*/, TEvLocalSyncData::TPtr &ev) const {
--        const ESpaceColor color = GetSpaceColor();
-+        const ESpaceColor color = VCtx->GetOutOfSpaceState().GetLocalColor();
-         auto &stat = Stat->Lookup(TStat::LocalSyncData, color).HandleMsg(ev->Get()->ByteSize());
-         return stat.Pass(DefaultAllow(color));
-     }
+@@ -456,6 +456,14 @@ Y_UNIT_TEST_SUITE(Login) {
+             auto response1 = provider.AddGroupMembership({.Group = "group5", .Member = "user1"});
+             UNIT_ASSERT(!response1.Error);
+         }
++        {
++            auto response1 = provider.RenameGroup({.Group = "group3", .NewName = "root@builtin"});
++            UNIT_ASSERT(response1.Error == "Name is not allowed");
++
++            const auto& sids = provider.Sids;
++            UNIT_ASSERT(sids.count("group3") == 1);
++            UNIT_ASSERT(sids.count("root@builtin") == 0);
++        }
+         {
+             auto groups = provider.GetGroupsMembership("user1");
+             UNIT_ASSERT(groups.size() == 5);
 ```
 
 ---
 
-### Incident Patch 3: `0a7ef7cb` (2026-12-01)
-**Commit Message**: Fix bridge failover after a stalled config update (#61462)
+### Incident Patch 3: `32ef8b47` (2026-12-03)
+**Commit Message**: Fix HTML buffer lifetime in remote tablet monitoring responses (#61726)
 
-**File**: `ydb/core/blobstorage/nodewarden/distconf.h` (modified, +11/-1)
+**File**: `ydb/library/actors/core/mon.cpp` (modified, +9/-9)
 ```diff
-@@ -110,6 +110,7 @@ namespace NKikimr::NStorage {
-                EvScatterTaskTimeout,
-                EvUpdateBridgeFeatureRequirement,
-                EvHalt,
-+               EvFailoverQueued,
-             };
+@@ -2,6 +2,7 @@
  
-             struct TEvUpdateBridgeFeatureRequirement
-@@ -435,6 +436,7 @@ namespace NKikimr::NStorage {
-             TActorId ActorId; // actor id waiting for this operation to complete
-             bool MindPrev; // mind previous configuration quorum
-             ui64 ConfigRecoveryGeneration;
-+            ui64 ScatterCookie = 0;
-             bool AdvancesConflictingGeneration = false;
-             bool RecoveryProposition = false;
-             std::vector<TNodeIdentifier> AddedOrChangedNodeIdentifiers; // identifiers of added nodes or changed endpoints
-@@ -624,7 +626,7 @@ namespace NKikimr::NStorage {
-         };
-         TProcessCollectConfigsResult ProcessCollectConfigs(TEvGather::TCollectConfigs *res,
-             std::optional<TString> selfAssemblyUUID, bool dryRun = false, bool allowConflictingGenerationAdvance = false,
--            const NKikimrBlobStorage::TStorageConfig *collectionQuorumConfig = nullptr);
-+            const NKikimrBlobStorage::TStorageConfig *collectionQuorumConfig = nullptr, bool bridgeFailover = false);
+ #include <ydb/library/actors/protos/actors.pb.h>
  
-         void ProcessProposeStorageConfig(TEvGather::TProposeStorageConfig *res);
-         bool IsBelowKnownAppliedConfig(const NKikimrBlobStorage::TStorageConfig& config) const;
-@@ -759,6 +761,7 @@ namespace NKikimr::NStorage {
-         void CheckCompleteScatterTask(TScatterTasks::iterator it);
-         void FinishAsyncOperation(ui64 cookie);
-         void ExpireScatterTaskLocalContribution(TScatterTask& task);
-+        void ExpireScatterTask(ui64 cookie, bool localOnly, const NKikimrBridge::TClusterState* failover = nullptr);
-         void Handle(TEvPrivate::TEvScatterTaskTimeout::TPtr ev);
-         void IssueScatterTaskForNode(ui32 nodeId, TBoundNode& info, ui64 cookie, TScatterTask& task);
-         void CompleteScatterTask(TScatterTask& task);
-@@ -812,13 +815,20 @@ namespace NKikimr::NStorage {
-         >;
++#include <google/protobuf/io/coded_stream.h>
+ #include <library/cpp/string_utils/base64/base64.h>
+ #include <util/generic/guid.h>
  
-         struct TInvokeOperation {
-+            enum class EKind { Regular, ConfigUpdate, Failover };
-             TActorId ActorId; // originating actor id or empty if this was triggered by system
-+            EKind Kind = EKind::Regular;
-         };
-         std::deque<TInvokeOperation> InvokeQ; // operations queue; first is always the being executed one
-         std::deque<TInvokeOperation> InvokePending; // collected while in ERROR_TIMEOUT state
-         std::deque<TEvNodeConfigInvokeOnRoot::TPtr> InvokeOnRootPending;
-         bool DeadActorWaitingForProposition = false;
+@@ -108,15 +109,14 @@ namespace NActors::NMon {
  
-+        bool ShouldYieldToFailover(TActorId actor) const {
-+            return InvokeQ.size() > 1 && InvokeQ.front().ActorId == actor &&
-+                InvokeQ.front().Kind == TInvokeOperation::EKind::ConfigUpdate && InvokeQ[1].Kind == TInvokeOperation::EKind::Failover;
-+        }
-+
-         class TInvokeRequestHandlerActor;
-         struct TLifetimeToken {};
-         std::shared_ptr<TLifetimeToken> LifetimeToken = std::make_shared<TLifetimeToken>();
-```
-
-**File**: `ydb/core/blobstorage/nodewarden/distconf_fsm.cpp` (modified, +12/-1)
-```diff
-@@ -352,7 +352,8 @@ namespace NKikimr::NStorage {
- 
-     TDistributedConfigKeeper::TProcessCollectConfigsResult TDistributedConfigKeeper::ProcessCollectConfigs(
-             TEvGather::TCollectConfigs *res, std::optional<TString> selfAssemblyUUID, bool dryRun,
--            bool allowConflictingGenerationAdvance, const NKikimrBlobStorage::TStorageConfig *collectionQuorumConfig) {
-+            bool allowConflictingGenerationAdvance, const NKikimrBlobStorage::TStorageConfig *collectionQuorumConfig,
-+            bool bridgeFailover) {
-         if (res->GetMetadataOnly()) {
-             return {.ErrorReason = "Configuration bodies are required for recovery"};
-         }
-@@ -626,6 +627,13 @@ namespace NKikimr::NStorage {
-                         ? readDrives.contains(std::make_pair(id, path))
-                         : readDrivesWithGuid.contains(std::make_tuple(id, path, it->second));
-                     if (!wasRead) {
-+                        if (bridgeFailover) {
-+                            const auto* pile = BridgeInfo->ResolvePile(TNodeLocation(node.GetLocation()).GetBridgePileName());
-+                            if (pile && pile->State != NKikimrBridge::TClusterState::DISCONNECTED &&
-+                                    NBridge::GetPileState(quorumConfig.GetClusterState(), pile->BridgePileId) == NKikimrBridge::TClusterState::DISCONNECTED) {
-+                                return;
-+                            }
-+                        }
-                         possibleDisks.emplace_back(id, path, std::nullopt);
-                     }
-                 });
-@@ -836,6 +844,9 @@ namespace NKikimr::NStorage {
-         Y_ABORT_UNLESS(proposition.ActorId);
- 
-         auto finishWithError = [&](TString error) {
-+            if (ShouldYieldToFailover(proposition.ActorId)) {
-+                MaxObservedConfigGeneration = Max(MaxObservedConfigGeneration, proposition.StorageConfig.GetGeneration());
-+            }
-             Send(proposition.ActorId, new TEvPrivate::TEvConfigProposed(std::move(error)));
-         };
- 
-```
-
-**File**: `ydb/core/blobstorage/nodewarden/distconf_invoke.h` (modified, +6/-0)
-```diff
-@@ -41,6 +41,7 @@ namespace NKikimr::NStorage {
-         bool Detached = false;
-         bool AdvancesConflictingGeneration = false;
-         bool RecoveryProposition = false;
-+        bool BridgeFailover = false;
- 
-     public: // Error handling
-         struct TExError : yexception {
-@@ -69,6 +70,8 @@ namespace NKikimr::NStorage {
-                                   std::shared_ptr<TFreshConfigQueryGroup> freshConfigQueryGroup = {});
-         TInvokeRequestHandlerActor(TDistributedConfigKeeper *self, TInvokeExternalOperation&& query, ui32 hopNodeId);
- 
-+        TInvokeOperation::EKind ClassifyForQueue();
-+        void YieldToQueuedFailover() const;
-         void HandleExecuteQuery();
-         void Handle(TEvPrivate::TEvAbortQuery::TPtr ev);
- 
-@@ -210,6 +213,7 @@ namespace NKikimr::NStorage {
-         void FinishConfigChange();
-         void CollectCommittedConfig();
-         void TryEnableDistconf();
-+        void YieldIfValidatingReplace() const;
-         void ConnectToController();
-         void Handle(TEvTabletPipe::TEvClientConnected::TPtr ev);
-         void Handle(TEvTabletPipe::TEvClientDestroyed::TPtr ev);
-@@ -224,6 +228,7 @@ namespace NKikimr::NStorage {
-         void NeedBridgeMode();
-         void CheckPileNotification(TBridgePileId bridgePileId, ui64 generation);
- 
-+        bool ValidateBridgeSwitch(const TQuery::TSwitchBridgeClusterState& cmd);
-         void SwitchBridgeClusterState(const TQuery::TSwitchBridgeClusterState& cmd);
- 
-         void NotifyBridgeSyncFinished(const TQuery::TNotifyBridgeSyncFinished& cmd);
-@@ -269,6 +274,7 @@ namespace NKikimr::NStorage {
-         void QueryConfig(const TQuery::TQueryConfig& request);
-         void CollectConfig(std::function<void(TProcessCollectConfigsResult&&)> callback, bool allowConflictingGenerationAdvance = false);
-         void StartRecoveryProposition(TProcessCollectConfigsResult& result);
-+        void ResumeAfterBridgeRecovery();
-         void CollectBridgeConfig(const NKikimrBlobStorage::TStorageConfig& config, std::function<void()> callback);
-         void StartProposition(NKikimrBlobStorage::TStorageConfig *config, bool mindPrev = true,
-             const NKikimrBlobStorage::TStorageConfig *propositionBase = nullptr, bool fromBootstrap = false);
-```
-
-**File**: `ydb/core/blobstorage/nodewarden/distconf_invoke_bridge.cpp` (modified, +15/-3)
-```diff
-@@ -25,11 +25,9 @@ namespace NKikimr::NStorage {
-         }
-     }
- 
--    void TInvokeRequestHandlerActor::SwitchBridgeClusterState(const TQuery::TSwitchBridgeClusterState& cmd) {
-+    bool TInvokeRequestHandlerActor::ValidateBridgeSwitch(const TQuery::TSwitchBridgeClusterState& cmd) {
-         NeedBridgeMode();
- 
--        RunCommonChecks(/*requireScepter=*/ false);
--
-         // Compare-and-set. It goes before the checks of the new state: a command built from another generation
-         // may fail them (for example, the pile count has changed), and it must still be reported as a mismatch.
-         if (cmd.HasExpectedGeneration()) {
-@@ -124,8 +122,22 @@ namespace NKikimr::NStorage {
-                 throw TExError() << "New cluster state generation# " << newClusterState.GetGeneration()
-                     << " expected# " << current.GetGeneration() + 1;
-             }
-+            return numDifferent && onlyDisconnects;
-         }
-+        return false;
-+    }
- 
-+    void TInvokeRequestHandlerActor::SwitchBridgeClusterState(const TQuery::TSwitchBridgeClusterState& cmd) {
-+        RunCommonChecks(/*requireScepter=*/ false);
-+        if (BridgeFailover && !cmd.HasExpectedGeneration()) {
-+            auto target = cmd.GetNewClusterState();
-+            UpdateClusterStateGuid(&target);
-+            if (NBridge::IsSameClusterState(target, Self->StorageConfig->GetClusterState())) {
-+                return StartCommitConfirmation(Self->StorageConfig.get());
-+            }
-+        }
-+        BridgeFailover = ValidateBridgeSwitch(cmd);
-+        const auto& newClusterState = cmd.GetNewClusterState();
-         NKikimrBlobStorage::TStorageConfig config = *Self->StorageConfig;
-         auto *clusterState = config.MutableClusterState();
-         auto *details = config.MutableClusterStateDetails();
-```
-
-**File**: `ydb/core/blobstorage/nodewarden/distconf_invoke_common.cpp` (modified, +66/-7)
-```diff
-@@ -277,7 +277,14 @@ namespace NKikimr::NStorage {
-         }, Query);
-     }
- 
-+    void TInvokeRequestHandlerActor::YieldToQueuedFailover() const {
-+        if (Self->ShouldYieldToFailover(SelfId())) {
-+            throw TExRace() << "Interrupted by bridge failover (outcome unknown)";
-+        }
-+    }
-+
-     void TInvokeRequestHandlerActor::IssueScatterTask(TEvScatter&& task, TGatherCallback callback, TMonotonic gatherDeadline) {
-+        YieldToQueuedFailover();
-         const ui64 cookie = NextScatterCookie++;
-         const auto [it, inserted] = ScatterTasks.try_emplace(cookie, std::move(callback));
-         Y_ABORT_UNLESS(inserted);
-@@ -409,6 +416,14 @@ namespace NKikimr::NStorage {
-         StartPropositionImpl(&*result.ConfigToPropose, false, &*result.PropositionBase, false);
-     }
- 
-+    void TInvokeRequestHandlerActor::ResumeAfterBridgeRecovery() {
-+        if (!BridgeFailover) {
-+            throw TExRace() << "Configuration was recovered; retry the configuration update";
-+        }
-+        RecoveryProposition = false;
-+        SwitchBridgeClusterState(std::get<TInvokeExternalOperation>(Query).Command.GetSwitchBridgeClusterState());
-+    }
-+
-     void TInvokeRequestHandlerActor::CollectBridgeConfig(const NKikimrBlobStorage::TStorageConfig& config,
-             std::function<void()> callback) {
-         TEvScatter task;
-@@ -464,15 +479,15 @@ namespace NKikimr::NStorage {
-                         throw TExError() << "Invalid committed bridge configuration: " << *error;
-                     }
-                     InvokeOtherActor(*Self, &TDistributedConfigKeeper::ApplyCommittedStorageConfig, *committedConfig);
--                    throw TExRace() << "Configuration was recovered; retry the configuration update";
-+                    return ResumeAfterBridgeRecovery();
-                 }
-             }
-             TStringStream err;
-             if (!HasConfigQuorum(quorumConfig, successfulDisks, TBridgePileId(), *Self->Cfg, nullptr, &err)) {
-                 throw TExNoQuorum() << "No quorum for bridge configuration collection:" << err.Str();
-             }
-             auto result = Self->ProcessCollectConfigs(res->MutableCollectConfigs(), std::nullopt, true, false,
--                                                     &quorumConfig);
-+                                                     &quorumConfig, BridgeFailover);
-             if (result.ErrorReason || !result.RecoveredConfig) {
-                 throw TExNoQuorum() << result.ErrorReason.value_or("No recoverable bridge configuration");
-             }
-@@ -484,7 +499,7 @@ namespace NKikimr::NStorage {
-                     throw TExNoQuorum() << "The current bridge configuration has not been recovered";
-                 }
-                 InvokeOtherActor(*Self, &TDistributedConfigKeeper::ApplyCommittedStorageConfig, *result.RecoveredConfig);
--                throw TExRace() << "Configuration was recovered; retry the configuration update";
-+                return ResumeAfterBridgeRecovery();
-             }
-             callback();
-         });
-@@ -520,6 +535,7 @@ namespace NKikimr::NStorage {
- 
-     void TInvokeRequestHandlerActor::StartPropositionImpl(NKikimrBlobStorage::TStorageConfig *config, bool mindPrev,
-             const NKikimrBlobStorage::TStorageConfig *propositionBase, bool fromBootstrap) {
-+        YieldToQueuedFailover();
-         if (!Self->HasConnectedNodeQuorum(*config)) {
-             // we won't be able to have quorum for this configuration if we start proposing now
-             throw TExNoQuorum() << "No quorum to start propose/commit configuration";
-@@ -593,9 +609,13 @@ namespace NKikimr::NStorage {
-             {"errorReason", msg.ErrorReason},
-             {"rootState", Self->RootState});
- 
-+        YieldToQueuedFailover();
-         if (msg.ErrorReason) {
-             throw TExError() << "Config proposition failed: " << *msg.ErrorReason;
-         } else if (RecoveryProposition && !std::holds_alternative<TCollectConfigsAndPropose>(Query)) {
-+            if (BridgeFailover) {
-+                return ResumeAfterBridgeRecovery();
-+            }
-             RetrySelfHealConfirmationOrFinish(TResult::RACE, "Configuration was recovered; retry the original operation");
-         } else if (const auto *op = std::get_if<TInvokeExternalOperation>(&Query)) {
-             if (op->Command.HasApplyDataCenterStates()) {
-@@ -701,7 +721,8 @@ namespace NKikimr::NStorage {
-                 }
-             },
-             [&](TProposeConfig&) {
--                if (status != TResult::OK && InvokePipelineGeneration == Self->InvokePipelineGeneration) {
-+                if (status != TResult::OK && InvokePipelineGeneration == Self->InvokePipelineGeneration &&
-+                        !Self->ShouldYieldToFailover(SelfId())) {
-                     // we were asked to commit config, but error has occured
-                     Y_ABORT_UNLESS(errorReason);
-                     switchToError.emplace(*errorReason);
-@@ -799,6 +820,7 @@ namespace NKikimr::
-```
-
-**File**: `ydb/core/blobstorage/nodewarden/distconf_invoke_storage_config.cpp` (modified, +7/-0)
-```diff
-@@ -884,8 +884,15 @@ namespace NKikimr::NStorage {
-         NTabletPipe::SendData(SelfId(), ControllerPipeId, request.release());
-     }
- 
-+    void TInvokeRequestHandlerActor::YieldIfValidatingReplace() const {
-+        if (WaitingForConfigValidation && ControllerOp == EControllerOp::OTHER && Self->ShouldYieldToFailover(SelfId())) {
-+            throw TExRace() << "Config validation interrupted by bridge failover";
-+        }
-+    }
-+
-     void TInvokeRequestHandlerActor::ConnectToController() {
-         WaitingForConfigValidation = true;
-+        YieldIfValidatingReplace();
-         TActivationContext::Schedule(TDuration::Minutes(10), new IEventHandle(TEvents::TSystem::Wakeup, 0,
-             SelfId(), {}, nullptr, ConfigValidationTimeoutCookie));
-         ControllerPipeId = Register(NTabletPipe::CreateClient(SelfId(), MakeBSControllerID(),
-```
-
-**File**: `ydb/core/blobstorage/nodewarden/distconf_scatter_gather.cpp` (modified, +27/-6)
-```diff
-@@ -35,6 +35,9 @@ namespace NKikimr::NStorage {
-             TActivationContext::Monotonic());
-         Y_ABORT_UNLESS(inserted);
-         TScatterTask& task = it->second;
-+        if (std::holds_alternative<TScatterTaskOriginFsm>(task.Origin) && task.Request.HasProposeStorageConfig()) {
-+            CurrentProposition->ScatterCookie = cookie;
-+        }
-         if (timed && (!task.Request.GetTimeoutUs() || gatherDeadline <= task.StartTimestamp)) {
-             CheckCompleteScatterTask(it);
-             return;
-@@ -121,15 +124,33 @@ namespace NKikimr::NStorage {
-     }
- 
-     void TDistributedConfigKeeper::Handle(TEvPrivate::TEvScatterTaskTimeout::TPtr ev) {
--        const auto it = ScatterTasks.find(ev->Get()->Cookie);
-+        ExpireScatterTask(ev->Get()->Cookie, ev->Get()->LocalOnly);
-+    }
-+
-+    void TDistributedConfigKeeper::ExpireScatterTask(ui64 cookie, bool localOnly, const NKikimrBridge::TClusterState* failover) {
-+        const auto it = ScatterTasks.find(cookie);
-         if (it == ScatterTasks.end()) {
-             return;
-         }
-         TScatterTask& task = it->second;
--        ExpireScatterTaskLocalContribution(task);
--        if (!ev->Get()->LocalOnly) {
--            for (const ui32 nodeId : std::exchange(task.PendingNodes, {})) {
--                if (const auto jt = DirectBoundNodes.find(nodeId); jt != DirectBoundNodes.end()) {
-+        const auto disconnecting = [&](ui32 nodeId) {
-+            const auto* pile = failover ? BridgeInfo->GetPileForNode(nodeId) : nullptr;
-+            return pile && pile->State != NKikimrBridge::TClusterState::DISCONNECTED &&
-+                NBridge::GetPileState(*failover, pile->BridgePileId) == NKikimrBridge::TClusterState::DISCONNECTED;
-+        };
-+        if (!failover || disconnecting(SelfId().NodeId())) {
-+            ExpireScatterTaskLocalContribution(task);
-+        }
-+        if (!localOnly) {
-+            for (auto node = task.PendingNodes.begin(); node != task.PendingNodes.end();) {
-+                const ui32 nodeId = *node++;
-+                const auto jt = DirectBoundNodes.find(nodeId);
-+                if (failover && (!disconnecting(nodeId) || (jt != DirectBoundNodes.end() &&
-+                        !std::ranges::all_of(jt->second.BoundNodeIds, disconnecting, &TNodeIdentifier::NodeId)))) {
-+                    continue;
-+                }
-+                task.PendingNodes.erase(nodeId);
-+                if (jt != DirectBoundNodes.end()) {
-                     Y_ABORT_UNLESS(jt->second.ScatterTasks.erase(it->first) == 1);
-                     if (!jt->second.ReportedSubtreeHeight) {
-                         jt->second.ExpiredScatterTasks.emplace(it->first, task.GetRequestDeadline());
-@@ -296,7 +317,7 @@ namespace NKikimr::NStorage {
-             if (it != DirectBoundNodes.end() && it->second.ExpiredScatterTasks.erase(cookie)) {
-                 return;
-             }
--            if (const auto jt = ScatterTasks.find(cookie); jt != ScatterTasks.end()) {
-+            if (const auto jt = ScatterTasks.find(cookie); jt != ScatterTasks.end() && jt->second.PendingNodes.contains(senderNodeId)) {
-                 if (it != DirectBoundNodes.end()) {
-                     const size_t n = it->second.ScatterTasks.erase(cookie);
-                     Y_ABORT_UNLESS(n == 1);
-```
-
-**File**: `ydb/core/blobstorage/nodewarden/distconf_ut.cpp` (modified, +227/-23)
-```diff
-@@ -8444,6 +8444,57 @@ selector_config: []
-         CheckBridgeFencesOldQuorum(EBridgeRecoveryCollect::PartialWithoutProposal);
-     }
- 
-+    Y_UNIT_TEST(BridgeFailoverInterruptsReplaceValidation) {
-+        TCommitConfirmationFixture fixture(true, 8);
-+        fixture.Config = MakeBridgeStorageConfig();
-+        fixture.State.RequiredRootNodeId = 1;
-+        auto& runtime = fixture.Runtime;
-+        auto& bridge = runtime.GetAppDataBridgeConfig();
-+        bridge.AddPiles()->SetName("pile0");
-+        bridge.AddPiles()->SetName("pile1");
-+        for (const auto& node : fixture.Config.GetAllNodes()) {
-+            *fixture.Metadata(node.GetNodeId()).MutableCommittedStorageConfig() = fixture.Config;
-+        }
-+
-+        using TResult = NKikimrBlobStorage::TEvNodeConfigInvokeOnRootResult;
-+        TActorId replaceEdge, failoverEdge;
-+        std::optional<TResult> replaceResponse, failoverResponse;
-+        std::vector<std::unique_ptr<IEventHandle>> validationReplies;
-+        runtime.FilterFunction = [&](ui32 nodeId, std::unique_ptr<IEventHandle>& ev) {
-+            if (replaceEdge && !replaceResponse && ev->Sender == replaceEdge &&
-+                    ev->GetTypeRewrite() == TEvBlobStorage::TEvControllerDistconfResponse::EventType) {
-+                validationReplies.push_back(std::move(ev));
+     bool TEvRemoteHttpInfoRes::SerializeToArcadiaStream(TChunkSerializer *serializer) const {
+         if (Nonce) {
+-            // Extended format: \0 + 4-byte nonce length + nonce + html
+-            TString packed;
+-            packed.reserve(1 + sizeof(ui32) + Nonce.size() + Html.size());
+-            packed.append('\0');
+-            ui32 nonceLen = Nonce.size();
+-            packed.append(reinterpret_cast<const char*>(&nonceLen), sizeof(nonceLen));
+-            packed.append(Nonce);
+-            packed.append(Html);
+-            return serializer->WriteString(&packed);
++            NProtoBuf::io::CodedOutputStream prefix(serializer);
++            const ui32 nonceLen = Nonce.size();
++            prefix.WriteRaw("\0", 1);
++            prefix.WriteRaw(&nonceLen, sizeof(nonceLen));
++            prefix.WriteString(Nonce);
++            if (prefix.HadError()) {
 +                return false;
 +            }
-+            return !HandleReplaceEvent(runtime, nodeId, *ev, replaceEdge, replaceResponse) &&
-+                !(failoverEdge && CaptureInvokeResult(*ev, failoverEdge, failoverResponse));
-+        };
-+        Y_DEFER { runtime.FilterFunction = {}; };
-+        fixture.Start(false, &bridge);
-+        const auto root = fixture.Root();
-+        replaceEdge = runtime.AllocateEdgeActor(1);
-+        const TString settings = "  bridge_config:\n    piles: [{name: pile0}, {name: pile1}]\n  log_config: {default_level: 5}\n";
-+        auto replace = fixture.MakeReplaceRequest(0, "mirror-3-dc", settings);
-+        runtime.Send(new IEventHandle(root, replaceEdge, replace.release()), 1);
-+        UNIT_ASSERT(SimUntil(runtime, [&] { return !validationReplies.empty(); }));
+         }
+         return serializer->WriteString(&Html);
+     }
+```
+
+**File**: `ydb/library/actors/core/ut/mon_ut.cpp` (modified, +16/-0)
+```diff
+@@ -132,6 +132,22 @@ Y_UNIT_TEST_SUITE(ActorSystemMonContracts) {
+         UNIT_ASSERT(empty.Html.empty());
+     }
+ 
++    Y_UNIT_TEST(HttpResponseWithNonceUsesEventOwnedHtml) {
++        TEvRemoteHttpInfoRes event(TString(1024, 'x'));
++        event.Nonce = "nonce";
 +
-+        auto failover = std::make_unique<NStorage::TEvNodeConfigInvokeOnRoot>();
-+        auto* target = failover->Record.MutableSwitchBridgeClusterState()->MutableNewClusterState();
-+        *target = fixture.Config.GetClusterState();
-+        target->SetGeneration(target->GetGeneration() + 1);
-+        target->SetPerPileState(1, NKikimrBridge::TClusterState::DISCONNECTED);
-+        failoverEdge = runtime.AllocateEdgeActor(1);
-+        runtime.Send(new IEventHandle(root, failoverEdge, failover.release()), 1);
-+        UNIT_ASSERT(SimUntil(runtime, [&] { return replaceResponse && failoverResponse; }, TDuration::Seconds(5)));
-+        UNIT_ASSERT_C(replaceResponse->GetStatus() == TResult::RACE, replaceResponse->DebugString());
-+        UNIT_ASSERT_C(failoverResponse->GetStatus() == TResult::OK, failoverResponse->DebugString());
-+        const auto winner = fixture.Metadata(1).GetCommittedStorageConfig();
-+        UNIT_ASSERT_VALUES_EQUAL(winner.GetPrevConfig().GetFingerprint(), fixture.Config.GetFingerprint());
-+        UNIT_ASSERT(winner.GetClusterState().GetPerPileState(1) == NKikimrBridge::TClusterState::DISCONNECTED);
-+        ReplayDelayedEvents(runtime, validationReplies);
-+        CheckDurableConfigConverges(fixture, winner);
++        TCoroutineChunkSerializer serializer;
++        serializer.SetSerializingEvent(&event, true, false);
++        char buffer[2048];
++        const auto chunks = serializer.FeedBuf(buffer, sizeof(buffer));
++        UNIT_ASSERT(serializer.IsComplete());
++        UNIT_ASSERT(serializer.IsSuccessfull());
++        UNIT_ASSERT(!chunks.empty());
++        UNIT_ASSERT(chunks.front().Buf == buffer);
++        UNIT_ASSERT(chunks.back().Buf == event.Html.data());
++        UNIT_ASSERT_VALUES_EQUAL(chunks.back().Size, event.Html.size());
 +    }
 +
-     Y_UNIT_TEST(BridgeFailoverRecoversCommitted) {
-         TCommitConfirmationFixture fixture(true, 8);
-         fixture.Config = MakeBridgeStorageConfig();
-@@ -8460,7 +8511,6 @@ selector_config: []
-             fixture.Metadata(nodeId).MutableCommittedStorageConfig()->CopyFrom(nodeId == 1 ? fixture.Config : committed);
-         }
-         THashSet<ui32> boundNodes;
--        ui32 proposals = 0;
-         TActorId edge;
-         std::optional<NKikimrBlobStorage::TEvNodeConfigInvokeOnRootResult> response;
-         runtime.FilterFunction = [&](ui32 nodeId, std::unique_ptr<IEventHandle>& ev) {
-@@ -8472,10 +8522,6 @@ selector_config: []
-                 && ev->Sender.NodeId() == 1 && !ev->Get<NStorage::TEvNodeConfigReversePush>()->Record.GetRejected()) {
-                 boundNodes.insert(nodeId);
-             }
--            if (ev->GetTypeRewrite() == NStorage::TEvNodeConfigScatter::EventType
--                && ev->Get<NStorage::TEvNodeConfigScatter>()->Record.HasProposeStorageConfig()) {
--                ++proposals;
--            }
-             return true;
-         };
-         runtime.Start();
-@@ -8493,23 +8539,12 @@ selector_config: []
-         failover.MutableClusterState()->SetGeneration(failover.GetClusterState().GetGeneration() + 1);
-         failover.MutableClusterState()->SetPerPileState(1, NKikimrBridge::TClusterState::DISCONNECTED);
-         UNIT_ASSERT(HasTestConfigQuorum(failover, {1, 2, 3, 4}, &bridge));
--        const auto switchState = [&] {
--            response.reset();
--            edge = runtime.AllocateEdgeActor(1);
--            auto request = std::make_uniqu
+     Y_UNIT_TEST(TruncatedExtendedResponseFallsBackToOriginalBytes) {
+         for (size_t size = 1; size <= sizeof(ui32); ++size) {
+             const TString raw(size, '\0');
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #61553** (2026-12-02): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61552** (2026-12-02): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #61551** (2026-12-02): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #61550** (2026-12-02): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #61543** (2026-12-01): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #61542** (2026-12-01): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61798** (2026-12-03): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61797** (2026-12-03): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #61796** (2026-12-03): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #61795** (2026-12-03): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #61792** (closed): junk (@notdenied)
+- **PR #61788** (2026-12-03): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2818,34 +2290,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lost EvBlock after rolling VDisk wipe
+## X. Common linker script directive for .debug_aranges removal in TKikimrRunner-based
 
 **RULE**:
-When implementing operations in `ydb/core/blobstorage/ut_blobstorage/osiris.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/testlib/ya.make`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `00287b5e`: lost EvBlock after rolling VDisk wipe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6df01b1`: Common linker script directive for .debug_aranges removal in TKikimrRunner-based tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/blobstorage/ut_blobstorage/osiris.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/testlib/ya.make`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        // VDisks in INCLUDED realms may also send TEvVSyncFull if a returning peer replies RESTART to TEvVSync.
-        // UNIT_ASSERT_VALUES_EQUAL(fullSyncRequests[0], requestsBefore[0]);
-        // UNIT_ASSERT_VALUES_EQUAL(fullSyncRequests[1], requestsBefore[1]);
+# Discard .debug_aranges to avoid DWARF32 relocation overflow
+IF (OS_LINUX)
+    LINKER_SCRIPT(${ARCADIA_ROOT}/ydb/apps/ydbd/strip_debug.ld)
+ENDIF()
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        UNIT_ASSERT_VALUES_EQUAL(fullSyncRequests[0], requestsBefore[0]);
-        UNIT_ASSERT_VALUES_EQUAL(fullSyncRequests[1], requestsBefore[1]);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `00287b5e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6df01b1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

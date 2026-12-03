@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T18:57:48.729Z",
+  "last_updated": "2026-12-03T19:07:58.486Z",
   "total_records": 3252,
   "domains": {
     "A": {
@@ -11083,8 +11083,8 @@
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "repository": "NervJS/taro",
-      "content_hash": "6f0e2e7139c6c8ce098e95e8d54140e3970ef02b69bd607dc0fbdfd02885b03d",
-      "created_at": "2026-12-01T12:43:29.714Z"
+      "content_hash": "f11f587f247417a299d858fb425e78e033fe05aba2d4425674d44d128da62b3d",
+      "created_at": "2026-12-03T19:07:41.855Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-core-invariants",
@@ -11170,8 +11170,8 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-learnings-technical-construction-intelligence-nervjs-taro-learnings-.md",
       "repository": "nervjs-taro-learnings",
-      "content_hash": "deed51966adf0413b67748653d12784248b6a2dce49d1dd083ffd0cb0e7ba0b5",
-      "created_at": "2026-12-01T12:44:02.891Z"
+      "content_hash": "626771b5bd6c4470fb3d59f1f624a65f9452c846c02db9fb9f2497fd0b0347d6",
+      "created_at": "2026-12-03T19:07:56.755Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants",
@@ -11998,8 +11998,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "4c810ae2d2e995c654799ce6ad5146eccc333976281c8447fd96bec7a02bd51e",
-      "created_at": "2026-12-02T23:37:46.175Z"
+      "content_hash": "c401b8779fd1fd824f2841b0f3d46684c2e7a5e43863ebad3b29d5d9e4da9f4b",
+      "created_at": "2026-12-03T19:07:45.257Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -17015,8 +17015,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "7fd94b2be3d952f843d6ae3bbf40a1acdbf1ee7a750bbb7915462cdb2ead1366",
-      "created_at": "2026-12-02T12:42:02.535Z"
+      "content_hash": "bef1dc00f5ff07e3d128edf0a1f92fee2d8aac981fb2f5b42c0ae67280b2ba71",
+      "created_at": "2026-12-03T19:07:52.064Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18344,8 +18344,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "c6bb2db7eb98a9b56d611dae4a5c68bf7e734559250c9c4022a59976c83d98f5",
-      "created_at": "2026-12-02T01:40:40.863Z"
+      "content_hash": "5b2e29fa068f61d529ea84dc62655af5bc7da604c02657ad500ec0b049faaf43",
+      "created_at": "2026-12-03T19:07:51.437Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -25315,8 +25315,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "1067b04ea47dd5ba2f8d71e826c0294231b98721a8358da1bd7ef9d3bec51530",
-      "created_at": "2026-12-02T23:37:51.586Z"
+      "content_hash": "9c904334f3c8a7bc17cf28a39777c925140d39c70a684b8b637179bfd9c195b5",
+      "created_at": "2026-12-03T19:07:58.486Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -29481,8 +29481,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-research-knowledge-intelligence-comfy-org-fibo-2-0-core-in.md",
       "repository": "Comfy-Org/Fibo-2.0",
-      "content_hash": "a54722dcad2a19963f7e4e0a01c98118c89797ab7a4a1fa81703791ec89eecbe",
-      "created_at": "2026-11-28T22:17:47.636Z"
+      "content_hash": "ab4b972dcfca39a882cb9607b6f92613e0e694e3abb69ec2b9af1b56adbf0287",
+      "created_at": "2026-12-03T19:07:36.900Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants",
@@ -29490,8 +29490,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-learnings-research-knowledge-intelligence-hf-comfy-org-fib.md",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
-      "content_hash": "3ac1ff8fb9062a119020a1a1a8db77666ab1e91d3e2850fd7fad06e09b0b7614",
-      "created_at": "2026-11-28T22:18:04.773Z"
+      "content_hash": "f578427810d453756a1135df0f73d08d1671aa9fd5d22d01ce35b85024bfe853",
+      "created_at": "2026-12-03T19:07:55.773Z"
     },
     "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants",

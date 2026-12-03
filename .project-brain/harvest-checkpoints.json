@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T18:57:41.239Z",
+  "last_updated": "2026-12-03T19:07:51.372Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "881d85ef54493e4890b15a553c09bb28edd10d35f4462f51f1dd76eb73d8b3f5",
-      "verified_at": "2026-12-03T09:17:57.237Z",
+      "content_hash": "c106adfa0ab02ed1f76b811f138a283dc157a4602c49a27024d57ec23ef7a61b",
+      "verified_at": "2026-12-03T19:07:51.371Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T09:17:57.237Z"
+      "last_updated": "2026-12-03T19:07:51.371Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3726,14 +3726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nervjs-taro",
-      "content_hash": "473aa8a30dfedd2759a8a12c4f64d872813a277ec22c96b2dd871f638f2cd4d7",
-      "verified_at": "2026-12-01T12:43:29.225Z",
+      "content_hash": "5cdf039c58bb9de7f8a63c61296cf231e640a33bf4173a987b7e95c9fa47d586",
+      "verified_at": "2026-12-03T19:07:41.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:43:29.225Z"
+      "last_updated": "2026-12-03T19:07:41.185Z"
     },
     "kubeedge/kubeedge": {
       "repository": "kubeedge/kubeedge",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "a5c5c758fc1416fad209fc47ebcc1e021176cfc0caaa8350d360d63bd14e65e4",
-      "verified_at": "2026-12-02T22:16:49.361Z",
+      "content_hash": "e1be61533c9d6ba0280bbe0ec7d5550b1d2ef3ba58f3f4a65fcc44dce9d20f6d",
+      "verified_at": "2026-12-03T19:07:50.789Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T22:16:49.362Z"
+      "last_updated": "2026-12-03T19:07:50.789Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "2091bd3b7e57561e50c86cb56842824ce0589a409db68eb0d5edfb338be77612",
-      "verified_at": "2026-12-02T23:37:45.582Z",
+      "content_hash": "2670fa0980697dec0cce4004f97f79a6b4cc65ab05eb69b33630342d3bc2ce86",
+      "verified_at": "2026-12-03T19:07:44.586Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T23:37:45.582Z"
+      "last_updated": "2026-12-03T19:07:44.586Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -15951,14 +15951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-fibo-2-0",
-      "content_hash": "ebc35e9e7afd3a7ffab6efdf721dc1e8af2f9fc1070577a464f110407f8b1d35",
-      "verified_at": "2026-11-28T22:17:47.358Z",
+      "content_hash": "58a7ca0436d70eeb64c7921f795849ebc0acdb64b3ea014bf1c69f8ad300c83c",
+      "verified_at": "2026-12-03T19:07:36.591Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T22:17:47.358Z"
+      "last_updated": "2026-12-03T19:07:36.591Z"
     },
     "ornith-ai/Ornith-1.5-122B": {
       "repository": "ornith-ai/Ornith-1.5-122B",

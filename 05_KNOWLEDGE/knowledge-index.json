@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T18:57:48.969Z",
+  "last_updated": "2026-12-03T19:07:58.746Z",
   "total_verified_learnings": 9202,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29918,
+  "total_items": 29925,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213483,8 +213483,8 @@
       "slug": "nervjs-taro",
       "platform": "github",
       "source_url": "https://github.com/NervJS/taro",
-      "source_version": "2639a8e5",
-      "content_hash": "473aa8a30dfedd2759a8a12c4f64d872813a277ec22c96b2dd871f638f2cd4d7",
+      "source_version": "0881da7f",
+      "content_hash": "5cdf039c58bb9de7f8a63c61296cf231e640a33bf4173a987b7e95c9fa47d586",
       "dossier_path": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "promoted_rules": [
@@ -213527,6 +213527,11 @@
           "number": 11570,
           "title": "preserve class tokens without arguments",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12078,
+          "title": "cancel pending intersection observer registrations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213534,7 +213539,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T12:43:28.952Z",
+      "verified_at": "2026-12-03T19:07:40.829Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213576,10 +213581,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "repository": "NervJS/taro",
-      "source_version": "2639a8e5",
-      "content_hash": "6f0e2e7139c6c8ce098e95e8d54140e3970ef02b69bd607dc0fbdfd02885b03d",
+      "source_version": "0881da7f",
+      "content_hash": "f11f587f247417a299d858fb425e78e033fe05aba2d4425674d44d128da62b3d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T12:43:29.714Z"
+      "persisted_at": "2026-12-03T19:07:41.855Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro",
@@ -213588,10 +213593,10 @@
       "relative_path": "08_VERIFICATION/nervjs-taro-verification-protocol-empirical-defect-shield-for-nervjs-taro.md",
       "title": "Verification Protocol: Empirical Defect Shield for NervJS/taro",
       "repository": "NervJS/taro",
-      "source_version": "2639a8e5",
-      "content_hash": "ee55ec0b9be77331290de4c068665e98a45a6e66fe3508794e3eb4c465db7710",
+      "source_version": "0881da7f",
+      "content_hash": "cd27e533c6bdba8272a5eb874aad98ef14360fdfc1895a1e5cf4efad4a5b3bfb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:43:29.923Z"
+      "persisted_at": "2026-12-03T19:07:42.116Z"
     },
     "learn-github-rook-rook": {
       "learning_id": "learn-github-rook-rook",
@@ -214206,9 +214211,9 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "deed51966adf0413b67748653d12784248b6a2dce49d1dd083ffd0cb0e7ba0b5",
+      "content_hash": "626771b5bd6c4470fb3d59f1f624a65f9452c846c02db9fb9f2497fd0b0347d6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T12:44:02.891Z"
+      "persisted_at": "2026-12-03T19:07:56.755Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings",
@@ -214218,9 +214223,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nervjs-taro-learnings",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "08e2fe09df1552d8df6b8e79ed43eac760f2b7bfb011aeb24fc2aa12430128a3",
+      "content_hash": "e421105b2f3e82b180be31c7a323825afcc8fb10835b8d7ec065005c909c558f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:44:03.146Z"
+      "persisted_at": "2026-12-03T19:07:57.217Z"
     },
     "learn-github-krishhgg-insomnia": {
       "learning_id": "learn-github-krishhgg-insomnia",
@@ -217913,8 +217918,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "f4f7b0b9",
-      "content_hash": "2091bd3b7e57561e50c86cb56842824ce0589a409db68eb0d5edfb338be77612",
+      "source_version": "c003f226",
+      "content_hash": "2670fa0980697dec0cce4004f97f79a6b4cc65ab05eb69b33630342d3bc2ce86",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -217997,6 +218002,11 @@
           "number": 11857,
           "title": "fix govulncheck-action version comment",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12079,
+          "title": "Empirical Invariant Guard in tombstones.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218004,7 +218014,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T23:37:45.276Z",
+      "verified_at": "2026-12-03T19:07:44.261Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218046,10 +218056,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "f4f7b0b9",
-      "content_hash": "4c810ae2d2e995c654799ce6ad5146eccc333976281c8447fd96bec7a02bd51e",
+      "source_version": "c003f226",
+      "content_hash": "c401b8779fd1fd824f2841b0f3d46684c2e7a5e43863ebad3b29d5d9e4da9f4b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T23:37:46.175Z"
+      "persisted_at": "2026-12-03T19:07:45.257Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -218058,10 +218068,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "f4f7b0b9",
-      "content_hash": "3d495f4ba741533cce0de724c26052dd052d3175a97b45d54150e40c456f53d7",
+      "source_version": "c003f226",
+      "content_hash": "1f4123dc3f024a1cb1217a95862d03eb4c9b65d6fca460d9e1ea1cfd5e871f04",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:37:46.412Z"
+      "persisted_at": "2026-12-03T19:07:45.608Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -233866,10 +233876,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "44beb79e",
-      "content_hash": "9bbce3366b7f75a31fbdc00bf9f11486a0b16a668f6a3cccb13fe8102aea3827",
+      "source_version": "2245f9c8",
+      "content_hash": "8b670a14b4b8e0172eb231ddab34b0ef16ca556135c2455499e0f042b830665b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:17:58.317Z"
+      "persisted_at": "2026-12-03T19:07:52.328Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -235710,10 +235720,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4fe41338",
-      "content_hash": "7fd94b2be3d952f843d6ae3bbf40a1acdbf1ee7a750bbb7915462cdb2ead1366",
+      "source_version": "2245f9c8",
+      "content_hash": "bef1dc00f5ff07e3d128edf0a1f92fee2d8aac981fb2f5b42c0ae67280b2ba71",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T12:42:02.535Z"
+      "persisted_at": "2026-12-03T19:07:52.064Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -240764,8 +240774,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "498dbdd0",
-      "content_hash": "a5c5c758fc1416fad209fc47ebcc1e021176cfc0caaa8350d360d63bd14e65e4",
+      "source_version": "bc7bc294",
+      "content_hash": "e1be61533c9d6ba0280bbe0ec7d5550b1d2ef3ba58f3f4a65fcc44dce9d20f6d",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -240848,6 +240858,11 @@
           "number": 11845,
           "title": "FullSync blocked by group GenerationChange",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12080,
+          "title": "Common linker script directive for .debug_aranges removal in TKikimrRunner-based",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240855,7 +240870,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T22:16:49.032Z",
+      "verified_at": "2026-12-03T19:07:50.434Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240897,10 +240912,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "db25f56f",
-      "content_hash": "c6bb2db7eb98a9b56d611dae4a5c68bf7e734559250c9c4022a59976c83d98f5",
+      "source_version": "bc7bc294",
+      "content_hash": "5b2e29fa068f61d529ea84dc62655af5bc7da604c02657ad500ec0b049faaf43",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T01:40:40.863Z"
+      "persisted_at": "2026-12-03T19:07:51.437Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -240909,10 +240924,10 @@
       "relative_path": "08_VERIFICATION/ydb-platform-ydb-verification-protocol-empirical-defect-shield-for-ydb-platform-.md",
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform/ydb",
       "repository": "ydb-platform/ydb",
-      "source_version": "498dbdd0",
-      "content_hash": "25d21c3c60040b5af435bbd609bcf2a3aeb117b6d176040f2cee406689f6ff74",
+      "source_version": "bc7bc294",
+      "content_hash": "db3f5c167f8b61d7c0e0188cc2e86b246c98dc7cc2e1f2b15dd565fc33f10f81",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:16:50.127Z"
+      "persisted_at": "2026-12-03T19:07:51.723Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -267524,9 +267539,9 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "1067b04ea47dd5ba2f8d71e826c0294231b98721a8358da1bd7ef9d3bec51530",
+      "content_hash": "9c904334f3c8a7bc17cf28a39777c925140d39c70a684b8b637179bfd9c195b5",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T23:37:51.586Z"
+      "persisted_at": "2026-12-03T19:07:58.486Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning",
@@ -267536,9 +267551,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b9aa96f8f49778f0460e9af3b88a5f998e5fc589825b8c360a2ba01a582eeda",
+      "content_hash": "3f253498c2bd6dfde117344f4de9a2a3433358284473078b37b4dda2e723521f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:37:51.815Z"
+      "persisted_at": "2026-12-03T19:07:58.746Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -287655,7 +287670,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Fibo-2.0",
       "source_version": "hf-comfy-org-fibo-2.0",
-      "content_hash": "ebc35e9e7afd3a7ffab6efdf721dc1e8af2f9fc1070577a464f110407f8b1d35",
+      "content_hash": "58a7ca0436d70eeb64c7921f795849ebc0acdb64b3ea014bf1c69f8ad300c83c",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md",
       "promoted_rules": [],
@@ -287664,7 +287679,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:17:47.010Z",
+      "verified_at": "2026-12-03T19:07:36.165Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287681,9 +287696,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "repository": "Comfy-Org/Fibo-2.0",
       "source_version": "hf-comfy-org-fibo-2.0",
-      "content_hash": "a54722dcad2a19963f7e4e0a01c98118c89797ab7a4a1fa81703791ec89eecbe",
+      "content_hash": "ab4b972dcfca39a882cb9607b6f92613e0e694e3abb69ec2b9af1b56adbf0287",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T22:17:47.636Z"
+      "persisted_at": "2026-12-03T19:07:36.900Z"
     },
     "rule-9022": {
       "learning_id": "rule-9022",
@@ -287719,9 +287734,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ac1ff8fb9062a119020a1a1a8db77666ab1e91d3e2850fd7fad06e09b0b7614",
+      "content_hash": "f578427810d453756a1135df0f73d08d1671aa9fd5d22d01ce35b85024bfe853",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T22:18:04.773Z"
+      "persisted_at": "2026-12-03T19:07:55.773Z"
     },
     "learn-huggingface-krafton-raon-1-mini-preview": {
       "learning_id": "learn-huggingface-krafton-raon-1-mini-preview",
@@ -414094,6 +414109,96 @@
       "content_hash": "087cd2d1e91c6bfc0719ae036a1ce7f107e9fe1b687b3876202a1f3dd94c1047",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T18:57:41.535Z"
+    },
+    "rule-12078": {
+      "learning_id": "rule-12078",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12078,
+      "title": "cancel pending intersection observer registrations",
+      "source_url": "https://github.com/NervJS/taro",
+      "source_version": "0881da7f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T19:07:40.829Z"
+    },
+    "candidate_directive-cancel-pending-intersection-observer-registrations": {
+      "item_id": "candidate_directive-cancel-pending-intersection-observer-registrations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FXVK-cancel-pending-intersection-observer-registrations.md",
+      "title": "cancel pending intersection observer registrations",
+      "repository": "NervJS/taro",
+      "source_version": "0881da7f",
+      "content_hash": "06c5c937f3ededb6b296d3d7ddb14b1fc73026078613487df151e8766a593adf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T19:07:41.505Z"
+    },
+    "rule-12079": {
+      "learning_id": "rule-12079",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12079,
+      "title": "Empirical Invariant Guard in tombstones.go",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "c003f226",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T19:07:44.261Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-tombstones-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-tombstones-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GAON-empirical-invariant-guard-in-tombstones-go.md",
+      "title": "Empirical Invariant Guard in tombstones.go",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c233ca0164c40bef259b956a2572544616f3adf8e5025f696529d5c601e787f4",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T19:07:58.104Z"
+    },
+    "rule-12080": {
+      "learning_id": "rule-12080",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12080,
+      "title": "Common linker script directive for .debug_aranges removal in TKikimrRunner-based",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "bc7bc294",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T19:07:50.434Z"
+    },
+    "candidate_directive-common-linker-script-directive-for-debug_aranges-removal-in-tkikimrrunner-based": {
+      "item_id": "candidate_directive-common-linker-script-directive-for-debug_aranges-removal-in-tkikimrrunner-based",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G5AX-common-linker-script-directive-for-debug_aranges-removal-in-tkikimrrunner-based.md",
+      "title": "Common linker script directive for .debug_aranges removal in TKikimrRunner-based",
+      "repository": "ydb-platform/ydb",
+      "source_version": "bc7bc294",
+      "content_hash": "c8f04dde2afa40af8c675e7f71c3fa45015da65fd369d1d28ecf62ac68e12e17",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T19:07:51.135Z"
+    },
+    "candidate_directive-h5-cancel-pending-intersection-observer-registrations": {
+      "item_id": "candidate_directive-h5-cancel-pending-intersection-observer-registrations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G9FJ-h5-cancel-pending-intersection-observer-registrations.md",
+      "title": "h5): cancel pending intersection observer registrations",
+      "repository": "nervjs-taro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1d65d703c76f0c8f7d577377c36c8766c3dd8cdcc8075ad65f195e3bc59bef7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T19:07:56.480Z"
     }
   },
   "ai-builder-brain": {

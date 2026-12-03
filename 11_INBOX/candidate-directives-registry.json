@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T18:57:48.473Z",
+  "last_updated": "2026-12-03T19:07:58.104Z",
   "directives": [
     {
       "id": "CD-001",
@@ -12474,15 +12474,15 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-BMP6",
+      "id": "CD-G5R7",
       "directive_title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
-      "source_repo": "nucleoidai-nucleoid-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BMP6-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-02",
-      "domain_letter": "F"
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "2245f9c8",
+      "staged_file": "11_INBOX/candidate-directives/CD-G5R7-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
     },
     {
       "id": "CD-REV-3B1489",
@@ -102338,6 +102338,77 @@
       "source_repo": "mattermost-mattermost",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-02C4BE-mm-71694-refuse-required-channel-attribu.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-FXVK",
+      "directive_title": "cancel pending intersection observer registrations",
+      "source_repo": "NervJS/taro",
+      "source_commit": "0881da7f",
+      "staged_file": "11_INBOX/candidate-directives/CD-FXVK-cancel-pending-intersection-observer-registrations.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-GAON",
+      "directive_title": "Empirical Invariant Guard in tombstones.go",
+      "source_repo": "prometheus-prometheus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GAON-empirical-invariant-guard-in-tombstones-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-G5GL",
+      "directive_title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "2245f9c8",
+      "date_staged": "2026-12-03",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **NEGATIVE CONSTRAINT** anti-pattern",
+      "learning_id": "learn-github-nucleoidai-nucleoid",
+      "candidateDomain": "UNASSIGNED",
+      "candidateDomainName": null,
+      "secondaryDomains": [],
+      "classificationConfidence": 0,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-G5AX",
+      "directive_title": "Common linker script directive for .debug_aranges removal in TKikimrRunner-based",
+      "source_repo": "ydb-platform/ydb",
+      "source_commit": "bc7bc294",
+      "staged_file": "11_INBOX/candidate-directives/CD-G5AX-common-linker-script-directive-for-debug_aranges-removal-in-tkikimrrunner-based.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-G9FJ",
+      "directive_title": "h5): cancel pending intersection observer registrations",
+      "source_repo": "nervjs-taro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G9FJ-h5-cancel-pending-intersection-observer-registrations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E62E09",
+      "directive_title": "Empirical Invariant Guard in tombstones.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "prometheus-prometheus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E62E09-empirical-invariant-guard-in-tombstones-.md",
       "staged_date": "2026-12-03"
     }
   ]

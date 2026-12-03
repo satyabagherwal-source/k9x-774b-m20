@@ -15779,3 +15779,8 @@
 | `CYCLE-20261203-2QWO` | `2026-12-03T18:57:25.944Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12075` | Yes (`bd78e180...`) |
 | `CYCLE-20261203-2WKA` | `2026-12-03T18:57:33.274Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12076` | Yes (`a2874391...`) |
 | `CYCLE-20261203-32P4` | `2026-12-03T18:57:41.224Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12077` | Yes (`0ba18879...`) |
+| `CYCLE-20261203-FU2O` | `2026-12-03T19:07:36.576Z` | `Comfy-Org/Fibo-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md` | Yes (`58a7ca04...`) |
+| `CYCLE-20261203-FXMA` | `2026-12-03T19:07:41.170Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12078` | Yes (`5cdf039c...`) |
+| `CYCLE-20261203-G08S` | `2026-12-03T19:07:44.572Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12079` | Yes (`2670fa09...`) |
+| `CYCLE-20261203-G50Y` | `2026-12-03T19:07:50.770Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12080` | Yes (`e1be6153...`) |
+| `CYCLE-20261203-G5FS` | `2026-12-03T19:07:51.304Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`c106adfa...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T23:37:51.190Z",
+  "timestamp": "2026-12-03T19:07:57.956Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T23:37:51.190Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T19:07:57.956Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `f4f7b0b9`  
+> **Source Version**: `c003f226`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T23:37:44.180Z  
+> **Timestamp**: 2026-12-03T19:07:43.102Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:37:44.028Z  
+> **Harvest Timestamp**: 2026-12-03T19:07:43.097Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68119 stars
+- **Stars / Engagement**: 68146 stars
 
 ---
 
@@ -1807,11 +1807,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20673** (2026-12-02): **web/api/v1, storage: add a cursor for search pagination by score**
-  *Symptoms*: This PR follows #20555. That PR added a cursor for alphabetical order, and this PR adds the cursor for `sort_by=score`.  When `has_more` is `true` on a `sort_by=score` page, the success trailer now has a `next_cursor`. The client sends it back as the only parameter, as for alphabetical order. The `--enable-feature=search-api` flag enables these endpoints:  - `/api/v1/search/metric_names` - `/api/v1/search/label_names` - `/api/v1/search/label_values`  With `sort_by=score`, results sort by score, highest first, and then by value. Thus the cursor resumes after the score and the value of the last result.  #### Cursor  - The cursor stays at version 1. It adds `sort_by`, which is absent for alphabetical order, and `score_after`. A cursor from before this PR has no `sort_by`, so it still decodes as an alphabetical cursor. - `encoding/json` writes the shortest text that parses back to the same `float64`. Thus `score_after` keeps every bit of the score. A test checks this for 7 scores. - The decoder rejects `score_after` without `sort_by=score` and `sort_by=score` without `score_after`. It also rejects `sort_dir` with `sort_by=score`, and a `score_after` outside [0, 1]. JSON has no NaN, so the JSON decoder already rejects it. - The rules from #20555 do not change. These are the 16384-byte limit, the rejection of unknown keys, and the validation of each field as for a fresh request.  #### Storage  - `SearchHints.ScoreAfter` is the score of the resume point for `OrderByScoreDesc`. The r
+- **Issue #20696** (2026-12-03): **ci: run the repo sync directly on the runner**
+  *Symptoms*: The repo sync job ran inside the golang-builder image pinned by digest. The image tags are rebuilt regularly and quay prunes the old manifests, so the pinned digest stops resolving after a few weeks and the job fails before the script starts; #20548 replaced one dead digest on 2026-11-24 and its replacement died by 2026-12-02. Meanwhile no downstream repo receives the common files.  sync_repo_files.sh only needs bash, git, curl, jq and sed, all present on ubuntu-latest, so drop the container and the digest with it.  <!--     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"      - Please sign CNCF's Developer Certificate of Origin and sign-off your commits by adding the -s / --signoff flag to `git commit`. See https://github.com/apps/dco for more information.      - If the PR adds or changes a behaviour or fixes a bug of an exported API it would need a unit/e2e test.      - Where possible use only exported APIs for tests to simplify the review and make it as close as possible to an actual library usage.      - Performance improvements would need a benchmark test to prove it.      - All exposed objects should have a comment.      - All comments should start with a capital letter and end with a full stop.  -->  #### Which issue(s) does the PR fix: <!-- If it applies. Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`. More at https://docs.github.co
 
-- **Issue #20670** (2026-12-02): **ci: fix govulncheck-action version comment**
-  *Symptoms*: The govulncheck-action pin had the comment "# master". The master branch of golang/govulncheck-action moved to d7259e386792, so zizmor reports ref-version-mismatch and the zizmor check fails on every PR.  Tag v1.1.0 points to the pinned SHA 032d45514ae3. Use it as the comment. The SHA does not change.  #### Which issue(s) does the PR fix:  CI  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes NONE ``` 
+- **Issue #20683** (2026-12-03): **config: reject a zero remote write batch_send_deadline that makes shards spin**
+  *Symptoms*: This PR makes `QueueConfig.Validate()` reject a zero `batch_send_deadline` in the remote write `queue_config`.  With a zero deadline, Prometheus loads the configuration (and `promtool check config` passes), and then the timer in `runShard` fires immediately and is reset to zero every time, so the remote write shards spin one CPU core even when there is nothing to send. The check goes next to the other `queue_config` checks from prometheus/prometheus#18209, with the same `must be positive` message. The new `TestBadConfigs` case fails without the change.  #### Which issue(s) does the PR fix:  Fixes prometheus/prometheus#20682  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes [BUGFIX] Config: Reject a zero `batch_send_deadline` in remote write `queue_config` that causes 100% CPU usage per shard. ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1828,37 +1828,793 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `73ff1164` (2026-12-02)
-**Commit Message**: ci: fix govulncheck-action version comment
+### Incident Patch 1: `a84ec3ba` (2026-12-03)
+**Commit Message**: Merge pull request #20599 from yxshee/fix/tsdb-tombstones-truncated-panic
 
-The govulncheck-action pin had the comment "# master". The master
-branch of golang/govulncheck-action moved to d7259e386792, so zizmor
-reports ref-version-mismatch and the zizmor check fails on every PR.
+tsdb/tombstones: prevent panic on truncated tombstone files
 
-Tag v1.1.0 points to the pinned SHA 032d45514ae3. Use it as the
-comment. The SHA does not change.
-
-Signed-off-by: Andrew Hall <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/govulncheck.yml` (modified, +1/-1)
+**File**: `tsdb/tombstones/tombstones.go` (modified, +1/-1)
 ```diff
-@@ -29,6 +29,6 @@ jobs:
-         run: sudo apt-get update && sudo apt-get -y install libsnmp-dev
-         if: github.repository == 'prometheus/snmp_exporter'
-       - id: govulncheck
--        uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # master
-+        uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # v1.1.0
-         env:
-           GOOS: ${{ contains(github.repository, 'windows_exporter') && 'windows' || '' }}
+@@ -195,7 +195,7 @@ func ReadTombstones(dir string) (Reader, int64, error) {
+ 		return nil, 0, err
+ 	}
+ 
+-	if len(b) < tombstonesHeaderSize {
++	if len(b) < tombstonesHeaderSize+tombstonesCRCSize {
+ 		return nil, 0, fmt.Errorf("tombstones header: %w", encoding.ErrInvalidSize)
+ 	}
+ 
+```
+
+**File**: `tsdb/tombstones/tombstones_test.go` (modified, +58/-0)
+```diff
+@@ -14,8 +14,12 @@
+ package tombstones
+ 
+ import (
++	"encoding/binary"
+ 	"math"
+ 	"math/rand"
++	"os"
++	"path/filepath"
++	"strconv"
+ 	"sync"
+ 	"testing"
+ 	"time"
+@@ -25,6 +29,7 @@ import (
+ 	"go.uber.org/goleak"
+ 
+ 	"github.com/prometheus/prometheus/storage"
++	"github.com/prometheus/prometheus/tsdb/encoding"
+ )
+ 
+ func TestMain(m *testing.M) {
+@@ -287,3 +292,56 @@ func TestMemTombstonesConcurrency(t *testing.T) {
+ 	}()
+ 	wg.Wait()
+ }
++
++func TestReadTombstonesTruncated(t *testing.T) {
++	const minSize = tombstonesHeaderSize + tombstonesCRCSize
++
++	t.Run("shorter than header plus crc", func(t *testing.T) {
++		var buf [minSize - 1]byte
++		binary.BigEndian.PutUint32(buf[:4], MagicTombstone)
++		for size := range minSize {
++			t.Run("size_"+strconv.Itoa(size), func(t *testing.T) {
++				dir := t.TempDir()
++				require.NoError(t, os.WriteFile(filepath.Join(dir, TombstonesFilename), buf[:size], 0o600))
++				tr, n, err := ReadTombstones(dir)
++				require.ErrorIs(t, err, encoding.ErrInvalidSize)
++				require.Nil(t, tr)
++				require.Zero(t, n)
++			})
++		}
++	})
++
++	t.Run("minimal valid empty file", func(t *testing.T) {
++		dir := t.TempDir()
++		written, err := WriteFile(promslog.NewNopLogger(), dir, NewMemTombstones())
++		require.NoError(t, err)
++		require.Equal(t, int64(minSize), written)
++		tr, n, err := ReadTombstones(dir)
++		require.NoError(t, err)
++		require.Equal(t, written, n)
++		require.Zero(t, tr.Total())
++	})
++
++	t.Run("all prefixes of non-empty file", func(t *testing.T) {
++		srcDir := t.TempDir()
++		stones := NewMemTombstones()
++		stones.AddInterval(storage.SeriesRef(1), Interval{Mint: 100, Maxt: 200})
++		stones.AddInterval(storage.SeriesRef(42), Interval{Mint: 300, Maxt: 400})
++		_, err := WriteFile(promslog.NewNopLogger(), srcDir, stones)
++		require.NoError(t, err)
++		raw, err := os.ReadFile(filepath.Join(srcDir, TombstonesFilename))
++		require.NoError(t, err)
++
++		for size := range len(raw) {
++			dir := t.TempDir()
++			require.NoError(t, os.WriteFile(filepath.Join(dir, TombstonesFilename), raw[:size], 0o600))
++			tr, n, err := ReadTombstones(dir)
++			require.Error(t, err, "prefix length %d", size)
++			if size < minSize {
++				require.ErrorIs(t, err, encoding.ErrInvalidSize)
++			}
++			require.Nil(t, tr)
++			require.Zero(t, n)
++		}
++	})
++}
+```
+
+---
+
+### Incident Patch 2: `fcbe216e` (2026-12-03)
+**Commit Message**: otlptranslator: build labels in one pass in createAttributes (#20666)
+
+* otlptranslator: benchmark FromMetrics with promoted resource attributes
+
+Resource attribute promotion adds labels to every series, and createAttributes merges them per data point. The FromMetrics benchmark did not cover it.
+
+* otlptranslator: build labels in one pass in createAttributes
+
+createAttributes ran once per data point and built the labels twice: it sorted and built the attributes with a ScratchBuilder, copied them into a labels.Builder, and built them again with Builder.Labels(). Each Builder.Get and Set scans all labels, so merging attributes, promoted resource labels and the other labels was quadratic in the number of labels.
+
+Now every label change is recorded as an operation (join, set if absent, overwrite). One stable sort groups the operations by label name and keeps their order, and the labels are built once. Labels, errors and collision warnings stay the same. A new test checks how each label source takes precedence over the others. It passes with the previous implementation too.
+
+BenchmarkPrometheusConverter_FromMetrics geomean: -20% sec/op, -10% B/op, -6% allocs/op. With 20 labels per metri
+
+**File**: `storage/remote/otlptranslator/prometheusremotewrite/helper.go` (modified, +128/-62)
+```diff
+@@ -86,113 +86,179 @@ func (c *PrometheusConverter) createAttributes(
+ 		return labels.EmptyLabels(), errors.New("createAttributes called without initializing resource context")
+ 	}
+ 
+-	// Ensure attributes are sorted by key for consistent merging of keys which
++	// Collect the attributes sorted by key, for consistent merging of keys which
+ 	// collide when sanitized.
+-	c.scratchBuilder.Reset()
+-
+ 	// XXX: Should we always drop service namespace/service name/service instance ID from the labels
+ 	// (as they get mapped to other Prometheus labels)?
++	c.sortedAttrs = c.sortedAttrs[:0]
+ 	attributes.Range(func(key string, value pcommon.Value) bool {
+ 		if !slices.Contains(ignoreAttrs, key) {
+-			c.scratchBuilder.Add(key, value.AsString())
++			c.sortedAttrs = append(c.sortedAttrs, labels.Label{Name: key, Value: value.AsString()})
+ 		}
+ 		return true
+ 	})
+-	c.scratchBuilder.Sort()
+-	sortedLabels := c.scratchBuilder.Labels()
+-
+-	if settings.AllowUTF8 {
+-		// UTF8 is allowed, so conflicts aren't possible.
+-		c.builder.Reset(sortedLabels)
+-	} else {
+-		// Now that we have sorted and filtered the labels, build the actual list
+-		// of labels, and handle conflicts by appending values.
+-		c.builder.Reset(labels.EmptyLabels())
+-		var sortErr error
+-		sortedLabels.Range(func(l labels.Label) {
+-			if sortErr != nil {
+-				return
+-			}
+-			finalKey, err := c.buildLabelName(l.Name)
+-			if err != nil {
+-				sortErr = err
+-				return
+-			}
+-			if existingValue := c.builder.Get(finalKey); existingValue != "" {
+-				c.recordLabelCollision(sortedLabels, finalKey)
+-				c.builder.Set(finalKey, existingValue+";"+l.Value)
+-			} else {
+-				c.builder.Set(finalKey, l.Value)
++	slices.SortFunc(c.sortedAttrs, func(a, b labels.Label) int { return strings.Compare(a.Name, b.Name) })
++
++	// Record every label change as an operation, in the order in which it applies.
++	// They are applied below with one sort, instead of one lookup per label.
++	c.labelOps = c.labelOps[:0]
++	err := c.addLabelOps(settings, logOnOverwrite, meta, extras)
++	// Apply the operations before the error check on purpose. If a label name fails to build,
++	// the labels are dropped, but applying the operations added before the failing name
++	// still records their collision warnings. FromMetrics returns these warnings with the error.
++	c.applyLabelOps()
++	if err != nil {
++		return labels.EmptyLabels(), err
++	}
++	return c.scratchBuilder.Labels(), nil
++}
++
++// labelOpKind says how a labelOp changes the value of its label.
++type labelOpKind uint8
++
++const (
++	// labelOpJoin appends the value to the current value with ";". It is used for
++	// attributes, which can collide after name sanitization.
++	labelOpJoin labelOpKind = iota
++	// labelOpSetIfAbsent sets the value only if the label has no value yet.
++	labelOpSetIfAbsent
++	// labelOpOverwrite sets the value. An empty value removes the label.
++	labelOpOverwrite
++	// labelOpOverwriteLogged is labelOpOverwrite, but it logs when it replaces a value.
++	labelOpOverwriteLogged
++)
++
++// labelOp is one change to one label, made by createAttributes.
++type labelOp struct {
++	name, value string
++	kind        labelOpKind
++}
++
++func (c *PrometheusConverter) addLabelOp(name, value string, kind labelOpKind) {
++	c.labelOps = append(c.labelOps, labelOp{name: name, value: value, kind: kind})
++}
++
++// addLabelOps adds the label operations of createAttributes to c.labelOps, in the order in
++// which they apply. It stops at the first label name that cannot be built, and returns its
++// error. The operations added before the error are still valid.
++func (c *PrometheusConverter) addLabelOps(settings Settings, logOnOverwrite bool, meta metadata.Metadata, extras []string) error {
++	for _, l := range c.sortedAttrs {
++		// With UTF-8, names are not sanitized, so they can't collide.
++		name := l.Name
++		if !settings.AllowUTF8 {
++			var err error
++			if name, err = c.buildLabelName(l.Name); err != nil {
++				return err
+ 			}
+-		})
+-		if sortErr != nil {
+-			return labels.EmptyLabels(), sortErr
+ 		}
++		c.addLabelOp(name, l.Value, labelOpJoin)
+ 	}
+ 
+ 	if settings.PromoteResourceAttributes != nil {
+ 		// Merge cached promoted resource labels.
+ 		c.resourceLabels.promotedLabels.Range(func(l labels.Label) {
+-			if c.builder.Get(l.Name) == "" {
+-				c.builder.Set(l.Name, l.Value)
+-			}
++			c.addLabelOp(l.Name, l.Value, labelOpSetIfAbsent)
+ 		})
+ 	}
+ 	// Merge cached job/instance labels.
+ 	if c.resourceLabels.jobLabel != "" {
+-		c.builder.Set(model.JobLabel, c.resourceLabels.jobLabel)
++		c.addLabelOp(model.JobLabel, c.resourceLabels.jobLabel, labelOpOverwrite)
+ 	}
+ 	if c.resourceLabels.instanceLabel != "" {
+-		c.builder.Set(model.InstanceLabel, c.resourceLabels.instanceLabel)
++		c.addLabelOp(model.InstanceLabel, c.resourceLabels.instanceLabel, labelOpOverwrite)
+ 	}
+ 	// Merge cached external labels.
+ 	for key, value := range c.resourceLabels.externalLabels {
+-		if c.builder.Get(key) == "" {
+-			c.builder.Set(key, value)
+-		}
++		c.addLabelOp(key, value, labelOpSe
+```
+
+**File**: `storage/remote/otlptranslator/prometheusremotewrite/helper_test.go` (modified, +339/-0)
+```diff
+@@ -18,6 +18,8 @@ package prometheusremotewrite
+ 
+ import (
+ 	"context"
++	"io"
++	"log"
+ 	"math"
+ 	"slices"
+ 	"strings"
+@@ -621,6 +623,343 @@ func TestPrometheusConverter_createAttributes(t *testing.T) {
+ 	})
+ }
+ 
++// TestPrometheusConverter_createAttributes_Precedence checks how createAttributes merges
++// each label source with the others, including empty values, which are the same as missing
++// labels, and label names that fail to build.
++func TestPrometheusConverter_createAttributes_Precedence(t *testing.T) {
++	// Some cases log overwritten labels.
++	prevLogOutput := log.Writer()
++	log.SetOutput(io.Discard)
++	t.Cleanup(func() { log.SetOutput(prevLogOutput) })
++
++	// pairs makes a map in the given key order, which is not sorted on purpose.
++	pairs := func(kv ...string) pcommon.Map {
++		m := pcommon.NewMap()
++		for i := 0; i < len(kv); i += 2 {
++			m.PutStr(kv[i], kv[i+1])
++		}
++		return m
++	}
++	collision := func(keys, label string) string {
++		return `OTLP data point attributes ` + keys + ` collide as label "` + label + `" after name sanitization, values are concatenated with ';'`
++	}
++	promote := func(attrs ...string) *PromoteResourceAttributes {
++		return NewPromoteResourceAttributes(config.OTLPConfig{PromoteResourceAttributes: attrs})
++	}
++	fullScope := scope{name: "s", version: "v", schemaURL: "u", attributes: pairs("k", "sv")}
++
++	testCases := []struct {
++		name           string
++		resourceAttrs  []string
++		scope          scope
++		settings       Settings
++		attrs          []string
++		ignoreAttrs    []string
++		logOnOverwrite bool
++		meta           metadata.Metadata
++		// extras defaults to __name__="m".
++		extras           []string
++		expectedLabels   labels.Labels
++		expectedErr      string
++		expectedWarnings []string
++	}{
++		// Data point attributes.
++		{
++			name:           "no attributes",
++			expectedLabels: labels.FromStrings("__name__", "m"),
++		},
++		{
++			name:           "attributes are sanitized and sorted",
++			attrs:          []string{"z.z", "1", "a-a", "2"},
++			expectedLabels: labels.FromStrings("__name__", "m", "a_a", "2", "z_z", "1"),
++		},
++		{
++			name:           "attributes are not sanitized with UTF-8",
++			settings:       Settings{AllowUTF8: true},
++			attrs:          []string{"a_b", "2", "a.b", "1"},
++			expectedLabels: labels.FromStrings("__name__", "m", "a.b", "1", "a_b", "2"),
++		},
++		{
++			name:           "attribute with empty value is dropped",
++			attrs:          []string{"a", "", "b", "1"},
++			expectedLabels: labels.FromStrings("__name__", "m", "b", "1"),
++		},
++		{
++			name:           "ignored attribute is dropped",
++			attrs:          []string{"a", "1", "b", "2"},
++			ignoreAttrs:    []string{"a"},
++			expectedLabels: labels.FromStrings("__name__", "m", "b", "2"),
++		},
++		{
++			name:             "colliding attributes are joined in sorted key order",
++			attrs:            []string{"a_b", "3", "a-b", "1", "a.b", "2"},
++			expectedLabels:   labels.FromStrings("__name__", "m", "a_b", "1;2;3"),
++			expectedWarnings: []string{collision(`"a-b", "a.b", "a_b"`, "a_b")},
++		},
++		{
++			name:           "colliding attribute after an empty value is not a collision",
++			attrs:          []string{"a.b", "", "a_b", "2"},
++			expectedLabels: labels.FromStrings("__name__", "m", "a_b", "2"),
++		},
++		{
++			name:             "colliding attribute with an empty value is joined",
++			attrs:            []string{"a.b", "1", "a_b", ""},
++			expectedLabels:   labels.FromStrings("__name__", "m", "a_b", "1;"),
++			expectedWarnings: []string{collision(`"a.b", "a_b"`, "a_b")},
++		},
++		{
++			name:        "empty attribute name fails",
++			attrs:       []string{"", "1"},
++			expectedErr: "label name is empty",
++		},
++		{
++			name:        "attribute name that sanitizes to underscores fails",
++			attrs:       []string{"~", "1"},
++			expectedErr: `normalization for label name "~" resulted in invalid name "_"`,
++		},
++		{
++			name:             "collision before a failing attribute name is reported",
++			attrs:            []string{"~", "1", "a_b", "2", "a.b", "3"},
++			expectedErr:      `normalization for label name "~" resulted in invalid name "_"`,
++			expectedWarnings: []string{collision(`"a.b", "a_b"`, "a_b")},
++		},
++		{
++			name:           "attribute name that fails to sanitize is kept with UTF-8",
++			settings:       Settings{AllowUTF8: true},
++			attrs:          []string{"~", "1"},
++			expectedLabels: labels.FromStrings("__name__", "m", "~", "1"),
++		},
++
++		// Promoted resource attributes.
++		{
++			name:           "promoted resource attribute is added",
++			resourceAttrs:  []string{"r.a", "1", "r.b", "2"},
++			settings:       Settings{PromoteResourceAttributes: promote("r.a")},
++			expectedLabels: labels.FromStrings("__name__", "m", "r_a", "1"),
++		},
++		{
++			name:           "attribute wins over promoted resource attribute",
++			resourceAttrs:  []string{"r.a", "1"},
++			settings:       Settings{PromoteResourceAttributes: promote("r.a")},
++			attrs:          []string{"r.a", "2"},
++			expected
+```
+
+**File**: `storage/remote/otlptranslator/prometheusremotewrite/metrics_to_prw.go` (modified, +10/-2)
+```diff
+@@ -84,8 +84,15 @@ type cachedScopeLabels struct {
+ type PrometheusConverter struct {
+ 	everyN         everyNTimes
+ 	scratchBuilder labels.ScratchBuilder
+-	builder        *labels.Builder
+-	appender       storage.AppenderV2
++	// exemplarBuilder is separate from scratchBuilder so that, with dedupelabels, series
++	// labels don't share a symbol table with exemplar values such as trace IDs.
++	exemplarBuilder labels.ScratchBuilder
++	builder         *labels.Builder
++	appender        storage.AppenderV2
++	// sortedAttrs, labelOps and labelOrder are scratch space for createAttributes.
++	sortedAttrs []labels.Label
++	labelOps    []labelOp
++	labelOrder  []uint32
+ 	// seenTargetInfo tracks target_info samples within a batch to prevent duplicates.
+ 	seenTargetInfo map[targetInfoKey]struct{}
+ 
+@@ -172,6 +179,7 @@ func (c *PrometheusConverter) Reset(appender storage.AppenderV2) {
+ 	// Builders retain their input strings in backing arrays after Reset, so use
+ 	// fresh builders for every request.
+ 	c.scratchBuilder = labels.NewScratchBuilder(0)
++	c.exemplarBuilder = labels.NewScratchBuilder(0)
+ 	c.builder = labels.NewBuilder(labels.EmptyLabels())
+ 	if c.sanitizedLabels == nil {
+ 		c.sanitizedLabels = make(map[string]string, maxSanitizedLabels)
+```
+
+**File**: `storage/remote/otlptranslator/prometheusremotewrite/metrics_to_prw_test.go` (modified, +49/-41)
+```diff
+@@ -97,6 +97,7 @@ func TestPrometheusConverter_Reset(t *testing.T) {
+ 		converter := NewPrometheusConverter(&noOpAppender{})
+ 		converter.everyN = everyNTimes{n: 128, i: 1, err: context.Canceled}
+ 		converter.scratchBuilder.Add("request_label", "request_value")
++		converter.exemplarBuilder.Add("request_label", "request_value")
+ 		converter.builder.Set("request_label", "request_value")
+ 		converter.seenTargetInfo = map[targetInfoKey]struct{}{{}: {}}
+ 		converter.resourceLabels = &cachedResourceLabels{jobLabel: "request_job"}
+@@ -1645,47 +1646,54 @@ func createOTelEmptyMetricForTranslator(name string) pmetric.Metric {
+ func BenchmarkPrometheusConverter_FromMetrics(b *testing.B) {
+ 	for _, resourceAttributeCount := range []int{0, 5, 50} {
+ 		b.Run(fmt.Sprintf("resource attribute count: %v", resourceAttributeCount), func(b *testing.B) {
+-			for _, metricCount := range []struct {
+-				histogramCount    int
+-				nonHistogramCount int
+-			}{
+-				{histogramCount: 0, nonHistogramCount: 1000},
+-				{histogramCount: 1000, nonHistogramCount: 0},
+-				{histogramCount: 1000, nonHistogramCount: 1000},
+-			} {
+-				b.Run(fmt.Sprintf("histogram count: %v/non-histogram count: %v", metricCount.histogramCount, metricCount.nonHistogramCount), func(b *testing.B) {
+-					for _, labelsPerMetric := range []int{2, 20} {
+-						b.Run(fmt.Sprintf("labels per metric: %v", labelsPerMetric), func(b *testing.B) {
+-							for _, exemplarsPerSeries := range []int{0, 5, 10} {
+-								b.Run(fmt.Sprintf("exemplars per series: %v", exemplarsPerSeries), func(b *testing.B) {
+-									settings := Settings{}
+-									payload, _ := createExportRequest(
+-										resourceAttributeCount,
+-										metricCount.histogramCount,
+-										metricCount.nonHistogramCount,
+-										labelsPerMetric,
+-										exemplarsPerSeries,
+-										settings,
+-										pmetric.AggregationTemporalityCumulative,
+-									)
+-
+-									b.ResetTimer()
+-									for b.Loop() {
+-										app := &noOpAppender{}
+-										converter := NewPrometheusConverter(app)
+-										annots, err := converter.FromMetrics(context.Background(), payload.Metrics(), settings)
+-										require.NoError(b, err)
+-										require.Empty(b, annots)
+-
+-										// TODO(bwplotka): This should be tested somewhere else, otherwise we benchmark
+-										// mock too.
+-										if metricCount.histogramCount+metricCount.nonHistogramCount > 0 {
+-											require.Positive(b, app.samples+app.histograms)
+-											require.Positive(b, app.metadata)
+-										} else {
+-											require.Zero(b, app.samples+app.histograms)
+-											require.Zero(b, app.metadata)
+-										}
++			for _, promoteResourceAttributes := range []bool{false, true} {
++				b.Run(fmt.Sprintf("promote resource attributes: %v", promoteResourceAttributes), func(b *testing.B) {
++					for _, metricCount := range []struct {
++						histogramCount    int
++						nonHistogramCount int
++					}{
++						{histogramCount: 0, nonHistogramCount: 1000},
++						{histogramCount: 1000, nonHistogramCount: 0},
++						{histogramCount: 1000, nonHistogramCount: 1000},
++					} {
++						b.Run(fmt.Sprintf("histogram count: %v/non-histogram count: %v", metricCount.histogramCount, metricCount.nonHistogramCount), func(b *testing.B) {
++							for _, labelsPerMetric := range []int{2, 20} {
++								b.Run(fmt.Sprintf("labels per metric: %v", labelsPerMetric), func(b *testing.B) {
++									for _, exemplarsPerSeries := range []int{0, 5, 10} {
++										b.Run(fmt.Sprintf("exemplars per series: %v", exemplarsPerSeries), func(b *testing.B) {
++											settings := Settings{}
++											if promoteResourceAttributes {
++												settings.PromoteResourceAttributes = NewPromoteResourceAttributes(config.OTLPConfig{PromoteAllResourceAttributes: true})
++											}
++											payload, _ := createExportRequest(
++												resourceAttributeCount,
++												metricCount.histogramCount,
++												metricCount.nonHistogramCount,
++												labelsPerMetric,
++												exemplarsPerSeries,
++												settings,
++												pmetric.AggregationTemporalityCumulative,
++											)
++
++											b.ResetTimer()
++											for b.Loop() {
++												app := &noOpAppender{}
++												converter := NewPrometheusConverter(app)
++												annots, err := converter.FromMetrics(context.Background(), payload.Metrics(), settings)
++												require.NoError(b, err)
++												require.Empty(b, annots)
++
++												// TODO(bwplotka): This should be tested somewhere else, otherwise we benchmark
++												// mock too.
++												if metricCount.histogramCount+metricCount.nonHistogramCount > 0 {
++													require.Positive(b, app.samples+app.histograms)
++													require.Positive(b, app.metadata)
++												} else {
++													require.Zero(b, app.samples+app.histograms)
++													require.Zero(b, app.metadata)
++												}
++											}
++										})
+ 									}
+ 								})
+ 							}
+```
+
+---
+
+### Incident Patch 3: `9a984390` (2026-12-03)
+**Commit Message**: Merge pull request #20662 from roidelapluie/roidelapluie/query-cost-stats-queryable
+
+promql: let storage supply query cost sampling measurements
+
+**File**: `promql/estimate.go` (modified, +42/-3)
+```diff
+@@ -53,6 +53,8 @@ type CostEstimate struct {
+ // CostSamplingQueryable sources measure density and point size incrementally,
+ // examining at most 50 series and, for density, 50 chunks per selector. Unsupported
+ // sources or windows use scrapeInterval and float-sized points with a warning.
++// When q implements CostStatsQueryable, its measurements are used instead and
++// range selectors are not capped by the samples in the window.
+ //
+ // Estimates follow the engine's nested evaluation grids and incremental window reads.
+ // Neither figure is a guaranteed bound. Sampling may not represent all matching data;
+@@ -220,7 +222,8 @@ func EstimateCost(ctx context.Context, q storage.Queryable, p parser.Parser, exp
+ 	}
+ 
+ 	var sampler storage.SampleAndChunkQueryable
+-	if provider, ok := q.(storage.CostSamplingQueryable); ok {
++	statsSampler, hasStatsSampler := q.(storage.CostStatsQueryable)
++	if provider, ok := q.(storage.CostSamplingQueryable); ok && !hasStatsSampler {
+ 		if source, supported := provider.CostSamplingQueryable(); supported {
+ 			sampler = source
+ 		}
+@@ -251,7 +254,27 @@ func EstimateCost(ctx context.Context, q storage.Queryable, p parser.Parser, exp
+ 		effInterval := scrapeInterval
+ 		avgPointCost := fallbackAvgPointCost
+ 		var density selectorDensity
+-		if sampler != nil && series > 0 {
++		switch {
++		case hasStatsSampler && series > 0:
++			stats, ssa, err := statsSampler.SampleQueryCost(ctx, sel.mint, sel.maxt, sel.skipHistogramBuckets, sel.matchers...)
++			annos = annos.Merge(ssa)
++			if err != nil && !samplingUnsupported(err) {
++				return CostEstimate{}, annos, err
++			}
++			if err == nil {
++				if err := validateCostSamplingStats(stats); err != nil {
++					return CostEstimate{}, annos, err
++				}
++			}
++			if err != nil || stats.AveragePointCost == 0 {
++				annos.Add(errCostSamplingFallback)
++				break
++			}
++			avgPointCost = stats.AveragePointCost
++			if stats.IntervalMilliseconds > 0 {
++				effInterval = max(time.Millisecond, time.Duration(stats.IntervalMilliseconds*float64(time.Millisecond)))
++			}
++		case sampler != nil && series > 0:
+ 			var sia annotations.Annotations
+ 			density, sia, err = sampleSelectorDensity(ctx, sampler, sel.mint, sel.maxt, sel.matchers)
+ 			annos = annos.Merge(sia)
+@@ -275,7 +298,7 @@ func EstimateCost(ctx context.Context, q storage.Queryable, p parser.Parser, exp
+ 			} else if density.intervalMs > 0 {
+ 				effInterval = time.Duration(density.intervalMs * float64(time.Millisecond))
+ 			}
+-		} else if series > 0 {
++		case series > 0:
+ 			annos.Add(errCostSamplingFallback)
+ 		}
+ 
+@@ -300,6 +323,22 @@ func EstimateCost(ctx context.Context, q storage.Queryable, p parser.Parser, exp
+ 
+ var errCostSamplingFallback = errors.New("query cost estimate uses the configured scrape interval and float-sized points because bounded storage sampling is unavailable")
+ 
++// maxCostSamplingIntervalMs keeps measured intervals representable as a time.Duration.
++const maxCostSamplingIntervalMs = float64(math.MaxInt64 / int64(time.Millisecond))
++
++// validateCostSamplingStats rejects measurements no storage can produce, so a
++// broken implementation fails the estimate instead of corrupting it.
++func validateCostSamplingStats(s storage.CostSamplingStats) error {
++	// Zero means nothing was measured. A measured point costs at least one sample.
++	if math.IsNaN(s.AveragePointCost) || math.IsInf(s.AveragePointCost, 0) || s.AveragePointCost < 0 || (s.AveragePointCost > 0 && s.AveragePointCost < 1) {
++		return fmt.Errorf("invalid query cost sampling average point cost %v", s.AveragePointCost)
++	}
++	if math.IsNaN(s.IntervalMilliseconds) || s.IntervalMilliseconds < 0 || s.IntervalMilliseconds >= maxCostSamplingIntervalMs {
++		return fmt.Errorf("invalid query cost sampling interval %vms", s.IntervalMilliseconds)
++	}
++	return nil
++}
++
+ func costEstimationError(ctx context.Context, err error) error {
+ 	if contextErr := ctx.Err(); contextErr != nil && !errors.Is(err, contextErr) {
+ 		return errors.Join(contextErr, err)
+```
+
+**File**: `promql/estimate_stats_test.go` (added, +209/-0)
+```diff
+@@ -0,0 +1,209 @@
++// Copyright The Prometheus Authors
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package promql_test
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"math"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/prometheus/prometheus/model/labels"
++	"github.com/prometheus/prometheus/promql"
++	"github.com/prometheus/prometheus/promql/promqltest"
++	"github.com/prometheus/prometheus/storage"
++	"github.com/prometheus/prometheus/util/annotations"
++)
++
++// statsQueryable returns fixed CostStatsQueryable measurements and records the
++// sampling requests. It also implements CostSamplingQueryable to check that the
++// measurements take precedence over local sampling.
++type statsQueryable struct {
++	storage.SampleAndChunkQueryable
++	stats    storage.CostSamplingStats
++	warnings annotations.Annotations
++	err      error
++
++	calls            []statsCall
++	localSamplerUsed bool
++}
++
++type statsCall struct {
++	mint, maxt           int64
++	skipHistogramBuckets bool
++	matchers             []*labels.Matcher
++}
++
++func (q *statsQueryable) SampleQueryCost(_ context.Context, mint, maxt int64, skipHistogramBuckets bool, matchers ...*labels.Matcher) (storage.CostSamplingStats, annotations.Annotations, error) {
++	q.calls = append(q.calls, statsCall{mint: mint, maxt: maxt, skipHistogramBuckets: skipHistogramBuckets, matchers: matchers})
++	return q.stats, q.warnings, q.err
++}
++
++func (q *statsQueryable) CostSamplingQueryable() (storage.SampleAndChunkQueryable, bool) {
++	q.localSamplerUsed = true
++	return q.SampleAndChunkQueryable.(storage.CostSamplingQueryable).CostSamplingQueryable()
++}
++
++const costSamplingFallbackWarning = "bounded storage sampling is unavailable"
++
++func hasCostSamplingFallbackWarning(annos annotations.Annotations) bool {
++	for _, err := range annos.AsErrors() {
++		if strings.Contains(err.Error(), costSamplingFallbackWarning) {
++			return true
++		}
++	}
++	return false
++}
++
++func TestEstimateCostUsesCostStatsQueryable(t *testing.T) {
++	store := promqltest.LoadedStorage(t, `
++load 10s
++  metric{a="1"} 0+1x100
++  metric{a="2"} 0+1x100
++`)
++	t.Cleanup(func() { store.Close() })
++	ts := time.Unix(600, 0)
++	const expr = `rate(metric[5m])`
++
++	// Without any sampling, the estimator uses the supplied scrape interval and
++	// float-sized points. Measurements of a 30s interval and a point cost of 2
++	// must produce the same samples per series as a 30s scrape interval, doubled.
++	baseline, _, err := promql.EstimateCost(t.Context(), queryableOnly{store}, estimateTestParser, expr, ts, ts, 0, 5*time.Minute, time.Minute, 30*time.Second)
++	require.NoError(t, err)
++	require.Equal(t, int64(2), baseline.SeriesTouched)
++
++	var warnings annotations.Annotations
++	warnings.Add(errors.New("backend warning"))
++	q := &statsQueryable{
++		SampleAndChunkQueryable: store,
++		stats:                   storage.CostSamplingStats{IntervalMilliseconds: 30000, AveragePointCost: 2},
++		warnings:                warnings,
++	}
++	est, annos, err := promql.EstimateCost(t.Context(), q, estimateTestParser, expr, ts, ts, 0, 5*time.Minute, time.Minute, 10*time.Second)
++	require.NoError(t, err)
++	require.Equal(t, promql.CostEstimate{SeriesTouched: 2, SamplesRead: 2 * baseline.SamplesRead}, est)
++	require.False(t, hasCostSamplingFallbackWarning(annos))
++	require.Contains(t, annos, "backend warning")
++	require.False(t, q.localSamplerUsed, "CostStatsQueryable must take precedence over CostSamplingQueryable")
++
++	require.Len(t, q.calls, 1)
++	require.Equal(t, int64(300001), q.calls[0].mint, "range selectors are left-open")
++	require.Equal(t, int64(600000), q.calls[0].maxt)
++	require.False(t, q.calls[0].skipHistogramBuckets)
++	require.Len(t, q.calls[0].matchers, 1)
++	require.Equal(t, `__name__="metric"`, q.calls[0].matchers[0].String())
++}
++
++func TestEstimateCostCostStatsQueryableSkipsHistogramBuckets(t *testing.T) {
++	store := promqltest.LoadedStorage(t, `
++load 10s
++  nh {{schema:0 sum:5 count:4 buckets:[1 2 1]}}x10
++`)
++	t.Cleanup(func() { store.Close() })
++	ts := time.Unix(100, 0)
++	q := &statsQueryable{SampleAndChunkQueryable: store, stats: storage.CostSamplingStats{AveragePointCost: 1}}
++	_, _, err := promql.EstimateCost(t.Context(), q, estimateTestParser, `histogram_count(rate(nh[1m]))`, ts, ts, 0, 5*time.Minute, time.Minute, 10*time.Second)
++	require.NoError(t, err)
++	require.Len(t, q.calls, 1)
++	require.True(t, q.calls[0].skipHistogramBuckets)
++}
++
++func TestEstimateCostCostStatsQueryableFallbac
+```
+
+**File**: `storage/interface.go` (modified, +22/-0)
+```diff
+@@ -176,6 +176,28 @@ type CostSamplingQueryable interface {
+ 	CostSamplingQueryable() (SampleAndChunkQueryable, bool)
+ }
+ 
++// CostSamplingStats holds measurements from bounded storage sampling.
++// They do not imply that any complete series was sampled.
++type CostSamplingStats struct {
++	// IntervalMilliseconds is the measured average interval between samples.
++	// Zero keeps the configured scrape interval.
++	IntervalMilliseconds float64
++	// AveragePointCost is the measured average cost of a point, in the sample
++	// units of promql.CostEstimate.SamplesRead. Zero means nothing was measured,
++	// so both the configured scrape interval and float-sized points are used.
++	AveragePointCost float64
++}
++
++// CostStatsQueryable optionally returns sampling measurements computed by the
++// storage itself, e.g. by remote backends that cannot cheaply expose chunks.
++// It takes precedence over CostSamplingQueryable. It is only detected on the
++// queryable passed to the estimator: wrappers such as the fanout storage do not
++// forward it. Implementations must bound their own work. Unsupported selectors
++// return ErrCostSamplingUnsupported; other errors fail the estimate.
++type CostStatsQueryable interface {
++	SampleQueryCost(ctx context.Context, mint, maxt int64, skipHistogramBuckets bool, matchers ...*labels.Matcher) (CostSamplingStats, annotations.Annotations, error)
++}
++
+ // ChunkQuerier provides querying access over time series data of a fixed time range.
+ type ChunkQuerier interface {
+ 	LabelQuerier
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20673** (2026-12-02): web/api/v1, storage: add a cursor for search pagination by score (@tcp13equals2)
-- **PR #20670** (2026-12-02): ci: fix govulncheck-action version comment (@tcp13equals2)
-- **PR #20668** (2026-12-02): web/api/v1, docs: add the substring and substring_left fuzz_alg values (@tcp13equals2)
-- **PR #20665** (2026-12-01): docs: fix broken staleness links and heading grammar in querying/api.md (@AnshikaGupta1602)
-- **PR #20660** (closed): chore: bug-scrub-triage dry run report (@krajorama)
-- **PR #20658** (2026-12-02): discovery/file: add watches before reading files in refresh (@lazerg)
+- **PR #20696** (2026-12-03): ci: run the repo sync directly on the runner (@ultrotter)
+- **PR #20683** (2026-12-03): config: reject a zero remote write batch_send_deadline that makes shards spin (@superbrothers)
+- **PR #20681** (2026-12-03): chore(deps): update ossf/scorecard-action action to v2.6.0 (@renovate[bot])
+- **PR #20680** (2026-12-03): chore(deps): update actions/setup-go action to v7.1.0 (@renovate[bot])
+- **PR #20679** (closed): chore(deps): update quay.io/prometheus/golang-builder docker digest to c80c2e4 (@renovate[bot])
+- **PR #20677** (2026-12-03): Release 3.13.6 (@roidelapluie)
 
 ---
 
@@ -1878,31 +2634,31 @@ Signed-off-by: Andrew Hall <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: fix govulncheck-action version comment
+## X. Empirical Invariant Guard in tombstones.go
 
 **RULE**:
-When implementing operations in `.github/workflows/govulncheck.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tsdb/tombstones/tombstones.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `73ff1164`: ci: fix govulncheck-action version comment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a84ec3ba`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/govulncheck.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/tombstones/tombstones.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # v1.1.0
+	if len(b) < tombstonesHeaderSize+tombstonesCRCSize {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # master
+	if len(b) < tombstonesHeaderSize {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `73ff1164` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a84ec3ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

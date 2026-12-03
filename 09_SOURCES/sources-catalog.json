@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "44beb79e",
+    "sourceVersion": "2245f9c8",
     "license": "Apache-2.0",
-    "contentHash": "881d85ef54493e4890b15a553c09bb28edd10d35f4462f51f1dd76eb73d8b3f5",
-    "lastHarvestedAt": "2026-12-03T09:17:57.227Z",
+    "contentHash": "c106adfa0ab02ed1f76b811f138a283dc157a4602c49a27024d57ec23ef7a61b",
+    "lastHarvestedAt": "2026-12-03T19:07:51.308Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "2639a8e5",
+    "sourceVersion": "0881da7f",
     "license": "NOASSERTION",
-    "contentHash": "473aa8a30dfedd2759a8a12c4f64d872813a277ec22c96b2dd871f638f2cd4d7",
-    "lastHarvestedAt": "2026-12-01T12:43:29.217Z",
+    "contentHash": "5cdf039c58bb9de7f8a63c61296cf231e640a33bf4173a987b7e95c9fa47d586",
+    "lastHarvestedAt": "2026-12-03T19:07:41.175Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "498dbdd0",
+    "sourceVersion": "bc7bc294",
     "license": "Apache-2.0",
-    "contentHash": "a5c5c758fc1416fad209fc47ebcc1e021176cfc0caaa8350d360d63bd14e65e4",
-    "lastHarvestedAt": "2026-12-02T22:16:49.354Z",
+    "contentHash": "e1be61533c9d6ba0280bbe0ec7d5550b1d2ef3ba58f3f4a65fcc44dce9d20f6d",
+    "lastHarvestedAt": "2026-12-03T19:07:50.776Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "f4f7b0b9",
+    "sourceVersion": "c003f226",
     "license": "Apache-2.0",
-    "contentHash": "2091bd3b7e57561e50c86cb56842824ce0589a409db68eb0d5edfb338be77612",
-    "lastHarvestedAt": "2026-12-02T23:37:45.574Z",
+    "contentHash": "2670fa0980697dec0cce4004f97f79a6b4cc65ab05eb69b33630342d3bc2ce86",
+    "lastHarvestedAt": "2026-12-03T19:07:44.576Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -10615,8 +10615,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Fibo-2.0",
     "sourceVersion": "hf-comfy-org-fibo-2.0",
     "license": "Open-Source",
-    "contentHash": "ebc35e9e7afd3a7ffab6efdf721dc1e8af2f9fc1070577a464f110407f8b1d35",
-    "lastHarvestedAt": "2026-11-28T22:17:47.350Z",
+    "contentHash": "58a7ca0436d70eeb64c7921f795849ebc0acdb64b3ea014bf1c69f8ad300c83c",
+    "lastHarvestedAt": "2026-12-03T19:07:36.581Z",
     "learningId": "learn-huggingface-comfy-org-fibo-2-0"
   },
   "hf-ornith-ai-ornith-1.5-122b": {
