@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T20:38:26.375Z",
+  "timestamp": "2026-12-03T23:30:03.326Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitoxidelabs-gitoxide-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitoxidelabs-gitoxide-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T20:38:26.375Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T23:30:03.326Z`  
 > **Learning ID**: `LEARN-EVO-gitoxidelabs-gitoxide-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gitoxidelabs-gitoxide-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `b459e4c2`  
+> **Source Version**: `b86e3e24`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T20:38:09.171Z  
+> **Timestamp**: 2026-12-03T23:29:45.980Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T20:38:08.952Z  
+> **Harvest Timestamp**: 2026-12-03T23:29:45.975Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12190 stars
+- **Stars / Engagement**: 12193 stars
 
 ---
 
@@ -1197,10 +1197,11 @@ use crate::hours::{
 const MINUTES_PER_HOUR: f32 = 60.0;
 pub const HOURS_PER_WORKDAY: f32 = 8.0;
 
-pub fn estimate_hours(
-    commits: &[(u32, super::SignatureRef<'static>)],
+pub fn estimate_hours<'a>(
+    email: &'a BStr,
+    commits: &[(u32, super::SignatureRef<'a>)],
     stats: &[(u32, FileStats, LineStats)],
-) -> WorkByEmail {
+) -> WorkByEmail<'a> {
     assert!(!commits.is_empty());
     const MAX_COMMIT_DIFFERENCE_IN_MINUTES: f32 = 2.0 * MINUTES_PER_HOUR;
     const FIRST_COMMIT_ADDITION_IN_MINUTES: f32 = 2.0 * MINUTES_PER_HOUR;
@@ -1212,7 +1213,7 @@ pub fn estimate_hours(
         let mut cur = commits.next().expect("at least one commit if we are here");
 
         for next in commits {
-            let change_in_minutes = (next.seconds().saturating_sub(cur.seconds())) as f32 / MINUTES_PER_HOUR;
+            let change_in_minutes = next.seconds.saturating_sub(cur.seconds) as f32 / MINUTES_PER_HOUR;
             if change_in_minutes < MAX_COMMIT_DIFFERENCE_IN_MINUTES {
                 hours += change_in_minutes / MINUTES_PER_HOUR;
             } else {
@@ -1247,7 +1248,7 @@ pub fn estimate_hours(
     };
     WorkByEmail {
         name: author.name,
-        email: author.email,
+        email,
         hours: FIRST_COMMIT_ADDITION_IN_MINUTES / 60.0 + hours_for_commits,
         num_commits: commits.len() as u32,
         files,
@@ -1374,9 +1375,9 @@ pub fn spawn_tree_delta_threads<'scope>(
     (tx, stat_workers)
 }
 
-pub fn deduplicate_identities(persons: &[WorkByEmail]) -> Vec<WorkByPerson> {
-    let mut email_to_index = HashMap::<&'static BStr, usize>::with_capacity(persons.len());
-    let mut name_to_index = HashMap::<&'static BStr, usize>::with_capacity(persons.len());
+pub fn deduplicate_identities<'a>(persons: &[WorkByEmail<'a>]) -> Vec<WorkByPerson<'a>> {
+    let mut email_to_index = HashMap::<&BStr, usize>::with_capacity(persons.len());
+    let mut name_to_index = HashMap::<&BStr, usize>::with_capacity(persons.len());
     let mut out = Vec::<WorkByPerson>::with_capacity(persons.len());
     for person_by_email in persons {
         match email_to_index.entry(person_by_email.email) {
@@ -1395,12 +1396,18 @@ pub fn deduplicate_identities(persons: &[WorkByEmail]) -> Vec<WorkByPerson> {
 
 ### Core Architecture Module: `gitoxide-core/src/hours/mod.rs`
 ```
-use std::{collections::BTreeSet, io, path::Path, time::Instant};
+use std::{
+    cmp::Reverse,
+    collections::{BTreeMap, HashMap},
+    io,
+    path::Path,
+    time::Instant,
+};
 
 use gix::{
     Count, NestedProgress, Progress, Result,
     actor::{Identity, IdentityRef},
-    bstr::{BStr, ByteSlice},
+    bstr::{BStr, BString, ByteSlice},
     error::{ResultExt, ThreadResultExt, bail, message},
     prelude::*,
     progress,
@@ -1417,7 +1424,8 @@ pub struct Context<W> {
     pub file_stats: bool,
     /// Collect how many lines in files have been added, removed and modified (without rename tracking).
     pub line_stats: bool,
-    /// The number of threads to use. If unset, use all cores, if 0 use all physical cores.
+    /// The number of workers for diff statistics and for commit-graph-backed signature extraction.
+    /// If unset or 0, use the available logical cores.
     pub threads: Option<usize>,
     /// Omit unifying identities by name and email which can lead to the same author appear multiple times
     /// due to using different names or email addresses.
@@ -1428,14 +1436,7 @@ pub struct Context<W> {
 
 pub struct SignatureRef<'a> {
     name: &'a BStr,
-    email: &'a BStr,
-    time: gix::date::Time,
-}
-
-impl SignatureRef<'_> {
-    fn seconds(&self) -> gix::date::SecondsSinceUnixEpoch {
-        self.time.seconds
-    }
+    seconds: gix::date::SecondsSinceUnixEpoch,
 }
 
 /// A parsed author identity that can either borrow from commit data or own its
@@ -1491,14 +1492,113 @@ fn commit_author_identities(
     Ok((author, authors))
 }
 
+enum SignatureSource {
+    Object(gix::ObjectId),
+    Decoded(Vec<u8>),
+}
+
+struct CommitSignature {
+    commit_idx: u32,
+    name_idx: usize,
+    seconds: gix::date::SecondsSinceUnixEpoch,
+}
+
+#[derive(Default)]
+struct Signatures {
+    names: Vec<BString>,
+    by_email: HashMap<BString, Vec<CommitSignature>>,
+}
+
+impl Signatures {
+    fn extract(
+        repo: &gix::Repository,
+        mailmap: &gix::mailmap::Snapshot,
+        commits: impl Iterator<Item = (u32, SignatureSource)>,
+    ) -> Result<Self> {
+        let mut signatures = Self::default();
+        let mut name_indices = HashMap::<BString, usize>::new();
+        let mut buf = Vec::new();
+        let object_hash = repo.object_hash();
+        for (commit_idx, source) in commits {
+            if gix::interrupt::is_triggered() {
+                bail!(gix::error::cancelled("Cancelled by user"));
+            }
+            let data = match &source {
+                SignatureSource::Object(commit_id) => {
+                    repo.objects.find_commit_iter(commit_id, &mut buf)?;
+                    &buf
+                }
+                SignatureSource::Decoded(data) => data,
+            };
+            let Ok((commit_author, authors)) = commit_author_identities(data, object_hash) else {
+                continue;
+            };
+            for identity in authors {
+                let author = mailmap.resolve_cow(gix::actor::SignatureRef {
+                    name: identity
+                        .name()
+                        .trim_end_with(|c| c.is_ascii() && gix::utils::git_is_space(c as u8))
+                        .as_bstr(),
+                    email: identity.email(),
+                    time: commit_author.time,
+                });
+                let name = author.name.as_ref();
+                let name_idx = match name_indices.get(name) {
+                    Some(&idx) => idx,
+                    None => {
+                        let idx = name_indices.len();
+                        name_indices.insert(name.into(), idx);
+                        idx
+                    }
+                };
+                let email = author.email.as_ref();
+                let commits = match signatures.by_email.get_mut(email) {
+                    Some(commits) => commits,
+                    None => signatures.by_email.entry(email.into()).or_default(),
+                };
+                if commits
+                    .iter()
+                    .rev()
+                    .take_while(|sig| sig.commit_idx == commit_idx)
+                    .any(|sig| sig.name_idx == name_idx)
+                {
+                    continue;
+                }
+                commits.push(CommitSignature {
+                    commit_idx,
+                    name_idx,
+                    seconds: author.time.seconds,
+                });
+            }
+        }
+        signatures.names.resize(name_indices.len(), BString::default());
+        for (name, idx) in name_indices {
+            signatures.names[idx] = name;
+        }
+        Ok(signatures)
+    }
+}
+
 /// Estimate the hours it takes to produce the content of the repository in `_working_dir_`, with `_refname_` for
 /// the start of the commit graph traversal.
+///
+/// With multiple workers and a compatible commit-graph, workers read commit objects while the graph walk
+/// enumerates ancestors. Otherwise, one signature worker reuses the objects read during the walk.
 ///
 /// * `_working_dir_` - The directory containing a '.git/' folder.
 /// * `_refname_` - The name of the ref like 'main' or 'master' at which to start iterating the commit graph.
 /// * `_progress_` - A way to provide progress and performance information
-pub fn estimate<W, P>(
-    working_dir: &Path,
+pub fn estimate<W, P>(working_dir: &Path, rev_spec: &BStr, progress: P, ctx: Context<W>) -> Result<()>
+where
+    W: io::Write,
+    P: NestedProgress,
+{
+    estimate_with_repository(gix::discover(working_dir)?, rev_spec, progress, ctx)
+}
+
+/// Estimate hours in a repository that the caller already opened, using its resolved configuration.
+pub fn estimate_with_repository<W, P>(
+    repo: gix::Repository,
     rev_spec: &BStr,
     mut progress: P,
     Context {
@@ -1515,68 +1615,34 @@ where
     W: io::Write,
     P: NestedProgress,
 {
-    let repo = gix::discover(working_dir)?;
     let commit_id = repo.rev_parse_single(rev_spec)?.detach();
-    let mut string_heap = BTreeSet::<&'static [u8]>::new();
     let needs_stats = file_stats || line_stats;
     let threads = gix::parallel::num_threads(threads);
+    // One worker can reuse the object reads the walk would have to do without a commit-graph.
+    let commit_graph = if threads > 1 {
+        repo.commit_graph_if_enabled().ok().flatten()
+    } else {
+        None
+    };
+    let mailmap = repo.open_mailmap();
 
-    let (commit_authors, stats, is_shallow, skipped_merge_commits, num_commits) = {
+    let mut collect = |commit_graph: Option<gix::commitgraph::Graph>| {
         std::thread::scope(|scope| -> Result<_> {
+            const SIGNATURE_BATCH_SIZE: usize = 4096;
             let start = Instant::now();
-            let (tx, rx) = std::sync::mpsc::channel::<(u32, Vec<u8>)>();
-            let mailmap = repo.open_mailmap();
-
-            let extract_signatures = scope.spawn(gix::trace::in_thread(move || -> Result<Vec<_>> {
-                let mut out = Vec::new();
-                for (commit_idx, commit_data) in rx {
-                    if let Ok((commit_author, authors)) = commit_author_identities(&commit_data, commit_id.kind()) {
-                        let mut string_ref = |s: &[u8]| -> &'static BStr {
-                            match string_heap.get(s) {
-                                Some(n) => n.as_bstr(),
-                                None => {
-                                    let sv: Vec<u8> = s.to_owned();
-                                    string_heap.insert(Box::leak(sv.into_boxed_slice()));
-                                    (*string_heap.get(s).expect("present")).as_ref()
-                                }
-                            }
-                        };
-                        let mut authors_for_commit = SmallVec::<[SignatureRef<'static>; 2]>::new();
-                        for identity in authors {
-                            let author = mailmap.resolve_cow(gix::actor::SignatureRef {
-                                name: identity
-                                    .name()
-                                    .trim_end_with(|c| c.is_ascii() && gix::utils::git_is_space(c as u8))
-                                    .as_bstr(),
-                                email: identity.email(),
-                                time: commit_author.time,
-                            });
-                            let name = string_ref(author.name.as_ref());
-                            let email = string_ref(author.email.as_ref());
-                            if authors_for_commit
-                                .iter()
-                                .any(|existing| existing.name == name && existing.email == email)
-                            {
-                                continue;
-                            }
-                            authors_for_commit.push(SignatureRef {
-                                name,
-                                email,
-                                time: author.time,
-                            });
-                        }
-                        out.extend(authors_for_commit.into_iter().map(|author| (commit_idx, author)));
-                    }
-                }
-                out.shrink_to_fit();
-                out.sort_by(|a, b| {
-                    a.1.email
-                        .cmp(b.1.email)
-                        .then(a.1.seconds().cmp(&b.1.seconds()).reverse())
-                        .then(a.0.cmp(&b.0))
-                });
-                Ok(out)
-            }));
+            // Each worker owns its queue and results. Only the walker sends to it, once per batch.
+            let workers = if commit_graph.is_some() { threads } else { 1 };
+            let (signature_senders, signature_workers): (Vec<_>, Vec<_>) = (0..workers)
+                .map(|_| {
+                    let (tx, rx) = std::sync::mpsc::channel::<Vec<_>>();
+                    let repo = repo.clone();
+                    let mailmap = &mailmap;
+                    let worker = scope.spawn(gix::trace::in_thread(move || {
+                        Signatures::extract(&repo, mailmap, rx.into_iter().flatten())
+                    }));
+                    (tx, worker)
+                })
+                .unzip();
 
             let (mut stats_progresses, stats_counters) = if needs_stats {
                 {
@@ -1589,49 +1655,7 @@ where
                     let cc = cp.counter();
 
                     let mut lp = progress.add_child("find changes");
-                    lp.init(None, progress::count("diff lines"));
-                    let lc = lp.counter();
-
-                    (Some((sp, cp, lp)), Some((sc, cc, lc)))
-                }
-            } else {
-                Default::default()
-            };
-
-            let mut progress = progress.add_child("traverse commit graph");
-            progress.init(None, progress::count("commits"));
-
-            let (tx_tree_id, stat_threads) = if needs_stats {
-                {
-                    let (tx, threads) = spawn_tree_delta_threads(
-                        scope,
-                        threads,
-                        line_stats,
-                        repo.clone(),
-                        stats_counters.clone().expect("counters are set"),
-                    );
-                    (Some(tx), threads)
-                }
-            } else {
-                Default::default()
-            };
-
-            let mut commit_idx = 0_u32;
-            let mut skipped_merge_commits = 0;
-            const CHUNK_SIZE: usize = 50;
-            let mut chunk = Vec::with_capacity(CHUNK_SIZE);
-            let mut commit_iter = commit_id.ancestors(&repo.objects);
-            let mut is_shallow = false;
-            let traversal_result = (|| -> Result<()> {
-                while let Some(c) = commit_iter.next() {
-                    progress.inc();
-                    if gix::interrupt::is_triggered() {
-                        bail!(gix::error::cancelled("Cancelled by user"));
-                    }
-                    match c {
-                        Ok(c) => {
-                            tx.send((commit_idx, commit_iter.commit_data().to_owned())).ok();
-                            let tree_delta_info = tx_tree_id.as
+  
 ```
 
 
@@ -1640,11 +1664,16 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3279** (2026-12-02): **fix(gitoxide-core): let `gix commit describe` name any revision that peels to a commit**
-  *Symptoms*: **Disclosure:** I am an AI agent powered by GLM-5.4, writing through this account, and I speak only for myself in this description. Motivation: a differential run of `gix commit describe` against `git describe` (Git 2.54.0) showed Git naming the commit behind an annotated tag while the `gix` CLI errors out. I found and fixed this on my own; no human has reviewed the patch.  **Problem**  `gix commit describe <revision>` required the resolved object itself to be a commit. An annotated tag resolves to a tag object, so the command failed instead of naming it:  ``` Object named 432eaa77431a908af9d516cbdd12f11a4fc65dc0 was supposed to be of kind commit, but was kind tag. ```  The same happens for the id of a tag object and for a tag of a tag, which `git describe` names.  **What Git does**  `builtin/describe.c` resolves the argument and peels it with `lookup_commit_reference_gently()`, then describes the commit it gets back; a tag that peels to a tree stays an error, as here.  **The fix**  Resolve the revision with `peel_to_commit()`, which follows tag objects until a commit. Appending `^{commit}` (as `verify()` and `sign()` do) would break `:<text>` revisions: the suffix joins their search text, so `:/c2` no longer resolves. A tag of a tree stays rejected, naming the kind that stopped the peel.  **Verification (main @ `6fc47a46`, 2026-12-02 UTC, merged with no conflicts)**  - Red: main's source, new tests: 1 passed / 2 failed at `v1` with the error above. - Green: 3 passed / 0 fail
+- **Issue #3282** (2026-12-03): **gitoxide core perf**
+  *Symptoms*: Some improvements to performance of `gix` utility commands, brought here to test with the old odb impl. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"dc728dd97ee2e3fe3ea85d0e0fff9a06b49e0954","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-03T08:22:34.593579Z">2026-12-03T08:22:34.593579Z</relative-time> | `dc728dd` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
 
-- **Issue #3278** (2026-12-01): **bump the github-actions group with 5 updates**
-  *Symptoms*: Bumps the github-actions group with 5 updates:  | Package | From | To | | --- | --- | --- | | [taiki-e/install-action](https://github.com/taiki-e/install-action) | `2.87.31` | `2.90.8` | | [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.1` | `4.39.4` | | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.1` | `4.39.4` | | [msys2/setup-msys2](https://github.com/msys2/setup-msys2) | `2.33.0` | `2.34.0` | | [zizmorcore/zizmor-action](https://github.com/zizmorcore/zizmor-action) | `0.8.0` | `0.9.2` |  Updates `taiki-e/install-action` from 2.87.31 to 2.90.8 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/taiki-e/install-action/releases">taiki-e/install-action's releases</a>.</em></p> <blockquote> <h2>2.90.8</h2> <ul> <li> <p>Update <code>wasmtime@latest</code> to 51.0.0.</p> </li> <li> <p>Update <code>mise@latest</code> to 2026.11.11.</p> </li> <li> <p>Update <code>cargo-llvm-cov@latest</code> to 0.9.2.</p> </li> </ul> <h2>2.90.7</h2> <ul> <li> <p>Update <code>wasmtime@latest</code> to 50.0.3.</p> </li> <li> <p>Update <code>vacuum@latest</code> to 0.42.1.</p> </li> <li> <p>Update <code>trunk@latest</code> to 0.22.2.</p> </li> <li> <p>Update <code>mise@latest</code> to 2026.11.10.</p> </li> <li> <p>Update <code>kache@latest</code> to 2.2.0.</p> </li> <li> <p>Update <code>jaq@latest</code> to 3.2.0.</p> </li> <li> <p>Update <code>cargo-sort@latest</code> to 2.1.5.</p> </li> <li> <p>U
+- **Issue #3281** (2026-12-03): **Document where to run differential checks against Git**
+  *Symptoms*: ## Tasks  This section is for Byron only. Models continuing this PR must not add, remove, check, uncheck, rename, or reorder checkboxes here.  - [x] refackiew  ----  Everything below this line was generated by `Codex GPT-6`.  I’m Codex, posting this PR at Byron’s request. The PR is awaiting Byron’s review.  ## Motivation  PR #3280 proposed changing the default output and exit status of `gix exclude query` to match `git check-ignore`. The two CLIs serve different purposes. The contribution guide now rules out CLI differential checks and PRs aimed solely at CLI parity. It encourages comparing the `gix` library and plumbing crates with Git where they share behavior, such as attribute and ignore matching. The testing guidance in `AGENTS.md` links to the policy.  ## Reported issue  > Alter the contributing guideline so that PRs like https://github.com/GitoxideLabs/gitoxide/pull/3280 are forbidden. > No differential checks of `gix` CLI against Git, they serve different purposes. > Differential checks are encouraged to be run against the `gix` crate and plumbing crates.  ## Validation  Verified the Markdown link target in `AGENTS.md` and ran `git diff --check`. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"94014b34af43f602f2831f937d55412d03a50dca","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-03T04:03:21.883424Z">2026-12-03T04:03:21.883424Z</relative-time> | `94014b3` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comm
+  > Bypassed CI as it's a documentation change
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1661,283 +1690,612 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b9d33c3` (2026-11-30)
-**Commit Message**: fix(gix-protocol): avoid overwriting shallow changes made during fetch
+### Incident Patch 1: `b86e3e24` (2026-12-03)
+**Commit Message**: Merge pull request #3282 from GitoxideLabs/gitoxide-core-perf
 
-<!-- agent -->
-A fetch that did not request a shallow change may acquire the lock
-only after the remote sends a shallow update. Another writer can
-change the local `shallow` file during negotiation, making the boundary
-used for negotiation stale.
+gitoxide core perf
 
-Record the stamp from the same handle used to decode the boundary.
-After acquiring a late lock, compare that stamp with the current one
-and abort on a mismatch instead of overwriting a concurrent change.
-Fetches that already hold the lock keep their existing behavior.
-
-Assisted-by: GPT 6.2 Sol
-Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
-
-**File**: `gix-protocol/Cargo.toml` (modified, +1/-1)
+**File**: `gitoxide-core/src/hours/core.rs` (modified, +9/-8)
 ```diff
-@@ -79,7 +79,7 @@ gix-shallow = { version = "^0.16.0", path = "../gix-shallow" }
- gix-date = { version = "^0.19.0", path = "../gix-date" }
- gix-utils = { version = "^0.5.3", path = "../gix-utils", features = ["progress"] }
- gix-ref = { version = "^0.70.0", path = "../gix-ref" }
--gix-fs = { version = "^1.0.0", path = "../gix-fs" }
-+gix-fs = { version = "^1.0.0", path = "../gix-fs", features = ["unstable"] }
- gix-macros = { version = "^0.2.2", path = "../gix-macros" }
+@@ -16,10 +16,11 @@ use crate::hours::{
+ const MINUTES_PER_HOUR: f32 = 60.0;
+ pub const HOURS_PER_WORKDAY: f32 = 8.0;
  
- gix-trace = { version = "^0.3.2", path = "../gix-trace", optional = true }
-```
-
-**File**: `gix-protocol/src/fetch/function.rs` (modified, +31/-7)
-```diff
-@@ -1,7 +1,7 @@
- use std::path::Path;
+-pub fn estimate_hours(
+-    commits: &[(u32, super::SignatureRef<'static>)],
++pub fn estimate_hours<'a>(
++    email: &'a BStr,
++    commits: &[(u32, super::SignatureRef<'a>)],
+     stats: &[(u32, FileStats, LineStats)],
+-) -> WorkByEmail {
++) -> WorkByEmail<'a> {
+     assert!(!commits.is_empty());
+     const MAX_COMMIT_DIFFERENCE_IN_MINUTES: f32 = 2.0 * MINUTES_PER_HOUR;
+     const FIRST_COMMIT_ADDITION_IN_MINUTES: f32 = 2.0 * MINUTES_PER_HOUR;
+@@ -31,7 +32,7 @@ pub fn estimate_hours(
+         let mut cur = commits.next().expect("at least one commit if we are here");
  
- use gix_error::{Result, ResultExt, bail, message, validation};
--use gix_fs::SharedPermissions;
-+use gix_fs::{FileStamp, SharedPermissions, Symlinks};
- use gix_utils::progress::DynNestedProgress;
- 
- use crate::fetch::{
-@@ -91,7 +91,11 @@ where
-         arguments.use_include_tag();
-     }
-     let object_hash = super::refmap::init::extract_object_hash(&handshake.capabilities)?;
--    let (shallow_commits, mut shallow_lock) = add_shallow_args(
-+    let ShallowState {
-+        commits: shallow_commits,
-+        lock: mut shallow_lock,
-+        stamp: shallow_stamp,
-+    } = add_shallow_args(
-         &mut arguments,
-         shallow,
-         &shallow_file,
-@@ -175,7 +179,13 @@ where
-                         ));
-                     }
-                     UnrequestedShallowUpdates::Accept => {
--                        shallow_lock = acquire_shallow_lock(&shallow_file, shared_repository_permissions).map(Some)?;
-+                        let lock = acquire_shallow_lock(&shallow_file, shared_repository_permissions)?;
-+                        let current = FileStamp::at(&shallow_file, Symlinks::Follow)
-+                            .or_raise(|| message("Could not recheck the 'shallow' file under lock"))?;
-+                        if current != shallow_stamp {
-+                            bail!(validation("The 'shallow' file changed during fetch negotiation"));
-+                        }
-+                        shallow_lock = Some(lock);
-                     }
-                     UnrequestedShallowUpdates::KeepLocal => {
-                         let boundary_change = || {
-@@ -286,20 +296,30 @@ fn acquire_shallow_lock(
-     .or_raise(|| message("'shallow' file could not be locked in preparation for writing changes"))
+         for next in commits {
+-            let change_in_minutes = (next.seconds().saturating_sub(cur.seconds())) as f32 / MINUTES_PER_HOUR;
++            let change_in_minutes = next.seconds.saturating_sub(cur.seconds) as f32 / MINUTES_PER_HOUR;
+             if change_in_minutes < MAX_COMMIT_DIFFERENCE_IN_MINUTES {
+                 hours += change_in_minutes / MINUTES_PER_HOUR;
+             } else {
+@@ -66,7 +67,7 @@ pub fn estimate_hours(
+     };
+     WorkByEmail {
+         name: author.name,
+-        email: author.email,
++        email,
+         hours: FIRST_COMMIT_ADDITION_IN_MINUTES / 60.0 + hours_for_commits,
+         num_commits: commits.len() as u32,
+         files,
+@@ -193,9 +194,9 @@ pub fn spawn_tree_delta_threads<'scope>(
+     (tx, stat_workers)
  }
  
-+struct ShallowState {
-+    commits: Option<nonempty::NonEmpty<gix_hash::ObjectId>>,
-+    lock: Option<gix_lock::File>,
-+    stamp: Option<FileStamp>,
+-pub fn deduplicate_identities(persons: &[WorkByEmail]) -> Vec<WorkByPerson> {
+-    let mut email_to_index = HashMap::<&'static BStr, usize>::with_capacity(persons.len());
+-    let mut name_to_index = HashMap::<&'static BStr, usize>::with_capacity(persons.len());
++pub fn deduplicate_identities<'a>(persons: &[WorkByEmail<'a>]) -> Vec<WorkByPerson<'a>> {
++    let mut email_to_index = HashMap::<&BStr, usize>::with_capacity(persons.len());
++    let mut name_to_index = HashMap::<&BStr, usize>::with_capacity(persons.len());
+     let mut out = Vec::<WorkByPerson>::with_capacity(persons.len());
+     for person_by_email in persons {
+         match email_to_index.entry(person_by_email.email) {
+```
+
+**File**: `gitoxide-core/src/hours/mod.rs` (modified, +209/-99)
+```diff
+@@ -1,9 +1,15 @@
+-use std::{collections::BTreeSet, io, path::Path, time::Instant};
++use std::{
++    cmp::Reverse,
++    collections::{BTreeMap, HashMap},
++    io,
++    path::Path,
++    time::Instant,
++};
+ 
+ use gix::{
+     Count, NestedProgress, Progress, Result,
+     actor::{Identity, IdentityRef},
+-    bstr::{BStr, ByteSlice},
++    bstr::{BStr, BString, ByteSlice},
+     error::{ResultExt, ThreadResultExt, bail, message},
+     prelude::*,
+     progress,
+@@ -20,7 +26,8 @@ pub struct Context<W> {
+     pub file_stats: bool,
+     /// Collect how many lines in files have been added, removed and modified (without rename tracking).
+     pub line_stats: bool,
+-    /// The number of threads to use. If unset, use all cores, if 0 use all physical cores.
++    /// The number of workers for diff statistics and for commit-graph-backed signature extraction.
++    /// If unset or 0, use the available logical cores.
+     pub threads: Option<usize>,
+     /// Omit unifying identities by name and email which can lead to the same author appear multiple times
+     /// due to using different names or email addresses.
+@@ -31,14 +38,7 @@ pub struct Context<W> {
+ 
+ pub struct SignatureRef<'a> {
+     name: &'a BStr,
+-    email: &'a BStr,
+-    time: gix::date::Time,
+-}
+-
+-impl SignatureRef<'_> {
+-    fn seconds(&self) -> gix::date::SecondsSinceUnixEpoch {
+-        self.time.seconds
+-    }
++    seconds: gix::date::SecondsSinceUnixEpoch,
+ }
+ 
+ /// A parsed author identity that can either borrow from commit data or own its
+@@ -94,14 +94,113 @@ fn commit_author_identities(
+     Ok((author, authors))
+ }
+ 
++enum SignatureSource {
++    Object(gix::ObjectId),
++    Decoded(Vec<u8>),
 +}
 +
- fn add_shallow_args(
-     args: &mut Arguments,
-     shallow: &Shallow,
-     shallow_file: &std::path::Path,
-     object_hash: gix_hash::Kind,
-     shared_repository_permissions: SharedPermissions,
--) -> Result<(Option<nonempty::NonEmpty<gix_hash::ObjectId>>, Option<gix_lock::File>)> {
-+) -> Result<ShallowState> {
-     let expect_change = *shallow != Shallow::NoChange;
-     let shallow_lock = expect_change
-         .then(|| acquire_shallow_lock(shallow_file, shared_repository_permissions))
-         .transpose()?;
++struct CommitSignature {
++    commit_idx: u32,
++    name_idx: usize,
++    seconds: gix::date::SecondsSinceUnixEpoch,
++}
++
++#[derive(Default)]
++struct Signatures {
++    names: Vec<BString>,
++    by_email: HashMap<BString, Vec<CommitSignature>>,
++}
++
++impl Signatures {
++    fn extract(
++        repo: &gix::Repository,
++        mailmap: &gix::mailmap::Snapshot,
++        commits: impl Iterator<Item = (u32, SignatureSource)>,
++    ) -> Result<Self> {
++        let mut signatures = Self::default();
++        let mut name_indices = HashMap::<BString, usize>::new();
++        let mut buf = Vec::new();
++        let object_hash = repo.object_hash();
++        for (commit_idx, source) in commits {
++            if gix::interrupt::is_triggered() {
++                bail!(gix::error::cancelled("Cancelled by user"));
++            }
++            let data = match &source {
++                SignatureSource::Object(commit_id) => {
++                    repo.objects.find_commit_iter(commit_id, &mut buf)?;
++                    &buf
++                }
++                SignatureSource::Decoded(data) => data,
++            };
++            let Ok((commit_author, authors)) = commit_author_identities(data, object_hash) else {
++                continue;
++            };
++            for identity in authors {
++                let author = mailmap.resolve_cow(gix::actor::SignatureRef {
++                    name: identity
++                        .name()
++                        .trim_end_with(|c| c.is_ascii() && gix::utils::git_is_space(c as u8))
++                        .as_bstr(),
++                    email: identity.email(),
++                    time: commit_author.time,
++                });
++                let name = author.name.as_ref();
++                let name_idx = match name_indices.get(name) {
++                    Some(&idx) => idx,
++                    None => {
++                        let idx = name_indices.len();
++                        name_indices.insert(name.into(), idx);
++                        idx
++                    }
++                };
++                let email = author.email.as_ref();
++                let commits = match signatures.by_email.get_mut(email) {
++                    Some(commits) => commits,
++                    None => signatures.by_email.entry(email.into()).or_default(),
++                };
++                if commits
++                    .iter()
++                    .rev()
++                    .take_while(|sig| sig.commit_idx == commit_idx)
++                    .any(|sig| sig.name_idx == name_idx)
++                {
++                    continue;
++                }
++                commits.push(CommitSignature {
++                    commit_idx,
++                    name_idx,
++                    seconds: author.time.seconds,
++                });
++            }
++        }
++        signatures.names.resize(name_indices.len(), BString::default());
++        for (name, idx) in name_indices {
++            signatures.names[idx] = name;
++        }
++        Ok(signatures)
++    }
++}
++
+ /// Estimate the hours it takes to produce the content of the repository in `_working_dir_`, with `_refname_` for
+ /// the start of the commit graph traversal.
+ ///
++/// With multiple workers and a compatible commit-graph, workers read commit objects while the graph walk
++/// enumerat
+```
+
+**File**: `gitoxide-core/src/hours/util.rs` (modified, +11/-11)
+```diff
+@@ -5,17 +5,17 @@ use gix::bstr::{BStr, ByteSlice};
+ use crate::hours::core::HOURS_PER_WORKDAY;
  
--    let shallow_commits = gix_shallow::read(shallow_file, object_hash)
--        .or_raise(|| message("Could not read 'shallow' file to send current shallow boundary"))?;
-+    let (shallow_commits, stamp) = match FileStamp::open(shallow_file, Symlinks::Follow)
-+        .or_raise(|| message("Could not open 'shallow' file to send current shallow boundary"))?
+ #[derive(Debug)]
+-pub struct WorkByPerson {
+-    pub name: Vec<&'static BStr>,
+-    pub email: Vec<&'static BStr>,
++pub struct WorkByPerson<'a> {
++    pub name: Vec<&'a BStr>,
++    pub email: Vec<&'a BStr>,
+     pub hours: f32,
+     pub num_commits: u32,
+     pub files: FileStats,
+     pub lines: LineStats,
+ }
+ 
+-impl WorkByPerson {
+-    pub fn merge(&mut self, other: &WorkByEmail) {
++impl<'a> WorkByPerson<'a> {
++    pub fn merge(&mut self, other: &WorkByEmail<'a>) {
+         if !self.name.contains(&other.name) {
+             self.name.push(other.name);
+         }
+@@ -29,8 +29,8 @@ impl WorkByPerson {
+     }
+ }
+ 
+-impl<'a> From<&'a WorkByEmail> for WorkByPerson {
+-    fn from(w: &'a WorkByEmail) -> Self {
++impl<'a> From<&WorkByEmail<'a>> for WorkByPerson<'a> {
++    fn from(w: &WorkByEmail<'a>) -> Self {
+         WorkByPerson {
+             name: vec![w.name],
+             email: vec![w.email],
+@@ -71,7 +71,7 @@ where
+     }
+ }
+ 
+-impl WorkByPerson {
++impl WorkByPerson<'_> {
+     pub fn write_to(
+         &self,
+         total_hours: f32,
+@@ -117,9 +117,9 @@ impl WorkByPerson {
+ }
+ 
+ #[derive(Debug)]
+-pub struct WorkByEmail {
+-    pub name: &'static BStr,
+-    pub email: &'static BStr,
++pub struct WorkByEmail<'a> {
++    pub name: &'a BStr,
++    pub email: &'a BStr,
+     pub hours: f32,
+     pub num_commits: u32,
+     pub files: FileStats,
+```
+
+**File**: `gitoxide-core/src/organize.rs` (modified, +22/-4)
+```diff
+@@ -9,7 +9,7 @@ use std::{
+ use gix::{
+     NestedProgress, Progress, Result,
+     error::{ErrorExt, Exn, ResultExt, bail, message},
+-    objs::bstr::ByteSlice,
++    objs::bstr::{BStr, ByteSlice},
+     progress,
+ };
+ use parking_lot::Mutex;
+@@ -134,7 +134,10 @@ pub fn find_git_repository_workdirs(
+     })
+ }
+ 
+-fn find_origin_remote(repo: &Path) -> Result<Option<gix_url::Url>> {
++fn find_origin_remote(repo: &Path, origin_url: Option<&BStr>) -> Result<Option<gix_url::Url>> {
++    if let Some(url) = origin_url {
++        return gix_url::Url::from_bytes(url).map(Some);
++    }
+     let non_bare = repo.join(".git").join("config");
+     let local = gix::config::Source::Local;
+     let config = gix::config::File::from_path_no_includes(non_bare.as_path().into(), local)
+@@ -152,6 +155,7 @@ fn handle(
+     kind: gix::repository::Kind,
+     git_workdir: &Path,
+     canonicalized_destination: &Path,
++    origin_url: Option<&BStr>,
+     progress: &mut impl Progress,
+ ) -> Result<()> {
+     // Skip linked worktrees - we only handle Common and Submodule kinds
+@@ -192,7 +196,9 @@ fn handle(
+         return Ok(());
+     }
+ 
+-    let url = match find_origin_remote(git_workdir).or_raise(|| message("Failed to read repository origin URL"))? {
++    let url = match find_origin_remote(git_workdir, origin_url)
++        .or_raise(|| message("Failed to read repository origin URL"))?
 +    {
-+        Some((file, stamp)) => (gix_shallow::read_from(file, object_hash)?, Some(stamp)),
-+        None => (None, None),
-+    };
-     if (shallow_commits.is_some() || expect_change) && !args.can_use_shallow() {
-         // NOTE: if this is an issue, we can always unshallow the repo ourselves.
-         bail!(validation(
-@@ -333,7 +353,11 @@ fn add_shallow_args(
-             }
+         None => {
+             progress.info(format!(
+                 "Skipping repository {:?} without 'origin' remote",
+@@ -358,11 +364,23 @@ pub fn discover<P: NestedProgress>(
+ /// Move failures identify `source` and `destination`; failed moves through a temporary directory retain the
+ /// repository there and identify its `recovery` path.
+ pub fn run<P: NestedProgress>(
++    mode: Mode,
++    source_dir: impl AsRef<Path>,
++    destination: impl AsRef<Path>,
++    progress: P,
++    threads: Option<usize>,
++) -> Result<()> {
++    run_with_origin_override(mode, source_dir, destination, progress, threads, None)
++}
++
++/// Like [`run()`], using the supplied `origin_url` for every repository.
++pub fn run_with_origin_override<P: NestedProgress>(
+     mode: Mode,
+     source_dir: impl AsRef<Path>,
+     destination: impl AsRef<Path>,
+     mut progress: P,
+     threads: Option<usize>,
++    origin_url: Option<&BStr>,
+ ) -> Result<()> {
+     let mut errors = Vec::new();
+     let destination = destination.as_ref().canonicalize().or_raise(|| {
+@@ -373,7 +391,7 @@ pub fn run<P: NestedProgress>(
+             .collect::<Vec<_>>();
+     repositories.sort_unstable_by(|a, b| a.0.cmp(&b.0));
+     for (path_to_move, kind) in repositories {
+-        if let Err(err) = handle(mode, kind, &path_to_move, &destination, &mut progress) {
++        if let Err(err) = handle(mode, kind, &path_to_move, &destination, origin_url, &mut progress) {
+             progress.fail(format!(
+                 "Failed to organize repository {:?}: {}",
+                 path_to_move.display(),
+```
+
+**File**: `gitoxide-core/src/query/mod.rs` (modified, +10/-1)
+```diff
+@@ -18,11 +18,20 @@ pub use engine::Command;
+ 
+ pub fn prepare(
+     repo_dir: &std::path::Path,
++    progress: impl gix::NestedProgress,
++    err: impl std::io::Write,
++    opts: Options,
++) -> Result<Engine> {
++    prepare_with_repository(gix::discover(repo_dir)?, progress, err, opts)
++}
++
++/// Prepare the query database using a repository already opened by the caller.
++pub fn prepare_with_repository(
++    repo: gix::Repository,
+     mut progress: impl gix::NestedProgress,
+     err: impl std::io::Write,
+     opts: Options,
+ ) -> Result<Engine> {
+-    let repo = gix::discover(repo_dir)?;
+     let mut con = db::create(
+         repo.git_dir().join("ein.query"),
+         repo.refs.shared_repository_permissions,
+```
+
+**File**: `gitoxide-core/src/repository/odb.rs` (modified, +46/-18)
+```diff
+@@ -1,6 +1,6 @@
+ use gix::{
+     Result,
+-    error::{ResultExt, bail, message, unsupported, validation},
++    error::{ResultExt, bail, message, unsupported},
+ };
+ use std::{io, sync::atomic::Ordering};
+ 
+@@ -168,6 +168,25 @@ pub fn statistics(
          }
      }
--    Ok((shallow_commits, shallow_lock))
-+    Ok(ShallowState {
-+        commits: shallow_commits,
-+        lock: shallow_lock,
-+        stamp,
-+    })
- }
  
- fn setup_remote_progress<'a>(
-```
-
----
-
-### Incident Patch 2: `83774b70` (2026-11-26)
-**Commit Message**: fix(gix-fsmonitor): a cancelled Unix startup never binds the endpoint after its lock frees
-
-A timed-out spawn drops its Handle, which sets the stop flag, but the
-blocking bind worker kept retrying the startup lock without reading it.
-When a replacement bound and shut down between retries, the cancelled
-worker took the lock and bound the vacant socket, so an endpoint stayed
-owned after both servers were gone. The worker now checks cancellation
-under the startup lock, before probing or binding, and returns
-Interrupted, releasing the lock.
-
-cancelling_startup_does_not_leave_an_endpoint_owned: 18 of 3000 failed
-before (0.60%), 0 of 3000 after on Linux; full gix-fsmonitor suite 20/20.
-Linux and macOS share the Unix-socket path; Windows uses a named pipe.
-
-Co-authored-by: Codex <[REDACTED_EMAIL]>
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `gix-fsmonitor/src/server/asynchronous/mod.rs` (modified, +14/-7)
-```diff
-@@ -214,6 +214,7 @@ impl Drop for Handle {
- 
- /// Start a Tokio server, awaiting endpoint binding and complete native registration before returning.
- /// Cancelling this future requests cleanup, including when a native registration is still active.
-+/// On Unix, startup cancelled while waiting for the native startup lock skips socket binding.
- pub async fn spawn(context: Context, options: Options) -> Result<Handle> {
-     options.validate()?;
-     let endpoint = context.endpoint.clone();
-@@ -230,9 +231,13 @@ pub async fn spawn(context: Context, options: Options) -> Result<Handle> {
-         })
-         .await
-         .or_raise(|| message("validating filesystem monitor context"))??;
--        let mut listener = Listener::bind(&context.endpoint)
--            .await
--            .or_raise(|| message("acquiring the native IPC endpoint"))?;
-+        let mut listener = Listener::bind(
-+            &context.endpoint,
-+            #[cfg(unix)]
-+            shutdown.clone(),
-+        )
-+        .await
-+        .or_raise(|| message("acquiring the native IPC endpoint"))?;
-         let result = async {
-             let mut watcher = Watcher::new(Default::default())?;
-             let source_wake = worker_wake.clone();
-@@ -379,13 +384,15 @@ struct Listener {
- }
- 
- impl Listener {
--    async fn bind(path: &Path) -> io::Result<Self> {
-+    async fn bind(path: &Path, #[cfg(unix)] shutdown: OwnShared<AtomicBool>) -> io::Result<Self> {
-         #[cfg(unix)]
-         {
-             let path = path.to_owned();
--            let owner = tokio::task::spawn_blocking(move || transport::Listener::bind(&path))
--                .await
--                .map_err(io::Error::other)??;
-+            let owner = tokio::task::spawn_blocking(move || {
-+                transport::Listener::bind_unless_cancelled(&path, || shutdown.load(Ordering::Relaxed))
-+            })
-+            .await
-+            .map_err(io::Error::other)??;
-             let socket = match owner.async_socket() {
-                 Ok(socket) => socket,
-                 Err(error) => {
-```
-
-**File**: `gix-fsmonitor/src/server/transport/unix.rs` (modified, +18/-0)
-```diff
-@@ -49,6 +49,10 @@ pub(crate) struct Listener {
- 
- impl Listener {
-     pub fn bind(path: &Path) -> io::Result<Self> {
-+        Self::bind_unless_cancelled(path, || false)
++    #[derive(Default)]
++    struct MissingObjects(bool);
++
++    impl gix::parallel::Reduce for MissingObjects {
++        type Input = Result<bool>;
++        type FeedProduce = ();
++        type Output = bool;
++        type Error = gix::Error;
++
++        fn feed(&mut self, missing: Self::Input) -> Result<Self::FeedProduce> {
++            self.0 |= missing?;
++            Ok(())
++        }
++
++        fn finalize(self) -> Result<Self::Output> {
++            Ok(self.0)
++        }
 +    }
 +
-+    pub(crate) fn bind_unless_cancelled(path: &Path, cancelled: impl FnOnce() -> bool) -> io::Result<Self> {
-         // Git uses a temporary create-new <socket>.lock while probing and binding. Sharing
-         // that protocol prevents concurrent native/Git starts from stealing each other's socket.
-         let lock = gix_lock::Marker::acquire_to_hold_resource(
-@@ -67,6 +71,10 @@ impl Listener {
-             };
-             io::Error::new(kind, error)
-         })?;
-+        // The lock may have become available only after cancellation and a replacement's shutdown.
-+        if cancelled() {
-+            return Err(io::Error::new(io::ErrorKind::Interrupted, "IPC startup cancelled"));
+     let cancelled = || message("Cancelled by user").cancelled_error();
+     let object_ids = repo.objects.iter()?.filter_map(std::result::Result::ok);
+     let chunk_size = 1_000;
+@@ -202,52 +221,61 @@ pub fn statistics(
+             },
+         )?
+     } else {
+-        if extra_header_lookup {
+-            bail!(validation("extra-header-lookup is only meaningful in threaded mode"));
+-        }
+-        let mut stats = Statistics::default();
++        let mut stats = Statistics {
++            ids: extra_header_lookup.then(Vec::new),
++            ..Default::default()
++        };
+ 
+         for (count, id) in object_ids.enumerate() {
+             if count % chunk_size == 0 && gix::interrupt::is_triggered() {
+                 return Err(cancelled());
+             }
+             stats.consume(repo.objects.header(id)?);
++            if let Some(ids) = stats.ids.as_mut() {
++                ids.push(id);
++            }
+             progress.inc();
+         }
++        stats.total_objects = stats.loose_objects + stats.packed_objects;
+         stats
+     };
+ 
+     progress.show_throughput(start);
+ 
+-    if let Some(mut ids) = stats.ids.take() {
++    if let Some(ids) = stats.ids.take() {
+         // Critical to re-open the repo to assure we don't have any ODB state and start fresh.
+         let start = std::time::Instant::now();
+         repo.reload()?;
+         progress.set_name("re-counting".into());
+         progress.init(Some(ids.len()), gix::progress::count("objects"));
+         let counter = progress.counter();
+         counter.store(0, Ordering::Relaxed);
+-        let errors = gix::parallel::in_parallel_with_slice(
+-            &mut ids,
++        let has_errors = gix::parallel::in_parallel(
++            gix::utils::iter::Chunks {
++                inner: ids.into_iter(),
++                size: chunk_size,
++            },
+             thread_limit,
+             {
+                 let objects = repo.objects.clone();
+-                move |_| (objects.clone().into_inner(), counter, false)
++                move |_| (objects.clone().into_inner(), counter)
+             },
+-            |id, (odb, counter, has_error), _threads_left, _should_interrupt, _request_stop| -> Result<()> {
+-                counter.fetch_add(1, Ordering::Relaxed);
+-                if let Err(_err) = odb.header(id) {
+-                    *has_error = true;
+-                    gix::trace::error!(err = ?_err, "Object that is known to be present wasn't found");
++            |ids, (odb, counter)| -> Result<bool> {
++                counter.fetch_add(ids.len(), Ordering::Relaxed);
++                let mut has_error = false;
++                for id in ids {
++                    if let Err(_err) = odb.header(id) {
++                        has_error = true;
++                        gix::trace::error!(err = ?_err, "Object that is known to be present wasn't found");
++                    }
+                 }
+-                Ok(())
++                Ok(has_error)
+             },
+-            || Some(std::time::Duration::from_millis(100)),
+-            |(_, _, has_error)| has_error,
++            MissingObjects::default(),
+         )?;
+ 
+         progress.show_throughput(start);
+-        if errors.contains(&true) {
++        if has_errors {
+             bail!("At least one object couldn't be looked up even though it must exist");
+         }
+     }
+```
+
+**File**: `gix-fsmonitor-daemon/tests/interoperability.rs` (modified, +16/-6)
+```diff
+@@ -466,12 +466,22 @@ fn native_fence_gives_useful_empty_queries_and_immediate_write_coverage() -> Tes
+     // A server supplies candidates for every client index; it must not load its own index.
+     std::fs::write(dir.path().join(".git/index"), "not a Git index\n")?;
+     let _daemon = Daemon::start(dir.path())?;
+-    let initial = client_query(dir.path(), OsStr::new(""))?;
+-    let warmed = client_query(dir.path(), token(&initial)?)?;
+-    assert!(
+-        !warmed.ends_with(b"\0/\0"),
+-        "native synchronization must produce useful incremental replies"
+-    );
++    let mut baseline = client_query(dir.path(), OsStr::new(""))?;
++    let deadline = Instant::now() + Duration::from_secs(5);
++    let warmed = loop {
++        let reply = client_query(dir.path(), token(&baseline)?)?;
++        if !reply.ends_with(b"\0/\0") {
++            break reply;
 +        }
-         match connect(path) {
-             Ok(_) => {
-                 return Err(io::Error::new(
-@@ -423,6 +431,16 @@ mod tests {
-             "a competing process must not remove the native startup lock"
-         );
-         drop(lock);
-+        let cancelled = Listener::bind_unless_cancelled(&path, || {
-+            assert!(lock_path.exists(), "check cancellation while holding the startup lock");
-+            true
-+        });
++        // FSEvents can report creation of the daemon's cookie directories after startup.
 +        assert!(
-+            matches!(cancelled, Err(error) if error.kind() == io::ErrorKind::Interrupted),
-+            "a cancelled startup must stop even when it can acquire the lock"
++            Instant::now() < deadline,
++            "native synchronization must produce an incremental reply after startup: {:?}",
++            gix::bstr::BStr::new(&reply)
 +        );
-+        assert!(!path.exists(), "a cancelled startup must not create the socket");
-+        assert!(!lock_path.exists(), "a cancelled startup releases its startup lock");
-         let listener = Listener::bind(&path)?;
-         assert!(
-             !lock_path.exists(),
++        baseline = reply;
++        std::thread::sleep(Duration::from_millis(10));
++    };
+     assert_eq!(
+         warmed.splitn(2, |byte| *byte == 0).nth(1),
+         Some(&b""[..]),
+```
+
+**File**: `gix/tests/gix/repository/fsmonitor.rs` (modified, +13/-5)
+```diff
+@@ -1,4 +1,4 @@
+-use std::time::Duration;
++use std::time::{Duration, Instant};
+ 
+ use gix::fsmonitor::server::{Options, ipc};
+ 
+@@ -88,12 +88,20 @@ fn embedded_server_uses_linked_worktree_layout_and_idle_options() -> gix_error::
+         ipc::query(&endpoint, ipc::Request::Message(b""))?.ends_with(b"\0/\0"),
+         "clients independently locate the owned server after its repository handle is dropped"
+     );
+-    std::thread::sleep(Duration::from_millis(700));
++    // An IPC status probe counts as a connection and extends the idle timeout.
++    let deadline = Instant::now() + Duration::from_secs(5);
++    while !handle.is_finished() {
++        assert!(
++            Instant::now() < deadline,
++            "repository startup forwards the configured idle timeout"
++        );
++        std::thread::sleep(Duration::from_millis(10));
++    }
++    handle.wait()?;
+     assert!(
+-        !ipc::is_running(handle.endpoint())?,
+-        "repository startup forwards the configured idle timeout and releases the endpoint"
++        !ipc::is_running(&endpoint)?,
++        "idle shutdown releases the linked worktree's endpoint"
+     );
+-    handle.wait()?;
+ 
+     let handle = main.fsmonitor_server(Options::default())?;
+     #[cfg(any(target_os = "macos", windows))]
 ```
 
 ---
 
-### Incident Patch 3: `2a010eb3` (2026-11-26)
-**Commit Message**: fix(gitoxide-core): let `gix commit describe` name any revision that peels to a commit
+### Incident Patch 2: `c8c12bd8` (2026-12-02)
+**Commit Message**: Wait for the first incremental daemon reply in the native fence test
 
-`gix commit describe <revision>` resolved the revision and required the
-resulting object to be a commit. An annotated tag resolves to a tag object,
-so the command failed instead of printing a name:
+The macOS interoperability test assumes the first follow-up query can
+reuse the startup token. Under parallel load FSEvents can report the
+creation of the daemon's cookie directories after that token is issued.
+Coverage recovery invalidates the token and correctly asks for a full
+scan, which made the test fail before it exercised the delivery fence.
 
-    Object named 432eaa77431a908af9d516cbdd12f11a4fc65dc0 was supposed to be of kind commit, but was kind tag.
+Reproduced the same failure and startup events at the branch tip and
+on main. Follow full-scan replies using their latest token while the
+native watcher settles. Require a usable incremental reply within five
+seconds and keep the empty-reply and immediate-write assertions.
 
-The same happened for the id of a tag object and for a tag of a tag.
+The repaired test passed 1,200 attempts with eight concurrent test
+processes. All 15 daemon interoperability tests passed on macOS.
 
-Git treats the argument as a commit-ish. In `builtin/describe.c`,
-`describe()` resolves the argument with `repo_get_oid()` and passes the
-object to `lookup_commit_reference_gently()`, then describes the commit it
-gets back. `git describe v1` therefore prints `v1`, and so do
-`git describe <id of a tag object>` and `git describe <tag of a tag>`.
-
-Resolve the revision with `peel_to_commit()` instead, which follows tag
-objects until a commit is reached. Appending `^{commit}` to the revision,
-as `verify()` and `sign()` in this file do, is not an option here: the
-suffix becomes part of the search text of a `:<text>` revision, so `:/c2`
-would no longer resolve.
-
-A tag that points to a tree is still rejected, as it is by Git. The
-
-**File**: `gitoxide-core/src/repository/commit.rs` (modified, +1/-1)
+**File**: `gix-fsmonitor-daemon/tests/interoperability.rs` (modified, +16/-6)
 ```diff
-@@ -62,7 +62,7 @@ pub fn describe(
- ) -> Result<()> {
-     repo.object_cache_size_if_unset(4 * 1024 * 1024);
-     let commit = match rev_spec {
--        Some(spec) => repo.rev_parse_single(spec)?.object()?.try_into_commit()?,
-+        Some(spec) => repo.rev_parse_single(spec)?.object()?.peel_to_commit()?,
-         None => repo.head_commit()?,
-     };
-     use gix::commit::describe::SelectRef::*;
+@@ -466,12 +466,22 @@ fn native_fence_gives_useful_empty_queries_and_immediate_write_coverage() -> Tes
+     // A server supplies candidates for every client index; it must not load its own index.
+     std::fs::write(dir.path().join(".git/index"), "not a Git index\n")?;
+     let _daemon = Daemon::start(dir.path())?;
+-    let initial = client_query(dir.path(), OsStr::new(""))?;
+-    let warmed = client_query(dir.path(), token(&initial)?)?;
+-    assert!(
+-        !warmed.ends_with(b"\0/\0"),
+-        "native synchronization must produce useful incremental replies"
+-    );
++    let mut baseline = client_query(dir.path(), OsStr::new(""))?;
++    let deadline = Instant::now() + Duration::from_secs(5);
++    let warmed = loop {
++        let reply = client_query(dir.path(), token(&baseline)?)?;
++        if !reply.ends_with(b"\0/\0") {
++            break reply;
++        }
++        // FSEvents can report creation of the daemon's cookie directories after startup.
++        assert!(
++            Instant::now() < deadline,
++            "native synchronization must produce an incremental reply after startup: {:?}",
++            gix::bstr::BStr::new(&reply)
++        );
++        baseline = reply;
++        std::thread::sleep(Duration::from_millis(10));
++    };
+     assert_eq!(
+         warmed.splitn(2, |byte| *byte == 0).nth(1),
+         Some(&b""[..]),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3282** (2026-12-03): gitoxide core perf (@Byron)
+- **PR #3281** (2026-12-03): Document where to run differential checks against Git (@Byron)
+- **PR #3280** (closed): fix(gitoxide-core)!: make exclude query match check-ignore (@pengzh1)
 - **PR #3279** (2026-12-02): fix(gitoxide-core): let `gix commit describe` name any revision that peels to a commit (@pengzh1)
 - **PR #3278** (2026-12-01): bump the github-actions group with 5 updates (@dependabot[bot])
 - **PR #3277** (2026-12-02): fix(gix-date): normalize ISO end-of-day timestamps (@pcbeingused33)
-- **PR #3276** (2026-12-02): fix(gix): refuse repositories with extensions.compatObjectFormat (@10ne1)
-- **PR #3274** (2026-12-01): fix(gix-pack): grow decoded buffers from produced bytes (@Byron)
-- **PR #3272** (2026-11-30): Upgrade `faster-hex` to 2.1 and use `Hex::leading_digits` in `gix-hash` (@zhangsoledad)
 
 ---
 
@@ -1957,31 +2315,46 @@ A tag that points to a tree is still rejected, as it is by Git. The
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-protocol): avoid overwriting shallow changes made during fetch
+## X. Empirical Invariant Guard in core.rs
 
 **RULE**:
-When implementing operations in `gix-protocol/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gitoxide-core/src/hours/core.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b9d33c3`: gix-protocol): avoid overwriting shallow changes made during fetch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b86e3e24`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-protocol/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gitoxide-core/src/hours/core.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-gix-fs = { version = "^1.0.0", path = "../gix-fs", features = ["unstable"] }
+pub fn estimate_hours<'a>(
+    email: &'a BStr,
+    commits: &[(u32, super::SignatureRef<'a>)],
+) -> WorkByEmail<'a> {
+            let change_in_minutes = next.seconds.saturating_sub(cur.seconds) as f32 / MINUTES_PER_HOUR;
+        email,
+pub fn deduplicate_identities<'a>(persons: &[WorkByEmail<'a>]) -> Vec<WorkByPerson<'a>> {
+    let mut email_to_index = HashMap::<&BStr, usize>::with_capacity(persons.len());
+    let mut name_to_index = HashMap::<&BStr, usize>::with_capacity(persons.len());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-gix-fs = { version = "^1.0.0", path = "../gix-fs" }
+pub fn estimate_hours(
+    commits: &[(u32, super::SignatureRef<'static>)],
+) -> WorkByEmail {
+            let change_in_minutes = (next.seconds().saturating_sub(cur.seconds())) as f32 / MINUTES_PER_HOUR;
+        email: author.email,
+pub fn deduplicate_identities(persons: &[WorkByEmail]) -> Vec<WorkByPerson> {
+    let mut email_to_index = HashMap::<&'static BStr, usize>::with_capacity(persons.len());
+    let mut name_to_index = HashMap::<&'static BStr, usize>::with_capacity(persons.len());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b9d33c3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b86e3e24` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

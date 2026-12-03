@@ -15897,3 +15897,8 @@ Every entry in this ledger must capture:
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `bb8c2a03` | Multi-dimensional audit evidence | 2026-12-03T23:19:47.632Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `f4016678` | Multi-dimensional audit evidence | 2026-12-03T23:19:50.440Z |
 | `learn-github-vcaesar-riot` | `https://github.com/vcaesar/riot` | `72d4da36` | Multi-dimensional audit evidence | 2026-12-03T23:19:52.814Z |
+| `learn-huggingface-liquidai-lfm3-audio-2b` | `https://huggingface.co/LiquidAI/LFM3-Audio-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-03T23:29:43.980Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `b86e3e24` | Multi-dimensional audit evidence | 2026-12-03T23:29:47.408Z |
+| `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `9abf7cd4` | Multi-dimensional audit evidence | 2026-12-03T23:29:52.190Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `90269e10` | Multi-dimensional audit evidence | 2026-12-03T23:29:54.614Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `97584275` | Multi-dimensional audit evidence | 2026-12-03T23:29:59.286Z |

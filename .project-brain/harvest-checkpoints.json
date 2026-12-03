@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T23:19:52.826Z",
+  "last_updated": "2026-12-03T23:29:59.297Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5826,14 +5826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-reanimated",
-      "content_hash": "9cf72bf6100027b6188798bf1e85808925f517689a512c967a82963bbde50ca3",
-      "verified_at": "2026-12-01T16:59:41.467Z",
+      "content_hash": "38cc984060d3572f57515d1c25fcd2be0a32a6c8f60194d25b7fecbe3ec518c7",
+      "verified_at": "2026-12-03T23:29:52.198Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T16:59:41.467Z"
+      "last_updated": "2026-12-03T23:29:52.198Z"
     },
     "liftbridge-io/liftbridge": {
       "repository": "liftbridge-io/liftbridge",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "ce2b1693856751756f926b00c07f86d660d1e47a2cc7ffd8b4fb4bd68a3bb2d3",
-      "verified_at": "2026-12-02T20:38:10.968Z",
+      "content_hash": "951bc5803e4e590678e6c57353572aa02103dd0851bfaa74cf4ae75c01d6bdc0",
+      "verified_at": "2026-12-03T23:29:47.418Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T20:38:10.968Z"
+      "last_updated": "2026-12-03T23:29:47.418Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "3ade3ba3576424d4c33c489cf44294406538d75162d53ed52daa7b4122129b9f",
-      "verified_at": "2026-12-03T03:55:11.878Z",
+      "content_hash": "ec2d1c118941e6b9d6c5d4dc0aaa89c1cf8c6ef6774a8bc34af8f2d82f346292",
+      "verified_at": "2026-12-03T23:29:54.623Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T03:55:11.878Z"
+      "last_updated": "2026-12-03T23:29:54.623Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -17391,14 +17391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-audio-2b",
-      "content_hash": "837316b6742d3ac43e437fc306f5ddf4547c1fc2282f266de4c310243f694496",
-      "verified_at": "2026-11-29T02:40:30.804Z",
+      "content_hash": "15d6315b047d1bbedd08b2e79df9cefcd6d373b75a909163e5d1c218aa15987d",
+      "verified_at": "2026-12-03T23:29:43.990Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T02:40:30.804Z"
+      "last_updated": "2026-12-03T23:29:43.990Z"
     },
     "mobile-next/mobile-mcp": {
       "repository": "mobile-next/mobile-mcp",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "bf86fcc50ebb56eca4bf6e1f7b25a250caed87de2f7b047ae5d2cafd5d239776",
-      "verified_at": "2026-12-03T02:28:20.321Z",
+      "content_hash": "da297503354639e9eb166ce4c7eb65ba5903785914bdb5a88253fdba8a17593e",
+      "verified_at": "2026-12-03T23:29:59.296Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T02:28:20.321Z"
+      "last_updated": "2026-12-03T23:29:59.296Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

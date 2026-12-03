@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `5e993c45`  
+> **Source Version**: `97584275`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T02:28:19.035Z  
+> **Timestamp**: 2026-12-03T23:29:57.866Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:28:18.916Z  
+> **Harvest Timestamp**: 2026-12-03T23:29:57.861Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1818 stars
+- **Stars / Engagement**: 1860 stars
 
 ---
 
@@ -1530,676 +1530,230 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eefac534` (2026-12-02)
-**Commit Message**: SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit (#1122)
+### Incident Patch 1: `97584275` (2026-12-03)
+**Commit Message**: A full sync frees each laid-out piece before counting it against maxmemory again (#1127)
 
-`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` with a negative count:
+A replica's full sync and the base snapshot of BACKUP START lay the dataset out from a capture whose copies are not counted against maxmemory. Each copy written out, and the base image once written, is freed first and counted again after, so the time the allocator takes to give back a large one does not count against the limit. Tests: tests/eviction.rs a_full_sync_frees_a_large_copy_before_counting_it_again and a_backup_frees_its_base_image_before_counting_it_again (failpoint snapshot-frees-slowly).
 
-- Up to as many picks as the key has elements are made under the shard's read lock.
-- More picks than that are made from a copy of the elements, each encoded as it appears in the reply, after the lock is released. Writers to the shard wait only for the copy.
-- The reply is checked as it grows against the hard `client-output-buffer-limit` of normal clients, or 512 MB when that limit is 0. A reply that would pass it gets `ERR the reply would be larger than N bytes`. When the shortest element times the count already passes the ceiling, the command answers at once.
-- Inside a script or `MULTI` the same ceiling applies to each command's reply.
-- Replies within the ceiling match Redis 8.10: the same RESP2 and RESP3 encoding, and each pick uniform over the elements.
-
-The shared code is in `src/commands/random_picks.rs`.
-
-Tests in `tests/random_sample.rs`:
-- a huge negative count on one-element keys while another client writes to them;
-- the configured limit through `CONFIG SET`;
-- repeated picks past t
-
-**File**: `CHANGELOG.md` (modified, +10/-0)
+**File**: `CHANGELOG.md` (modified, +9/-0)
 ```diff
-@@ -798,6 +798,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -2838,6 +2838,15 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
- ### Changed
+ ### Fixed
  
-+- **`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` build repeated picks
-+  outside the key lock and respect the output limit.** With a negative
-+  count, up to as many picks as the key has elements are made under the
-+  shard's read lock; more picks than that are made from a copy of the
-+  elements once the lock is released, so writers to the shard wait for the
-+  copy only. The reply is checked as it grows against the hard
-+  `client-output-buffer-limit` of normal clients, or 512 MB when that
-+  limit is 0, and a reply that would pass it is answered with an error.
-+  Inside a script or `MULTI` the same ceiling applies to each command's
-+  reply. Replies within it are the same as Redis's.
- - **`ZREMRANGEBYLEX` on a sorted set whose members all have one score finds
-   its range through the set's index (#1111, reported by
-   @Parikalp-Bhardwaj).** The range's two ends are ranks, each found by a walk
++- **A full sync frees each piece of its laid-out dataset before counting
++  it against `maxmemory` again.** A replica's full sync, and the base
++  snapshot of `BACKUP START`, lay the dataset out from a capture whose
++  copies are not counted against `maxmemory`. Each copy written out, and
++  the base image once it is written, is freed first and counted again
++  after, so the time the allocator takes to give back a large one (tens of
++  milliseconds for hundreds of megabytes) does not count against the
++  limit.
++
+ - **Eviction counts a collection's bytes as being freed before its key
+   leaves the shard.** A write served by another thread finds either the key
+   to evict or its bytes counted as on their way back, and is let through
 ```
 
-**File**: `src/commands/hash.rs` (modified, +116/-73)
+**File**: `src/commands/backup.rs` (modified, +15/-1)
 ```diff
-@@ -576,91 +576,134 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
-             let now = expire_before(ctx, key);
-             let db_ref = &ctx.store[*ctx.selected_db];
-             let shard = store::get_shard(db_ref, key);
--            let map = read_lock!(shard);
--
--            match map.get(key) {
--                Some(v) if matches!(v, ValueRef::Hash(_) | ValueRef::HashEx(_)) => {
--                    // Get a borrow into the field map regardless of variant.
--                    let plain_guard;
--                    let ex_guard;
--                    let ex_view;
--                    let inner: &crate::types::HashFields = match v {
--                        ValueRef::Hash(h) => {
--                            plain_guard = h.read();
--                            &plain_guard
--                        }
--                        ValueRef::HashEx(hx) => {
--                            ex_guard = hx.read();
--                            ex_view = visible(ctx, &ex_guard, now);
--                            &ex_view
-+            let ceiling = crate::commands::random_picks::ceiling(ctx);
-+
-+            // Everything is answered under the lock but more picks than the
-+            // hash has fields: those are made from a copy of its fields,
-+            // once the lock is let go (`random_picks`).
-+            let (copy, picks, entries) = 'locked: {
-+                let map = read_lock!(shard);
-+
-+                match map.get(key) {
-+                    Some(v) if matches!(v, ValueRef::Hash(_) | ValueRef::HashEx(_)) => {
-+                        // Get a borrow into the field map regardless of variant.
-+                        let plain_guard;
-+                        let ex_guard;
-+                        let ex_view;
-+                        let inner: &crate::types::HashFields = match v {
-+                            ValueRef::Hash(h) => {
-+                                plain_guard = h.read();
-+                                &plain_guard
-+                            }
-+                            ValueRef::HashEx(hx) => {
-+                                ex_guard = hx.read();
-+                                ex_view = visible(ctx, &ex_guard, now);
-+                                &ex_view
-+                            }
-+                            _ => unreachable!(),
-+                        };
-+                        crate::stats::record_hit();
-+                        if inner.is_empty() {
-+                            return Some(none);
-                         }
--                        _ => unreachable!(),
--                    };
--                    crate::stats::record_hit();
--                    if inner.is_empty() {
--                        return Some(none);
--                    }
- 
--                    // No count arg — return single random field name
--                    let mut rng = rand::thread_rng();
--                    let Some(count) = count else {
--                        let (field, _) = inner.random(&mut rng).expect("not empty");
--                        return Some(resp_bulk(field));
--                    };
--                    let push =
--                        |result: &mut Vec<Vec<u8>>, f: &[u8], v: crate::hash_fields::Value<'_>| {
--                            if pairs {
--                                result.push(resp_array(vec![resp_bulk(f), resp_bulk(&v)]));
--                            } else {
--                                result.push(resp_bulk(f));
-+                        // No count arg — return single random field name
-+                        let mut rng = rand::thread_rng();
-+                        let Some(count) = count else {
-+                            let (field, _) = inner.random(&mut rng).expect("not empty");
-+                            return Some(resp_bulk(field));
-+                        };
-+                        let push =
-+                            |result: &mut Vec<Vec<u8>>,
-+                             f: &[u8],
-+                             v: crate::hash_fields::Value<'_>| {
-+                                if pairs {
-+                                    result.push(resp_array(vec![resp_bulk(f), resp_bulk(&v)]));
-+                                } else {
-+                                    result.push(resp_bulk(f));
-+                                    if with_values {
-+                                        result.push(resp_bulk(&v));
-+                                    }
-+                                }
-+                            };
-+                        // One pick of a negative count, as `push` writes it.
-+                        let encode =
-+                            |out: &mut Vec<u8>, f: &[u8], v: crate::hash_fields::Value<'_>| {
-+                                if pairs {
-+                                    out.extend_from_slice(b"*2\r\n");
-+                                }
-+                                crate::commands::random_picks::push_bulk(out, f);
-                                 if with_value
-```
-
-**File**: `src/commands/mod.rs` (modified, +1/-0)
-```diff
-@@ -76,6 +76,7 @@ mod lua {
- pub(crate) mod memory;
- pub(crate) mod memory_layout;
- mod pubsub;
-+mod random_picks;
- pub(crate) mod search;
- pub(crate) mod search_tools;
- pub mod server;
-```
-
-**File**: `src/commands/random_picks.rs` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+//! Replies of picks made with replacement: `SRANDMEMBER`, `HRANDFIELD` and
-+//! `ZRANDMEMBER` with a negative count, where an element may come up more
-+//! than once and the count is not bounded by the size of the key.
-+//!
-+//! - Up to as many picks as the key has elements are made where the key is
-+//!   stored, under its shard's read lock: work bounded by the key's size, as
-+//!   `SMEMBERS` is.
-+//! - For more picks than that, each element's encoded reply is copied out
-+//!   under the lock (again bounded by the key's size), and the picks are
-+//!   made from the copy once the lock is let go: writers to the shard wait
-+//!   for the copy only.
-+//!
-+//! Either way the reply is built up to a ceiling, checked after each pick:
-+//! the `normal` class's hard `client-output-buffer-limit` when it is set,
-+//! else [`DEFAULT_CEILING`]. A reply that would go past it is answered with
-+//! an error instead, and nothing more of it is built.
-+
-+use crate::commands::ctx::Ctx;
-+use crate::resp::write::{push_header, resp_error};
-+use rand::Rng;
-+
-+/// The ceiling of a reply of repeated picks when the `normal` class has no
-+/// hard `client-output-buffer-limit`: 512 MB.
-+pub const DEFAULT_CEILING: usize = 512 << 20;
-+
-+/// The most bytes a reply of repeated picks is built to, for this client.
-+pub fn ceiling(ctx: &Ctx) -> usize {
-+    let hard = ctx
-+        .pubsub
-+        .limits()
-+        .get(crate::output_limits::Class::Normal)
-+        .hard;
-+    if hard == 0 {
-+        DEFAULT_CEILING
-+    } else {
-+        usize::try_from(hard).unwrap_or(usize::MAX)
-+    }
-+}
-+
-+/// The answer to picks whose reply would be larger than `ceiling`.
-+pub fn over(ceiling: usize) -> Vec<u8> {
-+    resp_error(&format!(
-+        "ERR the reply would be larger than {ceiling} bytes"
-+    ))
-+}
-+
-+/// Whether `count` picks from `len` elements are made from a copy, after the
-+/// lock is let go: when there are more picks than elements.
-+#[inline]
-+pub fn from_copy(count: u64, len: usize) -> bool {
-+    count > len as u64
-+}
-+
-+/// An array header for `entries` elements, with room for the first picks.
-+pub fn start(entries: u64) -> Vec<u8> {
-+    let mut out = Vec::with_capacity(16 + entries.min(1 << 12) as usize * 16);
-+    push_header(&mut out, b'*', entries as usize);
-+    out
-+}
-+
-+/// One bulk string, appended to `out`.
-+#[inline]
-+pub fn push_bulk(out: &mut Vec<u8>, bytes: &[u8]) {
-+    push_header(out, b'$', bytes.len());
-+    out.extend_from_slice(bytes);
-+    out.extend_from_slice(b"\r\n");
-+}
-+
-+/// `count` picks, each appended to `out` by `pick`: the reply, or the error
-+/// of [`over`] once it would be larger than `ceiling`.
-+pub fn build(
-+    mut out: Vec<u8>,
-+    count: u64,
-+    ceiling: usize,
-+    mut pick: impl FnMut(&mut Vec<u8>),
-+) -> Vec<u8> {
-+    for _ in 0..count {
-+        pick(&mut out);
-+        if out.len() > ceiling {
-+            return over(ceiling);
-+        }
-+    }
-+    out
-+}
-+
-+/// A key's elements as their replies, copied out under the lock: one buffer,
-+/// where each element ends in it, and the shortest element's length.
-+#[derive(Debug)]
-+pub struct Elements {
-+    bytes: Vec<u8>,
-+    ends: Vec<usize>,
-+    shortest: usize,
-+}
-+
-+impl Elements {
-+    pub fn with_capacity(len: usize) -> Self {
-+        Elements {
-+            bytes: Vec::new(),
-+            ends: Vec::with_capacity(len),
-+            shortest: usize::MAX,
-+        }
-+    }
-+
-+    /// One element, written by `encode` as it is to appear in the reply.
-+    #[inline]
-+    pub fn add(&mut self, encode: impl FnOnce(&mut Vec<u8>)) {
-+        let from = self.bytes.len();
-+        encode(&mut self.bytes);
-+        self.shortest = self.shortest.min(self.bytes.len() - from);
-+        self.ends.push(self.bytes.len());
-+    }
-+
-+    /// `count` picks, each element as likely as another, appended to `out`
-+    /// (its header written): the reply, or the error of [`over`]. A count
-+    /// of the shortest element alone past the ceiling is answered at once,
-+    /// with nothing picked.
-+    pub fn picks(&self, out: Vec<u8>, count: u64, ceiling: usize) -> Vec<u8> {
-+        if self.ends.is_empty() {
-+            return out;
-+        }
-+        let least = (self.shortest as u128) * (count as u128) + out.len() as u128;
-+        if least > ceiling as u128 {
-+            return over(ceiling);
-+        }
-+        let mut rng = rand::thread_rng();
-+        build(out, count, ceiling, |out| {
-+            let at = rng.gen_range(0..self.ends.len());
-+            let from = if at == 0 { 0 } else { self.ends[at - 1] };
-+            out.extend_from_slice(&self.bytes[from..self.ends[at]]);
-+        })
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn picks_are_whole_elements_and_stop_at_the_ceiling() {
-+        let mut copy = Elements::with_capacity(2);
-+        copy.add(|out| push_bulk(out, b"a"));
-+        copy.add(|out| push_bulk(out, b"bc"));
-+        let reply = copy.picks(start(1000), 1000, DEFAULT_CEI
-```
-
-**File**: `src/commands/sets.rs` (modified, +65/-43)
-```diff
-@@ -1,5 +1,6 @@
- use crate::commands::ctx::Ctx;
- use crate::commands::helpers::{applying_stream, integer_arg, lazy_expire_on_read};
-+use crate::commands::random_picks;
- use crate::commands::set_card::{collect_set, diff_each, inter_each, sets_at, union_of};
- use crate::keyspace_events::{KS_SET, notify};
- use crate::member_set::{MemberSet, after_write};
-@@ -454,57 +455,78 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
- 
-             let db_ref = &ctx.store[*ctx.selected_db];
-             let shard = store::get_shard(db_ref, key);
--            let map = read_lock!(shard);
--
--            match map.get(key) {
--                None => match count {
-+            let ceiling = random_picks::ceiling(ctx);
-+
-+            // Everything is answered under the lock but more picks than the
-+            // set has members: those are made from a copy of its members,
-+            // once the lock is let go (`random_picks`).
-+            let (copy, picks) = {
-+                let map = read_lock!(shard);
-+                match map.get(key) {
-                     None => {
-                         crate::stats::record_miss();
--                        Some(resp_null_bulk())
--                    }
--                    Some(_) => {
--                        crate::stats::record_miss();
--                        Some(resp_array(vec![]))
--                    }
--                },
--                Some(ValueRef::Set(s)) => {
--                    let inner = s.read(); // read-only — no removal
--                    let mut rng = rand::thread_rng();
--                    crate::stats::record_hit();
--                    match count {
--                        None => Some(match inner.random(&mut rng) {
--                            Some(member) => resp_bulk(&member),
-+                        return Some(match count {
-                             None => resp_null_bulk(),
--                        }),
--                        // A count: that many distinct members, or all of them.
--                        Some(n) if n >= 0 => Some(resp_array(
--                            inner
--                                .random_distinct(n as usize, &mut rng)
--                                .iter()
--                                .map(|member| resp_bulk(member))
--                                .collect(),
--                        )),
--                        // A negative count: that many picks, each from the
--                        // whole set, so a member may come up more than once.
--                        Some(n) => {
--                            let mut items: Vec<Vec<u8>> = Vec::new();
--                            for _ in 0..n.unsigned_abs() {
--                                match inner.random(&mut rng) {
--                                    Some(member) => items.push(resp_bulk(&member)),
--                                    None => break,
-+                            Some(_) => resp_array(vec![]),
-+                        });
-+                    }
-+                    Some(ValueRef::Set(s)) => {
-+                        let inner = s.read(); // read-only — no removal
-+                        let mut rng = rand::thread_rng();
-+                        crate::stats::record_hit();
-+                        match count {
-+                            None => {
-+                                return Some(match inner.random(&mut rng) {
-+                                    Some(member) => resp_bulk(&member),
-+                                    None => resp_null_bulk(),
-+                                });
-+                            }
-+                            // A count: that many distinct members, or all of them.
-+                            Some(n) if n >= 0 => {
-+                                return Some(resp_array(
-+                                    inner
-+                                        .random_distinct(n as usize, &mut rng)
-+                                        .iter()
-+                                        .map(|member| resp_bulk(member))
-+                                        .collect(),
-+                                ));
-+                            }
-+                            // A negative count: that many picks, each from the
-+                            // whole set, so a member may come up more than once.
-+                            Some(n) => {
-+                                let picks = n.unsigned_abs();
-+                                let len = inner.len();
-+                                if len == 0 {
-+                                    return Some(resp_array(vec![]));
-+                                }
-+                                if !random_picks::from_copy(picks, len) {
-+                                    return Some(random_picks::build(
-+                                        random_picks::start(picks),
-+                                        picks,
-+                                        ceiling,
-+                                        |out| {
-+                      
-```
-
-**File**: `src/commands/zset.rs` (modified, +96/-52)
-```diff
-@@ -2197,71 +2197,115 @@ fn zrandmember(ctx: &mut Ctx) -> Vec<u8> {
-     let resp = reply_resp(ctx);
-     let db_ref = &ctx.store[*ctx.selected_db];
-     let shard = store::get_shard(db_ref, key);
--    let map = read_lock!(shard);
--
--    match map.get(key) {
--        None => {
--            crate::stats::record_miss();
--            if cmd.len() > 2 {
--                resp_array(vec![])
--            } else {
--                resp_null_bulk()
--            }
--        }
--        Some(ValueRef::SortedSet(zs)) => {
--            crate::stats::record_hit();
--            let inner = zs.read();
--            let len = inner.len();
-+    let ceiling = crate::commands::random_picks::ceiling(ctx);
- 
--            if len == 0 {
-+    // Everything is answered under the lock but more picks than the set has
-+    // members: those are made from a copy of its members, once the lock is
-+    // let go (`random_picks`).
-+    let (copy, picks, out) = {
-+        let map = read_lock!(shard);
-+        match map.get(key) {
-+            None => {
-+                crate::stats::record_miss();
-                 return if cmd.len() > 2 {
-                     resp_array(vec![])
-                 } else {
-                     resp_null_bulk()
-                 };
-             }
-+            Some(ValueRef::SortedSet(zs)) => {
-+                crate::stats::record_hit();
-+                let inner = zs.read();
-+                match zrandmember_locked(&inner, count_arg, resp, with_scores, ceiling, cmd.len()) {
-+                    Ok(reply) => return reply,
-+                    Err(copied) => copied,
-+                }
+@@ -243,7 +243,21 @@ fn run_backup(handles: Handles, seq: u64, dir: PathBuf, tap: u64) {
+     let compressed = crate::snapshot::blocks::enabled();
+     let written = frozen
+         .and_then(|frozen| frozen.into_image_as(compressed))
+-        .and_then(|(image, _not_counted)| write_durably(&base_path, &image));
++        .and_then(|(image, not_counted)| {
++            let written = write_durably(&base_path, &image);
++            // Freed first, and counted again after: an image of hundreds of
++            // megabytes takes the allocator tens of milliseconds to give
++            // back, and its bytes stay out of what `maxmemory` is measured
++            // against until it has.
++            if image.capacity() >= 1 << 20 && crate::aof::injected("snapshot-frees-slowly") {
++                // A large image, slow to give back: a test's other clients
++                // write meanwhile.
++                std::thread::sleep(std::time::Duration::from_millis(500));
 +            }
-+            Some(_) => {
-+                crate::stats::record_hit();
-+                return resp_error(
-+                    "WRONGTYPE Operation against a key holding the wrong kind of value",
-+                );
-+            }
-+        }
-+    };
-+    copy.picks(out, picks, ceiling)
-+}
- 
--            // Every member is picked by `random` / `random_distinct`: a
--            // block's by its index, the large form's by a random bucket of
--            // its table. The work is the count asked for, not the size of
--            // the set.
--            let mut rng = rand::thread_rng();
-+/// `ZRANDMEMBER` on the set it is asked of, under the shard's lock: its
-+/// reply, or, for more picks than the set has members, the members copied
-+/// out to be picked from once the lock is let go (with the count and the
-+/// reply's header).
-+fn zrandmember_locked(
-+    inner: &SortedSetInner,
-+    count_arg: Option<i64>,
-+    resp: u8,
-+    with_scores: bool,
-+    ceiling: usize,
-+    args: usize,
-+) -> Result<Vec<u8>, (crate::commands::random_picks::Elements, u64, Vec<u8>)> {
-+    let len = inner.len();
- 
--            // No count argument → return single random member as bulk string
--            let Some(count_arg) = count_arg else {
--                return match inner.random(&mut rng) {
--                    Some((member, _)) => resp_bulk(&member),
--                    None => resp_null_bulk(),
--                };
--            };
-+    if len == 0 {
-+        return Ok(if args > 2 {
-+            resp_array(vec![])
-+        } else {
-+            resp_null_bulk()
++            drop(image);
++            drop(not_counted);
++            written
 +        });
-+    }
- 
--            if count_arg >= 0 && (count_arg as u64) >= len as u64 {
--                // As many as there are, or more: all of them, as Redis
--                // answers, from the highest score down.
--                let all: Vec<(Member<'_>, f64)> = inner.iter().rev().collect();
--                range_reply(&all, resp, with_scores)
--            } else if count_arg >= 0 {
--                // Distinct members, in a random order.
--                let picks = inner.random_distinct(count_arg as usize, &mut rng);
--                range_reply(&picks, resp, with_scores)
--            } else {
--                // Any members, each picked on its own: written as they are
--                // picked (a sparse table: the rest by one walk).
--                let count = count_arg.unsigned_abs() as usize;
--                let paired = with_scores && resp >= 3;
--                let mut out =
--                    Vec::with_capacity(16 + count.min(1 << 16) * if with_scores { 48 } else { 24 });
--                pairs_header(&mut out, count, with_scores, paired);
--                inner.random_each(count, &mut rng, |member, score| {
--                    push_pair(&mut out, &member, score, resp, with_scores, paired);
--                });
--                out
-+    // Every member is picked by `random` / `random_distinct`: a
-+    // block's by its index, the large form's by a random bucket of
-+    // its table. The work is the count asked for, not the size of
-+    // the set.
-+    let mut rng = rand::thread_rng();
-+
-+    // No count argument → return single random member as bulk string
-+    let Some(count_arg) = count_arg else {
-+        return Ok(match inner.random(&mut rng) {
-+            Some((member, _)) => resp_bulk(&member),
-+            None => resp_null_bulk(),
-+        })
+     if let Err(e) = written {
+         close_tap(&handles.repl_state, tap);
+         return fail(seq, format!("could not write the base snapshot: {e}"));
 ```
 
-**File**: `tests/random_sample.rs` (modified, +203/-0)
+**File**: `src/snapshot.rs` (modified, +20/-2)
 ```diff
-@@ -1,3 +1,4 @@
-+#![allow(clippy::disallowed_methods)]
- // tests/random_sample.rs
- //
- // `ZRANDMEMBER` and `HRANDFIELD` with a count (#839). They copied the whole
-@@ -799,3 +800,205 @@ fn draining_a_big_sorted_set_does_not_stall_a_pop() {
-     let x = chi_square(&counts);
-     assert!(x < bound(99, 7.0), "chi-square {x}");
+@@ -6095,7 +6095,19 @@ impl EncodedPart {
+             match piece {
+                 Piece::Held(bytes) => {
+                     out.write_all(&bytes)?;
+-                    not_counted.release(bytes.capacity());
++                    // Freed first, and counted again after: a piece can be
++                    // a large collection laid out whole, hundreds of
++                    // megabytes that the allocator takes tens of
++                    // milliseconds to give back, and its bytes stay out of
++                    // what `maxmemory` is measured against until it has.
++                    let capacity = bytes.capacity();
++                    if capacity >= 1 << 20 && crate::aof::injected("snapshot-frees-slowly") {
++                        // A large piece, slow to give back: a test's other
++                        // clients write meanwhile.
++                        std::thread::sleep(std::time::Duration::from_millis(500));
++                    }
++                    drop(bytes);
++                    not_counted.release(capacity);
+                 }
+                 Piece::Spilled {
+                     stream,
+@@ -6713,7 +6725,13 @@ impl FrozenDataset {
+         })?;
+         let mut not_counted = crate::memory_use::NotCounted::new(out.capacity());
+         let before = out.capacity();
+-        self.write_to(&mut out)?;
++        if let Err(e) = self.write_to(&mut out) {
++            // Freed first, and counted again after (see
++            // `EncodedPart::write_to`).
++            drop(out);
++            drop(not_counted);
++            return Err(e);
++        }
+         // Grown past what was reckoned (the sections after the keys).
+         not_counted.add(out.capacity().saturating_sub(before));
+         Ok((out, not_counted))
+```
+
+**File**: `tests/eviction.rs` (modified, +131/-0)
+```diff
+@@ -2372,6 +2372,137 @@ fn allkeys_lfu_lets_writes_through_while_its_last_key_is_taken_out() {
+     );
  }
-+
-+/// More picks than the key has elements, with repeats: every pick is one of
-+/// them, each as likely as another, and carries its own score or value,
-+/// flat under RESP2 and a pair each under RESP3. `SRANDMEMBER` too.
+ 
++/// A replica's full sync lays the dataset out from a capture whose copies
++/// are not counted against `maxmemory` (#284). Under `allkeys-lfu` the
++/// largest collections are often the keys used most, and a copy of one can
++/// be hundreds of megabytes. Once written out, a copy is freed before its
++/// bytes are counted again: while the allocator gives it back (held half a
++/// second here, `snapshot-frees-slowly`), writes from other clients find
++/// memory use as it is, and are let through without evicting.
 +#[test]
-+fn repeated_picks_past_the_size_carry_their_own_scores_and_values() {
-+    let server = Server::start();
++fn a_full_sync_frees_a_large_copy_before_counting_it_again() {
++    let dir = tempfile::tempdir().unwrap().keep();
++    let server = Server::start_in_env(
++        dir,
++        &["--maxmemory-policy", "allkeys-lfu", "--threads", "2"],
++        &[(
++            "KIVIDB_TEST_FAILPOINTS",
++            "snapshot-writing,snapshot-frees-slowly",
++        )],
++    );
 +    let mut c = server.conn();
-+    let n = 20;
-+    fill_zset(&mut c, "z", n);
-+    fill_hash(&mut c, "h", n);
-+    for i in 1..=n {
-+        assert_eq!(c.cmd(&["SADD", "s", &format!("m{i}")]), V::Int(1));
++    c.big_packed_list("big");
++    let value = big_value('k');
++    for i in 0..100 {
++        assert!(c.cmd(&["SET", &format!("k{i}"), &value]).ok());
 +    }
-+    let limit = bound(n - 1, 7.0);
-+
-+    let picks = c.cmd(&["SRANDMEMBER", "s", "-40000"]);
-+    let mut counts = vec![0u64; n];
-+    for m in picks.arr() {
-+        counts[index_of(&m.text())] += 1;
-+    }
-+    assert_eq!(counts.iter().sum::<u64>(), 40000);
-+    let x = chi_square(&counts);
-+    assert!(x < limit, "SRANDMEMBER -40000: chi-square {x}");
-+
-+    for resp in ["2", "3"] {
-+        c.cmd(&["HELLO", resp]);
-+        let z = c.cmd(&["ZRANDMEMBER", "z", "-30000", "WITHSCORES"]);
-+        let h = c.cmd(&["HRANDFIELD", "h", "-30000", "WITHVALUES"]);
-+        type Picks = Vec<(String, V)>;
-+        let (z, h): (Picks, Picks) = if resp == "2" {
-+            let flat = |r: &V| {
-+                r.arr()
-+                    .chunks(2)
-+                    .map(|p| (p[0].text(), p[1].clone()))
++    let conns = ready_conns(&server, 4);
++    // A replica asks for the dataset: the capture copies the list, and
++    // stops before it is written out.
++    let mut replica = Conn::connect(server.port);
++    assert!(replica.cmd(&["REPLCONF", "listening-port", "1"]).ok());
++    replica
++        .writer
++        .write_all(b"*3\r\n$5\r\nPSYNC\r\n$1\r\n?\r\n$2\r\n-1\r\n")
++        .unwrap();
++    let held = server.snapshot_held(1);
++    // The list leaves the keyspace; its copy stays, not counted. 1 MB of
++    // room over what is counted: less than the copy, more than the writes.
++    assert_eq!(c.cmd(&["DEL", "big"]).i(), 1);
++    let limit = c.counted() + MB;
++    assert!(
++        c.cmd(&["CONFIG", "SET", "maxmemory", &limit.to_string()])
++            .ok()
++    );
++    std::fs::remove_file(held).unwrap();
++    std::thread::sleep(Duration::from_millis(100));
++    let writes: Vec<_> = conns
++        .into_iter()
++        .enumerate()
++        .map(|(i, mut conn)| {
++            std::thread::spawn(move || {
++                (0..10)
++                    .map(|n| {
++                        let reply = conn.cmd(&["SET", &format!("w{i}:{n}"), "v"]);
++                        std::thread::sleep(Duration::from_millis(25));
++                        reply
++                    })
 +                    .collect::<Vec<_>>()
-+            };
-+            (flat(&z), flat(&h))
-+        } else {
-+            let paired = |r: &V| {
-+                r.arr()
-+                    .iter()
-+                    .map(|p| (p.arr()[0].text(), p.arr()[1].clone()))
-+                    .collect::<Vec<_>>()
-+            };
-+            (paired(&z), paired(&h))
-+        };
-+        assert_eq!((z.len(), h.len()), (30000, 30000), "RESP{resp}");
-+        let mut zc = vec![0u64; n];
-+        for (name, score) in &z {
-+            assert_eq!(score.num() as usize, index_of(name) + 1, "RESP{resp}");
-+            zc[index_of(name)] += 1;
++            })
++        })
++        .collect();
++    for write in writes {
++        for reply in write.join().unwrap() {
++            assert!(reply.ok(), "a write while the copy is freed: {reply:?}");
 +        }
-+        let mut hc = vec![0u64; n];
-+        for (name, value) in &h {
-+            assert_eq!(value.text(), format!("v{}", &name[1..]), "RESP{resp}");
-+            hc[index_of(name)] += 1;
-+        }
-+        let x = chi_square(&zc);
-+        assert!(x < limit, "ZRANDMEMBER RESP{resp}: chi-square {x}");
-+        let x = chi_square(&hc);
-+        assert!(x < limit, "HRANDFIELD RESP{resp}: chi-square {x}");
 +    }
++    assert_eq!(c.surviving("k", 100), 100, "keys evicted for the copy");
++    drop(replica);
 +}
 +
-+/// `SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` with a negative count far
-+/// past the size of a one-element key: the shortest element times the
-+/// count is past the ceiling (512 MB with no `client-output-buffer-limit`
-+/// for normal clients), so the command is refused at once, and another
-+/// client writing to the same key is answered meanwhile.
++/// `BACKUP START` writes its base snapshot from an image that is not
++/// counted against `maxmemory` while it is written. Once written, the image
++/// is freed before its bytes are counted again: while the allocator gives
++/// it back (held half a second here, `snapshot-frees-slowly`, as is each
++/// large piece of the capture it is laid out from), writes from other
++/// clients find memory use as it is, and are let through without evicting.
 +#[test]
-+fn a_huge_negative_count_is_refused_at_the_reply_ceiling_while_the_key_takes_writes() {
-+    let server = Server::start();
++fn a_backup_frees_its_base_image_before_counting_it_again() {
++    let dir = tempfile::tempdir().unwrap().keep();
++    let server = Server::start_in_env(
++        dir,
++        &["--maxmemory-policy", "allkeys-lfu", "--threads", "2"],
++        &[(
++            "KIVIDB_TEST_FAILPOINTS",
++            "snapshot-writing,snapshot-frees-slowly",
++        )],
++    );
 +    let mut c = server.conn();
-+    assert_eq!(c.cmd(&["SADD", "s", "a"]), V::Int(1));
-+    assert_eq!(c.cmd(&["HSET", "h", "f", "v"]), V::Int(1));
-+    assert_eq!(c.cmd(&["ZADD", "z", "1", "m"]), V::Int(1));
-+    let huge = "-9223372036854775807";
-+    // The most a reply of pairs can count.
-+    let half = "-4611686018427387903";
-+    type Case<'a> = (&'a [&'a str], &'a [&'a str], &'a [&'a str], V);
-+    let cases: [Case; 5] = [
-+        (
-+            &["SRANDMEMBER", "s", huge],
-+            &["SADD", "s", "w1"],
-+            &["SISMEMBER", "s", "w1"],
-+            V::Int(1),
-+        ),
-+        (
-+            &["HRANDFIELD", "h", huge],
-+            &["HSET", "h", "w1", "x"],
-+            &["HGET", "h", "w1"],
-+            V::Str(b"x".to_vec()),
-+        ),
-+        (
-+            &["HRANDFIELD", "h", half, "WITHVALUES"],
-+            &["HSET", "h", "w2", "y"],
-+            &["HGET", "h", "w2"],
-+            V::Str(b"y".to_vec()),
-+        ),
-+        (
-+            &["ZRANDMEMBER", "z", huge],
-+            &["ZADD", "z", "2", "w1"],
-+            &["ZSCORE", "z", "w1"],
-+            V::Str(b"2".to_vec()),
-+        ),
-+        (
-+            &["ZRANDMEMBER", "z", half, "WITHSCORES"],
-+            &["ZADD", "z", "3", "w2"],
-+            &["ZSCORE", "z", "w2"],
-+            V::Str(b"3".to_vec()),
-+        ),
-+    ];
-+    for (picks, write, check, written) in cases {
-+        // Back to one element, so that the picks are past its size.
-+        c.cmd(&["DEL", "s", "h", "z"]);
-+        c.cmd(&["SADD", "s", "a"]);
-+        c.cmd(&["HSET", "h", "f", "v"]);
-+        c.cmd(&["ZADD", "z", "1", "m"]);
-+
-+        let port = server.port;
-+        let owned: Vec<String> = picks.iter().map(|s| s.to_string()).collect();
-
++    c.big_packed_list("big");
++    let value = big_value('k');
++    for i in 0..100 {
++        assert!(c.cmd(&["SET", &format!("k{i}"), &value]).ok());
++    }
++    let conns = ready_conns(&server, 4);
++    // The capture copies the list, and stops before the image is laid out.
++    assert!(c.cmd(&["BACKUP", "START"]).ok());
++    let held = server.snapshot_held(1);
++    // The list leaves the keyspace; its copy stays, not counted. 1 MB of
++    // room over what is counted: less than the image, more than the writes.
++    assert_eq!(c.cmd(&["DEL", "big"]).i(), 1);
++    let limit = c.counted() + MB;
++    assert!(
++        c.cmd(&["CONFIG", "SET", "maxmemory", &limit.to_string()])
++            .ok()
++    );
++    std::fs::remove_file(held).unwrap();
++    // The writes run for a second and a half: through the list's piece
++    // being given back, the image being written, and the image being
++    // given back.
++    let writes: Vec<_> = conns
++        .into_iter()
++        .enumerate()
++        .map(|(i, mut conn)| {
++            std::thread::spawn(move || {
++                (0..60)
++                    .map(|n| {
++                        let reply = conn.cmd(&["SET", &format!("w{i}:{n}"), "v"]);
++                        std::thread::sleep(Duration::from_millis(25));
++                 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1127** (2026-12-03): A full sync frees each laid-out piece before counting it against maxmemory again (@murtazayusuf)
 - **PR #1126** (2026-12-03): Eviction counts a collection's bytes as being freed before its key leaves the shard (@murtazayusuf)
 - **PR #1125** (2026-12-02): Collection tables free their entries read ahead when dropped (@murtazayusuf)
 - **PR #1124** (2026-12-02): A master resuming from its saved replication point takes a new replication ID (@murtazayusuf)
 - **PR #1122** (2026-12-02): SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit (@murtazayusuf)
 - **PR #1117** (2026-12-01): Command tables: CLUSTER DROPORPHANS and ORPHANSLOTS in arity_kividb.json (@lofoneh)
-- **PR #1115** (2026-11-30): RESTORE and MIGRATE take payloads written by Redis 8.12 (@murtazayusuf)
 
 ---
 
@@ -2219,13 +1773,13 @@ Tests in `tests/random_sample.rs`:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key loc
+## X. A full sync frees each laid-out piece before counting it against maxmemory again
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eefac534`: SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `97584275`: A full sync frees each laid-out piece before counting it against maxmemory again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2233,16 +1787,15 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` build repeated picks
-  outside the key lock and respect the output limit.** With a negative
-  count, up to as many picks as the key has elements are made under the
-  shard's read lock; more picks than that are made from a copy of the
-  elements once the lock is released, so writers to the shard wait for the
-  copy only. The reply is checked as it grows against the hard
-  `client-output-buffer-limit` of normal clients, or 512 MB when that
-  limit is 0, and a reply that would pass it is answered with an error.
-  Inside a script or `MULTI` the same ceiling applies to each command's
-  reply. Replies within it are the same as Redis's.
+- **A full sync frees each piece of its laid-out dataset before counting
+  it against `maxmemory` again.** A replica's full sync, and the base
+  snapshot of `BACKUP START`, lay the dataset out from a capture whose
+  copies are not counted against `maxmemory`. Each copy written out, and
+  the base image once it is written, is freed first and counted again
+  after, so the time the allocator takes to give back a large one (tens of
+  milliseconds for hundreds of megabytes) does not count against the
+  limit.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2252,4 +1805,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eefac534` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `97584275` are properly handled with clean fallback behavior.

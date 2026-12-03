@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T23:20:01.249Z",
+  "last_updated": "2026-12-03T23:30:05.915Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T22:37:56.750Z",
@@ -628,7 +628,7 @@
       "staged_for_review": 1
     },
     "hf-liquidai-lfm3-audio-2b-learnings.md": {
-      "processed_at": "2026-11-29T02:40:54.092Z",
+      "processed_at": "2026-12-03T23:30:04.202Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -643,7 +643,7 @@
       "staged_for_review": 1
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-02T20:38:25.803Z",
+      "processed_at": "2026-12-03T23:30:03.004Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2303,9 +2303,9 @@
       "staged_for_review": 0
     },
     "software-mansion-react-native-reanimated-learnings.md": {
-      "processed_at": "2026-12-01T17:00:55.956Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-03T23:30:04.781Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "zeromicro-go-zero-learnings.md": {
       "processed_at": "2026-12-01T13:13:56.984Z",
@@ -4343,7 +4343,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7452,
+  "total_dossiers_evaluated": 7455,
   "total_canonical_promoted": 702,
-  "total_staged_for_review": 5635
+  "total_staged_for_review": 5637
 }

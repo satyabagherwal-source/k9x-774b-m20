@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T23:20:00.985Z",
+  "last_updated": "2026-12-03T23:30:05.703Z",
   "total_verified_learnings": 9207,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30062,
+  "total_items": 30071,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223581,8 +223581,8 @@
       "slug": "software-mansion-react-native-reanimated",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-reanimated",
-      "source_version": "5878cf99",
-      "content_hash": "9cf72bf6100027b6188798bf1e85808925f517689a512c967a82963bbde50ca3",
+      "source_version": "9abf7cd4",
+      "content_hash": "38cc984060d3572f57515d1c25fcd2be0a32a6c8f60194d25b7fecbe3ec518c7",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "promoted_rules": [
@@ -223625,6 +223625,11 @@
           "number": 11613,
           "title": "test(Worklets): fix timing races in the serial run-loop order test and the setDi",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12129,
+          "title": "do the layout work of an event before the next draw, not inside the ev",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223632,7 +223637,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T16:59:41.073Z",
+      "verified_at": "2026-12-03T23:29:51.889Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223683,13 +223688,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-screens-learnings-verification-protocol-empirical-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-screens-learnings",
-      "repository": "software-mansion-react-native-screens-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
+      "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c69aedbea4340de1082dd82ae99a77dc75e1eaee7f864ffdf388918eb8d605a",
+      "content_hash": "2458db2f0cbb3f5f0bad8394ae22eba52940e509bada444779867c9a6b96873c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:34:22.377Z"
+      "persisted_at": "2026-12-03T23:30:05.703Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -225253,8 +225258,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "dfb98ab8",
-      "content_hash": "3ade3ba3576424d4c33c489cf44294406538d75162d53ed52daa7b4122129b9f",
+      "source_version": "90269e10",
+      "content_hash": "ec2d1c118941e6b9d6c5d4dc0aaa89c1cf8c6ef6774a8bc34af8f2d82f346292",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -225337,6 +225342,11 @@
           "number": 11906,
           "title": "bound the filesystem sync in SafeUnmount",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12130,
+          "title": "load the kexec kernel without CMA placement",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225344,7 +225354,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T03:55:11.482Z",
+      "verified_at": "2026-12-03T23:29:54.310Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225386,10 +225396,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "dfb98ab8",
-      "content_hash": "50a59cb692486be9f4783926ba200c24d6400164e223a61f0391d72f8a3612e3",
+      "source_version": "90269e10",
+      "content_hash": "5a87b0b3ca7156e807d67680e713e410e90dd5602f99a5e427910506eac208e3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:55:12.623Z"
+      "persisted_at": "2026-12-03T23:29:55.198Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -225398,10 +225408,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "dfb98ab8",
-      "content_hash": "652972cb59d8503abac5d2f53afe4efd15eb70fc1c757989ba728553939533e4",
+      "source_version": "90269e10",
+      "content_hash": "b35445a9c7f5b6a82b94968832beb25238c7f04fd28d1384e6b5861aa66b51a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:55:12.932Z"
+      "persisted_at": "2026-12-03T23:29:55.436Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -252940,8 +252950,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "b459e4c2",
-      "content_hash": "ce2b1693856751756f926b00c07f86d660d1e47a2cc7ffd8b4fb4bd68a3bb2d3",
+      "source_version": "b86e3e24",
+      "content_hash": "951bc5803e4e590678e6c57353572aa02103dd0851bfaa74cf4ae75c01d6bdc0",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -253039,6 +253049,11 @@
           "number": 11834,
           "title": "avoid overwriting shallow changes made during fetch",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12128,
+          "title": "Empirical Invariant Guard in core.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253046,7 +253061,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T20:38:10.586Z",
+      "verified_at": "2026-12-03T23:29:47.106Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253088,10 +253103,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "b459e4c2",
-      "content_hash": "2bd714ad55c8a42fc55eb1c8cefaa98ba79f5eeeb949eb7b33d9be231bbcfda7",
+      "source_version": "b86e3e24",
+      "content_hash": "8a89daa81e8d85fd141ed3d93ff40e485491d57117f4c3b2a53dc272032be9ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T20:38:11.724Z"
+      "persisted_at": "2026-12-03T23:29:47.963Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -253100,10 +253115,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "b459e4c2",
-      "content_hash": "d173451501d7e6daeeaed6ae3def1e72df7820ad93fb6ed2d5e36dd5386afe88",
+      "source_version": "b86e3e24",
+      "content_hash": "bb8c4aca10bcd7f48a637e89bdc2622ab12b24df819e7f51106e9e142bbfb048",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:38:12.045Z"
+      "persisted_at": "2026-12-03T23:29:48.216Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -253285,9 +253300,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "64e5dbf7e3e73915dbda2492c83fa517082c4b7608b64b7d2ae1af4a68a6d7d6",
+      "content_hash": "d1923f93fcff9b14cd73fd13c4d274d4fc932d9e921443ed4bf73afa7215f34b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T20:38:26.902Z"
+      "persisted_at": "2026-12-03T23:30:03.743Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -253297,9 +253312,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc16b5f0fda3f44cb68f75dfa0581385a826c38164cf637260e41aa5c179dff8",
+      "content_hash": "f06f1fb6fd8f3c6ca0db184b67ca296b348554366360e7eb560b6de5fd81c993",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:38:27.211Z"
+      "persisted_at": "2026-12-03T23:30:03.976Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -267932,7 +267947,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
       "source_version": "hf-liquidai-lfm3-audio-2b",
-      "content_hash": "837316b6742d3ac43e437fc306f5ddf4547c1fc2282f266de4c310243f694496",
+      "content_hash": "15d6315b047d1bbedd08b2e79df9cefcd6d373b75a909163e5d1c218aa15987d",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md",
       "promoted_rules": [],
@@ -267941,7 +267956,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T02:40:30.542Z",
+      "verified_at": "2026-12-03T23:29:43.650Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267958,9 +267973,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Audio-2B Core Invariants",
       "repository": "LiquidAI/LFM3-Audio-2B",
       "source_version": "hf-liquidai-lfm3-audio-2b",
-      "content_hash": "1dd9babee13090bc06315bced5a4a3284bfe19c0359af3fcb6baa75ad38d78ec",
+      "content_hash": "687aa86b15df82edaddccaeebb3281c927bdd15134cb8bddf65e0cf74975de9d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:40:31.037Z"
+      "persisted_at": "2026-12-03T23:29:44.258Z"
     },
     "learn-github-rtk-ai-rtk": {
       "learning_id": "learn-github-rtk-ai-rtk",
@@ -268173,9 +268188,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-audio-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-audio-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "46571b8ca79b07f12289f14d2a528d8af57f3d973c8ff61c1ca9d7865d52ab1c",
+      "content_hash": "770e4f8515390b60b690a4884fa19e04685c012ddfb73c459052a8b00349e2b1",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:40:54.339Z"
+      "persisted_at": "2026-12-03T23:30:04.509Z"
     },
     "candidate_directive-nuc-108-list-and-population-partitions": {
       "item_id": "candidate_directive-nuc-108-list-and-population-partitions",
@@ -285720,10 +285735,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-technical-construction-intelligence-sof.md",
       "title": "Technical Construction Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "repository": "software-mansion/react-native-reanimated",
-      "source_version": "5878cf99",
-      "content_hash": "d66fff20998233458169d43362eb3070ad02d71d5b3c25bb441a6d0d8dce7c72",
+      "source_version": "9abf7cd4",
+      "content_hash": "8965de87b733e672711d04e9b0a33a2ba583bce22759909e1e475075e6422a2f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T16:59:42.011Z"
+      "persisted_at": "2026-12-03T23:29:52.731Z"
     },
     "rule-8990": {
       "learning_id": "rule-8990",
@@ -285807,9 +285822,9 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "de85ae7b09cd6e126d4564a55db28c4a3072971c5944c6d2e5ad9d0f08da10a3",
+      "content_hash": "d5a16ab89d831e347d531cab2eedabbae0ea6e1a98a237116d20e9282823b6a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T17:00:59.040Z"
+      "persisted_at": "2026-12-03T23:30:05.452Z"
     },
     "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd": {
       "learning_id": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
@@ -361075,8 +361090,8 @@
       "slug": "kividbio-kividb",
       "platform": "github",
       "source_url": "https://github.com/kividbio/kividb",
-      "source_version": "5e993c45",
-      "content_hash": "bf86fcc50ebb56eca4bf6e1f7b25a250caed87de2f7b047ae5d2cafd5d239776",
+      "source_version": "97584275",
+      "content_hash": "da297503354639e9eb166ce4c7eb65ba5903785914bdb5a88253fdba8a17593e",
       "dossier_path": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "promoted_rules": [
@@ -361114,6 +361129,11 @@
           "number": 11889,
           "title": "SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key loc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12131,
+          "title": "A full sync frees each laid-out piece before counting it against maxmemory again",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -361121,7 +361141,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T02:28:20.047Z",
+      "verified_at": "2026-12-03T23:29:58.996Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -361163,10 +361183,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "repository": "kividbio/kividb",
-      "source_version": "5e993c45",
-      "content_hash": "50400ea698acb7bc38876195c7dabaf2937f875965dc0fb29014ecff84cd6a1c",
+      "source_version": "97584275",
+      "content_hash": "4afe0b695dc640e562ef7d18c7261a32077395c4d590d67d08baa87db613e2cb",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T02:28:20.802Z"
+      "persisted_at": "2026-12-03T23:29:59.818Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb",
@@ -361175,10 +361195,10 @@
       "relative_path": "08_VERIFICATION/kividbio-kividb-verification-protocol-empirical-defect-shield-for-kividbio-kivid.md",
       "title": "Verification Protocol: Empirical Defect Shield for kividbio/kividb",
       "repository": "kividbio/kividb",
-      "source_version": "5e993c45",
-      "content_hash": "39c0d448c0535e193413e1a12b1256ec4022d57e1293e3830f2c0b5e2fa2dcb0",
+      "source_version": "97584275",
+      "content_hash": "0bbc964fb15751fbd87816b0e166bb1999192ac9fcf45a66c7dd493978fa15c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:28:21.003Z"
+      "persisted_at": "2026-12-03T23:30:00.053Z"
     },
     "rule-10660": {
       "learning_id": "rule-10660",
@@ -416248,6 +416268,122 @@
       "content_hash": "a5342aa33d772fec11c563aee9df436cee5a44a80f69bb622c4e2e7b9659e6cc",
       "domain_letter": "L",
       "persisted_at": "2026-12-03T23:20:00.086Z"
+    },
+    "rule-12128": {
+      "learning_id": "rule-12128",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12128,
+      "title": "Empirical Invariant Guard in core.rs",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "b86e3e24",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:29:47.106Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-core-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-core-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TCGO-empirical-invariant-guard-in-core-rs.md",
+      "title": "Empirical Invariant Guard in core.rs",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aa981b875b1671b66e9c5f7d0b59e0ff2f1abfcfd8bfbb95ab3c7affcb27de70",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T23:30:03.484Z"
+    },
+    "rule-12129": {
+      "learning_id": "rule-12129",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12129,
+      "title": "do the layout work of an event before the next draw, not inside the ev",
+      "source_url": "https://github.com/software-mansion/react-native-reanimated",
+      "source_version": "9abf7cd4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:29:51.889Z"
+    },
+    "candidate_directive-do-the-layout-work-of-an-event-before-the-next-draw-not-inside-the-ev": {
+      "item_id": "candidate_directive-do-the-layout-work-of-an-event-before-the-next-draw-not-inside-the-ev",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T3Z2-do-the-layout-work-of-an-event-before-the-next-draw-not-inside-the-ev.md",
+      "title": "do the layout work of an event before the next draw, not inside the ev",
+      "repository": "software-mansion/react-native-reanimated",
+      "source_version": "9abf7cd4",
+      "content_hash": "7cf5150a6db87f4d45237675b0f7faa1a6d72e4d88b90dd0c2630568b6434357",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-03T23:29:52.482Z"
+    },
+    "rule-12130": {
+      "learning_id": "rule-12130",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12130,
+      "title": "load the kexec kernel without CMA placement",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "90269e10",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:29:54.310Z"
+    },
+    "candidate_directive-load-the-kexec-kernel-without-cma-placement": {
+      "item_id": "candidate_directive-load-the-kexec-kernel-without-cma-placement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T5UR-load-the-kexec-kernel-without-cma-placement.md",
+      "title": "load the kexec kernel without CMA placement",
+      "repository": "siderolabs/talos",
+      "source_version": "90269e10",
+      "content_hash": "017ce4d54665e16ead4bb5870d635adada6b28a8a50e7ab29c402baa70d95b3e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T23:29:54.919Z"
+    },
+    "rule-12131": {
+      "learning_id": "rule-12131",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12131,
+      "title": "A full sync frees each laid-out piece before counting it against maxmemory again",
+      "source_url": "https://github.com/kividbio/kividb",
+      "source_version": "97584275",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:29:58.996Z"
+    },
+    "candidate_directive-a-full-sync-frees-each-laid-out-piece-before-counting-it-against-maxmemory-again": {
+      "item_id": "candidate_directive-a-full-sync-frees-each-laid-out-piece-before-counting-it-against-maxmemory-again",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T9G5-a-full-sync-frees-each-laid-out-piece-before-counting-it-against-maxmemory-again.md",
+      "title": "A full sync frees each laid-out piece before counting it against maxmemory again",
+      "repository": "kividbio/kividb",
+      "source_version": "97584275",
+      "content_hash": "2714a19f84ad922b0799ccd834a49f8b17d5fd1733210e17f32b4617f3f89eac",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-03T23:29:59.577Z"
+    },
+    "candidate_directive-android-do-the-layout-work-of-an-event-before-the-next-draw-not-inside-the-ev": {
+      "item_id": "candidate_directive-android-do-the-layout-work-of-an-event-before-the-next-draw-not-inside-the-ev",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TDSH-android-do-the-layout-work-of-an-event-before-the-next-draw-not-inside-the-ev.md",
+      "title": "Android): do the layout work of an event before the next draw, not inside the ev",
+      "repository": "software-mansion-react-native-reanimated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5df7d0dd331d5492902541377c06234e24fa9f892125939475daf354df539c93",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-03T23:30:05.205Z"
     }
   },
   "ai-builder-brain": {

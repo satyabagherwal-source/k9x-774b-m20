@@ -3803,10 +3803,10 @@
     "repository": "software-mansion/react-native-reanimated",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-reanimated",
-    "sourceVersion": "5878cf99",
+    "sourceVersion": "9abf7cd4",
     "license": "MIT",
-    "contentHash": "9cf72bf6100027b6188798bf1e85808925f517689a512c967a82963bbde50ca3",
-    "lastHarvestedAt": "2026-12-01T16:59:41.458Z",
+    "contentHash": "38cc984060d3572f57515d1c25fcd2be0a32a6c8f60194d25b7fecbe3ec518c7",
+    "lastHarvestedAt": "2026-12-03T23:29:52.190Z",
     "learningId": "learn-github-software-mansion-react-native-reanimated"
   },
   "liftbridge-io-liftbridge": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "b459e4c2",
+    "sourceVersion": "b86e3e24",
     "license": "Apache-2.0",
-    "contentHash": "ce2b1693856751756f926b00c07f86d660d1e47a2cc7ffd8b4fb4bd68a3bb2d3",
-    "lastHarvestedAt": "2026-12-02T20:38:10.957Z",
+    "contentHash": "951bc5803e4e590678e6c57353572aa02103dd0851bfaa74cf4ae75c01d6bdc0",
+    "lastHarvestedAt": "2026-12-03T23:29:47.408Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "dfb98ab8",
+    "sourceVersion": "90269e10",
     "license": "MPL-2.0",
-    "contentHash": "3ade3ba3576424d4c33c489cf44294406538d75162d53ed52daa7b4122129b9f",
-    "lastHarvestedAt": "2026-12-03T03:55:11.865Z",
+    "contentHash": "ec2d1c118941e6b9d6c5d4dc0aaa89c1cf8c6ef6774a8bc34af8f2d82f346292",
+    "lastHarvestedAt": "2026-12-03T23:29:54.614Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -11565,8 +11565,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
     "sourceVersion": "hf-liquidai-lfm3-audio-2b",
     "license": "Open-Source",
-    "contentHash": "837316b6742d3ac43e437fc306f5ddf4547c1fc2282f266de4c310243f694496",
-    "lastHarvestedAt": "2026-11-29T02:40:30.796Z",
+    "contentHash": "15d6315b047d1bbedd08b2e79df9cefcd6d373b75a909163e5d1c218aa15987d",
+    "lastHarvestedAt": "2026-12-03T23:29:43.980Z",
     "learningId": "learn-huggingface-liquidai-lfm3-audio-2b"
   },
   "mobile-next-mobile-mcp": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "5e993c45",
+    "sourceVersion": "97584275",
     "license": "AGPL-3.0",
-    "contentHash": "bf86fcc50ebb56eca4bf6e1f7b25a250caed87de2f7b047ae5d2cafd5d239776",
-    "lastHarvestedAt": "2026-12-03T02:28:20.312Z",
+    "contentHash": "da297503354639e9eb166ce4c7eb65ba5903785914bdb5a88253fdba8a17593e",
+    "lastHarvestedAt": "2026-12-03T23:29:59.286Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {

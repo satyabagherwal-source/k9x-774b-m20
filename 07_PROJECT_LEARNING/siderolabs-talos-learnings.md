@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `dfb98ab8`  
+> **Source Version**: `90269e10`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T03:55:10.092Z  
+> **Timestamp**: 2026-12-03T23:29:53.212Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:55:09.923Z  
+> **Harvest Timestamp**: 2026-12-03T23:29:53.207Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11627 stars
+- **Stars / Engagement**: 11630 stars
 
 ---
 
@@ -2137,13 +2137,11 @@ func a
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15170** (2026-12-02): **fix: validate imager profile sector size, extensions and embedded config**
-  *Symptoms*: This replicates some of the validation changes made in image-factory earlier: https://github.com/siderolabs/image-factory/pull/646  Validate the profile before the build starts:  * accept only 512 and 4096 as the disk image sector size * reject duplicate system extensions * require the embedded machine configuration to be well-formed YAML 
-  **Post-Mortem & Fix Analysis**:
-  > Future work should be keeping a strict list of extensions and validating these, both in schematics in the factory and here in the imager.
+- **Issue #15183** (2026-12-03): **test: don't query capabilities in AssertClusterHealthy**
+  *Symptoms*: The one-shot Version call in Capabilities() fails without retry when apid still serves a certificate from the previous CA, which breaks RotateCASuite/TestTalos after API services are restarted (non-short runs, e.g. trusted boot). The Kubernetes checks already skip on clusters without Kubernetes, so the call is not needed. 
 
-- **Issue #15169** (2026-12-02): **fix: ignore dashboard footer clicks outside its row**
-  *Symptoms*: There's a mouse event handling bug in the talosctl dashboard. If you click somewhere in the middle of the screen, the dashboard will switch to another tab, if the X position matches the X_min;X_max range of a tab's text in the footer, regardless of the Y position.  This PR fixes it.
+- **Issue #15182** (2026-12-03): **feat: support post-quantum Talos API PKI**
+  *Symptoms*: Add `--with-pqc` to `talosctl gen secrets`, `gen config` and `cluster create`, generating an ML-DSA Talos CA. Certificates issued from the CA inherit its key type. etcd and Kubernetes PKIs are not affected, as etcd is built with a Go version without ML-DSA support. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2160,831 +2158,342 @@ func a
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7851c3d3` (2026-12-01)
-**Commit Message**: fix: bound the filesystem sync in SafeUnmount
+### Incident Patch 1: `770834f1` (2026-12-02)
+**Commit Message**: fix: load the kexec kernel without CMA placement
 
-The filesystem was synced before the unmount timeout started, so a sync
-blocked on an unresponsive filesystem (an unreachable NFS server, a
-wedged rbd device) hung the unmount forever, e.g. `unmountPodMounts` on
-shutdown, without the timeout or the force unmount ever kicking in.
+Since Linux 6.17 kexec_file_load places segments in the default CMA
+area first, ignoring the placement constraints. On arm64 the initrd
+must go above the kernel, so with a CMA area high in RAM (set by the
+device tree, e.g. Jetson Orin) a large initrd doesn't fit, and the load
+fails with EADDRNOTAVAIL. Pass KEXEC_FILE_NO_CMA to restore the regular
+memblock placement.
 
-Sync and unmount under the same timeout, skip the sync on the force
-attempt (so that NFS aborts the pending requests), and detach the
-mount with MNT_DETACH if it still can't be unmounted.
-
-Fixes #14554
-Fixes #14990
+Fixes #14692
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `internal/pkg/mount/v3/unmount.go` (modified, +107/-58)
+**File**: `internal/app/machined/pkg/runtime/v1alpha1/bootloader/kexec/kexec.go` (modified, +5/-1)
 ```diff
-@@ -13,6 +13,7 @@ import (
- 	"path/filepath"
- 	"strconv"
- 	"strings"
-+	"sync/atomic"
- 	"time"
- 
- 	"golang.org/x/sys/unix"
-@@ -41,66 +42,129 @@ func trySyncMount(target string) error {
- 	return nil
- }
- 
--func unmountLoop(ctx context.Context, printer func(string, ...any), target string, flags int, timeout time.Duration, extraMessage string) (bool, error) {
--	errCh := make(chan error, 1)
-+// Unmount timeouts, variables to be overridden in tests.
-+var (
-+	// unmountTimeout bounds the regular unmount attempt, including the filesystem sync.
-+	unmountTimeout = 90 * time.Second
-+	// unmountForceTimeout bounds the unmount attempt with the force flag.
-+	unmountForceTimeout = 10 * time.Second
-+)
- 
--	// we need to try to sync fs before
--	if err := trySyncMount(target); err != nil {
--		printer("sync failed: %s", err)
--	}
-+// unmountLoop runs a single unmount attempt in the background, waiting for it for up to timeout.
-+//
-+// If sync is set, the filesystem is synced before unmounting. The sync blocks for as long as the
-+// backing storage doesn't respond (e.g. an unreachable NFS server or a wedged block device), so it
-+// runs under the same timeout as the unmount.
-+//
-+// It returns false if the attempt timed out. A syscall stuck in the kernel can't be interrupted, so
-+// the attempt is abandoned: if it is still syncing, it skips the unmount once the sync returns, as
-+// by then the caller has moved on (and might have detached the target).
-+//
-+//nolint:gocyclo
-+func unmountLoop(ctx context.Context, printer func(string, ...any), target string, flags int, sync bool, timeout time.Duration, extraMessage string) (bool, error) {
-+	var abandoned atomic.Bool
-+
-+	syncCh := make(chan error, 1)
-+	errCh := make(chan error, 1)
- 
- 	go func() {
-+		if sync {
-+			syncCh <- trySyncMount(target)
-+		}
-+
-+		if abandoned.Load() {
-+			return
-+		}
-+
- 		errCh <- unix.Unmount(target, flags)
- 	}()
- 
-+	defer abandoned.Store(true)
-+
-+	syncing := sync
- 	start := time.Now()
- 
- 	progressTicker := time.NewTicker(timeout / 5)
- 	defer progressTicker.Stop()
- 
--unmountLoop:
- 	for {
- 		select {
- 		case <-ctx.Done():
- 			return true, ctx.Err()
-+		case err := <-syncCh:
-+			syncing = false
-+
-+			if err != nil {
-+				printer("sync failed: %s", err)
-+			}
- 		case err := <-errCh:
- 			return true, err
- 		case <-progressTicker.C:
- 			timeLeft := timeout - time.Since(start)
- 
- 			if timeLeft <= 0 {
--				break unmountLoop
-+				return false, nil
- 			}
- 
--			printer("unmounting %s%s is taking longer than expected, still waiting for %s", target, extraMessage, timeLeft)
-+			if syncing {
-+				printer("syncing %s before unmounting is taking longer than expected, still waiting for %s", target, timeLeft)
-+			} else {
-+				printer("unmounting %s%s is taking longer than expected, still waiting for %s", target, extraMessage, timeLeft)
-+			}
- 		}
+@@ -43,7 +43,11 @@ func Load(r runtime.Runtime, kernel *os.File, initrdFD int, cmdline string) erro
+ 		}()
  	}
-+}
-+
-+// unmountWithForce unmounts target, retrying with the force flag if the regular unmount doesn't complete in time.
-+//
-+// hung reports whether the regular unmount timed out, i.e. the filesystem doesn't respond. It is false
-+// if the context is canceled during the forced attempt, so that the caller doesn't detach the target.
-+func unmountWithForce(ctx context.Context, printer func(string, ...any), target string) (hung bool, err error) {
-+	ok, err := unmountLoop(ctx, printer, target, 0, true, unmountTimeout, "")
-+	if ok {
-+		// the unmount syscall completed within the timeout: a hung unmount is the only case
-+		// the force flag can help with, otherwise the result (success or e.g. EBUSY) is final.
-+		return false, err
-+	}
-+
-+	// The sync is skipped: it is likely what hangs, and an unmount with the force flag aborts
-+	// the pending requests of a network filesystem (e.g. NFS), which unblocks it.
-+	printer("unmounting %s with force", target)
-+
-+	ok, err = unmountLoop(ctx, printer, target, unix.MNT_FORCE, false, unmountForceTimeout, " with force flag")
  
--	return false, nil
-+	switch {
-+	case !ok:
-+		return true, fmt.Errorf("unmounting %s with force flag timed out", target)
-+	case err != nil && ctx.Err() != nil:
-+		// the caller is aborting the operation: report the cancellation, the mount shouldn't be detached
-+		return false, err
-+	default:
-+		// any error (including EINVAL if the hung unmount has already removed the target from the mount tree)
-+		// is left for the caller to handle by detaching the target
-+		return true, err
-+	}
- }
+-	if err := unix.KexecFileLoad(kernelFD, initrdFD, cmdline, 0); err != nil {
++	// KEXEC_FILE_NO_CMA: the kernel otherwise tries to place each segment in the default CMA area first,
++	// ignoring the segment placement constraints. On arm64 the initrd must be placed above the kernel,
++	// so if the CMA area is high in memory (set by the device tree), a big initrd might not fit anywhere
++	// above it, and kexec_file_load fails with EADDRNOTAVAIL although there is enough free memory below.
++	if err := unix.KexecFileLoad(kernelFD, initrdFD, cmdline, unix.KEXEC_FILE_NO_CMA); err != nil {
+ 		if reason := loadSkipReason(err); reason != "" {
+ 			log.Print(reason)
  
--// SafeUnmount unmounts the target path, first without force, then with force if the first attempt fails.
-+// SafeUnmount unmounts the target path, making sure that unmounting has a finite operation timeout.
- //
--// It makes sure that unmounting has a finite operation timeout.
-+// The filesystem is synced and unmounted first. If that doesn't complete in time (the filesystem
-+// doesn't respond, e.g. an unreachable NFS server or a wedged block device), it is unmounted with
-+// the force flag, and if that fails as well, it is detached with MNT_DETACH: it leaves the
-+// mount tree immediately (so t
-```
-
-**File**: `internal/pkg/mount/v3/unmount_internal_test.go` (added, +161/-0)
-```diff
-@@ -0,0 +1,161 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+//go:build linux
-+
-+package mount
-+
-+import (
-+	"bufio"
-+	"context"
-+	"fmt"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"golang.org/x/sys/unix"
-+)
-+
-+// mountHungFUSE mounts a FUSE filesystem without a server on target.
-+//
-+// The init request is never answered, so any operation on the filesystem (e.g. opening it to
-+// sync it before unmounting) blocks until the connection is aborted by an unmount with
-+// the force flag.
-+func mountHungFUSE(t *testing.T, target string) {
-+	t.Helper()
-+
-+	fuseFD, err := unix.Open("/dev/fuse", unix.O_RDWR|unix.O_CLOEXEC, 0)
-+	if err != nil {
-+		t.Skipf("FUSE is not available: %v", err)
-+	}
-+
-+	t.Cleanup(func() { unix.Close(fuseFD) }) //nolint:errcheck
-+
-+	if err = unix.Mount("hung", target, "fuse", 0, fmt.Sprintf("fd=%d,rootmode=40000,user_id=0,group_id=0", fuseFD)); err != nil {
-+		if err == unix.ENODEV {
-+			t.Skip("FUSE is not available")
-+		}
-+
-+		require.NoError(t, err)
-+	}
-+
-+	t.Cleanup(func() { unix.Unmount(target, unix.MNT_DETACH) }) //nolint:errcheck
-+}
-+
-+func isMountPoint(t *testing.T, target string) bool {
-+	t.Helper()
-+
-+	f, err := os.Open("/proc/self/mounts")
-+	require.NoError(t, err)
-+
-+	defer f.Close() //nolint:errcheck
-+
-+	scanner := bufio.NewScanner(f)
-+	for scanner.Scan() {
-+		if fields := strings.Fields(scanner.Text()); len(fields) >= 2 && fields[1] == target {
-+			return true
-+		}
-+	}
-+
-+	require.NoError(t, scanner.Err())
-+
-+	return false
-+}
-+
-+// shortenUnmountTimeouts overrides the package-level unmount timeouts for the duration of the test.
-+func shortenUnmountTimeouts(t *testing.T) {
-+	t.Helper()
-+
-+	origTimeout, origForceTimeout := unmountTimeout, unmountForceTimeout
-+	unmountTimeout, unmountForceTimeout = time.Second, time.Second
-+
-+	t.Cleanup(func() { unmountTimeout, unmountForceTimeout = origTimeout, origForceTimeout })
-+}
-+
-+//nolint:paralleltest // overrides package-level timeouts
-+func TestSafeUnmountHungFilesystem(t *testing.T) {
-+	if os.Geteuid() != 0 {
-+		t.Skip("requires root for mount operations")
-+	}
-+
-+	shortenUnmountTimeouts(t)
-+
-+	for _, test := range []struct {
-+		name      string
-+		recursive bool
-+	}{
-+		{name: "target"},
-+		{name: "submount", recursive: true},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			target := t.TempDir()
-+			hung := target
-+
-+			if test.recursive {
-+				require.NoError(t, unix.Mount("tmpfs", target, "tmpfs", 0, ""))
-+				t.Cleanup(func() { unix.Unmount(target, unix.MNT_DETACH) }) //nolint:errcheck
-+
-+				hung = filepath.Join(target, "sub")
-+				require.NoError(t, os.Mkdir(hung, 0o755))
-+			}
-+
-+			mountHungFUSE(t, hung)
-+
-+			var messages []string
-+
-+			printer := func(format string, args ...any) {
-+				messages = append(messages, fmt.Sprintf(format, args...))
-+				t.Logf(format, args...)
-+			}
-+
-+			require.NoError(t, SafeUnmount(t.Context(), printer, target, test.recursive, false))
-+
-+			assert.False(t, isMountPoint(t, hung))
-+			assert.False(t, isMountPoint(t, target))
-+
-+			assert.Contains(t, messages, fmt.Sprintf("unmounting %s with force", hung))
-+			assert.Contains(t, messages, fmt.Sprintf("lazily detaching %s", hung))
-+		})
-+	}
-+}
-+
-+//nolint:paralleltest // overrides package-level timeouts
-+func TestSafeUnmountHungFilesystemCanceled(t *testing.T) {
-+	if os.Geteuid() != 0 {
-+		t.Skip("requires root for mount operations")
-+	}
-+
-+	shortenUnmountTimeouts(t)
-+
-+	target := t.TempDir()
-+
-+	mountHungFUSE(t, target)
-+
-+	ctx, cancel := context.WithCancel(t.Context())
-+	t.Cleanup(cancel)
-+
-+	var messages []string
-+
-+	printer := func(format string, args ...any) {
-+		msg := fmt.Sprintf(format, args...)
-+		messages = append(messages, msg)
-+		t.Logf("%s", msg)
-+
-+		// abort the operation once the regular unmount timed out
-+		if msg == fmt.Sprintf("unmounting %s with force", target) {
-+			cancel()
-+		}
-+	}
-+
-+	// the forced attempt fails (EBUSY: the abandoned sync still holds the mount) or observes
-+	// the cancellation, either way the target must not be detached on cancellation
-+	require.Error(t, SafeUnmount(ctx, printer, target, false, false))
-+
-+	assert.True(t, isMountPoint(t, target))
-+	assert.NotContains(t, messages, fmt.Sprintf("lazily detaching %s", target))
-+}
 ```
 
 ---
 
-### Incident Patch 2: `24f3accf` (2026-12-01)
-**Commit Message**: fix: exclude VIPs from etcd listen addresses
+### Incident Patch 2: `4adb8e7b` (2026-12-01)
+**Commit Message**: fix(security): keep pods away from /etc/kubernetes
 
-VIPs were already excluded from the etcd advertised addresses, but
-not from the listen addresses, which default to the advertised
-subnets. With the reworked etcd lifecycle, a change of the listen
-addresses restarts etcd, so a VIP moving in or out of the node caused
-an etcd restart loop on all control plane nodes.
+/etc/kubernetes is labeled k8s_conf_t and holds the kubelet's
+kubeconfigs. The type was a plain system file, so a privileged pod
+mounting the directory could read it, and every pod domain could
+execute files from it.
 
-Set etcd advertisedSubnets in the qemu-encrypted-vip integration
-test, so that the VIP falls into the etcd listen subnets.
-
-Fixes #15121
-
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ci.yaml` (modified, +2/-1)
-```diff
-@@ -1,6 +1,6 @@
- # THIS FILE WAS AUTOMATICALLY GENERATED BY KRES, PLEASE DO NOT EDIT.
- #
--# Generated on 2026-11-25T12:09:19Z by kres 68b15ff.
-+# Generated on 2026-12-01T16:30:52Z by kres 4fab10f.
- 
- concurrency:
-   group: ${{ github.head_ref || github.run_id }}
-@@ -5090,6 +5090,7 @@ jobs:
-           QEMU_EXTRA_DISKS_SIZE: "10240"
-           QEMU_EXTRA_DISKS_TAGS: disk0
-           WITH_CONFIG_PATCH: '@hack/test/patches/image-verification.yaml'
-+          WITH_CONFIG_PATCH_CONTROLPLANE: '@hack/test/patches/etcd-advertised-subnets.yaml'
-           WITH_CONFIG_PATCH_WORKER: '@hack/test/patches/ephemeral-nvme.yaml:@hack/test/patches/dm-raid-module.yaml'
-           WITH_DISK_ENCRYPTION: "true"
-           WITH_KUBESPAN: "true"
-```
-
-**File**: `.github/workflows/integration-qemu-triggered.yaml` (modified, +2/-1)
-```diff
-@@ -1,6 +1,6 @@
- # THIS FILE WAS AUTOMATICALLY GENERATED BY KRES, PLEASE DO NOT EDIT.
- #
--# Generated on 2026-11-12T13:55:43Z by kres 21c7ef2.
-+# Generated on 2026-12-01T16:30:52Z by kres 4fab10f.
- 
- concurrency:
-   group: ${{ github.head_ref || github.run_id }}
-@@ -60,6 +60,7 @@ jobs:
-             qemuExtraDisksTags: disk0
-             variant: encrypted-vip
-             withConfigPatch: '@hack/test/patches/image-verification.yaml'
-+            withConfigPatchControlPlane: '@hack/test/patches/etcd-advertised-subnets.yaml'
-             withConfigPatchWorker: '@hack/test/patches/ephemeral-nvme.yaml:@hack/test/patches/dm-raid-module.yaml'
-             withDiskEncryption: "true"
-             withKubespan: "true"
-```
-
-**File**: `.kres.yaml` (modified, +1/-0)
-```diff
-@@ -597,6 +597,7 @@ spec:
-             withKubespan: "true"
-             withConfigPatch: "@hack/test/patches/image-verification.yaml"
-             withConfigPatchWorker: "@hack/test/patches/ephemeral-nvme.yaml:@hack/test/patches/dm-raid-module.yaml"
-+            withConfigPatchControlPlane: "@hack/test/patches/etcd-advertised-subnets.yaml"
-             qemuExtraDisks: "4"
-             qemuExtraDisksDrivers: "virtiofs,ide,nvme"
-             qemuExtraDisksTags: "disk0"
-```
-
-**File**: `hack/test/patches/etcd-advertised-subnets.yaml` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+apiVersion: v1alpha1
-+kind: EtcdMemberConfig
-+# the subnet covers the virtual IP as well, which should be ignored by etcd (both advertised and listen addresses)
-+advertisedSubnets:
-+  - 172.20.1.0/24
-```
-
-**File**: `internal/app/machined/pkg/controllers/etcd/config.go` (modified, +12/-8)
-```diff
-@@ -6,6 +6,7 @@ package etcd
- 
- import (
- 	"context"
-+	"slices"
- 
- 	"github.com/cosi-project/runtime/pkg/controller"
- 	"github.com/cosi-project/runtime/pkg/controller/generic/transform"
-@@ -50,28 +51,31 @@ func NewConfigController() *ConfigController {
- 			TransformFunc: func(ctx context.Context, r controller.Reader, logger *zap.Logger, machineConfig *config.MachineConfig, cfg *etcd.Config) error {
- 				memberConfig := machineConfig.Config().EtcdMemberConfig()
- 
--				cfg.TypedSpec().AdvertiseValidSubnets = memberConfig.AdvertisedSubnets()
--				cfg.TypedSpec().AdvertiseExcludeSubnets = nil
--				cfg.TypedSpec().ListenValidSubnets = memberConfig.ListenSubnets()
--				cfg.TypedSpec().ListenExcludeSubnets = nil
-+				// filter out any virtual IPs: they float between the machines, so etcd should neither advertise them,
-+				// nor listen on them (the change of the listen addresses restarts etcd)
-+				var vips []string
- 
--				// filter out any virtual IPs, they can't be node IPs either
- 				for _, device := range machineConfig.Config().Machine().Network().Devices() {
- 					if device.VIPConfig() != nil {
--						cfg.TypedSpec().AdvertiseExcludeSubnets = append(cfg.TypedSpec().AdvertiseExcludeSubnets, device.VIPConfig().IP())
-+						vips = append(vips, device.VIPConfig().IP())
- 					}
- 
- 					for _, vlan := range device.Vlans() {
- 						if vlan.VIPConfig() != nil {
--							cfg.TypedSpec().AdvertiseExcludeSubnets = append(cfg.TypedSpec().AdvertiseExcludeSubnets, vlan.VIPConfig().IP())
-+							vips = append(vips, vlan.VIPConfig().IP())
- 						}
- 					}
- 				}
- 
- 				for _, doc := range machineConfig.Config().NetworkVirtualIPConfigs() {
--					cfg.TypedSpec().AdvertiseExcludeSubnets = append(cfg.TypedSpec().AdvertiseExcludeSubnets, doc.VIP().String())
-+					vips = append(vips, doc.VIP().String())
- 				}
- 
-+				cfg.TypedSpec().AdvertiseValidSubnets = memberConfig.AdvertisedSubnets()
-+				cfg.TypedSpec().AdvertiseExcludeSubnets = vips
-+				cfg.TypedSpec().ListenValidSubnets = memberConfig.ListenSubnets()
-+				cfg.TypedSpec().ListenExcludeSubnets = slices.Clone(vips)
-+
- 				cfg.TypedSpec().Image = memberConfig.Image()
- 
- 				memberExtraArgs := memberConfig.ExtraArgs()
-```
-
-**File**: `internal/app/machined/pkg/controllers/etcd/config_test.go` (modified, +4/-0)
-```diff
-@@ -142,6 +142,7 @@ func (suite *ConfigSuite) TestReconcile() {
- 				AdvertiseValidSubnets:   nil,
- 				AdvertiseExcludeSubnets: []string{"10.0.0.4"},
- 				ListenValidSubnets:      nil,
-+				ListenExcludeSubnets:    []string{"10.0.0.4"},
- 			},
- 		},
- 		{
-@@ -161,6 +162,7 @@ func (suite *ConfigSuite) TestReconcile() {
- 				AdvertiseValidSubnets:   nil,
- 				AdvertiseExcludeSubnets: []string{"10.0.0.4"},
- 				ListenValidSubnets:      nil,
-+				ListenExcludeSubnets:    []string{"10.0.0.4"},
- 			},
- 		},
- 		{
-@@ -183,6 +185,7 @@ func (suite *ConfigSuite) TestReconcile() {
- 				AdvertiseValidSubnets:   []string{"10.0.0.0/8", "192.168.0.0/24"},
- 				AdvertiseExcludeSubnets: []string{"10.0.0.4"},
- 				ListenValidSubnets:      []string{"10.0.0.0/8", "192.168.0.0/24"},
-+				ListenExcludeSubnets:    []string{"10.0.0.4"},
- 			},
- 		},
- 		{
-@@ -203,6 +206,7 @@ func (suite *ConfigSuite) TestReconcile() {
- 				AdvertiseValidSubnets:   []string{"10.0.0.0/8", "192.168.0.0/24"},
- 				AdvertiseExcludeSubnets: []string{"10.0.0.4"},
- 				ListenValidSubnets:      []string{"10.0.0.0/8", "192.168.0.0/24"},
-+				ListenExcludeSubnets:    []string{"10.0.0.4"},
- 			},
- 		},
- 	} {
-```
-
-**File**: `internal/app/machined/pkg/controllers/etcd/spec.go` (modified, +2/-1)
-```diff
-@@ -186,7 +186,8 @@ func (ctrl *SpecController) Run(ctx context.Context, r controller.Runtime, _ *za
- 			}
- 		}
- 
--		if len(listenCIDRs) > 0 {
-+		// the excluded subnets alone don't change the default of listening on all addresses
-+		if len(etcdConfig.TypedSpec().ListenValidSubnets) > 0 {
- 			listenPeerIPs, err = net.FilterIPs(routedAddrs, listenCIDRs)
- 			if err != nil {
- 				return fmt.Errorf("error filtering IPs: %w", err)
-```
-
-**File**: `internal/app/machined/pkg/controllers/etcd/spec_test.go` (modified, +57/-0)
-```diff
-@@ -201,6 +201,63 @@ func (suite *SpecSuite) TestReconcile() {
- 				},
- 			},
- 		},
-+		{
-+			name: "defaults with vip",
-+			cfg: etcd.ConfigSpec{
-+				Image: "foo/bar:v1.0.0",
-+				AdvertiseExcludeSubnets: []string{
-+					"192.168.1.50",
-+				},
-+				ListenExcludeSubnets: []string{
-+					"192.168.1.50",
-+				},
-+			},
-+			expected: etcd.SpecSpec{
-+				Name:  "worker1",
-+				Image: "foo/bar:v1.0.0",
-+				AdvertisedAddresses: []netip.Addr{
-+					netip.MustParseAddr("10.0.0.5"),
-+				},
-+				ListenPeerAddresses: []netip.Addr{
-+					netip.IPv4Unspecified(),
-+				},
-+				ListenClientAddresses: []netip.Addr{
-+					netip.IPv4Unspecified(),
-+				},
-+			},
-+		},
-+		{
-+			name: "advertised with vip",
-+			cfg: etcd.ConfigSpec{
-+				Image: "foo/bar:v1.0.0",
-+				AdvertiseValidSubnets: []string{
-+					"192.168.0.0/16",
-+				},
-+				AdvertiseExcludeSubnets: []string{
-+					"192.168.1.50",
-+				},
-+				ListenValidSubnets: []string{
-+					"192.168.0.0/16",
-+				},
-+				ListenExcludeSubnets: []string{
-+					"192.168.1.50",
-+				},
-+			},
-+			expected: etcd.SpecSpec{
-+				Name:  "worker1",
-+				Image: "foo/bar:v1.0.0",
-+				AdvertisedAddresses: []netip.Addr{
-+					netip.MustParseAddr("192.168.1.1"),
-+				},
-+				ListenPeerAddresses: []netip.Addr{
-+					netip.MustParseAddr("192.168.1.1"),
-+				},
-+				ListenClientAddresses: []netip.Addr{
-+					netip.MustParseAddr("127.0.0.1"),
-+					netip.MustParseAddr("192.168.1.1"),
-+				},
-+			},
-+		},
- 	} {
- 		suite.Run(tt.name, func() {
- 			etcdConfig := etcd.NewConfig(etcd.NamespaceName, etcd.ConfigID)
-```
-
----
-
-### Incident Patch 3: `01106c77` (2026-12-01)
-**Commit Message**: fix: validate imager profile sector size, extensions and embedded config
-
-An arbitrary diskSectorSize was passed down to the GPT writer, which
-does not handle a sector smaller than the GPT header.
-
-Validate the profile before the build starts:
-
-* accept only 512 and 4096 as the disk image sector size
-* reject duplicate system extensions
-* require the embedded machine configuration to be well-formed YAML
-
-This matches the schematic validation added to Image Factory in
-siderolabs/image-factory@c09ed1ed49c284ac8a6b2410d3edbc8533971242.
+This is mostly to ensure that no pod can ever get access to k8s_conf_t
+things in the future.
 
 Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
 
-**File**: `pkg/imager/profile/input.go` (modified, +12/-0)
+**File**: `hack/release.toml` (modified, +9/-0)
 ```diff
-@@ -79,6 +79,18 @@ type ContainerAsset struct {
- 	OCIPath string `yaml:"ociPath,omitempty"`
- }
+@@ -517,6 +517,15 @@ the pair is exclusive only while the pod runs.
  
-+// source returns the location the container asset is actually loaded from.
-+func (c *ContainerAsset) source() string {
-+	switch {
-+	case c.TarballPath != "":
-+		return c.TarballPath
-+	case c.OCIPath != "":
-+		return c.OCIPath
-+	default:
-+		return c.ImageRef
-+	}
-+}
+ With the categories enabled, the CRI passes an SELinux label to every container runtime, so the runtimes which do not support
+ SELinux labels (e.g. gVisor, youki, Spin) fail to start pods.
++"""
 +
- // SecureBootAssets describes secureboot assets.
- type SecureBootAssets struct {
- 	// SecureBoot signing key & cert.
++    [notes.selinux_k8s_conf]
++        title = "SELinux Protection of /etc/kubernetes"
++        description = """\
++The SELinux policy now keeps pods away from `/etc/kubernetes`, which holds the kubelet's kubeconfigs: a privileged pod
++mounting the directory can no longer read its files, and no pod can execute files from it. The kubelet keeps its access.
++
++Workloads which read `/etc/kubernetes` from a hostPath mount are denied when SELinux is in enforcing mode.
+ """
+ 
+     [notes.kubespan_peer_endpoint_filters]
 ```
 
-**File**: `pkg/imager/profile/profile.go` (modified, +44/-0)
+**File**: `internal/pkg/selinux/policy/selinux/services/cri.cil` (modified, +5/-2)
 ```diff
-@@ -8,6 +8,7 @@ package profile
+@@ -234,8 +234,11 @@
+ (allow pod_p self (capability2 (syslog)))
+ (allow pod_p procfs_t (filesystem (mount remount unmount)))
+ (allow pod_p kernel_t (system (syslog_read)))
+-; Mainly ephemeral, but basically run anything without transitioning
+-(allow pod_p any_f (file (execute execute_no_trans)))
++; Mainly ephemeral, but basically run anything without transitioning.
++; /etc/kubernetes is left out: it only holds configuration, and nothing runs from it.
++(typeattribute pod_executable_f)
++(typeattributeset pod_executable_f (and any_f (not k8s_conf_t)))
++(allow pod_p pod_executable_f (file (execute execute_no_trans)))
+ ; /sys/firmware
+ (allow pod_p sysfs_t (filesystem (mount remount unmount)))
+ (allow pod_p sysfs_t (fs_classes (mounton)))
+```
+
+**File**: `internal/pkg/selinux/policy/selinux/services/kubelet.cil` (modified, +16/-1)
+```diff
+@@ -4,12 +4,27 @@
+ (allow kubelet_t containerd_state_t (file (entrypoint execute execute_no_trans)))
+ 
+ (type k8s_conf_t)
+-(call system_f (k8s_conf_t))
++; protected_f: /etc/kubernetes holds the kubelet's kubeconfigs, so it is kept out of what a privileged pod reads
++(call protected_f (k8s_conf_t))
+ (filecon "/etc/kubernetes(/.*)?" any (system_u object_r k8s_conf_t (systemLow systemLow)))
+ ; /etc/kubernetes is a tmpfs mounted with context=k8s_conf_t (its superblock is k8s_conf_t
+ ; too), so k8s_conf_t inodes must be allowed to associate with a k8s_conf_t filesystem.
+ (allow k8s_conf_t k8s_conf_t (filesystem (associate)))
+ 
++; The kubelet is the only pod domain which uses /etc/kubernetes.
++; This explicitly forbids any pod domain (excluding the kubelet) from
++; accessing k8s configs.
++(typeattribute k8s_conf_denied_p)
++(typeattributeset k8s_conf_denied_p (and pod_p (not kubelet_t)))
++(neverallow k8s_conf_denied_p k8s_conf_t (file (not (getattr))))
++(neverallow k8s_conf_denied_p k8s_conf_t (dir (not (getattr search))))
++(neverallow k8s_conf_denied_p k8s_conf_t (lnk_file (not (getattr))))
++(neverallow k8s_conf_denied_p k8s_conf_t (chr_file (not (getattr))))
++(neverallow k8s_conf_denied_p k8s_conf_t (blk_file (not (getattr))))
++(neverallow k8s_conf_denied_p k8s_conf_t (sock_file (not (getattr))))
++(neverallow k8s_conf_denied_p k8s_conf_t (fifo_file (not (getattr))))
++(neverallow k8s_conf_denied_p k8s_conf_t (filesystem (all)))
++
+ (type k8s_credentialproviders_t)
+ (call system_f (k8s_credentialproviders_t))
+ (filecon "/usr/local/lib/kubelet/credentialproviders(/.*)?" any (system_u object_r k8s_credentialproviders_t (systemLow systemLow)))
+```
+
+**File**: `internal/pkg/selinux/policy/selinux/services/pods.cil` (modified, +2/-1)
+```diff
+@@ -61,7 +61,8 @@
+ ; for every class of file: a new rule which grants more fails the build.
+ ;
+ ; A pod only gets what every domain has on every file: it may see the entries and their labels, never read, change or
+-; relabel them. Executing a file is granted on every type as well, but it takes the read permission to do it.
++; relabel them. Executing a file is granted on pod_executable_f, which system_state_t is part of, but it takes the read
++; permission to do it.
+ (neverallow pod_p system_state_t (file (not (getattr execute execute_no_trans))))
+ (neverallow pod_p system_state_t (dir (not (getattr search))))
+ (neverallow pod_p system_state_t (lnk_file (not (getattr))))
+```
+
+---
+
+### Incident Patch 3: `6a8e9090` (2026-12-02)
+**Commit Message**: fix: skip drain on nodes without Kubernetes
+
+Resolve Kubernetes node names before creating the Kubernetes client, and
+skip nodes which have no Nodename resource (Kubernetes not configured) or
+skip node registration. Don't fetch the kubeconfig at all if no node
+needs draining.
+
+Fixes #15123
+
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `cmd/talosctl/cmd/talos/drain.go` (modified, +74/-20)
+```diff
+@@ -7,6 +7,7 @@ package talos
  import (
- 	"errors"
- 	"io"
-+	"strings"
+ 	"context"
+ 	"fmt"
++	"slices"
+ 	"sync"
+ 	"time"
  
- 	"github.com/siderolabs/gen/xerrors"
- 	"github.com/siderolabs/go-pointer"
-@@ -114,6 +115,13 @@ func (p *Profile) Validate() error {
- 		if p.Output.ImageOptions.Bootloader == BootLoaderKindNone {
- 			return xerrors.NewTagged[InvalidInputTag](errors.New("bootloader cannot be 'none' for disk image output"))
- 		}
-+
-+		// the sector size is passed down to the GPT writer, which doesn't handle arbitrary values
-+		switch sectorSize := p.Output.ImageOptions.DiskSectorSize; sectorSize {
-+		case 0, 512, 4096: // zero means "use the default" (512)
-+		default:
-+			return xerrors.NewTaggedf[InvalidInputTag]("invalid disk sector size %d: must be 512 or 4096", sectorSize)
-+		}
- 	case OutKindInstaller:
- 		if len(p.Customization.MetaContents) > 0 {
- 			return xerrors.NewTaggedf[UnsupportedTag]("customization of meta partition is not supported for %s output", p.Output.Kind)
-@@ -133,6 +141,42 @@ func (p *Profile) Validate() error {
- 	case OutKindUKI:
- 	}
- 
-+	// Each extension is extracted and compressed into the image separately, so a
-+	// repeated extension only costs build time and image size.
-+	seenExtensions := make(map[string]struct{}, len(p.Input.SystemExtensions))
-+
-+	for _, ext := range p.Input.SystemExtensions {
-+		source := ext.source()
-+		if source == "" {
-+			continue
-+		}
-+
-+		if _, seen := seenExtensions[source]; seen {
-+			return xerrors.NewTaggedf[InvalidInputTag]("duplicate system extension %q", source)
-+		}
-+
-+		seenExtensions[source] = struct{}{}
+@@ -29,8 +30,20 @@ type nodeUpdate struct {
+ // drainNodes runs Phase 1: resolves the Kubernetes node name for each Talos node
+ // and performs cordon + drain on all of them in parallel.
+ //
++// Nodes which don't run Kubernetes (or don't register with it) are skipped. If no node
++// needs draining, the Kubernetes client is not created at all.
++//
+ // It returns a map of talosIP -> k8sNodeName for use in the uncordon phase.
+ func drainNodes(ctx context.Context, clientFactory *global.ClientFactory, k8sEndpoint string, drainTimeout time.Duration, rep *reporter.Reporter) (map[string]string, error) {
++	k8sNames, err := resolveKubernetesNodeNames(ctx, clientFactory, rep)
++	if err != nil {
++		return nil, err
 +	}
 +
-+	// Only check that the embedded machine configuration is well-formed YAML (it might
-+	// contain several documents), the contents are not validated.
-+	if p.Customization.EmbeddedMachineConfiguration != "" {
-+		dec := yaml.NewDecoder(strings.NewReader(p.Customization.EmbeddedMachineConfiguration))
++	if len(k8sNames) == 0 {
++		return k8sNames, nil
++	}
 +
-+		for {
-+			var document any
+ 	// For kubeconfig - build a random endpoint client (to go to the controlplane).
+ 	c, err := clientFactory.BuildRandomEndpointClient(ctx)
+ 	if err != nil {
+@@ -46,11 +59,6 @@ func drainNodes(ctx context.Context, clientFactory *global.ClientFactory, k8sEnd
+ 	// Channel for per-node progress updates -> single aggregator goroutine.
+ 	updateCh := make(chan nodeUpdate)
+ 
+-	// k8sNames collects Talos IP -> K8s node name mappings produced by each goroutine.
+-	k8sNames := make(map[string]string, len(clientFactory.Nodes()))
+-
+-	var mapMux sync.Mutex // protects k8sNames map during writes
+-
+ 	var eg errgroup.Group
+ 
+ 	// Aggregator goroutine: reads from updateCh, updates ProgressWriter, prints.
+@@ -69,22 +77,8 @@ func drainNodes(ctx context.Context, clientFactory *global.ClientFactory, k8sEnd
+ 	}()
+ 
+ 	// Launch a goroutine per node.
+-	for _, node := range clientFactory.Nodes() {
++	for _, k8sNodeName := range k8sNames {
+ 		eg.Go(func() error {
+-			ctx, c, err := clientFactory.BuildClient(ctx, node)
+-			if err != nil {
+-				return fmt.Errorf("error building client for node %s: %w", node, err)
+-			}
+-
+-			k8sNodeName, resolveErr := nodedrain.GetKubernetesNodeName(ctx, c)
+-			if resolveErr != nil {
+-				return fmt.Errorf("error resolving Kubernetes node name for %s: %w", node, resolveErr)
+-			}
+-
+-			mapMux.Lock()
+-			k8sNames[node] = k8sNodeName
+-			mapMux.Unlock()
+-
+ 			// reportFn sends progress through the channel to the aggregator.
+ 			reportFn := func(upd reporter.Update) {
+ 				updateCh <- nodeUpdate{node: k8sNodeName, update: upd}
+@@ -109,13 +103,73 @@ func drainNodes(ctx context.Context, clientFactory *global.ClientFactory, k8sEnd
+ 	return k8sNames, nil
+ }
+ 
++// resolveKubernetesNodeNames resolves the Kubernetes node name for each Talos node in parallel.
++//
++// Nodes which are not registered in Kubernetes are reported and left out of the result.
++func resolveKubernetesNodeNames(ctx context.Context, clientFactory *global.ClientFactory, rep *reporter.Reporter) (map[string]string, error) {
++	var (
++		mu       sync.Mutex
++		k8sNames = make(map[string]string, len(clientFactory.Nodes()))
++		skipped  []string
++		eg       errgroup.Group
++	)
 +
-+			err := dec.Decode(&document)
-+			if errors.Is(err, io.EOF) {
-+				break
-+			}
-+
++	for _, node := range clientFactory.Nodes() {
++		eg.Go(func() error {
++			ctx, c, err := clientFactory.BuildClient(ctx, node)
 +			if err != nil {
-+				return xerrors.NewTaggedf[InvalidInputTag]("invalid embedded machine configuration: %w", err)
-+			}
-+		}
-+	}
-+
- 	return nil
- }
- 
-```
-
-**File**: `pkg/imager/profile/profile_test.go` (modified, +121/-0)
-```diff
-@@ -14,6 +14,7 @@ import (
- 
- 	"github.com/blang/semver/v4"
- 	"github.com/siderolabs/gen/maps"
-+	"github.com/siderolabs/gen/xerrors"
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/siderolabs/talos/pkg/imager/profile"
-@@ -133,3 +134,123 @@ func TestSDBootEnrollKeysMergePreservesImageOptions(t *testing.T) {
- 	require.Equal(t, origDiskSize, base.Output.ImageOptions.DiskSize)
- 	require.Equal(t, origDiskFormat, base.Output.ImageOptions.DiskFormat)
- }
-+
-+func TestValidate(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, test := range []struct {
-+		name string
-+
-+		mutate func(p *profile.Profile)
-+
-+		expectedError string
-+	}{
-+		{
-+			name:   "default",
-+			mutate: func(*profile.Profile) {},
-+		},
-+		{
-+			name: "sector size 512",
-+			mutate: func(p *profile.Profile) {
-+				p.Output.ImageOptions.DiskSectorSize = 512
-+			},
-+		},
-+		{
-+			name: "sector size 4096",
-+			mutate: func(p *profile.Profile) {
-+				p.Output.ImageOptions.DiskSectorSize = 4096
-+			},
-+		},
-+		{
-+			name: "sector size too small",
-+			mutate: func(p *profile.Profile) {
-+				p.Output.ImageOptions.DiskSectorSize = 1
-+			},
-+			expectedError: "invalid disk sector size 1: must be 512 or 4096",
-+		},
-+		{
-+			name: "sector size unsupported",
-+			mutate: func(p *profile.Profile) {
-+				p.Output.ImageOptions.DiskSectorSize = 2048
-+			},
-+			expectedError: "invalid disk sector size 2048: must be 512 or 4096",
-+		},
-+		{
-+			name: "distinct extensions",
-+			mutate: func(p *profile.Profile) {
-+				p.Input.SystemExtensions = []profile.ContainerAsset{
-+					{ImageRef: "ghcr.io/siderolabs/amd-ucode:20240101"},
-+					{ImageRef: "ghcr.io/siderolabs/gvisor:20240101"},
-+					{ImageRef: "ghcr.io/siderolabs/gvisor:20240101", OCIPath: "/tmp/one"},
-+					{ImageRef: "ghcr.io/siderolabs/gvisor:20240101", TarballPath: "/tmp/two.tar"},
-+				}
-+			},
-+		},
-+		{
-+			name: "duplicate extension image",
-+			mutate: func(p *profile.Profile) {
-+				p.Input.SystemExtensions = []profile.ContainerAsset{
-+					{ImageRef: "ghcr.io/siderolabs/amd-ucode:20240101"},
-+					{ImageRef: "ghcr.io/siderolabs/gvisor:20240101"},
-+					{ImageRef: "ghcr.io/siderolabs/amd-ucode:20240101"},
-+				}
-+			},
-+			expectedError: `duplicate system extension "ghcr.io/siderolabs/amd-ucode:20240101"`,
-+		},
-+		{
-+			name: "duplicate extension OCI path",
-+			mutate: func(p *profile.Profile) {
-+				p.Input.SystemExtensions = []profile.ContainerAsset{
-+					{ImageRef: "one", OCIPath: "/tmp/ext"},
-+					{ImageRef: "two", OCIPath: "/tmp/ext"},
-+				}
-+			},
-+			expectedError: `duplicate system extension "/tmp/ext"`,
-+		},
-+		{
-+			name: "embedded config",
-+			mutate: func(p *profile.Profile) {
-+				p.Customization.EmbeddedMachineConfiguration = "version: v1alpha1\nmachine:\n  type: worker\n---\napiVersion: v1alpha1\nkind: HostnameConfig\n"
-+			},
-+		},
-+		{
-+			name: "embedded config malformed",
-+			mutate: func(p *profile.Profile) {
-+				p.Customization.EmbeddedMachineConfiguration = "version: v1alpha1\nmachine: [\n"
-+			},
-+			expectedError: "invalid embedded machine configuration",
-+		},
-+		{
-+			name: "embedded config malformed second document",
-+			mutate: func(p *profile.Profile) {
-+				p.Customization.EmbeddedMachineConfiguration = "version: v1alpha1\n---\n\tkind: foo\n"
-+			},
-+			expectedError: "invalid embedded machine configuration",
-+		},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			p := profile.Default["metal"].DeepCopy()
-+
-+			p.Arch = constants.ArchAmd64
-+			p.Version = "1.15.0"
-+
-+			p.Input.FillDefaults(p.Arch, p.Version, false)
-+			p.Output.FillDefaults(p.Arch, p.Version, false)
-+
-+			test.mutate(&p)
-+
-+			err := p.Validate()
-+
-+			if test.expectedError == "" {
-+				require.NoError(t, err)
-+
-+				return
++				return fmt.Errorf("error building client for node %s: %w", node, err)
 +			}
 +
-+			require.ErrorContains(t, err, test.expectedError)
-+			require.True(t, xerrors.TagIs[profile.InvalidInputTag](err))
++			k8sNodeName, err := nodedrain.GetKubernetesNodeName(ctx, c)
++			if err != nil {
++				return fmt.Errorf("error resolving Kubernetes node name for %s: %w", node, err)
++			}
++
++			mu.Lock()
++			defer mu.Unlock()
++
++			if k8sNodeName != "" {
++				k8sNames[node] = k8sNodeName
++			} else {
++				skipped = append(skipped, node)
++			}
++
++			return nil
 +		})
 +	}
++
++	if err := eg.Wait(); err != nil {
++		return nil, err
++	}
++
++	if len(skipped) > 0 {
++		slices.Sort(skipped)
++
++		var w drainpkg.ProgressWriter
++
++		for _, node := range skipped {
++			w.UpdateNode(node, fmt.Sprintf("%s: node is not registered in Kubernetes, skipping drain", node), reporter.StatusSucceeded)
++		}
++
++		w.PrintProgress(rep)
++	}
++
++	return k8sNames, nil
 +}
++
+ // uncordonNodes runs Phase 3: waits for each Kubernetes node to become Ready,
+ // then uncordons all of them in parallel.
+ //
+ // nodeNames maps talosIP -> k8sNodeName (produced by drainNodes).
+ func uncordonNodes(
+ 	ctx context.Context, clientFactory *global.ClientFactory, k8sEndpoint string, nodeNames map[string]string, timeout time.Duration, rep *reporter.Reporter,
+ ) error {
++	// Nothing was drained (e.g. Kubernetes is not configured on any of the nodes).
++	if len(nodeNames) == 0 {
++		return nil
++	}
++
+ 	// For kubeconfig - build a random endpoint client (to go to the controlplane).
+ 	c, err := clientFactory.BuildRandomEndpointClient(ctx)
+ 	if err != nil {
+```
+
+**File**: `cmd/talosctl/pkg/talos/nodedrain/nodedrain.go` (modified, +13/-0)
+```diff
+@@ -12,6 +12,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/cosi-project/runtime/pkg/safe"
++	"github.com/cosi-project/runtime/pkg/state"
+ 	"github.com/siderolabs/go-kubernetes/kubernetes/nodedrain"
+ 	"k8s.io/client-go/kubernetes"
+ 
+@@ -40,6 +41,10 @@ type Options struct {
+ // GetKubernetesNodeName resolves the Kubernetes node name from a Talos node
+ // by reading the Nodename COSI resource.
+ //
++// An empty name is returned if the node is not registered in Kubernetes: either
++// Kubernetes is not configured on the node (no Nodename resource), or the node
++// is configured to skip node registration.
++//
+ // The context must target a single node (via client.WithNode) because COSI
+ // State/Get does not support one-to-many proxying.
+ func GetKubernetesNodeName(ctx context.Context, c *client.Client) (string, error) {
+@@ -49,9 +54,17 @@ func GetKubernetesNodeName(ctx context.Context, c *client.Client) (string, error
+ 		k8s.NodenameID,
+ 	)
+ 	if err != nil {
++		if state.IsNotFoundError(err) {
++			return "", nil
++		}
++
+ 		return "", fmt.Errorf("error getting Kubernetes node name from Talos API: %w", err)
+ 	}
+ 
++	if nodenameRes.TypedSpec().SkipNodeRegistration {
++		return "", nil
++	}
++
+ 	return nodenameRes.TypedSpec().Nodename, nil
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15170** (2026-12-02): fix: validate imager profile sector size, extensions and embedded config (@fire833)
-- **PR #15169** (2026-12-02): fix: ignore dashboard footer clicks outside its row (@majabojarska)
-- **PR #15168** (2026-12-02): fix: bound the filesystem sync in SafeUnmount (@smira)
-- **PR #15167** (2026-12-02): fix: exclude VIPs from etcd listen addresses (@smira)
-- **PR #15165** (closed): fix: exclude virtual IPs from etcd listen addresses (@oscrx)
-- **PR #15164** (2026-12-02): fix: bind maintenance API to the SideroLink interface (@smira)
+- **PR #15183** (2026-12-03): test: don't query capabilities in AssertClusterHealthy (@smira)
+- **PR #15182** (2026-12-03): feat: support post-quantum Talos API PKI (@smira)
+- **PR #15181** (2026-12-03): chore: bump dependencies (@smira)
+- **PR #15180** (2026-12-03): test: start a VM from a cdrom image over 2 GiB (@shanduur)
+- **PR #15177** (2026-12-03): tests: mlkem was disabled on the fips tests, re-enable (@fire833)
+- **PR #15175** (2026-12-03): feat: update Linux to 7.3.7 (@smira)
 
 ---
 
@@ -3004,62 +2513,32 @@ Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bound the filesystem sync in SafeUnmount
+## X. load the kexec kernel without CMA placement
 
 **RULE**:
-When implementing operations in `internal/pkg/mount/v3/unmount.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/app/machined/pkg/runtime/v1alpha1/bootloader/kexec/kexec.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7851c3d3`: bound the filesystem sync in SafeUnmount. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `770834f1`: load the kexec kernel without CMA placement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/pkg/mount/v3/unmount.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/runtime/v1alpha1/bootloader/kexec/kexec.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync/atomic"
-// Unmount timeouts, variables to be overridden in tests.
-var (
-	// unmountTimeout bounds the regular unmount attempt, including the filesystem sync.
-	unmountTimeout = 90 * time.Second
-	// unmountForceTimeout bounds the unmount attempt with the force flag.
-	unmountForceTimeout = 10 * time.Second
-)
-// unmountLoop runs a single unmount attempt in the background, waiting for it for up to timeout.
-//
-// If sync is set, the filesystem is synced before unmounting. The sync blocks for as long as the
-// backing storage doesn't respond (e.g. an unreachable NFS server or a wedged block device), so it
-// runs under the same timeout as the unmount.
-//
-// It returns false if the attempt timed out. A syscall stuck in the kernel can't be interrupted, so
-// the attempt is abandoned: if it is still syncing, it skips the unmount once the sync returns, as
-// by then the caller has moved on (and might have detached the target).
-//
-//nolint:gocyclo
-func unmountLoop(ctx context.Context, printer func(string, ...any), target string, flags int, sync bool, timeout time.Duration, extraMessage string) (bool, error) {
-	var abandoned atomic.Bool
-
-	syncCh := make(chan error, 1)
-	errCh := make(chan
+	// KEXEC_FILE_NO_CMA: the kernel otherwise tries to place each segment in the default CMA area first,
+	// ignoring the segment placement constraints. On arm64 the initrd must be placed above the kernel,
+	// so if the CMA area is high in memory (set by the device tree), a big initrd might not fit anywhere
+	// above it, and kexec_file_load fails with EADDRNOTAVAIL although there is enough free memory below.
+	if err := unix.KexecFileLoad(kernelFD, initrdFD, cmdline, unix.KEXEC_FILE_NO_CMA); err != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func unmountLoop(ctx context.Context, printer func(string, ...any), target string, flags int, timeout time.Duration, extraMessage string) (bool, error) {
-	errCh := make(chan error, 1)
-	// we need to try to sync fs before
-	if err := trySyncMount(target); err != nil {
-		printer("sync failed: %s", err)
-	}
-unmountLoop:
-				break unmountLoop
-			printer("unmounting %s%s is taking longer than expected, still waiting for %s", target, extraMessage, timeLeft)
-	return false, nil
-// SafeUnmount unmounts the target path, first without force, then with force if the first attempt fails.
-// It makes sure that unmounting has a finite operation timeout.
+	if err := unix.KexecFileLoad(kernelFD, initrdFD, cmdline, 0); err != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7851c3d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `770834f1` are properly handled with clean fallback behavior.

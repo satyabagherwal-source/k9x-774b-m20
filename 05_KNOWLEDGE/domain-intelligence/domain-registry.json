@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T23:20:00.402Z",
+  "last_updated": "2026-12-03T23:30:05.452Z",
   "total_records": 3272,
   "domains": {
     "A": {
@@ -13977,8 +13977,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "50a59cb692486be9f4783926ba200c24d6400164e223a61f0391d72f8a3612e3",
-      "created_at": "2026-12-03T03:55:12.623Z"
+      "content_hash": "5a87b0b3ca7156e807d67680e713e410e90dd5602f99a5e427910506eac208e3",
+      "created_at": "2026-12-03T23:29:55.198Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -21662,8 +21662,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "2bd714ad55c8a42fc55eb1c8cefaa98ba79f5eeeb949eb7b33d9be231bbcfda7",
-      "created_at": "2026-12-02T20:38:11.724Z"
+      "content_hash": "8a89daa81e8d85fd141ed3d93ff40e485491d57117f4c3b2a53dc272032be9ff",
+      "created_at": "2026-12-03T23:29:47.963Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -21680,8 +21680,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "64e5dbf7e3e73915dbda2492c83fa517082c4b7608b64b7d2ae1af4a68a6d7d6",
-      "created_at": "2026-12-02T20:38:26.902Z"
+      "content_hash": "d1923f93fcff9b14cd73fd13c4d274d4fc932d9e921443ed4bf73afa7215f34b",
+      "created_at": "2026-12-03T23:30:03.743Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -25380,8 +25380,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Audio-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-audio-2b-research-knowledge-intelligence-liquidai-lfm3-audio-2b.md",
       "repository": "LiquidAI/LFM3-Audio-2B",
-      "content_hash": "1dd9babee13090bc06315bced5a4a3284bfe19c0359af3fcb6baa75ad38d78ec",
-      "created_at": "2026-11-29T02:40:31.037Z"
+      "content_hash": "687aa86b15df82edaddccaeebb3281c927bdd15134cb8bddf65e0cf74975de9d",
+      "created_at": "2026-12-03T23:29:44.258Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-core-invariants",
@@ -25407,8 +25407,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-audio-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-audio-2b-learnings-research-knowledge-intelligence-hf-liquidai-.md",
       "repository": "hf-liquidai-lfm3-audio-2b-learnings",
-      "content_hash": "46571b8ca79b07f12289f14d2a528d8af57f3d973c8ff61c1ca9d7865d52ab1c",
-      "created_at": "2026-11-29T02:40:54.339Z"
+      "content_hash": "770e4f8515390b60b690a4884fa19e04685c012ddfb73c459052a8b00349e2b1",
+      "created_at": "2026-12-03T23:30:04.509Z"
     },
     "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-core-invariants",
@@ -29090,8 +29090,8 @@
       "title": "Technical Construction Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-technical-construction-intelligence-sof.md",
       "repository": "software-mansion/react-native-reanimated",
-      "content_hash": "d66fff20998233458169d43362eb3070ad02d71d5b3c25bb441a6d0d8dce7c72",
-      "created_at": "2026-12-01T16:59:42.011Z"
+      "content_hash": "8965de87b733e672711d04e9b0a33a2ba583bce22759909e1e475075e6422a2f",
+      "created_at": "2026-12-03T23:29:52.731Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants",
@@ -29117,8 +29117,8 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-learnings-technical-construction-intell.md",
       "repository": "software-mansion-react-native-reanimated-learnings",
-      "content_hash": "de85ae7b09cd6e126d4564a55db28c4a3072971c5944c6d2e5ad9d0f08da10a3",
-      "created_at": "2026-12-01T17:00:59.040Z"
+      "content_hash": "d5a16ab89d831e347d531cab2eedabbae0ea6e1a98a237116d20e9282823b6a4",
+      "created_at": "2026-12-03T23:30:05.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar",
@@ -46784,8 +46784,8 @@
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "repository": "kividbio/kividb",
-      "content_hash": "50400ea698acb7bc38876195c7dabaf2937f875965dc0fb29014ecff84cd6a1c",
-      "created_at": "2026-12-03T02:28:20.802Z"
+      "content_hash": "4afe0b695dc640e562ef7d18c7261a32077395c4d590d67d08baa87db613e2cb",
+      "created_at": "2026-12-03T23:29:59.818Z"
     },
     "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants",
