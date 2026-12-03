@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T00:09:11.511Z",
+  "last_updated": "2026-12-03T00:18:27.321Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,14 +54518,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-B3YN",
+      "id": "CD-3QEW",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-B3YN-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3QEW-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-02",
+      "date_staged": "2026-12-03",
       "domain_letter": "H"
     },
     {
@@ -97148,6 +97148,35 @@
       "source_repo": "genkit-ai-genkit",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-637FE6-go-plugins-systemone-add-googleai-for-th.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-3PIM",
+      "directive_title": "[MOD-16587] Add GEO fields to the MS MARCO dataset generator",
+      "source_repo": "redisearch-redisearch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3PIM-mod-16587-add-geo-fields-to-the-ms-marco-dataset-generator.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-641F64",
+      "directive_title": "[MOD-16587] Add GEO fields to the MS MARCO dataset generator",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "redisearch-redisearch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-641F64--mod-16587-add-geo-fields-to-the-ms-marc.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-49C253",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-49C253-bump-version-number.md",
       "staged_date": "2026-12-03"
     }
   ]

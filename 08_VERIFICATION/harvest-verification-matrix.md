@@ -15489,3 +15489,6 @@
 | `CYCLE-20261203-RBRR` | `2026-12-03T00:08:48.471Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11860` | Yes (`2083ecfa...`) |
 | `CYCLE-20261203-RHJL` | `2026-12-03T00:08:55.953Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11861` | Yes (`31f08061...`) |
 | `CYCLE-20261203-RKLF` | `2026-12-03T00:08:59.907Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11862` | Yes (`99b423a7...`) |
+| `CYCLE-20261203-2UCM` | `2026-12-03T00:17:45.766Z` | `scrapy/scrapy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md` | Yes (`e60f31f7...`) |
+| `CYCLE-20261203-32KR` | `2026-12-03T00:17:56.427Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11863` | Yes (`c3bfba99...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T00:18:24.497Z` | `scrapy-scrapy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8B3E3DE2` [Domain D] | Yes (`7cbf49f9...`) |

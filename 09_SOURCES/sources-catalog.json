@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "8d8cdafb",
+    "sourceVersion": "c9080214",
     "license": "NOASSERTION",
-    "contentHash": "c00d10f1cf3d03f95fc2c8539e13683e0fa0e850d8aefc7ebfad4189aa0b967f",
-    "lastHarvestedAt": "2026-12-02T03:34:57.111Z",
+    "contentHash": "c3bfba99c2469b52f76b6958069f2a3040c1e4c3d0d6799503826f6988dac0b4",
+    "lastHarvestedAt": "2026-12-03T00:17:56.431Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -9083,10 +9083,10 @@
     "repository": "scrapy/scrapy",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapy/scrapy",
-    "sourceVersion": "d2052b86",
+    "sourceVersion": "7cfd3359",
     "license": "BSD-3-Clause",
-    "contentHash": "819fe15b21fa3a37662f94ccd7050bb0f47b0119cac0ac86c4f6bee9b9fec65d",
-    "lastHarvestedAt": "2026-11-27T22:54:39.244Z",
+    "contentHash": "e60f31f7d0d47d07cad6762bf8f056bcffdee14e8e8f46f2b429cdbf05feb693",
+    "lastHarvestedAt": "2026-12-03T00:17:45.770Z",
     "learningId": "learn-github-scrapy-scrapy"
   },
   "krzysztofzablocki-inject": {

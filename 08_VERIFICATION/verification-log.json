@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-F224",
-    "timestamp": "2026-12-01T12:03:45.580Z",
-    "repository": "black-forest-labs/FLUX.1-dev",
-    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
-    "contentHash": "7eac3a4037d1976af4baa36823937d7550bad71609d8bb89c2c6e52af759bdc3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-F88G",
-    "timestamp": "2026-12-01T12:03:53.584Z",
-    "repository": "dkhamsing/open-source-ios-apps",
-    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "ac9cca5738b323b5b7701a96d71a0a4be20ea8218fefac5db095ab4331c041df",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-FAWJ",
     "timestamp": "2026-12-01T12:03:57.043Z",
     "repository": "kube-rs/kube",
@@ -7490,6 +7460,36 @@
     "repository": "genkit-ai/genkit",
     "learningId": "learn-github-genkit-ai-genkit",
     "contentHash": "99b423a7e5908141551d8f65a1bc8af86c39b8ef2921958fafbf9bc9e7ecc16c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-2UCM",
+    "timestamp": "2026-12-03T00:17:45.766Z",
+    "repository": "scrapy/scrapy",
+    "learningId": "learn-github-scrapy-scrapy",
+    "contentHash": "e60f31f7d0d47d07cad6762bf8f056bcffdee14e8e8f46f2b429cdbf05feb693",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-32KR",
+    "timestamp": "2026-12-03T00:17:56.427Z",
+    "repository": "RediSearch/RediSearch",
+    "learningId": "learn-github-redisearch-redisearch",
+    "contentHash": "c3bfba99c2469b52f76b6958069f2a3040c1e4c3d0d6799503826f6988dac0b4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

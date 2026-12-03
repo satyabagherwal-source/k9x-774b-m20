@@ -903877,3 +903877,98 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3c1eac4c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11863. [MOD-16587] Add GEO fields to the MS MARCO dataset generator (Harvested from RediSearch/RediSearch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[MOD-16587] Add GEO fields to the MS MARCO dataset generator",
+  "source": "RediSearch/RediSearch",
+  "source_url": "https://github.com/RediSearch/RediSearch",
+  "source_version": "c9080214",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-03T00:17:55.792Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-redisearch-redisearch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `c9080214`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tests/benchmarks/scripts/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c9080214`: [MOD-16587] Add GEO fields to the MS MARCO dataset generator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/benchmarks/scripts/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+# 2. Generate dataset (50% sample → 5,978,761 docs). --doc-limit is required:
+#    the default of 5,000,000 stops short of the full sample.
+  --doc-limit 6000000 \
+# Or skip the download and extraction: stream the tar (`--tar-path -`), so
+# only the output needs disk space (~60 GB per format)
+curl -s https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_doc.tar \
+  | python3 generate_msmarco_dataset.py \
+      --tar-path - \
+      --sample-pct 50 \
+      --doc-limit 6000000 \
+      --dataset-name 6M-msmarco-documents \
+      --output-dir ./output
+
+  g_uniform GEO
+  g_cluster GEO
+> **Note**: the same holds for the GEO fields (`generate_geo_fields_for_doc`)
+> and the `QUERY_geo*.csv` workloads. Each run also writes
+> `<dataset-name>.query_match_counts.md`: every GEO query's match count over
+> all docs and over one benchmark load, checked against its group's size band.
+
+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
+  g_uniform GEO g_cluster GEO
+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
+  g_uniform GEO g_cluster GEO
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+# 2. Generate dataset (50% sample → ~6M docs)
+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c9080214` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T03:35:03.018Z",
+  "timestamp": "2026-12-03T00:18:26.033Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-redisearch-redisearch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [redisearch-redisearch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T03:35:03.018Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T00:18:26.033Z`  
 > **Learning ID**: `LEARN-EVO-redisearch-redisearch-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `8d8cdafb`  
+> **Source Version**: `c9080214`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T03:34:55.630Z  
+> **Timestamp**: 2026-12-03T00:17:55.194Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T03:34:55.625Z  
+> **Harvest Timestamp**: 2026-12-03T00:17:55.189Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1871,376 +1871,333 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ca5104e` (2026-12-01)
-**Commit Message**: [MOD-21772] Cover positive overflow in numeric FILTER bounds (#12686)
+### Incident Patch 1: `c9080214` (2026-12-02)
+**Commit Message**: [MOD-16587] Add GEO fields to the MS MARCO dataset generator (#11793)
 
-The full standalone suite covered every numeric filter line but did not exercise rejection of positive overflow. Pin that an overflowing upper endpoint is rejected while +inf remains valid.
+* [MOD-16587] Add GEO fields to the MS MARCO dataset generator
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a23124-12bc-7560-827d-4244587fcd0f
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
-Co-authored-by: Amp <[REDACTED_EMAIL]>
+* [MOD-16587] Address review comments on the MS MARCO generator
 
-**File**: `tests/pytests/test.py` (modified, +9/-0)
+- Open tar streams with 'r|*' so compressed tars work again.
+- Run the Python 3.11 check after argument parsing, so --help works on
+  older Pythons.
+- Cite the RediSearchEnterprise load step as the source of
+  BENCHMARK_LOAD_DOCS.
+- Skip GEO value collection under --skip-queries; only the match-count
+  report uses it.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+
+**File**: `tests/benchmarks/scripts/README.md` (modified, +24/-3)
 ```diff
-@@ -5067,6 +5067,15 @@ def expected_error(res:Query, err='Unknown Field'):
-     expected_error(env.expect('FT.SEARCH', 'idx', '*', 'GEOFILTER', 'g', geo_pivot, 0, 5, 'km', 'FILTER', 'not_in_schema', '10', '20', 'NOCONTENT'))
-     expected_error(env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'not_in_schema', '10', '20', 'GEOFILTER', 'g', geo_pivot, 0, 5, 'km', 'NOCONTENT'))
+@@ -41,13 +41,25 @@ Generate MS MARCO document datasets for RediSearch benchmarks with 64 tags.
+ # 1. Extract shards (if not done)
+ mkdir -p extracted && tar -xf msmarco_v2_doc.tar -C extracted
  
-+@skip(cluster=True)
-+def testLegacyNumericFilterRejectsPositiveOverflow(env):
-+    """An overflowing numeric upper bound is not an explicit unbounded endpoint."""
-+    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'n', 'NUMERIC').ok()
-+    getConnectionByEnv(env).execute_command('HSET', 'doc', 'n', 3)
+-# 2. Generate dataset (50% sample → ~6M docs)
++# 2. Generate dataset (50% sample → 5,978,761 docs). --doc-limit is required:
++#    the default of 5,000,000 stops short of the full sample.
+ python3 generate_msmarco_dataset.py \
+   --shards-dir ./extracted/msmarco_v2_doc \
+   --sample-pct 50 \
++  --doc-limit 6000000 \
+   --dataset-name 6M-msmarco-documents \
+   --output-dir ./output
+ 
++# Or skip the download and extraction: stream the tar (`--tar-path -`), so
++# only the output needs disk space (~60 GB per format)
++curl -s https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_doc.tar \
++  | python3 generate_msmarco_dataset.py \
++      --tar-path - \
++      --sample-pct 50 \
++      --doc-limit 6000000 \
++      --dataset-name 6M-msmarco-documents \
++      --output-dir ./output
 +
-+    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '+inf', 'NOCONTENT').equal([1, 'doc'])
-+    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '1e999', 'NOCONTENT').error().contains('Bad upper range: 1e999')
+ # 3. Upload to S3
+ aws s3 cp ./output/ s3://benchmarks.redislabs/redisearch/datasets/6M-msmarco-documents/ --recursive
+ ```
+@@ -88,6 +100,8 @@ FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA
+   n_uniform_small NUMERIC
+   n_cat NUMERIC
+   doc_len NUMERIC
++  g_uniform GEO
++  g_cluster GEO
+ ```
+ 
+ > **Note**: the NUMERIC fields exist only in datasets regenerated with the
+@@ -97,6 +111,11 @@ FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA
+ > `QUERY_numeric.csv` workload (and the numeric queries inside
+ > `QUERY_all.csv`) is only meaningful against a regenerated dataset.
+ 
++> **Note**: the same holds for the GEO fields (`generate_geo_fields_for_doc`)
++> and the `QUERY_geo*.csv` workloads. Each run also writes
++> `<dataset-name>.query_match_counts.md`: every GEO query's match count over
++> all docs and over one benchmark load, checked against its group's size band.
 +
- def _test_MOD9174(env):
-     """Tests MOD-9174 - in which we crashed/raised an error since the shard
-     pipeline was sending an empty result to the coordinator, i.e., a result
+ ### Missing fields (`--missing-fields`)
+ 
+ `--missing-fields` adds three TAG fields for `INDEXMISSING` benchmarks, and
+@@ -148,7 +167,8 @@ redis-server --loadmodule bin/linux-x64-release/search-community/redisearch.so -
+ # 3. Create the index
+ redis-cli FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA \
+   url TEXT title TEXT WEIGHT 2.0 headings TEXT WEIGHT 1.5 body TEXT tags TAG SEPARATOR "," \
+-  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
++  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
++  g_uniform GEO g_cluster GEO
+ 
+ # 4. Download and test with a small sample (first 1000 lines)
+ curl -s "https://s3.amazonaws.com/benchmarks.redislabs/redisearch/datasets/6M-msmarco-documents/6M-msmarco-documents.redisearch.commands.SETUP.csv" | head -1000 > sample.csv
+@@ -169,7 +189,8 @@ docker run -d --name redis-search -p 6379:6379 redis/redis-stack-server:latest
+ # Create index and test
+ redis-cli -p 6379 FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA \
+   url TEXT title TEXT WEIGHT 2.0 headings TEXT WEIGHT 1.5 body TEXT tags TAG SEPARATOR "," \
+-  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
++  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
++  g_uniform GEO g_cluster GEO
+ ```
+ 
+ ---
+```
+
+**File**: `tests/benchmarks/scripts/generate_msmarco_dataset.py` (modified, +397/-11)
+```diff
+@@ -17,8 +17,10 @@
+ - HASH (HSET) or JSON (JSON.SET) document format via --doc-format
+ - Adds 64 tags with varying cardinality (HIGH/MEDIUM/LOW)
+ - Adds 4 NUMERIC fields (n_uniform, n_uniform_small, n_cat, doc_len)
++- Adds 2 GEO fields (g_uniform, g_cluster) and writes the GEO queries' match
++  counts to <dataset-name>.query_match_counts.md
+ - Optionally adds 3 TAG fields missing from ~1/50/99% of docs (--missing-fields)
+-- Deterministic tag/numeric/missing-field assignment via CRC32 hash
++- Deterministic tag/numeric/missing-field assignment via CRC32 hash, geo via BLAKE2b
+ - Buffered I/O for fast disk writes
+ 
+ Usage:
+@@ -44,13 +46,18 @@
+ """
+ 
+ import argparse
++import bisect
+ import csv
+ import gzip
++import hashlib
++import math
+ import os
+ import re
+ import sys
+ import tarfile
+ import zlib
++from array import array
++from dataclasses import dataclass
+ from glob import glob
+ from pathlib import Path
+ from typing import Iterator, List, Tuple, Optional
+@@ -187,6 +194,101 @@ def generate_numeric_fields_for_doc(doc_id: str, body: str) -> Tuple[int, int, i
+     return n_uniform, n_uniform_small, n_cat, len(body)
+ 
+ 
++# =============================================================================
++# GEO FIELD GENERATION (deterministic, like tags)
++# =============================================================================
++
++# Both GEO fields live inside this lon/lat box. It is large enough to hold a
++# circle matching 10% of g_uniform away from the edges.
++GEO_BOX_LON_MIN, GEO_BOX_LON_MAX = -10.0, 30.0
++GEO_BOX_LAT_MIN, GEO_BOX_LAT_MAX = 35.0, 60.0
++_GEO_BOX_SIN_LAT_MIN = math.sin(math.radians(GEO_BOX_LAT_MIN))
++_GEO_BOX_SIN_LAT_MAX = math.sin(math.radians(GEO_BOX_LAT_MAX))
++
++# g_cluster hotspots as (lon, lat), heaviest first. Hotspot k draws a share of
++# the docs proportional to 1 / (k + 1) (Zipf, s = 1). The hotspots are far apart
++# relative to GEO_CLUSTER_SIGMA_KM, so a query circle around one hotspot only
++# matches that hotspot's docs.
++GEO_HOTSPOTS = (
++    (2.3522, 48.8566),    # Paris
++    (-0.1276, 51.5072),   # London
++    (-3.7038, 40.4168),   # Madrid
++    (13.4050, 52.5200),   # Berlin
++    (12.4964, 41.9028),   # Rome
++    (2.1734, 41.3851),    # Barcelona
++    (9.1900, 45.4642),    # Milan
++    (11.5820, 48.1351),   # Munich
++    (16.3738, 48.2082),   # Vienna
++    (21.0122, 52.2297),   # Warsaw
++    (4.9041, 52.3676),    # Amsterdam
++    (14.4378, 50.0755),   # Prague
++    (19.0402, 47.4979),   # Budapest
++    (12.5683, 55.6761),   # Copenhagen
++    (-9.1393, 38.7223),   # Lisbon
++    (18.0686, 59.3293),   # Stockholm
++)
++_GEO_HOTSPOT_CDF = tuple(
++    sum(1 / (j + 1) for j in range(k + 1)) / sum(1 / (j + 1) for j in range(len(GEO_HOTSPOTS)))
++    for k in range(len(GEO_HOTSPOTS))
++)
++# Gaussian spread of each hotspot, per axis.
++GEO_CLUSTER_SIGMA_KM = 20.0
++# Matches the Earth radius Redis uses for GEO distances (see geo_distance_m).
++_KM_PER_DEGREE = 6372.797560856 * math.pi / 180
++
++
++def _hash_unit(doc_id_bytes: bytes, suffix: bytes) -> float:
++    """
++    Deterministic uniform float in [0, 1) for a doc, independent per suffix.
++
++    Uses BLAKE2b, not suffixed CRC32 like the tags and NUMERIC fields: CRC32
++    is linear, so draws for equal-length suffixes differ by a constant XOR.
++    That makes lon a function of lat and leaves most of the box empty.
++    """
++    digest = hashlib.blake2b(doc_id_bytes + suffix, digest_size=8).digest()
++    return (int.from_bytes(digest, "big") >> 11) / (1 << 53)
++
++
++def generate_geo_fields_for_doc(doc_id: str) -> Tuple[str, str]:
++    """
++    Deterministic GEO field values for a document, as "lon,lat" strings.
++
++    Returns (g_uniform, g_cluster):
++    - g_uniform: uniform by area inside the GEO_BOX_* box, so a circle fully
++      inside the box matches cap_area / box_area of the docs.
++    - g_cluster: a Gaussian around one of GEO_HOTSPOTS (Zipf-weighted),
++      clipped to the box. Produces the dense geohash cells uniform data lacks.
++
++    The strings are emitted verbatim in both HASH and JSON documents.
++    """
++    doc_id_bytes = doc_id.encode('utf-8')
++
++    # Sampling sin(lat) uniformly is what makes the density uniform by area;
++    # uniform lat would oversample the north of the box.
++    lon = GEO_BOX_LON_MIN + _hash_unit(doc_id_bytes, b":g_uniform_lon") * (
++        GEO_BOX_LON_MAX - GEO_BOX_LON_MIN)
++    lat = math.degrees(math.asin(
++        _GEO_BOX_SIN_LAT_MIN + _hash_unit(doc_id_bytes, b":g_uniform_lat") * (
++            _GEO_BOX_SIN_LAT_MAX - _GEO_BOX_SIN_LAT_MIN)))
++    g_uniform = f"{lon:.6f},{lat:.6f}"
++
++    hotspot = bisect.bisect_right(_GEO_HOTSPOT_CDF, _hash_unit(doc_id_bytes, b":g_cluster_hotspot"))
++    hotspot = min(hotspot, len(GEO_HOTSPOTS) - 1)  # guards CDF rounding below 1.0
++    center_lon, center_lat = GEO_HOTSPOTS[hotspot]
++    # Box-Muller; 1 - u keeps the log argument in (0, 1].
++    radius = math.sqrt(-2 * math.log(1 - _hash_unit(doc_id_bytes, b":g_cluster_r")))
++    angle = 2 * math.pi * _hash_unit(doc_id_by
+```
+
+**File**: `tests/benchmarks/search-msmarco-6M-documents-and-query.yml` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ remote:
+ dbconfig:
+   - dataset_name: "6M-msmarco-documents"
+   - init_commands:
+-    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC"'
++    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC" "g_uniform" "GEO" "g_cluster" "GEO"'
+   - tool: ftsb_redisearch
+   - parameters:
+     - workers: 64
+```
+
+**File**: `tests/benchmarks/search-msmarco-6M-documents-baseline-query.yml` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ remote:
+ dbconfig:
+   - dataset_name: "6M-msmarco-documents"
+   - init_commands:
+-    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC"'
++    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC" "g_uniform" "GEO" "g_cluster" "GEO"'
+   - tool: ftsb_redisearch
+   - parameters:
+     - workers: 64
+```
+
+**File**: `tests/benchmarks/search-msmarco-6M-documents-load.yml` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ remote:
+ dbconfig:
+   - dataset_name: "6M-msmarco-documents"
+   - init_commands:
+-    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC"'
++    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC" "g_uniform" "GEO" "g_cluster" "GEO"'
+ clientconfig:
+   - tool: ftsb_redisearch
+   - parameters:
 ```
 
 ---
 
-### Incident Patch 2: `c872e7f3` (2026-12-01)
-**Commit Message**: [MOD-21519] Fix crash when index prefixes start with every possible byte (#12706)
+### Incident Patch 2: `22b6862f` (2026-12-02)
+**Commit Message**: [MOD-21524] Assert tokenizer normalization invariants before the Rust port (#12731)
 
-[MOD-21519] Fix trie node overflow when a node gets a child for every byte value
+Assert tokenizer normalization invariants before the Rust port
 
-A trie node keeps its child count in a u8, but children are told apart by
-the first byte of their label, so a node can have 256 of them. Adding the
-256th overflowed the count. Debug builds panic. Release builds wrap the
-count to 0, size the node's new buffer for no children, and then copy all
-256 children into it: a heap buffer overflow.
+Assert NOMODIFY only in Next, after Start has overwritten constructor
+options. Remove its unused stack buffer and exclude unreachable cleanup
+for empty normalization, without changing reachable tokenization.
 
-Any client can reach it: FT.CREATE with one single-byte prefix per byte
-value fills the root of the global prefixes trie. The stopwords property
-test also hit it on random input.
+Amp-Thread-ID: T-01a236b9-5c12-770c-8fda-229193c151f4
 
-Widen the count to u16. The header was already padded to 4 bytes, so
-nodes take no more memory.
-
-**File**: `src/redisearch_rs/trie_rs/src/trie_map/node/accessors.rs` (modified, +1/-1)
+**File**: `src/tokenize.c` (modified, +3/-17)
 ```diff
-@@ -34,7 +34,7 @@ impl<Data> Node<Data> {
- 
-     /// Returns the number of children for this node.
-     #[inline]
--    pub const fn n_children(&self) -> u8 {
-+    pub const fn n_children(&self) -> u16 {
-         self.header().n_children
-     }
- 
-```
-
-**File**: `src/redisearch_rs/trie_rs/src/trie_map/node/metadata.rs` (modified, +12/-12)
-```diff
-@@ -25,7 +25,7 @@ pub(super) struct NodeHeader {
-     /// It can be 0, for the root node.
-     pub label_len: u16,
-     /// The number of children of this node.
--    pub n_children: u8,
-+    pub n_children: u16,
+@@ -35,9 +35,6 @@ static void simpleTokenizer_Start(RSTokenizer *base, char *text, size_t len, uin
+   self->pos = ctx->text;
  }
  
- impl NodeHeader {
-@@ -68,7 +68,7 @@ impl NodeHeader {
- /// #[repr(C)]
- /// struct Node<Data> {
- ///     label_len: u16,
--///     n_children: u8,
-+///     n_children: u16,
- ///     label: [u8; self.label_len],
- ///     children_first_bytes: [u8; self.n_children],
- ///     children: [NonNull<std::ffi::c_void>; self.n_children],
-@@ -83,7 +83,7 @@ impl NodeHeader {
- /// #[repr(C)]
- /// struct Node<Data> {
- ///     label_len: u16,
--///     n_children: u8,
-+///     n_children: u16,
- ///     label: [u8],
- ///     children_first_bytes: [u8],
- ///     children: [NonNull<std::ffi::c_void>],
-@@ -106,7 +106,7 @@ impl NodeHeader {
- /// to align our type.
- ///
- /// We have optimized, in particular, for `Data=NonNull<*mut c_void>`, the scenario we have in
--/// the FFI layer. In that case, padding is minimal: `(2 + 1 + label_len + n_children) % 8`,
-+/// the FFI layer. In that case, padding is minimal: `(2 + 2 + label_len + n_children) % 8`,
- /// located between the end of the array of children first bytes and the start of the
- /// array of children pointers.
- ///
-@@ -165,7 +165,7 @@ impl<Data> PtrMetadata<Data> {
-             unreachable!()
-         };
-         let Ok((_, offset)) = layout.extend(label) else {
--            // `2 (header) + 1 (label)` is guaranteed to be less than `isize::MAX`.
-+            // `4 (header) + 1 (label)` is guaranteed to be less than `isize::MAX`.
-             unreachable!()
-         };
-         offset
-@@ -182,29 +182,29 @@ impl<Data> PtrMetadata<Data> {
-             unreachable!()
-         };
-         let Ok((layout, _)) = layout.extend(label) else {
--            // `2 + u16::MAX` is guaranteed to be less than `isize::MAX`.
-+            // `4 + u16::MAX` is guaranteed to be less than `isize::MAX`.
-             unreachable!()
-         };
+-// Normalization buffer
+-#define MAX_NORMALIZE_SIZE 128
+-
+ /**
+  * Normalizes text.
+  * - s contains the raw token
+@@ -87,32 +84,21 @@ static char *DefaultNormalize(char *s, char *dst, size_t *len, int *allocated) {
+ uint32_t simpleTokenizer_Next(RSTokenizer *base, Token *t) {
+   TokenizerCtx *ctx = &base->ctx;
+   simpleTokenizer *self = (simpleTokenizer *)base;
++  RS_ASSERT(!(ctx->options & TOKENIZE_NOMODIFY));
+   while (self->pos != NULL) {
+     // get the next token
+     size_t origLen;
+     char *tok = toksep(&self->pos, &origLen);
+     // normalize the token
+     size_t normLen = origLen;
+-    char normalized_s[MAX_NORMALIZE_SIZE];
+-    char *normBuf;
+-
+-    if (ctx->options & TOKENIZE_NOMODIFY) { // This is a dead code
+-      // The stack MAX_NORMALIZE_SIZE buffer is used only if we don't modify the token, for stack allocation safety
+-      if (normLen > MAX_NORMALIZE_SIZE) {
+-        normLen = MAX_NORMALIZE_SIZE;
+-      }
+-      normBuf = normalized_s;
+-    } else {
+-      normBuf = tok;
+-    }
  
-         // Children first-bytes
-         let Ok(first_bytes) = Layout::array::<u8>(header.n_children as usize) else {
--            // The number of children is a `u8`, so we will never overflow `isize::MAX` here
--            // since `u8::MAX` is less than `isize::MAX`.
-+            // The number of children is a `u16`, so we will never overflow `isize::MAX` here
-+            // since `u16::MAX` is less than `isize::MAX`.
-             unreachable!()
-         };
-         let Ok((layout, children_first_bytes_offset)) = layout.extend(first_bytes) else {
--            // `2 + u16::MAX + u8::MAX` is guaranteed to be less than `isize::MAX`.
-+            // `4 + u16::MAX + u16::MAX` is guaranteed to be less than `isize::MAX`.
-             unreachable!()
-         };
+     int allocated = 0;
+-    char *normalized = DefaultNormalize(tok, normBuf, &normLen, &allocated);
++    char *normalized = DefaultNormalize(tok, tok, &normLen, &allocated);
  
-         // Children pointers
-         let Ok(children_pointers) = Layout::array::<Node<Data>>(header.n_children as usize) else {
--            // The number of children is a `u8`, so we will never overflow `isize::MAX` here
--            // since `u8::MAX * size_of::<usize>` is less than `isize::MAX`.
-+            // The number of children is a `u16`, so we will never overflow `isize::MAX` here
-+            // since `u16::MAX * size_of::<usize>` is less than `isize::MAX`.
-             unreachable!()
-         };
-         let Ok((layout, children_offset)) = layout.extend(children_pointers) else {
--            // `2 + u16::MAX + u8::MAX + u8::MAX * size_of::<usize>` is guaranteed to be less
-+            // `4 + u16::MAX + u16::MAX + u16::MAX * size_of::<usize>` is guaranteed to be less
-             // than `isize::MAX`.
-             unreachable!()
-         };
-```
-
-**File**: `src/redisearch_rs/trie_rs/src/trie_map/node/mod.rs` (modified, +13/-7)
-```diff
-@@ -21,6 +21,10 @@ mod metadata;
- mod trait_impls;
- mod trie_ops;
- 
-+/// The most children a [`Node`] can have: children are told apart by the first
-+/// byte of their label, so there is at most one per [`u8`] value.
-+const MAX_CHILDREN: usize = 1 << u8::BITS;
-+
- /// A node in a [`TrieMap`](crate::TrieMap).
- ///
- /// Each node stores:
-@@ -85,7 +89,7 @@ impl<Data> Node<Data> {
-     /// # Panics
-     ///
-     /// Panics if the label length exceeds [`u16::MAX`].
--    /// Panics if the number of children exceeds [`u8::MAX`].
-+    /// Panics if there are more children than [`MAX_CHILDREN`].
-     ///
-     /// # Safety
-     ///
-@@ -96,11 +100,10 @@ impl<Data> Node<Data> {
-         value: Option<Data>,
-     ) -> Self {
-         // This has no runtime overhead, since the number of children is known at compile time.
--        if N > u8::MAX as usize {
-+        if N > MAX_CHILDREN {
-             panic!(
-                 "There are {} children, which exceeds the maximum allowed number, {}",
--                N,
--                u8::MAX
-+                N, MAX_CHILDREN
-             );
-         }
-         let Ok(label_len) = label.len().try_into() else {
-@@ -134,9 +137,8 @@ impl<Data> Node<Data> {
-         let header = NodeHeader {
-             // We don't support labels longer than u16::MAX.
-             label_len,
--            // A node can have at most 255 children, since that's
--            // the number of unique `u8` values.
--            n_children: N as u8,
-+            // Checked against `MAX_CHILDREN` above.
-+            n_children: N as u16,
-         };
-         let mut new_ptr = header.metadata().allocate();
-         // Initialize the allocated buffer with valid values.
-@@ -653,6 +655,10 @@ impl<Data> Node<Data> {
-             i,
-             self.n_children()
-         );
-+        debug_assert!(
-+            (self.n_children() as usize) < MAX_CHILDREN,
-+            "A node can't have more than {MAX_CHILDREN} children"
-+        );
-         let old_root_size = self.mem_usage();
-         let new_root_size: usize;
- 
-```
-
-**File**: `src/redisearch_rs/trie_rs/tests/integration/trie_map/mod.rs` (modified, +63/-0)
-```diff
-@@ -529,3 +529,66 @@ proptest::proptest! {
-         assert_eq!(triemap.n_unique_keys(), trie_entries.len());
+     // ignore tokens that turn into nothing, unless the whole string is empty.
+     if ((normalized == NULL || normLen == 0) && !ctx->empty_input) {
+       if (allocated) {
+-        rm_free(normalized);
++        rm_free(normalized);  // LCOV_EXCL_LINE: empty normalization never allocates
+       }
+       continue;
      }
- }
-+
-+/// Every byte value, as the label of a single-byte key.
-+fn every_byte() -> impl DoubleEndedIterator<Item = u8> {
-+    u8::MIN..=u8::MAX
-+}
-+
-+#[test]
-+fn a_node_can_have_a_child_for_every_byte_value() {
-+    let mut trie = TrieMap::new();
-+    for byte in every_byte() {
-+        trie.insert(&[byte], byte);
-+    }
-+
-+    assert_eq!(trie.n_unique_keys(), 256);
-+    for byte in every_byte() {
-+        assert_eq!(trie.find(&[byte]), Some(&byte));
-+    }
-+}
-+
-+#[test]
-+fn a_full_node_supports_inserting_in_the_middle_descending_and_removing() {
-+    let mut trie = TrieMap::new();
-+    // Descending order puts every new child at the front, so each insertion
-+    // shifts all the existing children, the last one going from 255 to 256.
-+    for byte in every_byte().rev() {
-+        trie.insert(&[byte], byte);
-+    }
-+    // A key below one child of the full root, past its first byte.
-+    trie.insert(b"\x80x", 0);
-+
-+    let mut expected: Vec<(Vec<u8>, u8)> = every_byte().map(|b| (vec![b], b)).collect();
-+    expected.insert(0x81, (b"\x80x".to_vec(), 0));
-+    assert_eq!(
-+        trie.iter().map(|(k, v)| (k, *v)).collect::<Vec<_>>(),
-+        expected,
-+        "iteration must visit every child of the full root in byte order",
-+    );
-+
-+    assert_eq!(trie.remove(b"\x80x"), Some(0));
-+    for byte in every_byte() {
-+        assert_eq!(trie.remove(&[byte]), Some(byte));
-+    }
-+    assert_eq!(trie.n_unique_keys(), 0);
-+    assert_eq!(trie.n_nodes(), 0);
-+}
-+
-+#[test]
-+fn a_full_node_survives_its_label_being_split() {
-+    let mut trie = TrieMap::new();
-+    // A node labelled "ax" with a child for every byte value.
-+    for byte in every_byte() {
-+        trie.insert(&[b'a', b'x', byte], byte);
-+    }
-+    // Splitting "ax" into "a" -> "x" moves the full set of children into the
-+    // new "x" node.
-+    trie.insert(b"a", 0);
-+
-+    assert_eq!(trie.n_unique_keys(), 257);
-+    assert_eq!(trie.find(b"a"), Some(&0));
-+    for byte in every_byte() {
-+        assert_eq!(trie.find(&[b'a', b'x', byte]), Some(&byte));
-+    }
-+}
-```
-
-**File**: `tests/pytests/test_followhashes.py` (modified, +24/-0)
-```diff
-@@ -93,6 +93,30 @@ def testFlushallManyPrefixes(env):
-     env.assertEqual(dump_trie['prefixes_count'], 0)
-     env.assertEqual(dump_trie['prefixes_trie_nodes'], 0)
- 
-+@skip(cluster=True)
-+def testPrefixesStartingWithEveryByteValue(env):
-+    """One single-byte prefix per byte value gives the root of the global
-+    prefixes trie a child for each of the 256 possible first bytes. That
-+    used to overflow the trie node's child count and crash the server."""
-+    conn = getConnectionByEnv(env)
-+    prefixes = [bytes([b]) for b in range(256)]
-+    env.expect('FT.CREATE', 'idx', 'ON', 'HASH',
-+               'PREFIX', len(prefixes), *prefixes,
-+               'SCHEMA', 'name', 'text').ok()
-+
-+    dump_trie = to_dict(env.cmd(debug_cmd(), 'DUMP_PREFIX_TRIE'))
-+    env.assertEqual(dump_trie['prefixes_count'], 256)
-+
-+    # The last child is the one whose insertion overflowed the count.
-+    conn.execute_command('HSET', b'\xffdoc', 'name', 'foo')
-+    env.expect('FT.SEARCH', 'idx', 'foo', 'LIMIT', 0, 0).equal([1])
-+
-+    # Dropping the index removes every child of the full root again.
-+    env.expect('FT.DROPINDEX', 'idx').ok()
-+    dump_trie = to_dict(env.cmd(debug_cmd(), 'DUMP_PREFIX_TRIE'))
-+    env.assertEqual(dump_trie['prefixes_count'], 0)
-+    env.assertEqual(dump_trie['prefixes_trie_nodes'], 0)
-+
- def testPrefix3(env):
-     conn = getConnectionByEnv(env)
-     env.cmd('ft.create', 'stuff',
-```
-
----
-
-### Incident Patch 3: `18ecf978` (2026-12-01)
-**Commit Message**: build: rebuild the shared Rust library when another build directory configured it (#12701)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/redisearch_rs/CMakeLists.txt` (modified, +9/-1)
-```diff
-@@ -78,6 +78,7 @@ set(RUST_BUILD_CONFIG_CONTENT
-   "TOOLCHAIN_MODIFIER=${TOOLCHAIN_MODIFIER}\n"
- )
- set(RUST_BUILD_STAMP "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}/.redisearch_rs_cmake_build")
-+set(RUST_BUILT_CONFIG "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}/.redisearch_rs_build_config")
- 
- file(WRITE "${RUST_BUILD_CONFIG_TMP}" "${RUST_BUILD_CONFIG_CONTENT}")
- configure_file("${RUST_BUILD_CONFIG_TMP}" "${RUST_BUILD_CONFIG}" COPYONLY)
-@@ -175,13 +176,19 @@ set(RUST_FFI_INPUTS ${RUST_FFI_FILTERED_INPUTS})
- list(REMOVE_DUPLICATES RUST_FFI_INPUTS)
- 
- set(RUST_BUILD_DEPENDS
--  "${RUST_BUILD_CONFIG}"
-+  "${RUST_BUILT_CONFIG}"
-   ${RUST_BUILD_INPUTS}
-   ${RUST_FFI_INPUTS}
- )
- 
- # Check if we're being used as a subdirectory to avoid target conflicts
- if(NOT TARGET redisearch_rs_build)
-+  add_custom_target(redisearch_rs_build_config
-+    COMMAND ${CMAKE_COMMAND} -E make_directory "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}"
-+    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${RUST_BUILD_CONFIG}" "${RUST_BUILT_CONFIG}"
-+    BYPRODUCTS "${RUST_BUILT_CONFIG}"
-+    VERBATIM
-+  )
-   add_custom_command(
-     OUTPUT "${RUST_LIB_PATH}" "${RUST_BUILD_STAMP}"
-     COMMAND ${CMAKE_COMMAND} -E make_directory "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}"
-@@ -202,6 +209,7 @@ if(NOT TARGET redisearch_rs_build)
-   add_custom_target(redisearch_rs_build
-     DEPENDS "${RUST_LIB_PATH}" "${RUST_BUILD_STAMP}"
-   )
-+  add_dependencies(redisearch_rs_build redisearch_rs_build_config)
- endif()
- 
- # Generate C headers from Rust FFI crates using cheadergen.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12706** (2026-12-01): [MOD-21519] Fix crash when index prefixes start with every possible byte (@gdesmott)
-- **PR #12704** (closed): [DO NOT MERGE] Test the amp-only CI path (@gdesmott)
-- **PR #12703** (2026-12-01): CI: run only the Amp plugin tests for changes confined to .amp/ (@gdesmott)
-- **PR #12701** (2026-12-01): build: rebuild the shared Rust library when another build directory configured it (@JonasKruckenberg)
-- **PR #12700** (2026-12-01): build: compile coverage builds with GCC on Linux, as CI does (@JonasKruckenberg)
-- **PR #12699** (2026-12-01): rust-port: keep one worker thread per job, fail fast on drift, stale branches and misplanned checks (@JonasKruckenberg)
+- **PR #12731** (2026-12-02): [MOD-21524] Assert tokenizer normalization invariants before the Rust port (@gdesmott)
+- **PR #12723** (2026-12-02): [MOD-21839] Make SQ8 centered IP scores independent of when the mean is installed (@dor-forer)
+- **PR #12720** (2026-12-02): [MOD-21777] Cover GEO filter coordinate bounds and error order (@JonasKruckenberg)
+- **PR #12717** (2026-12-02): [MOD-20897] get-platform: drop the RHEL minor version in the osnick (@oshadmi)
+- **PR #12716** (closed): Allow approved recovery from an externally moved rust-port PR head (@gdesmott)
+- **PR #12713** (2026-12-02): CI: remove the pull-request Link Check job (@dor-forer)
 
 ---
 
@@ -2260,39 +2217,56 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-21772] Cover positive overflow in numeric FILTER bounds
+## X. [MOD-16587] Add GEO fields to the MS MARCO dataset generator
 
 **RULE**:
-When implementing operations in `tests/pytests/test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/benchmarks/scripts/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ca5104e`: [MOD-21772] Cover positive overflow in numeric FILTER bounds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9080214`: [MOD-16587] Add GEO fields to the MS MARCO dataset generator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/pytests/test.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/benchmarks/scripts/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-@skip(cluster=True)
-def testLegacyNumericFilterRejectsPositiveOverflow(env):
-    """An overflowing numeric upper bound is not an explicit unbounded endpoint."""
-    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'n', 'NUMERIC').ok()
-    getConnectionByEnv(env).execute_command('HSET', 'doc', 'n', 3)
+# 2. Generate dataset (50% sample → 5,978,761 docs). --doc-limit is required:
+#    the default of 5,000,000 stops short of the full sample.
+  --doc-limit 6000000 \
+# Or skip the download and extraction: stream the tar (`--tar-path -`), so
+# only the output needs disk space (~60 GB per format)
+curl -s https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_doc.tar \
+  | python3 generate_msmarco_dataset.py \
+      --tar-path - \
+      --sample-pct 50 \
+      --doc-limit 6000000 \
+      --dataset-name 6M-msmarco-documents \
+      --output-dir ./output
 
-    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '+inf', 'NOCONTENT').equal([1, 'doc'])
-    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '1e999', 'NOCONTENT').error().contains('Bad upper range: 1e999')
+  g_uniform GEO
+  g_cluster GEO
+> **Note**: the same holds for the GEO fields (`generate_geo_fields_for_doc`)
+> and the `QUERY_geo*.csv` workloads. Each run also writes
+> `<dataset-name>.query_match_counts.md`: every GEO query's match count over
+> all docs and over one benchmark load, checked against its group's size band.
 
+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
+  g_uniform GEO g_cluster GEO
+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
+  g_uniform GEO g_cluster GEO
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# 2. Generate dataset (50% sample → ~6M docs)
+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ca5104e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9080214` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

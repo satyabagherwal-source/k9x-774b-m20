@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T00:09:11.836Z",
-  "total_records": 3186,
+  "last_updated": "2026-12-03T00:18:27.543Z",
+  "total_records": 3187,
   "domains": {
     "A": {
       "total": 30,
@@ -84,7 +84,7 @@
       ]
     },
     "D": {
-      "total": 1167,
+      "total": 1168,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1252,7 +1252,8 @@
         "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-lumineresearch-lumine2-core-invariants",
         "DOM-D-886E13F0",
-        "domain_intelligence-research-knowledge-intelligence-hf-lumineresearch-lumine2-learnings-core-invaria"
+        "domain_intelligence-research-knowledge-intelligence-hf-lumineresearch-lumine2-learnings-core-invaria",
+        "DOM-D-8B3E3DE2"
       ]
     },
     "E": {
@@ -12577,8 +12578,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "50e3d1d570ea3ce197a6a1283c67b9451d3dc202a82ad2f395b8f8b58c7fbd89",
-      "created_at": "2026-12-02T22:16:55.869Z"
+      "content_hash": "b9ab64aabd2b0acb9843d1806ff3bda2e23d309cc4767494124a0cae0acca8cb",
+      "created_at": "2026-12-03T00:18:27.543Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -24948,8 +24949,8 @@
       "title": "Technical Construction Intelligence: scrapy/scrapy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-scrapy-technical-construction-intelligence-scrapy-scrapy-core-invariants.md",
       "repository": "scrapy/scrapy",
-      "content_hash": "f056e10067560d579d9429459f9761512e978baadb5cdb4e986f4205f24ed90b",
-      "created_at": "2026-11-27T22:54:39.717Z"
+      "content_hash": "62e9ffe0337448aaf6613ffcce628c04fccc1f52d8f629729d47fad00d886461",
+      "created_at": "2026-12-03T00:17:46.034Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-learnings-core-invariants",
@@ -24957,8 +24958,8 @@
       "title": "Technical Construction Intelligence: scrapy-scrapy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-scrapy-learnings-technical-construction-intelligence-scrapy-scrapy-learni.md",
       "repository": "scrapy-scrapy-learnings",
-      "content_hash": "6bcd659c4dc8b42dfcd0ab22a36c0112f447f1383840457a994df632c93d7720",
-      "created_at": "2026-11-27T22:55:26.117Z"
+      "content_hash": "0ec4110d8e938cac600ec24630d6e0a177f81d2c818ad2941319e077693ee61a",
+      "created_at": "2026-12-03T00:18:25.361Z"
     },
     "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-core-invariants",
@@ -28737,8 +28738,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "4f72363d092b1002fb4686270bf469cebbb902937af0fcb08a2c091d28081904",
-      "created_at": "2026-12-02T03:34:57.731Z"
+      "content_hash": "fa169cc07aaf09fbb7428d2e78f9e373bc96d5dfb760d056e27791c32258d989",
+      "created_at": "2026-12-03T00:17:56.986Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -36862,8 +36863,8 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-learnings-architecture-intelligence-redisearch-redisearch-.md",
       "repository": "redisearch-redisearch-learnings",
-      "content_hash": "7dd985991a489ad09ffe3e6ced07d60d03d92d3226a128b50b5c8c54b6556932",
-      "created_at": "2026-12-02T03:35:03.432Z"
+      "content_hash": "c8146520a8653720cd351fe7ea438a8003f9a5e2ccb9e2fb29ed01099e27def2",
+      "created_at": "2026-12-03T00:18:26.427Z"
     },
     "DOM-J-FBEC7580": {
       "record_id": "DOM-J-FBEC7580",
@@ -54839,6 +54840,48 @@
       "repository": "greptimeteam-greptimedb-learnings",
       "content_hash": "e6cded5bb5deda693fe50df6d8c2f61e60b67b97ed12e71ba701c9d9214a0f92",
       "created_at": "2026-12-02T22:06:37.460Z"
+    },
+    "DOM-D-8B3E3DE2": {
+      "record_id": "DOM-D-8B3E3DE2",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): scrapy/scrapy",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  \n> **Source**: github ([https://github.com/scrapy/scrapy](https://github.com/scrapy/scrapy))  \n> **Source Version**: `7cfd3359`  \n> **License**: BSD-3-Clause  \n> **Synthesized By**: zero-clone-structural-synthesizer",
+      "content_hash": "7cbf49f9155a59d16d0e9f4b1b36c2a0e496d5f2503ffd5300c410c59b647a98",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  \n> **Source**: github ([https://github.com/scrapy/scrap -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  \n> **Source**: github ([https://github.com/scrapy/scrap",
+      "provenance": {
+        "source_uri": "project://scrapy-scrapy/scrapy-scrapy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T00:18:00.035Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (scrapy-scrapy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of scrapy-scrapy"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T00:18:24.455Z"
     }
   }
 }

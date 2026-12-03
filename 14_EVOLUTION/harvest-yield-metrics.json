@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T00:08:59.920Z",
-  "total_cycles_completed": 14679,
-  "total_learnings_persisted": 14679,
-  "total_rules_promoted": 12859,
+  "last_updated": "2026-12-03T00:17:56.436Z",
+  "total_cycles_completed": 14681,
+  "total_learnings_persisted": 14681,
+  "total_rules_promoted": 12860,
   "history": [
-    {
-      "timestamp": "2026-12-02T06:44:44.863Z",
-      "repository": "CrossPaste/crosspaste-desktop",
-      "learningId": "learn-github-crosspaste-crosspaste-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T06:44:53.986Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T06:54:14.364Z",
       "repository": "microsoft/FrogNano-4B-2609",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T00:08:59.920Z",
       "repository": "genkit-ai/genkit",
       "learningId": "learn-github-genkit-ai-genkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T00:17:45.775Z",
+      "repository": "scrapy/scrapy",
+      "learningId": "learn-github-scrapy-scrapy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T00:17:56.436Z",
+      "repository": "RediSearch/RediSearch",
+      "learningId": "learn-github-redisearch-redisearch",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

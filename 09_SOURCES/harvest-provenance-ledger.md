@@ -15522,3 +15522,6 @@ Every entry in this ledger must capture:
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `3f7ceee9` | Multi-dimensional audit evidence | 2026-12-03T00:08:48.477Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `0ed855e5` | Multi-dimensional audit evidence | 2026-12-03T00:08:55.958Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `3c1eac4c` | Multi-dimensional audit evidence | 2026-12-03T00:08:59.912Z |
+| `learn-github-scrapy-scrapy` | `https://github.com/scrapy/scrapy` | `7cfd3359` | Multi-dimensional audit evidence | 2026-12-03T00:17:45.770Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `c9080214` | Multi-dimensional audit evidence | 2026-12-03T00:17:56.431Z |
+| `learn-dom-d-8b3e3de2` | `project://scrapy-scrapy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md` | 2026-12-03T00:18:24.497Z |

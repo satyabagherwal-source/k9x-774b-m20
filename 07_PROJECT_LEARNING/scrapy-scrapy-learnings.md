@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  
 > **Source**: github ([https://github.com/scrapy/scrapy](https://github.com/scrapy/scrapy))  
-> **Source Version**: `d2052b86`  
+> **Source Version**: `7cfd3359`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T22:54:37.959Z  
+> **Timestamp**: 2026-12-03T00:17:45.201Z  
 > **Learning ID**: `learn-github-scrapy-scrapy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapy/scrapy](https://github.com/scrapy/scrapy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T22:54:37.825Z  
+> **Harvest Timestamp**: 2026-12-03T00:17:45.042Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Scrapy, a fast high-level web crawling & scraping framework for Python.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 65662 stars
+- **Stars / Engagement**: 65752 stars
 
 ---
 
@@ -1931,360 +1931,284 @@ class DownloaderMiddlewareManager(MiddlewareManager):  # pylint: disable=abstrac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d2052b86` (2026-11-27)
-**Commit Message**: Ignore sitemaps without a root element instead of raising StopIteration (#8532)
+### Incident Patch 1: `7cfd3359` (2026-12-02)
+**Commit Message**: Merge the CodSpeed walltime workflow into the main one (#8561)
 
-* Ignore sitemaps without a root element instead of raising StopIteration
-
-Sitemap.__init__ called next() on the iterparse iterator unguarded. A body
-that is only whitespace, only comments, or plain text produces no parse
-events, so a bare StopIteration escaped from Sitemap() and from
-SitemapSpider._parse_sitemap.
-
-Set Sitemap.type to an empty string in that case, so SitemapSpider logs
-"Ignoring invalid sitemap" exactly as it does for an empty body or a
-non-sitemap root element.
-
-Fixes #8525
-
-* Address review: drop the comment, trim the spider test, test a bare XML declaration
-
-**File**: `scrapy/utils/_sitemap.py` (modified, +5/-1)
+**File**: `.github/workflows/codspeed-walltime.yml` (removed, +0/-70)
 ```diff
-@@ -40,7 +40,11 @@ def __init__(self, xmltext: str | bytes):
-             remove_pis=True,
-             events=("start", "end"),
-         )
--        _, root = next(self.xmliter)
-+        try:
-+            _, root = next(self.xmliter)
-+        except StopIteration:
-+            self.type = ""
-+            return
-         self.type = self._get_tag_name(root)
- 
-     def __iter__(self) -> Iterator[dict[str, Any]]:
+@@ -1,70 +0,0 @@
+----
+-name: codspeed-walltime
+-
+-on:
+-    push:
+-        branches:
+-            - master
+-    pull_request:
+-        types: [opened, synchronize, reopened, closed]
+-        paths:
+-            - scrapy/downloadermiddlewares/httpcompression.py
+-            - scrapy/utils/_compression.py
+-            - tests/benchmarks/__init__.py
+-            - tests/benchmarks/conftest.py
+-            - tests/benchmarks/test_httpcompression.py
+-            - .github/workflows/codspeed-walltime.yml
+-            - tox.ini
+-    workflow_dispatch:
+-
+-concurrency:
+-    group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+-    cancel-in-progress: true
+-
+-permissions: {}
+-
+-jobs:
+-    benchmark-walltime:
+-        # Only benchmarks marked "walltime" (ones where a real concurrency
+-        # win can't be shown by instruction counting) run here, on
+-        # CodSpeed's dedicated, minutes-limited macro runner, and only for
+-        # pull requests that change what they measure; codspeed.yml runs
+-        # every benchmark in simulation mode, on a regular GitHub-hosted
+-        # runner.
+-        if: github.event.action != 'closed'
+-        runs-on: codspeed-macro
+-        env:
+-            UV_PYTHON_PREFERENCE: only-system
+-        permissions:
+-            contents: read
+-            id-token: write  # OIDC authentication with CodSpeed
+-
+-        steps:
+-            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-              with:
+-                persist-credentials: false
+-
+-            - name: Set up Python 3.15
+-              uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+-              with:
+-                  python-version: '3.15'
+-
+-            - name: Set up uv
+-              uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+-              with:
+-                  cache-dependency-glob: |
+-                      pyproject.toml
+-                      tox.ini
+-
+-            - name: Install dependencies
+-              run: |
+-                  uv tool install --with tox-uv tox
+-                  tox -n -e benchmark
+-            - name: Run benchmarks
+-              uses: CodSpeedHQ/action@78102a468f96d8e0ccb92d0ec49425753fc42062 # v5.6.0
+-              with:
+-                  mode: walltime
+-                  # No benchmark is walltime-marked on some branches (e.g.
+-                  # this one), which would otherwise fail the step.
+-                  allow-empty: true
+-                  run: tox -e benchmark -- tests/benchmarks -m walltime
 ```
 
-**File**: `tests/test_spider_sitemap.py` (modified, +19/-0)
+**File**: `.github/workflows/codspeed.yml` (modified, +68/-0)
 ```diff
-@@ -621,6 +621,25 @@ def test_parse_sitemap_empty_body(self, caplog: pytest.LogCaptureFixture) -> Non
-             )
-         ]
- 
-+    def test_parse_sitemap_without_root_element(
-+        self, caplog: pytest.LogCaptureFixture
-+    ) -> None:
-+        r = XmlResponse(url="http://www.example.com/sitemap.xml", body=b"   \n  ")
-+        spider = self.spider_class("example.com")
+@@ -60,3 +60,71 @@ jobs:
+               with:
+                   mode: simulation
+                   run: tox -e benchmark
 +
-+        caplog.clear()
-+        with caplog.at_level(WARNING):
-+            results = list(spider._parse_sitemap(r))
++    walltime-changes:
++        # Walltime benchmarks run on CodSpeed's dedicated, minutes-limited
++        # macro runner, so pull requests only run them when they change what
++        # those benchmarks measure.
++        if: github.event_name == 'pull_request' && github.event.action != 'closed'
++        runs-on: ubuntu-latest
++        timeout-minutes: 5
++        permissions:
++            pull-requests: read
++        outputs:
++            changed: ${{ steps.check.outputs.changed }}
++        steps:
++            - id: check
++              env:
++                  GH_TOKEN: ${{ github.token }}
++                  PR_NUMBER: ${{ github.event.pull_request.number }}
++                  REPO: ${{ github.repository }}
++              run: |
++                  if gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename' \
++                      | grep -qxE 'scrapy/downloadermiddlewares/httpcompression\.py|scrapy/utils/_compression\.py|tests/benchmarks/(__init__|conftest|test_httpcompression)\.py|\.github/workflows/codspeed\.yml|tox\.ini'
++                  then
++                      echo changed=true >> "$GITHUB_OUTPUT"
++                  fi
 +
-+        assert not results
-+        assert caplog.record_tuples == [
-+            (
-+                "scrapy.spiders.sitemap",
-+                WARNING,
-+                "Ignoring invalid sitemap: <200 http://www.example.com/sitemap.xml>",
-+            )
-+        ]
++    benchmark-walltime:
++        # Only benchmarks marked "walltime", ones where a real concurrency win
++        # cannot be shown by instruction counting, run here.
++        needs: walltime-changes
++        if: >-
++            !cancelled() && github.event.action != 'closed'
++            && (github.event_name != 'pull_request' || needs.walltime-changes.outputs.changed == 'true')
++        runs-on: codspeed-macro
++        env:
++            UV_PYTHON_PREFERENCE: only-system
++        permissions:
++            contents: read
++            id-token: write  # OIDC authentication with CodSpeed
 +
-     def test_parse_sitemap_not_sitemap(self):
-         body = b"""<?xml version="1.0" encoding="UTF-8"?>
-     <some attr="string">
-```
-
-**File**: `tests/test_utils_sitemap.py` (modified, +16/-0)
-```diff
-@@ -339,3 +339,19 @@ def test_sitemap_non_string_tag():
-     """
-     results = list(Sitemap(b"<url>&k;"))
-     assert results == []
++        steps:
++            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++              with:
++                persist-credentials: false
 +
++            - name: Set up Python 3.15
++              uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
++              with:
++                  python-version: '3.15'
 +
-+@pytest.mark.parametrize(
-+    "body",
-+    [
-+        b"   \n  ",
-+        b"<!-- a comment -->",
-+        b"\n<!-- one -->\n<!-- two -->\n",
-+        b"not xml at all",
-+        b"<?xml version='1.0' encoding='UTF-8'?>",
-+    ],
-+)
-+def test_sitemap_without_root_element(body: bytes) -> None:
-+    s = Sitemap(body)
-+    assert s.type == ""
-+    assert list(s) == []
++            - name: Set up uv
++              uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
++              with:
++                  cache-dependency-glob: |
++                      pyproject.toml
++                      tox.ini
++
++            - name: Install dependencies
++              run: |
++                  uv tool install --with tox-uv tox
++                  tox -n -e benchmark
++            - name: Run benchmarks
++              uses: CodSpeedHQ/action@78102a468f96d8e0ccb92d0ec49425753fc42062 # v5.6.0
++              with:
++                  mode: walltime
++                  # Branches with no walltime-marked benchmark would otherwise
++                  # fail the step.
++                  allow-empty: true
++                  run: tox -e benchmark -- tests/benchmarks -m walltime
 ```
 
 ---
 
-### Incident Patch 2: `e68d0e38` (2026-11-27)
-**Commit Message**: Allow configured URL schemes in commands (#8520)
+### Incident Patch 2: `9dfd4c60` (2026-12-02)
+**Commit Message**: Bump pylint, pin astroid. (#8560)
 
-* Allow configured URL schemes in commands
-
-* Reject URLs with disabled download handlers
-
-**File**: `scrapy/commands/__init__.py` (modified, +9/-1)
+**File**: `scrapy/commands/edit.py` (modified, +1/-1)
 ```diff
-@@ -21,7 +21,8 @@
- from scrapy.spiderloader import get_spider_loader
- from scrapy.utils.conf import arglist_to_dict, feed_process_params_from_cli
- from scrapy.utils.deprecate import method_is_overridden
--from scrapy.utils.python import global_object_name
-+from scrapy.utils.python import global_object_name, without_none_values
-+from scrapy.utils.url import _is_url
+@@ -55,7 +55,7 @@ def run(self, args: list[str], opts: argparse.Namespace) -> None:
+             raise UsageError
  
- if TYPE_CHECKING:
-     from collections.abc import Iterable
-@@ -34,6 +35,13 @@
- logger = logging.getLogger(__name__)
- 
- 
-+def _is_valid_url_arg(args: list[str], settings: Settings) -> bool:
-+    return len(args) == 1 and _is_url(
-+        args[0],
-+        schemes=without_none_values(settings.getwithbase("DOWNLOAD_HANDLERS")),
-+    )
-+
-+
- def _add_curl_option(parser: argparse.ArgumentParser) -> None:
-     """Register the ``--curl`` option on commands that accept a URL."""
-     parser.add_argument(
+         assert self.settings is not None
+-        editor = self.settings["EDITOR"]  # pylint: disable=unsubscriptable-object
++        editor = self.settings["EDITOR"]
+         spider_loader = get_spider_loader(self.settings)
+         try:
+             spidercls = spider_loader.load(args[0])
 ```
 
-**File**: `scrapy/commands/fetch.py` (modified, +8/-4)
+**File**: `scrapy/commands/genspider.py` (modified, +4/-4)
 ```diff
-@@ -4,9 +4,12 @@
- from argparse import Namespace  # noqa: TC003
- from typing import TYPE_CHECKING, Any
+@@ -126,7 +126,7 @@ def run(self, args: list[str], opts: argparse.Namespace) -> None:
+                 module, name, url, opts.template, template_file
+             )
+             if opts.edit:
+-                self.exitcode = _edit_file(self.settings["EDITOR"], spider_file)  # pylint: disable=unsubscriptable-object
++                self.exitcode = _edit_file(self.settings["EDITOR"], spider_file)
  
--from w3lib.url import is_url
+     def _generate_template_variables(
+         self,
+@@ -159,7 +159,7 @@ def _genspider(
+         assert self.settings is not None
+         tvars = self._generate_template_variables(module, name, url, template_name)
+         if self.settings.get("NEWSPIDER_MODULE"):
+-            spiders_module = import_module(self.settings["NEWSPIDER_MODULE"])  # pylint: disable=unsubscriptable-object
++            spiders_module = import_module(self.settings["NEWSPIDER_MODULE"])
+             assert spiders_module.__file__
+             spiders_dir = Path(spiders_module.__file__).parent.resolve()
+         else:
+@@ -224,7 +224,7 @@ def _spider_exists(self, name: str) -> bool:
+             return True
+ 
+         # a file with the same name exists in the target directory
+-        spiders_module = import_module(self.settings["NEWSPIDER_MODULE"])  # pylint: disable=unsubscriptable-object
++        spiders_module = import_module(self.settings["NEWSPIDER_MODULE"])
+         spiders_dir = Path(cast("str", spiders_module.__file__)).parent
+         spiders_dir_abs = spiders_dir.resolve()
+         path = spiders_dir_abs / (name + ".py")
+@@ -239,7 +239,7 @@ def templates_dir(self) -> str:
+         assert self.settings is not None
+         return str(
+             Path(
+-                self.settings["TEMPLATES_DIR"] or Path(scrapy.__path__[0], "templates"),  # pylint: disable=unsubscriptable-object
++                self.settings["TEMPLATES_DIR"] or Path(scrapy.__path__[0], "templates"),
+                 "spiders",
+             )
+         )
+```
+
+**File**: `scrapy/commands/startproject.py` (modified, +1/-1)
+```diff
+@@ -135,7 +135,7 @@ def templates_dir(self) -> str:
+         assert self.settings is not None
+         return str(
+             Path(
+-                self.settings["TEMPLATES_DIR"] or Path(scrapy.__path__[0], "templates"),  # pylint: disable=unsubscriptable-object
++                self.settings["TEMPLATES_DIR"] or Path(scrapy.__path__[0], "templates"),
+                 "project",
+             )
+         )
+```
+
+**File**: `tests/test_settings/__init__.py` (modified, +3/-6)
+```diff
+@@ -1,6 +1,3 @@
+-# pylint: disable=unsubscriptable-object,unsupported-membership-test
+-# (too many false positives)
 -
--from scrapy.commands import ScrapyCommand, _add_curl_option, _request_from_curl
-+from scrapy.commands import (
-+    ScrapyCommand,
-+    _add_curl_option,
-+    _is_valid_url_arg,
-+    _request_from_curl,
-+)
- from scrapy.exceptions import UsageError
- from scrapy.http import Request, Response
- from scrapy.utils._datatypes import SequenceExclude
-@@ -83,7 +86,8 @@ def run(self, args: list[str], opts: Namespace) -> None:
-                 dont_filter=True,
-             )
-         else:
--            if len(args) != 1 or not is_url(args[0]):
-+            assert self.settings is not None
-+            if not _is_valid_url_arg(args, self.settings):
-                 raise UsageError
-             request = Request(
-                 args[0],
-```
-
-**File**: `scrapy/commands/parse.py` (modified, +8/-3)
-```diff
-@@ -8,9 +8,13 @@
- 
- from itemadapter import ItemAdapter
- from twisted.internet.defer import Deferred, maybeDeferred
--from w3lib.url import is_url
- 
--from scrapy.commands import BaseRunSpiderCommand, _add_curl_option, _request_from_curl
-+from scrapy.commands import (
-+    BaseRunSpiderCommand,
-+    _add_curl_option,
-+    _is_valid_url_arg,
-+    _request_from_curl,
-+)
- from scrapy.exceptions import UsageError
- from scrapy.http import Request, Response
- from scrapy.utils import _colorize
-@@ -413,7 +417,8 @@ def run(self, args: list[str], opts: argparse.Namespace) -> None:
-                 raise UsageError("--curl cannot be combined with a URL argument")
-             request = _request_from_curl(opts.curl)
-         else:
--            if not len(args) == 1 or not is_url(args[0]):
-+            assert self.settings is not None
-+            if not _is_valid_url_arg(args, self.settings):
-                 raise UsageError
-             request = Request(args[0])
-         url = request.url
-```
-
-**File**: `scrapy/utils/url.py` (modified, +5/-1)
-```diff
-@@ -8,7 +8,7 @@
+ import logging
  import re
- import warnings
- from typing import TYPE_CHECKING, TypeAlias
--from urllib.parse import ParseResult, urljoin, urlunparse
-+from urllib.parse import ParseResult, urljoin, urlsplit, urlunparse
+ import textwrap
+@@ -238,8 +235,8 @@ def test_update_jsonstring(self):
+         assert settings["number"] == 1
+         assert settings["newnumber"] == 2
+         settings.set("dict", '{"key": "newval", "newkey": "newval2"}')
+-        assert settings["dict"]["key"] == "newval"
+-        assert settings["dict"]["newkey"] == "newval2"
++        assert settings["dict"]["key"] == "newval"  # pylint: disable=unsubscriptable-object
++        assert settings["dict"]["newkey"] == "newval2"  # pylint: disable=unsubscriptable-object
  
- import w3lib.url
- from w3lib.url import any_to_uri, parse_url, safe_url_string
-@@ -25,6 +25,10 @@
- UrlT: TypeAlias = str | bytes | ParseResult
+     def test_delete(self):
+         settings = BaseSettings({"key": None})
+@@ -378,7 +375,7 @@ def test_copy(self):
+         assert copy.get("TEST_LIST") == ["one", "two"]
  
+         test_list_of_lists = self.settings.get("TEST_LIST_OF_LISTS")
+-        test_list_of_lists[0].append("first_three")
++        test_list_of_lists[0].append("first_three")  # pylint: disable=unsubscriptable-object
+         assert copy.get("TEST_LIST_OF_LISTS")[0] == ["first_one", "first_two"]
  
-+def _is_url(url: str, *, schemes: Iterable[str]) -> bool:
-+    return urlsplit(url).scheme.lower() in schemes
-+
-+
- def _parse_url(url: UrlT | Request | Response) -> ParseResult:
-     if isinstance(url, (bytes, ParseResult)):
-         return parse_url(url)
+     def test_copy_to_dict(self):
 ```
 
-**File**: `tests/test_command_fetch.py` (modified, +37/-1)
+**File**: `tox.ini` (modified, +3/-1)
 ```diff
-@@ -15,7 +15,9 @@
- 
- 
- class TestFetchCommand:
--    @pytest.mark.parametrize("args", [(), ("not-a-url",), ("a:b", "c:d")])
-+    @pytest.mark.parametrize(
-+        "args", [(), ("not-a-url",), ("custom://example.com",), ("a:b", "c:d")]
-+    )
-     def test_bad_arguments(self, args: tuple[str, ...]) -> None:
-         returncode, out, _ = proc("fetch", *args)
-         assert returncode == 2
-@@ -25,6 +27,10 @@ def test_output(self, mockserver: MockServer) -> None:
-         _, out, _ = proc("fetch", mockserver.url("/text"))
-         assert out.strip() == "Works"
- 
-+    def test_data_url(self) -> None:
-+        _, out, _ = proc("fetch", "data:text/plain,Works")
-+        assert out.strip() == "Works"
-+
-     def test_redirect_default(self, mockserver: MockServer) -> None:
-         _, out, _ = proc("fetch", mockserver.url("/redirect"))
-         assert out.strip() == "Redirected here"
-@@ -70,6 +76,7 @@ def test_curl_invalid(self) -> None:
- class TestFetchCommandWithSpider(TestProjectBase):
-     @pytest.fixture(autouse=True)
-     def create_files(self, proj_path: Path) -> None:
-+        proj_mod_path = proj_path / self.project_name
-         (proj_path / self.project_name / "spiders" / "myspider.py").write_text(
-             """
- import scrapy
-@@ -80,6 +87,35 @@ class MySpider(scrapy.Spider):
- """,
-             encoding="utf-8",
-         )
-+        (proj_mod_path / "downloadhandler.py").write_text(
-+            """
-+from scrapy.http import Response
-+
-+
-+class CustomDownloadHandler:
-+    async def download_request(self, request):
-+        return Response(request.url, body=b"Works", request=request)
-+""",
-+            encoding="utf-8",
-+        )
-+        self._append_settings(
-+            proj_mod_path,
-+            f'\nDOWNLOAD_HANDLERS = {{"custom": "{self.project_name}.downloadhandler.CustomDownloadHandler"}}\n',
-+        )
-+
-+    def test_custom_scheme(self, proj_path: Path) -> None:
-+        _, out, _ = proc("fetch", "custom://example.com", cwd=proj_path)
-+        assert out.strip() == "Works"
-+
-+    @pytest.mark.parametrize("scheme", ["ftp", "custom"])
-+    def test_disabled_scheme(self, scheme: str, proj_path: Path) -> None:
-+        self._append_settings(
-+            proj_path / self.project_name,
-+            f"\nDOWNLOAD_HANDLERS[{scheme!r}] = None\n",
-+        )
-+        returncode, out, _ = proc("fetch", f"{scheme}://example.com", cwd=proj_path)
-+        assert returncode == 2
-+        assert "Usage" in out
- 
-     def test_spider(self, proj_path: Path, mockserver: MockServer) -> None:
-         _, out, err = proc(
-```
-
-**File**: `tests/test_command_parse.py` (modified, +37/-1)
-```diff
-@@ -204,10 +204,23 @@ def process_item(self, item):
-             encoding="utf-8",
-         )
- 
-+        (proj_mod_path / "downloadhandler.py").write_text(
-+            """
-+from scrapy.http import Response
-+
-+
-+class CustomDownloadHandler:
-+    async def download_request(self, request):
-+        return Response(request.url, body=b"", request=request)
-+""",
-+            encoding="utf-8",
-+        )
-+
-         with (proj_mod_path / "settings.py").open("a", encoding="utf-8") as f:
-             f.write(
-                 f"""
- ITEM_PIPELINES = {{'{self.project_name}.pipelines.MyPipeline': 1}}
-+DOWNLOAD_HANDLERS = {{"custom": "{self.project_name}.downloadhandler.CustomDownloadHandler"}}
- """
-             )
- 
-@@ -245,6 +258,27 @@ def test_invalid_url(self, proj_path: Path) -> None:
-         )
-         assert code != 0
- 
-+    def test_custom_scheme(self, proj_path: Path) -> None:
-+        returncode, out, err = proc(
-+            "parse",
-+            "--spider",
-+            self.spider_name,
-+            "custom://example.com",
-+            cwd=proj_path,
-+        )
-+        assert returncode == 0, err
-+        assert "{'foo': 'bar'}" in out
-+
-+    @pytest.mark.parametrize("scheme", ["ftp", "custom"])
-+    def test_disabled_scheme(self, scheme: str, proj_path: Path) -> None:
-+        self._append_settings(
-+            proj_path / self.project_name,
-+            f"\nDOWNLOAD_HANDLERS[{scheme!r}] = None\n",
-+        )
-+        returncode, out, _ = proc("parse", f"{scheme}://example.com", cwd=proj_path)
-+        assert returncode == 2
-+        assert "Usage" in out
-+
-     def test_curl(self, proj_path: Path, mockserver: MockServer) -> None:
-         _, _, stderr = proc(
-             "parse",
-@@ -601,7 +635,9 @@ def test_output_flag(self, proj_path: Path, mockserver: MockServer) -> None:
-         content = '[\n{},\n{"foo": "bar"}\n]'
-         assert file_path.read_text(encoding="utf-8") == content
- 
--    @pytest.mark.parametrize("args", [(), ("not-a-url",), ("a:b", "c:d")])
-+    @pytest.mark.parametrize(
-+        "args", [(), ("not-a-url",), ("unknown://example.com",), ("a:b", "c:d")]
-+    )
-     def test_bad_arguments(self, args: tuple[str, ...], proj_path: Path) -> None:
-         returncode, out, _ = proc("parse", *args, cwd=proj_path)
-         assert returncode == 2
+@@ -122,7 +122,9 @@ commands =
+ basepython = python3.14
+ deps =
+     {[testenv:extra-deps]deps}
+-    pylint==4.1.3
++    # pylint behavior depends on the astroid version
++    astroid==4.4.0
++    pylint==4.1.5
+     pylint-per-file-ignores==4.0.0
+ commands =
+     pylint {posargs:conftest.py docs extras scrapy tests}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8546** (closed): Support proxies in H2DownloadHandler (@tugayabdulla)
-- **PR #8545** (closed): Use replacement dumps_kwargs when serializing data in JsonRequest.replace() (@UsmanGhias)
-- **PR #8544** (closed): Fix LogStats final rates for crawls over a day (@adityajai119)
-- **PR #8543** (closed): Fix LogStats final rates for crawls over a day (@adityajai119)
-- **PR #8542** (closed): Fix S3FilesStore.close() race with _get_aio_client() (@meat-daemon-404)
-- **PR #8541** (closed): Index lowercase header names in Headers for O(1) case-insensitive lookups (@alexander-src)
+- **PR #8561** (2026-12-02): Merge the CodSpeed walltime workflow into the main one (@AdrianAtZyte)
+- **PR #8560** (2026-12-02): Bump pylint, pin astroid. (@wRAR)
+- **PR #8558** (closed): Fix Request.from_curl() for URLs with a port but no scheme (@Kuriyeatsuchi)
+- **PR #8556** (closed): Keep a UTF-8 BOM first when open_in_browser() injects the base tag (@phatstraws)
+- **PR #8554** (closed): Fix unrecognized options swallowing the URL in Request.from_curl() (@semanym)
+- **PR #8552** (closed): Fix S3FilesStore and GCSFilesStore crashing on bucket-only URIs (@waw666waw666)
 
 ---
 
@@ -2298,38 +2222,3 @@ Fixes #8525
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Ignore sitemaps without a root element instead of raising StopIteration
-
-**RULE**:
-When implementing operations in `scrapy/utils/_sitemap.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy/scrapy. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `d2052b86`: Ignore sitemaps without a root element instead of raising StopIteration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `scrapy/utils/_sitemap.py`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-// Verified production-grade fix pattern:
-        try:
-            _, root = next(self.xmliter)
-        except StopIteration:
-            self.type = ""
-            return
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-// Induced defect failure mode:
-        _, root = next(self.xmliter)
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d2052b86` are properly handled with clean fallback behavior.
