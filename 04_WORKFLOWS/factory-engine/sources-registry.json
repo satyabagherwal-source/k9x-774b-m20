@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T12:43:17.186Z",
+    "lastChecked": "2026-12-03T13:28:20.290Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T12:43:17.186Z"
+    "lastVerified": "2026-12-03T13:28:20.290Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T13:17:50.383Z",
-    "lastVerified": "2026-12-03T13:17:50.383Z",
+    "lastChecked": "2026-12-03T13:28:26.204Z",
+    "lastVerified": "2026-12-03T13:28:26.204Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1145,14 +1145,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T07:54:28.597Z",
-    "lastVerified": "2026-12-03T07:54:28.597Z",
+    "lastChecked": "2026-12-03T13:28:21.360Z",
+    "lastVerified": "2026-12-03T13:28:21.360Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "57b3a732b2fa040c7016c23292c76852bb6496f72629788ae7020a3b85aa66a4",
+    "contentHash": "06592a93def0ab072aec0dea528f13e75b17b5f5cc72d00b8b3b4402bf60232b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3969,9 +3969,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-02T16:45:12.641Z",
+    "lastChecked": "2026-12-03T13:28:17.828Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-02T16:45:12.641Z"
+    "lastVerified": "2026-12-03T13:28:17.828Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -4862,12 +4862,12 @@
     "lastVerified": "2026-12-01T23:03:10.641Z"
   },
   "encoredev-encore": {
-    "name": "encoredev/encore",
+    "name": "encore",
     "officialUrl": "https://github.com/encoredev/encore",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T18:08:09.599Z",
-    "lastVerified": "2026-12-02T18:08:09.599Z",
+    "lastChecked": "2026-12-03T13:28:12.964Z",
+    "lastVerified": "2026-12-03T13:28:12.964Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-encoredev-encore",
@@ -4876,7 +4876,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5a6f299e"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -8281,14 +8282,14 @@
     "officialUrl": "https://github.com/google/tcmalloc",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-02T10:29:19.087Z",
-    "lastVerified": "2026-12-02T10:29:19.087Z",
+    "lastChecked": "2026-12-03T13:28:09.891Z",
+    "lastVerified": "2026-12-03T13:28:09.891Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "ecbc2112eaccae27a4fe715119567ae05900f8910b0bf9dca5ff18c389eccea8",
+    "contentHash": "bd3c18f4643ac6a33badebe3072bf6d715fafda9158ea9e32042e62dee3f5b4f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11598,5 +11599,19 @@
     "lastChecked": "2026-12-03T13:17:32.294Z",
     "revisionIdentifier": "7edfaa0f",
     "lastVerified": "2026-12-03T13:17:32.294Z"
+  },
+  "syntax-tree-mdast": {
+    "name": "mdast",
+    "officialUrl": "https://github.com/syntax-tree/mdast",
+    "lastChecked": "2026-12-03T13:28:07.764Z",
+    "revisionIdentifier": "c034ec9d",
+    "lastVerified": "2026-12-03T13:28:07.764Z"
+  },
+  "xotahal-react-native-material-ui": {
+    "name": "react-native-material-ui",
+    "officialUrl": "https://github.com/xotahal/react-native-material-ui",
+    "lastChecked": "2026-12-03T13:28:10.320Z",
+    "revisionIdentifier": "254006ae",
+    "lastVerified": "2026-12-03T13:28:10.320Z"
   }
 }

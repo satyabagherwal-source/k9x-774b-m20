@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T13:17:46.892Z",
+  "last_updated": "2026-12-03T13:28:22.735Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "57b3a732b2fa040c7016c23292c76852bb6496f72629788ae7020a3b85aa66a4",
-      "verified_at": "2026-12-03T07:54:29.782Z",
+      "content_hash": "06592a93def0ab072aec0dea528f13e75b17b5f5cc72d00b8b3b4402bf60232b",
+      "verified_at": "2026-12-03T13:28:22.734Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:54:29.782Z"
+      "last_updated": "2026-12-03T13:28:22.734Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -11571,14 +11571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-tcmalloc",
-      "content_hash": "ecbc2112eaccae27a4fe715119567ae05900f8910b0bf9dca5ff18c389eccea8",
-      "verified_at": "2026-12-02T10:29:20.231Z",
+      "content_hash": "bd3c18f4643ac6a33badebe3072bf6d715fafda9158ea9e32042e62dee3f5b4f",
+      "verified_at": "2026-12-03T13:28:11.409Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:29:20.231Z"
+      "last_updated": "2026-12-03T13:28:11.409Z"
     },
     "russhwolf/multiplatform-settings": {
       "repository": "russhwolf/multiplatform-settings",

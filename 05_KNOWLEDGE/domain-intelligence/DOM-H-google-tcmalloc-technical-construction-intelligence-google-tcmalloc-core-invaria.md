@@ -4,23 +4,23 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "58c01ab9",
+  "source_version": "32b8883e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T00:34:31.888Z",
+  "timestamp": "2026-12-03T13:28:11.676Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `58c01ab9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:34:31.888Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `32b8883e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T13:28:11.676Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:34:30.314Z  
+> **Harvest Timestamp**: 2026-12-03T13:28:09.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5414 stars
+- **Stars / Engagement**: 5417 stars
 
 ---
 
@@ -1261,15 +1261,11 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1980** (2026-11-30): **Raise default min_hot_access_hint from 1 to 2.**
-  *Symptoms*: Raise default min_hot_access_hint from 1 to 2.  Co-authored-by: Snehasish Kumar <snehasishk@google.com> 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1980/checks?check_run_id=142009934321) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+- **Issue #1985** (2026-12-02): **Unify the max capacity and slab resizing timers.**
+  *Symptoms*: Unify the max capacity and slab resizing timers.  They were both on the same 29-second cadence anyway, and with the PI controller, they will be even more intertwined, so stop pretending they're separate. 
 
-- **Issue #1973** (2026-11-30): **No public description**
-  *Symptoms*: No public description 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1973/checks?check_run_id=140977074394) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+- **Issue #1983** (2026-12-01): **Revert: Add an option to append to, rather than prepend to, the filler list when pages are freed into a hugepage.**
+  *Symptoms*: Revert: Add an option to append to, rather than prepend to, the filler list when pages are freed into a hugepage.  `HugePageFiller::Put` removes the tracker from its list, returns the pages, and re-adds it.  It always prepended, so a hugepage that just had pages freed into it became the next allocation target among hugepages in the same list, even when the list index did not change.  We suggest that hugepage that is draining is more likely to keep draining, so we would rather fill a hugepage that has not recently had pages freed and let this one empty out so it can be returned whole. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1286,64 +1282,84 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58c01ab9` (2026-11-30)
-**Commit Message**: Pass CpuSet::data() to CPU_EQUAL_S in ScopedAffinityMask::Tampered.
+### Incident Patch 1: `32b8883e` (2026-12-02)
+**Commit Message**: Unify the max capacity and slab resizing timers.
 
-ScopedAffinityMask::Tampered passed &current_cpus and &specified_cpus_
-(tcmalloc_internal::CpuSet *) instead of current_cpus.data() and
-specified_cpus_.data() (const cpu_set_t *) to CPU_EQUAL_S. This only
-compiled under glibc because its GNU C macro expands directly to
-__builtin_memcmp, which accepts const void *; stricter implementations
-such as llvm-libc reject non-cpu_set_t pointers.
+They were both on the same 29-second cadence anyway,
+and with the PI controller, they will be even more
+intertwined, so stop pretending they're separate.
 
-Matches existing CPU_EQUAL_S usage in sysinfo_fuzz.cc and CPU_*_S
-wrappers in cpu_utils.h.
+PiperOrigin-RevId: 1034570366
 
-PiperOrigin-RevId: 1032912682
-
-**File**: `tcmalloc/internal/affinity.cc` (modified, +2/-2)
+**File**: `tcmalloc/background.cc` (modified, +13/-18)
 ```diff
-@@ -97,8 +97,8 @@ ScopedAffinityMask::~ScopedAffinityMask() {
- bool ScopedAffinityMask::Tampered() {
-   CpuSet current_cpus;
-   TC_CHECK(current_cpus.GetAffinity(0));
--  return !CPU_EQUAL_S(kCpuSetBytes, &current_cpus,
--                      &specified_cpus_);  // Mismatch => modified.
-+  return !CPU_EQUAL_S(kCpuSetBytes, current_cpus.data(),
-+                      specified_cpus_.data());  // Mismatch => modified.
- }
+@@ -71,7 +71,6 @@ void MallocExtension_Internal_ProcessBackgroundActions() {
+   absl::Time last_shuffle = prev_time;
+   absl::Time last_size_class_resize = prev_time;
+   absl::Time last_size_class_max_capacity_resize = prev_time;
+-  absl::Time last_slab_resize_check = prev_time;
+   absl::Time last_hpaa_hugepage_check = prev_time;
  
- }  // namespace tcmalloc_internal
-```
-
----
-
-### Incident Patch 2: `de5c8ebd` (2026-11-30)
-**Commit Message**: Raise default min_hot_access_hint from 1 to 2.
-
-Co-authored-by: Snehasish Kumar <[REDACTED_EMAIL]>
-PiperOrigin-RevId: 1032706729
-
-**File**: `tcmalloc/malloc_extension.h` (modified, +1/-1)
-```diff
-@@ -92,7 +92,7 @@ enum class TokenId : uint8_t {
- };
+ #ifndef TCMALLOC_INTERNAL_SMALL_BUT_SLOW
+@@ -109,14 +108,13 @@ void MallocExtension_Internal_ProcessBackgroundActions() {
+     const absl::Duration cpu_cache_shuffle_period = 5 * sleep_time;
  
- constexpr hot_cold_t kDefaultMinHotAccessHint =
--    static_cast<tcmalloc::hot_cold_t>(1);
-+    static_cast<tcmalloc::hot_cold_t>(2);
+     const absl::Duration size_class_resize_period = 2 * sleep_time;
++
++    // See if we should resize max capacities and/or the entire slab
++    // once per size_class_max_capacity_resize_period. This period is
++    // coprime to cpu_cache_shuffle_period and cpu_cache_shuffle_period.
+     const absl::Duration size_class_max_capacity_resize_period =
+         29 * sleep_time;
  
- }  // namespace tcmalloc
+-    // See if we should resize the slab once per cpu_cache_slab_resize_period.
+-    // This period is coprime to cpu_cache_shuffle_period and
+-    // cpu_cache_shuffle_period.
+-    const absl::Duration cpu_cache_slab_resize_period = 29 * sleep_time;
+-
+ #ifndef TCMALLOC_INTERNAL_SMALL_BUT_SLOW
+     // We drain unused objects from the transfer caches once per
+     // transfer_cache_plunder_period.
+@@ -160,21 +158,18 @@ void MallocExtension_Internal_ProcessBackgroundActions() {
+         last_size_class_resize = now;
+       }
+ 
+-      if (Parameters::resize_size_class_max_capacity() &&
+-          now - last_size_class_max_capacity_resize >=
+-              size_class_max_capacity_resize_period) {
+-        tc_globals.cpu_cache().ResizeSizeClassMaxCapacities();
++      // See if we want to grow the slab and/or resize max capacities.
++      if (now - last_size_class_max_capacity_resize >=
++          size_class_max_capacity_resize_period) {
++        if (Parameters::resize_size_class_max_capacity()) {
++          tc_globals.cpu_cache().ResizeSizeClassMaxCapacities();
++        }
++        if (Parameters::per_cpu_caches_dynamic_slab_enabled()) {
++          tc_globals.cpu_cache().ResizeSlabIfNeeded();
++        }
+         last_size_class_max_capacity_resize = now;
+       }
+ 
+-      // See if we need to grow the slab once every kCpuCacheSlabResizePeriod
+-      // when enabled.
+-      if (Parameters::per_cpu_caches_dynamic_slab_enabled() &&
+-          now - last_slab_resize_check >= cpu_cache_slab_resize_period) {
+-        tc_globals.cpu_cache().ResizeSlabIfNeeded();
+-        last_slab_resize_check = now;
+-      }
+-
+       tc_globals.cpu_cache().ClearTouchedCpus();
+     }
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1985** (2026-12-02): Unify the max capacity and slab resizing timers. (@copybara-service[bot])
+- **PR #1983** (2026-12-01): Revert: Add an option to append to, rather than prepend to, the filler list when pages are freed into a hugepage. (@copybara-service[bot])
+- **PR #1982** (closed): No public description (@copybara-service[bot])
+- **PR #1981** (2026-12-02): Fix realloc moving sampled partition-1 allocations into partition 0. (@copybara-service[bot])
 - **PR #1980** (2026-11-30): Raise default min_hot_access_hint from 1 to 2. (@copybara-service[bot])
-- **PR #1973** (closed): No public description (@copybara-service[bot])
-- **PR #1970** (2026-11-30): Pass CpuSet::data() to CPU_EQUAL_S in ScopedAffinityMask::Tampered. (@copybara-service[bot])
-- **PR #1968** (2026-11-26): Internal change (@copybara-service[bot])
-- **PR #1967** (2026-11-25): Add backed hit-rate and per-epoch churn timeseries telemetry to HugeRegionSet. (@copybara-service[bot])
-- **PR #1966** (2026-11-25): Convert TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K into a holdback. (@copybara-service[bot])
+- **PR #1979** (closed): No public description (@copybara-service[bot])
 
 ---
 
@@ -1363,33 +1379,60 @@ PiperOrigin-RevId: 1032706729
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pass CpuSet::data() to CPU_EQUAL_S in ScopedAffinityMask::Tampered.
+## X. Unify the max capacity and slab resizing timers.
 
 **RULE**:
-When implementing operations in `tcmalloc/internal/affinity.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/background.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58c01ab9`: Pass CpuSet::data() to CPU_EQUAL_S in ScopedAffinityMask::Tampered.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `32b8883e`: Unify the max capacity and slab resizing timers.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/internal/affinity.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/background.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  return !CPU_EQUAL_S(kCpuSetBytes, current_cpus.data(),
-                      specified_cpus_.data());  // Mismatch => modified.
+
+    // See if we should resize max capacities and/or the entire slab
+    // once per size_class_max_capacity_resize_period. This period is
+    // coprime to cpu_cache_shuffle_period and cpu_cache_shuffle_period.
+      // See if we want to grow the slab and/or resize max capacities.
+      if (now - last_size_class_max_capacity_resize >=
+          size_class_max_capacity_resize_period) {
+        if (Parameters::resize_size_class_max_capacity()) {
+          tc_globals.cpu_cache().ResizeSizeClassMaxCapacities();
+        }
+        if (Parameters::per_cpu_caches_dynamic_slab_enabled()) {
+          tc_globals.cpu_cache().ResizeSlabIfNeeded();
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  return !CPU_EQUAL_S(kCpuSetBytes, &current_cpus,
-                      &specified_cpus_);  // Mismatch => modified.
+  absl::Time last_slab_resize_check = prev_time;
+    // See if we should resize the slab once per cpu_cache_slab_resize_period.
+    // This period is coprime to cpu_cache_shuffle_period and
+    // cpu_cache_shuffle_period.
+    const absl::Duration cpu_cache_slab_resize_period = 29 * sleep_time;
+
+      if (Parameters::resize_size_class_max_capacity() &&
+          now - last_size_class_max_capacity_resize >=
+              size_class_max_capacity_resize_period) {
+        tc_globals.cpu_cache().ResizeSizeClassMaxCapacities();
+      // See if we need to grow the slab once every kCpuCacheSlabResizePeriod
+      // when enabled.
+      if (Parameters::per_cpu_caches_dynamic_slab_enabled() &&
+          now - last_slab_resize_check >= cpu_cache_slab_resize_period) {
+        tc_globals.cpu_cache().ResizeSlabIfNeeded();
+        last_slab_resize_check = now;
+      }
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58c01ab9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `32b8883e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

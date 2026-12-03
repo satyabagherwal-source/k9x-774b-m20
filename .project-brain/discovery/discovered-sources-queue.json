@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T13:18:24.524Z",
+  "updated_at": "2026-12-03T13:28:27.529Z",
   "stats": {
-    "total_discovered": 13767,
-    "approved_pending_harvest": 13069,
+    "total_discovered": 13768,
+    "approved_pending_harvest": 13070,
     "harvested_count": 0,
     "rejected_count": 698,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13099,
+      "COMMUNITY_AND_EXPERT": 13100,
       "OFFICIAL_DOCUMENTATION": 378,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -298018,6 +298018,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infracost-infracost-learnings.md",
         "fileName": "infracost-infracost-learnings.md"
+      }
+    },
+    "SRC-26C8BCF691FC": {
+      "id": "SRC-26C8BCF691FC",
+      "url": "https://github.com/freenet/freenet-core/actions/runs/47051458505",
+      "title": "https://github.com/freenet/freenet-core/actions/runs/47051458505",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T13:28:27.529Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
       }
     }
   }

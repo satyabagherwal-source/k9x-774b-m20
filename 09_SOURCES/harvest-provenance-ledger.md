@@ -15704,3 +15704,5 @@ Every entry in this ledger must capture:
 | `learn-github-infracost-infracost` | `https://github.com/infracost/infracost` | `05ef0994` | Multi-dimensional audit evidence | 2026-12-03T13:17:42.127Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `b17b5b29` | Multi-dimensional audit evidence | 2026-12-03T13:17:46.883Z |
 | `learn-dom-d-13a02c7a` | `project://infracost-infracost` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infracost-infracost-learnings.md` | 2026-12-03T13:18:24.066Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `32b8883e` | Multi-dimensional audit evidence | 2026-12-03T13:28:11.401Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `de6aabf6` | Multi-dimensional audit evidence | 2026-12-03T13:28:22.726Z |

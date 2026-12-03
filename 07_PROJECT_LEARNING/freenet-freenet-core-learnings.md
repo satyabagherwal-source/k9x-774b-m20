@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `467b8673`  
+> **Source Version**: `de6aabf6`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T07:54:28.602Z  
+> **Timestamp**: 2026-12-03T13:28:21.365Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T07:54:28.597Z  
+> **Harvest Timestamp**: 2026-12-03T13:28:21.360Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3138 stars
+- **Stars / Engagement**: 3139 stars
 
 ---
 
@@ -1738,14 +1738,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6544** (2026-12-03): **perf(tracing): cap non_blocking log writer ring buffers**
-  *Symptoms*: ## Summary Reduce baseline resident memory by ~7.65 MiB at node startup by replacing the default 128,000-slot `tracing_appender::non_blocking()` ring buffers with explicitly bounded power-of-two buffers.  `tracing_appender::non_blocking()` defaults to `DEFAULT_BUFFERED_LINES_LIMIT = 128_000`, which eagerly allocates a ~3.9 MiB `crossbeam_channel::bounded` slot array per appender (~7.8 MiB combined for the main and error log writers) even on an idle desktop peer.  ## Changes - Add `MAIN_LOG_BUFFERED_LINES_LIMIT = 4_096` (~128 KiB) and `ERROR_LOG_BUFFERED_LINES_LIMIT = 1_024` (~32 KiB) in `crates/core/src/tracing/tracer.rs`. - Add `build_non_blocking_writer` using `NonBlockingBuilder` with explicit `buffered_lines_limit`, `lossy(true)` (preserving non-blocking overflow drop behavior so slow disk I/O never stalls event-loop threads), and descriptive worker thread names (`freenet-log-main` and `freenet-log-error`). - Add tests covering compile-time power-of-two bounds, deterministic lossy overflow/flush behavior on a gated sink, and a comment/literal-stripped source pin forbidding regression to `tracing_appender::non_blocking()` or `NonBlocking::new()`.  ## Verification - `cargo fmt --all -- --check` - `cargo clippy --locked -p freenet --lib -- -D warnings` - `cargo clippy --locked -p freenet --lib --tests -- -D warnings` - `cargo test --locked -p freenet --lib -- tracing::tracer::` (47 passed, 0 failed)  [AI-assisted - Gemini]
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> I've finished reading the diff and rules, and I'm writing up the findings now.  ### Rule Review: No issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 1 (`crates/core/src/tracing/tracer.rs`)  No rule violations detected.  - **Production code:** `build_non_blocking_writer` and the two named limits (`MAIN_LOG_BUFFERED_LINES_LIMIT`, `ERROR_LOG_BUFFERED_LINES_LIMIT`) replace the default 128k-slot appenders. The new constants carry comments explaining the numbers, as the thresholds rule asks. The change adds no `.unwrap()`, spawns, retry loops or `biased;` selects. Both appenders stay `lossy(true)`, so a slow disk drops lines instead of blocking the caller. - **Tests:** I read this as a `perf:` PR, so the regression-test requirement for `fix:` PRs doesn't apply. The new tests cover the edge cases the testing rules ask for:   - Exact-capacity writes drop nothing.   - Overflow drops exactly the excess lines.   - The writ
-  > ## Consolidated Light-Tier Blind Review Summary  - **Reviewed HEAD SHA**: `859727d142c67e054f4e8acd1862b80de3b27714` - **Risk tier**: `Light` (self-contained single-file change in `crates/core/src/tracing/tracer.rs` capping non-blocking log channel ring buffers while preserving `lossy(true)`) - **Blind lenses run** (2 rounds, with a fresh pass on `859727d142c67e054f4e8acd1862b80de3b27714`):   1. Blind `research` subagent: Code, Capacity & Behavior lens   2. Blind `research` subagent: Testing, Source Pin & Rules lens  ### Findings Caught and Addressed  **Round 1 (initial HEAD `801337a74` -> fixed in `859727d14`)**: - **Blocking**:   1. `non_blocking_writer_enforces_buffer_limit_and_stays_lossy` had a 100 ms full-channel shutdown race with `WorkerGuard::drop`'s `send_timeout(Msg::Shutdown, 100ms)` under CPU load -> notified the condvar on writes, waited for `written_lines >= 2` before dropping `worker_guard`, and waited on the condvar for the final flush.   2. `appenders_must_use_bounded
+- **Issue #6548** (2026-12-03): **perf(memory): adopt mimalloc on linux-musl and tune jemalloc on linux-gnu**
+  *Symptoms*: ## Summary  Replace musl's `mallocng` with `mimalloc` on Linux musl release binaries and tune `jemalloc` arena/decay defaults on Linux glibc binaries to cut background CPU and idle RSS.  ### Root Cause - Linux release binaries target `*-unknown-linux-musl` where `tikv-jemallocator` is disabled, falling back to musl's `mallocng`. Live `perf` profiling on an idle desktop peer measured **6.8% of total CPU** inside `mallocng` (`malloc`/`free`/`alloc_slot`) due to lock contention across Tokio and QUIC threads. - On `linux-gnu`, untuned `jemalloc` defaults to `4 * CPUs` arenas (80-128 arenas on desktop/server hosts), 10 s decay windows, and `background_thread:false`, retaining freed pages indefinitely while idle (50-54% resident overhead measured in `jemalloc` stats).  ### Changes - **`linux-musl` (`Cargo.toml`, `crates/core/Cargo.toml`, `crates/core/src/bin/freenet.rs`)**:   - Add `mimalloc` (`0.1.52`, `default-features = false`, `features = ["local_dynamic_tls", "no_thp"]`) as the `#[global_allocator]` for `freenet` on `cfg(all(target_os = "linux", target_env = "musl"))`.   - `local_dynamic_tls` avoids static-pie initial-exec TLS relocation failures on musl (notably `aarch64-unknown-linux-musl`, mimalloc #644).   - `no_thp` disables `MADV_HUGEPAGE` hints so freed pages purge back to the OS at small granularity rather than inflating desktop RSS with 2 MiB pages. - **`linux-gnu` (`crates/core/src/bin/freenet.rs`)**:   - Export `#[used] #[unsafe(export_name = "malloc_conf")]` pointi
 
-- **Issue #6534** (2026-12-03): **fix(quic): refresh pipe progress on chunk arrival (#5643)**
-  *Symptoms*: Fixes #5643  ### Summary Improves QUIC cut-through stream piping reliability across slow or asymmetric paths by fixing three issues in `QuicPath` and `pipe_stream_with`:  1. **Refresh `last_step` on chunk arrival / clean EOF before leaving source wait** (`crates/core/src/transport/quic/path.rs`, `bounded.rs`): `send_stream_chunks_with` previously exited `waiting_on_source(false)` without calling `source_wait.step()`. After waiting for a slow upstream chunk (e.g. 4 s inside a 5 s gap), `SendProgress::time_left()` offered the pacer only the tiny remaining slice (`< 1 s`), causing spurious mid-stream `Failed(Paced)` drops, and when `source_gap > gap` a chunk arriving past `gap` could wake `bounded_send` against a stale pre-wait timestamp. Calling `source_wait.step()` before `waiting_on_source(false)` on non-empty chunks (and clean EOF when `delivered == total_len`) refreshes the gap for writing while preventing adversarial empty chunks from resetting inactivity. 2. **Use `first_chunk_gap` before opening the outbound QUIC stream** (`crates/core/src/transport/quic/path/bounded.rs`, `path.rs`, `quic_send.rs`): before chunk #1 opens the outbound stream, the downstream receiver is not running its inter-fragment `receiver_gap` timer. `pipe_stream_with` now sets `first_chunk_gap = inbound_handle.fragment_gap_limit()` for the pre-open wait while keeping `source_gap = fragment_gap_limit.min(receiver_gap)` once the stream is open. 3. **Attribute stalled pre-open timeouts to `SourceStallTi
+- **Issue #6545** (2026-12-03): **perf(memory): construct bounded LruCache instances lazily via LruCache::sparse**
+  *Symptoms*: ## Summary Eliminate eager empty hash-table preallocation across all 31 production `lru::LruCache` sites in `crates/core` by switching from `LruCache::new(cap)` to `LruCache::sparse(cap)`.  `lru::LruCache::new(cap)` initializes its internal table via `HashMap::with_capacity(cap.get())`, reserving full bucket arrays up front even when a cache holds zero or a handful of entries (across `ByteBoundedLruCache`, `BroadcastTreeState`, `InterestManager`, `PeerConnection`, `NativeConnection`, `QuicUpgrades`, `FutileRepairDetector`, `Hosting`, `PendingBroadcast`, `StreamOffer`, `RouterDataset`, and `NeighborHosting`). `LruCache::sparse(cap)` (available since `lru 0.18.3`; workspace requires `0.19.1`) initializes the backing map with `HashMap::default()` while keeping identical `cap()` and LRU eviction semantics.  ## Changes - Replace all 31 production `LruCache::new(cap)` calls across 13 files in `crates/core/src/` with `LruCache::sparse(cap)`. - Add `sparse_backing_avoids_eager_allocation_while_enforcing_cap` and a self-checking crate-wide source pin (`production_code_uses_sparse_lru_cache_not_eager_new`) in `crates/core/src/util/byte_bounded_lru.rs` preventing new eager `LruCache::new` or `LruCache::with_hasher` calls in production code.  ## Verification - `cargo fmt --all -- --check` - `cargo clippy --locked -p freenet --lib -- -D warnings` - `cargo clippy --locked -p freenet --lib --tests -- -D warnings` - Rule Lint scripts (`check_banned_patterns.py`, `check_blocking_sends.py`) - 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: One INFO finding, no blocking issues  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, transport.md, ring.md **Files reviewed:** 13  I read the whole diff against these rules. Production changes are 1:1 swaps of `LruCache::new` for `LruCache::sparse`. There are no new `.unwrap()` calls in production code, no spawns, no retry loops, and no network sends. The title `perf(memory): ...` follows the conventional-commit format. This is a `perf:` PR rather than a `fix:` PR, so the regression-test requirement doesn't apply. The PR adds a behavioral test (`sparse_backing_avoids_eager_allocation_while_enforcing_cap`) with a huge-cap case and an LRU eviction-order check. It also adds a crate-wide source pin, `production_code_uses_sparse_lru_cache_not_eager_new`.  I couldn't confirm that `LruCache::sparse` exists in the pinned `lru` crate (0.19.2). There is no cargo registry on this runner, and the only `sparse` hits in the 
+  > ## ⚠️ Extended Benchmark Regressions Detected  Some extended benchmarks show performance regressions.  **Note**: Extended benchmarks include high-latency and packet-loss scenarios which have higher variance than standard CI benchmarks.  [View full results](https://github.com/freenet/freenet-core/actions/runs/47051458505)  [View full benchmark summary](https://github.com/freenet/freenet-core/actions/runs/47051458505)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1762,554 +1762,636 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca35867b` (2026-12-03)
-**Commit Message**: fix(get): scale relay GET timeout by HTL and bound FetchCode waits (#6531)
+### Incident Patch 1: `de6aabf6` (2026-12-03)
+**Commit Message**: perf(memory): adopt mimalloc on linux-musl and tune jemalloc on linux-gnu (#6548)
 
-**File**: `.claude/rules/operations.md` (modified, +10/-2)
+**File**: `.github/workflows/cross-compile.yml` (modified, +9/-0)
 ```diff
-@@ -75,8 +75,16 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
-     used by the client (claim and assembly), the relay's claim arm and the
-     test hook: every assembly failure (a cancellation does not record which
-     side ended it) and a claim timeout blame the hop; a claim waiter dropped
--    on this node does not. The relay's failures after a successful claim
--    label nothing, as before #5657.
-+    on this node does not. Exception on GET relays (#5829): GET relays bound
-+    their forward and post-header resolution by an HTL-scaled `relay_deadline`
-+    (`relay_get_round_trip_timeout`, 12 s..=57 s, 5 s per hop, 3 s below
-+    `OPERATION_TTL`, with `GET_RELAY_MIN_FORWARD_BUDGET = 5 s` and
-+    `FETCH_CODE_TIMEOUT = 10 s`). When a relay claim or `FetchCode` wait was
-+    shortened below `GET_RELAY_MIN_FORWARD_BUDGET` or capped by
-+    `relay_deadline`, skipped because the relay budget expired, or cancelled
-+    by `relay_deadline` during relay-side assembly, the peer is not blamed.
-+    The relay's failures after a successful claim label nothing, as before
-+    #5657.
-   → Never treat local evidence or later evidence as proof. This node's own
-     (possibly stale) copy, a local completion, or a terminal with no recorded
-     hop proves nothing about a remote peer. "The contract exists now" is not
+@@ -70,6 +70,12 @@ jobs:
+           bash scripts/check-x86-64-baseline.sh \
+             target/x86_64-unknown-linux-musl/release/freenet \
+             target/x86_64-unknown-linux-musl/release/fdev
++          BASELINE_SENTINELS='mi_malloc_aligned mi_free mi_realloc_aligned' \
++            bash scripts/check-x86-64-baseline.sh \
++            target/x86_64-unknown-linux-musl/release/freenet
++
++      - name: Smoke test x86_64 musl freenet binary
++        run: ./target/x86_64-unknown-linux-musl/release/freenet --version
+ 
+       - name: Upload freenet binary
+         uses: actions/upload-artifact@v7
+@@ -113,6 +119,9 @@ jobs:
+           cargo build --release --target aarch64-unknown-linux-musl -p freenet
+           cargo build --release --target aarch64-unknown-linux-musl -p fdev
+ 
++      - name: Smoke test arm64 musl freenet binary
++        run: ./target/aarch64-unknown-linux-musl/release/freenet --version
++
+       - name: Upload freenet binary
+         uses: actions/upload-artifact@v7
+         with:
 ```
 
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +1660/-45)
+**File**: `Cargo.lock` (modified, +30/-11)
 ```diff
-@@ -64,11 +64,96 @@ use crate::router::{RouteEvent, RouteOutcome};
- use crate::tracing::{GetTerminalOutcome, StreamAbortCause};
- use crate::transport::StreamId;
- use crate::transport::peer_connection::streaming::StreamError;
-+use crate::util::time_source::TimeSource;
+@@ -1688,7 +1688,7 @@ dependencies = [
+  "libc",
+  "option-ext",
+  "redox_users 0.5.2",
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
  
- use super::{GetCodeHashStreamingPayload, GetMsg, GetMsgResult, GetStreamingPayload};
- use crate::operations::orphan_streams::{OrphanStreamError, STREAM_CLAIM_TIMEOUT};
- use crate::operations::put::reconstruct_and_verify_container;
+ [[package]]
+@@ -1898,7 +1898,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+ dependencies = [
+  "libc",
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
  
-+/// Wait budget for a relay GET forwarded with `htl == 0`: the downstream peer
-+/// does not forward further, so this covers one link round trip, local store
-+/// lookup, response serialization, and any single-hop code-hash resolution
-+/// (#5829).
-+const GET_RELAY_TERMINAL_BUDGET: std::time::Duration = std::time::Duration::from_secs(12);
+ [[package]]
+@@ -2179,6 +2179,7 @@ dependencies = [
+  "keyring",
+  "libc",
+  "lru",
++ "mimalloc",
+  "moka",
+  "muda",
+  "notify",
+@@ -3684,7 +3685,7 @@ checksum = "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
+ dependencies = [
+  "hermit-abi",
+  "libc",
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -4088,6 +4089,15 @@ version = "0.2.16"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+ 
++[[package]]
++name = "libmimalloc-sys"
++version = "0.1.49"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6a45a52f43e1c16f667ccfe4dd8c85b7f7c204fd5e3bf46c5b0db9a5c3c0b8e9"
++dependencies = [
++ "cc",
++]
 +
-+/// Extra wait granted per remaining hop of a relayed GET, and the margin by
-+/// which each relay's downstream wait undercuts its upstream's wait (#5829).
-+/// At default `max_hops_to_live = 10` (`forwarded_htl = 0..=9`), hop budgets
-+/// span 12 s ..= 57 s (5 s margin per hop, 3 s below the originator's 60 s
-+/// `OPERATION_TTL`), leaving 42-57 s on typical 2-4 hop cold transfers while
-+/// ensuring any silent hop times out and bubbles `NotFound` upstream before
-+/// its upstream's own timeout fires.
-+const GET_RELAY_PER_HOP_BUDGET: std::time::Duration = std::time::Duration::from_secs(5);
+ [[package]]
+ name = "libredox"
+ version = "0.1.16"
+@@ -4272,6 +4282,15 @@ dependencies = [
+  "autocfg",
+ ]
+ 
++[[package]]
++name = "mimalloc"
++version = "0.1.52"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2d4139bb28d14ad1facf21d5eb8825051b326e172d216b39f6d31df53cc97862"
++dependencies = [
++ "libmimalloc-sys",
++]
 +
-+/// Minimum margin below `OPERATION_TTL` that every relay hop must preserve so
-+/// even the top relay hop times out before the originator (#5829).
-+const GET_RELAY_ORIGINATOR_MARGIN: std::time::Duration = std::time::Duration::from_secs(3);
+ [[package]]
+ name = "mime"
+ version = "0.3.17"
+@@ -4519,7 +4538,7 @@ version = "0.50.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
+ dependencies = [
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -5645,7 +5664,7 @@ dependencies = [
+  "once_cell",
+  "socket2",
+  "tracing",
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -6080,7 +6099,7 @@ dependencies = [
+  "errno",
+  "libc",
+  "linux-raw-sys",
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -7007,10 +7026,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.3.4",
++ "getrandom 0.4.2",
+  "once_cell",
+  "rustix",
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -8676,7 +8695,7 @@ version = "0.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+ dependencies = [
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -9166,7 +9185,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7d6f32a0ff4a9f6f01231eb2059cc85479330739333e0e58cadf03b6af2cca10"
+ dependencies = [
+  "cfg-if",
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -9561,7 +9580,7 @@ dependencies = [
+  "nix",
+  "time",
+  "typed-path",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+  "zeroize",
+  "zopfli",
+ ]
+```
+
+**File**: `Cargo.toml` (modified, +1/-0)
+```diff
+@@ -181,6 +181,7 @@ syn = { version = "3.0", features = ["full", "extra-traits", "parsing"] }
+ 
+ # Platform-specific
+ libc = "0.2"
++mimalloc = { version = "0.1.52", default-features = false, features = ["local_dynamic_tls", "no_thp"] }
+ tikv-jemallocator = { version = "0.6", features = ["unprefixed_malloc_on_supported_platforms"] }
+ tikv-jemalloc-ctl = { version = "0.6", features = ["stats"] }
+ winapi = "0.3"
+```
+
+**File**: `crates/core/Cargo.toml` (modified, +9/-1)
+```diff
+@@ -242,11 +242,19 @@ lru = { workspace = true }
+ libc = { workspace = true }  # For sendmmsg syscall batching on Linux
+ 
+ # jemalloc replaces glibc malloc to prevent memory fragmentation in long-running processes.
+-# Only for linux-gnu targets — musl has its own allocator and jemalloc doesn't build on musl.
++# Only for linux-gnu targets (jemalloc does not build on musl).
+ [target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+ tikv-jemallocator = { workspace = true }
+ tikv-jemalloc-ctl = { workspace = true, optional = true }
+ 
++# mimalloc replaces musl's mallocng on Linux musl builds, avoiding
++# mallocng's multi-threaded lock contention while purging freed pages back to
++# the OS. `no_thp` compiles out explicit `madvise(MADV_HUGEPAGE)` hints (paired
++# with `PR_SET_THP_DISABLE` in `bin/freenet.rs`), and `local_dynamic_tls`
++# ensures static-pie compatibility across x86_64 and aarch64.
++[target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
++mimalloc = { workspace = true }
 +
-+/// Minimum margin a relay must preserve above its downstream hop's own
-+/// `relay_get_round_trip_timeout` when forwarding `new_htl >= 1` (#5829).
-+/// Strictly smaller than `GET_RELAY_PER_HOP_BUDGET` (5 s) so normal local
-+/// lookup latency (< 3 s) never drops `new_htl` on ordinary forwards, while
-+/// any local dwell or earlier retry that eats into the per-hop margin clamps
-+/// `new_htl` so the downstream relay still finishes before our `relay_deadline`.
-+const GET_RELAY_HOP_MARGIN: std::time::Duration = std::time::Duration::from_secs(2);
+ [target.'cfg(windows)'.dependencies]
+ winapi = { workspace = true, features = ["shellapi", "sysinfoapi", "wincon", "winuser", "synchapi", "handleapi", "errhandlingapi", "winerror", "winnt", "minwindef", "psapi", "processthreadsapi"] }
+ serde = { workspace = true }
+```
+
+**File**: `crates/core/src/bin/freenet.rs` (modified, +242/-0)
+```diff
+@@ -2,6 +2,43 @@
+ #[global_allocator]
+ static GLOBAL: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;
+ 
++#[cfg(all(target_os = "linux", target_env = "musl"))]
++#[global_allocator]
++static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 +
-+/// Minimum remaining relay budget required to dispatch a downstream forward or
-+/// terminal consult (#5829). Strictly below `GET_RELAY_TERMINAL_BUDGET` (12 s)
-+/// so an `htl == 1` relay still forwards cleanly after nonzero wall-clock local
-+/// `GetQuery` dwell (and can still consult on a fast `NotFound`), while a severe
-+/// stall that leaves `< 5 s` skips forwarding instead of sending a doomed
-+/// request or blaming a healthy neighbor.
-+const GET_RELAY_MIN_FORWARD_BUDGET: std::time::Duration = std::time::Duration::from_secs(5);
++#[cfg(all(target_os = "linux", target_env = "gnu"))]
++#[repr(transparent)]
++struct JemallocConfPtr(*const std::ffi::c_char);
 +
-+/// Single-hop timeout for `GetMsg::FetchCode` -> `CodeResponse` /
-+/// `CodeResponseStreaming` header + first-fragment claim (#5829). `FetchCode`
-+/// targets a single neighbor that just answered a GET with a code hash, so
-+/// waiting a full 60 s `OPERATION_TTL` stalls the relay and triggers an
-+/// upstream timeout cascade.
-+const FETCH_CODE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
++// SAFETY: `JemallocConfPtr` wraps a `'static` pointer to an immutable
++// NUL-terminated C string literal read by jemalloc during initialization.
++#[cfg(all(target_os = "linux", target_env = "gnu"))]
++unsafe impl Sync for JemallocConfPtr {}
 +
-+/// How long a GET relay that forwards `GetMsg::Request` carrying `forwarded_htl`
-+/// waits for the downstream response and any relay-side resolution (#5829).
++/// Default jemalloc configuration for `linux-gnu` binaries.
 +///
-+/// Mirrors `put::op_ctx_task::probe_round_trip_timeout` (#5839):
-+/// - Strictly decreasing along the forward path up to the `OPERATION_TTL` cap:
-+///   a relay receiving `htl` forwards `new_htl = htl - 1` and budgets
-+///   `T(new_htl)`, which is [`GET_RELAY_PER_HOP_BUDGET`] (5 s) shorter than
-+///   its upstream's `T(htl)`.
-+/// - Clamped to `max_hops_to_live.saturating_sub(1)` and capped at
-+///   `OPERATION_TTL.saturating_sub(GET_RELAY_ORIGINATOR_MARGIN)` (57 s) so a
-+///   wire-supplied HTL or custom high `max_hops_to_live` can never stretch a
-+///   relay wait past the originator's `OPERATION_TTL` (60 s).
-+fn relay_get_round_trip_timeout(
-+    forwarded_htl: usize,
-+    max_hops_to_live: usize,
-+) -> std::time::Duration {
-+    let max_forwarded_htl = max_hops_to_live.saturating_sub(1);
-+    let hops = u32::try_from(forwarded_htl.min(max_forwarded_htl)).unwrap_or(u32::MAX);
-+    let max_relay_budget = OPERATION_TTL.saturating_sub(GET_RELAY_ORIGINATOR_MARGIN);
-+    GET_RELAY_TERMINAL_BUDGET
-+        .saturating_add(GET_RELAY_PER_HOP_BUDGET.saturating_mul(hops))
-+        .min(max_relay_budget)
++/// Bounds arena count (`narenas:4` instead of `4 * CPUs`), shortens dirty and
++/// muzzy page decay windows (`2000 ms` instead of `10000 ms`), and enables a
++/// single background purge thread (`background_thread:true`,
++/// `max_background_threads:1`) so idle peers return freed pages to the OS
++/// promptly without spawning per-arena background threads. Operators can still
++/// override any option at runtime via `MALLOC_CONF` (parsed left-to-right
++/// after `malloc_conf`).
++#[cfg(all(target_os = "linux", target_env = "gnu"))]
++#[used]
++// SAFETY: jemalloc reads the weak unprefixed `const char *malloc_conf` symbol
++// (enabled by `tikv-jemallocator/unprefixed_malloc_on_supported_platforms`)
++// before `main()`. `JemallocConfPtr` is `#[repr(transparent)]` over
++// `*const c_char`, matching the exact C ABI. `#[used]` prevents rustc/LLVM/LTO
++// from discarding the unreferenced static before link time, while
++// `libjemalloc_pic.a`'s live `obtain_malloc_conf` retains it under
++// `--gc-sections`.
++#[unsafe(export_name = "malloc_conf")]
++static MALLOC_CONF: JemallocConfPtr = JemallocConfPtr(
++    c"narenas:4,dirty_decay_ms:2000,muzzy_decay_ms:2000,background_thread:true,max_background_threads:1"
++        .as_ptr(),
++);
++
+ use anyhow::Context;
+ use clap::{Parser, Subcommand};
+ use freenet::{
+@@ -2255,6 +2292,24 @@ fn set_secure_umask() {
+ #[cfg(not(unix))]
+ fn set_secure_umask() {}
+ 
++#[cfg(all(target_os = "linux", target_env = "musl"))]
++fn disable_transparent_huge_pages() {
++    const ZERO: libc::c_ulong = 0;
++    // SAFETY: `prctl` is variadic; all four trailing arguments are passed at
++    // `c_ulong` width as required by the Linux kernel ABI. `PR_SET_THP_DISABLE`
++    // takes no pointer arguments; best-effort ignore any failure on restricted
++    // sandboxes or older kernels.
++    let _rc = unsafe {
++        libc::prctl(
++            libc::PR_SET_THP_DISABLE,
++            1 as libc::c_ulong,
++            ZERO,
++            ZERO,
++            ZERO,
++        )
++    };
 +}
 +
-+/// Largest `new_htl` a relay with `remaining` budget can safely forward so
-+/// the downstream hop's `relay_get_round_trip_timeout(new_htl - 1, _)` stays
-+/// at least [`GET_RELAY_HOP_MARGIN`] (2 s) below `remaining` (#5829).
-+///
-+/// - When `remaining < GET_RELAY_TERMINAL_BUDGET + GET_RELAY_HOP_MARGIN` (14 s),
-+///   returns `0` so the downstream hop checks locally instead of starting a 12 s
-+///   forward that could outlive our remaining deadline.
-+/// - Otherwise returns `1 + (remaining - 14 s) /
-```
-
-**File**: `crates/core/src/operations/route_attempt.rs` (modified, +20/-0)
-```diff
-@@ -853,6 +853,22 @@ pub(crate) mod driver_test_support {
-         store_delays().insert(id.to_string(), delay);
+ /// Log the umask override at INFO once the tracing subscriber is up.
+ /// Operators who configured a non-default umask via systemd `UMask=`,
+ /// a wrapper script, or a login shell see the override in normal logs
+@@ -2289,6 +2344,14 @@ fn main() {
+     // any worker threads. See `set_secure_umask` and issue #4196.
+     set_secure_umask();
+ 
++    // Disable transparent huge pages for linux-musl processes so kernels with
++    // `transparent_hugepage=always` or `khugepaged` do not promote mimalloc's
++    // 2 MiB-aligned anonymous arenas into 2 MiB pages (`libmimalloc-sys`'s
++    // `no_thp` feature omits explicit `madvise(MADV_HUGEPAGE)` calls, while
++    // `PR_SET_THP_DISABLE` blocks kernel-driven promotion as well).
++    #[cfg(all(target_os = "linux", target_env = "musl"))]
++    disable_transparent_huge_pages();
++
+     use commands::auto_update::{
+         EXIT_CODE_UPDATE_NEEDED, SupervisorStatus, UpdateNeededError, supervisor_status,
+     };
+@@ -4734,4 +4797,183 @@ mod tests {
+             braced_block(isolated, "ifupdate_attempt_claimable(){").contains("reset_backoff();")
+         );
      }
- 
-+    fn get_delays() -> &'static dashmap::DashMap<String, std::time::Duration> {
-+        static DELAYS: std::sync::OnceLock<dashmap::DashMap<String, std::time::Duration>> =
-+            std::sync::OnceLock::new();
-+        DELAYS.get_or_init(dashmap::DashMap::new)
-+    }
 +
-+    /// The stub of node `id` takes `delay` to answer a local `GetQuery`.
-+    pub(crate) fn slow_gets(id: &str, delay: std::time::Duration) {
-+        get_delays().insert(id.to_string(), delay);
-+    }
-+
-+    /// Clear any configured `GetQuery` delay on node `id`.
-+    pub(crate) fn clear_slow_gets(id: &str) {
-+        get_delays().remove(id);
-+    }
-+
-     /// The provenance of every store the stub of node `id` was asked for, in order.
-     pub(crate) fn put_origins(id: &str) -> Vec<crate::contract::PutOrigin> {
-         put_origin_log()
-@@ -1119,6 +1135,10 @@ pub(crate) mod driver_test_support {
-                             .await;
-                     }
-                     ContractHandlerEvent::GetQuery { instance_id, .. } => {
-+                        let delay = get_delays().get(&node_id).map(|d| *d);
-+                        if let Some(delay) = delay {
-+                            tokio::time::sleep(delay).await;
-+                        }
-                         let stored = handler_store
-                             .lock()
-                             .clone()
-```
-
-**File**: `docs/architecture/transport/design/streaming-infrastructure.md` (modified, +1/-1)
-```diff
-@@ -240,7 +240,7 @@ registration could each miss the other and strand the stream until
- 
- **Key Constants:**
- - `ORPHAN_STREAM_TIMEOUT`: 60 seconds - unclaimed streams are garbage collected
--- `STREAM_CLAIM_TIMEOUT`: 60 seconds - timeout when waiting for stream
-+- `STREAM_CLAIM_TIMEOUT`: 60 seconds - ceiling when waiting for a stream (GET relays and `FetchCode` cap individual claim waits to their remaining HTL-scaled `relay_deadline` or `FETCH_CODE_TIMEOUT`, #5829)
- 
- Both are 60s: on resource-constrained CI runners stream fragments can be delayed
- significantly (concurrent WASM compilation, transport-level rate limiting, Docker
-```
-
-**File**: `docs/architecture/transport/rules-reference.md` (modified, +1/-1)
-```diff
-@@ -150,7 +150,7 @@ every take and after every sleep, and on every poll of the cwnd wait: at
- PACED_WAIT_DEADLINE (5 s) the stream fails, stream-scoped, with its flight
- released, and the fragment is not sent. The deadline also applies to the
- first fragment, which the receiver does not time (its 5 s timer starts when
--fragment #1 arrives; before that it waits up to STREAM_CLAIM_TIMEOUT, 60 s).
-+fragment #1 arrives; before that it waits up to STREAM_CLAIM_TIMEOUT, 60 s, or less on GET relays/FetchCode capped by relay_deadline, #5829).
- That is deliberate admission control: a stream that cannot get one slot in
- 5 s fails fast and the operation retries elsewhere. The overload drop-off
- has the same shape as 0.2.147 (the receiver's timeout) but fails fast.
-```
-
----
-
-### Incident Patch 2: `02ef8c64` (2026-12-03)
-**Commit Message**: test(connect): fix intermittent failure in the relay dedup test (#6533)
-
-**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +18/-4)
-```diff
-@@ -6223,10 +6223,24 @@ mod driver_timing_tests {
-             fwd_msg,
-             NetMessage::V1(NetMessageV1::Connect(ConnectMsg::Request { .. }))
-         ));
--        assert!(
--            op_execution.try_recv().is_err(),
--            "concurrent same-upstream retransmit must drop silently, not emit Rejected"
--        );
-+        // The winner may also accept the joiner itself (a random decision),
-+        // which sends one `Response` upstream. Anything else is the duplicate
-+        // leaking through.
-+        for _ in 0..20 {
-+            tokio::task::yield_now().await;
++    #[cfg(all(target_os = "linux", target_env = "gnu"))]
++    #[test]
++    fn jemalloc_reads_exported_malloc_conf() {
++        // SAFETY: `mallctl` matches the unprefixed C ABI exported by jemalloc
++        // (`tikv-jemallocator/unprefixed_malloc_on_supported_platforms`) on
++        // `linux-gnu`.
++        unsafe extern "C" {
++            fn mallctl(
++                name: *const std::ffi::c_char,
++                oldp: *mut std::ffi::c_void,
++                oldlenp: *mut usize,
++                newp: *mut std::ffi::c_void,
++                newlen: usize,
++            ) -> std::ffi::c_int;
 +        }
-+        let mut responses = 0;
-+        while let Ok((_, msg, target)) = op_execution.try_recv() {
-+            assert!(
-+                matches!(
-+                    msg,
-+                    NetMessage::V1(NetMessageV1::Connect(ConnectMsg::Response { .. }))
-+                ) && target == Some(upstream),
-+                "concurrent same-upstream retransmit must drop silently, got {msg:?}"
-+            );
-+            responses += 1;
-+        }
-+        assert!(responses <= 1, "the joiner was accepted twice");
- 
-         drop(reply_tx);
-         for _ in 0..50 {
++
++        // SAFETY: callers must ensure `T` matches the exact C ABI type
++        // documented for `name` in jemalloc's `src/ctl.c`.
++        unsafe fn read_mallctl<T: Default>(name: &std::ffi::CStr) -> T {
++            let mut value = T::default();
++            let mut len = std::mem::size_of::<T>();
++            // SAFETY: `name` is a valid NUL-terminated jemalloc mallctl key,
++            // caller guarantees `T` matches its C ABI type, and `len` is
++            // initialized to `size_of::<T>()`.
++            let rc = unsafe {
++                mallctl(
++  
 ```
 
----
-
-### Incident Patch 3: `467b8673` (2026-12-03)
-**Commit Message**: fix(secrets): refuse to overwrite a secret blob that does not authenticate (#6367)
-
-**File**: `crates/core/src/node/resource_metrics.rs` (modified, +6/-0)
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker/supervisor.rs` (modified, +26/-4)
 ```diff
-@@ -77,6 +77,9 @@ pub(crate) struct ResourceUtilization {
-     pub secrets_kek_mismatch: bool,
-     /// Cumulative delegate secret changes refused because of that mismatch.
-     pub secret_writes_refused_kek_mismatch: u64,
-+    /// Cumulative secret writes refused because the blob already at the key
-+    /// does not authenticate (#6323); the data is kept, so it is not lost.
-+    pub secret_overwrites_refused_unauthenticated: u64,
- }
- 
- impl ResourceUtilization {
-@@ -117,6 +120,8 @@ fn sample_from(
-         secret_delegates_with_failures: secret_failures.delegates_affected(),
-         secrets_kek_mismatch: crate::wasm_runtime::kek_mismatch_detected(),
-         secret_writes_refused_kek_mismatch: crate::wasm_runtime::refused_under_kek_mismatch(),
-+        secret_overwrites_refused_unauthenticated:
-+            crate::wasm_runtime::refused_unauthenticated_overwrites(),
-     }
- }
- 
-@@ -290,6 +295,7 @@ mod tests {
-             "secret_delegates_with_failures",
-             "secrets_kek_mismatch",
-             "secret_writes_refused_kek_mismatch",
-+            "secret_overwrites_refused_unauthenticated",
-         ] {
-             assert!(obj.contains_key(key), "telemetry value missing key `{key}`");
-         }
-```
-
-**File**: `crates/core/src/tracing/telemetry.rs` (modified, +1/-0)
-```diff
-@@ -6742,6 +6742,7 @@ mod tests {
-             "secret_delegates_with_failures",
-             "secrets_kek_mismatch",
-             "secret_writes_refused_kek_mismatch",
-+            "secret_overwrites_refused_unauthenticated",
-         ] {
-             assert!(obj.contains_key(key), "event_data missing key `{key}`");
-         }
-```
-
-**File**: `crates/core/src/wasm_runtime.rs` (modified, +1/-1)
-```diff
-@@ -25,8 +25,8 @@ pub(crate) use secrets_store::kek_check::kek_mismatch_detected;
- #[cfg(test)]
- pub(crate) use secrets_store::read_failures::FailureKind;
- pub(crate) use secrets_store::read_failures::{SECRET_READ_FAILURES, SecretReadFailures};
--pub(crate) use secrets_store::refused_under_kek_mismatch;
- pub(crate) use secrets_store::sweep::create_owner_only;
-+pub(crate) use secrets_store::{refused_unauthenticated_overwrites, refused_under_kek_mismatch};
- pub(crate) mod simulation_runtime;
- mod state_store;
- #[cfg(all(test, feature = "wasmtime-backend"))]
-```
-
-**File**: `crates/core/src/wasm_runtime/native_api.rs` (modified, +224/-2)
-```diff
-@@ -2656,7 +2656,17 @@ pub(super) mod delegate_secrets {
-                 error_codes::ERR_STORAGE_FAILED
-             }
-             Err(e) => {
--                tracing::error!("delegate set_secret failed: {e}");
-+                // A refusal to replace a blob that does not authenticate
-+                // (#6323) is already counted and logged, rate-limited, by the
-+                // store; the guest sees the ordinary storage-failure code.
-+                if !matches!(
-+                    e.deref(),
-+                    crate::wasm_runtime::RuntimeInnerError::SecretStoreError(
-+                        SecretStoreError::ExistingBlobUnauthenticated(_)
-+                    )
-+                ) {
-+                    tracing::error!("delegate set_secret failed: {e}");
-+                }
-                 error_codes::ERR_STORAGE_FAILED
-             }
-         }
-@@ -3605,7 +3615,7 @@ mod secret_read_memo_tests {
-     use super::*;
-     use crate::contract::storages::Storage;
-     use crate::util::tests::get_temp_dir;
--    use freenet_stdlib::prelude::CodeHash;
-+    use freenet_stdlib::prelude::{CodeHash, Delegate, DelegateCode, Parameters};
-     use zeroize::Zeroizing;
- 
-     /// Real stores on a temp dir, mirroring `delegate_api::tests::TestEnv`.
-@@ -3928,6 +3938,218 @@ mod secret_read_memo_tests {
-         assert_eq!((failures.auth_total(), failures.io_total()), (1, 0));
+@@ -54,14 +54,35 @@ impl Launcher {
+     /// The production argument vector for the node binary at `exe`.
+     #[cfg(target_os = "linux")]
+     pub(crate) fn production_at(exe: PathBuf) -> Self {
++        let env: Vec<(OsString, OsString)> = vec![
++            // mimalloc v3 eagerly commits its 1 GiB arena with
++            // PROT_READ|PROT_WRITE on Linux overcommit systems, which counts
++            // against `VmData` / `RLIMIT_DATA` before `sys::apply_caps`
++            // installs the [624 MiB, 1 GiB] data cap. Disabling eager commit
++            // reserves arenas `PROT_NONE` and commits slices on demand so
++            // `RLIMIT_DATA` tracks real heap usage.
++            #[cfg(target_env = "musl")]
++            (
++                OsString::from("MIMALLOC_ARENA_EAGER_COMMIT"),
++                OsString::from("0"),
++            ),
++            // Keep short-lived compile workers single-threaded before
++            // `sys::harden` installs per-thread `PR_SET_NO_NEW_PRIVS` and
++            // `nice(10)`.
++            #[cfg(target_env = "gnu")]
++            (
++                OsString::from("MALLOC_CONF"),
++                OsString::from("background_thread:false"),
++            ),
++        ];
+         Self {
+             exe,
+             args: vec![
+                 super::worker::WORKER_ARG.into(),
+                 super::worker::PARENT_PID_ARG.into(),
+                 std::process::id().to_string().into(),
+             ],
+-            env: Vec::new(),
++            env,
+             tolerate_stdout_prefix: false,
+             #[cfg(all(test, target_os = "linux"))]
+             inherit_cpu_hard_secs: None,
+@@ -73,9 +94,10 @@ impl Launcher {
+         None
      }
  
-+    /// Run `run` as a guest would: with a real instance registered in the
-+    /// process-global maps under a private id, `mem` as its linear memory
-+    /// (pointer 0 is its first byte), and `f`'s stores behind the env.
-+    fn as_guest<R>(f: &mut Fixture, id: i64, mem: &[u8], run: impl FnOnce() -> R) -> R {
-+        use crate::wasm_runtime::runtime::{InstanceInfo, Key};
-+        let dk = delegate_key();
-+        // SAFETY: the env is moved into `DELEGATE_ENV` and removed again below,
-+        // before `f` can be dropped by the caller.
-+        let env = unsafe { env_of(f) };
-+        MEM_ADDR.insert(
-+            id,
-+            InstanceInfo::new(mem.as_ptr() as i64, mem.len(), Key::Delegate(dk)),
+-    /// The command that starts a worker: empty environment, working directory
+-    /// `/`, all three standard streams set explicitly, and a process group of its
+-    /// own (so the supervisor can kill the worker and anything it started).
++    /// The command that starts a worker: cleared environment (with only
++    /// launcher-configured vars), working directory `/`, all three standard
++    /// streams set explicitly, and a process group of its own (so the
++    /// supervisor can kill the worker and anything it started).
+     pub(crate) fn command(&self) -> std::process::Command {
+         use std::os::unix::process::CommandExt;
+         use std::process::{Command, Stdio};
+```
+
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker/tests.rs` (modified, +22/-0)
+```diff
+@@ -1385,4 +1385,26 @@ mod process {
+         assert_eq!(v, Verdict::Refused(CompileRefusal::OverMemory), "{r:?}");
+         assert_parent_healthy();
+     }
++
++    #[test]
++    fn production_launcher_sets_allocator_env_for_rlimit_and_harden() {
++        let launcher = Launcher::production_at(std::path::PathBuf::from("/bin/true"));
++        let cmd = launcher.command();
++        let envs: Vec<_> = cmd
++            .get_envs()
++            .filter_map(|(k, v)| Some((k.to_str()?, v?.to_str()?)))
++            .collect();
++        #[cfg(target_env = "musl")]
++        assert_eq!(
++            envs,
++            vec![("MIMALLOC_ARENA_EAGER_COMMIT", "0")],
++            "musl compile worker must disable mimalloc eager arena commit for RLIMIT_DATA"
 +        );
-+        DELEGATE_ENV.insert(id, DelegateEnvSlot::new(env));
-+        CURRENT_DELEGATE_INSTANCE.with(|c| c.set(id));
-+        let out = run();
-+        CURRENT_DELEGATE_INSTANCE.with(|c| c.set(-1));
-+        DELEGATE_ENV.remove(&id);
-+        MEM_ADDR.remove(&id);
-+        out
++        #[cfg(target_env = "gnu")]
++        assert_eq!(
++            envs,
++            vec![("MALLOC_CONF", "background_thread:false")],
++            "gnu compile worker must disable jemalloc background_thread before sys::harden"
++        );
 +    }
-+
-+    fn blob_path(f: &Fixture, id: &SecretsId) -> std::path::PathBuf {
-+        f.secret_store
-+            .scope_dir(&delegate_key(), &SecretScope::Local)
-+            .join(id.encode())
-+    }
-+
-+    /// Flip the last byte, so the header and length stay valid and only the
-+    /// AEAD check rejects it. Returns the corrupted bytes.
-+    fn corrupt(path: &std::path::Path) -> Vec<u8> {
-+        let mut bytes = std::fs::read(path).unwrap();
-+        let last = bytes.len() - 1;
-+        bytes[last] ^= 0xff;
-+        std::fs::write(path, &bytes).unwrap();
-+        bytes
-+    }
-+
-+    fn put(f: &mut Fixture, key: &[u8], value: &[u8]) {
-+        f.secret_store
-+            .store_secret(
-+                &delegate_key(),
-+                &SecretsId::new(key.to_vec()),
-+                SecretScope::Local,
-+                Zeroizing::new(value.to_vec()),
-+            )
-+            .unwrap();
-+    }
-+
-+    /// Guest memory laid out as `key | value`.
-+    fn kv_mem(key: &[u8], value: &[u8]) -> Vec<u8> {
-+        [key, value].concat()
-+    }
-+
-+    fn host_set(key: &[u8], value: &[u8]) -> i32 {
-+        delegate_secrets::set_secret(0, key.len() as i32, key.len() as i64, value.len() as i32)
-+    }
-+
-+    /// #6323 headline, through the host function a delegate calls: a set over
-+    /// a blob that does not authenticate is refused with the ordinary
-+    /// storage-failure code even though the key was never read in this call,
-+    /// the bytes on disk are untouched, a read still reports "absent" without
-+    /// failing the call, and the refusal is counted. Fails if the guard in
-+    /// `SecretsStore::store_secret` is removed.
-+    #[tokio::test]
-+    async fn set_secret_host_fn_refuses_to_overwrite_an_undecryptable_blob() {
-+        let mut f = fixture().await;
-+        put(&mut f, b"vault-index", b"real data");
-+        let path = blob_path(&f, &SecretsId::new(b"vault-index".to_vec()));
-+        let corrupted = corrupt(&path);
-+
-+        let before = crate::wasm_runtime::secrets_store::refused_unauthenticated_overwrites();
-+        let mem = kv_mem(b"vault-index", b"fresh empty index");
-+        let (set, len, poisoned) = as_guest(&mut f, 0x6323_0001, &mem, || {
-+            let set = host_set(b"vault-index", b"fresh empty index");
-+            let len = delegate_secrets::get_secret_len(0, 11);
-+            let poisoned = DELEGATE_ENV
-+                .get(&0x6323_0001)
-+                .map(|e| e.secret_reads_poisoned())
-+                .unwrap_or(true);
-+            (set, len, poisoned)
-+        });
-+
-+        assert_eq!(set, error_codes:
+ }
 ```
 
-**File**: `crates/core/src/wasm_runtime/secrets_store.rs` (modified, +2/-0)
+**File**: `crates/core/tests/compile_worker_binary.rs` (modified, +8/-5)
 ```diff
-@@ -59,8 +59,10 @@ pub use sweep::{
-     spawn_inactive_user_sweep, stamp_user_last_seen, wall_clock_unix_secs,
- };
- 
-+#[allow(unused_imports)]
- pub use store::{
-     ExportScopeError, ExportSecretEntry, MigrationReport, SecretStoreError, SecretsStore,
-+    refused_unauthenticated_overwrites,
- };
- 
- #[allow(unused_imports)]
+@@ -41,14 +41,17 @@ static ONE_AT_A_TIME: std::sync::Mutex<()> = std::sync::Mutex::new(());
+ fn run(args: &[String], stdin: &[u8]) -> (Vec<u8>, std::process::ExitStatus) {
+     let _serial = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
+     let exe = private_copy();
+-    let mut child = Command::new(&exe)
+-        .args(args)
++    let mut cmd = Command::new(&exe);
++    cmd.args(args)
+         .env_clear()
+         .stdin(Stdio::piped())
+         .stdout(Stdio::piped())
+-        .stderr(Stdio::null())
+-        .spawn()
+-        .unwrap();
++        .stderr(Stdio::null());
++    #[cfg(target_env = "musl")]
++    cmd.env("MIMALLOC_ARENA_EAGER_COMMIT", "0");
++    #[cfg(target_env = "gnu")]
++    cmd.env("MALLOC_CONF", "background_thread:false");
++    let mut child = cmd.spawn().unwrap();
+     child.stdin.take().unwrap().write_all(stdin).unwrap();
+     let mut out = Vec::new();
+     child.stdout.take().unwrap().read_to_end(&mut out).unwrap();
 ```
 
-**File**: `crates/core/src/wasm_runtime/secrets_store/store.rs` (modified, +126/-21)
+---
+
+### Incident Patch 2: `e23654e2` (2026-12-03)
+**Commit Message**: perf(memory): construct bounded LruCache instances lazily via LruCache::sparse (#6545)
+
+**File**: `crates/core/src/node/neighbor_hosting.rs` (modified, +1/-1)
 ```diff
-@@ -113,6 +113,14 @@ pub enum SecretStoreError {
-     MissingCipher,
-     #[error("missing secret: {0}")]
-     MissingSecret(SecretsId),
-+    /// A write was REFUSED because a blob already exists at the key and does
-+    /// not authenticate (corruption, or a KEK or key mismatch), or could not
-+    /// be read to find out (#6323). Reads of such a blob report the secret as
-+    /// absent, so a delegate that initialises state on "absent" would
-+    /// otherwise replace data that may still be recoverable. `remove_secret`
-+    /// is the recovery path and is never refused for this reason.
-+    #[error("refusing to overwrite an existing secret that does not authenticate: {0}")]
-+    ExistingBlobUnauthenticated(SecretsId),
-     /// A Local-scope write or remove was REFUSED because the node KEK does not
-     /// match `secrets_dir/kek_check` (#6368): the secrets on disk were written
-     /// under a different KEK. Restore the right KEK, or run
-@@ -650,6 +658,14 @@ impl SecretsStore {
-     /// `secrets_index` table, blob layout). `SecretScope::User` writes under
-     /// `…/users/<user_id>/`, encrypts with a DEK derived solely from the
-     /// caller's `dek_secret`, and tracks the index in a SEPARATE ReDb table.
-+    ///
-+    /// # Errors
-+    ///
-+    /// Besides I/O, quota and index errors: [`SecretStoreError::KekMismatch`]
-+    /// for any Local write while the node KEK is mismatched (#6368), and
-+    /// [`SecretStoreError::ExistingBlobUnauthenticated`] when a blob already at
-+    /// the key cannot be read or does not authenticate (#6323). Neither touches
-+    /// the disk.
-     pub fn store_secret(
-         &mut self,
-         delegate: &DelegateKey,
-@@ -679,6 +695,22 @@ impl SecretsStore {
-         let scope_path = self.scope_dir(delegate, &scope);
-         let secret_file_path = scope_path.join(key.encode());
-         let secret_key = *key.hash();
-+
-+        // #6323: never replace a blob we cannot authenticate. A read of it
-+        // reports "absent", so the writer may be acting on a belief the disk
-+        // contradicts. Enforced here, per key and statelessly, so it holds even
-+        // when the key was never read in this call. Checked before anything is
-+        // written, snapshotted or counted. Only a file that does not exist is
-+        // free to create; an unreadable one is refused too, since its contents
-+        // are unknown. `remove_secret` is the way out.
-+        match self.get_secret_in(delegate, key, &scope) {
-+            Ok(_) | Err(SecretStoreError::MissingSecret(_)) => {}
-+            Err(e) => {
-+                note_refused_unauthenticated_overwrite(delegate, key, &e);
-+                return Err(SecretStoreError::ExistingBlobUnauthenticated(key.clone()).into());
-+            }
-+        }
-+
-         // DEK selection. Local: `cipher_for` derives via HKDF from the node
-         // KEK and caches on first call (a prior `register_delegate` has already
-         // pre-warmed the cache with that same derived DEK — never with the
-@@ -836,7 +868,9 @@ impl SecretsStore {
-         // (`active_plaintext_matches`): the snapshot would be a second,
-         // differently-nonced ciphertext for a value we already hold, so it
-         // buys no recovery and cannot be deduped away later. The check is
--        // fail-safe — any doubt about what is on disk means we snapshot.
-+        // fail-safe — any doubt about what is on disk means we snapshot. (A
-+        // blob that does not authenticate or cannot be read never reaches here:
-+        // the guard at the top refuses the write, #6323.)
-         let needs_snapshot = take_snapshots
-             && secret_file_path.exists()
-             && !self.active_plaintext_matches(&encryption, &secret_file_path, plaintext.as_slice());
-@@ -1267,7 +1301,18 @@ impl SecretsStore {
-         key: &SecretsId,
-         scope: SecretScope<'_>,
-     ) -> Result<Zeroizing<Vec<u8>>, SecretStoreError> {
--        let secret_path = self.scope_dir(delegate, &scope).join(key.encode());
-+        self.get_secret_in(delegate, key, &scope)
-+    }
-+
-+    /// [`get_secret`](Self::get_secret) over a borrowed scope, so a caller that
-+    /// still needs the scope afterwards (`store_secret`) can read first.
-+    fn get_secret_in(
-+        &self,
-+        delegate: &DelegateKey,
-+        key: &SecretsId,
-+        scope: &SecretScope<'_>,
-+    ) -> Result<Zeroizing<Vec<u8>>, SecretStoreError> {
-+        let secret_path = self.scope_dir(delegate, scope).join(key.encode());
-         // Only a file that does not exist is a missing secret. Any other read
-         // failure (EIO, EACCES, EMFILE) must not look like absence: a delegate
-         // that acts on "missing" can overwrite real data after a transient
-@@ -1278,7 +1323,7 @@ impl SecretsStore {
-             _ => SecretStoreError::IO(e),
-         })?;
- 
--        match &scope {
-+        match scope {
-             SecretScope::Local => {
-                 // Read path derives DEK on demand without caching (requires
-              
+@@ -273,7 +273,7 @@ impl NeighborHostingManager {
+             my_contracts: Arc::new(DashMap::new()),
+             my_contracts_digest: Mutex::new((0, 0)),
+             neighbor_contracts: DashMap::new(),
+-            hosting_request_throttle: Mutex::new(LruCache::new(
++            hosting_request_throttle: Mutex::new(LruCache::sparse(
+                 // infallible: HOSTING_STATE_THROTTLE_CACHE_SIZE is 1024 (> 0).
+                 NonZeroUsize::new(HOSTING_STATE_THROTTLE_CACHE_SIZE)
+                     .expect("HOSTING_STATE_THROTTLE_CACHE_SIZE must be > 0"),
 ```
 
-**File**: `docs/secrets-at-rest.md` (modified, +9/-4)
+**File**: `crates/core/src/operations/update/broadcast_tree.rs` (modified, +10/-8)
 ```diff
-@@ -123,7 +123,10 @@ read one at a time.
- | does not verify | unreadable entries, none fail | unverified |
+@@ -250,30 +250,32 @@ impl BroadcastTreeState {
+     fn new() -> Self {
+         Self {
+             next_write_gen: 1,
+-            latest_write_gen: LruCache::new(
++            latest_write_gen: LruCache::sparse(
+                 NonZeroUsize::new(MAX_TRACKED_CONTRACTS).expect("non-zero cap"),
+             ),
+-            lazy_peers: LruCache::new(
++            lazy_peers: LruCache::sparse(
+                 NonZeroUsize::new(MAX_TRACKED_CONTRACTS).expect("non-zero cap"),
+             ),
+-            graft_immunity: LruCache::new(
++            graft_immunity: LruCache::sparse(
+                 NonZeroUsize::new(GRAFT_IMMUNITY_CAP).expect("non-zero cap"),
+             ),
+             scheduled_lazy_offers: BTreeMap::new(),
+             scheduled_per_peer: BTreeMap::new(),
+             pending_lazy_offers: BTreeMap::new(),
+             pending_per_peer: BTreeMap::new(),
+-            outbound_offer_rates: LruCache::new(
++            outbound_offer_rates: LruCache::sparse(
+                 NonZeroUsize::new(CONTROL_RATE_LIMIT_PEERS_CAP).expect("non-zero cap"),
+             ),
+-            outbound_pruned: LruCache::new(
++            outbound_pruned: LruCache::sparse(
+                 NonZeroUsize::new(MAX_OUTBOUND_PRUNED_CONTRACTS).expect("non-zero cap"),
+             ),
+-            recent_first_senders: LruCache::new(
++            recent_first_senders: LruCache::sparse(
+                 NonZeroUsize::new(RECENT_FIRST_SENDERS_CAP).expect("non-zero cap"),
+             ),
+-            dup_streaks: LruCache::new(NonZeroUsize::new(DUP_STREAKS_CAP).expect("non-zero cap")),
+-            control_rate_limits: LruCache::new(
++            dup_streaks: LruCache::sparse(
++                NonZeroUsize::new(DUP_STREAKS_CAP).expect("non-zero cap"),
++            ),
++            control_rate_limits: LruCache::sparse(
+                 NonZeroUsize::new(CONTROL_RATE_LIMIT_PEERS_CAP).expect("non-zero cap"),
+             ),
+             inflight_graft_heals_global: 0,
+```
+
+**File**: `crates/core/src/operations/update/pending_broadcast.rs` (modified, +1/-1)
+```diff
+@@ -173,7 +173,7 @@ impl PendingBroadcastStore {
  
- Unverified changes nothing (as before #6368). An I/O error on the check file
--never stops the node.
-+never stops the node. Independently of all states, a write over a single secret
-+blob that does not authenticate is always refused (#6323) and counted in
-+`secret_overwrites_refused_unauthenticated`; once the KEK is confirmed right,
-+`remove_secret` clears that one secret.
- 
- On a mismatch the node still runs, but every change to Local-scope delegate
- secrets (write, remove, import, snapshot restore) is refused with a storage
-@@ -247,9 +250,11 @@ A snapshot is taken only when a write actually **changes** the secret's
- plaintext. Re-writing a byte-identical value is a no-op for history: the
- snapshot would be a second copy of a value already on disk, and since
- every write draws a fresh AEAD nonce, that copy is a distinct ciphertext
--no deduplication can reclaim later. Any uncertainty about the current
--on-disk value (unreadable file, unexpected size, a blob that does not
--decrypt) falls back to taking the snapshot.
-+no deduplication can reclaim later. An existing blob that cannot be read or
-+does not authenticate never gets this far: the write is refused before any
-+snapshot is taken (#6323), and the blob stays where it is. For a blob that
-+does authenticate, any remaining uncertainty in the unchanged-check
-+(unexpected size, for instance) falls back to taking the snapshot.
- 
- Retained history per secret is bounded on three axes:
- 
+     fn with_capacity(capacity: usize) -> Self {
+         Self {
+-            entries: Mutex::new(LruCache::new(
++            entries: Mutex::new(LruCache::sparse(
+                 NonZeroUsize::new(capacity).expect("capacity is non-zero"),
+             )),
+             evicted_at_capacity: AtomicU64::new(0),
+```
+
+**File**: `crates/core/src/operations/update/stream_offer.rs` (modified, +2/-2)
+```diff
+@@ -350,12 +350,12 @@ impl StreamOfferRegistry {
+                 active_total: 0,
+                 active_per_peer: HashMap::new(),
+                 inflight_size: 0,
+-                throttle: LruCache::new(
++                throttle: LruCache::sparse(
+                     // infallible: INBOUND_OFFER_THROTTLE_CAPACITY is a non-zero constant
+                     NonZeroUsize::new(INBOUND_OFFER_THROTTLE_CAPACITY)
+                         .expect("INBOUND_OFFER_THROTTLE_CAPACITY is non-zero"),
+                 ),
+-                peer_reply_window: LruCache::new(
++                peer_reply_window: LruCache::sparse(
+                     // infallible: INBOUND_PEER_REPLY_RATE_CAPACITY is a non-zero constant
+                     NonZeroUsize::new(INBOUND_PEER_REPLY_RATE_CAPACITY)
+                         .expect("INBOUND_PEER_REPLY_RATE_CAPACITY is non-zero"),
+```
+
+**File**: `crates/core/src/ring/futile_repair.rs` (modified, +2/-2)
+```diff
+@@ -492,7 +492,7 @@ impl EdgeTable {
+         assert!(global_capacity > 0, "futile-repair capacity must be > 0");
+         let clamped_per_peer = per_peer_capacity.clamp(1, global_capacity);
+         Self {
+-            peers: LruCache::new(
++            peers: LruCache::sparse(
+                 NonZeroUsize::new(global_capacity).expect("global_capacity asserted > 0"),
+             ),
+             total_edges: 0,
+@@ -722,7 +722,7 @@ impl FutileRepairDetector {
+                 table.total_edges += 1;
+             }
+         } else {
+-            let mut peer_edges = LruCache::new(per_peer_cap);
++            let mut peer_edges = LruCache::sparse(per_peer_cap);
+             peer_edges.put(*contract, state);
+             let prev_peer = table.peers.put(peer.clone(), peer_edges);
+             debug_assert!(
+```
+
+**File**: `crates/core/src/ring/hosting.rs` (modified, +1/-1)
+```diff
+@@ -988,7 +988,7 @@ impl HostingManager {
+             state_generation: DashMap::new(),
+             next_state_lifecycle_epoch: AtomicU64::new(1),
+             zero_gen_invalidation_epoch: AtomicU64::new(0),
+-            state_blake3_cache: parking_lot::Mutex::new(lru::LruCache::new(
++            state_blake3_cache: parking_lot::Mutex::new(lru::LruCache::sparse(
+                 const {
+                     match std::num::NonZeroUsize::new(STATE_BLAKE3_CACHE_CAPACITY) {
+                         Some(n) => n,
+```
+
+**File**: `crates/core/src/ring/interest.rs` (modified, +5/-5)
+```diff
+@@ -1670,19 +1670,19 @@ impl<T: TimeSource + Sync> InterestManager<T> {
+             summary_notify_timestamps: DashMap::new(),
+             pending_removals: Default::default(),
+             resync_retry_slots: Arc::new(AtomicUsize::new(0)),
+-            resync_request_throttle: Mutex::new(LruCache::new(
++            resync_request_throttle: Mutex::new(LruCache::sparse(
+                 NonZeroUsize::new(RESYNC_THROTTLE_CACHE_SIZE)
+                     .expect("RESYNC_THROTTLE_CACHE_SIZE must be > 0"),
+             )),
+             summary_cursor_rejections: AtomicUsize::new(0),
+-            summary_window_cursor: Mutex::new(LruCache::new(
++            summary_window_cursor: Mutex::new(LruCache::sparse(
+                 NonZeroUsize::new(SUMMARY_WINDOW_CURSOR_CACHE_SIZE)
+                     .expect("SUMMARY_WINDOW_CURSOR_CACHE_SIZE must be > 0"),
+             )),
+             reconcile_candidates: DashMap::new(),
+             reconcile_cursor: Mutex::new(None),
+             reconcile_contracts_dropped_total: AtomicU64::new(0),
+-            missing_summary_history: Mutex::new(LruCache::new(
++            missing_summary_history: Mutex::new(LruCache::sparse(
+                 NonZeroUsize::new(MISSING_SUMMARY_HISTORY_SIZE)
+                     .expect("MISSING_SUMMARY_HISTORY_SIZE must be > 0"),
+             )),
+@@ -1701,12 +1701,12 @@ impl<T: TimeSource + Sync> InterestManager<T> {
+                 PEER_INTEREST_HASH_CACHE_MAX_BYTES,
+                 peer_interest_hash_view_bytes,
+             )),
+-            interests_request_throttle: Mutex::new(LruCache::new(
++            interests_request_throttle: Mutex::new(LruCache::sparse(
+                 // infallible: RESYNC_THROTTLE_CACHE_SIZE is 4096 (> 0).
+                 NonZeroUsize::new(RESYNC_THROTTLE_CACHE_SIZE)
+                     .expect("RESYNC_THROTTLE_CACHE_SIZE must be > 0"),
+             )),
+-            interests_digest_throttle: Mutex::new(LruCache::new(
++            interests_digest_throttle: Mutex::new(LruCache::sparse(
+                 // infallible: RESYNC_THROTTLE_CACHE_SIZE is 4096 (> 0).
+                 NonZeroUsize::new(RESYNC_THROTTLE_CACHE_SIZE)
+                     .expect("RESYNC_THROTTLE_CACHE_SIZE must be > 0"),
+```
+
+**File**: `crates/core/src/router/dataset.rs` (modified, +1/-1)
+```diff
+@@ -1129,7 +1129,7 @@ impl RoutingDataset {
+             std::num::NonZeroUsize::new(order.live_capacity).unwrap_or(std::num::NonZeroUsize::MIN);
+         let live = order
+             .live
+-            .get_or_insert_with(|| lru::LruCache::new(capacity));
++            .get_or_insert_with(|| lru::LruCache::sparse(capacity));
+         // The table always holds at least one whole capture, so the evictions
+         // below only ever take entries older than this capture's selections.
+         if let Some(needed) = std::num::NonZeroUsize::new(selections.len()) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6548** (2026-12-03): perf(memory): adopt mimalloc on linux-musl and tune jemalloc on linux-gnu (@sanity)
+- **PR #6545** (2026-12-03): perf(memory): construct bounded LruCache instances lazily via LruCache::sparse (@sanity)
 - **PR #6544** (2026-12-03): perf(tracing): cap non_blocking log writer ring buffers (@sanity)
 - **PR #6534** (2026-12-03): fix(quic): refresh pipe progress on chunk arrival (#5643) (@sanity)
 - **PR #6533** (2026-12-03): test(connect): fix intermittent failure in the relay dedup test (@sanity)
 - **PR #6532** (2026-12-03): perf(wasm): park wasm-epoch-ticker thread when no guest is executing (@sanity)
-- **PR #6531** (2026-12-03): fix(get): scale relay GET timeout by HTL and bound FetchCode waits (@sanity)
-- **PR #6530** (2026-12-03): feat(secrets): detect a mismatched node KEK, with a confirmed reset (@sanity)
 
 ---
 
@@ -2329,38 +2411,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. get): scale relay GET timeout by HTL and bound FetchCode waits
+## X. memory): adopt mimalloc on linux-musl and tune jemalloc on linux-gnu
 
 **RULE**:
-When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/cross-compile.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca35867b`: get): scale relay GET timeout by HTL and bound FetchCode waits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de6aabf6`: memory): adopt mimalloc on linux-musl and tune jemalloc on linux-gnu. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cross-compile.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    on this node does not. Exception on GET relays (#5829): GET relays bound
-    their forward and post-header resolution by an HTL-scaled `relay_deadline`
-    (`relay_get_round_trip_timeout`, 12 s..=57 s, 5 s per hop, 3 s below
-    `OPERATION_TTL`, with `GET_RELAY_MIN_FORWARD_BUDGET = 5 s` and
-    `FETCH_CODE_TIMEOUT = 10 s`). When a relay claim or `FetchCode` wait was
-    shortened below `GET_RELAY_MIN_FORWARD_BUDGET` or capped by
-    `relay_deadline`, skipped because the relay budget expired, or cancelled
-    by `relay_deadline` during relay-side assembly, the peer is not blamed.
-    The relay's failures after a successful claim label nothing, as before
-    #5657.
+          BASELINE_SENTINELS='mi_malloc_aligned mi_free mi_realloc_aligned' \
+            bash scripts/check-x86-64-baseline.sh \
+            target/x86_64-unknown-linux-musl/release/freenet
+
+      - name: Smoke test x86_64 musl freenet binary
+        run: ./target/x86_64-unknown-linux-musl/release/freenet --version
+      - name: Smoke test arm64 musl freenet binary
+        run: ./target/aarch64-unknown-linux-musl/release/freenet --version
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    on this node does not. The relay's failures after a successful claim
-    label nothing, as before #5657.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca35867b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de6aabf6` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T13:18:26.286Z",
+  "last_updated": "2026-12-03T13:28:29.889Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29730,
+  "total_items": 29735,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "510f2ec5608c947f21ef6e77ed51321e63315d8ec8473938fd1804d61ae5c413",
+      "content_hash": "4e9caf3bf6a0e30c63424627267499f6927188fe23a19459056ffefd3a078eb3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T11:24:26.705Z"
+      "persisted_at": "2026-12-03T13:28:29.481Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "313d7671b95077192b85c1c65b30a33cd84a136bf32a920cadd8a953f5babee6",
+      "content_hash": "f4cd4a44e76a90e6cc086d2fe99a1c4bca0f5a0bcf9aebd0a0f0ed7e430caeee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T11:24:27.039Z"
+      "persisted_at": "2026-12-03T13:28:29.700Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d399f7f752eff7b8bd571d18e0a43a5cb6d5fb21be5b6de14c01e6a17360378c",
+      "content_hash": "498313c5341d1a58ec29e85e4feb119477687c6a028b3669687a08dab581af92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:24:27.321Z"
+      "persisted_at": "2026-12-03T13:28:29.889Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "467b8673",
-      "content_hash": "a1bea83d9ccead0fc87dc64daf1d27cd59ca26ed550f2ede9eb5c6ecd8feb6b0",
+      "source_version": "de6aabf6",
+      "content_hash": "2d4546011d6fe6b39529adf4bc1a524b3207480de1b571455ef661b3abf6c6cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:54:30.304Z"
+      "persisted_at": "2026-12-03T13:28:23.243Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "467b8673",
-      "content_hash": "577951ddfd1d9380fbbd19f48c9df09a037835431d52287b668b407920a6a038",
+      "source_version": "de6aabf6",
+      "content_hash": "4bab2b22445e2e03b13d08065f34795dc6d2d61f037290a122d86c4e954b1ec3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:54:30.531Z"
+      "persisted_at": "2026-12-03T13:28:23.467Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "5196aa747091529d3f282661f94dab3dd5b7a1aab113fc2b85f29141c1b8de9c",
+      "content_hash": "76e9a0b434666a9eb0592963496260a27e74512486f5d242d5ffb9550c2a0c66",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:55:06.269Z"
+      "persisted_at": "2026-12-03T13:28:28.117Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f54e094ee0d3bef29d59b01b92792e6270c9fc81650eeb4b4954e814c060eb1",
+      "content_hash": "d060b057fd603d161d20221d0b3dee433d9cad25809fd9b1f1cbc47546e1926c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:55:06.562Z"
+      "persisted_at": "2026-12-03T13:28:28.353Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -222326,8 +222326,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "467b8673",
-      "content_hash": "57b3a732b2fa040c7016c23292c76852bb6496f72629788ae7020a3b85aa66a4",
+      "source_version": "de6aabf6",
+      "content_hash": "06592a93def0ab072aec0dea528f13e75b17b5f5cc72d00b8b3b4402bf60232b",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222650,6 +222650,11 @@
           "number": 11946,
           "title": "scale relay GET timeout by HTL and bound FetchCode waits",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12008,
+          "title": "adopt mimalloc on linux-musl and tune jemalloc on linux-gnu",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222657,7 +222662,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:54:29.501Z",
+      "verified_at": "2026-12-03T13:28:22.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240876,8 +240881,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "f3e085da",
-      "content_hash": "ecbc2112eaccae27a4fe715119567ae05900f8910b0bf9dca5ff18c389eccea8",
+      "source_version": "32b8883e",
+      "content_hash": "bd3c18f4643ac6a33badebe3072bf6d715fafda9158ea9e32042e62dee3f5b4f",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -240935,6 +240940,11 @@
           "number": 11758,
           "title": "realloc moving sampled partition-1 allocations into partition 0.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12007,
+          "title": "Unify the max capacity and slab resizing timers.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240942,7 +240952,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T10:29:19.970Z",
+      "verified_at": "2026-12-03T13:28:11.115Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240984,10 +240994,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "58c01ab9",
-      "content_hash": "3f0459cc7a56065dd79928db4575fc90a1e1f3a24b13f3d069ac448fd46f61cc",
+      "source_version": "32b8883e",
+      "content_hash": "c704f5538f7c0b561cee8aac835ea28e9a1df3019838bc098b20be9c29a62160",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T00:34:32.109Z"
+      "persisted_at": "2026-12-03T13:28:11.920Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -240996,10 +241006,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "f3e085da",
-      "content_hash": "3a0ae4892e25b9f1a7e925a1818ba012ac7152e84fdbb99fad63d2247b347f81",
+      "source_version": "32b8883e",
+      "content_hash": "cbabb69575fe7205e4b1f9aed5be7e2d14ae19368144a1dad07fe1405fb45d9e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:29:20.869Z"
+      "persisted_at": "2026-12-03T13:28:12.147Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -241124,9 +241134,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7a3f95106a9136a7391a518883650fe5c108ed7d3a8b96c1b15f3b72b04287d",
+      "content_hash": "d5844bbba6565b2eee88099a3fb1bc86c36682fb2fd98b8f2ef2c817357f5e2c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T00:34:45.443Z"
+      "persisted_at": "2026-12-03T13:28:26.982Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -241136,9 +241146,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "c45cf97b3578d41f13e388fc38e1b8ce532388b626a87957dedb69398218ae58",
+      "content_hash": "d18095c8dfedacd5ab826b9e396bcdfc7d4d8ca90320cb24e3590fda468485e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:29:33.010Z"
+      "persisted_at": "2026-12-03T13:28:27.199Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -409057,13 +409067,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-W70P-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BPYQ-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3eed59beb2f0ad07e58d5f7dd726121482d356505e7d3c879986f3204eabb1b",
+      "content_hash": "259104f62eff8833b5fbbbeaf77c4ab1a19b9672383c34b202a10c5edb538d8a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T11:24:26.384Z"
+      "persisted_at": "2026-12-03T13:28:29.237Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
@@ -411317,6 +411327,70 @@
       "content_hash": "259f1849b7616c0f5c81988b7214c2c19850996efe64a0858454a4b2b95ec0c6",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T13:18:25.743Z"
+    },
+    "rule-12007": {
+      "learning_id": "rule-12007",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12007,
+      "title": "Unify the max capacity and slab resizing timers.",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "32b8883e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T13:28:11.115Z"
+    },
+    "candidate_directive-unify-the-max-capacity-and-slab-resizing-timers": {
+      "item_id": "candidate_directive-unify-the-max-capacity-and-slab-resizing-timers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BO1D-unify-the-max-capacity-and-slab-resizing-timers.md",
+      "title": "Unify the max capacity and slab resizing timers.",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "affc27145730d619d5a42719eaeb8da858e7768799782cb9765501ca08aff937",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T13:28:26.737Z"
+    },
+    "rule-12008": {
+      "learning_id": "rule-12008",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12008,
+      "title": "adopt mimalloc on linux-musl and tune jemalloc on linux-gnu",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "de6aabf6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T13:28:22.442Z"
+    },
+    "candidate_directive-adopt-mimalloc-on-linux-musl-and-tune-jemalloc-on-linux-gnu": {
+      "item_id": "candidate_directive-adopt-mimalloc-on-linux-musl-and-tune-jemalloc-on-linux-gnu",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BL5Q-adopt-mimalloc-on-linux-musl-and-tune-jemalloc-on-linux-gnu.md",
+      "title": "adopt mimalloc on linux-musl and tune jemalloc on linux-gnu",
+      "repository": "freenet/freenet-core",
+      "source_version": "de6aabf6",
+      "content_hash": "e68d3eb8eb788dad4626b73a15c4a7db564010a36e1fb3df28eb0cf786b6e1d4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T13:28:23.010Z"
+    },
+    "candidate_directive-memory-adopt-mimalloc-on-linux-musl-and-tune-jemalloc-on-linux-gnu": {
+      "item_id": "candidate_directive-memory-adopt-mimalloc-on-linux-musl-and-tune-jemalloc-on-linux-gnu",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BOX9-memory-adopt-mimalloc-on-linux-musl-and-tune-jemalloc-on-linux-gnu.md",
+      "title": "memory): adopt mimalloc on linux-musl and tune jemalloc on linux-gnu",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "105dd84d105d6f9371b0172165cb4eb2065600f7acd4c5c25a6c7e1db6600074",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T13:28:27.888Z"
     }
   },
   "ai-builder-brain": {

@@ -15671,3 +15671,5 @@
 | `CYCLE-20261203-XUNE` | `2026-12-03T13:17:42.122Z` | `infracost/infracost` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/infracost-infracost-learnings.md` | Yes (`76184258...`) |
 | `CYCLE-20261203-XYBI` | `2026-12-03T13:17:46.878Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12006` | Yes (`1a73ba51...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T13:18:24.066Z` | `infracost-infracost` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-13A02C7A` [Domain D] | Yes (`eb2eb5ec...`) |
+| `CYCLE-20261203-BC77` | `2026-12-03T13:28:11.395Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12007` | Yes (`bd3c18f4...`) |
+| `CYCLE-20261203-BKXT` | `2026-12-03T13:28:22.721Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12008` | Yes (`06592a93...`) |

@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "467b8673",
+    "sourceVersion": "de6aabf6",
     "license": "NOASSERTION",
-    "contentHash": "57b3a732b2fa040c7016c23292c76852bb6496f72629788ae7020a3b85aa66a4",
-    "lastHarvestedAt": "2026-12-03T07:54:29.774Z",
+    "contentHash": "06592a93def0ab072aec0dea528f13e75b17b5f5cc72d00b8b3b4402bf60232b",
+    "lastHarvestedAt": "2026-12-03T13:28:22.726Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "f3e085da",
+    "sourceVersion": "32b8883e",
     "license": "Apache-2.0",
-    "contentHash": "ecbc2112eaccae27a4fe715119567ae05900f8910b0bf9dca5ff18c389eccea8",
-    "lastHarvestedAt": "2026-12-02T10:29:20.224Z",
+    "contentHash": "bd3c18f4643ac6a33badebe3072bf6d715fafda9158ea9e32042e62dee3f5b4f",
+    "lastHarvestedAt": "2026-12-03T13:28:11.401Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {

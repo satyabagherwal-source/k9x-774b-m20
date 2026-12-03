@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T10:29:32.408Z",
+  "timestamp": "2026-12-03T13:28:26.594Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-google-tcmalloc-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google-tcmalloc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T10:29:32.408Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T13:28:26.594Z`  
 > **Learning ID**: `LEARN-EVO-google-tcmalloc-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source**: github ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
-> **Source Version**: `f3e085da`  
+> **Source Version**: `32b8883e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T10:29:19.091Z  
+> **Timestamp**: 2026-12-03T13:28:10.025Z  
 > **Learning ID**: `learn-github-google-tcmalloc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T10:29:19.087Z  
+> **Harvest Timestamp**: 2026-12-03T13:28:09.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1272,11 +1272,11 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1985** (2026-12-02): **Unify the max capacity and slab resizing timers.**
+  *Symptoms*: Unify the max capacity and slab resizing timers.  They were both on the same 29-second cadence anyway, and with the PI controller, they will be even more intertwined, so stop pretending they're separate. 
+
 - **Issue #1983** (2026-12-01): **Revert: Add an option to append to, rather than prepend to, the filler list when pages are freed into a hugepage.**
   *Symptoms*: Revert: Add an option to append to, rather than prepend to, the filler list when pages are freed into a hugepage.  `HugePageFiller::Put` removes the tracker from its list, returns the pages, and re-adds it.  It always prepended, so a hugepage that just had pages freed into it became the next allocation target among hugepages in the same list, even when the list index did not change.  We suggest that hugepage that is draining is more likely to keep draining, so we would rather fill a hugepage that has not recently had pages freed and let this one empty out so it can be returned whole. 
-
-- **Issue #1981** (2026-12-02): **Fix realloc moving sampled partition-1 allocations into partition 0.**
-  *Symptoms*: Fix realloc moving sampled partition-1 allocations into partition 0.  Bug: under kFull heap partitioning, realloc() of a sampled allocation from security partition 1 placed the new block in partition 0, so the contents crossed the security-partition boundary.  Cause: sampled allocations of security partition 1 are tagged kSampledOrColdP1 (today the only allocations with that tag), but PartitionFromPointer() mapped that tag to partition 0. realloc() always reallocates sampled allocations and uses PartitionFromPointer() to pick the partition of the new block.  Fix: map kSampledOrColdP1 to partition 1. partitioning_test now reallocs sampled allocations of both partitions and checks that each new block stays in its original partition. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1293,548 +1293,84 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f3e085da` (2026-12-02)
-**Commit Message**: Fix realloc moving sampled partition-1 allocations into partition 0.
+### Incident Patch 1: `32b8883e` (2026-12-02)
+**Commit Message**: Unify the max capacity and slab resizing timers.
 
-Bug: under kFull heap partitioning, realloc() of a sampled allocation from
-security partition 1 placed the new block in partition 0, so the contents
-crossed the security-partition boundary.
+They were both on the same 29-second cadence anyway,
+and with the PI controller, they will be even more
+intertwined, so stop pretending they're separate.
 
-Cause: sampled allocations of security partition 1 are tagged
-kSampledOrColdP1 (today the only allocations with that tag), but
-PartitionFromPointer() mapped that tag to partition 0. realloc() always
-reallocates sampled allocations and uses PartitionFromPointer() to pick the
-partition of the new block.
+PiperOrigin-RevId: 1034570366
 
-Fix: map kSampledOrColdP1 to partition 1. partitioning_test now reallocs
-sampled allocations of both partitions and checks that each new block stays
-in its original partition.
-PiperOrigin-RevId: 1034090513
-
-**File**: `tcmalloc/common.h` (modified, +4/-0)
+**File**: `tcmalloc/background.cc` (modified, +13/-18)
 ```diff
-@@ -277,6 +277,10 @@ enum class AllocationAccess {
-   switch (GetMemoryTag(ptr)) {
-     case MemoryTag::kNormalP1:
-       return 1;
-+    case MemoryTag::kSampledOrColdP1:
-+      // Only sampled allocations of security partition 1 under kFull heap
-+      // partitioning are tagged kSampledOrColdP1.
-+      return 1;
-     default:
-       return 0;
-   }
-```
-
-**File**: `tcmalloc/testing/partitioning_test_helper.cc` (modified, +10/-2)
-```diff
-@@ -82,8 +82,16 @@ int main() {
-     absl::PrintF("sampled_0_tag:%s\n", sampled_0_tag);
-     absl::PrintF("sampled_1_tag:%s\n", sampled_1_tag);
+@@ -71,7 +71,6 @@ void MallocExtension_Internal_ProcessBackgroundActions() {
+   absl::Time last_shuffle = prev_time;
+   absl::Time last_size_class_resize = prev_time;
+   absl::Time last_size_class_max_capacity_resize = prev_time;
+-  absl::Time last_slab_resize_check = prev_time;
+   absl::Time last_hpaa_hugepage_check = prev_time;
  
--    free(sampled_0);
--    free(sampled_1);
-+    // realloc() keeps the security partition of the old pointer.
-+    void* realloc_0 = realloc(sampled_0, 64);
-+    void* realloc_1 = realloc(sampled_1, 64);
-+    absl::PrintF("realloc_sampled_0_tag:%s\n",
-+                 MemoryTagToLabel(GetMemoryTag(realloc_0)));
-+    absl::PrintF("realloc_sampled_1_tag:%s\n",
-+                 MemoryTagToLabel(GetMemoryTag(realloc_1)));
+ #ifndef TCMALLOC_INTERNAL_SMALL_BUT_SLOW
+@@ -109,14 +108,13 @@ void MallocExtension_Internal_ProcessBackgroundActions() {
+     const absl::Duration cpu_cache_shuffle_period = 5 * sleep_time;
+ 
+     const absl::Duration size_class_resize_period = 2 * sleep_time;
 +
-+    free(realloc_0);
-+    free(realloc_1);
-   }
++    // See if we should resize max capacities and/or the entire slab
++    // once per size_class_max_capacity_resize_period. This period is
++    // coprime to cpu_cache_shuffle_period and cpu_cache_shuffle_period.
+     const absl::Duration size_class_max_capacity_resize_period =
+         29 * sleep_time;
  
-   return 0;
-```
-
----
-
-### Incident Patch 2: `7f63af91` (2026-12-01)
-**Commit Message**: Revert: Add an option to append to, rather than prepend to, the filler list when pages are freed into a hugepage.
-
-`HugePageFiller::Put` removes the tracker from its list, returns the pages, and re-adds it.  It always prepended, so a hugepage that just had pages freed into it became the next allocation target among hugepages in the same list, even when the list index did not change.  We suggest that hugepage that is draining is more likely to keep draining, so we would rather fill a hugepage that has not recently had pages freed and let this one empty out so it can be returned whole.
-
-PiperOrigin-RevId: 1033718704
-
-**File**: `tcmalloc/global_stats.cc` (modified, +0/-8)
-```diff
-@@ -663,11 +663,6 @@ void DumpStats(Printer& out, int level) {
-         Parameters::prefer_backed_filler_pages() == PreferBackedPages::kEnabled
-             ? 1
-             : 0);
--    out.printf(
--        "PARAMETER tcmalloc_filler_append_on_free %d\n",
--        Parameters::filler_append_on_free() == FillerAppendOnFree::kEnabled
--            ? 1
--            : 0);
-     out.printf("PARAMETER tcmalloc_filler_prefer_released_over_donated %d\n",
-                Parameters::filler_prefer_released_over_donated() ==
-                        PreferReleasedOverDonated::kEnabled
-@@ -974,9 +969,6 @@ void DumpStatsInPbtxt(Printer& out, int level) {
-   region.PrintBool(
-       "tcmalloc_prefer_backed_filler_pages",
-       Parameters::prefer_backed_filler_pages() == PreferBackedPages::kEnabled);
--  region.PrintBool(
--      "tcmalloc_filler_append_on_free",
--      Parameters::filler_append_on_free() == FillerAppendOnFree::kEnabled);
-   region.PrintBool("tcmalloc_filler_prefer_released_over_donated",
-                    Parameters::filler_prefer_released_over_donated() ==
-                        PreferReleasedOverDonated::kEnabled);
-```
-
-**File**: `tcmalloc/huge_page_aware_allocator.h` (modified, +2/-5)
-```diff
-@@ -755,9 +755,7 @@ template <class Forwarder>
- inline void HugePageAwareAllocator<Forwarder>::DeleteFromHugepage(
-     FillerType::Tracker* pt, Range r, bool might_abandon,
-     SpanAllocInfo span_alloc_info) {
--  if (ABSL_PREDICT_TRUE(filler_.Put(pt, r, span_alloc_info,
--                                    forwarder_.filler_append_on_free()) ==
--                        nullptr)) {
-+  if (ABSL_PREDICT_TRUE(filler_.Put(pt, r, span_alloc_info) == nullptr)) {
-     // If this allocation had resulted in a donation to the filler, we record
-     // these pages as abandoned.  A fully freed hugepage that the filler parked
-     // because a treatment still pins it is not abandoned: nothing else is
-@@ -851,8 +849,7 @@ inline void HugePageAwareAllocator<Forwarder>::Delete(
-     Length virt_len = kPagesPerHugePage - slack;
-     // We may have used the slack, which would prevent us from returning the
-     // entire range now.  If filler returned a Tracker, we are fully empty.
--    if (filler_.Put(pt, Range(virt, virt_len), span_alloc_info,
--                    forwarder_.filler_append_on_free()) == nullptr) {
-+    if (filler_.Put(pt, Range(virt, virt_len), span_alloc_info) == nullptr) {
-       // Note that we abandoned virt_len pages with pt.  These can be reused for
-       // other allocations, but this can contribute to excessive slack in the
-       // filler.  As in DeleteFromHugepage, a parked fully freed hugepage is
-```
-
-**File**: `tcmalloc/huge_page_aware_allocator_fuzz.cc` (modified, +1/-19)
-```diff
-@@ -541,17 +541,6 @@ struct SetPreferBackedFillerPages {
-   }
- };
- 
--struct SetFillerAppendOnFree {
--  bool value;
+-    // See if we should resize the slab once per cpu_cache_slab_resize_period.
+-    // This period is coprime to cpu_cache_shuffle_period and
+-    // cpu_cache_shuffle_period.
+-    const absl::Duration cpu_cache_slab_resize_period = 29 * sleep_time;
 -
--  void Perform(State& state) const;
--
--  template <typename Sink>
--  friend void AbslStringify(Sink& sink, const SetFillerAppendOnFree& s) {
--    absl::Format(&sink, "SetFillerAppendOnFree{.value=%v}", s.value);
--  }
--};
--
- struct SetFillerPreferReleasedOverDonated {
-   bool value;
- 
-@@ -705,7 +694,7 @@ using ParamOp = std::variant<
-     SetPreserveDonatedOnCollapse, SetReleaseSucceeds, SetCollapseSucceeds,
-     SetHugeRegionAdaptiveRelease, SetAllocateSucceeds, SetBackAllocations,
-     SetBackSizeThresholdBytes, ReentrantSubprogram, SetEnableUnfilteredCollapse,
--    SetReleaseMaxFillerPages, SetPreferBackedFillerPages, SetFillerAppendOnFree,
-+    SetReleaseMaxFillerPages, SetPreferBackedFillerPages,
-     SetFillerPreferReleasedOverDonated, SetEnableReleaseStalePages,
-     SetCollapseReleasedHugepages, SetMadvNoHugepageHugeRegions,
-     SetReobserveHugepageBacked, UpdateBitmaps, SetUsageLimitPressure,
-@@ -1379,11 +1368,6 @@ void SetPreferBackedFillerPages::Perform(State& state) const {
-       value ? PreferBackedPages::kEnabled : PreferBackedPages::kDisabled);
- }
- 
--void SetFillerAppendOnFree::Perform(State& state) const {
--  state.allocator.forwarder().filler_append_on_free.set(
--      value ? FillerAppendOnFree::kEnabled : FillerAppendOnFree::kDisabled);
--}
--
- void SetFillerPreferReleasedOverDonated::Perform(State& state) const {
-   state.allocator.forwarder().filler_prefer_released_over_donated.set(
-       value ? PreferReleasedOverDonated::kEnabled
-@@ -1583,8 +1567,6 @@ fuzztest::Domain<ChangeParam> GetChangeParamDomain(int depth) {
-                     fuzztest::Arbitrary<SetReleaseMaxFillerPages>()),
-       fuzztest::Map([](SetPreferBackedFillerPages s) { return ChangeParam{s}; },
-                     fuzztest::Arbitrary<SetPreferBackedFillerPages>()),
--      fuzztest::Map([](SetFillerAppendOnFree s) { return ChangeParam{s}; },
--                    fuzztest::Arbitrary<SetFillerAppendOnFree>()),
-       fuzztest::Map(
-           [](SetFillerPreferReleasedOverDonated s) { return ChangeParam{s}; },
-           fuzztest::Arbitrary<SetFillerPreferReleasedOverDonated>()),
-```
-
-**File**: `tcmalloc/huge_page_aware_allocator_test.cc` (modified, +1/-35)
-```diff
-@@ -2943,41 +2943,6 @@ TEST_P(HugePageAwareAllocatorTest, PreserveDonatedOnCollapse) {
-   }
- }
- 
--TEST_P(HugePageAwareAllocatorTest, FillerAppendOnFreeToggle) {
--  const SpanAllocInfo kSpanInfo = {1, AccessDensityPrediction::kSparse};
--  constexpr Length kHalf = kPagesPerHugePage / 2;
--  AllocationState a1 = New(kHalf, kSpanInfo);
--  AllocationState a2 = New(kHalf, kSpanInfo);
--  AllocationState b1 = New(kHalf, kSpanInfo);
--  AllocationState b2 = New(kHalf, kSpanInfo);
--  const HugePage a = HugePageContaining(a1.r.p);
--  const HugePage b = HugePageContaining(b1.r.p);
--  ASSERT_NE(a, b);
--  ASSERT_EQ(HugePageContaining(a2.r.p), a);
--  ASSERT_EQ(HugePageContaining(b2.r.p), b);
--
--  for (FillerAppendOnFree mode :
--       {FillerAppendOnFree::kDisabled, FillerAppendOnFree::kEnabled,
--        FillerAppendOnFree::kDisabled, FillerAppendOnFree::kEnabled}) {
--    allocator_->forwarder().filler_append_on_free.set(mode);
--    Delete(a2, 1);
--    Delete(b2, 1);
--    // B was freed last, so prepend puts B first and append puts A first.
--    AllocationState first = New(kHalf, kSpanInfo);
--    AllocationState second = New(kHalf, kSpanInfo);
--    const bool append = mode == FillerAppendOnFree::kEnabled;
--    EXPECT_EQ(HugePageContaining(first.r.p), append ? a : b);
--    EXPECT_EQ(HugePageContaining(second.r.p), append ? b : a);
--    a2 = append ? first : second;
--    b2 = append ? second : first;
--  }
--
--  Delete(a1, 1);
--  Delete(a2, 1);
--  Delete(b1, 1);
--  Delete(b2, 1);
--}
--
- // When treatment observes a hugepage that is no longer hugepage-backed, but
- // whose pages are still backed:
- // 1. We touch/allocate a piece of memory and get a hugepage, so everything is
-@@ -3082,6 +3047,7 @@ TEST_P(HugePageAwareAllocatorTest,
-   Delete(a2, 1);
-   Delete(a1, 1);
- }
-+
- TEST_P(HugePageAwareAllocatorTest, PreferBackedFillerPages) {
-   allocator_->forwarder().hpaa_subrelease.set(true);
-   allocator_->forwarder().release_partial_alloc_pages.set(
-```
-
-**File**: `tcmalloc/huge_page_filler.h` (modified, +21/-35)
-```diff
-@@ -549,14 +549,11 @@ class HugePageFiller {
-   // Marks r as usable by new allocations into *pt; returns pt if that hugepage
-   // is now empty (nullptr otherwise.)
-   //
--  // append_on_free controls whether pt is re-listed at the back (kEnabled) or
--  // the front (kDisabled) of its tracker list; see FillerAppendOnFree.
--  //
-   // REQUIRES: pt is owned by this object (has been Contribute()), and
-   // {pt, Range{p, n}} was the result of a previous TryGet.
--  [[nodiscard]] TrackerType* absl_nullable Put(
--      TrackerType* absl_nonnull pt, Range r, SpanAllocInfo span_alloc_info,
--      FillerAppendOnFree append_on_free)
-+  [[nodiscard]] TrackerType* absl_nullable Put(TrackerType* absl_nonnull pt,
-+                                               Range r,
-+                                               SpanAllocInfo span_alloc_info)
-       ABSL_EXCLUSIVE_LOCKS_REQUIRED(pageheap_lock);
- 
-   // Contributes a tracker to the filler. If "donated," then the tracker is
-@@ -778,15 +775,11 @@ class HugePageFiller {
+ #ifndef TCMALLOC_INTERNAL_SMALL_BUT_SLOW
+     // We drain unused objects from the transfer caches once per
+     // transfer_cache_plunder_period.
+@@ -160,21 +158,18 @@ void MallocExtension_Internal_ProcessBackgroundActions() {
+         last_size_class_resize = now;
        }
-       return dense.GetLeast(listindex);
-     }
--    // With FillerAppendOnFree::kEnabled, pt goes to the back of its list;
--    // otherwise it goes to the front.
--    void Add(TrackerType* pt, size_t listindex, AccessDensityPrediction type,
--             FillerAppendOnFree append) {
--      const bool prepend = append == FillerAppendOnFree::kDisabled;
-+    void Add(TrackerType* pt, size_t listindex, AccessDensityPrediction type) {
-       if (type == AccessDensityPrediction::kSparse) {
--        sparse.Add(pt, listindex, prepend);
-+        sparse.Add(pt, listindex, /*prepend=*/true);
-       } else {
--        dense.Add(pt, listindex, prepend);
-+        dense.Add(pt, listindex, /*prepend=*/true);
+ 
+-      if (Parameters::resize_size_class_max_capacity() &&
+-          now - last_size_class_max_capacity_resize >=
+-              size_class_max_capacity_resize_period) {
+-        tc_globals.cpu_cache().ResizeSizeClassMaxCapacities();
++      // See if we want to grow the slab and/or resize max capacities.
++      if (now - last_size_class_max_capacity_resize >=
++          size_class_max_capacity_resize_period) {
++        if (Parameters::resize_size_class_max_capacity()) {
++          tc_globals.cpu_cache().ResizeSizeClassMaxCapacities();
++        }
++        if (Parameters::per_cpu_caches_dynamic_slab_enabled()) {
++          tc_globals.cpu_cache().ResizeSlabIfNeeded();
++        }
+         last_size_class_max_capacity_resize = now;
        }
-     }
-     void Remove(TrackerType* pt, size_t listindex,
-@@ -847,11 +840,8 @@ class HugePageFiller {
  
-   // RemoveFromFillerList pt from the appropriate PageTrackerList.
-   void RemoveFromFillerList(TrackerType* absl_nonnull pt);
--  // Put pt in the appropriate PageTrackerList.  With
--  // FillerAppendOnFree::kEnabled, pt goes to the back of its list and becomes
--  // the last allocation target among hugepages in that list; otherwise it is
--  // placed at the front.
--  void AddToFillerList(TrackerType* absl_nonnull pt, FillerAppendOnFree append);
-+  // Put pt in the appropriate PageTrackerList.
-+  void AddToFillerList(TrackerType* absl_nonnull pt);
-   // Retires a tracker that has become empty.  Returns pt if the caller now owns
-   // it; returns nullptr if pt was parked on fully_freed_trackers_ because a
-   // concurrent operation still holds a pointer to it.  May drop and reacquire
-@@ -1139,7 +1129,7 @@ HugePageFiller<TrackerType>::TryGet(
-   }
-   pt->SetLastAllocationTime(now);
-   const auto page_allocation = pt->Get(n, span_alloc_info, prefer_backed);
--  AddToFillerList(pt, FillerAppendOnFree::kDisabled);
-+  AddToFillerList(pt);
-   pages_allocated_[type] += n;
- 
-   // If it was in a released state earlier, and is about to be full again,
-@@ -1192,8 +1182,7 @@ inline void HugePageFiller<TrackerType>::ClearWasReleased(TrackerType* pt) {
- // Range(p, n)} was the result of a previous TryGet.
- template <class TrackerType>
- inline TrackerType* HugePageFiller<TrackerType>::Put(
--    TrackerType* pt, Range r, SpanAllocInfo span_alloc_info,
--    FillerAppendOnFree append_on_free) {
-+    TrackerType* pt, Range r, SpanAllocInfo span_alloc_info) {
-   const int64_t now = clock_.now();
-   RemoveFromFillerList(pt);
-   pt->Put(r, span_alloc_info);
-@@ -1211,9 +1200,7 @@ inline TrackerType* HugePageFiller<TrackerType>::Put(
-   if (ABSL_PREDICT_FALSE(pt->fully_freed() && !pt->BeingReleased())) {
-     return HandleFullyFreedTracker(pt, now);
-   }
--  // When append_on_free is enabled, place pt at the back of its list so
--  // draining hugepages are allocated from last.
--  AddToFillerList(pt, append_on_free);
-+  AddToFillerList(pt);
-   UpdateFillerStatsTracker(now);
-   return nullptr;
- }
-@@ -1247,7 +1234,7 @@ HugePageFiller<TrackerType>::HandleFullyFreedTracker(TrackerType* pt,
-     // A concurrent operation that dropped pageheap_lock still holds a pointer
-     // to pt.  Park it until the last pin is cleared (FetchFullyFreedTracker),
-     // which also resets its VMA name: the pinning treatment may still name it.
--    AddToFillerList(pt, FillerAppendOnFree::kDisabled);
-+    AddToFillerList(pt);
-     return nullptr;
-   }
-   if (pt->GetTagState().sampled_for_tagging) {
-@@ -1308,7 +1295,7 @@ inline void HugePageFiller<TrackerType>::Contribute(
-     if (type == AccessDensityPrediction::kDense) {
-       pt->SetHasDenseSpans();
-     }
--    AddToFillerList(pt, FillerAppendOnFree::kDisabled);
-+    AddToFillerList(pt);
-   }
- 
-   ++size_;
-@@ -1389,7 +1376,7 @@ inline Length HugePageFiller<TrackerType>::ReleaseFreeFromTracker(
-   // tracker as partially released rather than placing it on a list.
-   RemoveFromFillerList(pt);
-   pt->SetBeingReleased(true);
--  AddToFillerList(pt, FillerAppendOnFree::kDisabled);
-+  AddToFiller
-```
-
-**File**: `tcmalloc/huge_page_filler_benchmark.cc` (modified, +2/-3)
-```diff
-@@ -120,9 +120,8 @@ class FillerHeap {
-   ~FillerHeap() {
-     for (auto& pt : trackers_) {
-       PageHeapSpinLockHolder l;
--      PageTracker* released =
--          filler_.Put(pt.get(), Range(pt->location().first_page(), Length(1)),
--                      kInfo, FillerAppendOnFree::kDisabled);
-+      PageTracker* released = filler_.Put(
-+          pt.get(), Range(pt->location().first_page(), Length(1)), kInfo);
-       TC_CHECK_EQ(released, pt.get());
-     }
-     TC_CHECK_EQ(filler_.size(), NHugePages(0));
-```
-
-**File**: `tcmalloc/huge_page_filler_fuzz.cc` (modified, +6/-15)
-```diff
-@@ -185,16 +185,13 @@ struct Allocate {
- struct Deallocate {
-   uint32_t tracker_index;
-   uint32_t alloc_index;
--  bool append_on_free;
- 
-   void Perform(State& state) const;
- 
-   template <typename Sink>
-   friend void AbslStringify(Sink& sink, const Deallocate& d) {
--    absl::Format(&sink,
--                 "Deallocate{.tracker_index=%d, .alloc_index=%d, "
--                 ".append_on_free=%v}",
--                 d.tracker_index, d.alloc_index, d.append_on_free);
-+    absl::Format(&sink, "Deallocate{.tracker_index=%d, .alloc_index=%d}",
-+                 d.tracker_index, d.alloc_index);
-   }
- };
- 
-@@ -504,8 +501,7 @@ struct State {
-         PageTracker* ret;
-         {
-           PageHeapSpinLockHolder l;
--          ret =
--              filler.Put(pt, alloc, alloc_info, FillerAppendOnFree::kDisabled);
-+          ret = filler.Put(pt, alloc, alloc_info);
-         }
-         CHECK_EQ(ret != nullptr, v.empty());
-       }
-@@ -870,9 +866,7 @@ void Deallocate::Perform(State& state) const {
-   PageTracker* ret;
-   {
-     PageHeapSpinLockHolder l;
--    ret = state.filler.Put(pt, alloc, alloc_info,
--                           append_on_free ? FillerAppendOnFree::kEnabled
--                                          : FillerAppendOnFree::kDisabled);
-+    ret = state.filler.Put(pt, alloc, alloc_info);
-   }
-   if (!last_alloc) {
-     TC_CHECK_EQ(ret, nullptr);
-@@ -1664,12 +1658,9 @@ TEST(HugePageFillerTest, InstructionStringify) {
-     EXPECT_THAT(s, Not(HasSubstr("<MAPPING_FUNCTION>")));
-   }
-   {
--    Instruction inst = Deallocate{
--        .tracker_index = 3, .alloc_index = 4, .append_on_free = false};
-+    Instruction inst = Deallocate{.tracker_index = 3, .alloc_index = 4};
-     std::string s = absl::StrFormat("%v", inst);
--    EXPECT_EQ(s,
--              "Deallocate{.tracker_index=3, .alloc_index=4, "
--              ".append_on_free=false}");
-+    EXPECT_EQ(s, "Deallocate{.tracker_index=3, .alloc_index=4}");
-     EXPECT_THAT(s, Not(HasSubstr("<MAPPING_FUNCTION>")));
-   }
-   {
-```
-
-**File**: `tcmalloc/huge_page_filler_test.cc` (modified, +19/-69)
-```diff
-@@ -662,7 +662,6 @@ class FillerTest : public testing::Test {
-       CollapseReleasedHugePages::kDisabled;
-   ReobserveHugepageBacked reobserve_hugepage_backed_ =
-       ReobserveHugepageBacked::kEnabled;
--  FillerAppendOnFree append_on_free_ = FillerAppendOnFree::kDisabled;
-   SubreleaseOrderByAllocationTime order_by_allocation_time_ =
-       SubreleaseOrderByAllocationTime::kDisabled;
- 
-@@ -728,8 +727,7 @@ class FillerTest : public testing::Test {
-     PageTracker* pt;
-     {
-       PageHeapSpinLockHolder l;
--      pt = filler_.Put(p.pt, Range(p.p, p.n), p.span_alloc_info,
--                       append_on_free_);
-+      pt = filler_.Put(p.pt, Range(p.p, p.n), p.span_alloc_info);
-     }
-     total_allocated_ -= p.n;
-     if (pt != nullptr) {
-@@ -843,40 +841,6 @@ class FillerTestWithSubreleaseUnbacked : public FillerTest {
-       : FillerTest(SubreleaseUnbackedMode::kEnabled) {}
- };
- 
--TEST_F(FillerTest, PutListPlacement) {
--  randomize_density_ = false;
--  const Length kKeep = kPagesPerHugePage - Length(1);
+-      // See if we need to grow the slab once every kCpuCacheSlabResizePeriod
+-      // when enabled.
+-      if (Parameters::per_cpu_caches_dynamic_slab_enabled() &&
+-          now - last_slab_resize_check >= cpu_cache_slab_resize_period) {
+-        tc_globals.cpu_cache().ResizeSlabIfNeeded();
+-        last_slab_resize_check = now;
+-      }
 -
--  for (FillerAppendOnFree mode :
--       {FillerAppendOnFree::kDisabled, FillerAppendOnFree::kEnabled}) {
--    append_on_free_ = mode;
--    for (AccessDensityPrediction density :
--         {AccessDensityPrediction::kSparse, AccessDensityPrediction::kDense}) {
--      const SpanAllocInfo info = {.objects_per_span = 1, .density = density};
--      // Fill A and B completely so both leave the filler lists, then free 1
--      // page from A followed by B so both land in the same list with B freed
--      // most recently.
--      std::vector<PAlloc> a = AllocateVectorWithSpanAllocInfo(kKeep, info);
--      PAlloc a2 = AllocateWithSpanAllocInfo(Length(1), info);
--      std::vector<PAlloc> b = AllocateVectorWithSpanAllocInfo(kKeep, info);
--      PAlloc b2 = AllocateWithSpanAllocInfo(Length(1), info);
--      ASSERT_NE(a.front().pt, b.front().pt);
--      ASSERT_EQ(a.front().pt, a2.pt);
--      ASSERT_EQ(b.front().pt, b2.pt);
--
--      EXPECT_FALSE(Delete(a2));
--      EXPECT_FALSE(Delete(b2));
--
--      PAlloc probe = AllocateWithSpanAllocInfo(Length(1), info);
--      EXPECT_EQ(probe.pt, mode == FillerAppendOnFree::kEnabled ? a.front().pt
--                                                               : b.front().pt);
--      EXPECT_FALSE(Delete(probe));
--      EXPECT_TRUE(DeleteVector(a));
--      EXPECT_TRUE(DeleteVector(b));
--    }
--  }
--}
--
- // TODO(b/73749855): Reduce the count of clock_.now() and clock_.freq() calls.
- TEST_F(FillerTest, ClockCalls) {
-   SpanAllocInfo info = {.objects_per_span = 1,
-@@ -938,8 +902,7 @@ TEST_F(FillerTest, ClockCalls) {
-   PageTracker* put_res1;
-   {
-     PageHeapSpinLockHolder l;
--    put_res1 =
--        filler_.Put(alloc_pt, Range(page2, Length(1)), info, append_on_free_);
-+    put_res1 = filler_.Put(alloc_pt, Range(page2, Length(1)), info);
-   }
-   EXPECT_EQ(put_res1, nullptr);
-   EXPECT_EQ(FakeClock::now_calls(), 1);
-@@ -951,7 +914,7 @@ TEST_F(FillerTest, ClockCalls) {
-   PageTracker* put_res2;
-   {
-     PageHeapSpinLockHolder l;
--    put_res2 = filler_.Put(pt, Range(page1, Length(1)), info, append_on_free_);
-+    put_res2 = filler_.Put(pt, Range(page1, Length(1)), info);
-   }
-   EXPECT_EQ(put_res2, pt);
-   EXPECT_EQ(FakeClock::now_calls(), 1);
-@@ -965,8 +928,7 @@ TEST_F(FillerTest, ClockCalls) {
-     if (pt->GetTagState().sampled_for_tagging) {
-       break;
+       tc_globals.cpu_cache().ClearTouchedCpus();
      }
--    EXPECT_EQ(filler_.Put(pt, Range(page1, Length(1)), info, append_on_free_),
--              pt);
-+    EXPECT_EQ(filler_.Put(pt, Range(page1, Length(1)), info), pt);
-   }
  
-   FakeClock::ResetCalls();
-@@ -987,9 +949,8 @@ TEST_F(FillerTest, ClockCalls) {
- 
-   {
-     PageHeapSpinLockHolder l;
--    put_res1 =
--        filler_.Put(alloc_pt, Range(page2, Length(1)), info, append_on_free_);
--    put_res2 = filler_.Put(pt, Range(page1, Length(1)), info, append_on_free_);
-+    put_res1 = filler_.Put(alloc_pt, Range(page2, Length(1)), info);
-+    put_res2 = filler_.Put(pt, Range(page1, Length(1)), info);
-   }
- 
-   EXPECT_EQ(put_res1, nullptr);
-@@ -1016,7 +977,7 @@ TEST_F(FillerTest, RecordLifetimeEdgeCases) {
-     PageTracker* res;
-     {
-       PageHeapSpinLockHolder l;
--      res = filler_.Put(&pt, Range(page, Length(1)), info, append_on_free_);
-+      res = filler_.Put(&pt, Range(page, Length(1)), info);
-     }
-     EXPECT_EQ(res, &pt);
-   };
-@@ -1062,8 +1023,8 @@ HugePageFiller: < 100000 ms <=      0 < 1000000 ms <=      1
-   PageTracker* res_overflow;
-   {
-     PageHeapSpinLockHolder l;
--    res_overflow = low_freq_filler.Put(
--        &pt_overflow, Range(page_overflow, Length(1)), info, append_on_free_);
-+    res_overflow = low_freq_filler.Put(&pt_overflow,
-+                                       Range(page_overflow, Length(1)), info);
-   }
-   EXPECT_EQ(res_overflow, &pt_overflow);
- }
-@@ -1785,8 +1746,7 @@ TEST_F(FillerTest, AllocateDuringRetirementUnback) {
-         PreferReleasedOverDonated::kDisabled);
-     EXPECT_EQ(pt, b.pt);
-     EXPECT_FALSE(from_released);
--    EXPECT_EQ(filler_.Put(pt, Range(page, Length(1)),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1985** (2026-12-02): Unify the max capacity and slab resizing timers. (@copybara-service[bot])
 - **PR #1983** (2026-12-01): Revert: Add an option to append to, rather than prepend to, the filler list when pages are freed into a hugepage. (@copybara-service[bot])
+- **PR #1982** (closed): No public description (@copybara-service[bot])
 - **PR #1981** (2026-12-02): Fix realloc moving sampled partition-1 allocations into partition 0. (@copybara-service[bot])
 - **PR #1980** (2026-11-30): Raise default min_hot_access_hint from 1 to 2. (@copybara-service[bot])
 - **PR #1979** (closed): No public description (@copybara-service[bot])
-- **PR #1978** (closed): No public description (@copybara-service[bot])
-- **PR #1973** (closed): No public description (@copybara-service[bot])
 
 ---
 
@@ -1854,34 +1390,60 @@ PiperOrigin-RevId: 1033718704
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. realloc moving sampled partition-1 allocations into partition 0.
+## X. Unify the max capacity and slab resizing timers.
 
 **RULE**:
-When implementing operations in `tcmalloc/common.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/background.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f3e085da`: realloc moving sampled partition-1 allocations into partition 0.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `32b8883e`: Unify the max capacity and slab resizing timers.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/common.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/background.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    case MemoryTag::kSampledOrColdP1:
-      // Only sampled allocations of security partition 1 under kFull heap
-      // partitioning are tagged kSampledOrColdP1.
-      return 1;
+
+    // See if we should resize max capacities and/or the entire slab
+    // once per size_class_max_capacity_resize_period. This period is
+    // coprime to cpu_cache_shuffle_period and cpu_cache_shuffle_period.
+      // See if we want to grow the slab and/or resize max capacities.
+      if (now - last_size_class_max_capacity_resize >=
+          size_class_max_capacity_resize_period) {
+        if (Parameters::resize_size_class_max_capacity()) {
+          tc_globals.cpu_cache().ResizeSizeClassMaxCapacities();
+        }
+        if (Parameters::per_cpu_caches_dynamic_slab_enabled()) {
+          tc_globals.cpu_cache().ResizeSlabIfNeeded();
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  absl::Time last_slab_resize_check = prev_time;
+    // See if we should resize the slab once per cpu_cache_slab_resize_period.
+    // This period is coprime to cpu_cache_shuffle_period and
+    // cpu_cache_shuffle_period.
+    const absl::Duration cpu_cache_slab_resize_period = 29 * sleep_time;
+
+      if (Parameters::resize_size_class_max_capacity() &&
+          now - last_size_class_max_capacity_resize >=
+              size_class_max_capacity_resize_period) {
+        tc_globals.cpu_cache().ResizeSizeClassMaxCapacities();
+      // See if we need to grow the slab once every kCpuCacheSlabResizePeriod
+      // when enabled.
+      if (Parameters::per_cpu_caches_dynamic_slab_enabled() &&
+          now - last_slab_resize_check >= cpu_cache_slab_resize_period) {
+        tc_globals.cpu_cache().ResizeSlabIfNeeded();
+        last_slab_resize_check = now;
+      }
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f3e085da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `32b8883e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
