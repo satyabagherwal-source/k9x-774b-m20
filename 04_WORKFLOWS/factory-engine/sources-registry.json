@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T01:38:10.801Z",
+    "lastChecked": "2026-12-03T02:18:44.055Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T01:38:10.801Z"
+    "lastVerified": "2026-12-03T02:18:44.055Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T02:09:00.901Z",
-    "lastVerified": "2026-12-03T02:09:00.901Z",
+    "lastChecked": "2026-12-03T02:18:44.062Z",
+    "lastVerified": "2026-12-03T02:18:44.062Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -699,9 +699,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-02T21:30:32.481Z",
+    "lastChecked": "2026-12-03T02:18:39.115Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-12-02T21:30:32.481Z"
+    "lastVerified": "2026-12-03T02:18:39.115Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -971,9 +971,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-02T06:44:41.803Z",
+    "lastChecked": "2026-12-03T02:18:36.488Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-02T06:44:41.803Z"
+    "lastVerified": "2026-12-03T02:18:36.488Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -5028,9 +5028,9 @@
   "ekzhang-rustpad": {
     "name": "rustpad",
     "officialUrl": "https://github.com/ekzhang/rustpad",
-    "lastChecked": "2026-12-01T23:44:28.565Z",
+    "lastChecked": "2026-12-03T02:18:28.977Z",
     "revisionIdentifier": "54e4a938",
-    "lastVerified": "2026-12-01T23:44:28.565Z"
+    "lastVerified": "2026-12-03T02:18:28.977Z"
   },
   "hf-fermionresearch-phonon-2": {
     "name": "FermionResearch/Phonon-2",
@@ -7112,9 +7112,9 @@
   "vcaesar-riot": {
     "name": "riot",
     "officialUrl": "https://github.com/vcaesar/riot",
-    "lastChecked": "2026-12-02T05:24:25.723Z",
+    "lastChecked": "2026-12-03T02:18:41.570Z",
     "revisionIdentifier": "6493e166",
-    "lastVerified": "2026-12-02T05:24:25.723Z"
+    "lastVerified": "2026-12-03T02:18:41.570Z"
   },
   "zvec-ai-zvec-grep": {
     "name": "zvec-ai/zvec-grep",
@@ -10076,5 +10076,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "lxml-lxml": {
+    "name": "lxml/lxml",
+    "officialUrl": "https://github.com/lxml/lxml",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-03T02:18:36.539Z",
+    "lastVerified": "2026-12-03T02:18:36.539Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-lxml-lxml",
+    "contentHash": "887d953976c4ac9300ab015390aaaa0bfcc8ba25c821ff533a7485ad280124ef",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kruszoneq-macusb": {
+    "name": "macUSB",
+    "officialUrl": "https://github.com/Kruszoneq/macUSB",
+    "lastChecked": "2026-12-03T02:18:33.921Z",
+    "revisionIdentifier": "777ed534",
+    "lastVerified": "2026-12-03T02:18:33.921Z"
   }
 }

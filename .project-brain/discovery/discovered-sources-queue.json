@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T01:57:38.490Z",
+  "updated_at": "2026-12-03T02:18:45.232Z",
   "stats": {
-    "total_discovered": 13297,
-    "approved_pending_harvest": 12633,
+    "total_discovered": 13303,
+    "approved_pending_harvest": 12639,
     "harvested_count": 0,
     "rejected_count": 664,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12659,
+      "COMMUNITY_AND_EXPERT": 12665,
       "OFFICIAL_DOCUMENTATION": 356,
       "STANDARDS_AND_SPECIFICATIONS": 177,
       "ENGINEERING_BLOGS": 7,
@@ -287916,6 +287916,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
         "fileName": "volcengine-openviking-learnings.md"
+      }
+    },
+    "SRC-3821304A8601": {
+      "id": "SRC-3821304A8601",
+      "url": "https://github.com/lxml/lxml/pull/554",
+      "title": "https://github.com/lxml/lxml/pull/554",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T02:18:44.723Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
+        "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-943EA5C76CCA": {
+      "id": "SRC-943EA5C76CCA",
+      "url": "https://github.com/lxml/lxml/pull/593",
+      "title": "https://github.com/lxml/lxml/pull/593",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T02:18:44.826Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
+        "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-37AAD92CD92D": {
+      "id": "SRC-37AAD92CD92D",
+      "url": "https://github.com/lxml/lxml/commit/864f93b77bae5d36f739ba50ce41b525cabead29",
+      "title": "https://github.com/lxml/lxml/commit/864f93b77bae5d36f739ba50ce41b525cabead29",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T02:18:44.926Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
+        "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-BC817CB8B9B0": {
+      "id": "SRC-BC817CB8B9B0",
+      "url": "https://github.com/lxml/lxml/actions/runs/46417483468/job/141843779707",
+      "title": "https://github.com/lxml/lxml/actions/runs/46417483468/job/141843779707",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T02:18:45.029Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
+        "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-989441D85A77": {
+      "id": "SRC-989441D85A77",
+      "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip",
+      "title": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T02:18:45.130Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
+        "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-0844036D3FE1": {
+      "id": "SRC-0844036D3FE1",
+      "url": "https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg/base/downloads.cpp",
+      "title": "https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg/base/downloads.cpp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T02:18:45.232Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
+        "fileName": "lxml-lxml-learnings.md"
       }
     }
   }

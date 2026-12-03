@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T02:08:56.919Z",
-  "total_cycles_completed": 14708,
-  "total_learnings_persisted": 14708,
-  "total_rules_promoted": 12886,
+  "last_updated": "2026-12-03T02:18:38.035Z",
+  "total_cycles_completed": 14709,
+  "total_learnings_persisted": 14709,
+  "total_rules_promoted": 12887,
   "history": [
-    {
-      "timestamp": "2026-12-02T08:57:07.882Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-      "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T08:57:12.375Z",
       "repository": "astral-sh/ruff",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-03T02:08:56.919Z",
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T02:18:38.035Z",
+      "repository": "lxml/lxml",
+      "learningId": "learn-github-lxml-lxml",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -9313,10 +9313,10 @@
     "repository": "lxml/lxml",
     "platform": "github",
     "sourceUrl": "https://github.com/lxml/lxml",
-    "sourceVersion": "1bbb09aa",
+    "sourceVersion": "b0e0b563",
     "license": "BSD-3-Clause",
-    "contentHash": "af0506cc0391105b3366df6a402a77b8551d6118994e8085b3cfdd6a65cfc81f",
-    "lastHarvestedAt": "2026-11-28T01:10:00.694Z",
+    "contentHash": "887d953976c4ac9300ab015390aaaa0bfcc8ba25c821ff533a7485ad280124ef",
+    "lastHarvestedAt": "2026-12-03T02:18:38.029Z",
     "learningId": "learn-github-lxml-lxml"
   },
   "mazzzystar-queryable": {

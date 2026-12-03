@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T01:10:10.456Z",
+  "timestamp": "2026-12-03T02:18:45.453Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lxml-lxml-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lxml-lxml-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T01:10:10.456Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T02:18:45.453Z`  
 > **Learning ID**: `LEARN-EVO-lxml-lxml-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lxml-lxml-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lxml-lxml-learnings.md`  
 > **Source**: github ([https://github.com/lxml/lxml](https://github.com/lxml/lxml))  
-> **Source Version**: `1bbb09aa`  
+> **Source Version**: `b0e0b563`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T01:09:59.146Z  
+> **Timestamp**: 2026-12-03T02:18:36.683Z  
 > **Learning ID**: `learn-github-lxml-lxml`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lxml-lxml-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lxml/lxml](https://github.com/lxml/lxml))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T01:09:59.001Z  
+> **Harvest Timestamp**: 2026-12-03T02:18:36.539Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The lxml XML toolkit for Python
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 3079 stars
+- **Stars / Engagement**: 3083 stars
 
 ---
 
@@ -2140,11 +2140,11 @@ def publish(dirname, lxml_path, release):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #617** (2026-11-27): **Build: Use already downloaded libxml2/libxslt archives without network access**
-  *Symptoms*: `download_libxml2()` and `download_libxslt()` in `buildlibxml.py` always fetch the directory listing of https://download.gnome.org/sources/libxml2/ or https://download.gnome.org/sources/libxslt/ (`http_find_latest_version_directory()`) to find the directory of the requested version. Only then does `download_library()` find that the archive is already in the download directory, and it uses it without needing that directory. So a static build with explicitly requested library versions needs the network even when all archives are already there, and a failed DNS lookup breaks it.  That is what happened in https://github.com/lxml/lxml/actions/runs/45713449375/job/139558261508 (`ci (macos-latest, 3.16-dev, true)` on https://github.com/lxml/lxml/pull/602). The CI jobs restore `libs/` from the cache of the `cache_libs` job and set `LIBXML2_VERSION=2.15.4` and `LIBXSLT_VERSION=1.1.45`. The first `setup.py build_ext` in "Run CI" reused all four archives. `make test` then runs `setup.py build_ext` again: it reused zlib and libiconv, and about 30 seconds later the directory lookup for libxml2 failed:  ``` Using existing libiconv downloaded into libs/libiconv-1.19.tar.gz (delete this file if you want to re-download the package) Unpacking libiconv-1.19.tar.gz into build/tmp Traceback (most recent call last): ... socket.gaierror: [Errno 8] nodename nor servname provided, or not known ...   File "/Users/runner/work/lxml/lxml/buildlibxml.py", line 404, in download_libxml2     from_location = 
+- **Issue #625** (2026-12-02): **Tests: Fix the two PyPy test failures and stop writing test.xml into the current directory**
+  *Symptoms*: Three independent test-only commits. lxml-6.2 has the same code, and each commit also applies to it cleanly.  1. `test_external_document_adoption` fails on PyPy. Since GH-554 (https://github.com/lxml/lxml/pull/554), `setUp()` imports only `ctypes`, not `ctypes.pythonapi`, so the test is no longer skipped on PyPy, whose `ctypes` has no `pythonapi`, and its subprocess fails with `ImportError: cannot import name 'pythonapi' from 'ctypes'` (also asked in https://github.com/lxml/lxml/pull/554#discussion_r4732013556). `setUp()` now skips the test if `ctypes` has no `pythonapi`. An audit hook in the main test process sees only the `ctypes.dlopen(None)` of `import ctypes`, before and after the change. No conflict with https://github.com/lxml/lxml/pull/593: with both, PyPy skips the test in `setUp()` and CPython runs it as before. 2. The `element_classes.txt` doctest fails with PyPy 3.11, whose `AttributeError` message reads `'_Element' object has no attribute 'honking'` (PyPy 3.12 and CPython: `'lxml.etree._Element' object ...`). The check now uses the `..._Element...` pattern of the other check in that file (https://github.com/lxml/lxml/commit/864f93b77bae5d36f739ba50ce41b525cabead29). 3. `test_python3_problem_filebased_iterparse()` and `test_python3_problem_filebased_parse()` wrote `test.xml` into the current directory and left it there, so test runs sharing a directory could truncate the file while another run parsed it. They now use `tmpfile()`, like the other file tests in `test
 
-- **Issue #616** (2026-11-27): **Build: bump hendrikmuhs/ccache-action from 1.2.25 to 1.2.26 in the github-actions group**
-  *Symptoms*: Bumps the github-actions group with 1 update: [hendrikmuhs/ccache-action](https://github.com/hendrikmuhs/ccache-action).  Updates `hendrikmuhs/ccache-action` from 1.2.25 to 1.2.26 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/hendrikmuhs/ccache-action/releases">hendrikmuhs/ccache-action's releases</a>.</em></p> <blockquote> <h2>v1.2.26</h2> <h2>What's Changed</h2> <ul> <li>ci: automatically advance floating version tags on release by <a href="https://github.com/raycppwizard"><code>@​raycppwizard</code></a> in <a href="https://redirect.github.com/hendrikmuhs/ccache-action/pull/470">hendrikmuhs/ccache-action#470</a></li> </ul> <h2>New Contributors</h2> <ul> <li><a href="https://github.com/raycppwizard"><code>@​raycppwizard</code></a> made their first contribution in <a href="https://redirect.github.com/hendrikmuhs/ccache-action/pull/470">hendrikmuhs/ccache-action#470</a></li> </ul> <p><strong>Full Changelog</strong>: <a href="https://github.com/hendrikmuhs/ccache-action/compare/v1.2.25...v1.2.26">https://github.com/hendrikmuhs/ccache-action/compare/v1.2.25...v1.2.26</a></p> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/hendrikmuhs/ccache-action/commit/e91f31892a1d1b8c44424b1a94c0b7f52d337168"><code>e91f318</code></a> ci: automatically advance floating version tags on release (<a href="https://redirect.github.com/hendrikmuhs/ccache-action/issues/470">#470</a>)</li> <li>See full diff
+- **Issue #624** (2026-12-02): **Build: Retry the vcpkg install of the Windows libraries when it fails**
+  *Symptoms*: Since the evening of 2026-11-30, about half of the CI runs have a windows-2022 job that fails in `vcpkg install`, for example https://github.com/lxml/lxml/actions/runs/46417483468/job/141843779707:  ``` A suitable version of ninja was not found (required v1.13.2). Downloading https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip -> ninja-win-1.13.2.zip error: curl operation failed with response code 618. error: Not a transient network error, won't retry download from https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip ```  618 is not a curl error but the HTTP status of the response. github.com redirects a release download to a signed link on release-assets.githubusercontent.com, valid for 300 seconds for this file (1800 for the cmake archive), and that host answers `618 jwt:expired` to an expired link: requesting a link 330 seconds after github.com issued it gives exactly that response. github.com serves these redirects from a cache: repeated requests got the same link, with the same `date` header and token times, for two minutes and in one case for 257 seconds, so a client can get a link that has already expired. vcpkg retries only timeouts and the statuses 408, 429, 500, 502, 503 and 504, and gives up at the first 618: https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg/base/downloads.cpp#L567-L581 and https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg/base/downloads.cpp#L614-L635. vcpkg does not s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2161,406 +2161,260 @@ def publish(dirname, lxml_path, release):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `daf2d869` (2026-11-25)
-**Commit Message**: Tests: Wait for the threads of the thread tests without a timeout (GH-612)
+### Incident Patch 1: `f2d5e3de` (2026-11-28)
+**Commit Message**: Fix the 'comment' and 'pi' events of pull parsers with a parser target (GH-620)
 
-_run_threads() let each thread wait at most 4 seconds for the other threads to start.  On a
-busy machine, starting the threads can take longer, especially with free-threaded Python.  A
-thread whose wait timed out died with a bare AssertionError, and the test failed with a
-message like "10 != 11" (LP#2175798).
+The fix for GHSA-59qx-3jjv-x996 in lxml 6.2.0 changed _handleSaxTargetPI() and
+_handleSaxTargetComment() to call context._pushEvent(), which does not exist: the method is
+pushEvent().  Collecting 'comment' or 'pi' events with a parser target therefore failed on the
+first comment or PI with an AttributeError, which the TreeBuilder target turned into an
+XMLSyntaxAssertionError("missing end tags").
 
-Wait at a threading.Barrier without a timeout instead.  If starting a thread fails, abort the
-barrier so that the threads that already started do not wait forever, and raise the error.
+Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CHANGES.txt` (modified, +14/-0)
+```diff
+@@ -2,6 +2,20 @@
+ lxml changelog
+ ==============
+ 
++6.2.1 (2026-11-29)
++==================
++
++Bugs fixed
++----------
++
++* Pull parsers with a parser target failed on comments and processing instructions
++  when collecting ``comment`` or ``pi`` events since lxml 6.2.0.
++  Patch by Pierre-Yves Le Borgne.
++
++Other changes
++-------------
++
++
+ 6.2.0 (2026-11-27)
+ ==================
+ 
+```
+
+**File**: `src/lxml/saxparser.pxi` (modified, +2/-2)
+```diff
+@@ -790,7 +790,7 @@ cdef void _handleSaxTargetPI(void* ctxt, const_xmlChar* c_target,
+             funicodeOrNone(c_target),
+             funicodeOrEmpty(c_data))
+         if context._event_filter & PARSE_EVENT_FILTER_PI:
+-            context._pushEvent('pi', pi)
++            context.pushEvent('pi', pi)
+     except:
+         context._handleSaxException(c_ctxt)
+     finally:
+@@ -825,7 +825,7 @@ cdef void _handleSaxTargetComment(void* ctxt, const_xmlChar* c_data) noexcept wi
+     try:
+         comment = context._target._handleSaxComment(funicodeOrEmpty(c_data))
+         if context._event_filter & PARSE_EVENT_FILTER_COMMENT:
+-            context._pushEvent('comment', comment)
++            context.pushEvent('comment', comment)
+     except:
+         context._handleSaxException(c_ctxt)
+     finally:
+```
+
+**File**: `src/lxml/tests/test_etree.py` (modified, +9/-0)
+```diff
+@@ -5902,6 +5902,15 @@ def test_pull_from_tree_builder(self):
+         root = parser.close()
+         self.assertEqual('root', root.tag)
+ 
++    def test_pull_from_tree_builder_comments_pis(self):
++        parser = self.etree.XMLPullParser(
++            ['comment', 'pi'], target=etree.TreeBuilder(insert_comments=True, insert_pis=True))
++        events = parser.read_events()
++
++        parser.feed('<root><!--c--><?p d?></root>')
++        root = parser.close()
++        self.assertEqual([('comment', root[0]), ('pi', root[1])], list(events))
++
+     def test_pull_from_tree_builder_subclass(self):
+         class Target(etree.TreeBuilder):
+             def end(self, tag):
+```
+
+---
+
+### Incident Patch 2: `127caf92` (2026-11-28)
+**Commit Message**: Fix the 'comment' and 'pi' events of pull parsers with a parser target (GH-620)
+
+The fix for GHSA-59qx-3jjv-x996 in lxml 6.2.0 changed _handleSaxTargetPI() and
+_handleSaxTargetComment() to call context._pushEvent(), which does not exist: the method is
+pushEvent().  Collecting 'comment' or 'pi' events with a parser target therefore failed on the
+first comment or PI with an AttributeError, which the TreeBuilder target turned into an
+XMLSyntaxAssertionError("missing end tags").
 
 
 Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/lxml/tests/test_threading.py` (modified, +13/-9)
+**File**: `CHANGES.txt` (modified, +4/-0)
 ```diff
-@@ -22,18 +22,15 @@ def _run_thread(self, func):
-         thread.join()
+@@ -53,6 +53,10 @@ Bugs fixed
  
-     def _run_threads(self, count, func, main_func=None):
--        sync = threading.Event()
-+        # No timeout: starting threads can take long on a busy machine.
-+        sync = threading.Barrier(count + (main_func is not None))
-         lock = threading.Lock()
-         counter = dict(started=0, finished=0, failed=0)
+ * LP#2165904: Content of PIs and comments set through their ``.text`` property was not validated.
  
-         def sync_start(func):
-             with lock:
--                started = counter['started'] + 1
--                counter['started'] = started
--            if started < count + (main_func is not None):
--                sync.wait(4)  # wait until the other threads have started up
--                assert sync.is_set()
--            sync.set()  # all waiting => go!
-+                counter['started'] += 1
-+            sync.wait()  # wait until the other threads have started up
-             try:
-                 func()
-             except:
-@@ -45,8 +42,15 @@ def sync_start(func):
-                     counter['finished'] += 1
++* Pull parsers with a parser target failed on comments and processing instructions
++  when collecting ``comment`` or ``pi`` events since lxml 6.2.0.
++  Patch by Pierre-Yves Le Borgne.
++
+ * A few out-of-memory cases now raise ``MemoryError`` with libxml2 2.13+.
  
-         threads = [threading.Thread(target=sync_start, args=(func,)) for _ in range(count)]
--        for thread in threads:
--            thread.start()
-+        for i, thread in enumerate(threads):
-+            try:
-+                thread.start()
-+            except BaseException:
-+                # Let the started threads fail instead of waiting for the others forever.
-+                sync.abort()
-+                for started_thread in threads[:i]:
-+                    started_thread.join()
+ * GH#535: ``element.classes.toggle()`` in ``lxml.html`` did not remove all occurrences
+```
+
+**File**: `src/lxml/saxparser.pxi` (modified, +2/-2)
+```diff
+@@ -789,7 +789,7 @@ cdef void _handleSaxTargetPI(void* ctxt, const_xmlChar* c_target,
+             funicodeOrNone(c_target),
+             funicodeOrEmpty(c_data))
+         if context._event_filter & PARSE_EVENT_FILTER_PI:
+-            context._pushEvent('pi', pi)
++            context.pushEvent('pi', pi)
+     except:
+         context._handleSaxException(c_ctxt)
+     finally:
+@@ -824,7 +824,7 @@ cdef void _handleSaxTargetComment(void* ctxt, const_xmlChar* c_data) noexcept wi
+     try:
+         comment = context._target._handleSaxComment(funicodeOrEmpty(c_data))
+         if context._event_filter & PARSE_EVENT_FILTER_COMMENT:
+-            context._pushEvent('comment', comment)
++            context.pushEvent('comment', comment)
+     except:
+         context._handleSaxException(c_ctxt)
+     finally:
+```
+
+**File**: `src/lxml/tests/test_etree.py` (modified, +9/-0)
+```diff
+@@ -6038,6 +6038,15 @@ def test_pull_from_tree_builder(self):
+         root = parser.close()
+         self.assertEqual('root', root.tag)
+ 
++    def test_pull_from_tree_builder_comments_pis(self):
++        parser = self.etree.XMLPullParser(
++            ['comment', 'pi'], target=etree.TreeBuilder(insert_comments=True, insert_pis=True))
++        events = parser.read_events()
++
++        parser.feed('<root><!--c--><?p d?></root>')
++        root = parser.close()
++        self.assertEqual([('comment', root[0]), ('pi', root[1])], list(events))
++
+     def test_pull_from_tree_builder_subclass(self):
+         class Target(etree.TreeBuilder):
+             def end(self, tag):
+```
+
+---
+
+### Incident Patch 3: `8ace12e4` (2026-12-02)
+**Commit Message**: Build: Retry the vcpkg install of the Windows libraries when it fails (GH-624)
+
+vcpkg downloads cmake and ninja from GitHub releases in each Windows build.
+github.com redirects such a download to a signed link on
+release-assets.githubusercontent.com, which answers with the non-standard
+HTTP status 618 ("jwt:expired") when it gets a link that has already expired.
+vcpkg does not consider that status transient and gives up at once, which
+fails Windows CI jobs now and then. A new attempt gets a fresh link.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
+
+**File**: `buildlibxml.py` (modified, +13/-2)
+```diff
+@@ -56,8 +56,19 @@ def build_libxml2xslt_via_vcpkg(download_dir, static_include_dirs, static_librar
+     if download_only:
+         command += ["--only-downloads"]
+ 
+-    import subprocess
+-    subprocess.run(command, check=True)
++    # vcpkg downloads its tools (cmake, ninja) from GitHub releases. GitHub sometimes answers
++    # with the non-standard HTTP status 618 (expired temporary download link), which vcpkg does not
++    # retry. A new attempt gets a fresh redirect link.
++    for retry_after_seconds in (10, 30, 60, None):
++        try:
++            subprocess.run(command, check=True)
++        except subprocess.CalledProcessError as exc:
++            if retry_after_seconds is None:
 +                raise
-         if main_func is not None:
-             sync_start(main_func)
-         for thread in threads:
++            print(f"vcpkg failed with exit status {exc.returncode}, retrying in {retry_after_seconds} seconds…")
++            time.sleep(retry_after_seconds)
++        else:
++            break
+ 
+     installed_path = Path('build/vcpkg_installed') / triplet
+     include = installed_path / 'include'
 ```
 
----
-
-### Incident Patch 2: `ae5dfef7` (2026-11-27)
-**Commit Message**: Build: Use already downloaded libxml2/libxslt archives without network access (GH-617)
-
-download_libxml2() and download_libxslt() always fetched the directory listing of
-download.gnome.org to find the directory of the requested version before
-download_library() noticed that the archive was already in the download directory.
-Static builds with explicitly requested library versions and cached archives (as in CI,
-where the archives come from the "cache_libs" job) therefore still needed the network,
-and a failed DNS lookup broke the build.
-
-Check for an existing archive of an explicitly requested version first, with the same
-checksum verification as before, and look up the download directory only if the archive
-must be downloaded.  Builds that request no version still look up the latest one online.
-
-
-Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `buildlibxml.py` (modified, +19/-5)
+**File**: `tools/test_library_downloads.py` (modified, +36/-0)
 ```diff
-@@ -420,6 +420,9 @@ def download_libxml2(dest_dir, version=None):
-         # Temporarily using the latest master (2.9.12+) until there is a release that supports lxml again.
-         from_location = "https://gitlab.gnome.org/GNOME/libxml2/-/archive/dea91c97debeac7c1aaf9c19f79029809e23a353/"
-         version = "dea91c97debeac7c1aaf9c19f79029809e23a353"
-+    elif version and (existing_file := find_existing_download(dest_dir, 'libxml2', filename % version)):
-+        # Already downloaded, no need to look up the download directory online.
-+        return existing_file
-     else:
-         from_location = http_find_latest_version_directory(LIBXML2_LOCATION, version=version)
- 
-@@ -432,6 +435,9 @@ def download_libxslt(dest_dir, version=None):
-     #version_re = re.compile(r'LATEST_LIBXSLT_IS_([0-9.]+[0-9](?:-[abrc0-9]+)?)')
-     version_re = re.compile(r'libxslt-([0-9.]+[0-9])[.]tar[.]xz')
-     filename = 'libxslt-%s.tar.xz'
-+    if version and (existing_file := find_existing_download(dest_dir, 'libxslt', filename % version)):
-+        # Already downloaded, no need to look up the download directory online.
-+        return existing_file
-     from_location = http_find_latest_version_directory(LIBXSLT_LOCATION, version=version)
-     return download_library(dest_dir, from_location, 'libxslt',
-                             version_re, filename, version=version)
-@@ -492,6 +498,15 @@ def file_exists(file_path: Path, size=None, digest=None):
-     return True
+@@ -4,6 +4,7 @@
+ """
+ import hashlib
+ import io
++import subprocess
+ import tempfile
+ import unittest
+ from email.message import Message
+@@ -78,5 +79,40 @@ def test_downloads_archive_again_if_its_checksum_does_not_match(self):
+         self.assertEqual(archive.read_bytes(), b'downloaded archive')
  
  
-+def find_existing_download(dest_dir, name, filename):
-+    dest_filepath = Path(dest_dir) / filename
-+    if not file_exists(dest_filepath, digest=ARCHIVE_HASHES.get(filename)):
-+        return None
-+    print(f'Using existing {name} downloaded into {dest_filepath} '
-+          '(delete this file if you want to re-download the package)')
-+    return dest_filepath
-+
-+
- def download_library(dest_dir, location, name, version_re, filename, version=None):
-     if version is None:
-         try:
-@@ -519,13 +534,12 @@ def download_library(dest_dir, location, name, version_re, filename, version=Non
-     if version:
-         filename = filename % version
- 
-+    existing_file = find_existing_download(dest_dir, name, filename)
-+    if existing_file:
-+        return existing_file
-+
-     full_url = urljoin(location, filename)
-     dest_filepath = Path(dest_dir) / filename
--    if file_exists(dest_filepath, digest=ARCHIVE_HASHES.get(filename)):
--        print(f'Using existing {name} downloaded into {dest_filepath} '
--              '(delete this file if you want to re-download the package)')
--        return dest_filepath
--
-     print('Downloading %s into %s from %s' % (name, dest_filepath, full_url))
-     for retry_after_seconds in (2, 5, 10, None):
-         try:
-```
-
-**File**: `tools/test_library_downloads.py` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+"""Tests for downloading the library sources of static builds.
-+
-+Run with: python -m unittest discover -s tools -p test_library_downloads.py
-+"""
-+import hashlib
-+import io
-+import tempfile
-+import unittest
-+from email.message import Message
-+from pathlib import Path
-+from unittest.mock import patch
-+from urllib.response import addinfourl
-+
-+import buildlibxml
-+
-+
-+class SourceLibrariesTest(unittest.TestCase):
++class VcpkgInstallTest(unittest.TestCase):
 +    def setUp(self):
-+        self.tmp = tempfile.TemporaryDirectory()
-+        self.addCleanup(self.tmp.cleanup)
-+        self.libs = Path(self.tmp.name)
 +        self.addCleanup(patch.stopall)
-+        patch.dict(buildlibxml.ARCHIVE_HASHES, clear=True).start()
++        patch('shutil.which', return_value='vcpkg').start()
++        self.sleeps = []
++        patch('buildlibxml.time.sleep', side_effect=self.sleeps.append).start()
 +
-+    def add_checksum(self, filename, content):
-+        patch.dict(buildlibxml.ARCHIVE_HASHES,
-+                   {filename: hashlib.sha256(content).hexdigest()}).start()
++    def install(self, *outcomes):
++        """Run the vcpkg install with the given outcomes (None or a failing exit status) in order."""
++        results = [
++            None if outcome is None else subprocess.CalledProcessError(outcome, 'vcpkg')
++            for outcome in outcomes
++        ]
++        run = patch('buildlibxml.subprocess.run', side_effect=results).start()
++        buildlibxml.build_libxml2xslt_via_vcpkg('libs', [], [], arch='win64')
++        return run
 +
-+    def serve_downloads(self):
-+        downloads = []
++    def test_retries_an_install_that_failed_to_download_a_tool(self):
++        run = self.install(1, 1, None)
++        self.assertEqual(run.call_count, 3)
++        self.assertEqual(len(self.sleeps), 2)
 +
-+        def list_directories(request):
-+            listing = b'<a href="1.1/">1.1/</a> <a href="2.14/">2.14/</a> <a href="2.15/">2.15/</a>'
-+            return addinfourl(io.BytesIO(listing), Message(), request.full_url)
++    def test_raises_the_error_when_all_attempts_failed(self):
++        results = [subprocess.CalledProcessError(1, 'vcpkg')] * 4
++        run = patch('buildlibxml.subprocess.run', side_effect=results).start()
++        with self.assertRaises(subprocess.CalledProcessError):
++            buildlibxml.build_libxml2xslt_via_vcpkg('libs', [], [], arch='win64')
++        self.assertEqual(run.call_count, 4)
 +
-+        def retrieve(url, destination):
-+            downloads.append(url)
-+            Path(destination).write_bytes(b'downloaded archive')
-+
-+        patch('buildlibxml.urlopen', side_effect=list_directories).start()
-+        patch('buildlibxml.urlretrieve', side_effect=retrieve).start()
-+        return downloads
-+
-+    def test_uses_local_archives_of_requested_versions_without_network_access(self):
-+        libxml2 = self.libs / 'libxml2-2.15.4.tar.xz'
-+        libxml2.write_bytes(b'libxml2 archive')
-+        libxslt = self.libs / 'libxslt-1.1.45.tar.xz'
-+        libxslt.write_bytes(b'libxslt archive')
-+        self.add_checksum(libxslt.name, b'libxslt archive')
-+        for function in ('urlopen', 'urlretrieve'):
-+            patch('buildlibxml.' + function, side_effect=AssertionError(
-+                'Local archives of the requested versions must be reused')).start()
-+        self.assertEqual(buildlibxml.download_libxml2(str(self.libs), '2.15.4'), libxml2)
-+        self.assertEqual(buildlibxml.download_libxslt(str(self.libs), '1.1.45'), libxslt)
-+
-+    def test_downloads_missing_archives_from_their_version_directories(self):
-+        downloads = self.serve_downloads()
-+        self.assertEqual(buildlibxml.download_libxml2(str(self.libs), '2.14.6'),
-+                         self.libs / 'libxml2-2.14.6.tar.xz')
-+        self.assertEqual(buildlibxml.download_libxslt(str(self.libs), '1.1.45'),
-+                         self.libs / 'libxslt-1.1.45.tar.xz')
-+        self.assertEqual(downloads, [
-+            'https://download.gnome.org/sources/libxml2/2.14/libxml2-2.14.6.tar.xz',
-+            'https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz',
-+        ])
-+
-+    @unittest.skipUnless(hasattr(hashlib, 'file_digest'),
-+                         'archive checksums are only verified in Python 3.11+')
-+    def test_downloads_archive_again_if_its_checksum_does_not_match(self):
-+        archive = self.libs / 'libxml2-2.14.6.tar.xz'
-+        archive.write_bytes(b'truncated archive')
-+        self.add_checksum(archive.name, b'downloaded archive')
-+        downloads = self.serve_downloads()
-+        self.assertEqual(buildlibxml.download_libxml2(str(self.libs), '2.14.6'), archive)
-+        self.assertEqual(downloads, [
-+            'https://download.gnome.org/sources/libxml2/2.14/libxml2-2.14.6.tar.xz',
-+        ])
-+        self.assertEqual(archive.read_bytes(), b'downloaded archive')
++    def test_does_not_wait_when_the_install_works(self):
++        run = self.install(None)
++        self.assertEqual(run.call_count, 1)
++        self.assertEqual(self.sleeps, [])
 +
 +
-+if __name__ == '__main__':
-+    unittest.main()
-```
-
----
-
-### Incident Patch 3: `105f8424` (2026-11-27)
-**Commit Message**: Build: Use already downloaded libxml2/libxslt archives without network access (GH-617)
-
-download_libxml2() and download_libxslt() always fetched the directory listing of
-download.gnome.org to find the directory of the requested version before
-download_library() noticed that the archive was already in the download directory.
-Static builds with explicitly requested library versions and cached archives (as in CI,
-where the archives come from the "cache_libs" job) therefore still needed the network,
-and a failed DNS lookup broke the build.
-
-Check for an existing archive of an explicitly requested version first, with the same
-checksum verification as before, and look up the download directory only if the archive
-must be downloaded.  Builds that request no version still look up the latest one online.
-
-
-Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `buildlibxml.py` (modified, +19/-5)
-```diff
-@@ -253,6 +253,9 @@ def download_libxml2(dest_dir, version=None):
-         # Temporarily using the latest master (2.9.12+) until there is a release that supports lxml again.
-         from_location = "https://gitlab.gnome.org/GNOME/libxml2/-/archive/dea91c97debeac7c1aaf9c19f79029809e23a353/"
-         version = "dea91c97debeac7c1aaf9c19f79029809e23a353"
-+    elif version and (existing_file := find_existing_download(dest_dir, 'libxml2', filename % version)):
-+        # Already downloaded, no need to look up the download directory online.
-+        return existing_file
-     else:
-         from_location = http_find_latest_version_directory(LIBXML2_LOCATION, version=version)
- 
-@@ -265,6 +268,9 @@ def download_libxslt(dest_dir, version=None):
-     #version_re = re.compile(r'LATEST_LIBXSLT_IS_([0-9.]+[0-9](?:-[abrc0-9]+)?)')
-     version_re = re.compile(r'libxslt-([0-9.]+[0-9])[.]tar[.]xz')
-     filename = 'libxslt-%s.tar.xz'
-+    if version and (existing_file := find_existing_download(dest_dir, 'libxslt', filename % version)):
-+        # Already downloaded, no need to look up the download directory online.
-+        return existing_file
-     from_location = http_find_latest_version_directory(LIBXSLT_LOCATION, version=version)
-     return download_library(dest_dir, from_location, 'libxslt',
-                             version_re, filename, version=version)
-@@ -325,6 +331,15 @@ def file_exists(file_path: Path, size=None, digest=None):
-     return True
- 
- 
-+def find_existing_download(dest_dir, name, filename):
-+    dest_filepath = Path(dest_dir) / filename
-+    if not file_exists(dest_filepath, digest=ARCHIVE_HASHES.get(filename)):
-+        return None
-+    print(f'Using existing {name} downloaded into {dest_filepath} '
-+          '(delete this file if you want to re-download the package)')
-+    return dest_filepath
-+
-+
- def download_library(dest_dir, location, name, version_re, filename, version=None):
-     if version is None:
-         try:
-@@ -352,13 +367,12 @@ def download_library(dest_dir, location, name, version_re, filename, version=Non
-     if version:
-         filename = filename % version
- 
-+    existing_file = find_existing_download(dest_dir, name, filename)
-+    if existing_file:
-+        return existing_file
-+
-     full_url = urljoin(location, filename)
-     dest_filepath = Path(dest_dir) / filename
--    if file_exists(dest_filepath, digest=ARCHIVE_HASHES.get(filename)):
--        print(f'Using existing {name} downloaded into {dest_filepath} '
--              '(delete this file if you want to re-download the package)')
--        return dest_filepath
--
-     print('Downloading %s into %s from %s' % (name, dest_filepath, full_url))
-     for retry_after_seconds in (2, 5, 10, None):
-         try:
-```
-
-**File**: `tools/test_library_downloads.py` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+"""Tests for downloading the library sources of static builds.
-+
-+Run with: python -m unittest discover -s tools -p test_library_downloads.py
-+"""
-+import hashlib
-+import io
-+import tempfile
-+import unittest
-+from email.message import Message
-+from pathlib import Path
-+from unittest.mock import patch
-+from urllib.response import addinfourl
-+
-+import buildlibxml
-+
-+
-+class SourceLibrariesTest(unittest.TestCase):
-+    def setUp(self):
-+        self.tmp = tempfile.TemporaryDirectory()
-+        self.addCleanup(self.tmp.cleanup)
-+        self.libs = Path(self.tmp.name)
-+        self.addCleanup(patch.stopall)
-+        patch.dict(buildlibxml.ARCHIVE_HASHES, clear=True).start()
-+
-+    def add_checksum(self, filename, content):
-+        patch.dict(buildlibxml.ARCHIVE_HASHES,
-+                   {filename: hashlib.sha256(content).hexdigest()}).start()
-+
-+    def serve_downloads(self):
-+        downloads = []
-+
-+        def list_directories(request):
-+            listing = b'<a href="1.1/">1.1/</a> <a href="2.14/">2.14/</a> <a href="2.15/">2.15/</a>'
-+            return addinfourl(io.BytesIO(listing), Message(), request.full_url)
-+
-+        def retrieve(url, destination):
-+            downloads.append(url)
-+            Path(destination).write_bytes(b'downloaded archive')
-+
-+        patch('buildlibxml.urlopen', side_effect=list_directories).start()
-+        patch('buildlibxml.urlretrieve', side_effect=retrieve).start()
-+        return downloads
-+
-+    def test_uses_local_archives_of_requested_versions_without_network_access(self):
-+        libxml2 = self.libs / 'libxml2-2.15.4.tar.xz'
-+        libxml2.write_bytes(b'libxml2 archive')
-+        libxslt = self.libs / 'libxslt-1.1.45.tar.xz'
-+        libxslt.write_bytes(b'libxslt archive')
-+        self.add_checksum(libxslt.name, b'libxslt archive')
-+        for function in ('urlopen', 'urlretrieve'):
-+            patch('buildlibxml.' + function, side_effect=AssertionError(
-+                'Local archives of the requested versions must be reused')).start()
-+        self.assertEqual(buildlibxml.download_libxml2(str(self.libs), '2.15.4'), libxml2)
-+        self.assertEqual(buildlibxml.download_libxslt(str(self.libs), '1.1.45'), libxslt)
-+
-+    def test_downloads_missing_archives_from_their_version_directories(self):
-+        downloads = self.serve_downloads()
-+        self.assertEqual(buildlibxml.download_libxml2(str(self.libs), '2.14.6'),
-+                         self.libs / 'libxml2-2.14.6.tar.xz')
-+        self.assertEqual(buildlibxml.download_libxslt(str(self.libs), '1.1.45'),
-+                         self.libs / 'libxslt-1.1.45.tar.xz')
-+        self.assertEqual(downloads, [
-+            'https://download.gnome.org/sources/libxml2/2.14/libxml2-2.14.6.tar.xz',
-+            'https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz',
-+        ])
-+
-+    @unittest.skipUnless(hasattr(hashlib, 'file_digest'),
-+                         'archive checksums are only verified in Python 3.11+')
-+    def test_downloads_archive_again_if_its_checksum_does_not_match(self):
-+        archive = self.libs / 'libxml2-2.14.6.tar.xz'
-+        archive.write_bytes(b'truncated archive')
-+        self.add_checksum(archive.name, b'downloaded archive')
-+        downloads = self.serve_downloads()
-+        self.assertEqual(buildlibxml.download_libxml2(str(self.libs), '2.14.6'), archive)
-+        self.assertEqual(downloads, [
-+            'https://download.gnome.org/sources/libxml2/2.14/libxml2-2.14.6.tar.xz',
-+        ])
-+        self.assertEqual(archive.read_bytes(), b'downloaded archive')
-+
-+
-+if __name__ == '__main__':
-+    unittest.main()
+ if __name__ == '__main__':
+     unittest.main()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #617** (2026-11-27): Build: Use already downloaded libxml2/libxslt archives without network access (@pylaterreur)
-- **PR #616** (2026-11-27): Build: bump hendrikmuhs/ccache-action from 1.2.25 to 1.2.26 in the github-actions group (@dependabot[bot])
-- **PR #614** (closed): Do not start tracemalloc for the tests in free-threaded Python (@pylaterreur)
-- **PR #612** (2026-11-25): Wait for the threads of the thread tests without a timeout (@pylaterreur)
-- **PR #610** (2026-11-25): Release the first writer in test_lock_write_wait_writers only when the second one waits (@pylaterreur)
-- **PR #591** (2026-11-25): Make the generated etree.c independent of PYTHONHASHSEED and fix a base URL leak of resolvers (@pylaterreur)
+- **PR #625** (2026-12-02): Tests: Fix the two PyPy test failures and stop writing test.xml into the current directory (@pylaterreur)
+- **PR #624** (2026-12-02): Build: Retry the vcpkg install of the Windows libraries when it fails (@pylaterreur)
+- **PR #621** (closed): Bug in 6.2.1: missing wheels in pip (@hlohaus)
+- **PR #620** (2026-11-28): Fix the 'comment' and 'pi' events of pull parsers with a parser target (@pylaterreur)
+- **PR #619** (2026-11-29): GHSA-59qx-3jjv-x996: Also postpone parse events with libxml2 < 2.13, with resolve_entities=False and after parse errors (@pylaterreur)
+- **PR #618** (2026-11-28): Fix the Cython tutorial link in the FAQ (@JuanFKurucz)
 
 ---
 
@@ -2580,51 +2434,44 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Tests: Wait for the threads of the thread tests without a timeout (GH-612)
+## X. the 'comment' and 'pi' events of pull parsers with a parser target (GH-620)
 
 **RULE**:
-When implementing operations in `src/lxml/tests/test_threading.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lxml/lxml. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGES.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lxml/lxml. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `daf2d869`: Tests: Wait for the threads of the thread tests without a timeout (GH-612). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f2d5e3de`: the 'comment' and 'pi' events of pull parsers with a parser target (GH-620). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/lxml/tests/test_threading.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        # No timeout: starting threads can take long on a busy machine.
-        sync = threading.Barrier(count + (main_func is not None))
-                counter['started'] += 1
-            sync.wait()  # wait until the other threads have started up
-        for i, thread in enumerate(threads):
-            try:
-                thread.start()
-            except BaseException:
-                # Let the started threads fail instead of waiting for the others forever.
-                sync.abort()
-                for started_thread in threads[:i]:
-                    started_thread.join()
-                raise
+6.2.1 (2026-11-29)
+==================
+
+Bugs fixed
+----------
+
+* Pull parsers with a parser target failed on comments and processing instructions
+  when collecting ``comment`` or ``pi`` events since lxml 6.2.0.
+  Patch by Pierre-Yves Le Borgne.
+
+Other changes
+-------------
+
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        sync = threading.Event()
-                started = counter['started'] + 1
-                counter['started'] = started
-            if started < count + (main_func is not None):
-                sync.wait(4)  # wait until the other threads have started up
-                assert sync.is_set()
-            sync.set()  # all waiting => go!
-        for thread in threads:
-            thread.start()
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `daf2d869` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f2d5e3de` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T02:09:06.201Z",
+  "last_updated": "2026-12-03T02:18:47.842Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-W3L7",
+      "id": "CD-EGYN",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-W3L7-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-EGYN-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-AW0N",
+      "id": "CD-EHSU",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-AW0N-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-EHSU-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -97743,6 +97743,44 @@
       "source_repo": "apache-pinot",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DB086A-validate-broker-response-store-request-i.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-EG2O",
+      "directive_title": "the 'comment' and 'pi' events of pull parsers with a parser target (GH-620)",
+      "source_repo": "lxml-lxml-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EG2O-the-comment-and-pi-events-of-pull-parsers-with-a-parser-target-gh-620.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-718BA8",
+      "directive_title": "the 'comment' and 'pi' events of pull parsers with a parser target (GH-620)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lxml-lxml",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-718BA8-the-comment-and-pi-events-of-pull-parser.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-F938ED",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F938ED-bump-version-number.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-59FB5A",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-59FB5A-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-03"
     }
   ]
