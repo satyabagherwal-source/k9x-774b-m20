@@ -4,22 +4,22 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-  "source_version": "c8366000",
+  "source_version": "17b2ba24",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T20:07:04.099Z",
+  "timestamp": "2026-12-03T00:54:39.110Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `c8366000`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T20:07:04.099Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `17b2ba24`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T00:54:39.110Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `c8366000`)
+- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `17b2ba24`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T20:07:02.777Z  
+> **Harvest Timestamp**: 2026-12-03T00:54:37.288Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1812,11 +1812,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4825** (2026-12-02): **Tear down a banned peer when its connection closes**
+  *Symptoms*: ## Motivation  Part of #4818.  [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/network/src/peering.rs#L593-L609) removed the peer pool entry before the connection closed. The disconnect callback then got `false` from `downgrade_peer_to_candidate`. As a result, the resolver kept the peer's entries, and each node skipped its own cleanup. Nothing removed this state later.  The effects:  - Client: block sync kept the locators of the banned peer and could keep selecting it. - Validator: the gateway kept the banned validator's Aleo address in the resolver. The [handshake](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/bft/src/gateway.rs#L2162) then rejected that validator with `AlreadyConnectedToAleoAddress` after the ban expired. The gateway also skipped the block sync removal.  ### Design  - [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/4a0eb075a/node/network/src/peering.rs#L599-L622) bans the IP and disconnects the peer. It leaves the pool entry of a peer with an open connection in place. The disconnect callback resolves the peer through that entry. - [`downgrade_peer_to_candidate`](https://github.com/aleo-labs-protocol/snarkOS/blob/00d0e79cc/node/network/src/peering.rs#L197-L232) takes its normal branch in the callback. It removes the resolver entries, including the BootstrapClient exception, and returns `true`. Each node then runs its own clea
+
 - **Issue #4802** (2026-12-02): **Do not store a certificate after garbage collection took its transmission**
   *Symptoms*: ## Motivation  A caller of `Storage::insert_certificate` leaves out a transmission that storage has. Two certificates can have the same transmission, and storage keeps it as long as one of them is stored.  The check of a certificate and its insertion are two steps. Garbage collection can run between them. If it removes the last certificate with a transmission, the transmission is gone. The new certificate is then stored without it: `insert_transmissions` logs `Failed to provide a missing transmission` and goes on. Storage then has a certificate with a transmission that it cannot return.  The code reviews of #4790 and #4794 both found this. It is the last open item in the description of #4790.  This PR is stacked on #4794.  **The fix**  - `insert_certificate_atomic` checks, under `certificate_updates`, that each transmission of the certificate is in storage, provided, or aborted. If one is not, it returns the new `CheckCertificateError::MissingTransmission` and stores nothing. Garbage collection sweeps under the same lock, so the check holds until the insertion is done. - `insert_certificate` hands every transmission of its caller to that step. Before, it kept only the ones that storage lacked at the time of the check. The primary provides all transmissions of its own batch, so its own certificate cannot fail this check. - The check of the certificate before the lock no longer looks at the transmissions. `check_certificate` and `check_batch_header` do not change for their othe
-
-- **Issue #4790** (2026-12-01): **Insert and remove certificates in one critical section**
-  *Symptoms*: ## Motivation  `Storage` keeps a certificate in four maps: `rounds`, `certificates`, `batch_ids` and `transmissions`. Each map has its own lock. An insertion or a removal updated them one after the other. The review of #4788 found three results of this:  - A reader can find a certificate ID in `rounds` and not in `certificates`. Block sync can then skip a certificate as stored, and fail on the next round with `Missing previous certificate`. - Two tasks can both pass `check_certificate` and both insert. For two different certificates from one author in one round, storage keeps both. - Garbage collection can sweep a round between the GC check and the insertion. The certificate and its transmissions then stay in storage for good.  Commits:  1. Adds a `certificate_updates` mutex. Insertion, removal and the garbage collection sweep of a round hold it for the whole update. Readers do not take it. The three in-memory maps change together under the write lock of `rounds`. Transmissions are inserted before the certificate becomes visible, and removed after it is gone. 2. `insert_certificate_atomic` repeats the GC round, certificate ID and author checks under the mutex. It returns the same errors as `check_certificate`. Block sync handles the trusted and the untrusted path alike. 3. Garbage collection sweeps only the rounds in storage, not every round number up to the GC round. The checked insertion and the test-only insertion share one write path, `insert_certificate_locked`. The `_lo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1833,418 +1833,838 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebfd68db` (2026-12-02)
-**Commit Message**: Merge pull request #4798 from aleo-labs-protocol/test/shuttle-timer-races
+### Incident Patch 1: `f7fe20e1` (2026-12-02)
+**Commit Message**: Log the CUDA MSM cutoff at startup in cuda builds
 
-Test timer races in Primary and Sync under shuttle
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmMjeqLYiHZUjrCJSaJ
 
-**File**: `node/bft/src/primary.rs` (modified, +246/-1)
+**File**: `cli/src/commands/start.rs` (modified, +54/-29)
 ```diff
-@@ -4298,10 +4298,22 @@ mod tests {
-     /// Tests of the primary under the `shuttle` scheduler, which also picks the order in which
-     /// the tasks of a test run; see `snarkos_utilities::locks` for that build and its hazards.
-     /// Run them with `cargo shuttle-test -p snarkos-node-bft --lib shuttle_tests`.
-+    ///
-+    /// Hazard: the gateway of these tests has no connection, so nothing that the primary sends
-+    /// arrives. A test puts the answers of the peers into the channels of the primary.
-     #[cfg(shuttle)]
-     mod shuttle_tests {
-         use super::*;
--        use snarkos_utilities::{shuttle::future::block_on, shuttle_test::check};
-+        use crate::helpers::init_primary_channels;
-+        use snarkos_utilities::{
-+            shuttle::future::block_on,
-+            shuttle_test::{assert_occurred, check, check_async},
-+            time::{Instant, sleep},
-+        };
-+        use std::{
-+            sync::atomic::{AtomicUsize, Ordering},
-+            time::Duration,
-+        };
+@@ -31,7 +31,7 @@ use snarkos_node::{
+ use snarkos_utilities::{DevHotswapConfig, NodeDataDir, SignalHandler, jwt_secret_file, node_data};
  
-         /// The number of task orders that each test runs with each scheduler.
-         const ITERATIONS: usize = 500;
-@@ -4366,5 +4378,238 @@ mod tests {
-                 });
-             });
+ use snarkvm::{
+-    algorithms::msm::{BUCKET_MIN_BASES_VAR, BucketMinBasesSource, VariableBase},
++    algorithms::msm::{BUCKET_MIN_BASES_VAR, MinBasesConfigSource, VariableBase},
+     console::{
+         account::{Address, PrivateKey},
+         algorithms::Hash,
+@@ -441,12 +441,11 @@ impl Start {
+             );
          }
-+
-+        /// Returns the certificate of each peer of the primary for round 1, with no transmissions.
-+        fn sample_peer_certificates(
-+            accounts: &[(SocketAddr, Account<CurrentNetwork>)],
-+            committee: &Committee<CurrentNetwork>,
-+            rng: &mut TestRng,
-+        ) -> Vec<(SocketAddr, BatchCertificate<CurrentNetwork>)> {
-+            accounts
-+                .iter()
-+                .skip(1)
-+                .map(|(peer_ip, account)| {
-+                    let batch_header = BatchHeader::new(
-+                        account.private_key(),
-+                        1,
-+                        now(),
-+                        committee.id(),
-+                        Default::default(),
-+                        Default::default(),
-+                        rng,
-+                    )
-+                    .unwrap();
-+                    let signatures =
-+                        peer_signatures_for_batch(account.address(), accounts, batch_header.batch_id(), rng);
-+                    (*peer_ip, BatchCertificate::from(batch_header, signatures).unwrap())
-+                })
-+                .collect()
-+        }
-+
-+        /// Runs a primary with its handlers from round 1, with one solution in its worker. Its
-+        /// peers answer the batch that it proposes: their signatures for the batch arrive
-+        /// `signature_delay` after the proposal, and their certificates of round 1 arrive
-+        /// `certificate_delay` after it. The certificates of the peers end round 1.
-+        ///
-+        /// Checks the primary once it is at rest, and returns the number of executions in which it
-+        /// certified its batch of round 1, and the number of those in which the batch expired.
-+        fn peers_answer_the_proposal(signature_delay: Duration, certificate_delay: Duration) -> (usize, usize) {
-+            /// The time that the primary has to propose its batch of round 2, after the last event.
-+            /// The timers of the primary end at multiples of the batch delays, and the last
-+            /// millisecond puts the checks after them.
-+            const TIME_TO_REST: Duration = Duration::from_millis(2 * MAX_BATCH_DELAY.as_millis() as u64 + 1);
-+
-+            let mut rng = TestRng::default();
-+            let (accounts, committee) = sample_committee(&mut rng);
-+            let author = accounts[0].1.address();
-+            let height = CurrentNetwork::CONSENSUS_HEIGHT(ConsensusVersion::V1).unwrap();
-+            let (solution_id, solution) = sample_unconfirmed_solution(&mut rng);
-+            let transmission_id =
-+                TransmissionID::from((solution_id, solution.to_checksum::<CurrentNetwork>().unwrap()));
-+
-+            let peer_certificates = sample_peer_certificates(&accounts, &committee, &mut rng);
-+
-+            let num_certified = Arc::new(AtomicUsize::new(0));
-+            let num_expired = Arc::new(AtomicUsize::new(0));
-+            let (num_certified_, num_expired_) = (num_certified.clone(), num_expired.clone());
-+
-+            check_async(ITERATIONS, move || {
-+                let (accounts, committee, solution) = (accounts.clone(), committee.clone(), solution.clone());
-+                let peer_certificates = peer_certificates.clone();
-+                let (num_certified, num_expired) = (num_certified_.clone(), num_expired_.clone());
-+                async move {
-+                    let primary = primary_with_committee(0, &accounts, committee, height);
-+                    map_account_addresses(&primary, &accounts);
-+                    primary.workers()[0].process_unconfirmed_solution(solution_id, solution).await.unwrap();
-+                    let (sender, receiver) = init_primary_channels();
-+                    let start = Instant::now();
-+            
-```
-
-**File**: `node/bft/src/sync/mod.rs` (modified, +164/-0)
-```diff
-@@ -2564,4 +2564,168 @@ mod tests {
  
-         Ok(())
-     }
-+
-+    /// Tests of the certificate requests under the `shuttle` scheduler; see `snarkos_utilities::locks`.
-+    /// Run them with `cargo shuttle-test -p snarkos-node-bft --lib shuttle_tests`.
-+    ///
-+    /// The clock is the one of `snarkos_utilities::time`: it moves only when no task can run, so
-+    /// tasks that wait for the same instant run in many orders.
-+    ///
-+    /// Hazard: the gateway of these tests has no connection, so a request that it must send fails
-+    /// with "failed to send request". A test that needs a request to wait puts an earlier request
-+    /// to the same peer into the pending queue first. The earlier request expires after
-+    /// `CALLBACK_EXPIRATION_IN_SECS`, and the later one is then sent.
-+    #[cfg(shuttle)]
-+    mod shuttle_tests {
-+        use super::*;
-+        use snarkos_utilities::{
-+            shuttle_test::{assert_occurred, check_async},
-+            time::sleep,
-+        };
-+        use snarkvm::ledger::committee::Committee;
-+        use std::sync::atomic::{AtomicUsize, Ordering};
-+
-+        /// The number of task orders that each test runs with each scheduler.
-+        const ITERATIONS: usize = 1000;
-+
-+        /// The peer that the tests request the certificate from.
-+        const PEER_IP: SocketAddr = SocketAddr::new(std::net::IpAddr::V4(std::net::Ipv4Addr::LOCALHOST), 1234);
-+
-+        /// Returns a committee, and a certificate of round 1 that its members signed.
-+        fn sample_committee_and_certificate() -> (Committee<CurrentNetwork>, BatchCertificate<CurrentNetwork>) {
-+            let rng = &mut TestRng::default();
-+            let (committee, private_keys) =
-+                snarkvm::ledger::committee::test_helpers::sample_committee_and_keys_for_round(0, 5, rng);
-+            let batch_header =
-+                BatchHeader::new(&private_keys[0], 1, now(), committee.id(), Default::default(), IndexSet::new(), rng)
-+                    .unwrap();
-+            let signatures =
-+                private_keys.iter().skip(1).map(|key| key.sign(&[batch_header.batch_id()], rng).unwrap()).collect();
-+            (committee, BatchCertificate::from(batch_header, signatures).unwrap())
-+        }
-+
-+        /// Returns a sync module that has no peers and no certificates.
-+        fn new_sync(committee: Committee<CurrentNetwork>) -> Sync<CurrentNetwork> {
-+            let ledger = Arc::new(MockLedgerService::new(committee));
-+            let max_gc_rounds = BatchHeader::<CurrentNetwork>::MAX_GC_ROUNDS as u64;
-+            let storage = Storage::new(ledger.clone(), Arc::new(BFTMemoryService::new()), max_gc_rounds).unwrap();
-+            let account = Account::new(&mut TestRng::default()).unwrap();
-+            let node_data_dir = NodeDataDir::new_test(None);
-+            let gateway =
-+                Gateway::new(account, storage.clone(), ledger.clone(), None, &[], false, node_data_dir, None).unwrap();
-+            let block_sync = Arc::new(BlockSync::new(ledger.clone(), ConnectionMode::Gateway));
-+            Sync::new(gateway, storage, ledger, block_sync)
-+        }
-+
-+        /// Puts a request for `certificate_id` that was sent to the peer into the pending queue,
-+        /// and returns the receiver of its callback.
-+        fn insert_sent_request(
-+            sync: &Sync<CurrentNetwork>,
-+            certificate_id: Field<CurrentNetwork>,
-+        ) -> oneshot::Receiver<BatchCertificate<CurrentNetwork>> {
-+            let (sender, receiver) = oneshot::channel();
-+            sync.pending.insert(certificate_id, PEER_IP, Some((sender, true)));
-+            receiver
-+        }
-+
-+        /// The response to a certificate request arrives at the instant at which the request times
-+        /// out. The request fails or succeeds, depending on which of the two tasks runs first. The
-+        /// response clears the pending request in both cases, and it reaches the earlier request.
-+        #[test]
-+        fn response_arrives_at_the_fetch_timeout() {
-+            static NUM_FETCHED: AtomicUsize = AtomicUsize::new(0);
-+            static NUM_TIMED_OUT: AtomicUsize = AtomicUsize::new(0);
-+
-+            let (committee, certificate) = sample_committee_and_certificate();
-+            check_async(ITERATIONS, move || {
-+                let (sync, certificate) = (new_sync(committee.clone()), certificate.clone());
-+                async move {
-+                    let earlier_request = insert_sent_request(&sync, certificate.id());
-+
-+                    let request = {
-+                        let (sync, certificate_id) = (sync.clone(), certificate.id());
-+                        tokio::spawn(async move { sync.send_certificate_request(PEER_IP, certificate_id).await })
-+                    };
-+                    let response = {
-+                        let (sync, certificate) = (sync.clone(), certificate.clone());
-+                        tokio::spawn(async move {
-+                            sleep(MAX_FETCH_T
-```
-
-**File**: `node/bft/src/worker.rs` (modified, +87/-3)
-```diff
-@@ -1215,7 +1215,10 @@ mod tests {
-     #[cfg(shuttle)]
-     mod shuttle_tests {
-         use super::*;
--        use snarkos_utilities::{shuttle_test::check_async, time::sleep};
-+        use snarkos_utilities::{
-+            shuttle_test::{assert_occurred, check_async},
-+            time::sleep,
-+        };
-         use std::sync::atomic::{AtomicUsize, Ordering};
+-        // snarkVM reads the MSM bucket cutoff once, at the first call, and replaces an invalid value with the default.
+-        // Keep this call before anything that can verify a proof, so that an invalid value stops the node.
+-        let (min_bases, source) = VariableBase::bucket_min_bases();
+-        let raw = std::env::var_os(BUCKET_MIN_BASES_VAR);
+-        let msm_bucket_cutoff = describe_msm_bucket_cutoff(min_bases, source, raw.as_deref())?;
+-        info!("{msm_bucket_cutoff}");
++        // snarkVM reads each MSM cutoff once, at the first call, and replaces an invalid value with the default.
++        // Keep these calls before anything that can prove or verify, so that an invalid value stops the node.
++        log_msm_cutoff("bucket", BUCKET_MIN_BASES_VAR, VariableBase::bucket_min_bases())?;
++        #[cfg(feature = "cuda")]
++        log_msm_cutoff("CUDA", snarkvm::algorithms::msm::CUDA_MIN_BASES_VAR, VariableBase::cuda_min_bases())?;
  
-         /// The number of task orders that each test runs with each scheduler.
-@@ -1281,8 +1284,89 @@ mod tests {
-             });
- 
-             // Both orders must occur, or the test does not cover the race.
--            assert!(NUM_FETCHED.load(Ordering::Relaxed) > 0, "the response never came first");
--            assert!(NUM_TIMED_OUT.load(Ordering::Relaxed) > 0, "the timeout never came first");
-+            assert_occurred(NUM_FETCHED.load(Ordering::Relaxed), "the response never came first");
-+            assert_occurred(NUM_TIMED_OUT.load(Ordering::Relaxed), "the timeout never came first");
-+        }
-+
-+        /// A second request for a transmission starts at the instant at which the response to the
-+        /// first one arrives. The peer answers each request that it gets after one second, so no
-+        /// request may time out: the second request gets the response of the first one, or it
-+        /// sends a request of its own.
-+        #[test]
-+        #[ignore = "fails: the request decides to send nothing, and the response clears the pending queue before the request is in it"]
-+        fn request_starts_as_the_response_arrives() {
-+            const RESPONSE_DELAY: Duration = Duration::from_secs(1);
-+            static NUM_FETCHED: AtomicUsize = AtomicUsize::new(0);
-+            static NUM_SENT: AtomicUsize = AtomicUsize::new(0);
-+
-+            check_async(ITERATIONS, || async {
-+                let rng = &mut TestRng::default();
-+                let committee = snarkvm::ledger::committee::test_helpers::sample_committee(rng);
-+                let committee_clone = committee.clone();
-+                let (request_sender, mut request_receiver) = tokio::sync::mpsc::unbounded_channel();
-+                let num_requests = Arc::new(AtomicUsize::new(0));
-+                let num_requests_ = num_requests.clone();
-+                let mut gateway = MockGateway::default();
-+                gateway.expect_send().returning(move |_, _| {
-+                    num_requests_.fetch_add(1, Ordering::Relaxed);
-+                    request_sender.send(()).unwrap();
-+                    Some(oneshot::channel().1)
-+                });
-+                let mut mock_ledger = MockLedger::default();
-+                mock_ledger.expect_current_committee().returning(move || Ok(committee.clone()));
-+                mock_ledger.expect_get_committee_lookback_for_round().returning(move |_| Ok(committee_clone.clone()));
-+                mock_ledger.expect_ensure_transmission_is_well_formed().returning(|_, _| Ok(()));
-+                let ledger: Arc<dyn LedgerService<CurrentNetwork>> = Arc::new(mock_ledger);
-+                let storage =
-+                    Storage::<CurrentNetwork>::new(ledger.clone(), Arc::new(BFTMemoryService::new()), 1).unwrap();
-+                let worker = Worker::new(0, Arc::new(gateway), storage, ledger, Default::default()).unwrap();
-+
-+                let transmission_id = TransmissionID::Solution(
-+                    rng.random::<u64>().into(),
-+                    rng.random::<<CurrentNetwork as Network>::TransmissionChecksum>(),
-+                );
-+                let peer_ip = SocketAddr::from(([127, 0, 0, 1], 1234));
-+
-+                // The peer. It waits for requests for ever, so nothing joins it.
-+                {
-+                    let worker = worker.clone();
-+                    drop(tokio::spawn(async move {
-+                        while request_receiver.recv().await.is_some() {
-+                            sleep(RESPONSE_DELAY).await;
-+                            worker.finish_transmission_request(peer_ip, TransmissionResponse {
-+                                transmission_id,
-+                                transmission: Transmission::Solution(Data::Buffer(Bytes::from(vec![0; 512]))),
-+                            });
-+                        }
-+                    }));
-+                }
-+
-+                let first_request = {
-+                    let worker = worker.clone();
-+                    tokio::spawn(async move { worker.send_transmission_request(peer_ip, transmission_id).await })
-+                };
-+                let second_request = {
-+                    let worker = worker.clone();
-+                    tokio::spawn(async move {
-+                        sleep(RESPONSE_DELAY).await;
-+                        worker.send_transmission_request(peer_ip, transmission_id).await
-+                    })
-+                };
-+
-+                first_request.await.unwrap().unwrap();
-+                if let Err(error) = second_request.await.unwrap() {
-+                    panic!("the second request got no respon
-```
-
-**File**: `utilities/src/shuttle_test.rs` (modified, +77/-4)
-```diff
-@@ -20,7 +20,17 @@ use crate::time::virtual_clock::IdleClock;
- use ::shuttle::{
-     Config,
-     Runner,
--    scheduler::{DataSource, PctScheduler, RandomDataSource, RandomScheduler, Schedule, Scheduler, Task, TaskId},
-+    scheduler::{
-+        DataSource,
-+        PctScheduler,
-+        RandomDataSource,
-+        RandomScheduler,
-+        ReplayScheduler,
-+        Schedule,
-+        Scheduler,
-+        Task,
-+        TaskId,
-+    },
- };
- use std::{
-     future::Future,
-@@ -35,10 +45,41 @@ const PCT_DEPTH: usize = 3;
- /// Shuttle's default of 60 KiB is too small for the test fixtures that build a transaction.
- const STACK_SIZE: usize = 8 * 1024 * 1024;
- 
-+/// The environment variable that names a file with the schedule of a failure. [`check`] then
-+/// runs that schedule only.
-+const REPLAY_FILE: &str = "SHUTTLE_REPLAY_FILE";
-+
-+/// Prints how to replay a failure when the test that holds it panics. The message of shuttle
-+/// names `shuttle::replay`, which runs neither the clock of [`crate::time`] nor [`STACK_SIZE`].
-+struct ReplayHint;
-+
-+impl Drop for ReplayHint {
-+    fn drop(&mut self) {
-+        if std::thread::panicking() {
-+            eprintln!(
-+                "to replay the failure: save the schedule in a file, put the absolute path of the file in {REPLAY_FILE}, and run this test with `--exact`"
-+            );
-+        }
-+    }
-+}
-+
- /// Runs `test` under two schedulers, each with new seeds and for `iterations` orders of the
--/// steps of its threads and tasks. A failure prints the schedule that replays it, which
--/// `shuttle::replay` takes. The random scheduler also prints its seed, which
--/// `SHUTTLE_RANDOM_SEED` takes.
-+/// steps of its threads and tasks.
-+///
-+/// A failure prints the schedule that replays it. To replay it, save it in a file, put the
-+/// absolute path of the file in `SHUTTLE_REPLAY_FILE`, and run that test only. If the failure
-+/// prints two schedules, the last one is the full one. The random scheduler also prints its seed,
-+/// which `SHUTTLE_RANDOM_SEED` takes.
-+///
-+/// Hazard: cargo runs a test in the directory of its package, so a relative path does not start
-+/// at the directory in which cargo ran.
-+///
-+/// Hazard: every test that runs takes the schedule in the file, and the filter of `cargo test`
-+/// is a part of a name. Give the full path of the test, with `--exact`.
-+///
-+/// Hazard: a schedule fits the steps of the code that made it. After a change to those steps,
-+/// such as the correction of the failure, the replay does not pass: it panics in shuttle with
-+/// "schedule ended early" or "scheduled task is not runnable".
- ///
- /// The PCT scheduler runs one thread until a random point, and then prefers another one. It
- /// finds the orders in which one thread stops between two particular steps while another one
-@@ -63,6 +104,20 @@ pub fn check(iterations: usize, test: impl Fn() + Send + Sync + 'static) {
-         (had_choice.load(Ordering::Relaxed), took_random_data.load(Ordering::Relaxed))
-     };
- 
-+    if let Ok(path) = std::env::var(REPLAY_FILE) {
-+        let text = std::fs::read_to_string(&path)
-+            .unwrap_or_else(|error| panic!("could not read the schedule in '{path}' (give an absolute path): {error}"));
-+        // Shuttle prints the schedule between two lines that hold a quotation mark.
-+        let schedule: String = text.chars().filter(|c| !c.is_whitespace() && *c != '"').collect();
-+        assert!(
-+            !schedule.is_empty() && schedule.chars().all(|c| c.is_ascii_hexdigit()),
-+            "'{path}' does not hold a schedule that shuttle printed"
-+        );
-+        run(IdleClock::new(Box::new(ReplayScheduler::new_from_encoded(&schedule))));
-+        return;
-+    }
-+    let _replay_hint = ReplayHint;
-+
-     let (had_choice, took_random_data) = run(IdleClock::new(Box::new(Pct::new(iterations))));
-     if had_choice || took_random_data {
-         run(IdleClock::new(Box::new(RandomScheduler::new(iterations))));
-@@ -74,6 +129,24 @@ pub fn check_async<F: Future<Output = ()>>(iterations: usize, test: impl Fn() ->
-     check(iterations, move || ::shuttle::future::block_on(test()));
+         // Initialize the runtime.
+         let runtime = Self::runtime();
+@@ -1353,16 +1352,30 @@ fn load_or_compute_genesis<N: Network>(
+     Ok(block)
  }
  
-+/// Panics with `message` if `num_executions` is zero. A test calls it after [`check`], with the
-+/// number of executions that took one of the paths that the test must cover.
-+///
-+/// A replay has one execution, which takes one path, so a replay skips the check.
-+///
-+/// Hazard: shuttle prints a "failing schedule" at each panic of the test. At this panic, that
-+/// schedule is the one of the last execution, which passed.
-+#[track_caller]
-+pub fn assert_occurred(num_executions: usize, message: &str) {
-+    if std::env::var_os(REPLAY_FILE).is_some() {
-+        return;
-+    }
-+    assert!(
-+        num_executions > 0,
-+        "{message}. No execution failed: the schedule that shuttle printed is the one of the last execution"
-+    );
+-/// Returns the log line for the MSM bucket cutoff `min_bases` from `source`, or an error if `source` is
+-/// `InvalidEnvironment`. `raw` is the value of `BUCKET_MIN_BASES_VAR`, which the error quotes.
+-fn describe_msm_bucket_cutoff(min_bases: usize, source: BucketMinBasesSource, raw: Option<&OsStr>) -> Result<String> {
++/// Logs the MSM cutoff `name` that snarkVM resolved from the environment variable `var`, or returns an
++/// error if its value is invalid.
++fn log_msm_cutoff(name: &str, var: &str, (min_bases, source): (usize, MinBasesConfigSource)) -> Result<()> {
++    let raw = std::env::var_os(var);
++    let line = describe_msm_cutoff(name, var, min_bases, source, raw.as_deref())?;
++    info!("{line}");
++    Ok(())
 +}
 +
- /// The PCT scheduler, for a test that does not give it a choice of threads in each execution.
++/// Returns the log line for the MSM cutoff `name`, which is `min_bases` from `source`, or an error if
++/// `source` is `InvalidEnvironment`. `raw` is the value of the environment variable `var`, which the error
++/// quotes.
++fn describe_msm_cutoff(
++    name: &str,
++    var: &str,
++    min_bases: usize,
++    source: MinBasesConfigSource,
++    raw: Option<&OsStr>,
++) -> Result<String> {
+     match source {
+-        BucketMinBasesSource::Default => Ok(format!("MSM bucket cutoff: {min_bases} bases (default)")),
+-        BucketMinBasesSource::Environment => {
+-            Ok(format!("MSM bucket cutoff: {min_bases} bases ({BUCKET_MIN_BASES_VAR})"))
+-        }
+-        BucketMinBasesSource::InvalidEnvironment => bail!(
+-            "{BUCKET_MIN_BASES_VAR} is set to {:?}, which is not a decimal number of bases from 0 to 2^{} - 1",
++        MinBasesConfigSource::Default => Ok(format!("MSM {name} cutoff: {min_bases} bases (default)")),
++        MinBasesConfigSource::Environment => Ok(format!("MSM {name} cutoff: {min_bases} bases ({var})")),
++        MinBasesConfigSource::InvalidEnvironment => bail!(
++            "{var} is set to {:?}, which is not a decimal number of bases from 0 to 2^{} - 1",
+             raw.unwrap_or_default(),
+             usize::BITS
+         ),
+@@ -2105,16 +2118,22 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn test_describe_msm_bucket_cutoff() -> Result<()> {
+-        let default = describe_msm_bucket_cutoff(4096, BucketMinBasesSource::Default, None)?;
+-        assert_eq!(default, "MSM bucket cutoff: 4096 bases (default)");
+-        let empty = describe_msm_bucket_cutoff(64, BucketMinBasesSource::Default, Some(OsStr::new("")))?;
+-        assert_eq!(empty, "MSM bucket cutoff: 64 bases (default)");
+-
+-        let environment = describe_msm_bucket_cutoff(768, BucketMinBasesSource::Environment, Some(OsStr::new("768")))?;
+-        assert_eq!(environment, "MSM bucket cutoff: 768 bases (SNARKVM_MSM_BUCKET_MIN_BASES)");
++    fn test_describe_msm_cutoff() -> Result<()> {
++        const VAR: &str = "SNARKVM_MSM_BUCKET_MIN_BASES";
++        let describe = |min_bases, source, raw: Option<&str>| {
++            describe_msm_cutoff("bucket", VAR, min_bases, source, raw.map(OsStr::new))
++        };
++        assert_eq!(describe(4096, MinBasesConfigSource::Default, None)?, "MSM bucket cutoff: 4096 bases (default)");
++        assert_eq!(describe(64, MinBasesConfigSource::Default, Some(""))?, "MSM bucket cutoff: 64 bases (default)");
++        assert_eq!(
++            describe(768, MinBasesConfigSource::Environment, Some("768"))?,
++            "MSM bucket cutoff: 768 bases (SNARKVM_MSM_BUCKET_MIN_BASES)"
++        );
++        let cuda =
+```
+
+---
+
+### Incident Patch 2: `48a6c6a1` (2026-12-02)
+**Commit Message**: Merge pull request #4825 from aleo-labs-protocol/fix/ip-ban-peer-teardown
+
+Tear down a banned peer when its connection closes
+
+**File**: `node/bft/src/gateway.rs` (modified, +43/-1)
+```diff
+@@ -1211,7 +1211,8 @@ impl<N: Network> Gateway<N> {
+                     Ok(hdl) => Some(hdl),
+                     Err(ConnectError::SelfConnect { .. })
+                     | Err(ConnectError::AlreadyConnected { .. })
+-                    | Err(ConnectError::AlreadyConnecting { .. }) => None,
++                    | Err(ConnectError::AlreadyConnecting { .. })
++                    | Err(ConnectError::BannedIp { .. }) => None,
+                     Err(err) => {
+                         warn!("Could not initiate connection to trusted validator at '{validator_ip}' - {err}");
+                         None
+@@ -2466,6 +2467,47 @@ mod prop_tests {
+         assert!(gateway.supports_status_replies(new_peer));
+     }
+ 
++    /// Tests that the gateway removes a validator it bans from block sync and from the resolver
++    /// once the connection closes, so that the handshake accepts its Aleo address after the ban.
++    #[tokio::test]
++    async fn test_ip_ban_removes_validator_from_sync_and_resolver() {
++        use crate::helpers::init_sync_channels;
++        use snarkos_node_tcp::protocols::Disconnect;
++        use snarkvm::prelude::{Address, Rng};
++        use std::time::Duration;
++
++        let rng = &mut TestRng::default();
++        let committee = snarkvm::ledger::committee::test_helpers::sample_committee(rng);
++        let ledger = Arc::new(MockLedgerService::new(committee));
++        let storage = Storage::new(ledger.clone(), Arc::new(BFTMemoryService::new()), 10).unwrap();
++        let account = Account::new(rng).unwrap();
++        // Outside development mode, so that `ip_ban_peer` bans.
++        let gateway =
++            Gateway::new(account, storage, ledger, None, &[], false, NodeDataDir::new_test(None), None).unwrap();
++        let (sync_sender, mut sync_receiver) = init_sync_channels();
++        assert!(gateway.sync_sender.set(sync_sender).is_ok());
++        gateway.enable_disconnect().await;
++
++        // Open a TCP connection, so that the disconnect callback runs once it closes.
++        let socket = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let peer_addr = socket.local_addr().unwrap();
++        gateway.tcp().connect(peer_addr).await.unwrap();
++        let peer_ip = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), 5001);
++        let address = Address::<CurrentNetwork>::new(rng.random());
++        gateway.insert_connected_peer(peer_ip, peer_addr, address);
++
++        gateway.ip_ban_peer(peer_ip, None);
++        assert!(gateway.is_ip_banned(peer_ip.ip()));
++
++        let removal = tokio::time::timeout(Duration::from_secs(5), sync_receiver.rx_block_sync_remove_peer.recv());
++        let (removed_peer, callback) = removal.await.unwrap().unwrap();
++        assert_eq!(removed_peer, peer_ip);
++        let _ = callback.send(());
++        assert_eq!(gateway.resolve_to_listener(&peer_addr), None);
++        assert!(!gateway.is_connected_address(address));
++        assert!(gateway.peer_pool().read().get(&peer_ip).is_none());
++    }
++
+     #[proptest]
+     fn test_is_authorized_validator(#[strategy(any_valid_dev_gateway())] input: GatewayInput) {
+         let rng = &mut TestRng::default();
+```
+
+**File**: `node/network/src/peering.rs` (modified, +95/-12)
+```diff
+@@ -194,7 +194,8 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+         }
+     }
+ 
+-    /// Downgrades a connected peer to candidate status.
++    /// Downgrades a peer to candidate status, or removes it from the pool if its IP is banned and
++    /// it is not trusted.
+     ///
+     /// Returns true if the peer was fully connected.
+     fn downgrade_peer_to_candidate(&self, listener_addr: SocketAddr) -> bool {
+@@ -204,7 +205,7 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+             return false;
+         };
+ 
+-        if let Peer::Connected(conn_peer) = peer {
++        let was_connected = if let Peer::Connected(conn_peer) = peer {
+             // Exception: the BootstrapClient only has a single Resolver,
+             // so it may only map a validator's Aleo address once, for its
+             // Gateway-mode connection. This also means that the Router-mode
+@@ -217,12 +218,17 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+                 Some(conn_peer.aleo_addr)
+             };
+             self.resolver().write().remove_peer(conn_peer.connected_addr, aleo_addr);
+-            peer.downgrade_to_candidate(listener_addr);
+             true
+         } else {
+-            peer.downgrade_to_candidate(listener_addr);
+             false
++        };
++
++        if self.is_ip_banned(listener_addr.ip()) && !peer.is_trusted() {
++            peer_pool.remove(&listener_addr);
++        } else {
++            peer.downgrade_to_candidate(listener_addr);
+         }
++        was_connected
+     }
+ 
+     /// Adds new candidate peers to the peer pool, ensuring their validity and following the
+@@ -316,11 +322,6 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+             .set_trusted();
+     }
+ 
+-    /// Completely removes an entry from the peer pool.
+-    fn remove_peer(&self, listener_addr: SocketAddr) {
+-        self.peer_pool().write().remove(&listener_addr);
+-    }
+-
+     /// Returns the connected peer address from the listener IP address.
+     fn resolve_to_ambiguous(&self, listener_addr: SocketAddr) -> Option<SocketAddr> {
+         if let Some(Peer::Connected(peer)) = self.peer_pool().read().get(&listener_addr) {
+@@ -589,7 +590,7 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+     }
+ 
+     /// Temporarily IP-ban and disconnect from the peer with the given listener address and an
+-    /// optional reason for the ban. This also removes the peer from the candidate pool.
++    /// optional reason for the ban. This also removes the peer from the pool, unless it is trusted.
+     fn ip_ban_peer(&self, listener_addr: SocketAddr, reason: Option<&str>) {
+         // Ignore IP-banning if we are in dev mode.
+         if self.is_dev() {
+@@ -602,10 +603,17 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+         // Insert/update the low-level IP ban list.
+         self.tcp().banned_peers().update_ip_ban(ip);
+ 
++        // The disconnect callback of an open connection calls `downgrade_peer_to_candidate`. No callback
++        // runs without an open connection, so this function calls it. The check comes before the
++        // disconnect, because a handshake marks the peer connected before the TCP stack holds the
++        // connection, and the connection can appear after the disconnect task found none.
++        let has_open_connection =
++            self.resolve_to_ambiguous(listener_addr).is_some_and(|addr| self.tcp().is_connected(addr));
+         // Disconnect from the peer.
+         self.disconnect(listener_addr);
+-        // Remove the peer from the pool.
+-        self.remove_peer(listener_addr);
++        if !has_open_connection {
++            self.downgrade_peer_to_candidate(listener_addr);
++        }
+     }
+ 
+     /// Check whether the given IP address is currently banned.
+@@ -877,4 +885,79 @@ mod tests {
+         assert_eq!(pool.number_of_connected_validators(), Some(2));
+         assert_eq!(pool.number_of_connected_peers(), 3);
+     }
++
++    /// Inserts a connected peer and its resolver entries, as a completed handshake does.
++    fn insert_connected_peer(
++        pool: &MockPeerPool<CurrentNetwork>,
++        listener_addr: SocketAddr,
++        connected_addr: SocketAddr,
++        trusted: bool,
++        rng: &mut TestRng,
++    ) -> Address<CurrentNetwork> {
++        let (_, mut peer) = make_connected_peer(listener_addr.port(), NodeType::Client, rng);
++        let Peer::Connected(connected) = &mut peer else {
++            unreachable!("make_connected_peer returns a connected peer")
++        };
++        connected.listener_addr = listener_addr;
++        connected.connected_addr = connected_addr;
++        connected.trusted = trusted;
++        let aleo_addr = connected.aleo_addr;
++        pool.resolver().write().insert_peer(listener_addr, connected_addr, Some(aleo_addr));
++        pool.peer_pool().write().insert(listener_addr, peer);
++        aleo_addr
++    }
++
++    // The test runs on a current-thread runtime, so the disconnect task that `ip_ban_peer` spawns
++    // does not run before the test yields.
++    #[tokio::test(
+```
+
+**File**: `node/router/src/heartbeat.rs` (modified, +3/-1)
+```diff
+@@ -346,7 +346,9 @@ pub trait Heartbeat<N: Network>: Outbound<N> {
+                 debug!("(Re-)connecting to {peer_type} '{addr}' (attempt #{attempt_no})");
+                 match self.router().connect(addr) {
+                     Ok(hdl) => Some(((addr, attempt_no, peer_type), hdl)),
+-                    Err(ConnectError::AlreadyConnected { .. }) | Err(ConnectError::AlreadyConnecting { .. }) => None,
++                    Err(ConnectError::AlreadyConnected { .. })
++                    | Err(ConnectError::AlreadyConnecting { .. })
++                    | Err(ConnectError::BannedIp { .. }) => None,
+                     Err(err) => {
+                         warn!("Could not initiate connection to {peer_type} at '{addr}' - {err}");
+                         None
+```
+
+**File**: `node/router/src/test_helpers.rs` (modified, +20/-3)
+```diff
+@@ -107,7 +107,7 @@ impl<N: Network> PeerPoolHandling<N> for TestRouter<N> {
+     }
+ 
+     fn is_dev(&self) -> bool {
+-        true
++        self.router().is_dev()
+     }
+ 
+     fn trusted_peers_only(&self) -> bool {
+@@ -294,7 +294,7 @@ pub fn sample_genesis_block<N: Network>() -> Block<N> {
+     Block::<N>::from_bytes_le(N::genesis_bytes()).unwrap()
+ }
+ 
+-/// Initializes a router of the given node type.
++/// Initializes a router of the given node type, in development mode.
  ///
- /// Hazard:
+ /// Setting `listening_port = 0` results in a random port being assigned. No listener is bound
+ /// until `initialize_routing` is called, so a router built here does not touch the network.
+@@ -305,6 +305,23 @@ pub async fn sample_router(
+     trusted_peers: &[SocketAddr],
+     trusted_peers_only: bool,
+     rng: &mut TestRng,
++) -> TestRouter<CurrentNetwork> {
++    new_router(node_type, listening_port, max_peers, trusted_peers, trusted_peers_only, true, rng).await
++}
++
++/// Initializes a client router outside development mode, so that `ip_ban_peer` bans.
++pub async fn non_dev_client(listening_port: u16, max_peers: u16, rng: &mut TestRng) -> TestRouter<CurrentNetwork> {
++    new_router(NodeType::Client, listening_port, max_peers, &[], false, false, rng).await
++}
++
++async fn new_router(
++    node_type: NodeType,
++    listening_port: u16,
++    max_peers: u16,
++    trusted_peers: &[SocketAddr],
++    trusted_peers_only: bool,
++    is_dev: bool,
++    rng: &mut TestRng,
+ ) -> TestRouter<CurrentNetwork> {
+     let committee = snarkvm::ledger::committee::test_helpers::sample_committee(rng);
+     let ledger_service = Arc::new(MockLedgerService::new(committee));
+@@ -317,7 +334,7 @@ pub async fn sample_router(
+         max_peers,
+         trusted_peers_only,
+         NodeDataDir::new_test(None),
+-        true,
++        is_dev,
+     )
+     .await
+     .expect("couldn't create router")
+```
+
+**File**: `node/router/tests/banning.rs` (modified, +82/-93)
+```diff
+@@ -13,96 +13,85 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-// mod common;
+-// use common::*;
+-
+-// use snarkos_node_network::PeerPoolHandling;
+-// use snarkos_node_tcp::{
+-//     P2P,
+-//     protocols::{Disconnect, Handshake},
+-// };
+-// use snarkvm::prelude::TestRng;
+-
+-// use std::time::Duration;
+-
+-// #[tokio::test]
+-// async fn ban_connection_responder() {
+-//     let mut rng = TestRng::default();
+-
+-//     // Create 2 client routers.
+-//     let node0 = client(0, 1, &mut rng).await;
+-//     let node1 = client(0, 1, &mut rng).await;
+-
+-//     // Start listening on both sides.
+-//     node0.tcp().enable_listener().await.unwrap();
+-//     node1.tcp().enable_listener().await.unwrap();
+-//     // Enable handshake protocol in order to populate the peer pool.
+-//     node0.enable_handshake().await;
+-//     node1.enable_handshake().await;
+-//     // Enable disconnect protocol in order for the ban to update the peer pool.
+-//     node0.enable_disconnect().await;
+-
+-//     // Connect node0 to node1.
+-//     let _ = node0.connect(node1.local_ip()).unwrap().await;
+-//     // Wait a moment to ensure that node1 has fully registered the connection too.
+-//     tokio::time::sleep(Duration::from_millis(100)).await;
+-
+-//     // Ensure that everyone is fully connected.
+-//     assert_eq!(node0.tcp().num_connected(), 1);
+-//     assert_eq!(node1.tcp().num_connected(), 1);
+-//     assert_eq!(node0.connected_peers().len(), 1);
+-//     assert_eq!(node1.connected_peers().len(), 1);
+-
+-//     // Make node0 ban node1.
+-//     let node1_addr = node1.tcp().listening_addr().unwrap();
+-//     node0.ip_ban_peer(node1_addr, None);
+-//     // Wait a moment to ensure that the associated disconnect has concluded.
+-//     tokio::time::sleep(Duration::from_millis(100)).await;
+-
+-//     // Ensure that node0 is fully disconnected from node1; node1 may not be aware
+-//     // of it yet, so don't check it.
+-//     assert!(node0.is_ip_banned(node1_addr.ip()));
+-//     assert_eq!(node0.tcp().num_connected(), 0);
+-//     assert_eq!(node0.connected_peers().len(), 0);
+-// }
+-
+-// #[tokio::test]
+-// async fn ban_connection_initiator() {
+-//     let mut rng = TestRng::default();
+-
+-//     // Create 2 client routers.
+-//     let node0 = client(0, 1, &mut rng).await;
+-//     let node1 = client(0, 1, &mut rng).await;
+-
+-//     // Start listening on both sides.
+-//     node0.tcp().enable_listener().await.unwrap();
+-//     node1.tcp().enable_listener().await.unwrap();
+-//     // Enable handshake protocol in order to populate the peer pool.
+-//     node0.enable_handshake().await;
+-//     node1.enable_handshake().await;
+-//     // Enable disconnect protocol in order for the ban to update the peer pool.
+-//     node0.enable_disconnect().await;
+-
+-//     // Connect node1 to node0.
+-//     let _ = node1.connect(node0.local_ip()).unwrap().await;
+-//     // Wait a moment to ensure that node1 has fully registered the connection too.
+-//     tokio::time::sleep(Duration::from_millis(100)).await;
+-
+-//     // Ensure that everyone is fully connected.
+-//     assert_eq!(node0.tcp().num_connected(), 1);
+-//     assert_eq!(node1.tcp().num_connected(), 1);
+-//     assert_eq!(node0.connected_peers().len(), 1);
+-//     assert_eq!(node1.connected_peers().len(), 1);
+-
+-//     // Make node0 ban node1.
+-//     let node1_addr = node1.tcp().listening_addr().unwrap();
+-//     node0.ip_ban_peer(node1_addr, None);
+-//     // Wait a moment to ensure that the associated disconnect has concluded.
+-//     tokio::time::sleep(Duration::from_millis(100)).await;
+-
+-//     // Ensure that node0 is fully disconnected from node1; node1 may not be aware
+-//     // of it yet, so don't check it.
+-//     assert!(node0.is_ip_banned(node1_addr.ip()));
+-//     assert_eq!(node0.tcp().num_connected(), 0);
+-//     assert_eq!(node0.connected_peers().len(), 0);
+-// }
++mod common;
++use common::*;
++
++use snarkos_node_network::PeerPoolHandling;
++use snarkos_node_tcp::{
++    P2P,
++    protocols::{Disconnect, Handshake},
++};
++use snarkvm::prelude::TestRng;
++
++use deadline::deadline;
++use std::time::Duration;
++
++/// Connects two clients, has `node0` ban `node1`, and checks that `node0` keeps no trace of
++/// the connection.
++async fn ban_connected_peer(node0_initiates: bool) {
++    let mut rng = TestRng::default();
++
++    // Create 2 client routers.
++    let node0 = non_dev_client(0, 1, &mut rng).await;
++    let node1 = non_dev_client(0, 1, &mut rng).await;
++
++    // Start listening on both sides.
++    node0.tcp().enable_listener().await.unwrap();
++    node1.tcp().enable_listener().await.unwrap();
++    // Enable handshake protocol in order to populate the peer pool.
++    node0.enable_handshake().await;
++    node1.enable_handshake().await;
++    // Enable the disconnect protocol, whose callback removes the banned peer from the peer pool
++    // and the resolver.
++    node0.enable_disconnect().await;
++    node1.enable_disconnect().await;
++
++
+```
+
+**File**: `node/src/client/router.rs` (modified, +6/-1)
+```diff
+@@ -254,8 +254,13 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Client<N, C> {
+                 return false;
+             }
+ 
++            // The peer can disconnect while its `Ping` is handled, after the disconnect callback
++            // removed it from block sync.
+             let last_peer_height = Some(block_locators.latest_locator_height());
+-            self.router().update_connected_peer(&peer_ip, |peer| peer.last_height_seen = last_peer_height);
++            if !self.router().update_connected_peer(&peer_ip, |peer| peer.last_height_seen = last_peer_height) {
++                self.sync.remove_peer(&peer_ip);
++                return true;
++            }
+         }
+ 
+         // Send a `Pong` message to the peer.
+```
+
+**File**: `node/src/prover/router.rs` (modified, +45/-0)
+```diff
+@@ -211,6 +211,12 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
+                 warn!("Peer '{peer_ip}' sent invalid block locators: {error}");
+                 return false;
+             }
++            // The peer can disconnect while its `Ping` is handled, after the disconnect callback
++            // removed it from block sync.
++            if !self.router().is_connected(peer_ip) {
++                self.sync.remove_peer(&peer_ip);
++                return true;
++            }
+         }
+ 
+         // Send a `Pong` message to the peer.
+@@ -301,3 +307,42 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
+         true
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use snarkos_node_sync::locators::BlockLocators;
++    use snarkos_utilities::{NodeDataDir, SignalHandler};
++    use snarkvm::prelude::{FromBytes, MainnetV0, TestRng, block::Block, store::helpers::memory::ConsensusMemory};
++
++    type CurrentNetwork = MainnetV0;
++
++    #[tokio::test]
++    async fn test_ping_from_disconnected_peer_leaves_no_locators() {
++        let genesis = Block::<CurrentNetwork>::from_bytes_le(CurrentNetwork::genesis_bytes()).unwrap();
++        let account = Account::<CurrentNetwork>::new(&mut TestRng::default()).unwrap();
++        let prover = Prover::<CurrentNetwork, ConsensusMemory<CurrentNetwork>>::new(
++            "127.0.0.1:0".parse().unwrap(),
++            account,
++            &[],
++            genesis.clone(),
++            NodeDataDir::new_test(None),
++            false,
++            None,
++            SignalHandler::new(None),
++        )
++        .await
++        .unwrap();
++
++        let tip = 12;
++        let hash = |height: u32| match height {
++            0 => (0, genesis.hash()),
++            _ => (height, Field::<CurrentNetwork>::from_u32(height).into()),
++        };
++        let locators = BlockLocators::new((0..=tip).map(hash).collect(), [hash(0)].into_iter().collect()).unwrap();
++
++        let peer_ip = "127.0.0.1:4130".parse().unwrap();
++        assert!(prover.ping(peer_ip, Ping::new(NodeType::Client, Some(locators), Some(0))));
++        assert_eq!(prover.sync.greatest_peer_block_height(), None);
++    }
++}
+```
+
+**File**: `node/tests/banning.rs` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++// Copyright (c) 2019-2026 Provable Inc.
++// This file is part of the snarkOS library.
++
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at:
++
++// http://www.apache.org/licenses/LICENSE-2.0
++
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#[allow(dead_code)]
++mod common;
++use common::{
++    locators,
++    node::*,
++    test_peer::{TestPeer, connect_peer},
++};
++
++use snarkos_node_network::{NodeType, PeerPoolHandling};
++use snarkos_node_router::{Inbound, Outbound, messages::Ping};
++use snarkos_node_tcp::P2P;
++
++use deadline::deadline;
++use std::time::Duration;
++
++/// The tip that the peer advertises.
++const TIP: u32 = 12;
++
++/// Tests that a client removes a peer it bans from block sync, including the block locators of a
++/// `Ping` it handles after the ban, before the connection closes.
++// On a current-thread runtime, the disconnect task that the ban spawns does not run before the
++// test yields.
++#[tokio::test(flavor = "current_thread")]
++async fn client_ban_removes_peer_from_block_sync() {
++    let node = client().await;
++    let peer = TestPeer::client().await;
++    connect_peer(node.router(), &peer).await;
++    let peer_ip = peer.listening_addr().await;
++
++    node.router().ip_ban_peer(peer_ip, None);
++    assert!(node.router().is_ip_banned(peer_ip.ip()));
++    assert!(node.ping(peer_ip, Ping::new(NodeType::Client, Some(locators(TIP)), Some(0))));
++    assert_eq!(node.num_blocks_behind(), Some(TIP));
++
++    let node_clone = node.clone();
++    deadline!(Duration::from_secs(5), move || node_clone.tcp().num_connected() == 0);
++    assert_eq!(node.num_blocks_behind(), None);
++}
+```
+
+---
+
+### Incident Patch 3: `0fc674b2` (2026-12-02)
+**Commit Message**: Merge pull request #4800 from aleo-labs-protocol/fix/proposal-task-lost-signal
+
+Name the round in the ready signal of the proposal task
+
+**File**: `node/bft/README.md` (modified, +8/-7)
+```diff
+@@ -28,26 +28,27 @@ start of each round. This follows the [Bullshark](https://arxiv.org/abs/2209.056
+ #### Batch Proposal
+ 
+ Batch proposals are driven by a dedicated **`ProposalTask`** that runs in a loop and is the only place that calls `Primary::propose_batch()`.
+-This keeps proposal on a single execution path and avoids concurrent proposal attempts. Each loop iteration covers one full round and proceeds through three stages:
++This keeps proposal on a single execution path and avoids concurrent proposal attempts. Each loop iteration covers the round of one batch and proceeds through three stages:
+ 
+ **Stage 1 — Wait until ready to propose**
+ 
+ The task blocks until all of the following conditions are satisfied:
+-1. The node is synced. If it is currently syncing, the task waits via `wait_for_synced_if_syncing()` before continuing.
+-2. `MIN_BATCH_DELAY` has elapsed since the start of the round, enforcing a minimum inter-proposal interval.
+-3. One of two events fires:
+-   - **Ready signal** — `ProposalTask::signal()` is called from `try_increment_to_the_next_round()` when the primary successfully advances to a new round (e.g. after a leader certificate is committed). This is delivered via a `watch` channel.
++1. `MIN_BATCH_DELAY` has elapsed since the last proposal, enforcing a minimum inter-proposal interval.
++2. One of two events fires:
++   - **Ready signal** — `ProposalTask::signal(round)` is called from `try_increment_to_the_next_round()` when the primary successfully advances to the new round `round` (e.g. after a leader certificate is committed). This is delivered via a `watch` channel that holds the highest signalled round. The task is ready when that round is above the round of its last proposal, so it keeps a signal that arrives while it proposes.
+    - **`MAX_BATCH_DELAY` timeout** — If no signal arrives within `MAX_BATCH_DELAY` of the round start, the task proceeds anyway. This handles the case where the elected leader's certificate never arrives.
+ 
+ A short `CREATE_BATCH_INTERVAL` heartbeat keeps the round-change check alive while waiting.
+ 
+ **Stage 2 — Propose**
+ 
+-The task calls `propose_batch()` in a loop until it returns `Ok(true)` (batch submitted). On `Ok(false)` or a transient error it retries every `CREATE_BATCH_INTERVAL`. If the round advances during retries, the task restarts from Stage 1.
++The task calls `propose_batch()` in a loop until it returns `Ok(Some(round))` (batch submitted for `round`). On `Ok(None)` or a transient error it retries, first after `CREATE_BATCH_INTERVAL` and then with a backoff of at most `MAX_BATCH_DELAY`. If the round advances during retries, the task restarts from Stage 1.
++
++The task does not check the sync state of the node. `propose_batch()` returns `Ok(None)` while the previous round has no quorum of certificates in storage, which is the local guard against a proposal on a DAG that is behind. Block sync also advances the round (`Storage::sync_round_with_block`), so a node that catches up restarts from Stage 1.
+ 
+ **Stage 3 — Wait for signatures**
+ 
+-Once the batch is broadcast, the task periodically calls `propose_batch()` every `MAX_BATCH_DELAY` to rebroadcast to any validators that have not yet signed. It exits this stage as soon as the round advances (detected either via the ready signal or by polling `current_round()`).
++Once the batch is broadcast, the task periodically calls `propose_batch()` every `MAX_BATCH_DELAY` to rebroadcast to any validators that have not yet signed. It exits this stage as soon as the round advances (detected either via the ready signal or by polling `current_round()`). If the round advances just before a rebroadcast, that call proposes the batch of the new round, and the task stays in this stage for that round.
+ 
+ ### Ledger Advancement
+ 
+```
+
+**File**: `node/bft/src/primary.rs` (modified, +14/-3)
+```diff
+@@ -467,6 +467,18 @@ impl<N: Network> proposal_task::BatchPropose for Primary<N> {
+         Primary::current_round(self)
+     }
+ 
++    async fn propose_batch(&self) -> Result<Option<u64>> {
++        if !Primary::propose_batch(self).await? {
++            return Ok(None);
++        }
++        // `Primary::propose_batch` records the round of each batch. Hazard: this reads the round
++        // after that call released its lock, so it is the round of this batch only as long as
++        // nothing else calls `Primary::propose_batch` at the same time.
++        Ok(self.latest_proposal_timestamp.read().await.map(|(round, _)| round))
++    }
++}
++
++impl<N: Network> Primary<N> {
+     /// Proposes the batch for the current round.
+     ///
+     /// This method performs the following steps:
+@@ -1808,7 +1820,7 @@ impl<N: Network> Primary<N> {
+             // Notify the proposal task if the new round is ready.
+             if is_ready {
+                 debug!("Primary is ready to propose the next round");
+-                self.proposal_task.signal();
++                self.proposal_task.signal(self.current_round());
+             } else {
+                 debug!("Primary is not ready to propose the next round");
+             }
+@@ -2286,7 +2298,7 @@ impl<N: Network> Primary<N> {
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{proposal_task::BatchPropose as _, *};
++    use super::*;
+     use crate::{
+         BFT,
+         helpers::init_primary_channels,
+@@ -4565,7 +4577,6 @@ mod tests {
+         /// its batch of round 1. The primary is in round 2 from then on, so it proposes its batch
+         /// of round 2 as soon as `MIN_BATCH_DELAY` has elapsed since its last proposal.
+         #[test]
+-        #[ignore = "fails: the proposal task clears its ready flag after it proposes, and loses the signal of a round that started in the meantime"]
+         fn round_ends_as_the_primary_proposes() {
+             static NUM_PROPOSED_FIRST: AtomicUsize = AtomicUsize::new(0);
+             static NUM_CERTIFICATES_FIRST: AtomicUsize = AtomicUsize::new(0);
+```
+
+**File**: `node/bft/src/primary/proposal_task.rs` (modified, +268/-79)
+```diff
+@@ -29,11 +29,12 @@ pub(super) trait BatchPropose: Send + Sync {
+     /// Returns the current consensus round.
+     fn current_round(&self) -> u64;
+ 
+-    /// Attempts to propose a batch.
++    /// Attempts to propose a batch for the current round, which can be a later round than the
++    /// caller last saw.
+     ///
+-    /// Returns `Ok(true)` when a batch was successfully proposed, `Ok(false)` to retry, and
+-    /// `Err` on an unexpected error.
+-    async fn propose_batch(&self) -> Result<bool>;
++    /// Returns `Ok(Some(round))` when a batch was successfully proposed for `round`, `Ok(None)`
++    /// to retry, and `Err` on an unexpected error.
++    async fn propose_batch(&self) -> Result<Option<u64>>;
+ }
+ 
+ /// Manages batch proposal readiness and drives the batch proposal loop.
+@@ -54,74 +55,110 @@ impl<N: Network> Clone for ProposalTask<N> {
+ 
+ /// The inner state of a [`ProposalTask`], shared via `Arc`.
+ struct ProposalTaskInner {
+-    /// Tracks whether the primary is ready to propose a new batch.
++    /// The highest round that [`ProposalTask::signal`] named as ready for a batch proposal.
+     ///
+-    /// Initialized to `true` so round 1 can be proposed immediately without an explicit signal.
+-    /// Set to `true` by [`ProposalTask::signal`] when a new round starts,
+-    /// and reset to `false` after a batch is successfully proposed.
+-    ready: watch::Sender<bool>,
++    /// The task is ready when this is above the round of its last proposal, so a proposal uses
++    /// up the signals of its round and of the rounds before it, and no later one. Hazard: a flag
++    /// that the task clears when it proposes cannot tell the two apart. It loses the signal of a
++    /// round that starts while the task proposes, or keeps one for a round that has its batch.
++    ready_round: watch::Sender<u64>,
++    /// Whether the task proposes its first batch without a signal, so that the primary can
++    /// propose in the round that it starts in.
++    is_ready_at_start: bool,
+ }
+ 
+ impl<N: Network> Default for ProposalTask<N> {
+     fn default() -> Self {
+-        let (ready, _) = watch::channel(true);
+-        Self { inner: Arc::new(ProposalTaskInner { ready }), _phantom: PhantomData }
++        Self::new(true)
+     }
+ }
+ 
+ impl<N: Network> ProposalTask<N> {
+-    /// Signals that the primary is ready to propose a new batch for the current round.
++    fn new(is_ready_at_start: bool) -> Self {
++        let (ready_round, _) = watch::channel(0);
++        Self { inner: Arc::new(ProposalTaskInner { ready_round, is_ready_at_start }), _phantom: PhantomData }
++    }
++
++    /// Signals that the primary is ready to propose a new batch for `round`, the round that it
++    /// is in.
+     ///
+     /// Should be called from [`Primary::try_increment_to_the_next_round`] whenever the primary
+     /// successfully advances to a new round.
+-    pub fn signal(&self) {
+-        self.inner.ready.send_replace(true);
++    pub fn signal(&self, round: u64) {
++        self.inner.ready_round.send_if_modified(|ready_round| {
++            let is_higher = round > *ready_round;
++            if is_higher {
++                *ready_round = round;
++            }
++            is_higher
++        });
+     }
+ 
+     /// Returns a receiver that observes [`Self::signal`] (only used in unit tests).
+     #[cfg(test)]
+-    pub(super) fn subscribe(&self) -> watch::Receiver<bool> {
+-        self.inner.ready.subscribe()
++    pub(super) fn subscribe(&self) -> watch::Receiver<u64> {
++        self.inner.ready_round.subscribe()
+     }
+ 
+     /// Runs the batch proposal loop. This is intended to be spawned as a long-running task.
+     ///
+-    /// Each iteration covers one full round (wait → propose → wait for signatures).
++    /// Each iteration waits for a round to be ready, proposes a batch, and waits for its
++    /// signatures. It ends when the round of the batch ends. If the call that sends the batch
++    /// again proposes a batch for a later round, the iteration goes on with that round.
+     /// The three stages are implemented as separate methods; see their doc-comments for details.
+     pub(super) async fn run<P: BatchPropose + 'static>(self, primary: P) {
+-        let mut ready_rx = self.inner.ready.subscribe();
++        let mut ready_rx = self.inner.ready_round.subscribe();
+         let mut earliest_proposal = Instant::now() + MIN_BATCH_DELAY;
++        // The lowest signalled round that makes the task ready. It is the one after the round of
++        // the last proposal, or any round before the first proposal. A signal that the task has
++        // not used thus stays good for later rounds.
++        let mut min_ready_round = if self.inner.is_ready_at_start { 0 } else { 1 };
+ 
+         loop {
+             let round = primary.current_round();
+             let round_start = Instant::now();
+ 
+-            if !Self::wait_until_proposal_ready(&primary, &mut ready_rx, round, round_start, earliest_proposal).await {
++            if !Self::wait_until_proposal_ready(
++
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4840** (2026-12-02): Log the CUDA MSM cutoff at startup and reject an invalid value (@cbeck88)
+- **PR #4837** (2026-12-02): Bump snarkVM to aleo-labs-protocol/snarkVM@951965fc3 (@aleo-labs-merge-bot[bot])
+- **PR #4835** (2026-12-02): Log the MSM bucket cutoff at startup and refuse an invalid value (@cbeck88)
 - **PR #4831** (2026-12-02): Bump snarkVM to aleo-labs-protocol/snarkVM@6fd9b239f (@aleo-labs-merge-bot[bot])
 - **PR #4830** (2026-12-02): Merge release/v5.0 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4826** (2026-12-01): Bump cookie from 0.18.2 to 0.18.3 (@dependabot[bot])
-- **PR #4823** (closed): Remove the transmissions of a garbage collected round without the certificate update mutex (@cbeck88)
-- **PR #4816** (2026-12-01): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
-- **PR #4815** (2026-12-01): Prepare snarkOS 5.0.0 for mainnet V23 (@snarkworld)
 
 ---
 
@@ -2264,59 +2684,65 @@ Test timer races in Primary and Sync under shuttle
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in primary.rs
+## X. Log the CUDA MSM cutoff at startup in cuda builds
 
 **RULE**:
-When implementing operations in `node/bft/src/primary.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/src/commands/start.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebfd68db`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f7fe20e1`: Log the CUDA MSM cutoff at startup in cuda builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/primary.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/src/commands/start.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    ///
-    /// Hazard: the gateway of these tests has no connection, so nothing that the primary sends
-    /// arrives. A test puts the answers of the peers into the channels of the primary.
-        use crate::helpers::init_primary_channels;
-        use snarkos_utilities::{
-            shuttle::future::block_on,
-            shuttle_test::{assert_occurred, check, check_async},
-            time::{Instant, sleep},
-        };
-        use std::{
-            sync::atomic::{AtomicUsize, Ordering},
-            time::Duration,
-        };
+    algorithms::msm::{BUCKET_MIN_BASES_VAR, MinBasesConfigSource, VariableBase},
+        // snarkVM reads each MSM cutoff once, at the first call, and replaces an invalid value with the default.
+        // Keep these calls before anything that can prove or verify, so that an invalid value stops the node.
+        log_msm_cutoff("bucket", BUCKET_MIN_BASES_VAR, VariableBase::bucket_min_bases())?;
+        #[cfg(feature = "cuda")]
+        log_msm_cutoff("CUDA", snarkvm::algorithms::msm::CUDA_MIN_BASES_VAR, VariableBase::cuda_min_bases())?;
+/// Logs the MSM cutoff `name` that snarkVM resolved from the environment variable `var`, or returns an
+/// error if its value is invalid.
+fn log_msm_cutoff(name: &str, var: &str, (min_bases, source): (usize, MinBasesConfigSource)) -> Result<()> {
+    let raw = std::env::var_os(var);
+    let line = describe_msm_cutoff(name, var, min_bases, source, raw.as_deref())?;
+    info!("{line}");
+    Ok(())
+}
 
-        /// Returns the certificate of each peer of the primary for round 1, with no transmissions.
-        fn sample_peer_certificates(
-            accounts: &[(SocketAddr, Account<CurrentNetwork>)],
-            committee: &Committee<CurrentNetwork>,
-            rng: &mut TestRng,
-        ) -> Vec<(SocketAddr, BatchCertificate<CurrentNetwork>)> {
-            accounts
-                .iter()
-                .skip(1)
-                .map(|(peer_ip, account)| {
-                    let batch_header = BatchHeader::new(
-                        account.private_key(),
-                        1,
-                        now(),
-                        committee.id(
+/// Returns the log line for the MSM cutoff `name`, which is `min_bases` from `source`, or an error if
+/// `source` is `InvalidEnvironment`. `raw` is the value of the environment variable `var`, which the error
+/// quotes.
+fn describe_msm_cutoff(
+    name:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        use snarkos_utilities::{shuttle::future::block_on, shuttle_test::check};
+    algorithms::msm::{BUCKET_MIN_BASES_VAR, BucketMinBasesSource, VariableBase},
+        // snarkVM reads the MSM bucket cutoff once, at the first call, and replaces an invalid value with the default.
+        // Keep this call before anything that can verify a proof, so that an invalid value stops the node.
+        let (min_bases, source) = VariableBase::bucket_min_bases();
+        let raw = std::env::var_os(BUCKET_MIN_BASES_VAR);
+        let msm_bucket_cutoff = describe_msm_bucket_cutoff(min_bases, source, raw.as_deref())?;
+        info!("{msm_bucket_cutoff}");
+/// Returns the log line for the MSM bucket cutoff `min_bases` from `source`, or an error if `source` is
+/// `InvalidEnvironment`. `raw` is the value of `BUCKET_MIN_BASES_VAR`, which the error quotes.
+fn describe_msm_bucket_cutoff(min_bases: usize, source: BucketMinBasesSource, raw: Option<&OsStr>) -> Result<String> {
+        BucketMinBasesSource::Default => Ok(format!("MSM bucket cutoff: {min_bases} bases (default)")),
+        BucketMinBasesSource::Environment => {
+            Ok(format!("MSM bucket cutoff: {min_bases} bases ({BUCKET_MIN_BASES_VAR})"))
+        }
+        BucketMinBasesSource::InvalidEnvironment => bail!(
+  
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebfd68db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f7fe20e1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

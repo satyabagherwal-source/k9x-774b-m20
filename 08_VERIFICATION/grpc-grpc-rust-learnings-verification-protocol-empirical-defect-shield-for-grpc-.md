@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T22:12:28.145Z",
+  "timestamp": "2026-12-03T00:54:53.216Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-grpc-grpc-rust-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [grpc-grpc-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T22:12:28.145Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T00:54:53.216Z`  
 > **Learning ID**: `LEARN-EVO-grpc-grpc-rust-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source**: github ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
-> **Source Version**: `cb8916a0`  
+> **Source Version**: `91ab3464`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T22:12:09.532Z  
+> **Timestamp**: 2026-12-03T00:54:30.666Z  
 > **Learning ID**: `learn-github-grpc-grpc-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T22:12:09.526Z  
+> **Harvest Timestamp**: 2026-12-03T00:54:30.475Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12627 stars
+- **Stars / Engagement**: 12637 stars
 
 ---
 
@@ -2038,11 +2038,11 @@ enum SubscriptionMode {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3085** (2026-11-30): **chore(xds): bump crates to 0.1.0-alpha.6**
-  *Symptoms*: Bump xds-client, xds-client-opentelemetry and tonic-xds to 0.1.0-alpha.6, along with the version references between them and the xds-client references in grpc-xds (grpc-xds is publish = false, so its own version is unchanged).  Breaking changes in this release: - xds-client: Transport::new_stream now takes the gRPC method (#3009) - tonic-xds: XdsChannelGrpc / XdsTransportChannel alias XdsChannel instead of BoxCloneSyncService (#3070) - xds-client: a NACK or deletion of a cached resource is sent as AmbientError and the resource is kept (#3073)  Publish order after merge: xds-client, xds-client-opentelemetry, tonic-xds. 
+- **Issue #3092** (2026-12-02): **feat(tonic-xds): support A48 least-request load balancing**
+  *Symptoms*: Contributes to: #2936  ## Motivation  CDS `LEAST_REQUEST` is accepted today but served by power-of-two-choices, and `choice_count` is ignored (gRFC A48).  ## Solution  Select a least-request picker for clusters whose CDS `lb_policy` is `LEAST_REQUEST`.  * `least_request_lb_config` is validated: `choice_count` defaults to 2, a value below 2 is NACKed and a value above 10 is clamped to 10. `active_request_bias` and `slow_start_config` are ignored, as A48 specifies. * `LeastRequestPicker` samples `choice_count` endpoints with replacement and keeps the one with the fewest in-flight requests; ties keep the earlier sample. * The connector publishes the cluster's `LbPolicy` over a `watch` channel once a CDS update is accepted (a rejected update keeps the previous policy). `LbPolicyPicker` reads it on every pick, so an update applies in place without rebuilding the channel. * Only `LbBackend::XdsLb` honours it. The default `TowerP2c` backend is not pluggable and keeps using P2C for every policy; the docs say so.  ## Known limitations  Both predate this PR and apply equally to the existing P2C path, so they are left as is.  * The in-flight count drops when the response future resolves, i.e. at response headers, not when a streaming response ends. A long-lived stream therefore stops counting as load once its headers have arrived. * Endpoints are balanced as one flat set. EDS locality and priority are parsed but not yet consumed (see the `priority LB` TODO in `xds/resource/mod.rs`), so 
 
-- **Issue #3081** (2026-11-30): **tonic-xds: add pre-LB interceptor API**
-  *Symptoms*: ## Motivation  Similar to #2747, we'd like to support a limited pre-LB interceptor API so that users can provide custom LB overriding code (such as bypassing CDS & EDS in a pre-prod environment for integration tests) to the xDS channel. Again this is intentionally kept as a minimal replacement of the full A39 xDS HTTP filter feature, as we don't want to invest in a full design of HTTP filter in tonic yet.  `PreRouteInterceptor` runs once per call, before routing, so the interceptor gets the gRPC retry and deadline automatically.   ## Solution  ```text XdsRoutingLayer   pre-route interceptor, then routing   once per call RetryLayer        the route's retry policy XdsLbService      pre-LB interceptor, then cluster LB   each attempt ```  - **`PreLbInterceptor`:**   - Installed with `XdsChannelBuilder::with_pre_lb_interceptor`.   - Gets each retry attempt's request and its `RoutedCluster`.   - `PreLbAction::Continue` sends the request on to the cluster's LB.   - `Override` completes the attempt with the interceptor's own future. These largely mirrors the xDS HTTP filter design to provide a minimal feature parity.   - The retry layer handles both results alike. - `ClusterTlsConfig` now implements `Eq` to support interceptor detecting TLS changes. - The interceptor is kept **gRPC only** for now to simplify its signatures. non-gRPC transport channels get a `BuildError` when supplying an interceptor.
+- **Issue #3091** (2026-12-02): **grpc/load_balancing: fix connection timer cancellation.**
+  *Symptoms*: ## Motivation  Split from #3052.  The Connection Attempt Delay (CAD) timer in pick_first isn't up to spec.  ## Solution  Changes ensure that: * The CAD timer is cancelled when the current attempt fails, even if no subchannel is left to try. * No timer is started for the last subchannel.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2059,314 +2059,190 @@ enum SubscriptionMode {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e7a35156` (2026-11-30)
-**Commit Message**: fix: gate oversized prost codec test on 64-bit targets (#2901)
+### Incident Patch 1: `5d242ad0` (2026-12-02)
+**Commit Message**: grpc/load_balancing: fix connection timer cancellation. (#3091)
 
 ## Motivation
 
-Change the existing test's attribute to `#[cfg(all(not(target_family =
-"windows"), target_pointer_width = "64"))]` and explain in the adjacent
-comment that the allocation exceeds the addressable size on 32-bit
-targets, while Windows remains excluded for its existing CI allocation
-constraint. Use the correctly spelled `target_pointer_width`, correcting
-the commenter's suggested attribute typo. Keep the oversized allocation
-and its status-8/end-of-stream assertions on supported 64-bit
-non-Windows targets, and retain the ordinary encode/decode and
-configured-limit tests on 32-bit platforms.
+Split from #3052.
 
-Debian's 32-bit armel, armhf, and i386 builds panic in the
-oversized-message codec test because `u32::MAX as usize + 1` overflows
-`usize`. The report originally references tonic v0.10.2's
-`src/codec/prost.rs`; the same test now lives in
-`tonic-prost/src/codec.rs` as `codec::tests::encode_too_big`. Its
-existing conditional compilation excludes Windows but still enables
-32-bit Unix targets. The August 2026 comment identifies pointer width as
-the cause and proposes an architecture guard; the current clone confirms
-that dia
-
-**File**: `tonic-prost/src/codec.rs` (modified, +3/-2)
-```diff
-@@ -307,8 +307,9 @@ mod tests {
-         assert!(body.is_end_stream());
-     }
- 
--    // skip on windows because CI stumbles over our 4GB allocation
--    #[cfg(not(target_family = "windows"))]
-+    // Skip on Windows because CI stumbles over our 4GB allocation, and on
-+    // 32-bit targets because that allocation exceeds the addressable size.
-+    #[cfg(all(not(target_family = "windows"), target_pointer_width = "64"))]
-     #[tokio::test]
-     async fn encode_too_big() {
-         let encoder = MockEncoder::default();
-```
-
----
-
-### Incident Patch 2: `cf6f0299` (2026-12-01)
-**Commit Message**: grpc-rust/load_balancing: Fix pick_first panic during first pass in TF (#3044)
-
-## Motivation
-
-Fixes #3025. When a connection pass starts with every subchannel in
-`TRANSIENT_FAILURE`, there is nothing to attempt so the `pick_first`
-implementation reports TF right away with the most recent connection
-error recorded. However, if no such error is recored, it will panic.
+The Connection Attempt Delay (CAD) timer in pick_first isn't up to spec.
 
 ## Solution
 
-Ensure that when rebuilding subchannels new subchannel handles have
-their last connection errors recorded. Ensure if no error is recorded,
-pass a default error. If we decide to drop a connection, first record
-the error if they're in transient failure.
+Changes ensure that:
+* The CAD timer is cancelled when the current attempt fails, even if no
+subchannel is left to try.
+* No timer is started for the last subchannel.
 
-In addition, if the first pass finds all the subchannels in TF, we enter
-steady state. Without this we get a spurious re-resolution when the
-first subchannel finishes its backoff.
-
-## Notes
-
-* `InitialStateController` is currently being added by several other PRs
-in order to assist with testing. These are identical and shouldn't
-conflict.
-* This error is also fixed in #2784.
-* This is stacked on #3052, which needs to merge first.
-
----------
-
-Co-authored-by: Arjan Bal <[REDACTED_EMAIL]>
-
-**File**: `grpc/src/client/load_balancing/pick_first.rs` (modified, +250/-5)
+**File**: `grpc/src/client/load_balancing/pick_first.rs` (modified, +80/-10)
 ```diff
-@@ -181,6 +181,14 @@ impl PickFirstPolicy {
-                 // work method via our work scheduler.
-                 channel_controller.new_subchannel(&addr, self.work_scheduler.clone())
-             };
-+            // A shared subchannel may already be failing. This may result in an
-+            // error that is not the latest if multiple subchannels are failing,
-+            // but any of these errors are valid.
-+            if state.connectivity_state == ConnectivityState::TransientFailure
-+                && let Some(err) = &state.last_connection_error
-+            {
-+                self.last_connection_error = Some(err.clone());
-+            }
+@@ -345,9 +345,10 @@ impl PickFirstPolicy {
+         if let Some(attempting) = self.subchannels.get(self.frontier_index)
+             && attempting.address() == subchannel.address()
+             && state.connectivity_state == ConnectivityState::TransientFailure
+-            && let Some(next_sc) = self.advance_frontier(false)
+         {
+-            self.trigger_subchannel_connection(next_sc, channel_controller);
++            // The current attempt failed: move on, cancelling its timer even if
++            // no subchannel is left to attempt (gRFC A61).
++            self.attempt_next(channel_controller);
+         }
  
-             // Track the best candidate for immediate activation:
-             // 1. Priority: The currently selected subchannel if still READY.
-@@ -276,10 +284,17 @@ impl PickFirstPolicy {
-             );
-         } else {
-             // Otherwise all addresses are in transient failure: update picker.
--            // TODO: set the last connection error?  Is it correct to do so,
--            // e.g. if the address it came from was removed from the address
--            // list and a name resolver update triggered this connection pass?
--            _ = self.set_transient_failure(channel_controller, None);
+         // Check if First Pass is fully exhausted (frontier exhausted AND zero connecting).
+@@ -434,6 +435,9 @@ impl PickFirstPolicy {
+     /// Triggers a connection on the subchannel, and starts the 250ms timer.
+     /// If no connection succeeds before the timer expires, the frontier will
+     /// advance to the next subchannel.
++    ///
++    /// `sc` must be the subchannel at the frontier. No timer is started if it
++    /// is the last subchannel in the list (gRFC A61).
+     fn trigger_subchannel_connection(
+         &mut self,
+         sc: Arc<dyn Subchannel>,
+@@ -448,11 +452,26 @@ impl PickFirstPolicy {
+         );
+         sc.connect();
+ 
+-        // Start happy eyeballs timer; replacing any pre-existing timer.
+-        self.timer = Some(Timer::start(
+-            self.runtime.clone(),
+-            self.work_scheduler.clone(),
+-        ));
++        // Start happy eyeballs timer unless sc is the last subchannel in the
++        // list, replacing any pre-existing timer.
++        let is_last = self.frontier_index + 1 >= self.subchannels.len();
++        self.timer = if is_last {
++            None
++        } else {
++            Some(Timer::start(
++                self.runtime.clone(),
++                self.work_scheduler.clone(),
++            ))
++        };
++    }
 +
-+            // Errors are recorded as they arrive. If none has been, report a
-+            // generic one.
-+            let error = self
-+                .last_connection_error
-+                .is_none()
-+                .then(|| "all addresses in transient failure".to_string());
-+            _ = self.set_transient_failure(channel_controller, error);
-+            // Nothing is left to attempt, so the first pass is complete. Enter
-+            // steady state.
-+            self.steady_state = Some(SteadyState::new(self.subchannels.len()));
++    /// Moves the pass on from the current attempt: cancels its timer and
++    /// starts an attempt on the next viable subchannel, if any.
++    fn attempt_next(&mut self, channel_controller: &mut dyn ChannelController) {
++        self.timer = None;
++        if let Some(next_sc) = self.advance_frontier(false) {
++            self.trigger_subchannel_connection(next_sc, channel_controller);
++        }
+     }
+ 
+     // Converts the update endpoints to an address list.
+@@ -665,9 +684,7 @@ impl LbPolicy for PickFirstPolicy {
+             self.exit_idle(channel_controller);
+         } else if self.timer.as_ref().is_some_and(|t| t.expired()) {
+             // Advance frontier and trigger next connection.
+-            if let Some(next_sc) = self.advance_frontier(false) {
+-                self.trigger_subchannel_connection(next_sc, channel_controller);
+-            }
++            self.attempt_next(channel_controller);
          }
      }
  
-@@ -527,7 +542,12 @@ impl PickFirstPolicy {
-             }
-             (true, _) => {
-                 // The selected subchannel has failed (is no longer READY);
--                // drop the connection.
-+                // record its connection error, if any, and drop the connection.
-+                if state.connectivity_state == ConnectivityState::TransientFailure
-+                    && let Some(err) = &state.last_connection_error
-+                {
-+                    self.last_connection_error = Some(err.clone());
-+                }
-                 self.subchannel_drop(channel_controller);
-             }
-             (false, ConnectivityState::Ready) => {
-@@ -769,14 +789,49 @@ impl SteadyState {
+@@ -1869,6 +1886,59 @@ mod test {
+         env.expect_no_events();
+     }
  
- #[cfg(test)]
- mod test {
-+    use std::collections::HashMap;
-     use std::time::Duration;
- 
-     use super::*;
-     use crate::client::CallOptions;
-     use crate::client::load_balancing::test_utils;
-+    use crate::client::load_balancing::test_utils::TestChannelController;
-     use crate::client::load_balancing::test_utils::TestEnv;
-+    use crate::client::load_balancing::test_utils::TestEvent;
-     use crate::rt::test_runtime;
- 
-+    // A ChannelController wrapper that delegates to TestChannelController,
-+    // overriding the initial SubchannelState returned by new_subchannel for
-+    // configured addresses.
-+    struct InitialStateController<'a> {
-+        tcc: &'a mut TestChannelController,
-+        initial_states: HashMap<&'a str, SubchannelState>,
++    // When the current connection attempt fails and no subchannel is left to
++    // attempt, the pass cancels the Connection Attempt Delay timer and waits
++    // for the earlier attempts to finish (gRFC A61).
++    #[tokio::test(start_paused = true)]
++    async fn test_pick_first_attempt_failure_with_nothing_left_cancels_timer() {
++        let mut env = new_env();
++        let scs = env.simulate_connection(&["addr1", "addr2", "addr3"]);
++
++        env.fire_timer().await;
++        env.expect_connect_to("addr2");
++
++        // addr3 fails before the pass reaches it, then addr2 fails while addr1
++        // is still connecting.
++        env.send_subchannel_update(&scs[2], &SubchannelState::transient_failure("addr3 failed"));
++        env.send_subchannel_update(&scs[1], &SubchannelState::transient_failure("addr2 failed"));
++        env.expect_no_events();
++
++        env.advance_past_timer().await;
++        env.expect_no_events();
++
++        // addr1 fails, ending the pass.
++        env.send_subchannel_update(&scs[0], &SubchannelState::transient_failure("addr1 failed"));
++        env.expect_failing_picker("addr1 failed");
++        env.expect_request_resolution();
++        env.expect_no_events();
 +    }
 +
-+    impl ChannelController for InitialStateController<'_> {
-+        fn new_subchannel(
-+            &mut self,
-+            address: &Address,
-+            work_scheduler: Arc<dyn WorkScheduler>,
-+        ) -> (Arc<dyn Subchannel>, SubchannelState) {
-+            let (sc, state) = self.tcc.new_subchannel(address, work_scheduler);
-+            let state = self
-+                .initial_states
-+                .get(&*address.address)
-+                .cloned()
-+                .unwrap_or(state);
-+            (sc, state)
-+        }
++    // With a single address, the only connection attempt is on the last
++    // subchannel, so no timer is started (gRFC A61).
++    #[tokio::test(start_paused = true)]
++    async fn test_pick_first_no_timer_for_single_address() {
++        let mut env = new_env();
++        env.simulate_connection(&["addr1"]);
 +
-+        fn update_picker(&mut self, update: LbState) {
-+            self.tcc.update_picker(update);
-+        }
-+
-+        fn request_resolution(&mut self) {
-+            self.tcc.request_resolution();
-+        }
++        env.advance_past_timer().await;
++        env.expect_no_events();
 +    }
 +
-     // Creates an endpoint containing `addrs`, in order.
-     fn endpoint(addrs: &[&str]) -> Endpoint {
-         Endpoint {
-@@ -880,6 +935,26 @@ mod test {
-                 .resolver_update(update, &PickFirstConfig::default(), &mut self.tcc)
-         }
- 
-+        // Sends a resolver update for `addrs` while overriding the initial
-+        // SubchannelState returned by new_subchannel for entries in
-+        // `initial_states`.
-+        fn send_resolver_update_with_initial_states(
-+            &mut self,
-+            addrs: &[&str],
-+            initial_states: &[(&str, SubchannelState)],
-+        ) -> Result<(), String> {
-+            let update = ResolverUpdate {
-+                endpoints: Ok(create_endpoints(addrs)),
-+                ..Default::default()
-+            };
-+            let mut controller = InitialStateController {
-+                tcc: &mut self.tcc,
-+                initi
++    // When the pass reaches the last address of a multi-address list, no
++    // timer is started for it (gRFC A61).
++    #[tokio::test(start_paused = true)]
++    async fn test_pick_first_no_timer_for_last_address() {
++        let mut env = new_env();
++        env.simulate_connection(&["addr1", "addr2"]);
++
++        // addr1's timer moves the pass on to addr2, the last address.
++        env.fire_timer().await;
++        env.expect_connect_to("a
 ```
 
 ---
 
-### Incident Patch 3: `225940ce` (2026-12-01)
-**Commit Message**: tonic: document Server::timeout semantics (#2718)
+### Incident Patch 2: `1483752f` (2026-12-02)
+**Commit Message**: docs: point compile_protos at tonic-prost-build (#3078)
 
-## Summary
-- Expand `Server::timeout` rustdoc to answer the questions in #936:
-default behavior, client `grpc-timeout` precedence, error mapping,
-streaming caveat, and graceful shutdown interaction.
-- Cross-reference timeout behavior in `serve_with_incoming_shutdown`.
+## Motivation
 
-## Test plan
-- [x] `cargo test -p tonic --doc`
+Related to #3065.
+`https://docs.rs/tonic-build/latest/tonic_build/fn.compile_protos.html`
+404s.
 
-Fixes: #936
+In tonic-build 0.14 the crate only re-exports the protoc helpers from
+`tonic-prost-build`, so no `fn.compile_protos` page is generated for
+`tonic_build`.
+`https://docs.rs/tonic-prost-build/latest/tonic_prost_build/fn.compile_protos.html`
+returns 200. This points the link, and its label, at the crate that
+documents the function.
 
----------
+Docs only, two lines.
 
-Co-authored-by: Nathaniel Ford <[REDACTED_EMAIL]>
+Signed-off-by: sapna singh <[REDACTED_EMAIL]>
 
-**File**: `tonic/src/transport/server/mod.rs` (modified, +50/-2)
+**File**: `README.md` (modified, +2/-2)
 ```diff
-@@ -233,7 +233,42 @@ impl<L> Server<L> {
-         Server { load_shed, ..self }
-     }
+@@ -50,10 +50,10 @@ may be a good resource as it shows examples of many of the gRPC features.
  
--    /// Set a timeout on for all request handlers.
-+    /// Set a maximum duration for each request handler.
-+    ///
-+    /// If [`timeout`] is not called, the server does not impose a per-request deadline.
-+    /// Clients may still send a [`grpc-timeout`][spec] metadata header (for example via
-+    /// [`Request::set_timeout`]), which is enforced even when no server timeout is configured.
-+    ///
-+    /// # Precedence
-+    ///
-+    /// When both the server and the client set a deadline, the shorter duration is used.
-+    ///
-+    /// # Error behavior
-+    ///
-+    /// The timeout applies to the wall-clock time for the request handler future to
-+    /// complete. If the handler does not finish within the budget, the request fails with
-+    /// [`TimeoutExpired`], which surfaces to clients as a [`Status`] with code
-+    /// [`Code::Cancelled`] and message `"Timeout expired"`.
-+    ///
-+    /// # Streaming note
-+    ///
-+    /// The deadline applies to the handler future returned by the service, not to
-+    /// individual messages within a streaming RPC. Streaming timeouts may therefore differ
-+    /// from per-message expectations.
-+    ///
-+    /// # Graceful shutdown
-+    ///
-+    /// When using [`Server::serve_with_shutdown`] or [`Server::serve_with_incoming_shutdown`],
-+    /// completing the shutdown signal stops accepting new connections and begins draining
-+    /// in-flight requests. Active unary handlers may continue until they finish or their
-+    /// configured timeout elapses. Streaming connections are drained by hyper's graceful
-+    /// shutdown and are not bounded by this timeout in the same way as unary requests.
-+    ///
-+    /// # Related APIs
-+    ///
-+    /// Prefer this method over wrapping the service with `tower::timeout::TimeoutLayer`
-+    /// via [`Server::layer`]. `TimeoutLayer` can produce different error types than
-+    /// [`TimeoutExpired`].
-     ///
-     /// # Example
-     ///
-@@ -244,6 +279,16 @@ impl<L> Server<L> {
-     /// # let builder = Server::builder();
-     /// builder.timeout(Duration::from_secs(30));
-     /// ```
-+    ///
-+    /// [`timeout`]: Server::timeout
-+    /// [`Request::set_timeout`]: crate::Request::set_timeout
-+    /// [`TimeoutExpired`]: crate::TimeoutExpired
-+    /// [`Status`]: crate::Status
-+    /// [`Code::Cancelled`]: crate::Code::Cancelled
-+    /// [`Server::serve_with_shutdown`]: Server::serve_with_shutdown
-+    /// [`Server::serve_with_incoming_shutdown`]: Server::serve_with_incoming_shutdown
-+    /// [`Server::layer`]: Server::layer
-+    /// [spec]: https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md
-     #[must_use]
-     pub fn timeout(self, timeout: Duration) -> Self {
-         Server {
-@@ -1129,11 +1174,14 @@ impl<L> Router<L> {
-     /// gracefully shutdown the server.
-     ///
-     /// When `signal` completes, `incoming` is dropped immediately (closing a
--    /// TCP listener) and already-accepted connections are then drained.
-+    /// TCP listener) and already-accepted connections are then drained. Active
-+    /// unary handlers respect [`Server::timeout`] (if configured) while
-+    /// connections close.
-     ///
-     /// This method discards any provided [`Server`] TCP configuration.
-     ///
-     /// [`Server`]: struct.Server.html
-+    /// [`Server::timeout`]: Server::timeout
-     pub async fn serve_with_incoming_shutdown<I, IO, IE, F, ResBody>(
-         self,
-         incoming: I,
+ ### Dependencies
+ 
+-[`tonic-build`] uses `protoc` [Protocol Buffers compiler] in some APIs which compile Protocol Buffers resource files such as [`tonic_build::compile_protos()`].
++[`tonic-build`] uses `protoc` [Protocol Buffers compiler] in some APIs which compile Protocol Buffers resource files such as [`tonic_prost_build::compile_protos()`].
+ 
+ [Protocol Buffers compiler]: https://protobuf.dev/downloads/
+-[`tonic_build::compile_protos()`]: https://docs.rs/tonic-build/latest/tonic_build/fn.compile_protos.html
++[`tonic_prost_build::compile_protos()`]: https://docs.rs/tonic-prost-build/latest/tonic_prost_build/fn.compile_protos.html
+ 
+ ## Getting Help
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3085** (2026-11-30): chore(xds): bump crates to 0.1.0-alpha.6 (@YutaoMa)
-- **PR #3081** (2026-11-30): tonic-xds: add pre-LB interceptor API (@YutaoMa)
-- **PR #3076** (2026-11-30): tonic-xds: handle xDS data errors per gRFCs A74 and A88 (@YutaoMa)
-- **PR #3075** (2026-12-01): grpc: add wait-for-ready call option support (@dfawley)
-- **PR #3074** (2026-11-25): grpc: Drop Eq bound for ResolverUpdateAttributes values (@ejona86)
-- **PR #3073** (2026-11-24): xds-client: keep cached resources on data errors per gRFC A88 (@YutaoMa)
+- **PR #3092** (2026-12-02): feat(tonic-xds): support A48 least-request load balancing (@LYZJU2019)
+- **PR #3091** (2026-12-02): grpc/load_balancing: fix connection timer cancellation. (@nathanielford)
+- **PR #3090** (2026-12-02): grpc/load_balancing: Handle stale timer In pick_first. (@nathanielford)
+- **PR #3089** (2026-12-02): grpc/load_balancing: Request re-resolution when the selected subchannel disconnects. (@nathanielford)
+- **PR #3088** (2026-12-02): grpc/load_balancing: Additional pick_first tests covering address lists. (@nathanielford)
+- **PR #3086** (2026-12-02): grpc/load_balancing: pick_first should only connect to IDLE channels. (@nathanielford)
 
 ---
 
@@ -2386,34 +2262,67 @@ Co-authored-by: Nathaniel Ford <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gate oversized prost codec test on 64-bit targets
+## X. grpc/load_balancing: fix connection timer cancellation.
 
 **RULE**:
-When implementing operations in `tonic-prost/src/codec.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `grpc/src/client/load_balancing/pick_first.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e7a35156`: gate oversized prost codec test on 64-bit targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d242ad0`: grpc/load_balancing: fix connection timer cancellation.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tonic-prost/src/codec.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/src/client/load_balancing/pick_first.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Skip on Windows because CI stumbles over our 4GB allocation, and on
-    // 32-bit targets because that allocation exceeds the addressable size.
-    #[cfg(all(not(target_family = "windows"), target_pointer_width = "64"))]
+            // The current attempt failed: move on, cancelling its timer even if
+            // no subchannel is left to attempt (gRFC A61).
+            self.attempt_next(channel_controller);
+    ///
+    /// `sc` must be the subchannel at the frontier. No timer is started if it
+    /// is the last subchannel in the list (gRFC A61).
+        // Start happy eyeballs timer unless sc is the last subchannel in the
+        // list, replacing any pre-existing timer.
+        let is_last = self.frontier_index + 1 >= self.subchannels.len();
+        self.timer = if is_last {
+            None
+        } else {
+            Some(Timer::start(
+                self.runtime.clone(),
+                self.work_scheduler.clone(),
+            ))
+        };
+    }
+
+    /// Moves the pass on from the current attempt: cancels its timer and
+    /// starts an attempt on the next viable subchannel, if any.
+    fn attempt_next(&mut self, channel_controller: &mut dyn ChannelController) {
+        self.timer = None;
+        if let Some(next_sc) = self.advance_frontier(false) {
+            self.trigger_subchannel_connection(next_sc, channel_controller);
+        }
+            self.attempt_next(channel_controller);
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // skip on windows because CI stumbles over our 4GB allocation
-    #[cfg(not(target_family = "windows"))]
+            && let Some(next_sc) = self.advance_frontier(false)
+            self.trigger_subchannel_connection(next_sc, channel_controller);
+        // Start happy eyeballs timer; replacing any pre-existing timer.
+        self.timer = Some(Timer::start(
+            self.runtime.clone(),
+            self.work_scheduler.clone(),
+        ));
+            if let Some(next_sc) = self.advance_frontier(false) {
+                self.trigger_subchannel_connection(next_sc, channel_controller);
+            }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e7a35156` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d242ad0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

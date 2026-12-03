@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T00:40:30.993Z",
+  "last_updated": "2026-12-03T00:54:56.875Z",
   "total_records": 3188,
   "domains": {
     "A": {
@@ -9189,8 +9189,8 @@
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "1eadca2a08d0830abcd1532725180957f81522f3bf1aa94fff32030b43350870",
-      "created_at": "2026-12-02T04:02:46.786Z"
+      "content_hash": "5b553cd6f9daf969f1a1be86a90f8fd398d53a1a79527c584aa41823d04f847a",
+      "created_at": "2026-12-03T00:54:49.061Z"
     },
     "DOM-D-303E5CE5": {
       "record_id": "DOM-D-303E5CE5",
@@ -9292,10 +9292,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "35e3d215cf6d0fdccb40461b3d07714098d97bcf538daf6301bc6e0599e1c420",
-      "created_at": "2026-12-02T22:26:28.702Z"
+      "content_hash": "358c4e41a276b5ebb410ee5c895e7e35841a6a698193feb689ab3d9412f004a9",
+      "created_at": "2026-12-03T00:54:39.383Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10938,8 +10938,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "d1a387e8ae14bb2878758d7c8b7ca7e9d92c9a91fd60b632b48b584d6f35bd4f",
-      "created_at": "2026-12-01T22:12:11.589Z"
+      "content_hash": "bebe65d6c315abec20dec62181f33483a8c2fb36027820f67706d2e93f2fd4b4",
+      "created_at": "2026-12-03T00:54:32.719Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -10974,8 +10974,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "0d20ec9f8390dec3459d6e1a8eeb214beda7d15c3bbc182deecbdad5202eb023",
-      "created_at": "2026-12-01T22:12:28.611Z"
+      "content_hash": "43fca485728cac460ac426a8fa3378588615edd62d43153bb6ca4b204486756c",
+      "created_at": "2026-12-03T00:54:53.647Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -19430,8 +19430,8 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-learnings-technical-construction-intelligence-clickhouse-c.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "9c337c809b3b785f1916c4c54854eb9e559b32483baed3a73c827f8cc3b23b22",
-      "created_at": "2026-12-02T04:02:52.847Z"
+      "content_hash": "66cdb54d82f52c236dfde86e77668ca5b938bff45491de56daa72f07a0a62cdd",
+      "created_at": "2026-12-03T00:54:56.875Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-",
@@ -24710,8 +24710,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "a7789be506cbd70de54e3e28e8f7ab6d072b18b856b75525454d9be57a3a189a",
-      "created_at": "2026-12-02T20:07:08.211Z"
+      "content_hash": "3be8da6b256004bf49725d8ccf6fa8f6671bd1fbe31c968b3121cff3f6aa856b",
+      "created_at": "2026-12-03T00:54:55.293Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",

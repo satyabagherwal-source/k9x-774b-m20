@@ -15530,3 +15530,6 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `849912c9` | Multi-dimensional audit evidence | 2026-12-03T00:30:34.584Z |
 | `learn-github-transact-rs-sqlx` | `https://github.com/transact-rs/sqlx` | `e7d74ad9` | Multi-dimensional audit evidence | 2026-12-03T00:40:10.325Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `85526b5a` | Multi-dimensional audit evidence | 2026-12-03T00:40:24.180Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `91ab3464` | Multi-dimensional audit evidence | 2026-12-03T00:54:32.135Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `17b2ba24` | Multi-dimensional audit evidence | 2026-12-03T00:54:38.777Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `b1b0a302` | Multi-dimensional audit evidence | 2026-12-03T00:54:48.484Z |

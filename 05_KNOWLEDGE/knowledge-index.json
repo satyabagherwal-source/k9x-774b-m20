@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T00:40:31.234Z",
+  "last_updated": "2026-12-03T00:54:57.134Z",
   "total_verified_learnings": 9194,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29336,
+  "total_items": 29342,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112653,10 +112653,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "30b56aaf",
-      "content_hash": "1eadca2a08d0830abcd1532725180957f81522f3bf1aa94fff32030b43350870",
+      "source_version": "b1b0a302",
+      "content_hash": "5b553cd6f9daf969f1a1be86a90f8fd398d53a1a79527c584aa41823d04f847a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T04:02:46.786Z"
+      "persisted_at": "2026-12-03T00:54:49.061Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse",
@@ -112665,10 +112665,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "30b56aaf",
-      "content_hash": "36156a8d5a4cb3cf3220e68789bab9c0dfa320b59c6bc44e08924b4196102d0f",
+      "source_version": "b1b0a302",
+      "content_hash": "66b56b1bfc0e7f7395d6e703b1e44230029f16a70e9546875d99bb4e670f289d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:02:46.990Z"
+      "persisted_at": "2026-12-03T00:54:49.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "48a6c6a1",
-      "content_hash": "35e3d215cf6d0fdccb40461b3d07714098d97bcf538daf6301bc6e0599e1c420",
+      "source_version": "17b2ba24",
+      "content_hash": "358c4e41a276b5ebb410ee5c895e7e35841a6a698193feb689ab3d9412f004a9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T22:26:28.702Z"
+      "persisted_at": "2026-12-03T00:54:39.383Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "48a6c6a1",
-      "content_hash": "3fe6046f7aaa5ad8806a890dad06980fa61fadad79265f63bea0b29c7b9ee9c6",
+      "source_version": "17b2ba24",
+      "content_hash": "3e5c24fd90653e384f88bc1071cab1f46158aafdf9685c3fa5321e64f41ec996",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:26:28.931Z"
+      "persisted_at": "2026-12-03T00:54:39.633Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -212629,8 +212629,8 @@
       "slug": "grpc-grpc-rust",
       "platform": "github",
       "source_url": "https://github.com/grpc/grpc-rust",
-      "source_version": "cb8916a0",
-      "content_hash": "e485aa08168c0227668966a1424389c38a849d0ffe30f294eb3eca82091e1bec",
+      "source_version": "91ab3464",
+      "content_hash": "da139faa25f7af8c27638cc7fbd22cb26cc25317081dbfa4f761a5f4e35794f4",
       "dossier_path": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "promoted_rules": [
@@ -212673,6 +212673,11 @@
           "number": 11643,
           "title": "gate oversized prost codec test on 64-bit targets",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11869,
+          "title": "grpc/load_balancing: fix connection timer cancellation.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212680,7 +212685,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T22:12:10.636Z",
+      "verified_at": "2026-12-03T00:54:31.815Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212722,10 +212727,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "repository": "grpc/grpc-rust",
-      "source_version": "cb8916a0",
-      "content_hash": "d1a387e8ae14bb2878758d7c8b7ca7e9d92c9a91fd60b632b48b584d6f35bd4f",
+      "source_version": "91ab3464",
+      "content_hash": "bebe65d6c315abec20dec62181f33483a8c2fb36027820f67706d2e93f2fd4b4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T22:12:11.589Z"
+      "persisted_at": "2026-12-03T00:54:32.719Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust",
@@ -212734,10 +212739,10 @@
       "relative_path": "08_VERIFICATION/grpc-grpc-rust-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for grpc/grpc-rust",
       "repository": "grpc/grpc-rust",
-      "source_version": "cb8916a0",
-      "content_hash": "775ebee2c0b71e4039e3556085ad8197d5cab9bd397ed29373029a4413aadf08",
+      "source_version": "91ab3464",
+      "content_hash": "e97642e39f76c564599a569fc4b254c70311843fbaae17fe5596a3169dea1e9a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:12:11.879Z"
+      "persisted_at": "2026-12-03T00:54:33.114Z"
     },
     "learn-github-mattermost-mattermost": {
       "learning_id": "learn-github-mattermost-mattermost",
@@ -213178,9 +213183,9 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d20ec9f8390dec3459d6e1a8eeb214beda7d15c3bbc182deecbdad5202eb023",
+      "content_hash": "43fca485728cac460ac426a8fa3378588615edd62d43153bb6ca4b204486756c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T22:12:28.611Z"
+      "persisted_at": "2026-12-03T00:54:53.647Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings",
@@ -213190,9 +213195,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for grpc-grpc-rust-learnings",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "44e111a07a0052f571287401f18d0b8e2130646357cf3cf39444b87d0a989f33",
+      "content_hash": "689d9716af88556efb514c932c27527f683d7b6d0e58fab9ab3ffb982be3ce28",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:12:28.914Z"
+      "persisted_at": "2026-12-03T00:54:53.956Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -216728,13 +216733,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "48a6c6a1",
-      "content_hash": "2282d82059c6b2d5bb7ad8c45a838ada0c70df0c6168e6405fa132a7e2eb96f8",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "17b2ba24",
+      "content_hash": "a255c3bfe19b8f3b9546932ee4b89832ec153dee25836e1729e836991427effe",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216905,6 +216910,11 @@
           "number": 11847,
           "title": "Empirical Invariant Guard in gateway.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11870,
+          "title": "Log the CUDA MSM cutoff at startup in cuda builds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216912,7 +216922,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T22:26:27.884Z",
+      "verified_at": "2026-12-03T00:54:38.422Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244778,8 +244788,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "30b56aaf",
-      "content_hash": "c5e74f8456d92f4f8cafbece53868c92966900a0695f63b03adc755072bc50f4",
+      "source_version": "b1b0a302",
+      "content_hash": "7420143a36c53b6b9585e0f49f4c38541a153a36132f41a24c94d36e0ed1dcd0",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -244862,6 +244872,11 @@
           "number": 11695,
           "title": "`GPUPinnedBatches`, the batches of compressed blocks of a GPU read in pinne",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11871,
+          "title": "Empirical Invariant Guard in job_configs.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244869,7 +244884,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:02:46.070Z",
+      "verified_at": "2026-12-03T00:54:48.131Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244963,9 +244978,9 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c337c809b3b785f1916c4c54854eb9e559b32483baed3a73c827f8cc3b23b22",
+      "content_hash": "66cdb54d82f52c236dfde86e77668ca5b938bff45491de56daa72f07a0a62cdd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T04:02:52.847Z"
+      "persisted_at": "2026-12-03T00:54:56.875Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse-learning",
@@ -244975,9 +244990,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b9a5696ec81652559f0f1fd02a6d1e7e415b8c8314141a4136b98ad24129d6a",
+      "content_hash": "280229ff375f32765a782018d5aaddf9aad6521eab961bd589ebe79e0d5e7f5d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:02:53.056Z"
+      "persisted_at": "2026-12-03T00:54:57.134Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -263569,9 +263584,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7789be506cbd70de54e3e28e8f7ab6d072b18b856b75525454d9be57a3a189a",
+      "content_hash": "3be8da6b256004bf49725d8ccf6fa8f6671bd1fbe31c968b3121cff3f6aa856b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T20:07:08.211Z"
+      "persisted_at": "2026-12-03T00:54:55.293Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -263581,9 +263596,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "c83476573001f4566a5d6be3780a13c5c6881cdd5011a8e1aa5c6117e76f05ba",
+      "content_hash": "c15da4b644d3c73134e5e29fe9e2a3779eceaf9dce3198f6d80946c5ccf5e86e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:07:08.516Z"
+      "persisted_at": "2026-12-03T00:54:55.542Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -405535,6 +405550,84 @@
       "content_hash": "d02d0354f9b43b20ca0cd04dd852fdf3b7d6e42fe5b2979013751fc678da5edd",
       "domain_letter": "B",
       "persisted_at": "2026-12-03T00:40:28.198Z"
+    },
+    "rule-11869": {
+      "learning_id": "rule-11869",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11869,
+      "title": "grpc/load_balancing: fix connection timer cancellation.",
+      "source_url": "https://github.com/grpc/grpc-rust",
+      "source_version": "91ab3464",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T00:54:31.815Z"
+    },
+    "candidate_directive-grpc-load_balancing-fix-connection-timer-cancellation": {
+      "item_id": "candidate_directive-grpc-load_balancing-fix-connection-timer-cancellation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EL6A-grpc-load_balancing-fix-connection-timer-cancellation.md",
+      "title": "grpc/load_balancing: fix connection timer cancellation.",
+      "repository": "grpc-grpc-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d406af653145445786f3b7fa8a572534895609fe15af3a7c96aae303628ba173",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T00:54:53.368Z"
+    },
+    "rule-11870": {
+      "learning_id": "rule-11870",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11870,
+      "title": "Log the CUDA MSM cutoff at startup in cuda builds",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "17b2ba24",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T00:54:38.422Z"
+    },
+    "candidate_directive-log-the-cuda-msm-cutoff-at-startup-in-cuda-builds": {
+      "item_id": "candidate_directive-log-the-cuda-msm-cutoff-at-startup-in-cuda-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EMEV-log-the-cuda-msm-cutoff-at-startup-in-cuda-builds.md",
+      "title": "Log the CUDA MSM cutoff at startup in cuda builds",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04563ddd26b5e25e1ed804c95474bd3c9e73794bbbe09c92b4b17ac2c88a2e10",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T00:54:54.973Z"
+    },
+    "rule-11871": {
+      "learning_id": "rule-11871",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11871,
+      "title": "Empirical Invariant Guard in job_configs.py",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "b1b0a302",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T00:54:48.131Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-job_configs-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-job_configs-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ENNE-empirical-invariant-guard-in-job_configs-py.md",
+      "title": "Empirical Invariant Guard in job_configs.py",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8edae668ca6bcfab95d93558a1b9beebc36461f49b7d74c074940a8daee7e18",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T00:54:56.570Z"
     }
   },
   "ai-builder-brain": {

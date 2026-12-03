@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T00:40:24.189Z",
+  "last_updated": "2026-12-03T00:54:48.494Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "2282d82059c6b2d5bb7ad8c45a838ada0c70df0c6168e6405fa132a7e2eb96f8",
-      "verified_at": "2026-12-02T22:26:28.181Z",
+      "content_hash": "a255c3bfe19b8f3b9546932ee4b89832ec153dee25836e1729e836991427effe",
+      "verified_at": "2026-12-03T00:54:38.786Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T22:26:28.181Z"
+      "last_updated": "2026-12-03T00:54:38.786Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -8211,14 +8211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-grpc-grpc-rust",
-      "content_hash": "e485aa08168c0227668966a1424389c38a849d0ffe30f294eb3eca82091e1bec",
-      "verified_at": "2026-12-01T22:12:10.995Z",
+      "content_hash": "da139faa25f7af8c27638cc7fbd22cb26cc25317081dbfa4f761a5f4e35794f4",
+      "verified_at": "2026-12-03T00:54:32.144Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:12:10.995Z"
+      "last_updated": "2026-12-03T00:54:32.144Z"
     },
     "crazycodeboy/react-native-splash-screen": {
       "repository": "crazycodeboy/react-native-splash-screen",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "c5e74f8456d92f4f8cafbece53868c92966900a0695f63b03adc755072bc50f4",
-      "verified_at": "2026-12-02T04:02:46.332Z",
+      "content_hash": "7420143a36c53b6b9585e0f49f4c38541a153a36132f41a24c94d36e0ed1dcd0",
+      "verified_at": "2026-12-03T00:54:48.493Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:02:46.332Z"
+      "last_updated": "2026-12-03T00:54:48.493Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
