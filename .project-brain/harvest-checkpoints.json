@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T19:07:51.372Z",
+  "last_updated": "2026-12-03T19:16:50.265Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4476,14 +4476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-falkordb-falkordb",
-      "content_hash": "86a33bc4a78dcfba14d91502703acace845e2efaeb3cab5843099a8e03066d25",
-      "verified_at": "2026-12-02T16:45:08.315Z",
+      "content_hash": "f3be405c999921bac035726433d752c94e032fb6f685669ecf82a9b99e9d1348",
+      "verified_at": "2026-12-03T19:16:42.779Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T16:45:08.315Z"
+      "last_updated": "2026-12-03T19:16:42.779Z"
     },
     "feathersjs/feathers": {
       "repository": "feathersjs/feathers",
@@ -15921,14 +15921,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-krafton-raon-1-mini-preview",
-      "content_hash": "dd11eb426d409c4188b9b4f07c978f4c3cf4996f08636671721e7d594d992926",
-      "verified_at": "2026-11-28T22:26:40.761Z",
+      "content_hash": "b277e57b08f2aea1ea72f9d368928c2ff777869452d4b8ee2e3f28c5e31b25b7",
+      "verified_at": "2026-12-03T19:16:39.967Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T22:26:40.761Z"
+      "last_updated": "2026-12-03T19:16:39.967Z"
     },
     "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "9c70af1509705d34c551ac53f79e700c6c290d7fb42a18b517f38789b5b50d59",
-      "verified_at": "2026-12-02T04:24:07.304Z",
+      "content_hash": "003479c82dc342447a205020fa6edf9d07e73e73b329ff5a2383a7956f89c0ae",
+      "verified_at": "2026-12-03T19:16:50.265Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:24:07.304Z"
+      "last_updated": "2026-12-03T19:16:50.265Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",

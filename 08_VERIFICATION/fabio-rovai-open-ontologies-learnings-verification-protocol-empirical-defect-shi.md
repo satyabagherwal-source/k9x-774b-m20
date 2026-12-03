@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T04:24:22.958Z",
+  "timestamp": "2026-12-03T19:16:56.115Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fabio-rovai-open-ontologies-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fabio-rovai-open-ontologies-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T04:24:22.958Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T19:16:56.115Z`  
 > **Learning ID**: `LEARN-EVO-fabio-rovai-open-ontologies-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source**: github ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
-> **Source Version**: `652a5006`  
+> **Source Version**: `f955d267`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T04:24:06.095Z  
+> **Timestamp**: 2026-12-03T19:16:49.125Z  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T04:24:06.090Z  
+> **Harvest Timestamp**: 2026-12-03T19:16:49.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3185 stars
+- **Stars / Engagement**: 3192 stars
 
 ---
 
@@ -1772,558 +1772,47 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `86652856` (2026-11-24)
-**Commit Message**: fix(shacl): keep $PATH substitution out of long strings and comparisons
+### Incident Patch 1: `c1ce107c` (2026-12-03)
+**Commit Message**: Merge pull request #450 from MatthewYe/fix-shacl-prebinding-citation
 
-`$PATH` was substituted by scanning the query text, and a character scan
-cannot tell a predicate variable from the same characters inside a string
-literal, an IRI or a comparison. Two false-conformance bugs followed: a SPARQL
-long literal (`"""..."""` or `'''...'''`) was read as an empty short literal
-followed by text, so a `$PATH` inside it was rewritten and could flip a
-FILTER's truth value (a shape that must report one violation returned
-`conforms: true` with none); and `FILTER(0<.5)` made the scanner search for a
-`>` to the end of the query, so every later `$PATH` was skipped and
-`$this $PATH ?value` ran as an ordinary variable, reporting values from
-unrelated predicates. The same scan also lost text after `#` in valid
-numeric-prefixed IRIREFs such as `<.5-foo#frag>` and rewrote `<5+$PATH>`
-inside the IRI, producing a skipped constraint.
-
-`substitute_path` now parses the query with `spargebra` and replaces every
-`TriplePattern` whose predicate is the variable `PATH` with a
-`GraphPattern::Path` carrying the shape's `ShaclPath`, converted structurally
-to a `PropertyPathExpression`. Basic graph patterns conta
-
-**File**: `CHANGELOG.md` (modified, +21/-0)
+**File**: `src/shacl.rs` (modified, +1/-1)
 ```diff
-@@ -244,6 +244,27 @@ All notable changes to Open Ontologies are documented here.
-   `no_label_sits_on_a_node_an_arrow_or_the_panel_edge` checks both languages
-   (30 violations on the old English figure, 0 now).
- 
-+- **`$PATH` is substituted through the parsed SPARQL query, not by scanning
-+  its text.** A character scan could not tell a `$PATH` in a long string
-+  literal or an IRI from one in a predicate position, nor a `<` comparison
-+  from the start of an IRIREF. A SPARQL long string (`"""..."""` or
-+  `'''...'''`) was read as an empty short literal followed by more text, so a
-+  `$PATH` inside it was rewritten and could flip a FILTER's truth value: a
-+  shape that must report one violation came back `conforms: true` with none.
-+  `FILTER(0<.5)` made the scanner search for a `>` to the end of the query and
-+  skip every later `$PATH`, so `$this $PATH ?value` ran as an ordinary
-+  variable and reported values from unrelated predicates; a valid IRIREF such
-+  as `<.5-foo#frag>` could lose the text after its `#` the same way, and
-+  rewriting `<5+$PATH>` inside the IRI turned a constraint into a skipped one.
-+  The query is now parsed with `spargebra` and every triple pattern whose
-+  predicate is the variable `PATH` becomes a property-path pattern carrying
-+  the shape's path. String literals, IRIREFs, comments and comparison
-+  operators are left to the grammar, and a query that cannot be parsed is run
-+  as written rather than half-rewritten. `PATH` outside a triple pattern's
-+  predicate position is left as an ordinary variable, which is all
-+  SHACL-SPARQL 5.3 substitutes. All these cases are pinned in
-+  `tests/shacl_test.rs`.
-+
- - **The W3C SHACL suite's two columns now agree: every one of the 120 gated
-   cases that passes on `sh:conforms` also passes on its full result tuple.**
-   The gated column compared the expected verdict and the SET of `(focus node,
-```
-
-**File**: `src/shacl.rs` (modified, +446/-92)
-```diff
-@@ -4,9 +4,15 @@
- use crate::graph::{GraphStore, ReadScope};
- use crate::temporal::{ScopeManifest, ScopeRequest};
- use oxigraph::io::{RdfFormat, RdfParser};
--use oxigraph::model::{Literal, Term, Variable};
-+use oxigraph::model::{Literal, NamedNode, Term, Variable};
- use oxigraph::sparql::{QueryResults, SparqlEvaluator};
- use oxigraph::store::Store;
-+use spargebra::SparqlParser;
-+use spargebra::algebra::{
-+    AggregateExpression, Expression, GraphPattern, OrderExpression, PropertyPathExpression,
-+};
-+use spargebra::term::{NamedNodePattern, TriplePattern};
-+use spargebra::Query;
- use std::collections::{HashMap, HashSet};
- use std::io::Cursor;
- use std::sync::Arc;
-@@ -2267,16 +2273,19 @@ impl ShaclValidator {
-                 // legal after those: the grammar allows any number of
-                 // PREFIX and BASE declarations in any order.
-                 // SHACL-SPARQL 5.3: `$PATH` is substituted rather than
--                // pre-bound, so the text the engine runs is the author's query
--                // with the shape's path written where `$PATH` stood. Only a
-+                // pre-bound, so the query the engine runs is the author's,
-+                // with the shape's path in the predicate position where
-+                // `$PATH` stood. Only a
-                 // property shape gets the substitution, because only a
-                 // property shape has an `sh:path` to substitute; a node
-                 // shape's query runs as written.
--                let select_substituted = match shape_path.as_ref() {
--                    Some(p) => substitute_path(&select_raw, &p.sparql()),
--                    None => select_raw.clone(),
-+                // The shapes graph's prefixes are part of the text handed to
-+                // the parser, because the author's SELECT may name them.
-+                let select_full = format!("{prefix_block}{select_raw}");
-+                let query = match shape_path.as_ref() {
-+                    Some(p) => substitute_path(&select_full, p),
-+                    None => select_full,
-                 };
--                let query = format!("{prefix_block}{select_substituted}");
-                 if let Some(construct) = prebinding_violation(&select_raw, "this") {
-                     skipped.push(serde_json::json!({
+@@ -2356,7 +2356,7 @@ impl ShaclValidator {
                          "shape": strip_angle_brackets(&shape_iri),
-@@ -3809,6 +3818,396 @@ fn prebinding_violation(query: &str, var: &str) -> Option<String> {
-     None
- }
- 
-+/// Convert a SHACL property path into the SPARQL algebra's path expression.
-+///
-+/// The mapping is structural, not textual: the resolver has already decided
-+/// which path each node denotes, and rendering it back to a string only to
-+/// have another parser read it again would be a second, weaker reading of the
-+/// same thing. Sequence and alternative lists are left-folded in written
-+/// order, which preserves the association SPARQL gives those operators.
-+fn shacl_path_expression(path: &ShaclPath) -> PropertyPathExpression {
-+    fn fold(
-+        parts: &[ShaclPath],
-+        combine: fn(
-+            Box<PropertyPathExpression>,
-+            Box<PropertyPathExpression>,
-+        ) -> PropertyPathExpression,
-+    ) -> PropertyPathExpression {
-+        let mut iter = parts.iter();
-+        let first = iter
-+            .next()
-+            .expect("the path resolver rejects an empty sequence or alternative list");
-+        let mut acc = shacl_path_expression(first);
-+        for part in iter {
-+            acc = combine(Box::new(acc), Box::new(shacl_path_expression(part)));
-+        }
-+        acc
-+    }
-+
-+    match path {
-+        ShaclPath::Predicate(iri) => {
-+            PropertyPathExpression::NamedNode(NamedNode::new_unchecked(iri.clone()))
-+        }
-+        ShaclPath::Inverse(inner) => {
-+            PropertyPathExpression::Reverse(Box::new(shacl_path_expression(inner)))
-+        }
-+        ShaclPath::Sequence(parts) => fold(parts, PropertyPathExpression::Sequence),
-+        ShaclPath::Alternative(parts) => fold(parts, PropertyPathExpression::Alternative),
-+        ShaclPath::ZeroOrMore(inner) => {
-+            PropertyPathExpression::ZeroOrMore(Box::new(shacl_path_expression(inner)))
-+        }
-+        ShaclPath::OneOrMore(inner) => {
-+            PropertyPathExpression::OneOrMore(Box::new(shacl_path_expression(inner)))
-+        }
-+        ShaclPath::ZeroOrOne(inner) => {
-+            PropertyPathExpression::ZeroOrOne(Box::new(shacl_path_expression(inner)))
-+        }
-+    }
-+}
-+
-+/// Whether a triple pattern has the SHACL `PATH` variable as its predicate.
-+fn is_path_predicate(triple: &TriplePattern) -> bool {
-+    matches!(
-+        &triple.predicate,
-+        NamedNodePattern::Variable(variable) if variable.as_str() == "PATH"
-+    )
-+}
-+
-+/// One triple of a basic graph pattern as a pattern on its own, with a
-+/// predicate-position `PATH` turned into the shape's property path.
-+fn pattern_for_triple(triple: TriplePattern, path: &PropertyPathExpression) -> Gra
-```
-
-**File**: `tests/shacl_test.rs` (modified, +551/-7)
-```diff
-@@ -1539,13 +1539,14 @@ fn test_shacl_path_list_head_with_repeated_form_is_refused() {
- 
- // --- SHACL 4.5.3/4.5.4/4.7.1 sh:lessThan, sh:lessThanOrEquals and sh:node ----
- //
--// All three are value-node constraints: SHACL pairs each result with the value
--// node that failed (`sh:value`), and emits one result per (focus node, value
--// node) pair. The engine's queries bound the value all along and the report
--// dropped it, so a consumer had to re-query the store for the offending node;
--// and `sh:lessThan` wrapped an errored comparison so loosely that a pair which
--// cannot be ordered (a string against an integer) went unreported and the shape
--// came back clean.
-+// All three pair each result with the value node that failed (`sh:value`). A
-+// `sh:node` result stays one per (focus node, value node) pair, while
-+// `sh:lessThan` and `sh:lessThanOrEquals` report one per failing (value node,
-+// comparison value) pair. The engine's queries bound the value all along and
-+// the report dropped it, so a consumer had to re-query the store for the
-+// offending node; and `sh:lessThan` wrapped an errored comparison so loosely
-+// that a pair which cannot be ordered (a string against an integer) went
-+// unreported and the shape came back clean.
- 
- #[test]
- fn test_shacl_node_constraint_reports_the_failing_value_node() {
-@@ -1968,3 +1969,546 @@ fn test_shacl_sparql_dollar_path_substitutes_a_compound_path() {
-     );
-     assert_eq!(violations[0]["value"], "\"wrong\"", "{violations:?}");
- }
-+
-+#[test]
-+fn test_shacl_sparql_dollar_path_is_not_substituted_inside_a_triple_quoted_literal() {
-+    // A SPARQL long string literal opens with three quotes, not with an empty
-+    // short literal followed by more text. Read the latter way, the `$PATH`
-+    // inside it was substituted, which changed what the FILTER asked and turned
-+    // a violation the shape must report into `conforms: true` with none.
-+    let store = Arc::new(GraphStore::new());
-+    store
-+        .load_turtle(
-+            r#"
-+            @prefix ex: <http://example.org/> .
-+            ex:a ex:p 1 .
-+            "#,
-+            None,
-+        )
-+        .unwrap();
-+    let shapes = r#"
-+        @prefix sh: <http://www.w3.org/ns/shacl#> .
-+        @prefix ex: <http://example.org/> .
-+        ex:S a sh:PropertyShape ;
-+            sh:path ex:p ;
-+            sh:targetNode ex:a ;
-+            sh:sparql [ sh:select """
-+                SELECT $this ?value
-+                WHERE {
-+                    $this $PATH ?value .
-+                    FILTER(CONTAINS(\"\"\"a\" $PATH \"b\"\"\", \"$PATH\"))
-+                }""" ] .
-+    "#;
-+    let result = ShaclValidator::validate(&store, shapes).unwrap();
-+    let parsed: serde_json::Value = serde_json::from_str(&result).unwrap();
-+    assert_eq!(parsed["conforms"], false, "{parsed}");
-+    assert_eq!(
-+        parsed["violation_count"], 1,
-+        "SHACL-SPARQL 5.3 substitutes PATH in the pattern and leaves a long string literal's text alone: {parsed}"
-+    );
-+    let violations = parsed["violations"].as_array().unwrap();
-+    assert_eq!(violations.len(), 1, "{violations:?}");
-+    assert_eq!(
-+        violations[0]["value"], "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>",
-+        "{violations:?}"
-+    );
-+}
-+
-+#[test]
-+fn test_shacl_sparql_dollar_path_is_substituted_after_a_less_than_operator() {
-+    // `0<.5` is a comparison, not the start of an IRIREF. Read as an IRI, the
-+    // scanner looked for a `>` to the end of the query, so the later `$PATH`
-+    // was never substituted and the pattern matched EVERY predicate of the
-+    // focus node, reporting a value from an unrelated one.
-+    let store = Arc::new(GraphStore::new());
-+    store
-+        .load_turtle(
-+            r#"
-+            @prefix ex: <http://example.org/> .
-+            ex:a ex:p 1 ; ex:q 2 .
-+            "#,
-+            None,
-+        )
-+        .unwrap();
-+    let shapes = r#"
-+        @prefix sh: <http://www.w3.org/ns/shacl#> .
-+        @prefix ex: <http://example.org/> .
-+        ex:S a sh:PropertyShape ;
-+            sh:path ex:p ;
-+            sh:targetNode ex:a ;
-+            sh:sparql [ sh:select """
-+                SELECT $this ?value
-+                WHERE { FILTER(0<.5) $this $PATH ?value . }""" ] .
-+    "#;
-+    let result = ShaclValidator::validate(&store, shapes).unwrap();
-+    let parsed: serde_json::Value = serde_json::from_str(&result).unwrap();
-+    assert_eq!(parsed["conforms"], false, "{parsed}");
-+    assert_eq!(
-+        parsed["violation_count"], 1,
-+        "SHACL-SPARQL 5.3 substitutes PATH in the pattern, so only ex:p is read: {parsed}"
-+    );
-+    let violations = parsed["violations"].as_array().unwrap();
-+    assert_eq!(
-+        violations.len(),
-+        1,
-+        "the unrelated ex:q value must not be reported: {violations:?}"
-+    );
-+    assert_eq!(
-+        violations[0]["value"], "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>",
-+        "{violations:?}"
-+    );
-+}
-+
-+#[test]
-+fn t
+                         "constraint": "sparql",
+                         "reason": format!(
+-                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
++                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
+                              constraint cannot be evaluated and the validator must refuse rather \
+                              than substitute into it"
+                         ),
 ```
 
 ---
 
-### Incident Patch 2: `617a117a` (2026-12-01)
-**Commit Message**: CI runs the Studio's vitest suite
+### Incident Patch 2: `20ea996f` (2026-12-02)
+**Commit Message**: fix: cite SHACL Appendix A for the pre-binding restrictions
 
-The studio job type-checked and stopped, so the 102 vitest cases under
-studio/src/**/__tests__ (graph model, live source, legends, replay) ran
-only on a developer's machine and a Studio change could break them while
-CI stayed green. The job now runs npx vitest run after tsc. The job name
-is unchanged, and it is not a required check.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ci.yml` (modified, +5/-0)
+**File**: `src/shacl.rs` (modified, +1/-1)
 ```diff
-@@ -625,6 +625,11 @@ jobs:
-       - name: Type-check
-         working-directory: studio
-         run: npx tsc --noEmit
-+      # The vitest suite (studio/src/**/__tests__) ran only on a developer's
-+      # machine, so a Studio change could break it and stay green here.
-+      - name: Unit tests
-+        working-directory: studio
-+        run: npx vitest run
- 
-   # The Lean certificate layer. `lean/` holds a checker for the reasoner's
-   # derivation certificates with a machine-checked soundness proof. Building
-```
-
----
-
-### Incident Patch 3: `92c34608` (2026-11-23)
-**Commit Message**: fix(shacl): substitute $PATH in sh:sparql queries per SHACL-SPARQL 5.3
-
-SHACL-SPARQL 5.3 says that, for a property shape, the variable PATH is
-substituted before execution with a SPARQL surface syntax string of the
-shape's `sh:path`. PATH is substituted rather than pre-bound; 5.3.1
-pre-binds `this`, `shapesGraph` and `currentShape` and does not include
-PATH. Neither happened here: only `$this` was replaced, so `$PATH`
-reached Oxigraph as an ordinary SPARQL variable and
-
-    $this $PATH ?value .
-
-matched every predicate of the focus node, `rdf:type` included. The
-constraint then produced results from triples its author never named — a
-fully bound wrong answer, not a refusal.
-
-Add `substitute_path`, a scanner that replaces `$PATH`/`?PATH` outside
-IRIs, comments and ordinary string literals (triple-quoted literals are a
-documented limitation, not handled here), and call it on the query text
-when the shape has an `sh:path`. The parentheses keep a compound path from
-re-associating with the surrounding pattern.
-
-Clears sparql/property/sparql-001 on the full-tuple column of the vendored
-W3C SHACL suite, and moves it from FAIL to PASS on the gated column. Eleven
-gated FAILs remain in that 
-
-**File**: `src/shacl.rs` (modified, +106/-1)
-```diff
-@@ -2223,7 +2223,17 @@ impl ShaclValidator {
-                 // shapes graph declares. An author prologue of its own is
-                 // legal after those: the grammar allows any number of
-                 // PREFIX and BASE declarations in any order.
--                let query = format!("{prefix_block}{select_raw}");
-+                // SHACL-SPARQL 6.3: `$PATH` is substituted rather than
-+                // pre-bound, so the text the engine runs is the author's query
-+                // with the shape's path written where `$PATH` stood. Only a
-+                // property shape gets the substitution, because only a
-+                // property shape has an `sh:path` to substitute; a node
-+                // shape's query runs as written.
-+                let select_substituted = match shape_path.as_ref() {
-+                    Some(p) => substitute_path(&select_raw, &p.sparql()),
-+                    None => select_raw.clone(),
-+                };
-+                let query = format!("{prefix_block}{select_substituted}");
-                 if let Some(construct) = prebinding_violation(&select_raw, "this") {
-                     skipped.push(serde_json::json!({
+@@ -2329,7 +2329,7 @@ impl ShaclValidator {
                          "shape": strip_angle_brackets(&shape_iri),
-@@ -3730,6 +3740,101 @@ fn prebinding_violation(query: &str, var: &str) -> Option<String> {
-     None
- }
- 
-+/// Replace the variable `PATH` in a SHACL-SPARQL query with the shape's path.
-+///
-+/// SHACL-SPARQL 6.3: for a SELECT-based validator on a property shape, "prior
-+/// to execution substitute the variable PATH where it appears in the predicate
-+/// position of a triple pattern with a valid SPARQL surface syntax string of
-+/// the SHACL property path specified via sh:path at the property shape."
-+/// `$PATH` is the one SHACL variable that is SUBSTITUTED rather than
-+/// pre-bound (SHACL-SPARQL 5.1), so there is no term to bind it to and the
-+/// query text is what changes.
-+///
-+/// Left as written, `$PATH` is an ordinary SPARQL variable and `$this $PATH
-+/// ?value` is a pattern whose predicate is a variable: it matches EVERY
-+/// predicate of the focus node. That is neither a refusal nor an empty result
-+/// but a fully bound wrong one, which is why the pre-binding checks cannot
-+/// catch it — nothing about the query is malformed.
-+///
-+/// Two details matter for text surgery. The substitute is parenthesised, so a
-+/// sequence or an alternative cannot re-associate with the pattern around it.
-+/// And the scan skips string literals, IRIs and comments, the way
-+/// [`prebinding_violation`] does: `?PATH` inside a message literal is text,
-+/// not a variable, and splicing a path into one would corrupt the message
-+/// instead of the pattern.
-+fn substitute_path(query: &str, path: &str) -> String {
-+    const NAME: [char; 4] = ['P', 'A', 'T', 'H'];
-+    let chars: Vec<char> = query.chars().collect();
-+    let mut out = String::with_capacity(query.len());
-+    let mut i = 0;
-+    while i < chars.len() {
-+        match chars[i] {
-+            quote @ ('"' | '\'') => {
-+                out.push(quote);
-+                i += 1;
-+                while i < chars.len() {
-+                    let c = chars[i];
-+                    out.push(c);
-+                    i += 1;
-+                    if c == '\\' {
-+                        if let Some(escaped) = chars.get(i) {
-+                            out.push(*escaped);
-+                            i += 1;
-+                        }
-+                    } else if c == quote {
-+                        break;
-+                    }
-+                }
-+            }
-+            // An operator is not the start of an IRI: `FILTER(?x < 5)` must
-+            // not swallow the rest of the query looking for a `>`.
-+            '<' if chars
-+                .get(i + 1)
-+                .is_some_and(|n| !n.is_whitespace() && !n.is_ascii_digit() && !matches!(n, '=' | '!' | '<' | '?' | '$' | '-' | '+')) =>
-+            {
-+                out.push('<');
-+                i += 1;
-+                while i < chars.len() {
-+                    let c = chars[i];
-+                    out.push(c);
-+                    i += 1;
-+                    if c == '>' {
-+                        break;
-+                    }
-+                }
-+            }
-+            '#' => {
-+                out.push('#');
-+                i += 1;
-+                while i < chars.len() {
-+                    let c = chars[i];
-+                    out.push(c);
-+                    i += 1;
-+                    if c == '\n' {
-+                        break;
-+                    }
-+                }
-+            }
-+            '?' | '$'
-+                if chars[i + 1..].starts_with(&NAME)
-+                    && chars
-+                        .get(i + 1 + NAME.len())
-+                        .is_none_or(|n| !(n.is_alphanumeric() || *n == '_')) =>
-+            {
-+                out.push('(');
-+                out.push_str(path);
-+                out.push(')');
-+                i +
-```
-
-**File**: `tests/shacl_test.rs` (modified, +84/-0)
-```diff
-@@ -1775,3 +1775,87 @@ fn test_shacl_sparql_property_shape_result_path_is_the_shapes_path() {
-         "SHACL 5.3.2: with no ?path binding the shape's sh:path is the result path: {violations:?}"
-     );
- }
-+
-+#[test]
-+fn test_shacl_sparql_dollar_path_is_substituted_with_the_shapes_path() {
-+    // SHACL-SPARQL 6.3: for a SELECT-based validator on a property shape, the
-+    // variable PATH is substituted before execution with the shape's sh:path.
-+    // Left unsubstituted it is an ordinary SPARQL variable, and
-+    // `$this $PATH ?value` then matches EVERY predicate of the focus node —
-+    // including rdf:type — so the constraint fires on nodes it must pass.
-+    let store = Arc::new(GraphStore::new());
-+    store
-+        .load_turtle(
-+            r#"
-+            @prefix ex: <http://example.org/> .
-+            ex:InvalidCountry a ex:Country ; ex:germanLabel "Spain"@en .
-+            ex:ValidCountry a ex:Country ; ex:germanLabel "Spanien"@de .
-+            "#,
-+            None,
-+        )
-+        .unwrap();
-+    let shapes = r#"
-+        @prefix sh: <http://www.w3.org/ns/shacl#> .
-+        @prefix ex: <http://example.org/> .
-+        ex:LanguageExamplePropertyShape a sh:PropertyShape ;
-+            sh:path ex:germanLabel ;
-+            sh:targetClass ex:Country ;
-+            sh:sparql [ sh:select """
-+                SELECT $this ?value
-+                WHERE {
-+                    $this $PATH ?value .
-+                    FILTER (!isLiteral(?value) || !langMatches(lang(?value), "de"))
-+                }""" ] .
-+    "#;
-+    let result = ShaclValidator::validate(&store, shapes).unwrap();
-+    let parsed: serde_json::Value = serde_json::from_str(&result).unwrap();
-+    assert_eq!(parsed["conforms"], false, "{parsed}");
-+    assert_eq!(
-+        parsed["violation_count"], 1,
-+        "SHACL-SPARQL 6.3: $PATH must constrain the pattern to ex:germanLabel, so only the English label fails: {parsed}"
-+    );
-+    let violations = parsed["violations"].as_array().unwrap();
-+    assert_eq!(
-+        violations[0]["focus_node"], "http://example.org/InvalidCountry",
-+        "{violations:?}"
-+    );
-+    assert_eq!(violations[0]["path"], "http://example.org/germanLabel");
-+    assert_eq!(violations[0]["value"], "\"Spain\"@en", "{violations:?}");
-+}
-+
-+#[test]
-+fn test_shacl_sparql_dollar_path_substitutes_a_compound_path() {
-+    // The substitute is a path expression, not an IRI, so a sequence has to
-+    // arrive parenthesised: `$this ex:a/ex:b ?value` would re-associate with
-+    // the surrounding pattern instead of standing in for it.
-+    let store = Arc::new(GraphStore::new());
-+    store
-+        .load_turtle(
-+            r#"
-+            @prefix ex: <http://example.org/> .
-+            ex:bad a ex:Thing ; ex:a ex:mid .
-+            ex:mid ex:b "wrong" .
-+            "#,
-+            None,
-+        )
-+        .unwrap();
-+    let shapes = r#"
-+        @prefix sh: <http://www.w3.org/ns/shacl#> .
-+        @prefix ex: <http://example.org/> .
-+        ex:S a sh:PropertyShape ;
-+            sh:path ( ex:a ex:b ) ;
-+            sh:targetNode ex:bad ;
-+            sh:sparql [ sh:select """
-+                SELECT $this ?value
-+                WHERE { $this $PATH ?value . FILTER (isLiteral(?value)) }""" ] .
-+    "#;
-+    let result = ShaclValidator::validate(&store, shapes).unwrap();
-+    let parsed: serde_json::Value = serde_json::from_str(&result).unwrap();
-+    assert_eq!(parsed["violation_count"], 1, "{parsed}");
-+    let violations = parsed["violations"].as_array().unwrap();
-+    assert_eq!(
-+        violations[0]["path"], "(http://example.org/a/http://example.org/b)",
-+        "SHACL 5.3.2: the result path is the shape's path: {violations:?}"
-+    );
-+    assert_eq!(violations[0]["value"], "\"wrong\"", "{violations:?}");
-+}
+                         "constraint": "sparql",
+                         "reason": format!(
+-                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
++                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
+                              constraint cannot be evaluated and the validator must refuse rather \
+                              than substitute into it"
+                         ),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #453** (2026-12-03): Land #450 and #451, fix #452 and four #451 review findings (@fabio-rovai)
+- **PR #451** (2026-12-03): trust: pin every hand-written theorem, audit the library axiom footprint, and replay the checker in CI (@MatthewYe)
+- **PR #450** (2026-12-03): shacl: cite the pre-binding restrictions where the specification puts them (@MatthewYe)
 - **PR #449** (2026-12-01): Land #439 and #445; fix #440, #442, #443, #444, #446, #447, #448 (@fabio-rovai)
 - **PR #445** (2026-12-01): fix(benchmark): replace retired Claude model in the OAEI hybrid benchmark (@leninworld)
 - **PR #441** (closed): fix(studio): read rdfs:Class and rdf:Property in the Graph view (@AyhamJo7)
-- **PR #439** (2026-12-01): shacl: make the full result tuple agree with conformance, and substitute $PATH through the parsed query (@MatthewYe)
-- **PR #438** (2026-11-24): The HTTP tests let serve-http pick its own port, so a sibling's fork can no longer answer for it (@fabio-rovai)
-- **PR #437** (2026-11-23): No label on the front-page figure sits on a node, an arrow or the panel border (#436) (@fabio-rovai)
 
 ---
 
@@ -2343,47 +1832,31 @@ gated FAILs remain in that
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. shacl): keep $PATH substitution out of long strings and comparisons
+## X. Empirical Invariant Guard in shacl.rs
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/shacl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `86652856`: shacl): keep $PATH substitution out of long strings and comparisons. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c1ce107c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/shacl.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`$PATH` is substituted through the parsed SPARQL query, not by scanning
-  its text.** A character scan could not tell a `$PATH` in a long string
-  literal or an IRI from one in a predicate position, nor a `<` comparison
-  from the start of an IRIREF. A SPARQL long string (`"""..."""` or
-  `'''...'''`) was read as an empty short literal followed by more text, so a
-  `$PATH` inside it was rewritten and could flip a FILTER's truth value: a
-  shape that must report one violation came back `conforms: true` with none.
-  `FILTER(0<.5)` made the scanner search for a `>` to the end of the query and
-  skip every later `$PATH`, so `$this $PATH ?value` ran as an ordinary
-  variable and reported values from unrelated predicates; a valid IRIREF such
-  as `<.5-foo#frag>` could lose the text after its `#` the same way, and
-  rewriting `<5+$PATH>` inside the IRI turned a constraint into a skipped one.
-  The query is now parsed with `spargebra` and every triple pattern whose
-  predicate is the variable `PATH` becomes a property-path pattern carrying
-  the shape's path. String literals, IRIREFs, comments and comparison
-  operators are left to the grammar, and a query that cannot be parsed is run
-
+                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `86652856` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c1ce107c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

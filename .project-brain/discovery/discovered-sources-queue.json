@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T19:07:57.708Z",
+  "updated_at": "2026-12-03T19:16:54.154Z",
   "stats": {
-    "total_discovered": 13975,
-    "approved_pending_harvest": 13273,
+    "total_discovered": 13977,
+    "approved_pending_harvest": 13275,
     "harvested_count": 0,
     "rejected_count": 702,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13296,
+      "COMMUNITY_AND_EXPERT": 13298,
       "OFFICIAL_DOCUMENTATION": 386,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -302566,6 +302566,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
         "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-0F4F3A5AEA38": {
+      "id": "SRC-0F4F3A5AEA38",
+      "url": "https://github.com/FalkorDB/FalkorDB/pull/3987",
+      "title": "https://github.com/FalkorDB/FalkorDB/pull/3987",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T19:16:53.987Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
+        "fileName": "falkordb-falkordb-learnings.md"
+      }
+    },
+    "SRC-CFC97619B54C": {
+      "id": "SRC-CFC97619B54C",
+      "url": "https://github.com/FalkorDB/FalkorDB/pull/4039",
+      "title": "https://github.com/FalkorDB/FalkorDB/pull/4039",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T19:16:54.154Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
+        "fileName": "falkordb-falkordb-learnings.md"
       }
     }
   }

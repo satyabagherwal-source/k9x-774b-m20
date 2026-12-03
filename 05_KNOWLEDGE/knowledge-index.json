@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T19:07:58.746Z",
+  "last_updated": "2026-12-03T19:16:56.665Z",
   "total_verified_learnings": 9202,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29925,
+  "total_items": 29929,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247540,8 +247540,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "e0c55ecb",
-      "content_hash": "86a33bc4a78dcfba14d91502703acace845e2efaeb3cab5843099a8e03066d25",
+      "source_version": "add693e1",
+      "content_hash": "f3be405c999921bac035726433d752c94e032fb6f685669ecf82a9b99e9d1348",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -247609,6 +247609,11 @@
           "number": 11809,
           "title": "the geo kind, and the xfail ledger closes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12081,
+          "title": "ci(perf): fix the remaining bot review findings on the merged perf PRs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247616,7 +247621,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T16:45:08.033Z",
+      "verified_at": "2026-12-03T19:16:42.481Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247670,10 +247675,10 @@
       "relative_path": "08_VERIFICATION/falkordb-falkordb-verification-protocol-empirical-defect-shield-for-falkordb-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for FalkorDB/FalkorDB",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "e0c55ecb",
-      "content_hash": "d4d087f9e0eb0263973b7254d5bea17020b58b00d7aaa9016cccef9ae87c6771",
+      "source_version": "add693e1",
+      "content_hash": "ae23789669f2b63f5c78f8d6e6bce796b848ec4a8a34246c6a5d9c1ea763b7f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:45:09.000Z"
+      "persisted_at": "2026-12-03T19:16:43.479Z"
     },
     "learn-github-tencent-tds-kuiklyui": {
       "learning_id": "learn-github-tencent-tds-kuiklyui",
@@ -247801,9 +247806,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for falkordb-falkordb-learnings",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec6c77b24a718899d9639096d7a7948258b7776b368a7060502d39ddc3c9b37d",
+      "content_hash": "e0095f8bf9029ec998a58b5c76f1e707576a7f0898fce529e15983c0bf7db2cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:45:16.108Z"
+      "persisted_at": "2026-12-03T19:16:54.972Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari",
@@ -258873,8 +258878,8 @@
       "slug": "fabio-rovai-open-ontologies",
       "platform": "github",
       "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "652a5006",
-      "content_hash": "9c70af1509705d34c551ac53f79e700c6c290d7fb42a18b517f38789b5b50d59",
+      "source_version": "f955d267",
+      "content_hash": "003479c82dc342447a205020fa6edf9d07e73e73b329ff5a2383a7956f89c0ae",
       "dossier_path": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "promoted_rules": [
@@ -258912,6 +258917,11 @@
           "number": 11698,
           "title": "keep $PATH substitution out of long strings and comparisons",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12082,
+          "title": "Empirical Invariant Guard in shacl.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258919,7 +258929,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:24:07.047Z",
+      "verified_at": "2026-12-03T19:16:50.018Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258961,10 +258971,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "652a5006",
-      "content_hash": "44a7181292e2f20f91ea6ca042500b1c3db8dfe8eac3e18bacd2c3de630dd32b",
+      "source_version": "f955d267",
+      "content_hash": "4112ae5c9a6f0096f9c91174c1787ac5daedc6286441efdbec15148d14351c10",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T04:24:07.838Z"
+      "persisted_at": "2026-12-03T19:16:50.821Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies",
@@ -258973,10 +258983,10 @@
       "relative_path": "08_VERIFICATION/fabio-rovai-open-ontologies-verification-protocol-empirical-defect-shield-for-fa.md",
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai/open-ontologies",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "652a5006",
-      "content_hash": "e79f1ed1ac6a4f4af0b3bca019f2c036eb04746a125b9f7d06e5a3fea004188c",
+      "source_version": "f955d267",
+      "content_hash": "96f8f71e7585785021cdd0fef4d86d89f4f94acac8d0fc2940628c068949e781",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:24:08.067Z"
+      "persisted_at": "2026-12-03T19:16:51.023Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i",
@@ -258998,9 +259008,9 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e61be68ac897f0943f1170b3cc3ed6383b3eb9cc1b8fd1fa107fac67016ab32",
+      "content_hash": "537c9659b9bba40a9b1f368f751d7b544eee3d4a6e0418a36d6d5b4e6b3324eb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T04:24:23.376Z"
+      "persisted_at": "2026-12-03T19:16:56.461Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies-le",
@@ -259010,9 +259020,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai-open-ontologies-learnings",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "73258ad45f68017bf16be860b417bf06cacb342bf1be356797136f8f20e97899",
+      "content_hash": "787e0fe4939f0014ff748495b1c21dd6c38ccf23acdce581917f55b3090c8367",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:24:23.577Z"
+      "persisted_at": "2026-12-03T19:16:56.665Z"
     },
     "learn-huggingface-cactus-compute-mirage": {
       "learning_id": "learn-huggingface-cactus-compute-mirage",
@@ -270992,10 +271002,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-falkordb-falkordb-quality-verification-intelligence-falkordb-falkordb-core-invar.md",
       "title": "Quality & Verification Intelligence: FalkorDB/FalkorDB Core Invariants",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "ef6fd025",
-      "content_hash": "588f1da94891717a8948918cece8296be1c2f3b00af5a1fcb4b7ae5bbf28ddbd",
+      "source_version": "add693e1",
+      "content_hash": "1d10d807fb482bfbf3235c62593afc9941cebee282a9affaf00ddacfc088102b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T07:39:19.756Z"
+      "persisted_at": "2026-12-03T19:16:43.276Z"
     },
     "learn-github-iplug2-iplug2": {
       "learning_id": "learn-github-iplug2-iplug2",
@@ -271151,9 +271161,9 @@
       "title": "Quality & Verification Intelligence: falkordb-falkordb-learnings Core Invariants",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "66d63c66b9c0f761bb8a936b5abcbe285db7ee09cad60054c7444cc012e307c5",
+      "content_hash": "58d19de8570eb0fab8f52798848fb6d816c0e8ffc5a3510721d0a4097a566ed1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T07:39:37.102Z"
+      "persisted_at": "2026-12-03T19:16:54.767Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-lear",
@@ -287747,7 +287757,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
       "source_version": "hf-krafton-raon-1-mini-preview",
-      "content_hash": "dd11eb426d409c4188b9b4f07c978f4c3cf4996f08636671721e7d594d992926",
+      "content_hash": "b277e57b08f2aea1ea72f9d368928c2ff777869452d4b8ee2e3f28c5e31b25b7",
       "dossier_path": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md",
       "promoted_rules": [],
@@ -287756,7 +287766,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:26:40.434Z",
+      "verified_at": "2026-12-03T19:16:39.633Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287773,9 +287783,9 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini-preview Core Invariants",
       "repository": "KRAFTON/Raon-1-mini-preview",
       "source_version": "hf-krafton-raon-1-mini-preview",
-      "content_hash": "986b6adbb6efba1487a1d8605290f62cabfe109e20cb02ed78e9fff30c777669",
+      "content_hash": "5b5beed3137d2914c982f94510dbb1d6897f6578586525266499892d6467017d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T08:13:02.517Z"
+      "persisted_at": "2026-12-03T19:16:40.211Z"
     },
     "rule-9023": {
       "learning_id": "rule-9023",
@@ -287811,9 +287821,9 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-preview-learnings Core Invariants",
       "repository": "hf-krafton-raon-1-mini-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3223c7f344d411cd06f5f67dbd5bcd51d74aa317127897614ae0163889b51b3",
+      "content_hash": "c011e9b68be0859dd684a4b2b32c4ffa1bc124b1c0a76e1893baa3150ec9d6c9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T22:26:58.557Z"
+      "persisted_at": "2026-12-03T19:16:55.447Z"
     },
     "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
@@ -414199,6 +414209,58 @@
       "content_hash": "c1d65d703c76f0c8f7d577377c36c8766c3dd8cdcc8075ad65f195e3bc59bef7",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T19:07:56.480Z"
+    },
+    "rule-12081": {
+      "learning_id": "rule-12081",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12081,
+      "title": "ci(perf): fix the remaining bot review findings on the merged perf PRs",
+      "source_url": "https://github.com/FalkorDB/FalkorDB",
+      "source_version": "add693e1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T19:16:42.481Z"
+    },
+    "candidate_directive-ci-perf-fix-the-remaining-bot-review-findings-on-the-merged-perf-prs": {
+      "item_id": "candidate_directive-ci-perf-fix-the-remaining-bot-review-findings-on-the-merged-perf-prs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RSK8-ci-perf-fix-the-remaining-bot-review-findings-on-the-merged-perf-prs.md",
+      "title": "ci(perf): fix the remaining bot review findings on the merged perf PRs",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "98469ddc90fccf746f2995803e16dfd957ae814e731dd718719e82c566d65e12",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T19:16:54.494Z"
+    },
+    "rule-12082": {
+      "learning_id": "rule-12082",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12082,
+      "title": "Empirical Invariant Guard in shacl.rs",
+      "source_url": "https://github.com/fabio-rovai/open-ontologies",
+      "source_version": "f955d267",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T19:16:50.018Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-shacl-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-shacl-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RTWL-empirical-invariant-guard-in-shacl-rs.md",
+      "title": "Empirical Invariant Guard in shacl.rs",
+      "repository": "fabio-rovai-open-ontologies-learnings",
+      "source_version": "HEAD",
+      "content_hash": "71157653c656af939ce3f4c0c90f4fef466eeb5954d6fb633d2e93a26eb6417d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T19:16:56.235Z"
     }
   },
   "ai-builder-brain": {

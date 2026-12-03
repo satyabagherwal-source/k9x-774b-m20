@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "e0c55ecb",
+    "sourceVersion": "add693e1",
     "license": "NOASSERTION",
-    "contentHash": "86a33bc4a78dcfba14d91502703acace845e2efaeb3cab5843099a8e03066d25",
-    "lastHarvestedAt": "2026-12-02T16:45:08.307Z",
+    "contentHash": "f3be405c999921bac035726433d752c94e032fb6f685669ecf82a9b99e9d1348",
+    "lastHarvestedAt": "2026-12-03T19:16:42.772Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -10595,8 +10595,8 @@
     "sourceUrl": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
     "sourceVersion": "hf-krafton-raon-1-mini-preview",
     "license": "Open-Source",
-    "contentHash": "dd11eb426d409c4188b9b4f07c978f4c3cf4996f08636671721e7d594d992926",
-    "lastHarvestedAt": "2026-11-28T22:26:40.752Z",
+    "contentHash": "b277e57b08f2aea1ea72f9d368928c2ff777869452d4b8ee2e3f28c5e31b25b7",
+    "lastHarvestedAt": "2026-12-03T19:16:39.960Z",
     "learningId": "learn-huggingface-krafton-raon-1-mini-preview"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "652a5006",
+    "sourceVersion": "f955d267",
     "license": "MIT",
-    "contentHash": "9c70af1509705d34c551ac53f79e700c6c290d7fb42a18b517f38789b5b50d59",
-    "lastHarvestedAt": "2026-12-02T04:24:07.295Z",
+    "contentHash": "003479c82dc342447a205020fa6edf9d07e73e73b329ff5a2383a7956f89c0ae",
+    "lastHarvestedAt": "2026-12-03T19:16:50.258Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {

@@ -15817,3 +15817,6 @@ Every entry in this ledger must capture:
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `c003f226` | Multi-dimensional audit evidence | 2026-12-03T19:07:44.576Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `bc7bc294` | Multi-dimensional audit evidence | 2026-12-03T19:07:50.776Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2245f9c8` | Multi-dimensional audit evidence | 2026-12-03T19:07:51.308Z |
+| `learn-huggingface-krafton-raon-1-mini-preview` | `https://huggingface.co/KRAFTON/Raon-1-mini-preview` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-03T19:16:39.960Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `add693e1` | Multi-dimensional audit evidence | 2026-12-03T19:16:42.772Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `f955d267` | Multi-dimensional audit evidence | 2026-12-03T19:16:50.258Z |

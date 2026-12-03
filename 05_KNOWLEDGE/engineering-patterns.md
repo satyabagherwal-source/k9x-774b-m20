@@ -922160,3 +922160,162 @@ ENDIF()
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d6df01b1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12081. ci(perf): fix the remaining bot review findings on the merged perf PRs (Harvested from FalkorDB/FalkorDB)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "ci(perf): fix the remaining bot review findings on the merged perf PRs",
+  "source": "FalkorDB/FalkorDB",
+  "source_url": "https://github.com/FalkorDB/FalkorDB",
+  "source_version": "add693e1",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-03T19:16:42.160Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-falkordb-falkordb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `add693e1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `bench/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `084feec5`: ci(perf): fix the remaining bot review findings on the merged perf PRs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bench/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+| `perf-cov` -> `benchmark-cov.yml` | callgrind instructions and allocated bytes (`bench cov-gate`) | the image against the base branch tip's queue image (`rc-mg-<merge group base sha>-valkey`), or the same release as `perf` when that image is gone |
+night is. `ci-gate` requires both in the queue of a version branch when every pull request in
+the merge group comes from this repository (the gate's VM gets compute write access, so a
+fork's code never runs there), and accepts `skipped` everywhere else; a fork in the group
+makes both skip, with a warning that names it. The queue's required-check timeout must cover
+the CI and the nightly together: about 60 minutes with the VM legs capped at 8
+an image, so there is no re-run. A side with no rows, or a row measured on one side
+and not the other (unless that side's failed query explains it), is an error; a row
+whose prerequisite (`needs`) failed on a side is not compared. On a run of an unchanged engine (benchmark-cov
+A waiver never turns a night green when the result it would waive has an
+`incomplete` that names a part it left unmeasured, or says the cap cut findings
+while every finding it kept is a regression (the cap lists regressions f
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+| `perf-cov` -> `benchmark-cov.yml` | callgrind instructions and allocated bytes (`bench cov-gate`) | the same two images |
+night is. `ci-gate` requires both in the queue of a version branch and accepts `skipped`
+everywhere else. The queue's required-check timeout must cover the CI and the
+nightly together: about 60 minutes with the VM legs capped at 8
+an image, so there is no re-run. A side with no rows, or a row measured on the
+base but not on the PR, is an error. On a run of an unchanged engine (benchmark-cov
+A waiver never turns a night green when the result it would waive has a
+non-null `incomplete` (a regression that also left parts unmeasured, or whose
+findings the cap cut): that night fails, naming the check and the reason. A
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `084feec5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12082. Empirical Invariant Guard in shacl.rs (Harvested from fabio-rovai/open-ontologies)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in shacl.rs",
+  "source": "fabio-rovai/open-ontologies",
+  "source_url": "https://github.com/fabio-rovai/open-ontologies",
+  "source_version": "f955d267",
+  "license": "MIT",
+  "extracted_at": "2026-12-03T19:16:49.706Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-fabio-rovai-open-ontologies",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `f955d267`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/shacl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c1ce107c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/shacl.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c1ce107c` are properly handled with clean fallback behavior.

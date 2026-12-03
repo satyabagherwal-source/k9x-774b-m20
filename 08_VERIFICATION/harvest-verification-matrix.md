@@ -15784,3 +15784,6 @@
 | `CYCLE-20261203-G08S` | `2026-12-03T19:07:44.572Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12079` | Yes (`2670fa09...`) |
 | `CYCLE-20261203-G50Y` | `2026-12-03T19:07:50.770Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12080` | Yes (`e1be6153...`) |
 | `CYCLE-20261203-G5FS` | `2026-12-03T19:07:51.304Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`c106adfa...`) |
+| `CYCLE-20261203-RHCK` | `2026-12-03T19:16:39.956Z` | `KRAFTON/Raon-1-mini-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md` | Yes (`b277e57b...`) |
+| `CYCLE-20261203-RJIO` | `2026-12-03T19:16:42.768Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12081` | Yes (`f3be405c...`) |
+| `CYCLE-20261203-RPAM` | `2026-12-03T19:16:50.254Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12082` | Yes (`003479c8...`) |

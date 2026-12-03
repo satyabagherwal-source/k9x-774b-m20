@@ -4,22 +4,22 @@
 {
   "source_repository": "FalkorDB/FalkorDB",
   "source_url": "https://github.com/FalkorDB/FalkorDB",
-  "source_version": "e0c55ecb",
+  "source_version": "add693e1",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T16:45:08.576Z",
+  "timestamp": "2026-12-03T19:16:43.033Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-falkordb-falkordb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `e0c55ecb`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T16:45:08.576Z`  
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `add693e1`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T19:16:43.033Z`  
 > **Learning ID**: `learn-github-falkordb-falkordb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `FalkorDB/FalkorDB` (Commit: `e0c55ecb`)
+- **Target Repository**: `FalkorDB/FalkorDB` (Commit: `add693e1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T16:45:06.803Z  
+> **Harvest Timestamp**: 2026-12-03T19:16:41.583Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10576 stars
+- **Stars / Engagement**: 10579 stars
 
 ---
 
@@ -1350,13 +1350,11 @@ for eng, r in R.items():
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4139** (2026-12-02): **Crash in Record_Get: UNION inside CALL {} remaps result columns when reset before init**
-  *Symptoms*: ## Summary A `UNION` / `UNION ALL` embedded in a `CALL {}` sub-query can corrupt the result-set column mapping, crashing the server with SIGSEGV in `Record_Get` (called from `ResultSet_AddRecord`). Debug builds hit `resultset.c: 'idx != raxNotFound'`.  Reproduces on v4.22.3 and current `master`. Previously reported in #2319, #807 and #2414 (closed as fixed in the Rust engine, the C engine is still affected).  ## Reproduction (empty graph) ``` CALL {   UNWIND [] AS a   CALL {     WITH *     RETURN a AS b     UNION ALL     UNWIND [1] AS z     RETURN null AS b   }   RETURN {a: a, b: b} AS row } WITH row RETURN count(*) AS c ``` Expected `c = 0`; actual: server crash.  ``` ResultSet_MapProjection <- JoinReset <- _OpBase_PropagateReset <- OpBase_PropagateReset <- ApplyConsume ```  ## Root cause Only a top-level UNION `Join` op may update the result-set column mapping. `NewJoinOp` defaults `update_column_map = true` and the Join only opts out lazily, in `JoinInit`, via a parent/grandparent-is-Results heuristic.  When an embedded union's input is empty, its Join is never initialized, but the enclosing `Apply` resets its whole right-hand subtree (`OpBase_PropagateReset`). `JoinReset` still sees the default `true` and remaps the result set using the sub-query's record map, which lacks the final aliases. `raxNotFound` is stored as a column index and release builds read far out of bounds in `Record_Get`.  ## Proposed fix - Decide column-map ownership at plan build time: `buildCallSubque
+- **Issue #4153** (2026-12-03): **[C] A string property value containing a NUL byte is cut at the NUL on a C replica of a Rust master**
+  *Symptoms*: A string property value that contains a NUL byte is cut at the NUL on a C replica of a Rust master. The Rust master stores the full string, so master and replica differ, and no divergence is reported.  ## Measured  Rust master (edge-rs-redis 2026-12-02) → C replica (master fd45dfd56), `EFFECTS_VERSION 3`, both with and without effects compression:  ``` CREATE (:Probe {kind: 'nul', s: 'a\u0000b'}) master  (Rust):  s = 'a\x00b'   (3 bytes) replica (C):     s = 'a' ```  C → C and C → Rust pairs showed no master/replica difference for the same query. Whether C keeps the full string on its own query path was not measured.  ## Likely cause  C keeps string values NUL-terminated, so a value read off the wire with an embedded NUL ends at it. The effects wire format carries string lengths, so the bytes after the NUL do arrive.  Related, but about graph names: #4138. 
 
-- **Issue #4079** (2026-11-30): **[Rust] `(a.id = x AND b.id = y) OR (a.id = y AND b.id = x)` scans every `a` instead of seeking the id index (LDBC IC14 times out at 60 s)**
-  *Symptoms*: Found by the perf nightly's `ldbc` check (#3974).  ## What happens  LDBC Interactive complex read 14 (trusted connection paths, SF0.1) times out at the check's 60 s limit for one of its 25 sampled person pairs. It happens every night, on main (3bba59f) and on 6.2.1. The other 24 pairs take 0.2–5.2 s on the nightly VM. The nightly reports it as "IC14 did not finish (baseline too)".  The slow pair (`person1Id` 26388279067551, `person2Id` 2199023256668) has 156 shortest paths, each of length 3. The query therefore weighs 468 relationships, and each weight runs two pattern comprehensions that use the LDBC reference predicate:  ```cypher size([(a:Person)<-[:HAS_CREATOR]-(:Comment)-[:REPLY_OF]->(:Post)-[:HAS_CREATOR]->(b:Person)       WHERE (a.id = aId AND b.id = bId) OR (a.id = bId AND b.id = aId) | 1.0]) ```  Every comprehension starts with `Node By Label Scan | (a:Person)` and walks every comment in the graph. On SF0.1 one run produces 1,528 Persons, then 151,043 comments, then 74,256 rows, and the Filter keeps 14.  Each branch of the OR pins `a.id` to `aId` or to `bId`, so `a.id IN [aId, bId]` holds whenever the predicate holds, and that predicate can use the index. A one-node `a.id = aId OR a.id = bId` already gets `Node By Index Scan`. The two-node form does not.  ## Measured  These runs used main's nightly image (3bba59f) on LDBC SF0.1, loaded with the check's own loader, on a local machine. That machine runs IC14 about 2.9x faster than the nightly VM: the next-slowest pair 
-  **Post-Mortem & Fix Analysis**:
-  > Triage: Type set to Bug. Reproduced on the current Rust edge image (module ver 999999). The one-node OR control uses Node By Index Scan (2 records), but the two-node pattern-comprehension form does not seek the Person index; PROFILE traverses 1,000 Comment rows and filters them. The seed differed from the issue’s cited 2,000-Person label scan, but the missing index seek is confirmed. No duplicate found; #2558 and #4001 cover different traversal-planning cases. Not fixed in Rust.
+- **Issue #4152** (2026-12-03): **[Rust] A FAILED constraint is lost on RDB save and reload, so a restarted replica differs from its master**
+  *Symptoms*: The Rust engine counterpart of #4151. A constraint that ended FAILED is listed by `CALL db.constraints()` until the server restarts, and then it is gone. A replica that restarts from its RDB therefore differs from its master.  ## Measured (Rust main, edge-rs-redis of 2026-12-01)  ``` GRAPH.QUERY g "CREATE (:P {k: 1})-[:E]->(:P {k: 2})" GRAPH.CONSTRAINT CREATE g MANDATORY RELATIONSHIP E PROPERTIES 1 w     # FAILED CALL db.constraints()   ->  MANDATORY E FAILED SAVE, restart CALL db.constraints()   ->  (empty) ```  In the 2026-12-02 Rust → Rust and Rust → C soak cells (edge-rs-redis of 2026-12-02, compression off and on), each replica restart (`SHUTDOWN SAVE`, start, PSYNC) left the replica without the master's FAILED `MANDATORY E(w)`.  ## Cause  `src/serializers/mod.rs:449-460` mirrors C deliberately: it encodes only `ConstraintStatus::Operational` constraints, and the format has no status field (`:609`: "Both engines write only active constraints").  ## Question  Same as #4151. Persisting FAILED constraints is a format change both engines must make together, so this issue tracks the Rust side of that decision. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1373,914 +1371,561 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0c55ecb` (2026-12-02)
-**Commit Message**: feat(index): the geo kind, and the xfail ledger closes (#2527)
+### Incident Patch 1: `084feec5` (2026-12-02)
+**Commit Message**: ci(perf): fix the remaining bot review findings on the merged perf PRs (#4143)
 
-* feat(index): the tag kind — strings, interned per column
+* test(fuzz): a stop seen after the 300 s limit does not make a stuck save unfinished
 
-The tuple tree keys on a u64, and every scheme that squeezes a string into one
-answers `n.name = 'Bob'` with a superset, which utilize_index does not
-re-check. So strings are interned: a per-column dictionary, shared across
-versions (Clone stays O(1), and an indexer batch encodes on the same numbering)
-and append-only (an id means one string forever). Ranges resolve through the
-dictionary's order; list elements get their own tree, as numbers do.
+Review of #4070: the last 0.5 s wait can start before the 300 s limit and
+return because the epoch stopped just after it; the save was then reported
+as bgsave_unfinished though it had already run past the limit. A stop now
+counts only when it ended the wait before the limit.
 
-The tag kind is a second `RangeKind`:
-* `RangeKind` gains `Element`, what an array probe asks for: a numeric key, or
-  a string by value.
-* `Selection::Scalars` carries each kind's share (`Scalars { numeric, tag }`).
-  A scalar is of one kind, so a conjunction intersects the shares kind by kind
-  (a number and a string select nothing) and a union unites them kind by kind
-  (`IN [1, 'a']` reads both trees). `ListsHolding` probes elements of either
-  kind: a list may hold both.
-* `TagIndex` reaches its trees only through the trait, and its tests go through
-  `RangeIndex`, as the numeric kind's do. The tree helpers both 
+* ci(perf): micro-hw and LDBC report the findings the cap cut
 
-**File**: `Cargo.lock` (modified, +163/-0)
+kit.result applies the 50-finding cap and says in `incomplete` what it cut,
+but it can only count what it is given. verdict.ordered() dropped the
+improvements that did not fit before kit.result saw them (48 regressions and
+4 improvements came out as 50 findings with `incomplete` null), and LDBC ran
+kit.select() on its findings before kit.result(). Both now hand kit.result
+every finding: ordered() lists the improvements that do not fit after the
+ones that do, and LDBC's summary describes the findings kit.result keeps.
+
+Review threads:
+https://github.com/FalkorDB/FalkorDB/pull/3987#discussion_r4698610916
+https://github.com/FalkorDB/FalkorDB/pull/4039#discussion_r4709779816
+
+* ci(perf): 
+
+**File**: `bench/README.md` (modified, +14/-9)
 ```diff
-@@ -66,6 +66,15 @@ dependencies = [
-  "libc",
- ]
+@@ -521,13 +521,15 @@ that start after its CI suites pass:
+ | job | runs | judges |
+ | --- | --- | --- |
+ | `perf` -> `perf-nightly.yml`, `nightly` mode, `gate: true` | the nightly flow: every registered check, gated, with the re-runs a night has | the image against the newest stable release below X.Y+1.0 |
+-| `perf-cov` -> `benchmark-cov.yml` | callgrind instructions and allocated bytes (`bench cov-gate`) | the same two images |
++| `perf-cov` -> `benchmark-cov.yml` | callgrind instructions and allocated bytes (`bench cov-gate`) | the image against the base branch tip's queue image (`rc-mg-<merge group base sha>-valkey`), or the same release as `perf` when that image is gone |
  
-+[[package]]
-+name = "approx"
-+version = "0.5.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6"
-+dependencies = [
-+ "num-traits 0.2.19",
-+]
-+
- [[package]]
- name = "ar_archive_writer"
- version = "0.5.3"
-@@ -454,6 +463,12 @@ version = "0.1.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+ `gate: true` is what makes a call the release gate: another caller of
+ `perf-nightly.yml` (`/perf`) passes a `mode` too, but no `gate`, and is judged as a
+-night is. `ci-gate` requires both in the queue of a version branch and accepts `skipped`
+-everywhere else. The queue's required-check timeout must cover the CI and the
+-nightly together: about 60 minutes with the VM legs capped at 8
++night is. `ci-gate` requires both in the queue of a version branch when every pull request in
++the merge group comes from this repository (the gate's VM gets compute write access, so a
++fork's code never runs there), and accepts `skipped` everywhere else; a fork in the group
++makes both skip, with a warning that names it. The queue's required-check timeout must cover
++the CI and the nightly together: about 60 minutes with the VM legs capped at 8
+ (`tests/perf/vm/README.md`). CI took 20 minutes (run 45357512317) and `perf-cov`
+ 15 beside the nightly. The 12 soak legs took 32 (run 45873165600), and pokec, ldbc
+ and fuzz fit the same two waves (about 35, estimated from their legs' times). A
+@@ -540,8 +542,9 @@ cross at > 1.10x with no floor: callgrind repeats to about 0.2%, so this is the
+ instrument for #3996's class (1.30x on a query of about 240k instructions, under
+ micro-hw's 250k hardware floor). Allocated bytes use micro-hw's Rust rule (> 1.10x
+ and > 64 KiB per query, or > 8x and > 4 KiB). Both counters are deterministic for
+-an image, so there is no re-run. A side with no rows, or a row measured on the
+-base but not on the PR, is an error. On a run of an unchanged engine (benchmark-cov
++an image, so there is no re-run. A side with no rows, or a row measured on one side
++and not the other (unless that side's failed query explains it), is an error; a row
++whose prerequisite (`needs`) failed on a side is not compared. On a run of an unchanged engine (benchmark-cov
+ run 45338149817, 111 callgrind rows, 373 allocation rows), instructions moved
+ 0.995x–1.008x and allocations at most 3.08x at +9 KB: nothing crossed. A call
+ measures no C side and runs no coverage; the label's run on main is unchanged.
+@@ -570,9 +573,11 @@ record is unmeasured, an error. `bench cov-gate` also writes `unfinished.json`
+ when its reading is partial (a row the PR did not measure, or more regressions
+ than result.json lists), so a waiver never passes it.
  
-+[[package]]
-+name = "float_next_after"
-+version = "2.0.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "37007738a80ea34f969af54a3390dd72cacdef654974cfd449c9f6f72dbaac10"
-+
- [[package]]
- name = "foldhash"
- version = "0.2.0"
-@@ -502,6 +517,47 @@ dependencies = [
-  "version_check",
- ]
+-A waiver never turns a night green when the result it would waive has a
+-non-null `incomplete` (a regression that also left parts unmeasured, or whose
+-findings the cap cut): that night fails, naming the check and the reason. A
++A waiver never turns a night green when the result it would waive has an
++`incomplete` that names a part it left unmeasured, or says the cap cut findings
++while every finding it kept is a regression (the cap lists regressions first, so
++only then can it have cut one): that night fails, naming the check and the reason.
++A cut that kept an improvement or info row left out only those. A
+ result without the field (an older one) is judged as before.
  
-+[[package]]
-+name = "geo"
-+version = "0.33.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "30eb1fdc57c1e5cfd11826fe0caec4b9dc7901f3758263bb506228d88c8d9e9a"
-+dependencies = [
-+ "float_next_after",
-+ "geo-types",
-+ "geographiclib-rs",
-+ "i_overlay",
-+ "log",
-+ "num-traits 0.2.19",
-+ "rand",
-+ "rand_pcg",
-+ "robust",
-+ "rstar",
-+ "sif-itree",
-+]
-+
-+[[package]]
-+name = "geo-types"
-+version = "0.7.20"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "777d18aa0f12f8b285331cd867133ee14422b3f023f6d388034c47d43e28786a"
-+dependencies = [
-+ "approx",
-+ "num-traits 0.2.19",
-+ "rstar",
-+ "serde",
-+ "thiserror",
-+]
-+
-+[[package]]
-+name = "geographiclib-rs"
-+version = "0.2.7"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c5a7f08910fd98737a6eda7568e7c5e645093e073328eeef49758cfe8b0489c7"
-+dependencies = [
-+ "libm",
-+]
-+
- [[package]]
- name = "getrandom"
- version = "0.2.17"
-@@ -562,6 +618,7 @@ dependencies = [
-  "crossfire",
-  "csv",
-  "feral-metis",
-+ "geo",
-  "itertools 0.15.0",
-  "json-escape",
-  "lru",
-@@ -596,6 +653,15 @@ dependencies = [
-  "libfuzzer-sys",
- ]
- 
-+[[package]]
-+name = "hash32"
-+version = "0.3.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "47d60b12902ba28e2730cd37e95b8c9223af2808df9e902d4df49588d1470606"
-+dependencies = [
-+ "byteorder",
-+]
-+
- [[package]]
- name = "hashbrown"
- version = "0.17.1"
-@@ -607,6 +673,16 @@ dependencies = [
-  "foldhash",
- ]
- 
-+[[package]]
-+name = "heapless"
-+version = "0.8.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "0bfb9eb618601c89945a70e254898da93b13be0388091d42117462b265bb3fad"
-+dependencies = [
-+ "hash32",
-+ "stable_deref_trait",
-+]
-+
- [[package]]
- name = "heck"
- version = "0.5.0"
-@@ -638,6 +714,48 @@ version = "1.10.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
- 
-+[[package]]
-+name = "i_float"
-+version = "1.16.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "813145bb0ad5b60f55cbbf3c74cdceda1c0a9d253b35c4cc36ae0df7887cb78f"
-+dependencies = [
-+ "libm",
-+]
-+
-+[[package]]
-+name = "i_key_sort"
-+version = "0.10.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d73d122b937fca067feb0ad74f62388920272b27c356d4df2d0cfdd59e044cf0"
-+
-+[[package]]
-+name = "i_overlay"
-+version = "4.5.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "8dd314b4668e2b3a12508f2e125558c82a6c0a8636fa5107a900f79ce414e450"
-+dependencies = [
-+ "i_float",
-+ "i_key_sort",
-+ "i_shape",
-+ "i_tree",
-+]
-+
-+[[package]]
-+name = "i_shape"
-+version = "1.18.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "bfa9eac533d7509a8ab87672b60ac610c17240f9ea4851d26227689fdfe349c8"
-+dependencies = [
-+ "i_float",
-+]
-+
-+[[package]]
-+name = "i_tree"
-+version = "0.18.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4804bdc1dc124eb7e1aa9e144ecc04096bcf787a10a15fa44af682b51f0f6cce"
-+
- [[package]]
- name = "iana-time-zone"
- version = "0.1.65"
-@@ -758,6 +876,12 @@ dependencies = [
-  "windows-link",
- ]
- 
-+[[package]]
-+name = "libm"
-+version = "0.2.16"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
-+
- [[package]]
- name = "linkme"
- version = "0.3.36"
-@@ -879,6 +1003,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
- dependencies = [
-  "autocfg",
-+ "libm",
- ]
- 
- [[package]]
-@@ -1289,6 +1414,15 @@ version = "0.10.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
- 
-+[[package]]
-+name = "rand_pcg"
-+version = "0.10.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "caa0f4137e1c0a72f4c651489402276c8e8e1cf081f3b0ba156d2cbeef09e86a"
-+dependencies = [
-+ "rand_core",
-+]
-+
- [[pa
+ ## Nightly micro check (`micro-hw`)
 ```
 
-**File**: `graph/Cargo.toml` (modified, +8/-2)
+**File**: `bench/src/falkorbench/cov_gate.py` (modified, +29/-3)
 ```diff
-@@ -24,12 +24,14 @@ prejit_harvest = []
- # is switched on. Under it the native index is the only Range index: a numeric
- # Equal, Range or IN list, an OR of numeric equalities and IN lists on one
- # attribute, or a numeric `value IN n.list` is served natively, and a predicate it
--# cannot serve raises an error instead of falling through to RediSearch.
-+# cannot serve raises an error instead of falling through to RediSearch. It serves
-+# the tag kind (strings) and the geo kind (points, `distance()` predicates) too; the
-+# geo kind pulls in the optional `geo` crate below.
- # tests/flow/nextgen_index_xfail.txt lists the flow tests that fail on one.
- # Fulltext and Vector indexes are still RediSearch's. The CCH shortest-path index
- # (`index::falkordb::cch`) is part of it, and its nested-dissection ordering is the
- # only user of `feral-metis` below.
--index-falkordb = ["dep:feral-metis"]
-+index-falkordb = ["dep:feral-metis", "dep:geo"]
+@@ -17,9 +17,10 @@
+                 Rust allocation gate (verdict.HW_GATES), on the same counter.
  
- 
- # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-@@ -73,6 +75,10 @@ thiserror = "2"
- xxhash-rust = { version = "0.8", features = ["xxh3"] }
- zstd = { version = "0.14.0", default-features = false, features = ["arrays", "legacy", "zdict_builder"] }
- crc32fast = "1.4"
-+# Geometry for the native geo kind (`index::falkordb::geo`): haversine destination
-+# points and rectangle containment/intersection for the cell cover. Optional, enabled
-+# only by `index-falkordb`; default features off, since the kind uses none of them.
-+geo = { version = "0.33", default-features = false, optional = true }
- stacker = "0.1.25"
- 
- [build-dependencies]
-```
-
-**File**: `graph/src/index/falkordb/data_structures/cow_btree/tests.rs` (modified, +9/-1)
-```diff
-@@ -346,16 +346,21 @@ fn snapshot_is_isolated_from_a_concurrent_writer() {
- 
-     let done = Arc::new(AtomicBool::new(false));
-     let done_reader = Arc::clone(&done);
-+    // Set once the reader has read the snapshot whole. The writer waits for it: on a loaded machine
-+    // the reader thread could otherwise first run after the writer had finished, and test nothing.
-+    let reading = Arc::new(AtomicBool::new(false));
-+    let reading_reader = Arc::clone(&reading);
-     let reader = thread::spawn(move || {
-         // Re-read the whole snapshot for as long as the writer is mutating; it must never change.
-         let mut reads = 0u64;
--        while !done_reader.load(Ordering::Relaxed) {
-+        while reads == 0 || !done_reader.load(Ordering::Relaxed) {
-             assert_eq!(
-                 snapshot.range(0, u64::MAX).collect::<Vec<_>>(),
-                 expected,
-                 "snapshot observed a concurrent writer's mutation"
-             );
-             reads += 1;
-+            reading_reader.store(true, Ordering::Release);
-         }
-         assert_eq!(snapshot.range(0, u64::MAX).collect::<Vec<_>>(), expected);
-         reads
-@@ -365,6 +370,9 @@ fn snapshot_is_isolated_from_a_concurrent_writer() {
-     // disjoint range. Each step path-copies through pages the snapshot still holds — exercising
-     // copy-on-write path-copying against a live reader.
-     let mut writer = base;
-+    while !reading.load(Ordering::Acquire) {
-+        std::hint::spin_loop();
+ Both counters are deterministic for an image, so a crossing is a regression
+-without a re-run. A side with no rows, or a row measured on the base and not on
+-the PR, is an error: the gate fails, and a re-run clears an infrastructure
+-failure. Which queries did not answer comes from `bench measure --failed-out`
++without a re-run. A side with no rows, or a row measured on one side and not the
++other (that side's failure does not explain), is an error: the gate fails, and a
++re-run clears an infrastructure failure. A row whose prerequisite (`needs`)
++failed on one side is not compared (info when it was the base's). Which queries did not answer comes from `bench measure --failed-out`
+ on each side, by Pokec's rule: a query neither side answers is info (not
+ supported on this branch: a query main added that the line's engine lacks), one
+ the base answers and the PR does not is a regression, and one only the base
+@@ -116,6 +117,24 @@ def judge(
+     each side's failed queries ({"pr"|"base": {query: why}})."""
+     findings, explained = answered(sources["measure"], failed or {})
+     errors = []
++    # A row whose prerequisite (queries.py `needs`) failed on one side measured something
++    # else there than on the other (`edge create at 200k` without its 200k edges), so it is
++    # not compared. Failed on the PR, the prerequisite's own regression fails the gate;
++    # failed on the base, the row is info, as a query only the base fails is (answered()):
++    # an error would block every later queue run whenever the base fails it each time.
++    # Failed on both sides, both measured the same work, and the row is compared.
++    blocked_on = {
++        q.name: {
++            side for side, side_failed in (failed or {}).items() if set(q.needs) & set(side_failed)
++        }
++        for q in QUERIES
 +    }
-     for i in 0..n {
-         writer.remove(i, i);
-     }
++    blocked = {name for name, sides in blocked_on.items() if len(sides) == 1}
++    for name in sorted(blocked):
++        if blocked_on[name] == {"base"} and name not in explained:
++            findings.append(
++                kit.finding(name_of(name), "completed", 1, None, "info", direction="lower_is_worse")
++            )
+     unfinished = sorted(
+         {
+             q
+@@ -136,6 +155,8 @@ def judge(
+             continue
+         unmeasured, no_baseline = [], []
+         for query, base_row in base.items():
++            if query in blocked:
++                continue
+             b = base_row.get(column)
+             if b is None:
+                 if "base" not in explained.get(query, ()):
+@@ -154,6 +175,11 @@ def judge(
+                 findings.append(
+                     kit.finding(name_of(query), metric, c, b, status, threshold=tiers[0][0])
+                 )
++        # A row only the PR has (`bench callgrind` skips a query and still exits 0) is no
++        # comparison either: unless the base's failure explains it, it has no baseline.
++        for query in sorted(set(pr) - set(base) - blocked):
++            if pr[query].get(column) is not None and "base" not in explained.get(query, ()):
++                no_baseline.append(query)
+         if no_baseline:
+             shown = ", ".join(no_baseline[:5]) + (" ..." if len(no_baseline) > 5 else "")
+             errors.append(f"{len(no_baseline)} {source} row(s) with no baseline {column}: {shown}")
 ```
 
-**File**: `graph/src/index/falkordb/docs.rs` (modified, +4/-1)
+**File**: `bench/src/falkorbench/fuzz/harness.py` (modified, +3/-1)
 ```diff
-@@ -4,7 +4,7 @@
- use rustc_hash::FxHashSet;
- 
- use super::data_structures::cow_btree::StrRanges;
--use super::numeric::{TreeIter, UnionIter};
-+use super::numeric::{TreeIter, UnionIter, WindowIter};
- 
- /// Lazy iterator of matching entity ids.
- ///
-@@ -19,6 +19,8 @@ use super::numeric::{TreeIter, UnionIter};
- pub enum DocIter {
-     One(TreeIter),
-     Many(UnionIter),
-+    /// A cursor per key window, chained: a geo cell cover.
-+    Windows(WindowIter),
-     /// An already-materialised doc set — an intersection, which cannot be produced lazily from
-     /// value-ordered streams. Distinct by construction.
-     Set(std::collections::hash_set::IntoIter<u64>),
-@@ -38,6 +40,7 @@ impl Iterator for DocIter {
-         match self {
-             Self::One(it) => it.next(),
-             Self::Many(it) => it.next(),
-+            Self::Windows(it) => it.next(),
-             Self::Set(it) => it.next(),
-             Self::Distinct(it) => it.next(),
-             Self::Strings(it) => it.next(),
+@@ -942,7 +942,9 @@ def bgsave(r, stop, ev):
+         if not info.get("rdb_bgsave_in_progress"):
+             break
+         if stop.wait(0.5):
+-            stopped = True
++            # a stop seen only after the limit passed (the last wait spans it) ended nothing:
++            # the save was already over its 300 s
++            stopped = now() - t0 < 300
+             break
+     if info.get("rdb_bgsave_in_progress"):
+         if stopped:
 ```
 
-**File**: `graph/src/index/falkordb/encode.rs` (modified, +13/-4)
+**File**: `bench/src/falkorbench/ldbc/check.py` (modified, +6/-3)
 ```diff
-@@ -52,9 +52,10 @@ pub fn encode_numeric(value: &Value) -> Option<u64> {
- /// `string:arr` sub-fields; this is the native equivalent.
- ///
- /// A Cypher property is not typed, so one Range column holds whatever the entities put in it:
--/// numbers ([`Scalar`](Self::Scalar), [`Array`](Self::Array)) and strings ([`Tag`](Self::Tag),
--/// [`TagArray`](Self::TagArray)), each in the tree that can order it: a number keyed by its `u64`
--/// encoding, a string by itself ([`ColumnKey`]).
-+/// numbers ([`Scalar`](Self::Scalar), [`Array`](Self::Array)), strings ([`Tag`](Self::Tag),
-+/// [`TagArray`](Self::TagArray)) and points ([`Geo`](Self::Geo)), each in the tree that can order
-+/// it: a number or a point keyed by its `u64` encoding, a string by itself
-+/// ([`ColumnKey`]).
- #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
- pub enum KeyKind {
-     /// A numeric scalar value: at most one key per entity, its [`encode_numeric`] image.
-@@ -65,6 +66,8 @@ pub enum KeyKind {
-     Tag,
-     /// The string elements of a list value: one key per distinct element.
-     TagArray,
-+    /// A point value: its Morton code on the geo grid.
-+    Geo,
- }
+@@ -686,15 +686,18 @@ def raw(self) -> Path:
+     # -- result -----------------------------------------------------------
  
- /// The key a value takes in one tree: a number's encoding, or a string itself.
-@@ -78,7 +81,13 @@ pub enum ColumnKey {
- 
- impl KeyKind {
-     /// Every kind, in order.
--    pub const ALL: [Self; 4] = [Self::Scalar, Self::Array, Self::Tag, Self::TagArray];
-+    pub const ALL: [Self; 5] = [
-+        Self::Scalar,
-+        Self::Array,
-+        Self::Tag,
-+        Self::TagArray,
-+        Self::Geo,
-+    ];
- 
-     /// The numeric kinds, the trees [`for_each_stored_key`] fills.
-     pub const NUMERIC: [Self; 2] = [Self::Scalar, Self::Array];
+     def result(self, *, error: str | None = None) -> dict[str, Any]:
+-        """The result.json value: kit.result() over this run's findings and problems."""
+-        findings = kit.select(worst_first(self.findings))
++        """The result.json value: kit.result() over this run's findings and problems. It gets
++        every finding, so the cap it applies is reported in `incomplete`; the summary
++        describes the ones it keeps."""
++        findings = worst_first(self.findings)
++        kept = kit.select(findings)
+         problems = [*self.problems, *([error] if error else [])]
+         return kit.result(
+             CHECK,
+             self.args,
+             started=self.started,
+             findings=findings,
+-            summary=self.summary_line(kit.verdict(findings, problems), findings, problems),
++            summary=self.summary_line(kit.verdict(kept, problems), kept, problems),
+             errors=problems,
+             artifacts=self.artifacts,
+             issues=ISSUES,
 ```
 
-**File**: `graph/src/index/falkordb/geo.rs` (added, +810/-0)
+**File**: `bench/src/falkorbench/nightly/dashboard.py` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,810 @@
-+//! The geo kind: `Point` values, the native replacement for the GEO half of a RediSearch Range
-+//! field. It answers `distance(n.loc, point(...)) < r`.
-+//!
-+//! # The key
-+//!
-+//! Each coordinate is quantised **uniformly** onto a `u32` — latitude across `[-90, 90]`, longitude
-+//! across `[-180, 180]` — and the two grids are bit-interleaved into a Morton (Z-order) code:
-+//!
-+//! ```text
-+//!   key = spread(quantise(lat)) | spread(quantise(lon)) << 1
-+//! ```
-+//!
-+//! Uniformity is the whole point, and it is worth saying why the obvious alternative fails. A point
-+//! is two `f32`s, which is exactly 64 bits, so interleaving the *bit patterns* gives a lossless
-+//! key — and a useless index. Float spacing is exponential: a 10 km box straddling the origin spans
-+//! nearly half of that encoded axis, because every value between 1e-38 and 0.09 lives in there.
-+//! Measured on the bench's `distance index scan geo` corpus, the lossless key returned **100
-+//! candidates for 7 real hits** — a full scan wearing an index's clothes. The uniform grid puts
-+//! 2³² steps across 180°, so a cell is a real square on the ground (~4.7 mm at the equator) and the
-+//! same query narrows to its neighbourhood.
-+//!
-+//! What uniformity costs is exactness: two points within one grid step share a key, so
-+//! `n.loc = point(...)` answers a **superset**. That is safe here for the same reason the radius
-+//! search is — a point operand is always a `point(...)` call, a parameter, or a variable, and
-+//! `needs_post_filter` treats all three as unresolvable, so the filter is retained and the runtime
-+//! rechecks. A `Point` cannot be written as a bare literal in Cypher, so there is no fourth case.
-+//!
-+//! Interleaving buys locality: any rectangle in (lat, lon) is a union of Morton intervals, because
-+//! the code is a depth-32 quadtree address and a quadtree cell's codes are contiguous.
-+//!
-+//! # The search
-+//!
-+//! A radius search is a circle, and a circle is not a rectangle, so [`cover`] answers with the
-+//! quadtree cells overlapping the circle's bounding box — a **superset** of the true answer. That
-+//! is sound here because `utilize_index` always retains the filter for a distance predicate
-+//! (`distance(...)` is a function invocation, which `needs_post_filter` treats as unresolvable), so
-+//! the runtime rechecks the true great-circle distance on every candidate row. The bound on the
-+//! number of intervals is a cost knob, not a correctness one: fewer intervals means a coarser
-+//! cover and more rows for the filter to reject.
-+//!
-+//! # What comes from the `geo` crate
-+//!
-+//! The geodesy and the rectangle algebra are the crate's, not ours:
-+//!
-+//! * [`HaversineMeasure`] models the sphere and [`Destination`] walks the latitude extremes of the
-+//!   search circle. The measure is constructed on **FalkorDB's** radius, so the box is drawn on the
-+//!   same sphere `distance()` is evaluated on. A distance subtends a *smaller* angle on a *larger*
-+//!   sphere, so a box drawn on a larger one would clip the circle and lose rows, which the
-+//!   retained filter could never put back; a smaller one only widens the box.
-+//! * [`Rect`], [`Intersects`] and [`Contains`] decide cell-versus-query overlap and containment.
-+//!   `Rect<u32>` is used over the *encoded* grid rather than over degrees: the encoding is monotone
-+//!   per axis, so a rectangle in one space is a rectangle in the other, and integer comparisons are
-+//!   exact where float ones would need an epsilon.
-+//!
-+//! What the crate has no answer for is the key itself: Z-order interleaving is not in `geo` (nor is
-+//! any persistent spatial index — `rstar`, which `geo-types` pulls in, is neither copy-on-write nor
-+//! `(key, doc)`-shaped, so it cannot back an MVCC column). Those parts stay here.
-+
-+use std::convert::Infallible;
-+
-+use geo::{Contains, Destination, HaversineMeasure, Intersects, Point as GeoPoint, Rect, coord};
-+
-+use super::docs::DocIter;
-+use super::encode::{ColumnKey, KeyKind};
-+use super::numeric::{KeySet, Tree, add_sorted, docs_in, remove_sorted};
-+use super::range::RangeKind;
-+use super::tuples::EncodedTuples;
-+use crate::index::search_radius;
-+use crate::runtime::value::{Point, Value};
-+
-+/// The sphere the bounding box is drawn on: [`Point::EARTH_RADIUS`], the one
-+/// [`Point::distance`] uses. Passing it to `geo` rather than taking `geo`'s own `Haversine` (a
-+/// GRS80 mean radius of 6 371 008.8 m) keeps the box and the predicate on one model — otherwise the
-+/// two disagree by ~0.1%, and the disagreement is in rows.
-+const FALKORDB_SPHERE: HaversineMeasure = HaversineMeasure::new(Point::EARTH_RADIUS);
-+
-+/// Ceiling on the intervals one cover may produce. Reaching it stops the refinement and emits the
-+/// cell whole, which widens the superset rather than dropping anything.
-+///
-+/// A cost knob: more intervals are more cursor descents, fewer are more candidates for the filter.
-+/// Measured on 1M points over a 24°
+@@ -463,6 +463,10 @@ def run_page(run: Run, data_href: str, data: Path, unlisted_root: str = "") -> s
+             body.append(f"<p>{esc(report.one_line(check.get('summary'), ''))}</p>")
+         if check.get("error"):
+             body.append(f"<p class=error>error: {esc(report.one_line(check.get('error'), ''))}</p>")
++        if check.get("incomplete"):  # a regression outranks an error: its unmeasured parts are here
++            text = report.one_line(check.get("incomplete"), "")
++            style = "rules" if verdict == "pass" else "error"  # a pass only cut improvements
++            body.append(f"<p class={style}>incomplete: {esc(text)}</p>")
+         if verdict in FAILING:
+             body.append(broken_html(check))
+             body.append(regressions(run, check))
 ```
 
-**File**: `graph/src/index/falkordb/mod.rs` (modified, +12/-6)
+**File**: `bench/src/falkorbench/nightly/merge.py` (modified, +62/-10)
 ```diff
-@@ -1,7 +1,7 @@
- //! The FalkorDB index (the in-repo replacement for RediSearch).
- //!
- //! [`data_structures`] is the always-compiled substrate (the CoW B⁺-tree). The
--//! index proper — the [`range`] column with its numeric ([`encode`]) and [`tag`] kinds,
-+//! index proper — the [`range`] column with its numeric ([`encode`]), [`tag`] and [`geo`] kinds,
- //! and the hooks that turn graph writes into index changes — lives behind the
- //! `index-falkordb` feature, off by default. So does the [`cch`] shortest-path index, whose
- //! state is a field of the same [`FalkorDbIndex`](falkordb_index::FalkorDbIndex).
-@@ -22,6 +22,9 @@ pub mod encode;
- #[cfg(feature = "index-falkordb")]
- pub mod falkordb_index;
+@@ -43,6 +43,11 @@
+ # tests/perf/vm/plan.sh refuses more than 300; the hosted job's limit is 360,
+ # and 330 keeps run-check.sh's own `timeout` (and so the exit record) first.
+ MAX_TIMEOUT = {"vm": 300, "hosted": 330}
++# tests/perf/vm/plan.sh's machine-type rules: a GCE machine type name, and not an Arm
++# family (create-vm.sh boots x86 Debian and an x64 runner). A type plan.sh would refuse
++# is refused here too, so the night reports it instead of moving the candidate commit.
++MACHINE_TYPE = re.compile(r"[a-z][a-z0-9-]*")
++ARM_FAMILIES = ("c4a-", "n4a-", "t2a-", "a4x-")
  
-+#[cfg(feature = "index-falkordb")]
-+pub mod geo;
+ 
+ NO_RESULT = "no result.json"
+@@ -92,6 +97,12 @@ def invalid(why):
+         return invalid(f"machine_type {machine_type!r} is not a string")
+     if machine_type and runner != "vm":
+         return invalid("machine_type is only for runner: vm")
++    if machine_type and not MACHINE_TYPE.fullmatch(machine_type):
++        return invalid(f"machine_type {machine_type!r} is not a GCE machine type name")
++    if machine_type.startswith(ARM_FAMILIES):
++        return invalid(
++            f"machine_type {machine_type!r} is Arm; the VM image and runner are x86 only"
++        )
+     return {
+         "check": name,
+         "runner": runner,
+@@ -250,13 +261,44 @@ def usable(nightly):
+     return nightly
+ 
+ 
++#: kit.incomplete's note on findings the 50-finding cap left out. A check that only cut
++#: its findings measured everything, so that note alone does not make a night unmeasured.
++TRUNCATED = re.compile(r"(?:^|; )findings truncated: \d+ of \d+ kept$")
 +
- #[cfg(feature = "index-falkordb")]
- pub mod graph_writes;
- 
-@@ -80,8 +83,8 @@ pub fn unsupported_by_native_index(
- fn describe_predicate(query: &crate::index::IndexQuery<crate::runtime::value::Value>) -> String {
-     use crate::index::IndexQuery as Q;
-     match query {
--        // Name the operand's type rather than calling it "non-numeric": numbers and strings both
--        // have a kind, so what is left is a type no kind holds (a point, a list, a map, a
-+        // Name the operand's type rather than calling it "non-numeric": numbers, strings and
-+        // points all have a kind, so what is left is a type no kind holds (a list, a map, a
-         // temporal). At top level a declined `Equal` is necessarily one of those, but the same arm
-         // is reached through `And`/`Or`, where the child may be perfectly servable and the
-         // *combination* is what is not — reporting the child as unindexable there sends the reader
-@@ -165,7 +168,7 @@ fn describe_predicate(query: &crate::index::IndexQuery<crate::runtime::value::Va
-             )
-         }
-         Q::Point { key, .. } => format!("a geo predicate on `{key}`"),
--        // The array trees hold numbers and strings, mirroring RediSearch's `numeric:arr` and
-+        // The array trees hold numbers (a boolean coerces to one) and strings, mirroring RediSearch's `numeric:arr` and
-         // `string:arr` sub-fields. Nothing indexes a point (or a nested list) inside a list, so
-         // that probe names its own type.
-         Q::ArrayContains { key, value } => {
-@@ -180,12 +183,15 @@ fn describe_predicate(query: &crate::index::IndexQuery<crate::runtime::value::Va
- }
- 
- /// Whether some kind in a Range column holds a value of this type: numbers (and the booleans
--/// that coerce to one) and strings. `NULL`, points, temporals, lists, maps and vectors have no
-+/// that coerce to one), strings, and points. `NULL`, temporals, lists, maps and vectors have no
- /// kind — a predicate over one is what a decline names.
- #[cfg(feature = "index-falkordb")]
- const fn indexable(value: &crate::runtime::value::Value) -> bool {
-     use crate::runtime::value::Value as V;
--    matches!(value, V::Int(_) | V::Float(_) | V::Bool(_) | V::String(_))
-+    matches!(
-+        value,
-+        V::Int(_) | V::Float(_) | V::Bool(_) | V::String(_) | V::Point(_)
++
++def unmeasured_part(check):
++    """What a check's `incomplete` says it left unmeasured ("" when nothing): a regression
++    outranks an error, so a red check's unmeasured parts are said there, not in `error`."""
++    note = check.get("incomplete")
++    return TRUNCATED.sub("", note).strip() if isinstance(note, str) else ""
++
++
++def untrusted(check):
++    """What in a check's `incomplete` makes its regressions unwaivable ("" when nothing):
++    a part it did not measure, or a cut by the cap that may have left out a regression.
++    kit.select lists every regression before any other finding, so a cut that kept a
++    non-regression finding left out no regression, only improvements or info."""
++    note = check.get("incomplete")
++    if not isinstance(note, str) or not note.strip():
++        return ""
++    if unmeasured_part(check):
++        return note
++    findings = check.get("findings") or []
++    kept_other = any(isinstance(f, dict) and f.get("status") != "regression" for f in findings)
++    return "" if kept_other else note
++
++
+ def left_unmeasured(nightly):
+-    """Whether any check of that night could not measure. A red night can hold
+-    one too (a regression outranks an error in the status), and skipping after
+-    it would leave that check unmeasured until main moves."""
++    """Whether any check of that night could not measure: an error, or a check whose
++    `incomplete` names parts it did not measure. A red night can hold either (a
++    regression outranks an error in the status), and skipping after it would leave
++    that check unmeasured until main moves."""
+     if nightly["status"] == "error":
+         return True
+-    return any(not isinstance(c, dict) or c.get("verdict") == "error" for c in nightly["checks"])
++    return any(
++        not isinstance(c, dict) or c.get("verdict") == "error" or unmeasured_part(c)
++        for c in nightly["checks"]
 +    )
- }
  
- /// The first value in a (possibly nested) union of equalities and `IN` lists whose type no kind
+ 
+ def _commit(value):
+@@ -425,9 +467,17 @@ def collect(check, artifact, pinned):
+     # Every runner records the exit in perf-vm.json, and a `pass` needs that
+     # record to say 0: a job cancelled mid-command uploads result.json with no
+     # exit status at all.
+-    # A regression or error the check wrote still stands.
++    # A regression or error the check wrote still stands, but a regression from a run
++    # that did not end cleanly may not have measured everything: its `incomplete` says
++    # so, so the night is not taken as measured and its waiver is refused.
+     if result.get("verdict") == "pass" and clean is not True:
+         return stub(check, f"result.json says pass, but {why}")
++    if result.get("verdict") == "regression" and clean is not True:
++        unclean = f"the run did not end cleanly: {why}"
++        result = {
++            **result,
++            "incomplete": "; ".join(filter(None, [result.get("incomplete"), unclean])),
++        }
+     note = fallback_note(artifact)
+     if note:
+         result["summary"] = f"{note}; {result['summary']}"
+@@ -582,9 +632,10 @@ def conclude(nightly, waivers, gate=False, unfinished=None):
+     metric and max_ratio (when given) hold; it is still reported. An error is
+     never waived, nor a regression verdict with no regression finding to name,
+     nor one from a run that did not finish (`unfinished`: {check: why}), nor one
+-    from a result whose `incomplete` is not null (it left parts unmeasured or
+-    cut its findings). The release gate (`gate`) does not b
 ```
 
-**File**: `graph/src/index/falkordb/numeric.rs` (modified, +101/-1)
+**File**: `bench/src/falkorbench/nightly/report.py` (modified, +7/-1)
 ```diff
-@@ -47,6 +47,8 @@ pub enum KeySet {
-     Range(u64, u64),
-     /// Distinct keys, ascending: an `IN` list or a union of equalities.
-     Keys(Vec<u64>),
-+    /// Two or more disjoint inclusive windows, ascending and not adjacent: a geo cell cover.
-+    Windows(Vec<(u64, u64)>),
- }
+@@ -499,9 +499,15 @@ def summary_markdown(night: dict, status: str, reason: str, environ: Mapping[str
+         lines += ["| check | verdict | summary |", "| --- | --- | --- |"]
+         for check in checks:
+             text = check.get("error") if check.get("verdict") == "error" else check.get("summary")
++            cell = markdown_plain(one_line(text, ""))
++            # a regression outranks an error, so a red check's unmeasured parts (and a
++            # cut of its findings) are said only in `incomplete`; shortened on its own,
++            # so a long summary cannot push it out of the cell
++            if isinstance(check.get("incomplete"), str) and check["incomplete"].strip():
++                cell += f" (incomplete: {markdown_plain(one_line(check['incomplete'], ''))})"
+             lines.append(
+                 f"| {markdown_plain(name_of(check))} | {markdown_plain(one_line(check.get('verdict'), '?'))} "
+-                f"| {markdown_plain(one_line(text, ''))} |"
++                f"| {cell} |"
+             )
+         lines.append("")
+     broken = [(check, entry) for check in checks for entry in broken_of(check)]
+```
+
+**File**: `bench/src/falkorbench/pokec/README.md` (modified, +1/-1)
+```diff
+@@ -196,7 +196,7 @@ matches its rows.
+ | `benchmark run finished [w]` | `completed` (1 if every run of the side finished) | candidate 0: at once |
+ | `server started [dataset]` | `completed` | the candidate image does not answer PING within 120 s: at once |
+ | `<query> [w]` | `completed` (1 if every request of that query returned) | candidate 0, whatever the baseline did. An error reply counts at once (a correctness failure). A timeout counts once it happens in 2 separate runs of the side. In 1 run of the candidate only, the workload is re-run (also when the baseline is broken), and if it does not happen again the row is `info` |
+-| `all queries [w]`, `<query> [w]` | `p50_ms` `p95_ms` `p99_ms` (median over the side's finished runs) | past 1.3x **and** past an absolute floor (p50 1 ms, p95 5 ms, p99 15 ms), in the first pass **and** in the re-run. Under 5% writes only `all queries` and a read query's p50 (below) |
++| `all queries [w]`, `<query> [w]` | `p50_ms` `p95_ms` `p99_ms` (median over the side's finished runs of the first pass, the values the finding shows) | past 1.3x **and** past an absolute floor (p50 1 ms, p95 5 ms, p99 15 ms), in the first pass **and** in the re-run. Under 5% writes only `all queries` and a read query's p50 (below) |
+ | `throughput [w]` | `throughput` (10,000 / the query phase's seconds; lower is worse) | below 1/1.3 in both passes |
+ | `PING max [w]` | `ping_max_ms`: the slowest PING reached in at least 2 of the side's runs, finished or not (the second-highest run maximum) | the candidate froze (a PING over 1 s) in at least 2 runs and its value is above 1.3x the baseline's. One freeze re-runs the workload; freezes as long on the baseline are `info` |
  
- impl KeySet {
-@@ -83,6 +85,44 @@ impl KeySet {
-             Self::Point(k) => *k == key,
-             Self::Range(lo, hi) => (*lo..=*hi).contains(&key),
-             Self::Keys(keys) => keys.binary_search(&key).is_ok(),
-+            Self::Windows(windows) => {
-+                // Sorted and disjoint: the only window that can hold `key` is the last one
-+                // starting at or below it.
-+                let after = windows.partition_point(|&(lo, _)| lo <= key);
-+                after > 0 && key <= windows[after - 1].1
-+            }
-+        }
-+    }
-+
-+    /// The keys in any of `windows`, given sorted and disjoint. Spelled one way per shape, as
-+    /// [`of_keys`](Self::of_keys) does: none is [`Empty`](Self::Empty), one is a
-+    /// [`Range`](Self::Range) (a [`Point`](Self::Point) if it holds one key).
-+    #[must_use]
-+    pub fn of_windows(mut windows: Vec<(u64, u64)>) -> Self {
-+        debug_assert!(
-+            windows.iter().all(|&(lo, hi)| lo <= hi) && windows.windows(2).all(|w| w[0].1 < w[1].0),
-+            "windows are non-empty, sorted and disjoint: {windows:?}"
-+        );
-+        match windows.len() {
-+            0 => Self::Empty,
-+            1 => {
-+                let (lo, hi) = windows.pop().expect("one window");
-+                if lo == hi {
-+                    Self::Point(lo)
-+                } else {
-+                    Self::Range(lo, hi)
-+                }
-+            }
-+            _ => Self::Windows(windows),
-+        }
-+    }
-+
-+    /// The windows of a set of windows or of a range; `None` for any other set.
-+    fn windows(&self) -> Option<Vec<(u64, u64)>> {
-+        match self {
-+            Self::Range(lo, hi) => Some(vec![(*lo, *hi)]),
-+            Self::Windows(windows) => Some(windows.clone()),
-+            _ => None,
-         }
-     }
- 
-@@ -120,6 +160,24 @@ impl KeySet {
-                     .collect(),
-             ),
-             (Self::Empty, _) | (_, Self::Empty) => Self::Empty,
-+            // What is left is two sets of windows (a range is one): the pairwise overlaps, which
-+            // come out sorted and disjoint because both sides are.
-+            (a, b) => {
-+                let (a, b) = (
-+                    a.windows().expect("a range or windows"),
-+                    b.windows().expect("a range or windows"),
-+                );
-+                let mut out = Vec::new();
-+                for &(alo, ahi) in &a {
-+                    for &(blo, bhi) in &b {
-+                        let (lo, hi) = (alo.max(blo), ahi.min(bhi));
-+                        if lo <= hi {
-+                            out.push((lo, hi));
-+                        }
-+                    }
-+                }
-+                Self::of_windows(out)
-+            }
-         }
-     }
- }
-@@ -157,6 +215,31 @@ impl Iterator for UnionIter {
-     }
- }
- 
-+/// The cursor chain behind a set of key windows.
-+///
-+/// [`UnionIter`] with a window per member rather than a key, and for the same reasons one cursor
-+/// at a time over a pinned snapshot. Windows are disjoint, so a doc stored under one key is
-+/// reached once.
-+pub struct WindowIter {
-+    tree: Tree,
-+    windows: std::vec::IntoIter<(u64, u64)>,
-+    current: Option<TreeIter>,
-+}
-+
-+impl Iterator for WindowIter {
-+    type Item = u64;
-+
-+    fn next(&mut self) -> Option<u64> {
-+        loop {
-+            if let Some(doc) = self.current.as_mut().and_then(Iterator::next) {
-+                return Some(doc);
-+            }
-+            let (lo, hi) = self.windows.next()?;
-+            self.current = Some(self.tree.range(lo, hi));
-+        }
-+    }
-+}
-+
- /// The numeric kind of one `(label, attribute)` column: entity ids keyed by the order-preserving
- /// encoding of their value, so `n.x <predicate> v` is a tree range scan.
- ///
-@@ -193,7 +276,7 @@ impl NumericIndex {
-         match kind {
-             KeyKind::Scalar => &mut self.tree,
-             KeyKind::Array => &mut self.array_tree,
--            KeyKind::Tag | KeyKind::TagArray => {
-+            KeyKind::Tag | KeyKind::TagArray | KeyKind::Geo => {
-                 unreachable!("the numeric kind holds only numeric trees")
-             }
-         }
-@@ -379,6 +462,11 @@ pub(super) fn docs_in(
-             keys: keys.into_iter(),
-             current: None,
-         }),
-+        KeySet::Windows(windows) => DocIter::Windows(WindowIter {
-+            tree: tree.clone(),
-+            windows: windows.into_iter(),
-+            current: None,
-+        }),
-     }
- }
- 
-@@ -438,6 +526,18 @@ mod tests {
-         it.collect()
-     }
- 
-+    /// Every kind's encoded tuple lands in its own slot, geo included: `push` panicked on a
-+    /// geo tuple, so writing or building any point under the native index c
 ```
 
 ---
 
-### Incident Patch 2: `1b250850` (2026-12-02)
-**Commit Message**: perf(eval): dispatch boolean connectives without the stack machine (#2638)
+### Incident Patch 2: `b182e7f2` (2026-12-02)
+**Commit Message**: ci(perf): soak does not judge an op only one engine runs as a throughput regression (#4144)
 
-* perf(eval): dispatch boolean connectives without the stack machine
+* ci(perf): soak does not judge an op only one engine runs as a throughput regression (#4071)
 
-AND/OR/XOR/NOT fell through `eval_node` into `eval_compound`, whose
-prologue builds two SmallVec scratch buffers, clones the node and runs a
-push/pop work loop before any operand is touched. That machinery exists
-to accumulate operands for eager post-order operators, but the boolean
-connectives short-circuit, so their arms never used it: each already
-recursed into `eval_node` directly and pushed exactly one value. The
-entry cost was pure overhead, measured in the surrounding comment at
-~1,600 instructions.
+* ci(perf): document one-sided soak rows and rank them after p99 shifts (#4071)
 
-Give them the same treatment `CASE` already gets — extract each arm into
-a helper and dispatch it from `eval_node`'s early-return section. The
-`eval_compound` arms stay, because a `List` child can still reach them
-(`RETURN [a AND b]`); they now delegate to the same helpers, so the
-three-valued logic lives in one place per operator instead of two.
-
-This is the per-row `Filter` fallback path: the vectorized kernels only
-serve `Single` and `Conjunction` predicates of the form
-`var.attr <op> constant`, so any OR/NOT — and any conjunction o
-
-**File**: `graph/src/runtime/eval.rs` (modified, +121/-89)
+**File**: `bench/src/falkorbench/soak/README.md` (modified, +2/-1)
 ```diff
-@@ -418,6 +418,21 @@ impl<'a> ExprEval<'a> {
-             ExprIR::Case { has_subject } => {
-                 return self.eval_case(*has_subject, node, env, agg_group_key);
-             }
-+            // Boolean connectives are the backbone of `WHERE` clauses, and the
-+            // per-row `Filter` fallback re-evaluates them for every row that
-+            // the vectorized kernels can't serve (any `OR`/`NOT`, or a
-+            // conjunction whose operands aren't all `var.attr <op> constant`).
-+            //
-+            // They short-circuit, so like `CASE` they were never able to use
-+            // the eager stack machine in `eval_compound`: each arm there
-+            // already recursed into `eval_node` directly and pushed exactly one
-+            // value, leaving the two `SmallVec` scratch buffers, the node clone
-+            // and the push/pop work loop as pure setup cost on the way in.
-+            // Dispatching them here skips that entry overhead entirely.
-+            ExprIR::And => return self.eval_and(node, env, agg_group_key),
-+            ExprIR::Or => return self.eval_or(node, env, agg_group_key),
-+            ExprIR::Not => return self.eval_not(node, env, agg_group_key),
-+            ExprIR::Xor => return self.eval_xor(node, env, agg_group_key),
-             // Fixed-arity operators, dispatched directly.
-             //
-             // `eval_compound` below is built to accumulate an arbitrary number
-@@ -534,6 +549,108 @@ impl<'a> ExprEval<'a> {
-         self.eval_node(&node.child(node.num_children() - 1), env, agg_group_key)
-     }
+@@ -99,7 +99,8 @@ Findings, named `sNN ...`:
+ | --- | --- | --- |
+ | `sNN completed` | completed | 0 when the scenario raised, outlived its cap or a server log shows a crash; 0 on the candidate is a regression at once, whether or not the baseline failed too |
+ | `sNN <check>` | invariant | each check the scenario records (1 held, 0 broken). A correctness check broken on the candidate is a regression at once, whether or not the baseline broke it too and whether or not an issue tracks it (#4065). A latency or resource check (`TIMING_RE`: p99, SLO, schedule kept, RSS/used_memory plateaus, drift, CPU idle, replication lag...) broken on the candidate asks for the scenario's re-run, and counts as broken only when every pair of runs, first pass and re-run, has it broken on the candidate. Held on the candidate where the baseline broke it (a timing check: in every pair) is an improvement, "fixed". Generous hang bounds (recovery < 180 s, replica sync ≤ 900 s, an index reaching OPERATIONAL) are correctness: missing one is a run that did not finish |
+-| `sNN <op>` | p50_ms, throughput | each worker op with at least 200 successful samples on the baseline (an op the candidate nearly stopped doing still compares, at its throughput); crosses at p50 > 2.0x and > 2 ms slower (worst A/A swing 1.81x), or throughput < 0.7x (worst A/A 0.82x) |
++| `sNN <op>` | p50_ms, throughput | each worker op with at least 200 successful samples on the baseline (an op the candidate nearly stopped doing still compares, at its throughput; one it never ran does not: see the next row); crosses at p50 > 2.0x and > 2 ms slower (worst A/A swing 1.81x), or throughput < 0.7x (worst A/A 0.82x) |
++| `sNN <op> (only on the baseline / candidate)` | throughput | info only, never a regression and never gated. An op one side never attempted (no successes and no errors) is not compared; it is listed here instead. The floors are the comparison's own: 200 successful samples on the baseline, or 20 on the candidate. An op that errored every time was attempted, so it is still compared. A candidate that attempted nothing of an op the baseline ran is therefore info too; a hang or starvation shows in `completed` and the hang-bound checks. An op that counts failures the engine is expected to raise (`FAILURE_COUNT_OPS` in `check.py`: s05 `graph_copy_fork_fail`, the C engine's "could not fork" on `GRAPH.COPY`) is never compared (no throughput, p50 or p99 row), since a higher count is not more work done; it is reported here, with the suffix `, counts failures`, only when one side never ran it. s01 `profile_light` (served when the module has no undirected `shortestPath`) is the same case: an op that exists on one side only |
+ | `sNN <op> (p99 shift, not gated)` | p99_ms | info only: a p99 shift of > 2x and > 10 ms on an op with ≥ 1,000 baseline samples is reported, never gated (worst A/A swing 56x) |
+ | `sNN setup wall time` | p50_ms | the scenario's ingest phase; crosses at > 1.5x and > 5 s slower (worst A/A 1.03x) |
  
-+    /// Evaluates `OR` over the children, short-circuiting on the first `true`.
-+    ///
-+    /// Cypher's three-valued logic: `true` wins outright, otherwise a `null`
-+    /// operand makes the result `null`, and only an all-`false` list is `false`.
-+    fn eval_or<R: RowView + ?Sized>(
-+        &self,
-+        node: &ExprNode<'_>,
-+        env: Option<&R>,
-+        agg_group_key: Option<u64>,
-+    ) -> Result<Value, String> {
-+        let mut is_null = false;
-+        for child in node.children() {
-+            match self.eval_node(&child, env, agg_group_key)? {
-+                Value::Bool(true) => return Ok(Value::Bool(true)),
-+                Value::Bool(false) => {}
-+                Value::Null => is_null = true,
-+                ir => {
-+                    return Err(format!(
-+                        "Type mismatch: expected Boolean or Null but was {}",
-+                        ir.name()
-+                    ));
-+                }
-+            }
-+        }
-+        Ok(if is_null {
-+            Value::Null
-+        } else {
-+            Value::Bool(false)
-+        })
-+    }
+```
+
+**File**: `bench/src/falkorbench/soak/check.py` (modified, +51/-3)
+```diff
+@@ -89,6 +89,12 @@
+     }
+ )
+ 
++# Ops whose throughput counts failures the engine is expected to raise (s05 `graph_copy_fork_fail`
++# is the C engine's "could not fork" on GRAPH.COPY): a higher count is not more work done, so
++# these are not compared at all (no throughput, p50 or p99 row). Named in the scenario's op list; add one here when a
++# scenario returns an op for a failure it counts rather than for work it did.
++FAILURE_COUNT_OPS = frozenset({"graph_copy_fork_fail"})
 +
-+    /// Evaluates `AND` over the children, short-circuiting on the first `false`.
-+    ///
-+    /// Cypher's three-valued logic: `false` wins outright, otherwise a `null`
-+    /// operand makes the result `null`, and only an all-`true` list is `true`.
-+    fn eval_and<R: RowView + ?Sized>(
-+        &self,
-+        node: &ExprNode<'_>,
-+        env: Option<&R>,
-+        agg_group_key: Option<u64>,
-+    ) -> Result<Value, String> {
-+        let mut is_null = false;
-+        for child in node.children() {
-+            match self.eval_node(&child, env, agg_group_key)? {
-+                Value::Bool(false) => return Ok(Value::Bool(false)),
-+                Value::Bool(true) => {}
-+                Value::Null => is_null = true,
-+                ir => {
-+                    return Err(format!(
-+                        "Type mismatch: expected Boolean or Null but was {}",
-+                        ir.name()
-+                    ));
-+                }
-+            }
-+        }
-+        Ok(if is_null {
-+            Value::Null
-+        } else {
-+            Value::Bool(true)
-+        })
-+    }
+ # A known flaky check the candidate broke every time it was checked, at least this many times
+ # in every run, is a total breakage: the release gate counts it (README "Known flaky checks").
+ ALWAYS_BROKEN_MIN_CHECKS = 10
+@@ -195,6 +201,7 @@ def finite(x):
+                 "p99_ms": finite(d.get("p99_ms")),
+                 "throughput": d.get("throughput_ops_s") or 0.0,
+                 "ok": (d.get("count") or 0) - (d.get("errors") or 0),
++                "count": d.get("count") or 0,
+             }
+     return out
+ 
+@@ -279,7 +286,8 @@ def read_run(
+ @dataclass
+ class Row:
+     """One comparison. `kind` says why a row is info: unconfirmed (a perf/timing signal not
+-    confirmed by its re-run), incomplete (its re-run did not finish), tail (p99 shift); known
++    confirmed by its re-run), incomplete (its re-run did not finish), tail (p99 shift),
++    one-sided (an op only one side ran: not compared); known
+     marks a KNOWN_FLAKY check. `introduced`, on a pass/fail row, is the release gate's answer
+     when it differs from kit.introduced(). ok rows stay in raw/rows.csv only."""
+ 
+@@ -410,6 +418,44 @@ def scenario_rows(scn: str, cand: list[Run], base: list[Run], perf_gate: bool) -
+     return rows + _perf_rows(tag, cand, base, perf_gate)
+ 
+ 
++def _ran(op: dict) -> bool:
++    """The op was attempted at all. One that only errored still ran, and still compares."""
++    return op.get("count", op["ok"]) > 0
 +
-+    /// Evaluates `XOR` by folding the children, short-circuiting on `null`.
-+    fn eval_xor<R: RowView + ?Sized>(
-+        &self,
-+        node: &ExprNode<'_>,
-+        env: Option<&R>,
-+        agg_group_key: Option<u64>,
-+    ) -> Result<Value, String> {
-+        let mut last = None;
-+        for child in node.children() {
-+            match self.eval_node(&child, env, agg_group_key)? {
-+                Value::Bool(b) => last = Some(last.map_or(b, |l| logical_xor(l, b))),
-+                Value::Null => return Ok(Value::Null),
-+                ir => {
-+                    return Err(format!(
-+                        "Type mismatch: expected Boolean or Null but was {}",
-+                        ir.name()
-+                    ));
-+                }
-+            }
-+        }
-+        Ok(Value::Bool(last.unwrap_or(false)))
-+    }
 +
-+    /// Evaluates `NOT`, propagating `null`.
-+    fn eval_not<R: RowView + ?Sized>(
-+        &self,
-+        node: &ExprNode<'_>,
-+        env: Option<&R>,
-+        agg_group_key: Option<u64>,
-+    ) -> Result<Value, String> {
-+        match self.eval_node(&node.child(0), env, agg_group_key)? {
-+            Value::Bool(b) => Ok(Value::Bool(!b)),
-+            Value::
++def _one_sided_rows(tag: str, c_run: Run, b_run: Run) -> list[Row]:
++    """Info rows for ops that are not compared: one side never ran them, or they count
++    failures (FAILURE_COUNT_OPS). Same sample floors as a comparison: 200 baseline ops for
++    an op only on the baseline, 20 candidate ops for one only on the candidate."""
++    rows = []
++    for op in sorted(set(c_run.ops) | set(b_run.ops)):
++        c, b = c_run.ops.get(op), b_run.ops.get(op)
++        if b is not None and b["ok"] >= MIN_SAMPLES and (c is None or not _ran(c)):
++            side = "baseline"
++        elif c is not None and c["ok"] >= MIN_CAND_SAMPLES and (b is None or not _ran(b)):
++            side = "candidate"
++        else:
++            continue
++        note = f"only on the {side}"
++        if op in FAILURE_COUNT_OPS:
++            note += ", counts failures"
++        rows.append(
++            Row(
++                f"{tag} {op} ({note})",
++                "throughput",
++                c["throughput"] if c else 0.0,
++                b["throughput"] if b else 0.0,
++                None,
++                None,
++                "lower_is_worse",
++                "info",
++                kind="one-sided",
++                note=note,
++            )
++        )
++    return rows
++
++
+ def _perf_crossings(c_run: Run, b_run: Run) -> dict[tuple[str, str], tuple]:
+     """(op, metric) -> (candidate, baseline, ratio, threshold, direction, move, tail); move is
+     kit.crossed's +1 worse / -1 better / 0, always 0 for p99 (tail says it shifted)."""
+@@ -418,6 +464,8 @@ def _perf_crossings(c_run: Run, b_run: Run) -> dict[tuple[str, str], tuple]:
+     # gated on the baseline's count: an op the candidate nearly stopped doing still compares
+     for op in sorted(o for o, b in b_run.ops.items() if b["ok"] >= MIN_SAMPLES):
+         c, b = c_run.ops.get(op, none), b_run.ops[op]
++        if op in FAILURE_COUNT_OPS or not _ran(c):
++            continue  # not throughput: see _one_sided_rows
+         if c["ok"] >= MIN_CAND_SAMPLES and _ratio(c["p50_ms"], b["p50_ms"]) is not None:
+             move = kit.crossed(c["p50_ms"], b["p50_ms"], P50_RATIO, P50_FLOOR_MS)
+             out[(op, "p50_ms")] = (
+@@ -515,7 +563,7 @@ def _perf_rows(tag: str, cand: list[Run], base: list[Run], perf_gate: bool) -> l
+         elif move < 0:
+             row.status = "improvement"
+         rows.append(row)
+-    return rows
++    return rows + _one_sided_rows(tag, cand[0], base[0])
+ 
+ 
+ def move_size(r: Row) -> float:
+@@ -532,7 +580,7 @@ def worst_first(rows: list[Row]) -> list[dict]:
+     regressions and improvements by the size of the move, info rows unconfirmed first, then
+     the rest, then p99 shifts. ok rows stay in raw/rows.csv."""
+     size = move_size
+-    rank = {"unconfirmed": 0, "incomplete": 0, "tail": 2}
++    rank = {"unconfirmed": 0, "incomplete": 0, "tail": 2, "one-sided": 3}
+ 
+     def info_rank(r: Row):
+         return (rank.get(r.kind, 1), -size(r))
 ```
 
-**File**: `proofs/expr_semantics/COVERAGE.tsv` (modified, +17/-13)
+**File**: `bench/tests/test_soak.py` (modified, +56/-10)
 ```diff
-@@ -23,19 +23,23 @@ graph/src/runtime/eval.rs	ExprEval::resolve_var	299	PROVEN	Eval.resolveVar: reso
- graph/src/runtime/eval.rs	ExprEval::eval	311	PROVEN	Eval.eval: eval_eq_root
- graph/src/runtime/eval.rs	ExprEval::eval_operand	328	PROVEN	Eval.evalOperand: evalOperand_eq (inline leaves = full evaluator)
- graph/src/runtime/eval.rs	ExprEval::eval_node	342	PROVEN	Eval.evalNode (every fast-path arm; 2026-10-21: faithful AND/OR/XOR/NOT/CASE/FuncInvocation/IN/List/GetElement/MapProjection/Distinct arms, thunked catch-all): cmp_fast, cmp_le_not_gt, map_bad_key, constant_param, evalOperand_eq, evalNode_frame, and_false_short_circuits, or_true_short_circuits, case_hit_lazy, func_common, list_error_rightmost, in_spec
--graph/src/runtime/eval.rs	ExprEval::eval_case	497	PROVEN	Eval.evalNode case arm / evalSubj / evalArms (lazy, value and searched form): case_hit_lazy, case_value_hit_lazy, case_miss_else; scalarCase/caseMatchScalar: case_agrees, case_match_agrees
--graph/src/runtime/eval.rs	ExprEval::eval_compound	541	PROVEN	Eval.evalNode arms (2026-10-21): And/Or andOrLoop (and_false_short_circuits, or_true_short_circuits, andOr_error_first, andOr_kleene, andOr_mismatch), Xor xorLoop (xor_null_settles, xor_two, logicalXor_eq), Not (not_spec), List evalRev (list_error_rightmost, evalRev_ok), In listContains (in_spec), GetElement getElem (getElement_index), FuncInvocation (func_common, func_constant_errors; struct slots evalSlots), Map evalKeys (map_bad_key), MapProjection projLoop, Distinct; frame evalNode_frame; remaining arms = thunked catch-all, proved per arm in proofs/functions_str_list (eval_compound/* rows), Pow powFold here, aggregate finalizer in proofs/ops_aggregate
--graph/src/runtime/eval.rs	ExprEval::eval_batch	1162	PROVEN	EvalMore.evalBatch: evalBatch_eq_perRow; BatchLaws discharged for the real batch and runtime by proofs/columnar EvalBatch.laws / evalBatch_sound (RuntimeReads.matNode_eq: bulk fetch = per-row get_node_attribute; node column = rows' nodes)
--graph/src/runtime/eval.rs	ExprEval::try_eval_batch_property	1178	PROVEN	EvalMore.tryEvalBatchProperty: evalBatch_eq_perRow; BatchLaws discharged by proofs/columnar EvalBatch.laws / evalBatch_sound
--graph/src/runtime/eval.rs	ExprEval::eval_batch_per_row	1208	PROVEN	EvalMore.evalBatchPerRow: evalBatch_eq_perRow, classifyJoinKeys_lossless
--graph/src/runtime/eval.rs	ExprEval::eval_iter_expr	1238	PROVEN	EvalMore.evalIterExpr: evalIter_cases, evalIter_list; range arm wired to RangeIter: evalIter_range_is_iter (rangeIter_correct)
--graph/src/runtime/eval.rs	ExprEval::eval_compiled_regex	1314	PROVEN	EvalMore.evalCompiledRegex (Regex structure): compiledRegex_spec
--graph/src/runtime/eval.rs	ExprEval::eval_map_projection	1589	PROVEN	EvalMore.evalMapProjection/projItems: mapProjection_null_other, mapProjection_prop, omInsert_lookup; Eval.evalNode mapProj arm / projLoop (items evaluated in order, runtime check first)
--graph/src/runtime/eval.rs	all_equals	1725	PROVEN	EvalArms.allEquals (lazy iterator, prev = first element): allEquals_two, allEquals_stops; evalCmp Eq: vec_cmp_generic, evalCmp_eq_shape, int_float_eq_not_transitive; = columnar compare_values Eq (columnar CoreOps.allEq_rowCmp)
--graph/src/runtime/eval.rs	all_not_equals	1748	PROVEN	EvalArms.allNotEquals: allNotEquals_two; evalCmp Neq (#2917): vec_cmp_generic, neq_eq_not_eq; = columnar compare_values Neq (columnar CoreOps.allNeq_rowCmp)
--graph/src/runtime/eval.rs	list_contains	1772	PROVEN	Eval.listContains (List / Null / type error): in_spec; Contains::contains: contains_is_kleene_any, null_in
--graph/src/runtime/eval.rs	logical_xor	1819	PROVEN	Eval.logicalXor: logicalXor_eq, xor_two; scalarXor: xor_kleene
--graph/src/runtime/eval.rs	evaluate_param	1826	PROVEN	EvalParam.evalParam: evalParams_consts, evalParam_neg (i64::MIN overflow error), evalParam_neg_null, evalParam_badkey
-+graph/src/runtime/eval.rs	ExprEval::eval_case	512	PROVEN	Eval.evalNode case arm / evalSubj / evalArms (lazy, value and searched form): case_hit_lazy, case_value_hit_lazy, case_miss_else; scalarCase/caseMatchScalar: case_agrees, case_match_agrees
-+graph/src/runtime/eval.rs	ExprEval::eval_or	556	PROVEN	Eval.andOrLoop (sc = true; dispatched from evalNode .or, eval_node:433 and eval_compound): or_true_short_circuits, andOr_error_first, andOr_kleene, andOr_mismatch, evalNode_frame
-+graph/src/runtime/eval.rs	ExprEval::eval_and	587	PROVEN	Eval.andOrLoop (sc = false; dispatched from evalNode .and, eval_node:432 and eval_compound): and_false_short_circuits, andOr_error_first, andOr_kleene, andOr_mismatch, evalNode_frame
-+graph/src/runtime/eval.rs	ExprEval::eval_xor	615	PROVEN	Eval.xorLoop (dispatched from evalNode .xor, eval_node:435 and eval_compound): xor_null_settles, xor_two, logicalXor_eq, evalNode_frame
-+graph/src/runtime/eval.rs	ExprEval::eval_not	638	PROVEN	Eval.evalNode .not arm (dispatched from eval_node:434 and eval_compound): not_spec, evalNode_frame
-+graph/src/runtime/eval.rs	ExprEval::eval_compound	658	PROVEN	Eval.evalNode arms (2026-
-```
-
-**File**: `proofs/expr_semantics/FalkorExprSemantics/Eval.lean` (modified, +2/-2)
-```diff
-@@ -137,7 +137,7 @@ def evalRev (ev : Ev V) (c : Compound V) (env : Option (Nat → Option V)) :
-     let r ← evalRev ev c env cs
-     let v ← evalNode ev c env ch
-     .ok (v :: r)
--/-- `Or` (eval.rs, `sc = true`) / `And` (:690-717, `sc = false`): children in order,
-+/-- `eval_or` (eval.rs:556, `sc = true`) / `eval_and` (eval.rs:587, `sc = false`): children in order,
- the first `Bool(sc)` settles it (later children are not evaluated), `Null` is remembered,
- anything else is a type error. -/
- def andOrLoop (ev : Ev V) (c : Compound V) (env : Option (Nat → Option V)) (sc seenNull : Bool) :
-@@ -149,7 +149,7 @@ def andOrLoop (ev : Ev V) (c : Compound V) (env : Option (Nat → Option V)) (sc
-     | some (some b) => if b = sc then .ok (O.bool sc) else andOrLoop ev c env sc seenNull cs
-     | some none => andOrLoop ev c env sc true cs
-     | none => .error (boolMismatchMsg O v)
--/-- `Xor` (eval.rs): a `Null` child settles it as `Null`. -/
-+/-- `eval_xor` (eval.rs:615): a `Null` child settles it as `Null`. -/
- def xorLoop (ev : Ev V) (c : Compound V) (env : Option (Nat → Option V)) (last : Option Bool) :
-     List (E V) → Except String V
-   | [] => .ok (O.bool (last.getD false))
-```
-
-**File**: `proofs/functions_str_list/COVERAGE.tsv` (modified, +9/-9)
-```diff
-@@ -54,13 +54,13 @@ graph/src/runtime/functions/entity.rs	indegree	258	PROVEN	Entity.indegree/degree
- graph/src/runtime/functions/entity.rs	outdegree	274	PROVEN	Entity.outdegree/degree: degree_null, degree_deleted
- graph/src/runtime/functions/entity.rs	parse_degree_args	294	PROVEN	Entity.parseDegreeArgs/collectTypes/tyDisp: parseDegreeArgs_forms, collectTypes_strs, parseDegreeArgs_mismatch_names, parseDegreeArgs_examples (#3127 d739765e1)
- graph/src/runtime/eval.rs	RangeIter::next	116	PROVEN	FalkorCore.rangeIter (core/FalkorCore/Range.lean, shared with expr_semantics) and FalkorCore.rangeIter_of_inRange (same file); defined in functions_str_list/FalkorStrList.lean: FalkorStrList.rangeIter_eq_range, FalkorStrList.rangeLazy_eq_range (lazy = eager range for every i64 input, never overflows), FalkorStrList.rangeIter_examples
--graph/src/runtime/eval.rs	eval_compound/GetElement	541	PROVEN	getElement_spec, getElement_noOverflow, getElement_inBounds (arm at eval.rs:588)
--graph/src/runtime/eval.rs	eval_compound/GetElements	541	PROVEN	getElements_spec, getElements_bounds (arm at eval.rs:628)
--graph/src/runtime/eval.rs	eval_compound/In	541	PROVEN	contains_false_iff, contains_nil (arm at eval.rs:798)
--graph/src/runtime/eval.rs	eval_compound/Quantifier	541	PROVEN	all_is_kand, any_is_kor, none_is_not_any, single_spec (arm at eval.rs:1007)
--graph/src/runtime/eval.rs	eval_compound/ListComprehension	541	PROVEN	comprehensionFull (source dispatch comprehensionRust/CSrc, #2954; per-element WHERE and projection comprehensionLoop, eval_node results as Except parameters): comprehension_eq_spec, comprehension_null, comprehension_scalar_err, comprehensionFull_noWhere, comprehensionLoop_skip/keep/nonbool/pred_error/true_id; #3270 (3643a301c) non-boolean WHERE is an error (comprehension_nonbool_raises); Entity.comprehensionSourceCheck_err (arm at eval.rs:1046)
--graph/src/runtime/eval.rs	eval_compound/Reduce	541	PROVEN	reduce_nil, reduce_append (arm at eval.rs:1096)
--graph/src/runtime/eval.rs	check_string_or_null	1321	PROVEN	checkStringOrNull: checkStringOrNull_ok_iff, checkStringOrNull_err (message = Display of get_type, Entity.tyDisp)
--graph/src/runtime/eval.rs	eval_quantifier	1676	PROVEN	all_is_kand, any_is_kor, none_is_not_any, single_spec
--graph/src/runtime/eval.rs	get_elements	1786	PROVEN	getElements_spec, getElements_bounds, getElements_noOverflow
-+graph/src/runtime/eval.rs	eval_compound/GetElement	658	PROVEN	getElement_spec, getElement_noOverflow, getElement_inBounds (arm at eval.rs:706)
-+graph/src/runtime/eval.rs	eval_compound/GetElements	658	PROVEN	getElements_spec, getElements_bounds (arm at eval.rs:746)
-+graph/src/runtime/eval.rs	eval_compound/In	658	PROVEN	contains_false_iff, contains_nil (arm at eval.rs:831)
-+graph/src/runtime/eval.rs	eval_compound/Quantifier	658	PROVEN	all_is_kand, any_is_kor, none_is_not_any, single_spec (arm at eval.rs:1040)
-+graph/src/runtime/eval.rs	eval_compound/ListComprehension	658	PROVEN	comprehensionFull (source dispatch comprehensionRust/CSrc, #2954; per-element WHERE and projection comprehensionLoop, eval_node results as Except parameters): comprehension_eq_spec, comprehension_null, comprehension_scalar_err, comprehensionFull_noWhere, comprehensionLoop_skip/keep/nonbool/pred_error/true_id; #3270 (3643a301c) non-boolean WHERE is an error (comprehension_nonbool_raises); Entity.comprehensionSourceCheck_err (arm at eval.rs:1079)
-+graph/src/runtime/eval.rs	eval_compound/Reduce	658	PROVEN	reduce_nil, reduce_append (arm at eval.rs:1129)
-+graph/src/runtime/eval.rs	check_string_or_null	1353	PROVEN	checkStringOrNull: checkStringOrNull_ok_iff, checkStringOrNull_err (message = Display of get_type, Entity.tyDisp)
-+graph/src/runtime/eval.rs	eval_quantifier	1708	PROVEN	all_is_kand, any_is_kor, none_is_not_any, single_spec
-+graph/src/runtime/eval.rs	get_elements	1818	PROVEN	getElements_spec, getElements_bounds, getElements_noOverflow
- graph/src/runtime/value.rs	add_slow (String/List arms)	1006	PROVEN	str_concat_size, size_concat (String/List arms of add_slow)
-```
-
-**File**: `proofs/ops_traverse/COVERAGE.tsv` (modified, +2/-2)
-```diff
-@@ -66,8 +66,8 @@ graph/src/runtime/functions/algo_procedures.rs	register_sp_paths	2966	PROVEN	Alg
- graph/src/runtime/eval.rs	NeighborIter::new	165	PROVEN	NeighborIter.newNI: newNI_spec (iterator set per case, dedup iff more than one iterator), relative to the matrices it reads (Row)
- graph/src/runtime/eval.rs	NeighborIter::new_reversed	205	PROVEN	NeighborIter.newRev: newRev_spec (transposed matrices only, never a backward side)
- graph/src/runtime/eval.rs	NeighborIter::neighbors	233	PROVEN	NeighborIter.neighbors: neighbors_spec (columns of the node's row in each iterator; with dedup sorted ascending without repeats), relative to the iterator row contract
--graph/src/runtime/eval.rs	ExprEval::eval_shortest_path	1375	PROVEN	EvalSP.evalSP_spec, evalSP_zero_hop, evalSP_search (glue only: bfs is a parameter, nothing assumed about it)
--graph/src/runtime/eval.rs	ExprEval::bfs_shortest_path	1460	PROVEN	BidirBfs.bspNodes (bidirectional level-synchronised BFS, maps as newest-first lists, fuelled loop): bspNodes_spec (src = dst gives Null; otherwise Null only when no walk of <= max_level edges exists: the stop rule is complete; a returned node list is the node sequence of a SHORTEST walk src->dst along the forward rows, <= max_level long, distinct nodes) from bbLoop_spec (invariants: both sides' seen sets = nodes within their depth, frontiers = exact depth, disjoint until the first meeting, expand_spec/step_gen, meet_min = min other-side depth in the final level gives the true distance); BspWire.bfsSV_spec adds the min_hops filter. Scope: the backward rows are the converse of the forward rows (hrv1/hrv2: a property of the matrices NeighborIter reads); the post-hoc relationship lookup (get_src_dest_relationships) is not modelled, only the node sequence
-+graph/src/runtime/eval.rs	ExprEval::eval_shortest_path	1407	PROVEN	EvalSP.evalSP_spec, evalSP_zero_hop, evalSP_search (glue only: bfs is a parameter, nothing assumed about it)
-+graph/src/runtime/eval.rs	ExprEval::bfs_shortest_path	1492	PROVEN	BidirBfs.bspNodes (bidirectional level-synchronised BFS, maps as newest-first lists, fuelled loop): bspNodes_spec (src = dst gives Null; otherwise Null only when no walk of <= max_level edges exists: the stop rule is complete; a returned node list is the node sequence of a SHORTEST walk src->dst along the forward rows, <= max_level long, distinct nodes) from bbLoop_spec (invariants: both sides' seen sets = nodes within their depth, frontiers = exact depth, disjoint until the first meeting, expand_spec/step_gen, meet_min = min other-side depth in the final level gives the true distance); BspWire.bfsSV_spec adds the min_hops filter. Scope: the backward rows are the converse of the forward rows (hrv1/hrv2: a property of the matrices NeighborIter reads); the post-hoc relationship lookup (get_src_dest_relationships) is not modelled, only the node sequence
- graph/src/runtime/ops/node_by_index_scan.rs	NodeByIndexScanOp::new	59	PROVEN	IndexScan.IxSt.new/extraLabels: ixNew_spec
- graph/src/runtime/ops/node_by_index_scan.rs	NodeByIndexScanOp::evaluate_index_query	101	PROVEN	IndexScan.evalIQ: evalIQ_eq, evalIQ_inList (one InList since #2383), evalIQ_inList_err (W2-index-3, still open)
- graph/src/runtime/ops/node_by_index_scan.rs	NodeByIndexScanOp::can_utilize_index	254	PROVEN	IndexScan.canUse: canUse_spec, canUseL_iff; InList arm (#2383): canUse_inListV_eq_or, canUse_inListV_empty, canUse_inList_nonlist
+@@ -305,6 +305,7 @@ def cand(rep, k, n):
+         return r
+ 
+     base = [run("baseline", checks={name: True}), run("baseline", 2, checks={name: True})]
++
+     def row(cands, bases):
+         rows = sc.scenario_rows("s10_schema_under_load", cands, bases, True)
+         r = by_name(rows)[f"s10 {name}"]
+@@ -578,16 +579,61 @@ def test_queue_mode_reports_perf_as_info():
+ 
+ def test_op_the_candidate_nearly_stopped_doing_still_compares():
+     base = run("baseline", ops={"w": op(5.0, tput=10.0)})
+-    for cand_ops in ({}, {"w": {"p99_ms": 900.0, "throughput": 0.2, "ok": 12}}):
+-        rows = {
+-            (r.name, r.metric): r
+-            for r in sc.scenario_rows(
+-                "s12_iot_retention", [run("candidate", ops=cand_ops)], [base], True
+-            )
+-        }
+-        tput = rows[("s12 w (not re-run)", "throughput")]
+-        assert tput.crossed and tput.ratio < sc.TPUT_RATIO
+-        assert ("s12 w", "p99_ms") not in rows  # too few candidate samples for a p99
++    cand_ops = {"w": {"p99_ms": 900.0, "throughput": 0.2, "ok": 12, "count": 12}}
++    rows = {
++        (r.name, r.metric): r
++        for r in sc.scenario_rows(
++            "s12_iot_retention", [run("candidate", ops=cand_ops)], [base], True
++        )
++    }
++    tput = rows[("s12 w (not re-run)", "throughput")]
++    assert tput.crossed and tput.ratio < sc.TPUT_RATIO
++    assert ("s12 w", "p99_ms") not in rows  # too few candidate samples for a p99
++
++
++def one_sided(cand_ops, base_ops):
++    rows = sc.scenario_rows(
++        "s12_iot_retention", [run("candidate", ops=cand_ops)], [run("baseline", ops=base_ops)], True
++    )
++    return {r.name: r for r in rows}
++
++
++def test_op_only_on_the_baseline_is_info_not_a_throughput_regression():
++    rows = one_sided({}, {"w": op(5.0, tput=10.0)})
++    assert not [r for r in rows.values() if r.status == "regression"]
++    row = rows["s12 w (only on the baseline)"]
++    assert (row.status, row.kind, row.candidate, row.baseline) == ("info", "one-sided", 0.0, 10.0)
++    assert not any(r.name.startswith("s12 w (not") for r in rows.values())
++
++
++def test_op_only_on_the_candidate_is_info():
++    rows = one_sided({"w": op(5.0, tput=7.0)}, {})
++    row = rows["s12 w (only on the candidate)"]
++    assert (row.status, row.kind, row.candidate, row.baseline) == ("info", "one-sided", 7.0, 0.0)
++
++
++def test_op_that_errored_every_time_on_the_candidate_still_compares():
++    errored = {"p50_ms": None, "p99_ms": None, "throughput": 0.0, "ok": 0, "count": 500}
++    rows = one_sided({"w": errored}, {"w": op(5.0, tput=10.0)})
++    assert rows["s12 w (not re-run)"].crossed
++    assert "s12 w (only on the baseline)" not in rows
++
++
++def test_failure_count_op_is_never_judged_as_throughput():
++    name = next(iter(sc.FAILURE_COUNT_OPS))
++    # both sides ran it: C counts failures, Rust fewer; no throughput row at all
++    rows = one_sided({name: op(1.0, tput=1.0)}, {name: op(1.0, tput=18.4)})
++    assert not [r for r in rows.values() if name in r.name]
++    # only the baseline ran it: info, never a regression
++    rows = one_sided({}, {name: op(1.0, tput=18.4)})
++    assert not [r for r in rows.values() if r.status == "regression"]
++    assert rows[f"s12 {name} (only on the baseline, counts failures)"].status == "info"
++
++
++def test_op_both_sides_run_is_judged_as_before():
++    rows = one_sided({"w": op(1.0, tput=5.0)}, {"w": op(1.0, tput=10.0)})
++    assert rows["s12 w (not re-run)"].crossed
++    assert not any(r.kind == "one-sided" for r in rows.values())
+ 
+ 
+ @pytest.mark.parametrize(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4146** (2026-12-02): 4.22.6 (@swilly22)
+- **PR #4144** (2026-12-02): ci(perf): soak does not judge an op only one engine runs as a throughput regression (@DvirDukhan)
+- **PR #4143** (2026-12-02): ci(perf): fix the remaining bot review findings on the merged perf PRs (@DvirDukhan)
+- **PR #4142** (2026-12-02): fix(effects): a null in a create record is not stored as an attribute (@DvirDukhan)
+- **PR #4141** (2026-12-03): chore(deps): bump the cargo-deps group across 1 directory with 10 updates (@dependabot[bot])
 - **PR #4140** (2026-12-02): fix(union): embedded UNION in CALL {} no longer remaps result columns (@swilly22)
-- **PR #4122** (2026-12-02): fix(decode): cut a loaded matrix to the node capacity, so a dump from a larger capacity is traversable (@DvirDukhan)
-- **PR #4121** (closed): fix(rdb): write matrices at the node capacity C expects, so a C replica can traverse a Rust master's graph (@DvirDukhan)
-- **PR #4112** (2026-12-01): fix(effects): removing an absent node property no longer stores a NULL (@DvirDukhan)
-- **PR #4101** (2026-11-30): perf(planner): a disjunction over two nodes restricts each node where it is bound (#4079) (@DvirDukhan)
-- **PR #4099** (2026-11-30): ci: check the bundled browser in the merge queue (@DvirDukhan)
 
 ---
 
@@ -2300,82 +1945,50 @@ serve `Single` and `Conjunction` predicates of the form
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. index): the geo kind, and the xfail ledger closes
+## X. ci(perf): fix the remaining bot review findings on the merged perf PRs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bench/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e0c55ecb`: index): the geo kind, and the xfail ledger closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `084feec5`: ci(perf): fix the remaining bot review findings on the merged perf PRs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bench/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[[package]]
-name = "approx"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6"
-dependencies = [
- "num-traits 0.2.19",
-]
-
-[[package]]
-name = "float_next_after"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "37007738a80ea34f969af54a3390dd72cacdef654974cfd449c9f6f72dbaac10"
-
-[[package]]
-name = "geo"
-version = "0.33.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30eb1fdc57c1e5cfd11826fe0caec4b9dc7901f3758263bb506228d88c8d9e9a"
-dependencies = [
- "float_next_after",
- "geo-types",
- "geographiclib-rs",
- "i_overlay",
- "log",
- "num-traits 0.2.19",
- "rand",
- "rand_pcg",
- "robust",
- "rstar",
- "sif-itree",
-]
-
-[[package]]
-name = "geo-types"
-version = "0.7.20"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "777d18aa0f12f8b285331cd867133ee14422b3f023f6d388034c47d43e28786a"
-dependencies = [
- "approx",
- "num-traits 0.2.19",
- "rstar",
- "serde",
- "thiserror",
-]
-
-[[package]]
-name = "geographiclib-rs"
-version = "0.2.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-chec
+| `perf-cov` -> `benchmark-cov.yml` | callgrind instructions and allocated bytes (`bench cov-gate`) | the image against the base branch tip's queue image (`rc-mg-<merge group base sha>-valkey`), or the same release as `perf` when that image is gone |
+night is. `ci-gate` requires both in the queue of a version branch when every pull request in
+the merge group comes from this repository (the gate's VM gets compute write access, so a
+fork's code never runs there), and accepts `skipped` everywhere else; a fork in the group
+makes both skip, with a warning that names it. The queue's required-check timeout must cover
+the CI and the nightly together: about 60 minutes with the VM legs capped at 8
+an image, so there is no re-run. A side with no rows, or a row measured on one side
+and not the other (unless that side's failed query explains it), is an error; a row
+whose prerequisite (`needs`) failed on a side is not compared. On a run of an unchanged engine (benchmark-cov
+A waiver never turns a night green when the result it would waive has an
+`incomplete` that names a part it left unmeasured, or says the cap cut findings
+while every finding it kept is a regression (the cap lists regressions f
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `perf-cov` -> `benchmark-cov.yml` | callgrind instructions and allocated bytes (`bench cov-gate`) | the same two images |
+night is. `ci-gate` requires both in the queue of a version branch and accepts `skipped`
+everywhere else. The queue's required-check timeout must cover the CI and the
+nightly together: about 60 minutes with the VM legs capped at 8
+an image, so there is no re-run. A side with no rows, or a row measured on the
+base but not on the PR, is an error. On a run of an unchanged engine (benchmark-cov
+A waiver never turns a night green when the result it would waive has a
+non-null `incomplete` (a regression that also left parts unmeasured, or whose
+findings the cap cut): that night fails, naming the check and the reason. A
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0c55ecb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `084feec5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T19:07:58.486Z",
+  "last_updated": "2026-12-03T19:16:56.461Z",
   "total_records": 3252,
   "domains": {
     "A": {
@@ -23596,8 +23596,8 @@
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "44a7181292e2f20f91ea6ca042500b1c3db8dfe8eac3e18bacd2c3de630dd32b",
-      "created_at": "2026-12-02T04:24:07.838Z"
+      "content_hash": "4112ae5c9a6f0096f9c91174c1787ac5daedc6286441efdbec15148d14351c10",
+      "created_at": "2026-12-03T19:16:50.821Z"
     },
     "DOM-D-5FCF2E96": {
       "record_id": "DOM-D-5FCF2E96",
@@ -23656,8 +23656,8 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-learnings-architecture-intelligence-fabio-rovai-open.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "2e61be68ac897f0943f1170b3cc3ed6383b3eb9cc1b8fd1fa107fac67016ab32",
-      "created_at": "2026-12-02T04:24:23.376Z"
+      "content_hash": "537c9659b9bba40a9b1f368f751d7b544eee3d4a6e0418a36d6d5b4e6b3324eb",
+      "created_at": "2026-12-03T19:16:56.461Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants",
@@ -25894,8 +25894,8 @@
       "title": "Quality & Verification Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-falkordb-falkordb-quality-verification-intelligence-falkordb-falkordb-core-invar.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "588f1da94891717a8948918cece8296be1c2f3b00af5a1fcb4b7ae5bbf28ddbd",
-      "created_at": "2026-11-25T07:39:19.756Z"
+      "content_hash": "1d10d807fb482bfbf3235c62593afc9941cebee282a9affaf00ddacfc088102b",
+      "created_at": "2026-12-03T19:16:43.276Z"
     },
     "domain_intelligence-architecture-intelligence-iplug2-iplug2-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iplug2-iplug2-core-invariants",
@@ -25921,8 +25921,8 @@
       "title": "Quality & Verification Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-falkordb-falkordb-learnings-quality-verification-intelligence-falkordb-falkordb-.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "66d63c66b9c0f761bb8a936b5abcbe285db7ee09cad60054c7444cc012e307c5",
-      "created_at": "2026-11-25T07:39:37.102Z"
+      "content_hash": "58d19de8570eb0fab8f52798848fb6d816c0e8ffc5a3510721d0a4097a566ed1",
+      "created_at": "2026-12-03T19:16:54.767Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-lear",
@@ -29499,8 +29499,8 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini-preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-preview-research-knowledge-intelligence-krafton-raon-1-mi.md",
       "repository": "KRAFTON/Raon-1-mini-preview",
-      "content_hash": "112755051a60115b0da1ff315b43aa9f1ee2854f79936ffd425828cede433cc4",
-      "created_at": "2026-11-28T22:26:41.021Z"
+      "content_hash": "5b5beed3137d2914c982f94510dbb1d6897f6578586525266499892d6467017d",
+      "created_at": "2026-12-03T19:16:40.211Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-preview-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-preview-learnings-core-in",
@@ -29508,8 +29508,8 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-preview-learnings-research-knowledge-intelligence-hf-kraf.md",
       "repository": "hf-krafton-raon-1-mini-preview-learnings",
-      "content_hash": "e3223c7f344d411cd06f5f67dbd5bcd51d74aa317127897614ae0163889b51b3",
-      "created_at": "2026-11-28T22:26:58.557Z"
+      "content_hash": "c011e9b68be0859dd684a4b2b32c4ffa1bc124b1c0a76e1893baa3150ec9d6c9",
+      "created_at": "2026-12-03T19:16:55.447Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-cod": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-cod",
