@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T05:54:43.316Z",
-    "lastVerified": "2026-12-03T05:54:43.316Z",
+    "lastChecked": "2026-12-03T06:04:22.245Z",
+    "lastVerified": "2026-12-03T06:04:22.245Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T05:25:12.958Z",
+    "lastChecked": "2026-12-03T06:04:21.119Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T05:25:12.958Z"
+    "lastVerified": "2026-12-03T06:04:21.119Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -264,12 +264,12 @@
     "lastVerified": "2026-12-03T00:40:12.174Z"
   },
   "microsoft-agent-governance-toolkit": {
-    "name": "microsoft/agent-governance-toolkit",
+    "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T01:28:20.136Z",
-    "lastVerified": "2026-12-03T01:28:20.136Z",
+    "lastChecked": "2026-12-03T06:04:16.004Z",
+    "lastVerified": "2026-12-03T06:04:16.004Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -278,7 +278,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3483c7f1"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -1469,9 +1470,9 @@
   "seaql-sea-orm": {
     "name": "sea-orm",
     "officialUrl": "https://github.com/SeaQL/sea-orm",
-    "lastChecked": "2026-12-02T09:38:58.512Z",
+    "lastChecked": "2026-12-03T06:04:18.593Z",
     "revisionIdentifier": "bc259b89",
-    "lastVerified": "2026-12-02T09:38:58.512Z"
+    "lastVerified": "2026-12-03T06:04:18.593Z"
   },
   "cachix-devenv": {
     "name": "devenv",
@@ -2650,11 +2651,21 @@
     "lastVerified": "2026-12-01T16:39:09.774Z"
   },
   "kgateway-dev-kgateway": {
-    "name": "kgateway",
+    "name": "kgateway-dev/kgateway",
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
-    "lastChecked": "2026-12-02T11:19:07.481Z",
-    "revisionIdentifier": "0ca84669",
-    "lastVerified": "2026-12-02T11:19:07.481Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-03T06:04:17.355Z",
+    "lastVerified": "2026-12-03T06:04:17.355Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "5cebdf2512333e9bc4e5dc1d076a7c3797923ff5567ddf6c60f60e7f4e7e873d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zilliztech-attu": {
     "name": "attu",
@@ -6500,12 +6511,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dalance-procs": {
-    "name": "dalance/procs",
+    "name": "procs",
     "officialUrl": "https://github.com/dalance/procs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T03:43:22.158Z",
-    "lastVerified": "2026-12-02T03:43:22.158Z",
+    "lastChecked": "2026-12-03T06:04:05.947Z",
+    "lastVerified": "2026-12-03T06:04:05.947Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dalance-procs",
@@ -6514,7 +6525,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "31039376"
   },
   "hf-baai-bge-large-en-v1.5": {
     "name": "BAAI/bge-large-en-v1.5",
@@ -10567,5 +10579,29 @@
     "lastChecked": "2026-12-03T05:54:32.292Z",
     "revisionIdentifier": "76a1c179",
     "lastVerified": "2026-12-03T05:54:32.292Z"
+  },
+  "rdflib-pyshacl": {
+    "name": "pySHACL",
+    "officialUrl": "https://github.com/RDFLib/pySHACL",
+    "lastChecked": "2026-12-03T06:04:08.479Z",
+    "revisionIdentifier": "df57bd43",
+    "lastVerified": "2026-12-03T06:04:08.479Z"
+  },
+  "iplug2-iplug2": {
+    "name": "iPlug2/iPlug2",
+    "officialUrl": "https://github.com/iPlug2/iPlug2",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-03T06:04:15.392Z",
+    "lastVerified": "2026-12-03T06:04:15.392Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-iplug2-iplug2",
+    "contentHash": "8c811aee7297a0ebbe9d378f78952008fc49756d601e110e8aaab620b086e736",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

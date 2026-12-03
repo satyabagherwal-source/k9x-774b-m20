@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-5F7R",
-    "timestamp": "2026-12-01T16:08:12.615Z",
-    "repository": "crate/crate",
-    "learningId": "learn-github-crate-crate",
-    "contentHash": "58ec10886b251b5481bd865a6de595fd3eaff6a3a855cc901b29d6dfee0eeda5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-KC1W",
-    "timestamp": "2026-12-01T16:19:48.356Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-    "contentHash": "72c0f3efff8182feac4bccaa92bed12860bceca00bdf15c4875ba53d0210f6cb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-KPGS",
     "timestamp": "2026-12-01T16:20:05.740Z",
     "repository": "Ontos-AI/knowhere",
@@ -7492,6 +7462,36 @@
     "contentHash": "7313f7cdcc082984b653f9ec58092ad9738ce945e0a56ad0195d5d51c6fd45f5",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-GGV3",
+    "timestamp": "2026-12-03T06:04:16.863Z",
+    "repository": "iPlug2/iPlug2",
+    "learningId": "learn-github-iplug2-iplug2",
+    "contentHash": "8c811aee7297a0ebbe9d378f78952008fc49756d601e110e8aaab620b086e736",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-GIBQ",
+    "timestamp": "2026-12-03T06:04:18.758Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "5cebdf2512333e9bc4e5dc1d076a7c3797923ff5567ddf6c60f60e7f4e7e873d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

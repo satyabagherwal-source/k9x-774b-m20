@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T08:17:36.142Z",
+  "timestamp": "2026-12-03T06:04:23.207Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iplug2-iplug2-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iplug2-iplug2-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T08:17:36.142Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T06:04:23.207Z`  
 > **Learning ID**: `LEARN-EVO-iplug2-iplug2-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source**: github ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
-> **Source Version**: `15279358`  
+> **Source Version**: `0952ccb2`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T08:14:14.166Z  
+> **Timestamp**: 2026-12-03T06:04:15.489Z  
 > **Learning ID**: `learn-github-iplug2-iplug2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T08:09:03.106Z  
+> **Harvest Timestamp**: 2026-12-03T06:04:15.392Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -50,9 +50,9 @@ PROVENANCE_END -->
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `iPlug2/iPlug2`
 - **Description**: C++ Audio Plug-in Framework for desktop, mobile, xr and web
-- **Primary Language / Ecosystem**: C
+- **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2457 stars
+- **Stars / Engagement**: 2459 stars
 
 ---
 
@@ -1551,272 +1551,377 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1cd0e175` (2026-11-27)
-**Commit Message**: Merge pull request #1618 from iPlug2/fix/ios-cmake-deployment-target
+### Incident Patch 1: `207140aa` (2026-11-27)
+**Commit Message**: IPlugFaustDSP: only re-initialize spare parameters when they change, README security note
 
-CMake: default the iOS deployment target to 15
+Also add the missing newline at the end of the example's .gitignore.
 
-**File**: `Documentation/cmake.md` (modified, +1/-1)
+**File**: `Examples/IPlugFaustDSP/.gitignore` (modified, +1/-1)
 ```diff
-@@ -641,7 +641,7 @@ auval -v aumu <subtype> <manufacturer>  # Validate instrument
+@@ -20,4 +20,4 @@ ipch/*
+ gui/*
  
- ### iOS
- 
--- Minimum deployment target: iOS 14 (configurable)
-+- Minimum deployment target: iOS 15 (configurable)
- - Device builds require code signing
- - AUv3 is embedded in the standalone app
+ Icon?
+-.DS_Stor*
+\ No newline at end of file
++.DS_Stor*
+```
+
+**File**: `Examples/IPlugFaustDSP/IPlugFaustDSP.cpp` (modified, +4/-1)
+```diff
+@@ -86,7 +86,10 @@ void IPlugFaustDSP::InitUnusedParams()
+   {
+     WDL_String name;
+     name.SetFormatted(32, "Unused %i", i - mFaust.NParams() + 1);
+-    GetParam(i)->InitDouble(name.Get(), 0., 0., 1., 0.01);
++
++    // Re-initializing a parameter isn't thread safe (the host may be using it), so only do it if it changes
++    if (strcmp(GetParam(i)->GetName(), name.Get()) != 0)
++      GetParam(i)->InitDouble(name.Get(), 0., 0., 1., 0.01);
+   }
+ }
  
 ```
 
-**File**: `Scripts/cmake/iOS.cmake` (modified, +1/-1)
+**File**: `Examples/IPlugFaustDSP/README.md` (modified, +2/-0)
 ```diff
-@@ -62,7 +62,7 @@ if(IPLUG2_IOS_PLATFORM MATCHES "VISIONOS")
-   set(CMAKE_XCODE_ATTRIBUTE_XROS_DEPLOYMENT_TARGET ${IPLUG2_XROS_DEPLOYMENT_TARGET})
- else()
-   if(NOT DEFINED IPLUG2_IOS_DEPLOYMENT_TARGET)
--    set(IPLUG2_IOS_DEPLOYMENT_TARGET "14" CACHE STRING "Minimum iOS version")
-+    set(IPLUG2_IOS_DEPLOYMENT_TARGET "15" CACHE STRING "Minimum iOS version")
-   endif()
-   set(CMAKE_OSX_DEPLOYMENT_TARGET ${IPLUG2_IOS_DEPLOYMENT_TARGET})
-   set(CMAKE_XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET ${IPLUG2_IOS_DEPLOYMENT_TARGET})
+@@ -34,4 +34,6 @@ cmake --build build-faust-ios --config Debug --target IPlugFaustDSP-ios-app -- -
+ - `IGraphicsFaustUI` creates IGraphics controls for the Faust UI: boxes become panels or tabs, sliders become sliders or knobs (`[style:knob]`), menus/radio buttons (`[style:menu{...}]`, `[style:radio{...}]`) become menu/radio buttons and bargraphs become meters, LEDs (`[style:led]`) or value displays (`[style:numerical]`). The control creation and sizing functions can be replaced.
+ - MIDI is routed to the DSP with `IPlugFaust::ProcessMidiMsg()`. Polyphony is enabled with `declare options "[midi:on][nvoices:8]";` in the .dsp file.
+ 
++Security: when the interpreter is shipped, the plug-in compiles whatever is in the .dsp file it loads, and whatever that imports from the library paths. Only load DSP code from locations users can't write to by accident (e.g. the bundle), unless loading user code is the point.
++
+ Limitations: soundfiles are not supported (a DSP that uses them outputs silence), and the interpreter is much slower than compiled code.
 ```
 
 ---
 
-### Incident Patch 2: `25ac2861` (2026-11-27)
-**Commit Message**: Merge pull request #1619 from iPlug2/fix/ios-cmake-auv3-appex
+### Incident Patch 2: `f29c85c5` (2026-12-02)
+**Commit Message**: CI: build the Faust example explicitly, so a job fails if it was skipped
 
-CMake: don't rename the iOS AUv3 appex, keep its processed Info.plist (app couldn't be installed)
-
-**File**: `Scripts/cmake/AUv3iOS.cmake` (modified, +8/-6)
+**File**: `.github/workflows/cmake-ci.yml` (modified, +20/-0)
 ```diff
-@@ -103,12 +103,13 @@ function(iplug_embed_auv3ios_in_app app_target project_name)
-       COMMAND cp -R
-         "${CMAKE_BINARY_DIR}/out/$<CONFIG>/${project_name}AU.framework"
-         "$<TARGET_BUNDLE_DIR:${app_target}>/Frameworks/"
--      # Copy appex to App/PlugIns/
-+      # Copy appex to App/PlugIns/ (removing the <project>AUv3.appex that older versions of these scripts embedded)
-       COMMAND ${CMAKE_COMMAND} -E make_directory
-         "$<TARGET_BUNDLE_DIR:${app_target}>/PlugIns"
-+      COMMAND ${CMAKE_COMMAND} -E rm -rf "$<TARGET_BUNDLE_DIR:${app_target}>/PlugIns/${project_name}AUv3.appex"
-       COMMAND ${CMAKE_COMMAND} -E copy_directory
--        "${CMAKE_BINARY_DIR}/out/$<CONFIG>/${project_name}AUv3.appex"
--        "$<TARGET_BUNDLE_DIR:${app_target}>/PlugIns/${project_name}AUv3.appex"
-+        "${CMAKE_BINARY_DIR}/out/$<CONFIG>/${project_name}AppExtension.appex"
-+        "$<TARGET_BUNDLE_DIR:${app_target}>/PlugIns/${project_name}AppExtension.appex"
-       COMMENT "Embedding iOS AUv3 (framework + appex) in ${project_name}.app"
-     )
-   else()
-@@ -119,12 +120,13 @@ function(iplug_embed_auv3ios_in_app app_target project_name)
-       COMMAND cp -R
-         "${CMAKE_BINARY_DIR}/out/${project_name}AU.framework"
-         "$<TARGET_BUNDLE_DIR:${app_target}>/Frameworks/"
--      # Copy appex to App/PlugIns/
-+      # Copy appex to App/PlugIns/ (removing the <project>AUv3.appex that older versions of these scripts embedded)
-       COMMAND ${CMAKE_COMMAND} -E make_directory
-         "$<TARGET_BUNDLE_DIR:${app_target}>/PlugIns"
-+      COMMAND ${CMAKE_COMMAND} -E rm -rf "$<TARGET_BUNDLE_DIR:${app_target}>/PlugIns/${project_name}AUv3.appex"
-       COMMAND ${CMAKE_COMMAND} -E copy_directory
--        "${CMAKE_BINARY_DIR}/out/${project_name}AUv3.appex"
--        "$<TARGET_BUNDLE_DIR:${app_target}>/PlugIns/${project_name}AUv3.appex"
-+        "${CMAKE_BINARY_DIR}/out/${project_name}AppExtension.appex"
-+        "$<TARGET_BUNDLE_DIR:${app_target}>/PlugIns/${project_name}AppExtension.appex"
-       COMMENT "Embedding iOS AUv3 (framework + appex) in ${project_name}.app"
-     )
-   endif()
-```
-
-**File**: `Scripts/cmake/AUv3iOSAppex.cmake` (modified, +33/-28)
-```diff
-@@ -16,13 +16,18 @@ function(iplug_configure_auv3iosappex target project_name)
+@@ -271,6 +271,10 @@ jobs:
+       - name: Build ARA Example
+         run: cmake --build --preset macos-xcode --target IPlugARAExample-vst3-ara
  
-   # Appex is an app bundle (executable) with .appex extension
-   # Uses NSExtensionMain entry point from Foundation
-+  # The bundle is ${project_name}AppExtension.appex, matching OUTPUT_NAME, CFBundleExecutable in the project's
-+  # -iOS-AUv3-Info.plist and the iOS Xcode projects. It must not be renamed after the build: Xcode's later build
-+  # steps (e.g. dsymutil) expect it where it was built, and the bundle name has to match CFBundleExecutable.
-   # For Ninja: Use separate output dir to avoid collision with APP target
-   if(XCODE)
-     set(APPEX_OUTPUT_DIR "${CMAKE_BINARY_DIR}/out")
-   else()
-     set(APPEX_OUTPUT_DIR "${CMAKE_BINARY_DIR}/out/appex-build")
-   endif()
- 
-+  set(APPEX_BUNDLE_ID "com.AcmeInc.${project_name}.AUv3")
++      # Fails if IPlugFaustDSP was skipped (Faust not found), which the build above doesn't notice
++      - name: Build Faust Example
++        run: cmake --build --preset macos-xcode --target IPlugFaustDSP-app
 +
-   set_target_properties(${target} PROPERTIES
-     MACOSX_BUNDLE TRUE
-     MACOSX_BUNDLE_INFO_PLIST ${PLUG_RESOURCES_DIR}/${project_name}-iOS-AUv3-Info.plist
-@@ -32,7 +37,7 @@ function(iplug_configure_auv3iosappex target project_name)
-     XCODE_ATTRIBUTE_WRAPPER_EXTENSION "appex"
-     XCODE_PRODUCT_TYPE "com.apple.product-type.app-extension"
-     XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED "NO"
--    XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "com.AcmeInc.${project_name}.AUv3"
-+    XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${APPEX_BUNDLE_ID}"
-     XCODE_ATTRIBUTE_SKIP_INSTALL "YES"
-     XCODE_ATTRIBUTE_APPLICATION_EXTENSION_API_ONLY "YES"
-   )
-@@ -63,45 +68,45 @@ function(iplug_configure_auv3iosappex target project_name)
-     )
-   endif()
+       - name: Upload Artifacts
+         uses: actions/upload-artifact@v4
+         with:
+@@ -367,6 +371,10 @@ jobs:
+       - name: Build ARA Example
+         run: cmake --build --preset windows-vs2022 --target IPlugARAExample-vst3-ara
  
--  # Post-build: Create PkgInfo and rename bundle.
-+  # Post-build: Create PkgInfo (and for Ninja, move the bundle to out/).
-   # PkgInfo via staged source + `cmake -E copy` (see APP.cmake for rationale).
-   set(AUV3_IOS_APPEX_PKGINFO_SRC "${CMAKE_CURRENT_BINARY_DIR}/PkgInfo_${target}")
-   file(WRITE "${AUV3_IOS_APPEX_PKGINFO_SRC}" "XPC!????")
-+  set(APPEX_BUNDLE_NAME "${project_name}AppExtension.appex")
- 
-   if(XCODE)
--    # For Xcode: XCODE_ATTRIBUTE_WRAPPER_EXTENSION creates .appex bundle directly
--    # Bundle is created as ${project_name}AppExtension.appex, we rename to ${project_name}AUv3.appex
--    set(APPEX_BUNDLE "${CMAKE_BINARY_DIR}/out/$<CONFIG>/${project_name}AppExtension.appex")
--    set(APPEX_FINAL "${CMAKE_BINARY_DIR}/out/$<CONFIG>/${project_name}AUv3.appex")
-+    # For Xcode: XCODE_ATTRIBUTE_WRAPPER_EXTENSION creates ${APPEX_BUNDLE_NAME} directly, and Xcode processes
-+    # its Info.plist (expanding $(PRODUCT_BUNDLE_IDENTIFIER) etc.), so it must not be replaced by the source plist
-     add_custom_command(TARGET ${target} POST_BUILD
--      # Create PkgInfo
--      COMMAND ${CMAKE_COMMAND} -E copy "${AUV3_IOS_APPEX_PKGINFO_SRC}" "${APPEX_BUNDLE}/PkgInfo"
--      # Rename bundle to final name with AUv3 suffix
--      COMMAND ${CMAKE_COMMAND} -E rm -rf "${APPEX_FINAL}"
--      COMMAND ${CMAKE_COMMAND} -E rename
--        "${APPEX_BUNDLE}"
--        "${APPEX_FINAL}"
--      # Copy Info.plist from source (Xcode may regenerate original bundle after rename)
--      COMMAND ${CMAKE_COMMAND} -E copy_if_different
--        "${PLUG_RESOURCES_DIR}/${project_name}-iOS-AUv3-Info.plist"
--        "${APPEX_FINAL}/Info.plist"
--      COMMENT "Building ${project_name}AUv3.appex (iOS)"
-+      COMMAND ${CMAKE_COMMAND} -E copy "${AUV3_IOS_APPEX_PKGINFO_SRC}" "${CMAKE_BINARY_DIR}/out/$<CONFIG>/${APPEX_BUNDLE_NAME}/PkgInfo"
-+      COMMENT "Building ${APPEX_BUNDLE_NAME} (iOS)"
-     )
-   else()
--    # For Ninja/other generators: Convert .app to .appex and move to final location
-+    # For Ninja/other generators: nothing expands Xcode build settings in the Info.plist, so substitute the bundle ID
-+    # (the example plists use no other build settings). Reconfigure when the plist changes, and only write the result
-+    # when it changed, so that the post-build step isn't retriggered by every configure
-+    set(APPEX_PLIST_SRC "${PLUG_RESOURCES_DIR}/${project_name}-iOS-AUv3-Info.plist")
-+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${APPEX_PLIST_SRC}")
-+    file(READ "${APPEX_PLIST_SRC}" APPEX_PLIST)
-+    string(REPLACE "$(PRODUCT_BUNDLE_IDENTIFIER)" "${APPEX_BUNDLE_ID}" APPEX_PLIST "${APPEX_PLIST}")
-+    set(APPEX_PLIST_FILE "${CMAKE_CURRENT_BINARY_DIR}/${project_name}-iOS-AUv3-Info.plist")
-+    set(APPEX_PLIST_EXISTING "")
-+    if(EXISTS "${APPEX_PLIST_FILE}")
-+      file(READ "${APPEX_PLIST_FILE}" APPEX_PLIST_EXISTING)
-+    endif()
-+    if(NOT APPEX_PLIST_EXISTING STREQUAL APPEX_PLIST)
-+      file(WRITE "${APPEX_PLIST_FILE}" "${APPEX_PLIST}")
-+    endif()
++      # Fails if IPlugFaustDSP was skipped (Faust not found), which the build above doesn't notice
++      - name: Build Faust Example
++        run: cmake --build --preset windows-vs2022 --target IPlugFaustDSP-app
 +
-+    # Convert the .app to .appex and move it to its final location
-     add_custom_command(TARGET ${target} POST_BUILD
--      # Create PkgInfo
-       COMMAND ${CMAKE_COMMAND} -E copy "${AUV3_IOS_APPEX_PKGINFO_SRC}" "$<TARGET_BUNDLE_DIR:${target}>/PkgInfo"
--      # Copy Info.plist
--      COMMAND ${CMAKE_COMMAND} -E copy
--        "${PLUG_RESOURCES_DIR}/${project_name}-iOS-AUv3-Info.plist"
--        "$<TARGET_BUNDLE_DI
+       - name: Upload Artifacts
+         uses: actions/upload-artifact@v4
+         with:
+@@ -769,6 +777,10 @@ jobs:
+             cmake --build --preset windows-vs2022-arm64ec $TARGETS
+           fi
+ 
++      # Fails if IPlugFaustDSP was skipped (Faust not found), which the build above doesn't notice
++      - name: Build Faust Example
++        run: cmake --build --preset windows-vs2022-arm64ec --target IPlugFaustDSP-app
++
+       - name: Upload Artifacts
+         uses: actions/upload-artifact@v4
+         with:
+@@ -1043,6 +1055,10 @@ jobs:
+       - name: Build ARA Example
+         run: cmake --build --preset linux-ninja --target IPlugARAExample-vst3-ara
+ 
++      # Fails if IPlugFaustDSP was skipped (Faust not found), which the build above doesn't notice
++      - name: Build Faust Example
++        run: cmake --build --preset linux-ninja --target IPlugFaustDSP-app
++
+       - name: Upload Artifacts
+         uses: actions/upload-artifact@v4
+         with:
+@@ -1138,6 +1154,10 @@ jobs:
+             cmake --build --preset linux-make $TARGETS -- -j$(nproc)
+           fi
+ 
++      # Fails if IPlugFaustDSP was skipped (Faust not found), which the build above doesn't notice
++      - name: Build Faust Example
++        run: cmake --build --preset linux-make --target IPlugFaustDSP-app -- -j$(nproc)
++
+       - name: Upload Artifacts
+         uses: actions/upload-artifact@v4
+         with:
 ```
 
 ---
 
-### Incident Patch 3: `2bbb973c` (2026-11-27)
-**Commit Message**: Merge pull request #1622 from olilarkin/fix/cmake-nanovg-metal-objc-prefix
+### Incident Patch 3: `71e483b2` (2026-11-27)
+**Commit Message**: Faust: support Linux, with the prebuilt libfaust or an installed Faust
 
-CMake: give the NanoVG Metal Objective-C classes each target's prefix
+download-faust.sh installs the static libfaust.a (x86_64 and aarch64) and the
+faust executable from faust-builder v2.95.3.2 on Linux. Faust.cmake finds it,
+and links it without exporting its symbols from plug-ins.
 
-**File**: `Scripts/cmake/FindiPlug2.cmake` (modified, +10/-0)
+An installed Faust (usually a shared libfaust) works too, but Faust 2.85.5 or
+later is required: with older headers (e.g. Ubuntu's packages) Faust is now
+reported as not available, instead of failing to compile.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `Dependencies/README.md` (modified, +2/-1)
 ```diff
-@@ -217,6 +217,16 @@ function(iplug_configure_target target target_type project_name)
-     # Apply the ObjC prefix header (works for both Xcode and non-Xcode generators)
-     iplug_apply_objc_prefix_header(${target})
+@@ -21,11 +21,12 @@ The Faust integration (`IPlug/Extras/Faust`, `Scripts/cmake/Faust.cmake`) uses a
  
-+    # IGraphicsNanoVG_src.m requires ARC. It is compiled in this target when the
-+    # target links iPlug2::IGraphics::NanoVG::Metal, so that its Objective-C
-+    # classes get this target's prefix (see IGraphics.cmake).
-+    if(DEFINED IGRAPHICS_NANOVG_METAL_SRC)
-+      set_source_files_properties(${IGRAPHICS_NANOVG_METAL_SRC}
-+        TARGET_DIRECTORY ${target}
-+        PROPERTIES COMPILE_OPTIONS "-fobjc-arc"
-+      )
-+    endif()
-+
-     # Configure WebView sources if present (requires ARC)
-     # This handles targets that link to iPlug2::Extras::IWebViewControl
-     if(DEFINED IPLUG2_WEBVIEW_MAC_SOURCE)
+ - Apple: an xcframework with slices for macOS, iOS and visionOS
+ - Windows (MSVC): libraries for x64, ARM64 and ARM64EC with the static runtime (`libfaust.lib`, and `libfaustd.lib` for Debug builds), and `faust.exe`
++- Linux: `libfaust.a` for x86_64 and aarch64, and the `faust` executable
+ 
+ ```
+ ./download-faust.sh                           # the pinned release, or pass a version e.g. v2.95.3
+ ./download-faust.sh --local <dir>             # copy from a local faust-builder build folder
+-./download-faust.sh --platform windows ...    # the platform defaults to the one the script runs on (use Git Bash on Windows)
++./download-faust.sh --platform windows ...    # apple, windows or linux. Defaults to the one the script runs on (use Git Bash on Windows)
+ ```
+ 
+ This installs to `Build/faust`. On Apple platforms the `faust` executable, used to generate C++ for compiled (release) builds, is not included: install Faust for that (e.g. `brew install faust`).
 ```
 
-**File**: `Scripts/cmake/IGraphics.cmake` (modified, +12/-32)
+**File**: `Dependencies/download-faust.sh` (modified, +42/-11)
 ```diff
-@@ -306,36 +306,16 @@ if(NOT TARGET iPlug2::IGraphics::NanoVG::GL3)
- endif()
+@@ -6,54 +6,72 @@
+ #   Build/faust/share/faust           Faust standard libraries (stdfaust.lib etc.), matching the libfaust version
+ # Apple (macOS, iOS, visionOS):
+ #   Build/faust/LibFaust.xcframework  static libfaust (interpreter backend)
++# Linux:
++#   Build/faust/lib/<arch>/libfaust.a                    static libfaust (interpreter backend) for x86_64 and aarch64
++#   Build/faust/bin/faust                                the faust compiler, for the architecture the script runs on
+ # Windows (MSVC, static runtime):
+ #   Build/faust/lib/<arch>/libfaust.lib, libfaustd.lib   static libfaust for x64, ARM64 and ARM64EC (libfaustd.lib: /MTd, for Debug)
+ #   Build/faust/bin/faust.exe                            the faust compiler (x64), to generate C++ for release builds
+ #
+ # Usage:
+-#   ./download-faust.sh [--platform apple|windows]                    download the pinned release (FAUST_BUILDER_VERSION below), verifying its checksums
+-#   ./download-faust.sh [--platform apple|windows] v2.96.0            download another release (not verified, there are no pinned checksums for it)
+-#   ./download-faust.sh [--platform apple|windows] --local <dir>      copy from a local faust-builder build folder (e.g. ~/faust-builder/build)
++#   ./download-faust.sh [--platform apple|windows|linux]                    download the pinned release (FAUST_BUILDER_VERSION below), verifying its checksums
++#   ./download-faust.sh [--platform apple|windows|linux] v2.96.0            download another release (not verified, there are no pinned checksums for it)
++#   ./download-faust.sh [--platform apple|windows|linux] --local <dir>      copy from a local faust-builder build folder (e.g. ~/faust-builder/build)
+ #
+-# The platform defaults to the one the script runs on (windows in Git Bash/MSYS2, otherwise apple).
++# The platform defaults to the one the script runs on (windows in Git Bash/MSYS2, linux, otherwise apple).
+ # On Apple platforms the faust executable is not included, install Faust for that (e.g. brew install faust).
  
- # NanoVG with Metal backend (macOS and iOS)
--# We use an OBJECT library so we can set -fobjc-arc only on the Metal source file
--if(NOT TARGET iPlug2_IGraphics_NanoVG_Metal_obj)
--  if(APPLE OR IOS)
--    add_library(iPlug2_IGraphics_NanoVG_Metal_obj OBJECT
--      ${IGRAPHICS_DIR}/Drawing/IGraphicsNanoVG_src.m
--    )
--
--    target_include_directories(iPlug2_IGraphics_NanoVG_Metal_obj PRIVATE
--      ${IGRAPHICS_DEPS_DIR}/NanoVG/src
--      ${IGRAPHICS_DEPS_DIR}/NanoSVG/src
--      ${IGRAPHICS_DEPS_DIR}/MetalNanoVG/src
--      ${IGRAPHICS_DIR}
--      ${IGRAPHICS_DIR}/Controls
--      ${IGRAPHICS_DIR}/Platforms
--      ${IGRAPHICS_DIR}/Drawing
--    )
--
--    target_compile_definitions(iPlug2_IGraphics_NanoVG_Metal_obj PRIVATE
--      IGRAPHICS_NANOVG
--      IGRAPHICS_METAL
--    )
--
--    # This source file requires ARC
--    target_compile_options(iPlug2_IGraphics_NanoVG_Metal_obj PRIVATE -fobjc-arc)
--
--    set_target_properties(iPlug2_IGraphics_NanoVG_Metal_obj PROPERTIES
--      POSITION_INDEPENDENT_CODE ON
--    )
--  endif()
--endif()
-+# IGraphicsNanoVG_src.m (which includes nanovg_mtl.m) is compiled in each
-+# consuming target, not in a shared OBJECT library: nanovg_mtl.m defines
-+# Objective-C classes (MNVGcontext, MNVGbuffers, MNVGtexture) that
-+# IPlugOBJCPrefix.pch renames using the target's OBJC_PREFIX and format API.
-+# A shared object library is built without them, so every plug-in would export
-+# the same class names, and the Objective-C runtime would pick one of them when
-+# two such plug-ins are loaded in the same process.
-+# The file requires ARC; iplug_configure_target() sets -fobjc-arc on it for
-+# each target.
-+set(IGRAPHICS_NANOVG_METAL_SRC ${IGRAPHICS_DIR}/Drawing/IGraphicsNanoVG_src.m)
+ set -eo pipefail
  
- if(NOT TARGET iPlug2::IGraphics::NanoVG::Metal)
-   if(APPLE OR IOS)
-@@ -352,9 +332,9 @@ if(NOT TARGET iPlug2::IGraphics::NanoVG::Metal)
-       IGRAPHICS_METAL
+-FAUST_BUILDER_VERSION="v2.95.3.1"
++FAUST_BUILDER_VERSION="v2.95.3.2"
+ 
+ # SHA256 of the pinned release's assets (they match the digests GitHub shows for the release)
+-SHA256_XCFRAMEWORK="bc186c5f6fa8208eb50181c3338c007bd09bc720241ee63320aee8eff8353129"
+-SHA256_WINDOWS="af62eb89026f4add73be203d459d2cf45c58e8fed168e232e56e24b871cc9c12"
+-SHA256_HEADERS="50138124b4df606c3183fa12557a47802a7aeb8f25b1974f44bd469d0db0fde2"
+-SHA256_LIBRARIES="207be78ed7d25510e76f66848df7e09769fa82eef206a16452ee49502b5fc551"
++SHA256_XCFRAMEWORK="d0edfee5f0ba53be52c4ee0e70178040908a8dae5f482f7145e689290a075a6c"
++SHA256_WINDOWS="420c5fb4fdc8bed0bce8bd43d159ad96449020337b019382223c43694149e6c2"
++SHA256_LINUX="df2a42daacc297191d0932525c2dacbf8c99cbeecac1e9caa50424c0b1e49302"
++SHA256_HEADERS="23da97f50e154cb69ff8df275b70e4b3d80c55a20eccb8ba206a688980c265b8"
++SHA256_LIBRARIES="154bc7f21f5a7b3114d403a561e884ce73fa0d6cb5a5796bacb87b7ac305488c"
+ 
+ cd "$(dirname "$0")"
+ DEST="$PWD/Build/faust"
+ REPO_URL="https://github.com/iPlug2/faust-builder/releases"
+ 
+ usage() {
+-  echo "usage: $0 [--platform apple|windows] [version | --local <faust-builder build dir>]"
++  echo "usage: $0 [--platform apple|windows|linux] [version | --local <faust-builder build dir>]"
+   exit 1
+ }
+ 
+ case "$(uname -s)" in
+   MINGW*|MSYS*|CYGWIN*) PLATFORM="windows" ;;
++  Linux*) PLATFORM="linux" ;;
+   *) PLATFORM="apple" ;;
+ esac
+ 
+ if [ "$1" == "--platform" ]; then
+   PLATFORM="$2"
+   shift 2 || usage
+ fi
+-[ "$PLATFORM" == "apple" ] || [ "$PLATFORM" == "windows" ] || usage
++[ "$PLATFORM" == "apple" ] || [ "$PLATFORM" == "windows" ] || [ "$PLATFORM" == "linux" ] || usage
+ 
+ # Everything is assembled in a temporary folder, which replaces Build/faust only when it is complete
+ TMP="$(mktemp -d)"
+ trap 'rm -rf "$TMP"' EXIT
+ STAGE="$TMP/faust"
+ mkdir -p "$STAGE/include" "$STAGE/share"
+ 
++# Copies <dir>/lib (libfaust.a for each architecture) and the faust executable for this machine's architecture
++install_linux() { # dir
++  local arch
++  arch="$(uname -m)"
++  cp -R "$1/lib" "$STAGE/"
++  if [ -f "$1/bin/$arch/faust" ]; then
++    mkdir -p "$STAGE/bin"
++    cp "$1/bin/$arch/faust" "$STAGE/bin/faust"
++  else
++    echo "warning: no faust executable for $arch in $1/bin"
++  fi
++}
++
+ sha256() {
+   if command -v sha256sum > /dev/null; then
+     sha256sum "$1" | cut -d ' ' -f 1
+@@ -84,6 +102,12 @@ if [ "$1" == "--local" ]; then
+     if [ -d "$SRC/windows/bin" ]; then
+       cp -R "$SRC/windows/bin" "$STAGE/"
+     fi
++  elif [ "$PLATFORM" == "linux" ]; then
++    if [ ! -d "$SRC/linux/lib" ] || [ ! -d "$SRC/headers/faust" ]; then
++      echo "error: $SRC doesn't look like a faust-builder Linux build folder (expected linux/lib and headers/faust)"
++      exit 1
++    fi
++    install_linux "$SRC/linux"
+   else
+     if [ ! -d "$SRC/LibFaust.xcframework" ] || [ ! -d "$SRC/headers/faust" ]; then
+       echo "error: $SRC doesn't look like a faust-builder build folder (expected LibFaust.xc
+```
+
+**File**: `Examples/IPlugFaustDSP/README.md` (modified, +7/-5)
+```diff
+@@ -5,23 +5,25 @@ A stereo filter/drive effect implemented in [Faust](https://faust.grame.fr), wit
+ - In **Debug** builds the DSP is compiled at runtime with the libfaust **interpreter** backend. Edit and save `IPlugFaustDSP.dsp` while the plug-in is running and it is recompiled: the parameters and the UI are rebuilt. If there is a compile error, the previous DSP keeps running and the error is shown at the bottom of the UI.
+ - In **Release** builds the faust compiler generates C++ from `IPlugFaustDSP.dsp` at build time, using the `IPlug/Extras/Faust/IPlugFaust_arch.cpp` architecture file. There are no runtime dependencies on libfaust.
+ 
+-- With `-DIPLUGFAUSTDSP_SHIP_INTERPRETER=ON`, all builds use the interpreter, and the .dsp file and the Faust libraries are copied into the bundle (`iplug_add_faust(... BUNDLE)`), so the DSP is compiled when the plug-in loads, also on other computers and on iOS/visionOS. The original .dsp file is used if it exists, so it can still be edited during development. Bundling is only done on Apple platforms: on Windows, install the .dsp file and the Faust libraries with your plug-in and pass their location to `FaustGen::SetBundleResourcePath()`.
++- With `-DIPLUGFAUSTDSP_SHIP_INTERPRETER=ON`, all builds use the interpreter, and the .dsp file and the Faust libraries are copied into the bundle (`iplug_add_faust(... BUNDLE)`), so the DSP is compiled when the plug-in loads, also on other computers and on iOS/visionOS. The original .dsp file is used if it exists, so it can still be edited during development. Bundling is only done on Apple platforms: on Windows and Linux, install the .dsp file and the Faust libraries with your plug-in and pass their location to `FaustGen::SetBundleResourcePath()`.
+ 
+ This example is CMake only.
+ 
+ ## Requirements
+ 
+-Faust is not bundled with iPlug2. The interpreter needs libfaust, its headers and the Faust libraries, the compiled code (Release) needs the `faust` executable. The example is skipped if Faust is not found.
++Faust is not bundled with iPlug2. The interpreter needs libfaust, its headers and the Faust libraries, the compiled code (Release) needs the `faust` executable. Faust 2.85.5 or later is required. The example is skipped if Faust is not found, or is too old.
+ 
+-- On macOS and Windows, run `Dependencies/download-faust.sh` (in Git Bash on Windows) to get a static libfaust with the matching Faust libraries, built by [faust-builder](https://github.com/iPlug2/faust-builder): an xcframework for macOS, iOS and visionOS, or libraries for x64, ARM64 and ARM64EC (MSVC, static runtime) with `faust.exe` on Windows. This is required for the interpreter on iOS/visionOS, and for shipping it.
+-- On macOS and Linux, install Faust for the `faust` executable (and libfaust on Linux), e.g. `brew install faust` on macOS, or with the installers from the [Faust releases](https://github.com/grame-cncm/faust/releases). If CMake doesn't find it, set `FAUST_DIR` to the installation prefix (the folder that contains `bin/faust`, `include/faust`, `lib` and `share/faust`).
++- Run `Dependencies/download-faust.sh` (in Git Bash on Windows) to get a static libfaust with the matching Faust libraries, built by [faust-builder](https://github.com/iPlug2/faust-builder): an xcframework for macOS, iOS and visionOS, libraries for x64, ARM64 and ARM64EC (MSVC, static runtime) with `faust.exe` on Windows, or `libfaust.a` for x86_64 and aarch64 with the `faust` executable on Linux. This is required for the interpreter on iOS/visionOS, and for shipping it.
++- On macOS, install Faust for the `faust` executable, e.g. `brew install faust`, or with the installers from the [Faust releases](https://github.com/grame-cncm/faust/releases).
++- An installed Faust can be used instead of the prebuilt libfaust, e.g. `sudo pacman -S faust` on Arch. On Linux that is usually a shared libfaust (`libfaust.so`), which Debug builds of the plug-in load from where it was found at build time. The Faust packages of Ubuntu 24.04 and earlier are too old.
++- If CMake doesn't find Faust, set `FAUST_DIR` to the installation prefix (the folder that contains `bin/faust`, `include/faust`, `lib` and `share/faust`).
+ 
+ ```bash
+ # Windows
+ cmake -G "Visual Studio 17 2022" -A x64 -B build-faust -S Examples/IPlugFaustDSP
+ cmake --build build-faust --config Debug --target IPlugFaustDSP-app
+ 
+-# macOS
++# macOS, Linux
+ cmake -G Ninja -B build-faust -S Examples/IPlugFaustDSP -DCMAKE_BUILD_TYPE=Debug
+ cmake --build build-faust --target IPlugFaustDSP-app
+ 
+```
+
+**File**: `Scripts/cmake/Faust.cmake` (modified, +51/-10)
+```diff
+@@ -10,13 +10,17 @@
+ #
+ # Faust is not bundled with iPlug2. libfaust (for the interpreter) and the Faust headers are found in this order:
+ #   1. FAUST_DIR - an install prefix, containing bin/faust, include/faust, lib/(lib)faust and share/faust
+-#   2. on Apple platforms and Windows (MSVC), a prebuilt static libfaust in FAUST_PREBUILT_DIR (default:
++#   2. on Apple platforms, Windows (MSVC) and Linux, a prebuilt static libfaust in FAUST_PREBUILT_DIR (default:
+ #      Dependencies/Build/faust), installed with Dependencies/download-faust.sh from https://github.com/iPlug2/faust-builder.
+ #      It has the matching Faust libraries, so it can be shipped. On Apple platforms it is an xcframework with slices for
+ #      macOS, iOS and visionOS. On Windows there are libraries for x64, ARM64 and ARM64EC, with the static runtime
+-#      (libfaust.lib, and libfaustd.lib for Debug), and the faust executable
+-#   3. a Faust installation: the prefix of the faust executable on the PATH (e.g. `brew install faust`, or the
+-#      installers from https://github.com/grame-cncm/faust/releases), or standard locations
++#      (libfaust.lib, and libfaustd.lib for Debug), and the faust executable. On Linux there is a libfaust.a for
++#      x86_64 and aarch64, and the faust executable
++#   3. a Faust installation: the prefix of the faust executable on the PATH (e.g. `brew install faust`, a Linux
++#      distribution's package, or the installers from https://github.com/grame-cncm/faust/releases), or standard
++#      locations. On Linux that libfaust is usually a shared library (libfaust.so)
++# Faust 2.85.5 (IPLUG2_FAUST_MIN_VERSION) or later is required: older headers (e.g. the Faust packages of Ubuntu 24.04 and
++# earlier) are not used.
+ # The faust executable (for COMPILED mode) is searched for in FAUST_DIR (or the prebuilt package), on the PATH and in
+ # standard locations.
+ #
+@@ -49,6 +53,9 @@
+ 
+ include(${CMAKE_CURRENT_LIST_DIR}/IPlug.cmake)
+ 
++# IPlugFaust uses MetaDataUI and MidiMeta APIs that older Faust headers don't have
++set(IPLUG2_FAUST_MIN_VERSION 2.85.5)
++
+ if(NOT DEFINED IPLUG2_FAUST_SUPPORTED)
+   set(FAUST_DIR "" CACHE PATH "Faust install prefix (containing bin/faust, include/faust, lib and share/faust)")
+   set(FAUST_PREBUILT_DIR "${DEPS_DIR}/Build/faust" CACHE PATH "Prebuilt libfaust from Dependencies/download-faust.sh")
+@@ -57,7 +64,7 @@ if(NOT DEFINED IPLUG2_FAUST_SUPPORTED)
+   if(FAUST_DIR)
+     list(APPEND _faust_hints "${FAUST_DIR}")
+   elseif(EXISTS "${FAUST_PREBUILT_DIR}/bin")
+-    # The Windows prebuilt package has a faust executable, matching its headers and libraries
++    # The Windows and Linux prebuilt packages have a faust executable, matching their headers and libraries
+     list(APPEND _faust_hints "${FAUST_PREBUILT_DIR}")
+   endif()
+ 
+@@ -113,6 +120,14 @@ if(NOT DEFINED IPLUG2_FAUST_SUPPORTED)
+     elseif(EXISTS "${FAUST_PREBUILT_DIR}/lib")
+       message(STATUS "Faust: ${FAUST_PREBUILT_DIR} has no libfaust for ${CMAKE_CXX_COMPILER_ARCHITECTURE_ID} (${_faust_win_lib_dir})")
+     endif()
++  elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT FAUST_DIR AND EXISTS "${FAUST_PREBUILT_DIR}/include/faust")
++    # lib/<arch>/libfaust.a, for x86_64 and aarch64
++    set(_faust_linux_lib "${FAUST_PREBUILT_DIR}/lib/${CMAKE_SYSTEM_PROCESSOR}/libfaust.a")
++    if(EXISTS "${_faust_linux_lib}")
++      set(_faust_prebuilt_lib "${_faust_linux_lib}")
++    elseif(EXISTS "${FAUST_PREBUILT_DIR}/lib")
++      message(STATUS "Faust: ${FAUST_PREBUILT_DIR} has no libfaust for ${CMAKE_SYSTEM_PROCESSOR} (${_faust_linux_lib})")
++    endif()
+   endif()
+ 
+   if(_faust_prebuilt_lib)
+@@ -144,7 +159,7 @@ if(NOT DEFINED IPLUG2_FAUST_SUPPORTED)
+       HINTS ${_faust_hints} PATHS ${_faust_paths} PATH_SUFFIXES include
      )
- 
--    # Link object files using generator expression
-+    # Compiled in the consuming target (see IGRAPHICS_NANOVG_METAL_SRC above)
-     target_sources(iPlug2::IGraphics::NanoVG::Metal INTERFACE
--      $<TARGET_OBJECTS:iPlug2_IGraphics_NanoVG_Metal_obj>
-+      ${IGRAPHICS_NANOVG_METAL_SRC}
+     find_library(FAUST_LIBRARY NAMES faust libfaust
+-      HINTS ${_faust_hints} PATHS ${_faust_paths} PATH_SUFFIXES lib
++      HINTS ${_faust_hints} PATHS ${_faust_paths} PATH_SUFFIXES lib lib64
      )
+     if(WIN32)
+       find_file(FAUST_DLL faust.dll
+@@ -172,7 +187,23 @@ if(NOT DEFINED IPLUG2_FAUST_SUPPORTED)
+   set(_faust_interpreter FALSE)
+   set(_faust_compiler FALSE)
  
-     target_link_libraries(iPlug2::IGraphics::NanoVG::Metal INTERFACE
+-  if(IPLUG2_FAUST_INCLUDE_DIR AND EXISTS "${IPLUG2_FAUST_INCLUDE_DIR}/faust/midi/iplug2-midi.h")
++  # The version of the headers (old versions have no export.h)
++  set(_faust_header_version "")
++  set(_faust_too_old FALSE)
++  if(IPLUG2_FAUST_INCLUDE_DIR AND EXISTS "${IPLUG2_FAUST_INCLUDE_DIR}/faust/dsp/dsp.h")
++    if(EXISTS "${IPLUG2_FAUST_INCLUDE_DIR}/faust/export.h")
++      file(STRINGS "${IPLUG2_FAUST_INCLUDE_DIR}/faust/export.h" _faust_header_version REGEX "define FAUSTVERSION")
++      string(REGEX MATCH "[0-9]+\\.[0-9]+\\.[0-9]+" _faust_header_version "${_faust_header_version}")
++    endif()
++    if(NOT _faust_header_version OR _faust_header_version VERSION_LESS IPLUG2_FAUST_MIN_VERSION)
++      set(_faust_too_old TRUE)
++      if(NOT _faust_header_version)
++        set(_faust_header_version "an unknown, old version")
++      endif()
++    end
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1624** (2026-11-27): WASM: handle touch events on Shadow DOM canvas (@olilarkin)
-- **PR #1623** (2026-11-27): Add IGraphics::SetDropHandlerFunc (@olilarkin)
-- **PR #1622** (2026-11-27): CMake: give the NanoVG Metal Objective-C classes each target's prefix (@olilarkin)
-- **PR #1619** (2026-11-27): CMake: don't rename the iOS AUv3 appex, keep its processed Info.plist (app couldn't be installed) (@olilarkin)
-- **PR #1618** (2026-11-27): CMake: default the iOS deployment target to 15 (@olilarkin)
-- **PR #1613** (2026-11-27): Add automated unit and integration tests for IPlug and IGraphics (@olilarkin)
+- **PR #1643** (2026-12-02): APP Linux: menu shortcuts, screenshots and release debug menu (@olilarkin)
+- **PR #1640** (2026-12-02): AAX: fix missing exports and reconfigure in CMake builds, fix aux output stems (@olilarkin)
+- **PR #1639** (2026-12-02): APP: per-channel routing, I/O metering and device hot-plugging (@olilarkin)
+- **PR #1638** (2026-11-29): MidiSynth: use DBGMSG for the MPE zone and RPN messages (@olilarkin)
+- **PR #1637** (2026-11-29): IPlugInstrument: test MPE support in REAPER (@olilarkin)
+- **PR #1636** (2026-11-29): MidiSynth: send MPE master channel values to the voices once per block (@olilarkin)
 
 ---
 
@@ -1836,31 +1941,31 @@ CMake: give the NanoVG Metal Objective-C classes each target's prefix
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in cmake.md
+## X. IPlugFaustDSP: only re-initialize spare parameters when they change, README secu
 
 **RULE**:
-When implementing operations in `Documentation/cmake.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Examples/IPlugFaustDSP/.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1cd0e175`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `207140aa`: IPlugFaustDSP: only re-initialize spare parameters when they change, README security note. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/cmake.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `Examples/IPlugFaustDSP/.gitignore`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```c
+```c++
 // Verified production-grade fix pattern:
-- Minimum deployment target: iOS 15 (configurable)
+.DS_Stor*
 ```
 
 **NEGATIVE CONSTRAINT**:
-```c
+```c++
 // Induced defect failure mode:
-- Minimum deployment target: iOS 14 (configurable)
+.DS_Stor*
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1cd0e175` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `207140aa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

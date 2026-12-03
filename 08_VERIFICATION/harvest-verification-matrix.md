@@ -15568,3 +15568,5 @@
 | `CYCLE-20261203-RL96` | `2026-12-03T05:44:56.154Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11924` | Yes (`d1fa81f3...`) |
 | `CYCLE-20261203-3Z8B` | `2026-12-03T05:54:34.139Z` | `RDFLib/rdflib` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md` | Yes (`b8747437...`) |
 | `CYCLE-20261203-43HI` | `2026-12-03T05:54:39.654Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md` | Yes (`7313f7cd...`) |
+| `CYCLE-20261203-GGV3` | `2026-12-03T06:04:16.863Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11925` | Yes (`8c811aee...`) |
+| `CYCLE-20261203-GIBQ` | `2026-12-03T06:04:18.758Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11926` | Yes (`5cebdf25...`) |

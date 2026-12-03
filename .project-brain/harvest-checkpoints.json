@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T05:54:39.724Z",
+  "last_updated": "2026-12-03T06:04:18.772Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4401,14 +4401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kgateway-dev-kgateway",
-      "content_hash": "8acf2861c3f72b86a42df9b09713ee636a617d4ac9dd7ef356d287a871b4d692",
-      "verified_at": "2026-12-01T01:42:57.565Z",
+      "content_hash": "5cebdf2512333e9bc4e5dc1d076a7c3797923ff5567ddf6c60f60e7f4e7e873d",
+      "verified_at": "2026-12-03T06:04:18.771Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T01:42:57.565Z"
+      "last_updated": "2026-12-03T06:04:18.771Z"
     },
     "freenet/freenet-core": {
       "repository": "freenet/freenet-core",
@@ -14571,14 +14571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iplug2-iplug2",
-      "content_hash": "fd4dc9d5386fb36612e8e20ac68da0f5b9669f50729c5bc2063b010dc9511bc5",
-      "verified_at": "2026-11-28T08:14:15.417Z",
+      "content_hash": "8c811aee7297a0ebbe9d378f78952008fc49756d601e110e8aaab620b086e736",
+      "verified_at": "2026-12-03T06:04:16.877Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T08:14:15.417Z"
+      "last_updated": "2026-12-03T06:04:16.877Z"
     },
     "digitalbazaar/jsonld.js": {
       "repository": "digitalbazaar/jsonld.js",

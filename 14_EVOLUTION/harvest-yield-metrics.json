@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T05:54:39.720Z",
-  "total_cycles_completed": 14755,
-  "total_learnings_persisted": 14755,
-  "total_rules_promoted": 12926,
+  "last_updated": "2026-12-03T06:04:18.769Z",
+  "total_cycles_completed": 14757,
+  "total_learnings_persisted": 14757,
+  "total_rules_promoted": 12928,
   "history": [
-    {
-      "timestamp": "2026-12-02T12:10:48.732Z",
-      "repository": "datalab-to/indra-ocr",
-      "learningId": "learn-huggingface-datalab-to-indra-ocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T12:10:51.888Z",
-      "repository": "Folkbench/folkbench",
-      "learningId": "learn-github-folkbench-folkbench",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T12:22:06.534Z",
       "repository": "tencent/Hy-Memory-30B-A3B",
@@ -1403,6 +1389,20 @@
       "repository": "karmada-io/karmada",
       "learningId": "learn-github-karmada-io-karmada",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T06:04:16.874Z",
+      "repository": "iPlug2/iPlug2",
+      "learningId": "learn-github-iplug2-iplug2",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T06:04:18.769Z",
+      "repository": "kgateway-dev/kgateway",
+      "learningId": "learn-github-kgateway-dev-kgateway",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

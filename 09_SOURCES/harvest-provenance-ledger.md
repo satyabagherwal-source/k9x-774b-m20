@@ -15601,3 +15601,5 @@ Every entry in this ledger must capture:
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `07b09828` | Multi-dimensional audit evidence | 2026-12-03T05:44:56.159Z |
 | `learn-github-rdflib-rdflib` | `https://github.com/RDFLib/rdflib` | `3b32b155` | Multi-dimensional audit evidence | 2026-12-03T05:54:34.144Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `6d5517ad` | Multi-dimensional audit evidence | 2026-12-03T05:54:39.659Z |
+| `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `0952ccb2` | Multi-dimensional audit evidence | 2026-12-03T06:04:16.868Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `6ddad44c` | Multi-dimensional audit evidence | 2026-12-03T06:04:18.763Z |

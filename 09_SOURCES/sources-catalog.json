@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "0ca84669",
+    "sourceVersion": "6ddad44c",
     "license": "Apache-2.0",
-    "contentHash": "8acf2861c3f72b86a42df9b09713ee636a617d4ac9dd7ef356d287a871b4d692",
-    "lastHarvestedAt": "2026-12-01T01:42:57.554Z",
+    "contentHash": "5cebdf2512333e9bc4e5dc1d076a7c3797923ff5567ddf6c60f60e7f4e7e873d",
+    "lastHarvestedAt": "2026-12-03T06:04:18.763Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -9683,10 +9683,10 @@
     "repository": "iPlug2/iPlug2",
     "platform": "github",
     "sourceUrl": "https://github.com/iPlug2/iPlug2",
-    "sourceVersion": "15279358",
+    "sourceVersion": "0952ccb2",
     "license": "NOASSERTION",
-    "contentHash": "fd4dc9d5386fb36612e8e20ac68da0f5b9669f50729c5bc2063b010dc9511bc5",
-    "lastHarvestedAt": "2026-11-28T08:14:15.408Z",
+    "contentHash": "8c811aee7297a0ebbe9d378f78952008fc49756d601e110e8aaab620b086e736",
+    "lastHarvestedAt": "2026-12-03T06:04:16.868Z",
     "learningId": "learn-github-iplug2-iplug2"
   },
   "digitalbazaar-jsonld.js": {

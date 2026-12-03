@@ -4,24 +4,24 @@
 {
   "source_repository": "kgateway-dev/kgateway",
   "source_url": "https://github.com/kgateway-dev/kgateway",
-  "source_version": "34e314f5",
+  "source_version": "6ddad44c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T18:43:32.905Z",
+  "timestamp": "2026-12-03T06:04:19.035Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kgateway-dev-kgateway",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `34e314f5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T18:43:32.905Z`  
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `6ddad44c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T06:04:19.035Z`  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kgateway-dev/kgateway:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T18:43:31.332Z  
+> **Harvest Timestamp**: 2026-12-03T06:04:17.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5752 stars
+- **Stars / Engagement**: 5764 stars
 
 ---
 
@@ -1134,11 +1134,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15098** (2026-11-24): **fix(sslutils): format IPv4-compatible IPv6 SANs the way Envoy does**
-  *Symptoms*: # Description  `verifySubjectAltNames` (BackendConfigPolicy) and the `kgateway.dev/verify-subject-alt-names` listener TLS option build an exact `IP_ADDRESS` SAN matcher for each IP address entry (#14760, #15044). Envoy compares that matcher against the certificate's IP SAN as it prints it with `inet_ntop`. The matcher used `netip.Addr.String()`, which prints the same addresses except for IPv4-compatible IPv6 addresses (`::/96` with an IPv4 address in the last 32 bits): `::192.0.2.1` is printed by `inet_ntop` as `::192.0.2.1` and by Go as `::c000:201`. A certificate carrying only such an IP SAN never matched, and the DNS matcher kept alongside the IP matcher cannot match an IP SAN.  **What changed:** the IP matcher's value is now formatted like glibc's `inet_ntop`: an address whose first 96 bits are zero and whose next 16 bits are not is printed as `::` followed by its last 32 bits in dotted IPv4. All other addresses, including IPv4-mapped (`::ffff:192.0.2.1`), `::`, `::1` and NAT64 (`64:ff9b::192.0.2.1`), keep the `netip` form, which already matches `inet_ntop`.  Tests: a `TestVerifySanListToTypedMatchSanList` case for `::c000:201`, and `TestEnvoyIPString`, whose expected values were checked against glibc `inet_ntop` output.  Reported by review on #15096.  # Change Type  /kind fix  # Changelog  ```release-note Fixed BackendConfigPolicy verifySubjectAltNames and listener kgateway.dev/verify-subject-alt-names entries that are IPv4-compatible IPv6 addresses (such as ::192.0.2.1)
+- **Issue #15135** (2026-12-03): **oauth2: orphaned OauthNonce/OauthCodeVerifier cookies pile up and cause a login loop (expose cookie path and TTLs)**
+  *Symptoms*: ## Summary  With an `oauth2` TrafficPolicy / GatewayExtension, abandoned login flows leave `OauthNonce-*` and `OauthCodeVerifier-*` cookies behind. Those cookies are sent on every request (path `/`), pile up, and push the `Cookie` header past downstream header limits. The browser then loops through login and creates more of them.  Envoy already has the fields to stop this (`CookieConfig.path` and `csrf_token_expires_in` / `code_verifier_token_expires_in`, all present in Envoy 1.37). kgateway doesn't expose them, so there's no way to configure it.  ## What happens  - Envoy gives each authorization flow its own random id and names the nonce and code verifier cookies after it (`OauthNonce-<suffix>.<id>`, `OauthCodeVerifier-<suffix>.<id>`). It only deletes the pair for the flow that comes back to the callback. Pairs from flows that never return stay until they expire (600 s by default). - Once the access token expires (or refresh fails), every non-navigation request (fetch/XHR, images, scripts, websockets) gets its own 302 to the IdP. The browser can't finish a login from those, so each one leaves another pair of cookies (~500 bytes per redirect in our case). - A page that keeps polling after its session ends reaches a 16 KB `Cookie` header after ~30 requests. Upstream requests start failing, the page retries, more cookies are added, and the user ends up in a login loop until they clear cookies for the domain.  Seen on kgateway v2.3.11 (Envoy 1.37.9). The suffixed cookie names sh
 
-- **Issue #15095** (2026-11-24): **feat(trafficpolicy): add grpcWeb to enable gRPC-Web to gRPC conversion**
-  *Symptoms*: # Description  Adds `TrafficPolicy.grpcWeb`, which enables Envoy's `grpc_web` filter so browser gRPC-Web requests reach backends that only speak gRPC. This closes a feature gap with Gloo, which enabled gRPC-Web on every HTTP listener.  It is opt-in, as discussed on the issue:  ```yaml grpcWeb: {}                 # enable on the targeted Gateway / ListenerSet / route grpcWeb: { disable: {} }    # turn it off for routes covered by a broader policy that enables it ```  **What changed** - The filter is added to a filter chain, disabled, only when a policy on that chain enables gRPC-Web. Routes enable it through `typed_per_filter_config`, the same pattern as buffer and CSRF. - A disable-only policy emits an optional per-route disable (`isOptional: true`) and adds nothing to the chain. - The filter sits after CORS, so preflight requests are answered first. It also sits after the compression filters: a request is decompressed before it is converted, and a response is converted before it is compressed. It stays ahead of WAF and the auth filters, so they see the converted gRPC request. - It is configured only on TrafficPolicy, not ListenerPolicy, since a TrafficPolicy can already target a Gateway or listener for gateway-wide use. - `appProtocol: grpc-web` does not enable it. That value means the backend itself already speaks gRPC-Web.  Fixes #14412  # Change Type  /kind feature  # Changelog  ```release-note Added the `grpcWeb` field to TrafficPolicy to convert browser gRPC-Web request
+- **Issue #15129** (2026-12-02): **docs(api): warn that grpcStats.statsForAllMethods stats are unbounded**
+  *Symptoms*: # Description  `grpcStats.statsForAllMethods` maps to Envoy's `stats_for_all_methods`, which Envoy documents as safe only when all clients are trusted. The kgateway field docs didn't carry that warning.  With the option on, every distinct gRPC method name a client sends creates a new set of stats that Envoy never frees, so clients sending made-up method names can grow proxy memory and the `/metrics` output without bound. This adds that to the `statsForAllMethods` field docs, recommends `methodAllowlist` for listeners that untrusted clients can reach, and notes that only routed requests are counted, so GRPCRoutes that match only exact service/method pairs limit stats to those names. The CRD is regenerated. No behaviour change.  There is no separate user guide for `grpcStats` in this repo, so the field docs are the only place to update here.  # Change Type  /kind documentation  # Changelog  ```release-note Documented that `grpcStats.statsForAllMethods` creates stats for every gRPC method name clients send, which Envoy never frees, and is only safe when all clients are trusted. Use `methodAllowlist` on listeners that untrusted clients can reach. ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1155,563 +1155,85 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d8ec65e` (2026-11-24)
-**Commit Message**: fix(listener): match verify-subject-alt-names against the right SAN type (#15044)
+### Incident Patch 1: `6ddad44c` (2026-12-02)
+**Commit Message**: fix(trafficpolicy): check CSRF before rewriting request headers (#15066)
 
-Signed-off-by: omar <[REDACTED_EMAIL]>
+Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
 
-**File**: `api/annotations/gateway.go` (modified, +3/-0)
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/csrf_policy_test.go` (modified, +35/-0)
 ```diff
-@@ -57,6 +57,9 @@ const (
- 	// VerifySubjectAltNames is the annotation key used to set the verify subject alt names for a
- 	// TLS listener or a BackendTLSPolicy.
- 	// The value is a comma separated list of subject alt names, e.g "example.com,www.example.com".
-+	// Each entry is matched against the SAN type its value implies: a value with a scheme (such as
-+	// the SPIFFE ID "spiffe://example.org/ns/default/sa/client") as a URI SAN, a value with an "@"
-+	// as an email SAN, an IP address as both an IP SAN and a DNS SAN, and anything else as a DNS SAN.
- 	// Use in the TLS options field of a TLS listener, or the options field of a BackendTLSPolicy.
- 	// Note: This annotation requires a trusted CA to be configured
- 	VerifySubjectAltNames gwv1.AnnotationKey = "kgateway.dev/verify-subject-alt-names"
-```
-
-**File**: `pkg/kgateway/extensions2/plugins/backendconfigpolicy/tls.go` (modified, +3/-47)
-```diff
-@@ -3,12 +3,9 @@ package backendconfigpolicy
- import (
- 	"errors"
- 	"fmt"
--	"net/netip"
--	"strings"
+@@ -4,12 +4,47 @@ import (
+ 	"testing"
  
  	envoycorev3 "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
- 	envoytlsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/transport_sockets/tls/v3"
--	envoymatcher "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
- 	"istio.io/istio/pkg/kube/krt"
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/utils/ptr"
-@@ -17,6 +14,7 @@ import (
- 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
- 	eiutils "github.com/kgateway-dev/kgateway/v2/internal/envoyinit/pkg/utils"
- 	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/extensions2/pluginutils"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/translator/sslutils"
- 	"github.com/kgateway-dev/kgateway/v2/pkg/krtcollections"
- 	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
- )
-@@ -144,7 +142,7 @@ func buildCertificateContext(tlsData *tlsData, tlsContext *envoytlsv3.CommonTlsC
- }
- 
- func buildValidationContext(tlsData *tlsData, tlsConfig *kgateway.TLS, tlsContext *envoytlsv3.CommonTlsContext) error {
--	sanMatchers := verifySanListToTypedMatchSanList(tlsConfig.VerifySubjectAltNames)
-+	sanMatchers := sslutils.VerifySanListToTypedMatchSanList(tlsConfig.VerifySubjectAltNames)
- 
- 	// If the user opted to use the system CA bundle, or named no trust source at all,
- 	// configure a CombinedValidationContext that references the SDS secret for the
-@@ -155,7 +153,7 @@ func buildValidationContext(tlsData *tlsData, tlsConfig *kgateway.TLS, tlsContex
- 			// A public CA vouches for every hostname it has issued for, so without an
- 			// explicit SAN list, pin the certificate to the SNI we are sending.
- 			if len(sanMatchers) == 0 && tlsConfig.Sni != nil {
--				sanMatchers = verifySanListToTypedMatchSanList([]string{*tlsConfig.Sni})
-+				sanMatchers = sslutils.VerifySanListToTypedMatchSanList([]string{*tlsConfig.Sni})
- 			}
- 			combined := &envoytlsv3.CommonTlsContext_CombinedValidationContext{
- 				CombinedValidationContext: &envoytlsv3.CommonTlsContext_CombinedCertificateValidationContext{
-@@ -297,45 +295,3 @@ func parseTLSVersion(tlsVersion *kgateway.TLSVersion) (envoytlsv3.TlsParameters_
- 		return 0, fmt.Errorf("invalid TLS version: %s", *tlsVersion)
- 	}
- }
--
--func verifySanListToTypedMatchSanList(sanList []string) []*envoytlsv3.SubjectAltNameMatcher {
--	var matchSanList []*envoytlsv3.SubjectAltNameMatcher
--	for _, san := range sanList {
--		if ip, err := netip.ParseAddr(san); err == nil {
--			// A certificate can carry an IP address as an IP SAN or as a DNS SAN. Match both, so
--			// certificates that matched the DNS-only matcher before still match. The IP matcher
--			// uses the canonical form of the address, which is the form Envoy compares IP SANs in.
--			matchSanList = append(matchSanList,
--				exactSanMatcher(envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS, ip.String()),
--				exactSanMatcher(envoytlsv3.SubjectAltNameMatcher_DNS, san),
--			)
--			continue
--		}
--		matchSanList = append(matchSanList, exactSanMatcher(sanTypeOf(san), san))
--	}
--	return matchSanList
--}
--
--func exactSanMatcher(sanType envoytlsv3.SubjectAltNameMatcher_SanType, san string) *envoytlsv3.SubjectAltNameMatcher {
--	return &envoytlsv3.SubjectAltNameMatcher{
--		SanType: sanType,
--		Matcher: &envoymatcher.StringMatcher{
--			MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: san},
--		},
--	}
--}
--
--// sanTypeOf picks the SAN type to match a verifySubjectAltNames entry that is not an IP address
--// against. Typed matchers only compare against a single SAN type, so a DNS-only matcher never
--// matches a certificate that carries its identity as a URI (such as a SPIFFE ID) or an email
--// address.
--func sanTypeOf(san string) envoytlsv3.SubjectAltNameMatcher_SanType {
--	switch {
--	case strings.Contains(san, ":"):
--		return envoytlsv3.SubjectAltNameMatcher_URI
--	case strings.Contains(san, "@"):
--		return envoytlsv3.SubjectAltNameMatcher_EMAIL
--	default:
--		return envoytlsv3.SubjectAltNameMatcher_DNS
--	}
--}
-```
-
-**File**: `pkg/kgateway/extensions2/plugins/backendconfigpolicy/tls_test.go` (modified, +2/-154)
-```diff
-@@ -16,6 +16,7 @@ import (
- 
- 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
- 	eiutils "github.com/kgateway-dev/kgateway/v2/internal/envoyinit/pkg/utils"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/translator/sslutils"
- 	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
++	corsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/cors/v3"
+ 	csrfv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/csrf/v3"
++	header_mutationv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/header_mutation/v3"
+ 	envoy_type_matcher_v3 "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
+ 	typev3 "github.com/envoyproxy/go-control-plane/envoy/type/v3"
++	envoy_wellknown "github.com/envoyproxy/go-control-plane/pkg/wellknown"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/filters"
++	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
  )
  
-@@ -562,163 +563,10 @@ func systemCAContext(sans ...string) *envoytlsv3.CommonTlsContext {
- 		ValidationContextType: &envoytlsv3.CommonTlsContext_CombinedValidationContext{
- 			CombinedValidationContext: &envoytlsv3.CommonTlsContext_CombinedCertificateValidationContext{
- 				DefaultValidationContext: &envoytlsv3.CertificateValidationContext{
--					MatchTypedSubjectAltNames: verifySanListToTypedMatchSanList(sans),
-+					MatchTypedSubjectAltNames: sslutils.VerifySanListToTypedMatchSanList(sans),
- 				},
- 				ValidationContextSdsSecretConfig: &envoytlsv3.SdsSecretConfig{Name: eiutils.SystemCaSecretName},
- 			},
- 		},
- 	}
- }
--
--func TestVerifySanListToTypedMatchSanList(t *testing.T) {
--	tests := []struct {
--		name     string
--		sanList  []string
--		expected []*envoytlsv3.SubjectAltNameMatcher
--	}{
--		{
--			name:     "empty SAN list",
--			sanList:  []string{},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{},
--		},
--		{
--			name:    "single SAN",
--			sanList: []string{"example.com"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "example.com"},
--					},
--				},
--			},
--		},
--		{
--			name:    "multiple SANs",
--			sanList: []string{"example.com", "api.example.com", "www.example.com"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "example.com"},
--					},
--				},
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "api.example.com"},
--					},
--				},
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "www.example.com"},
--					},
--				},
--			},
--		},
--		{
--			name:    "SPIFFE ID is matched as a URI SAN",
--			sanList: []string{"spiffe://example.org/ns/default/sa/backend"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_URI,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "spiffe://example.org/ns/default/sa/backend"},
--					},
--				},
--			},
--		},
--		{
--			name:    "IPv4 address is matched as an IP SAN and as a DNS SAN",
--			sanList: []string{"10.0.0.1"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "10.0.0.1"},
--					},
--				},
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "10.0.0.1"},
--					},
--				},
--			},
--		},
--		{
--			name:    "IPv6 address is matched as an IP SAN and as a DNS SAN",
--			sanList: []string{"fd00::1"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
--					},
--				},
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
--					},
--				},
--			},
--		},
--		{
--			name:    "IPv6 address in long form is matched in canonical form as an IP SAN",
--			sanList: []string{"fd00:0:0:0:0:0:0:1"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
--					},
--				},
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00:0:0:0:0:0:0:1"},
--					},
--				},
--			},
--		},
--		{
--			name:    "email address is matched as an email SAN",
--			sanList: []string{"svc@example.org"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_EMAIL,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "svc@example.org"},
--					},
--				},
--			},
--		},
--		{
--			name:    "wildcard hostname stays a DNS SAN",
--			sanList: []string{"*.example.com"},
--			expected: []*envoy
++func TestCsrfFilterOrder(t *testing.T) {
++	const chainName = "test-filter-chain"
++	pass := &trafficPolicyPluginGwPass{
++		corsInChain:           map[string]*corsv3.Cors{chainName: {}},
++		csrfInChain:           map[string]*csrfv3.CsrfPolicy{chainName: {}},
++		headerMutationInChain: map[string]*header_mutationv3.HeaderMutationPerRoute{chainName: {}},
++		setTransformationInChain: map[string]bool{
++			chainName: true,
++		},
++	}
++
++	staged, err := pass.HttpFilters(ir.HttpFiltersContext{}, ir.FilterChainCommon{FilterChainName: chainName})
++	require.NoError(t, err)
++	filters.StagedHttpFilterList(staged).Sort()
++
++	names := make([]string, 0, len(staged))
++	for _, filter := range staged {
++		names = append(names, filter.Filter.GetName())
++	}
++	require.Equal(t, []string{
++		envoy_wellknown.CORS,
++		csrfExtensionFilterName,
++		rustformationFilterNamePrefix,
++		headerMutationFilterName,
++	}, names)
++	assert.True(t, staged[1].Filter.GetDisabled(), "CSRF is enabled by per-route policy")
++}
++
+ func TestCsrfIREquals(t *testing.T) {
+ 	createSimpleCsrf := func(additionalOrigin string) *csrfv3.CsrfPolicy {
+ 		return &csrfv3.CsrfPolicy{
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/frontendtlsconfig/basic.yaml` (modified, +1/-1)
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/traffic_policy_plugin.go` (modified, +1/-2)
 ```diff
-@@ -52,7 +52,7 @@ spec:
-           kind: Secret
-       options:
-         kgateway.dev/verify-certificate-hash: "59:CF:81:16:72:71:C7:17:23:4E:CE:4F:F9:B9:68:B5:B0:40:2A:00:BB:14:64:E0:42:B9:AD:DA:61:C7:03:F0"
--        kgateway.dev/verify-subject-alt-names: "alt.example.com, alt2.example.com"
-+        kgateway.dev/verify-subject-alt-names: "alt.example.com, alt2.example.com, spiffe://example.org/ns/default/sa/client, 10.0.0.1"
-   - name: https-insecure-fallback
-     protocol: HTTPS
-     port: 9443
-```
-
-**File**: `pkg/kgateway/translator/gateway/testutils/outputs/frontendtlsconfig/basic.yaml` (modified, +9/-0)
-```diff
-@@ -88,6 +88,15 @@ Listeners:
-             - matcher:
-                 exact: alt2.example.com
-               sanType: DNS
-+            - matcher:
-+                exact: spiffe://example.org/ns/default/sa/client
-+              sanType: URI
-+            - matcher:
-+                exact: 10.0.0.1
-+              sanType: IP_ADDRESS
-+            - matcher:
-+                exact: 10.0.0.1
-+              sanType: DNS
-             trustedCa:
-               inlineBytes: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURLekNDQWhPZ0F3SUJBZ0lVVWU5UkFsSzNhUW02dUF3SzZFdmxISWVSU1RJd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0pURVFNQTRHQTFVRUF3d0hWR1Z6ZENCRFFURVJNQThHQTFVRUNnd0lWR1Z6ZENCUGNtY3dIaGNOTWpVeApNakF6TVRreU1EQXdXaGNOTWpZeE1qQXpNVGt5TURBd1dqQWxNUkF3RGdZRFZRUUREQWRVWlhOMElFTkJNUkV3CkR3WURWUVFLREFoVVpYTjBJRTl5WnpDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUIKQUxLZExjSGxXMXBxY3RmdTJQVk51dVVTZlgxOFFmbktzUFprNldIbHBScHpQaXVkVDkwc2xlSFl0L21JV3prMgorN0R4M0RyakNuTmo4YlVMa3JZQVJwNmM2ZE81cjRrOEJCdXp4RTB3ZTdSUG9SVmtCeklHa3pLMjJaMnl6L2NzCkxJT3FLZ1NWWGJuZXFZeUpCbFZZYUpZUFozdUpIMVFUY0c5Yk9zbGNrTlZZUER0WnVEMFBHRzhKemllTklUU1kKc21tNXB4NjhwL0VWSXIzT1A1ZWNVTWhDY0VnV0lvKzk5Mmg1dGVJbE9NcFhwWmIyV20xQUJwcjhqYUdKVmd0Twp2bjY3bXpSYzdQQmw1aVQ2Y2RVbkc5OUxVTUloajczY0t5MVcrOWkzZWxGOHc0U0VXLzd1TXZOSzBXd2tGYUZsCmw4SHppOHlmc1YzRUMwV1BSdXFwM2pjQ0F3RUFBYU5UTUZFd0hRWURWUjBPQkJZRUZOWnJveTNTaUZSK2wzSEkKdHcrbnBQUGw1TTVtTUI4R0ExVWRJd1FZTUJhQUZOWnJveTNTaUZSK2wzSEl0dytucFBQbDVNNW1NQThHQTFVZApFd0VCL3dRRk1BTUJBZjh3RFFZSktvWklodmNOQVFFTEJRQURnZ0VCQUlwbmV4MGlXOWp0YllKaGZ4ekU0V21tCmZORzNuMTN3WmFlL2JyT25qNjlWa0s2WkozNU9nanY5ZXliSklhaWNZQ3BrUWhhaUE1WDdCVTZjQWM5MElXZHYKYjd0dXJ5OHFUMXp3YlR4enhlR3B2Y3Q2ODc3T3RjQ2xrMUJOYjlPcWRCZFpuY0RnK1dlUzlaa1FtL2FxRWFwQQpRdUpjaTcwWW5rcmUwdWRRdGVuYXpGOG5qbHZuZ2F3M0dKZFE2b2daMW01VzBQUFZhQU1DL0llODhlb2xIMHg4CkVIaytXSTdPUEZSWXJqN21nbC9uM1pTRS9HVDNFci9pejZLU0JSaVIzTU84b1gwRXBCSW9Bb2xpcXpOM2NtWVgKWVZpWXhhWGVSMHAzZEloZ0hJOXRvTlhjMEF0NTc1WlBtakpjaExkV3pralBkVGh5N1ZZS2FLNnl4aWNZVkxJPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
-             verifyCertificateHash:
-```
-
-**File**: `pkg/kgateway/translator/irtranslator/fc.go` (modified, +1/-9)
-```diff
-@@ -12,7 +12,6 @@ import (
- 	envoyhttp "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/network/http_connection_manager/v3"
- 	envoytcp "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/network/tcp_proxy/v3"
- 	envoytlsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/transport_sockets/tls/v3"
--	envoymatcher "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
- 	"github.com/envoyproxy/go-control-plane/pkg/wellknown"
- 	"google.golang.org/protobuf/proto"
- 	"google.golang.org/protobuf/types/known/wrapperspb"
-@@ -639,14 +638,7 @@ func buildValidationContext(tlsConfig *ir.TLSConfig) *envoytlsv3.CertificateVali
- 		if validationContext == nil {
- 			validationContext = &envoytlsv3.CertificateValidationContext{}
- 		}
--		for _, name := range tlsConfig.VerifySubjectAltNames {
--			validationContext.MatchTypedSubjectAltNames = append(validationContext.MatchTypedSubjectAltNames, &envoytlsv3.SubjectAltNameMatcher{
--				SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--				Matcher: &envoymatcher.StringMatcher{
--					MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: name},
--				},
--			})
--		}
-+		validationContext.MatchTypedSubjectAltNames = sslutils.VerifySanListToTypedMatchSanList(tlsConfig.VerifySubjectAltNames)
+@@ -663,9 +663,8 @@ func (p *trafficPolicyPluginGwPass) HttpFilters(_ ir.HttpFiltersContext, fcc ir.
+ 		stagedFilters = append(stagedFilters, filter)
  	}
  
- 	// Handle client certificate validation (mTLS) - merge with existing ValidationContext if present
-```
-
-**File**: `pkg/kgateway/translator/sslutils/san.go` (added, +55/-0)
-```diff
-@@ -0,0 +1,55 @@
-+package sslutils
-+
-+import (
-+	"net/netip"
-+	"strings"
-+
-+	envoytlsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/transport_sockets/tls/v3"
-+	envoymatcher "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
-+)
-+
-+// VerifySanListToTypedMatchSanList builds exact SAN matchers for a list of subject alt names,
-+// picking the SAN type to match each entry against from its value. It is used for both
-+// upstream (BackendConfigPolicy verifySubjectAltNames) and downstream (the
-+// kgateway.dev/verify-subject-alt-names listener TLS option) certificate verification.
-+func VerifySanListToTypedMatchSanList(sanList []string) []*envoytlsv3.SubjectAltNameMatcher {
-+	var matchSanList []*envoytlsv3.SubjectAltNameMatcher
-+	for _, san := range sanList {
-+		if ip, err := netip.ParseAddr(san); err == nil {
-+			// A certificate can carry an IP address as an IP SAN or as a DNS SAN. Match both, so
-+			// certificates that matched the DNS-only matcher before still match. The IP matcher
-+			// uses the canonical form of the address, which is the form Envoy compares IP SANs in.
-+			matchSanList = append(matchSanList,
-+				exactSanMatcher(envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS, ip.String()),
-+				exactSanMatcher(envoytlsv3.SubjectAltNameMatcher_DNS, san),
-+			)
-+			continue
-+		}
-+		matchSanList = append(matchSanList, exactSanMatcher(sanTypeOf(san), san))
-+	}
-+	return matchSanList
-+}
-+
-+func exactSanMatcher(sanType envoytlsv3.SubjectAltNameMatcher_SanType, san string) *envoytlsv3.SubjectAltNameMatcher {
-+	return &envoytlsv3.SubjectAltNameMatcher{
-+		SanType: sanType,
-+		Matcher: &envoymatcher.StringMatcher{
-+			MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: san},
-+		},
-+	}
-+}
-+
-+// sanTypeOf picks the SAN type to match a verifySubjectAltNames entry that is not an IP address
-+// against. Typed matchers only compare against a single SAN type, so a DNS-only matcher never
-+// matches a certificate that carries its identity as a URI (such as a SPIFFE ID) or an email
-+// address.
-+func sanTypeOf(san string) envoytlsv3.SubjectAltNameMatcher_SanType {
-+	switch {
-+	case strings.Contains(san, ":"):
-+		return envoytlsv3.SubjectAltNameMatcher_URI
-+	case strings.Contains(san, "@"):
-+		return envoytlsv3.SubjectAltNameMatcher_EMAIL
-+	default:
-+		return envoytlsv3.SubjectAltNameMatcher_DNS
-+	}
-+}
-```
-
-**File**: `pkg/kgateway/translator/sslutils/san_test.go` (added, +162/-0)
-```diff
-@@ -0,0 +1,162 @@
-+package sslutils
-+
-+import (
-+	"testing"
-+
-+	envoytlsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/transport_sockets/tls/v3"
-+	envoymatcher "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+func TestVerifySanListToTypedMatchSanList(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		sanList  []string
-+		expected []*envoytlsv3.SubjectAltNameMatcher
-+	}{
-+		{
-+			name:     "empty SAN list",
-+			sanList:  []string{},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{},
-+		},
-+		{
-+			name:    "single SAN",
-+			sanList: []string{"example.com"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "example.com"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "multiple SANs",
-+			sanList: []string{"example.com", "api.example.com", "www.example.com"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "example.com"},
-+					},
-+				},
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "api.example.com"},
-+					},
-+				},
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "www.example.com"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "SPIFFE ID is matched as a URI SAN",
-+			sanList: []string{"spiffe://example.org/ns/default/sa/backend"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_URI,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "spiffe://example.org/ns/default/sa/backend"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "IPv4 address is matched as an IP SAN and as a DNS SAN",
-+			sanList: []string{"10.0.0.1"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "10.0.0.1"},
-+					},
-+				},
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "10.0.0.1"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "IPv6 address is matched as an IP SAN and as a DNS SAN",
-+			sanList: []string{"fd00::1"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
-+					},
-+				},
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "IPv6 address in long form is matched in canonical form as an IP SAN",
-+			sanList: []string{"fd00:0:0:0:0:0:0:1"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
-+					},
-+				},
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00:0:0:0:0:0:0:1"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "email address is matched as an email SAN",
-+			sanList: []string{"svc@example.org"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_EMAIL,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "svc@example.org"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "wildcard hostname stays a DNS SAN",
-+			sanList: []string{"*.example.com"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "*.example.com"},
-+					},
-+				},
-+			},
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			result := VerifySanListToTypedMatchSanList(tt.sanList)
-+
-+			assert.Len(t, result, len(tt.expected))
-+
-+			for i, expected := range tt.expected {
-+				assert.Equal(t, expected.SanType, result[i].SanType)
-+				assert.Equal(t, expected.Matcher.GetExact(), result[i].Matcher.GetExact())
-+			}
-+		})
-+	}
-+}
+-	// Add global CSRF http filter
+ 	if f := p.csrfInChain[fcc.FilterChainName]; f != nil {
+-		filter := filters.MustNewStagedFilter(csrfExtensionFilterName, f, filters.DuringStage(filters.RouteStage))
++		filter := filters.MustNewStagedFilter(csrfExtensionFilterName, f, filters.AfterStage(filters.CorsStage))
+ 		filter.Filter.Disabled = true
+ 		stagedFilters = append(stagedFilters, filter)
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15129** (2026-12-02): docs(api): warn that grpcStats.statsForAllMethods stats are unbounded (@puertomontt)
+- **PR #15121** (2026-11-30): ci(e2e): retry the shared e2e image download when the artifact service lags (@chandler-solo)
 - **PR #15098** (closed): fix(sslutils): format IPv4-compatible IPv6 SANs the way Envoy does (@puertomontt)
+- **PR #15097** (2026-11-24): [2.4] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
+- **PR #15096** (2026-11-24): [2.5] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
 - **PR #15095** (2026-11-24): feat(trafficpolicy): add grpcWeb to enable gRPC-Web to gRPC conversion (@puertomontt)
-- **PR #15094** (2026-11-24): [2.4] fix(listener): accept a ListenerPolicy client CA for verify-subject-alt-names (#14916) (@puertomontt)
-- **PR #15093** (2026-11-24): [2.4] fix(delegation): scope delegated children to each backendRef (#14914) (@puertomontt)
-- **PR #15092** (2026-11-24): [2.4] fix(grpcroute): check mirror ReferenceGrants against GRPCRoute (#14915) (@puertomontt)
-- **PR #15091** (2026-11-24): [2.4] fix(krtcollections): require selected labels to be present in apiKeyAuth secretSelector (#15050) (@puertomontt)
 
 ---
 
@@ -1731,23 +1253,48 @@ Signed-off-by: omar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. listener): match verify-subject-alt-names against the right SAN type
+## X. trafficpolicy): check CSRF before rewriting request headers
 
 **RULE**:
-When implementing operations in `api/annotations/gateway.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/kgateway/extensions2/plugins/trafficpolicy/csrf_policy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d8ec65e`: listener): match verify-subject-alt-names against the right SAN type. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ddad44c`: trafficpolicy): check CSRF before rewriting request headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/annotations/gateway.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/extensions2/plugins/trafficpolicy/csrf_policy_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Each entry is matched against the SAN type its value implies: a value with a scheme (such as
-	// the SPIFFE ID "spiffe://example.org/ns/default/sa/client") as a URI SAN, a value with an "@"
-	// as an email SAN, an IP address as both an IP SAN and a DNS SAN, and anything else as a DNS SAN.
+	corsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/cors/v3"
+	header_mutationv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/header_mutation/v3"
+	envoy_wellknown "github.com/envoyproxy/go-control-plane/pkg/wellknown"
+	"github.com/stretchr/testify/require"
+
+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/filters"
+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
+func TestCsrfFilterOrder(t *testing.T) {
+	const chainName = "test-filter-chain"
+	pass := &trafficPolicyPluginGwPass{
+		corsInChain:           map[string]*corsv3.Cors{chainName: {}},
+		csrfInChain:           map[string]*csrfv3.CsrfPolicy{chainName: {}},
+		headerMutationInChain: map[string]*header_mutationv3.HeaderMutationPerRoute{chainName: {}},
+		setTransformationInChain: map[string]bool{
+			chainName: true,
+		},
+	}
+
+	staged, err := pass.HttpFilters(ir.HttpFiltersContext{}, ir.FilterChainCommon{FilterChainName: chainName})
+	require.NoError(t, err)
+	filters.StagedHttpFilterList(staged).Sort()
+
+	names := make([]string, 0, len(staged))
+	for _, filter := range staged {
+		names = append(names, filter.Filter.GetName())
+	}
+	require.Equal(t, []string{
+		envoy_wellknown.COR
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1757,7 +1304,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d8ec65e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ddad44c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

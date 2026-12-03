@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T05:54:48.667Z",
-  "total_records": 3204,
+  "last_updated": "2026-12-03T06:04:25.743Z",
+  "total_records": 3206,
   "domains": {
     "A": {
       "total": 31,
@@ -1946,7 +1946,7 @@
       ]
     },
     "H": {
-      "total": 779,
+      "total": 781,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2726,7 +2726,9 @@
         "domain_intelligence-technical-construction-intelligence-jina-ai-reader-core-invariants",
         "domain_intelligence-technical-construction-intelligence-jina-ai-reader-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-learnings",
-        "DOM-H-E43BA3BD"
+        "DOM-H-E43BA3BD",
+        "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-learnings-core-invariants"
       ]
     },
     "I": {
@@ -9937,8 +9939,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3d71d0a3ef0ede65f1ff9fc6fa7b5cce3a7809540bd741dd027c4a342da0e642",
-      "created_at": "2026-12-03T05:45:07.429Z"
+      "content_hash": "1d50b7ffcd2bcc8db6bfbb449afd708509b360de8ee588c4f89405b9f2d10f18",
+      "created_at": "2026-12-03T06:04:25.743Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -43706,8 +43708,8 @@
       "title": "Architecture Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-architecture-intelligence-kgateway-dev-kgateway-core-invar.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "478c7a0f2431615dbcf7816250a0c025380699c4d2699a46527529b53468d131",
-      "created_at": "2026-11-24T18:43:33.105Z"
+      "content_hash": "41cefd46000a4c14d16a4abbfe95bfbfe909c21f35cef3ce75dd50ae789871b4",
+      "created_at": "2026-12-03T06:04:19.274Z"
     },
     "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants",
@@ -43715,8 +43717,8 @@
       "title": "Architecture Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-learnings-architecture-intelligence-kgateway-dev-kgateway-.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "da26f3647156f2d409bcd15e5a341c7f300535d2973df7bac6d1c22aa84d1539",
-      "created_at": "2026-11-24T18:43:41.866Z"
+      "content_hash": "d95a53bc5da94f11462266381faffe1113c3a7d20d254abcd745b3794e008420",
+      "created_at": "2026-12-03T06:04:24.660Z"
     },
     "DOM-C-AF8B1B7F": {
       "record_id": "DOM-C-AF8B1B7F",
@@ -55124,6 +55126,24 @@
       "repository": "rdflib-rdflib-learnings",
       "content_hash": "06a4b09013df34b15d7fbdc93af53ecac88d64b23a0e2155bc4256953763191d",
       "created_at": "2026-12-03T05:54:45.018Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: iPlug2/iPlug2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-iplug2-iplug2-technical-construction-intelligence-iplug2-iplug2-core-invariants.md",
+      "repository": "iPlug2/iPlug2",
+      "content_hash": "13f1d027ca2bf0caa2068fe9a4ab273e73136a3091e0eb53dd71751535c8a80b",
+      "created_at": "2026-12-03T06:04:17.390Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: iplug2-iplug2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-iplug2-iplug2-learnings-technical-construction-intelligence-iplug2-iplug2-learni.md",
+      "repository": "iplug2-iplug2-learnings",
+      "content_hash": "3330db8f3df040ca01d2974a99c2900619a529a9de3b0fe99d7e77bfaf9b9df2",
+      "created_at": "2026-12-03T06:04:23.601Z"
     }
   }
 }
