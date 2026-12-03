@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T08:21:40.262Z",
-  "total_records": 3214,
+  "last_updated": "2026-12-03T08:41:52.350Z",
+  "total_records": 3215,
   "domains": {
     "A": {
       "total": 31,
@@ -1950,7 +1950,7 @@
       ]
     },
     "H": {
-      "total": 783,
+      "total": 784,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2734,7 +2734,8 @@
         "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-core-invariants",
         "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari"
+        "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari",
+        "domain_intelligence-technical-construction-intelligence-dosco-graphjin-learnings-core-invariants"
       ]
     },
     "I": {
@@ -27016,8 +27017,8 @@
       "title": "Technical Construction Intelligence: rollup/rollup Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rollup-rollup-technical-construction-intelligence-rollup-rollup-core-invariants.md",
       "repository": "rollup/rollup",
-      "content_hash": "4f713cdb998628f5287b37ed8fa3b48a970015e56bf31da09b155840faf760be",
-      "created_at": "2026-11-28T08:16:30.869Z"
+      "content_hash": "8cae1fc58535b9202464e58aedb06f6c9f6a2eb1a52dd102029d4ed2efe30934",
+      "created_at": "2026-12-03T08:41:41.114Z"
     },
     "domain_intelligence-technical-construction-intelligence-rollup-rollup-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rollup-rollup-learnings-core-invariants",
@@ -27025,8 +27026,8 @@
       "title": "Technical Construction Intelligence: rollup-rollup-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rollup-rollup-learnings-technical-construction-intelligence-rollup-rollup-learni.md",
       "repository": "rollup-rollup-learnings",
-      "content_hash": "c695cfee5df91a9fc25186b6e14955b3f033060fde0c6c1417f718bd98895041",
-      "created_at": "2026-11-28T08:17:35.039Z"
+      "content_hash": "7aacea77b92b549691581fb76d4ede8cd10482afb98a4bd742235e6c97b14537",
+      "created_at": "2026-12-03T08:41:51.302Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-gguf-core-invariants",
@@ -38054,10 +38055,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-deeporg-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-graphjin-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "15afbfb1e4ea5e11ffb189efd8ca2be2a806ef9bacd98b44ec9f9dfaa91adbac",
-      "created_at": "2026-12-03T00:08:56.692Z"
+      "content_hash": "972fed2aa94dceb00173fe764bdd7e875c4e4e76466333fbbed15544bf4703c3",
+      "created_at": "2026-12-03T08:41:44.804Z"
     },
     "domain_intelligence-technical-construction-intelligence-dosco-deeporg-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-learnings-core-invariants",
@@ -44188,8 +44189,8 @@
       "title": "Architecture Intelligence: str4d/rage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-str4d-rage-architecture-intelligence-str4d-rage-core-invariants.md",
       "repository": "str4d/rage",
-      "content_hash": "52c374b6378063075e4309187ade9597f3939cb35f891c93b78e625cca7d0bce",
-      "created_at": "2026-11-28T06:40:25.295Z"
+      "content_hash": "2a25c69fec639423ae350b35a4cf66e6dd4f4ff71e0e637a97ab8a1e15a3bf74",
+      "created_at": "2026-12-03T08:41:43.432Z"
     },
     "DOM-D-74B4B6C4": {
       "record_id": "DOM-D-74B4B6C4",
@@ -44239,8 +44240,8 @@
       "title": "Architecture Intelligence: str4d-rage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-str4d-rage-learnings-architecture-intelligence-str4d-rage-learnings-core-invaria.md",
       "repository": "str4d-rage-learnings",
-      "content_hash": "ec09390cad04ee992e2f0e7b8a4ee004a114058eca4d91ad23d9d558da3d7661",
-      "created_at": "2026-11-28T06:40:36.218Z"
+      "content_hash": "4f4d1af8aa915e83f4a71a3431ebd21106bf3c2b460a45dd457a25a23acea51d",
+      "created_at": "2026-12-03T08:41:49.154Z"
     },
     "DOM-D-FF5AF4F8": {
       "record_id": "DOM-D-FF5AF4F8",
@@ -55323,6 +55324,15 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-03T07:55:04.352Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-dosco-graphjin-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-dosco-graphjin-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: dosco-graphjin-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-graphjin-learnings-technical-construction-intelligence-dosco-graphjin-lear.md",
+      "repository": "dosco-graphjin-learnings",
+      "content_hash": "7bdda4af9ee2042a4ad40bf4c3c997f0bf759213f30c8d81b0f82b63efba6e44",
+      "created_at": "2026-12-03T08:41:52.350Z"
     }
   }
 }

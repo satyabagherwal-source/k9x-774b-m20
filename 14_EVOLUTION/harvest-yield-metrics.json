@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T08:21:30.888Z",
-  "total_cycles_completed": 14787,
-  "total_learnings_persisted": 14787,
-  "total_rules_promoted": 12955,
+  "last_updated": "2026-12-03T08:41:44.274Z",
+  "total_cycles_completed": 14790,
+  "total_learnings_persisted": 14790,
+  "total_rules_promoted": 12957,
   "history": [
-    {
-      "timestamp": "2026-12-02T14:47:46.920Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T14:58:25.871Z",
-      "repository": "max-sixty/worktrunk",
-      "learningId": "learn-github-max-sixty-worktrunk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T14:58:30.762Z",
-      "repository": "zacharee/Bifrost",
-      "learningId": "learn-github-zacharee-bifrost",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T14:58:37.220Z",
       "repository": "tailscale/tailscale",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T08:21:30.888Z",
       "repository": "webpack/webpack",
       "learningId": "learn-github-webpack-webpack",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T08:41:40.606Z",
+      "repository": "rollup/rollup",
+      "learningId": "learn-github-rollup-rollup",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T08:41:42.914Z",
+      "repository": "str4d/rage",
+      "learningId": "learn-github-str4d-rage",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T08:41:44.274Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T08:21:40.886Z",
+  "last_updated": "2026-12-03T08:41:52.581Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29569,
+  "total_items": 29573,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -235179,9 +235179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "4236be028437b7e0f863e105afb13c242747d06f37c842c8beb542153281b3ed",
+      "content_hash": "f551932070229fea26d2fac70cbf732810e5d5cbf58faa603d505b5661d696d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:53:43.422Z"
+      "persisted_at": "2026-12-03T08:41:52.581Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -276546,8 +276546,8 @@
       "slug": "rollup-rollup",
       "platform": "github",
       "source_url": "https://github.com/rollup/rollup",
-      "source_version": "73d63952",
-      "content_hash": "68011006157b47d9c83090a2f5697217f8e7cd5b57b52cef1bb55ebc15a05207",
+      "source_version": "db34bb08",
+      "content_hash": "35bc54d90b9f79da6c87284ab764edef46ccc31cc4f8b3aa8aec8d380402f505",
       "dossier_path": "07_PROJECT_LEARNING/rollup-rollup-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rollup-rollup-learnings.md",
       "promoted_rules": [
@@ -276582,7 +276582,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T08:16:29.816Z",
+      "verified_at": "2026-12-03T08:41:40.257Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276624,10 +276624,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rollup-rollup-technical-construction-intelligence-rollup-rollup-core-invariants.md",
       "title": "Technical Construction Intelligence: rollup/rollup Core Invariants",
       "repository": "rollup/rollup",
-      "source_version": "73d63952",
-      "content_hash": "4f713cdb998628f5287b37ed8fa3b48a970015e56bf31da09b155840faf760be",
+      "source_version": "db34bb08",
+      "content_hash": "8cae1fc58535b9202464e58aedb06f6c9f6a2eb1a52dd102029d4ed2efe30934",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T08:16:30.869Z"
+      "persisted_at": "2026-12-03T08:41:41.114Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rollup-rollup": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rollup-rollup",
@@ -276636,10 +276636,10 @@
       "relative_path": "08_VERIFICATION/rollup-rollup-verification-protocol-empirical-defect-shield-for-rollup-rollup.md",
       "title": "Verification Protocol: Empirical Defect Shield for rollup/rollup",
       "repository": "rollup/rollup",
-      "source_version": "73d63952",
-      "content_hash": "571727a0e8ebe35aff760ea88a15c7977b133cf3b1fcc9e1ec49dd3230e65c00",
+      "source_version": "db34bb08",
+      "content_hash": "9400896177de00ab1b6a0037df92c75576ca3b1d6a966683ee7bbe74b4d6ba95",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T08:16:31.256Z"
+      "persisted_at": "2026-12-03T08:41:41.357Z"
     },
     "rule-8032": {
       "learning_id": "rule-8032",
@@ -276675,9 +276675,9 @@
       "title": "Technical Construction Intelligence: rollup-rollup-learnings Core Invariants",
       "repository": "rollup-rollup-learnings",
       "source_version": "HEAD",
-      "content_hash": "c695cfee5df91a9fc25186b6e14955b3f033060fde0c6c1417f718bd98895041",
+      "content_hash": "7aacea77b92b549691581fb76d4ede8cd10482afb98a4bd742235e6c97b14537",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T08:17:35.039Z"
+      "persisted_at": "2026-12-03T08:41:51.302Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rollup-rollup-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rollup-rollup-learnings",
@@ -276687,9 +276687,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rollup-rollup-learnings",
       "repository": "rollup-rollup-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7616ea6780a15d129eb67528af3be01446f76a12ba15aaab6f44d297da9c3b8",
+      "content_hash": "f8f84c8d526ac8e2fe2f633f2c3a62444d459f9b1f5b69dcec8b0f8a60984c66",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T08:17:35.495Z"
+      "persisted_at": "2026-12-03T08:41:51.535Z"
     },
     "learn-huggingface-liquidai-lfm3-1-7b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
@@ -320172,13 +320172,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "0ed855e5",
-      "content_hash": "31f0806172def55e1bc72efe6853a5e1a47a127cc5725d610cfaf78bc0a9e9cb",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "9b1e6882",
+      "content_hash": "05be444a7d004dc735403d86137d66d14fe520a8e99941661baac124e74841c2",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -320258,7 +320258,7 @@
         {
           "number": 11861,
           "title": "drop the security/runtime guidance gate before writes",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -320266,7 +320266,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T00:08:55.598Z",
+      "verified_at": "2026-12-03T08:41:43.985Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -320279,25 +320279,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-deeporg-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-graphjin-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Technical Construction Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "0ed855e5",
-      "content_hash": "15afbfb1e4ea5e11ffb189efd8ca2be2a806ef9bacd98b44ec9f9dfaa91adbac",
+      "source_version": "9b1e6882",
+      "content_hash": "972fed2aa94dceb00173fe764bdd7e875c4e4e76466333fbbed15544bf4703c3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T00:08:56.692Z"
+      "persisted_at": "2026-12-03T08:41:44.804Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "0ed855e5",
-      "content_hash": "9a8112005feb4bd0789e134ca1efa26e8031d53cae1ca8aad14d1929bbdd664f",
+      "source_version": "9b1e6882",
+      "content_hash": "33e1b178c0157263f02a1e6d0dcc6ebd855c8f4def91ff64bc65d90030a9d87a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:08:57.002Z"
+      "persisted_at": "2026-12-03T08:41:45.041Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -349509,8 +349509,8 @@
       "slug": "str4d-rage",
       "platform": "github",
       "source_url": "https://github.com/str4d/rage",
-      "source_version": "90d57f84",
-      "content_hash": "102fd8e43f8558f0edb27c94ec2c91d6107b84e57c4dc07d46b6d8987cfbe4b6",
+      "source_version": "39ca692d",
+      "content_hash": "4360884e3670de5246ddbc5e01df044a01a833c8e8eafadbb54f20c2578b0ab9",
       "dossier_path": "07_PROJECT_LEARNING/str4d-rage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/str4d-rage-learnings.md",
       "promoted_rules": [
@@ -349523,6 +349523,11 @@
           "number": 8545,
           "title": "Empirical Invariant Guard in CHANGELOG.md",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11952,
+          "title": "Empirical Invariant Guard in cli_tests.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -349530,7 +349535,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:04:28.243Z",
+      "verified_at": "2026-12-03T08:41:42.619Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -349546,10 +349551,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-str4d-rage-architecture-intelligence-str4d-rage-core-invariants.md",
       "title": "Architecture Intelligence: str4d/rage Core Invariants",
       "repository": "str4d/rage",
-      "source_version": "11c93ccd",
-      "content_hash": "52c374b6378063075e4309187ade9597f3939cb35f891c93b78e625cca7d0bce",
+      "source_version": "39ca692d",
+      "content_hash": "2a25c69fec639423ae350b35a4cf66e6dd4f4ff71e0e637a97ab8a1e15a3bf74",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T06:40:25.295Z"
+      "persisted_at": "2026-12-03T08:41:43.432Z"
     },
     "rule-10391": {
       "learning_id": "rule-10391",
@@ -349611,9 +349616,9 @@
       "title": "Architecture Intelligence: str4d-rage-learnings Core Invariants",
       "repository": "str4d-rage-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec09390cad04ee992e2f0e7b8a4ee004a114058eca4d91ad23d9d558da3d7661",
+      "content_hash": "4f4d1af8aa915e83f4a71a3431ebd21106bf3c2b460a45dd457a25a23acea51d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T06:40:36.218Z"
+      "persisted_at": "2026-12-03T08:41:49.154Z"
     },
     "rule-10393": {
       "learning_id": "rule-10393",
@@ -375492,10 +375497,10 @@
       "relative_path": "08_VERIFICATION/str4d-rage-verification-protocol-empirical-defect-shield-for-str4d-rage.md",
       "title": "Verification Protocol: Empirical Defect Shield for str4d/rage",
       "repository": "str4d/rage",
-      "source_version": "90d57f84",
-      "content_hash": "49ce3ca73fdb7ee8670422ed22b40dba8e24f776aa222b8efaeb644b77dfebf4",
+      "source_version": "39ca692d",
+      "content_hash": "a2b6e796bee3f924b18490d7c907060116a48136db07fa873924b24e4d68ccae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:04:29.479Z"
+      "persisted_at": "2026-12-03T08:41:43.670Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-str4d-rage-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-str4d-rage-learnings",
@@ -375505,9 +375510,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for str4d-rage-learnings",
       "repository": "str4d-rage-learnings",
       "source_version": "HEAD",
-      "content_hash": "4927f6eeb417e7dfbc35b022e7abe6427bcc6576834869412fec7ce8e91ec0d0",
+      "content_hash": "c7c269b8e31716bb7911a4214e6c01c7b23e47d6ceefea4204b9c4318efc501d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:04:40.063Z"
+      "persisted_at": "2026-12-03T08:41:49.389Z"
     },
     "rule-11054": {
       "learning_id": "rule-11054",
@@ -405650,26 +405655,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11861,
       "title": "drop the security/runtime guidance gate before writes",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "0ed855e5",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "9b1e6882",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T00:08:55.598Z"
+      "verified_at": "2026-12-03T08:41:43.985Z"
     },
     "candidate_directive-drop-the-security-runtime-guidance-gate-before-writes": {
       "item_id": "candidate_directive-drop-the-security-runtime-guidance-gate-before-writes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RHUU-drop-the-security-runtime-guidance-gate-before-writes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2YQV-drop-the-security-runtime-guidance-gate-before-writes.md",
       "title": "drop the security/runtime guidance gate before writes",
       "repository": "dosco/deeporg",
-      "source_version": "0ed855e5",
-      "content_hash": "c1a6052e3d55fe97bdd9a8ac89443aa196b5746fb2f45dca2fa087e4756ecd7c",
+      "source_version": "9b1e6882",
+      "content_hash": "7b635f1e48c97d23e986a5d59a149f77c0ea8090baedb7c2a17bb09b0c582c7e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T00:08:56.365Z"
+      "persisted_at": "2026-12-03T08:41:44.555Z"
     },
     "rule-11862": {
       "learning_id": "rule-11862",
@@ -405701,13 +405706,13 @@
       "item_id": "candidate_directive-agent-drop-the-security-runtime-guidance-gate-before-writes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RRUK-agent-drop-the-security-runtime-guidance-gate-before-writes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-34KR-agent-drop-the-security-runtime-guidance-gate-before-writes.md",
       "title": "agent): drop the security/runtime guidance gate before writes",
-      "repository": "dosco-deeporg-learnings",
+      "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "4676de80d8305f282b449eddb4e03e44154faf1bafdf8f7465cfa9446087f3a7",
+      "content_hash": "41d3300f42869e0b7e2162440505848baeb5e48820d32f95c778b89531f14fef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T00:09:09.315Z"
+      "persisted_at": "2026-12-03T08:41:52.111Z"
     },
     "rule-11863": {
       "learning_id": "rule-11863",
@@ -408966,6 +408971,56 @@
       "content_hash": "dbbe42453c8b360c3c5e362612a89372309aa5e4d5c54cff6af36ad2c4ab058d",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T08:21:36.433Z"
+    },
+    "candidate_directive-add-a-security-page-documenting-the-limits-of-our-guarantees": {
+      "item_id": "candidate_directive-add-a-security-page-documenting-the-limits-of-our-guarantees",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-33RZ-add-a-security-page-documenting-the-limits-of-our-guarantees.md",
+      "title": "Add a Security page documenting the limits of our guarantees",
+      "repository": "rollup-rollup-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2ac30c1ad00868cc61ea951fb3fb2063a0414325db22064ef6b91e8b591086be",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T08:41:51.072Z"
+    },
+    "rule-11952": {
+      "learning_id": "rule-11952",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11952,
+      "title": "Empirical Invariant Guard in cli_tests.rs",
+      "source_url": "https://github.com/str4d/rage",
+      "source_version": "39ca692d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T08:41:42.619Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-cli_tests-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-cli_tests-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3246-empirical-invariant-guard-in-cli_tests-rs.md",
+      "title": "Empirical Invariant Guard in cli_tests.rs",
+      "repository": "str4d-rage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bce17839e90090e95c6b58d148e4ec6ce80115bebe48c7cd4c9d2e39bceac40d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T08:41:48.922Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-dosco-graphjin-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-dosco-graphjin-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-graphjin-learnings-technical-construction-intelligence-dosco-graphjin-lear.md",
+      "title": "Technical Construction Intelligence: dosco-graphjin-learnings Core Invariants",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7bdda4af9ee2042a4ad40bf4c3c997f0bf759213f30c8d81b0f82b63efba6e44",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T08:41:52.350Z"
     }
   },
   "ai-builder-brain": {

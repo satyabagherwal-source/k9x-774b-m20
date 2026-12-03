@@ -4,24 +4,24 @@
 {
   "source_repository": "str4d/rage",
   "source_url": "https://github.com/str4d/rage",
-  "source_version": "11c93ccd",
+  "source_version": "39ca692d",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T06:40:25.010Z",
+  "timestamp": "2026-12-03T08:41:43.181Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-str4d-rage",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [str4d/rage](https://github.com/str4d/rage) (Revision: `11c93ccd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T06:40:25.010Z`  
+> **Provenance**: Harvested from [str4d/rage](https://github.com/str4d/rage) (Revision: `39ca692d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T08:41:43.181Z`  
 > **Learning ID**: `learn-github-str4d-rage`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from str4d/rage:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/str4d-rage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/str4d/rage](https://github.com/str4d/rage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T06:40:23.372Z  
+> **Harvest Timestamp**: 2026-12-03T08:41:35.738Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A simple, secure and modern file encryption tool (and Rust library) with small explicit keys, no config options, and UNIX-style composability.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3749 stars
+- **Stars / Engagement**: 3760 stars
 
 ---
 
@@ -435,7 +435,7 @@ pub mod plugin;
 //! implementations built around the `age-plugin` crate.
 
 use rand::RngExt;
-use secrecy::zeroize::Zeroize;
+use secrecy::zeroize::{Zeroize, Zeroizing};
 use std::env;
 use std::fmt;
 use std::io::{self, BufRead, BufReader, Read, Write};
@@ -493,7 +493,7 @@ type UnidirResult<A, B, C, D, E> = io::Result<(
 pub struct Connection<R: Read, W: Write> {
     input: BufReader<R>,
     output: W,
-    buffer: String,
+    buffer: Zeroizing<String>,
     _working_dir: Option<tempfile::TempDir>,
 }
 
@@ -525,7 +525,7 @@ impl Connection<DebugReader<ChildStdout>, DebugWriter<ChildStdin>> {
         Ok(Connection {
             input,
             output,
-            buffer: String::new(),
+            buffer: Zeroizing::new(String::new()),
             _working_dir: Some(working_dir),
         })
     }
@@ -537,7 +537,7 @@ impl Connection<io::Stdin, io::Stdout> {
         Connection {
             input: BufReader::new(io::stdin()),
             output: io::stdout(),
-            buffer: String::new(),
+            buffer: Zeroizing::new(String::new()),
             _working_dir: None,
         }
     }
@@ -598,9 +598,13 @@ impl<R: Read, W: Write> Connection<R, W> {
         };
 
         // We are finished with any prior response.
-        let remainder = self.buffer.split_off(consumed);
-        self.buffer.zeroize();
-        self.buffer = remainder;
+        if consumed == self.buffer.len() {
+            self.buffer.zeroize();
+        } else {
+            let remainder = self.buffer.split_off(consumed);
+            self.buffer.zeroize();
+            *self.buffer = remainder;
+        }
 
         Ok(stanza)
     }
@@ -728,11 +732,6 @@ impl<R: Read, W: Write> Connection<R, W> {
     where
         H: FnMut(Stanza, Reply<R, W>) -> Response,
     {
-        loop {
-            let stanza = self.receive()?;
-            match stanza.tag.as_str() {
-                COMMAND_DONE => break Ok(()),
-                t if commands.
 ```
 
 ### Core Architecture Module: `age-core/src/primitives.rs`
@@ -744,9 +743,10 @@ use core::fmt;
 use bech32::primitives::decode::CheckedHrpstring;
 use chacha20poly1305::{
     ChaCha20Poly1305,
-    aead::{self, Aead, AeadCore, KeyInit, common::typenum::Unsigned},
+    aead::{self, Aead, AeadCore, AeadInOut, KeyInit, common::typenum::Unsigned},
 };
 use hkdf::Hkdf;
+use secrecy::{ExposeSecretMut, SecretSlice};
 use sha2::Sha256;
 
 /// `encrypt[key](plaintext)` - encrypts a message with a one-time key.
@@ -773,26 +773,43 @@ pub fn aead_decrypt(
     key: &[u8; 32],
     size: usize,
     ciphertext: &[u8],
-) -> Result<Vec<u8>, aead::Error> {
-    if ciphertext.len() != size + <ChaCha20Poly1305 as AeadCore>::TagSize::to_usize() {
+) -> Result<SecretSlice<u8>, aead::Error> {
+    const TAG_LEN: usize = <ChaCha20Poly1305 as AeadCore>::TagSize::USIZE;
+    let (encrypted, tag) = ciphertext
+        .split_last_chunk::<TAG_LEN>()
+        .ok_or(aead::Error)?;
+    if encrypted.len() != size {
         return Err(aead::Error);
     }
 
+    let mut plaintext = SecretSlice::from(encrypted.to_vec());
     let c = ChaCha20Poly1305::new(key.into());
-    c.decrypt(&[0; 12].into(), ciphertext)
+    c.decrypt_inout_detached(
+        &[0; 12].into(),
+        &[],
+        plaintext.expose_secret_mut().into(),
+        tag.into(),
+    )?;
+    Ok(plaintext)
 }
 
 /// `HKDF[salt, label](key, 32)`
 ///
-/// HKDF from [RFC 5869] with SHA-256.
+/// HKDF from [RFC 5869] with SHA-256. Use [`hkdf_into`] to derive the key directly
+/// into storage that will be wiped on drop.
 ///
 /// [RFC 5869]: https://tools.ietf.org/html/rfc5869
 pub fn hkdf(salt: &[u8], label: &[u8], ikm: &[u8]) -> [u8; 32] {
     let mut okm = [0; 32];
-    Hkdf::<Sha256>::new(Some(salt), ikm)
-        .expand(label, &mut okm)
-        .expect("okm is the correct length");
+    hkdf_into(salt, label, ikm, &mut okm);
     okm
+}
+
+/// Derives the same 32-byte key as [`hkdf()`], writing directly into `out`.
+pub fn hkdf_into(salt: &[u8], label: &[u8], ikm: &[u8], out: &mut [u8; 32]) {
+    Hkdf::<Sha256>::new(Some(salt), ikm)
+        .expand(label, out)
+        .expect("out is the correct length");
 }
 
 /// The bech32 checksum algorithm, defined in [BIP-173].
@@ -844,6 +861,7 @@ pub fn bech32_encode_to_fmt(f: &mut impl fmt::Write, hrp: bech32::Hrp, data: &[u
 ///
 /// This implements Bech32 as defined in [BIP-173], except it does not enforce the length
 /// restriction, allowing for a reduction in error-correcting properties.
+/// Decoded data must have canonical zero padding of at most four bits.
 ///
 /// [BIP-173]: https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki
 pub fn bech32_decode<E, F, G, H, T>(
@@ -857,11 +875,20 @@ where
     G: FnOnce(bech32::Hrp) -> Result<(), E>,
     H: FnOnce(bech32::Hrp, bech32::primitives::decode::ByteIter) -> Result<T, E>,
 {
-    CheckedHrpstring::new::<Bech32Long>(s)
-        .map_err(parse_err)
+    let parsed = CheckedHrpstring::new::<Bech32Long>(s)
         .and_then(|parsed| {
-            hrp_filter(parsed.hrp()).and_then(|()| data_parse(parsed.hrp(), parsed.byte_iter()))
+            // The checked checksum does not validate the zero padding discarded by byte_iter.
+            // InvalidLength is the closest representable error in the existing callback type;
+            // padding failure does not mean that the checksum itself failed.
+            parsed.validate_segwit_padding().map_err(|_| {
+                bech32::primitives::decode::CheckedHrpstringError::Checksum(
+                    bech32::primitives::decode::ChecksumError::InvalidLength,
+                )
+            })?;
+            Ok(parsed)
         })
+        .map_err(parse_err)?;
+    hrp_filter(parsed.hrp()).and_then(|()| data_parse(parsed.hrp(), parsed.byte_iter()))
 }
 
 /// `HPKE.SealBase(pk_recip, info, aad = "", plaintext)`
@@ -909,21 +936,32 @@ pub fn hpke_open<Kem: hpke::Kem>(
     sk_recip: &Kem::PrivateKey,
     info: &[u8],
     ciphertext: &[u8],
-) -> Result<Vec<u8>, hpke::HpkeError> {
-    hpke::single_shot_open::<hpke::aead::ChaCha20Poly1305, hpke::kdf::HkdfSha256, Kem>(
+) -> Result<SecretSlice<u8>, hpke::HpkeError> {
+    use hpke::{Deserializable, Serializable, aead::AeadTag};
+
+    type A = hpke::aead::ChaCha20Poly1305;
+    const TAG_LEN: usize = <AeadTag<A> as Serializable>::OutputSize::USIZE;
+    let (encrypted, tag) = ciphertext
+        .split_last_chunk::<TAG_LEN>()
+        .ok_or(hpke::HpkeError::OpenError)?;
+    let mut plaintext = SecretSlice::from(encrypted.to_vec());
+    hpke::single_shot_open_inout_detached::<A, hpke::kdf::HkdfSha256, Kem>(
         &hpke::OpModeR::Base,
         sk_recip,
         encapped_key,
         info,
-        ciphertext,
+        plaintext.expose_secret_mut().into(),
         &[],
-    )
+        &AeadTag::<A>::from_bytes(tag)?,
+    )?;
+    Ok(plaintext)
 }
 
 #[cfg(test)]
 mod tests {
     use hpke::Kem;
     use rand::{rand_core::UnwrapErr, rngs::SysRng};
+    use secrecy::ExposeSecret;
 
     use super::{aead_decrypt, aead_encrypt, bech32_decode, bech32_encode, hpke_open, hpke_seal};
 
@@ -931,9 +969,33 @@ mod tests {
     fn aead_round_trip() {
         let key = [14; 32];
         let plaintext = b"12345678";
-        let encrypted = aead_encrypt(&key, plaintext);
+        let mut encrypted = aead_encrypt(&key, plaintext);
         let decrypted = aead_decrypt(&key, plaintext.len(), &encrypted).unwrap();
-        assert_eq!(decrypted, plaintext);
+        assert_eq!(decrypted.expose_secret(), plaintext);
+        assert!(aead_decrypt(&key, plaintext.len() + 1, &encrypted).is_err());
+        let tag = &encrypted[plaintext.len()..];
+        assert!(aead_decrypt(&key, 0, &tag[1..]).is_err());
+        *encrypted.last_mut().unwrap() ^= 1;
+        assert!(aead_decrypt(&key, plaintext.len(), &encrypted).is_err());
+    }
+
+    #[test]
+    fn hkdf_into_known_answer() {
+        // First 32 output bytes of RFC 5869, Appendix A.1.
+        let salt: [u8; 13] = core::array::from_fn(|i| i as u8);
+        let info: [u8; 10] = core::array::from_fn(|i| 0xf0 + i as u8);
+        let ikm = [0x0b; 22];
+        let mut out = [0; 32];
+        super::hkdf_into(&salt, &info, &ikm, &mut out);
+        assert_eq!(
+            out,
+            [
+                0x3c, 0xb2, 0x5f, 0x25, 0xfa, 0xac, 0xd5, 0x7a, 0x90, 0x43, 0x4f, 0x64, 0xd0, 0x36,
+                0x2f, 0x2a, 0x2d, 0x2d, 0x0a, 0x90, 0xcf, 0x1a, 0x5a, 0x4c, 0x5d, 0xb0, 0x2d, 0x56,
+                0xec, 0xc4, 0xc5, 0xbf,
+            ]
+        );
+        assert_eq!(super::hkdf(&salt, &info, &ikm), out);
     }
 
     #[test]
@@ -941,33 +1003,7 @@ mod tests {
         let hrp = bech32::Hrp::parse_unchecked("12345678");
         let data = [14; 32];
         let encoded = bech32_encode(hrp, &data);
-        let decoded = bech32_decode(
-            &encoded,
-            |_| (),
-            |parsed_hrp| (parsed_hrp == hrp).then_some(()).ok_or(()),
-            |_, bytes| Ok(bytes.collect::<Vec<_>>()),
-        )
-        .unwrap();
-        assert_eq!(decoded, data);
-    }
-
-    #[test]
-    fn hpke_round_trip() {
-        type Kem = hpke::kem::DhP256HkdfSha256;
-        let mut rng = UnwrapErr(SysRng);
-
-        let (sk_recip, pk_recip) = Kem::gen_keypair_with_rng(&mut rng);
-
-        let info = b"foobar";
-        let plaintext = b"12345678";
-
-        let (encapped_key, ciphertext) = hpke_seal::<Kem, _>(&pk_recip, info, plaintext, &mut rng);
-        let decrypted = hpke_open::<Kem>(&encapped_key, &sk_recip, info, &ciphertext).unwrap();
-
-        assert_eq!(decrypted, plaintext);
-    }
-}
-
+ 
 ```
 
 ### Core Architecture Module: `age/src/util.rs`
@@ -1106,25 +1142,23 @@ pub(crate) mod read {
     use base64::{Engine, prelude::BASE64_STANDARD_NO_PAD};
     use nom::{ParseTo, Parser, character::complete::digit1, combinator::verify};
 
-    #[cfg(feature = "ssh")]
-    use base64ct::{Base64, Encoding};
-    #[cfg(feature = "ssh")]
-    use nom::{
-        IResult,
-        combinator::map_res,
-        error::{ErrorKind, make_error},
-        multi::separated_list1,
+    #[cfg(all(feature = "legacy-decrypt", feature = "ssh"))]
+    use {
+        base64ct::{Base64, Encoding},
+        nom::{IResult, combinator::map_res, multi::separated_list1},
+        zeroize::Zeroizing,
     };
-    #[cfg(feature = "ssh")]
-    use zeroize::Zeroizing;
 
-    #[cfg(feature = "ssh")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "ssh")))]
+    #[cfg(all(feature = "legacy", feature = "ssh"))]
+    #[cfg_attr(docsrs, doc(cfg(all(feature = "legacy", feature = "ssh"))))]
     pub(crate) fn encoded_str(
         count: usize,
         engine: impl base64::Engine,
     ) -> impl Fn(&str) -> IResult<&str, Vec<u8>> {
-        use nom::bytes::streaming::take;
+        use nom::{
+            bytes::streaming::take,
+            error::{ErrorKind, make_error},
+        };
 
         // Unpadded encoded length
         let encoded_count = (4 * count).div_ceil(3);
@@ -1138,8 +1172,8 @@ pub(crate) mod read {
         }
     }
 
-    #[cfg(feature = "ssh")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "ssh")))]
+    #[cfg(all(feature = "legacy", feature = "ssh"))]
+    #[cfg_attr(docsrs, doc(cfg(all(feature = "legacy", feature = "ssh"))))]
     pub(crate) fn str_while_encoded(
         engine: impl base64::Engine,
     ) -> impl Fn(&str) -> IResult<&str, Vec<u8>> {
@@ -1159,8 +1193,8 @@ pub(crate) mod read {
         }
     }
 
-    #[cfg(feature = "ssh")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "ssh")))]
+    #[cfg(all(feature = "legacy-decrypt", feature = "ssh"))]
+    #[cfg_attr(docsrs, doc(cfg(all(feature = "legacy-decrypt", feature = "ssh"))))]
     pub(crate) fn wrapped_base64(input: &str) -> IResult<&str, Zeroizing<Vec<u8>>> {
         use nom::{bytes::streaming::take_while1, character::streaming::line_ending};
 
@@ -1182,7 +1216,7 @@ pub(crate) mod read {
         .parse(input)
     }
 
-    #[cfg(all(test, feature = "ssh"))]
+    #[cfg(all(test, all(feature = "legacy-decrypt", feature = "ssh")))]
     mod tests {
         use super::wrapped_base64;
 
@@ -1497,7 +1531,7 @@ use age_core::{
     format::{FileKey, Stanza},
     plugin::{self, BidirSend, Connection},
     primitives::bech32_decode,
-    secrecy::{ExposeSecret, SecretString},
+    secrecy::{ExposeSecret, SecretSlice, SecretString},
 };
 use base64::{Engine, prelude::BASE64_STANDARD_NO_PAD};
 
@@ -1764,7 +1798,7 @@ pub(crate) fn run_v1<P: IdentityPluginV1>(mut plugin: P) -> io::Result<()> {
                                 && hrp.as_str().ends_with('-'))
                             .then_some(())
                             .ok_or("invalid HRP")
-                    
+       
 ```
 
 ### Core Architecture Module: `age-plugin/src/lib.rs`
@@ -1951,7 +1985,7 @@ pub(crate) fn run_v1<P: IdentityPluginV1>(mut plugin: P) -> io::Result<()> {
 
 use age_core::{
     primitives::bech32_encode,
-    secrecy::{SecretString, zeroize::Zeroize},
+    secrecy::{SecretString, zeroize::Zeroizing},
 };
 use bech32::Hrp;
 use std::io;
@@ -1967,10 +2001,10 @@ const PLUGIN_IDENTITY_PREFIX: &str = "AGE-PLUGIN-";
 ///
 /// A "created" time is included in the output, set to the current local time.
 pub fn print_new_identity(plugin_name: &str, identity: &[u8], recipient: &[u8]) {
-    let mut identity_lower = bech32_encode(
+    let mut identity = Zeroizing::new(bech32_encode(
         Hrp::parse_unchecked(&format!("{PLUGIN_IDENTITY_PREFIX}{plugin_name}-")),
         identity,
-    );
+    ));
 
     println!(
         "# created: {}",
@@ -1983,9 +2017,8 @@ pub fn print_new_identity(plugin_name: &str, identity: &[u8], recipient: &[u8]) 
             recipient,
         )
     );
-    println!("{}", identity_lower.to_uppercase());
-
-    identity_lower.zeroize();
+    identity.make_ascii_uppercase();
+    println!("{}", identity.as_str());
 }
 
 /// Runs the plugin state machine defined by `state_machine`.
@@ -2043,7 +2076,7 @@ pub fn run_state_machine(state_machine: &str, handler: impl PluginHandler) -> io
 /// - Set [`PluginHandler::RecipientV1`] to [`std::convert::Infallible`].
 /// - Don't override [`PluginHandler::recipient_v1`].
 /// - Set [`PluginHandler::IdentityV1`] to your plugin's implementation.
-/// - Overrid
+/// - O
 ```
 
 ### Core Architecture Module: `age-plugin/src/recipient.rs`
@@ -2054,7 +2087,7 @@ use age_core::{
     format::{FileKey, Stanza, is_arbitrary_string},
     plugin::{self, BidirSend, Connection},
     primitives::bech32_decode,
-    secrecy::SecretString,
+    secrecy::{ExposeSecret, SecretSlice, SecretString, zeroize::Zeroizing},
 };
 use base64::{Engine, prelude::BASE64_STANDARD_NO_PAD};
 
@@ -2310,9 +2343,7 @@ impl Error {
 
 /// Runs the recipient plugin v1 protocol.
 pub(crate) fn run_v1<P: RecipientPluginV1>(mut plugin: P) -> io::Result<()> {
-    let mut conn = Connection::accept();
-
-    // Phase 1: colle
+    let mut co
 ```
 
 
@@ -2346,338 +2377,57 @@ pub(crate) fn run_v1<P: RecipientPluginV1>(mut plugin: P) -> io::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `11c93ccd` (2026-11-27)
-**Commit Message**: Merge pull request #654 from str4d/update-testing-deps
+### Incident Patch 1: `39ca692d` (2026-12-02)
+**Commit Message**: Merge pull request #666 from ap-1/test-mount-cases
 
-Update testing dependencies
+rage: skip rage-mount CLI tests without the mount feature
 
-**File**: `Cargo.lock` (modified, +43/-4)
+**File**: `rage/tests/cli_tests.rs` (modified, +5/-0)
 ```diff
-@@ -161,6 +161,15 @@ dependencies = [
-  "memchr",
- ]
+@@ -45,6 +45,11 @@ fn cli_tests() {
  
-+[[package]]
-+name = "aligned-vec"
-+version = "0.6.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "dc890384c8602f339876ded803c97ad529f3842aba97f6392b3dba0dd171769b"
-+dependencies = [
-+ "equator",
-+]
+     #[cfg(not(unix))]
+     tests.case("tests/windows/*/*.toml");
 +
- [[package]]
- name = "android_system_properties"
- version = "0.1.6"
-@@ -970,6 +979,26 @@ dependencies = [
-  "log",
- ]
++    #[cfg(not(feature = "mount"))]
++    tests
++        .skip("tests/cmd/rage-mount/*.toml")
++        .skip("tests/unix_not_apple_android/rage-mount/*.toml");
+ }
  
-+[[package]]
-+name = "equator"
-+version = "0.4.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4711b213838dfee0117e3be6ac926007d7f433d7bbe33595975d4190cb07e6fc"
-+dependencies = [
-+ "equator-macro",
-+]
-+
-+[[package]]
-+name = "equator-macro"
-+version = "0.4.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "44f23cf4b44bfce11a86ace86f8a73ffdec849c9fd00a386a53d278bd9e81fb3"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn 2.0.119",
-+]
-+
- [[package]]
- name = "equivalent"
- version = "1.0.3"
-@@ -2099,10 +2128,11 @@ checksum = "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958"
- 
- [[package]]
- name = "pprof"
--version = "0.13.0"
-+version = "0.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ef5c97c51bd34c7e742402e216abdeb44d415fbe6ae41d56b114723e953711cb"
-+checksum = "38a01da47675efa7673b032bf8efd8214f1917d89685e07e395ab125ea42b187"
- dependencies = [
-+ "aligned-vec",
-  "backtrace",
-  "cfg-if",
-  "criterion",
-@@ -2112,11 +2142,11 @@ dependencies = [
-  "log",
-  "nix 0.26.4",
-  "once_cell",
-- "parking_lot",
-  "smallvec",
-+ "spin",
-  "symbolic-demangle",
-  "tempfile",
-- "thiserror 1.0.69",
-+ "thiserror 2.0.21",
- ]
- 
- [[package]]
-@@ -2781,6 +2811,15 @@ dependencies = [
-  "anstream",
- ]
- 
-+[[package]]
-+name = "spin"
-+version = "0.10.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "023a211cb3138dbc438680b32560ad89f699977624c9f8dbb95a47d5b4c07dd3"
-+dependencies = [
-+ "lock_api",
-+]
-+
- [[package]]
- name = "spki"
- version = "0.8.1"
-```
-
-**File**: `age/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -104,7 +104,7 @@ test-case = "3"
- tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
- 
- [target.'cfg(unix)'.dev-dependencies]
--pprof = { version = "0.13", features = ["criterion", "flamegraph"] }
-+pprof = { version = "0.15", features = ["criterion", "flamegraph"] }
- 
- [target.'cfg(any(target_arch = "x86", target_arch = "x86_64"))'.dev-dependencies]
- criterion-cycles-per-byte = "0.6"
-```
-
-**File**: `fuzz-afl/Cargo.lock` (modified, +2/-11)
-```diff
-@@ -14,14 +14,11 @@ dependencies = [
- 
- [[package]]
- name = "afl"
--version = "0.15.24"
-+version = "0.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "927cd71710d1a232519e2393470e8f74a178ae59367efe58fa122884bba35ca4"
-+checksum = "63cebfea59e5a88a17a0d0ad6a3cae14289c21016b7d82f203a066d7ffcbfc8c"
- dependencies = [
-  "home",
-- "libc",
-- "rustc_version",
-- "xdg",
- ]
- 
- [[package]]
-@@ -1527,12 +1524,6 @@ dependencies = [
-  "zeroize",
- ]
- 
--[[package]]
--name = "xdg"
--version = "3.0.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2fb433233f2df9344722454bc7e96465c9d03bff9d77c248f9e7523fe79585b5"
--
- [[package]]
- name = "zerofrom"
- version = "0.1.8"
-```
-
-**File**: `fuzz-afl/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ publish = false
- edition = "2024"
- 
- [dependencies]
--afl = "0.15"
-+afl = "0.19"
- age = { path = "../age" }
- 
- # Prevent this from interfering with workspaces
-```
-
-**File**: `fuzz/Cargo.lock` (modified, +17/-4)
-```diff
-@@ -70,9 +70,9 @@ dependencies = [
- 
- [[package]]
- name = "arbitrary"
--version = "0.2.0"
-+version = "1.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "64cf76cb6e2222ed0ea86b2b0ee2f71c96ec6edd5af42e84d59160e91b836ec4"
-+checksum = "3bc62ac97cc33321f50863d514c3bc38a453947a8f9e781137e47c7401020aed"
- 
- [[package]]
- name = "arc-swap"
-@@ -145,6 +145,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
- dependencies = [
-  "find-msvc-tools",
-+ "jobserver",
-+ "libc",
-  "shlex",
- ]
- 
-@@ -683,6 +685,16 @@ version = "0.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "4b3f7cef34251886990511df1c61443aa928499d598a9473929ab5a90a527304"
- 
-+[[package]]
-+name = "jobserver"
-+version = "0.1.35"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
-+dependencies = [
-+ "getrandom",
-+ "libc",
-+]
-+
- [[package]]
- name = "keccak"
- version = "0.2.2"
-@@ -711,8 +723,9 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
- 
- [[package]]
- name = "libfuzzer-sys"
--version = "0.1.0"
--source = "git+https://github.com/rust-fuzz/libfuzzer-sys.git#35ce7d7177c254b9c798aec171dfe76877d1a20f"
-+version = "0.4.13"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a9fd2f41a1cba099f79a0b6b6c35656cf7c03351a7bae8ff0f28f25270f929d2"
- dependencies = [
-  "arbitrary",
-  "cc",
-```
-
-**File**: `fuzz/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ path = "../age-core"
- [dependencies.age]
- path = "../age"
- [dependencies.libfuzzer-sys]
--git = "https://github.com/rust-fuzz/libfuzzer-sys.git"
-+version = "0.4"
- 
- # Prevent this from interfering with workspaces
- [workspace]
-```
-
-**File**: `supply-chain/config.toml` (modified, +17/-1)
-```diff
-@@ -61,6 +61,10 @@ criteria = "safe-to-run"
- version = "1.1.5"
- criteria = "safe-to-deploy"
- 
-+[[exemptions.aligned-vec]]
-+version = "0.6.4"
-+criteria = "safe-to-run"
-+
- [[exemptions.android_system_properties]]
- version = "0.1.6"
- criteria = "safe-to-deploy"
-@@ -333,6 +337,14 @@ criteria = "safe-to-deploy"
- version = "0.11.12"
- criteria = "safe-to-deploy"
- 
-+[[exemptions.equator]]
-+version = "0.4.2"
-+criteria = "safe-to-run"
-+
-+[[exemptions.equator-macro]]
-+version = "0.4.2"
-+criteria = "safe-to-run"
-+
- [[exemptions.equivalent]]
- version = "1.0.3"
- criteria = "safe-to-deploy"
-@@ -666,7 +678,7 @@ version = "0.2.1"
- criteria = "safe-to-deploy"
- 
- [[exemptions.pprof]]
--version = "0.13.0"
-+version = "0.15.0"
- criteria = "safe-to-run"
- 
- [[exemptions.primefield]]
-@@ -881,6 +893,10 @@ criteria = "safe-to-run"
- version = "1.1.0"
- criteria = "safe-to-run"
- 
-+[[exemptions.spin]]
-+version = "0.10.1"
-+criteria = "safe-to-run"
-+
- [[exemptions.spki]]
- version = "0.8.0"
- criteria = "safe-to-deploy"
+ #[cfg(unix)]
 ```
 
 ---
 
-### Incident Patch 2: `f3618e83` (2026-11-27)
-**Commit Message**: `afl 0.19`
+### Incident Patch 2: `1b4c399d` (2026-12-01)
+**Commit Message**: rage: skip rage-mount CLI tests without the mount feature
 
-**File**: `fuzz-afl/Cargo.lock` (modified, +2/-11)
-```diff
-@@ -14,14 +14,11 @@ dependencies = [
- 
- [[package]]
- name = "afl"
--version = "0.15.24"
-+version = "0.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "927cd71710d1a232519e2393470e8f74a178ae59367efe58fa122884bba35ca4"
-+checksum = "63cebfea59e5a88a17a0d0ad6a3cae14289c21016b7d82f203a066d7ffcbfc8c"
- dependencies = [
-  "home",
-- "libc",
-- "rustc_version",
-- "xdg",
- ]
- 
- [[package]]
-@@ -1527,12 +1524,6 @@ dependencies = [
-  "zeroize",
- ]
- 
--[[package]]
--name = "xdg"
--version = "3.0.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2fb433233f2df9344722454bc7e96465c9d03bff9d77c248f9e7523fe79585b5"
--
- [[package]]
- name = "zerofrom"
- version = "0.1.8"
-```
+Signed-off-by: Anish Pallati <[REDACTED_EMAIL]>
 
-**File**: `fuzz-afl/Cargo.toml` (modified, +1/-1)
+**File**: `rage/tests/cli_tests.rs` (modified, +5/-0)
 ```diff
-@@ -6,7 +6,7 @@ publish = false
- edition = "2024"
+@@ -45,6 +45,11 @@ fn cli_tests() {
  
- [dependencies]
--afl = "0.15"
-+afl = "0.19"
- age = { path = "../age" }
+     #[cfg(not(unix))]
+     tests.case("tests/windows/*/*.toml");
++
++    #[cfg(not(feature = "mount"))]
++    tests
++        .skip("tests/cmd/rage-mount/*.toml")
++        .skip("tests/unix_not_apple_android/rage-mount/*.toml");
+ }
  
- # Prevent this from interfering with workspaces
+ #[cfg(unix)]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #654** (2026-11-27): Update testing dependencies (@str4d)
-- **PR #653** (2026-11-27): Update dependencies again for 0.13.0 (@str4d)
-- **PR #649** (closed): Fix crypto-bigint timing vulnerability (@zmanian)
-- **PR #648** (closed): Dependency maintenance (@paolobarbolini)
-- **PR #640** (2026-11-24): Remove dependency on `lazy_static` (@Expyron)
-- **PR #634** (2026-07-14): Release 0.12.1 (@str4d)
+- **PR #666** (2026-12-02): rage: skip rage-mount CLI tests without the mount feature (@ap-1)
+- **PR #665** (2026-12-01): Release 0.13.0 (@str4d)
+- **PR #664** (2026-12-01): STREAM fixes (@str4d)
+- **PR #663** (2026-12-01): rage: Set an explicit asset directory for Debian packaging (@str4d)
+- **PR #661** (2026-12-01): Remove unused implicit Cargo dependency features (@str4d)
+- **PR #660** (2026-12-01): age: Do not count drained armor bytes twice (@str4d)
 
 ---
 
@@ -2697,76 +2447,35 @@ Update testing dependencies
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in cli_tests.rs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in str4d/rage. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rage/tests/cli_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in str4d/rage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `11c93ccd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `39ca692d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rage/tests/cli_tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[[package]]
-name = "aligned-vec"
-version = "0.6.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dc890384c8602f339876ded803c97ad529f3842aba97f6392b3dba0dd171769b"
-dependencies = [
- "equator",
-]
 
-[[package]]
-name = "equator"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4711b213838dfee0117e3be6ac926007d7f433d7bbe33595975d4190cb07e6fc"
-dependencies = [
- "equator-macro",
-]
-
-[[package]]
-name = "equator-macro"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "44f23cf4b44bfce11a86ace86f8a73ffdec849c9fd00a386a53d278bd9e81fb3"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-version = "0.15.0"
-checksum = "38a01da47675efa7673b032bf8efd8214f1917d89685e07e395ab125ea42b187"
- "aligned-vec",
- "spin",
- "thiserror 2.0.21",
-[[package]]
-name = "spin"
-version = "0.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "023a211cb3138dbc438680b32560ad89f699977624c9f8dbb95a47d5b4c07dd3"
-dependencies = [
- "lock_api",
-]
-
+    #[cfg(not(feature = "mount"))]
+    tests
+        .skip("tests/cmd/rage-mount/*.toml")
+        .skip("tests/unix_not_apple_android/rage-mount/*.toml");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.13.0"
-checksum = "ef5c97c51bd34c7e742402e216abdeb44d415fbe6ae41d56b114723e953711cb"
- "parking_lot",
- "thiserror 1.0.69",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `11c93ccd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `39ca692d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

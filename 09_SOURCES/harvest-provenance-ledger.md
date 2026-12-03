@@ -15636,3 +15636,6 @@ Every entry in this ledger must capture:
 | `learn-github-vitejs-vite` | `https://github.com/vitejs/vite` | `c126c33a` | Multi-dimensional audit evidence | 2026-12-03T08:06:34.191Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `985bbd9c` | Multi-dimensional audit evidence | 2026-12-03T08:21:27.808Z |
 | `learn-github-webpack-webpack` | `https://github.com/webpack/webpack` | `6d366464` | Multi-dimensional audit evidence | 2026-12-03T08:21:30.881Z |
+| `learn-github-rollup-rollup` | `https://github.com/rollup/rollup` | `db34bb08` | Multi-dimensional audit evidence | 2026-12-03T08:41:40.547Z |
+| `learn-github-str4d-rage` | `https://github.com/str4d/rage` | `39ca692d` | Multi-dimensional audit evidence | 2026-12-03T08:41:42.909Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `9b1e6882` | Multi-dimensional audit evidence | 2026-12-03T08:41:44.268Z |

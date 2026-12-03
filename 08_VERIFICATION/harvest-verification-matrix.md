@@ -15603,3 +15603,6 @@
 | `CYCLE-20261203-TQDM` | `2026-12-03T08:06:34.186Z` | `vitejs/vite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11949` | Yes (`b437c23f...`) |
 | `CYCLE-20261203-CVWB` | `2026-12-03T08:21:27.803Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11950` | Yes (`9a400764...`) |
 | `CYCLE-20261203-CY9N` | `2026-12-03T08:21:30.875Z` | `webpack/webpack` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11951` | Yes (`ac8d86d7...`) |
+| `CYCLE-20261203-2VNI` | `2026-12-03T08:41:40.542Z` | `rollup/rollup` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rollup-rollup-learnings.md` | Yes (`35bc54d9...`) |
+| `CYCLE-20261203-2XH4` | `2026-12-03T08:41:42.904Z` | `str4d/rage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11952` | Yes (`4360884e...`) |
+| `CYCLE-20261203-2YIV` | `2026-12-03T08:41:44.263Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11861` | Yes (`05be444a...`) |

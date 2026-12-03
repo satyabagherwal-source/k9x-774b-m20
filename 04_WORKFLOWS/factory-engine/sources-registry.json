@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T07:45:37.166Z",
+    "lastChecked": "2026-12-03T08:41:45.321Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T07:45:37.166Z"
+    "lastVerified": "2026-12-03T08:41:45.321Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T08:21:34.777Z",
-    "lastVerified": "2026-12-03T08:21:34.777Z",
+    "lastChecked": "2026-12-03T08:41:47.779Z",
+    "lastVerified": "2026-12-03T08:41:47.779Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1401,9 +1401,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-03T03:55:07.166Z",
+    "lastChecked": "2026-12-03T08:41:40.180Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-03T03:55:07.166Z"
+    "lastVerified": "2026-12-03T08:41:40.180Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2538,12 +2538,12 @@
     "lastVerified": "2026-12-03T05:44:46.049Z"
   },
   "ontos-ai-knowhere": {
-    "name": "Ontos-AI/knowhere",
+    "name": "knowhere",
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-02T12:31:04.713Z",
-    "lastVerified": "2026-12-02T12:31:04.713Z",
+    "lastChecked": "2026-12-03T08:41:42.714Z",
+    "lastVerified": "2026-12-03T08:41:42.714Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
@@ -2552,7 +2552,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8fccc9d3"
   },
   "ratatui-ratatui": {
     "name": "ratatui",
@@ -3490,14 +3491,14 @@
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T13:53:33.456Z",
-    "lastVerified": "2026-12-02T13:53:33.456Z",
+    "lastChecked": "2026-12-03T08:41:43.270Z",
+    "lastVerified": "2026-12-03T08:41:43.270Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "18faa4fe67ebcf35e38fd45d81a76ed5fc5005a7dd3a3c0f535fb708574ad3ce",
+    "contentHash": "05be444a7d004dc735403d86137d66d14fe520a8e99941661baac124e74841c2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7346,14 +7347,14 @@
     "officialUrl": "https://github.com/str4d/rage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T06:04:27.504Z",
-    "lastVerified": "2026-12-02T06:04:27.504Z",
+    "lastChecked": "2026-12-03T08:41:35.738Z",
+    "lastVerified": "2026-12-03T08:41:35.738Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-str4d-rage",
-    "contentHash": "102fd8e43f8558f0edb27c94ec2c91d6107b84e57c4dc07d46b6d8987cfbe4b6",
+    "contentHash": "4360884e3670de5246ddbc5e01df044a01a833c8e8eafadbb54f20c2578b0ab9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10908,5 +10909,29 @@
     "lastChecked": "2026-12-03T08:21:11.796Z",
     "revisionIdentifier": "9d379d58",
     "lastVerified": "2026-12-03T08:21:11.796Z"
+  },
+  "rollup-rollup": {
+    "name": "rollup/rollup",
+    "officialUrl": "https://github.com/rollup/rollup",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-03T08:41:38.127Z",
+    "lastVerified": "2026-12-03T08:41:38.127Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rollup-rollup",
+    "contentHash": "35bc54d90b9f79da6c87284ab764edef46ccc31cc4f8b3aa8aec8d380402f505",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zekunyan-ttgtagcollectionview": {
+    "name": "TTGTagCollectionView",
+    "officialUrl": "https://github.com/zekunyan/TTGTagCollectionView",
+    "lastChecked": "2026-12-03T08:41:35.109Z",
+    "revisionIdentifier": "cad737af",
+    "lastVerified": "2026-12-03T08:41:35.109Z"
   }
 }

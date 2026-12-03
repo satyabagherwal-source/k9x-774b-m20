@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T08:21:39.945Z",
+  "last_updated": "2026-12-03T08:41:52.111Z",
   "directives": [
     {
       "id": "CD-001",
@@ -97100,11 +97100,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-RHUU",
+      "id": "CD-2YQV",
       "directive_title": "drop the security/runtime guidance gate before writes",
       "source_repo": "dosco/deeporg",
-      "source_commit": "0ed855e5",
-      "staged_file": "11_INBOX/candidate-directives/CD-RHUU-drop-the-security-runtime-guidance-gate-before-writes.md",
+      "source_commit": "9b1e6882",
+      "staged_file": "11_INBOX/candidate-directives/CD-2YQV-drop-the-security-runtime-guidance-gate-before-writes.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-03",
@@ -97131,11 +97131,11 @@
       "staged_date": "2026-12-03"
     },
     {
-      "id": "CD-RRUK",
+      "id": "CD-34KR",
       "directive_title": "agent): drop the security/runtime guidance gate before writes",
-      "source_repo": "dosco-deeporg-learnings",
+      "source_repo": "dosco-graphjin-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RRUK-agent-drop-the-security-runtime-guidance-gate-before-writes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-34KR-agent-drop-the-security-runtime-guidance-gate-before-writes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -99514,6 +99514,55 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3D9619-search-deduplicate-nested-code-entities-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-33RZ",
+      "directive_title": "Add a Security page documenting the limits of our guarantees",
+      "source_repo": "rollup-rollup-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-33RZ-add-a-security-page-documenting-the-limits-of-our-guarantees.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3246",
+      "directive_title": "Empirical Invariant Guard in cli_tests.rs",
+      "source_repo": "str4d-rage-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3246-empirical-invariant-guard-in-cli_tests-rs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-6746D3",
+      "directive_title": "Empirical Invariant Guard in cli_tests.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "str4d-rage",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6746D3-empirical-invariant-guard-in-cli-tests-r.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-E4F78A",
+      "directive_title": "Add a Security page documenting the limits of our guarantees",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rollup-rollup",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E4F78A-add-a-security-page-documenting-the-limi.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-B1F772",
+      "directive_title": "agent): drop the security/runtime guidance gate before writes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-graphjin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B1F772-agent-drop-the-security-runtime-guidance.md",
       "staged_date": "2026-12-03"
     }
   ]
