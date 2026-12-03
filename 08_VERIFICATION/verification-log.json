@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-FYG0",
-    "timestamp": "2026-12-01T20:00:21.024Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "2ba6b70630b7f1bbbe3ba0de327db2be9528f656d68b071836073fc41821cef2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-RV36",
     "timestamp": "2026-12-01T20:09:36.546Z",
     "repository": "CompVis/stable-diffusion-v1-4",
@@ -7490,6 +7475,21 @@
     "repository": "lioensky/VCPToolBox",
     "learningId": "learn-github-lioensky-vcptoolbox",
     "contentHash": "caafdc169b76cca2400a0a564b0544e6feca52b709205272e3cfd1f557843552",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-Y83F",
+    "timestamp": "2026-12-03T10:30:01.851Z",
+    "repository": "cypress-io/cypress",
+    "learningId": "learn-github-cypress-io-cypress",
+    "contentHash": "ab81016bdf3bc3dca75c677b8d6070e495992d60b380dc710772487d79f67eb8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

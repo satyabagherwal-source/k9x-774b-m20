@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T10:19:56.731Z",
-    "lastVerified": "2026-12-03T10:19:56.731Z",
+    "lastChecked": "2026-12-03T10:30:05.958Z",
+    "lastVerified": "2026-12-03T10:30:05.958Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T09:40:50.881Z",
-    "lastVerified": "2026-12-03T09:40:50.881Z",
+    "lastChecked": "2026-12-03T10:30:05.948Z",
+    "lastVerified": "2026-12-03T10:30:05.948Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2106,8 +2106,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T05:25:08.187Z",
-    "lastVerified": "2026-12-03T05:25:08.187Z",
+    "lastChecked": "2026-12-03T10:30:01.039Z",
+    "lastVerified": "2026-12-03T10:30:01.039Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -3047,9 +3047,9 @@
   "vearch-vearch": {
     "name": "vearch",
     "officialUrl": "https://github.com/vearch/vearch",
-    "lastChecked": "2026-12-02T14:03:13.398Z",
+    "lastChecked": "2026-12-03T10:30:03.597Z",
     "revisionIdentifier": "bae78b18",
-    "lastVerified": "2026-12-02T14:03:13.398Z"
+    "lastVerified": "2026-12-03T10:30:03.597Z"
   },
   "gitoxidelabs-gitoxide": {
     "name": "GitoxideLabs/gitoxide",
@@ -4006,9 +4006,9 @@
   "go-eagle-eagle": {
     "name": "eagle",
     "officialUrl": "https://github.com/go-eagle/eagle",
-    "lastChecked": "2026-12-02T15:28:21.922Z",
+    "lastChecked": "2026-12-03T10:29:58.376Z",
     "revisionIdentifier": "b1301b09",
-    "lastVerified": "2026-12-02T15:28:21.922Z"
+    "lastVerified": "2026-12-03T10:29:58.376Z"
   },
   "erikgrinaker-toydb": {
     "name": "toydb",
@@ -7724,9 +7724,9 @@
   "imsnif-diskonaut": {
     "name": "diskonaut",
     "officialUrl": "https://github.com/imsnif/diskonaut",
-    "lastChecked": "2026-12-02T07:31:54.784Z",
+    "lastChecked": "2026-12-03T10:29:50.848Z",
     "revisionIdentifier": "65cd8290",
-    "lastVerified": "2026-12-02T07:31:54.784Z"
+    "lastVerified": "2026-12-03T10:29:50.848Z"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
     "name": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -11172,5 +11172,29 @@
     "lastChecked": "2026-12-03T10:19:36.936Z",
     "revisionIdentifier": "d5f852df",
     "lastVerified": "2026-12-03T10:19:36.936Z"
+  },
+  "cypress-io-cypress": {
+    "name": "cypress-io/cypress",
+    "officialUrl": "https://github.com/cypress-io/cypress",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-03T10:29:59.505Z",
+    "lastVerified": "2026-12-03T10:29:59.505Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-cypress-io-cypress",
+    "contentHash": "ab81016bdf3bc3dca75c677b8d6070e495992d60b380dc710772487d79f67eb8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "alyssaxuu-later": {
+    "name": "later",
+    "officialUrl": "https://github.com/alyssaxuu/later",
+    "lastChecked": "2026-12-03T10:29:55.894Z",
+    "revisionIdentifier": "26e79369",
+    "lastVerified": "2026-12-03T10:29:55.894Z"
   }
 }

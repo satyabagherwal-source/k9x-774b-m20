@@ -15663,3 +15663,4 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `08caf267` | Multi-dimensional audit evidence | 2026-12-03T10:19:49.288Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `834ab0d2` | Multi-dimensional audit evidence | 2026-12-03T10:19:52.858Z |
 | `learn-dom-k-879496b6` | `project://tailscale-tailscale` | `08caf267` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md` | 2026-12-03T10:20:38.793Z |
+| `learn-github-cypress-io-cypress` | `https://github.com/cypress-io/cypress` | `8a2b43e3` | Multi-dimensional audit evidence | 2026-12-03T10:30:01.855Z |

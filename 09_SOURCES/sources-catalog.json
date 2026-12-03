@@ -1923,10 +1923,10 @@
     "repository": "cypress-io/cypress",
     "platform": "github",
     "sourceUrl": "https://github.com/cypress-io/cypress",
-    "sourceVersion": "c4799792",
+    "sourceVersion": "8a2b43e3",
     "license": "MIT",
-    "contentHash": "2264c1b562b119daa2b5495ff1167a00e8b776681720dfd5dc3a35af44bea3b2",
-    "lastHarvestedAt": "2026-11-28T11:17:51.386Z",
+    "contentHash": "ab81016bdf3bc3dca75c677b8d6070e495992d60b380dc710772487d79f67eb8",
+    "lastHarvestedAt": "2026-12-03T10:30:01.855Z",
     "learningId": "learn-github-cypress-io-cypress"
   },
   "syntax-tree-unist": {

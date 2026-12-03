@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T10:20:40.043Z",
+  "last_updated": "2026-12-03T10:30:11.959Z",
   "total_records": 3225,
   "domains": {
     "A": {
@@ -9040,8 +9040,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "cb499da15f972e37b754f1618b94ef013aed43ebc3fb4e7085cc92c41038823d",
-      "created_at": "2026-12-03T04:54:21.710Z"
+      "content_hash": "dac38836acb47f9d284e1a3f62a36936aadece0fd339fbfda0888749d1bba619",
+      "created_at": "2026-12-03T10:30:11.959Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9958,8 +9958,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "5178231c5cbe74d650f7a7a08573bb426e0355136ffe717541ef21c20080e35f",
-      "created_at": "2026-12-03T08:06:42.416Z"
+      "content_hash": "a65c56ca50ea228cece0b7a42e209a783b6720c9af9047a6ea53bb0e3d0338aa",
+      "created_at": "2026-12-03T10:30:10.667Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -44379,8 +44379,8 @@
       "title": "Technical Construction Intelligence: cypress-io/cypress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cypress-io-cypress-technical-construction-intelligence-cypress-io-cypress-core-i.md",
       "repository": "cypress-io/cypress",
-      "content_hash": "d84721c3056aec411a5783a079c4ca631ae1a254696af6e77511231106ea4a67",
-      "created_at": "2026-11-25T00:43:32.011Z"
+      "content_hash": "b83115aed867885b54a26db367048449a7ffa14a9b5bdf153930d08c115ef6d9",
+      "created_at": "2026-12-03T10:30:02.394Z"
     },
     "domain_intelligence-technical-construction-intelligence-cypress-io-cypress-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cypress-io-cypress-learnings-core-invariants",
@@ -44388,8 +44388,8 @@
       "title": "Technical Construction Intelligence: cypress-io-cypress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cypress-io-cypress-learnings-technical-construction-intelligence-cypress-io-cypr.md",
       "repository": "cypress-io-cypress-learnings",
-      "content_hash": "0c6f7c71cfb4ccc6007ea2fdf2002b62b6b6b97b27f7ccf25fed77d8c2fd0f84",
-      "created_at": "2026-11-25T00:43:48.154Z"
+      "content_hash": "8757a835acb55aef248936c59bc67ec337ed005ee1b8ea28cdf02db2a65368f5",
+      "created_at": "2026-12-03T10:30:09.519Z"
     },
     "DOM-K-23B0EC10": {
       "record_id": "DOM-K-23B0EC10",

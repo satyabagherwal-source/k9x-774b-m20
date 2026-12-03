@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T00:43:47.821Z",
+  "timestamp": "2026-12-03T10:30:09.095Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cypress-io-cypress-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cypress-io-cypress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T00:43:47.821Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T10:30:09.095Z`  
 > **Learning ID**: `LEARN-EVO-cypress-io-cypress-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cypress-io-cypress-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source**: github ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
-> **Source Version**: `5a30d970`  
+> **Source Version**: `8a2b43e3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T00:43:30.468Z  
+> **Timestamp**: 2026-12-03T10:30:00.649Z  
 > **Learning ID**: `learn-github-cypress-io-cypress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T00:43:30.228Z  
+> **Harvest Timestamp**: 2026-12-03T10:29:59.505Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, easy and reliable testing for anything that runs in a browser.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 51039 stars
+- **Stars / Engagement**: 51064 stars
 
 ---
 
@@ -1009,11 +1009,11 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35537** (2026-11-24): **chore: fix eslint-plugin-regexp errors in driver specs**
-  *Symptoms*: - Closes N/A (no issue; this fixes `linux-lint` on develop)  ### Additional details  `linux-lint` has been failing on develop since #35514 turned on `eslint-plugin-regexp` across every workspace. Two driver specs changed on develop while that PR was open, in #35512 and #35532, so its CI never linted them. The develop pipeline for #35514 reports 9 `regexp/*` errors in `@packages/driver`, and every develop commit since then carries them.  - `packages/driver/cypress/e2e/e2e/encoding.cy.ts`: `/^[A-Za-z]+$/` becomes `/^[a-z]+$/i` (`regexp/use-ignore-case`). Both match the same strings. - `packages/driver/test/unit/patches/error-stack-parser.spec.ts`: this regex is a word-for-word copy of the one `patches/error-stack-parser+2.0.6.dev.patch` replaces, so the spec can compare against the parser's unpatched behavior. Rewriting it would make that comparison meaningless, so the three rules are turned off for that one line, with a reason, as the [`regexpConfig` guide](https://github.com/cypress-io/cypress/blob/develop/packages/eslint-config/AGENTS.md#regexpconfig) asks for intentional hits.  This also unblocks a real-world check of #35530. Its CDN-reuse path needs a develop commit that builds and uploads its binary before a rerun can reuse it.  ### Steps to test  - `yarn lint --scope @packages/driver` passes. That's the only workspace `linux-lint` failed on. - `yarn workspace @packages/driver test -- test/unit/patches/error-stack-parser.spec.ts` passes (4 of 4). - `yarn check-ts --scope 
+- **Issue #35637** (2026-12-03): **dependency: update engine.io to 6.6.12**
+  *Symptoms*: - Closes N/A  ### Additional details  Upgrades `engine.io` from `6.6.9` to `6.6.12`. This copy ships: `engine.io` is a runtime dependency of `@packages/socket`, and the same `6.6.12` entry now also serves the `socket.io` dependency of `@packages/socket` and `@packages/server`.  `@packages/socket` pins `engine.io` exactly, so I bumped the direct dependency to the first release that clears both advisories. `6.6.10`–`6.6.12` are patch releases with bug fixes only, and keep the same `ws@~8.21.0` and `engine.io-parser@~5.2.1` ranges, so the patched `engine.io-parser@5.2.3` is unchanged.  Snyk issues cleared:  - [SNYK-JS-ENGINEIO-20335255](https://security.snyk.io/vuln/SNYK-JS-ENGINEIO-20335255): Uncaught Exception (CVE-2026-102599), high - [SNYK-JS-ENGINEIO-23188826](https://security.snyk.io/vuln/SNYK-JS-ENGINEIO-23188826): Uncaught Exception (CVE-2026-137200), high  Checks run:  - `yarn check-lockfile`: passed - `yarn check-lockfile-drift`: passed - `yarn build`: passed - `yarn check-ts`: passed - `yarn lint --scope @packages/socket`: passed - `yarn health-check`: passed - `yarn workspace @packages/socket test`: passed - `yarn workspace @packages/server test-unit test/unit/socket.spec.ts`: passed - `yarn workspace @packages/server test-integration test/integration/websockets.spec.ts`: passed - `yarn workspace @packages/extension test`: passed  ### Steps to test  N/A  ### How has the user experience changed?  No change  ### PR Tasks  - [na] Is there an associated issue with mainta
 
-- **Issue #35536** (2026-11-24): **chore: fix type error in angular-21 default specPattern fixture config**
-  *Symptoms*: - Closes N/A — fixes a CI failure on `develop` introduced by #35531; no issue filed.  ### Additional details  The `npm-cypress-schematic` job fails 3 of its 16 tests on `develop`, all three on the angular-21 project:  - `ct.spec.ts` › angular-21 › should install ct files with option and no component specs - `ct.spec.ts` › angular-21 › should generate component alongside component spec - `e2e.spec.ts` › only e2e › should install e2e files by default  The Angular build stops with:  ``` TS2322: Type '{ devServer: ... } | {}' is not assignable to type 'ComponentConfigOptions<any> | undefined'.   Property 'devServer' is missing in type '{}'     cypress-default-spec-pattern.config.ts:8:2 ```  #35531 added `system-tests/projects/angular-21/cypress-default-spec-pattern.config.ts` for the "v21 with the default specPattern" system test. Its `baseConfig.component ?? {}` fallback widens the component config to a union with `{}`, which has no `devServer`. The system test never type-checks the file, so that PR passed. The schematic tests do: they copy angular-21 and run `ng e2e` / `ng run angular:ct`, and its `tsconfig.app.json` includes `**/*.ts` under `strict`, so the Angular compiler checks every `.ts` file in the project.  This replaces the fallback with a guard that narrows the type. The real `cypress.config.ts` always defines `component`, so the system test's config is unchanged.  A note for later: any new root-level `.ts` file in `angular-21` gets compiled by the schematic tests' st
+- **Issue #35635** (2026-12-03): **test: reject getCodecData on fluent-ffmpeg errors**
+  *Symptoms*: <!-- Thanks for contributing! PLEASE... - Before writing any code, confirm an open issue exists for this work and that you have commented on it to indicate your intent. See: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md#pull-requests - Read our contributing guidelines: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md  - Read our Code Review Checklist on coding standards and what needs to be done before a PR can be merged: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md#Code-Review-Checklist - Mark this PR as "Draft" if it is not ready for review. - Make sure you set the correct base branch based on what packages you're changing: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md#branches -->  - Closes N/A  ### Additional details  `getCodecData` in `system-tests/lib/video.ts` ran a fluent-ffmpeg command with no `'error'` listener. fluent-ffmpeg schedules `emitEnd(new Error('Output stream closed'))` 20ms after the output stream closes if the ffmpeg process hasn't exited yet (`fluent-ffmpeg/lib/processor.js`). With no listener, that `'error'` event throws an uncaught exception in the system-tests mocha process, and mocha pins it on whichever test happens to be running.  This was seen on `system-tests-electron` in #35476: `issue_8280_spec.js` failed with `Error: Output stream closed at Timeout._onTimeout (fluent-ffmpeg/lib/processor.js:491)` right after `video_compression_spec` (a `getCodecData` caller) ran
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1030,1118 +1030,588 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b176208c` (2026-11-21)
-**Commit Message**: chore: add a guide and script for measuring a regex before adding it (#35505)
+### Incident Patch 1: `277544cc` (2026-12-02)
+**Commit Message**: fix: compile Angular component specs that the app build tsconfig excludes (#35542)
 
-* chore: add a guide and script for measuring a regex before adding it
+* fix: keep Angular component specs in the generated tsconfig when the app build excludes them
 
-Lint rules catch the regex shapes a static checker knows, but they can't
-tell how large a regex's input gets or how hot its path is. The new guide,
-guides/writing-performant-regular-expressions.md, writes down the procedure
-used for the recent ReDoS fixes: name the input's source, size and call
-rate, run recheck, time the pattern against real input and against
-recheck's attack string at 1,000, 10,000 and 50,000 characters, prefer
-linear shapes, and pin the fix with a 50,000-character regression test.
-Its worked examples are the merged fixes in #35343, #35360, #35368, #35372
-and #35495, each measured with the new script.
+The tsconfig that @cypress/webpack-dev-server generates for Angular
+component testing extends the build's tsConfig (usually tsconfig.app.json)
+and sets its own `include`, but inherited the parent's `exclude`. Projects
+that keep specs next to their components add `src/**/*.cy.ts` to
+tsconfig.app.json's `exclude` so `ng build` and `ng extract-i18n` stop
+type-checking them, and that same exclude then filtered the specs out of
+the component test compilation. @ngtools/webpack failed with
+"<spec> is missing from the TypeScript compilation".
 
-`yarn check-regex` takes a pattern or a file:line, runs recheck, and
-prints a timing table. Each run happens in a worker that the main thread
-stops at a time cap, because a backtracking regex blocks its own thread
-and a same-thread timer would wait for it. `--attack-from` times a
-rewrite against the attack string of the pattern it replaces.
+The generated tsconfig now sets `exclude` to its own outDir, which is the
+default TypeScript applies when `exclude` is unset that `**` doesn't
+already skip (node_modules stays out either way).
 
-recheck stays out of the repo's dependencies, because it downloads a
-native 
+The angular-21 system-test project now excludes `src/**/*.cy.ts` from
+tsconfig.app.json, mirroring that setup.
 
-**File**: `AGENTS.md` (modified, +1/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8r5L4XRmvHhPj1CVeZQ
+
+* chore: tighten the generated Angular tsconfig 
+
+**File**: `cli/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -218,6 +218,7 @@ Orientation, not a registry — the directories under `packages/` and `npm/` are
- - **`.skip` requires a comment** — Must include `NOTE:`, `TODO:`, or `FIXME:` comment explaining why. In a workspace that spreads `vitestConfig`, a skip that has to stay also needs `eslint-disable-next-line vitest/no-disabled-tests` below that comment.
- - **Blank line before `return`** — Enforced via `padding-line-between-statements`.
- - **Sync FS calls** — Flagged with a warning (except `existsSync`); prefer async variants.
-+- **Regex performance** — Before adding or changing a regex, follow [Writing performant regular expressions](./guides/writing-performant-regular-expressions.md) and measure it with `yarn check-regex`.
- 
- ### Code Comments
- 
-```
-
-**File**: `CONTRIBUTING.md` (modified, +1/-0)
-```diff
-@@ -685,6 +685,7 @@ Below are guidelines to help during code review. If any of the following require
- 
- - [ ] The code works and performs its intended function with the correct logic.
- - [ ] Performance has been factored in (for example, the code cleans up after itself to not cause memory leaks).
-+- [ ] Every new or changed regex has been measured as described in [Writing performant regular expressions](./guides/writing-performant-regular-expressions.md), and the PR states where its input comes from and how large it gets.
- - [ ] The code guards against edge cases and invalid input and has tests to cover it.
- 
- #### Maintainability
-```
-
-**File**: `guides/README.md` (modified, +1/-0)
-```diff
-@@ -28,5 +28,6 @@ For general contributor information, check out [`CONTRIBUTING.md`](../CONTRIBUTI
- * [Testing other projects](./testing-other-projects.md)
- * [Testing strategy and style guide (draft)](./testing-strategy-and-styleguide.md)
- * [Writing cross-platform JavaScript](./writing-cross-platform-javascript.md)
-+* [Writing performant regular expressions](./writing-performant-regular-expressions.md)
- * [Writing the Cypress Changelog](./writing-the-cypress-changelog.md)
- * [Writing and Migrating To TypeScript](./typescript.md)
-```
-
-**File**: `guides/writing-performant-regular-expressions.md` (added, +111/-0)
-```diff
-@@ -0,0 +1,111 @@
-+# Writing performant regular expressions
-+
-+A regex that looks harmless on a 60-character stack line can stall the process on a 50,000-character one. JavaScript's regex engine backtracks, so a pattern with overlapping quantifiers can take quadratic or exponential time on input that *almost* matches. When that code runs in the server or the driver, a test run hangs. Lint rules catch some of these shapes, but they can't know how big the input really gets or how often the line runs.
-+
-+So before you add or change a regex, measure it. This guide walks through the steps, and [`scripts/check-regex.js`](../scripts/check-regex.js) runs the measuring part for you.
-+
-+- [1. Know your input](#1-know-your-input)
-+- [2. Run a static check](#2-run-a-static-check)
-+- [3. Time it](#3-time-it)
-+- [4. Prefer safe shapes](#4-prefer-safe-shapes)
-+- [5. Add a regression test](#5-add-a-regression-test)
-+- [Worked examples](#worked-examples)
-+
-+## 1. Know your input
-+
-+Write down three things before you look at the pattern. They belong in the PR description too, so a reviewer can follow your reasoning.
-+
-+- **Where the input comes from.** Is it untrusted traffic from the application under test (response bodies, headers, cookies), user test data (assertion values, fixtures, spec source), or trusted tool output (`ps`, `git`, a browser's stack trace)? Every one of these can get large, and only trusted tool output has a shape you can count on.
-+- **Its realistic maximum size.** Stack lines carry long paths and bundled URLs, `ps eww` lines in CI carry the whole environment and run to tens of KB, and stubbed bodies are as big as the user's fixture.
-+- **How often the code runs.** Once per run, once per command, once per stderr line or once per proxied request? A hot path makes a slow regex expensive even when it never blows up.
-+
-+## 2. Run a static check
-+
-+[`recheck`](https://makenowjust-labs.github.io/recheck/) analyses a pattern and reports `safe`, `vulnerable` or `unknown`, along with its complexity and a worst-case input (which `recheck` calls an attack string). It's a root devDependency, so a root `yarn` install is all you need. Pass the script the regex literal, in single quotes so the shell leaves it alone:
-+
-+```bash
-+yarn check-regex '/^\s+\S[^\s:]*:/u'
-+```
-+
-+The result should be `safe`. If `recheck` says `vulnerable` and you're keeping the pattern, the PR has to say why that's acceptable. Two justifications hold up:
-+
-+- The input is bounded before it gets here, and you can point to the bound, such as a `slice` or a length check just above, or a format that can't exceed a known size.
-+- The timings in step 3 stay flat up to that bound.
-+
-+"The input is usually short" isn't a justification. Most of the fixes listed below began as exactly that assumption.
-+
-+If `recheck` reports `unknown` (for example, its analysis timed out), treat it like `vulnerable`: rely on the step 3 timings and explain them.
-+
-+## 3. Time it
-+
-+Static analysis says whether a pattern *can* blow up. Timing tells you whether it does at the sizes your input really reaches. The script handles both halves:
-+
-+- **Real inputs at realistic size.** Pass captured output with `--samples <file>` (one input per line, or a JSON array in a `.json` file for inputs that span lines). Capture it from the real tool or browser. Don't hand-write lines that only look plausible.
-+- **The worst case.** When `recheck` finds a worst-case input, the script grows it to 1,000, 10,000 and 50,000 characters. To time a rewrite against the pattern it replaces, pass the old pattern with `--worst-case-from`.
-+
-+Each run happens in a worker thread that the main thread stops after 2,000 milliseconds. That matters: a runaway regex blocks the thread it runs on, so a `setTimeout` in the same thread doesn't fire until the regex returns. A row whose time reads `> 2000` means the regex was still running when the cap hit.
-+
-+Read the timings as relative, not absolute. They come from one machine, so compare rows against each other rather than with numbers measured somewhere else. The thing to look for is growth. Each run has a fixed overhead of a fraction of a millisecond, so judge growth once the times are well above that. Going from 1,000 to 10,000 characters, a linear regex takes roughly ten times as long, a quadratic one roughly a hundred times, and an exponential one never comes back.
-+
-+The script exits `1` when `recheck` doesn't rate a pattern `safe` or a run hits the cap.
-+
-+## 4. Prefer safe shapes
-+
-+Most fixes come from a short list of rewrites:
-+
-+- **Use a negated class instead of `.*?` before a literal.** `[^)]*\)` can't run past the `)` it's looking for, but `.*?\)` can.
-+- **Anchor where you can.** An unanchored pattern is retried from every start position, which turns a linear scan into a quadratic one when the match fails.
-+- **Avoid nested or overlapping quantifiers.** `(\S+:)+`, `(a|a)*`, and adjacent runs that can match the same characters, such as `\s*.*`
-```
-
-**File**: `package.json` (modified, +2/-0)
-```diff
-@@ -64,6 +64,7 @@
-     "check-lockfile": "yarn dedupe-lockfile --list --fail",
-     "check-lockfile-drift": "./scripts/check-lockfile-drift.sh",
-     "check-node-version": "node scripts/check-node-version.js",
-+    "check-regex": "node scripts/check-regex.js",
-     "check-terminal": "node scripts/check-terminal.js",
-     "check-ts": "yarn lerna run check-ts",
-     "clean": "lerna run clean --no-bail || echo 'ok, errors while cleaning'",
-@@ -256,6 +257,7 @@
-     "proxyquire": "2.1.3",
-     "react": "18.3.1",
-     "react-dom": "18.3.1",
-+    "recheck": "4.6.2",
-     "rimraf": "6.1.1",
-     "semantic-release": "25.0.8",
-     "semantic-release-monorepo": "8.0.2",
-```
-
-**File**: `scripts/AGENTS.md` (modified, +1/-0)
-```diff
-@@ -9,6 +9,7 @@ This workspace (`internal-scripts`) contains the monorepo's build tooling, relea
- - `node scripts/npm-release.js` — orchestrate an npm package release
- - `node scripts/prepare-release-artifacts.js` — prepare binary artifacts for a release
- - `node scripts/binary.js` — entry point for binary build/upload/smoke-test operations
-+- `yarn check-regex '/<source>/<flags>'` — static ReDoS check and timing table for a regex; see [Writing performant regular expressions](../guides/writing-performant-regular-expressions.md)
- 
- **Architecture**
+@@ -12,6 +12,7 @@
+ - Fixed an issue where [`cy.visit()`](https://on.cypress.io/visit) to an `http://` URL could hang in Chrome until the run was killed, well past `pageLoadTimeout`, because Chrome's HTTPS-First mode silently upgraded the navigation to `https://`. Fixes [#35520](https://github.com/cypress-io/cypress/issues/35520).
+ - Fixed a regression in [16.0.0](#16-0-0) where [`cy.screenshot()`](https://on.cypress.io/screenshot) timed out in the Electron browser on Linux when Cypress ran in a Wayland desktop session, such as the default session on Ubuntu 26.04. This affected `cypress run` without `--headed`, and `cypress open --headless`. Fixes [#35508](https://github.com/cypress-io/cypress/issues/35508).
+ - Fixed an issue where Next.js component tests with webpack failed with "Using `export * from '...'` in a page is disallowed" when the project had no `pages` directory, as in App Router projects, and a dependency such as `@mui/material` used `export *`. Fixes [#31385](https://github.com/cypress-io/cypress/issues/31385).
++- Fixed an issue where Angular component tests with webpack failed with "`<spec>` is missing from the TypeScript compilation" when the project's build tsconfig, such as `tsconfig.app.json`, listed the specs in `exclude` to keep them out of `ng build`. Fixed in [#35542](https://github.com/cypress-io/cypress/pull/35542).
+ - Fixed an issue where [`cy.visit()`](https://on.cypress.io/visit) and [`cy.request()`](https://on.cypress.io/request) followed a redirect to a full URL containing `.` or `..` path segments, such as `Location: http://localhost:3000/./hello`, by requesting that path as written instead of `/hello` as browsers do. Servers that route by exact path answered with a 404. Fixes [#31890](https://github.com/cypress-io/cypress/issues/31890).
+ - Fixed a regression in [16.0.0](#16-0-0) where, in Chrome, Edge, and other Chromium-based browsers except Electron, Cypress removed response headers that the browser accepted but that contained characters such as an emoji. A download whose `Content-Disposition` filename contained one was saved under the last segment of its URL instead. Fixes [#35618](https://github.com/cypress-io/cypress/issues/35618).
  
 ```
 
-**File**: `scripts/check-regex.js` (added, +172/-0)
+**File**: `npm/webpack-dev-server/src/helpers/angularHandler.ts` (modified, +8/-1)
 ```diff
-@@ -0,0 +1,172 @@
-+// @ts-check
-+// The procedure this runs is in guides/writing-performant-regular-expressions.md
-+const fs = require('fs')
-+const { parseArgs } = require('util')
-+const { Worker } = require('worker_threads')
-+const recheck = require('recheck')
+@@ -150,16 +150,23 @@ export async function generateTsConfig (devServerConfig: AngularWebpackDevServer
+ 
+   const types = ['cypress']
+ 
++  const outDir = getProjectFilePath(projectRoot, 'out-tsc/cy')
 +
-+const WORST_CASE_LENGTHS = [1_000, 10_000, 50_000]
-+const RUN_TIMEOUT_MS = 2_000
+   const tsConfigContent = JSON.stringify({
+     extends: getProjectFilePath(projectRoot, buildOptions.tsConfig ?? 'tsconfig.json'),
+     compilerOptions: {
+-      outDir: getProjectFilePath(projectRoot, 'out-tsc/cy'),
++      outDir,
+       allowSyntheticDefaultImports: true,
+       skipLibCheck: true,
+       types,
+       typeRoots,
+     },
+     include: includePaths,
++    // Without its own `exclude`, this config inherits the app build's, which often lists
++    // `src/**/*.cy.ts` to keep specs out of `ng build` and would drop them here too.
++    // Setting `exclude` turns off TypeScript's default of excluding `outDir`, so it is listed;
++    // `node_modules` stays out because `**` never matches it.
++    exclude: [outDir],
+   }, null, 2)
+ 
+   const tsConfigPath = path.join(await getTempDir(path.basename(projectRoot), projectRoot), 'tsconfig.json')
+```
+
+**File**: `npm/webpack-dev-server/test/handlers/angularHandler.spec.ts` (modified, +23/-0)
+```diff
+@@ -172,6 +172,23 @@ describe('generateTsConfig', () => {
+       toPosix(path.join(projectRoot, 'projects/**/*.cy.ts')),
+     ])
+   })
 +
-+const USAGE = `Usage: yarn check-regex '/<source>/<flags>' [--samples <file>] [--worst-case-from '/<source>/<flags>']
++  it('sets its own exclude so specs excluded from the app build stay in the component test compilation', async () => {
++    const devServerConfig = {
++      framework: 'angular',
++      cypressConfig: {
++        projectRoot,
++        specPattern: 'src/**/*.cy.ts',
++        supportFile: path.join(projectRoot, 'cypress', 'support', 'component.ts'),
++      } as Cypress.PluginConfigOptions,
++    } as AngularWebpackDevServerConfig
 +
-+  --samples          Real inputs, one per line, or a JSON array of strings in a .json file
-+  --worst-case-from  Also time against another regex's worst-case input, such as the one this replaces
++    const tsConfigPath = await generateTsConfig(devServerConfig, { tsConfig: 'tsconfig.app.json' })
++    const tsConfig = JSON.parse(await fs.readFile(tsConfigPath, 'utf8'))
 +
-+Exits 1 when recheck does not rate the regex safe or a run takes longer than ${RUN_TIMEOUT_MS} ms.`
-+
-+/**
-+ * `'/a+b/gi'` becomes `{ source: 'a+b', flags: 'gi' }`. Anything else is
-+ * treated as a source with no flags.
-+ * @param {string} arg
-+ */
-+const parseRegexArg = (arg) => {
-+  const literal = /^\/([\s\S]+)\/([a-z]*)$/.exec(arg)
-+
-+  return literal ? { source: literal[1], flags: literal[2] } : { source: arg, flags: '' }
-+}
-+
-+/**
-+ * Builds a worst-case input of about `length` characters from recheck's recipe
-+ * for it: at length 10, `{ pumps: [{ prefix: 'x', pump: 'ab', bias: 1 }], suffix: '!' }`
-+ * becomes `'xabababab!'`. Each pump contributes `prefix + pump.repeat(repeats + bias)`
-+ * and the suffix follows, which is how recheck builds its own `attack.string`
-+ * from `base`.
-+ * @param {{ pumps: { prefix: string, pump: string, bias: number }[], suffix: string }} recipe
-+ * @param {number} length
-+ */
-+const buildWorstCaseInput = (recipe, length) => {
-+  const lengthAtZeroRepeats = recipe.pumps.reduce((sum, { prefix, pump, bias }) => sum + prefix.length + pump.length * bias, recipe.suffix.length)
-+  const lengthPerRepeat = recipe.pumps.reduce((sum, { pump }) => sum + pump.length, 0)
-+  const repeats = Math.max(1, Math.floor((length - lengthAtZeroRepeats) / lengthPerRepeat))
-+
-+  return recipe.pumps.map(({ prefix, pump, bias }) => prefix + pump.repeat(repeats + bias)).join('') + recipe.suffix
-+}
-+
-+// Runs in a worker so the main thread can stop it: a catastrophically
-+// backtracking regex blocks its own thread, so a timer there would not fire
-+// until the regex returned.
-+const TIMING_WORKER_CODE = `
-+const { parentPort, workerData: { source, flags, input } } = require('worker_threads')
-+const regex = new RegExp(source, flags)
-+const start = performance.now()
-+const matched = (regex.global ? input.match(regex) : regex.exec(input)) !== null
-+parentPort.postMessage({ durationMs: performance.now() - start, matched })
-+`
-+
-+/**
-+ * @param {{ source: string, flags: string }} regex
-+ * @param {string} input
-+ * @returns {Promise<{ durationMs: number, matched: boolean } | null>} null when the run hit the time cap
-+ */
-+const timeRegex = ({ source, flags }, input) => {
-+  return new Promise((resolve, reject) => {
-+    const worker = new Worker(TIMING_WORKER_CODE, { eval: true, workerData: { source, flags, input } })
-+    const timer = setTimeout(() => worker.terminate().then(() => resolve(null), reject), RUN_TIMEOUT_MS)
-+
-+    worker.once('message', (result) => {
-+      clearTimeout(timer)
-+      worker.terminate().then(() => resolve(result), reject)
-+    })
-+
-+    worker.once('error', (err) => {
-+      clearTimeout(timer)
-+      reject(err)
-+    })
++    expect(tsConfig.extends).toEqual(toPosix(path.join(projectRoot, 'tsconfig.app.json')))
++    expect(tsConfig.exclude).toEqual([toPosix(path.join(projectRoot, 'out-tsc/cy'))])
 +  })
-+}
-+
-+/**
-+ * @param {string} file
-+ * @returns {Promise<string[]>}
-+ */
-+const readSamples = async (file) => {
-+  const text = await fs.promises.readFile(file, 'utf8')
-+
-+  return file.endsWith('.json') ? JSON.parse(text) : text.split(/\r?\n/).filter(Boolean)
-+}
-+
-+const main = async () => {
-+  const { values: options, positionals } = parseArgs({
-+    allowPositionals: true,
-+    options: {
-+      'samples': { type: 'string' },
-+      'worst-case-from': { type: 'string' },
-+      'help': { type: 'boolean', short: 'h' },
-+    },
-+  })
-+
-+  if (options.help || positionals.length !== 1) {
-+    console.log(USAGE)
-+
-+    return options.help ? 0 : 2
-+  }
-+
-+  const regex = parseRegexArg(positionals[0])
-+
-+  // Throws the engine's own syntax error, which says more than recheck's `unknown`
-+  new RegExp(regex.source, regex.flags)
-+
-+  const recheckResult = await recheck.check(regex.source, regex.flags)
-+
-+  console.log(`/${regex.source}/${regex.flags}`)
-+  console.log(`  recheck:    ${recheckResult.status}`)
-+
-+  if (recheckResult.status === 'unknown') {
-+    console.log(`  error:      ${recheckResult.error.kind}`)
-+  } else {
-+    console.log(`  complexity: ${recheckResult.complexity.summary}`)
-+  }
-+
-+  const worstCaseRecipes = []
-+
-+  if (recheckResult.status === 'vulnerable') {
-+    console.log(`  worst case: ${recheckResult.attack.pattern}`)
-+    worstCaseRecipes.push({ label: 'worst case', recipe: recheckResult.attack })
-+  }
-+
-+  if (options['worst-case-from']) {
-+    const otherRegex = parseRegexArg(options['worst-case-from'])
-+    const otherRecheckResult = await recheck.check(otherRegex.sour
+ })
+ 
+ describe('getTempDir', () => {
+@@ -260,6 +277,9 @@ const expectGeneratesTsConfig = async (devServerConfig: AngularWebpackDevServerC
+       toPosix(path.join(projectRoot, 'src/**/*.cy.ts')),
+       ...(hasPolyfillsConfigured ? [toPosix(path.join(projectRoot, 'src/polyfills.ts'))] : []),
+     ],
++    exclude: [
++      toPosix(path.join(projectRoot, 'out-tsc/cy')),
++    ],
+   })
+ 
+   const modifiedBuildOptions = structuredClone(buildOptions)
+@@ -293,5 +313,8 @@ const expectGeneratesTsConfig = async (devServerConfig: AngularWebpackDevServerC
+       toPosix(path.join(projectRoot, 'src/**/*.cy.ts')),
+       toPosix(supportFile),
+     ],
++    exclude: [
++      toPosix(path.join(projectRoot, 'out-tsc/cy')),
++    ],
+   })
+ }
 ```
 
-**File**: `scripts/unit/check-regex-spec.ts` (added, +43/-0)
+**File**: `system-tests/projects/angular-21/tsconfig.app.json` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,43 @@
-+import { expect } from 'chai'
+@@ -8,5 +8,8 @@
+   },
+   "include": [
+     "**/*.ts"
++  ],
++  "exclude": [
++    "src/**/*.cy.ts"
+   ]
+ }
+```
+
+---
+
+### Incident Patch 2: `5aa93dc4` (2026-12-01)
+**Commit Message**: chore: regenerate system-tests fixture lockfiles (#35540)
+
+* chore: regenerate system-tests fixture lockfiles
+
+Delete and regenerate the lockfile in each system-tests fixture that has
+open Dependabot alerts: 71 yarn.lock files (Yarn 1), 1 yarn.lock (Yarn 3,
+yarn-v3.2.0-pnp) and 1 package-lock.json (ct-public-api-solid-js). No
+package.json changed, so every new version is inside a range a fixture or
+one of its dependencies already declares.
+
+Of the 3,192 open alerts against these lockfiles, 3,111 no longer match a
+locked version. The other 81 need a package.json range change, mostly in
+fixtures that pin older versions on purpose.
+
+The @cypress/webpack-dev-server file: entry in 7 fixtures now matches the
+current npm/webpack-dev-server/package.json (tsx ^4.23.12, micromatch
+^4.0.8).
+
+* test: update system-test snapshots for regenerated fixture lockfiles
+
+webpack-dev-server 6.1.0 changes the incompatibility message, and the
+protocol component-event stacks pick up an extra webpack runtime frame.
+
+Co-authored-by: Emily Wisniewski (Rohrbough) <[REDACTED_EMAIL]>
+
+* chore: update protocol component snapshot for webpack 5.113.0
+
+The protocol fixture's regenerated lockfile moves webpack from 
+
+**File**: `system-tests/AGENTS.md` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ This workspace (`@tooling/system-tests`) contains Cypress's suite of system (int
+ - Tests under `test/` need the monorepo built first (compiled packages, the dev Electron app, and `cli/dist`). Local installs build it in postinstall; cloud containers that set `CI` skip that step. See [Running system tests](../AGENTS.md#running-system-tests).
+ - `test-binary/` specs require a built Cypress `.zip` and a running Docker daemon; they should not be run locally without the full build artifact.
+ - Snapshot mismatches on Retina displays can occur when updating screenshots; set `SNAPSHOT_BROWSER=chrome` when running `SNAPSHOT_UPDATE=1` on a Retina machine.
+-- `UPDATE_LOCK_FILE=1` allows `yarn.lock`/`package-lock.json` inside a project fixture to be updated and synced back from the temp dir.
++- `UPDATE_LOCK_FILE=1` allows `yarn.lock`/`package-lock.json` inside a project fixture to be updated and synced back from the temp dir. Regenerate fixture lockfiles with `UPDATE_LOCK_FILE=1 yarn workspace @tooling/system-tests projects:yarn:install`, after `yarn build`: some fixtures depend on `cypress@file:../../../cli/build`, and their lockfile copies the dependency list from `cli/build/package.json`. Without a fresh build that directory is missing or stale, and the lockfile records the old CLI dependencies.
+ - The `pretest` / `pretest:ci` hooks run `yarn gulp ensureCloudValidations` — this must pass before tests execute.
+ - **Fixture projects are linted for correctness only.** `projects/**` and `project-fixtures/**` are sample user apps, and snapshots assert on line and column numbers inside them, so `eslint.config.ts` turns off every rule whose `meta.type` is `layout` or whose `meta.fixable` is `whitespace` (computed from `baseConfig` and the fixtures' `reactConfig` block, so a layout rule added to either later is off here too; the second check catches whitespace-only rules a plugin types `suggestion`, such as `mocha/consistent-spacing-between-blocks`), stops reporting unused `eslint-disable` directives (deleting one moves every line below it), and turns off rules that flag ordinary user-app code. `@typescript-eslint/consistent-type-imports` is off as well: Angular resolves a constructor parameter's type to a DI token at runtime, so a type-only import breaks the app. So is `cypress/no-unnecessary-waiting`: fixture specs wait on purpose to produce the timings, videos, command logs and mid-wait errors that system tests assert on. So are `mocha/consistent-structure` (which reports duplicate sibling hooks) and `mocha/no-return-and-done`: fixture specs exercise how the runner orders sibling hooks and reports a test that both returns a promise and takes `done`. Files that fail to parse on purpose are in `ignores`, and fixture `package.json` files are left out of `jsonConfig` because they mirror the projects they stand in for. Don't run a bulk `eslint --fix` over the fixtures to clear a new rule; fix each violation by hand and rerun the affected system tests.
+ - **A local run prunes snapshot keys for tests that did not run.** `snap-shot-it` removes stored snapshots it did not see during a local (non-CI) run, so `yarn test web_security --browser chrome` deletes the Firefox- and Electron-gated keys from `__snapshots__/web_security_spec.js`, and CI then fails those tests with `Cannot store new snapshot value`. After any local system-test run, restore the snapshots before committing (`git checkout -- system-tests/__snapshots__`), and never stage with `git add -A` right after one.
+```
+
+**File**: `system-tests/__snapshots__/protocol_spec.js` (modified, +4/-4)
+```diff
+@@ -6823,7 +6823,7 @@ exports['component events - experimentalSingleTabRunMode: true'] = `
+             "line": 4,
+             "column": 0,
+             "whitespace": "    ",
+-            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
++            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
+           },
+           "retries": -1,
+           "_slow": 250,
+@@ -6926,7 +6926,7 @@ exports['component events - experimentalSingleTabRunMode: true'] = `
+             "line": 4,
+             "column": 0,
+             "whitespace": "    ",
+-            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
++            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
+           },
+           "retries": -1,
+           "_slow": 250,
+@@ -8682,7 +8682,7 @@ exports['component events - experimentalSingleTabRunMode: false'] = `
+             "line": 4,
+             "column": 0,
+             "whitespace": "    ",
+-            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
++            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
+           },
+           "retries": -1,
+           "_slow": 250,
+@@ -8785,7 +8785,7 @@ exports['component events - experimentalSingleTabRunMode: false'] = `
+             "line": 4,
+             "column": 0,
+             "whitespace": "    ",
+-            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
++            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
+           },
+           "retries": -1,
+           "_slow": 250,
+```
+
+**File**: `system-tests/__snapshots__/webpack_dev_server_fresh_spec.ts.js` (modified, +1/-1)
+```diff
+@@ -956,7 +956,7 @@ Read about configuring the dev server: https://on.cypress.io/dev-server
+ The component.devServer set in cypress-webpack.config.ts threw this error:
+ 
+ CypressWebpackDevServerError: Incompatible versions of webpack and webpack-dev-server!
+-webpack-dev-server 6.0.0 requires webpack 5.101.0 or newer, but found webpack 5.100.2.
++webpack-dev-server 6.1.0 requires webpack 5.101.0 or newer, but found webpack 5.100.2.
+ Upgrade webpack to 5.101.0 or newer, or install webpack-dev-server 5 to use with @cypress/webpack-dev-server.
+       [stack trace lines]
+ `
+```
+
+**File**: `system-tests/projects/component-testing-outdated-dependencies/yarn.lock` (modified, +220/-219)
+```diff
+@@ -5,267 +5,272 @@
+ "@esbuild/aix-ppc64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/aix-ppc64/-/aix-ppc64-0.27.7.tgz#82b74f92aa78d720b714162939fb248c90addf53"
+-  integrity sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg==
++  integrity "sha1-grdPkqp41yC3FBYpOfskjJCt31M= sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg=="
+ 
+ "@esbuild/android-arm64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/android-arm64/-/android-arm64-0.27.7.tgz#f78cb8a3121fc205a53285adb24972db385d185d"
+-  integrity sha512-62dPZHpIXzvChfvfLJow3q5dDtiNMkwiRzPylSCfriLvZeq0a1bWChrGx/BbUbPwOrsWKMn8idSllklzBy+dgQ==
++  integrity "sha1-94y4oxIfwgWlMoWtskly2zhdGF0= sha512-62dPZHpIXzvChfvfLJow3q5dDtiNMkwiRzPylSCfriLvZeq0a1bWChrGx/BbUbPwOrsWKMn8idSllklzBy+dgQ=="
+ 
+ "@esbuild/android-arm@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/android-arm/-/android-arm-0.27.7.tgz#593e10a1450bbfcac6cb321f61f468453bac209d"
+-  integrity sha512-jbPXvB4Yj2yBV7HUfE2KHe4GJX51QplCN1pGbYjvsyCZbQmies29EoJbkEc+vYuU5o45AfQn37vZlyXy4YJ8RQ==
++  integrity "sha1-WT4QoUULv8rGyzIfYfRoRTusIJ0= sha512-jbPXvB4Yj2yBV7HUfE2KHe4GJX51QplCN1pGbYjvsyCZbQmies29EoJbkEc+vYuU5o45AfQn37vZlyXy4YJ8RQ=="
+ 
+ "@esbuild/android-x64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/android-x64/-/android-x64-0.27.7.tgz#453143d073326033d2d22caf9e48de4bae274b07"
+-  integrity sha512-x5VpMODneVDb70PYV2VQOmIUUiBtY3D3mPBG8NxVk5CogneYhkR7MmM3yR/uMdITLrC1ml/NV1rj4bMJuy9MCg==
++  integrity "sha1-RTFD0HMyYDPS0iyvnkjeS64nSwc= sha512-x5VpMODneVDb70PYV2VQOmIUUiBtY3D3mPBG8NxVk5CogneYhkR7MmM3yR/uMdITLrC1ml/NV1rj4bMJuy9MCg=="
+ 
+ "@esbuild/darwin-arm64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/darwin-arm64/-/darwin-arm64-0.27.7.tgz#6f23000fb9b40b7e04b7d0606c0693bd0632f322"
+-  integrity sha512-5lckdqeuBPlKUwvoCXIgI2D9/ABmPq3Rdp7IfL70393YgaASt7tbju3Ac+ePVi3KDH6N2RqePfHnXkaDtY9fkw==
++  integrity "sha1-byMAD7m0C34Et9BgbAaTvQYy8yI= sha512-5lckdqeuBPlKUwvoCXIgI2D9/ABmPq3Rdp7IfL70393YgaASt7tbju3Ac+ePVi3KDH6N2RqePfHnXkaDtY9fkw=="
+ 
+ "@esbuild/darwin-x64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/darwin-x64/-/darwin-x64-0.27.7.tgz#27393dd18bb1263c663979c5f1576e00c2d024be"
+-  integrity sha512-rYnXrKcXuT7Z+WL5K980jVFdvVKhCHhUwid+dDYQpH+qu+TefcomiMAJpIiC2EM3Rjtq0sO3StMV/+3w3MyyqQ==
++  integrity "sha1-Jzk90YuxJjxmOXnF8VduAMLQJL4= sha512-rYnXrKcXuT7Z+WL5K980jVFdvVKhCHhUwid+dDYQpH+qu+TefcomiMAJpIiC2EM3Rjtq0sO3StMV/+3w3MyyqQ=="
+ 
+ "@esbuild/freebsd-arm64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/freebsd-arm64/-/freebsd-arm64-0.27.7.tgz#22e4638fa502d1c0027077324c97640e3adf3a62"
+-  integrity sha512-B48PqeCsEgOtzME2GbNM2roU29AMTuOIN91dsMO30t+Ydis3z/3Ngoj5hhnsOSSwNzS+6JppqWsuhTp6E82l2w==
++  integrity "sha1-IuRjj6UC0cACcHcyTJdkDjrfOmI= sha512-B48PqeCsEgOtzME2GbNM2roU29AMTuOIN91dsMO30t+Ydis3z/3Ngoj5hhnsOSSwNzS+6JppqWsuhTp6E82l2w=="
+ 
+ "@esbuild/freebsd-x64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/freebsd-x64/-/freebsd-x64-0.27.7.tgz#9224b8e4fea924ce2194e3efc3e9aebf822192d6"
+-  integrity sha512-jOBDK5XEjA4m5IJK3bpAQF9/Lelu/Z9ZcdhTRLf4cajlB+8VEhFFRjWgfy3M1O4rO2GQ/b2dLwCUGpiF/eATNQ==
++  integrity "sha1-kiS45P6pJM4hlOPvw+muv4IhktY= sha512-jOBDK5XEjA4m5IJK3bpAQF9/Lelu/Z9ZcdhTRLf4cajlB+8VEhFFRjWgfy3M1O4rO2GQ/b2dLwCUGpiF/eATNQ=="
+ 
+ "@esbuild/linux-arm64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/linux-arm64/-/linux-arm64-0.27.7.tgz#4f5d1c27527d817b35684ae21419e57c2bda0966"
+-  integrity sha512-RZPHBoxXuNnPQO9rvjh5jdkRmVizktkT7TCDkDmQ0W2SwHInKCAV95GRuvdSvA7w4VMwfCjUiPwDi0ZO6Nfe9A==
++  integrity "sha1-T10cJ1J9gXs1aEriFBnlfCvaCWY= sha512-RZPHBoxXuNnPQO9rvjh5jdkRmVizktkT7TCDkDmQ0W2SwHInKCAV95GRuvdSvA7w4VMwfCjUiPwDi0ZO6Nfe9A=="
+ 
+ "@esbuild/linux-arm@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/linux-arm/-/linux-arm-0.27.7.tgz#b9e9d070c8c1c0449cf12b20eac37d70a4595921"
+-  integrity sha512-RkT/YXYBTSULo3+af8Ib0ykH8u2MBh57o7q/DAs3lTJlyVQkgQvlrPTnjIzzRPQyavxtPtfg0EopvDyIt0j1rA==
++  integrity "sha1-uenQcMjBwESc8Ssg6sN9cKRZWSE= sha512-RkT/YXYBTSULo3+af8Ib0ykH8u2MBh57o7q/DAs3lTJlyVQkgQvlrPTnjIzzRPQyavxtPtfg0EopvDyIt0j1rA=="
+ 
+ "@esbuild/linux-ia32@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/linux-ia32/-/linux-ia32-0.27.7.tgz#3f80fb696aa96051a94047f35c85b08b21c36f9e"
+-  integrity sha512-GA48aKNkyQDbd3KtkplYWT102C5sn/EZTY4XROkxONgruHPU72l+gW+FfF8tf2cFjeHaRbWpOYa/uRBz/Xq1Pg==
++  integrity "sha1-P4D7aWqpYFGpQEfzXIWwiyHDb54= sha512-GA48aKNkyQDbd3KtkplYWT102C5sn/EZTY4XROkxONgruHPU72l+gW+FfF8tf2cFjeHaRbWpOYa/uRBz/Xq1Pg=="
+ 
+ "@esbuild/linux-loong64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/linux-loong64/-/linux-loong64-0.27.7.tgz#9be1f2c28210b13ebb4
+```
+
+**File**: `system-tests/projects/config-cjs-and-esm/config-node-next/yarn.lock` (modified, +1/-1)
+```diff
+@@ -5,4 +5,4 @@
+ typescript@5.6.3:
+   version "5.6.3"
+   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
+-  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
++  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
+```
+
+**File**: `system-tests/projects/config-cjs-and-esm/config-with-cjs-tsconfig-es2015/yarn.lock` (modified, +1/-1)
+```diff
+@@ -5,4 +5,4 @@
+ typescript@5.6.3:
+   version "5.6.3"
+   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
+-  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
++  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
+```
+
+**File**: `system-tests/projects/config-cjs-and-esm/config-with-js-tsconfig-es2015/yarn.lock` (modified, +1/-1)
+```diff
+@@ -5,4 +5,4 @@
+ typescript@5.6.3:
+   version "5.6.3"
+   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
+-  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
++  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
+```
+
+**File**: `system-tests/projects/config-cjs-and-esm/config-with-mjs-tsconfig-es2015/yarn.lock` (modified, +1/-1)
+```diff
+@@ -5,4 +5,4 @@
+ typescript@5.6.3:
+   version "5.6.3"
+   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
+-  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
++  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
+```
+
+---
+
+### Incident Patch 3: `d001bcc6` (2026-12-01)
+**Commit Message**: fix: compile `export *` in Next.js component tests for projects with no pages directory (#35546)
+
+* fix: stop treating every file as a page in Next.js App Router component tests
+
+When a Next.js project had no `pages` or `src/pages` directory, as in App
+Router projects, findPagesDir returned the project root as `pagesDir`.
+Next.js treats every file under `pagesDir` as a page and rejects
+`export *` in pages, so dependencies such as @mui/material failed to
+compile with "Using `export * from '...'` in a page is disallowed".
+
+Return undefined instead, which Next.js accepts as "no pages directory".
+
+Reported in #31385. Reproduced on Cypress 16.3.0 with Next.js 16.4.6 and
+@mui/material 9.6.0, and verified the fix against the 16.3.0 binary with
+a 10-spec @mui/material suite.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8r3bAp1DrqdawqwM1iT
+
+* fix: keep Next.js App Router component tests working with a Babel config
+
+Returning undefined from findPagesDir crashed projects that have a Babel
+config: Next.js passes `appDir || pagesDir` to its Babel loader, which
+calls path.dirname() on it, and Cypress does not pass appDir. Startup
+failed 
+
+**File**: `cli/CHANGELOG.md` (modified, +6/-0)
+```diff
+@@ -1,4 +1,10 @@
+ <!-- See ../guides/writing-the-cypress-changelog.md for details on writing the changelog. -->
++## 16.5.1
 +
-+const { buildWorstCaseInput, parseRegexArg } = require('../check-regex')
++**Bugfixes:**
 +
-+describe('check-regex', () => {
-+  describe('parseRegexArg', () => {
-+    it('splits a regex literal into source and flags', () => {
-+      expect(parseRegexArg('/^\\s+\\S[^\\s:]*:/u')).to.deep.equal({ source: '^\\s+\\S[^\\s:]*:', flags: 'u' })
-+    })
++- Fixed an issue where Next.js component tests with webpack failed with "Using `export * from '...'` in a page is disallowed" when the project had no `pages` directory, as in App Router projects, and a dependency such as `@mui/material` used `export *`. Fixes [#31385](https://github.com/cypress-io/cypress/issues/31385).
 +
-+    it('keeps slashes inside the source', () => {
-+      expect(parseRegexArg('/^https?:\\/\\/[^/]+/i')).to.deep.equal({ source: '^https?:\\/\\/[^/]+', flags: 'i' })
-+    })
+ ## 16.5.0
+ 
+ **Features:**
+```
+
+**File**: `npm/webpack-dev-server/src/helpers/nextHandler.ts` (modified, +12/-6)
+```diff
+@@ -187,22 +187,28 @@ const exists = async (file: string) => {
+ /**
+  * Next allows the `pages` directory to be located at either
+  * `${projectRoot}/pages` or `${projectRoot}/src/pages`.
+- * If neither is found, return projectRoot
++ * App Router-only projects have neither, so return `${projectRoot}/pages/` even
++ * though it doesn't exist. Next treats every file under `pagesDir` as a page and
++ * rejects `export *` in pages, so the project root would break dependencies such
++ * as `@mui/material`. Next's Babel loader also needs a path here when the project
++ * has a Babel config, so `undefined` won't do. The trailing separator keeps Next's
++ * `filename.startsWith(pagesDir)` check from matching siblings like `pages-legacy/`.
+  */
+ async function findPagesDir (projectRoot: string) {
+   // prioritize ./pages over ./src/pages
+-  let pagesDir = path.join(projectRoot, 'pages')
++  const pagesDir = path.join(projectRoot, 'pages')
+ 
+   if (await exists(pagesDir)) {
+     return pagesDir
+   }
+ 
+-  pagesDir = path.join(projectRoot, 'src', 'pages')
+-  if (await exists(pagesDir)) {
+-    return pagesDir
++  const srcPagesDir = path.join(projectRoot, 'src', 'pages')
 +
-+    it('treats anything else as a bare source', () => {
-+      expect(parseRegexArg(':(\\d+):(\\d+)\\)?$')).to.deep.equal({ source: ':(\\d+):(\\d+)\\)?$', flags: '' })
-+    })
-+  })
++  if (await exists(srcPagesDir)) {
++    return srcPagesDir
+   }
+ 
+-  return projectRoot
++  return `${pagesDir}${path.sep}`
+ }
+ 
+ // 'next/dist/trace/trace' has been the trace location since Next.js 12.0
+```
+
+**File**: `npm/webpack-dev-server/test/handlers/nextHandler.spec.ts` (modified, +77/-0)
+```diff
+@@ -3,7 +3,9 @@ import { scaffoldMigrationProject } from '../test-helpers/scaffoldProject'
+ import { nextHandler, allCssTests } from '../../src/helpers/nextHandler'
+ import type { Configuration, RuleSetRule } from 'webpack'
+ import * as path from 'path'
++import fs from 'fs/promises'
+ import type { WebpackDevServerConfig } from '../../src/devServer'
++import type { ProjectFixtureDir } from '@tooling/system-tests'
+ 
+ const expectWatchOverrides = (webpackConfig: Configuration) => {
+   expect((webpackConfig.watchOptions?.ignored as RegExp)?.test('**/node_modules/!(@cypress/webpack-dev-server/dist/browser.js)**')).toBe(true)
+@@ -43,6 +45,47 @@ const expectCacheOverrides = (webpackConfig: Configuration, projectRoot: string)
+   expect(cache.cacheDirectory).eq(path.join(projectRoot, '.next', 'cache', 'cypress-webpack'))
+ }
+ 
++// Collects the `pagesDir` that Next's SWC or Babel loader uses to decide which files are pages
++const getLoaderPagesDirs = (webpackConfig: Configuration) => {
++  const pagesDirs = new Set<string | undefined>()
 +
-+  describe('buildWorstCaseInput', () => {
-+    // recheck 4.6.2's worst-case input for /^\s*(?:at )?.*@?\((.*?):(\d+):(\d+)\)?$/
-+    const recipe = {
-+      pumps: [{ prefix: '', pump: ' ', bias: 0 }, { prefix: '', pump: '(', bias: 0 }],
-+      suffix: ' ',
-+      base: 1651,
++  JSON.stringify(webpackConfig.module, (_key, value) => {
++    if (typeof value?.loader === 'string' && /next-swc-loader|babel[\\/]loader/.test(value.loader)) {
++      pagesDirs.add(value.options?.pagesDir)
 +    }
 +
-+    it('rebuilds recheck\'s own string at its base length', () => {
-+      expect(buildWorstCaseInput(recipe, 3303)).to.equal(`${' '.repeat(1651)}${'('.repeat(1651)} `)
++    return value
++  })
++
++  return [...pagesDirs]
++}
++
++const loadNextProject = async (project: ProjectFixtureDir, prepare?: (projectRoot: string) => Promise<void>) => {
++  const projectRoot = await scaffoldMigrationProject(project)
++
++  await prepare?.(projectRoot)
++  process.chdir(projectRoot)
++
++  const { frameworkConfig: webpackConfig } = await nextHandler({
++    framework: 'next',
++    cypressConfig: { projectRoot } as Cypress.PluginConfigOptions,
++  } as WebpackDevServerConfig)
++
++  return { projectRoot, webpackConfig }
++}
++
++const moveToSrcPages = async (projectRoot: string) => {
++  await fs.mkdir(path.join(projectRoot, 'src'))
++  await fs.rename(path.join(projectRoot, 'pages'), path.join(projectRoot, 'src', 'pages'))
++}
++
++const addBabelConfig = async (projectRoot: string) => {
++  await fs.writeFile(path.join(projectRoot, '.babelrc'), JSON.stringify({ presets: ['next/babel'] }))
++}
++
++// App Router-only projects: an `app` directory and no `pages` directory
++const APP_ROUTER_PROJECTS: ProjectFixtureDir[] = ['next-15-tsconfig-tailwind', 'next-16-tsconfig-tailwind']
++
+ // can take a while since we install node_modules
+ describe('nextHandler', { timeout: 60000 }, function () {
+   it('sources from a next-16 project', async () => {
+@@ -64,6 +107,40 @@ describe('nextHandler', { timeout: 60000 }, function () {
+     expect(sourceWebpackModulesResult.webpack.majorVersion).toEqual(5)
+   })
+ 
++  it('passes the pages directory to Next.js when the project has one', async () => {
++    const { projectRoot, webpackConfig } = await loadNextProject('next-16')
++
++    expect(getLoaderPagesDirs(webpackConfig)).toEqual([path.join(projectRoot, 'pages')])
++  })
++
++  it('passes src/pages to Next.js when the project uses it', async () => {
++    const { projectRoot, webpackConfig } = await loadNextProject('next-16', moveToSrcPages)
++
++    expect(getLoaderPagesDirs(webpackConfig)).toEqual([path.join(projectRoot, 'src', 'pages')])
++  })
++
++  for (const project of APP_ROUTER_PROJECTS) {
++    // Next treats every file whose path starts with pagesDir as a page and rejects
++    // `export *` in pages, so pagesDir must not match any project or node_modules file.
++    it(`passes a pages directory that matches no files to Next.js for ${project}`, async () => {
++      const { projectRoot, webpackConfig } = await loadNextProject(project)
++      const [pagesDir] = getLoaderPagesDirs(webpackConfig)
++
++      expect(pagesDir).toEqual(`${path.join(projectRoot, 'pages')}${path.sep}`)
++      await expect(fs.access(pagesDir!)).rejects.toThrow('ENOENT')
++
++      for (const file of ['app/page.tsx', 'pages-legacy/index.ts', 'pages.ts', 'node_modules/@mui/material/Chip/index.mjs']) {
++        expect(path.join(projectRoot, file).startsWith(pagesDir!), file).toBe(false)
++      }
 +    })
 +
-+    it('scales to the requested length', () => {
-+      const str = buildWorstCaseInput(recipe, 50_000)
++    it(`loads ${project} with a Babel config`, async () => {
++      const { projectRoot, webpackConfig } = await loadNextProject(project, addBabelConfig)
 +
-+      expect(str.length).to.be.within(49_998, 50_000)
-+      expect(str.startsWith(' '.repeat(24_999))).to.be.true
++      expect(getLoaderPagesDirs(webpackConfig)).toEqual([`${path.join(projectRoot, 'pages')}${path.sep}`])
 +    })
++  }
 +
-+    it('honours prefixes and bias', () => {
-+      expect(buildWorstCaseInput({ pumps: [{ prefix: 'x', pump: 'ab', bias: 1 }], suffix: '!' }, 10)).to.equal('xabababab!')
-+    })
+   it('throws if nodeVersion is set to bundled', async () => {
+     const projectRoot = await scaffoldMigrationProject('next-16')
+ 
+```
+
+**File**: `system-tests/projects/next-15-tsconfig-tailwind/components/UnreadBadge.tsx` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++export function UnreadBadge ({ count }: { count: number }) {
++  return <span>{count} unread</span>
++}
+```
+
+**File**: `system-tests/projects/next-15-tsconfig-tailwind/components/export-star.cy.tsx` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++import React from 'react'
++import { UnreadBadge } from '.'
++import { greeting } from '../pages-legacy'
++
++// Next.js rejects `export *` in files it treats as pages. This project has no
++// pages directory, so neither barrel, including the one in `pages-legacy/`, is a page.
++describe('barrel files that use export *', () => {
++  it('mounts components imported through them', () => {
++    cy.mount(
++      <div>
++        <UnreadBadge count={3} />
++        <p>{greeting('Ada Lovelace')}</p>
++      </div>,
++    )
++
++    cy.contains('span', '3 unread')
++    cy.contains('p', 'Welcome back, Ada Lovelace')
 +  })
 +})
 ```
 
----
-
-### Incident Patch 2: `24523b12` (2026-11-21)
-**Commit Message**: chore: skip install, build and lint jobs on docs-only PRs (#35511)
-
-* chore: skip install, build and lint jobs on docs-only PRs
-
-A README-only PR still ran node_modules_install, build, check-ts, lint,
-lint-types, Knip, check-lockfile and test-kitchensink, none of which read
-Markdown or images.
-
-- generate-pipeline-parameters.sh sets a new docs-only parameter when every
-  file a PR changes is Markdown, under assets/ or guides/, or LICENSE.
-  Markdown under src/, test/, fixtures or templates still counts as code.
-  Branch pushes and all-true runs never set it.
-- pull-request.yml filters those jobs on docs-only == false.
-- A new docs-check job runs yarn check-markdown-links on every PR with no
-  install, so all-jobs-passed always has a job to wait for. On fork PRs it
-  waits for contributor approval, since it runs the checked-out script.
-- check-markdown-links fails on an added link to a missing repo path, or on
-  any Markdown link to a file the change deletes. It ignores links already
-  in the repo, so the ~30 broken links on develop don't fail unrelated PRs.
-- CLAUDE.md lets agents skip check-ts, lint, health-check and unit tests
-  for docs-only changes and run the link check instea
-
-**File**: `.circleci/AGENTS.md` (modified, +2/-0)
+**File**: `system-tests/projects/next-15-tsconfig-tailwind/components/index.ts` (added, +1/-0)
 ```diff
-@@ -50,6 +50,8 @@ The `run-*` guards live in the shared job definitions in `@pipeline.yml` (via `h
- - **`linux-x64`**: `build`, lint, and type checks always run, as do the binary/packaging chain and release gating (`create-build-artifacts`, `test-binary-*`, `verify-release-readiness`, `ready-to-release`, `npm-release`). Per-package integration/unit jobs and system tests are guarded, so a webhook push to `develop` or a `vN` maintenance branch runs only the ones its changed paths select.
- - **`windows` / `linux-arm64` / `darwin-*`**: none of these four run on a plain `develop`, `release/*`, or `vN` push — see "Scheduled platform CI" below for when they do. Inside them, `driver-integration-memory-tests` and (Windows) selected integration/unit jobs are still guarded by `run-*` parameters, but a scheduled run gets all-true from `generate-pipeline-parameters.sh`'s trigger-source check, so nothing inside these workflows is actually path-filtered once one runs.
- 
-+- **`pull-request`**: on a PR that changes only docs (`docs-only`, set by `generate-pipeline-parameters.sh`), install, build, lint, type checks, Knip and `test-kitchensink` are filtered out, and `docs-check` (`yarn check-markdown-links`, with only the pinned `markdown-link-check` installed) is what `all-jobs-passed` waits for. `docs-check` runs on every PR. When adding an always-run job, give it the `*codeJobs` filter unless it reads Markdown or images.
-+
- `linux-x64` runs on any `&full-workflow-filters` branch directly. The other four need more than that. On `develop`, `release/*`, and `vN` they run only from a scheduled pipeline or a manual trigger. On `electron/*` or an allowlisted branch, `&full-workflow-filters` alone is enough.
- 
- `npm-release` still runs only on `develop`, not on allowlisted feature branches.
+@@ -0,0 +1 @@
++export * from './UnreadBadge'
 ```
 
-**File**: `.circleci/scripts/generate-pipeline-parameters.sh` (modified, +27/-1)
+**File**: `system-tests/projects/next-15-tsconfig-tailwind/pages-legacy/greeting.ts` (added, +1/-0)
 ```diff
-@@ -39,6 +39,10 @@ npm_vite_plugin_esm_tests=false
- npm_mount_utils_tests=false
- npm_grep_tests=false
- npm_schematic_tests=false
-+# True when a PR changes only docs, so the pull-request workflow can skip the
-+# install, build, lint, type-check and Knip jobs, none of which read them. Never
-+# set on a branch push or an all-true run, which keep the full sweep.
-+docs_only=false
- 
- # run-force-http1-tests and percy-enabled are NOT forwarded here: each is
- # already a pipeline parameter declared in both the setup config and
-@@ -59,7 +63,7 @@ echo "Pushed by '${CIRCLE_USERNAME:-<unset>}' (trigger source '${TRIGGER_SOURCE:
- 
- emit_json() {
-   cat <<EOF
--{"bot-approval-required": $bot_approval_required, "run-driver-tests": $driver_tests, "run-server-tests": $server_tests, "run-app-ui-tests": $app_ui_tests, "run-launchpad-tests": $launchpad_tests, "run-reporter-tests": $reporter_tests, "run-frontend-shared-tests": $frontend_shared_tests, "run-system-tests": $system_tests, "run-cli-tests": $cli_tests, "run-unit-tests": $unit_tests, "run-npm-webpack-dev-server-tests": $npm_webpack_dev_server_tests, "run-npm-vite-dev-server-tests": $npm_vite_dev_server_tests, "run-npm-webpack-preprocessor-tests": $npm_webpack_preprocessor_tests, "run-npm-webpack-batteries-tests": $npm_webpack_batteries_tests, "run-npm-vue-tests": $npm_vue_tests, "run-npm-react-tests": $npm_react_tests, "run-npm-angular-tests": $npm_angular_tests, "run-npm-puppeteer-tests": $npm_puppeteer_tests, "run-npm-vite-plugin-esm-tests": $npm_vite_plugin_esm_tests, "run-npm-mount-utils-tests": $npm_mount_utils_tests, "run-npm-grep-tests": $npm_grep_tests, "run-npm-schematic-tests": $npm_schematic_tests}
-+{"bot-approval-required": $bot_approval_required, "run-driver-tests": $driver_tests, "run-server-tests": $server_tests, "run-app-ui-tests": $app_ui_tests, "run-launchpad-tests": $launchpad_tests, "run-reporter-tests": $reporter_tests, "run-frontend-shared-tests": $frontend_shared_tests, "run-system-tests": $system_tests, "run-cli-tests": $cli_tests, "run-unit-tests": $unit_tests, "run-npm-webpack-dev-server-tests": $npm_webpack_dev_server_tests, "run-npm-vite-dev-server-tests": $npm_vite_dev_server_tests, "run-npm-webpack-preprocessor-tests": $npm_webpack_preprocessor_tests, "run-npm-webpack-batteries-tests": $npm_webpack_batteries_tests, "run-npm-vue-tests": $npm_vue_tests, "run-npm-react-tests": $npm_react_tests, "run-npm-angular-tests": $npm_angular_tests, "run-npm-puppeteer-tests": $npm_puppeteer_tests, "run-npm-vite-plugin-esm-tests": $npm_vite_plugin_esm_tests, "run-npm-mount-utils-tests": $npm_mount_utils_tests, "run-npm-grep-tests": $npm_grep_tests, "run-npm-schematic-tests": $npm_schematic_tests, "docs-only": $docs_only}
- EOF
- }
- 
-@@ -451,6 +455,28 @@ while IFS= read -r file; do
-   esac
- done <<< "$CHANGED"
- 
-+# ----- docs-only detection ----------------------------------------------------
-+# Narrower than the documentation case above, which also covers config files
-+# that lint and Knip do read (eslint.config.ts, knip.json). Markdown under a
-+# src/, test/, fixtures or templates directory can be read by code, such as a
-+# codegen template, so it doesn't count.
-+if [[ "$filtering_branch_push" == "false" ]]; then
-+  docs_only=true
-+  while IFS= read -r file; do
-+    case "$file" in
-+      */src/*|src/*|*/test/*|test/*|*/__fixtures__/*|*/fixtures/*|*/templates/*)
-+        docs_only=false
-+        ;;
-+      *.md|*.mdx|assets/*|guides/*|LICENSE)
-+        ;;
-+      *)
-+        docs_only=false
-+        ;;
-+    esac
-+  done <<< "$CHANGED"
-+  echo "docs-only=$docs_only" >&2
-+fi
-+
- # ----- emit result ------------------------------------------------------------
- echo "Emitting pipeline parameters" >&2
- emit_json
+@@ -0,0 +1 @@
++export const greeting = (name: string) => `Welcome back, ${name}`
 ```
 
-**File**: `.circleci/src/pipeline/@pipeline.yml` (modified, +20/-0)
+**File**: `system-tests/projects/next-15-tsconfig-tailwind/pages-legacy/index.ts` (added, +1/-0)
 ```diff
-@@ -116,6 +116,11 @@ parameters:
-   run-npm-schematic-tests:
-     type: boolean
-     default: true
-+  # Set by generate-pipeline-parameters.sh when a PR changes only docs. Defaults
-+  # to false so that a continuation that omits it runs everything.
-+  docs-only:
-+    type: boolean
-+    default: false
- 
- orbs:
-   browser-tools: circleci/browser-tools@2.4.1
-@@ -3451,6 +3456,21 @@ jobs:
-           name: All jobs passed
-           command: echo "✅ All required jobs passed"
- 
-+  docs-check:
-+    executor: node-slim
-+    resource_class: small
-+    working_directory: ~/cypress
-+    steps:
-+      - checkout
-+      # Installs only the pinned checker, not the monorepo, so a docs-only PR
-+      # skips the full install.
-+      - run:
-+          name: Install markdown-link-check
-+          command: npm install --global "markdown-link-check@$(node -p "require('./package.json').devDependencies['markdown-link-check']")"
-+      - run:
-+          name: Check Markdown links 🔗
-+          command: yarn check-markdown-links
-+
-   # Fan-in gate: build complete and contributor PR approved (when applicable).
-   ready-to-test:
-     docker:
-```
-
-**File**: `.circleci/src/pipeline/workflows/pull-request.yml` (modified, +30/-12)
-```diff
-@@ -23,32 +23,44 @@ when:
-         equal: [ 'bill/server-vitest-foundation', << pipeline.git.branch >> ]
- 
- jobs:
-+  # A docs-only PR (pipeline.parameters.docs-only) skips every job from install
-+  # through test-kitchensink, since none of them read Markdown or images. Each
-+  # carries its own filter rather than relying on CircleCI dropping a job whose
-+  # upstreams are all filtered out. docs-check runs on every PR so
-+  # all-jobs-passed always has a job to wait for.
-+  - docs-check:
-+      filters: not (pipeline.git.branch matches /^pull\/[0-9]+/)
-+  # A fork PR can change the command docs-check runs, so it waits for approval.
-+  - docs-check:
-+      name: contributor-docs-check
-+      requires:
-+        - approve-contributor-pr
-+      filters: pipeline.git.branch matches /^pull\/[0-9]+/
-+
-   # Internal PRs — install and build run immediately, unless a bot pushed.
-   # Bots can't join the GitHub teams that restrict our contexts, and jobs after
-   # an approval run as the approver. The install runs the bot's dependency changes.
-   # The install has one variant per case because CircleCI drops a job whose
-   # requires are all filtered out.
-   - node_modules_install:
-       build-better-sqlite3: true
--      filters: pipeline.parameters.bot-approval-required == false and not (pipeline.git.branch matches /^pull\/[0-9]+/)
-+      filters: pipeline.parameters.docs-only == false and pipeline.parameters.bot-approval-required == false and not (pipeline.git.branch matches /^pull\/[0-9]+/)
-   - approve-bot-pr:
-       type: approval
--      filters: pipeline.parameters.bot-approval-required == true
-+      filters: pipeline.parameters.docs-only == false and pipeline.parameters.bot-approval-required == true
-   - node_modules_install:
-       name: bot-node-modules-install
-       build-better-sqlite3: true
-       requires:
-         - approve-bot-pr
--      filters: pipeline.parameters.bot-approval-required == true
-+      filters: pipeline.parameters.docs-only == false and pipeline.parameters.bot-approval-required == true
-   - build:
-       name: internal-pr-build
-       context: test-runner:env-canary
-       requires:
-         - node_modules_install
-         - bot-node-modules-install
--      filters:
--        branches:
--          ignore: /^pull\/[0-9]+/
-+      filters: pipeline.parameters.docs-only == false and not (pipeline.git.branch matches /^pull\/[0-9]+/)
- 
-   # External (contributor) PRs — everything gates behind manual approval
-   - approve-contributor-pr:
-@@ -61,39 +73,41 @@ jobs:
-       build-better-sqlite3: true
-       requires:
-         - approve-contributor-pr
--      filters:
--        branches:
--          only: /^pull\/[0-9]+/
-+      filters: &contributorCodeJobs pipeline.parameters.docs-only == false and pipeline.git.branch matches /^pull\/[0-9]+/
-   - build:
-       name: external-pr-build
-       requires:
-         - contributor-node-modules-install
--      filters:
--        branches:
--          only: /^pull\/[0-9]+/
-+      filters: *contributorCodeJobs
-   - ready-to-test:
-+      filters: &codeJobs pipeline.parameters.docs-only == false
-       requires:
-         - internal-pr-build
-         - external-pr-build
-         - approve-contributor-pr
-   - check-lockfile:
-+      filters: *codeJobs
-       requires:
-         - internal-pr-build
-         - external-pr-build
-   - check-ts:
-+      filters: *codeJobs
-       requires:
-         - internal-pr-build
-         - external-pr-build
-   - health-check:
-+      filters: *codeJobs
-       requires:
-         - internal-pr-build
-         - external-pr-build
-   - lint:
-       name: linux-lint
-+      filters: *codeJobs
-       requires:
-         - internal-pr-build
-         - external-pr-build
-   - lint-types:
-+      filters: *codeJobs
-       requires:
-         - internal-pr-build
-         - external-pr-build
-@@ -420,6 +434,7 @@ jobs:
-         - ready-to-test
- 
-   - test-kitchensink:
-+      filters: *codeJobs
-       requires:
-         - ready-to-test
- 
-@@ -446,6 +461,9 @@ jobs:
-   - all-jobs-passed:
-       requires:
-         # Always-run jobs
-+        - docs-check
-+        - contributor-docs-check
-+        # Skipped on docs-only PRs
-         - linux-lint
-         - check-lockfile
-         - check-ts
-```
-
-**File**: `CLAUDE.md` (modified, +2/-0)
-```diff
-@@ -42,6 +42,7 @@
- ## Working Constraints
- 
- - Worktrees must use a full `yarn` install in the worktree. Do not symlink `node_modules` or packages back to another checkout.
-+- Never run `git config user.name` or `git config user.email` in this repo or any of its worktrees. A linked worktree shares the main checkout's `.git/config`, so an identity set there for throwaway test commits authors every real commit too, and the CLA check rejects them. For a scratch commit, pass the identity to that one command (`git -c user.name=… -c user.email=… commit`), or set it inside a separate repo created with `git init`. Before pushing, check that `git log --format='%an <%ae>' origin/develop..HEAD` shows only the expected author.
- - Packaged-binary integration tests (`system-tests/test-binary`) need Docker and a built binary, so they do not run in the sandbox. When they are needed, provide the exact commands and ask the user to run them.
- - System tests under `system-tests/test` do run in cloud containers once the monorepo is built. Run them yourself rather than handing them off; see [Running system tests](./AGENTS.md#running-system-tests).
- - Keep follow-up work from the same task, such as review fixes and related instruction updates, on that task's branch. Create a separate branch only when the user asks for one.
-@@ -51,5 +52,6 @@
- - When a test feeds in output from a browser, tool or service (a stack trace, a CLI message, an API response), take its examples from real captured output, such as a fixture under `__fixtures__`, not names made up to look plausible. Keep inputs that only follow the format's rules in their own clearly labelled cases, and check that changelog examples come from the same real output.
- - Keep a `cli/CHANGELOG.md` entry to the user-facing change and the link, plus one before-and-after example only when it shows something the description doesn't. Cut any sentence that restates the change in other words, including a "For example" that only applies the description to one sample path or name.
- - Before committing or pushing, `yarn check-ts`, `yarn lint`, `yarn health-check` (knip), and relevant unit tests must pass locally. CI currently does not block expensive e2e jobs when these fail.
-+- When every changed file is Markdown (`*.md`, `*.mdx`), something under `assets/` or `guides/`, or `LICENSE`, skip the checks above and the install and build they need: none of them read those files. Run `yarn check-markdown-links` instead. It needs the root `yarn` install but no build, and it runs `markdown-link-check` over every Markdown file in the repo, failing on any link to a repo path that doesn't exist, including one the change deletes. URLs and `#` anchors aren't checked. Markdown under a `src/`, `test/`, `fixtures/` or `templates/` directory is code input, so it gets the full set. CI's `docs-only` parameter in `.circleci/scripts/generate-pipeline-parameters.sh` uses the same rule, and the two must stay in sync.
- 
- @AGENTS.md
-```
-
-**File**: `package.json` (modified, +2/-0)
-```diff
-@@ -63,6 +63,7 @@
-     "check-binary-on-cdn": "node ./scripts/binary/check-binary-on-cdn.js",
-     "check-lockfile": "yarn dedupe-lockfile --list --fail",
-     "check-lockfile-drift": "./scripts/check-lockfile-drift.sh",
-+    "check-markdown-links": "markdown-link-check --quiet --config scripts/markdown-link-check.json $(git ls-files '*.md' '*.mdx')",
-     "check-node-version": "node scripts/check-node-version.js",
-     "check-regex": "node scripts/check-regex.js",
-     "check-terminal": "node scripts/check-terminal.js",
-@@ -242,6 +243,7 @@
-     "lint-staged": "^16",
-     "listr2": "^9.0.5",
-     "lodash": "^4.17.21",
-+    "markdown-link-check": "3.15.0",
-     "minimist": "1.2.8",
-     "mobx": "6.13.6",
-     "mocha": "3.5.3",
-```
-
-**File**: `scripts/markdown-link-check.json` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+{
-+  "ignorePatterns": [
-+    {
-+      "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:"
-+    },
-+    {
-+      "pattern": "^//"
-+    },
-+    {
-+      "pattern": "^#"
-+    }
-+  ],
-+  "replacementPatterns": [
-+    {
-+      "pattern": "^/",
-+      "replacement": "{{BASEURL}}/"
-+    }
-+  ]
-+}
-```
-
-**File**: `yarn.lock` (modified, +314/-41)
-```diff
-@@ -6493,6 +6493,35 @@
-   resolved "https://registry.npmjs.org/@one-ini/wasm/-/wasm-0.1.1.tgz#6013659736c9dbfccc96e8a9c2b3de317df39323"
-   integrity sha512-XuySG1E38YScSJoMlqovLru4KTUNSjgVTIjyh7qMX6aNN5HY5Ct5LhRJdxO79JtTzKfzV/bnWpz+zquYrISsvw==
- 
-+"@oozcitak/dom@^2.0.2":
-+  version "2.0.2"
-+  resolved "https://registry.yarnpkg.com/@oozcitak/dom/-/dom-2.0.2.tgz#0f447f0b736aa6f36c5556ba811a44e56c71c26c"
-+  integrity sha512-GjpKhkSYC3Mj4+lfwEyI1dqnsKTgwGy48ytZEhm4A/xnH/8z9M3ZVXKr/YGQi3uCLs1AEBS+x5T2JPiueEDW8w==
-+  dependencies:
-+    "@oozcitak/infra" "^2.0.2"
-+    "@oozcitak/url" "^3.0.0"
-+    "@oozcitak/util" "^10.0.0"
-+
-+"@oozcitak/infra@^2.0.2":
-+  version "2.0.2"
-+  resolved "https://registry.yarnpkg.com/@oozcitak/infra/-/infra-2.0.2.tgz#e2f1cc0eeca3ac5cd551f0326a5f66f00cf1138b"
-+  integrity sha512-2g+E7hoE2dgCz/APPOEK5s3rMhJvNxSMBrP+U+j1OWsIbtSpWxxlUjq1lU8RIsFJNYv7NMlnVsCuHcUzJW+8vA==
-+  dependencies:
-+    "@oozcitak/util" "^10.0.0"
-+
-+"@oozcitak/url@^3.0.0":
-+  version "3.0.0"
-+  resolved "https://registry.yarnpkg.com/@oozcitak/url/-/url-3.0.0.tgz#a03c959c67e28aba9e29b2d35cd50d26cb5f2cc4"
-+  integrity sha512-ZKfET8Ak1wsLAiLWNfFkZc/BraDccuTJKR6svTYc7sVjbR+Iu0vtXdiDMY4o6jaFl5TW2TlS7jbLl4VovtAJWQ==
-+  dependencies:
-+    "@oozcitak/infra" "^2.0.2"
-+    "@oozcitak/util" "^10.0.0"
-+
-+"@oozcitak/util@^10.0.0":
-+  version "10.0.0"
-+  resolved "https://registry.yarnpkg.com/@oozcitak/util/-/util-10.0.0.tgz#f6b40472d96c210094a556ee5ccb8e77f1bd30af"
-+  integrity sha512-hAX0pT/73190NLqBPPWSdBVGtbY6VOhWYK3qqHqtXQ1gK7kS2yz4+ivsN07hpJ6I3aeMtKP6J6npsEKOAzuTLA==
-+
- "@opentelemetry/api@1.4.1":
-   version "1.4.1"
-   resolved "https://registry.yarnpkg.com/@opentelemetry/api/-/api-1.4.1.tgz#ff22eb2e5d476fbc2450a196e40dd243cc20c28f"
-@@ -12106,10 +12135,10 @@ async-settle@^1.0.0:
-   dependencies:
-     async-done "^1.2.2"
- 
--async@>=0.2.9, async@^3.2.3, async@^3.2.4:
--  version "3.2.4"
--  resolved "https://registry.yarnpkg.com/async/-/async-3.2.4.tgz#2d22e00f8cddeb5fde5dd33522b56d1cf569a81c"
--  integrity sha512-iAB+JbDEGXhyIUavoDl9WP/Jj106Kz9DEn1DPgYw5ruDn0e3Wgi3sKFm55sASdGBNOQB8F59d9qQ7deqrHA8wQ==
-+async@>=0.2.9, async@^3.2.3, async@^3.2.4, async@^3.2.6:
-+  version "3.2.6"
-+  resolved "https://registry.yarnpkg.com/async/-/async-3.2.6.tgz#1b0728e14929d51b85b449b7f06e27c1145e38ce"
-+  integrity sha512-htCUDlxyyCLMgaM3xXg0C0LW2xqfuQ6p05pCEIsXuyQ+a1koYKTuBMzRNwmybfLgvJDMd0r1LTn4+E0Ti6C2AA==
- 
- async@^2.6.4:
-   version "2.6.4"
-@@ -12491,6 +12520,11 @@ basic-ftp@^5.0.2:
-   resolved "https://registry.yarnpkg.com/basic-ftp/-/basic-ftp-5.2.2.tgz#4cb2422deddf432896bdb3c9b8f13b944ad4842c"
-   integrity sha512-1tDrzKsdCg70WGvbFss/ulVAxupNauGnOlgpyjKzeQxzyllBLS0CGLV7tjIXTK3ZQA9/FBEm9qyFFN1bciA6pw==
- 
-+basic-ftp@^6.2.4:
-+  version "6.2.6"
-+  resolved "https://registry.yarnpkg.com/basic-ftp/-/basic-ftp-6.2.6.tgz#84905c94db0e10415c9ba4ce61b30bc38875905a"
-+  integrity sha512-0EjZCaodOz6yiokv2JA1VyKGNdGxULZ+GGlPgG9tm4d+T/bHtX1hUch8CumDneBfpIbiSdn7TaCGwpM+gwsOlw==
-+
- batch@0.6.1:
-   version "0.6.1"
-   resolved "https://registry.yarnpkg.com/batch/-/batch-0.6.1.tgz#dc34314f4e679318093fc760272525f94bf25c16"
-@@ -13430,6 +13464,11 @@ chalk@^5.0.1, chalk@^5.1.2, chalk@^5.4.1, chalk@^5.6.0, chalk@^5.6.2:
-   resolved "https://registry.yarnpkg.com/chalk/-/chalk-5.6.2.tgz#b1238b6e23ea337af71c7f8a295db5af0c158aea"
-   integrity sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==
- 
-+chalk@^6.0.0:
-+  version "6.0.1"
-+  resolved "https://registry.yarnpkg.com/chalk/-/chalk-6.0.1.tgz#077d4667ad6e608c9687782caed3d534d7f9abc3"
-+  integrity sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==
-+
- change-case-all@1.0.14:
-   version "1.0.14"
-   resolved "https://registry.yarnpkg.com/change-case-all/-/change-case-all-1.0.14.tgz#bac04da08ad143278d0ac3dda7eccd39280bfba1"
-@@ -13542,6 +13581,35 @@ check-more-types@2.24.0:
-   resolved "https://registry.yarnpkg.com/check-more-types/-/check-more-types-2.24.0.tgz#1420ffb10fd444dcfc79b43891bbfffd32a84600"
-   integrity sha1-FCD/sQ/URNz8ebQ4kbv//TKoRgA=
- 
-+cheerio-select@^2.1.0:
-+  version "2.1.0"
-+  resolved "https://registry.yarnpkg.com/cheerio-select/-/cheerio-select-2.1.0.tgz#4d8673286b8126ca2a8e42740d5e3c4884ae21b4"
-+  integrity sha512-9v9kG0LvzrlcungtnJtpGNxY+fzECQKhK4EGJX2vByejiMX84MFNQw4UxPJl3bFbTMw+Dfs37XaIkCwTZfLh4g==
-+  dependencies:
-+    boolbase "^1.0.0"
-+    css-select "^5.1.0"
-+    css-what "^6.1.0"
-+    domelementtype "^2.3.0"
-+    domhandler "^5.0.3"
-+    domutils "^3.0.1"
-+
-+cheerio@^1.0.0-rc.10:
-+  version "1.2.0"
-+  resolved "https://registry.yarnpkg.com/cheerio/-/cheerio-1.2.0.tgz#f23b777c49021ead7475dcf3390d3535a7f896d6"
-+  integrity sha512-WDrybc/gKFpTYQutKIK6UvfcuxijIZfMfXaYm8NMsPQxSYvf+13fXUJ4rztGGbJcBQ/GF55gvrZ0Bc0bj/mqvg==
-+  dependencies:
-+    cheerio-select "^2.1.0"
-+    dom-serializer "^2.0.0"
-+    domhandler "^5.0.3"
-+    domutils "^3.2.2"
-+    encoding-sniffer "^0.2.1"
-+    htmlparser2 "^10.1.0"
-+    parse5 "^7.3.0"
-```
-
----
-
-### Incident Patch 3: `640c4423` (2026-11-24)
-**Commit Message**: fix: do not hang on Windows when a test sends a large file to a Chromium-based browser (#35506)
-
-* fix(server): limit how much a CDP connection queues for writing
-
-Node joins every chunk waiting on a socket into one write. A ~70 MB
-Runtime.evaluate, such as a 50 MB fixture sent to the driver, became a
-single write that Windows failed with ENOBUFS, closing the page's CDP
-connection and leaving the run hanging.
-
-Messages longer than 1M characters are now always sent as fragments, and
-frames are held back while 4 MiB are waiting on the socket, so no write
-grows past a few MiB.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* chore: add changelog entry
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(server): count each frame toward the CDP write limit and fail held messages on close
-
-- Hold a frame back if sending it would leave more than MAX_QUEUED_BYTES
-  waiting, not only while that much is already waiting
-- Send a frame regardless while the socket is under its high water mark,
-  since Node only emits drain after a write fills it
-- Fail a message whose held frame throws instead of throwing from the
-  drain listener, and keep sending the next one
-- On close, fail eac
-
-**File**: `cli/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -36,6 +36,7 @@
- - Fixed a regression in [16.0.0](#16-0-0) where, in Chromium-based browsers, a registered service worker was replaced by a new version every time the browser checked it for updates, even when its script had not changed. A service worker that calls `skipWaiting()` and `clients.claim()`, such as the one Mock Service Worker (MSW) uses, then took over the page in the middle of a test without the previous worker's state, so mocked requests reached the network. A service worker that kept a request open, such as a server-sent events stream, could also make [`cy.visit()`](https://on.cypress.io/visit) fail with a `pageLoadTimeout` error while the new version waited to take over. Setting `forceHttp1: true` worked around the issue. Fixes [#34943](https://github.com/cypress-io/cypress/issues/34943) and [#35204](https://github.com/cypress-io/cypress/issues/35204).
- - [`.type()`](https://on.cypress.io/type) now moves the caret of a `url` input as it types, and starts typing at a caret position your app set with `setSelectionRange()`. For example, after `.type('{leftArrow}{leftArrow}{leftArrow}')` on a `url` input holding `https://www.example.com`, the input's `selectionStart` is now `20` instead of staying at `23`. Fixed in [#35465](https://github.com/cypress-io/cypress/pull/35465).
- - [`.type()`](https://on.cypress.io/type) now accepts consecutive `{upArrow}` and `{downArrow}` sequences, such as `{upArrow}{upArrow}`, on `date`, `month`, `week`, `time`, and `datetime-local` inputs, and steps the value once per arrow. Previously, a single arrow worked but more than one in a row failed with an error saying the input required a valid date, month, week, time, or datetime. Fixed in [#35352](https://github.com/cypress-io/cypress/pull/35352).
-+- Fixed an issue on Windows where a test that sent a large file to Chrome, another Chromium-based browser, or Electron, such as a 50 MB video passed to [`.selectFile()`](https://on.cypress.io/selectfile) or loaded with [`cy.fixture()`](https://on.cypress.io/fixture), could stop responding, and `cypress run` waited until it was stopped. Fixed in [#35506](https://github.com/cypress-io/cypress/pull/35506).
- - When Chrome or another Chromium-based browser exits right after Cypress launches it, Cypress now reports an error with the browser's exit code instead of repeating "Still waiting to connect" for 50 seconds. Fixes [#35276](https://github.com/cypress-io/cypress/issues/35276).
- - Fixed an issue where, when the application under test was on a different origin than the one the test started on, such as within [`cy.origin()`](https://on.cypress.io/origin), `document.cookie` returned `HttpOnly` cookies and could overwrite or delete them. `document.cookie` now behaves as it does in the browser: it does not return `HttpOnly` cookies, and cannot set, change, or delete them. Fixed in [#35283](https://github.com/cypress-io/cypress/pull/35283).
- - Fixed a regression in [15.15.0](#15-15-0) where a [`cy.origin()`](https://on.cypress.io/origin) block could fail partway through with ``Timed out after waiting `60000ms` for your remote page to load.`` (with the default [`pageLoadTimeout`](https://on.cypress.io/configuration#Timeouts)) when an earlier test had left a page of that origin without using `cy.origin()`, such as an identity provider page that redirects back to your app. Fixes [#35475](https://github.com/cypress-io/cypress/issues/35475).
-```
-
-**File**: `packages/server/lib/browsers/cdp-protocol/send-large-messages-in-fragments.ts` (modified, +87/-19)
-```diff
-@@ -1,55 +1,120 @@
- import Debug from 'debug'
-+import type { Socket } from 'net'
- import type WebSocket from 'ws'
- 
- const debug = Debug('cypress:server:browsers:cdp-protocol:send-large-messages-in-fragments')
- 
--// Chrome closes a DevTools websocket, and everything on it, when its 100 MiB
--// read buffer overflows, but it reassembles fragmented messages. That buffer
--// can also hold bytes that arrived after the frame being read, so the threshold
--// leaves room under the cap. Smaller messages are sent as a single frame.
--export const FRAGMENT_MESSAGES_OVER_BYTES = 64 * 1024 * 1024
--
--// In UTF-16 code units, so a fragment is at most 3 MiB of UTF-8. Chrome takes
--// in small fragments faster than a few large ones.
-+// In UTF-16 code units, so a fragment is at most 3 MiB of UTF-8. Chrome closes
-+// a DevTools websocket when one frame overflows its 100 MiB read buffer, and
-+// takes in small fragments faster than a few large ones.
- export const FRAGMENT_CHARS = 1024 * 1024
- 
-+// Node joins every chunk waiting on a socket into one write, and Windows can
-+// fail a write of tens of MB with ENOBUFS, which closes the connection. A frame
-+// is held back while sending it would leave more than this waiting.
-+export const MAX_QUEUED_BYTES = 4 * 1024 * 1024
-+
- type SendCallback = (err?: Error) => void
- 
-+// Typed like the `ws.send` override's own parameters, which take either call shape.
-+interface Frame {
-+  data: any
-+  options: any
-+  callback?: SendCallback
-+  bytes: number
-+  // Shared by every fragment of one message.
-+  message: { done?: SendCallback }
-+}
-+
- // A string stores a character above U+FFFF, such as most emoji, as two UTF-16
- // units, and this range is always the first of them. ws encodes each fragment
- // to UTF-8 on its own, so a fragment ending on this unit would split the pair,
- // and each half would encode as U+FFFD.
- const isHighSurrogate = (charCode: number) => charCode >= 0xd800 && charCode <= 0xdbff
- 
-+const byteLength = (data: unknown) => typeof data === 'string' ? Buffer.byteLength(data) : 0
-+
- /**
-- * Patches a chrome-remote-interface client to send messages larger than
-- * FRAGMENT_MESSAGES_OVER_BYTES as fragments. Call once, right after connecting.
-+ * Patches a chrome-remote-interface client to send messages longer than
-+ * FRAGMENT_CHARS as fragments, and to hold frames back so no more than
-+ * MAX_QUEUED_BYTES wait to be written. Call once, right after connecting.
-  */
- export function sendLargeMessagesInFragments (client: object): void {
-   // Safe because chrome-remote-interface keeps its socket on the undeclared
--  // `_ws` field. A client without one, such as a test double, is left as is.
--  const ws = (client as { _ws?: WebSocket })._ws
-+  // `_ws` field, and ws keeps the TCP socket on `_socket`. A client without
-+  // one, such as a test double, is left as is.
-+  const ws = (client as { _ws?: WebSocket & { _socket?: Socket } })._ws
- 
-   if (!ws) {
--    debug('client has no socket, so messages over %d bytes will not be fragmented', FRAGMENT_MESSAGES_OVER_BYTES)
-+    debug('client has no socket, so messages longer than %d characters will not be fragmented', FRAGMENT_CHARS)
- 
-     return
-   }
- 
-   // Bound copy of the original, so the override can write without calling itself.
-   const send = ws.send.bind(ws)
-+  const socket = ws._socket
-+
-+  if (!socket) {
-+    debug('websocket has no TCP socket, so frames will not be held back')
-+  }
-+
-+  let frames: Frame[] = []
-+
-+  // Below the high water mark, Node emits `drain` only if a later write fills
-+  // it, so a frame larger than the limit is sent then rather than held forever.
-+  const fits = (bytes: number) => {
-+    return !socket || socket.writableLength < socket.writableHighWaterMark || socket.writableLength + bytes <= MAX_QUEUED_BYTES
-+  }
-+
-+  const failQueued = () => {
-+    const messages = new Set(frames.map(({ message }) => message))
-+
-+    frames = []
-+    messages.forEach(({ done }) => done?.(new Error('The CDP websocket closed before the message was sent')))
-+  }
-+
-+  const flush = () => {
-+    if (socket?.destroyed) {
-+      return failQueued()
-+    }
-+
-+    while (frames.length && fits(frames[0].bytes)) {
-+      const frame = frames.shift()!
-+
-+      try {
-+        send(frame.data, frame.options, frame.callback)
-+      } catch (err: any) {
-+        frames = frames.filter(({ message }) => message !== frame.message)
-+        frame.message.done?.(err)
-+      }
-+    }
-+  }
-+
-+  socket?.on('drain', flush)
-+  socket?.on('close', flush)
- 
-   // `ws.send` takes `(data, callback)` or `(data, options, callback)`.
-   ws.send = (data: any, optionsOrCallback?: any, callback?: SendCallback) => {
--    if (typeof data !== 'string' || Buffer.byteLength(data) <= FRAGMENT_MESSAGES_OVER_BYTES) {
--      return send(data, optionsOrCallback, callback)
-+    const done: SendCallback | undefined = typeof optionsOrCallback === 'function' ? optionsOrCallback : callback
-+
-+    if (typeof data !== 'string' || data.length <= FRAGMENT_CHARS) {
-+
-```
-
-**File**: `packages/server/test/unit/browsers/browser-cri-client.spec.ts` (modified, +3/-3)
-```diff
-@@ -8,7 +8,7 @@ import type { Protocol } from 'devtools-protocol'
- import { serviceWorkerClientEventHandlerName } from '@packages/proxy/lib/http/util/service-worker-manager'
- import { BrowserCriClient } from '../../../lib/browsers/browser-cri-client'
- import { CriClient } from '../../../lib/browsers/cdp-protocol/cri-client'
--import { FRAGMENT_MESSAGES_OVER_BYTES } from '../../../lib/browsers/cdp-protocol/send-large-messages-in-fragments'
-+import { FRAGMENT_CHARS } from '../../../lib/browsers/cdp-protocol/send-large-messages-in-fragments'
- import * as protocol from '../../../lib/browsers/protocol'
- import { cypressSessions } from '../../../lib/cypress-sessions'
- import { getMetadataHeaderValue } from '../../../lib/browsers/constants'
-@@ -564,7 +564,7 @@ describe('lib/browsers/browser-cri-client', function () {
-       expectCalledWith(options.browserClient.send, 'Runtime.runIfWaitingForDebugger', undefined, 'session-id')
-     })
- 
--    it('sends messages over the fragmenting threshold to the extra target as fragments', async () => {
-+    it('sends messages longer than FRAGMENT_CHARS to the extra target as fragments', async () => {
-       const originalSend = vi.fn()
-       const criClient = {
-         send: stub(),
-@@ -577,7 +577,7 @@ describe('lib/browsers/browser-cri-client', function () {
- 
-       await BrowserCriClient._onAttachToTarget(options as any)
- 
--      criClient._ws.send('a'.repeat(FRAGMENT_MESSAGES_OVER_BYTES + 1))
-+      criClient._ws.send('a'.repeat(FRAGMENT_CHARS + 1))
- 
-       expect(originalSend.mock.calls.length).toBeGreaterThan(1)
-     })
-```
-
-**File**: `packages/server/test/unit/browsers/cdp-connection.spec.ts` (modified, +3/-3)
-```diff
-@@ -5,7 +5,7 @@ import type { CdpEvent, CdpCommand } from '../../../lib/browsers/cdp-protocol/cd
- import type ProtocolMapping from 'devtools-protocol/types/protocol-mapping'
- import { CDPConnection } from '../../../lib/browsers/cdp-protocol/cdp-connection'
- import { CDPTerminatedError, CDPAlreadyConnectedError, CDPDisconnectedError } from '../../../lib/browsers/cdp-protocol/cri-errors'
--import { FRAGMENT_MESSAGES_OVER_BYTES } from '../../../lib/browsers/cdp-protocol/send-large-messages-in-fragments'
-+import { FRAGMENT_CHARS } from '../../../lib/browsers/cdp-protocol/send-large-messages-in-fragments'
- import { fireDisconnect as fireDisconnectListeners } from '../../support/helpers/cdp-disconnect'
- import WebSocket from 'ws'
- 
-@@ -178,12 +178,12 @@ describe('CDPConnection', () => {
-         await expect(cdpConnection.connect()).resolves.toBeUndefined()
-       })
- 
--      it('sends messages over the fragmenting threshold as fragments', async () => {
-+      it('sends messages longer than FRAGMENT_CHARS as fragments', async () => {
-         const originalSend = stubbedWebSocket.send
- 
-         await cdpConnection.connect()
- 
--        stubbedWebSocket.send('a'.repeat(FRAGMENT_MESSAGES_OVER_BYTES + 1))
-+        stubbedWebSocket.send('a'.repeat(FRAGMENT_CHARS + 1))
- 
-         expect(vi.mocked(originalSend).mock.calls.length).toBeGreaterThan(1)
-       })
-```
-
-**File**: `packages/server/test/unit/browsers/send-large-messages-in-fragments.spec.ts` (modified, +162/-16)
-```diff
-@@ -1,27 +1,44 @@
- import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
- import type { Mock } from 'vitest'
--import { once } from 'events'
--import type { AddressInfo } from 'net'
-+import { EventEmitter, once } from 'events'
-+import type { AddressInfo, Socket } from 'net'
- import CDP from 'chrome-remote-interface'
- import WebSocket from 'ws'
--import { FRAGMENT_CHARS, FRAGMENT_MESSAGES_OVER_BYTES, sendLargeMessagesInFragments } from '../../../lib/browsers/cdp-protocol/send-large-messages-in-fragments'
-+import { FRAGMENT_CHARS, MAX_QUEUED_BYTES, sendLargeMessagesInFragments } from '../../../lib/browsers/cdp-protocol/send-large-messages-in-fragments'
- 
- describe('sendLargeMessagesInFragments', () => {
-   describe('with a stub socket', () => {
-     let originalSend: Mock
-+    let tcpSocket: EventEmitter & { writableLength: number, writableHighWaterMark: number, destroyed: boolean }
-     let client: { _ws: WebSocket }
- 
-     beforeEach(() => {
--      originalSend = vi.fn()
--      // Safe because only `send` is exercised.
--      client = { _ws: { send: originalSend } as unknown as WebSocket }
-+      tcpSocket = Object.assign(new EventEmitter(), { writableLength: 0, writableHighWaterMark: 16 * 1024, destroyed: false })
-+      // Each frame waits on the socket until the test drains it.
-+      originalSend = vi.fn((chunk: string | Buffer) => {
-+        tcpSocket.writableLength += Buffer.byteLength(chunk)
-+      })
-+
-+      // Safe because only `send` and the TCP socket's queue state are exercised.
-+      client = { _ws: { send: originalSend, _socket: tcpSocket } as unknown as WebSocket }
- 
-       sendLargeMessagesInFragments(client)
-     })
- 
--    it('sends a message up to the fragmenting threshold unchanged', () => {
-+    const drain = () => {
-+      tcpSocket.writableLength = 0
-+      tcpSocket.emit('drain')
-+    }
-+
-+    const drainAll = () => {
-+      while (tcpSocket.writableLength) {
-+        drain()
-+      }
-+    }
-+
-+    it('sends a message of up to FRAGMENT_CHARS characters as one frame', () => {
-       const callback = vi.fn()
--      const message = 'a'.repeat(FRAGMENT_MESSAGES_OVER_BYTES)
-+      const message = 'a'.repeat(FRAGMENT_CHARS)
- 
-       client._ws.send(message, callback)
- 
-@@ -34,11 +51,11 @@ describe('sendLargeMessagesInFragments', () => {
-       ['(data, options, callback)', (message: string, callback: () => void) => client._ws.send(message, {}, callback)],
-     ])('sends a larger message as text fragments that reassemble to it, calling back once after the last, when called as %s', (_, send) => {
-       const callback = vi.fn()
--      // Its byte length is over the threshold but its string length is not, and
--      // the first cut would fall between the two halves of the surrogate pair.
--      const message = `${'a'.repeat(FRAGMENT_CHARS - 1)}😀${'é'.repeat(FRAGMENT_MESSAGES_OVER_BYTES / 2)}`
-+      // The first cut would fall between the two halves of the surrogate pair.
-+      const message = `${'a'.repeat(FRAGMENT_CHARS - 1)}😀${'é'.repeat(FRAGMENT_CHARS * 4)}`
- 
-       send(message, callback)
-+      drainAll()
- 
-       const calls = originalSend.mock.calls
-       const chunks: string[] = calls.map(([chunk]) => chunk)
-@@ -63,25 +80,129 @@ describe('sendLargeMessagesInFragments', () => {
-       // Nothing is lost, duplicated or reordered.
-       expect(chunks.join('')).toBe(message)
-     })
-+
-+    it('holds frames back while MAX_QUEUED_BYTES are waiting, then sends them in order as the socket drains', () => {
-+      const large = 'a'.repeat(FRAGMENT_CHARS * 16)
-+      const small = '{"id":2}'
-+
-+      client._ws.send(large, vi.fn())
-+      client._ws.send(small, vi.fn())
-+
-+      // Stops at the first frame that takes the queue to the limit.
-+      expect(originalSend).toHaveBeenCalledTimes(MAX_QUEUED_BYTES / FRAGMENT_CHARS)
-+
-+      let peak = tcpSocket.writableLength
-+
-+      while (tcpSocket.writableLength) {
-+        drain()
-+        peak = Math.max(peak, tcpSocket.writableLength)
-+      }
-+
-+      expect(peak).toBeLessThanOrEqual(MAX_QUEUED_BYTES)
-+
-+      const chunks: string[] = originalSend.mock.calls.map(([chunk]) => chunk)
-+
-+      expect(chunks.at(-1)).toBe(small)
-+      expect(chunks.slice(0, -1).join('')).toBe(large)
-+    })
-+
-+    it('counts the next frame toward MAX_QUEUED_BYTES before sending it', () => {
-+      // 3 bytes of UTF-8 each, so every fragment is 3 MiB.
-+      client._ws.send('€'.repeat(FRAGMENT_CHARS * 3))
-+
-+      expect(originalSend).toHaveBeenCalledOnce()
-+
-+      let peak = tcpSocket.writableLength
-+
-+      while (tcpSocket.writableLength) {
-+        drain()
-+        peak = Math.max(peak, tcpSocket.writableLength)
-+      }
-+
-+      expect(originalSend).toHaveBeenCalledTimes(3)
-+      expect(peak).toBeLessThanOrEqual(MAX_QUEUED_BYTES)
-+    })
-+
-+    it('sends a frame larger than MAX_QUEUED_BYTES while the socket is under its high water mark, since no drain would follow', () => {
-+      const frame = Buffer.alloc(MAX_QUEUED_BYTES + 1)
-+
-+   
+@@ -0,0 +1 @@
++export * from './greeting'
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35537** (2026-11-24): chore: fix eslint-plugin-regexp errors in driver specs (@jennifer-shehane)
-- **PR #35536** (2026-11-24): chore: fix type error in angular-21 default specPattern fixture config (@jennifer-shehane)
-- **PR #35535** (2026-11-24): dependency: update simple-git to 4.1.0 (@jennifer-shehane)
-- **PR #35534** (2026-11-24): test: de-flake browser_reset IndexedDB steps and cover open connections (@jennifer-shehane)
-- **PR #35533** (2026-11-24): misc: explain blocked install scripts when the Cypress binary is missing (@jennifer-shehane)
-- **PR #35532** (2026-11-24): test: pin the interception.error message in the proxy-off brotli e2e (@jennifer-shehane)
+- **PR #35637** (2026-12-03): dependency: update engine.io to 6.6.12 (@mschile)
+- **PR #35635** (2026-12-03): test: reject getCodecData on fluent-ffmpeg errors (@mschile)
+- **PR #35634** (2026-12-03): test: run the schematic tests against this repo's Cypress instead of the released one (@mschile)
+- **PR #35633** (2026-12-03): perf: use the browser's URL for source-map in the runner bundles (@jennifer-shehane)
+- **PR #35632** (2026-12-02): dependency: update http-proxy-middleware to 2.0.12 (@mschile)
+- **PR #35631** (closed): docs: add openSUSE build requirements to CONTRIBUTING.md (@Avinesh)
 
 ---
 
@@ -2161,21 +1631,21 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add a guide and script for measuring a regex before adding it
+## X. compile Angular component specs that the app build tsconfig excludes
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b176208c`: add a guide and script for measuring a regex before adding it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `277544cc`: compile Angular component specs that the app build tsconfig excludes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- **Regex performance** — Before adding or changing a regex, follow [Writing performant regular expressions](./guides/writing-performant-regular-expressions.md) and measure it with `yarn check-regex`.
+- Fixed an issue where Angular component tests with webpack failed with "`<spec>` is missing from the TypeScript compilation" when the project's build tsconfig, such as `tsconfig.app.json`, listed the specs in `exclude` to keep them out of `ng build`. Fixed in [#35542](https://github.com/cypress-io/cypress/pull/35542).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2185,7 +1655,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b176208c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `277544cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

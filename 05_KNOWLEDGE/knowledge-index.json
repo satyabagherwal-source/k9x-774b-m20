@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T10:20:40.375Z",
+  "last_updated": "2026-12-03T10:30:12.174Z",
   "total_verified_learnings": 9198,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29633,
+  "total_items": 29635,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb499da15f972e37b754f1618b94ef013aed43ebc3fb4e7085cc92c41038823d",
+      "content_hash": "dac38836acb47f9d284e1a3f62a36936aadece0fd339fbfda0888749d1bba619",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T04:54:21.710Z"
+      "persisted_at": "2026-12-03T10:30:11.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "81e892cc70c83fc05be8aa5bd6c3509515f5d41c79bc1e479c488ae4b9e5fd09",
+      "content_hash": "218880c37de5ef39be75d8e87a784af1349cf3110a9f71daf46671a1d1858787",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T04:54:21.935Z"
+      "persisted_at": "2026-12-03T10:30:12.174Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5178231c5cbe74d650f7a7a08573bb426e0355136ffe717541ef21c20080e35f",
+      "content_hash": "a65c56ca50ea228cece0b7a42e209a783b6720c9af9047a6ea53bb0e3d0338aa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:06:42.416Z"
+      "persisted_at": "2026-12-03T10:30:10.667Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee84b0131658be4dd1dbffdad1d192b273ba9b1ba7a62e7461483a567b818914",
+      "content_hash": "10475ce0a13f3cd9ce8318ec3dbd6f211cc665918f41c4027ed4ac3d064293ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:06:42.715Z"
+      "persisted_at": "2026-12-03T10:30:10.897Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -278134,8 +278134,8 @@
       "slug": "cypress-io-cypress",
       "platform": "github",
       "source_url": "https://github.com/cypress-io/cypress",
-      "source_version": "c4799792",
-      "content_hash": "2264c1b562b119daa2b5495ff1167a00e8b776681720dfd5dc3a35af44bea3b2",
+      "source_version": "8a2b43e3",
+      "content_hash": "ab81016bdf3bc3dca75c677b8d6070e495992d60b380dc710772487d79f67eb8",
       "dossier_path": "07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
       "promoted_rules": [
@@ -278158,6 +278158,11 @@
           "number": 11093,
           "title": "replay held requestAnimationFrame callbacks with the time they run",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11972,
+          "title": "compile Angular component specs that the app build tsconfig excludes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278165,7 +278170,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T11:17:51.115Z",
+      "verified_at": "2026-12-03T10:30:01.591Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278219,10 +278224,10 @@
       "relative_path": "08_VERIFICATION/cypress-io-cypress-verification-protocol-empirical-defect-shield-for-cypress-io-.md",
       "title": "Verification Protocol: Empirical Defect Shield for cypress-io/cypress",
       "repository": "cypress-io/cypress",
-      "source_version": "5a30d970",
-      "content_hash": "cc203dfceb0d1067229419e4f469a9cf8a8a0d96409545b4b1c61fc794131aae",
+      "source_version": "8a2b43e3",
+      "content_hash": "dec5ebf0c72fe9f6c4f957fff4e78283d2022cb7827ba63dd9ef1bd75089c41e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T00:43:32.201Z"
+      "persisted_at": "2026-12-03T10:30:02.604Z"
     },
     "learn-github-gluesql-gluesql": {
       "learning_id": "learn-github-gluesql-gluesql",
@@ -278379,9 +278384,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cypress-io-cypress-learnings",
       "repository": "cypress-io-cypress-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8d98e6173467e81ca29f68c2e64365ad6a8a3eab51a5a0f539394cc34d6b46c",
+      "content_hash": "cf983e3e2659d551b592efd2d486677407746d07b02b3a98ac0c06c8e102744c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:22:56.613Z"
+      "persisted_at": "2026-12-03T10:30:09.730Z"
     },
     "domain_intelligence-architecture-intelligence-gluesql-gluesql-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gluesql-gluesql-learnings-core-invariants",
@@ -350215,10 +350220,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cypress-io-cypress-technical-construction-intelligence-cypress-io-cypress-core-i.md",
       "title": "Technical Construction Intelligence: cypress-io/cypress Core Invariants",
       "repository": "cypress-io/cypress",
-      "source_version": "5a30d970",
-      "content_hash": "d84721c3056aec411a5783a079c4ca631ae1a254696af6e77511231106ea4a67",
+      "source_version": "8a2b43e3",
+      "content_hash": "b83115aed867885b54a26db367048449a7ffa14a9b5bdf153930d08c115ef6d9",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T00:43:32.011Z"
+      "persisted_at": "2026-12-03T10:30:02.394Z"
     },
     "rule-10405": {
       "learning_id": "rule-10405",
@@ -350306,9 +350311,9 @@
       "title": "Technical Construction Intelligence: cypress-io-cypress-learnings Core Invariants",
       "repository": "cypress-io-cypress-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c6f7c71cfb4ccc6007ea2fdf2002b62b6b6b97b27f7ccf25fed77d8c2fd0f84",
+      "content_hash": "8757a835acb55aef248936c59bc67ec337ed005ee1b8ea28cdf02db2a65368f5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T00:43:48.154Z"
+      "persisted_at": "2026-12-03T10:30:09.519Z"
     },
     "rule-10408": {
       "learning_id": "rule-10408",
@@ -366383,13 +366388,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TWGX-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YEPT-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4056f626ad1d15202101798877ceba38e944514c8cdbd72f9e95da68391056d",
+      "content_hash": "adebd686da35eed8f034580eae6e780f29187201be61bcc46a30e0984af00888",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:06:42.088Z"
+      "persisted_at": "2026-12-03T10:30:10.439Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -395240,13 +395245,13 @@
       "item_id": "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YJO9-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YFPS-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "title": "send_custom_email: Fix crash when sending to remote servers.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "17a9926efc1acc8624ff9295a80388e8a25dc644ec9fdd87a424b2096d3f98d7",
+      "content_hash": "bbbc9cfad00e51809bf02bd1c1412a9883c2c41b97390cef6a43089d309734cc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T04:54:21.465Z"
+      "persisted_at": "2026-12-03T10:30:11.729Z"
     },
     "rule-11578": {
       "learning_id": "rule-11578",
@@ -409883,6 +409888,32 @@
       "content_hash": "4033b96f784cd0905c2fb139bc0af4b0afadb782253e3ba164136a6d42db99e7",
       "domain_letter": "B",
       "persisted_at": "2026-12-03T10:20:00.397Z"
+    },
+    "rule-11972": {
+      "learning_id": "rule-11972",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11972,
+      "title": "compile Angular component specs that the app build tsconfig excludes",
+      "source_url": "https://github.com/cypress-io/cypress",
+      "source_version": "8a2b43e3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T10:30:01.591Z"
+    },
+    "candidate_directive-compile-angular-component-specs-that-the-app-build-tsconfig-excludes": {
+      "item_id": "candidate_directive-compile-angular-component-specs-that-the-app-build-tsconfig-excludes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YDS2-compile-angular-component-specs-that-the-app-build-tsconfig-excludes.md",
+      "title": "compile Angular component specs that the app build tsconfig excludes",
+      "repository": "cypress-io-cypress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "de63a85c94b484c460b81b4d1c2a953b176a628e2d2e7f855033ce03761b7a75",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T10:30:09.225Z"
     }
   },
   "ai-builder-brain": {

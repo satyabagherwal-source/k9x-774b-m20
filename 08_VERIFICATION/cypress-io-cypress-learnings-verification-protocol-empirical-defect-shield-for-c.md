@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T11:22:56.066Z",
+  "timestamp": "2026-12-03T10:30:09.095Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cypress-io-cypress-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cypress-io-cypress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T11:22:56.066Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T10:30:09.095Z`  
 > **Learning ID**: `LEARN-EVO-cypress-io-cypress-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source**: github ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
-> **Source Version**: `c4799792`  
+> **Source Version**: `8a2b43e3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T11:17:50.218Z  
+> **Timestamp**: 2026-12-03T10:30:00.649Z  
 > **Learning ID**: `learn-github-cypress-io-cypress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T11:17:47.926Z  
+> **Harvest Timestamp**: 2026-12-03T10:29:59.505Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast, easy and reliable testing for anything that runs in a browser.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 51044 stars
+- **Stars / Engagement**: 51064 stars
 
 ---
 
@@ -1006,13 +1006,11 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35574** (2026-11-28): **chore: cover Chrome for Testing in driver browser-name checks**
-  *Symptoms*: - Closes N/A — part of moving the internal test suites’ default browser from Electron to Chrome for Testing (CfT)  ### Additional details  Chrome for Testing reports `Cypress.browser.name` as `chrome-for-testing`, never `chrome`, and the browser matchers compare names exactly. So any driver spec that checks for `'chrome'` by name quietly skips its Chrome branch under CfT. This PR goes through those checks one by one and asks the same question each time: does the test mean Google Chrome specifically, or any Chrome build?  - **`e2e/testConfigOverrides.cy.ts`:** adds a `browser: 'chrome-for-testing'` case and a matching `ranChromeForTesting` flag in the `after` hook. Before this, the hook expected every flag to be false under CfT, so the spec passed without running a single browser-gated test. The `'chrome'` case stays, since checking exact name matching is the whole point of it. - **`commands/actions/click.cy.ts`** (`no click when element is disabled`): the disabled `<button>` gets `mouseenter`/`mousedown`/`mouseup` in every Blink build I tried (Chrome for Testing 158 and Electron 150, with the assertion temporarily running in every browser). So this is engine behavior, not something only Google Chrome does. The gate is now the spec’s existing `isChromium116OrLater`, the same version split that `handles disabled attr` already uses for disabled-element mouse events. - **`e2e/xhr_abort.cy.ts`:** the `chrome >= 71` block is now gated on `['chrome', 'chrome-for-testing']`, so the t
-  **Post-Mortem & Fix Analysis**:
-  >  <h3>   <a href="https://cloud.cypress.io/projects/ypt4pf?utm_source=github&utm_medium=flaky&utm_campaign=project">cypress</a>&nbsp;   <picture><img src="https://assets.cypress.io/github-pr-comment-icons/chevron.svg" alt="" width="14" height="14" /></picture>&nbsp;   <a href="https://cloud.cypress.io/projects/ypt4pf/runs/75942/overview?utm_source=github&utm_medium=flaky&utm_campaign=run%20number">Run #75942</a> </h3>  <details>   <summary>     <strong>Run Properties:</strong>&nbsp;     <code><picture><img src="https://assets.cypress.io/github-pr-comment-icons/passed.svg" alt="status check passed" width="10" height="10" /></picture>&nbsp;Passed&nbsp;<a href="https://cloud.cypress.io/projects/ypt4pf/runs/75942/overview?utm_source=github&utm_medium=flaky&utm_campaign=run%20number">#75942</a></code> &nbsp;&bull;&nbsp;     <code><picture><img src="https://assets.cypress.io/github-pr-comment-icons/git-commit.svg" alt="git commit" width="10" height="10" /></picture> <a href="https://github.co
+- **Issue #35637** (2026-12-03): **dependency: update engine.io to 6.6.12**
+  *Symptoms*: - Closes N/A  ### Additional details  Upgrades `engine.io` from `6.6.9` to `6.6.12`. This copy ships: `engine.io` is a runtime dependency of `@packages/socket`, and the same `6.6.12` entry now also serves the `socket.io` dependency of `@packages/socket` and `@packages/server`.  `@packages/socket` pins `engine.io` exactly, so I bumped the direct dependency to the first release that clears both advisories. `6.6.10`–`6.6.12` are patch releases with bug fixes only, and keep the same `ws@~8.21.0` and `engine.io-parser@~5.2.1` ranges, so the patched `engine.io-parser@5.2.3` is unchanged.  Snyk issues cleared:  - [SNYK-JS-ENGINEIO-20335255](https://security.snyk.io/vuln/SNYK-JS-ENGINEIO-20335255): Uncaught Exception (CVE-2026-102599), high - [SNYK-JS-ENGINEIO-23188826](https://security.snyk.io/vuln/SNYK-JS-ENGINEIO-23188826): Uncaught Exception (CVE-2026-137200), high  Checks run:  - `yarn check-lockfile`: passed - `yarn check-lockfile-drift`: passed - `yarn build`: passed - `yarn check-ts`: passed - `yarn lint --scope @packages/socket`: passed - `yarn health-check`: passed - `yarn workspace @packages/socket test`: passed - `yarn workspace @packages/server test-unit test/unit/socket.spec.ts`: passed - `yarn workspace @packages/server test-integration test/integration/websockets.spec.ts`: passed - `yarn workspace @packages/extension test`: passed  ### Steps to test  N/A  ### How has the user experience changed?  No change  ### PR Tasks  - [na] Is there an associated issue with mainta
 
-- **Issue #35572** (2026-11-28): **chore: emit a loadable ESM build for @packages/https-proxy**
-  *Symptoms*: - Closes N/A. There's no issue for this one. It's a small build fix I found while checking where `@packages/https-proxy`'s `"module"` field pointed. It's related to #34829, which moved lint ignores for build output to one central place.  ### Additional details  `package.json` advertises `"module": "esm/index.js"`, but that file never existed. `tsconfig.esm.json` set `"noEmit": true`, so `build:esm` deleted `esm/` and then wrote nothing back into it. Once I turned emitting on, I found the output still couldn't be loaded by Node's own ESM loader. So this PR goes the whole way:  - **Emit the build:** drop `noEmit` from `tsconfig.esm.json`. - **Make it real ESM:**   - Relative imports in `lib/` now end in `.js`, because Node's ESM loader won't guess an extension. A package-scoped `n/file-extension-in-import` lint rule keeps it that way, and it can auto-fix.   - `build:esm` writes `esm/package.json` containing `{"type":"module"}`. Putting `"type": "module"` on the package itself would break `cjs/`, which `main` still points at.   - `ca.ts` imports `node-forge` by its default export. Node can't read named exports from that CommonJS package, so the named import failed with ``does not provide an export named 'md'``. - **Declare the runtime dependency:** `lib/server.ts` imports `@packages/network` at runtime, but it was only a devDependency and worked because the monorepo hoists it. It's now a dependency. `@packages/server` already depends on both packages, so the binary's contents do
+- **Issue #35635** (2026-12-03): **test: reject getCodecData on fluent-ffmpeg errors**
+  *Symptoms*: <!-- Thanks for contributing! PLEASE... - Before writing any code, confirm an open issue exists for this work and that you have commented on it to indicate your intent. See: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md#pull-requests - Read our contributing guidelines: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md  - Read our Code Review Checklist on coding standards and what needs to be done before a PR can be merged: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md#Code-Review-Checklist - Mark this PR as "Draft" if it is not ready for review. - Make sure you set the correct base branch based on what packages you're changing: https://github.com/cypress-io/cypress/blob/develop/CONTRIBUTING.md#branches -->  - Closes N/A  ### Additional details  `getCodecData` in `system-tests/lib/video.ts` ran a fluent-ffmpeg command with no `'error'` listener. fluent-ffmpeg schedules `emitEnd(new Error('Output stream closed'))` 20ms after the output stream closes if the ffmpeg process hasn't exited yet (`fluent-ffmpeg/lib/processor.js`). With no listener, that `'error'` event throws an uncaught exception in the system-tests mocha process, and mocha pins it on whichever test happens to be running.  This was seen on `system-tests-electron` in #35476: `issue_8280_spec.js` failed with `Error: Output stream closed at Timeout._onTimeout (fluent-ffmpeg/lib/processor.js:491)` right after `video_compression_spec` (a `getCodecData` caller) ran
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1029,506 +1027,588 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08aeee75` (2026-11-28)
-**Commit Message**: fix: replay held requestAnimationFrame callbacks with the time they run (#35566)
+### Incident Patch 1: `277544cc` (2026-12-02)
+**Commit Message**: fix: compile Angular component specs that the app build tsconfig excludes (#35542)
 
-* fix: give replayed requestAnimationFrame callbacks the time they run
+* fix: keep Angular component specs in the generated tsconfig when the app build excludes them
 
-While the driver pauses timers (cy.screenshot with
-disableTimersAndAnimations), rAF callbacks that come due are held and
-replayed on unpause. They were replayed with the timestamp the browser
-passed when they came due, which is stale by the length of the pause and
-earlier than performance.now() reads in setTimeout callbacks replayed in
-the same flush.
+The tsconfig that @cypress/webpack-dev-server generates for Angular
+component testing extends the build's tsConfig (usually tsconfig.app.json)
+and sets its own `include`, but inherited the parent's `exclude`. Projects
+that keep specs next to their components add `src/**/*.cy.ts` to
+tsconfig.app.json's `exclude` so `ng build` and `ng extract-i18n` stop
+type-checking them, and that same exclude then filtered the specs out of
+the component test compilation. @ngtools/webpack failed with
+"<spec> is missing from the TypeScript compilation".
 
-Replay now reads performance.now() once per flush and passes it to every
-held rAF callback, matching how callbacks in one real frame share a
-timestamp. Other timers keep their original arguments.
+The generated tsconfig now sets `exclude` to its own outDir, which is the
+default TypeScript applies when `exclude` is unset that `**` doesn't
+already skip (node_modules stays out either way).
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r3m9LtBn5gLVwYb8xD
-
-* chore: lead the rAF replay comment with its effect
-
-Open with what the replay does to a held callback's timestamp, with an
-example, before the reason, per the code comment guidelines.
+The angular-21 system-test project now excludes `src/**/*.cy.ts` from
+tsconfig.app.json, mirroring that setup.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r3m9LtBn5gLVwYb8xD
+Claude-Session: https://claude.ai/code/session_01WUv8r5L4XRmvHhPj1CVeZQ
 
-* test: assert replayed rAF timestamps are current in the d
+* chore: tighten the generated Angular tsconfig 
 
 **File**: `cli/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -7,6 +7,7 @@
- 
- **Bugfixes:**
- 
-+- `requestAnimationFrame()` callbacks in your application that come due while [`cy.screenshot()`](https://on.cypress.io/screenshot) takes a screenshot now receive the time they run once the screenshot finishes, as they would in a real frame, instead of the time they came due. Fixed in [#35566](https://github.com/cypress-io/cypress/pull/35566).
- - Fixed an issue where setting up a testing type wrote `import` and `export default` into an empty `cypress.config.cjs` when your `package.json` has `"type": "module"`, so the configuration file then failed to load. Fixed in [#35543](https://github.com/cypress-io/cypress/pull/35543).
- - Fixed an issue where the `junit` reporter, and custom reporters that use `mocha-junit-reporter`, printed `Couldn't determine Mocha version` on every run. Fixed in [#35561](https://github.com/cypress-io/cypress/pull/35561).
- 
-```
-
-**File**: `packages/driver/cypress/e2e/cy/timers.cy.ts` (modified, +8/-3)
-```diff
-@@ -178,21 +178,26 @@ describe('driver/src/cy/timers', () => {
- 
-         expect(id1).to.eq(1)
- 
-+        let unpausedAt: number
-+
-         cy
-         .wait(100)
-         .log('requestAnimationFrame should NOT have fired when paused')
-         .window().its('bar').should('be.null')
-         .log('requestAnimationFrame should now fire when unpaused')
-         .then(() => {
-+          unpausedAt = win.performance.now()
-+
-           // now go ahead and run all the queued timers
-           return cy.pauseTimers(false)
-         })
- 
-         cy.window().its('bar').should('eq', 'bar')
-         .and(() => {
--          // requestAnimationFrame should have passed through
--          // its high res timestamp from performance.now()
--          expect(rafStub).to.be.calledWithMatch(Number)
-+          // The callback's frame came due during the wait, so a timestamp from
-+          // before unpausing means it was given that frame's stale time
-+          expect(rafStub).to.be.calledOnce
-+          expect(rafStub.firstCall.args[0]).to.be.at.least(unpausedAt)
-         })
-         .then(() => {
-           win.bar = 'foo'
-```
-
-**File**: `packages/runner/injection/timers.ts` (modified, +23/-0)
-```diff
-@@ -18,6 +18,12 @@ export const createTimers = () => {
-   let timerQueue: QueuedTimer[]
-   let canceledTimerIds: Record<number, boolean>
- 
-+  // Bound when the timers are created, before any app or test code runs, so
-+  // held rAF callbacks keep the clock real frames use even after
-+  // `performance.now` is replaced, as `cy.clock(now, ['performance'])` does
-+  const { performance } = window
-+  const frameClock = performance.now.bind(performance)
-+
-   const reset = () => {
-     paused = false
-     flushing = false
-@@ -36,6 +42,13 @@ export const createTimers = () => {
-   const flushTimerQueue = () => {
-     flushing = true
- 
-+    // Held rAF callbacks receive the time the first of them runs: one that came
-+    // due at 16 and replays at 5016 is called with 5016, not 16. The replay
-+    // runs outside any rendering frame, so the timestamp the browser passed is
-+    // stale by the length of the pause. Like callbacks in one real frame, every
-+    // rAF callback in this flush shares that timestamp.
-+    let frameTimestamp: number | undefined
-+
-     timerQueue.forEach((timer) => {
-       const { timerId, type, fnOrCode, params } = timer
- 
-@@ -46,6 +59,16 @@ export const createTimers = () => {
-         return
-       }
- 
-+      if (type === 'requestAnimationFrame') {
-+        if (frameTimestamp === undefined) {
-+          frameTimestamp = frameClock()
-+        }
-+
-+        invoke(fnOrCode, [frameTimestamp])
-+
-+        return
-+      }
-+
-       invoke(fnOrCode, params)
-     })
+@@ -12,6 +12,7 @@
+ - Fixed an issue where [`cy.visit()`](https://on.cypress.io/visit) to an `http://` URL could hang in Chrome until the run was killed, well past `pageLoadTimeout`, because Chrome's HTTPS-First mode silently upgraded the navigation to `https://`. Fixes [#35520](https://github.com/cypress-io/cypress/issues/35520).
+ - Fixed a regression in [16.0.0](#16-0-0) where [`cy.screenshot()`](https://on.cypress.io/screenshot) timed out in the Electron browser on Linux when Cypress ran in a Wayland desktop session, such as the default session on Ubuntu 26.04. This affected `cypress run` without `--headed`, and `cypress open --headless`. Fixes [#35508](https://github.com/cypress-io/cypress/issues/35508).
+ - Fixed an issue where Next.js component tests with webpack failed with "Using `export * from '...'` in a page is disallowed" when the project had no `pages` directory, as in App Router projects, and a dependency such as `@mui/material` used `export *`. Fixes [#31385](https://github.com/cypress-io/cypress/issues/31385).
++- Fixed an issue where Angular component tests with webpack failed with "`<spec>` is missing from the TypeScript compilation" when the project's build tsconfig, such as `tsconfig.app.json`, listed the specs in `exclude` to keep them out of `ng build`. Fixed in [#35542](https://github.com/cypress-io/cypress/pull/35542).
+ - Fixed an issue where [`cy.visit()`](https://on.cypress.io/visit) and [`cy.request()`](https://on.cypress.io/request) followed a redirect to a full URL containing `.` or `..` path segments, such as `Location: http://localhost:3000/./hello`, by requesting that path as written instead of `/hello` as browsers do. Servers that route by exact path answered with a 404. Fixes [#31890](https://github.com/cypress-io/cypress/issues/31890).
+ - Fixed a regression in [16.0.0](#16-0-0) where, in Chrome, Edge, and other Chromium-based browsers except Electron, Cypress removed response headers that the browser accepted but that contained characters such as an emoji. A download whose `Content-Disposition` filename contained one was saved under the last segment of its URL instead. Fixes [#35618](https://github.com/cypress-io/cypress/issues/35618).
  
 ```
 
-**File**: `packages/runner/test/unit/injection/timers.spec.ts` (modified, +59/-0)
+**File**: `npm/webpack-dev-server/src/helpers/angularHandler.ts` (modified, +8/-1)
 ```diff
-@@ -113,6 +113,65 @@ describe('injection/timers', () => {
-       expect(timerWindow.codeRan).toBe(true)
-     })
+@@ -150,16 +150,23 @@ export async function generateTsConfig (devServerConfig: AngularWebpackDevServer
  
-+    it('replays a held requestAnimationFrame callback with the time it runs, not the time it came due', () => {
-+      const callback = vi.fn()
-+
-+      timers.pause(true)
-+      window.requestAnimationFrame(callback)
-+      vi.advanceTimersToNextFrame()
-+      vi.advanceTimersByTime(5000)
-+
-+      expect(callback).not.toHaveBeenCalled()
-+
-+      timers.pause(false)
-+
-+      expect(callback).toHaveBeenCalledExactlyOnceWith(5016)
-+    })
-+
-+    it('gives every requestAnimationFrame callback held in one flush the same timestamp', () => {
-+      const first = vi.fn(() => vi.advanceTimersByTime(4))
-+      const second = vi.fn()
-+
-+      timers.pause(true)
-+      window.requestAnimationFrame(first)
-+      window.requestAnimationFrame(second)
-+      vi.advanceTimersToNextFrame()
-+      vi.advanceTimersByTime(5000)
-+
-+      timers.pause(false)
-+
-+      expect(first).toHaveBeenCalledExactlyOnceWith(5016)
-+      expect(second).toHaveBeenCalledExactlyOnceWith(5016)
-+    })
-+
-+    it('times a held requestAnimationFrame callback after the held callbacks queued ahead of it run', () => {
-+      const frame = vi.fn()
-+
-+      timers.pause(true)
-+      window.setTimeout(() => vi.advanceTimersByTime(200), 10)
-+      window.requestAnimationFrame(frame)
-+      vi.advanceTimersByTime(100)
-+
-+      timers.pause(false)
-+
-+      expect(frame).toHaveBeenCalledExactlyOnceWith(300)
-+    })
-+
-+    it('times a held requestAnimationFrame callback by the clock frames use when performance.now is replaced after wrapping', () => {
-+      const frame = vi.fn()
-+      const replacedNow = vi.spyOn(performance, 'now').mockReturnValue(0)
-+
-+      timers.pause(true)
-+      window.requestAnimationFrame(frame)
-+      vi.advanceTimersToNextFrame()
-+      vi.advanceTimersByTime(5000)
-+
-+      timers.pause(false)
-+      replacedNow.mockRestore()
-+
-+      expect(frame).toHaveBeenCalledExactlyOnceWith(5016)
-+    })
-+
-     it('holds a timer scheduled before pausing that comes due while paused', () => {
-       const callback = vi.fn()
+   const types = ['cypress']
  
-```
-
----
-
-### Incident Patch 2: `2ad20e3e` (2026-11-28)
-**Commit Message**: chore: emit a loadable ESM build for @packages/https-proxy (#35572)
-
-* chore: emit @packages/https-proxy ESM build
-
-tsconfig.esm.json set noEmit, so build:esm cleared esm/ and wrote
-nothing, leaving the package.json "module" entry (esm/index.js)
-pointing at a missing file. Dropping noEmit makes tsc emit it.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r3qdTZRBzwwYXN6AN2
-
-* chore: make @packages/https-proxy ESM build loadable by Node
-
-The esm/ output used extensionless relative imports and sat in a
-package with no "type", so Node's ESM loader couldn't resolve
-'./proxy' and reparsed every file with a warning.
-
-- add .js extensions to relative imports in lib/, enforced by
-  n/file-extension-in-import
-- write esm/package.json with "type": "module" in build:esm
-- import node-forge by its default export; Node can't read its
-  CommonJS named exports from ESM
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r3qdTZRBzwwYXN6AN2
-
-* chore: list @packages/network as an https-proxy runtime dependency
-
-lib/server.ts imports @packages/network at runtime, but it was listed
-under devDe
-
-**File**: `packages/https-proxy/AGENTS.md` (modified, +2/-1)
-```diff
-@@ -37,9 +37,10 @@ lib/
- 
- - `proxy.spec.ts` and `server.spec.ts` cannot run in parallel because both bind to overlapping ports. The `test-unit` script uses `vitest run` without `--pool=forks`; the `test-debug` script explicitly passes `--no-file-parallelism`.
- - Test helper certificates live in `test/helpers/certs/`. Regenerate them with `regenerate:certs` (requires OpenSSL in `$PATH`) when they expire or when the CA key needs to rotate.
-+- `esm/` is real ESM: `build:esm` writes `esm/package.json` with `"type": "module"`, so relative imports in `lib/` need a `.js` extension (`n/file-extension-in-import` enforces this). Use a default import for a CommonJS dependency whose named exports Node can't read, such as `node-forge`. Named imports from tsc-compiled CommonJS like `@packages/network` work; check an unfamiliar one with `node --input-type=module`.
- - The `semaphore` package throttles concurrent certificate generation to avoid race conditions under high load.
- 
- ## Integration Points
- 
- - Consumed by **@packages/proxy** and **@packages/server** which instantiate the HTTPS proxy server as part of the Cypress HTTP interception pipeline.
--- Depends on **@packages/network** (dev dep) for HTTP agent utilities used in integration tests.
-+- Depends on **@packages/network** at runtime: `lib/server.ts` uses its connection and HTTP helpers.
-```
-
-**File**: `packages/https-proxy/eslint.config.ts` (modified, +7/-0)
-```diff
-@@ -14,4 +14,11 @@ export default [
++  const outDir = getProjectFilePath(projectRoot, 'out-tsc/cy')
++
+   const tsConfigContent = JSON.stringify({
+     extends: getProjectFilePath(projectRoot, buildOptions.tsConfig ?? 'tsconfig.json'),
+     compilerOptions: {
+-      outDir: getProjectFilePath(projectRoot, 'out-tsc/cy'),
++      outDir,
+       allowSyntheticDefaultImports: true,
+       skipLibCheck: true,
+       types,
+       typeRoots,
      },
-   },
-   noFloatingPromisesConfig(['lib/**/*.ts']),
-+  {
-+    // Keeps esm/ loadable by anyone importing it through Node's ESM loader, which won't guess a missing extension
-+    files: ['lib/**/*.ts'],
-+    rules: {
-+      'n/file-extension-in-import': ['error', 'always'],
-+    },
-+  },
- ]
+     include: includePaths,
++    // Without its own `exclude`, this config inherits the app build's, which often lists
++    // `src/**/*.cy.ts` to keep specs out of `ng build` and would drop them here too.
++    // Setting `exclude` turns off TypeScript's default of excluding `outDir`, so it is listed;
++    // `node_modules` stays out because `**` never matches it.
++    exclude: [outDir],
+   }, null, 2)
+ 
+   const tsConfigPath = path.join(await getTempDir(path.basename(projectRoot), projectRoot), 'tsconfig.json')
 ```
 
-**File**: `packages/https-proxy/lib/ca.ts` (modified, +6/-3)
+**File**: `npm/webpack-dev-server/test/handlers/angularHandler.spec.ts` (modified, +23/-0)
 ```diff
-@@ -3,9 +3,12 @@ import { promisify } from 'util'
- import debugModule from 'debug'
- import os from 'os'
- import path from 'path'
--import { pki, md } from 'node-forge'
-+import forge from 'node-forge'
- import fs from 'fs-extra'
- 
-+// node-forge is CommonJS, so native ESM can't import its members by name
-+const { pki, md } = forge
+@@ -172,6 +172,23 @@ describe('generateTsConfig', () => {
+       toPosix(path.join(projectRoot, 'projects/**/*.cy.ts')),
+     ])
+   })
 +
- const debug = debugModule('cypress:https-proxy:ca')
++  it('sets its own exclude so specs excluded from the app build stay in the component test compilation', async () => {
++    const devServerConfig = {
++      framework: 'angular',
++      cypressConfig: {
++        projectRoot,
++        specPattern: 'src/**/*.cy.ts',
++        supportFile: path.join(projectRoot, 'cypress', 'support', 'component.ts'),
++      } as Cypress.PluginConfigOptions,
++    } as AngularWebpackDevServerConfig
++
++    const tsConfigPath = await generateTsConfig(devServerConfig, { tsConfig: 'tsconfig.app.json' })
++    const tsConfig = JSON.parse(await fs.readFile(tsConfigPath, 'utf8'))
++
++    expect(tsConfig.extends).toEqual(toPosix(path.join(projectRoot, 'tsconfig.app.json')))
++    expect(tsConfig.exclude).toEqual([toPosix(path.join(projectRoot, 'out-tsc/cy'))])
++  })
+ })
  
- // if this is higher than the user's cached CA version, the Cypress
-@@ -122,8 +125,8 @@ export class CA {
-   baseCAFolder: string
-   certsFolder: string
-   keysFolder: string
--  CAcert: pki.Certificate
--  CAkeys: pki.rsa.KeyPair
-+  CAcert: forge.pki.Certificate
-+  CAkeys: forge.pki.rsa.KeyPair
+ describe('getTempDir', () => {
+@@ -260,6 +277,9 @@ const expectGeneratesTsConfig = async (devServerConfig: AngularWebpackDevServerC
+       toPosix(path.join(projectRoot, 'src/**/*.cy.ts')),
+       ...(hasPolyfillsConfigured ? [toPosix(path.join(projectRoot, 'src/polyfills.ts'))] : []),
+     ],
++    exclude: [
++      toPosix(path.join(projectRoot, 'out-tsc/cy')),
++    ],
+   })
  
-   constructor (caFolder?: string) {
-     if (!caFolder) {
-```
-
-**File**: `packages/https-proxy/lib/index.ts` (modified, +3/-3)
-```diff
-@@ -1,6 +1,6 @@
--import { create as createProxy, reset as resetProxy } from './proxy'
--import { CA } from './ca'
-+import { create as createProxy, reset as resetProxy } from './proxy.js'
-+import { CA } from './ca.js'
- 
- export { createProxy, resetProxy, CA }
- 
--export type { Server } from './server'
-+export type { Server } from './server.js'
-```
-
-**File**: `packages/https-proxy/lib/proxy.ts` (modified, +2/-2)
-```diff
-@@ -1,5 +1,5 @@
--import { CA } from './ca'
--import { create as createServer, reset as resetServer } from './server'
-+import { CA } from './ca.js'
-+import { create as createServer, reset as resetServer } from './server.js'
- 
- export async function create (dir: string, port: number, options: any) {
-   const ca = await CA.create(dir)
-```
-
-**File**: `packages/https-proxy/lib/server.ts` (modified, +2/-2)
-```diff
-@@ -3,10 +3,10 @@ import { allowDestroy, connect, httpUtils } from '@packages/network'
- import debugModule from 'debug'
- import https from 'https'
- import net from 'net'
--import { hostAndPort } from './util/parse'
-+import { hostAndPort } from './util/parse.js'
- import semaphore from 'semaphore'
- import url from 'url'
--import type { CA } from './ca'
-+import type { CA } from './ca.js'
- import type { IncomingMessage, ServerResponse } from 'http'
- import type { AddressInfo } from 'net'
- 
-```
-
-**File**: `packages/https-proxy/package.json` (modified, +2/-2)
-```diff
-@@ -13,7 +13,7 @@
-   "scripts": {
-     "build": "yarn build:esm && yarn build:cjs",
-     "build:cjs": "rimraf cjs && tsc -p tsconfig.cjs.json",
--    "build:esm": "rimraf esm && tsc -p tsconfig.esm.json",
-+    "build:esm": "rimraf esm && tsc -p tsconfig.esm.json && node -e \"require('fs').writeFileSync('esm/package.json', JSON.stringify({ type: 'module' }))\"",
-     "build-prod": "yarn build",
-     "check-ts": "tsc -p tsconfig.cjs.json --noEmit",
-     "clean-deps": "rimraf node_modules",
-@@ -28,6 +28,7 @@
-     "**/*.{js,jsx,ts,tsx,json}": "eslint --fix"
-   },
-   "dependencies": {
-+    "@packages/network": "0.0.0-development",
-     "debug": "^4.3.4",
-     "fs-extra": "9.1.0",
-     "lodash": "^4.17.21",
-@@ -39,7 +40,6 @@
-     "@cypress/request": "^4.0.0",
-     "@cypress/request-promise": "^5.0.0",
-     "@packages/eslint-config": "0.0.0-development",
--    "@packages/network": "0.0.0-development",
-     "@packages/vitest-setup": "0.0.0-development",
-     "@types/node-forge": "1.3.11",
-     "@types/semaphore": "1.1.4",
-```
-
-**File**: `packages/https-proxy/tsconfig.esm.json` (modified, +1/-2)
-```diff
-@@ -6,7 +6,6 @@
-     "target": "ES2022",
-     "module": "ES2022",
-     "moduleResolution": "node",
--    "declaration": true,
--    "noEmit": true
-+    "declaration": true
-   }
+   const modifiedBuildOptions = structuredClone(buildOptions)
+@@ -293,5 +313,8 @@ const expectGeneratesTsConfig = async (devServerConfig: AngularWebpackDevServerC
+       toPosix(path.join(projectRoot, 'src/**/*.cy.ts')),
+       toPosix(supportFile),
+     ],
++    exclude: [
++      toPosix(path.join(projectRoot, 'out-tsc/cy')),
++    ],
+   })
  }
-\ No newline at end of file
+```
+
+**File**: `system-tests/projects/angular-21/tsconfig.app.json` (modified, +3/-0)
+```diff
+@@ -8,5 +8,8 @@
+   },
+   "include": [
+     "**/*.ts"
++  ],
++  "exclude": [
++    "src/**/*.cy.ts"
+   ]
+ }
 ```
 
 ---
 
-### Incident Patch 3: `769171c3` (2026-11-27)
-**Commit Message**: fix: let mocha-junit-reporter find Cypress's mocha version in the binary (#35561)
+### Incident Patch 2: `5aa93dc4` (2026-12-01)
+**Commit Message**: chore: regenerate system-tests fixture lockfiles (#35540)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* chore: regenerate system-tests fixture lockfiles
 
-**File**: `cli/CHANGELOG.md` (modified, +1/-0)
+Delete and regenerate the lockfile in each system-tests fixture that has
+open Dependabot alerts: 71 yarn.lock files (Yarn 1), 1 yarn.lock (Yarn 3,
+yarn-v3.2.0-pnp) and 1 package-lock.json (ct-public-api-solid-js). No
+package.json changed, so every new version is inside a range a fixture or
+one of its dependencies already declares.
+
+Of the 3,192 open alerts against these lockfiles, 3,111 no longer match a
+locked version. The other 81 need a package.json range change, mostly in
+fixtures that pin older versions on purpose.
+
+The @cypress/webpack-dev-server file: entry in 7 fixtures now matches the
+current npm/webpack-dev-server/package.json (tsx ^4.23.12, micromatch
+^4.0.8).
+
+* test: update system-test snapshots for regenerated fixture lockfiles
+
+webpack-dev-server 6.1.0 changes the incompatibility message, and the
+protocol component-event stacks pick up an extra webpack runtime frame.
+
+Co-authored-by: Emily Wisniewski (Rohrbough) <[REDACTED_EMAIL]>
+
+* chore: update protocol component snapshot for webpack 5.113.0
+
+The protocol fixture's regenerated lockfile moves webpack from 
+
+**File**: `system-tests/AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -8,6 +8,7 @@
- **Bugfixes:**
- 
- - Fixed an issue where setting up a testing type wrote `import` and `export default` into an empty `cypress.config.cjs` when your `package.json` has `"type": "module"`, so the configuration file then failed to load. Fixed in [#35543](https://github.com/cypress-io/cypress/pull/35543).
-+- Fixed an issue where the `junit` reporter, and custom reporters that use `mocha-junit-reporter`, printed `Couldn't determine Mocha version` on every run. Fixed in [#35561](https://github.com/cypress-io/cypress/pull/35561).
- 
- ## 16.4.0
- 
+@@ -26,7 +26,7 @@ This workspace (`@tooling/system-tests`) contains Cypress's suite of system (int
+ - Tests under `test/` need the monorepo built first (compiled packages, the dev Electron app, and `cli/dist`). Local installs build it in postinstall; cloud containers that set `CI` skip that step. See [Running system tests](../AGENTS.md#running-system-tests).
+ - `test-binary/` specs require a built Cypress `.zip` and a running Docker daemon; they should not be run locally without the full build artifact.
+ - Snapshot mismatches on Retina displays can occur when updating screenshots; set `SNAPSHOT_BROWSER=chrome` when running `SNAPSHOT_UPDATE=1` on a Retina machine.
+-- `UPDATE_LOCK_FILE=1` allows `yarn.lock`/`package-lock.json` inside a project fixture to be updated and synced back from the temp dir.
++- `UPDATE_LOCK_FILE=1` allows `yarn.lock`/`package-lock.json` inside a project fixture to be updated and synced back from the temp dir. Regenerate fixture lockfiles with `UPDATE_LOCK_FILE=1 yarn workspace @tooling/system-tests projects:yarn:install`, after `yarn build`: some fixtures depend on `cypress@file:../../../cli/build`, and their lockfile copies the dependency list from `cli/build/package.json`. Without a fresh build that directory is missing or stale, and the lockfile records the old CLI dependencies.
+ - The `pretest` / `pretest:ci` hooks run `yarn gulp ensureCloudValidations` — this must pass before tests execute.
+ - **Fixture projects are linted for correctness only.** `projects/**` and `project-fixtures/**` are sample user apps, and snapshots assert on line and column numbers inside them, so `eslint.config.ts` turns off every rule whose `meta.type` is `layout` or whose `meta.fixable` is `whitespace` (computed from `baseConfig` and the fixtures' `reactConfig` block, so a layout rule added to either later is off here too; the second check catches whitespace-only rules a plugin types `suggestion`, such as `mocha/consistent-spacing-between-blocks`), stops reporting unused `eslint-disable` directives (deleting one moves every line below it), and turns off rules that flag ordinary user-app code. `@typescript-eslint/consistent-type-imports` is off as well: Angular resolves a constructor parameter's type to a DI token at runtime, so a type-only import breaks the app. So is `cypress/no-unnecessary-waiting`: fixture specs wait on purpose to produce the timings, videos, command logs and mid-wait errors that system tests assert on. So are `mocha/consistent-structure` (which reports duplicate sibling hooks) and `mocha/no-return-and-done`: fixture specs exercise how the runner orders sibling hooks and reports a test that both returns a promise and takes `done`. Files that fail to parse on purpose are in `ignores`, and fixture `package.json` files are left out of `jsonConfig` because they mirror the projects they stand in for. Don't run a bulk `eslint --fix` over the fixtures to clear a new rule; fix each violation by hand and rerun the affected system tests.
+ - **A local run prunes snapshot keys for tests that did not run.** `snap-shot-it` removes stored snapshots it did not see during a local (non-CI) run, so `yarn test web_security --browser chrome` deletes the Firefox- and Electron-gated keys from `__snapshots__/web_security_spec.js`, and CI then fails those tests with `Cannot store new snapshot value`. After any local system-test run, restore the snapshots before committing (`git checkout -- system-tests/__snapshots__`), and never stage with `git add -A` right after one.
 ```
 
-**File**: `packages/server/lib/override_require.ts` (removed, +0/-21)
+**File**: `system-tests/__snapshots__/protocol_spec.js` (modified, +4/-4)
 ```diff
-@@ -1,21 +0,0 @@
--const Module = require('module')
--
--export const overrideRequire = (requireOverride) => {
--  const _load = Module._load
--
--  Module._load = function (...args: any[]) {
--    const pkg = args
--
--    if (requireOverride) {
--      const mockedDependency = requireOverride(pkg[0], _load)
--
--      if (mockedDependency != null) {
--        return mockedDependency
--      }
--    }
--
--    const ret = _load.apply(this, pkg)
--
--    return ret
--  }
--}
+@@ -6823,7 +6823,7 @@ exports['component events - experimentalSingleTabRunMode: true'] = `
+             "line": 4,
+             "column": 0,
+             "whitespace": "    ",
+-            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
++            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
+           },
+           "retries": -1,
+           "_slow": 250,
+@@ -6926,7 +6926,7 @@ exports['component events - experimentalSingleTabRunMode: true'] = `
+             "line": 4,
+             "column": 0,
+             "whitespace": "    ",
+-            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
++            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
+           },
+           "retries": -1,
+           "_slow": 250,
+@@ -8682,7 +8682,7 @@ exports['component events - experimentalSingleTabRunMode: false'] = `
+             "line": 4,
+             "column": 0,
+             "whitespace": "    ",
+-            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
++            "stack": "Error\\n    at ./src/components/HelloEarth.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
+           },
+           "retries": -1,
+           "_slow": 250,
+@@ -8785,7 +8785,7 @@ exports['component events - experimentalSingleTabRunMode: false'] = `
+             "line": 4,
+             "column": 0,
+             "whitespace": "    ",
+-            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:110:41)"
++            "stack": "Error\\n    at ./src/components/HelloMars.cy.jsx (http://localhost:2121/__cypress/src/spec-0.js:16:1)\\n    at __webpack_require__ (http://localhost:2121/__cypress/src/main.js:116:41)\\n    at http://localhost:2121/__cypress/src/main.js:59:227"
+           },
+           "retries": -1,
+           "_slow": 250,
 ```
 
-**File**: `packages/server/lib/override_resolve.ts` (added, +10/-0)
+**File**: `system-tests/__snapshots__/webpack_dev_server_fresh_spec.ts.js` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,10 @@
-+const Module = require('module')
+@@ -956,7 +956,7 @@ Read about configuring the dev server: https://on.cypress.io/dev-server
+ The component.devServer set in cypress-webpack.config.ts threw this error:
+ 
+ CypressWebpackDevServerError: Incompatible versions of webpack and webpack-dev-server!
+-webpack-dev-server 6.0.0 requires webpack 5.101.0 or newer, but found webpack 5.100.2.
++webpack-dev-server 6.1.0 requires webpack 5.101.0 or newer, but found webpack 5.100.2.
+ Upgrade webpack to 5.101.0 or newer, or install webpack-dev-server 5 to use with @cypress/webpack-dev-server.
+       [stack trace lines]
+ `
+```
+
+**File**: `system-tests/projects/component-testing-outdated-dependencies/yarn.lock` (modified, +220/-219)
+```diff
+@@ -5,267 +5,272 @@
+ "@esbuild/aix-ppc64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/aix-ppc64/-/aix-ppc64-0.27.7.tgz#82b74f92aa78d720b714162939fb248c90addf53"
+-  integrity sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg==
++  integrity "sha1-grdPkqp41yC3FBYpOfskjJCt31M= sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg=="
+ 
+ "@esbuild/android-arm64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/android-arm64/-/android-arm64-0.27.7.tgz#f78cb8a3121fc205a53285adb24972db385d185d"
+-  integrity sha512-62dPZHpIXzvChfvfLJow3q5dDtiNMkwiRzPylSCfriLvZeq0a1bWChrGx/BbUbPwOrsWKMn8idSllklzBy+dgQ==
++  integrity "sha1-94y4oxIfwgWlMoWtskly2zhdGF0= sha512-62dPZHpIXzvChfvfLJow3q5dDtiNMkwiRzPylSCfriLvZeq0a1bWChrGx/BbUbPwOrsWKMn8idSllklzBy+dgQ=="
+ 
+ "@esbuild/android-arm@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/android-arm/-/android-arm-0.27.7.tgz#593e10a1450bbfcac6cb321f61f468453bac209d"
+-  integrity sha512-jbPXvB4Yj2yBV7HUfE2KHe4GJX51QplCN1pGbYjvsyCZbQmies29EoJbkEc+vYuU5o45AfQn37vZlyXy4YJ8RQ==
++  integrity "sha1-WT4QoUULv8rGyzIfYfRoRTusIJ0= sha512-jbPXvB4Yj2yBV7HUfE2KHe4GJX51QplCN1pGbYjvsyCZbQmies29EoJbkEc+vYuU5o45AfQn37vZlyXy4YJ8RQ=="
+ 
+ "@esbuild/android-x64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/android-x64/-/android-x64-0.27.7.tgz#453143d073326033d2d22caf9e48de4bae274b07"
+-  integrity sha512-x5VpMODneVDb70PYV2VQOmIUUiBtY3D3mPBG8NxVk5CogneYhkR7MmM3yR/uMdITLrC1ml/NV1rj4bMJuy9MCg==
++  integrity "sha1-RTFD0HMyYDPS0iyvnkjeS64nSwc= sha512-x5VpMODneVDb70PYV2VQOmIUUiBtY3D3mPBG8NxVk5CogneYhkR7MmM3yR/uMdITLrC1ml/NV1rj4bMJuy9MCg=="
+ 
+ "@esbuild/darwin-arm64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/darwin-arm64/-/darwin-arm64-0.27.7.tgz#6f23000fb9b40b7e04b7d0606c0693bd0632f322"
+-  integrity sha512-5lckdqeuBPlKUwvoCXIgI2D9/ABmPq3Rdp7IfL70393YgaASt7tbju3Ac+ePVi3KDH6N2RqePfHnXkaDtY9fkw==
++  integrity "sha1-byMAD7m0C34Et9BgbAaTvQYy8yI= sha512-5lckdqeuBPlKUwvoCXIgI2D9/ABmPq3Rdp7IfL70393YgaASt7tbju3Ac+ePVi3KDH6N2RqePfHnXkaDtY9fkw=="
+ 
+ "@esbuild/darwin-x64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/darwin-x64/-/darwin-x64-0.27.7.tgz#27393dd18bb1263c663979c5f1576e00c2d024be"
+-  integrity sha512-rYnXrKcXuT7Z+WL5K980jVFdvVKhCHhUwid+dDYQpH+qu+TefcomiMAJpIiC2EM3Rjtq0sO3StMV/+3w3MyyqQ==
++  integrity "sha1-Jzk90YuxJjxmOXnF8VduAMLQJL4= sha512-rYnXrKcXuT7Z+WL5K980jVFdvVKhCHhUwid+dDYQpH+qu+TefcomiMAJpIiC2EM3Rjtq0sO3StMV/+3w3MyyqQ=="
+ 
+ "@esbuild/freebsd-arm64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/freebsd-arm64/-/freebsd-arm64-0.27.7.tgz#22e4638fa502d1c0027077324c97640e3adf3a62"
+-  integrity sha512-B48PqeCsEgOtzME2GbNM2roU29AMTuOIN91dsMO30t+Ydis3z/3Ngoj5hhnsOSSwNzS+6JppqWsuhTp6E82l2w==
++  integrity "sha1-IuRjj6UC0cACcHcyTJdkDjrfOmI= sha512-B48PqeCsEgOtzME2GbNM2roU29AMTuOIN91dsMO30t+Ydis3z/3Ngoj5hhnsOSSwNzS+6JppqWsuhTp6E82l2w=="
+ 
+ "@esbuild/freebsd-x64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/freebsd-x64/-/freebsd-x64-0.27.7.tgz#9224b8e4fea924ce2194e3efc3e9aebf822192d6"
+-  integrity sha512-jOBDK5XEjA4m5IJK3bpAQF9/Lelu/Z9ZcdhTRLf4cajlB+8VEhFFRjWgfy3M1O4rO2GQ/b2dLwCUGpiF/eATNQ==
++  integrity "sha1-kiS45P6pJM4hlOPvw+muv4IhktY= sha512-jOBDK5XEjA4m5IJK3bpAQF9/Lelu/Z9ZcdhTRLf4cajlB+8VEhFFRjWgfy3M1O4rO2GQ/b2dLwCUGpiF/eATNQ=="
+ 
+ "@esbuild/linux-arm64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/linux-arm64/-/linux-arm64-0.27.7.tgz#4f5d1c27527d817b35684ae21419e57c2bda0966"
+-  integrity sha512-RZPHBoxXuNnPQO9rvjh5jdkRmVizktkT7TCDkDmQ0W2SwHInKCAV95GRuvdSvA7w4VMwfCjUiPwDi0ZO6Nfe9A==
++  integrity "sha1-T10cJ1J9gXs1aEriFBnlfCvaCWY= sha512-RZPHBoxXuNnPQO9rvjh5jdkRmVizktkT7TCDkDmQ0W2SwHInKCAV95GRuvdSvA7w4VMwfCjUiPwDi0ZO6Nfe9A=="
+ 
+ "@esbuild/linux-arm@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/linux-arm/-/linux-arm-0.27.7.tgz#b9e9d070c8c1c0449cf12b20eac37d70a4595921"
+-  integrity sha512-RkT/YXYBTSULo3+af8Ib0ykH8u2MBh57o7q/DAs3lTJlyVQkgQvlrPTnjIzzRPQyavxtPtfg0EopvDyIt0j1rA==
++  integrity "sha1-uenQcMjBwESc8Ssg6sN9cKRZWSE= sha512-RkT/YXYBTSULo3+af8Ib0ykH8u2MBh57o7q/DAs3lTJlyVQkgQvlrPTnjIzzRPQyavxtPtfg0EopvDyIt0j1rA=="
+ 
+ "@esbuild/linux-ia32@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/linux-ia32/-/linux-ia32-0.27.7.tgz#3f80fb696aa96051a94047f35c85b08b21c36f9e"
+-  integrity sha512-GA48aKNkyQDbd3KtkplYWT102C5sn/EZTY4XROkxONgruHPU72l+gW+FfF8tf2cFjeHaRbWpOYa/uRBz/Xq1Pg==
++  integrity "sha1-P4D7aWqpYFGpQEfzXIWwiyHDb54= sha512-GA48aKNkyQDbd3KtkplYWT102C5sn/EZTY4XROkxONgruHPU72l+gW+FfF8tf2cFjeHaRbWpOYa/uRBz/Xq1Pg=="
+ 
+ "@esbuild/linux-loong64@0.27.7":
+   version "0.27.7"
+   resolved "https://registry.yarnpkg.com/@esbuild/linux-loong64/-/linux-loong64-0.27.7.tgz#9be1f2c28210b13ebb4
+```
+
+**File**: `system-tests/projects/config-cjs-and-esm/config-node-next/yarn.lock` (modified, +1/-1)
+```diff
+@@ -5,4 +5,4 @@
+ typescript@5.6.3:
+   version "5.6.3"
+   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
+-  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
++  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
+```
+
+**File**: `system-tests/projects/config-cjs-and-esm/config-with-cjs-tsconfig-es2015/yarn.lock` (modified, +1/-1)
+```diff
+@@ -5,4 +5,4 @@
+ typescript@5.6.3:
+   version "5.6.3"
+   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
+-  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
++  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
+```
+
+**File**: `system-tests/projects/config-cjs-and-esm/config-with-js-tsconfig-es2015/yarn.lock` (modified, +1/-1)
+```diff
+@@ -5,4 +5,4 @@
+ typescript@5.6.3:
+   version "5.6.3"
+   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
+-  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
++  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
+```
+
+**File**: `system-tests/projects/config-cjs-and-esm/config-with-mjs-tsconfig-es2015/yarn.lock` (modified, +1/-1)
+```diff
+@@ -5,4 +5,4 @@
+ typescript@5.6.3:
+   version "5.6.3"
+   resolved "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz#5f3449e31c9d94febb17de03cc081dd56d81db5b"
+-  integrity sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==
++  integrity "sha1-XzRJ4xydlP67F94DzAgd1W2B21s= sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="
+```
+
+---
+
+### Incident Patch 3: `d001bcc6` (2026-12-01)
+**Commit Message**: fix: compile `export *` in Next.js component tests for projects with no pages directory (#35546)
+
+* fix: stop treating every file as a page in Next.js App Router component tests
+
+When a Next.js project had no `pages` or `src/pages` directory, as in App
+Router projects, findPagesDir returned the project root as `pagesDir`.
+Next.js treats every file under `pagesDir` as a page and rejects
+`export *` in pages, so dependencies such as @mui/material failed to
+compile with "Using `export * from '...'` in a page is disallowed".
+
+Return undefined instead, which Next.js accepts as "no pages directory".
+
+Reported in #31385. Reproduced on Cypress 16.3.0 with Next.js 16.4.6 and
+@mui/material 9.6.0, and verified the fix against the 16.3.0 binary with
+a 10-spec @mui/material suite.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8r3bAp1DrqdawqwM1iT
+
+* fix: keep Next.js App Router component tests working with a Babel config
+
+Returning undefined from findPagesDir crashed projects that have a Babel
+config: Next.js passes `appDir || pagesDir` to its Babel loader, which
+calls path.dirname() on it, and Cypress does not pass appDir. Startup
+failed 
+
+**File**: `cli/CHANGELOG.md` (modified, +6/-0)
+```diff
+@@ -1,4 +1,10 @@
+ <!-- See ../guides/writing-the-cypress-changelog.md for details on writing the changelog. -->
++## 16.5.1
 +
-+// Hooks resolution rather than loading so `require.resolve` is redirected along with `require`.
-+export const overrideResolve = (redirect: (request: string) => string | undefined) => {
-+  const _resolveFilename = Module._resolveFilename
++**Bugfixes:**
 +
-+  Module._resolveFilename = function (request: string, ...rest: any[]) {
-+    return _resolveFilename.call(this, redirect(request) ?? request, ...rest)
++- Fixed an issue where Next.js component tests with webpack failed with "Using `export * from '...'` in a page is disallowed" when the project had no `pages` directory, as in App Router projects, and a dependency such as `@mui/material` used `export *`. Fixes [#31385](https://github.com/cypress-io/cypress/issues/31385).
++
+ ## 16.5.0
+ 
+ **Features:**
+```
+
+**File**: `npm/webpack-dev-server/src/helpers/nextHandler.ts` (modified, +12/-6)
+```diff
+@@ -187,22 +187,28 @@ const exists = async (file: string) => {
+ /**
+  * Next allows the `pages` directory to be located at either
+  * `${projectRoot}/pages` or `${projectRoot}/src/pages`.
+- * If neither is found, return projectRoot
++ * App Router-only projects have neither, so return `${projectRoot}/pages/` even
++ * though it doesn't exist. Next treats every file under `pagesDir` as a page and
++ * rejects `export *` in pages, so the project root would break dependencies such
++ * as `@mui/material`. Next's Babel loader also needs a path here when the project
++ * has a Babel config, so `undefined` won't do. The trailing separator keeps Next's
++ * `filename.startsWith(pagesDir)` check from matching siblings like `pages-legacy/`.
+  */
+ async function findPagesDir (projectRoot: string) {
+   // prioritize ./pages over ./src/pages
+-  let pagesDir = path.join(projectRoot, 'pages')
++  const pagesDir = path.join(projectRoot, 'pages')
+ 
+   if (await exists(pagesDir)) {
+     return pagesDir
+   }
+ 
+-  pagesDir = path.join(projectRoot, 'src', 'pages')
+-  if (await exists(pagesDir)) {
+-    return pagesDir
++  const srcPagesDir = path.join(projectRoot, 'src', 'pages')
++
++  if (await exists(srcPagesDir)) {
++    return srcPagesDir
+   }
+ 
+-  return projectRoot
++  return `${pagesDir}${path.sep}`
+ }
+ 
+ // 'next/dist/trace/trace' has been the trace location since Next.js 12.0
+```
+
+**File**: `npm/webpack-dev-server/test/handlers/nextHandler.spec.ts` (modified, +77/-0)
+```diff
+@@ -3,7 +3,9 @@ import { scaffoldMigrationProject } from '../test-helpers/scaffoldProject'
+ import { nextHandler, allCssTests } from '../../src/helpers/nextHandler'
+ import type { Configuration, RuleSetRule } from 'webpack'
+ import * as path from 'path'
++import fs from 'fs/promises'
+ import type { WebpackDevServerConfig } from '../../src/devServer'
++import type { ProjectFixtureDir } from '@tooling/system-tests'
+ 
+ const expectWatchOverrides = (webpackConfig: Configuration) => {
+   expect((webpackConfig.watchOptions?.ignored as RegExp)?.test('**/node_modules/!(@cypress/webpack-dev-server/dist/browser.js)**')).toBe(true)
+@@ -43,6 +45,47 @@ const expectCacheOverrides = (webpackConfig: Configuration, projectRoot: string)
+   expect(cache.cacheDirectory).eq(path.join(projectRoot, '.next', 'cache', 'cypress-webpack'))
+ }
+ 
++// Collects the `pagesDir` that Next's SWC or Babel loader uses to decide which files are pages
++const getLoaderPagesDirs = (webpackConfig: Configuration) => {
++  const pagesDirs = new Set<string | undefined>()
++
++  JSON.stringify(webpackConfig.module, (_key, value) => {
++    if (typeof value?.loader === 'string' && /next-swc-loader|babel[\\/]loader/.test(value.loader)) {
++      pagesDirs.add(value.options?.pagesDir)
++    }
++
++    return value
++  })
++
++  return [...pagesDirs]
++}
++
++const loadNextProject = async (project: ProjectFixtureDir, prepare?: (projectRoot: string) => Promise<void>) => {
++  const projectRoot = await scaffoldMigrationProject(project)
++
++  await prepare?.(projectRoot)
++  process.chdir(projectRoot)
++
++  const { frameworkConfig: webpackConfig } = await nextHandler({
++    framework: 'next',
++    cypressConfig: { projectRoot } as Cypress.PluginConfigOptions,
++  } as WebpackDevServerConfig)
++
++  return { projectRoot, webpackConfig }
++}
++
++const moveToSrcPages = async (projectRoot: string) => {
++  await fs.mkdir(path.join(projectRoot, 'src'))
++  await fs.rename(path.join(projectRoot, 'pages'), path.join(projectRoot, 'src', 'pages'))
++}
++
++const addBabelConfig = async (projectRoot: string) => {
++  await fs.writeFile(path.join(projectRoot, '.babelrc'), JSON.stringify({ presets: ['next/babel'] }))
++}
++
++// App Router-only projects: an `app` directory and no `pages` directory
++const APP_ROUTER_PROJECTS: ProjectFixtureDir[] = ['next-15-tsconfig-tailwind', 'next-16-tsconfig-tailwind']
++
+ // can take a while since we install node_modules
+ describe('nextHandler', { timeout: 60000 }, function () {
+   it('sources from a next-16 project', async () => {
+@@ -64,6 +107,40 @@ describe('nextHandler', { timeout: 60000 }, function () {
+     expect(sourceWebpackModulesResult.webpack.majorVersion).toEqual(5)
+   })
+ 
++  it('passes the pages directory to Next.js when the project has one', async () => {
++    const { projectRoot, webpackConfig } = await loadNextProject('next-16')
++
++    expect(getLoaderPagesDirs(webpackConfig)).toEqual([path.join(projectRoot, 'pages')])
++  })
++
++  it('passes src/pages to Next.js when the project uses it', async () => {
++    const { projectRoot, webpackConfig } = await loadNextProject('next-16', moveToSrcPages)
++
++    expect(getLoaderPagesDirs(webpackConfig)).toEqual([path.join(projectRoot, 'src', 'pages')])
++  })
++
++  for (const project of APP_ROUTER_PROJECTS) {
++    // Next treats every file whose path starts with pagesDir as a page and rejects
++    // `export *` in pages, so pagesDir must not match any project or node_modules file.
++    it(`passes a pages directory that matches no files to Next.js for ${project}`, async () => {
++      const { projectRoot, webpackConfig } = await loadNextProject(project)
++      const [pagesDir] = getLoaderPagesDirs(webpackConfig)
++
++      expect(pagesDir).toEqual(`${path.join(projectRoot, 'pages')}${path.sep}`)
++      await expect(fs.access(pagesDir!)).rejects.toThrow('ENOENT')
++
++      for (const file of ['app/page.tsx', 'pages-legacy/index.ts', 'pages.ts', 'node_modules/@mui/material/Chip/index.mjs']) {
++        expect(path.join(projectRoot, file).startsWith(pagesDir!), file).toBe(false)
++      }
++    })
++
++    it(`loads ${project} with a Babel config`, async () => {
++      const { projectRoot, webpackConfig } = await loadNextProject(project, addBabelConfig)
++
++      expect(getLoaderPagesDirs(webpackConfig)).toEqual([`${path.join(projectRoot, 'pages')}${path.sep}`])
++    })
 +  }
++
+   it('throws if nodeVersion is set to bundled', async () => {
+     const projectRoot = await scaffoldMigrationProject('next-16')
+ 
+```
+
+**File**: `system-tests/projects/next-15-tsconfig-tailwind/components/UnreadBadge.tsx` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++export function UnreadBadge ({ count }: { count: number }) {
++  return <span>{count} unread</span>
 +}
 ```
 
-**File**: `packages/server/lib/reporter.ts` (modified, +7/-5)
+**File**: `system-tests/projects/next-15-tsconfig-tailwind/components/export-star.cy.tsx` (added, +19/-0)
 ```diff
-@@ -8,7 +8,7 @@ import Mocha from 'mocha-7.2.0'
- import mochaReporters from 'mocha-7.2.0/lib/reporters'
- import mochaCreateStatsCollector from 'mocha-7.2.0/lib/stats-collector'
- import Debug from 'debug'
--import { overrideRequire } from './override_require'
-+import { overrideResolve } from './override_resolve'
- import type {
-   CypressTestStatusInfo,
-   InternalRunnable,
-@@ -30,7 +30,7 @@ const debug = Debug('cypress:server:reporter')
- const mochaColor = mochaReporters.Base.color
- const mochaSymbols = mochaReporters.Base.symbols
- 
--// override calls to `require('mocha*')` when to always resolve with a mocha we control
-+// override `require('mocha*')` and `require.resolve('mocha*')` to always resolve with a mocha we control
- // otherwise mocha will be resolved from project's node_modules and might not work with our code
- const customReporterMochaPath = path.dirname(require.resolve('mocha-7.2.0'))
- 
-@@ -75,10 +75,12 @@ const getIconStatus = (status: RunnableState | undefined): IconStatus => {
-   }
- }
- 
--overrideRequire((depPath, _load) => {
--  if ((depPath === 'mocha') || depPath.startsWith('mocha/')) {
--    return _load(depPath.replace('mocha', customReporterMochaPath))
-+overrideResolve((request) => {
-+  if ((request === 'mocha') || request.startsWith('mocha/')) {
-+    return request.replace('mocha', customReporterMochaPath)
-   }
+@@ -0,0 +1,19 @@
++import React from 'react'
++import { UnreadBadge } from '.'
++import { greeting } from '../pages-legacy'
 +
-+  return undefined
- })
- 
- // if Mocha.Suite.prototype.titlePath
++// Next.js rejects `export *` in files it treats as pages. This project has no
++// pages directory, so neither barrel, including the one in `pages-legacy/`, is a page.
++describe('barrel files that use export *', () => {
++  it('mounts components imported through them', () => {
++    cy.mount(
++      <div>
++        <UnreadBadge count={3} />
++        <p>{greeting('Ada Lovelace')}</p>
++      </div>,
++    )
++
++    cy.contains('span', '3 unread')
++    cy.contains('p', 'Welcome back, Ada Lovelace')
++  })
++})
 ```
 
-**File**: `packages/server/test/unit/reporter.spec.ts` (modified, +10/-0)
+**File**: `system-tests/projects/next-15-tsconfig-tailwind/components/index.ts` (added, +1/-0)
 ```diff
-@@ -126,6 +126,16 @@ describe('lib/reporter', () => {
-     })
-   })
- 
-+  // mocha-junit-reporter reads the version from `require.resolve('mocha')` to pick its mocha 6+ code path
-+  it('resolves mocha to mocha-7.2.0 from a reporter', () => {
-+    const requireFromJunit = createRequire(requireFromReporter.resolve('mocha-junit-reporter'))
-+    const mochaDir = path.dirname(requireFromReporter.resolve('mocha-7.2.0'))
-+
-+    expect(path.dirname(requireFromJunit.resolve('mocha'))).toBe(mochaDir)
-+    expect(requireFromJunit.resolve('mocha/lib/stats-collector')).toBe(path.join(mochaDir, 'lib/stats-collector.js'))
-+    expect(requireFromJunit('mocha/package.json').version).toBe('7.2.0')
-+  })
-+
-   describe('createSuite', () => {
-     it('recursively creates suites for fullTitle', () => {
-       const args = reporter.parseArgs('fail', testObj)
+@@ -0,0 +1 @@
++export * from './UnreadBadge'
+```
+
+**File**: `system-tests/projects/next-15-tsconfig-tailwind/pages-legacy/greeting.ts` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++export const greeting = (name: string) => `Welcome back, ${name}`
+```
+
+**File**: `system-tests/projects/next-15-tsconfig-tailwind/pages-legacy/index.ts` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++export * from './greeting'
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35574** (2026-11-28): chore: cover Chrome for Testing in driver browser-name checks (@jennifer-shehane)
-- **PR #35572** (2026-11-28): chore: emit a loadable ESM build for @packages/https-proxy (@jennifer-shehane)
-- **PR #35571** (2026-11-28): refactor: convert remaining npm/vue component specs to TypeScript (@jennifer-shehane)
-- **PR #35570** (2026-11-28): docs: document installing and detecting Chrome for Testing (@jennifer-shehane)
-- **PR #35568** (2026-11-28): chore: convert the cross-origin injection to TypeScript and add unit tests (@jennifer-shehane)
-- **PR #35567** (2026-11-28): chore: run unit-tests on PRs for every workspace the root test script covers (@jennifer-shehane)
+- **PR #35637** (2026-12-03): dependency: update engine.io to 6.6.12 (@mschile)
+- **PR #35635** (2026-12-03): test: reject getCodecData on fluent-ffmpeg errors (@mschile)
+- **PR #35634** (2026-12-03): test: run the schematic tests against this repo's Cypress instead of the released one (@mschile)
+- **PR #35633** (2026-12-03): perf: use the browser's URL for source-map in the runner bundles (@jennifer-shehane)
+- **PR #35632** (2026-12-02): dependency: update http-proxy-middleware to 2.0.12 (@mschile)
+- **PR #35631** (closed): docs: add openSUSE build requirements to CONTRIBUTING.md (@Avinesh)
 
 ---
 
@@ -1548,13 +1628,13 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. replay held requestAnimationFrame callbacks with the time they run
+## X. compile Angular component specs that the app build tsconfig excludes
 
 **RULE**:
 When implementing operations in `cli/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08aeee75`: replay held requestAnimationFrame callbacks with the time they run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `277544cc`: compile Angular component specs that the app build tsconfig excludes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/CHANGELOG.md`.
@@ -1562,7 +1642,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- `requestAnimationFrame()` callbacks in your application that come due while [`cy.screenshot()`](https://on.cypress.io/screenshot) takes a screenshot now receive the time they run once the screenshot finishes, as they would in a real frame, instead of the time they came due. Fixed in [#35566](https://github.com/cypress-io/cypress/pull/35566).
+- Fixed an issue where Angular component tests with webpack failed with "`<spec>` is missing from the TypeScript compilation" when the project's build tsconfig, such as `tsconfig.app.json`, listed the specs in `exclude` to keep them out of `ng build`. Fixed in [#35542](https://github.com/cypress-io/cypress/pull/35542).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1572,7 +1652,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08aeee75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `277544cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
