@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T11:59:49.768Z",
+  "last_updated": "2026-12-03T12:09:39.044Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-5M2K",
+      "id": "CD-IC4J",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5M2K-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-IC4J-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -100423,6 +100423,46 @@
       "source_repo": "electron-electron",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-315DEB-position-the-video-picture-in-picture-mu.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-I2JU",
+      "directive_title": "fix \"an signed\" wording in extension trait docs",
+      "source_repo": "tokio-rs/tokio",
+      "source_commit": "d64421a1",
+      "staged_file": "11_INBOX/candidate-directives/CD-I2JU-fix-an-signed-wording-in-extension-trait-docs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-IABP",
+      "directive_title": "io: fix \"an signed\" wording in extension trait docs",
+      "source_repo": "tokio-rs-tokio-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IABP-io-fix-an-signed-wording-in-extension-trait-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EE4B1F",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EE4B1F-bump-version-number.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-224F47",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-224F47-bump-version-number.md",
       "staged_date": "2026-12-03"
     }
   ]

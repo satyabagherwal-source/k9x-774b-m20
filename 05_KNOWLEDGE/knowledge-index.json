@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T11:59:50.350Z",
+  "last_updated": "2026-12-03T12:09:39.517Z",
   "total_verified_learnings": 9199,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29679,
+  "total_items": 29682,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220502,9 +220502,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "44bb6ca773636f74f17e0317c770c80e86b78f4a48a17c2712e31c1829b1867c",
+      "content_hash": "2d652bb49b172a3f592d449ca640aabc463e87d99c65416ce29bc5144a319c15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T10:07:47.176Z"
+      "persisted_at": "2026-12-03T12:09:39.274Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220514,9 +220514,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "4792d1cf9852c1892298c4de8e61a108c86cbce239b71b023fcd2e654b433d75",
+      "content_hash": "1a6b834161cb47829541679c8ac9f1d20ce743f44cadd946b0c39cc378116fad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:07:47.419Z"
+      "persisted_at": "2026-12-03T12:09:39.517Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -232051,9 +232051,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fe8a68001c4c3ca774dfab73570a90f85e1a347cb060f8f4c68d453e62d0f24",
+      "content_hash": "8e1f624c849e29607d6f5d3b2e33994da8fd6466894657d2f001e593d0de4f2d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:54:55.148Z"
+      "persisted_at": "2026-12-03T12:09:38.159Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232063,9 +232063,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0576088d79196d8e6dafc3cca4a8742dc12f0fd7980760e02b51efdd905d614c",
+      "content_hash": "dc33ff14b2b94ca20996e28e729c76b0fa134090e552ae697ee60dd1c033e2f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:54:55.384Z"
+      "persisted_at": "2026-12-03T12:09:38.381Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -238314,8 +238314,8 @@
       "slug": "tokio-rs-tokio",
       "platform": "github",
       "source_url": "https://github.com/tokio-rs/tokio",
-      "source_version": "bc38d827",
-      "content_hash": "22d5fb4263187e8dd52bd7d8acb592eb84d67bdfd9cd1868b85e090b6e01b0bc",
+      "source_version": "d64421a1",
+      "content_hash": "306748b6fb118edf0bfa2ce1400e8b37cfc7cc8a80d6e91c992f63d7e22ff3cb",
       "dossier_path": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "promoted_rules": [
@@ -238368,6 +238368,11 @@
           "number": 11458,
           "title": "avoid fractional deadline oversleep",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11988,
+          "title": "fix \"an signed\" wording in extension trait docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238375,7 +238380,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:25:11.788Z",
+      "verified_at": "2026-12-03T12:09:26.062Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238417,10 +238422,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "repository": "tokio-rs/tokio",
-      "source_version": "bc38d827",
-      "content_hash": "54e0ab19294df6a15b9d716b28ad6c8e4d2194398b0ce4c57fa07360b3883be8",
+      "source_version": "d64421a1",
+      "content_hash": "bb2e369b67b2adcd6a75936f2c12ba796ade9111742e32b08988b026a4d8ab9e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T23:25:12.792Z"
+      "persisted_at": "2026-12-03T12:09:26.891Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio",
@@ -238429,10 +238434,10 @@
       "relative_path": "08_VERIFICATION/tokio-rs-tokio-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio.md",
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs/tokio",
       "repository": "tokio-rs/tokio",
-      "source_version": "bc38d827",
-      "content_hash": "3271ebc5dbf29ca351521bd3d6195fa394c37b843bb782b89292ac397bb2c881",
+      "source_version": "d64421a1",
+      "content_hash": "ffc9e1d3bb933999e098065b6f733d527eb401548ade6285ff350ce8bb274af1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:25:13.095Z"
+      "persisted_at": "2026-12-03T12:09:27.118Z"
     },
     "learn-github-starrocks-starrocks": {
       "learning_id": "learn-github-starrocks-starrocks",
@@ -238682,9 +238687,9 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0494d203ea5a25b806b5cf4845b2dd84ba6d6701f21377186df1017cd6ba3db",
+      "content_hash": "7c4814d494b62de391bc909f99c7d3a598363693d2ffb01b2095739dc48bdc42",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T23:25:25.915Z"
+      "persisted_at": "2026-12-03T12:09:36.961Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings",
@@ -238694,9 +238699,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs-tokio-learnings",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4e1716c9bdb1a021119e9dde8f3c4d647a7bbf073b368aca1ab3f353312ca85",
+      "content_hash": "14914bc3d8a14096c8d10033ab98c54788bd293576003e0c9e353075b1bab3d9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:25:26.199Z"
+      "persisted_at": "2026-12-03T12:09:37.181Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant",
@@ -355500,13 +355505,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5M2K-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IC4J-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "7232fec869d49d65fd9520233db1d7b51d4f36ffccd6cd652e15617874155dc7",
+      "content_hash": "e3d0da00df8cd0110f26fd984b3ca411261b4000300c86dc7cad70de23901adb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T10:07:46.941Z"
+      "persisted_at": "2026-12-03T12:09:39.044Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -410563,6 +410568,44 @@
       "content_hash": "fa353d4ba90e520986c20e381254d39238c4ca5e20b5279df1e0103173a551b2",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T11:59:49.768Z"
+    },
+    "rule-11988": {
+      "learning_id": "rule-11988",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11988,
+      "title": "fix \"an signed\" wording in extension trait docs",
+      "source_url": "https://github.com/tokio-rs/tokio",
+      "source_version": "d64421a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T12:09:26.062Z"
+    },
+    "candidate_directive-fix-an-signed-wording-in-extension-trait-docs": {
+      "item_id": "candidate_directive-fix-an-signed-wording-in-extension-trait-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I2JU-fix-an-signed-wording-in-extension-trait-docs.md",
+      "title": "fix \"an signed\" wording in extension trait docs",
+      "repository": "tokio-rs/tokio",
+      "source_version": "d64421a1",
+      "content_hash": "ae8bfdf4bafed8cdac6a55a9ce8532827e197644fd421a0a6257a8bb6480e7b4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T12:09:26.638Z"
+    },
+    "candidate_directive-io-fix-an-signed-wording-in-extension-trait-docs": {
+      "item_id": "candidate_directive-io-fix-an-signed-wording-in-extension-trait-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IABP-io-fix-an-signed-wording-in-extension-trait-docs.md",
+      "title": "io: fix \"an signed\" wording in extension trait docs",
+      "repository": "tokio-rs-tokio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "726a2a0a4b497f31c05a9f7e531a49db80f14f68d196e6b357455b727c220d13",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T12:09:36.713Z"
     }
   },
   "ai-builder-brain": {

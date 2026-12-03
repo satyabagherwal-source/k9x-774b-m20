@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-FUZN",
-    "timestamp": "2026-12-01T21:52:15.011Z",
-    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-    "contentHash": "2ef37d094b43ec2f11109eff42ccadc02b8382de3650239d2d7e1e14abb35da4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-RVT6",
     "timestamp": "2026-12-01T22:01:35.946Z",
     "repository": "zai-org/GLM-5.2",
@@ -7490,6 +7475,21 @@
     "repository": "electron/electron",
     "learningId": "learn-github-electron-electron",
     "contentHash": "0634744788f5206979adf65711ae03303d98841da52f227f87e03aa5402d959c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-I2BT",
+    "timestamp": "2026-12-03T12:09:26.345Z",
+    "repository": "tokio-rs/tokio",
+    "learningId": "learn-github-tokio-rs-tokio",
+    "contentHash": "306748b6fb118edf0bfa2ce1400e8b37cfc7cc8a80d6e91c992f63d7e22ff3cb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

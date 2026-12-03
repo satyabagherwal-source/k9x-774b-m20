@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T11:59:39.297Z",
-  "total_cycles_completed": 14830,
-  "total_learnings_persisted": 14830,
-  "total_rules_promoted": 12994,
+  "last_updated": "2026-12-03T12:09:26.356Z",
+  "total_cycles_completed": 14831,
+  "total_learnings_persisted": 14831,
+  "total_rules_promoted": 12995,
   "history": [
-    {
-      "timestamp": "2026-12-02T19:35:20.222Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T19:46:09.172Z",
       "repository": "tailscale/tailscale",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-03T11:59:39.297Z",
       "repository": "electron/electron",
       "learningId": "learn-github-electron-electron",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T12:09:26.356Z",
+      "repository": "tokio-rs/tokio",
+      "learningId": "learn-github-tokio-rs-tokio",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

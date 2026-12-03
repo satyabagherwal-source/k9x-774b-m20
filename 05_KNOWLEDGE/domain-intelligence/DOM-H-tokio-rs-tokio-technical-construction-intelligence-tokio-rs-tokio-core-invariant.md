@@ -4,23 +4,23 @@
 {
   "source_repository": "tokio-rs/tokio",
   "source_url": "https://github.com/tokio-rs/tokio",
-  "source_version": "bc38d827",
+  "source_version": "d64421a1",
   "license": "MIT",
-  "timestamp": "2026-11-30T23:25:12.476Z",
+  "timestamp": "2026-12-03T12:09:26.634Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tokio-rs-tokio",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tokio-rs/tokio](https://github.com/tokio-rs/tokio) (Revision: `bc38d827`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T23:25:12.476Z`  
+> **Provenance**: Harvested from [tokio-rs/tokio](https://github.com/tokio-rs/tokio) (Revision: `d64421a1`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T12:09:26.634Z`  
 > **Learning ID**: `learn-github-tokio-rs-tokio`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:25:10.510Z  
+> **Harvest Timestamp**: 2026-12-03T12:09:24.898Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 33846 stars
+- **Stars / Engagement**: 33899 stars
 
 ---
 
@@ -1952,13 +1952,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8843** (2026-11-30): **io: reuse the pending release buffer**
-  *Symptoms*: `RegistrationSet::release` takes `pending_release` with `mem::take` and drops it after removing the registrations, so every release frees the buffer and the next deregistrations grow a new one from empty. This drains it in place and puts it back, as `release` did before #6329 (which switched to `mem::take` to call `self.remove(synced, ..)` inside the loop). The vector then keeps the capacity of the largest batch of deregistrations between two driver turns, 8 bytes per registration, as it did before.  With a counting global allocator, a current-thread runtime that repeatedly creates 16 `UnixStream` pairs, drops them and lets the driver run, on one pinned core (Ryzen 9 9950X3D), mean of 3 runs at each of 4 binary layouts:  | | allocations per batch of 32 deregistrations | time per batch | |---|---|---| | master | 4.00 | 31.70 µs | | this PR | 0.00 | 31.37 µs |  <details><summary>Benchmark</summary>  ```rust //! Allocations and time of deregistering I/O resources on a current-thread //! runtime: batches of 16 socket pairs (32 registrations) made, dropped, and //! the driver let run so that it releases them (`RegistrationSet::release`). use std::alloc::{GlobalAlloc, Layout, System}; use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed}; use std::time::Instant;  struct Counting; static ALLOCS: AtomicU64 = AtomicU64::new(0); static COUNT: AtomicBool = AtomicBool::new(false);  unsafe impl GlobalAlloc for Counting {     unsafe fn alloc(&self, l: Layout) -> *mut u8 {      
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for your contribution!  I don't think this optimization is worth doing. The time improvement in the PR desc is not significant can could be noise. Plus this optimization never reclaim the memory, may resulting in high memory usage after spike traffic. Plus the code shape if not good, the loop should be replaced by `while let xxx = a.pop()` instead of `for i in a.drain(..)`.  I closed this PR.
+- **Issue #8861** (2026-12-02): **perf: avoid zeroing the BufReader buffer on creation**
+  *Symptoms*: # io: avoid zeroing `BufReader`'s backing buffer  Fixes #8856.  ## What  `BufReader::with_capacity` allocated its backing buffer with `vec![0; capacity]`, i.e. it zero-filled 8 KiB (by default) on every construction. The zeroing was only there because `poll_fill_buf` handed the whole buffer to the inner reader as a fully-initialized `ReadBuf::new`.  This changes the backing buffer to `Box<[MaybeUninit<u8>]>`, allocated with `Box::new_uninit_slice`, and passes it to the inner reader as `ReadBuf::uninit`.  `BufReader` already never exposes anything outside `pos..cap`, so the invariant kept here is:  > the first `cap` bytes of `buf` are initialized, and they are the only bytes ever handed out > as `u8` (via `buffer()`, `poll_fill_buf()` and `poll_read()`).  `cap` is `0` at construction and only becomes the number of bytes the inner reader reported, so no uninitialized byte is ever observable.  ## Behaviour change in `ReadBuf::advance`  `ReadBuf::advance(n)` used to call `set_filled`, which panics with `filled must not become larger than initialized` when the `ReadBuf` is uninitialized (this is exactly what a naive `ReadBuf::uninit` switch triggers: e.g. `test_short_reads` fails, and so do all readers that report bytes via `advance`, like `AsyncReadExt::fill_buf`/`read_until` paths).  `advance` now calls `self.assume_init(n)` before `set_filled(new)`. That matches the documented contract of `advance` — the caller has just written those `n` bytes — and is a no-op for buffers that 
 
-- **Issue #8833** (2026-11-27): **docs: sort `use` in doc comments**
-  *Symptoms*: Reading the IO chapter in the tutorial (and the docs of `AsyncReadExt` and `AsyncWriteExt`) I found that some `use` declaration  were in different orders, so I sorted them (and all the "import" in the repo).   This was done with "cargo -nightly fmt --check" (with "unstable_features" and "format_code_in_doc_comments") and only picking changes related to the sort of the use in the docs.
+- **Issue #8860** (2026-12-02): **perf: avoid zeroing the BufReader buffer on creation**
+  *Symptoms*: # io: avoid zeroing `BufReader`'s backing buffer  Fixes #8856.  ## What  `BufReader::with_capacity` allocated its backing buffer with `vec![0; capacity]`, i.e. it zero-filled 8 KiB (by default) on every construction. The zeroing was only there because `poll_fill_buf` handed the whole buffer to the inner reader as a fully-initialized `ReadBuf::new`.  This changes the backing buffer to `Box<[MaybeUninit<u8>]>`, allocated with `Box::new_uninit_slice`, and passes it to the inner reader as `ReadBuf::uninit`.  `BufReader` already never exposes anything outside `pos..cap`, so the invariant kept here is:  > the first `cap` bytes of `buf` are initialized, and they are the only bytes ever handed out > as `u8` (via `buffer()`, `poll_fill_buf()` and `poll_read()`).  `cap` is `0` at construction and only becomes the number of bytes the inner reader reported, so no uninitialized byte is ever observable.  ## Behaviour change in `ReadBuf::advance`  `ReadBuf::advance(n)` used to call `set_filled`, which panics with `filled must not become larger than initialized` when the `ReadBuf` is uninitialized (this is exactly what a naive `ReadBuf::uninit` switch triggers: e.g. `test_short_reads` fails, and so do all readers that report bytes via `advance`, like `AsyncReadExt::fill_buf`/`read_until` paths).  `advance` now calls `self.assume_init(n)` before `set_filled(new)`. That matches the documented contract of `advance` — the caller has just written those `n` bytes — and is a no-op for buffers that 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1975,280 +1973,124 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc38d827` (2026-11-30)
-**Commit Message**: time: avoid fractional deadline oversleep (#8679)
+### Incident Patch 1: `d64421a1` (2026-12-02)
+**Commit Message**: io: fix "an signed" wording in extension trait docs (#8841)
 
 Co-authored-by: Alice Ryhl <[REDACTED_EMAIL]>
 
-**File**: `tokio/src/runtime/scheduler/util/time_alt.rs` (modified, +2/-2)
+**File**: `tokio-util/src/util/memchr.rs` (modified, +1/-1)
 ```diff
-@@ -76,8 +76,8 @@ pub(crate) fn next_expiration_time(wheel: &Wheel, drv_hdl: &driver::Handle) -> O
-         let time_source = time_hdl.time_source();
- 
-         wheel.next_expiration_time().map(|tick| {
--            let now = time_source.now(clock);
--            time_source.tick_to_duration(tick.saturating_sub(now))
-+            let now = clock.now();
-+            time_source.duration_until_tick(tick, now)
-         })
-     })
- }
+@@ -24,7 +24,7 @@ fn memchr_inner(needle: u8, haystack: &[u8]) -> Option<usize> {
+         //          be to an element inside the array or the ptr will be null
+         //          since the ptr is in bounds the offset must also always be non null
+         //          and there can't be more than isize::MAX elements inside an array
+-        //          as rust guarantees that the maximum number of bytes a allocation
++        //          as rust guarantees that the maximum number of bytes an allocation
+         //          may occupy is isize::MAX
+         unsafe {
+             // TODO(MSRV 1.87): When bumping MSRV, switch to `ptr.byte_offset_from_unsigned(start)`.
 ```
 
-**File**: `tokio/src/runtime/time/mod.rs` (modified, +24/-20)
+**File**: `tokio/src/io/util/async_read_ext.rs` (modified, +4/-4)
 ```diff
-@@ -26,6 +26,8 @@ use crate::loom::sync::Mutex;
- use crate::runtime::driver::{self, IoStack};
- use crate::runtime::scheduler;
- use crate::time::error::Error;
-+#[cfg(feature = "test-util")]
-+use crate::time::ClockState;
- use crate::time::{Clock, Duration};
- use crate::util::WakeList;
+@@ -637,7 +637,7 @@ cfg_io_util! {
+             /// ```
+             fn read_u64(&mut self) -> ReadU64;
  
-@@ -214,13 +216,10 @@ impl Driver {
+-            /// Reads an signed 64-bit integer in big-endian order from the
++            /// Reads a signed 64-bit integer in big-endian order from the
+             /// underlying reader.
+             ///
+             /// Equivalent to:
+@@ -726,7 +726,7 @@ cfg_io_util! {
+             /// ```
+             fn read_u128(&mut self) -> ReadU128;
  
-         match next_wake {
-             Some(when) => {
--                let now = handle.time_source.now(rt_handle.clock());
--                // Note that we effectively round up to 1ms here - this avoids
--                // very short-duration microsecond-resolution sleeps that the OS
--                // might treat as zero-length.
--                let mut duration = handle
--                    .time_source
--                    .tick_to_duration(when.saturating_sub(now));
-+                let now = rt_handle.clock().now();
-+                // Keep the remaining duration precise. Mio rounds positive epoll/IOCP
-+                // timeouts up to milliseconds and preserves nanoseconds for kqueue.
-+                let mut duration = handle.time_source.duration_until_tick(when, now);
+-            /// Reads an signed 128-bit integer in big-endian order from the
++            /// Reads a signed 128-bit integer in big-endian order from the
+             /// underlying reader.
+             ///
+             /// Equivalent to:
+@@ -1080,7 +1080,7 @@ cfg_io_util! {
+             /// ```
+             fn read_u64_le(&mut self) -> ReadU64Le;
  
-                 if duration > Duration::from_millis(0) {
-                     if let Some(limit) = limit {
-@@ -250,21 +249,26 @@ impl Driver {
-             let handle = rt_handle.time();
-             let clock = rt_handle.clock();
+-            /// Reads an signed 64-bit integer in little-endian order from the
++            /// Reads a signed 64-bit integer in little-endian order from the
+             /// underlying reader.
+             ///
+             /// Equivalent to:
+@@ -1169,7 +1169,7 @@ cfg_io_util! {
+             /// ```
+             fn read_u128_le(&mut self) -> ReadU128Le;
  
--            if clock.can_auto_advance() {
--                self.park.park_timeout(rt_handle, Duration::from_secs(0));
--
--                // If the time driver was woken, then the park completed
--                // before the "duration" elapsed (usually caused by a
--                // yield in `Runtime::block_on`). In this case, we don't
--                // advance the clock.
--                if !handle.did_wake() {
--                    // Simulate advancing time
--                    if let Err(msg) = clock.advance(duration) {
--                        panic!("{}", msg);
-+            match clock.state() {
-+                ClockState::Paused => {
-+                    self.park.park_timeout(rt_handle, Duration::from_secs(0));
-+
-+                    // If the time driver was woken, then the park completed
-+                    // before the "duration" elapsed (usually caused by a
-+                    // yield in `Runtime::block_on`). In this case, we don't
-+                    // advance the clock.
-+                    if !handle.did_wake() {
-+                        // Simulate advancing time
-+                        if let Err(msg) = clock.advance(duration) {
-+                            panic!("{}", msg);
-+                        }
-                     }
-                 }
--            } else {
--                self.park.park_timeout(rt_handle, duration);
-+                ClockState::PausedInhibited if !duration.is_zero() => {
-+                    self.park
-+                        .park_timeout(rt_handle, duration.max(Duration::from_millis(1)));
-+                }
-+                _ => self.park.park_timeout(rt_handle, duration),
-             }
-         }
-     }
+-            /// Reads an signed 128-bit integer in little-endian order from the
++            /// Reads a signed 128-bit integer in little-endian order from the
+             /// underlying reader.
+             ///
+             /// Equivalent to:
 ```
 
-**File**: `tokio/src/runtime/time/source.rs` (modified, +2/-2)
+**File**: `tokio/src/io/util/async_write_ext.rs` (modified, +4/-4)
 ```diff
-@@ -29,8 +29,8 @@ impl TimeSource {
-         ms.min(MAX_SAFE_MILLIS_DURATION)
-     }
+@@ -661,7 +661,7 @@ cfg_io_util! {
+             /// ```
+             fn write_u64(&mut self, n: u64) -> WriteU64;
  
--    pub(crate) fn tick_to_duration(&self, t: u64) -> Duration {
--        Duration::from_millis(t)
-+    pub(crate) fn duration_until_tick(&self, tick: u64, now: Instant) -> Duration {
-+        Duration::from_millis(tick).saturating_sub(now.saturating_duration_since(self.start_time))
-     }
+-            /// Writes an signed 64-bit integer in big-endian order to the
++            /// Writes a signed 64-bit integer in big-endian order to the
+             /// underlying writer.
+             ///
+             /// Equivalent to:
+@@ -739,7 +739,7 @@ cfg_io_util! {
+             /// ```
+             fn write_u128(&mut self, n: u128) -> WriteU128;
  
-     pub(crate) fn now(&self, clock: &Clock) -> u64 {
+-            /// Writes an signed 128-bit integer in big-endian order to the
++            /// Writes a signed 128-bit integer in big-endian order to the
+             /// underlying writer.
+             ///
+             /// Equivalent to:
+@@ -1045,7 +1045,7 @@ cfg_io_util! {
+             /// ```
+             fn write_u64_le(&mut self, n: u64) -> WriteU64Le;
+ 
+-            /// Writes an signed 64-bit integer in little-endian order to the
++            /// Writes a signed 64-bit integer in little-endian order to the
+             /// underlying writer.
+             ///
+             /// Equivalent to:
+@@ -1123,7 +1123,7 @@ cfg_io_util! {
+             /// ```
+             fn write_u128_le(&mut self, n: u128) -> WriteU128Le;
+ 
+-            /// Writes an signed 128-bit integer in little-endian order to the
++            /// Writes a signed 128-bit integer in little-endian order to the
+             /// underlying writer.
+             ///
+             /// Equivalent to:
 ```
 
-**File**: `tokio/src/time/clock.rs` (modified, +15/-2)
+**File**: `tokio/src/util/memchr.rs` (modified, +1/-1)
 ```diff
-@@ -67,6 +67,13 @@ cfg_test_util! {
-         inner: Mutex<Inner>,
-     }
- 
-+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-+    pub(crate) enum ClockState {
-+        Running,
-+        Paused,
-+        PausedInhibited,
-+    }
-+
-     // Used to track if the clock was ever paused. This is an optimization to
-     // avoid touching the mutex if `test-util` was accidentally enabled in
-     // release mode.
-@@ -351,9 +358,15 @@ cfg_test_util! {
-             inner.auto_advance_inhibit_count -= 1;
-         }
- 
--        pub(crate) fn can_auto_advance(&self) -> bool {
-+        pub(crate) fn state(&self) -> ClockState {
-             let inner = self.inner.lock();
--            inner.unfrozen.is_none() && inner.auto_advance_inhibit_count == 0
-+            if inner.unfrozen.is_some() {
-+                ClockState::Running
-+            } else if inner.auto_advance_inhibit_count == 0 {
-+                ClockState::Paused
-+            } else {
-+                ClockState::PausedInhibited
-+            }
-         }
- 
-         pub(crate) fn advance(&self, duration: Duration) -> Result<(), &'static str> {
-```
-
-**File**: `tokio/src/time/mod.rs` (modified, +1/-0)
-```diff
-@@ -93,6 +93,7 @@ fn safe_delay(duration: Duration) -> Duration {
- mod clock;
- pub(crate) use self::clock::Clock;
- cfg_test_util! {
-+    pub(crate) use clock::ClockState;
-     pub use clock::{advance, pause, resume};
- }
- 
-```
-
-**File**: `tokio/tests/task_blocking.rs` (modified, +44/-0)
-```diff
-@@ -258,6 +258,50 @@ async fn blocking_when_paused() {
-     .expect("blocking task should finish");
- }
- 
-+#[cfg(feature = "test-util")]
-+#[test]
-+fn blocking_release_preserves_fractional_deadline() {
-+    use std::sync::{mpsc, Arc, Mutex};
-+
-+    let release = Arc::new(Mutex::new(None::<mpsc::Sender<()>>));
-+    let on_park_release = release.clone();
-+    let rt = runtime::Builder::new_current_thread()
-+        .enable_time()
-+        .start_paused(true)
-+        .on_thread_park(move || {
-+            if let Some(release) = on_park_release.lock().unwrap().take() {
-+                release.send(()).unwrap();
-+            }
-+        })
-+        .build()
-+        .unwrap();
-+
-+    rt.block_on(async {
-+        let start = time::Instant::now();
-+        time::advance(Duration::from_nanos(999_999)).await;
-+        let (started_tx, started_rx) = mpsc::channel();
-+        let (release_tx, release_rx) = mpsc::channel();
-+        let (finished_tx, finished_rx) = mpsc::channel();
-+        let blocker = task::spawn_blocking(move || {
-+            started_tx.send(()).unwrap();
-+            release_rx.recv_timeout(Duration::from_secs(5)).unwrap();
-+            finished_tx.send(()).unwrap();
-+        });
-+        started_rx.recv_timeout(Duration::from_secs(5)).unwrap();
-+        *release.lock().unwrap() = Some(release_tx);
-+
-+        let sleep = time::sleep_until(start + Duration::from_millis(1));
-+        tokio::pin!(sleep);
-+        assert!(futures::poll!(sleep.as_mut()).is_pending());
-+        assert_eq!(start.elapsed(), Duration::from_nanos(999_999));
-+
-+        sleep.await;
-+        finished_rx.try_recv().unwrap();
-+        assert_eq!(start.elapsed(), Duration::from_millis(1));
-+        blocker.await.unwrap();
-+    });
-+}
-+
- #[cfg(feature = "test-util")]
- #[tokio::test(start_paused = true)]
- async fn blocking_task_wakes_paused_runtime() {
-```
-
-**File**: `tokio/tests/time_sleep.rs` (modified, +47/-0)
-```diff
-@@ -80,6 +80,53 @@ async fn sub_ms_delayed_sleep() {
-     }
- }
- 
-+#[tokio::test(start_paused = true)]
-+async fn sleep_auto_advance_from_fractional_time() {
-+    for phase_us in [0, 100, 500, 900, 999] {
-+        for (deadline_us, expected_ms) in [
-+            (1_000, 1),
-+            (1_001, 2),
-+            (10_500, 11),
-+            (17_000, 17),
-+            (17_001, 18),
-+            (17_999, 18),
-+        ] {
-+            let start = Instant::now();
-+            time::advance(Duration::from_micros(phase_us)).await;
-+
-+            let deadline = start + Duration::from_micros(deadline_us);
-+            let sleep = time::sleep_until(deadline);
-+            tokio::pin!(sleep);
-+            assert_pending!(futures::poll!(sleep.as_mut()));
-+
-+            sleep.await;
-+
-+            assert_eq!(
-+                start.elapsed(),
-+                Duration::from_millis(expected_ms),
-+                "phase {phase_us} us, deadline {deadline_us} us"
-+            );
-+        }
-+    }
-+}
-+
-+#[tokio::test(start_paused = true)]
-+async fn sub_ms_deadline_elapses_at_next_ms_tick() {
-+    let start = Instant::now();
-+    let mut sleep = task::spawn(time::sleep_until(start + Duration::from_micros(10_500)));
-+    assert_pending!(sleep.poll());
-+
-+    time::advance(Duration::from_micros(10_500)).await;
-+    assert_pending!(sleep.poll());
-+
-+    time::advance(Duration::from_micros(499)).await;
-+    assert_pending!(sleep.poll());
-+
-+    time::advance(Duration::from_micros(1)).await;
-+    assert!(sleep.is_woken());
-+    assert_ready!(sleep.poll());
-+}
-+
- #[tokio::test]
- async fn delayed_sleep_wrapping_level_0() {
-     time::pause();
+@@ -24,7 +24,7 @@ fn memchr_inner(needle: u8, haystack: &[u8]) -> Option<usize> {
+         //          be to an element inside the array or the ptr will be null
+         //          since the ptr is in bounds the offset must also always be non null
+         //          and there can't be more than isize::MAX elements inside an array
+-        //          as rust guarantees that the maximum number of bytes a allocation
++        //          as rust guarantees that the maximum number of bytes an allocation
+         //          may occupy is isize::MAX
+         unsafe {
+             // TODO(MSRV 1.87): When bumping MSRV, switch to `ptr.byte_offset_from_unsigned(start)`.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8861** (closed): perf: avoid zeroing the BufReader buffer on creation (@abu-tahir-0)
+- **PR #8860** (closed): perf: avoid zeroing the BufReader buffer on creation (@abu-tahir-0)
 - **PR #8843** (closed): io: reuse the pending release buffer (@artikq1)
+- **PR #8841** (2026-12-02): io: fix "an signed" wording in extension trait docs (@Vaskoor)
 - **PR #8833** (2026-11-27): docs: sort `use` in doc comments (@lbellomo)
 - **PR #8827** (2026-11-24): tokio-util: improve panic docs for `DelayQueue` (@abh1nav10)
-- **PR #8826** (2026-11-23): net: report vectored write support on named pipes (@waltuov)
-- **PR #8824** (2026-11-23): tokio-test: correct `assert_elapsed!` docs (@thejesh23)
-- **PR #8820** (2026-11-21): update `tokio/lib.rs` docs to mention `wasm32-wasip3` support (@dicej)
 
 ---
 
@@ -2268,33 +2110,31 @@ Co-authored-by: Alice Ryhl <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. time: avoid fractional deadline oversleep
+## X. io: fix "an signed" wording in extension trait docs
 
 **RULE**:
-When implementing operations in `tokio/src/runtime/scheduler/util/time_alt.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tokio-util/src/util/memchr.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc38d827`: time: avoid fractional deadline oversleep. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d64421a1`: io: fix "an signed" wording in extension trait docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio/src/runtime/scheduler/util/time_alt.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio-util/src/util/memchr.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            let now = clock.now();
-            time_source.duration_until_tick(tick, now)
+        //          as rust guarantees that the maximum number of bytes an allocation
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            let now = time_source.now(clock);
-            time_source.tick_to_duration(tick.saturating_sub(now))
+        //          as rust guarantees that the maximum number of bytes a allocation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc38d827` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d64421a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

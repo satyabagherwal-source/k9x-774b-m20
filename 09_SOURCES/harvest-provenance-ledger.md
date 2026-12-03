@@ -15681,3 +15681,4 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `f535755a` | Multi-dimensional audit evidence | 2026-12-03T11:59:34.956Z |
 | `learn-github-avajs-ava` | `https://github.com/avajs/ava` | `9ea5e5e1` | Multi-dimensional audit evidence | 2026-12-03T11:59:35.871Z |
 | `learn-github-electron-electron` | `https://github.com/electron/electron` | `bca345b7` | Multi-dimensional audit evidence | 2026-12-03T11:59:39.291Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `d64421a1` | Multi-dimensional audit evidence | 2026-12-03T12:09:26.351Z |

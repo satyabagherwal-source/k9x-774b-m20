@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T11:59:43.018Z",
-    "lastVerified": "2026-12-03T11:59:43.018Z",
+    "lastChecked": "2026-12-03T12:09:36.090Z",
+    "lastVerified": "2026-12-03T12:09:36.090Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T11:24:06.596Z",
-    "lastVerified": "2026-12-03T11:24:06.596Z",
+    "lastChecked": "2026-12-03T12:09:36.082Z",
+    "lastVerified": "2026-12-03T12:09:36.082Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -617,9 +617,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-03T06:43:53.735Z",
+    "lastChecked": "2026-12-03T12:09:31.054Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-03T06:43:53.735Z"
+    "lastVerified": "2026-12-03T12:09:31.054Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -3562,9 +3562,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-02T15:28:26.926Z",
+    "lastChecked": "2026-12-03T12:09:33.553Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-02T15:28:26.926Z"
+    "lastVerified": "2026-12-03T12:09:33.553Z"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -4438,9 +4438,9 @@
   "openyurtio-openyurt": {
     "name": "openyurt",
     "officialUrl": "https://github.com/openyurtio/openyurt",
-    "lastChecked": "2026-12-02T16:54:53.752Z",
+    "lastChecked": "2026-12-03T12:09:28.723Z",
     "revisionIdentifier": "4840e2d1",
-    "lastVerified": "2026-12-02T16:54:53.752Z"
+    "lastVerified": "2026-12-03T12:09:28.723Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -8011,11 +8011,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tokio-rs-tokio": {
-    "name": "tokio",
+    "name": "tokio-rs/tokio",
     "officialUrl": "https://github.com/tokio-rs/tokio",
-    "lastChecked": "2026-12-02T09:16:19.367Z",
-    "revisionIdentifier": "bc38d827",
-    "lastVerified": "2026-12-02T09:16:19.367Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-03T12:09:24.898Z",
+    "lastVerified": "2026-12-03T12:09:24.898Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tokio-rs-tokio",
+    "contentHash": "306748b6fb118edf0bfa2ce1400e8b37cfc7cc8a80d6e91c992f63d7e22ff3cb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-liquidai-lfm2.5-24b-a2b": {
     "name": "LiquidAI/LFM2.5-24B-A2B",
@@ -11403,5 +11413,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mochajs-mocha": {
+    "name": "mocha",
+    "officialUrl": "https://github.com/mochajs/mocha",
+    "lastChecked": "2026-12-03T12:09:23.601Z",
+    "revisionIdentifier": "04eb516f",
+    "lastVerified": "2026-12-03T12:09:23.601Z"
+  },
+  "maxrave-dev-kotlin-footguns": {
+    "name": "kotlin-footguns",
+    "officialUrl": "https://github.com/maxrave-dev/kotlin-footguns",
+    "lastChecked": "2026-12-03T12:09:26.047Z",
+    "revisionIdentifier": "2c391bc9",
+    "lastVerified": "2026-12-03T12:09:26.047Z"
   }
 }

@@ -7763,10 +7763,10 @@
     "repository": "tokio-rs/tokio",
     "platform": "github",
     "sourceUrl": "https://github.com/tokio-rs/tokio",
-    "sourceVersion": "bc38d827",
+    "sourceVersion": "d64421a1",
     "license": "MIT",
-    "contentHash": "22d5fb4263187e8dd52bd7d8acb592eb84d67bdfd9cd1868b85e090b6e01b0bc",
-    "lastHarvestedAt": "2026-11-30T23:25:12.127Z",
+    "contentHash": "306748b6fb118edf0bfa2ce1400e8b37cfc7cc8a80d6e91c992f63d7e22ff3cb",
+    "lastHarvestedAt": "2026-12-03T12:09:26.351Z",
     "learningId": "learn-github-tokio-rs-tokio"
   },
   "simonschubert-linuxcommandlibrary": {
