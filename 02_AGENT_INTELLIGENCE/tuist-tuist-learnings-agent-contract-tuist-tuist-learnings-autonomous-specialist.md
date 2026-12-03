@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T20:13:58.299Z",
+  "timestamp": "2026-12-03T14:41:01.047Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tuist-tuist-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tuist-tuist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T20:13:58.299Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T14:41:01.047Z`  
 > **Learning ID**: `LEARN-EVO-tuist-tuist-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source**: github ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
-> **Source Version**: `34f194c6`  
+> **Source Version**: `8131b7b3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T20:13:52.546Z  
+> **Timestamp**: 2026-12-03T14:40:50.710Z  
 > **Learning ID**: `learn-github-tuist-tuist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T20:13:52.543Z  
+> **Harvest Timestamp**: 2026-12-03T14:40:50.497Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5870 stars
+- **Stars / Engagement**: 5871 stars
 
 ---
 
@@ -461,13 +461,11 @@ struct PreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15838** (2026-11-29): **Cached SwiftPM framework with symlinked public headers gets duplicate headers: "duplicate interface definition" (TOCropViewController, 4.215.0+)**
-  *Symptoms*: ### What happened  A cached `TOCropViewController` framework fails to build its Clang module in every consumer:  ``` TOCropViewController.framework/PrivateHeaders/TuistHeaders/./Views/TOCropToolbar.h:33:1: error: duplicate interface definition for class 'TOCropToolbar' TOCropViewController.framework/PrivateHeaders/TuistHeaders/include/TOCropViewConstants.h:28:28: error: redefinition of 'TOCropViewCroppingStyle' ... error: failed to emit precompiled module '.../TOCropViewController-XXXX.pcm' for module map '.../TOCropViewController.framework/Modules/module.modulemap' ```  Reproduced with 4.218.5; 4.211.0 builds the same project fine. The exporter below exists since 4.215.0 (#14896), so 4.215–4.217 are likely affected too (not checked).  ### Why  [TOCropViewController 2.7.4](https://github.com/TimOliver/TOCropViewController/tree/2.7.4/Objective-C/TOCropViewController) has `publicHeadersPath: "include"`, and every file in `include/` is a **symlink** to the real header one level up (`include/TOCropToolbar.h -> ../Views/TOCropToolbar.h`). Its own `include/module.modulemap` is:  ``` module TOCropViewController {     umbrella ".."     export * } ```  So the umbrella directory contains each header twice: the real file and the symlink. Without the cache Clang sees both paths as one file (same inode) and imports it once.  `SwiftPackageHeadersExporter` copies every header into `PrivateHeaders/TuistHeaders/` by reading its bytes, which follows the symlinks ("Reading bytes follows package
+- **Issue #15860** (2026-12-02): **fix(cas): refresh expired project credentials on request**
+  *Symptoms*: 
 
-- **Issue #15834** (2026-11-27): **chore(cli): update Tuist CLI to 4.220.0-canary.35**
-  *Symptoms*: Bumps the `tuist` dev-tooling pin in `mise.toml` and `luft/mise.toml` to `4.220.0-canary.35` (latest release, including canary prereleases) with `mise.lock` regenerated in the same commit so CI's `MISE_LOCKED=1` install resolves, and the sandbox image's Tuist CLI to the same release.  Opened by the `update-tuist-cli` workflow.
-  **Post-Mortem & Fix Analysis**:
-  > ### 🛠️ Tuist Run Report 🛠️  #### Tests 🧪  | Scheme | Status | Module cache hit rate | Xcode cache hit rate | Ran test modules | Commit | |:-:|:-:|:-:|:-:|:-:|:-:| | [TuistAcceptanceTests](https://tuist.dev/tuist/tuist/tests/test-runs/01a21c49-d762-7b0f-972f-7cab127a2a95) | ✅ | - | - | 0/6 | [fdf46fcc2](https://github.com/tuist/tuist/commit/fdf46fcc2aa9efcc66f76e96595d66ac02135f1f) | | [TuistApp](https://tuist.dev/tuist/tuist/tests/test-runs/01a21c49-064c-7267-b2f8-d4fe06f6cde9) | ✅ | - | - | 0/1 | [fdf46fcc2](https://github.com/tuist/tuist/commit/fdf46fcc2aa9efcc66f76e96595d66ac02135f1f) | | [TuistAppSnapshots](https://tuist.dev/tuist/tuist/tests/test-runs/01a21c49-4ac0-794b-a18a-ced5c181be33) | ✅ | - | - | 0/1 | [fdf46fcc2](https://github.com/tuist/tuist/commit/fdf46fcc2aa9efcc66f76e96595d66ac02135f1f) | | [TuistUnitTests](https://tuist.dev/tuist/tuist/tests/test-runs/13337aff-f662-4022-b0e3-8e6bc696923f) | ✅ | 100 % | 95 % | 11/50 | [fdf46fcc2](https://github.com/tuist/tuist/commi
+- **Issue #15859** (2026-12-02): **fix(cli): share compilation cache transfer metrics across state directories**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -484,606 +482,415 @@ struct PreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33b55f53` (2026-11-29)
-**Commit Message**: fix(infra): stop Kata guests waiting on flushes the host discards
+### Incident Patch 1: `1dc9e28e` (2026-12-03)
+**Commit Message**: fix(server): retry coverage totals whose ClickHouse quorum went unconfirmed
 
-With block_device_cache_noflush QEMU drops every flush the guest sends, but
-virtio-blk still advertises a volatile write cache, so ext4 follows each fsync
-with a flush round trip and a separate pre-commit write: 2.15 writes and 1.15
-flushes per fsync at about 9 us each. Kata 4.4 has no setting for the device's
-write-cache property, so the provider installs a wrapper that starts QEMU with
--global virtio-blk-device.write-cache=off and names it as the hypervisor in
-50-tuist-block-rootfs.toml.
+TotalsWorker inserts a run's coverage_runs row with a quorum of every
+replica and a 10 s timeout. When a lagging replica doesn't confirm in
+time, ClickHouse answers UNKNOWN_STATUS_OF_INSERT (319): the replica that
+took the row has it, but the quorum is unconfirmed. The exception failed
+the job, reported an error, and delayed the commit's fold until Oban's
+retry.
 
-On staging fw2x7 (direct=false, noflush) 4k write+fsync on the work directory
-went from 44-46k to 73-76k per second, with 1.18 writes and no flushes per
-fsync, the rootfs the same, and buffered sequential writes not slower.
-Durability is unchanged: QEMU's write-through emulation flushes the host after
-each write, which noflush makes a no-op, so a completed write is still lost
-only on a host crash.
+Treat 319 as unconfirmed and snooze like the worker's other waits. The
+retry inserts the identical block, which a replicated table deduplicates
+while waiting for the original part's quorum, so the row never counts
+twice. The ten-minute fallback without quorum is unchanged.
 
-The wrapper is written before the drop-in that names it. Revision 3 makes
-stamped boxes probe again; the probe flags a missing or different wrapper like
-a stale drop-in, and both are rewritten in place without a drain.
+Amp-Thread-ID: https://ampcode.com/threads/T-01a23c07-b44e-773d-94a4-37c79422e2af
+Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
 
-Co-authored-by:
-
-**File**: `infra/cluster-api-provider-tuist/AGENTS.md` (modified, +6/-1)
+**File**: `server/lib/tuist/tests/coverage/workers/totals_worker.ex` (modified, +30/-5)
 ```diff
-@@ -2626,7 +2626,12 @@ was an fsync of `/data`'s md RAID1 and apt installs ran about 12 s slower than
- over virtio-fs) and open the thin devices through the host page cache
- (`block_device_cache_direct = false`): with O_DIRECT the job's work directory
- and `/tmp`, which live in this rootfs, wrote back straight to md4, and
--concurrent GitHub Actions cache saves saturated it. runc Pods keep
-+concurrent GitHub Actions cache saves saturated it. The drop-in names
-+`/opt/kata/bin/qemu-system-x86_64-tuist` as the hypervisor, a wrapper that
-+starts QEMU with `-global virtio-blk-device.write-cache=off`, so the guest stops
-+sending flushes `noflush` discards anyway (fsync 44k to 75k per second). Write
-+the wrapper before the drop-in, and never keep it without `noflush`: without it
-+write-through flushes the host after every write. runc Pods keep
- overlayfs. A fresh join sets it up; on the Ready path
- `kata_block_rootfs_inplace.go` converts a box that joined without it, with no
- reinstall. It probes the box first (pool active, handler snapshotter, drop-in,
-```
-
-**File**: `infra/cluster-api-provider-tuist/controllers/linux/kata_block_rootfs.go` (modified, +38/-2)
-```diff
-@@ -29,8 +29,31 @@ const (
- 	kataDevmapperScript       = "/usr/local/sbin/tuist-kata-devmapper"
- 	kataDevmapperUnitPath     = "/etc/systemd/system/tuist-kata-devmapper.service"
- 	kataBlockRootfsDropInPath = "/opt/kata/share/defaults/kata-containers/config.d/50-tuist-block-rootfs.toml"
-+	kataQemuPath              = "/opt/kata/bin/qemu-system-x86_64"
-+	kataQemuWrapperPath       = "/opt/kata/bin/qemu-system-x86_64-tuist"
- )
+@@ -15,8 +15,9 @@ defmodule Tuist.Tests.Coverage.Workers.TotalsWorker do
  
-+// With noflush QEMU discards every flush the guest sends, yet the guest still
-+// waits for each one: virtio-blk advertises a volatile write cache, so ext4
-+// follows every fsync's data and journal writes with a flush, about 2.15 writes
-+// and 1.15 flushes per fsync at roughly 9 µs a round trip. Telling the guest
-+// the disk has no write cache (write-cache=off) drops the flushes and ext4's
-+// separate pre-commit write: on staging fw2x7 4k write+fsync on the work
-+// directory went from 44k-46k to 73k-76k per second (1.18 writes and no
-+// flushes per fsync), with the rootfs the same, and buffered sequential writes
-+// did not slow down. It costs nothing in durability only because of noflush:
-+// QEMU emulates write-through by flushing the host after every write, which
-+// noflush turns into a no-op. Never ship it without noflush.
-+//
-+// Kata 4.4's blockdev-add sets only cache.direct and cache.no-flush and its
-+// device_add no write-cache, so the property is set for every virtio-blk device
-+// QEMU creates, hot-plugged rootfs disks included, by a wrapper the drop-in
-+// names as the hypervisor. It must exist before the drop-in points at it.
-+const kataQemuWrapper = `#!/bin/sh
-+# Written by cluster-api-provider-tuist; see 50-tuist-block-rootfs.toml.
-+exec ` + kataQemuPath + ` -global virtio-blk-device.write-cache=off "$@"
-+`
-+
- // Kata 3.30's stock qemu configuration sets disable_block_device_use = true,
- // which makes the shim share even a block-backed rootfs over virtiofs, and
- // block_device_driver = "virtio-scsi". virtio-blk is what the staging
-@@ -63,6 +86,8 @@ block_device_driver = "virtio-blk"
- block_device_cache_set = true
- block_device_cache_direct = false
- block_device_cache_noflush = true
-+path = "` + kataQemuWrapperPath + `"
-+valid_hypervisor_paths = ["` + kataQemuPath + `", "` + kataQemuWrapperPath + `"]
- `
+   `publish/4` checks at once, which on a single server always succeeds, and
+   otherwise leaves the check to this job, which snoozes until the replicas
+-  caught up. Past ten minutes it inserts the totals anyway, without the
+-  quorum, and logs the replica that lagged. A report replaced by a newer
++  caught up. A quorum the other replicas don't confirm within its timeout
++  snoozes the same way and inserts again. Past ten minutes it inserts the
++  totals anyway, without the quorum, and logs the replica that lagged. A report replaced by a newer
+   report of the same shard publishes nothing: the newer one's totals rank
+   above it.
+   """
+@@ -99,9 +100,7 @@ defmodule Tuist.Tests.Coverage.Workers.TotalsWorker do
+         :ok
  
- // The pool takes a quarter of /data's free space at first boot, at most 400
-@@ -183,15 +208,26 @@ sed -i "$(cat <<'TUIST_KATA_DEVMAPPER_SED'
- TUIST_KATA_DEVMAPPER_SED
- )" /etc/containerd/config.toml
- grep -q "^[[:space:]]*pool_name = '%[6]s'" /etc/containerd/config.toml || { echo "tuist: could not configure containerd's devmapper snapshotter" >&2; exit 1; }
--install -d %[8]s
-+%[11]sinstall -d %[8]s
- cat > %[9]s <<'TUIST_KATA_BLOCK_ROOTFS_DROPIN'
- %[10]sTUIST_KATA_BLOCK_ROOTFS_DROPIN
- TUIST_KATA_BLOCK_ROOTFS
- `, sudo, kataDevmapperScript, kataDevmapperSetupScript, kataDevmapperUnitPath, kataDevmapperUnit,
- 		kataDevmapperPool, kataDevmapperContainerdConfig,
--		"/opt/kata/share/defaults/kata-containers/config.d", kataBlockRootfsDropInPath, kataBlockRootfsDropIn)
-+		"/opt/kata/share/defaults/kata-containers/config.d", kataBlockRootfsDropInPath, kataBlockRootfsDropIn,
-+		kataQemuWrapperInstall)
- }
+       synced?(run, shard_index, awaited) ->
+-        insert(run, quorum: Inserts.replicas())
+-        Inserts.mark_synced(Enum.reject([files, evidence], &is_nil/1))
+-        :published
++        publish_synced(run, Enum.reject([files, evidence], &is_nil/1))
  
-+// kataQemuWrapperInstall writes the wrapper the drop-in names, replacing it in
-+// one rename so a sandbox starting meanwhile never runs a half-written file.
-+// Every script that writes the drop-in runs it first.
-+var kataQemuWrapperInstall = fmt.Sprintf(`install -d "$(dirname %[1]s)"
-+cat > %[1]s.new <<'TUIST_KATA_QEMU_WRAPPER'
-+%[2]sTUIST_KATA_QEMU_WRAPPER
-+chmod 0755 %[1]s.new
-+mv %[1]s.new %[1]s
-+`, kataQemuWrapperPath, kataQemuWrapper)
-+
- // kataHandlerSnapshotter is the line kataSetup adds to the kata-qemu handler
- // block so CRI creates that handler's containers on devmapper.
- func kataHandlerSnapshotter(blockRootfs bool) string {
-```
-
-**File**: `infra/cluster-api-provider-tuist/controllers/linux/kata_block_rootfs_inplace.go` (modified, +13/-8)
-```diff
-@@ -34,9 +34,10 @@ import (
- const (
- 	// kataBlockRootfsAnnotation records the conversion revision a Node carries.
- 	kataBlockRootfsAnnotation = "tuist.dev/kata-block-rootfs"
--	// kataBlockRootfsRevision is bumped deliberately, only when a box that has
--	// the pool must be drained again to pick up a change.
--	kataBlockRootfsRevision = "2"
-+	// kataBlockRootfsRevision is bumped deliberately, when stamped boxes must be
-+	// probed again to pick up a change. A changed drop-in or QEMU wrapper is
-+	// rewritten in place; only a box without the pool is drained.
-+	kataBlockRootfsRevision = "3"
- 	// kataBlockRootfsConvertingAnnotation holds a rollout slot while a box
- 	// drains and converts. Its value says whether the Node was already cordoned
- 	// by someone else, in which case it stays cordoned afterwards.
-@@ -94,26 +95,30 @@ pending() { echo "tuist: $1" >&2; exit %[2]d; }
- dmsetup status %[3]s 2>/dev/null | grep -q thin-pool || pending "the devmapper pool is not active"
- sed -n "/^%[4]s$/,/^%[5]s$/p" /etc/containerd/config.toml | grep -qx 'snapshotter = "devmapper"' || pending "the kata-qemu handler does not use devmapper"
- %[8]s || pending "containerd has not loaded the devmapper snapshotter"
-+[ -x %[10]s ] && diff -q - %[10]s > /dev/null 2>&1 <<'TUIST_KATA_QEMU_WRAPPER' || { echo "tuist: the Kata QEMU wrapper is missing or differs" >&2; exit %[9]d; }
-+%[11]sTUIST_KATA_QEMU_WRAPPER
- diff -q - %[6]s > /dev/null 2>&1 <<'TUIST_KATA_BLOCK_ROOTFS_DROPIN' || { echo "tuist: the Kata block rootfs drop-in is missing or differs" >&2; exit %[9]d; }
- %[7]sTUIST_KATA_BLOCK_ROOTFS_DROPIN
- TUIST_KATA_BLOCK_ROOTFS_PROBE
- `, sudo, kataBlockRootfsPendingExit, kataDevmapperPool, kataQemuHandlerTable, kataQemuOptionsTable,
--		kataBlockRootfsDropInPath, kataBlockRootfsDropIn, kataDevmapperLoaded, kataBlockRootfsDropInExit)
-+		kataBlockRootfsDropInPath, kataBlockRootfsDropIn, kataDevmapperLoaded, kataBlockRootfsDropInExit,
-+		kataQemuWrapperPath, kataQemuWrapper)
- }
- 
--// renderKataBlockRootfsDropInScript replaces the drop-in on a converted box.
--// Sandboxes already running keep the settings they started with.
-+// renderKataBlockRootfsDropInScript replaces the QEMU wrapper and then the
-+// drop-in that names it on a converted box. Sandboxes already running keep the
-+// settings they started with.
- func renderKataBlockRootfsDropInScript(opts linuxCloudInitOptions) string {
- 	sudo, _ := escalation(opts.BootstrapUser)
- 	return fmt.Sprintf(`#!/usr/bin/env bash
- set -euo pipefail
- %[1]sbash -s <<'TUIST_KATA_BLOCK_ROOTFS_REFRESH'
- set -euo pipefail
--cat > %[2]s.new <<'TUIST_KATA_BLOCK_ROOTFS_DROPIN'
-+%[4]scat > %[2]s.new <<'TUIST_KATA_BLOCK_ROOTFS_DROPIN'
- %[3]sTUIST_KATA_BLOCK_ROOTFS_DROPIN
- mv %[2]s.new %[2]s
- TUIST_KATA_BLOCK_ROOTFS_REFRESH
--`, sudo, kataBlockRootfsDropInPath, kataBlockRootfsDropIn)
-+`, sudo, kataBlockRootfsDropInPath, kataBlockRootfsDropIn, kataQemuWrapperInstall)
- }
- 
- // renderKataBlockRootfsConvertScript converts a drained box. Everything before
-```
-
-**File**: `infra/cluster-api-provider-tuist/controllers/linux/kata_block_rootfs_inplace_test.go` (modified, +51/-20)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"os"
- 	"os/exec"
- 	"path/filepath"
-+	"regexp"
- 	"strings"
- 	"testing"
- 
-@@ -313,40 +314,70 @@ func TestKataBlockRootfsRewritesAStaleDropInWithoutDraining(t *testing.T) {
- 	}
- }
- 
--// The probe tells an old drop-in apart from a box that still needs converting,
--// and the refresh script writes exactly the current drop-in.
-+// The probe tells a box converted under an older revision (the drop-in
-+// without the QEMU wrapper, and no wrapper) apart from one that still needs
-+// converting; the refresh script writes the wrapper and exactly the current
-+// drop-in, and the wrapper starts QEMU with the guest's write cache off.
- func TestKataBlockRootfsProbeFlagsAStaleDropIn(t *testing.T) {
- 	dir := t.TempDir()
--	path := filepath.Join(dir, "50-tuist-block-rootfs.toml")
--	stale := strings.Replace(kataBlockRootfsDropIn, "block_device_cache_direct = false", "block_device_cache_direct = true", 1)
--	if stale == kataBlockRootfsDropIn {
--		t.Fatal("the drop-in no longer sets block_device_cache_direct = false")
--	}
--	if err := os.WriteFile(path, []byte(stale), 0o644); err != nil {
-+	dropIn := filepath.Join(dir, "50-tuist-block-rootfs.toml")
-+	wrapper := filepath.Join(dir, "qemu-wrapper")
-+	qemu := filepath.Join(dir, "qemu")
-+	// The wrapper's path contains QEMU's, so it is rewritten first.
-+	local := func(s string) string {
-+		s = strings.ReplaceAll(s, kataQemuWrapperPath, wrapper)
-+		s = strings.ReplaceAll(s, kataQemuPath, qemu)
-+		return strings.ReplaceAll(s, kataBlockRootfsDropInPath, dropIn)
-+	}
-+	revision2 := regexp.MustCompile(`(?m)^(path|valid_hypervisor_paths) = .*\n`).ReplaceAllString(kataBlockRootfsDropIn, "")
-+	if revision2 == kataBlockRootfsDropIn {
-+		t.Fatal("the drop-in no longer names the QEMU wrapper")
-+	}
-+	if err := os.WriteFile(dropIn, []byte(local(revision2)), 0o644); err != nil {
- 		t.Fatal(err)
- 	}
--	// Only the drop-in check, as the probe runs it once the box is converted.
-+	// Only the wrapper and drop-in checks, as the probe runs them once the box
-+	// is converted.
- 	probe := renderKataBlockRootfsProbeScript(linuxCloudInitOptions{})
--	start := strings.Index(probe, "diff -q - ")
-+	start := strings.Index(probe, "[ -x ")
- 	end := strings.Index(probe, "TUIST_KATA_BLOCK_ROOTFS_DROPIN\nTUIST_KATA_BLOCK_ROOTFS_PROBE")
- 	if start < 0 || end < 0 {
--		t.Fatalf("probe has no drop-in check:\n%s", probe)
-+		t.Fatalf("probe has no wrapper or drop-in check:\n%s", probe)
-+	}
-+	check := local(probe[start : end+len("TUIST_KATA_BLOCK_ROOTFS_DROPIN")])
-+	wantStale := func(what string) {
-+		t.Helper()
-+		err := exec.Command("bash", "-c", check).Run()
-+		var exitErr *exec.ExitError
-+		if !errors.As(err, &exitErr) || exitErr.ExitCode() != kataBlockRootfsDropInExit {
-+			t.Fatalf("%s: err=%v, want exit %d", what, err, kataBlockRootfsDropInExit)
-+		}
- 	}
--	check := strings.ReplaceAll(probe[start:end+len("TUIST_KATA_BLOCK_ROOTFS_DROPIN")], kataBlockRootfsDropInPath, path)
--	err := exec.Command("bash", "-c", check).Run()
--	var exitErr *exec.ExitError
--	if !errors.As(err, &exitErr) || exitErr.ExitCode() != kataBlockRootfsDropInExit {
--		t.Fatalf("stale drop-in: err=%v, want exit %d", err, kataBlockRootfsDropInExit)
-+	wantStale("revision 2 box")
-+	// A current drop-in without its wrapper would fail every new sandbox.
-+	if err := os.WriteFile(dropIn, []byte(local(kataBlockRootfsDropIn)), 0o644); err != nil {
-+		t.Fatal(err)
- 	}
-+	wantStale("drop-in without the wrapper")
- 
--	refresh := strings.ReplaceAll(renderKataBlockRootfsDropInScript(linuxCloudInitOptions{}), kataBlockRootfsDropInPath, path)
--	if out, err := exec.Command("bash", "-c", refresh).CombinedOutput(); err != nil {
-+	if out, err := exec.Command("bash", "-c", local(renderKataBlockRootfsDropInScript(linuxCloudInitOptions{}))).CombinedOutput(); err != nil {
- 		t.Fatalf("refresh: %v\n%s", err, out)
- 	}
--	if got, _ := os.ReadFile(path); string(got) != kataBlockRootfsDropIn {
-+	if got, _ := os.ReadFile(dropIn); string(got) != local(kataBlockRootfsDropIn) {
- 		t.Fatalf("refresh wrote:\n%s", got)
- 	}
- 	if err := exec.Command("bash", "-c", check).Run(); err != nil {
--		t.Fatalf("current drop-in: %v", err)
-+		t.Fatalf("current drop-in and wrapper: %v", err)
-+	}
-+
-+	if err := os.WriteFile(qemu, []byte("#!/bin/sh\nprintf '%s\\n' \"$@\"\n"), 0o755); err != nil {
-+		t.Fatal(err)
-+	}
-+	out, err := exec.Command(wrapper, "-name", "sandbox-a b").Output()
-+	if err != nil {
-+		t.Fatalf("run the wrapper: %v", err)
-+	}
-+	if got, want := string(out), "-global\nvirtio-blk-device.write-cache=off\n-name\nsandbox-a b\n"; got != want {
-+		t.Fatalf("the wrapper ran QEMU with:\n%s\nwant:\n%s", got, want)
- 	}
- }
-```
-
----
-
-### Incident Patch 2: `ba9a5e15` (2026-11-29)
-**Commit Message**: fix(server): keep a restore's archive when its own node reports it running first
-
-A warm restore's node can report the sandbox running before the server
-records the create answer, for example when the server replica waiting on
-that answer shuts down. The report adopted the creating row as running
-without `loading_since`, so the minute archive cleanup deleted the archive
-while the guest still fetched lazy disk chunks from it. The next chunk
-read got a 404, the VM was killed, and the sandbox's only copy was lost
-(production, 2026-11-28).
-
-bc704f7 only covered running reports from another node and 8ec91a6 only
-the create path. A report that makes a creating restore running now
-merges `Archives.memory_loading_attrs/1` into the same update, as
-`mark_created/4` does, so the archive stays until `memory_loaded`.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a22659-1296-763b-b9e3-4d8e25711b18
-Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
-
-**File**: `server/lib/tuist/sandboxes.ex` (modified, +12/-0)
-```diff
-@@ -2622,6 +2622,7 @@ defmodule Tuist.Sandboxes do
-       |> maybe_put(:template_tag, reported["template_tag"])
-       |> maybe_put_state(reported["state"])
-       |> keep_in_flight_state(sandbox, reported["state"])
-+      |> keep_restore_archive(sandbox)
-       |> put_reported_pause(sandbox)
-       |> put_guest_activity(sandbox, reported)
- 
-@@ -2853,6 +2854,17 @@ defmodule Tuist.Sandboxes do
- 
-   defp keep_in_flight_state(attrs, _sandbox, _reported_state), do: attrs
- 
-+  # A restore's node can report it running before the server records the
-+  # create answer, such as when the replica waiting on that answer shuts
-+  # down. Adopting the report keeps the archive as `mark_created/4` would:
-+  # a warm restore still reads its memory and lazy disks from it until
-+  # `memory_loaded`. Without this, `Archives.run/0` deleted it under a
-+  # resumed sandbox (production, 2026-11-28).
-+  defp keep_restore_archive(%{state: :running} = attrs, %Sandbox{state: :creating, archived_at: %DateTime{}} = sandbox),
-+    do: Map.merge(attrs, Archives.memory_loading_attrs(sandbox))
-+
-+  defp keep_restore_archive(attrs, _sandbox), do: attrs
-+
-   defp stuck?(%Sandbox{updated_at: updated_at}) do
-     DateTime.diff(now(), updated_at, :second) > @stuck_after_seconds
-   end
-```
-
-**File**: `server/lib/tuist/sandboxes/AGENTS.md` (modified, +4/-1)
-```diff
-@@ -590,7 +590,10 @@ See [the rollout and recovery contract](../../../../infra/sandbox-image/remote-e
-   becomes `running` and `loading_since` in one transaction: `run/0` deletes
-   the archive of any running row without it, and in production
-   (2026-11-25) one between two separate updates deleted a lazy-disk
--  restore's only copy. `archived` rows are outside every
-+  restore's only copy. A node report that makes a `creating` restore
-+  `running` before its create answer arrives sets `loading_since` in the
-+  same update, for the same reason (production, 2026-11-28, a create
-+  answer lost to a web pod's shutdown). `archived` rows are outside every
-   node reservation and the CPU and memory quota. Each store's archive budget counts Orb
-   and disk snapshot archives across all accounts, including restored objects
-   awaiting deletion, leaving room for shard artifacts; uploads can cross it.
-```
-
-**File**: `server/test/tuist/sandboxes_test.exs` (modified, +23/-0)
-```diff
-@@ -1242,6 +1242,29 @@ defmodule Tuist.SandboxesTest do
-       assert events(retry) == []
+       enqueued_at && DateTime.diff(DateTime.utc_now(), enqueued_at) > @give_up_seconds ->
+         Logger.warning(
+@@ -117,6 +116,17 @@ defmodule Tuist.Tests.Coverage.Workers.TotalsWorker do
      end
+   end
  
-+    test "keeps the archive of a restore its own node reports running before the create answer" do
-+      # Production, 2026-11-28: the replica waiting on the create shut down,
-+      # the node's report made the row running, and the archive was deleted
-+      # while the resumed sandbox still read its disks from it.
-+      restore =
-+        sandbox_fixture(
-+          state: :creating,
-+          node_name: "node-a",
-+          archived_at: DateTime.utc_now(),
-+          archive_key: "sandbox-archives/x.sbxa",
-+          archive_memory: %{"lazy_disks" => true}
-+        )
++  defp publish_synced(run, inserts) do
++    case insert(run, quorum: Inserts.replicas()) do
++      :ok ->
++        Inserts.mark_synced(inserts)
++        :published
 +
-+      Sandboxes.reconcile_node_report("node-a", %{"sandboxes" => [%{"id" => restore.id, "state" => "running"}]})
-+
-+      assert %Sandbox{
-+               state: :running,
-+               node_name: "node-a",
-+               archive_key: "sandbox-archives/x.sbxa",
-+               archive_memory: %{"lazy_disks" => true, "loading_since" => _}
-+             } = Repo.reload!(restore)
++      :unconfirmed ->
++        {:snooze, @snooze_seconds}
 +    end
++  end
 +
-     test "errors a creating sandbox the node never got once it has been stuck, and leaves a fresh one alone" do
-       stuck = [state: :creating, node_name: "node-a"] |> sandbox_fixture() |> backdate(600)
-       fresh = sandbox_fixture(state: :creating, node_name: "node-a")
+   # Every replica holds each awaited insert's rows (a shard's rows at one
+   # `inserted_at`), and as many of them as the others: an insert is
+   # acknowledged once the replica that took it has all of it, so replicas
+@@ -172,6 +182,21 @@ defmodule Tuist.Tests.Coverage.Workers.TotalsWorker do
+         else: []
+ 
+     IngestRepo.insert_all(CoverageRun, [run], opts)
++    :ok
++  rescue
++    # UNKNOWN_STATUS_OF_INSERT: the replica that took the row has it, but the
++    # others didn't confirm it within the quorum timeout. Try again later: the
++    # same row is the same block, which a replicated table deduplicates and
++    # whose quorum the retry waits for, so it never counts twice.
++    error in Ch.Error ->
++      if error.code != 319, do: reraise(error, __STACKTRACE__)
++
++      Logger.info(
++        "The replicas didn't confirm the coverage totals of test run #{run.test_run_id} in time: " <>
++          Exception.message(error)
++      )
++
++      :unconfirmed
+   end
+ 
+   defp run(%{"run" => run}) do
+```
+
+**File**: `server/test/tuist/tests/coverage/workers/totals_worker_test.exs` (modified, +31/-0)
+```diff
+@@ -78,6 +78,37 @@ defmodule Tuist.Tests.Coverage.Workers.TotalsWorkerTest do
+     assert [%{report_shards: [1], report_inserted_at: [^other_shard_at]}] = totals(run.test_run_id)
+   end
+ 
++  test "snoozes when the replicas don't confirm the totals' quorum in time, then publishes", %{project: project} do
++    {key, run} = run_row(project)
++    Inserts.record("coverage_files", key, project.id, ~N[2026-11-24 10:00:00.000001])
++    TotalsWorker.publish(run, 0, NaiveDateTime.utc_now(), 0)
++    [job] = all_enqueued(worker: TotalsWorker)
++
++    Evidence.record(%{id: run.test_run_id, project_id: project.id, git_commit_sha: "c1"}, %{
++      paths: ["Sources/A.swift"],
++      scopes: [%{kind: "test", module: "App", suite: "", name: "testA()", files: [0]}]
++    })
++
++    # The replica that took the row keeps it; the others didn't confirm it.
++    Mimic.stub(IngestRepo, :insert_all, &Mimic.call_original(IngestRepo, :insert_all, [&1, &2, &3]))
++
++    Mimic.expect(IngestRepo, :insert_all, fn CoverageRun, rows, opts ->
++      Mimic.call_original(IngestRepo, :insert_all, [CoverageRun, rows, opts])
++
++      raise Ch.Error,
++        code: 319,
++        message: "Unknown quorum status. Reason: Timeout while waiting for quorum. (UNKNOWN_STATUS_OF_INSERT)"
++    end)
++
++    assert perform_job(TotalsWorker, job.args) == {:snooze, 5}
++    refute Repo.one(from(i in Insert, where: i.key == ^key, select: i.synced_at))
++    refute_enqueued(worker: CommitWorker, args: %{project_id: project.id, git_commit_sha: "c1"})
++
++    assert perform_job(TotalsWorker, job.args) == :ok
++    assert Repo.one(from(i in Insert, where: i.key == ^key, select: i.synced_at))
++    assert_enqueued(worker: CommitWorker, args: %{project_id: project.id, git_commit_sha: "c1"})
++  end
++
+   test "publishes nothing for a report a newer report of the same shard replaced", %{project: project} do
+     {key, run} = run_row(project)
+     reported_at = NaiveDateTime.utc_now()
 ```
 
 ---
 
-### Incident Patch 3: `95eb58b5` (2026-11-29)
-**Commit Message**: fix(infra): don't hold runner pools on hosts whose golden budget leaves them out
+### Incident Patch 2: `b4c271e1` (2026-12-03)
+**Commit Message**: fix(infra): report a peer the Cilium UDP probe cannot reach instead of crashing
 
-A rack host stages only the top lines of its fleet's golden budget, so a host
-whose budget leaves a pool's line out never stages its next image. The staging
-gate still counted it as serving the pool: on 2026-11-29 it held Xcode 26.0.1
-(stacked) on its 0.70 image behind larch-runner-a03, and the release's announce
-job waited past its timeout. With the budget lowered to 6, more lines are left
-out of each host.
+Production's WireGuard preflight failed because the sender on
+tuist-tuist-ovh-fleet-runners-linux-qr9fz-wvzcd hit EHOSTUNREACH when it
+connected its UDP socket to one peer. The exception ended the sender, so the
+run reported the whole node as "probe did not finish" and never said which
+pair was broken.
 
-The gate now ranks each Node's catalog lines as tart-kubelet's rankImageLines
-does, Xcode bundle pools included, and leaves out of a pool's serving hosts the
-Nodes whose budget excludes the pool's next image. A pool whose serving hosts
-all leave it out moves, and those hosts pull it on their first Pod.
+A connect that fails now prints SENDFAIL with the peer's name and address
+and the sender carries on with the rest, so the analysis names the exact
+pair that is down. The loopback test puts an unconnectable peer before the
+one it listens on; the old sender fails it in both modes.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a21d77-0570-7655-b056-789b9c2fca8b
-Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a23acd-8ff8-74c5-8cda-78bbd1d5583f
+Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
 
-**File**: `.github/scripts/runner-image-staging-gate.sh` (modified, +77/-3)
+**File**: `.github/scripts/cilium-udp-probe.sh` (modified, +12/-6)
 ```diff
-@@ -30,6 +30,16 @@
- # announces it itself into the pool's namespace and holds the pool, so the
- # hosts stage it and a later deploy moves the pool within the hour.
- #
-+# A fleet with a golden budget (`tuist.dev/runner-golden-budgets`,
-+# infra/tart-kubelet/internal/podagent/budget.go) stages on each host only the
-+# top `budget` image lines of its catalog pools, so a host whose budget leaves
-+# a pool's line out never stages its next image, and pulls it on its first Pod
-+# instead. Such a host does not count as serving the pool here: on 2026-11-29
-+# the gate held Xcode 26.0.1 on its 0.70 image, and the release's announce job
-+# waited past its timeout, on larch-runner-a03, whose budget of 7 left that
-+# line out. `budget_excluded` ranks the lines as tart-kubelet does; keep the
-+# two in step.
-+#
- # Usage: runner-image-staging-gate.sh <digests-json> <stacked-digests-json>
- #   Both map an Xcode version to a manifest digest, as the deploy passes them
- #   to `runnersFleet.runnerImageDigests` and
-@@ -48,6 +58,7 @@ now="${NOW:-$(date -u +%s)}"
- pools="$(kubectl --request-timeout=30s get runnerpools.tuist.dev --all-namespaces -l tuist.dev/runner-image-variant -o json)"
- nodes="$(kubectl --request-timeout=30s get nodes -o json)"
- announcements="$(kubectl --request-timeout=30s get configmaps --all-namespaces -l tuist.dev/upcoming-runner-images=true -o json)"
-+budgets="$(kubectl --request-timeout=30s get configmaps --all-namespaces -l tuist.dev/runner-golden-budgets=true -o json)"
- 
- golden_label() {
-   local sum
-@@ -59,6 +70,62 @@ golden_label() {
-   echo "tuist.dev/golden-${sum:0:16}"
- }
- 
-+# Prints {"<node>": ["<image>", …]}: for each Node in a fleet with a golden
-+# budget, the next images of the catalog lines its budget leaves out. As
-+# tart-kubelet's rankImageLines: the fleet's macOS catalog pools (an Xcode or
-+# Xcode bundle label) are grouped by the image they move to next (the
-+# announcement's `<line>.<variant>` entry in the pool's namespace, else their
-+# current image), and ranked by sandbox template, then warm floor, then days
-+# since the pools' last demand, then whether the Node holds that golden, then
-+# replicas, then image. The Node keeps the top `budget` lines.
-+budget_excluded() {
-+  local all_pools labels image
-+  all_pools="$(kubectl --request-timeout=30s get runnerpools.tuist.dev --all-namespaces -o json)"
-+  labels='{}'
-+  while read -r image; do
-+    [ -n "$image" ] || continue
-+    labels="$(jq -c --arg image "$image" --arg label "$(golden_label "$image")" '. + {($image): $label}' <<< "$labels")"
-+  done < <(jq -r --argjson ann "$announcements" '[.items[].spec.image] + [$ann.items[].data // {} | .[]] | unique[]' <<< "$all_pools")
-+  # The pools and Nodes go in on stdin: as arguments they can exceed ARG_MAX.
-+  printf '%s\n%s\n' "$all_pools" "$nodes" | jq -nc --argjson ann "$announcements" --argjson budgets "$budgets" \
-+    --argjson labels "$labels" --argjson now "$now" '
-+    input as $pools | input as $nodes
-+    | def repo: sub("[@:][^/]*$"; "");
-+    def days: if . == null then 4611686018427387903
-+      else ($now - (sub("\\.[0-9]+"; "") | fromdateiso8601)) / 86400 | if . < 0 then ceil else floor end end;
-+    ([$budgets.items[].data // {} | to_entries[] | select(.value | test("^[0-9]+$"))]
-+      | reduce .[] as $e ({}; if has($e.key) then . else . + {($e.key): ($e.value | tonumber)} end)) as $budget
-+    | ([$ann.items[] | {ns: .metadata.namespace, data: (.data // {})}]
-+      | reduce .[] as $a ({}; .[$a.ns] += $a.data)) as $upcoming
-+    | [$pools.items[]
-+      | (.metadata.labels // {}) as $l
-+      | ($l["tuist.dev/xcode-version"] // $l["tuist.dev/xcode-bundle"] // "") as $line
-+      | select($line != "" and (.spec.image // "") != "" and ((.spec.os // "") | . == "" or . == "darwin"))
-+      | (($upcoming[.metadata.namespace] // {})[$line + "." + ($l["tuist.dev/runner-image-variant"] // "")] // "") as $u
-+      | {fleet: .spec.fleetSelector,
-+         next: (if ($l["tuist.dev/runner-image-variant"] // "") != "" and $u != "" and $u != .spec.image
-+                  and ($u | repo) == (.spec.image | repo) then $u else .spec.image end),
-+         sandbox: ($l["tuist.dev/macos-sandbox-template"] == "true"),
-+         floor: (if .spec.autoscaling.enabled == true then (.spec.autoscaling.minWarmPoolFloor // 0) else 0 end),
-+         replicas: (.spec.replicas // 0),
-+         demand: .status.lastDemandAt}] as $catalog
-+    | [$nodes.items[]
-+      | .metadata.name as $node
-+      | (.metadata.labels // {}) as $held
-+      | (.metadata.labels["tuist.dev/fleet"] // "") as $fleet
-+      | select($budget | has($fleet))
-+      | [$catalog[] | select(.fleet == $fleet)]
-+      | group_by(.next)
-+      | map({next: .[0].next, sandbox: any(.[]; .sandbox), floor: (map(.floor) | add),
-+             replicas: (map(.replicas) | add), age: (map(.demand | select(. != null)) | max | days),
-+             held: ($held[$labels[.[0].next]] != null)})
-+      | sort_by([(if .sandbox then 0 else 1 end), (
+@@ -114,12 +114,18 @@ for name, ip in peers:
+         continue
+     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+     size = 512  # room for the header with any node name (at most 253 bytes)
+-    if mode == "full-size":
+-        s.setsockopt(socket.IPPROTO_IP, 10, 2)  # IP_MTU_DISCOVER = IP_PMTUDISC_DO
+-        s.connect((ip, port))
+-        size = min(s.getsockopt(socket.IPPROTO_IP, 14) - 28, 65507)  # IP_MTU minus IPv4 and UDP headers
+-    else:
+-        s.connect((ip, port))
++    # A peer this host has no route to (EHOSTUNREACH) is that pair failing,
++    # not the whole probe: say so and keep probing the others.
++    try:
++        if mode == "full-size":
++            s.setsockopt(socket.IPPROTO_IP, 10, 2)  # IP_MTU_DISCOVER = IP_PMTUDISC_DO
++            s.connect((ip, port))
++            size = min(s.getsockopt(socket.IPPROTO_IP, 14) - 28, 65507)  # IP_MTU minus IPv4 and UDP headers
++        else:
++            s.connect((ip, port))
++    except OSError as e:
++        print("SENDFAIL", name, ip, e, flush=True)
++        continue
+     head = ("tuist-udp-probe %s %d " % (me, size)).encode()
+     socks.append((name, s, head + b"x" * (size - len(head))))
+     print("SIZE", name, size, flush=True)
 ```
 
-**File**: `.github/scripts/runner-image-staging-gate.test.sh` (modified, +68/-0)
+**File**: `.github/scripts/cilium-udp-probe.test.sh` (modified, +8/-1)
 ```diff
-@@ -32,6 +32,7 @@ cat > "$scratch/kubectl" <<BASH
- case " \$* " in
-   *" get runnerpools.tuist.dev "*) cat "$scratch/pools.json" ;;
-   *" get nodes "*) cat "$scratch/nodes.json" ;;
-+  *" get configmaps "*"runner-golden-budgets"*) cat "$scratch/budgets.json" ;;
-   *" get configmaps "*) cat "$scratch/announcements.json" ;;
-   *" patch configmap tuist-upcoming-runner-images "*)
-     ns="\$(sed -n 's/.*--namespace \\([^ ]*\\).*/\\1/p' <<< "\$*")"
-@@ -112,6 +113,7 @@ expect_no_writes() {
+@@ -67,7 +67,8 @@ for mode in wg-port full-size; do
+   python3 -u "$work/listener.py" "$port" > "$work/heard-$mode.txt" 2>&1 &
+   pid=$!
+   sleep 1
+-  python3 "$work/sender.py" "$long" "$port" "$mode" "$long 127.0.0.1" "peer 127.0.0.1" > /dev/null 2>&1 || true
++  # "dead" cannot be connected to; the sender must still reach the peer after it.
++  python3 "$work/sender.py" "$long" "$port" "$mode" "$long 127.0.0.1" "dead 256.0.0.1" "peer 127.0.0.1" > "$work/sent-$mode.txt" 2>&1 || true
+   sleep 1
+   kill "$pid" 2>/dev/null || true
+   if grep -qx "HEARD $long" "$work/heard-$mode.txt"; then
+@@ -76,6 +77,12 @@ for mode in wg-port full-size; do
+     echo "FAIL $mode datagram from a long node name is accepted:"; cat "$work/heard-$mode.txt"
+     fail=1
    fi
++  if grep -q "^SENDFAIL dead 256.0.0.1 " "$work/sent-$mode.txt"; then
++    echo "ok   $mode unreachable peer is reported, not fatal"
++  else
++    echo "FAIL $mode unreachable peer is reported, not fatal:"; cat "$work/sent-$mode.txt"
++    fail=1
++  fi
+ done
+ 
+ exit "$fail"
+```
+
+---
+
+### Incident Patch 3: `aebb13f3` (2026-12-03)
+**Commit Message**: fix(luft): recover the bridge after a panic and keep the active store open
+
+A panic while an operation held the client poisoned its mutex, and every
+later call failed until the app was relaunched. The bridge now replaces a
+poisoned client with a new one, which reads the vault from the host again.
+Its failure answer also lacked fields a new client's envelope has, so Swift,
+which decodes the view strictly, reported a decoding error instead of the
+failure.
+
+Connecting a settings socket for another profile opened that profile's
+store. There is one open store, so that closed the active profile's and
+superseded its in-flight reads. Only a thread socket opens a store now.
+
+Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
+
+**File**: `luft/crates/core/src/bridge.rs` (modified, +29/-31)
+```diff
+@@ -1,10 +1,13 @@
+ use crate::{Host, MobileClient};
+ use serde_json::Value;
+ use std::ffi::{CStr, CString, c_char, c_void};
+-use std::sync::{Mutex, OnceLock};
++use std::sync::{Mutex, MutexGuard, OnceLock};
+ 
+ static CLIENT: OnceLock<Mutex<MobileClient>> = OnceLock::new();
+-const FAILURE: &str = r#"{"view":{"profiles":[],"active_profile_id":null,"generation":0,"navigation":{"tab":"threads","thread_id":null,"path":"/threads","revision":0}},"data":null,"error":"Native bridge failed"}"#;
++/// What the ABI answers when it cannot run an operation at all. Edges decode
++/// `view` before they read `error`, so this must stay the envelope a new client
++/// answers with; `failure_matches_a_new_clients_envelope` checks that.
++pub(crate) const FAILURE: &str = r#"{"view":{"profiles":[],"accounts":[],"active_profile_id":null,"generation":0,"navigation":{"tab":"home","thread_id":null,"lounge_id":null,"dm_id":null,"compose":null,"snooze":false,"path":"/home","revision":0}},"data":null,"error":"Native bridge failed"}"#;
+ 
+ fn serialized(input: &str, host: &mut dyn Host) -> String {
+     dispatch(
+@@ -14,43 +17,41 @@ fn serialized(input: &str, host: &mut dyn Host) -> String {
+     )
  }
  
-+echo '{"items": []}' > "$scratch/budgets.json"
- announce wait "$announced_at"
- 
- hosts "b03:True:false:$repo@$old,$repo@$new" "b04:True:false:$repo@$old" "b05:True:false:$repo@$old_stacked"
-@@ -166,6 +168,72 @@ expect "$old" "$old_stacked" "no announcement of the new images"
- expect_write create - "26.6.standalone" "$repo@$new" "$((announced_epoch + 600))"
- expect_write patch tuist-runners "26.6.stacked" "$repo@$new_stacked" "$((announced_epoch + 600))"
- 
-+# A host whose golden budget leaves a pool's line out never stages its next
-+# image (2026-11-29: larch-runner-a03 held 26.0.1 on its 0.70 image all night
-+# past the release's timeout), so it does not count as serving the pool. The
-+# budget ranks lines by warm floor first, and bundle pools are lines too.
-+fleet=tuist-tuist-rack-fleet
-+bundle_old="sha256:$(printf 'e%.0s' {1..64})"
-+bundle_new="sha256:$(printf 'f%.0s' {1..64})"
-+other="sha256:$(printf '1%.0s' {1..64})"
-+cat > "$scratch/pools.json" <<JSON
-+{"items": [
-+  {"metadata": {"namespace": "tuist-runners", "labels": {"tuist.dev/xcode-version": "26.6", "tuist.dev/runner-image-variant": "stacked"}},
-+   "spec": {"os": "darwin", "fleetSelector": "$fleet", "image": "$repo@$old_stacked", "replicas": 1, "autoscaling": {"enabled": true, "minWarmPoolFloor": 0}}},
-+  {"metadata": {"namespace": "tuist-runners", "labels": {"tuist.dev/xcode-bundle": "bundle-27", "tuist.dev/runner-image-variant": "stacked"}},
-+   "spec": {"os": "darwin", "fleetSelector": "$fleet", "image": "$repo@$bundle_old", "replicas": 1, "autoscaling": {"enabled": true, "minWarmPoolFloor": 0}}},
-+  {"metadata": {"namespace": "tuist-runners", "labels": {"tuist.dev/xcode-version": "27.2", "tuist.dev/runner-image-variant": "stacked"}},
-+   "spec": {"os": "darwin", "fleetSelector": "$fleet", "image": "$repo@$other", "replicas": 2, "autoscaling": {"enabled": true, "minWarmPoolFloor": 1}}}
-+]}
-+JSON
-+jq -cn --arg s "$repo@$new_stacked" --arg b "$repo@$bundle_new" --arg at "$announced_at" '{items: [{
-+  metadata: {namespace: "tuist-runners", name: "tuist-upcoming-runner-images",
-+    annotations: {"tuist.dev/runner-image-staging": "wait", "tuist.dev/runner-image-announced-at": $at}},
-+  data: {"26.6.stacked": $s, "bundle-27.stacked": $b}}]}' > "$scratch/announcements.json"
-+# $1 budget; each further argument is "<name>:<image>,<image>…" on the fleet.
-+budget_hosts() {
-+  local items=() name images labels image
-+  jq -cn --arg fleet "$fleet" --arg budget "$1" \
-+    '{items: [{metadata: {namespace: "tuist-runners"}, data: {($fleet): $budget}}]}' > "$scratch/budgets.json"
-+  shift
-+  for host in "$@"; do
-+    IFS=: read -r name images <<< "$host"
-+    labels="$(jq -cn --arg fleet "$fleet" '{"tuist.dev/fleet": $fleet}')"
-+    for image in ${images//,/ }; do
-+      labels="$(jq -c --arg key "$(golden "$image")" '. + {($key): "true"}' <<< "$labels")"
-+    done
-+    items+=("$(jq -cn --arg name "$name" --argjson labels "$labels" \
-+      '{metadata: {name: $name, labels: $labels}, spec: {}, status: {conditions: [{type: "Ready", status: "True"}]}}')")
-+  done
-+  jq -cn '{items: $ARGS.positional | map(fromjson)}' --args "${items[@]}" > "$scratch/nodes.json"
-+}
-+# $1 expected 26.6 stacked digest, $2 expected bundle digest, $3 description.
-+expect_budget() {
-+  local actual want
-+  actual="$(PATH="$scratch:$PATH" NOW=$((announced_epoch + 600)) bash "$SCRIPT" \
-+    '{}' "{\"26.6\": \"$new_stacked\", \"bundle-27\": \"$bundle_new\"}" 2>/dev/null)"
-+  want="$(jq -cn --arg s "$1" --arg b "$2" '{digests: {}, stacked: {"26.6": $s, "bundle-27": $b}}')"
-+  if [ "$actual" != "$want" ]; then
-+    echo "Expected $want for $3, got $actual." >&2
-+    exit 1
-+  fi
++/// Locks the client, recovering from a panic in an earlier operation.
++///
++/// A panic while the lock is held poisons it, and every later call would then
++/// answer `FAILURE` until the app relaunches. The state that panic interrupted
++/// cannot be trusted, so recovery starts from a new client: it loads the vault
++/// from the host again on its next call, and reads prepared before the panic
++/// are refused when they return, by their generation and profile checks.
++fn locked(client: &Mutex<MobileClient>) -> MutexGuard<'_, MobileClient> {
++    client.lock().unwrap_or_else(|poisoned| {
++        let mut guard = poisoned.into_inner();
++        *guard = MobileClient::new();
++        client.clear_poison();
++        guard
++    })
 +}
 +
-+# Budget 1 keeps only 27.2, the line with a warm floor: neither host stages
-+# 26.6 or the bundle, so neither holds those pools back.
-+budget_hosts 1 "a03:$repo@$old_stacked,$repo@$bundle_old,$repo@$other" "a02:$repo@$old_stacked,$repo@$bundle_old,$repo@$other"
-+expect_budget "$new_stacked" "$bundle_new" "hosts whose budget leaves both lines out"
-+
-+# Budget 3 keeps every line, so the hosts are waited on as before.
-+budget_hosts 3 "a03:$repo@$old_stacked,$repo@$bundle_old,$repo@$other" "a02:$repo@$old_stacked,$repo@$bundle_old,$repo@$other"
-+expect_budget "$old_stacked" "$bundle_old" "hosts whose budget keeps both lines"
-+
-+# Budget 2 keeps 27.2, then the line the host holds the next golden of: a02
-+# holds the new bundle, so it keeps the bundle and leaves 26.6 out; a03 holds
-+# neither and keeps 26.6 (same day, sa
+ pub(crate) fn dispatch(client: &Mutex<MobileClient>, input: &str, host: &mut dyn Host) -> String {
+-    let batch = match client.lock() {
+-        Ok(mut client) => client.prepare_prefetch(input, host),
+-        Err(_) => return FAILURE.into(),
+-    };
++    let batch = locked(client).prepare_prefetch(input, host);
+     if let Some(batch) = batch {
+         let batch = match batch {
+             Ok(batch) => batch,
+-            Err(error) => {
+-                return client
+-                    .lock()
+-                    .map_or_else(|_| FAILURE.into(), |client| client.read_error(error));
+-            }
++            Err(error) => return locked(client).read_error(error),
+         };
+         let warmed = batch.job.run(|_, request| {
+-            let read = match client.lock() {
+-                Ok(mut client) => {
+-                    client.prefetch_read(request, batch.generation, batch.revision, host)
+-                }
+-                Err(_) => return false,
+-            };
++            let read =
++                locked(client).prefetch_read(request, batch.generation, batch.revision, host);
+             let Some(Ok(read)) = read else { return false };
+             let result = read.execute(host);
+             let available = result.is_ok();
+-            client
+-                .lock()
+-                .is_ok_and(|mut client| client.apply_read(read, result, host).is_ok() && available)
++            locked(client).apply_read(read, result, host).is_ok() && available
+         });
+-        return client.lock().map_or_else(
+-            |_| FAILURE.into(),
+-            |client| client.prefetch_response(warmed),
+-        );
++        return locked(client).prefetch_response(warmed);
+     }
+     let read = {
+-        let Ok(mut client) = client.lock() else {
+-            return FAILURE.into();
+-        };
++        let mut client = locked(client);
+         match client.prepare_read(input, host) {
+             Some(Ok(read)) => read,
+             Some(Err(error)) => return client.read_error(error),
+@@ -60,10 +61,7 @@ pub(crate) fn dispatch(client: &Mutex<MobileClient>, input: &str, host: &mut dyn
+     // Only immutable, authenticated GETs leave the lock. Session changes and
+     // store writes are checked/serialized again when their responses arrive.
+     let result = read.execute(host);
+-    match client.lock() {
+-        Ok(mut client) => client.finish_read(read, result, host),
+-        Err(_) => FAILURE.into(),
+-    }
++    locked(client).finish_read(read, result, host)
+ }
+ 
+ type Callback = unsafe extern "C" fn(*const c_char, *mut c_void) -> *mut c_char;
 ```
 
-**File**: `infra/tart-kubelet/AGENTS.md` (modified, +3/-1)
+**File**: `luft/crates/core/src/client.rs` (modified, +6/-2)
 ```diff
-@@ -125,7 +125,9 @@ workflow code runs in the guest. Never expose host credentials or masters.
-   on its current image until every Ready, schedulable Node holding the
-   current image's golden label also
-   holds the new one (`.github/scripts/runner-image-staging-gate.sh`, run by
--  `server-deployment.yml` before the chart upgrade), and `announce` waits for
-+  `server-deployment.yml` before the chart upgrade); a Node whose golden budget
-+  leaves the pool's line out never stages it and is not waited on (the gate
-+  ranks lines as `rankImageLines` does), and `announce` waits for
-   the same before it dispatches the release's deploy. An hour after an image
-   was first announced (`tuist.dev/runner-image-announced-at-by-image`, per
-   key, falling back to `tuist.dev/runner-image-announced-at`) the deploy moves
+@@ -466,8 +466,12 @@ impl MobileClient {
+                 // A thread syncs from the revision the store has, so the
+                 // server sends only what changed since; without a store it
+                 // reloads on each change, as before.
+-                let sync = match self.store(index, host) {
+-                    Ok(store) if is_uuid(id) => Some(store.revision(id)?),
++                // Only a thread has a stored revision. `inbox` and
++                // `ai_subscriptions` must not open a store: there is one open
++                // store, so opening another profile's closes the active one
++                // and supersedes its in-flight reads.
++                let sync = match is_uuid(id).then(|| self.store(index, host)) {
++                    Some(Ok(store)) => Some(store.revision(id)?),
+                     _ => None,
+                 };
+                 self.live
 ```
 
-**File**: `infra/tart-kubelet/internal/podagent/budget.go` (modified, +3/-0)
+**File**: `luft/crates/core/src/client/tests.rs` (modified, +56/-0)
 ```diff
-@@ -97,6 +97,9 @@ type imageLine struct {
- // rankImageLines returns the image lines of fleet's catalog pools, best
- // first: sandbox templates, then warm floors, then the most recent demand by demandBucket, then the
- // lines this host holds, then current demand, then name.
-+// The deploy's staging gate (.github/scripts/runner-image-staging-gate.sh,
-+// budget_excluded) ranks the same way to tell which hosts will never stage a
-+// line; change both together.
- func rankImageLines(pools []runnerPoolSpec, upcoming upcomingImages, fleet string, held map[string]struct{}, now time.Time) []imageLine {
- 	byNext := map[string]*imageLine{}
- 	for _, pool := range pools {
+@@ -4989,3 +4989,59 @@ fn live_refreshes_reach_the_edge_while_refresh_tokens_stay_scrubbed() {
+     assert!(profile.get("refresh").is_none() && profile.get("access").is_none());
+     assert!(!out.to_string().contains("refresh-1"));
+ }
++
++#[test]
++fn failure_matches_a_new_clients_envelope() {
++    // Swift decodes `view` strictly before it reads `error`, so a field the
++    // constant lacks turns every bridge failure into a decoding error.
++    let failure: Value = serde_json::from_str(crate::bridge::FAILURE).unwrap();
++    let fresh: Value =
++        serde_json::from_str(&MobileClient::new().read_error("Native bridge failed")).unwrap();
++    assert_eq!(failure, fresh);
++}
++
++#[test]
++fn a_panicked_operation_does_not_disable_the_bridge() {
++    use std::sync::{Arc, Mutex};
++
++    let (mut c, mut h) = (MobileClient::new(), Fake::default());
++    let id = login(&mut c, &mut h, "https://one.test", 1, i64::MAX);
++    let client = Arc::new(Mutex::new(c));
++    let holder = client.clone();
++    let panicked = std::thread::spawn(move || {
++        let _guard = holder.lock().unwrap();
++        panic!("an operation panicked while holding the client");
++    })
++    .join();
++    assert!(panicked.is_err() && client.is_poisoned());
++
++    let request = json!({"operation":"snapshot","args":{}}).to_string();
++    let after: Value =
++        serde_json::from_str(&crate::bridge::dispatch(&client, &request, &mut h)).unwrap();
++
++    // The recovered client reads the vault from the host again.
++    assert!(after.get("error").is_none(), "{after}");
++    assert_eq!(after["view"]["active_profile_id"], id.as_str(), "{after}");
++    assert!(!client.is_poisoned());
++}
++
++#[test]
++fn a_socket_without_a_stored_thread_keeps_the_active_profiles_store() {
++    let (mut c, mut h) = (MobileClient::new(), Fake::default());
++    let other = login(&mut c, &mut h, "https://one.test", 1, i64::MAX);
++    let active = login(&mut c, &mut h, "https://two.test", 2, i64::MAX);
++    let cached = call(&mut c, &mut h, "cached_threads", json!({}));
++    assert!(cached.get("error").is_none(), "{cached}");
++    assert_eq!(c.store.as_ref().map(|(profile, _)| profile), Some(&active));
++
++    // Settings follows another profile's AI subscriptions while the active
++    // profile's inbox stays open.
++    let plan = call(
++        &mut c,
++        &mut h,
++        "live_connect",
++        json!({"id":crate::live::AI_SUBSCRIPTIONS,"socket":"a","profile_id":other}),
++    );
++    assert!(plan.get("error").is_none(), "{plan}");
++    assert_eq!(c.store.as_ref().map(|(profile, _)| profile), Some(&active));
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15834** (2026-11-27): chore(cli): update Tuist CLI to 4.220.0-canary.35 (@tuist-automation[bot])
-- **PR #15833** (2026-11-26): chore(cli): update Tuist CLI to 4.220.0-canary.34 (@tuist-automation[bot])
-- **PR #15832** (2026-11-26): fix(cli): handle compound canImport conditions in dependency inspection (@musiienko)
-- **PR #15831** (2026-11-26): chore(cli): update Tuist CLI to 4.220.0-canary.31 (@tuist-automation[bot])
-- **PR #15830** (closed): chore(cli): update Tuist CLI to 4.220.0-canary.26 (@tuist-automation[bot])
-- **PR #15829** (closed): chore(deps): bump i18next to 26.3.4 [security] (@pepicrft)
+- **PR #15860** (closed): fix(cas): refresh expired project credentials on request (@qasim)
+- **PR #15859** (closed): fix(cli): share compilation cache transfer metrics across state directories (@qasim)
+- **PR #15858** (2026-12-02): chore(deps): update module github.com/google/cel-go to v0.29.0 [security] (@renovate[bot])
+- **PR #15857** (2026-12-01): fix(cli): buildable folders on static targets (4.219.x backport) (@fortmarek)
+- **PR #15856** (2026-12-01): fix(cli): buildable folders on static targets (4.218.x backport) (@fortmarek)
+- **PR #15855** (2026-12-01): fix(cli): retry GitHub HTTP 618 release-asset downloads (4.218.x backport) (@fortmarek)
 
 ---
 
@@ -1103,36 +910,64 @@ Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. infra): stop Kata guests waiting on flushes the host discards
+## X. server): retry coverage totals whose ClickHouse quorum went unconfirmed
 
 **RULE**:
-When implementing operations in `infra/cluster-api-provider-tuist/AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/lib/tuist/tests/coverage/workers/totals_worker.ex`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33b55f53`: infra): stop Kata guests waiting on flushes the host discards. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1dc9e28e`: server): retry coverage totals whose ClickHouse quorum went unconfirmed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/cluster-api-provider-tuist/AGENTS.md`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/lib/tuist/tests/coverage/workers/totals_worker.ex`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-concurrent GitHub Actions cache saves saturated it. The drop-in names
-`/opt/kata/bin/qemu-system-x86_64-tuist` as the hypervisor, a wrapper that
-starts QEMU with `-global virtio-blk-device.write-cache=off`, so the guest stops
-sending flushes `noflush` discards anyway (fsync 44k to 75k per second). Write
-the wrapper before the drop-in, and never keep it without `noflush`: without it
-write-through flushes the host after every write. runc Pods keep
+  caught up. A quorum the other replicas don't confirm within its timeout
+  snoozes the same way and inserts again. Past ten minutes it inserts the
+  totals anyway, without the quorum, and logs the replica that lagged. A report replaced by a newer
+        publish_synced(run, Enum.reject([files, evidence], &is_nil/1))
+  defp publish_synced(run, inserts) do
+    case insert(run, quorum: Inserts.replicas()) do
+      :ok ->
+        Inserts.mark_synced(inserts)
+        :published
+
+      :unconfirmed ->
+        {:snooze, @snooze_seconds}
+    end
+  end
+
+    :ok
+  rescue
+    # UNKNOWN_STATUS_OF_INSERT: the replica that took the row has it, but the
+    # others didn't confirm it within the quorum timeout. Try again later: the
+    # same row is the same block, which a replicated table deduplicates and
+    # whose quorum the retry waits for, so it never counts twice.
+    error in Ch.Error ->
+      if error.code != 319, do: reraise(error, __STACKTRACE__)
+
+      Logger.info(
+        "The replicas didn't confirm the coverage totals of test run #{run.test_run_id} in time: " <>
+          Exception.message(error)
+      )
+
+      :unconfirmed
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-concurrent GitHub Actions cache saves saturated it. runc Pods keep
+  caught up. Past ten minutes it inserts the totals anyway, without the
+  quorum, and logs the replica that lagged. A report replaced by a newer
+        insert(run, quorum: Inserts.replicas())
+        Inserts.mark_synced(Enum.reject([files, evidence], &is_nil/1))
+        :published
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33b55f53` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1dc9e28e` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -15692,3 +15692,5 @@
 | `CYCLE-20261203-I41J` | `2026-12-03T14:29:26.647Z` | `wquguru/cicada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12022` | Yes (`d4a9f218...`) |
 | `CYCLE-20261203-I7AR` | `2026-12-03T14:29:30.867Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12023` | Yes (`00d00b2d...`) |
 | `CYCLE-20261203-I94Z` | `2026-12-03T14:29:33.251Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12024` | Yes (`49f02a5f...`) |
+| `CYCLE-20261203-WT9H` | `2026-12-03T14:40:52.517Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12025` | Yes (`1d6e02ad...`) |
+| `CYCLE-20261203-WVTL` | `2026-12-03T14:40:55.833Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12026` | Yes (`9d468477...`) |

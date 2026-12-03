@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T14:29:33.266Z",
+  "last_updated": "2026-12-03T14:40:55.852Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18441,14 +18441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sceneview-sceneview",
-      "content_hash": "0335706d56762a87fcb4b792c64b8561a6c766b2ba0998350a94f9206819aa1f",
-      "verified_at": "2026-11-28T20:36:52.927Z",
+      "content_hash": "9d46847703a1a2be896c61ada2c1d6acb1497fcd9a498d7c2f8f73aeaf1bea28",
+      "verified_at": "2026-12-03T14:40:55.851Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:36:52.927Z"
+      "last_updated": "2026-12-03T14:40:55.851Z"
     },
     "tencent/Qwen3.8-27B-DSpine-b16": {
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "6770248d1e693114addef470d685fa95b141b843fc639ca4c1b0facf0bc8ebe9",
-      "verified_at": "2026-12-02T11:55:17.183Z",
+      "content_hash": "1d6e02ad8c7f63daa3cd3afd25cae44a40cbb49598d3793edf77ac70db4ef3fd",
+      "verified_at": "2026-12-03T14:40:52.536Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:55:17.183Z"
+      "last_updated": "2026-12-03T14:40:52.536Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",

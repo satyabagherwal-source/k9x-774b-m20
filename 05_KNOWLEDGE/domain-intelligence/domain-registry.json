@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T14:29:40.980Z",
+  "last_updated": "2026-12-03T14:41:09.792Z",
   "total_records": 3235,
   "domains": {
     "A": {
@@ -9968,8 +9968,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ea38459a818e22c01d121118f5f1cf3fc3867a7b81bdcb57aa43add77974b36a",
-      "created_at": "2026-12-03T14:00:07.391Z"
+      "content_hash": "b32ab0d7fbd287d948589ff16a4e1beeb479a790f4536b2bd24246630c9f83c3",
+      "created_at": "2026-12-03T14:41:09.792Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14167,8 +14167,8 @@
       "title": "Quality & Verification Intelligence: sceneview/sceneview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-quality-verification-intelligence-sceneview-sceneview-core-i.md",
       "repository": "sceneview/sceneview",
-      "content_hash": "295a38c86e056b72e179414db7bda7293a86094e7e324e29d7516a05caa59ca1",
-      "created_at": "2026-11-28T20:36:53.399Z"
+      "content_hash": "43cc67cb5eabc6b2279d90576a1412638bb1a8130797964108be8037b95ec76b",
+      "created_at": "2026-12-03T14:40:56.624Z"
     },
     "domain_intelligence-content-information-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-higress-group-higress-core-invariants",
@@ -14245,8 +14245,8 @@
       "title": "Quality & Verification Intelligence: sceneview-sceneview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-learnings-quality-verification-intelligence-sceneview-scenev.md",
       "repository": "sceneview-sceneview-learnings",
-      "content_hash": "f6aeb026d91ef49df6701d3598e74d8a96c4579c76fb8047fd86b92954a3805c",
-      "created_at": "2026-11-28T20:37:05.660Z"
+      "content_hash": "0a5b8d6a503496a8c7b60a521bc0ef33b9d1f72b8df355dcb9bde4d8f97c546a",
+      "created_at": "2026-12-03T14:41:08.200Z"
     },
     "domain_intelligence-content-information-intelligence-higress-group-higress-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-higress-group-higress-learnings-core-invariants",
@@ -21571,8 +21571,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "f6b1a8ed8c0ae514114894767bbf9db8410de84571c9dd6d022a78d707fbebfc",
-      "created_at": "2026-12-02T11:55:17.695Z"
+      "content_hash": "b475cb71385f86e9ef83dab06c12e883742b5bac725951d49221e32e68df0b87",
+      "created_at": "2026-12-03T14:40:53.372Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -21598,8 +21598,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "fc4de11af430a0da2096f45d0fe9f82af3be28d4b0869d22bc4edb0e1611d058",
-      "created_at": "2026-12-02T11:55:32.414Z"
+      "content_hash": "888056c539680ea6a5ad861d3385928f6c206d5dcd10099d7879ac5dc47b4783",
+      "created_at": "2026-12-03T14:41:01.621Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",

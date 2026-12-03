@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T14:29:41.242Z",
+  "last_updated": "2026-12-03T14:41:10.126Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29774,
+  "total_items": 29780,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea38459a818e22c01d121118f5f1cf3fc3867a7b81bdcb57aa43add77974b36a",
+      "content_hash": "b32ab0d7fbd287d948589ff16a4e1beeb479a790f4536b2bd24246630c9f83c3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:00:07.391Z"
+      "persisted_at": "2026-12-03T14:41:09.792Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b87c958272d1595bf5471b30b30755011e69599e3a10714c0c4021c795dedef7",
+      "content_hash": "5d7f24bd74a6d352fedbbacdeee9dd58383b55e71774c9424660b7b8f058bd34",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:00:07.697Z"
+      "persisted_at": "2026-12-03T14:41:10.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -226380,8 +226380,8 @@
       "slug": "sceneview-sceneview",
       "platform": "github",
       "source_url": "https://github.com/sceneview/sceneview",
-      "source_version": "36c69b8e",
-      "content_hash": "0335706d56762a87fcb4b792c64b8561a6c766b2ba0998350a94f9206819aa1f",
+      "source_version": "0b1e5c97",
+      "content_hash": "9d46847703a1a2be896c61ada2c1d6acb1497fcd9a498d7c2f8f73aeaf1bea28",
       "dossier_path": "07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
       "promoted_rules": [
@@ -226414,6 +226414,11 @@
           "number": 11143,
           "title": "default scenes share one process-wide Engine",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12026,
+          "title": "patch the medium npm security alerts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226421,7 +226426,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:36:52.631Z",
+      "verified_at": "2026-12-03T14:40:55.414Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226463,10 +226468,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-quality-verification-intelligence-sceneview-sceneview-core-i.md",
       "title": "Quality & Verification Intelligence: sceneview/sceneview Core Invariants",
       "repository": "sceneview/sceneview",
-      "source_version": "36c69b8e",
-      "content_hash": "295a38c86e056b72e179414db7bda7293a86094e7e324e29d7516a05caa59ca1",
+      "source_version": "0b1e5c97",
+      "content_hash": "43cc67cb5eabc6b2279d90576a1412638bb1a8130797964108be8037b95ec76b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:36:53.399Z"
+      "persisted_at": "2026-12-03T14:40:56.624Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sceneview-sceneview": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sceneview-sceneview",
@@ -226475,10 +226480,10 @@
       "relative_path": "08_VERIFICATION/sceneview-sceneview-verification-protocol-empirical-defect-shield-for-sceneview-.md",
       "title": "Verification Protocol: Empirical Defect Shield for sceneview/sceneview",
       "repository": "sceneview/sceneview",
-      "source_version": "36c69b8e",
-      "content_hash": "728206c3c34a8be85e89ad7d168fca9793ab514197542dba626a95e2cd3b7086",
+      "source_version": "0b1e5c97",
+      "content_hash": "4f07a1db0b2bcac02150b5db631df7cbbdd127b70a02a05dd555f8c214258312",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:36:53.588Z"
+      "persisted_at": "2026-12-03T14:40:57.006Z"
     },
     "learn-github-higress-group-higress": {
       "learning_id": "learn-github-higress-group-higress",
@@ -226909,9 +226914,9 @@
       "title": "Quality & Verification Intelligence: sceneview-sceneview-learnings Core Invariants",
       "repository": "sceneview-sceneview-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6aeb026d91ef49df6701d3598e74d8a96c4579c76fb8047fd86b92954a3805c",
+      "content_hash": "0a5b8d6a503496a8c7b60a521bc0ef33b9d1f72b8df355dcb9bde4d8f97c546a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:37:05.660Z"
+      "persisted_at": "2026-12-03T14:41:08.200Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sceneview-sceneview-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sceneview-sceneview-learnings",
@@ -226921,9 +226926,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sceneview-sceneview-learnings",
       "repository": "sceneview-sceneview-learnings",
       "source_version": "HEAD",
-      "content_hash": "edb11961f01410afce0be869babfc769e7152d44f33b384fcee8988906a99662",
+      "content_hash": "94650e2dcae4282e254823d6b710d044ee191f69588c977371b56d2dd0c0e141",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:37:05.850Z"
+      "persisted_at": "2026-12-03T14:41:08.563Z"
     },
     "candidate_directive-mcp-server-preserve-proxy-tool-input-schemas": {
       "item_id": "candidate_directive-mcp-server-preserve-proxy-tool-input-schemas",
@@ -252046,8 +252051,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "967648c6",
-      "content_hash": "6770248d1e693114addef470d685fa95b141b843fc639ca4c1b0facf0bc8ebe9",
+      "source_version": "8131b7b3",
+      "content_hash": "1d6e02ad8c7f63daa3cd3afd25cae44a40cbb49598d3793edf77ac70db4ef3fd",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -252120,6 +252125,11 @@
           "number": 11770,
           "title": "let accounts set up ready Macs per repository and build snapshots on de",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12025,
+          "title": "retry coverage totals whose ClickHouse quorum went unconfirmed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252127,7 +252137,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T11:55:16.881Z",
+      "verified_at": "2026-12-03T14:40:52.077Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252169,10 +252179,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "967648c6",
-      "content_hash": "f6b1a8ed8c0ae514114894767bbf9db8410de84571c9dd6d022a78d707fbebfc",
+      "source_version": "8131b7b3",
+      "content_hash": "b475cb71385f86e9ef83dab06c12e883742b5bac725951d49221e32e68df0b87",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T11:55:17.695Z"
+      "persisted_at": "2026-12-03T14:40:53.372Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -252181,10 +252191,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "967648c6",
-      "content_hash": "caa372a0505d8b7d2a885d3a86514c2eeb2b062aed002fc8cfe1de897dcbb2e9",
+      "source_version": "8131b7b3",
+      "content_hash": "b2c7fdc6e925d1a56e3f657844e6d4c34e05bffa2528581b75608a5f1833062f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T11:55:17.948Z"
+      "persisted_at": "2026-12-03T14:40:54.109Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -252492,9 +252502,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc4de11af430a0da2096f45d0fe9f82af3be28d4b0869d22bc4edb0e1611d058",
+      "content_hash": "888056c539680ea6a5ad861d3385928f6c206d5dcd10099d7879ac5dc47b4783",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T11:55:32.414Z"
+      "persisted_at": "2026-12-03T14:41:01.621Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -252504,9 +252514,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "0915ca7079993dd0286a24052632ce00a11e57d5716e1a602b0cc1b01d9647b9",
+      "content_hash": "3ea43063804cac309ce3e35b417d59328092322c4556e9928198a543dc18f6dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T11:55:32.641Z"
+      "persisted_at": "2026-12-03T14:41:02.380Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -308638,10 +308648,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/tuist-tuist-agent-contract-tuist-tuist-autonomous-specialist-persona.md",
       "title": "Agent Contract: tuist/tuist Autonomous Specialist Persona",
       "repository": "tuist/tuist",
-      "source_version": "34f194c6",
-      "content_hash": "8921c341299444326450a53ee420ca6f6e1797f63f8c430e1f634b29cf1ea88b",
+      "source_version": "8131b7b3",
+      "content_hash": "94ad5ffb5c3c9810f14666947af1d3b4c4aef1fa93c310ed249c4807591a3531",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T20:13:54.399Z"
+      "persisted_at": "2026-12-03T14:40:53.779Z"
     },
     "candidate_directive-add-introspection-benchmarks": {
       "item_id": "candidate_directive-add-introspection-benchmarks",
@@ -308687,9 +308697,9 @@
       "title": "Agent Contract: tuist-tuist-learnings Autonomous Specialist Persona",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b7bfbc701fbcb9bd62813439d6acfb56792990ba6fbbcdf6c9bc618a2cb1da0",
+      "content_hash": "40c934c481456c073b366419e0935df76c131b342c5a4ef5763b33399397dd6e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T20:13:58.835Z"
+      "persisted_at": "2026-12-03T14:41:02.010Z"
     },
     "candidate_directive-docs-add-latest-release-badge-to-readme": {
       "item_id": "candidate_directive-docs-add-latest-release-badge-to-readme",
@@ -366628,13 +366638,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GEBZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X6AZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f54a0b7c8db5d213e7fabbd5aa100cd9a55ee7906c274224e048dbb484c616ff",
+      "content_hash": "ab5d0917a6b9b32c4761067109112103f74a2e54d3a5abff2f18a47743142f23",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:00:07.061Z"
+      "persisted_at": "2026-12-03T14:41:09.423Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -411971,6 +411981,82 @@
       "content_hash": "3ec1ccc69d7492b939310797ed4ffeae674a8afc53a3dcbc14d70dd40f515db2",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T14:29:40.670Z"
+    },
+    "rule-12025": {
+      "learning_id": "rule-12025",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12025,
+      "title": "retry coverage totals whose ClickHouse quorum went unconfirmed",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "8131b7b3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T14:40:52.077Z"
+    },
+    "candidate_directive-retry-coverage-totals-whose-clickhouse-quorum-went-unconfirmed": {
+      "item_id": "candidate_directive-retry-coverage-totals-whose-clickhouse-quorum-went-unconfirmed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WTKR-retry-coverage-totals-whose-clickhouse-quorum-went-unconfirmed.md",
+      "title": "retry coverage totals whose ClickHouse quorum went unconfirmed",
+      "repository": "tuist/tuist",
+      "source_version": "8131b7b3",
+      "content_hash": "e77bfe788a1e45894902af2cc4f18db4d861c63054250db84fb3fdcb7356b8fb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T14:40:52.924Z"
+    },
+    "rule-12026": {
+      "learning_id": "rule-12026",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12026,
+      "title": "patch the medium npm security alerts",
+      "source_url": "https://github.com/sceneview/sceneview",
+      "source_version": "0b1e5c97",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T14:40:55.414Z"
+    },
+    "candidate_directive-patch-the-medium-npm-security-alerts": {
+      "item_id": "candidate_directive-patch-the-medium-npm-security-alerts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WW4B-patch-the-medium-npm-security-alerts.md",
+      "title": "patch the medium npm security alerts",
+      "repository": "sceneview/sceneview",
+      "source_version": "0b1e5c97",
+      "content_hash": "a99d3d736d545aad072154c869947a1c77c8860ecbbbefacb89cf201ec4b2f50",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T14:40:56.224Z"
+    },
+    "candidate_directive-server-retry-coverage-totals-whose-clickhouse-quorum-went-unconfirmed": {
+      "item_id": "candidate_directive-server-retry-coverage-totals-whose-clickhouse-quorum-went-unconfirmed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WZZG-server-retry-coverage-totals-whose-clickhouse-quorum-went-unconfirmed.md",
+      "title": "server): retry coverage totals whose ClickHouse quorum went unconfirmed",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ade62f85db7cc41964136df095070fa041eac36f2ae6727cac65a16d7dff43e2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T14:41:01.230Z"
+    },
+    "candidate_directive-deps-patch-the-medium-npm-security-alerts": {
+      "item_id": "candidate_directive-deps-patch-the-medium-npm-security-alerts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X536-deps-patch-the-medium-npm-security-alerts.md",
+      "title": "deps): patch the medium npm security alerts",
+      "repository": "sceneview-sceneview-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d3eaed9f5109f32c6b95c93074ca66bf98bc84c7d2c55d62d2206c4f5f99910",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T14:41:07.847Z"
     }
   },
   "ai-builder-brain": {

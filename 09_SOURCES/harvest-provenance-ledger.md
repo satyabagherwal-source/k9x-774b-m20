@@ -15725,3 +15725,5 @@ Every entry in this ledger must capture:
 | `learn-github-wquguru-cicada` | `https://github.com/wquguru/cicada` | `c85cab90` | Multi-dimensional audit evidence | 2026-12-03T14:29:26.652Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `422b82ec` | Multi-dimensional audit evidence | 2026-12-03T14:29:30.872Z |
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `b2d5ceea` | Multi-dimensional audit evidence | 2026-12-03T14:29:33.256Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `8131b7b3` | Multi-dimensional audit evidence | 2026-12-03T14:40:52.524Z |
+| `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `0b1e5c97` | Multi-dimensional audit evidence | 2026-12-03T14:40:55.839Z |

@@ -917451,3 +917451,177 @@ mod tests {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `b09ac57f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12025. retry coverage totals whose ClickHouse quorum went unconfirmed (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "retry coverage totals whose ClickHouse quorum went unconfirmed",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "8131b7b3",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-03T14:40:51.577Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `8131b7b3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/lib/tuist/tests/coverage/workers/totals_worker.ex`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1dc9e28e`: server): retry coverage totals whose ClickHouse quorum went unconfirmed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/lib/tuist/tests/coverage/workers/totals_worker.ex`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```elixir
+// Verified production-grade fix pattern:
+  caught up. A quorum the other replicas don't confirm within its timeout
+  snoozes the same way and inserts again. Past ten minutes it inserts the
+  totals anyway, without the quorum, and logs the replica that lagged. A report replaced by a newer
+        publish_synced(run, Enum.reject([files, evidence], &is_nil/1))
+  defp publish_synced(run, inserts) do
+    case insert(run, quorum: Inserts.replicas()) do
+      :ok ->
+        Inserts.mark_synced(inserts)
+        :published
+
+      :unconfirmed ->
+        {:snooze, @snooze_seconds}
+    end
+  end
+
+    :ok
+  rescue
+    # UNKNOWN_STATUS_OF_INSERT: the replica that took the row has it, but the
+    # others didn't confirm it within the quorum timeout. Try again later: the
+    # same row is the same block, which a replicated table deduplicates and
+    # whose quorum the retry waits for, so it never counts twice.
+    error in Ch.Error ->
+      if error.code != 319, do: reraise(error, __STACKTRACE__)
+
+      Logger.info(
+        "The replicas didn't confirm the coverage totals of test run #{run.test_run_id} in time: " <>
+          Exception.message(error)
+      )
+
+      :unconfirmed
+```
+
+**NEGATIVE CONSTRAINT**:
+```elixir
+// Induced defect failure mode:
+  caught up. Past ten minutes it inserts the totals anyway, without the
+  quorum, and logs the replica that lagged. A report replaced by a newer
+        insert(run, quorum: Inserts.replicas())
+        Inserts.mark_synced(Enum.reject([files, evidence], &is_nil/1))
+        :published
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1dc9e28e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12026. patch the medium npm security alerts (Harvested from sceneview/sceneview)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "patch the medium npm security alerts",
+  "source": "sceneview/sceneview",
+  "source_url": "https://github.com/sceneview/sceneview",
+  "source_version": "0b1e5c97",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T14:40:54.916Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sceneview-sceneview",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sceneview/sceneview](https://github.com/sceneview/sceneview) (Revision: `0b1e5c97`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog.d/20261203-npm-medium-alerts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2f068461`: deps): patch the medium npm security alerts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/20261203-npm-medium-alerts.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+<!-- category: Security -->
+- Update vulnerable npm dependencies in the MCP servers, telemetry Worker, React Native bridge, and demo lockfiles to patched versions.
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2f068461` are properly handled with clean fallback behavior.

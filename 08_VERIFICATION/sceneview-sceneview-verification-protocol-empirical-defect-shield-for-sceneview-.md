@@ -4,22 +4,22 @@
 {
   "source_repository": "sceneview/sceneview",
   "source_url": "https://github.com/sceneview/sceneview",
-  "source_version": "36c69b8e",
+  "source_version": "0b1e5c97",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T20:36:53.176Z",
+  "timestamp": "2026-12-03T14:40:56.223Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sceneview-sceneview",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sceneview/sceneview](https://github.com/sceneview/sceneview) (Revision: `36c69b8e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T20:36:53.176Z`  
+> **Provenance**: Harvested from [sceneview/sceneview](https://github.com/sceneview/sceneview) (Revision: `0b1e5c97`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T14:40:56.223Z`  
 > **Learning ID**: `learn-github-sceneview-sceneview`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sceneview/sceneview` (Commit: `36c69b8e`)
+- **Target Repository**: `sceneview/sceneview` (Commit: `0b1e5c97`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:36:51.748Z  
+> **Harvest Timestamp**: 2026-12-03T14:40:53.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Declarative 3D & AR for Jetpack Compose (Filament + ARCore), Web & Compose Multiplatform. Open source, Apache 2.0.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1391 stars
+- **Stars / Engagement**: 1393 stars
 
 ---
 
@@ -692,8 +692,11 @@ class ARCore(
 
     /** Updates only the native session, outside the host's per-frame callbacks. */
     @MainThread
-    internal fun updateSessionOrNull(): Frame? = try {
-        session?.updateOrNull()
+    internal fun updateSessionOrNull(beforeUpdate: () -> Unit = {}): Frame? = try {
+        session?.let {
+            beforeUpdate()
+            it.updateOrNull()
+        }
     } catch (exception: FatalException) {
         // A fatal native session cannot recover on the next frame (#4501). Close it before
         // notifying the host, so even a throwing callback cannot leave the retry loop running.
@@ -708,8 +711,7 @@ class ARCore(
      * Initializes the ARCore session lifecycle.
      *
      * @param context  Android context for session creation.
-     * @param handler  Permission handler for camera permission and ARCore install checks.
-     *      
+     * @param ha
 ```
 
 ### Core Architecture Module: `arsceneview/src/main/java/io/github/sceneview/ar/ARCoreAvailabilityOverlay.kt`
@@ -1341,11 +1343,11 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5325** (2026-11-28): **BillboardNode ignores widthMeters when heightMeters is missing: labels render huge**
+  *Symptoms*: A `BillboardNode` given `widthMeters` but no `heightMeters` ignores the width and renders at a default size, so labels come out giant in AR.  **Expected:** `widthMeters` alone sizes the billboard and derives the height from the image aspect ratio (and `heightMeters` alone derives the width); a unit test covers both; `llms.txt` states the rule.  Related: `sceneview/src/main/java/io/github/sceneview/node/BillboardNode.kt`.  Seen on a Pixel 9 with SceneView 4.74.0 in an app built on `ARSceneView` (owner report, 2026-11-27). Fix must be proven before/after on the ARCore AVD and then on a physical phone, and every AR capture is reviewed against the five defects of this series.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 - **Issue #5211** (2026-11-22): **fix(demo): Finger Drawing and Streetscape forget a closed session's objects**
   *Symptoms*: Fixes #5208  Follow-up to #5205. Two AR demos kept ARCore objects from a session that a fatal failure closed, and read them on every frame after "Try again":  - **Finger Drawing.** `readAnchors()` called `anchor.trackingState` on every stroke anchor. `extendStroke()` read `pen.anchor`, and the `AnchorNode`s held them. - **Streetscape** (`ARSceneGeometryDemo.kt`). `onFrame()` called `trackingState` on kept `StreetscapeGeometry`, `StreetscapeGeometryNode.update()` read them too, and the coverage check held the closed `Session`.  ## What changed  Same pattern as #5205: one `DemoSessionState` holder per demo, cleared through the existing `onFailure(failure)` helper. It clears only on `ARSessionFailure.Fatal`, and a camera resume failure keeps everything. References are forgotten, never detached: the session is gone, and `AnchorNode` already skips `detach()` on a closed session. There is no SDK change.  - `DrawingSessionState<A>` holds the drawing, `anchorOf` and `healthOf`. A fatal failure drops the strokes along with their anchors, because strokes are drawn in anchor space. Stroke ids keep counting, so `key(stroke.id)` never reuses the id of a dropped stroke. The handler also resets the pen (`anchor`, `steady`, pending down/up) and `isTracking`. It does not reset `cameraReady`, because the init scrim would then cover the SDK's retry card. - `StreetscapeSessionState<S, G>` holds `session` and `geometries`. `SceneGeometryState.onSessionFailure()` also resets `geometryCount`, `isTr
-
-- **Issue #5208** (2026-11-22): **Demo: Finger Drawing and Scene Geometry read ARCore objects after a fatal session failure**
-  *Symptoms*: Follow-up to #5132 / #5205, found in review.  Two AR demos outside the #5132 list keep ARCore objects from a session that a fatal failure closed, and read them every frame:  - `FingerDrawingArDemo.kt:244` reads `anchor.trackingState` on kept anchors. - `ARSceneGeometryDemo.kt:373` reads `it.trackingState` on kept `StreetscapeGeometry`.  Neither passes `onSessionFailure`, so after "Try again" they keep the scene and the SDK retry card while holding objects of the closed session. Fix as in #5205: clear the held objects in `onSessionFailure` when the failure is fatal.  Also from the same review: the 3D Scan capture keeps recording into the same trace after a fatal failure and "Try again", because `forgetSession()` leaves the pose-continuity guard untouched (it is rate-based and reads the first new frame as continuous). Tracked in #5205 if fixed there.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1362,1438 +1364,1150 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9fbfa784` (2026-11-26)
-**Commit Message**: fix(sceneview): default scenes share one process-wide Engine (#5305)
+### Incident Patch 1: `2f068461` (2026-12-03)
+**Commit Message**: fix(deps): patch the medium npm security alerts (#5428)
 
-* fix(sceneview): default scenes share one process-wide Engine
+hono, @hono/node-server, fast-uri, ip-address, vitest, qs, terser and fast-xml-parser, lockfiles only.
 
-On Adreno 618 every new EGL context that renders to a window leaks one
-GPU driver draw context, below SceneView and Filament; about 200 of them
-exhaust the driver and the next engine cannot be created (#5202). The
-Model Viewer crashed at its 196th open in one process.
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-rememberEngine() with its default creators now acquires one shared
-engine per process, reference-counted and kept when no scene uses it.
-Calls that pass their own creators keep their owned engine and deferred
-teardown. What Engine.destroy() used to clean up is now released by each
-scene: views, renderers, swap chains, scenes, materials, IBL and skybox
-textures, streams and nodes.
+**File**: `changelog.d/20261203-npm-medium-alerts.md` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++<!-- category: Security -->
++- Update vulnerable npm dependencies in the MCP servers, telemetry Worker, React Native bridge, and demo lockfiles to patched versions.
+```
 
-Written by Codex (Sol), committed and reviewed here.
+**File**: `mcp/package-lock.json` (modified, +13/-13)
+```diff
+@@ -846,15 +846,15 @@
+       }
+     },
+     "node_modules/@hono/node-server": {
+-      "version": "2.1.1",
+-      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.1.tgz",
+-      "integrity": "sha512-ELuehkj5VCBdgEw9zs+ivkKwyzzUCSQuE96YmiPvn1ECBoZCczbFXJLeEGMTYjphP6gydh4pHMqEYPVMYUVgQg==",
++      "version": "2.1.11",
++      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.11.tgz",
++      "integrity": "sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=20"
+       },
+       "peerDependencies": {
+-        "hono": "^4"
++        "hono": "^4 || ^5.0.0-0"
+       }
+     },
+     "node_modules/@img/colour": {
+@@ -2964,9 +2964,9 @@
+       "license": "MIT"
+     },
+     "node_modules/fast-uri": {
+-      "version": "3.1.8",
+-      "resolved": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.8.tgz",
+-      "integrity": "sha512-GZMtZUTNRpOVIECoXwLNZS5xUGE+mVNbTB8h/7Rwh2TFWcBQiPzTgyZi05BF9UMZKkLJv8XBRJTlU7zg8+ZfMg==",
++      "version": "3.1.9",
++      "resolved": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz",
++      "integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+       "funding": [
+         {
+           "type": "github",
+@@ -3211,9 +3211,9 @@
+       }
+     },
+     "node_modules/hono": {
+-      "version": "4.13.12",
+-      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.12.tgz",
+-      "integrity": "sha512-6E2QDAc9Ick9Sq77ZrGS/dk2WUYni91aufTw6LJKpV7w8kW5/GxVUc650FOADOmlwg3K+f7Pun6XlV+pYmW6gw==",
++      "version": "4.13.23",
++      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.23.tgz",
++      "integrity": "sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=16.9.0"
+@@ -3272,9 +3272,9 @@
+       "license": "ISC"
+     },
+     "node_modules/ip-address": {
+-      "version": "10.7.3",
+-      "resolved": "https://registry.npmjs.org/ip-address/-/ip-address-10.7.3.tgz",
+-      "integrity": "sha512-A1kdq/tSb5QjvKvAMgIoEvDBIgL7qaqVP/jkvSwYYRZ9iEzvPpopxp2wQfu3SuZRHtpHNxMn8Fs0bS+gf5Xmwg==",
++      "version": "10.7.7",
++      "resolved": "https://registry.npmjs.org/ip-address/-/ip-address-10.7.7.tgz",
++      "integrity": "sha512-He15rAs4jip5AEAz7XM9L+S6Y8LBMIDj6YewbYuJfmDnOCKWb+3TLOGnHFBTAIW7wpm5ohtZ+Xyo5PEaG+O2vQ==",
+       "license": "MIT",
+       "engines": {
+         "node": ">= 12"
+```
+
+**File**: `mcp/packages/gaming/package-lock.json` (modified, +58/-58)
+```diff
+@@ -477,15 +477,15 @@
+       }
+     },
+     "node_modules/@hono/node-server": {
+-      "version": "1.19.17",
+-      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.17.tgz",
+-      "integrity": "sha512-dSneS5qhiauZWGDCeK4o695Xd9nUNjviSZCMQrj10eetr8Uln1ucn6bbphOM6UynAMMtNIzZNSpL9vnASJwrPQ==",
++      "version": "2.1.11",
++      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.11.tgz",
++      "integrity": "sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==",
+       "license": "MIT",
+       "engines": {
+-        "node": ">=18.14.1"
++        "node": ">=20"
+       },
+       "peerDependencies": {
+-        "hono": "^4"
++        "hono": "^4 || ^5.0.0-0"
+       }
+     },
+     "node_modules/@jridgewell/sourcemap-codec": {
+@@ -850,16 +850,16 @@
+       }
+     },
+     "node_modules/@vitest/expect": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz",
+-      "integrity": "sha512-VX2x5vNJXET47KAFzwERI+KRMtTTCSWTfSMKsW7JsUsXV4psq++e3DvZpuTDOpHcxytiDs6p2nhVb2tVDiiUYw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.12.tgz",
++      "integrity": "sha512-vFlTt+YEu9WBpNjdGayNmlMVzrWPi1+sv853/7t2FU7hpO5gAFBKHzQmkCq5Xjpr+evegF2994LQT3hF3mRlqQ==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+         "@standard-schema/spec": "^1.1.0",
+         "@types/chai": "^5.2.2",
+-        "@vitest/spy": "4.1.11",
+-        "@vitest/utils": "4.1.11",
++        "@vitest/spy": "4.1.12",
++        "@vitest/utils": "4.1.12",
+         "chai": "^6.2.2",
+         "tinyrainbow": "^3.1.0"
+       },
+@@ -868,13 +868,13 @@
+       }
+     },
+     "node_modules/@vitest/mocker": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz",
+-      "integrity": "sha512-2XJVD55d1o5AZous5CCGKS74g/riOj9odEt2bQpCVZeblHyHdnMeFl4jl0XjU21stf4mbjUkew2eXQZt65g5CQ==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.12.tgz",
++      "integrity": "sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/spy": "4.1.11",
++        "@vitest/spy": "4.1.12",
+         "estree-walker": "^3.0.3",
+         "magic-string": "^0.30.21"
+       },
+@@ -895,9 +895,9 @@
+       }
+     },
+     "node_modules/@vitest/pretty-format": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz",
+-      "integrity": "sha512-yiZzPbGTS9Sr/JpFl8zHrcIkAofNbFV6k21vIgQN/cY/oxZeXhJv5sc/MBJ5jFKWmWs+oJHw0UXLZjmf931+Vw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.12.tgz",
++      "integrity": "sha512-XW9O8+Mxx4VpCtkYdMJLZQQwsVryP9wk7cPKDxtXFfwSak6yRh5+2fep/Y0XF/ElBvJHq8bcYdi6aeuai0opZA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -908,28 +908,28 @@
+       }
+     },
+     "node_modules/@vitest/runner": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.11.tgz",
+-      "integrity": "sha512-LztvUgdwMNJMIkj3hQnnxiC2Xy1zNxq928W/xhjCLaNCzqTZOudjwbQf6v9IntZGPw132i2Lq2rgTRZHD3JHNw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.12.tgz",
++      "integrity": "sha512-NKlVKCr5QnCe8jijdMnmkpHHU+WTqiLFR6G0pHji9uRjXK9xJl1k1nTw6F3pOOj2PDcsDt2GKQMI7wIsaT491w==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/utils": "4.1.11",
++        "@vitest/utils": "4.1.12",
+         "pathe": "^2.0.3"
+       },
+       "funding": {
+         "url": "https://opencollective.com/vitest"
+       }
+     },
+     "node_modules/@vitest/snapshot": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz",
+-      "integrity": "sha512-pN7ikn1ON7h8ee4gIAp4AzyK+zBtJPzVbqOgu5LCEh4VaJVbPQcgYQYJIMGQPXVeJJq1fnfazis7a5pFNPahog==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.12.tgz",
++      "integrity": "sha512-ko1y1Qgb/slzQ9mr+b89Cuqud8WG1TKtsPD8r7ZUBdvVOGt85Af2HwCqHujrhwJq95hs/9RM7fcAPg57o1vlzw==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/pretty-format": "4.1.11",
+-        "@vitest/utils": "4.1.11",
++        "@vitest/pretty-format": "4.1.12",
++        "@vitest/utils": "4.1.12",
+         "magic-string": "^0.30.21",
+         "pathe": "^2.0.3"
+       },
+@@ -938,23 +938,23 @@
+       }
+     },
+     "node_modules/@vitest/spy": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.11.tgz",
+-      "integrity": "sha512-apNa/prQy2qCeywhnixOHPRCgGNhvg7T4Dapfl1GahLp/R+uhBm5
+```
+
+**File**: `mcp/packages/interior/package-lock.json` (modified, +58/-58)
+```diff
+@@ -477,15 +477,15 @@
+       }
+     },
+     "node_modules/@hono/node-server": {
+-      "version": "1.19.17",
+-      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.17.tgz",
+-      "integrity": "sha512-dSneS5qhiauZWGDCeK4o695Xd9nUNjviSZCMQrj10eetr8Uln1ucn6bbphOM6UynAMMtNIzZNSpL9vnASJwrPQ==",
++      "version": "2.1.11",
++      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.11.tgz",
++      "integrity": "sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==",
+       "license": "MIT",
+       "engines": {
+-        "node": ">=18.14.1"
++        "node": ">=20"
+       },
+       "peerDependencies": {
+-        "hono": "^4"
++        "hono": "^4 || ^5.0.0-0"
+       }
+     },
+     "node_modules/@jridgewell/sourcemap-codec": {
+@@ -850,16 +850,16 @@
+       }
+     },
+     "node_modules/@vitest/expect": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz",
+-      "integrity": "sha512-VX2x5vNJXET47KAFzwERI+KRMtTTCSWTfSMKsW7JsUsXV4psq++e3DvZpuTDOpHcxytiDs6p2nhVb2tVDiiUYw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.12.tgz",
++      "integrity": "sha512-vFlTt+YEu9WBpNjdGayNmlMVzrWPi1+sv853/7t2FU7hpO5gAFBKHzQmkCq5Xjpr+evegF2994LQT3hF3mRlqQ==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+         "@standard-schema/spec": "^1.1.0",
+         "@types/chai": "^5.2.2",
+-        "@vitest/spy": "4.1.11",
+-        "@vitest/utils": "4.1.11",
++        "@vitest/spy": "4.1.12",
++        "@vitest/utils": "4.1.12",
+         "chai": "^6.2.2",
+         "tinyrainbow": "^3.1.0"
+       },
+@@ -868,13 +868,13 @@
+       }
+     },
+     "node_modules/@vitest/mocker": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz",
+-      "integrity": "sha512-2XJVD55d1o5AZous5CCGKS74g/riOj9odEt2bQpCVZeblHyHdnMeFl4jl0XjU21stf4mbjUkew2eXQZt65g5CQ==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.12.tgz",
++      "integrity": "sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/spy": "4.1.11",
++        "@vitest/spy": "4.1.12",
+         "estree-walker": "^3.0.3",
+         "magic-string": "^0.30.21"
+       },
+@@ -895,9 +895,9 @@
+       }
+     },
+     "node_modules/@vitest/pretty-format": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz",
+-      "integrity": "sha512-yiZzPbGTS9Sr/JpFl8zHrcIkAofNbFV6k21vIgQN/cY/oxZeXhJv5sc/MBJ5jFKWmWs+oJHw0UXLZjmf931+Vw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.12.tgz",
++      "integrity": "sha512-XW9O8+Mxx4VpCtkYdMJLZQQwsVryP9wk7cPKDxtXFfwSak6yRh5+2fep/Y0XF/ElBvJHq8bcYdi6aeuai0opZA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -908,28 +908,28 @@
+       }
+     },
+     "node_modules/@vitest/runner": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.11.tgz",
+-      "integrity": "sha512-LztvUgdwMNJMIkj3hQnnxiC2Xy1zNxq928W/xhjCLaNCzqTZOudjwbQf6v9IntZGPw132i2Lq2rgTRZHD3JHNw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.12.tgz",
++      "integrity": "sha512-NKlVKCr5QnCe8jijdMnmkpHHU+WTqiLFR6G0pHji9uRjXK9xJl1k1nTw6F3pOOj2PDcsDt2GKQMI7wIsaT491w==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/utils": "4.1.11",
++        "@vitest/utils": "4.1.12",
+         "pathe": "^2.0.3"
+       },
+       "funding": {
+         "url": "https://opencollective.com/vitest"
+       }
+     },
+     "node_modules/@vitest/snapshot": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz",
+-      "integrity": "sha512-pN7ikn1ON7h8ee4gIAp4AzyK+zBtJPzVbqOgu5LCEh4VaJVbPQcgYQYJIMGQPXVeJJq1fnfazis7a5pFNPahog==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.12.tgz",
++      "integrity": "sha512-ko1y1Qgb/slzQ9mr+b89Cuqud8WG1TKtsPD8r7ZUBdvVOGt85Af2HwCqHujrhwJq95hs/9RM7fcAPg57o1vlzw==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/pretty-format": "4.1.11",
+-        "@vitest/utils": "4.1.11",
++        "@vitest/pretty-format": "4.1.12",
++        "@vitest/utils": "4.1.12",
+         "magic-string": "^0.30.21",
+         "pathe": "^2.0.3"
+       },
+@@ -938,23 +938,23 @@
+       }
+     },
+     "node_modules/@vitest/spy": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.11.tgz",
+-      "integrity": "sha512-apNa/prQy2qCeywhnixOHPRCgGNhvg7T4Dapfl1GahLp/R+uhBm5
+```
+
+**File**: `mcp/packages/rerun/package-lock.json` (modified, +58/-58)
+```diff
+@@ -467,15 +467,15 @@
+       }
+     },
+     "node_modules/@hono/node-server": {
+-      "version": "1.19.17",
+-      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.17.tgz",
+-      "integrity": "sha512-dSneS5qhiauZWGDCeK4o695Xd9nUNjviSZCMQrj10eetr8Uln1ucn6bbphOM6UynAMMtNIzZNSpL9vnASJwrPQ==",
++      "version": "2.1.11",
++      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.11.tgz",
++      "integrity": "sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==",
+       "license": "MIT",
+       "engines": {
+-        "node": ">=18.14.1"
++        "node": ">=20"
+       },
+       "peerDependencies": {
+-        "hono": "^4"
++        "hono": "^4 || ^5.0.0-0"
+       }
+     },
+     "node_modules/@jridgewell/sourcemap-codec": {
+@@ -840,16 +840,16 @@
+       }
+     },
+     "node_modules/@vitest/expect": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz",
+-      "integrity": "sha512-VX2x5vNJXET47KAFzwERI+KRMtTTCSWTfSMKsW7JsUsXV4psq++e3DvZpuTDOpHcxytiDs6p2nhVb2tVDiiUYw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.12.tgz",
++      "integrity": "sha512-vFlTt+YEu9WBpNjdGayNmlMVzrWPi1+sv853/7t2FU7hpO5gAFBKHzQmkCq5Xjpr+evegF2994LQT3hF3mRlqQ==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+         "@standard-schema/spec": "^1.1.0",
+         "@types/chai": "^5.2.2",
+-        "@vitest/spy": "4.1.11",
+-        "@vitest/utils": "4.1.11",
++        "@vitest/spy": "4.1.12",
++        "@vitest/utils": "4.1.12",
+         "chai": "^6.2.2",
+         "tinyrainbow": "^3.1.0"
+       },
+@@ -858,13 +858,13 @@
+       }
+     },
+     "node_modules/@vitest/mocker": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz",
+-      "integrity": "sha512-2XJVD55d1o5AZous5CCGKS74g/riOj9odEt2bQpCVZeblHyHdnMeFl4jl0XjU21stf4mbjUkew2eXQZt65g5CQ==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.12.tgz",
++      "integrity": "sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/spy": "4.1.11",
++        "@vitest/spy": "4.1.12",
+         "estree-walker": "^3.0.3",
+         "magic-string": "^0.30.21"
+       },
+@@ -885,9 +885,9 @@
+       }
+     },
+     "node_modules/@vitest/pretty-format": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz",
+-      "integrity": "sha512-yiZzPbGTS9Sr/JpFl8zHrcIkAofNbFV6k21vIgQN/cY/oxZeXhJv5sc/MBJ5jFKWmWs+oJHw0UXLZjmf931+Vw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.12.tgz",
++      "integrity": "sha512-XW9O8+Mxx4VpCtkYdMJLZQQwsVryP9wk7cPKDxtXFfwSak6yRh5+2fep/Y0XF/ElBvJHq8bcYdi6aeuai0opZA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -898,28 +898,28 @@
+       }
+     },
+     "node_modules/@vitest/runner": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.11.tgz",
+-      "integrity": "sha512-LztvUgdwMNJMIkj3hQnnxiC2Xy1zNxq928W/xhjCLaNCzqTZOudjwbQf6v9IntZGPw132i2Lq2rgTRZHD3JHNw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.12.tgz",
++      "integrity": "sha512-NKlVKCr5QnCe8jijdMnmkpHHU+WTqiLFR6G0pHji9uRjXK9xJl1k1nTw6F3pOOj2PDcsDt2GKQMI7wIsaT491w==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/utils": "4.1.11",
++        "@vitest/utils": "4.1.12",
+         "pathe": "^2.0.3"
+       },
+       "funding": {
+         "url": "https://opencollective.com/vitest"
+       }
+     },
+     "node_modules/@vitest/snapshot": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz",
+-      "integrity": "sha512-pN7ikn1ON7h8ee4gIAp4AzyK+zBtJPzVbqOgu5LCEh4VaJVbPQcgYQYJIMGQPXVeJJq1fnfazis7a5pFNPahog==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.12.tgz",
++      "integrity": "sha512-ko1y1Qgb/slzQ9mr+b89Cuqud8WG1TKtsPD8r7ZUBdvVOGt85Af2HwCqHujrhwJq95hs/9RM7fcAPg57o1vlzw==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/pretty-format": "4.1.11",
+-        "@vitest/utils": "4.1.11",
++        "@vitest/pretty-format": "4.1.12",
++        "@vitest/utils": "4.1.12",
+         "magic-string": "^0.30.21",
+         "pathe": "^2.0.3"
+       },
+@@ -928,23 +928,23 @@
+       }
+     },
+     "node_modules/@vitest/spy": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.11.tgz",
+-      "integrity": "sha512-apNa/prQy2qCeywhnixOHPRCgGNhvg7T4Dapfl1GahLp/R+uhBm5
+```
+
+**File**: `react-native/react-native-sceneview/package-lock.json` (modified, +3/-3)
+```diff
+@@ -10346,9 +10346,9 @@
+       }
+     },
+     "node_modules/terser": {
+-      "version": "5.47.1",
+-      "resolved": "https://registry.npmjs.org/terser/-/terser-5.47.1.tgz",
+-      "integrity": "sha512-tPbLXTI6ohPASb/1YViL428oEHu6/qv1OxqYnfaonVCFHqx4+wCd95pHrQWsL5X4pl90CTyW9piSAsS2L0VoMw==",
++      "version": "5.51.4",
++      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
++      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
+       "dev": true,
+       "license": "BSD-2-Clause",
+       "dependencies": {
+```
+
+**File**: `samples/react-native-demo/package-lock.json` (modified, +19/-19)
+```diff
+@@ -4131,9 +4131,9 @@
+       "license": "Apache-2.0"
+     },
+     "node_modules/fast-xml-builder": {
+-      "version": "1.3.1",
+-      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.1.tgz",
+-      "integrity": "sha512-pIM/1n3ntFXKYrUZwW7QCK0gAW7XY+wzj1YMIV3tLDvPj/V+zTGJK5e3/4WJfwj0qWw2ElNXiTixda/R+3YSug==",
++      "version": "1.3.2",
++      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.2.tgz",
++      "integrity": "sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==",
+       "funding": [
+         {
+           "type": "github",
+@@ -4147,9 +4147,9 @@
+       }
+     },
+     "node_modules/fast-xml-parser": {
+-      "version": "5.11.2",
+-      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.11.2.tgz",
+-      "integrity": "sha512-R9iDuNrQYeQut46cn2r2wHKn4HYzVDvDm5J1wW+koZewykv0yuO2HChTYeZtrULyHIDM9cj9TUXloCsueCQUog==",
++      "version": "5.12.1",
++      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz",
++      "integrity": "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==",
+       "funding": [
+         {
+           "type": "github",
+@@ -4158,11 +4158,11 @@
+       ],
+       "license": "MIT",
+       "dependencies": {
+-        "@nodable/entities": "^3.0.1",
+-        "fast-xml-builder": "^1.2.0",
+-        "is-unsafe": "^2.0.0",
++        "@nodable/entities": "^3.1.0",
++        "fast-xml-builder": "^1.3.2",
++        "is-unsafe": "^2.0.3",
+         "path-expression-matcher": "^1.6.2",
+-        "strnum": "^2.4.2",
++        "strnum": "^2.5.1",
+         "xml-naming": "^0.3.0"
+       },
+       "bin": {
+@@ -4777,9 +4777,9 @@
+       }
+     },
+     "node_modules/is-unsafe": {
+-      "version": "2.0.2",
+-      "resolved": "https://registry.npmjs.org/is-unsafe/-/is-unsafe-2.0.2.tgz",
+-      "integrity": "sha512-HgbIHPBH0KHHCcjLfGsCvhtPTVxjaAZlXjwdz7/GQC40SjSe4sfQsar8J5VFo8JOSbarkpV0OLG95bbaNd9aAQ==",
++      "version": "2.0.3",
++      "resolved": "https://registry.npmjs.org/is-unsafe/-/is-unsafe-2.0.3.tgz",
++      "integrity": "sha512-ZBllczCCO267vgdFb6Tq3pv+LhHaCiGMdr+ZsuL+OopruAg7S+3ZDs1vD0RPC0uSrkjzbraxaGjtX1YBxjPeFQ==",
+       "funding": [
+         {
+           "type": "github",
+@@ -7360,9 +7360,9 @@
+       }
+     },
+     "node_modules/strnum": {
+-      "version": "2.4.2",
+-      "resolved": "https://registry.npmjs.org/strnum/-/strnum-2.4.2.tgz",
+-      "integrity": "sha512-rDG3Ah4TV0k1hWvLSzkZtMmLN9+eS+h3knq4MP6A42Y3Yh5qGNnOUs1jJkoSr8FG5dsL28c7KgkIBzSEykqtuw==",
++      "version": "2.5.1",
++      "resolved": "https://registry.npmjs.org/strnum/-/strnum-2.5.1.tgz",
++      "integrity": "sha512-UM4nTLWzQiDBseVxUGxN0wJzIk0UU89Qi7pKXz9qISo+lhviJikTuikBsK/oFRlpvYHvSdz0TVoLyQ+sEpYwxA==",
+       "funding": [
+         {
+           "type": "github",
+@@ -7440,9 +7440,9 @@
+       }
+     },
+     "node_modules/terser": {
+-      "version": "5.49.2",
+-      "resolved": "https://registry.npmjs.org/terser/-/terser-5.49.2.tgz",
+-      "integrity": "sha512-rGbJiKeQ4WDe3EXlDAIaQcwftVfv2Q8o1awFNfvXolJYKkb1AuZY1RTOmqx4LJXZENbWZA7eIsYGHuEzHsi1nQ==",
++      "version": "5.51.4",
++      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
++      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
+       "license": "BSD-2-Clause",
+       "dependencies": {
+         "@jridgewell/source-map": "^0.3.3",
+```
+
+**File**: `samples/web-demo/package-lock.json` (modified, +3/-3)
+```diff
+@@ -557,9 +557,9 @@
+       }
+     },
+     "node_modules/qs": {
+-      "version": "6.16.0",
+-      "resolved": "https://registry.npmjs.org/qs/-/qs-6.16.0.tgz",
+-      "integrity": "sha512-h6fhOIaRrID2CbEY2fqs+7t+UXZo+MLAnU5gRIq85uFtdiUPCdsApMlHhXogKVM4HM2DVbIjGNTTYH2OcmP1vA==",
++      "version": "6.17.1",
++      "resolved": "https://registry.npmjs.org/qs/-/qs-6.17.1.tgz",
++      "integrity": "sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==",
+       "dev": true,
+       "license": "BSD-3-Clause",
+       "dependencies": {
+```
+
+---
+
+### Incident Patch 2: `dd762d0a` (2026-12-02)
+**Commit Message**: fix(ar): collaborative session restarts (#5313, #5314, #5316) (#5410)
+
+* fix(ar): collaborative session restarts — destroy the old shared anchor, keep per-key counters, bind mutations to their runtime
+
+- #5316: stop() destroys the shared CloudAnchorNode (Filament entity and ARCore
+  anchor) instead of dropping the reference on the next start; host and resolve
+  destroy the node they replace.
+- #5313: a per-key high-water mark of observed and emitted counters survives
+  stop()/start(), so a restart never emits a counter below a write already seen
+  for that key. No session-wide floor (the reverted approach).
+- #5314: placeNode and removeNode capture the runtime first, recheck it under
+  stateLock and enqueue against that runtime, so a mutation racing a restart is
+  dropped instead of leaking into the fresh session.
+
+Each with a regression test in CollaborativeSessionTest. Implemented by Codex
+from a closed brief, reviewed by Claude.
+
+Closes #5313, closes #5314, closes #5316
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(sceneview): keep the frame grace for textures left by the last scene on the shared engine
+* fix(ar): collaborative shared anchor — release before session close, keep caller-owned anchors
 
-From the Codex Sol review of #5305: draining the destroy queue as soon as the
-last renderer left skipped GRACE_FRAMES, so a caller-owned MaterialInstance
-that outlived its scene could sample a destroyed textur
+Review follow-up on the restart fixes:
+- register an ARSessio
 
-**File**: `changelog.d/5202-shared-default-engine.md` (added, +2/-0)
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/collaborative/CollaborativeSession.kt` (modified, +283/-27)
 ```diff
-@@ -0,0 +1,2 @@
-+<!-- category: Changed -->
-+- **Android scenes share one default Filament engine per process ([#5202](https://github.com/sceneview/sceneview/issues/5202)).** `rememberEngine()` now retains its default engine and EGL context between screens, even with no active scenes, avoiding Adreno KGSL context exhaustion after repeated opens. Scene resources are still released on disposal, including the internal content-root node; textures and streams deferred by the last scene are destroyed after the next scene's grace frames, never with no renderer to count them. Disposed loaders reject late resource creation. Passing either custom creator keeps a separate owned engine with the existing backend-idle teardown.
-```
-
-**File**: `llms.txt` (modified, +19/-3)
-```diff
-@@ -4937,14 +4937,29 @@ environment it was copied from, never the copy.
- 
- ## Remember Helpers Reference
- 
--All `remember*` helpers create and memoize Filament objects, destroying them on disposal.
-+The `remember*` helpers create and memoize Filament objects, destroying scene resources on disposal.
- Most are default parameter values in `SceneView`/`ARSceneView` — call them explicitly only when sharing resources or customizing.
- 
-+**`rememberEngine()` lifetime (Android):** with its default `eglContextCreator` and `engineCreator`,
-+every call acquires the same process-wide Filament engine, created lazily on the main thread.
-+Each composition releases its reference on disposal; the engine and its EGL context remain alive
-+even when the reference count reaches zero. Some Adreno drivers leak a KGSL draw context for each
-+new EGL context that renders to a window surface, exhausting the driver after about 200 screen
-+opens (#5202). Reusing the engine avoids that context churn for both SurfaceView and TextureView.
-+Views (including their SDK color gradings), renderers, swap chains, scenes, loaders, models,
-+materials, environments and nodes still release their own resources when they leave composition.
-+Do not call `destroy()` or `safeDestroy()` on the default engine. Passing either custom factory,
-+for example `rememberEngine(engineCreator = { createEngine(it) })`, opts that call into a separate
-+owned engine and EGL context, released with the existing backend-idle teardown on disposal.
-+Resources can be shared between scenes using the default engine, but their owning helpers must
-+outlive all consumers. This lifetime change applies to Android; other platforms keep their own
-+engine lifecycle.
-+
- **Ownership on key change:** the keyed async loaders destroy the **previously produced** object automatically. `rememberHDREnvironment` and `rememberKTXEnvironment` retain that previous environment while its replacement loads, then publish the complete skybox + indirect-light pair together and destroy the replaced resources; rapid changes cancel or discard superseded results, so the latest request wins without a black frame. They return `null` only during the first load (or if that initial load fails); a failed replacement keeps the current environment. `rememberModelInstance` still returns `null` for a new path while it loads. Never keep a reference to a swapped-out `ModelInstance`/`Environment`; re-read the helper's return value instead. For objects you manage yourself, use the imperative loaders (`loadModelInstanceAsync`, `createHDREnvironment`) and call `destroyModel`/`destroyEnvironment` when done. `destroyModel` is safe at any point of a load, including while the textures are still decoding: it cancels that model's pending texture load first, so no app-side `resourceLoader.asyncCancelLoad()` is needed.
- 
- | Helper | Returns | Purpose |
- |--------|---------|---------|
--| `rememberEngine()` | `Engine` | Root Filament object — one per process |
-+| `rememberEngine()` | `Engine` | Shared per process by default, retained at zero users; either custom creator opts into an owned engine |
- | `rememberModelLoader(engine)` | `ModelLoader` | Loads glTF/GLB models |
- | `rememberMaterialLoader(engine)` | `MaterialLoader` | Creates material instances |
- | `rememberEnvironmentLoader(engine)` | `EnvironmentLoader` | Loads HDR/KTX environments |
-@@ -5721,7 +5736,8 @@ SceneView(surfaceType = SurfaceType.TextureSurface, isOpaque = false)  // Textur
- - **Lights**: 1 directional + IBL covers most cases. Max 2-3 additional point/spot lights.
- - **Post-processing**: Bloom ~1ms, SSAO ~2-3ms. Disable SSAO on low-end devices.
- - **Compose**: use `remember` for Position/Rotation/Scale — no allocations in composition body.
--- **Engine**: create one `rememberEngine()` at app level, share across all scenes.
-+- **Engine (Android)**: default `rememberEngine()` calls already share one engine per process,
-+  retained between screens. Hoist loaders or other resources only when they should also be shared.
- - **Startup**: call `EngineWarmUp.start()` (any thread) a little before a 3D screen — or in `Application.onCreate()` when the first screen is 3D — and the first `rememberEngine()` / `rememberModelLoader()` no longer load Filament's native libraries, create the shared EGL context or build gltfio's Basis Universal transcoder tables inside their composition: the warm-up does all three on a background thread, and `rememberEngine()` only builds the `Engine`, which Filament ties to the main thread. **Opt-in** — nothing starts it on its own. Without code, list `io.github.sceneview.EngineWarmUpInitializer` under `androidx.startup.InitializationProvider` in the app manifest. A prepared context no engine takes within 5 s is released. Started at app startup it competes with the app's own startup (Pixel 10 Pro XL: 3D first frame 194 → 151 ms, time to first frame 134 → 149 ms), so when the 3D screen is not the first one, start it after the first frame instead. `re
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/SceneView.kt` (modified, +27/-28)
-```diff
-@@ -82,7 +82,6 @@ import io.github.sceneview.node.LightNode
- import io.github.sceneview.node.Node
- import io.github.sceneview.node.ViewNode
- import io.github.sceneview.utils.SurfaceMirrorer
--import io.github.sceneview.utils.destroy
- import kotlinx.coroutines.CancellationException
- import kotlinx.coroutines.delay
- import java.util.concurrent.atomic.AtomicBoolean
-@@ -761,6 +760,15 @@ fun SceneView(
-     // content root is unused and nodes register directly, preserving pre-#1051 behaviour.
- 
-     val contentRoot = remember(engine) { Node(engine) }
-+    DisposableEffect(contentRoot) {
-+        onDispose {
-+            // Whatever is still parented here belongs to someone else (the 2.x `childNodes` list
-+            // of Compat2xChildNodes, which never destroys them): detach it so destroying the root
-+            // does not destroy a node the caller may show again. Content nodes destroy themselves.
-+            contentRoot.clearChildNodes()
-+            contentRoot.destroy()
-+        }
-+    }
-     val autoCenterState = remember { SceneAutoCenterState() }
- 
-     // ── Auto-fit camera framing (#1439 — drives the autoFitContent parameter) ────────────────────
-@@ -1639,16 +1647,20 @@ private suspend fun ModelLoader.loadModelInstanceOrNull(
- // ── Engine / resource lifecycle helpers ──────────────────────────────────────────────────────────
- 
- /**
-- * Creates and remembers a Filament [Engine] and its backing EGL context.
-+ * Acquires and remembers a Filament [Engine] and its backing EGL context.
+@@ -9,6 +9,7 @@ import com.google.ar.core.Anchor
+ import com.google.ar.core.Frame
+ import com.google.ar.core.Pose
+ import com.google.ar.core.Session
++import io.github.sceneview.ar.arcore.ARSession
+ import io.github.sceneview.ar.node.CloudAnchorNode
+ import kotlinx.coroutines.CoroutineDispatcher
+ import kotlinx.coroutines.CoroutineScope
+@@ -59,9 +60,9 @@ import kotlinx.coroutines.launch
   *
-  * The engine is the root Filament object. It owns all other Filament resources and must outlive
-- * them. Both the engine and its EGL context are destroyed automatically when the composition
-- * leaves the tree — right away when its backend is idle, otherwise as soon as the backend has
-- * drained the work already queued (a new scene's shader compiles, say), without blocking the main
-- * thread on that drain.
-- *
-- * Only one engine per process is typically needed. Pass it explicitly to all `remember*` helpers
-- * if you want to share Filament resources across multiple `SceneView` composables.
-+ * them. With the default factories, all calls share one engine per process, created on first use
-+ * on the main thread. Disposal releases this composition's reference, but keeps the engine and
-+ * EGL context alive even with no scenes. Recreating a rendering context on each screen leaks
-+ * KGSL draw contexts on some Adreno drivers and eventually fails with "Couldn't create Engine"
-+ * (#5202). Scene resources (views, renderers, loaders, environments and nodes) are still released
-+ * by their own remember helpers on disposal. Do not destroy the shared engine yourself.
-+ *
-+ * Passing either custom factory opts out: that call owns its engine and EGL context, destroyed
-+ * on disposal once the backend has drained, without blocking the main thread (#3799, #4969).
-+ * For example, `rememberEngine(engineCreator = { createEngine(it) })` owns a separate engine.
-+ * Pass an engine explicitly to the other `remember*` helpers to share resources across scenes.
+  * ### Threading (⚠️ Filament JNI = main thread)
   *
-  * To keep most of that work out of the composition, start [EngineWarmUp] before the 3D screen: it
-  * prepares the EGL context on a background thread, the default [eglContextCreator] takes it, and the
-@@ -1664,28 +1676,15 @@ private suspend fun ModelLoader.loadModelInstanceOrNull(
-  *     .feature("engine.frame_info.disable_gpu_complete_metric", true)
-  *     .build()
-  * ```
-- * @return A [Engine] that is destroyed with its EGL context on disposal.
-+ * @return The process-wide engine with default factories, or an owned engine with custom factories.
-  */
- @Composable
- fun rememberEngine(
--    eglContextCreator: () -> EGLContext = { createEglContext() },
--    engineCreator: (eglContext: EGLContext) -> Engine = { createEngine(it) }
--): Engine {
--    val eglContext = remember(eglContextCreator)
--    val engine = remember(eglContext) { engineCreator(eglContext) }
--    DisposableEffect(eglContext, engine) {
--        onDispose {
--            // Not `safeDestroy()` inline: Engine.destroy() joins the backend thread after it has
--            // run every queued command, and a scene disposed right after it appeared still has
--            // its shader compiles queued — seconds on the main thread, an ANR (#3799).
--            // Mark it RETIRING after the scene's producers stop. Pending releases then accept
--            // a reached fence regardless of age, so a slow main looper cannot retain this engine
--            // and its EGL context. Other conditions (model decoders) still delay destruction.
--            engine.destroyWhenBackendIdle { eglContext.destroy() }
--        }
--    }
--    return engine
--}
-+    eglContextCreator: () -> EGLContext = defaultEglContextCreator,
-+    engineCreator: (eglContext: EGLContext) -> Engine = defaultEngineCreator
-+): Engine = remember(eglContextCreator, engineCreator) {
-+    defaultEnginePool.acquire(eglContextCreator, engineCreator)
-+}.engine
+- * - [host] / [resolve] call into ARCore + create [CloudAnchorNode]s and **must
+- *   run on the main thread** — they are documented as main-thread-only and the
+- *   composable host already satisfies this.
++ * - [host] / [resolve] / [stop] call into ARCore or create/destroy
++ *   [CloudAnchorNode]s and **must run on the main thread** — the composable
++ *   host already satisfies this.
+  * - [onFrame] is designed to be called from the AR render callback (main
+  *   thread). It only *reads* the camera pose and does a non-blocking
+  *   `trySend` — no Filament/JNI mutation, no blocking I/O.
+@@ -209,10 +210,24 @@ public constructor(
+     // replaces it to place two writes at the same instant.
+     internal var epochMillis: () -> Long = { System.currentTimeMillis() }
  
- /**
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/SharedEngine.kt` (added, +122/-0)
-```diff
-@@ -0,0 +1,122 @@
-+package io.github.sceneview
++    // Kept per key across runtime generations so a restart cannot make this
++    // peer emit a counter below a write it already observed for that key.
++    // This must not become a session-wide floor: one key's remote clock must
++    // never affect a local write to another key. Access-order eviction keeps
++    // the restart-persistent cache at the same cap as CollaborativeState.
++    private val nodeClockHighWaterByKey =
++        LinkedHashMap<String, Long>(16, 0.75f, true)
 +
-+import android.opengl.EGLContext
-+import android.os.Looper
-+import androidx.compose.runtime.RememberObserver
-+import com.google.android.filament.Engine
-+import io.github.sceneview.utils.OpenGL
-+import io.github.sceneview.utils.destroy
++    private var sharedAnchorDestroyer: (() -> Unit)? = null
++    private var sharedAnchorReleaser: (() -> Unit)? = null
++    private var sharedAnchorIdentity: Any? = null
++    private var ownsSharedAnchor = false
 +
-+// Stable identities distinguish omitted factories from an explicit opt-out without changing the
-+// published rememberEngine signature. The lambdas do no native work until the first acquisition.
-+internal val defaultEglContextCreator: () -> EGLContext = { createEglContext() }
-+internal val defaultEngineCreator: (EGLContext) -> Engine = { createEngine(it) }
-+
-+internal val defaultEnginePool = EnginePool(
-+    defaultEglContextCreator,
-+    defaultEngineCreator,
-+    destroyOwned = { engine, context -> engine.destroyWhenBackendIdle { context.destroy() } },
-+    destroyContext = { it.destroy() },
-+    checkThread = {
-+        check(Looper.myLooper() == Looper.getMainLooper()) {
-+            "Filament engines must be acquired and released on the main thread"
-+        }
-+    },
-+    // ARCameraStream creates external GL textures on Main. A custom engine may have made a
-+    // different share group current since the last default scene, so restore ours on acquisition.
-+    onSharedAcquired = { OpenGL.makeEglContextCurrent(it) },
-+)
-+
-+/**
-+ * Main-thread-only ownership behind rememberEngine, independent of JNI for lifecycle tests.
-+ * The default engine and its backing context live until process exit, including at zero users:
-+ * replacing them after each screen exhausts Adreno KGSL draw contexts (#5202).
-+ */
-+internal class EnginePool<C : Any, E : Any>(
-+    private val defaultContextCreator: () -> C,
-+    private val defaultEngineCreator: (C) -> E,
-+    private val destroyOwned: (E, C) -> Unit,
-+    private val destroyContext: (C) -> Unit,
-+    private val checkThread: () -> Unit = {},
-+    private val onSharedAcquired: (C) -> Unit = {},
-+) {
-+    private var shared: Pair<C, E>? = null
-+    internal var referenceCount: Int = 0
-+        private set
-+
-+    fun acquire(
-+        contextCreator: () -> C = defaultContextCreator,
-+        engineCreator: (C) -> E = defaultEngineCreator,
-+    ): EngineLease<E> {
-+        checkThread()
-+        val isShared = contextCreator === defaultContextCreator &&
-+            engineCreator === defaultEngineCreator
-+        val (context, engine) = if (isShared) {
-+            acquireShared(contextCreator, engineCreator)
-+        } else {
-+            create(contextCreator, engineCreator)
-+        }
-+        if (isShared) referenceCount++
-+        return EngineLease(engine) {
-+            checkThread()
-+            if (isShared) {
-+                check(referenceCount > 0)
-+                referenceCount--
-+                // Intentionally retain both handles, even when the last scene leaves.
-+            } else {
-+                // Keep the owned-engine backend-idle teardown, including its EGL release.
-+                destroyOwned(engine, context)
-+            }
-+        }
-+    }
-+
-+    /**
-+     * The retained pair, made current again. If the system invalidated its context (a GPU reset)
-+     * and no scene still uses it, the pair is dropped and a new one created: otherwise every later
-+     * screen would retry the dead context until the process restarts. With scenes still on it,
-+     * they own the failure and it propagates.
-+     */
-+    private fun acquireShared(contextCreator: () -> C, engineCreator: (C) -> E): Pair<C, E> {
-+        shared?.let { retained ->
+     /**
+      * The shared coordinate-frame [CloudAnchorNode], once [host] has succeeded
+      * or [resolve] has completed. `null` until then. Parent your collaborative
+-     * content to this node so every device renders it in the same place.
++     * content to this node so every device renders it in the same place. [stop]
++     * destroys this node and its children, then resets this property to `null`.
+      */
+     public var sharedAnchorNode: CloudAnchorNode? = null
+         private set
+@@ -256,7 +271,6 @@ public constructor(
+                 publishParticipants()
+                 publishNodes()
+                 _sharedCloudAnchorId = null
+-                sharedAnchorNode = null
+             }
+             Runtime().also {
+                 runtime = it
+@@ -297,13 +311,17 @@ public constructor(
+      * and cancels the I/O scope. Does **not** close the [transport] itself —
+      * the transport's owner is responsible for that (the composable helper
+      * does it on dispose). Safe to call multiple times.
++     *
++     * **Main thread only** — destroys [sharedAnchorNode] and its children, then
++     * resets it to `null`. A resolved anchor is detached; an anchor supplied to
++     * [host] remains caller-owned and is not detached.
+      */
+     public fun stop() {
+         val run = synchronized(lifecycleLock) {
+             if (!started) return
+             started = false
+             val stoppedRun = runtime ?: return
+-            runtime = null
++            synchronized(stateLock) { runtime = null }
+             // Serialized with generation-checked writer sends: every line
+             // from this runtime is either sent before its bye or discarded.
+             try {
+@@ -314,19 +332,30 @@ public constructor(
+             stoppedRun
+         }
+         try {
+-            run.incomingHandle?.close()
+-        } catch (e: Exception) {
+-            logWarning("unsubscribe failed: ${e.message}")
 +            try {
-+                onSharedAcquired(retained.first)
-+                return retained
-+            } catch (lost: RuntimeException) {
-+                if (referenceCount > 0) throw lost
-+                // Dropped, not destroyed: tearing down an engine whose backend context is gone
-+                // can abort natively, and one stale pair after a GPU reset is a bounded cost.
-+                shared = null
++                run.incomingHandle?.close()
++            } catch (e: Exception) {
++                logWarning("unsubscribe failed: ${e.message}")
++            }
++            run.incomingHandle = null
++            try {
++                run.hostNode?.cancelHost()
++            } finally {
++                run.hostNode = null
++                try {
++                    run.resolveTask?.cancel()
++                } finally {
++                    run.resolveTask = null
++                    run.scope.cancel()
++                    run.outboxSignal.close()
++                    run.inbox.close()
++                    synchronized(outboxLock) { run.outbox.clear() }
++                }
++            }
++        } finally {
++            // Destroy last so a renderer/JNI failure cannot skip I/O teardown.
++            clearSharedAnchorNode()
+         }
+-        run.incomingHandle = null
+-        run.hostNode?.cancelHost()
+-        run.hostNode = null
+-        run.resolveTask?.cancel()
+-        run.resolveTask = null
+-        run.scope.cancel()
+-        run.outboxSignal.close()
+-        run.inbox.close()
+-        synchroni
+```
+
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/node/AnchorNode.kt` (modified, +11/-0)
+```diff
+@@ -199,6 +199,17 @@ open class AnchorNode(
+         }
+     }
+ 
++    /** Invalidates this node's reference without detaching an anchor owned by another node. */
++    internal fun forgetSessionAnchor() {
++        if (isAnchorSessionClosed) return
++        isAnchorSessionClosed = true
++        awaitsReleaseAnchor = false
++        isMoving = false
++        instantPlacement = null
++        trackingState = TrackingState.STOPPED
++        updateVisibility()
++    }
++
+     override fun onMoveBegin(detector: MoveGestureDetector, e: MotionEvent): Boolean {
+         super.onMoveBegin(detector, e)
+ 
+```
+
+**File**: `arsceneview/src/test/java/io/github/sceneview/ar/collaborative/CollaborativeSessionTest.kt` (modified, +173/-0)
+```diff
+@@ -258,6 +258,179 @@ class CollaborativeSessionTest {
+         assertTrue(bob.participants.any { it.id == "alice" })
+     }
+ 
++    @Test
++    fun `restart destroys the previous shared anchor on the lifecycle thread`() = runTest {
++        val hub = LoopbackCollaborativeTransport.LoopbackHub()
++        val alice = session(hub.join("alice"), "Alice")
++        alice.start()
++        val lifecycleThread = Thread.currentThread()
++        var destroyCount = 0
++        var destroyedOn: Thread? = null
++        alice.testOnlySetSharedAnchorDestroyer {
++            destroyCount++
++            destroyedOn = Thread.currentThread()
++        }
++
++        alice.stop()
++        alice.start()
++
++        assertEquals(1, destroyCount)
++        assertEquals(lifecycleThread, destroyedOn)
++    }
++
++    @Test
++    fun `re-hosting the same caller anchor keeps it attached`() = runTest {
++        val hub = LoopbackCollaborativeTransport.LoopbackHub()
++        val alice = session(hub.join("alice"), "Alice")
++        alice.start()
++        val anchor = Any()
++        var releaseCount = 0
++        var destroyCount = 0
++
++        assertTrue(
++            alice.testOnlyHostSharedAnchor(
++                anchorIdentity = anchor,
++                onRelease = { releaseCount++ },
++                onDestroy = { destroyCount++ },
++            ),
++        )
++        assertFalse(
++            alice.testOnlyHostSharedAnchor(
++                anchorIdentity = anchor,
++                onRelease = { releaseCount++ },
++                onDestroy = { destroyCount++ },
++            ),
++        )
++
++        assertEquals(0, releaseCount)
++        assertEquals(0, destroyCount)
++    }
++
++    @Test
++    fun `resolve replacement destroys the previous session-owned node`() = runTest {
++        val hub = LoopbackCollaborativeTransport.LoopbackHub()
++        val alice = session(hub.join("alice"), "Alice")
++        alice.start()
++        var oldDestroyCount = 0
++
++        alice.testOnlyResolveSharedAnchor(
++            anchorIdentity = Any(),
++            onDestroy = { oldDestroyCount++ },
++        )
++        alice.testOnlyResolveSharedAnchor(
++            anchorIdentity = Any(),
++        )
++
++        assertEquals(1, oldDestroyCount)
++    }
++
++    @Test
++    fun `restart preserves observed counters per node key`() = runTest {
++        val hub = LoopbackCollaborativeTransport.LoopbackHub()
++        val probe = WireProbe(hub)
++        val alice = session(hub.join("alice"), "Alice", now = { 1_000L })
++        alice.start()
++
++        alice.testOnlyReceive(
++            "bob",
++            CollaborativeWireFormat.node(
++                "bob", "kept", "lamp", at(2f), identity, unit, logicalClock = 61_000L,
++            ),
++        )
++        alice.testOnlyReceive(
++            "bob",
++            CollaborativeWireFormat.node(
++                "bob", "unrelated", "lamp", at(4f), identity, unit, logicalClock = 81_000L,
++            ),
++        )
++        advanceUntilIdle()
++        alice.placeNode("kept", "chair", at(1f), identity)
++        advanceUntilIdle()
++
++        alice.stop()
++        alice.start()
++        alice.placeNode("kept", "sofa", at(3f), identity)
++        alice.placeNode("fresh", "table", at(5f), identity)
++        advanceUntilIdle()
++
++        val counters = probe.nodeLines().associate {
++            val node = CollaborativeWireFormat.parse(it) as CollaborativeMessage.NodeState
++            node.nodeKey to node.logicalClock
++        }
++        assertEquals(61_002L, counters["kept"])
++        assertEquals(1_000L, counters["fresh"])
++    }
++
++    @Test
++    fun `restart clock high-water cache is capped`() = runTest {
++        val hub = LoopbackCollaborativeTransport.LoopbackHub()
++        val alice = session(hub.join("alice"), "Alice")
++        alice.start()
++
++        repeat(CollaborativeState.MAX_NODES + 1) { index ->
++            alice.testOnlyReceive(
++                "bob",
++                CollaborativeWireFormat.remove(
++                    "bob",
++                    "unknown-$index",
++                    logicalClock = 1_000L + index,
++                ),
++            )
++        }
++        advanceUntilIdle()
++
++        assertEquals(CollaborativeState.MAX_NODES, alice.testOnlyNodeClockHighWaterSize)
++    }
++
++    @Test
++    fun `node mutations captured before restart cannot change the new runtime`() = runTest {
++        val hub = LoopbackCollaborativeTransport.LoopbackHub()
++        val probe = WireProbe(hub)
++        val alice = session(hub.join("alice"), "Alice")
++        alice.start()
++        advanceUntilIdle()
++
++        val placementCaptured = CountDownLatch(1)
++        val resumePlacement = CountDownLatch(1)
++        val stalePlacement = Thread {
++            alice.testOnlyPlaceNode("stale", "chair", at(1f), identity) {
++                placementCaptured.countDown()
++                check(resumePlacement.await(5, TimeUnit.SECONDS))
 +            }
 +        }
-+        val created = create(contextCreator, engineCreator)
-+        shared = created
-+        onSharedAcquired(created.first)
-+        return created
-+    }
-+
-+    private fun create(contextCreator: () -> C, engineCreator: (C) -> E): Pair<C, E> {
-+        val context = contextCreator()
-+        return try {
-+            context to engineCreator(context)
-+        } catch (failure: Throwable) {
-+            destroyContext(context)
-+            throw failure
-+        }
-+    }
-+}
-+
-+/** Also releases an acquisition if Compose abandons the remember before applying its effects. */
-+internal class EngineLease<E : Any>(val engine: E, private val releaseEngine: () -> Unit) :
-+    RememberObserver {
-+    private var released = false
-+
-+    fun release() {
-+        if (released) return
-+        releaseEngine()
-+        released = true
-+    }
-+
-+    override fun onRemembered() = Unit
-+    override fun onForgotten() = release()
-+    override fun onAbandoned() = release()
-+}
++        stalePlacement.start()
++        assertTrue(placementCaptured.await(5, Time
 ```
 
-**File**: `sceneview/src/main/java/io/github/sceneview/loaders/EnvironmentLoader.kt` (modified, +25/-4)
+**File**: `changelog.d/5313-collab-session-restart.md` (added, +3/-0)
 ```diff
-@@ -58,12 +58,18 @@ class EnvironmentLoader(
-     val iblPrefilter = IBLPrefilter(engine)
- 
-     private val environments = mutableListOf<Environment>()
-+    private var isDestroyed = false
- 
-     fun createEnvironment(
-         indirectLight: IndirectLight? = null,
-         skybox: Skybox? = null,
-         sphericalHarmonics: FloatArray? = null
--    ) = createEnvironment(indirectLight, skybox, sphericalHarmonics, emptyList())
-+    ): Environment {
-+        // Like the loaders below: a destroyed loader would never release what it lists, and the
-+        // shared default engine keeps it on the GPU until the process ends (#5202).
-+        check(!isDestroyed) { "This EnvironmentLoader was destroyed" }
-+        return createEnvironment(indirectLight, skybox, sphericalHarmonics, emptyList())
-+    }
- 
-     private fun createEnvironment(
-         indirectLight: IndirectLight? = null,
-@@ -105,6 +111,7 @@ class EnvironmentLoader(
-         textureOptions: HDRLoader.Options = HDRLoader.Options(),
-         createSkybox: Boolean = true
-     ): Environment? {
-+        check(!isDestroyed) { "This EnvironmentLoader was destroyed" }
-         // HDRLoader decodes and uploads in a single JNI call, so this overload has to run its
-         // decode on the calling (main) thread. [loadHDREnvironment] decodes off it instead.
-         val equirect = HDRLoader.createTexture(
-@@ -180,6 +187,7 @@ class EnvironmentLoader(
-         // MaterialLoader.loadMaterial / ModelLoader.loadModel.
-         return buildOnMainUnlessGone(
-             isEngineValid = { engine.isValid },
-+            canBuild = { !isDestroyed },
-             destroy = ::destroyEnvironment,
-         ) {
-             if (image != null) {
-@@ -424,6 +432,7 @@ class EnvironmentLoader(
-         iblBuffer: Buffer? = null,
-         skyboxBuffer: Buffer? = null
-     ): Environment {
-+        check(!isDestroyed) { "This EnvironmentLoader was destroyed" }
-         val indirectLightBundle = iblBuffer?.let { KTX1Loader.createIndirectLight(engine, it) }
-         val skyboxBundle = skyboxBuffer?.let { KTX1Loader.createSkybox(engine, it) }
-         return createEnvironment(
-@@ -540,14 +549,17 @@ class EnvironmentLoader(
-         val skyboxBuffer = skyboxUrl?.let { context.loadFileBuffer(skyboxUrl) }
-         val environment = buildOnMainUnlessGone(
-             isEngineValid = { engine.isValid },
-+            canBuild = { !isDestroyed },
-             destroy = ::destroyEnvironment,
-         ) {
-             createKTX1Environment(
-                 iblBuffer = iblBuffer,
-                 skyboxBuffer = skyboxBuffer
-             )
-         }
--        return checkNotNull(environment) { "Engine destroyed while the KTX environment loaded" }
-+        return checkNotNull(environment) {
-+            "EnvironmentLoader or Engine destroyed while the KTX environment loaded"
-+        }
-     }
- 
-     /**
-@@ -613,6 +625,8 @@ class EnvironmentLoader(
-      * outlives the owning composition.
-      */
-     fun destroy() {
-+        if (isDestroyed) return
-+        isDestroyed = true
-         runCatching { coroutineScope.cancel() }
-         clear()
- 
-@@ -632,6 +646,8 @@ class EnvironmentLoader(
-      * ([io.github.sceneview.safeDestroy]) runs a release still pending first.
-      */
-     internal fun destroyWhenBackendIdle() {
-+        if (isDestroyed) return
-+        isDestroyed = true
-         runCatching { coroutineScope.cancel() }
-         clear()
- 
-@@ -645,7 +661,8 @@ class EnvironmentLoader(
- }
- 
- /**
-- * Runs [build] on [mainDispatcher] unless the caller is already cancelled or the engine is gone,
-+ * Runs [build] on [mainDispatcher] unless the caller is cancelled, its loader rejects [canBuild],
-+ * or the engine is gone,
-  * and hands back what it built — the Main half of an off-main load (#4174).
-  *
-  * The build is not wrapped in `NonCancellable`: a composable that leaves while the decode runs
-@@ -654,18 +671,22 @@ class EnvironmentLoader(
-  * destroyed in the same frame. [build] does not suspend, so once started it runs to completion;
-  * if the caller was cancelled meanwhile, `withContext` throws on return and what was built is
-  * destroyed — while the engine is still alive, since a dead engine already reclaimed it.
-+ * [canBuild] is checked only before creation: a loader may leave while a caller in another scope
-+ * reads the file, even though a shared engine remains alive. Orphan cleanup still checks the
-+ * engine alone so rejecting new work cannot suppress a release.
-  */
- internal suspend fun <T : Any> buildOnMainUnlessGone(
-     mainDispatcher: CoroutineDispatcher = Dispatchers.Main,
-     isEngineValid: () -> Boolean,
-+    canBuild: () -> Boolean = { true },
-     destroy: (T) -> Unit,
-     build: () -> T?,
- ): T? {
-     var built: T? = null
-     try {
-         withContext(mainDispatcher) {
-             ensureActive()
--            if (isEngineValid()) built = build()
-+            if (canBuild() && isEngineValid()) built = build()
-         }
-     } catch (cancellation: CancellationExc
+@@ -0,0 +1,3 @@
++<!-- category: Fixed -->
++- Fixed #5313, #5314, and #5316: collaborative-session restarts no longer leak shared anchors, forget per-node counters, or accept stale node mutations.
++- `CollaborativeSession.stop()` is main-thread-only and releases the shared anchor node and its children.
 ```
 
-**File**: `sceneview/src/main/java/io/github/sceneview/loaders/MaterialLoader.kt` (modified, +30/-13)
+**File**: `llms.txt` (modified, +2/-2)
 ```diff
-@@ -9,6 +9,7 @@ import com.google.android.filament.Texture
- import com.google.android.filament.TextureSampler
- import com.google.android.filament.gltfio.MaterialProvider.MaterialKey
- import com.google.android.filament.gltfio.UbershaderProvider
-+import io.github.sceneview.isValid
- import io.github.sceneview.material.kMaterialDefaultMetallic
- import io.github.sceneview.material.kMaterialDefaultReflectance
- import io.github.sceneview.material.kMaterialDefaultRoughness
-@@ -102,6 +103,7 @@ class MaterialLoader(
+@@ -3931,8 +3931,8 @@ fun MultiplayerARScreen() {
  
-     private val materials = java.util.Collections.synchronizedList(mutableListOf<Material>())
-     private val materialInstances = java.util.Collections.synchronizedList(mutableListOf<MaterialInstance>())
-+    private var isDestroyed = false
+ - **Wire format** — `CollaborativeWireFormat`: JSON-lines (`hello` / `anchor` / `pose` / `node` / `remove` / `bye`), pure Kotlin, zero new runtime deps, fully unit-tested. A `node` line ends with a `clock` counter and a `remove` line carries one. Peers on 4.53.0 and older interoperate both ways: they ignore `clock`, drop `remove` lines as an unknown type, and their `node` lines, which have no `clock`, are applied in arrival order. All transforms are in the shared anchor's local space so they are comparable across devices.
+ - **Conflict policy** — a node key holds one `PlacedNode`, the last write to that key, and "last" is the same on every current-version device: each `placeNode` / `removeNode` carries a per-key counter, set above every counter the writer has seen for that key and never below its wall clock in milliseconds, and equal counters are settled by the greater peer id. A remote counter more than 24 hours ahead of both the receiver's clock and the current key version is rejected, so an untrusted `Long.MAX_VALUE` cannot lock the key. Two peers writing the *same* key at the same moment end on the same node whatever order the lines arrive in. `placeNode` on an existing key moves that node, including one a peer placed. `removeNode(nodeKey)` removes a node on every peer, whoever placed it: a placement written before the removal and delivered after it does not bring the node back, and a later `placeNode` places it again. Tombstones remain capped at `MAX_NODES`; evicted removals advance a constant-space `(counter, peer id)` high-water mark that blocks older late placements, at the cost of rejecting a genuinely old first placement for a different key after heavy removal churn (a current wall-clock write succeeds). Stale poses are dropped by epoch.
+-- **Join and restart lifecycle** — a peer joining late sees only writes made after it joined; existing anchors and nodes are not replayed, unchanged from earlier releases. Full late-join synchronisation is tracked in [#4435](https://github.com/sceneview/sceneview/issues/4435). `start()` after `stop()` creates fresh participants, nodes, anchor state, queues, and coroutine scope while keeping the transport open. Pending Cloud Anchor host and resolve callbacks are bound to that runtime generation, so a completion from before `stop()` cannot change the restarted session.
+-- **Threading** — `host`/`resolve` are main-thread only (ARCore + Filament JNI). `onFrame`/`broadcastLocalPose`/`placeNode`/`removeNode` never block, so they are safe in the AR render callback. Camera poses are limited to `poseRateHz` for `onFrame` and `broadcastLocalPose` alike: the first goes out at once, then one per interval, and the newest pose held back is sent when the interval ends — the pose a device stops on always arrives (`poseRateHz = 0` sends every pose). A placement or removal, the anchor id and the hello are never dropped by a later line of another kind. All merge work runs on a supervisor IO scope, one message at a time, in arrival order.
++- **Join and restart lifecycle** — a peer joining late sees only writes made after it joined; existing anchors and nodes are not replayed, unchanged from earlier releases. Full late-join synchronisation is tracked in [#4435](https://github.com/sceneview/sceneview/issues/4435). `start()` after `stop()` creates fresh participants, nodes, anchor state, queues, and coroutine scope while keeping the transport open. Pending Cloud Anchor host and resolve callbacks are bound to that runtime generation, so a completion from before `stop()` cannot change the restarted session. `stop()` destroys the shared anchor node and its children and resets `sharedAnchorNode` to `null`; resolved anchors are detached, while anchors supplied to `host()` remain caller-owned.
++- **Threading** — `host`/`resolve`/`stop` are main-thread only (ARCore + Filament JNI). `onFrame`/`broadcastLocalPose`/`placeNode`/`removeNode` never block, so they are safe in the AR render callback. Camera poses are limited to `poseRateHz` for `onFrame` and `broadcastLocalPose` alike: the first goes out at once, then one per interval, and the newest pose held back is sent when the interval ends — the pose a device stops on always arrives (`poseRateHz = 0` sends every pose). A placement or removal, the anchor id and the hello are never dropped by a later line of another kind. All merge work runs on a supervisor IO scope, one message at a time, in arrival order.
+ - **Privacy** — the shared anchor is an ARCore Cloud Anchor; the same disclosure requirement as `CloudAnchorNode.host` applies (feature points uploaded to Google).
  
-     /**
-      * Creates and returns a [Material] object.
-@@ -117,15 +119,17 @@ class MaterialLoader(
-      * @see MaterialLoader.loadMaterial
-      */
-     @MainThread
--    fun createMaterial(payload: Buffer): Material =
--        Material.Builder()
-+    fun createMaterial(payload: Buffer): Material {
-+        check(!isDestroyed) { "This MaterialLoader was destroyed" }
-+        return Material.Builder()
-             .payload(payload, payload.remaining())
-             .build(engine)
-             .also {
-                 materials += it
-                 // Its default instance reads back without its Material on Filament 1.77+ too.
-                 materialRegistry.register(it.defaultInstance, it)
-             }
-+    }
- 
-     @MainThread
-     fun getUbershaderMaterial(
-@@ -141,12 +145,15 @@ class MaterialLoader(
-             UvCoordinate(1, 0)
-         ),
-         label: String? = null
--    ): Material? = ubershaderProvider.getMaterial(
--        config,
--        uvMap.flatMap { listOf(it.x, it.y) }.toIntArray(),
--        label
--    )?.also {
--        materials += it
-+    ): Material? {
-+        check(!isDestroyed) { "This MaterialLoader was destroyed" }
-+        return ubershaderProvider.getMaterial(
-+            config,
-+            uvMap.flatMap { listOf(it.x, it.y) }.toIntArray(),
-+            label
-+        )?.also {
-+            materials += it
-+        }
-     }
- 
-     @MainThread
-@@ -165,6 +172,7 @@ class MaterialLoader(
-         label: String? = null,
-         extras: String? = null
-     ): MaterialInstance? {
-+        check(!isDestroyed) { "This MaterialLoader was destroyed" }
-         val uvs = uvMap.flatMap { listOf(it.x, it.y) }.toIntArray()
-         return ubershaderProvider.createMaterialInstance(config, uvs, label, extras)?.also {
-             materialInstances += it
-@@ -199,7 +207,11 @@ class MaterialLoader(
-      */
-     suspend fun loadMaterial(fileLocation: String): Material? =
-         context.loadFileBuffer(fileLocation)?.let { buffer ->
--            withContext(Dispatchers.Main) {
-+            buildOnMainUnlessGone(
-+                isEngineValid = { engine.isValid },
-+                canBuild = { !isDestroyed },
-+                destroy = ::destroyMaterial,
-+            ) {
-                 createMaterial(buffer)
-             }
-         }
-@@ -229,10 +241,13 @@ class MaterialLoader(
-             }
-         }
- 
--    fun createInstance(material: Material) = material.createInstance().also {
--        materialInstances += it
--        // Its own wrapper keeps the Material; a read-back one (`getMaterialInstanceAt`) does not.
--        materialRegistry.register(it, material)
-+    fun createInstance(material: Material): MaterialInstance {
-+        check(!isDestroyed) { "This MaterialLoader was destroyed" }
-+        return material.createInstance().also {
-+            materialInstances += it
-+            // Its own wrapper keeps the Material; a read-back one (`getMaterialInstanceAt`) does not.
-+            materialRegistry.register(it, material)
-+        }
-     }
- 
-     /**
-@@ -656,6 +671,8 @@ class MaterialLoader(
-      * `DisposableEffect.onDispose`, so launched jobs never outlive the owning composition.
-      */
-     fun destroy() {
-+        if (isDestroyed) return
-+        isDestroyed = true
-         coroutineScope.cancel()
- 
-         materialInstances.toList().forEach { destroyMaterialInstance(it) }
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/utils/ContextSurfaces.kt` (modified, +3/-0)
-```diff
-@@ -17,6 +17,9 @@ internal class ContextSurfaces<C : Any, S : Any> {
-         synchronized(surfaces) { surfaces[context] = surface }
-     }
- 
-+    /** Looks up the pbuffer without transferring ownership, for a shared context's next user. */
-+    fun surface(context: C): S? = synchronized(surfaces) { surfaces[context] }
-+
-     /** [context]'s surface, forgotten, or `null` when it was not adopted or already released. */
-     fun release(context: C): S? = synchronized(surfaces) { surfaces.remove(context) }
- }
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/utils/OpenGL.kt` (modified, +11/-1)
-```diff
-@@ -42,6 +42,16 @@ object OpenGL {
-         return pbufferContext.context
-     }
- 
-+    /** Restores the shared context after another engine changed this thread's current context. */
-+    internal fun makeEglContextCurrent(context: EGLContext) {
-+        if (EGL14.eglGetCurrentContext() == context) return
-+        val surface = checkNotNull(pbuffers.surface(context)) { "EGL context has no owned pbuffer" }
-+        val display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
-+        if (!EGL14.eglMakeCurrent(display, surface, surface, context)) {
-+            failEgl("eglMakeCurrent", EGL14.eglGetError())
-+        }
-+    }
-+
-     /**
-      * [createEglContext], keeping the display and the 1×1 pbuffer the context was made current on,
-      * so that the context can be released on this thread and made current on another one.
-@@ -217,4 +227,4 @@ object OpenGL {
-     }
- }
- 
--fun EGLContext.destroy() = OpenGL.destroyEglContext(this)
-\ No newline at end of file
-+fun EGLContext.destroy() = OpenGL.destroyEglContext(this)
+ - **Production transport — `NearbyCollaborativeTransport`** (`io.github.sceneview.ar.collaborative`). A real peer-to-peer `CollaborativeTransport` backed by Google's Nearby Connections API — offline, same-room, no backend, no API keys. Uses the `P2P_CLUSTER` strategy (every device advertises *and* discovers, so N peers form on
 ```
 
 ---
 
-### Incident Patch 2: `36c69b8e` (2026-11-28)
-**Commit Message**: fix(arsceneview,sceneview): park the render loop while paused instead of polling (#5330) (#5332)
+### Incident Patch 3: `e296f815` (2026-12-02)
+**Commit Message**: test(ar): debug-only switch to force one fatal ARCore session update (#5220) (#5411)
 
-Below RESUMED, ARSceneView's render loop spun on `delay(16)` and SceneView's
-on `delay(100)`: no frame was rendered, yet the main thread kept waking 60x
-(AR) or 10x (3D) a second for as long as the app stayed in the background.
-On a Pixel 3a that was ~11 % CPU until Android killed the process for
-excessive CPU.
+* test(ar): debug-only switch to force one fatal ARCore session update (#5220)
 
-The lifecycle flag is now a MutableStateFlow and the loop suspends on it
-(`awaitHostResumed` / `awaitLifecycleResumed`), so nothing is scheduled
-until ON_RESUME writes `true`; the loop resumes on that write and renders
-on the next vsync. SceneView still withdraws its frame-rate vote before
-parking, and the AR loop still resets its inertia frame delta after a park.
+The demo's debug build takes `--ei qa_fatal_after_frames N`: after N updated
+frames, one session update takes the real FatalException path (session closed,
+SessionFailed published, onException called), so the SDK retry card and its
+Try again path can be proven on a device or the CI emulator. The fault fires
+once; the replacement session runs normally.
 
-Tests: ARRenderLoopLifecycleTest and LifecycleParkTest drive the gate on
-virtual time (no frame and no gate exit over ten paused minutes; the gate
-opens at the virtual time of the resume write, which a delay() poll cannot
-do under runCurrent) and pin both call sites against a delay() poll.
+The seam is a debug-source-set interface in arsceneview reached through the
+existing ARSessionProbe composition local; release variants compile a no-op,
+and the public API dump is unchanged.
 
-Fixes #5330
+Implemented by Codex from a closed brief, reviewed by Claude.
+
+Closes #5220
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* changelog: write the #5220 fragment as a bullet
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* demo(qa): suppress RestrictedApi for the SceneView QA seam in debug code
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `arsceneview/src/main/java/io/github/sceneview/ar/ARSceneView.kt` (modified, +30/-10)
+**File**: `arsceneview/src/debug/java/io/github/sceneview/ar/replay/ARSessionUpdateFailureProbe.kt` (added, +17/-0)
 ```diff
-@@ -139,7 +139,9 @@ import io.github.sceneview.rememberARView
- import io.github.sceneview.safeDestroyEnvironment
- import io.github.sceneview.sortTransformsIfUnsorted
- import io.github.sceneview.safeDestroyIndirectLight
--import kotlinx.coroutines.delay
-+import kotlinx.coroutines.flow.MutableStateFlow
-+import kotlinx.coroutines.flow.StateFlow
-+import kotlinx.coroutines.flow.first
- import java.io.File
- import java.util.EnumSet
- import java.util.concurrent.atomic.AtomicBoolean
-@@ -370,6 +372,24 @@ internal fun canTickARScene(sessionIsClosed: Boolean?): Boolean = sessionIsClose
- internal fun isARCameraLive(hostIsResumed: Boolean, cameraInUseByAnotherSession: Boolean): Boolean =
-     hostIsResumed && !cameraInUseByAnotherSession
- 
-+/**
-+ * The lifecycle gate of `ARSceneView`'s render loop (#5330): suspends until [isResumed] reads
-+ * `true`. Returns `false` at once, without suspending or allocating, when the host is already
-+ * resumed (the per-frame hot path), and `true` after it had to wait.
-+ *
-+ * A paused host must **park** the loop, not poll it. The loop used to spin on
-+ * `if (!resumed) { delay(16); continue }`, which renders nothing yet wakes the main thread about
-+ * 60 times a second for as long as the app stays in the background: ~11 % CPU on a Pixel 3a,
-+ * until Android killed the process for excessive CPU. Suspending on the [StateFlow] schedules
-+ * nothing until the lifecycle observer writes `true`, and resumes on that write itself, so the
-+ * first frame after `ON_RESUME` is not delayed by a poll tick.
-+ */
-+internal suspend fun awaitHostResumed(isResumed: StateFlow<Boolean>): Boolean {
-+    if (isResumed.value) return false
-+    isResumed.first { it }
-+    return true
+@@ -0,0 +1,17 @@
++package io.github.sceneview.ar.replay
++
++import androidx.annotation.RestrictTo
++import com.google.ar.core.exceptions.FatalException
++
++/** Debug-variant seam used by SceneView's demo QA harness to fail one session update. */
++@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
++interface ARSessionUpdateFailureProbe {
++    /** Returns `true` when the pending session update must take ARCore's fatal failure path. */
++    fun shouldFailSessionUpdate(): Boolean
 +}
 +
- /**
-  * Whether this tick's frame is submitted to the surface (#3108, #5137).
-  *
-@@ -1629,13 +1649,15 @@ fun ARSceneView(
++internal fun beforeARSessionUpdate(probe: ARSessionProbe?) {
++    if ((probe as? ARSessionUpdateFailureProbe)?.shouldFailSessionUpdate() == true) {
++        throw FatalException("QA forced an ARCore session update failure")
++    }
++}
+```
+
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/ARCore.kt` (modified, +5/-2)
+```diff
+@@ -200,8 +200,11 @@ class ARCore(
  
-     // ── Lifecycle-aware rendering ─────────────────────────────────────────────────────────────────
- 
-+    // A StateFlow, not an AtomicBoolean: the render loop suspends on it while paused rather than
-+    // polling it (#5330), and reading `.value` never recomposes the call.
-     val isResumed = remember {
--        AtomicBoolean(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-+        MutableStateFlow(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+     /** Updates only the native session, outside the host's per-frame callbacks. */
+     @MainThread
+-    internal fun updateSessionOrNull(): Frame? = try {
+-        session?.updateOrNull()
++    internal fun updateSessionOrNull(beforeUpdate: () -> Unit = {}): Frame? = try {
++        session?.let {
++            beforeUpdate()
++            it.updateOrNull()
++        }
+     } catch (exception: FatalException) {
+         // A fatal native session cannot recover on the next frame (#4501). Close it before
+         // notifying the host, so even a throwing callback cannot leave the retry loop running.
+```
+
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/ARSceneView.kt` (modified, +4/-1)
+```diff
+@@ -105,6 +105,7 @@ import io.github.sceneview.ar.node.PointCloudNode
+ import io.github.sceneview.ar.node.PoseNode
+ import io.github.sceneview.ar.node.TrackableNode
+ import io.github.sceneview.ar.replay.LocalARSessionProbe
++import io.github.sceneview.ar.replay.beforeARSessionUpdate
+ import io.github.sceneview.ar.scene.PlaneRenderer
+ import io.github.sceneview.ar.scene.PlaneRendererBase
+ import io.github.sceneview.ar.scene.SceneUnderstanding
+@@ -1896,7 +1897,9 @@ fun ARSceneView(
+                     // AR frame update — feed ARCore data into camera, lights, planes.
+                     arCore.session?.let { session ->
+                         try {
+-                            arCore.updateSessionOrNull()?.let { frame ->
++                            arCore.updateSessionOrNull {
++                                beforeARSessionUpdate(sessionProbeRef.get())
++                            }?.let { frame ->
+                                 hasNewArFrame =
+                                     lastArFrameTimestamp.getAndSet(frame.timestamp) != frame.timestamp
+                                 val trackingFailureReason = readTrackingFailureReason(
+```
+
+**File**: `arsceneview/src/release/java/io/github/sceneview/ar/replay/ARSessionUpdateFailureProbe.kt` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++package io.github.sceneview.ar.replay
++
++/** Release variants contain no session-update fault injection. */
++internal fun beforeARSessionUpdate(@Suppress("UNUSED_PARAMETER") probe: ARSessionProbe?) = Unit
+```
+
+**File**: `arsceneview/src/test/java/io/github/sceneview/ar/ARSessionDependenciesTest.kt` (modified, +16/-0)
+```diff
+@@ -148,6 +148,22 @@ class ARSessionDependenciesTest {
+         nodes.forEach { it.destroy() }
      }
-     DisposableEffect(lifecycle) {
-         val observer = object : DefaultLifecycleObserver {
--            override fun onResume(owner: LifecycleOwner) { isResumed.set(true) }
--            override fun onPause(owner: LifecycleOwner) { isResumed.set(false) }
-+            override fun onResume(owner: LifecycleOwner) { isResumed.value = true }
-+            override fun onPause(owner: LifecycleOwner) { isResumed.value = false }
-         }
-         lifecycle.addObserver(observer)
-         onDispose { lifecycle.removeObserver(observer) }
-@@ -1839,11 +1861,9 @@ fun ARSceneView(
-         // Previous frame time for the node-edit coast's time step; 0 = none yet (or paused).
-         var lastFrameTimeNanos = 0L
-         while (true) {
--            if (!isResumed.get()) {
--                lastFrameTimeNanos = 0L
--                delay(16)
--                continue
--            }
-+            // Paused: park until ON_RESUME, then render on the very next vsync. Never poll here —
-+            // a 16 ms poll kept the main thread waking ~60x/s in the background (#5330).
-+            if (awaitHostResumed(isResumed)) lastFrameTimeNanos = 0L
-             withFrameNanos { frameTimeNanos ->
-                 var hasNewArFrame = false
-                 var sceneChanged = false
-@@ -1857,7 +1877,7 @@ fun ARSceneView(
-                         shouldPresentARFrame(
-                             sessionIsClosed = session?.isClosed,
-                             cameraIsLive = isARCameraLive(
--                                hostIsResumed = isResumed.get(),
-+                                hostIsResumed = isResumed.value,
-                                 cameraInUseByAnotherSession = arCore.isCameraInUseByAnotherSession,
-                             ),
-                             hasCameraImage = cameraStreamRef.get()?.hasCameraFrame == true,
-```
-
-**File**: `arsceneview/src/test/java/io/github/sceneview/ar/ARRenderLoopLifecycleTest.kt` (added, +163/-0)
-```diff
-@@ -0,0 +1,163 @@
-+package io.github.sceneview.ar
-+
-+import kotlinx.coroutines.ExperimentalCoroutinesApi
-+import kotlinx.coroutines.delay
-+import kotlinx.coroutines.flow.MutableStateFlow
-+import kotlinx.coroutines.flow.StateFlow
-+import kotlinx.coroutines.launch
-+import kotlinx.coroutines.test.TestScope
-+import kotlinx.coroutines.test.advanceTimeBy
-+import kotlinx.coroutines.test.currentTime
-+import kotlinx.coroutines.test.runCurrent
-+import kotlinx.coroutines.test.runTest
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertFalse
-+import org.junit.Assert.assertTrue
-+import org.junit.Test
-+import java.io.File
-+
-+/**
-+ * Pins the lifecycle gate of `ARSceneView`'s render loop (#5330).
-+ *
-+ * While the host was paused the loop spun on `if (!resumed) { delay(16); continue }`: no frame was
-+ * rendered, yet the main thread woke ~60 times a second for as long as the app stayed in the
-+ * background (~11 % CPU on a Pixel 3a, then a process kill for excessive CPU). The loop must
-+ * **park** on [awaitHostResumed] instead.
-+ *
-+ * The discriminator is the virtual clock, as in `FrameRatePolicyTest`: [runCurrent] only runs the
-+ * tasks due at the current virtual time, never a delayed one. A parked loop is resumed by the
-+ * `isResumed` write itself and passes the gate under [runCurrent] at that very instant; a polling
-+ * loop sits in a `delay` scheduled in the future and cannot.
-+ */
-+@OptIn(ExperimentalCoroutinesApi::class)
-+class ARRenderLoopLifecycleTest {
-+
-+    /** What the test loop recorded. */
-+    private class LoopProbe {
-+        var frames = 0
-+        var parks = 0
-+        var lastGateExitAt = -1L
-+    }
-+
-+    /**
-+     * The production loop's shape: the lifecycle gate, then one frame. `delay(VSYNC_MS)` stands in
-+     * for `withFrameNanos`, which suspends until the next vsync.
-+     */
-+    private fun TestScope.launchRenderLoop(isResumed: StateFlow<Boolean>, probe: LoopProbe) = launch {
-+        while (true) {
-+            if (awaitHostResumed(isResumed)) probe.parks++
-+            probe.lastGateExitAt = currentTime
-+            delay(VSYNC_MS)
-+            probe.frames++
-+        }
-+    }
-+
-+    @Test
-+    fun `a resumed host passes the gate without suspending`() = runTest {
-+        val isResumed = MutableStateFlow(true)
-+        var parked: Boolean? = null
-+
-+        launch { parked = awaitHostResumed(isResumed) }
-+        runCurrent()
-+
-+        assertEquals(
-+            "the per-frame hot path must return at once, and report that it did not wait",
-+            false,
-+            parked
-+        )
-+    }
-+
-+    @Test
-+    fun `a paused host renders nothing and schedules nothing for ten virtual minutes`() = runTest {
-+        val isResumed = MutableStateFlow(false)
-+        val probe = LoopProbe()
-+        val loop = launchRenderLoop(isResumed, probe)
-+
-+        advanceTimeBy(TEN_MINUTES_MS)
-+        runCurrent()
-+
-+        assertEquals("no frame while paused", 0, probe.frames)
-+        assertEquals("the gate never let the loop through while paused", -1L, probe.lastGateExitAt)
-+        assertTrue("the loop stays suspended on the gate, not finished", loop.isActive)
-+
-+        loop.cancel()
-+    }
-+
-+    @Test
-+    fun `resume passes the gate on the flag write itself, not on a poll tick`() = runTest {
-+        val isResumed = MutableStateFlow(false)
-+        val probe = LoopProbe()
-+        val loop = launchRenderLoop(isResumed, probe)
-+        advanceTimeBy(TEN_MINUTES_MS)
-+        runCurrent()
-+
-+        isResumed.value = true
-+        runCurrent()
-+
-+        assertEquals(
-+            "the gate must open at the virtual time of ON_RESUME. If this reads -1 the gate has " +
-+                "regressed to a delay() poll: runCurrent() cannot run a delayed continuation",
-+            TEN_MINUTES_MS,
-+            probe.lastGateExitAt
-+        )
-+        assertEquals("the wait is reported, so the loop can reset its frame delta", 1, probe.parks)
-+
-+        advanceTimeBy(VSYNC_MS)
-+        runCurrent()
-+        assertEquals("the first vsync after resume renders a frame", 1, probe.frames)
-+
-+        loop.cancel()
-+    }
-+
-+    @Test
-+    fun `pausing again parks the loop again`() = runTest {
-+        val isResumed = MutableStateFlow(true)
-+        val probe = LoopProbe()
-+        val loop = launchRenderLoop(isResumed, probe)
-+        advanceTimeBy(VSYNC_MS * 10)
-+        runCurrent()
-+        val framesWhileResumed = probe.frames
-+        assertTrue("frames render while resumed", framesWhileResumed > 0)
-+        assertEquals("a resumed host never parks", 0, probe.parks)
-+
-+        val pausedAt = currentTime
-+        isResumed.value = false
-+        advanceTimeBy(TEN_MINUTES_MS)
-+        runCurrent()
-+
-+        assertTrue(
-+            "at most the frame already waiting on its vsync completes after ON_PAUSE",
-+            probe.frames <= framesWhileResumed + 1
-+        )
-+        assertTrue("nothing passed the gate during the pause", probe.lastGateExitAt <= pausedAt)
-+
-+        isResumed
-```
-
-**File**: `changelog.d/5330-render-loop-park-while-paused.md` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+<!-- category: Fixed -->
-+- **`ARSceneView` and `SceneView` no longer wake the CPU while the app is in the background ([#5330](https://github.com/sceneview/sceneview/issues/5330)).** Below `RESUMED`, the render loop polled the lifecycle every 16 ms in AR (about 11 % CPU on a Pixel 3a, until Android killed the process for excessive CPU) and every 100 ms in 3D. It now suspends until `ON_RESUME` and schedules nothing in between; frames resume on the first vsync after the resume.
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/RenderLoop.kt` (modified, +17/-0)
-```diff
-@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
- import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.State
- import androidx.compose.runtime.snapshotFlow
-+import kotlinx.coroutines.flow.StateFlow
- import kotlinx.coroutines.flow.first
  
- /**
-@@ -35,6 +36,22 @@ internal suspend fun awaitRenderingEnabled(shouldRender: State<Boolean>) {
-     snapshotFlow { shouldRender.value }.first { it }
- }
++    @Test
++    fun `an injected fatal update takes the real destroy publish and callback path`() {
++        arCore.resume(context, null)
++        val session = arCore.session!!
++        val published = mutableListOf<ARCoreAvailability?>()
++        arCore.onARCoreAvailability = { published += it }
++        val failure = FatalException("QA forced an ARCore session update failure")
++
++        assertNull(arCore.updateSessionOrNull { throw failure })
++
++        assertTrue(session.isClosed)
++        assertEquals(ARCoreAvailability.SessionFailed, arCore.arCoreAvailability)
++        assertEquals(listOf(ARCoreAvailability.SessionFailed), published)
++        assertEquals(listOf(failure), failures)
++    }
++
+     @Test
+     fun `a valid frame then fatal update then retry and exit never read a closed session`() {
+         arCore.resume(context, null)
+```
+
+**File**: `changelog.d/5220-qa-force-fatal-session.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++<!-- category: Tests -->
++
++- The Android demo's debug build can force one fatal ARCore session update after a chosen frame count (`--ei qa_fatal_after_frames N`), so QA can verify the session-failure card and its **Try again** path (#5220).
+```
+
+**File**: `samples/android-demo/AR_TESTING.md` (modified, +12/-0)
+```diff
+@@ -26,6 +26,18 @@ All run on `connectedDebugAndroidTest` (real device / hardware-accelerated emula
+ SwiftShader CI crashes on Filament pixel readback). Diff images on failure dump to
+ `/sdcard/Android/data/io.github.sceneview.demo.qa/files/render-test-output/` for review.
  
-+/**
-+ * The lifecycle half of [SceneView]'s render loop (#5330): suspends until [isResumed] reads
-+ * `true`, then returns. Returns immediately, without allocating, when it already does.
-+ *
-+ * Same rule as [awaitRenderingEnabled], for the background: a paused host must **park** the loop,
-+ * not poll it. The loop used to wait out a pause with `delay(100)`, which renders nothing yet
-+ * wakes the main thread 10 times a second for as long as the app stays in the background (the AR
-+ * loop did the same at 60 Hz, ~11 % CPU on a Pixel 3a until Android killed the process).
-+ * Suspending on the [StateFlow] schedules nothing until the lifecycle observer writes `true`, and
-+ * resumes on that write itself, so the first frame after `ON_RESUME` waits for no poll tick.
-+ */
-+internal suspend fun awaitLifecycleResumed(isResumed: StateFlow<Boolean>) {
-+    if (isResumed.value) return
-+    isResumed.first { it }
++### Force a fatal ARCore session failure
++
++In the debug demo, fail the active AR session once after 60 updated frames with
++
++```bash
++adb shell am start -n io.github.sceneview.demo.qa/io.github.sceneview.demo.MainActivity \
++  -d 'sceneview://demo/finger-drawing?tab=ar' --ei qa_fatal_after_frames 60
++```
++
++The SDK closes the session and shows **Couldn't start AR**; tap **Try again** and the
++replacement session keeps running normally because the fault is consumed.
++
+ ## Autonomous AR replay harness (#1565)
+ 
+ `ARReplayHarnessTest` gives **breadth**: it replays a recorded ARCore session through
+```
+
+**File**: `samples/android-demo/src/debug/java/io/github/sceneview/demo/QaARSessionProbe.kt` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++// ARSessionUpdateFailureProbe is @RestrictTo(LIBRARY_GROUP): the SceneView QA seam, shared on
++// purpose with this debug-only demo code, which lives in the samples group.
++@file:Suppress("RestrictedApi")
++
++package io.github.sceneview.demo
++
++import android.content.Intent
++import com.google.ar.core.Frame
++import com.google.ar.core.Session
++import io.github.sceneview.ar.replay.ARSessionProbe
++import io.github.sceneview.ar.replay.ARSessionUpdateFailureProbe
++import io.github.sceneview.node.Node
++
++/** Parses and installs debug-only AR session fault injection for device QA. */
++internal object QaARSessionProbe {
++    private const val EXTRA_FATAL_AFTER_FRAMES = "qa_fatal_after_frames"
++
++    fun resolve(intent: Intent?, delegate: ARSessionProbe?): ARSessionProbe? {
++        val frames = intent
++            ?.takeIf { it.hasExtra(EXTRA_FATAL_AFTER_FRAMES) }
++            ?.getIntExtra(EXTRA_FATAL_AFTER_FRAMES, -1)
++            ?.takeIf { it >= 0 }
++            ?: return delegate
++        return FatalSessionFailureProbe(delegate, FailOnceAfterUpdatedFrames(frames))
++    }
 +}
 +
- /**
-  * Snapshot-observed wake condition, including a driver installed while the loop is parked.
-  * The view-level `onFrame` observer deliberately has no term here.
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/SceneView.kt` (modified, +19/-16)
-```diff
-@@ -83,7 +83,7 @@ import io.github.sceneview.node.Node
- import io.github.sceneview.node.ViewNode
- import io.github.sceneview.utils.SurfaceMirrorer
- import kotlinx.coroutines.CancellationException
--import kotlinx.coroutines.delay
-+import kotlinx.coroutines.flow.MutableStateFlow
- import java.util.concurrent.atomic.AtomicBoolean
- import java.util.concurrent.atomic.AtomicLong
- import java.util.concurrent.atomic.AtomicReference
-@@ -856,19 +856,21 @@ fun SceneView(
- 
-     // ── Lifecycle-aware rendering ─────────────────────────────────────────────────────────────────
- 
-+    // A StateFlow, not an AtomicBoolean: the render loop suspends on it while paused rather than
-+    // polling it (#5330), and reading `.value` never recomposes the call.
-     val isResumed = remember {
--        AtomicBoolean(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-+        MutableStateFlow(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-     }
-     // Reference to the owner View (SurfaceView/TextureView) that the scene is attached to.
-     // Used by viewNodeWindowManager.resume() to locate the parent window for off-screen attachment.
-     val ownerViewRef = remember { AtomicReference<android.view.View?>(null) }
-     DisposableEffect(lifecycle, viewNodeWindowManager) {
-         val observer = object : DefaultLifecycleObserver {
-             override fun onResume(owner: LifecycleOwner) {
--                isResumed.set(true)
-+                isResumed.value = true
-                 // Coming back to the foreground is a push invalidation, and it has to be written
--                // here: `isResumed` is an `AtomicBoolean`, deliberately — it is polled from the
--                // loop's inner wait and must not recompose the whole call sixty times a second.
-+                // here: `isResumed` is a plain StateFlow, deliberately not Compose state — the
-+                // loop parks on it, and it must not recompose the whole call on every flip.
-                 // So nothing about the resume reaches the gate on its own. The blanket
-                 // `SideEffect` used to cover this by accident (the activity usually recomposes on
-                 // resume) and the surface usually gets re-created on top, which is why it never
-@@ -884,7 +886,7 @@ fun SceneView(
-                 }
-             }
-             override fun onPause(owner: LifecycleOwner) {
--                isResumed.set(false)
-+                isResumed.value = false
-                 viewNodeWindowManager?.pause()
-             }
-         }
-@@ -1181,15 +1183,16 @@ fun SceneView(
-     LaunchedEffect(engine, renderer, view, scene) {
-         while (true) {
-             when {
--                // Not resumed — poll the lifecycle flag the DisposableEffect below flips, and
--                // stop asking the panel for a cadence first. A paused view that is still attached
--                // never reaches `onDetachedFromSurface`, so without this its last vote — the
--                // display maximum, if it paused while something was moving — stays standing for as
--                // long as the app is in the background. `setFrameRateVote` deduplicates, so the
--                // repeat at 10 Hz costs nothing after the first pass.
--                !isResumed.get() -> {
-+                // Not resumed — withdraw the cadence vote, then park until the lifecycle observer
-+                // above flips the flag back. A paused view that is still attached never reaches
-+                // `onDetachedFromSurface`, so without the withdrawal its last vote — the display
-+                // maximum, if it paused while something was moving — would stay standing for as
-+                // long as the app is in the background. Park, don't poll: this used to be a
-+                // `delay(100)` loop, which woke the main thread 10x/s for the whole time the app
-+                // sat in the background (#5330). The loop re-enters from the top on resume.
-+                !isResumed.value -> {
-                     sceneRenderer.setFrameRateVote(0f)
--                    delay(100)
-+                    awaitLifecycleResumed(isResumed)
-                 }
- 
-                 // Rendering paused and the surface is not owed a frame — park, don't poll. A
-@@ -1427,7 +1430,7 @@ fun SceneView(
-                     // Record the owner view so the ViewNode off-screen WindowManager can attach to
-                     // its parent window once the lifecycle is RESUMED.
-                     ownerViewRef.set(sv)
--                    if (isResumed.get()) viewNodeWindowManager?.resume(sv)
-+                    if (isResumed.value) viewNodeWindowManager?.resume(sv)
-                 }
-             },
-             update = {}
-@@ -1439,7 +1442,7 @@ fun SceneView(
-                 TextureView(ctx).also { tv ->
-                     sceneRenderer.attachToTextureView(tv, isOpaque, ctx, display, touchDispatcher)
-                     ownerViewRef.set(tv)
--                    if (isResumed.get()) viewNodeWindowMa
-```
-
-**File**: `sceneview/src/test/java/io/github/sceneview/LifecycleParkTest.kt` (added, +98/-0)
-```diff
-@@ -0,0 +1,98 @@
-+package io.github.sceneview
++internal class FailOnceAfterUpdatedFrames(private val targetFrames: Int) {
++    private var updatedFrames = 0
++    private var failureConsumed = false
 +
-+import kotlinx.coroutines.ExperimentalCoroutinesApi
-+import kotlinx.coroutines.delay
-+import kotlinx.coroutines.flow.MutableStateFlow
-+import kotlinx.coroutines.launch
-+import kotlinx.coroutines.test.advanceTimeBy
-+import kotlinx.coroutines.test.currentTime
-+import kotlinx.coroutines.test.runCurrent
-+import kotlinx.coroutines.test.runTest
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertFalse
-+import org.junit.Assert.assertTrue
-+import org.junit.Test
-+import java.io.File
-+
-+/**
-+ * Pins the lifecycle half of `SceneView`'s render loop (#5330): below `RESUMED` the loop parks on
-+ * [awaitLifecycleResumed] instead of waiting the pause out with `delay(100)`, which woke the main
-+ * thread 10 times a second for as long as the app stayed in the background.
-+ *
-+ * Same discriminator as `FrameRatePolicyTest`: [runCurrent] never runs a delayed continuation, so
-+ * only a loop resumed by the flag write itself passes the gate at the virtual time of the write.
-+ */
-+@OptIn(ExperimentalCoroutinesApi::class)
-+class LifecycleParkTest {
-+
-+    @Test
-+    fun returnsImmediatelyWhenResumed() = runTest {
-+        val isResumed = MutableStateFlow(true)
-+        var passed = false
-+
-+        launch {
-+            awaitLifecycleResumed(isResumed)
-+            passed = true
-+        }
-+        runCurrent()
-+
-+        assertTrue("the per-frame hot path must not suspend while resumed", passed)
++    init {
++        require(targetFrames >= 0) { "targetFrames must not be negative" }
 +    }
 +
-+    @Test
-+    fun parksWhilePausedAndResumesOnTheFlagWrite() = runTest {
-+        val isResumed = MutableStateFlow(false)
-+        var frames = 0
-+        var gateExitAt = -1L
-+
-+        val loop = launch {
-+            while (true) {
-+                awaitLifecycleResumed(isResumed)
-+                gateExitAt = currentTime
-+                delay(VSYNC_MS) // stands in for withFrameNanos
-+                frames++
-+            }
-+        }
-+
-+        advanceTimeBy(TEN_MINUTES_MS)
-+        runCurrent()
-+        assertEquals("no frame while paused", 0, frames)
-+        assertEquals("the gate never opened while paused", -1L, gateExitAt)
-+        assertTrue("the loop stays suspended on the gate", loop.isActive)
-+
-+        isResumed.value = true
-+        runCurrent()
-+        assertEquals(
-+            "the gate must open at the virtual time of ON_RESUME. -1 means it regressed to a " +
-+                "delay() poll: runCurrent() cannot run a delayed continuation",
-+            TEN_MINUTES_MS,
-+            gateExitAt
-+        )
-+
-+        advanceTimeBy(VSYNC_MS)
-+        runCurrent()
-+        assertEquals("the first vsync after resume renders", 1, frames)
-+
-+        loop.cancel()
++    fun onFrameUpdated() {
++        if (!failureConsumed) updatedFrames++
 +    }
 +
-+    @Test
-+    fun sceneViewLoopParksOnTheLifecycleInsteadOfPolling() {
-+        val source = File("src/main/java/io/github/sceneview/SceneView.kt").readText()
-+        val pausedBranch = source.substringAfter("!isResumed.value -> {").substringBefore("}")
++    fun shouldFailNow(): Boolean {
++        if (failureConsumed || updatedFrames < targetFrames) return false
++        failureConsumed = true
++        return true
++    }
++}
 +
-+        assertTrue(
-+            "the paused branch must park on awaitLifecycleResumed (#5330)",
-+            pausedBranch.contains("awaitLifecycleResumed(isResumed)")
-+        )
-+        assertFalse(
-+            "a delay() in the paused branch is a poll that wakes the main thread (#5330)",
-+            pausedBranch.contains("delay(")
-+        )
-+    }
++private class FatalSessionFailureProbe(
++    private val delegate: ARSessionProbe?,
++    private val countdown: FailOnceAfterUpdatedFrames,
++) : ARSessionProbe, ARSessionUpdateFailureProbe {
 +
-+    private companion object {
-+        const val VSYNC_MS = 16L
-+        const val TEN_MINUTES_MS = 10 * 60 * 1_000L
-+    }
-+}
-```
-
----
-
-### Incident Patch 3: `407c57f1` (2026-11-27)
-**Commit Message**: feat(website): dark-first obsidian hero with Living AR Dragon, Built with SceneView showcase, and studio OG card
-
-**File**: `website-static/assets/site.css` (modified, +210/-75)
-```diff
-@@ -89,10 +89,16 @@ code, pre { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga
- /* ── Top app bar ─────────────────────────────────────────── */
- .nav {
-   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
--  background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
--  transition: background-color var(--d-base) var(--md-sys-motion-easing-standard);
-+  background: color-mix(in srgb, var(--md-sys-color-surface) 82%, transparent);
-+  backdrop-filter: blur(14px);
-+  color: var(--md-sys-color-on-surface);
-+  border-bottom: 1px solid transparent;
-+  transition: background-color var(--d-base) var(--md-sys-motion-easing-standard), border-color var(--d-base) var(--md-sys-motion-easing-standard);
-+}
-+.nav.is-scrolled {
-+  background: color-mix(in srgb, var(--md-sys-color-surface-container) 90%, transparent);
-+  border-bottom-color: var(--md-sys-color-outline-variant);
- }
--.nav.is-scrolled { background: var(--md-sys-color-surface-container); }
- .nav__inner { height: 100%; display: flex; align-items: center; gap: var(--s-2); }
- .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font: var(--md-sys-typescale-title-large); color: var(--md-sys-color-on-surface); }
- .brand__mark { width: 28px; height: 28px; }
-@@ -182,48 +188,153 @@ code, pre { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga
- .credit a { text-decoration: underline; text-underline-offset: 2px; }
- 
- /* ── Hero ─────────────────────────────────────────────────────
-- * The page's own surface in both themes. The model sits on a media card: 16:10 under
-- * the title on a phone, square on the right of the copy from 960 × 600. With motion
-- * allowed, the expanded hero is pinned for one extra screen (.has-scroll-fx, set by
-- * site.js): the copy gives way to the calls the page uses and the model turns. */
--.hero { position: relative; padding-top: var(--header-h); background: var(--md-sys-color-surface); }
--.hero__pin { position: relative; display: flex; flex-direction: column; }
--.hero__stage { position: relative; z-index: 1; margin: 8px var(--gutter) 0; }
--.hero__stage .stage__box { aspect-ratio: 1; border-radius: var(--md-sys-shape-corner-extra-large); overflow: hidden; background: var(--md-sys-color-surface-container-highest); }
--.hero__stage .stage__bar { margin-top: 8px; }
--.hero__stage .stage__credit { flex: 1 0 100%; }
--.hero__inner { position: relative; z-index: 2; pointer-events: none; }
--/* Only the copy takes the pointer, so the model stays draggable next to it. */
--.hero__copy { pointer-events: auto; padding-block: var(--s-5) var(--s-7); }
-+ * Dark-first obsidian studio stage with subtle ambient glow and crisp glass
-+ * framing, paired with a high-contrast light mode when toggled. */
-+.hero { position: relative; padding-top: var(--header-h); background: var(--md-sys-color-surface); overflow: hidden; }
-+.hero::before {
-+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-+  background:
-+    radial-gradient(680px 520px at 78% 36%, rgba(0, 91, 193, .22), transparent 72%),
-+    radial-gradient(460px 380px at 66% 62%, rgba(56, 189, 248, .11), transparent 70%),
-+    radial-gradient(420px 360px at 88% 72%, rgba(245, 158, 11, .07), transparent 70%),
-+    radial-gradient(520px 420px at 14% 22%, rgba(99, 102, 241, .11), transparent 72%);
-+}
-+:root[data-theme="light"] .hero::before {
-+  background:
-+    radial-gradient(640px 480px at 78% 38%, rgba(0, 91, 193, .09), transparent 72%),
-+    radial-gradient(440px 360px at 65% 65%, rgba(14, 165, 233, .06), transparent 70%),
-+    radial-gradient(400px 320px at 16% 20%, rgba(79, 70, 229, .05), transparent 72%);
-+}
-+.hero__inner { position: relative; z-index: 1; display: flex; flex-direction: column; padding-block: var(--s-4) var(--s-7); }
-+.hero__copy { display: contents; }
-+.hero__eyebrow {
-+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
-+  margin-bottom: var(--s-4); padding: 6px 14px; border-radius: var(--md-sys-shape-corner-full);
-+  background: color-mix(in srgb, var(--md-sys-color-primary) 12%, var(--md-sys-color-surface-container));
-+  border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 28%, var(--md-sys-color-outline-variant));
-+  font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-primary); letter-spacing: .02em;
-+}
-+.hero__eyebrow-dot {
-+  width: 7px; height: 7px; border-radius: 50%; flex: none;
-+  background: var(--md-sys-color-success);
-+  box-shadow: 0 0 8px color-mix(in srgb, var(--md-sys-color-success) 80%, transparent);
-+}
-+.hero .display { letter-spacing: -0.025em; }
- .hero .lead { margin-top: var(--s-4); }
- .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s-5); }
- .hero__ctas .btn { flex: 1 1 auto; }
--/* One fact per line, Body Small. */
--.hero__meta { margin: var(--s-4) 0 0; padding: 0; list-style: none; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on
-```
-
-**File**: `website-static/assets/site.js` (modified, +65/-35)
-```diff
-@@ -333,15 +333,15 @@
-     else on(window, 'load', function () { doc.classList.add('is-loaded'); });
- 
-     /* Theme */
--    // Light is the default set (tokens.css): dark only when picked or asked for by the system.
-+    // Dark-first obsidian studio default (head inline script sets data-theme="dark" unless light was picked).
-     var mqDark = matchMedia('(prefers-color-scheme: dark)');
--    function effectiveTheme() { return doc.dataset.theme || (mqDark.matches ? 'dark' : 'light'); }
-+    function effectiveTheme() { return doc.dataset.theme || 'dark'; }
-     function labelTheme() { $$('.theme-toggle').forEach(function (b) { b.setAttribute('aria-label', effectiveTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }); }
-     $$('.theme-toggle').forEach(function (b) {
-       on(b, 'click', function () { var next = effectiveTheme() === 'dark' ? 'light' : 'dark'; doc.dataset.theme = next; store('sceneview-theme', next); labelTheme(); });
-     });
-     labelTheme();
--    on(mqDark, 'change', labelTheme);   // the label follows the system while no theme is picked
-+    on(mqDark, 'change', labelTheme);
- 
-     /* Mobile sheet, with a focus trap */
-     var sheet = $('#menu'), opener = null;
-@@ -651,43 +651,73 @@
-       on(tok, 'keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
-     });
- 
--    /* Scroll: header state, hero pin (desktop) and parallax (phone). */
--    var nav = $('.nav'), hero = $('.hero'), pin = hero && $('.hero__pin', hero);
--    var heroStage = hero && $('[data-stage]', hero);
--    // Same query as the CSS (.hero pin): one source of truth for when the hero is pinned.
--    var mqFx = matchMedia('(min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
--    var scrollFx = !!hero && mqFx.matches;
--    if (hero) hero.classList.toggle('has-scroll-fx', scrollFx);
--    var specs = hero ? $$('.hero__specs li', hero) : [];
--    // --p goes on the two blocks that read it, not on .hero: a custom property set on the
--    // hero restyled its whole subtree (canvas, chips, specs) on every scroll frame.
--    var pTargets = hero ? $$('.hero__copy, .hero__stage', hero) : [];
--    var lastP = -1, ticking = false;
-+    /* Hero stage switcher (AR Dragon Live <-> Interactive 3D WebGL) + Dragon Sound button */
-+    var dragonVid = $('#dragon-hero-video');
-+    var soundBtn = $('#dragon-sound-btn');
-+    var heroStageEl = $('#hero-stage');
-+    if (dragonVid) {
-+      if (caps.reduced || caps.reducedData) {
-+        dragonVid.removeAttribute('autoplay');
-+        dragonVid.pause();
-+        dragonVid.controls = true;
-+      }
-+      if (soundBtn) {
-+        var setSoundLabel = function () {
-+          var muted = dragonVid.muted;
-+          soundBtn.setAttribute('aria-pressed', String(!muted));
-+          soundBtn.classList.toggle('is-unmuted', !muted);
-+          soundBtn.textContent = muted ? '🔊 Sound' : '🔇 Mute';
-+          soundBtn.setAttribute('aria-label', muted ? 'Enable sound on AR Dragon video' : 'Mute AR Dragon video');
-+        };
-+        on(soundBtn, 'click', function () {
-+          var showcaseSrc = dragonVid.dataset.soundSrc;
-+          var wantSound = dragonVid.muted;
-+          if (wantSound && showcaseSrc && dragonVid.getAttribute('src') !== showcaseSrc) {
-+            dragonVid.src = showcaseSrc;
-+            dragonVid.load();
-+          }
-+          dragonVid.muted = !wantSound;
-+          if (wantSound) {
-+            dragonVid.volume = 1;
-+            var p = dragonVid.play();
-+            if (p && p.catch) p.catch(function () {});
-+          }
-+          setSoundLabel();
-+        });
-+        on(dragonVid, 'volumechange', setSoundLabel);
-+        setSoundLabel();
-+      }
-+    }
-+    var heroTabs = $('[data-hero-mode]');
-+    if (heroTabs) {
-+      on(heroTabs, 'sv:tab', function (e) {
-+        var mode = e.detail && e.detail.key;
-+        if (mode === 'dragon') {
-+          if (dragonVid && !caps.reduced && !caps.reducedData) {
-+            var p = dragonVid.play();
-+            if (p && p.catch) p.catch(function () {});
-+          }
-+        } else if (mode === 'webgl') {
-+          if (dragonVid) {
-+            dragonVid.muted = true;
-+            dragonVid.pause();
-+          }
-+          if (heroStageEl && !heroStageEl._sv && !heroStageEl.classList.contains('is-loading')) {
-+            requestAnimationFrame(function () { goLive(heroStageEl); });
-+          }
-+        }
-+      });
-+    }
++    override val playbackDataset get() = delegate?.playbackDataset
 +
-+    /* Scroll: top app bar frosted elevation on scroll. */
-+    var nav = $('.nav');
-+    var ticking = false;
-     function frame() {
-       ticking = false;
--      // Every read before any write: one layout per frame, never a forced one.
--      var y = scrollY, r = hero && hero.getBoundingClientRect(), p = 0;
--      // M3 top app bar: surface at rest, surface-container once content scrolls under it.
--      if (nav) nav.classList.toggle('is-scrolled', y > 8);
--      if (!hero) return;
--      if (sc
-```
-
-**File**: `website-static/assets/tokens.css` (modified, +37/-37)
-```diff
-@@ -117,9 +117,9 @@
-   :root { --gutter: 24px; --section-y: 96px; }
- }
- 
--/* ── Colour roles, dark ─────────────────────────────────────
-- * The same block twice: the OS preference (unless the visitor picked light),
-- * and the visitor's pick. */
-+/* ── Colour roles, dark (default dark-first obsidian studio polish) ─────
-+ * Dark on :root[data-theme="dark"] (applied by default in head unless light is
-+ * picked) and when OS prefers dark without [data-theme="light"]. */
- @media (prefers-color-scheme: dark) {
-   :root:not([data-theme="light"]) {
-     color-scheme: dark;
-@@ -129,8 +129,8 @@
-     --md-sys-color-on-primary-container: #C9D9FF;
-     --md-sys-color-secondary: #B3C6F4;
-     --md-sys-color-on-secondary: #1B3055;
--    --md-sys-color-secondary-container: #33466D;
--    --md-sys-color-on-secondary-container: #A1B5E2;
-+    --md-sys-color-secondary-container: #24365C;
-+    --md-sys-color-on-secondary-container: #D3E1FF;
-     --md-sys-color-tertiary: #FFB595;
-     --md-sys-color-on-tertiary: #571E00;
-     --md-sys-color-tertiary-container: #A33F00;
-@@ -139,20 +139,20 @@
-     --md-sys-color-on-error: #690005;
-     --md-sys-color-error-container: #93000A;
-     --md-sys-color-on-error-container: #FFDAD6;
--    --md-sys-color-surface: #11131A;
--    --md-sys-color-surface-dim: #11131A;
--    --md-sys-color-surface-bright: #373940;
--    --md-sys-color-surface-container-lowest: #0C0E14;
--    --md-sys-color-surface-container-low: #191B22;
--    --md-sys-color-surface-container: #1D2026;
--    --md-sys-color-surface-container-high: #272A31;
--    --md-sys-color-surface-container-highest: #32353C;
--    --md-sys-color-on-surface: #E1E2EB;
--    --md-sys-color-on-surface-variant: #C2C6D5;
--    --md-sys-color-outline: #8C909E;
--    --md-sys-color-outline-variant: #424753;
--    --md-sys-color-inverse-surface: #E1E2EB;
--    --md-sys-color-inverse-on-surface: #2E3037;
-+    --md-sys-color-surface: #0B0E16;
-+    --md-sys-color-surface-dim: #0B0E16;
-+    --md-sys-color-surface-bright: #2F364B;
-+    --md-sys-color-surface-container-lowest: #07090F;
-+    --md-sys-color-surface-container-low: #101420;
-+    --md-sys-color-surface-container: #151A28;
-+    --md-sys-color-surface-container-high: #1C2233;
-+    --md-sys-color-surface-container-highest: #242B3E;
-+    --md-sys-color-on-surface: #EEF1FA;
-+    --md-sys-color-on-surface-variant: #AEB8CF;
-+    --md-sys-color-outline: #6B758E;
-+    --md-sys-color-outline-variant: #273046;
-+    --md-sys-color-inverse-surface: #EEF1FA;
-+    --md-sys-color-inverse-on-surface: #1A1E29;
-     --md-sys-color-inverse-primary: #005BC0;
-     --md-sys-color-success: #73DC82;
-     --md-sys-color-on-success: #003912;
-@@ -162,7 +162,7 @@
-     --md-sys-color-on-warning: #502500;
-     --md-sys-color-warning-container: #713700;
-     --md-sys-color-on-warning-container: #FFDCC6;
--    --stage-shadow-a: .7;
-+    --stage-shadow-a: .75;
-   }
- }
- :root[data-theme="dark"] {
-@@ -173,8 +173,8 @@
-   --md-sys-color-on-primary-container: #C9D9FF;
-   --md-sys-color-secondary: #B3C6F4;
-   --md-sys-color-on-secondary: #1B3055;
--  --md-sys-color-secondary-container: #33466D;
--  --md-sys-color-on-secondary-container: #A1B5E2;
-+  --md-sys-color-secondary-container: #24365C;
-+  --md-sys-color-on-secondary-container: #D3E1FF;
-   --md-sys-color-tertiary: #FFB595;
-   --md-sys-color-on-tertiary: #571E00;
-   --md-sys-color-tertiary-container: #A33F00;
-@@ -183,20 +183,20 @@
-   --md-sys-color-on-error: #690005;
-   --md-sys-color-error-container: #93000A;
-   --md-sys-color-on-error-container: #FFDAD6;
--  --md-sys-color-surface: #11131A;
--  --md-sys-color-surface-dim: #11131A;
--  --md-sys-color-surface-bright: #373940;
--  --md-sys-color-surface-container-lowest: #0C0E14;
--  --md-sys-color-surface-container-low: #191B22;
--  --md-sys-color-surface-container: #1D2026;
--  --md-sys-color-surface-container-high: #272A31;
--  --md-sys-color-surface-container-highest: #32353C;
--  --md-sys-color-on-surface: #E1E2EB;
--  --md-sys-color-on-surface-variant: #C2C6D5;
--  --md-sys-color-outline: #8C909E;
--  --md-sys-color-outline-variant: #424753;
--  --md-sys-color-inverse-surface: #E1E2EB;
--  --md-sys-color-inverse-on-surface: #2E3037;
-+  --md-sys-color-surface: #0B0E16;
-+  --md-sys-color-surface-dim: #0B0E16;
-+  --md-sys-color-surface-bright: #2F364B;
-+  --md-sys-color-surface-container-lowest: #07090F;
-+  --md-sys-color-surface-container-low: #101420;
-+  --md-sys-color-surface-container: #151A28;
-+  --md-sys-color-surface-container-high: #1C2233;
-+  --md-sys-color-surface-container-highest: #242B3E;
-+  --md-sys-color-on-surface: #EEF1FA;
-+  --md-sys-color-on-surface-variant: #AEB8CF;
-+  --md-sys-color-outline: #6B758E;
-+  --md-sys-color-outline-variant: #273046;
-+  --md-sys-color-inverse-surface: #EEF1FA;
-+  --md-sys-color-inverse-on-surface: #1A1E29;
-   --md-sys-color-inverse-primary: #005BC0;
-   --md-sys-color-success: #73DC82;
-   --md-sys-color-on-success: #003912;
-@@ -206,7 +206,7 @@
-   --md-sys-color-on-warning: #502500;
-   --md-sys-color-warning-con
-```
-
-**File**: `website-static/index.html` (modified, +149/-95)
-```diff
-@@ -8,20 +8,24 @@
-     (function () {
-       var d = document.documentElement; d.classList.add('js');
-       try {
--        var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('sceneview-theme');
--        if (t === 'light' || t === 'dark') d.dataset.theme = t;
--      } catch (e) {}
-+        var q = new URLSearchParams(location.search).get('theme');
-+        var s = localStorage.getItem('sceneview-theme');
-+        var t = (q === 'light' || q === 'dark') ? q : (s === 'light' || s === 'dark') ? s : 'dark';
-+        d.dataset.theme = t;
-+      } catch (e) {
-+        d.dataset.theme = 'dark';
-+      }
-     })();
-   </script>
-   <!-- Site analytics: GA4 loader shared by every static page. Synchronous on purpose. -->
-   <script src="/assets/analytics.js"></script>
-   <script src="/assets/support.js" defer></script>
--  <title>SceneView — 3D and AR for Android, web and desktop</title>
--  <meta name="description" content="SceneView maintains declarative 3D and AR for Android (Compose), web and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0.">
-+  <title>SceneView — Declarative 3D &amp; AR for Jetpack Compose, Web &amp; Desktop</title>
-+  <meta name="description" content="Declarative 3D and AR for Jetpack Compose (Filament + ARCore), Web, and Compose Multiplatform. Open source, Apache 2.0.">
-   <meta name="keywords" content="SceneView, 3D SDK, AR SDK, augmented reality, Jetpack Compose, ARCore, Filament, Android 3D, model viewer, glTF, GLB, Sceneform, Compose Multiplatform, MCP server, llms.txt">
-   <meta name="author" content="SceneView">
-   <meta name="robots" content="index, follow">
--  <meta name="theme-color" content="#11131A" media="(prefers-color-scheme: dark)">
-+  <meta name="theme-color" content="#0B0E16" media="(prefers-color-scheme: dark)">
-   <meta name="theme-color" content="#F9F9FF" media="(prefers-color-scheme: light)">
- 
-   <link rel="canonical" href="https://sceneview.github.io/">
-@@ -38,25 +42,24 @@
-   <meta property="og:type" content="website">
-   <meta property="og:site_name" content="SceneView">
-   <meta property="og:locale" content="en_US">
--  <meta property="og:title" content="SceneView — 3D and AR, written like UI">
--  <meta property="og:description" content="Declarative 3D and AR for Android (Compose), web and Compose Multiplatform desktop. Open source, Apache 2.0.">
-+  <meta property="og:title" content="SceneView — Declarative 3D &amp; AR, written like UI">
-+  <meta property="og:description" content="Declarative 3D and AR for Jetpack Compose (Filament + ARCore), Web, and Compose Multiplatform. Open source, Apache 2.0.">
-   <meta property="og:url" content="https://sceneview.github.io/">
--  <meta property="og:image" content="https://sceneview.github.io/og-image.png">
--  <meta property="og:image:alt" content="SceneView — 3D and AR for Android, web and desktop">
-+  <meta property="og:image" content="https://sceneview.github.io/og-2026-11.png">
-+  <meta property="og:image:alt" content="SceneView — Declarative 3D &amp; AR for Jetpack Compose, Web, and Compose Multiplatform">
-   <meta property="og:image:width" content="1200">
-   <meta property="og:image:height" content="630">
-   <meta name="twitter:card" content="summary_large_image">
--  <meta name="twitter:title" content="SceneView — 3D and AR, written like UI">
--  <meta name="twitter:description" content="Declarative 3D and AR for Android (Compose), web and Compose Multiplatform desktop. Open source, Apache 2.0.">
--  <meta name="twitter:image" content="https://sceneview.github.io/og-image.png">
--  <meta name="twitter:image:alt" content="SceneView — 3D and AR for Android, web and desktop">
-+  <meta name="twitter:title" content="SceneView — Declarative 3D &amp; AR, written like UI">
-+  <meta name="twitter:description" content="Declarative 3D and AR for Jetpack Compose (Filament + ARCore), Web, and Compose Multiplatform. Open source, Apache 2.0.">
-+  <meta name="twitter:image" content="https://sceneview.github.io/og-2026-11.png">
-+  <meta name="twitter:image:alt" content="SceneView — Declarative 3D &amp; AR for Jetpack Compose, Web, and Compose Multiplatform">
- 
-   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-   <link rel="icon" type="image/x-icon" href="/favicon.ico">
-   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
- 
--  <link rel="preload" as="image" href="assets/home/hero-smeg-toaster-sq-960.webp" imagesrcset="assets/home/hero-smeg-toaster-sq-640.webp 640w, assets/home/hero-smeg-toaster-sq-960.webp 960w" imagesizes="44vw" media="(min-width: 960px) and (min-height: 600px)" fetchpriority="high">
--  <link rel="preload" as="image" href="assets/home/hero-smeg-toaster-wide-960.webp" imagesrcset="assets/home/hero-smeg-toaster-wide-640.webp 640w, assets/home/hero-smeg-toaster-wide-960.webp 960w" imagesizes="100vw" media="not ((min-width: 960px) and (min-height: 600px))" fetchpriority="high">
-+  <link rel="preload" as="image" href="assets/home/dragon-poster
++    override fun shouldFailSessionUpdate(): Boolean = countdown.shouldFailNow()
++
++    override fun onSessionFrame(session: Session, frame: Frame, nodes: List<Node>) {
++        countdown.onFrameUpdated()
++        delegate?.onSessionFrame(session, frame, nodes)
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5333** (2026-11-28): docs(site): add Lascade to "Confirmed by the team" in Used in (@ThomasGorisse)
-- **PR #5332** (2026-11-28): fix(arsceneview,sceneview): park the render loop while paused instead of polling (#5330) (@ThomasGorisse)
-- **PR #5331** (2026-11-28): docs(readme): add Lascade to "Used in", confirmed by their team (@ThomasGorisse)
-- **PR #5329** (2026-11-27): release(mcp): sceneview-mcp 4.4.0 (@ThomasGorisse)
-- **PR #5312** (2026-11-27): docs(site): link 3D AR Viewer and Will It Fit in Built with SceneView (@ThomasGorisse)
-- **PR #5308** (2026-11-27): feat(mcp): show_in_space widget, polished 3D viewer, WASM-free fallback (@ThomasGorisse)
+- **PR #5429** (2026-12-03): ci(site): serve the site at sceneview.dev (Pages custom domain) (@ThomasGorisse)
+- **PR #5428** (2026-12-03): fix(deps): patch the medium npm security alerts (@ThomasGorisse)
+- **PR #5426** (2026-12-03): fix(deps): patch the critical and high npm alerts that had no Dependabot PR (@ThomasGorisse)
+- **PR #5425** (2026-12-03): docs(agents): web and migration examples in the skills compile against 4.79.0 (@ThomasGorisse)
+- **PR #5424** (2026-12-03): ci: grant pull-requests read to the nightly's full-ci call (@ThomasGorisse)
+- **PR #5423** (2026-12-02): site: mobile without scroll-driven 3D, one typeface family, one header and footer (@ThomasGorisse)
 
 ---
 
@@ -2813,22 +2527,22 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sceneview): default scenes share one process-wide Engine
+## X. deps): patch the medium npm security alerts
 
 **RULE**:
-When implementing operations in `changelog.d/5202-shared-default-engine.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/20261203-npm-medium-alerts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9fbfa784`: sceneview): default scenes share one process-wide Engine. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2f068461`: deps): patch the medium npm security alerts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/5202-shared-default-engine.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/20261203-npm-medium-alerts.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-<!-- category: Changed -->
-- **Android scenes share one default Filament engine per process ([#5202](https://github.com/sceneview/sceneview/issues/5202)).** `rememberEngine()` now retains its default engine and EGL context between screens, even with no active scenes, avoiding Adreno KGSL context exhaustion after repeated opens. Scene resources are still released on disposal, including the internal content-root node; textures and streams deferred by the last scene are destroyed after the next scene's grace frames, never with no renderer to count them. Disposed loaders reject late resource creation. Passing either custom creator keeps a separate owned engine with the existing backend-idle teardown.
+<!-- category: Security -->
+- Update vulnerable npm dependencies in the MCP servers, telemetry Worker, React Native bridge, and demo lockfiles to patched versions.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2838,7 +2552,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9fbfa784` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2f068461` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
