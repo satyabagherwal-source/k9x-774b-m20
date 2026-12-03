@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T20:13:22.255Z",
+  "last_updated": "2026-12-03T20:26:13.038Z",
   "total_records": 3254,
   "domains": {
     "A": {
@@ -9141,8 +9141,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "24e413d88db83e1b923cfa73bdfdf19486f4e0053b1104be3570e30d1618f4c8",
-      "created_at": "2026-12-03T15:25:57.876Z"
+      "content_hash": "993b78082858c02fedf767345cdb4349a1dc86ff0b68a2c98fe37087bd2dc1cd",
+      "created_at": "2026-12-03T20:26:06.207Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -11844,8 +11844,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "a0971dc659c97a5d0ff488a9f41e5ed1a35fa2d601a632b4f29e26e12908e7fb",
-      "created_at": "2026-12-01T13:50:49.363Z"
+      "content_hash": "5a5bb61215dec03302b95d947c8a76d30c606eeea1058ae4f326f0a5544a2e57",
+      "created_at": "2026-12-03T20:26:02.473Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -11955,8 +11955,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "0fe2d2bca46b3ef2097ada5fd729688c160210942c6d2aa08cf42645f0f778b1",
-      "created_at": "2026-12-01T13:50:56.429Z"
+      "content_hash": "8ceec583aa983170aad4e1c6a430c7b409a5921021422e1e079d2ee713dc3bca",
+      "created_at": "2026-12-03T20:26:13.038Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -20522,8 +20522,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "262d335369c44adef4f7ff1aea072d75d4bc4de4172c1085cd3fba728e38a9d3",
-      "created_at": "2026-12-02T17:48:35.427Z"
+      "content_hash": "469e2f70cc06fab2669004efe6a9d3ae8475f514c74b859b8c14bab63797e9dd",
+      "created_at": "2026-12-03T20:25:55.604Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -20531,8 +20531,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "e5c50700e72f9e5be3b177a5e30656a04fe68fea18d0de8a8632bf934a9e8059",
-      "created_at": "2026-12-02T17:48:52.372Z"
+      "content_hash": "56e39044f4845cf337714672b7f66bd6c6d158adb446b2599d8828b9591d1791",
+      "created_at": "2026-12-03T20:26:10.387Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",
@@ -25503,8 +25503,8 @@
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "repository": "nginx/kubernetes-ingress",
-      "content_hash": "a4a74c2fcacf52e01683d6a132e8a2a004380648b1bce41fb892530bc87879ee",
-      "created_at": "2026-12-02T05:24:26.735Z"
+      "content_hash": "01827c0991dc512b8740a46765473a67709f112d384b9198f39c4a638c7fee42",
+      "created_at": "2026-12-03T20:26:03.921Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants",
@@ -29742,8 +29742,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-research-knowledge-intelligence-xhtoken-spark-x2-6.md",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
-      "content_hash": "716c90b0055aef12e2786b95c6de812cd2ee76b84988d4208001db6bfd8b5a46",
-      "created_at": "2026-11-28T23:47:54.481Z"
+      "content_hash": "6f5c51ee55d102ef880d5ffac014ecd5922544784be12ba9df80b69ca0fa3c8c",
+      "created_at": "2026-12-03T20:25:52.680Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar",
@@ -29769,8 +29769,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-learnings-research-knowledge-intelligence-hf-xhtok.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-gguf-learnings",
-      "content_hash": "df3dc970d08e4b9f0ddf089b5fbad2a16c9b3bca7858cae45873cba8bc28e3d9",
-      "created_at": "2026-11-28T23:48:15.737Z"
+      "content_hash": "330033b069d39c5e1b0c222f79dc5ddc5cf6149017717b683464e955e6ac32e7",
+      "created_at": "2026-12-03T20:26:11.238Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T20:13:22.032Z",
+  "last_updated": "2026-12-03T20:26:12.736Z",
   "directives": [
     {
       "id": "CD-001",
@@ -102693,6 +102693,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
       "domain_letter": "J"
+    },
+    {
+      "id": "CD-8JLY",
+      "directive_title": "decouple NEF builds from COMMON_NIXPKGS_URL",
+      "source_repo": "flox/flox",
+      "source_commit": "92c959ee",
+      "staged_file": "11_INBOX/candidate-directives/CD-8JLY-decouple-nef-builds-from-common_nixpkgs_url.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8X34",
+      "directive_title": "MongoDB replication never ended the session it started for each push",
+      "source_repo": "pubkey-rxdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8X34-mongodb-replication-never-ended-the-session-it-started-for-each-push.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8Q1U",
+      "directive_title": "build PR binaries from the merge ref so the cache key matches",
+      "source_repo": "nginx/kubernetes-ingress",
+      "source_commit": "fbae6103",
+      "staged_file": "11_INBOX/candidate-directives/CD-8Q1U-build-pr-binaries-from-the-merge-ref-so-the-cache-key-matches.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8RUE",
+      "directive_title": "ssh/tailssh: don't switch host keys when OpenSSH creates new ones",
+      "source_repo": "tailscale/tailscale",
+      "source_commit": "bf353f97",
+      "staged_file": "11_INBOX/candidate-directives/CD-8RUE-ssh-tailssh-don-t-switch-host-keys-when-openssh-creates-new-ones.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8V0I",
+      "directive_title": "build): decouple NEF builds from COMMON_NIXPKGS_URL",
+      "source_repo": "flox-flox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8V0I-build-decouple-nef-builds-from-common_nixpkgs_url.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-87ACE9",
+      "directive_title": "MongoDB replication never ended the session it started for each push",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pubkey-rxdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-87ACE9-mongodb-replication-never-ended-the-sess.md",
+      "staged_date": "2026-12-03"
     }
   ]
 }

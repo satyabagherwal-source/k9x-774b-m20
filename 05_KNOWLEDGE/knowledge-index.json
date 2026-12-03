@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T20:13:22.491Z",
+  "last_updated": "2026-12-03T20:26:13.583Z",
   "total_verified_learnings": 9203,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29962,
+  "total_items": 29970,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112413,10 +112413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "94f41e98",
-      "content_hash": "24e413d88db83e1b923cfa73bdfdf19486f4e0053b1104be3570e30d1618f4c8",
+      "source_version": "bf353f97",
+      "content_hash": "993b78082858c02fedf767345cdb4349a1dc86ff0b68a2c98fe37087bd2dc1cd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T15:25:57.876Z"
+      "persisted_at": "2026-12-03T20:26:06.207Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "94f41e98",
-      "content_hash": "923b324b79663ddb1b4e31ddfa85729ab8280fc172966421a443ba39acd56c41",
+      "source_version": "bf353f97",
+      "content_hash": "05a3f78582a98f962f6f7eb90ae0f55e323380bdfc9fb8253f813d323bd9ba54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:25:58.187Z"
+      "persisted_at": "2026-12-03T20:26:06.462Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -217320,8 +217320,8 @@
       "slug": "pubkey-rxdb",
       "platform": "github",
       "source_url": "https://github.com/pubkey/rxdb",
-      "source_version": "3429a00f",
-      "content_hash": "95eadc4d2f4a8f3cac6890e6c9e10e6b4bcef12b7d82b3a51a51f485a99aa6bc",
+      "source_version": "22976b87",
+      "content_hash": "1f521ae40b785874483c020b910e1f71229ea6f2edc1ad1c2181418983378ad7",
       "dossier_path": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "promoted_rules": [
@@ -217369,6 +217369,11 @@
           "number": 11580,
           "title": "Enhance bug hunt session guidelines",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12094,
+          "title": "MongoDB replication never ended the session it started for each push",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217376,7 +217381,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:50:48.620Z",
+      "verified_at": "2026-12-03T20:26:01.438Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217418,10 +217423,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "repository": "pubkey/rxdb",
-      "source_version": "3429a00f",
-      "content_hash": "a0971dc659c97a5d0ff488a9f41e5ed1a35fa2d601a632b4f29e26e12908e7fb",
+      "source_version": "22976b87",
+      "content_hash": "5a5bb61215dec03302b95d947c8a76d30c606eeea1058ae4f326f0a5544a2e57",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:50:49.363Z"
+      "persisted_at": "2026-12-03T20:26:02.473Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb",
@@ -217430,10 +217435,10 @@
       "relative_path": "12_DECISIONS/ADR-pubkey-rxdb-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "3429a00f",
-      "content_hash": "2b8aa53effbfe9e58470f461c3d3eeb96d830acdff4b0d08b0eeb8b615e20ccd",
+      "source_version": "22976b87",
+      "content_hash": "7988a998b15a76550481c41cae074f2abb0a39ed9162013a9f2aec66d8219bd5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:50:49.558Z"
+      "persisted_at": "2026-12-03T20:26:02.732Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb",
@@ -217442,10 +217447,10 @@
       "relative_path": "08_VERIFICATION/pubkey-rxdb-verification-protocol-empirical-defect-shield-for-pubkey-rxdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "3429a00f",
-      "content_hash": "f360e67bf9f8e3093497b11d8f403c39103c3680bad233dd06a3eec9d4291c6d",
+      "source_version": "22976b87",
+      "content_hash": "7182456b81edade19844fa755ce6749e5efb26be502cc3f56d37b7cdaed24362",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:50:49.748Z"
+      "persisted_at": "2026-12-03T20:26:02.972Z"
     },
     "learn-github-k3s-io-k3s": {
       "learning_id": "learn-github-k3s-io-k3s",
@@ -217597,9 +217602,9 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fe2d2bca46b3ef2097ada5fd729688c160210942c6d2aa08cf42645f0f778b1",
+      "content_hash": "8ceec583aa983170aad4e1c6a430c7b409a5921021422e1e079d2ee713dc3bca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:50:56.429Z"
+      "persisted_at": "2026-12-03T20:26:13.038Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings",
@@ -217609,9 +217614,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd00ac574feda4fa3eb84a7161a9866dbb43dd57314175fca27f41dc29b1cc48",
+      "content_hash": "8efa36905401702c5fca84ca6deaa11c9e89da824d327d177769bd3882bd7e03",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:50:56.632Z"
+      "persisted_at": "2026-12-03T20:26:13.358Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings",
@@ -217621,9 +217626,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "13cb7b5a712e0def3b1495c923f313b667904e26f649507f8de2611d97c8098d",
+      "content_hash": "0c447f0fd79d2a1469aacb573704a369921e40bd53778bdc98f249f3bbd08c32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:50:56.806Z"
+      "persisted_at": "2026-12-03T20:26:13.583Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -219913,10 +219918,10 @@
       "relative_path": "08_VERIFICATION/nginx-kubernetes-ingress-verification-protocol-empirical-defect-shield-for-nginx.md",
       "title": "Verification Protocol: Empirical Defect Shield for nginx/kubernetes-ingress",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "1a0ae63b",
-      "content_hash": "491f23b21e49dc3c0af352d5f2611fe4164a23d8163a4d3587927c2f4cf21e3b",
+      "source_version": "fbae6103",
+      "content_hash": "701129f34449d7c9505f0231139917f051d91ab8c62ab2102a6b4c10cfaf8ea5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:24:26.992Z"
+      "persisted_at": "2026-12-03T20:26:04.174Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria",
@@ -226075,8 +226080,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "94f41e98",
-      "content_hash": "921d63101c6a71dc119013403b6aa263cb1433d5a74ce88c8f55eadb96f18669",
+      "source_version": "bf353f97",
+      "content_hash": "767cfa4e7f16fb3b367da7bde22b6e390de029eaee7e6d6f382a57d6ae62312a",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -226329,6 +226334,11 @@
           "number": 12036,
           "title": "net/{captivedetection,netns}: bind captive portal probes to interfaces on Window",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12096,
+          "title": "ssh/tailssh: don't switch host keys when OpenSSH creates new ones",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226336,7 +226346,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:25:56.788Z",
+      "verified_at": "2026-12-03T20:26:05.246Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249388,8 +249398,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "18d9fbe4",
-      "content_hash": "f478ff31dbea9cc37b73bb8e8c74365ed728265204697faa086354882b580513",
+      "source_version": "92c959ee",
+      "content_hash": "c06b192aa8cc0b4f382e26c659608a9bea9429a055b461d5c80bee4f341ce7e8",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -249452,6 +249462,11 @@
           "number": 11815,
           "title": "report a missing version once, not once per system",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12093,
+          "title": "decouple NEF builds from COMMON_NIXPKGS_URL",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249459,7 +249474,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T17:48:34.293Z",
+      "verified_at": "2026-12-03T20:25:54.565Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249501,10 +249516,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "18d9fbe4",
-      "content_hash": "262d335369c44adef4f7ff1aea072d75d4bc4de4172c1085cd3fba728e38a9d3",
+      "source_version": "92c959ee",
+      "content_hash": "469e2f70cc06fab2669004efe6a9d3ae8475f514c74b859b8c14bab63797e9dd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T17:48:35.427Z"
+      "persisted_at": "2026-12-03T20:25:55.604Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -249513,10 +249528,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "18d9fbe4",
-      "content_hash": "054b88afd971079073465f01cd7035dd97920b465ea2110cb7e6c5eeb993888e",
+      "source_version": "92c959ee",
+      "content_hash": "97553318526efab59e003dc82f3a29d368bd3713adf23a15b54247c07d0d62c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:48:35.842Z"
+      "persisted_at": "2026-12-03T20:25:55.871Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -249564,9 +249579,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5c50700e72f9e5be3b177a5e30656a04fe68fea18d0de8a8632bf934a9e8059",
+      "content_hash": "56e39044f4845cf337714672b7f66bd6c6d158adb446b2599d8828b9591d1791",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T17:48:52.372Z"
+      "persisted_at": "2026-12-03T20:26:10.387Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -249576,9 +249591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "346c2e13d7fe4289fbd04d715e9080be54a20fb4140bc11cb4f51c268b9d2842",
+      "content_hash": "f83963554efb58b4acf532e9593b534638f1a4d89036779744b41f3137d86175",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:48:52.704Z"
+      "persisted_at": "2026-12-03T20:26:10.638Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -268475,10 +268490,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "1a0ae63b",
-      "content_hash": "a4a74c2fcacf52e01683d6a132e8a2a004380648b1bce41fb892530bc87879ee",
+      "source_version": "fbae6103",
+      "content_hash": "01827c0991dc512b8740a46765473a67709f112d384b9198f39c4a638c7fee42",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T05:24:26.735Z"
+      "persisted_at": "2026-12-03T20:26:03.921Z"
     },
     "learn-github-rustls-rustls": {
       "learning_id": "learn-github-rustls-rustls",
@@ -288819,7 +288834,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
       "source_version": "hf-xhtoken-spark-x2.6-4b-gguf",
-      "content_hash": "86ae1699c175d9570c2be95303aa1e7a7f3d06607c3a562c1d442a96a3015823",
+      "content_hash": "23b1e84247f17817572520e2ec8d5d2a74f8121395c4c330937d5eddb08de9cc",
       "dossier_path": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md",
       "promoted_rules": [],
@@ -288828,7 +288843,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T23:47:53.795Z",
+      "verified_at": "2026-12-03T20:25:51.987Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288845,9 +288860,9 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B-GGUF Core Invariants",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
       "source_version": "hf-xhtoken-spark-x2.6-4b-gguf",
-      "content_hash": "716c90b0055aef12e2786b95c6de812cd2ee76b84988d4208001db6bfd8b5a46",
+      "content_hash": "6f5c51ee55d102ef880d5ffac014ecd5922544784be12ba9df80b69ca0fa3c8c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T23:47:54.481Z"
+      "persisted_at": "2026-12-03T20:25:52.680Z"
     },
     "rule-9035": {
       "learning_id": "rule-9035",
@@ -288919,9 +288934,9 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-gguf-learnings Core Invariants",
       "repository": "hf-xhtoken-spark-x2.6-4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "df3dc970d08e4b9f0ddf089b5fbad2a16c9b3bca7858cae45873cba8bc28e3d9",
+      "content_hash": "330033b069d39c5e1b0c222f79dc5ddc5cf6149017717b683464e955e6ac32e7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T23:48:15.737Z"
+      "persisted_at": "2026-12-03T20:26:11.238Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
@@ -414743,6 +414758,108 @@
       "content_hash": "0fb69f89254f9dde826922a82717b5c1f9f5dc2842a617b76ab16d7abe9f1ea0",
       "domain_letter": "J",
       "persisted_at": "2026-12-03T20:13:22.032Z"
+    },
+    "rule-12093": {
+      "learning_id": "rule-12093",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12093,
+      "title": "decouple NEF builds from COMMON_NIXPKGS_URL",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "92c959ee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:25:54.565Z"
+    },
+    "candidate_directive-decouple-nef-builds-from-common_nixpkgs_url": {
+      "item_id": "candidate_directive-decouple-nef-builds-from-common_nixpkgs_url",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8JLY-decouple-nef-builds-from-common_nixpkgs_url.md",
+      "title": "decouple NEF builds from COMMON_NIXPKGS_URL",
+      "repository": "flox/flox",
+      "source_version": "92c959ee",
+      "content_hash": "34c3e7384e36c18172a3fd483fb961ef3fc7f12ae673f76058f905ba15efe1bf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T20:25:55.276Z"
+    },
+    "rule-12094": {
+      "learning_id": "rule-12094",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12094,
+      "title": "MongoDB replication never ended the session it started for each push",
+      "source_url": "https://github.com/pubkey/rxdb",
+      "source_version": "22976b87",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:26:01.438Z"
+    },
+    "candidate_directive-mongodb-replication-never-ended-the-session-it-started-for-each-push": {
+      "item_id": "candidate_directive-mongodb-replication-never-ended-the-session-it-started-for-each-push",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8X34-mongodb-replication-never-ended-the-session-it-started-for-each-push.md",
+      "title": "MongoDB replication never ended the session it started for each push",
+      "repository": "pubkey-rxdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8463d1096a41352f657843bab03a23d65dfaa68695ff17d7db5312143ab2c38",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T20:26:12.736Z"
+    },
+    "candidate_directive-build-pr-binaries-from-the-merge-ref-so-the-cache-key-matches": {
+      "item_id": "candidate_directive-build-pr-binaries-from-the-merge-ref-so-the-cache-key-matches",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8Q1U-build-pr-binaries-from-the-merge-ref-so-the-cache-key-matches.md",
+      "title": "build PR binaries from the merge ref so the cache key matches",
+      "repository": "nginx/kubernetes-ingress",
+      "source_version": "fbae6103",
+      "content_hash": "bc7a6fd3cddba9d75195dc862a5e9a7789238b43664bf010fcb706555383a32a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T20:26:03.624Z"
+    },
+    "rule-12096": {
+      "learning_id": "rule-12096",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12096,
+      "title": "ssh/tailssh: don't switch host keys when OpenSSH creates new ones",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "bf353f97",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:26:05.246Z"
+    },
+    "candidate_directive-ssh-tailssh-don-t-switch-host-keys-when-openssh-creates-new-ones": {
+      "item_id": "candidate_directive-ssh-tailssh-don-t-switch-host-keys-when-openssh-creates-new-ones",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8RUE-ssh-tailssh-don-t-switch-host-keys-when-openssh-creates-new-ones.md",
+      "title": "ssh/tailssh: don't switch host keys when OpenSSH creates new ones",
+      "repository": "tailscale/tailscale",
+      "source_version": "bf353f97",
+      "content_hash": "9b999b4d818b167df769227d12cda03c99f272fa05d12978f67a64d523d8c2fb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T20:26:05.943Z"
+    },
+    "candidate_directive-build-decouple-nef-builds-from-common_nixpkgs_url": {
+      "item_id": "candidate_directive-build-decouple-nef-builds-from-common_nixpkgs_url",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8V0I-build-decouple-nef-builds-from-common_nixpkgs_url.md",
+      "title": "build): decouple NEF builds from COMMON_NIXPKGS_URL",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c63cea7529d42d72a442df91674558064e2e7850bfc43e1e2d592b97744eabb5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T20:26:10.056Z"
     }
   },
   "ai-builder-brain": {

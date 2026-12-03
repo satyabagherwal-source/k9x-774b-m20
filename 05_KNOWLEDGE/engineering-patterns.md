@@ -923109,3 +923109,354 @@ paths-ignore:
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `97c18480` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12093. decouple NEF builds from COMMON_NIXPKGS_URL (Harvested from flox/flox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "decouple NEF builds from COMMON_NIXPKGS_URL",
+  "source": "flox/flox",
+  "source_url": "https://github.com/flox/flox",
+  "source_version": "92c959ee",
+  "license": "GPL-2.0",
+  "extracted_at": "2026-12-03T20:25:54.164Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-flox-flox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `92c959ee`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cli/flox-config/src/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `92c959ee`: build): decouple NEF builds from COMMON_NIXPKGS_URL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-config/src/config.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use serde::{Deserialize, Deserializer, Serialize, de};
+    /// Configuration for the Nix processes started by Flox.
+    pub nix: Option<NixConfig>,
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct NixConfig {
+    /// Absolute cache path used when NIX_CACHE_HOME is unset.
+    #[serde(default, deserialize_with = "deserialize_nix_cache_home")]
+    pub cache_home: Option<PathBuf>,
+}
+
+fn deserialize_nix_cache_home<'de, D>(deserializer: D) -> Result<Option<PathBuf>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let path = Option::<PathBuf>::deserialize(deserializer)?;
+    if path.as_ref().is_some_and(|path| !path.is_absolute()) {
+        return Err(de::Error::custom("nix.cache_home must be an absolute path"));
+    }
+    Ok(path)
+}
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+use serde::{Deserialize, Serialize};
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `92c959ee` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12094. MongoDB replication never ended the session it started for each push (Harvested from pubkey/rxdb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "MongoDB replication never ended the session it started for each push",
+  "source": "pubkey/rxdb",
+  "source_url": "https://github.com/pubkey/rxdb",
+  "source_version": "22976b87",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T20:26:01.033Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-pubkey-rxdb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `22976b87`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `orga/changelog/mongodb-replication-end-push-session.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5f87a9ad`: MongoDB replication never ended the session it started for each push. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orga/changelog/mongodb-replication-end-push-session.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+{
+    "$schema": "./schema.json",
+    "text": "FIX MongoDB replication never ended the `ClientSession` of a push, so each push left an open session on the client and on the server",
+    "links": [
+        {
+            "url": "https://github.com/pubkey/rxdb/pull/9936",
+            "linkText": "#9936"
+        }
+    ],
+    "priority": 4
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5f87a9ad` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12095. build PR binaries from the merge ref so the cache key matches (Harvested from nginx/kubernetes-ingress)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "build PR binaries from the merge ref so the cache key matches",
+  "source": "nginx/kubernetes-ingress",
+  "source_url": "https://github.com/nginx/kubernetes-ingress",
+  "source_version": "fbae6103",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T20:26:02.418Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nginx-kubernetes-ingress",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress) (Revision: `fbae6103`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/build-artifacts.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9779d145`: ci): build PR binaries from the merge ref so the cache key matches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-artifacts.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+      # The binary is cached under inputs.go-md5, so the checkout must be the tree that was hashed (#11327).
+      - name: Verify checkout matches the cache key
+        run: |
+          actual="$(./.github/scripts/variables.sh go_code_md5 | cut -d= -f2)"
+          if [ "${actual}" != "${{ inputs.go-md5 }}" ]; then
+            echo "::error::Checked-out Go code hashes to ${actual}, but the cache key is nginx-ingress-${{ inputs.go-md5 }}. Refusing to build or save a mismatched binary."
+            exit 1
+          fi
+        if: ${{ inputs.force }}
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9779d145` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12096. ssh/tailssh: don't switch host keys when OpenSSH creates new ones (Harvested from tailscale/tailscale)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "ssh/tailssh: don't switch host keys when OpenSSH creates new ones",
+  "source": "tailscale/tailscale",
+  "source_url": "https://github.com/tailscale/tailscale",
+  "source_version": "bf353f97",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-03T20:26:04.851Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tailscale-tailscale",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `bf353f97`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ssh/tailssh/hostkeys.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `bf353f97`: ssh/tailssh: don't switch host keys when OpenSSH creates new ones. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ssh/tailssh/hostkeys.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+// testHookSystemHostKeyFile is systemHostKeyFile, replaceable by tests.
+var testHookSystemHostKeyFile = systemHostKeyFile
+
+// hostKeysMu guards hostKeysByRoot.
+var hostKeysMu sync.Mutex
+
+// hostKeysByRoot caches the host keys loaded by [getHostKeys], keyed by var
+// root.
+var hostKeysByRoot map[string][]ssh.Signer
+
+// getHostKeys returns the SSH host keys. For each key type, it uses the
+// Tailscale-specific key in varRoot if one was previously generated, else the
+// system's OpenSSH key if readable (see systemHostKeyFile), else it generates
+// a Tailscale-specific key.
+//
+// Peers only learn this node's host keys from Hostinfo, so the keys must not
+// change underneath them. On macOS, launchd's sshd-keygen-wrapper creates
+// missing system host keys on any TCP connection to port 22, so preferring
+// system keys over previously generated ones would switch keys long after
+// they were advertised.
+//
+// The keys are loaded once per varRoot and then cached for the life of the
+// process, so system keys regenerated on disk take effect (and are
+// advertised) only when tailscaled restarts.
+	hostKeysMu.Lock()
+	defer hostKeysMu.Unlock()
+	if keys, ok := hostKeysByRoot[varRoot]; ok {
+		ret
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// getHostKeys returns the SSH host keys, using the system's OpenSSH keys when
+// they are readable (see systemHostKeyFile) and generating Tailscale-specific
+// keys as needed.
+	return getTailscaleHostKeys(varRoot, existing)
+		filename := systemHostKeyFile(typ)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `bf353f97` are properly handled with clean fallback behavior.

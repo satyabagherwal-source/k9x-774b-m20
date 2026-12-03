@@ -15837,3 +15837,8 @@ Every entry in this ledger must capture:
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `f317040f` | Multi-dimensional audit evidence | 2026-12-03T20:13:09.796Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `74823cd7` | Multi-dimensional audit evidence | 2026-12-03T20:13:14.074Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `97c18480` | Multi-dimensional audit evidence | 2026-12-03T20:13:15.319Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b-gguf` | `https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-03T20:25:52.367Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `92c959ee` | Multi-dimensional audit evidence | 2026-12-03T20:25:54.942Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `22976b87` | Multi-dimensional audit evidence | 2026-12-03T20:26:01.789Z |
+| `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `fbae6103` | Multi-dimensional audit evidence | 2026-12-03T20:26:03.267Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `bf353f97` | Multi-dimensional audit evidence | 2026-12-03T20:26:05.606Z |

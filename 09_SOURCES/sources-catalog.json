@@ -2793,10 +2793,10 @@
     "repository": "pubkey/rxdb",
     "platform": "github",
     "sourceUrl": "https://github.com/pubkey/rxdb",
-    "sourceVersion": "3429a00f",
+    "sourceVersion": "22976b87",
     "license": "Apache-2.0",
-    "contentHash": "95eadc4d2f4a8f3cac6890e6c9e10e6b4bcef12b7d82b3a51a51f485a99aa6bc",
-    "lastHarvestedAt": "2026-12-01T13:50:48.910Z",
+    "contentHash": "1f521ae40b785874483c020b910e1f71229ea6f2edc1ad1c2181418983378ad7",
+    "lastHarvestedAt": "2026-12-03T20:26:01.789Z",
     "learningId": "learn-github-pubkey-rxdb"
   },
   "karmada-io-karmada": {
@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "18d9fbe4",
+    "sourceVersion": "92c959ee",
     "license": "GPL-2.0",
-    "contentHash": "f478ff31dbea9cc37b73bb8e8c74365ed728265204697faa086354882b580513",
-    "lastHarvestedAt": "2026-12-02T17:48:34.721Z",
+    "contentHash": "c06b192aa8cc0b4f382e26c659608a9bea9429a055b461d5c80bee4f341ce7e8",
+    "lastHarvestedAt": "2026-12-03T20:25:54.942Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "94f41e98",
+    "sourceVersion": "bf353f97",
     "license": "BSD-3-Clause",
-    "contentHash": "921d63101c6a71dc119013403b6aa263cb1433d5a74ce88c8f55eadb96f18669",
-    "lastHarvestedAt": "2026-12-03T15:25:57.164Z",
+    "contentHash": "767cfa4e7f16fb3b367da7bde22b6e390de029eaee7e6d6f382a57d6ae62312a",
+    "lastHarvestedAt": "2026-12-03T20:26:05.606Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "1a0ae63b",
+    "sourceVersion": "fbae6103",
     "license": "Apache-2.0",
-    "contentHash": "ee2e6ab4ce5e13af8d911fc4e65572ad7b1467dc25f2ec15aec637ac426bca78",
-    "lastHarvestedAt": "2026-12-02T05:24:26.106Z",
+    "contentHash": "ab2b095afc11f90e5d9e9f9d6a3e81518856c2f46b4eed9ce36598a55a8b017e",
+    "lastHarvestedAt": "2026-12-03T20:26:03.267Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {
@@ -10815,8 +10815,8 @@
     "sourceUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
     "sourceVersion": "hf-xhtoken-spark-x2.6-4b-gguf",
     "license": "Open-Source",
-    "contentHash": "86ae1699c175d9570c2be95303aa1e7a7f3d06607c3a562c1d442a96a3015823",
-    "lastHarvestedAt": "2026-11-28T23:47:54.147Z",
+    "contentHash": "23b1e84247f17817572520e2ec8d5d2a74f8121395c4c330937d5eddb08de9cc",
+    "lastHarvestedAt": "2026-12-03T20:25:52.367Z",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf"
   },
   "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb": {

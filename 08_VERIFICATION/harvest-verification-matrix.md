@@ -15804,3 +15804,8 @@
 | `CYCLE-20261203-S4YN` | `2026-12-03T20:13:09.791Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12090` | Yes (`eda8d5e2...`) |
 | `CYCLE-20261203-S89H` | `2026-12-03T20:13:14.069Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12091` | Yes (`1e4a11a4...`) |
 | `CYCLE-20261203-S983` | `2026-12-03T20:13:15.315Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12092` | Yes (`d7a4c2c9...`) |
+| `CYCLE-20261203-8HD6` | `2026-12-03T20:25:52.362Z` | `XHToken/Spark-X2.6-4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md` | Yes (`23b1e842...`) |
+| `CYCLE-20261203-8JCP` | `2026-12-03T20:25:54.937Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12093` | Yes (`c06b192a...`) |
+| `CYCLE-20261203-8OMW` | `2026-12-03T20:26:01.784Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12094` | Yes (`1f521ae4...`) |
+| `CYCLE-20261203-8PRY` | `2026-12-03T20:26:03.262Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12095` | Yes (`ab2b095a...`) |
+| `CYCLE-20261203-8RKY` | `2026-12-03T20:26:05.602Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12096` | Yes (`767cfa4e...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source**: github ([https://github.com/flox/flox](https://github.com/flox/flox))  
-> **Source Version**: `18d9fbe4`  
+> **Source Version**: `92c959ee`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T17:48:32.954Z  
+> **Timestamp**: 2026-12-03T20:25:53.405Z  
 > **Learning ID**: `learn-github-flox-flox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T17:48:32.746Z  
+> **Harvest Timestamp**: 2026-12-03T20:25:53.399Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4226 stars
+- **Stars / Engagement**: 4228 stars
 
 ---
 
@@ -1442,641 +1442,392 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `46a5457b` (2026-11-20)
-**Commit Message**: fix(lock): report a missing version once, not once per system
+### Incident Patch 1: `92c959ee` (2026-12-02)
+**Commit Message**: fix(build): decouple NEF builds from COMMON_NIXPKGS_URL (#4881)
 
-The catalog sends one version-not-found message per system, and each
-message names its system. When there was no other stability to suggest,
-each was printed as it arrived, so a version that exists nowhere was
-reported once per system.
+## Proposed Changes
 
-Those messages now merge into one failure per install ID, written
-from the manifest rather than from the catalog's text. The failure
-ends with a line naming `flox show` for the package, the command that
-lists the versions that exist.
+Follow-up to merged #4888. The cache-location change is stacked above
+this in #4893.
 
-Before:
+Package the pinned nixpkgs library as a standalone store object,
+including its license, and supply it through NEF's canonical
+`default.nix` interface with `nixpkgs-lib-url` / `nixpkgs-lib` inputs.
 
-    $ flox install nodejs@99
-    ✘ ERROR: resolution failed: multiple resolution failures:
-    - No version compatible with '99' found for 'nodejs' on 'aarch64-darwin'.
-    - No version compatible with '99' found for 'nodejs' on 'aarch64-linux'.
-    - No version compatible with '99' found for 'nodejs' on 'x86_64-linux'.
+`NIXPKGS_LIB_URL` selects the same library for CLI discovery, Makefile
+discovery and expression evaluation, development shells, and both Rust
+build pipelines. Direct NEF calls that omit the explicit URL derive the
+library from their selected nixpkgs source.
 
-After:
+`flox build` and `flox publish` prefetch `COMMON_NIXPKGS_URL` when a
+selected target is a manifest build. Expression-only builds and
+publishes use the bundled library for discovery. The diff is 40
+additions and 12 deletions across eleven files.
 
-    $ flox install nodejs@99
-    ✘ ERROR: resolution failed:
-    No version compatible with '99' found for 'nodejs'.
-    Run 'flox show nodejs' to see the versions that exist.
+## Verification
 
-The systems are named only when the failure is on fewer systems than
-were requested for the package, so a package that is missing everywhere
-reads d
+- All 26 build-command tests and all 47 NEF tests pass.
+- CLI compilation, `nix build .#flox-package-builder`, installed
+Makefile discovery, and all push hooks pass.
+- Offline discovery succeeds with `nixpkgs-url` set to throw if
+evaluated.
+- A complete expression build succeeds while the selected nixpkgs
+f
 
-**File**: `cli/flox-rust-sdk/src/providers/lock_manifest.rs` (modified, +390/-24)
+**File**: `cli/flox-config/src/config.rs` (modified, +22/-1)
 ```diff
-@@ -1172,9 +1172,7 @@ impl LockManifest {
-                         tracing::debug!(kind = "version_not_found");
-                         let Some(failure) = versions_at_other_stabilities.get(&inner.install_id)
-                         else {
--                            failures.push(ResolutionFailure::FallbackMessage {
--                                msg: inner.msg.clone(),
--                            });
-+                            Self::record_version_unavailable(&mut failures, inner, manifest);
-                             continue;
-                         };
-                         // The catalog sends one message per system; report
-@@ -1222,15 +1220,53 @@ impl LockManifest {
-         Ok(failures)
+@@ -10,7 +10,7 @@ use flox_core::features::Features;
+ use flox_core::floxhub::Floxhub;
+ use floxhub_client::CatalogFlakeFetcher;
+ use glob::{MatchOptions, Pattern};
+-use serde::{Deserialize, Serialize};
++use serde::{Deserialize, Deserializer, Serialize, de};
+ use toml_edit::Key;
+ use tracing::debug;
+ use url::Url;
+@@ -137,6 +137,9 @@ pub struct FloxConfig {
+     #[serde(default)]
+     pub catalog_flake_fetcher: CatalogFlakeFetcher,
+ 
++    /// Configuration for the Nix processes started by Flox.
++    pub nix: Option<NixConfig>,
++
+     /// Authentication mode for FloxHub.
+     /// Unset means the consumer's compiled-in default.
+     pub floxhub_authn_mode: Option<AuthnMode>,
+@@ -245,6 +248,24 @@ pub enum EnvironmentPromptConfig {
+     HideDefault,
+ }
+ 
++#[derive(Clone, Debug, Deserialize, Serialize)]
++pub struct NixConfig {
++    /// Absolute cache path used when NIX_CACHE_HOME is unset.
++    #[serde(default, deserialize_with = "deserialize_nix_cache_home")]
++    pub cache_home: Option<PathBuf>,
++}
++
++fn deserialize_nix_cache_home<'de, D>(deserializer: D) -> Result<Option<PathBuf>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    let path = Option::<PathBuf>::deserialize(deserializer)?;
++    if path.as_ref().is_some_and(|path| !path.is_absolute()) {
++        return Err(de::Error::custom("nix.cache_home must be an absolute path"));
++    }
++    Ok(path)
++}
++
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+ pub struct PublishConfig {
+     /// Default path of the signing key used by 'flox publish'
+```
+
+**File**: `cli/flox-config/src/load.rs` (modified, +75/-0)
+```diff
+@@ -249,6 +249,81 @@ mod tests {
+         );
      }
  
-+    /// Adds the system a version is missing on to the failure for its install
-+    /// ID, starting one if there is none.
-+    ///
-+    /// The catalog reports a missing version once per system, and its message
-+    /// names the system, so those messages can't be shown as they are without
-+    /// repeating the failure for each system. A message that doesn't name a
-+    /// system has nothing to merge on, so it is kept as the catalog sent it.
-+    fn record_version_unavailable(
-+        failures: &mut Vec<ResolutionFailure>,
-+        msg: &MsgVersionNotFound,
-+        manifest: &ManifestLatest,
-+    ) {
-+        if msg.system.is_empty() {
-+            failures.push(ResolutionFailure::FallbackMessage {
-+                msg: msg.msg.clone(),
-+            });
-+            return;
-+        }
-+        let reported = failures.iter_mut().find_map(|f| match f {
-+            ResolutionFailure::VersionUnavailable(reported)
-+                if reported.install_id == msg.install_id =>
-+            {
-+                Some(reported)
-+            },
-+            _ => None,
-+        });
-+        if let Some(reported) = reported {
-+            reported.add_system(&msg.system);
-+            return;
-+        }
-+        let failure = match VersionUnavailable::new(msg, manifest) {
-+            Some(failure) => ResolutionFailure::VersionUnavailable(failure),
-+            None => ResolutionFailure::FallbackMessage {
-+                msg: msg.msg.clone(),
-+            },
++    #[test]
++    fn nix_cache_home_accepts_system_config_and_environment_override() {
++        let user_config_dir = tempfile::tempdir().unwrap();
++        let system_config_dir = tempfile::tempdir().unwrap();
++        fs::write(
++            system_config_dir.path().join(FLOX_CONFIG_FILE),
++            "[nix]\ncache_home = '/system/cache'",
++        )
++        .unwrap();
++
++        let parse = |env| {
++            Config::parse_with(
++                &mock_flox_dirs(),
++                user_config_dir.path(),
++                Some(system_config_dir.path()),
++                env,
++            )
++            .unwrap()
++            .flox
++            .nix
++            .unwrap()
++            .cache_home
 +        };
-+        failures.push(failure);
++        assert_eq!(parse(vec![]), Some(PathBuf::from("/system/cache")));
++        assert_eq!(
++            parse(vec![("FLOX_NIX_CACHE_HOME".into(), "/env/cache".into())]),
++            Some(PathBuf::from("/env/cache"))
++        );
 +    }
 +
-     /// Versions that a group's stability lacks but another stability has,
-     /// keyed by install ID.
-     ///
-     /// The catalog reports a missing version once per system, so this keeps
-     /// the stabilities with a build on every system. A version that no
--    /// stability has on every system is left out, and its per-system messages
--    /// are reported as the catalog sent them. So is a version with a message
--    /// that doesn't name stabilities: stability advice would hide that
--    /// system's failure.
-+    /// stability has on every system is left out, and is reported without
-+    /// stability advice. So is a version with a message that doesn't name
-+    /// stabilities: stability advice would hide that system's failure.
-     fn versions_at_other_stabilities(
-         msgs: &[ResolutionMessage],
-         manifest: &ManifestLatest,
-@@ -1528,6 +1564,7 @@ pub enum ResolutionFailure {
-         invalid_systems: Vec<String>,
-     },
-     SystemsNotOnSamePage(MsgAttrPathNotFoundSystemsNotOnSamePage),
-+    VersionUnavailable(VersionUnavailable),
-     ConstraintsTooTight {
-         catalog_message: MsgConstraintsTooTight,
-         group: String,
-@@ -1538,6 +1575,84 @@ pub enum ResolutionFailure {
-     },
- }
- 
-+/// A package with no build that satisfies its version constraint, on one or
-+/// more of the systems requested for it.
-+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-+pub struct VersionUnavailable {
-+    pub install_id: String,
-+    pub pkg_path: String,
-+    /// The version constraint from the manifest
-+    pub version: Option<String>,
-+    /// The systems the catalog reported the failure on, sorted
-+    pub systems: Vec<String>,
-+    /// The systems requested for the package, sorted
-+    pub requested_systems: Vec<String>,
-+}
++    #[test]
++    fn nix_cache_home_rejects_relative_system_config() {
++        let user_config_dir = tempfile::tempdir().unwrap();
++        let system_config_dir = tempfile::tempdir().unwrap();
++        fs::write(
++            system_config_dir.path().join(FLOX_CONFIG_FILE),
++            "[nix]\ncache_home = 'relative/cache'",
++        )
++        .unwrap();
 +
-+impl VersionUnavailable {
-+    /// `None` when the manifest doesn't have the package.
-+    fn new(msg: &MsgVersionNotFound, manifest: &ManifestLatest) -> Option<Self> {
-+        let descriptor = manifest.catalog_descriptor_with_id(&msg.install_id)?;
-+        let mut requested_systems = descriptor
-+            .systems
-+            .as_deref()
-+            .or(manifest.options.systems.as_deref())
-+            .unwrap_or(&DEFAULT_SYSTEMS_STR)
-+            .to_vec();
-+        requested_systems.sort();
-+        Some(Self {
-+            install_id: msg.install_id.clone(),
-+            pkg_path: descriptor.pkg_path,
-+            version: descriptor.version,
-+            systems: vec![msg.system.clone()],
-+            requested_systems,
-+        })
++        let error = Config::parse_with(
++            &mock_flox_dirs(),
++            user_config_dir.path(),
++            Some(system_config_dir.path()),
++            [],
++        )
++        .unwrap_err();
++
++        assert!(
++            error
++                .root_cause()
++                .to_string()
++                .contains("nix.cache_home must be an absolute path"),
++            "{error:#}"
++        );
 +    }
 +
-+    fn add_system(&mut self, system: &str) {
-+        if let Err(position) = self.systems.binary_search_by(|s| s.as_str().cmp(system)) {
-+            self.systems.insert(position, system.to_st
++    #[test]
++    fn nix_cache_home_rejects_relative_environment_override() {
++        let user_config_dir = tempfile::tempdir().unwrap();
++        let error = Config::parse_with(&mock_flox_dirs(), user_config_dir.path(), None, [(
++            "FLOX_NIX_CACHE_HOME".into(),
++            "relative/cache".into(),
++        )])
++        .unwrap_err();
++
++        assert!(
++            error
++                .root_cause()
++                .to_string()
++                .contains("nix.cache_home must be an absolute path"),
++            "{error:#}"
++        );
++    }
++
+     #[test]
+     fn set_by_system_config() {
+         let user_config_dir = tempfile::tempdir().unwrap();
 ```
 
-**File**: `cli/tests/install.bats` (modified, +1/-0)
+**File**: `cli/flox-core/src/util/mod.rs` (modified, +28/-0)
 ```diff
-@@ -445,6 +445,7 @@ EOF
-     cat << EOF
- ✘ ERROR: resolution failed:$SPACE
- No version compatible with '14.16.1' found for 'nodejs' on 'aarch64-darwin'.
-+Run 'flox show nodejs' to see the versions that exist.
- EOF
-   )"
+@@ -3,6 +3,7 @@ pub mod message;
+ use std::collections::HashMap;
+ use std::env;
+ use std::ffi::OsString;
++use std::path::{Path, PathBuf};
+ use std::process::Command;
+ use std::sync::OnceLock;
+ 
+@@ -151,6 +152,33 @@ pub fn restore_startup_tls_env(command: &mut Command) {
+     }
  }
-```
-
----
-
-### Incident Patch 2: `9105aeb3` (2026-12-02)
-**Commit Message**: ci: push the remote build-time closure to the R2 CI cache (#4844)
-
-## Problem
-
-`remote-execute-nix-build.sh` only copies the product closures
-(`$DRV^*`) to S3. Everything built along the way (toolchains, test
-dependencies) stays in the remote builder's local store until it is
-garbage collected.
-
-Since the cacert override in `flake.nix` changed the hash of most of
-nixpkgs, `cache.nixos.org` no longer has our toolchain. aarch64-darwin
-and x86_64-linux get it into R2 because runners build them with
-`nix develop`, but x86_64-darwin and aarch64-linux only build on the
-remote builders, so nothing caches them. On #4649 the x86_64-darwin
-build rebuilt 399 derivations (cargo, Python packages, Haskell packages)
-and hit the 120 minute timeout.
-
-## Change
-
-- After the existing S3 push, also copy the build-time closure (every
-  valid output in the derivation closure) to the **R2 CI cache**
-  (`MANAGED_CACHE_PUBLIC_R2_BUCKET`). R2, not S3, so toolchains stay out
-  of the cache users download from.
-- Paths already on `cache.nixos.org` are skipped: one parallel `curl`
-run sends a HEAD request for each path's `.narinfo` and only the misses
-are pushed. On a `hello` build that's 5 of 372 paths. A ski
-
-**File**: `.github/scripts/local-nix-build.sh` (modified, +16/-3)
-```diff
-@@ -45,14 +45,16 @@ function main() {
-     (
-       paths=$(mktemp)
-       cached=$(mktemp)
-+      trap 'rm -f "$paths" "$cached"' EXIT
-       nix-store --query --requisites --include-outputs "$drv" \
-         | grep -v '\.drv$' >"$paths"
-       awk -F/ '{ printf "url = \"https://cache.nixos.org/%s.narinfo\"\noutput = \"/dev/null\"\n", substr($4, 1, 32) }' "$paths" \
-         | curl --silent --head --parallel --parallel-max 32 --config - \
-             --write-out '%{http_code} %{url_effective}\n' \
-         | awk '$1 == 200 { n = split($2, p, "/"); sub(/\.narinfo$/, "", p[n]); print p[n] }' >"$cached" \
-         || true
--      echo "Pushing $(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths (rest are on cache.nixos.org)"
-+      # Not what gets uploaded: nix copy skips paths the CI cache already has.
-+      echo "$(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths are not on cache.nixos.org, copying them to the CI cache"
  
-       { set +x; } 2>/dev/null
-       unset AWS_SESSION_TOKEN
-@@ -62,10 +64,21 @@ function main() {
-       # The cache URL may already carry query parameters.
-       sep='?'
-       [[ "$build_cache" == *\?* ]] && sep='&'
-+      # A cold push can be several GB: stop it after 30 minutes so it cannot
-+      # run into the job timeout. Uploaded paths stay, so the next run picks up
-+      # where this one stopped.
-       { grep -vFf "$cached" "$paths" || true; } \
-         | nix copy --extra-experimental-features nix-command --stdin \
--            --to "$build_cache${sep}secret-key=$secret_key&compression=zstd"
--    ) || echo "::warning::Failed to push the build-time closure to the CI cache"
-+            --to "$build_cache${sep}secret-key=$secret_key&compression=zstd" &
-+      copy=$!
-+      { sleep 1800 && kill "$copy"; } >/dev/null 2>&1 &
-+      watchdog=$!
-+      status=0
-+      wait "$copy" || status=$?
-+      pkill -P "$watchdog" 2>/dev/null || true
-+      kill "$watchdog" 2>/dev/null || true
-+      exit "$status"
-+    ) || echo "::warning::Failed or timed out pushing the build-time closure to the CI cache"
-   fi
- }
- main "$@"
-```
-
-**File**: `.github/scripts/remote-execute-nix-build.sh` (modified, +63/-2)
-```diff
-@@ -9,6 +9,9 @@ function render_remote_cmd() {
-   shift
-   # Whether to publish the build-time outputs as well, see below.
-   local -r copy_build_outputs=${1:-false}
-+  shift || true
-+  # The R2 CI cache to push the build-time closure to, see below.
-+  local -r build_cache=${1:-}
- 
-   local -r nix_build_args=(
-     nix build
-@@ -53,16 +56,72 @@ function render_remote_cmd() {
-   ${nix_copy_args[@]}
-   $nix_copy_build_outputs
-   "
++static NIX_CACHE_HOME_OVERRIDE: OnceLock<PathBuf> = OnceLock::new();
 +
-+  # The copies above only publish the product closures and the crate
-+  # artifacts. Everything else built along the way (toolchains, test
-+  # dependencies) otherwise lives only in the builder's store until it is
-+  # garbage collected, so also push the build-time closure to the R2 CI
-+  # cache, minus what cache.nixos.org already serves. A skipped path is
-+  # still uploaded when a pushed path references it, since a binary cache
-+  # only accepts paths whose references it holds. Best effort: a failed
-+  # push must not fail the build, and if the cache.nixos.org lookup fails
-+  # nothing is skipped.
-+  #
-+  # Keep in sync with the same block in local-nix-build.sh.
-+  if [ -n "$build_cache" ]; then
-+    # The cache URL may already carry query parameters.
-+    local sep='?'
-+    [[ "$build_cache" == *\?* ]] && sep='&'
-+    printf '  BUILD_CACHE_URL=%q\n' "$build_cache${sep}secret-key=/tmp/nix-substituter-secret-key&compression=zstd"
-+    cat <<'EOF'
-+  (
-+    paths=$(mktemp)
-+    cached=$(mktemp)
-+    trap 'rm -f "$paths" "$cached"' EXIT
-+    nix-store --query --requisites --include-outputs "$DRV" \
-+      | grep -v '\.drv$' >"$paths"
-+    awk -F/ '{ printf "url = \"https://cache.nixos.org/%s.narinfo\"\noutput = \"/dev/null\"\n", substr($4, 1, 32) }' "$paths" \
-+      | curl --silent --head --parallel --parallel-max 32 --config - \
-+          --write-out '%{http_code} %{url_effective}\n' \
-+      | awk '$1 == 200 { n = split($2, p, "/"); sub(/\.narinfo$/, "", p[n]); print p[n] }' >"$cached" \
-+      || true
-+    # Not what gets uploaded: nix copy skips paths the CI cache already has.
-+    echo "$(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths are not on cache.nixos.org, copying them to the CI cache"
-+
-+    { set +x; } 2>/dev/null
-+    unset AWS_SESSION_TOKEN
-+    export AWS_ACCESS_KEY_ID="$AWS_R2_ACCESS_KEY_ID"
-+    export AWS_SECRET_ACCESS_KEY="$AWS_R2_SECRET_ACCESS_KEY"
-+    set -x
-+    # A cold push can be several GB: stop it after 30 minutes so it cannot
-+    # run into the job timeout. Uploaded paths stay, so the next run picks up
-+    # where this one stopped.
-+    { grep -vFf "$cached" "$paths" || true; } \
-+      | nix copy --extra-experimental-features nix-command --stdin \
-+          --to "$BUILD_CACHE_URL" &
-+    copy=$!
-+    { sleep 1800 && kill "$copy"; } >/dev/null 2>&1 &
-+    watchdog=$!
-+    status=0
-+    wait "$copy" || status=$?
-+    pkill -P "$watchdog" 2>/dev/null || true
-+    kill "$watchdog" 2>/dev/null || true
-+    exit "$status"
-+  ) || echo "::warning::Failed or timed out pushing the build-time closure to the CI cache"
-+EOF
-+  fi
- }
- export -f render_remote_cmd
- 
- function main() {
--  local -r usage="USAGE: remote-execute-nix-build.sh <attr_path> <remote store> [copy build outputs]"
-+  local -r usage="USAGE: remote-execute-nix-build.sh <attr_path> <remote store> [copy build outputs] [build cache]"
-   local -r attr_path=${1?$usage}
-   shift
-   local -r remote_store=${1?$usage}
-   shift
-   local -r copy_build_outputs=${1:-false}
-+  shift || true
-+  local -r build_cache=${1:-}
- 
-   printenv NIX_SUBSTITUTER_KEY >/tmp/secret-key
- 
-@@ -79,7 +138,9 @@ function main() {
-     -o SendEnv=AWS_ACCESS_KEY_ID \
-     -o SendEnv=AWS_SECRET_ACCESS_KEY \
-     -o SendEnv=AWS_SESSION_TOKEN \
-+    -o SendEnv=AWS_R2_ACCESS_KEY_ID \
-+    -o SendEnv=AWS_R2_SECRET_ACCESS_KEY \
-     "bash -s" \
--    < <(render_remote_cmd "$attr_path" "$remote_store" "$copy_build_outputs")
-+    < <(render_remote_cmd "$attr_path" "$remote_store" "$copy_build_outputs" "$build_cache")
- }
- main "$@"
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +14/-12)
-```diff
-@@ -536,8 +536,9 @@ jobs:
-           # from there to users, flox-installers, and the bats test builders.
-           NIX_SUBSTITUTER: "${{ vars.MANAGED_CACHE_PUBLIC_S3_BUCKET }}"
-           NIX_SUBSTITUTER_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_SECRET_KEY }}"
--          # The CI cache (R2), where local builds also push their build-time
--          # closure, so the sticky disk is only an optimization.
-+          # The CI cache (R2), where every build also pushes its build-time
-+          # closure, so the sticky disks and builder stores are only an
-+          # optimization.
-           BUILD_CACHE: "${{ vars.MANAGED_CACHE_PUBLIC_R2_BUCKET }}"
-           AWS_R2_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
-           AWS_R2_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
-@@ -554,7 +555,7 @@ jobs:
-             if [ "${{ matrix.local }}" = true ]; then
-               ./.github/scripts/local-nix-build.sh "$package" "$NIX_SUBSTITUTER" "$BUILD_CACHE"
-             else
--              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER"
-+              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER" false "$BUILD_CACHE"
-             fi
-             echo "::endgroup::"
-           done
-@@ -678,8 +679,9 @@ jobs:
-         env:
-           NIX_SUBSTITUTER: "${{ vars.MANAGED_CACHE_PUBLIC_S3_BUCKET }}"
-           NIX_SUBSTITUTER_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_SECRET_KEY }}"
--          # The CI cache (R2), where local builds also push their build-time
--          # closure, so the sticky disk is only an optimization.
-+          # The CI cache (R2), where every build also pushes its build-time
-+          # closure, so the sticky disks and builder stores are only an
-+          # optimization.
-           BUILD_CACHE: "${{ vars.MANAGED_CACHE_PUBLIC_R2_BUCKET }}"
-           AWS_R2_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
-           AWS_R2_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
-@@ -694,16 +696,16 @@ jobs:
-           for package in 'packages.${{ matrix.system }}.crate2nix-flox' 'packages.${{ matrix.system }}.crate2nix-flox-activations' 'packages.${{ matrix.system }}.crate2nix-nef-lock-catalog'; do
-             echo "::group::Building $package"
-             if [ "${{ matrix.local }}" = true ]; then
--              # No `true` here: the per-crate outputs only matter to the next
--              # Linux build, and those now run on runners that substitute
--              # from the CI cache (R2), where the build-time closure push
--              # already puts them. Darwin still builds on the remote
--              # builders, which need them in S3.
-+              # No `true` here: the per-crate outputs reach the CI cache (R2)
-+              # through the build-time closure push, and every build reads
-+              # R2 (cache.floxsdlc.com in the flake, and common-setup).
-               ./.github/scripts/local-nix-build.sh "$package" "$NIX_SUBSTITUTER" "$BUILD_CACHE"
-             else
-               # `true`: also publish the per-crate build outputs, which the
--              # product closures do not reference.
--              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER" true
-+              # product closures do not reference, to S3. The closure push
-+              # puts them in R2 too; the S3 copy stays as a safety net while
-+              # that push is best effort.
-+              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER" true "$BUILD_CACHE"
-             fi
-             echo "::endgroup::"
-           done
-```
-
----
-
-### Incident Patch 3: `94126a75` (2026-12-02)
-**Commit Message**: ci: build Linux packages on Blacksmith runners (#4850)
-
-## What
-
-Build the Linux packages on Blacksmith runners instead of the Tailscale
-remote builders. Darwin is unchanged.
-
-- The `x86_64-linux` and `aarch64-linux` legs of `Nix build` and
-  `crate2nix build` build on the runner itself, on
-`blacksmith-16vcpu-ubuntu-2404` and `blacksmith-16vcpu-ubuntu-2404-arm`.
-- `.github/scripts/local-nix-build.sh` is the local counterpart of
-  `remote-execute-nix-build.sh`. It builds `.#<attr>` and copies
-`$DRV $DRV^*` to the same S3 cache, so cache.flox.dev and the bats test
-builders still find the products. It also pushes the build-time closure
-  (minus what cache.nixos.org serves) to the CI cache on R2, so a cold
-  sticky disk mostly downloads instead of rebuilding.
-- `/nix` lives on a sticky disk with one key per job and CPU type
-  (`flox/flox-nix-nix-build-X64`, …), so the dev-shell jobs and the two
-  build jobs never overwrite each other's snapshots. Only main saves
-  snapshots.
-- The "Verify Nix store" check runs on main only for these jobs: main is
-  the only branch that saves the snapshot, and on PR runs the check cost
-  1-2 minutes per job. If main ever saves a broken store, a manual
- 
-
-**File**: `.github/actionlint.yaml` (modified, +2/-0)
-```diff
-@@ -4,4 +4,6 @@ self-hosted-runner:
-     - "blacksmith-2vcpu-ubuntu-2404"
-     - "blacksmith-4vcpu-ubuntu-2404"
-     - "blacksmith-8vcpu-ubuntu-2204"
-+    - "blacksmith-16vcpu-ubuntu-2404"
-+    - "blacksmith-16vcpu-ubuntu-2404-arm"
-     - "blacksmith-12vcpu-macos-26"
-```
-
-**File**: `.github/scripts/local-nix-build.sh` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+#!/usr/bin/env bash
-+
-+# Build a package on this runner and publish its closure, the local
-+# counterpart of remote-execute-nix-build.sh.
-+
-+set -euxo pipefail
-+
-+function main() {
-+  local -r usage="USAGE: local-nix-build.sh <attr_path> <remote store> [<build cache>]"
-+  local -r attr_path=${1?$usage}
-+  shift
-+  local -r remote_store=${1?$usage}
-+  shift
-+  local -r build_cache=${1:-}
-+
-+  local drv
-+  drv="$(nix build \
-+    --no-link \
-+    --print-build-logs \
-+    --json \
-+    ".#$attr_path" | jq -r '.[0].drvPath')"
-+
-+  # Its own copy of the signing key, like remote-execute-nix-build.sh, so
-+  # it cannot drift from the one common-setup wrote for the CI cache.
-+  local secret_key
-+  secret_key="$(mktemp)"
-+  printenv NIX_SUBSTITUTER_KEY >"$secret_key"
-+
-+  nix copy \
-+    --to "$remote_store?secret-key=$secret_key" \
-+    "$drv" \
-+    "$drv^*"
-+
-+  # The copy above only publishes the product closures. Everything built
-+  # along the way (toolchains, test dependencies) otherwise lives only on
-+  # the sticky disk, so also push the build-time closure to the CI cache,
-+  # minus what cache.nixos.org already serves. A skipped path is still
-+  # uploaded when a pushed path references it, since a binary cache only
-+  # accepts paths whose references it holds. Best effort: a failed push
-+  # must not fail the build, and if the cache.nixos.org lookup fails
-+  # nothing is skipped.
-+  #
-+  # Keep in sync with the same block in remote-execute-nix-build.sh.
-+  if [ -n "$build_cache" ]; then
-+    (
-+      paths=$(mktemp)
-+      cached=$(mktemp)
-+      nix-store --query --requisites --include-outputs "$drv" \
-+        | grep -v '\.drv$' >"$paths"
-+      awk -F/ '{ printf "url = \"https://cache.nixos.org/%s.narinfo\"\noutput = \"/dev/null\"\n", substr($4, 1, 32) }' "$paths" \
-+        | curl --silent --head --parallel --parallel-max 32 --config - \
-+            --write-out '%{http_code} %{url_effective}\n' \
-+        | awk '$1 == 200 { n = split($2, p, "/"); sub(/\.narinfo$/, "", p[n]); print p[n] }' >"$cached" \
-+        || true
-+      echo "Pushing $(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths (rest are on cache.nixos.org)"
-+
-+      { set +x; } 2>/dev/null
-+      unset AWS_SESSION_TOKEN
-+      export AWS_ACCESS_KEY_ID="$AWS_R2_ACCESS_KEY_ID"
-+      export AWS_SECRET_ACCESS_KEY="$AWS_R2_SECRET_ACCESS_KEY"
-+      set -x
-+      # The cache URL may already carry query parameters.
-+      sep='?'
-+      [[ "$build_cache" == *\?* ]] && sep='&'
-+      { grep -vFf "$cached" "$paths" || true; } \
-+        | nix copy --extra-experimental-features nix-command --stdin \
-+            --to "$build_cache${sep}secret-key=$secret_key&compression=zstd"
-+    ) || echo "::warning::Failed to push the build-time closure to the CI cache"
-+  fi
++/// Record the CLI cache setting without changing the process environment.
++pub fn set_nix_cache_home(path: PathBuf) {
++    if env::var_os("NIX_CACHE_HOME").is_none() {
++        let _ = NIX_CACHE_HOME_OVERRIDE.set(path);
++    }
 +}
-+main "$@"
++
++pub fn nix_cache_home_override() -> Option<&'static Path> {
++    NIX_CACHE_HOME_OVERRIDE.get().map(PathBuf::as_path)
++}
++
++/// Construct a Nix command with the features and cache settings used by Flox.
++pub fn nix_command(binary: &Path) -> Command {
++    let mut command = Command::new(binary);
++    if let Some(cache_home) = nix_cache_home_override() {
++        command.env("NIX_CACHE_HOME", cache_home);
++    }
++    command.args([
++        "--option",
++        "extra-experimental-features",
++        "nix-command flakes",
++    ]);
++    command
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +149/-28)
+**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +22/-3)
 ```diff
-@@ -421,7 +421,7 @@ jobs:
-           sudo pkill -9 nix-daemon 2>/dev/null || true
+@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
+ use std::process::{Command, ExitStatus, Stdio};
+ use std::sync::LazyLock;
  
-   nix-build:
--    name: "Nix build"
-+    name: "Nix build (${{ matrix.system }})"
-     # Fork PRs can't access the AWS OIDC / Tailscale secrets this job needs, so
-     # it can only fail. The required "Nix build (*)" contexts are posted on the
-     # same commit by the maintainer-run community-ci draft PR (CONTRIBUTING.md).
-@@ -430,7 +430,10 @@ jobs:
-     # See `scope`: `!cancelled()` keeps the pre-existing fork condition as the
-     # *only* reason this job is ever skipped.
-     if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
--    runs-on: "blacksmith-4vcpu-ubuntu-2404"
-+    # Linux builds run on the runner itself, with /nix on a sticky disk.
-+    # Darwin builds still run on the Tailscale remote builders, driven
-+    # from a small Linux runner.
-+    runs-on: ${{ matrix.runner }}
-     timeout-minutes: 120
++use flox_core::util::nix_cache_home_override;
+ use flox_manifest::interfaces::AsLatestSchema;
+ use flox_manifest::lockfile::Lockfile;
+ use flox_manifest::parsed::Inner;
+@@ -40,6 +41,14 @@ static FLOX_EXPRESSION_BUILD_NIX: LazyLock<PathBuf> = LazyLock::new(|| {
+         .into()
+ });
  
-     needs:
-@@ -442,11 +445,19 @@ jobs:
-     strategy:
-       fail-fast: false
-       matrix:
--        system:
--          - "x86_64-linux"
--          - "x86_64-darwin"
--          - "aarch64-linux"
--          - "aarch64-darwin"
-+        include:
-+          - system: "x86_64-linux"
-+            runner: "blacksmith-16vcpu-ubuntu-2404"
-+            local: true
-+          - system: "x86_64-darwin"
-+            runner: "blacksmith-4vcpu-ubuntu-2404"
-+            local: false
-+          - system: "aarch64-linux"
-+            runner: "blacksmith-16vcpu-ubuntu-2404-arm"
-+            local: true
-+          - system: "aarch64-darwin"
-+            runner: "blacksmith-4vcpu-ubuntu-2404"
-+            local: false
- 
-     steps:
-       - name: "Checkout"
-@@ -455,6 +466,34 @@ jobs:
-         with:
-           fetch-depth: 0
- 
-+      - name: "Create Nix store mount point"
-+        if: ${{ matrix.local }}
-+        run: |
-+          sudo mkdir -p /nix/store
-+          sudo chmod -R 777 /nix
++static NIXPKGS_LIB_URL: LazyLock<Url> = LazyLock::new(|| {
++    std::env::var("NIXPKGS_LIB_URL")
++        .as_deref()
++        .unwrap_or(env!("NIXPKGS_LIB_URL"))
++        .parse()
++        .unwrap()
++});
 +
-+      # One disk per job, so the dev-shell jobs and the two build jobs
-+      # never overwrite each other's snapshots.
-+      - name: "Mount Nix store"
-+        if: ${{ matrix.local }}
-+        uses: useblacksmith/stickydisk@74f3f01ab1392726dd6ee06904f0452b0ec1e151 # v1
-+        with:
-+          key: "${{ github.repository }}-nix-${{ github.job }}-${{ runner.arch }}"
-+          path: "/nix"
-+          # Only main saves snapshots, so a PR run can never leave a broken
-+          # store behind for everyone else.
-+          commit: "${{ github.ref == 'refs/heads/main' }}"
-+
-+      # Only on main, which is the only branch that saves the snapshot: a PR
-+      # run would pay 1-2 minutes to check a store it never saves. If main
-+      # ever saves a broken store, PRs and the merge queue fail and nothing
-+      # reaches main to repair it: run this workflow by hand
-+      # (workflow_dispatch) on main, which verifies, wipes and saves a fresh
-+      # snapshot.
-+      - name: "Verify Nix store"
-+        if: ${{ matrix.local && github.ref == 'refs/heads/main' && needs.scope.outputs.heavy != 'false' }}
-+        run: ".github/scripts/verify-nix-store.sh"
-+
-       - name: "Setup upterm session"
-         if: ${{ (true == inputs.enableUpterm) && (inputs.breakOnJob == github.job) }}
-         uses: owenthereal/action-upterm@f26ebc11e22a09b8365f39d2cdafd06f63b42053 # v1
-@@ -473,11 +512,10 @@ jobs:
-           AWS_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
-           AWS_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
-           SSH_KEY: "${{ secrets.MANAGED_FLOXBOT_SSH_KEY }}"
--          TAILSCALE_URL: "${{ vars.MANAGED_TAILSCALE_URL }}"
--          TAILSCALE_AUTH_KEY: "${{ secrets.MANAGED_TAILSCALE_AUTH_KEY }}"
--          REMOTE_BUILDERS: "${{ vars.MANAGED_REMOTE_BUILDERS }}"
--          SYSTEM: "${{ matrix.system }}"
--          SETUP_NIX: "false"
-+          TAILSCALE_URL: "${{ !matrix.local && vars.MANAGED_TAILSCALE_URL || '' }}"
-+          TAILSCALE_AUTH_KEY: "${{ !matrix.local && secrets.MANAGED_TAILSCALE_AUTH_KEY || '' }}"
-+          REMOTE_BUILDERS: "${{ !matrix.local && vars.MANAGED_REMOTE_BUILDERS || '' }}"
-+          SYSTEM: "${{ !matrix.local && matrix.system || '' }}"
+ static GNUMAKE_BIN: LazyLock<PathBuf> = LazyLock::new(|| {
+     std::env::var("GNUMAKE_BIN")
+         .unwrap_or_else(|_| env!("GNUMAKE_BIN").to_string())
+@@ -406,6 +415,17 @@ impl FloxBuildMk<'_> {
+         // wrote into this process since startup.
+         flox_core::util::restore_startup_tls_env(&mut command);
+         command.env_remove("MAKEFLAGS");
++        // Make inserts this value into a Bash ANSI-C quoted string.
++        let cache_home = nix_cache_home_override()
++            .map(|path| {
++                path.as_os_str()
++                    .as_encoded_bytes()
++                    .escape_ascii()
++                    .to_string()
++            })
++            .unwrap_or_default();
++        command.env("_FLOX_NIX_CACHE_HOME", cache_home);
++        command.arg(format!("NIXPKGS_LIB_URL={}", &*NIXPKGS_LIB_URL));
+         command.arg("--file").arg(&*FLOX_BUILD_MK);
+         command.arg("--directory").arg(base_dir); // Change dir before reading makefile.
+         if self.verbosity <= 0 {
+@@ -844,8 +864,7 @@ pub fn find_toplevel_group_nixpkgs(lockfile: &Lockfile) -> Option<BaseCatalogUrl
+ ///
+ /// **NOTE**
+ /// The current implementation will _not_ evaluate any of the packages.
+-/// Therefore `nixpkgs` passed to the nef subsystem,
+-/// is only used for its library functions.
++/// Reflection uses the library bundled with the package builder.
+ /// Additionally, the `expression_ref`
+ /// only needs to resolve to a directory containing `pkgs` dir,
+ /// and it _does not_ have to use a git fetcher
+@@ -864,7 +883,7 @@ fn get_nix_expression_targets(
+     let mut command = nix_base_command();
+     command
+         .arg("eval")
+-        .args(["--argstr", "nixpkgs-url", COMMON_NIXPKGS_URL.as_str()])
++        .args(["--argstr", "nixpkgs-lib-url", NIXPKGS_LIB_URL.as_str()])
+         .args(["--argstr", "source-ref", expression_ref.as_url().as_str()])
+         .args([
+             "--file",
+```
+
+**File**: `cli/flox-rust-sdk/src/providers/nix.rs` (modified, +2/-7)
+```diff
+@@ -3,6 +3,7 @@ use std::path::PathBuf;
+ use std::process::Command;
+ use std::sync::LazyLock;
  
-       - name: "Configure AWS Credentials"
-         if: ${{ needs.scope.outputs.heavy != 'false' }}
-@@ -498,27 +536,50 @@ jobs:
-           # from there to users, flox-installers, and the bats test builders.
-           NIX_SUBSTITUTER: "${{ vars.MANAGED_CACHE_PUBLIC_S3_BUCKET }}"
-           NIX_SUBSTITUTER_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_SECRET_KEY }}"
-+          # The CI cache (R2), where local builds also push their build-time
-+          # closure, so the sticky disk is only an optimization.
-+          BUILD_CACHE: "${{ vars.MANAGED_CACHE_PUBLIC_R2_BUCKET }}"
-+          AWS_R2_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
-+          AWS_R2_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
-    
++use flox_core::util::nix_command;
+ use serde::Deserialize;
+ use tracing::debug;
+ 
+@@ -15,13 +16,7 @@ pub const NIX_VERSION: &str = env!("NIX_VERSION");
+ 
+ /// Returns a `Command` for `nix` with a default set of features enabled.
+ pub fn nix_base_command() -> Command {
+-    let mut command = Command::new(&*NIX_BIN);
+-    command.args([
+-        "--option",
+-        "extra-experimental-features",
+-        "nix-command flakes",
+-    ]);
+-    command
++    nix_command(&NIX_BIN)
+ }
+ 
+ /// Raw shape of a single setting in `nix config show --json` output.
+```
+
+**File**: `cli/flox/doc/flox-config.md` (modified, +10/-0)
+```diff
+@@ -177,6 +177,12 @@ flox config --set 'trusted_environments."owner/name"' trust
+     When `installer_channel` is not set, Flox does not check for updates.
+     (default: not set)
+ 
++`nix.cache_home`
++:   Absolute path to the cache directory for Nix commands run by Flox.
++    Use a local directory writable by the invoking user to keep cache writes
++    off network-mounted home directories.
++    Flox uses this setting when `NIX_CACHE_HOME` is unset.
++
+ `search_limit`
+ :   How many items `flox search` should show by default.
+ 
+@@ -233,6 +239,10 @@ flox config --set 'trusted_environments."owner/name"' trust
+     `DO_NOT_TRACK=true` overrides `FLOX_DISABLE_METRICS=false`.
+     See `disable_metrics` for what telemetry is and what turning it off does not stop.
+ 
++`$FLOX_NIX_CACHE_HOME`
++:   Overrides `nix.cache_home` in config files.
++    A `NIX_CACHE_HOME` set in the calling environment takes precedence.
++
+ `$DO_NOT_TRACK`
+ :   Set to `true` to turn off telemetry.
+     Flox treats every value except an empty value, `0` and `false` as `true`.
+```
+
+**File**: `cli/flox/src/commands/build.rs` (modified, +3/-3)
+```diff
+@@ -339,9 +339,6 @@ impl Build {
+ 
+         let lockfile: Lockfile = env.lockfile(&flox)?.into();
+ 
+-        // Used for non building expressions and manifest builds
+-        prefetch_flake_ref(&COMMON_NIXPKGS_URL)?;
+-
+         let lockfile_manifest = lockfile.migrated_manifest()?;
+         let (packages_to_build, expression_ref, expression_path_ref) = {
+             // TODO: decouple from env
+@@ -378,6 +375,9 @@ impl Build {
+         let has_manifest_build = packages_to_build
+             .iter()
+             .any(|target| target.kind().is_manifest_build());
++        if has_manifest_build {
++            prefetch_flake_ref(&COMMON_NIXPKGS_URL)?;
++        }
+         subcommand_metric!(
+             "build",
+             "has_expression_build" = has_expression_build,
+```
+
+**File**: `cli/flox/src/commands/publish.rs` (modified, +3/-3)
+```diff
+@@ -419,9 +419,6 @@ impl Publish {
+             bail!(build_repo_err("Environment must be locked."));
+         };
+ 
+-        // Used for non building expressions and manifest builds
+-        prefetch_flake_ref(&COMMON_NIXPKGS_URL)?;
+-
+         let lockfile_manifest = lockfile.migrated_manifest()?;
+         let package = {
+             let expression_dir_parent = path_env.dot_flox_path();
+@@ -443,6 +440,9 @@ impl Publish {
+             publish_config.base_catalog_url_select.as_ref(),
+         )?;
+         let has_manifest_build = package.kind().is_manifest_build();
++        if has_manifest_build {
++            prefetch_flake_ref(&COMMON_NIXPKGS_URL)?;
++        }
+         let fetcher = match &publish_config.base_catalog_url_select {
+             Some(BaseCatalogUrlSelect::NixpkgsUrl(_)) => CatalogFlakeFetcher::Git,
+             _ if has_manifest_build => CatalogFlakeFetcher::Git,
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4948** (2026-12-01): ci: allow Claude review for mkenigs-agent PRs (@mkenigs)
+- **PR #4941** (closed): chore: merge main into brantley/nix-2.35.1 (@garbas)
 - **PR #4935** (2026-11-25): chore: revert accidentally merged commits (@mkenigs)
 - **PR #4934** (2026-11-27): feat(factory): Filter `factory list` by package instead of attr path (@dcarley)
 - **PR #4933** (2026-11-25): test(environment): Backdate lockfile mtime in lock write tests (@dcarley)
 - **PR #4932** (closed): fix(github): match Feature label capitalization in issue template (@madhusudanpatnaik)
-- **PR #4931** (closed): fix(cli): preserve explicitly-set $HOME when $USER is unset or custom (@madhusudanpatnaik)
 
 ---
 
@@ -2096,61 +1847,49 @@ builders still find the products. It also pushes the build-time closure
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lock): report a missing version once, not once per system
+## X. build): decouple NEF builds from COMMON_NIXPKGS_URL
 
 **RULE**:
-When implementing operations in `cli/flox-rust-sdk/src/providers/lock_manifest.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/flox-config/src/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `46a5457b`: lock): report a missing version once, not once per system. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92c959ee`: build): decouple NEF builds from COMMON_NIXPKGS_URL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/lock_manifest.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-config/src/config.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                            Self::record_version_unavailable(&mut failures, inner, manifest);
-    /// Adds the system a version is missing on to the failure for its install
-    /// ID, starting one if there is none.
-    ///
-    /// The catalog reports a missing version once per system, and its message
-    /// names the system, so those messages can't be shown as they are without
-    /// repeating the failure for each system. A message that doesn't name a
-    /// system has nothing to merge on, so it is kept as the catalog sent it.
-    fn record_version_unavailable(
-        failures: &mut Vec<ResolutionFailure>,
-        msg: &MsgVersionNotFound,
-        manifest: &ManifestLatest,
-    ) {
-        if msg.system.is_empty() {
-            failures.push(ResolutionFailure::FallbackMessage {
-                msg: msg.msg.clone(),
-            });
-            return;
-        }
-        let reported = failures.iter_mut().find_map(|f| match f {
-            ResolutionFailure::VersionUnavailable(reported)
-                if reported.install_id == msg.install_id =>
-            {
-                Some(reported)
-            },
-            _ => None,
-        });
-        if let Some(reported) = reported 
+use serde::{Deserialize, Deserializer, Serialize, de};
+    /// Configuration for the Nix processes started by Flox.
+    pub nix: Option<NixConfig>,
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct NixConfig {
+    /// Absolute cache path used when NIX_CACHE_HOME is unset.
+    #[serde(default, deserialize_with = "deserialize_nix_cache_home")]
+    pub cache_home: Option<PathBuf>,
+}
+
+fn deserialize_nix_cache_home<'de, D>(deserializer: D) -> Result<Option<PathBuf>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let path = Option::<PathBuf>::deserialize(deserializer)?;
+    if path.as_ref().is_some_and(|path| !path.is_absolute()) {
+        return Err(de::Error::custom("nix.cache_home must be an absolute path"));
+    }
+    Ok(path)
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                            failures.push(ResolutionFailure::FallbackMessage {
-                                msg: inner.msg.clone(),
-                            });
-    /// stability has on every system is left out, and its per-system messages
-    /// are reported as the catalog sent them. So is a version with a message
-    /// that doesn't name stabilities: stability advice would hide that
-    /// system's failure.
+use serde::{Deserialize, Serialize};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `46a5457b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92c959ee` are properly handled with clean fallback behavior.

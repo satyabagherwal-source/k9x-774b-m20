@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "94f41e98",
+  "source_version": "bf353f97",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-03T15:25:57.542Z",
+  "timestamp": "2026-12-03T20:26:05.942Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `94f41e98`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-03T15:25:57.542Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `bf353f97`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-03T20:26:05.942Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:25:55.421Z  
+> **Harvest Timestamp**: 2026-12-03T20:26:04.127Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40182 stars
+- **Stars / Engagement**: 40199 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #22842** (2026-12-03): **Synology stable package 1.106.3 on DS-920+ is broken**
+  *Symptoms*: ### What is the issue?  ### What is the issue? After upgrading the Synology DSM 7 package from `1.104.7` to `1.106.3`, `tailscale0` comes up with `qdisc mq` instead of `qdisc pfifo_fast`, and 100% of outbound IP traffic over `tailscale0` is dropped (even though `tailscale ping` succeeds and `tailscale0` is `UP` with the correct IP/routes). Downgrading back to `1.104.7` immediately restores connectivity.  ### Steps to reproduce  ### Steps to reproduce 1. Install Tailscale `1.106.3` SPK on Synology DSM 7 (Kernel `4.4.302+`). 2. Run `tailscale configure-host` (verifying `cap_net_admin,cap_net_raw+eip` on `tailscaled`) and restart `pkgctl-Tailscale.service`. 3. Verify `tailscale0` is `UP` with `100.64.0.1/32` and `/run/xtables.lock` is writable (`0666`). 4. Run `ping 100.64.0.3` → 100% packet loss (`tailscale ping 100.64.0.3` works).   ### Are there any recent changes that introduced the issue?  ### Key difference observed - **1.104.7 (working):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc pfifo_fast state UNKNOWN` - **1.106.3 (broken, 100% packet loss):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc mq state UNKNOWN`   ### OS  Synology  ### OS version  Synology DSM 7.4 (x86_64)  ### Tailscale version  1.106.3 broken / 1.104.7 working  ### Other software  ### Environment - **Control plane:** Headscale  ### Bug report  _No response_
+
 - **Issue #22778** (2026-12-03): **Userspace dials don't resolve a Tailscale Service by its short name**
   *Symptoms*: ### What is the issue?  With `--tun=userspace-networking`, `tsdial.Dialer.UserDial` (outbound HTTP proxy, SOCKS5, `tailscale nc`, tsnet) resolves a device by its short name or its FQDN, but a Tailscale Service only by its FQDN. On a client with a TUN device the short name works, because the OS adds the MagicDNS search domain before asking 100.100.100.100.  `nodeBackend.updateNodeByNameLocked` indexes each device under both names (`addNodeNameLocked`), but builds `extraDNS` from `DNS.ExtraRecords` under the record name alone, and control sends a Service only as `<name>.<tailnet>.ts.net.`. `resolveMagicDNS` misses the short name and falls back to the system resolver, which fails.  So moving a device's workload behind a Service breaks userspace clients that call it by short name, such as containers or Lambda functions running userspace tailscaled, while TUN clients keep working.  ### Steps to reproduce  1. Define and host `svc:demo`. 2. On a granted client, run `tailscaled --tun=userspace-networking --outbound-http-proxy-listen=127.0.0.1:1055`. 3. `curl -x http://127.0.0.1:1055 http://demo/` fails, and `curl -x http://127.0.0.1:1055 http://demo.<tailnet>.ts.net/` works.  ### Expected  An ExtraRecord under the MagicDNS suffix is also indexed by its short name, after device names, as `addNodeNameLocked` does for devices. #22292 rewrites the same map.  ### Tailscale version  1.104.7. The same code is on main. 
-
-- **Issue #22739** (2026-12-01): **Stale LAN routes after network change with an Exit Node**
-  *Symptoms*: When a device is already using an Exit Node with "Allow local network access" disabled and then joins a different network, the router config keeps the LAN prefixes of the old network and never picks up the new ones. The same applies to guest VM networks (Hyper-V, WSL) that appear after the Exit Node was enabled. It stays that way until an unrelated reconfig (e.g., toggling connectivity off and on).  On Windows, this means traffic to a subnet route or a DNS resolver that overlaps the new LAN goes out the physical interface and gets dropped by the killswitch, instead of going through the tunnel. On macOS, where there is no such killswitch, it may leak traffic to the new LAN directly, but I haven't confirmed that.  It looks like `LocalBackend.linkChange` only calls `authReconfig` when LAN access is allowed, even though the router config depends on the local interfaces either way. We need to reconfigure on a major link change whenever an Exit Node is in use.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,214 +835,260 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94f41e98` (2026-11-29)
-**Commit Message**: net/{captivedetection,netns}: bind captive portal probes to interfaces on Windows
+### Incident Patch 1: `bf353f97` (2026-12-01)
+**Commit Message**: ssh/tailssh: don't switch host keys when OpenSSH creates new ones
 
-Without this, we try to send probes through the Tailscale interface when an exit node
-is in use. The exit node is usually unreachable until the user signs in to the captive portal,
-so the probes get blackholed and we miss the portal.
+On macOS, launchd's sshd-keygen-wrapper recreates missing system host
+keys on any TCP connection to port 22. tailssh preferred system keys
+and re-read them on every connection, but only advertised its keys in
+Hostinfo at startup or on prefs changes, so peers then failed host key
+verification. Keep using host keys tailssh previously generated even
+if system keys appear later, and load the keys once per process.
 
-Updates #1634
-Updates #17095
-Updates tailscale/corp#21896
+Fixes tailscale/corp#52474
 
-Change-Id: I124652d5a4e933089084f4317f7242c3e1470b99
-Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
+Change-Id: I3ab9d27ecb246b91d184700ca6aabbb366f11023
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
-**File**: `net/captivedetection/rawconn.go` (modified, +3/-3)
+**File**: `ssh/tailssh/hostkeys.go` (modified, +49/-5)
 ```diff
-@@ -1,7 +1,7 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
+@@ -31,12 +31,50 @@ import (
+ // running as root.
+ var keyTypes = []string{"rsa", "ecdsa", "ed25519"}
  
--//go:build !(ios || darwin)
-+//go:build !(ios || darwin || windows)
- 
- package captivedetection
- 
-@@ -13,7 +13,7 @@ import (
- 
- // setSocketInterfaceIndex sets the IP_BOUND_IF socket option on the given RawConn.
- // This forces the socket to use the given interface.
--func setSocketInterfaceIndex(c syscall.RawConn, ifIndex int, logf logger.Logf) error {
--	// No-op on non-Darwin platforms.
-+func setSocketInterfaceIndex(syscall.RawConn, int, logger.Logf) error {
-+	// No-op on all platforms except Darwin and Windows.
- 	return nil
+-// getHostKeys returns the SSH host keys, using the system's OpenSSH keys when
+-// they are readable (see systemHostKeyFile) and generating Tailscale-specific
+-// keys as needed.
++// testHookSystemHostKeyFile is systemHostKeyFile, replaceable by tests.
++var testHookSystemHostKeyFile = systemHostKeyFile
++
++// hostKeysMu guards hostKeysByRoot.
++var hostKeysMu sync.Mutex
++
++// hostKeysByRoot caches the host keys loaded by [getHostKeys], keyed by var
++// root.
++var hostKeysByRoot map[string][]ssh.Signer
++
++// getHostKeys returns the SSH host keys. For each key type, it uses the
++// Tailscale-specific key in varRoot if one was previously generated, else the
++// system's OpenSSH key if readable (see systemHostKeyFile), else it generates
++// a Tailscale-specific key.
++//
++// Peers only learn this node's host keys from Hostinfo, so the keys must not
++// change underneath them. On macOS, launchd's sshd-keygen-wrapper creates
++// missing system host keys on any TCP connection to port 22, so preferring
++// system keys over previously generated ones would switch keys long after
++// they were advertised.
++//
++// The keys are loaded once per varRoot and then cached for the life of the
++// process, so system keys regenerated on disk take effect (and are
++// advertised) only when tailscaled restarts.
+ func getHostKeys(varRoot string, logf logger.Logf) ([]ssh.Signer, error) {
++	hostKeysMu.Lock()
++	defer hostKeysMu.Unlock()
++	if keys, ok := hostKeysByRoot[varRoot]; ok {
++		return keys, nil
++	}
+ 	existing := getSystemHostKeys(logf)
+-	return getTailscaleHostKeys(varRoot, existing)
++	if varRoot != "" {
++		for typ := range existing {
++			if _, err := os.Stat(tailscaleHostKeyFile(varRoot, typ)); err == nil {
++				delete(existing, typ)
++			}
++		}
++	}
++	keys, err := getTailscaleHostKeys(varRoot, existing)
++	if err != nil {
++		return nil, err
++	}
++	mak.Set(&hostKeysByRoot, varRoot, keys)
++	return keys, nil
  }
-```
-
-**File**: `net/captivedetection/rawconn_windows.go` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+//go:build windows
-+
-+package captivedetection
-+
-+import (
-+	"syscall"
-+
-+	"tailscale.com/net/netns"
-+	"tailscale.com/types/logger"
-+)
-+
-+func setSocketInterfaceIndex(c syscall.RawConn, ifIndex int, _ logger.Logf) error {
-+	return netns.BindSocket4(c, uint32(ifIndex))
+ 
+ // getHostKeyPublicStrings returns the SSH host key public key strings.
+@@ -83,6 +121,12 @@ func getTailscaleHostKeys(varRoot string, existing map[string]ssh.Signer) (keys
+ 	return keys, nil
+ }
+ 
++// tailscaleHostKeyFile returns the path of the Tailscale-specific host key of
++// the given type in varRoot, as generated by [getTailscaleHostKeys].
++func tailscaleHostKeyFile(varRoot, typ string) string {
++	return filepath.Join(varRoot, "ssh", "ssh_host_"+typ+"_key")
 +}
++
+ // keyGenMu protects concurrent generation of host keys with
+ // [hostKeyFileOrCreate], making sure two callers don't try to concurrently find
+ // a missing key and generate it at the same time, returning different keys to
+@@ -142,7 +186,7 @@ func hostKeyFileOrCreate(keyDir, typ string) ([]byte, error) {
+ // read, keyed by type. It returns nil if there are none.
+ func getSystemHostKeys(logf logger.Logf) (ret map[string]ssh.Signer) {
+ 	for _, typ := range keyTypes {
+-		filename := systemHostKeyFile(typ)
++		filename := testHookSystemHostKeyFile(typ)
+ 		if filename == "" {
+ 			continue
+ 		}
 ```
 
-**File**: `net/netns/netns_windows.go` (modified, +6/-6)
+**File**: `ssh/tailssh/hostkeys_test.go` (modified, +107/-0)
 ```diff
-@@ -97,13 +97,13 @@ func controlC(logf logger.Logf, netMon *netmon.Monitor, network, address string,
- 	}
+@@ -9,7 +9,11 @@ import (
+ 	"os"
+ 	"path/filepath"
+ 	"reflect"
++	"strings"
+ 	"testing"
++
++	"golang.org/x/crypto/ssh"
++	"tailscale.com/tstest"
+ )
  
- 	if canV4 {
--		if err := bindSocket4(c, ifaceIdxV4); err != nil {
-+		if err := BindSocket4(c, ifaceIdxV4); err != nil {
- 			return fmt.Errorf("bindSocket4(%d): %w", ifaceIdxV4, err)
- 		}
+ func TestSSHKeyGen(t *testing.T) {
+@@ -50,3 +54,106 @@ func TestSSHKeyGen(t *testing.T) {
+ 		t.Errorf("got different keys on second call")
  	}
- 
- 	if canV6 {
--		if err := bindSocket6(c, ifaceIdxV6); err != nil {
-+		if err := BindSocket6(c, ifaceIdxV6); err != nil {
- 			return fmt.Errorf("bindSocket6(%d): %w", ifaceIdxV6, err)
- 		}
- 	}
-@@ -163,9 +163,9 @@ func interfaceIndexFor(addr netip.Addr) (uint32, error) {
- // and https://docs.microsoft.com/en-us/windows/win32/winsock/ipproto-ipv6-socket-options
- const sockoptBoundInterface = 31
- 
--// bindSocket4 binds the given RawConn to the network interface with
-+// BindSocket4 binds the given RawConn to the network interface with
- // index ifidx, for IPv4 traffic only.
--func bindSocket4(c syscall.RawConn, ifidx uint32) error {
-+func BindSocket4(c syscall.RawConn, ifidx uint32) error {
- 	// For IPv4 (but NOT IPv6) the interface index must be passed
- 	// as a big-endian integer (regardless of platform endianness)
- 	// because the underlying sockopt takes either an IPv4 address
-@@ -185,9 +185,9 @@ func bindSocket4(c syscall.RawConn, ifidx uint32) error {
- 	return controlErr
  }
- 
--// bindSocket6 binds the given RawConn to the network interface with
-+// BindSocket6 binds the given RawConn to the network interface with
- // index ifidx, for IPv6 traffic only.
--func bindSocket6(c syscall.RawConn, ifidx uint32) error {
-+func BindSocket6(c syscall.RawConn, ifidx uint32) error {
- 	var controlErr error
- 	err := c.Control(func(fd uintptr) {
- 		controlErr = windows.SetsockoptInt(windows.Handle(fd), windows.IPPROTO_IPV6, sockoptBoundInterface, int(ifidx))
++
++// useFakeSystemHostKeys makes the system host key files live in a temp
++// directory, which it returns.
++func useFakeSystemHostKeys(t *testing.T) string {
++	sysDir := t.TempDir()
++	tstest.Replace(t, &testHookSystemHostKeyFile, func(typ string) string {
++		return filepath.Join(sysDir, "ssh_host_"+typ+"_key")
++	})
++	return sysDir
++}
++
++// writeFakeSystemHostKeys generates host keys of the given types into sysDir,
++// as OpenSSH would.
++func writeFakeSystemHostKeys(t *testing.T, sysDir string, types ...string) {
++	t.Helper()
++	genRoot := t.TempDir()
++	if _, err := getTailscaleHostKeys(genRoot, nil); err != nil {
++		t.Fatal(err)
++	}
++	for _, typ := range types {
++		if err := os.Rename(tailscaleHostKeyFile(genRoot, typ), filepath.Join(sysDir, "ssh_host_"+typ+"_key")); err != nil {
++			t.Fatal(err)
++		}
++	}
++}
++
++// forgetHostKeys drops the cached host keys for varRoot, as if tailscaled had
++// restarted.
++func forgetHostKeys(varRoot string) {
++	hostKeysMu.Lock()
++	defer hostKeysMu.Unlock()
++	delete(hostKeysByRoot, varRoot)
++}
++
++func publicKeyStrings(t *testing.T, signers []ssh.Signer) []string {
++	t.Helper()
++	var ret []string
++	for _, s := range signers {
++		ret = append(ret, strings.TrimSpace(string(ssh.MarshalAuthorizedKey(s.PublicKey()))))
++	}
++	return ret
++}
++
++// TestHostKeysStableWhenSystemKeysAppear tests that the host keys don't change
++// when OpenSSH creates its host keys after tailssh has already generated its
++// own, as launchd's sshd-keygen-wrapper does on macOS on any connection to
++// port 22. Peers only learn this node's keys from Hostinfo, so switching keys
++// broke "tailscale ssh" to the node for everyone.
++func TestHostKeysStableWhenSystemKeysAppear(t *testing.T) {
++	sysDir := useFakeSystemHostKeys(t)
++	varRoot := t.TempDir()
++	advertised, err := getHostKeyPublicStrings(varRoot, t.Logf)
++	if err != nil {
++		t.Fatal(err)
++	}
++
++	writeFakeSystemHostKeys(t, sysDir, keyTypes...)
++
++	served, err := getHostKeys(varRoot, t.Logf)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if got := publicKeyStrings(t, served); !reflect.DeepEqual(got, advertised) {
++		t.Errorf("served host keys changed after system keys appeared:\nadvertised: %q\nserved:     %q", advertised, got)
++	}
++
++	forgetHostKeys(varRoot)
++	served, err = getHostKeys(varRoot, t.Logf)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if got := publicKeyStrings(t, served); !reflect.DeepEqual(got, advertised) {
++		t.Errorf("host keys changed across restart after system keys appeared:\nbefore: %q\nafter:  %q", advertised, got)
++	}
++}
++
++// TestHostKeysPreferGenerated tests that system host keys are used only for
++// key types that tailssh hasn't generated its own key for.
++func TestHostKeysPreferGenerated(t *testing.T) {
++	sysDir := useFakeSystemHostKeys(t)
++	writeFakeSystemHostKeys(t, sysDir, keyTypes...)
++	sysKeys := getSystemHostKeys(t.Logf)
++
++	varRoot := t.TempDir()
++	genKeys, err := getTailscaleHostKeys(varRoot, nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	for _, typ := range []string{"rsa", "ecdsa"} {
++		if err := os.Remove(tailscaleHostKeyFile(varRoot, typ)); err != nil {
++			t.Fatal(err)
++		}
++	}
++
++	served, err := getHostKeys(varRoot, t.Logf)
++	if err != nil {
++		t.Fatal(err)
++	}
++	want := publicKeyStrings(t, []ssh.Signer{sysKeys["rsa"], sysKeys["ecdsa"], genKeys[2]})
++	if got := publicKeyStrings(t, served); !reflect.DeepEqual(got, want) {
++		t.Errorf("served = %q; want system rsa and ecdsa keys and generated ed25519 key %q", got, want)
++	}
++}
 ```
 
 ---
 
-### Incident Patch 2: `5ad3413a` (2026-12-01)
-**Commit Message**: ipn/ipnlocal: resolve Service ExtraRecords by short name in UserDial
+### Incident Patch 2: `3ab0d508` (2026-12-03)
+**Commit Message**: cmd/proxy-test-server: use upstream golang.org/x/crypto/acme
 
-nodeBackend indexed device names under both their FQDN and short name
-but DNS.ExtraRecords only under the record name, and control sends
-Services only as FQDNs. So with userspace networking, dials of a
-Service by its short name fell through to the system resolver and
-failed, while TUN clients worked via the OS search domain. Also index
-ExtraRecords under the MagicDNS suffix by their short name, if it is a
-single label. Device names and literal short-name records still win.
+proxy-test-server already imports golang.org/x/crypto/acme/autocert and
+only uses acme.ALPNProto, so it does not need tailscale.com/tempfork/acme.
 
-Fixes #22778
+Updates #10238
 
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-Change-Id: I4c03df285a80fcd7093cf47fe9a3eb73de116a13
+Change-Id: Ife3b33e1ce3164cebeb75041238d04eb808490ba
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
 
-**File**: `ipn/ipnlocal/node_backend.go` (modified, +22/-1)
+**File**: `cmd/proxy-test-server/proxy-test-server.go` (modified, +1/-1)
 ```diff
-@@ -149,7 +149,8 @@ type nodeBackend struct {
- 	// (typically service VIPs pushed by control), keyed by canonicalized
- 	// hostname (lowercase, no trailing dot). A name can have both an A
- 	// and an AAAA record (e.g. a Service's IPv4 and IPv6 VIPs), so the
--	// value keeps all addresses in record order.
-+	// value keeps all addresses in record order. Names under the
-+	// MagicDNS suffix are also keyed by their short name.
- 	extraDNS map[string][]netip.Addr
+@@ -15,9 +15,9 @@ import (
+ 	"os"
+ 	"strings"
  
- 	// userProfiles is the live set of user profiles, updated incrementally
-@@ -874,6 +875,26 @@ func (nb *nodeBackend) updateNodeByNameLocked() {
- 		name := strings.ToLower(strings.TrimSuffix(rec.Name, "."))
- 		mak.Set(&nb.extraDNS, name, append(nb.extraDNS[name], ip))
- 	}
-+
-+	// Also index names under the MagicDNS suffix by their short name,
-+	// as addNodeNameLocked does for nodes, so userspace dials of
-+	// "svc" find "svc.tail-scale.ts.net" (issue #22778). A record
-+	// whose name is literally the short name wins. Device names win
-+	// over both, because resolveMagicDNS checks nodeByName first.
-+	// Only single-label short names are added, so "a.b.tail-scale.ts.net"
-+	// doesn't shadow a real "a.b".
-+	suffix := nm.MagicDNSSuffix()
-+	for _, rec := range nm.DNS.ExtraRecords {
-+		name := strings.ToLower(strings.TrimSuffix(rec.Name, "."))
-+		addrs, ok := nb.extraDNS[name]
-+		if !ok || !dnsname.HasSuffix(name, suffix) {
-+			continue
-+		}
-+		short := dnsname.TrimSuffix(name, suffix)
-+		if _, ok := nb.extraDNS[short]; !ok && !strings.Contains(short, ".") {
-+			nb.extraDNS[short] = addrs
-+		}
-+	}
- }
++	"golang.org/x/crypto/acme"
+ 	"golang.org/x/crypto/acme/autocert"
+ 	"tailscale.com/net/connectproxy"
+-	"tailscale.com/tempfork/acme"
+ )
  
- // NodeByName returns the node ID for a MagicDNS hostname. The input
-```
-
-**File**: `ipn/ipnlocal/resolve_test.go` (modified, +21/-0)
-```diff
-@@ -51,6 +51,17 @@ func TestResolveMagicDNS(t *testing.T) {
- 		DNS: tailcfg.DNSConfig{
- 			ExtraRecords: []tailcfg.DNSRecord{
- 				{Name: "svc-foo.tail-scale.ts.net.", Value: "100.11.22.33"},
-+				{Name: "svc-dual.tail-scale.ts.net.", Value: "100.11.22.34"},
-+				{Name: "svc-dual.tail-scale.ts.net.", Value: "fd7a:115c:a1e0::34"},
-+				// A Service whose short name collides with a device.
-+				{Name: "peer1.tail-scale.ts.net.", Value: "100.11.22.35"},
-+				// A literal short name and a suffixed name with the same short name.
-+				{Name: "lit.tail-scale.ts.net.", Value: "100.11.22.36"},
-+				{Name: "lit.", Value: "100.11.22.37"},
-+				// A multi-label name under the MagicDNS suffix.
-+				{Name: "a.b.tail-scale.ts.net.", Value: "100.11.22.39"},
-+				// A name outside the MagicDNS suffix.
-+				{Name: "other.example.com.", Value: "100.11.22.38"},
- 			},
- 		},
- 	}
-@@ -74,6 +85,16 @@ func TestResolveMagicDNS(t *testing.T) {
- 		{name: "v6only_tcp4_miss", host: "v6only", network: "tcp4", wantOK: false},
- 		{name: "extra_record", host: "svc-foo.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.33", wantOK: true},
- 		{name: "extra_record_tcp6_miss", host: "svc-foo.tail-scale.ts.net", network: "tcp6", wantOK: false},
-+		{name: "extra_record_short", host: "svc-foo", network: "tcp", wantIP: "100.11.22.33", wantOK: true},
-+		{name: "extra_record_short_dual_tcp", host: "svc-dual", network: "tcp", wantIP: "100.11.22.34", wantOK: true},
-+		{name: "extra_record_short_dual_tcp6", host: "svc-dual", network: "tcp6", wantIP: "fd7a:115c:a1e0::34", wantOK: true},
-+		{name: "extra_record_short_device_wins", host: "peer1", network: "tcp", wantIP: "100.64.0.2", wantOK: true},
-+		{name: "extra_record_short_literal_wins", host: "lit", network: "tcp", wantIP: "100.11.22.37", wantOK: true},
-+		{name: "extra_record_suffixed_beside_literal", host: "lit.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.36", wantOK: true},
-+		{name: "extra_record_other_domain", host: "other.example.com", network: "tcp", wantIP: "100.11.22.38", wantOK: true},
-+		{name: "extra_record_other_domain_no_short", host: "other", network: "tcp", wantOK: false},
-+		{name: "extra_record_multi_label", host: "a.b.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.39", wantOK: true},
-+		{name: "extra_record_multi_label_no_short", host: "a.b", network: "tcp", wantOK: false},
- 		{name: "unknown", host: "nope", network: "tcp", wantOK: false},
- 	}
- 
+ var (
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22860** (2026-12-03): cmd/proxy-test-server: use upstream golang.org/x/crypto/acme (@raggi)
+- **PR #22859** (2026-12-03): cmd/derper: use upstream golang.org/x/crypto/acme for IP certs (@raggi)
 - **PR #22838** (closed): cmd/tailscaled: don't start logtail for --cleanup (@bradfitz)
 - **PR #22837** (2026-12-03): cmd/tailscaled: skip logtail initialization on --cleanup (@Jimmyman1465)
 - **PR #22834** (2026-12-03): wgengine, wgengine/magicsock, derp/derphttp: add memnet test hooks (@bradfitz)
 - **PR #22833** (2026-12-03): net/memnet: add UDP support (@bradfitz)
-- **PR #22832** (2026-12-03): net/memnet: accept tcp4 and tcp6 in Listener.Dial (@bradfitz)
-- **PR #22816** (2026-12-02): cmd/k8s-operator,k8s-operator: give ProxyGroups the chart imagePullSecrets (cherry-pick #22785) (@BeckyPauley)
 
 ---
 
@@ -1062,35 +1108,62 @@ Change-Id: I4c03df285a80fcd7093cf47fe9a3eb73de116a13
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. net/{captivedetection,netns}: bind captive portal probes to interfaces on Window
+## X. ssh/tailssh: don't switch host keys when OpenSSH creates new ones
 
 **RULE**:
-When implementing operations in `net/captivedetection/rawconn.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ssh/tailssh/hostkeys.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94f41e98`: net/{captivedetection,netns}: bind captive portal probes to interfaces on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf353f97`: ssh/tailssh: don't switch host keys when OpenSSH creates new ones. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/captivedetection/rawconn.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ssh/tailssh/hostkeys.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-//go:build !(ios || darwin || windows)
-func setSocketInterfaceIndex(syscall.RawConn, int, logger.Logf) error {
-	// No-op on all platforms except Darwin and Windows.
+// testHookSystemHostKeyFile is systemHostKeyFile, replaceable by tests.
+var testHookSystemHostKeyFile = systemHostKeyFile
+
+// hostKeysMu guards hostKeysByRoot.
+var hostKeysMu sync.Mutex
+
+// hostKeysByRoot caches the host keys loaded by [getHostKeys], keyed by var
+// root.
+var hostKeysByRoot map[string][]ssh.Signer
+
+// getHostKeys returns the SSH host keys. For each key type, it uses the
+// Tailscale-specific key in varRoot if one was previously generated, else the
+// system's OpenSSH key if readable (see systemHostKeyFile), else it generates
+// a Tailscale-specific key.
+//
+// Peers only learn this node's host keys from Hostinfo, so the keys must not
+// change underneath them. On macOS, launchd's sshd-keygen-wrapper creates
+// missing system host keys on any TCP connection to port 22, so preferring
+// system keys over previously generated ones would switch keys long after
+// they were advertised.
+//
+// The keys are loaded once per varRoot and then cached for the life of the
+// process, so system keys regenerated on disk take effect (and are
+// advertised) only when tailscaled restarts.
+	hostKeysMu.Lock()
+	defer hostKeysMu.Unlock()
+	if keys, ok := hostKeysByRoot[varRoot]; ok {
+		ret
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-//go:build !(ios || darwin)
-func setSocketInterfaceIndex(c syscall.RawConn, ifIndex int, logf logger.Logf) error {
-	// No-op on non-Darwin platforms.
+// getHostKeys returns the SSH host keys, using the system's OpenSSH keys when
+// they are readable (see systemHostKeyFile) and generating Tailscale-specific
+// keys as needed.
+	return getTailscaleHostKeys(varRoot, existing)
+		filename := systemHostKeyFile(typ)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94f41e98` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf353f97` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

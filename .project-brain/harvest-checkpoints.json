@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T20:13:15.328Z",
+  "last_updated": "2026-12-03T20:26:05.616Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4326,14 +4326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pubkey-rxdb",
-      "content_hash": "95eadc4d2f4a8f3cac6890e6c9e10e6b4bcef12b7d82b3a51a51f485a99aa6bc",
-      "verified_at": "2026-12-01T13:50:48.918Z",
+      "content_hash": "1f521ae40b785874483c020b910e1f71229ea6f2edc1ad1c2181418983378ad7",
+      "verified_at": "2026-12-03T20:26:01.799Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:50:48.918Z"
+      "last_updated": "2026-12-03T20:26:01.799Z"
     },
     "karmada-io/karmada": {
       "repository": "karmada-io/karmada",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "f478ff31dbea9cc37b73bb8e8c74365ed728265204697faa086354882b580513",
-      "verified_at": "2026-12-02T17:48:34.732Z",
+      "content_hash": "c06b192aa8cc0b4f382e26c659608a9bea9429a055b461d5c80bee4f341ce7e8",
+      "verified_at": "2026-12-03T20:25:54.950Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T17:48:34.732Z"
+      "last_updated": "2026-12-03T20:25:54.950Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "921d63101c6a71dc119013403b6aa263cb1433d5a74ce88c8f55eadb96f18669",
-      "verified_at": "2026-12-03T15:25:57.175Z",
+      "content_hash": "767cfa4e7f16fb3b367da7bde22b6e390de029eaee7e6d6f382a57d6ae62312a",
+      "verified_at": "2026-12-03T20:26:05.615Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:25:57.176Z"
+      "last_updated": "2026-12-03T20:26:05.615Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -10056,14 +10056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nginx-kubernetes-ingress",
-      "content_hash": "ee2e6ab4ce5e13af8d911fc4e65572ad7b1467dc25f2ec15aec637ac426bca78",
-      "verified_at": "2026-12-02T05:24:26.116Z",
+      "content_hash": "ab2b095afc11f90e5d9e9f9d6a3e81518856c2f46b4eed9ce36598a55a8b017e",
+      "verified_at": "2026-12-03T20:26:03.276Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T05:24:26.116Z"
+      "last_updated": "2026-12-03T20:26:03.276Z"
     },
     "milvus-io/milvus": {
       "repository": "milvus-io/milvus",
@@ -16251,14 +16251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-      "content_hash": "86ae1699c175d9570c2be95303aa1e7a7f3d06607c3a562c1d442a96a3015823",
-      "verified_at": "2026-11-28T23:47:54.157Z",
+      "content_hash": "23b1e84247f17817572520e2ec8d5d2a74f8121395c4c330937d5eddb08de9cc",
+      "verified_at": "2026-12-03T20:25:52.376Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T23:47:54.157Z"
+      "last_updated": "2026-12-03T20:25:52.376Z"
     },
     "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB": {
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",

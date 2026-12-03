@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T20:13:22.682Z",
+  "last_updated": "2026-12-03T20:26:13.808Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T19:52:26.499Z",
@@ -468,7 +468,7 @@
       "staged_for_review": 1
     },
     "flox-flox-learnings.md": {
-      "processed_at": "2026-12-02T17:48:51.286Z",
+      "processed_at": "2026-12-03T20:26:09.523Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1643,7 +1643,7 @@
       "staged_for_review": 0
     },
     "hf-xhtoken-spark-x2.6-4b-gguf-learnings.md": {
-      "processed_at": "2026-11-28T23:48:15.402Z",
+      "processed_at": "2026-12-03T20:26:10.884Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2173,7 +2173,7 @@
       "staged_for_review": 0
     },
     "pubkey-rxdb-learnings.md": {
-      "processed_at": "2026-12-01T13:50:54.504Z",
+      "processed_at": "2026-12-03T20:26:11.528Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4323,7 +4323,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7401,
+  "total_dossiers_evaluated": 7404,
   "total_canonical_promoted": 698,
-  "total_staged_for_review": 5604
+  "total_staged_for_review": 5606
 }
