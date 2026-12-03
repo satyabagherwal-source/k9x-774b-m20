@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T14:10:31.059Z",
+  "updated_at": "2026-12-03T14:19:30.357Z",
   "stats": {
-    "total_discovered": 13834,
-    "approved_pending_harvest": 13133,
+    "total_discovered": 13843,
+    "approved_pending_harvest": 13142,
     "harvested_count": 0,
     "rejected_count": 701,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13164,
+      "COMMUNITY_AND_EXPERT": 13173,
       "OFFICIAL_DOCUMENTATION": 380,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -299471,6 +299471,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md",
         "fileName": "a2ui-project-a2ui-learnings.md"
+      }
+    },
+    "SRC-5A3985AEE66B": {
+      "id": "SRC-5A3985AEE66B",
+      "url": "https://github.com/servo/rust-url",
+      "title": "https://github.com/servo/rust-url",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T14:19:29.221Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-0D6F8CC524CE": {
+      "id": "SRC-0D6F8CC524CE",
+      "url": "https://github.com/uuid-rs/uuid",
+      "title": "https://github.com/uuid-rs/uuid",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T14:19:29.342Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-3E6689CC1256": {
+      "id": "SRC-3E6689CC1256",
+      "url": "https://github.com/dropbox/rust-brotli",
+      "title": "https://github.com/dropbox/rust-brotli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T14:19:29.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-5B2EAD59A25B": {
+      "id": "SRC-5B2EAD59A25B",
+      "url": "https://github.com/landlock-lsm/rust-landlock",
+      "title": "https://github.com/landlock-lsm/rust-landlock",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T14:19:29.548Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-341E88521097": {
+      "id": "SRC-341E88521097",
+      "url": "https://github.com/servo/rust-url/releases",
+      "title": "https://github.com/servo/rust-url/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T14:19:29.700Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-D07CC870DACE": {
+      "id": "SRC-D07CC870DACE",
+      "url": "https://github.com/servo/rust-url/compare/v2.5.8...v2.5.9",
+      "title": "https://github.com/servo/rust-url/compare/v2.5.8...v2.5.9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T14:19:29.786Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-CE6B49B4B47E": {
+      "id": "SRC-CE6B49B4B47E",
+      "url": "https://github.com/taiki-e/install-action/compare/cfdb7ed4ccc7c7dce37759eae89dc5674b469b39...893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e",
+      "title": "https://github.com/taiki-e/install-action/compare/cfdb7ed4ccc7c7dce37759eae89dc5674b469b39...893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T14:19:30.120Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-C2CF0F7C5968": {
+      "id": "SRC-C2CF0F7C5968",
+      "url": "https://github.com/embarkstudios/cargo-deny-action/compare/3c6349835b2b7b196a839186cb8b78e02f7b5f25...81891abc19297b21343b15ef67dc61e4aea74fda",
+      "title": "https://github.com/embarkstudios/cargo-deny-action/compare/3c6349835b2b7b196a839186cb8b78e02f7b5f25...81891abc19297b21343b15ef67dc61e4aea74fda",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T14:19:30.239Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-DE7CC7AFE595": {
+      "id": "SRC-DE7CC7AFE595",
+      "url": "https://github.com/cachix/ins",
+      "title": "https://github.com/cachix/ins",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T14:19:30.357Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
       }
     }
   }

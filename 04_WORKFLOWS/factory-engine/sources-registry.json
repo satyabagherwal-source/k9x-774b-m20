@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T14:10:24.542Z",
-    "lastVerified": "2026-12-03T14:10:24.542Z",
+    "lastChecked": "2026-12-03T14:19:28.762Z",
+    "lastVerified": "2026-12-03T14:19:28.762Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T13:38:19.118Z",
-    "lastVerified": "2026-12-03T13:38:19.118Z",
+    "lastChecked": "2026-12-03T14:19:26.947Z",
+    "lastVerified": "2026-12-03T14:19:26.947Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1536,9 +1536,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-03T09:05:59.127Z",
+    "lastChecked": "2026-12-03T14:19:21.811Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-03T09:05:59.127Z"
+    "lastVerified": "2026-12-03T14:19:21.811Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -4235,9 +4235,9 @@
   "malisper-pgrust": {
     "name": "pgrust",
     "officialUrl": "https://github.com/malisper/pgrust",
-    "lastChecked": "2026-12-02T17:36:39.737Z",
+    "lastChecked": "2026-12-03T14:19:24.176Z",
     "revisionIdentifier": "df8a9bb4",
-    "lastVerified": "2026-12-02T17:36:39.737Z"
+    "lastVerified": "2026-12-03T14:19:24.176Z"
   },
   "mtkennerly-ludusavi": {
     "name": "ludusavi",
@@ -5194,14 +5194,14 @@
     "officialUrl": "https://github.com/gocd/gocd",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-02T19:02:05.508Z",
-    "lastVerified": "2026-12-02T19:02:05.508Z",
+    "lastChecked": "2026-12-03T14:19:24.191Z",
+    "lastVerified": "2026-12-03T14:19:24.191Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gocd-gocd",
-    "contentHash": "ed3c419a3cc7eedea1d1276230e4ca5c057593d48167e5a81d346247c1850d43",
+    "contentHash": "15995eacad7c8c415e413900e0290a42c329197d220a386511738d86872c239c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8474,11 +8474,21 @@
     "lastVerified": "2026-12-02T11:19:04.998Z"
   },
   "matthart1983-netwatch": {
-    "name": "netwatch",
+    "name": "matthart1983/netwatch",
     "officialUrl": "https://github.com/matthart1983/netwatch",
-    "lastChecked": "2026-12-02T11:34:25.116Z",
-    "revisionIdentifier": "b9c96faa",
-    "lastVerified": "2026-12-02T11:34:25.116Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-03T14:19:17.867Z",
+    "lastVerified": "2026-12-03T14:19:17.867Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-matthart1983-netwatch",
+    "contentHash": "f0fab95a26a6e7fda5212fd1c3fba0bbc6ab6cf05bd0760d3cfa66c44cc11207",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-openmoss-team-moss-image-base": {
     "name": "OpenMOSS-Team/MOSS-Image-Base",
@@ -11727,6 +11737,30 @@
     "contentHash": "71084ad32482efa83c33293cbf91b7d4f85108a63fb65a2fc5964a40386958ae",
     "promotedRulesCount": 1,
     "recentFixesCount": 23,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "expressjs-express": {
+    "name": "express",
+    "officialUrl": "https://github.com/expressjs/express",
+    "lastChecked": "2026-12-03T14:19:14.258Z",
+    "revisionIdentifier": "43fca52d",
+    "lastVerified": "2026-12-03T14:19:14.258Z"
+  },
+  "shifthackz-sdai-kmp": {
+    "name": "ShiftHackZ/SDAI-KMP",
+    "officialUrl": "https://github.com/ShiftHackZ/SDAI-KMP",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-03T14:19:23.492Z",
+    "lastVerified": "2026-12-03T14:19:23.492Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-shifthackz-sdai-kmp",
+    "contentHash": "11916833c64286ff7da10b90f3a21c5432fd2a470e2173618bfe1c4917e5ddbf",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

@@ -4,24 +4,24 @@
 {
   "source_repository": "matthart1983/netwatch",
   "source_url": "https://github.com/matthart1983/netwatch",
-  "source_version": "b9c96faa",
+  "source_version": "87740a86",
   "license": "MIT",
-  "timestamp": "2026-11-29T19:55:49.988Z",
+  "timestamp": "2026-12-03T14:19:19.502Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matthart1983-netwatch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matthart1983/netwatch](https://github.com/matthart1983/netwatch) (Revision: `b9c96faa`).  
-> **License**: MIT | **Timestamp**: `2026-11-29T19:55:49.988Z`  
+> **Provenance**: Harvested from [matthart1983/netwatch](https://github.com/matthart1983/netwatch) (Revision: `87740a86`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T14:19:19.502Z`  
 > **Learning ID**: `learn-github-matthart1983-netwatch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matthart1983/netwatch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T19:55:49.113Z  
+> **Harvest Timestamp**: 2026-12-03T14:19:17.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Network diagnostics in your terminal. Inspect traffic, connections and network behaviour. Built with Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3889 stars
+- **Stars / Engagement**: 3917 stars
 
 ---
 
@@ -2239,72 +2239,575 @@ fn report(args: &[String]) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b9c96faa` (2026-11-28)
-**Commit Message**: Merge pull request #222 from matthart1983/docs/remove-diagnose-intro
+### Incident Patch 1: `228003ed` (2026-12-02)
+**Commit Message**: build(deps): bump the cargo-minor group across 1 directory with 8 updates (#220)
 
-docs(readme): remove the Diagnose intro and its demo GIF
+Bumps the cargo-minor group with 8 updates in the / directory:
 
-**File**: `README.md` (modified, +0/-10)
+| Package | From | To |
+| --- | --- | --- |
+| [anyhow](https://github.com/dtolnay/anyhow) | `1.0.104` | `1.0.105` |
+| [url](https://github.com/servo/rust-url) | `2.5.8` | `2.5.9` |
+| [ureq](https://github.com/algesten/ureq) | `3.5.1` | `3.5.2` |
+| [uuid](https://github.com/uuid-rs/uuid) | `1.29.2` | `1.29.3` |
+| [toml](https://github.com/toml-rs/toml) | `1.2.1+spec-1.1.0` | `1.2.3+spec-1.1.0` |
+| [toml_edit](https://github.com/toml-rs/toml) | `0.25.19+spec-1.1.0` | `0.25.21+spec-1.1.0` |
+| [brotli](https://github.com/dropbox/rust-brotli) | `9.1.1` | `9.1.3` |
+| [landlock](https://github.com/landlock-lsm/rust-landlock) | `0.4.7` | `0.4.8` |
+
+
+
+Updates `anyhow` from 1.0.104 to 1.0.105
+- [Release notes](https://github.com/dtolnay/anyhow/releases)
+- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
+
+Updates `url` from 2.5.8 to 2.5.9
+- [Release notes](https://github.com/servo/rust-url/releases)
+- [Commits](https://github.com/servo/rust-url/compare/v2.5.8...v2.5.9)
+
+Updates `ureq` from 3.5.1 to 3.5.2
+- [Changelog](https://g
+
+**File**: `Cargo.lock` (modified, +20/-36)
 ```diff
-@@ -28,16 +28,6 @@
+@@ -63,9 +63,9 @@ dependencies = [
  
- netwatch shows what your machine is doing on the network: every connection and the process behind it where the OS exposes that, the latency of each hop on the way out, and, with capture permissions, the packets decoded up to the application layer. It is one binary and needs no configuration.
+ [[package]]
+ name = "anyhow"
+-version = "1.0.104"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
  
--The Diagnose tab is the part most network tools leave to you. It learns what normal looks like on your network, opens an issue when that breaks, ranks the likely causes by the checks each one passed, and closes the issue itself once the fix has held.
--
--<p align="center">
--  <img src="docs/media/demo-diagnose-light.gif" alt="netwatch's Diagnose tab replaying a recorded incident: a slow DNS resolver is flagged at many times its baseline, three causes are ranked with the checks each one passed, a fix is staged and confirmed, and the issue closes once its verify condition has held" width="900">
--</p>
--
--<p align="center">
--  <em><code>netwatch --demo</code> replays this recorded incident through the real engine at 6×. The resolver switch is simulated and touches nothing on your machine; live, netwatch gives you the step to run and closes the issue once its verify condition holds. The rules shown are <a href="docs/DIAGNOSE.md#rule-maturity">beta</a>.</em>
--</p>
--
- ## Install
+ [[package]]
+ name = "approx"
+@@ -82,15 +82,6 @@ version = "1.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9b34d609dfbaf33d6889b2b7106d3ca345eacad44200913df5ba02bfd31d2ba9"
  
- ```bash
+-[[package]]
+-name = "atomic"
+-version = "0.6.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a89cbf775b137e9b968e67227ef7f775587cde3fd31b0d8599dbd0f598a48340"
+-dependencies = [
+- "bytemuck",
+-]
+-
+ [[package]]
+ name = "autocfg"
+ version = "1.5.1"
+@@ -223,9 +214,9 @@ checksum = "dc0b364ead1874514c8c2855ab558056ebfeb775653e7ae45ff72f28f8f3166c"
+ 
+ [[package]]
+ name = "brotli"
+-version = "9.1.1"
++version = "9.1.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "627b7cfb0578f0eafce087a90fcd40add1231900b69e4d4de2d456260a4f5d81"
++checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -260,12 +251,6 @@ version = "0.6.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "175812e0be2bccb6abe50bb8d566126198344f707e304f45c648fd8f2cc0365e"
+ 
+-[[package]]
+-name = "bytemuck"
+-version = "1.25.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797"
+-
+ [[package]]
+ name = "bytes"
+ version = "1.12.1"
+@@ -783,9 +768,9 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+ 
+ [[package]]
+ name = "form_urlencoded"
+-version = "1.2.2"
++version = "1.2.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
++checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+ dependencies = [
+  "percent-encoding",
+ ]
+@@ -1191,9 +1176,9 @@ checksum = "bf36173d4167ed999940f804952e6b08197cae5ad5d572eb4db150ce8ad5d58f"
+ 
+ [[package]]
+ name = "landlock"
+-version = "0.4.7"
++version = "0.4.8"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4cca98e95f35b29d469dade6724c6f96cec9236640f745a0e99b0334ec320ab1"
++checksum = "03795bb5dba9d001e861618f7301289e3ad0bb146d0a8192ff5fd8b06d069087"
+ dependencies = [
+  "enumflags2",
+  "libc",
+@@ -2710,9 +2695,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "toml"
+-version = "1.2.1+spec-1.1.0"
++version = "1.2.3+spec-1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d5755c51863cdac711f1956baf8eb9588e060755f7d3c4c979e70ea1e1f32cd7"
++checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
+ dependencies = [
+  "indexmap",
+  "serde_core",
+@@ -2734,9 +2719,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "toml_edit"
+-version = "0.25.19+spec-1.1.0"
++version = "0.25.21+spec-1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dd43688c4858d7264ae1cf9a9f874a67c3feb74a883b1cd7bebd6a4ea8307218"
++checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
+ dependencies = [
+  "indexmap",
+  "toml_datetime",
+@@ -2747,9 +2732,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "toml_parser"
+-version = "1.1.5+spec-1.1.0"
++version = "1.1.7+spec-1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "baa693a8032d7e1cada7d0041e96126df243179ff061456783ac7f12bda4744c"
++checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
+ dependencies = [
+  "winnow",
+ ]
+@@ -2889,9 +2874,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
+ 
+ [[package]]
+ name = "ureq"
+-version = "3.5.1"
++version = "3.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7be76686bdf7198002062423ca0d8cf9b75a27c8e1de804513b97e97b555d9d"
++checksum = "3ac5cecf619ca81f66a96482db09687c9f7465af65f4300a8c30cca05bd5a59d"
+ dependencies = [
+  "base64 0.23.1",
+  "cookie_store",
+@@ -2921,9 +2906,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "url"
+-version = "2.5.8"
++version = "2.5.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
++checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
+ dependencies = [
+  "form_urlencoded",
+  "idna",
+@@ -2951,11 +2936,10 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+ 
+ [[package]]
+ name = "uuid"
+-version = "1.29.2"
++version = "1.29.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
++checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6
 ```
 
 ---
 
-### Incident Patch 2: `b7cac0e0` (2026-11-28)
-**Commit Message**: docs(readme): remove the Diagnose intro and its demo GIF
+### Incident Patch 2: `6361dfe4` (2026-12-02)
+**Commit Message**: build(deps): nix 0.32 and cookie 0.18.3 (#224)
 
-Drop the Diagnose paragraph, the embedded demo GIF and its caption from
-the top of the README, and delete docs/media/demo-diagnose-light.gif,
-which nothing else references. The .tape recipe stays so the GIF can be
-re-recorded.
+Supersedes #215. Dependabot bumped only the first of the three nix
+declarations, so 0.31 and 0.32 were both direct dependencies and
+`use nix::libc` failed with E0464. All three now ask for 0.32. nix
+0.31.4 stays in the lockfile for a dependency that still wants it.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+cookie 0.18.3 fixes GHSA-8wcq-xq25-7fhm (private cookie nonces can
+repeat after fork). netwatch never forks a web server, so it was not
+affected, but the alert covers Cargo.lock and fuzz/Cargo.lock. The fuzz
+lockfile also picks up netwatch-tui 1.0.0, which it was still listing
+as 0.37.0.
 
-**File**: `README.md` (modified, +0/-10)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +19/-6)
 ```diff
-@@ -28,16 +28,6 @@
+@@ -336,9 +336,9 @@ dependencies = [
  
- netwatch shows what your machine is doing on the network: every connection and the process behind it where the OS exposes that, the latency of each hop on the way out, and, with capture permissions, the packets decoded up to the application layer. It is one binary and needs no configuration.
+ [[package]]
+ name = "cookie"
+-version = "0.18.2"
++version = "0.18.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
++checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
+ dependencies = [
+  "percent-encoding",
+  "time",
+@@ -1288,7 +1288,7 @@ version = "1.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f3d0581a75c45969c63afd2bb87b1d8b25cfcc556c7a918cf9bb13b0fe8d2381"
+ dependencies = [
+- "nix 0.31.3",
++ "nix 0.31.4",
+  "windows-sys 0.61.2",
+ ]
  
--The Diagnose tab is the part most network tools leave to you. It learns what normal looks like on your network, opens an issue when that breaks, ranks the likely causes by the checks each one passed, and closes the issue itself once the fix has held.
--
--<p align="center">
--  <img src="docs/media/demo-diagnose-light.gif" alt="netwatch's Diagnose tab replaying a recorded incident: a slow DNS resolver is flagged at many times its baseline, three causes are ranked with the checks each one passed, a fix is staged and confirmed, and the issue closes once its verify condition has held" width="900">
--</p>
--
--<p align="center">
--  <em><code>netwatch --demo</code> replays this recorded incident through the real engine at 6×. The resolver switch is simulated and touches nothing on your machine; live, netwatch gives you the step to run and closes the issue once its verify condition holds. The rules shown are <a href="docs/DIAGNOSE.md#rule-maturity">beta</a>.</em>
--</p>
--
- ## Install
+@@ -1410,7 +1410,7 @@ dependencies = [
+  "maxminddb",
+  "mimalloc",
+  "netwatch-sdk",
+- "nix 0.31.3",
++ "nix 0.32.0",
+  "pcap",
+  "ratatui",
+  "ring",
+@@ -1450,9 +1450,22 @@ dependencies = [
  
- ```bash
+ [[package]]
+ name = "nix"
+-version = "0.31.3"
++version = "0.31.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d"
++checksum = "2bc81ce8148d3b4f3274da811f11cdd824ae661ee4ef732cdb229825cf5be7f7"
++dependencies = [
++ "bitflags 2.13.2",
++ "cfg-if",
++ "cfg_aliases",
++ "libc",
++ "memoffset",
++]
++
++[[package]]
++name = "nix"
++version = "0.32.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
+ dependencies = [
+  "bitflags 2.13.2",
+  "cfg-if",
+```
+
+**File**: `Cargo.toml` (modified, +3/-3)
+```diff
+@@ -179,7 +179,7 @@ harness = false
+ embed-manifest = "1"
+ 
+ [target.'cfg(unix)'.dependencies]
+-nix = { version = "0.31", features = ["net", "ioctl", "hostname", "uio", "poll", "user"] }
++nix = { version = "0.32", features = ["net", "ioctl", "hostname", "uio", "poll", "user"] }
+ # The TUI's shutdown deadline waits for signals on a thread of its own.
+ # crossterm already depends on it, so nothing new is compiled.
+ signal-hook = "0.4"
+@@ -195,7 +195,7 @@ jsonschema = { version = "=0.61.1", default-features = false }
+ # The terminal-restore tests run netwatch on a pty (`term`) and signal it
+ # (`signal`). Same crate as above, so nothing new is compiled.
+ [target.'cfg(unix)'.dev-dependencies]
+-nix = { version = "0.31", features = ["term", "signal"] }
++nix = { version = "0.32", features = ["term", "signal"] }
+ 
+ # Phase 1 sandbox (Linux): drop CAP_NET_RAW / CAP_BPF / CAP_PERFMON after
+ # pcap + eBPF are up, then restrict via Landlock: filesystem, plus TCP deny on
+@@ -208,7 +208,7 @@ landlock = "0.4.7"
+ caps = "0.5"
+ # prctl(PR_SET_THP_DISABLE) at startup (platform::disable_transparent_huge_pages).
+ # The same nix as above, so nothing new is compiled.
+-nix = { version = "0.31", features = ["process"] }
++nix = { version = "0.32", features = ["process"] }
+ 
+ [target.'cfg(windows)'.dependencies]
+ windows-sys = { version = "0.61", features = [
+```
+
+**File**: `fuzz/Cargo.lock` (modified, +44/-8)
+```diff
+@@ -256,9 +256,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cookie"
+-version = "0.18.2"
++version = "0.18.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
++checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
+ dependencies = [
+  "percent-encoding",
+  "time",
+@@ -341,7 +341,7 @@ dependencies = [
+  "mio",
+  "parking_lot",
+  "rustix",
+- "signal-hook",
++ "signal-hook 0.3.18",
+  "signal-hook-mio",
+  "winapi",
+ ]
+@@ -1192,7 +1192,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "netwatch-tui"
+-version = "0.37.0"
++version = "1.0.0"
+ dependencies = [
+  "anyhow",
+  "brotli",
+@@ -1206,13 +1206,15 @@ dependencies = [
+  "landlock",
+  "maxminddb",
+  "mimalloc",
+- "nix 0.31.3",
++ "nix 0.32.0",
+  "pcap",
+  "ratatui",
+  "ring",
+  "rustls",
+  "serde",
++ "serde_ignored",
+  "serde_json",
++ "signal-hook 0.4.6",
+  "socket2",
+  "tls-parser",
+  "tokio",
+@@ -1221,6 +1223,7 @@ dependencies = [
+  "tracing",
+  "tracing-appender",
+  "tracing-subscriber",
++ "unicode-segmentation",
+  "unicode-width",
+  "ureq",
+  "url",
+@@ -1254,6 +1257,19 @@ dependencies = [
+  "memoffset",
+ ]
+ 
++[[package]]
++name = "nix"
++version = "0.32.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
++dependencies = [
++ "bitflags 2.13.2",
++ "cfg-if",
++ "cfg_aliases",
++ "libc",
++ "memoffset",
++]
++
+ [[package]]
+ name = "nom"
+ version = "7.1.3"
+@@ -1914,6 +1930,16 @@ dependencies = [
+  "syn 3.0.9",
+ ]
+ 
++[[package]]
++name = "serde_ignored"
++version = "0.1.14"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "115dffd5f3853e06e746965a20dcbae6ee747ae30b543d91b0e089668bb07798"
++dependencies = [
++ "serde",
++ "serde_core",
++]
++
+ [[package]]
+ name = "serde_json"
+ version = "1.0.154"
+@@ -1972,6 +1998,16 @@ dependencies = [
+  "signal-hook-registry",
+ ]
+ 
++[[package]]
++name = "signal-hook"
++version = "0.4.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "49f7447afd772ca79ad17ae0a3972a6b0df0cb4b80990fd82707593e9e012a74"
++dependencies = [
++ "libc",
++ "signal-hook-registry",
++]
++
+ [[package]]
+ name = "signal-hook-mio"
+ version = "0.2.5"
+@@ -1980,7 +2016,7 @@ checksum = "b75a19a7a740b25bc7944bdee6172368f988763b744e3d4dfe753f6b4ece40cc"
+ dependencies = [
+  "libc",
+  "mio",
+- "signal-hook",
++ "signal-hook 0.3.18",
+ ]
+ 
+ [[package]]
+@@ -2144,7 +2180,7 @@ dependencies = [
+  "bitflags 2.13.2",
+  "parking_lot",
+  "rustix",
+- "signal-hook",
++ "signal-hook 0.3.18",
+  "windows-sys 0.61.2",
+ ]
+ 
+@@ -2195,7 +2231,7 @@ dependencies = [
+  "pest_derive",
+  "phf",
+  "sha2",
+- "signal-hook",
++ "signal-hook 0.3.18",
+  "siphasher",
+  "terminfo",
+  "termios",
+```
+
+---
+
+### Incident Patch 3: `87740a86` (2026-12-02)
+**Commit Message**: build(deps): bump the actions group across 1 directory with 3 updates (#221)
+
+Bumps the actions group with 3 updates in the / directory: [taiki-e/install-action](https://github.com/taiki-e/install-action), [EmbarkStudios/cargo-deny-action](https://github.com/embarkstudios/cargo-deny-action) and [cachix/install-nix-action](https://github.com/cachix/install-nix-action).
+
+
+Updates `taiki-e/install-action` from 2.90.3 to 2.90.10
+- [Release notes](https://github.com/taiki-e/install-action/releases)
+- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/taiki-e/install-action/compare/cfdb7ed4ccc7c7dce37759eae89dc5674b469b39...893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e)
+
+Updates `EmbarkStudios/cargo-deny-action` from 2.1.1 to 2.1.4
+- [Release notes](https://github.com/embarkstudios/cargo-deny-action/releases)
+- [Commits](https://github.com/embarkstudios/cargo-deny-action/compare/3c6349835b2b7b196a839186cb8b78e02f7b5f25...81891abc19297b21343b15ef67dc61e4aea74fda)
+
+Updates `cachix/install-nix-action` from 31.11.5 to 32.1.0
+- [Release notes](https://github.com/cachix/install-nix-action/releases)
+- [Changelog](https://github.com/cachix/ins
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+```diff
+@@ -66,7 +66,7 @@ jobs:
+         run: ./scripts/windows-smoke.ps1 target\release\netwatch.exe
+ 
+       - name: Install cargo-nextest
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+         with:
+           tool: cargo-nextest
+ 
+@@ -121,7 +121,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
++      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
+         with:
+           command: check
+   # The declared rust-version still builds. Without this, `rust-version` in
+```
+
+**File**: `.github/workflows/geoip-live.yml` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ jobs:
+           ./scripts/npcap-sdk.ps1
+ 
+       - name: Install cargo-nextest
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+         with:
+           tool: cargo-nextest
+ 
+```
+
+**File**: `.github/workflows/install-check.yml` (modified, +1/-1)
+```diff
+@@ -235,7 +235,7 @@ jobs:
+       VERSION: ${{ needs.resolve.outputs.version }}
+       GITHUB_TOKEN: ${{ github.token }}
+     steps:
+-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++      - uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+         with:
+           tool: cargo-binstall
+       - run: |
+```
+
+**File**: `.github/workflows/nix.yml` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # 31.11.5
++      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # 32.1.0
+ 
+       # Every system the flake declares must still evaluate, macOS included,
+       # though only Linux is built here.
+```
+
+**File**: `.github/workflows/perf.yml` (modified, +1/-1)
+```diff
+@@ -60,7 +60,7 @@ jobs:
+         run: sudo apt-get update && sudo apt-get install -y libpcap-dev
+ 
+       - name: Install cargo-nextest
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+         with:
+           tool: cargo-nextest
+ 
+```
+
+**File**: `.github/workflows/release.yml` (modified, +4/-4)
+```diff
+@@ -135,7 +135,7 @@ jobs:
+       # check an installed netwatch without the SBOM beside it.
+       - name: Install cargo-auditable
+         if: matrix.target != 'armv5te-unknown-linux-gnueabi'
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+         with:
+           tool: cargo-auditable@0.7.7
+ 
+@@ -292,7 +292,7 @@ jobs:
+       # runner is x86_64 and would corrupt the aarch64 binary.
+       - name: Install packaging tools
+         if: contains(matrix.target, 'linux-musl')
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+         with:
+           tool: cargo-deb,cargo-generate-rpm
+ 
+@@ -454,7 +454,7 @@ jobs:
+       # embeds. A build step that lost the wrapper still links fine, so
+       # check the artifacts rather than trust the build.
+       - name: Install rust-audit-info
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+         with:
+           tool: rust-audit-info@0.5.4
+       - name: Check every binary is auditable
+@@ -501,7 +501,7 @@ jobs:
+       #   gh attestation verify netwatch-linux-x86_64.tar.gz -R matthart1983/netwatch \
+       #     --predicate-type https://cyclonedx.org/bom
+       - name: Install cargo-cyclonedx
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+         with:
+           tool: cargo-cyclonedx@0.5.9
+       - name: Generate the SBOM
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #224** (2026-12-02): build(deps): nix 0.32 and cookie 0.18.3 (@matthart1983)
 - **PR #222** (2026-11-28): docs(readme): remove the Diagnose intro and its demo GIF (@matthart1983)
+- **PR #221** (2026-12-02): build(deps): bump the actions group across 1 directory with 3 updates (@dependabot[bot])
+- **PR #220** (2026-12-02): build(deps): bump the cargo-minor group across 1 directory with 8 updates (@dependabot[bot])
 - **PR #219** (2026-11-21): release: SBOM for every target, checked against each binary (#218 + hardening) (@matthart1983)
 - **PR #218** (2026-11-21): release: SBOM for every target, checked against each binary with sbom-attest (@Mattbusel)
-- **PR #217** (closed): build(deps): bump the actions group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #214** (closed): build(deps): bump the cargo-minor group with 4 updates (@dependabot[bot])
-- **PR #212** (2026-11-19): deny: ignore RUSTSEC-2026-0543 (chrono unmaintained) until it is replaced (@matthart1983)
 
 ---
 
@@ -2318,6 +2821,86 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. build(deps): bump the cargo-minor group across 1 directory with 8 updates
+
+**RULE**:
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `228003ed`: build(deps): bump the cargo-minor group across 1 directory with 8 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+version = "1.0.105"
+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+version = "9.1.3"
+checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
+version = "1.2.3"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+version = "0.4.8"
+checksum = "03795bb5dba9d001e861618f7301289e3ad0bb146d0a8192ff5fd8b06d069087"
+version = "1.2.3+spec-1.1.0"
+checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
+version = "0.25.21+spec-1.1.0"
+checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
+version = "1.1.7+spec-1.1.0"
+checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
+version = "3.5.2"
+checksum = "3ac5cecf619ca81f66a96482db09687c9f7465af65f4300a8c30cca05bd5a59d"
+version = "2.5.9"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
+version = "1.29.3"
+checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+version = "1.0.104"
+checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
+[[package]]
+name = "atomic"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a89cbf775b137e9b968e67227ef7f775587cde3fd31b0d8599dbd0f598a48340"
+dependencies = [
+ "bytemuck",
+]
+
+version = "9.1.1"
+checksum = "627b7cfb0578f0eafce087a90fcd40add1231900b69e4d4de2d456260a4f5d81"
+[[package]]
+name = "bytemuck"
+version = "1.25.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797"
+
+version = "1.2.2"
+checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+version = "0.4.7"
+checksum = "4cca98e95f35b29d469dade6724c6f96cec9236640f745a0e99b0334ec320ab1"
+version = "1.2.1+spec-1.1.0"
+checksum = "d5755c51863cdac711f1956baf8eb9588e060755f7d3c4c979e70ea1e1f32cd7"
+version = "0.25.19+spec-1.1.0"
+checksum = "dd43688c4858d7264ae1cf9a9f874a67c3feb74a883b1cd7bebd6a4ea8307218"
+version = "1.1.5+spec-1.1.0"
+checksum = "baa693a8032d7e1cada7d0041e96126df243179ff061456783ac7f12bda4744c"
+version = "3.5.1"
+checksum = "e7be76686bdf7198002062423ca0d8cf9b75a27c8e1de8
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `228003ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

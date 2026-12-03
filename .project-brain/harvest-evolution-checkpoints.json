@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T14:10:32.083Z",
+  "last_updated": "2026-12-03T14:19:33.629Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T10:30:11.120Z",
@@ -303,9 +303,9 @@
       "staged_for_review": 0
     },
     "shifthackz-sdai-kmp-learnings.md": {
-      "processed_at": "2026-11-28T20:14:38.728Z",
+      "processed_at": "2026-12-03T14:19:31.500Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "necolas-react-native-web-learnings.md": {
       "processed_at": "2026-11-29T20:05:42.846Z",
@@ -1098,7 +1098,7 @@
       "staged_for_review": 1
     },
     "gocd-gocd-learnings.md": {
-      "processed_at": "2026-12-02T19:02:43.271Z",
+      "processed_at": "2026-12-03T14:19:32.527Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1303,9 +1303,9 @@
       "staged_for_review": 1
     },
     "matthart1983-netwatch-learnings.md": {
-      "processed_at": "2026-11-29T19:56:35.238Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-03T14:19:28.912Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "mikepenz-multiplatform-markdown-renderer-learnings.md": {
       "processed_at": "2026-12-02T22:37:26.447Z",
@@ -4313,7 +4313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7302,
+  "total_dossiers_evaluated": 7305,
   "total_canonical_promoted": 694,
-  "total_staged_for_review": 5533
+  "total_staged_for_review": 5535
 }

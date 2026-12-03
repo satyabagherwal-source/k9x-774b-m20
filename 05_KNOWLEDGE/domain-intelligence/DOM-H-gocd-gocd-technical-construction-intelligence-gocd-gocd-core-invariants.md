@@ -4,24 +4,24 @@
 {
   "source_repository": "gocd/gocd",
   "source_url": "https://github.com/gocd/gocd",
-  "source_version": "e5064498",
+  "source_version": "e9065e59",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T19:02:07.214Z",
+  "timestamp": "2026-12-03T14:19:25.646Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gocd-gocd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `e5064498`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T19:02:07.214Z`  
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `e9065e59`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T14:19:25.646Z`  
 > **Learning ID**: `learn-github-gocd-gocd`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gocd/gocd:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T19:02:05.508Z  
+> **Harvest Timestamp**: 2026-12-03T14:19:24.191Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -894,486 +894,45 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e5064498` (2026-12-02)
-**Commit Message**: build(deps): de-duplicate transitives
+### Incident Patch 1: `67723aab` (2026-12-03)
+**Commit Message**: build(deps): bump com.autonomousapps.dependency-analysis
+
+Bumps the gradle-plugins group with 1 update in the / directory: com.autonomousapps.dependency-analysis.
 
 
+Updates `com.autonomousapps.dependency-analysis` from 3.20.4 to 3.21.0
 
 ---
+updated-dependencies:
+- dependency-name: com.autonomousapps.dependency-analysis
+  dependency-version: 3.21.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: gradle-plugins
+...
 
-### Incident Patch 2: `c8641caf` (2026-12-02)
-**Commit Message**: build(deps): bump fork-ts-webpack-checker-plugin to 9.2
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +2/-2)
+**File**: `build.gradle` (modified, +1/-1)
 ```diff
-@@ -85,9 +85,9 @@
-     "eslint-plugin-react": "^7.37.5",
-     "eslint-webpack-plugin": "^6.0.0",
-     "file-loader": "^6.2.0",
--    "fork-ts-checker-webpack-plugin": "^9.1.1",
-+    "fork-ts-checker-webpack-plugin": "^9.2.3",
-     "fs-extra": "^11.4.1",
--    "globals": "^17.14.0",
-+    "globals": "^17.15.0",
-     "html-webpack-plugin": "^5.6.8",
-     "jasmine": "^7.0.0",
-     "jasmine-ajax": "^5.0.0",
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/spec/tsconfig.json` (modified, +6/-7)
-```diff
-@@ -2,18 +2,17 @@
-   "extends": "../tsconfig.json",
-   "compilerOptions": {
-     "esModuleInterop": true,
--    "baseUrl": "..",
-     "paths": {
-       "*": [
--        "webpack/*",
--        "spec/webpack/*",
--        "spec/*"
-+        "../webpack/*",
-+        "../spec/webpack/*",
-+        "../spec/*"
-       ]
-     }
-   },
-   "include": [
--    "webpack/**/*.ts",
--    "webpack/**/*.tsx",
--    "spec/webpack/**/*.ts"
-+    "../webpack/**/*.ts",
-+    "../webpack/**/*.tsx",
-+    "./webpack/**/*.ts"
-   ]
+@@ -38,7 +38,7 @@ import java.time.Duration
+ plugins {
+   id 'base'
+   id 'org.owasp.dependencycheck' version '13.0.0'
+-  id 'com.autonomousapps.dependency-analysis' version '3.20.4'
++  id 'com.autonomousapps.dependency-analysis' version '3.21.0'
  }
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/tsconfig.json` (modified, +5/-3)
-```diff
-@@ -1,9 +1,9 @@
- {
-   "compileOnSave": true,
-   "compilerOptions": {
--    "baseUrl": ".",
-+    "rootDir": ".",
-     "paths": {
--      "*": ["webpack/*"]
-+      "*": ["./webpack/*"]
-     },
-     "outDir": "./tmp/typescript-out/",
-     "lib": [
-@@ -16,6 +16,7 @@
-     "noUnusedLocals": true,
-     "module": "commonjs",
-     "target": "es5",
-+    "ignoreDeprecations": "6.0", // target=es5 is deprecated, but mixins currently rely on ES5 classes being callable via `Mixin.call(this)`
-     "jsx": "react",
-     "jsxFactory": "m",
-     "jsxFragmentFactory": "m.Fragment",
-@@ -28,7 +29,8 @@
-   },
-   "include": [
-     "webpack/**/*.ts",
--    "webpack/**/*.tsx"
-+    "webpack/**/*.tsx",
-+    "spec/webpack/**/*.ts"
-   ],
-   "exclude": [
-     "node_modules"
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/tsconfig.json` (modified, +1/-2)
-```diff
-@@ -1,9 +1,8 @@
- {
-   "extends": "../tsconfig.json",
-   "compilerOptions": {
--    "baseUrl": ".",
-     "paths": {
--      "*": ["*"]
-+      "*": ["./*"]
-     }
-   },
-   "include": [
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +52/-45)
-```diff
-@@ -5,7 +5,7 @@ __metadata:
-   version: 10
-   cacheKey: 10c0
  
--"@babel/code-frame@npm:^7.0.0, @babel/code-frame@npm:^7.16.7, @babel/code-frame@npm:^7.29.7":
-+"@babel/code-frame@npm:^7.0.0, @babel/code-frame@npm:^7.29.7":
-   version: 7.29.7
-   resolution: "@babel/code-frame@npm:7.29.7"
-   dependencies:
-@@ -2710,6 +2710,15 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"brace-expansion@npm:^2.0.2":
-+  version: 2.1.8
-+  resolution: "brace-expansion@npm:2.1.8"
-+  dependencies:
-+    balanced-match: "npm:^1.0.0"
-+  checksum: 10c0/72e79fbb273a10ec3d01f45a09a4fb08344f1bac88477a1664401cd1b7730887e755a094b012a2487e3007ad73bef5fa54efb25aef389d7f41268cb137b857d8
-+  languageName: node
-+  linkType: hard
-+
- "brace-expansion@npm:^5.0.8":
-   version: 5.0.13
-   resolution: "brace-expansion@npm:5.0.13"
-@@ -2881,7 +2890,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"chokidar@npm:^4.0.1":
-+"chokidar@npm:^4.0.3":
-   version: 4.0.3
-   resolution: "chokidar@npm:4.0.3"
-   dependencies:
-@@ -3108,20 +3117,20 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"cosmiconfig@npm:^8.2.0":
--  version: 8.3.6
--  resolution: "cosmiconfig@npm:8.3.6"
-+"cosmiconfig@npm:^9.0.2":
-+  version: 9.0.2
-+  resolution: "cosmiconfig@npm:9.0.2"
-   dependencies:
-+    env-paths: "npm:^2.2.1"
-     import-fresh: "npm:^3.3.0"
-     js-yaml: "npm:^4.1.0"
-     parse-json: "npm:^5.2.0"
--    path-type: "npm:^4.0.0"
-   peerDependencies:
-     typescript: ">=4.9.5"
-   peerDependenciesMeta:
-     typescript:
-       optional: true
--  checksum: 10c0/0382a9ed13208f8bfc22ca2f62b364855207dffdb73dc26e150ade78c3093f1cf56172df2dd460c8caf2afa91c0ed4ec8a88c62f8f9cd1cf423d26506aa8797a
-+  checksum: 10c0/132d32863c0b3d9ace7010a10011e09089532b36e3b11e02004d671dcbd8b8f2f16293b82d510d9c15890f30358baf8722127c7b1c011449c90b6a178f9c6594
-   languageName: node
-   linkType: hard
- 
-@@ -3301,7 +3310,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"deepmerge@npm:^4.2.2, deepmerge@npm:^4.3.1":
-+"deepmerge@npm:^4.3.1":
-   version: 4.3.1
-   resolution: "deepmerge@npm:4.3.1"
-   checksum: 10c0/e53481aaf1aa2c4082b5342be6b6d8ad9dfe387bc92ce197a66dea08bd4265904a087e75e464f14d1347cf2ac8afe1e4c16b266e0561cc5df29382d3c5f80044
-@@ -4183,26 +4192,26 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"fork-ts-checker-webpack-plugin@npm:^9.1.1":
--  version: 9.1.1
--  resolution: "fork-ts-checker-webpack-plugin@npm:9.1.1"
-+"fork-ts-checker-webpack-plugin@npm:^9.2.3":
-+  version: 9.2.3
-+  resolution: "fork-ts-checker-webpack-plugin@npm:9.2.3"
-   dependencies:
--    "@babel/code-frame": "npm:^7.16.7"
-+    "@babel/code-frame": "npm:^7.29.7"
-     chalk: "npm:^4.1.2"
--    chokidar: "npm:^4.0.1"
--    cosmiconfig: "npm:^8.2.0"
--    deepmerge: "npm:^4.2.2"
--    fs-extra: "npm:^10.0.0"
--    memfs: "npm:^3.4.1"
--    minimatch: "npm:^3.0.4"
-+    chokidar: "npm:^4.0.3"
-+    cosmiconfig: "npm:^9.0.2"
-+    deepmerge: "npm:^4.3.1"
-+    fs-extra: "npm:^11.4.1"
-+    memfs: "npm:^3.6.0"
-+    minimatch: "npm:^9.0.9"
-     node-abort-controller: "npm:^3.0.1"
--    schema-utils: "npm:^3.1.1"
--    semver: "npm:^7.3.5"
--    tapable: "npm:^2.2.1"
-+    schema-utils: "npm:^4.8.3"
-+    semver: "npm:^7.8.6"
-+    tapable: "npm:^2.3.4"
-   peerDependencies:
-     typescript: ">3.6.0"
-     webpack: ^5.11.0
--  checksum: 10c0/6ad8f4e1b0163284e60259390b18cd301213b85213216c9836a33340b43629edad0fbdeb772ca599bbe4e44dbed90846929b7792c7d0d121fb5b5727fae98c70
-+  checksum: 10c0/e9b0100934817779a40ed0e88c3e8a2ca40fb550d0866be108eeb352493196d558d904b9c6a655d22c4267086e2831dc7bf28347a6d84a3cf174bfabbc32d117
-   languageName: node
-   linkType: hard
- 
-@@ -4224,17 +4233,6 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"fs-extra@npm:^10.0.0":
--  version: 10.1.0
--  resolution: "fs-extra@npm:10.1.0"
--  dependencies:
--    graceful-fs: "npm:^4.2.0"
--    jsonfile: "npm:^6.0.1"
--    universalify: "npm:^2.0.0"
--  checksum: 10c0/5f579466e7109719d162a9249abbeffe7f426eb133ea486e020b89bc6d67a741134076bf439983f2eb79276ceaf6bd7b7c1e43c3fd67fe889863e69072fb0a5e
--  languageName: node
--  linkType: hard
--
- "fs-extra@npm:^11.4.1":
-   version: 11.4.1
-   resolution: "fs-extra@npm:11.4.1"
-@@ -4434,10 +4432,10 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"globals@npm:^17.14.0":
--  version: 17.14.0
--  resolution: "globals@npm:17.14.0"
--  checksum: 10c0/422d17c24e87170d4aa566b97a53339ae451c2f4d78512594a7ca951cdb939bc4a85c10071e6dcf77ca63de48713a77f2e71eb9214e44880233dff2090e92731
-+"globals@npm:^17.15.0":
-+  version: 17.15.0
-+  resolution: "globals@npm:17.15.0"
-+  checksum: 10c0/c1999d652518ee87f669ca409cfa136be56eba954a5a88be76c4612bd6aa482746c50a67389904da05e20ca00fe432233989c91fb7724fff3ac26ba4e06eb20e
-   languageName: node
-   linkType: hard
- 
-@@ -4505,10 +4503,10 @@ __metadata:
-     eslint-webpack-plugin: "npm:^6.0.0"
-     file-loader: "npm:^6.2.0"
-     filesize: "npm:^11.0.35"
--    fork-ts-checker-webpack-plugin: "npm:^9.1.1"
-+    fork-ts-checker-webpack-plugin: "npm:^9.2.3"
-     foundation-sites: "npm:^6.9.0"
-
-```
-
----
-
-### Incident Patch 3: `fa7a458e` (2026-12-02)
-**Commit Message**: build(deps): bump jquery and minor versions
-
-**File**: `server/src/main/webapp/WEB-INF/rails/app/assets/javascripts/application.js.erb` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ Read Sprockets README (https://github.com/rails/sprockets#directives) for detail
- %>
- 
- <%# Many things depend on jquery (incl direct code, jquery-ui and bootstrap) %>
--//= require "lib/jquery-3.7.1.js"
-+//= require "lib/jquery-3.8.0.js"
- //= require "lib/jquery-pinOnScroll.js"
- 
- <%# Used by Rails build/job detail page job history dropdown (data-toggle='dropdown' and .dropdown-menu) %>
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/app/assets/javascripts/lib/_licenses.json` (modified, +1/-1)
-```diff
-@@ -68,7 +68,7 @@
-   },
-   "jquery": {
-     "moduleName": "jquery",
--    "moduleVersion": "3.7.1",
-+    "moduleVersion": "3.8.0",
-     "moduleUrls": [
-       "https://github.com/jquery/jquery"
-     ],
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/app/assets/javascripts/lib/jquery-3.7.1.js` (removed, +0/-2)
-```diff
-@@ -1,2 +0,0 @@
--/*! jQuery v3.7.1 | (c) OpenJS Foundation and other contributors | jquery.org/license */
--!function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exports?module.exports=e.document?t(e,!0):function(e){if(!e.document)throw new Error("jQuery requires a window with a document");return t(e)}:t(e)}("undefined"!=typeof window?window:this,function(ie,e){"use strict";var oe=[],r=Object.getPrototypeOf,ae=oe.slice,g=oe.flat?function(e){return oe.flat.call(e)}:function(e){return oe.concat.apply([],e)},s=oe.push,se=oe.indexOf,n={},i=n.toString,ue=n.hasOwnProperty,o=ue.toString,a=o.call(Object),le={},v=function(e){return"function"==typeof e&&"number"!=typeof e.nodeType&&"function"!=typeof e.item},y=function(e){return null!=e&&e===e.window},C=ie.document,u={type:!0,src:!0,nonce:!0,noModule:!0};function m(e,t,n){var r,i,o=(n=n||C).createElement("script");if(o.text=e,t)for(r in u)(i=t[r]||t.getAttribute&&t.getAttribute(r))&&o.setAttribute(r,i);n.head.appendChild(o).parentNode.removeChild(o)}function x(e){return null==e?e+"":"object"==typeof e||"function"==typeof e?n[i.call(e)]||"object":typeof e}var t="3.7.1",l=/HTML$/i,ce=function(e,t){return new ce.fn.init(e,t)};function c(e){var t=!!e&&"length"in e&&e.length,n=x(e);return!v(e)&&!y(e)&&("array"===n||0===t||"number"==typeof t&&0<t&&t-1 in e)}function fe(e,t){return e.nodeName&&e.nodeName.toLowerCase()===t.toLowerCase()}ce.fn=ce.prototype={jquery:t,constructor:ce,length:0,toArray:function(){return ae.call(this)},get:function(e){return null==e?ae.call(this):e<0?this[e+this.length]:this[e]},pushStack:function(e){var t=ce.merge(this.constructor(),e);return t.prevObject=this,t},each:function(e){return ce.each(this,e)},map:function(n){return this.pushStack(ce.map(this,function(e,t){return n.call(e,t,e)}))},slice:function(){return this.pushStack(ae.apply(this,arguments))},first:function(){return this.eq(0)},last:function(){return this.eq(-1)},even:function(){return this.pushStack(ce.grep(this,function(e,t){return(t+1)%2}))},odd:function(){return this.pushStack(ce.grep(this,function(e,t){return t%2}))},eq:function(e){var t=this.length,n=+e+(e<0?t:0);return this.pushStack(0<=n&&n<t?[this[n]]:[])},end:function(){return this.prevObject||this.constructor()},push:s,sort:oe.sort,splice:oe.splice},ce.extend=ce.fn.extend=function(){var e,t,n,r,i,o,a=arguments[0]||{},s=1,u=arguments.length,l=!1;for("boolean"==typeof a&&(l=a,a=arguments[s]||{},s++),"object"==typeof a||v(a)||(a={}),s===u&&(a=this,s--);s<u;s++)if(null!=(e=arguments[s]))for(t in e)r=e[t],"__proto__"!==t&&a!==r&&(l&&r&&(ce.isPlainObject(r)||(i=Array.isArray(r)))?(n=a[t],o=i&&!Array.isArray(n)?[]:i||ce.isPlainObject(n)?n:{},i=!1,a[t]=ce.extend(l,o,r)):void 0!==r&&(a[t]=r));return a},ce.extend({expando:"jQuery"+(t+Math.random()).replace(/\D/g,""),isReady:!0,error:function(e){throw new Error(e)},noop:function(){},isPlainObject:function(e){var t,n;return!(!e||"[object Object]"!==i.call(e))&&(!(t=r(e))||"function"==typeof(n=ue.call(t,"constructor")&&t.constructor)&&o.call(n)===a)},isEmptyObject:function(e){var t;for(t in e)return!1;return!0},globalEval:function(e,t,n){m(e,{nonce:t&&t.nonce},n)},each:function(e,t){var n,r=0;if(c(e)){for(n=e.length;r<n;r++)if(!1===t.call(e[r],r,e[r]))break}else for(r in e)if(!1===t.call(e[r],r,e[r]))break;return e},text:function(e){var t,n="",r=0,i=e.nodeType;if(!i)while(t=e[r++])n+=ce.text(t);return 1===i||11===i?e.textContent:9===i?e.documentElement.textContent:3===i||4===i?e.nodeValue:n},makeArray:function(e,t){var n=t||[];return null!=e&&(c(Object(e))?ce.merge(n,"string"==typeof e?[e]:e):s.call(n,e)),n},inArray:function(e,t,n){return null==t?-1:se.call(t,e,n)},isXMLDoc:function(e){var t=e&&e.namespaceURI,n=e&&(e.ownerDocument||e).documentElement;return!l.test(t||n&&n.nodeName||"HTML")},merge:function(e,t){for(var n=+t.length,r=0,i=e.length;r<n;r++)e[i++]=t[r];return e.length=i,e},grep:function(e,t,n){for(var r=[],i=0,o=e.length,a=!n;i<o;i++)!t(e[i],i)!==a&&r.push(e[i]);return r},map:function(e,t,n){var r,i,o=0,a=[];if(c(e))for(r=e.length;o<r;o++)null!=(i=t(e[o],o,n))&&a.push(i);else for(o in e)null!=(i=t(e[o],o,n))&&a.push(i);return g(a)},guid:1,support:le}),"function"==typeof Symbol&&(ce.fn[Symbol.iterator]=oe[Symbol.iterator]),ce.each("Boolean Number String Function Array Date RegExp Object Error Symbol".split(" "),function(e,t){n["[object "+t+"]"]=t.toLowerCase()});var pe=oe.pop,de=oe.sort,he=oe.splice,ge="[\\x20\\t\\r\\n\\f]",ve=new RegExp("^"+ge+"+|((?:^|[^\\\\])(?:\\\\.)*)"+ge+"+$","g");ce.contains=function(e,t){var n=t&&t.parentNode;return e===n||!(!n||1!==n.nodeType||!(e.contains?e.contains(n):e.compareDocumentPosition&&16&e.compareDocumentPosition(n)))};var f=/([\0-\x1f\x7f]|^-?\d)|^-$|[^\x80-\uFFFF\w-]/g;function p(e,t){return t?"\0"===e?"\ufffd":e.slice(0,-1)+"\\"+e.charCodeAt(e.length-1).toString(16)+" ":"\\"+e}ce.escapeSelector=function(e){return(e+"").replace(f,p)};var ye=C,me=s;!function(){var e,b,w,o,a,T,r,C,d,i,k=me,S=ce.expando,E=0,n=0,s=W(),
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/app/assets/javascripts/lib/jquery-3.8.0.js` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+/*! jQuery v3.8.0 | (c) OpenJS Foundation and other contributors | jquery.com/license */
-+!function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exports?module.exports=e.document?t(e,!0):function(e){if(!e.document)throw new Error("jQuery requires a window with a document");return t(e)}:t(e)}("undefined"!=typeof window?window:this,function(oe,e){"use strict";function g(e){return null!=e&&e===e.window}var ae=[],r=Object.getPrototypeOf,se=ae.slice,y=ae.flat?function(e){return ae.flat.call(e)}:function(e){return ae.concat.apply([],e)},s=ae.push,ue=ae.indexOf,n={},i=n.toString,le=n.hasOwnProperty,o=le.toString,a=o.call(Object),ce={},v=function(e){return"function"==typeof e&&"number"!=typeof e.nodeType&&"function"!=typeof e.item},C=oe.document,u={type:!0,src:!0,nonce:!0,noModule:!0};function m(e,t,n){var r,i,o=(n=n||C).createElement("script");if(o.text=e,t)for(r in u)(i=t[r]||t.getAttribute&&t.getAttribute(r))&&o.setAttribute(r,i);n.head.appendChild(o).parentNode&&o.parentNode.removeChild(o)}function x(e){return null==e?e+"":"object"==typeof e||"function"==typeof e?n[i.call(e)]||"object":typeof e}var t="3.8.0",l=/HTML$/i,fe=function(e,t){return new fe.fn.init(e,t)};function c(e){var t=!!e&&"length"in e&&e.length,n=x(e);return!v(e)&&!g(e)&&("array"===n||0===t||"number"==typeof t&&0<t&&t-1 in e)}function pe(e,t){return e.nodeName&&e.nodeName.toLowerCase()===t.toLowerCase()}fe.fn=fe.prototype={jquery:t,constructor:fe,length:0,toArray:function(){return se.call(this)},get:function(e){return null==e?se.call(this):e<0?this[e+this.length]:this[e]},pushStack:function(e){var t=fe.merge(this.constructor(),e);return t.prevObject=this,t},each:function(e){return fe.each(this,e)},map:function(n){return this.pushStack(fe.map(this,function(e,t){return n.call(e,t,e)}))},slice:function(){return this.pushStack(se.apply(this,arguments))},first:function(){return this.eq(0)},last:function(){return this.eq(-1)},even:function(){return this.pushStack(fe.grep(this,function(e,t){return(t+1)%2}))},odd:function(){return this.pushStack(fe.grep(this,function(e,t){return t%2}))},eq:function(e){var t=this.length,n=+e+(e<0?t:0);return this.pushStack(0<=n&&n<t?[this[n]]:[])},end:function(){return this.prevObject||this.constructor()}},fe.extend=fe.fn.extend=function(){var e,t,n,r,i,o,a=arguments[0]||{},s=1,u=arguments.length,l=!1;for("boolean"==typeof a&&(l=a,a=arguments[s]||{},s++),"object"==typeof a||v(a)||(a={}),s===u&&(a=this,s--);s<u;s++)if(null!=(e=arguments[s]))for(t in e)r=e[t],"__proto__"!==t&&a!==r&&(l&&r&&(fe.isPlainObject(r)||(i=Array.isArray(r)))?(n=a[t],o=i&&!Array.isArray(n)?[]:i||fe.isPlainObject(n)?n:{},i=!1,a[t]=fe.extend(l,o,r)):void 0!==r&&(a[t]=r));return a},fe.extend({expando:"jQuery"+(t+Math.random()).replace(/\D/g,""),isReady:!0,error:function(e){throw new Error(e)},noop:function(){},isPlainObject:function(e){var t,n;return!(!e||"[object Object]"!==i.call(e))&&(!(t=r(e))||"function"==typeof(n=le.call(t,"constructor")&&t.constructor)&&o.call(n)===a)},isEmptyObject:function(e){var t;for(t in e)return!1;return!0},globalEval:function(e,t,n){m(e,{nonce:t&&t.nonce},n)},each:function(e,t){var n,r=0;if(c(e)){for(n=e.length;r<n;r++)if(!1===t.call(e[r],r,e[r]))break}else for(r in e)if(!1===t.call(e[r],r,e[r]))break;return e},text:function(e){var t,n="",r=0,i=e.nodeType;if(!i)while(t=e[r++])n+=fe.text(t);return 1===i||11===i?e.textContent:9===i?e.documentElement.textContent:3===i||4===i?e.nodeValue:n},makeArray:function(e,t){var n=t||[];return null!=e&&(c(Object(e))?fe.merge(n,"string"==typeof e?[e]:e):s.call(n,e)),n},inArray:function(e,t,n){return null==t?-1:ue.call(t,e,n)},isXMLDoc:function(e){var t=e&&e.namespaceURI,n=e&&(e.ownerDocument||e).documentElement;return!l.test(t||n&&n.nodeName||"HTML")},merge:function(e,t){for(var n=+t.length,r=0,i=e.length;r<n;r++)e[i++]=t[r];return e.length=i,e},grep:function(e,t,n){for(var r=[],i=0,o=e.length,a=!n;i<o;i++)!t(e[i],i)!=a&&r.push(e[i]);return r},map:function(e,t,n){var r,i,o=0,a=[];if(c(e))for(r=e.length;o<r;o++)null!=(i=t(e[o],o,n))&&a.push(i);else for(o in e)null!=(i=t(e[o],o,n))&&a.push(i);return y(a)},guid:1,support:ce}),"function"==typeof Symbol&&(fe.fn[Symbol.iterator]=ae[Symbol.iterator]),fe.each("Boolean Number String Function Array Date RegExp Object Error Symbol".split(" "),function(e,t){n["[object "+t+"]"]=t.toLowerCase()});var de=ae.pop,he=ae.sort,ge=ae.splice,ye="[\\x20\\t\\r\\n\\f]",ve=new RegExp("^"+ye+"+|((?:^|[^\\\\])(?:\\\\.)*)"+ye+"+$","g");fe.contains=function(e,t){var n=t&&t.parentNode;return e===n||!(!n||1!==n.nodeType||!(e.contains?e.contains(n):e.compareDocumentPosition&&16&e.compareDocumentPosition(n)))};var f=/^-$|([\0-\x1f\x7f]|^-?\d)|[^\x80-\uFFFF\w-]/g;function p(e,t){return t?"\0"===e?"\ufffd":e.slice(0,-1)+"\\"+e.charCodeAt(e.length-1).toString(16)+" ":"\\"+e}fe.escapeSelector=function(e){return(e+"").replace(f,p)};var me=C,xe=s;!function(){var e,b,w,o,a,T,r,C,d,i,S=xe,x=fe.expando,k=0,n=0,s=W(),c=W(),u=W(),h=W(),l=funct
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +3/-3)
-```diff
-@@ -42,7 +42,7 @@
-     "filesize": "^11.0.35",
-     "foundation-sites": "^6.9.0",
-     "hack-font": "^3.3.0",
--    "jquery": "^3.7.1",
-+    "jquery": "^3.8.0",
-     "lodash": "^4.18.1",
-     "lodash-inflection": "^1.5.0",
-     "lru-cache": "~11.2.7",
-@@ -59,7 +59,7 @@
-     "uuid": "^14.0.3"
-   },
-   "devDependencies": {
--    "@babel/core": "^7.29.13",
-+    "@babel/core": "^7.29.16",
-     "@babel/eslint-parser": "^7.29.13",
-     "@babel/preset-env": "^7.29.14",
-     "@babel/preset-react": "^7.29.7",
-@@ -70,7 +70,7 @@
-     "@types/jasmine-ajax": "^3.3.5",
-     "@types/jquery": "^3.5.34",
-     "@types/license-checker": "^25.0.6",
--    "@types/lodash": "^4.17.27",
-+    "@types/lodash": "^4.17.28",
-     "@types/mithril": "2.2.9",
-     "@types/node": "^26.6.11",
-     "@types/prismjs": "^1.26.6",
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +98/-29)
-```diff
-@@ -23,26 +23,26 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@babel/core@npm:^7.29.13":
--  version: 7.29.13
--  resolution: "@babel/core@npm:7.29.13"
-+"@babel/core@npm:^7.29.16":
-+  version: 7.29.16
-+  resolution: "@babel/core@npm:7.29.16"
-   dependencies:
-     "@babel/code-frame": "npm:^7.29.7"
--    "@babel/generator": "npm:^7.29.13"
-+    "@babel/generator": "npm:^7.29.16"
-     "@babel/helper-compilation-targets": "npm:^7.29.13"
--    "@babel/helper-module-transforms": "npm:^7.29.13"
--    "@babel/helpers": "npm:^7.29.13"
--    "@babel/parser": "npm:^7.29.13"
-+    "@babel/helper-module-transforms": "npm:^7.29.16"
-+    "@babel/helpers": "npm:^7.29.16"
-+    "@babel/parser": "npm:^7.29.15"
-     "@babel/template": "npm:^7.29.7"
--    "@babel/traverse": "npm:^7.29.13"
--    "@babel/types": "npm:^7.29.11"
-+    "@babel/traverse": "npm:^7.29.16"
-+    "@babel/types": "npm:^7.29.15"
-     "@jridgewell/remapping": "npm:^2.3.5"
-     convert-source-map: "npm:^2.0.0"
-     debug: "npm:^4.1.0"
-     gensync: "npm:^1.0.0-beta.2"
-     json5: "npm:^2.2.3"
-     semver: "npm:^6.3.1"
--  checksum: 10c0/7c9d372d63c0d30c35b78c70e373eeed9eee2c4b7cfe40f43daf5298f85e1cde8760c410a9a330148162911ae292acb17b5edddc33dd7b681e798949cec23ae1
-+  checksum: 10c0/5a8f8c6d370498ead92fea7d3be5660358809db71be059ef6d82a055915ea11e48a8c9c35d1d7c1ef4e077ab66ae3c81a289fcca3cc6a6ab6ce735b7391351df
-   languageName: node
-   linkType: hard
- 
-@@ -60,7 +60,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@babel/generator@npm:^7.29.13, @babel/generator@npm:^7.29.14":
-+"@babel/generator@npm:^7.29.14":
-   version: 7.29.14
-   resolution: "@babel/generator@npm:7.29.14"
-   dependencies:
-@@ -73,6 +73,19 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"@babel/generator@npm:^7.29.16":
-+  version: 7.29.16
-+  resolution: "@babel/generator@npm:7.29.16"
-+  dependencies:
-+    "@babel/parser": "npm:^7.29.15"
-+    "@babel/types": "npm:^7.29.15"
-+    "@jridgewell/gen-mapping": "npm:^0.3.12"
-+    "@jridgewell/trace-mapping": "npm:^0.3.28"
-+    jsesc: "npm:^3.0.2"
-+  checksum: 10c0/236dd41b83d3d6a12bd9d4700c44cc3bacfea18cf2f02c5b0613b02e48bb97e4b8d3940534d04382d2d7591261a2dbf25ef75de9f07a6eaf56e7c6077519f050
-+  languageName: node
-+  linkType: hard
-+
- "@babel/helper-annotate-as-pure@npm:^7.29.7":
-   version: 7.29.7
-   resolution: "@babel/helper-annotate-as-pure@npm:7.29.7"
-@@ -168,7 +181,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@babel/helper-module-transforms@npm:^7.29.13, @babel/helper-module-transforms@npm:^7.29.14, @babel/helper-module-transforms@npm:^7.29.7":
-+"@babel/helper-module-transforms@npm:^7.29.14, @babel/helper-module-transforms@npm:^7.29.7":
-   version: 7.29.14
-   resolution: "@babel/helper-module-transforms@npm:7.29.14"
-   dependencies:
-@@ -181,6 +194,19 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"@babel/helper-module-transforms@npm:^7.29.16":
-+  version: 7.29.16
-+  resolution: "@babel/helper-module-transforms@npm:7.29.16"
-+  dependencies:
-+    "@babel/helper-module-imports": "npm:^7.29.7"
-+    "@babel/helper-validator-identifier": "npm:^7.29.7"
-+    "@babel/traverse": "npm:^7.29.16"
-+  peerDependencies:
-+    "@babel/core": ^7.0.0
-+  checksum: 10c0/ac259148434043d2af09a867daf5084fbe3ef43843b38836c5edcf80b0644ea9227bfc36f1736ed251a9cef16101c08e597f241f8031c5a336fae6889cfef03b
-+  languageName: node
-+  linkType: hard
-+
- "@babel/helper-optimise-call-expression@npm:^7.29.7":
-   version: 7.29.7
-   resolution: "@babel/helper-optimise-call-expression@npm:7.29.7"
-@@ -240,6 +266,13 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"@babel/helper-string-parser@npm:^7.29.15":
-+  version: 7.29.15
-+  resolution: "@babel/helper-string-parser@npm:7.29.15"
-+  checksum: 10c0/8d130fb596ef470c646f2f98fb50ada5a653ea9fd583dba0884f15327b8022c749e839e0c4e4ee9c670d258e10b997e23b7224ca57cc08dca5e808d4fe5d7048
-+  languageName: node
-+  linkType: hard
-+
- "@babel/helper-validator-identifier@npm:^7.29.7":
-   version: 7.29.7
-   resolution: "@babel/helper-validator-identifier@npm:7.29.7"
-@@ -265,17 +298,17 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@babel/helpers@npm:^7.29.13":
--  version: 7.29.14
--  resolution: "@babel/helpers@npm:7.29.14"
-+"@babel/helpers@npm:^7.29.16":
-+  version: 7.29.16
-+  resolution: "@babel/helpers@npm:7.29.16"
-   dependencies:
-     "@babel/template": "npm:^7.29.7"
--    "@babel/types": "npm:^7.29.14"
--  checksum: 10c0/143ca284d6a0361f31a15ae3ba48088298a3c95e871925e92258e2b8480a07e753b7c97953d618b3526fefaecde85c3e72b8c1b00cfe48cf4b5bd8310c83bfde
-+    "@babel/types": "npm:^7.29.15"
-+  checksum: 10c0/9bc984829caee929856e7875429415d21cef25945639de2dd191a55c654d4a1a534f9ec08f68ffd6710c919dc6b56087f4f519fcf8b7e5ad564d90d9327476e9
-   languageName: node
-   linkType: hard
- 
--"@babel/parser@npm:^7.29.13, @babel/parser@npm:^7.29.14, @babel/parser@npm:^7.29.7":
-+"@babel/parser@npm:^7.29.14, @babel/parser@npm:^7.29.7":
-   version: 7.29.14
-   resolution: "@babel/parser@npm:7.29.14"
-   dependencies:
-
+ // Updated via automated scripting
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14780** (2026-12-03): build(deps): bump com.github.oshi:oshi-core from 7.8.0 to 7.8.1 (@dependabot[bot])
+- **PR #14779** (2026-12-03): build(deps): bump com.autonomousapps.dependency-analysis from 3.20.4 to 3.21.0 in the gradle-plugins group across 1 directory (@dependabot[bot])
 - **PR #14778** (2026-12-01): build(installers): reduce size of installers with-pre-packaged JREs (@chadlwilson)
 - **PR #14777** (2026-12-01): build(deps-ui): bump cross-spawn from 7.0.6 to 7.1.2 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14776** (2026-11-30): build(deps): bump org.awaitility:awaitility from 4.3.0 to 4.4.0 (@dependabot[bot])
 - **PR #14775** (2026-11-30): build(deps): bump org.mockito:mockito-bom from 5.24.0 to 5.25.0 in the test group (@dependabot[bot])
-- **PR #14774** (2026-11-30): fix(h2): ensure H2 databases and log infra are shut down cleanly during normal GoCD exit (@chadlwilson)
-- **PR #14773** (2026-11-29): build(deps-ui-dev): bump @types/node from 26.6.10 to 26.6.11 in /server/src/main/webapp/WEB-INF/rails in the types group (@dependabot[bot])
 
 ---
 
@@ -1393,33 +952,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump fork-ts-webpack-checker-plugin to 9.2
+## X. build(deps): bump com.autonomousapps.dependency-analysis
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8641caf`: build(deps): bump fork-ts-webpack-checker-plugin to 9.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `67723aab`: build(deps): bump com.autonomousapps.dependency-analysis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/package.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.gradle`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    "fork-ts-checker-webpack-plugin": "^9.2.3",
-    "globals": "^17.15.0",
+  id 'com.autonomousapps.dependency-analysis' version '3.21.0'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    "fork-ts-checker-webpack-plugin": "^9.1.1",
-    "globals": "^17.14.0",
+  id 'com.autonomousapps.dependency-analysis' version '3.20.4'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8641caf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `67723aab` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,22 +4,22 @@
 {
   "source_repository": "ShiftHackZ/SDAI-KMP",
   "source_url": "https://github.com/ShiftHackZ/SDAI-KMP",
-  "source_version": "1596e0b5",
+  "source_version": "2267ea3c",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-28T20:14:32.495Z",
+  "timestamp": "2026-12-03T14:19:24.544Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-shifthackz-sdai-kmp",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ShiftHackZ/SDAI-KMP](https://github.com/ShiftHackZ/SDAI-KMP) (Revision: `1596e0b5`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-28T20:14:32.495Z`  
+> **Provenance**: Harvested from [ShiftHackZ/SDAI-KMP](https://github.com/ShiftHackZ/SDAI-KMP) (Revision: `2267ea3c`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-03T14:19:24.544Z`  
 > **Learning ID**: `learn-github-shifthackz-sdai-kmp`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ShiftHackZ/SDAI-KMP` (Commit: `1596e0b5`)
+- **Target Repository**: `ShiftHackZ/SDAI-KMP` (Commit: `2267ea3c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShiftHackZ/SDAI-KMP](https://github.com/ShiftHackZ/SDAI-KMP))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:14:31.347Z  
+> **Harvest Timestamp**: 2026-12-03T14:19:23.492Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Stable Diffusion AI client app for Android and iOS
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1300 stars
+- **Stars / Engagement**: 1305 stars
 
 ---
 
@@ -814,402 +814,960 @@ Please make the ONNX sampling steps and CFG scale values persistent.**
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `04ff9d96` (2026-11-26)
-**Commit Message**: Fix native reproducibility and prepare SDAI 1.3.1 (#801)
+### Incident Patch 1: `c94adae6` (2026-11-29)
+**Commit Message**: Expand Android unit and UI test coverage (#813)
 
-* Fix MNN build ID and strengthen FOSS reproducibility checks
+* Expand Android unit and UI test coverage
 
-* Bump SDAI version to 1.3.1 (222)
+* Use a Java 17 compatible Android SDK for Settings flow tests
 
-* Grant FOSS build users access to release tooling
+* Extend coverage across core modules and generation flows
 
-* Isolate FOSS build user configuration directories
+* Expand regression coverage across Android modules
 
-* Keep varied rebuild source timestamps before generated outputs
-
-* Separate Gradle capacity from FOSS native worker variation
-
-* Use all available processors for both FOSS builds
-
-* Use native storage for FOSS reproducibility builds
-
-* Remove clock interception from FOSS rebuilds
-
-**File**: `.github/workflows/release_android.yml` (modified, +30/-6)
+**File**: `app/android/build.gradle.kts` (modified, +1/-0)
 ```diff
-@@ -137,24 +137,44 @@ jobs:
-         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-         with:
-           ref: ${{ needs.plan.outputs.source_sha }}
--          path: source
-+          path: ${{ matrix.source_path }}
-           fetch-depth: 0
-           submodules: recursive
-           persist-credentials: false
- 
-       - name: Install pinned native Linux toolchain
-+        env:
-+          FLAVOR: ${{ matrix.flavor }}
-+          SDK_PATH: ${{ matrix.sdk_path }}
-+          REPRO_PROFILE: ${{ matrix.repro_profile }}
-         run: |
--          # Keep NDK header paths consistent with the F-Droid build environment.
--          test ! -e /opt/android-sdk
--          sudo install -d -o "$(id -u)" -g "$(id -g)" /opt/android-sdk
--          bash ci/scripts/release/setup.sh build "$RUNNER_TEMP/release-tools" /opt/android-sdk
-+          # The second build must not reuse the first build's SDK/NDK path.
-+          test ! -e "$SDK_PATH"
-+          sudo install -d -o "$(id -u)" -g "$(id -g)" "$SDK_PATH"
-+          tools_path="$RUNNER_TEMP/release-tools"
-+          if [[ "$FLAVOR" == foss ]]; then
-+            sudo apt-get update
-+            sudo apt-get install --no-install-recommends -y acl e2fsprogs
-+          fi
-+          if [[ "$FLAVOR" == foss && "$REPRO_PROFILE" == varied ]]; then
-+            tools_path="$RUNNER_TEMP/independent-toolchain-with-a-longer-path"
-+            sudo locale-gen en_US.UTF-8
-+          fi
-+          bash ci/scripts/release/setup.sh build "$tools_path" "$SDK_PATH"
- 
-       - name: Build unsigned artifact
-         env:
-           FLAVOR: ${{ matrix.flavor }}
-           FORMAT: ${{ matrix.format }}
-           SOURCE_SHA: ${{ needs.plan.outputs.source_sha }}
--        run: bash ci/scripts/release/build.sh source "$FLAVOR" "$FORMAT" "$RUNNER_TEMP/output" "$SOURCE_SHA"
-+          SOURCE_PATH: ${{ matrix.source_path }}
-+          REPRO_PROFILE: ${{ matrix.repro_profile }}
-+        run: |
-+          if [[ "$FLAVOR" == foss ]]; then
-+            bash ci/scripts/release/run_build.sh "$SOURCE_PATH" "$FLAVOR" "$FORMAT" "$RUNNER_TEMP/output" "$SOURCE_SHA" "$REPRO_PROFILE"
-+          else
-+            bash ci/scripts/release/build.sh "$SOURCE_PATH" "$FLAVOR" "$FORMAT" "$RUNNER_TEMP/output" "$SOURCE_SHA"
-+          fi
- 
-       - name: Preserve unsigned output and build evidence
-         if: always()
-@@ -311,6 +331,10 @@ jobs:
-         run: |
-           bash ci/scripts/release/sign.sh "$FLAVOR" "$FORMAT" "verified/unsigned.$FORMAT" "$RUNNER_TEMP/signed" "$VERSION_NAME"
-           cp verified/metadata.json verified/toolchain.json verified/submodules.txt "$RUNNER_TEMP/signed/"
-+          if [[ "$FLAVOR" == foss ]]; then
-+            cp verified/build-environments.json "$RUNNER_TEMP/signed/"
-+            cp verified/native-reproducibility.json "$RUNNER_TEMP/signed/"
-+          fi
-           cp verified/native-diagnostics.zip "$RUNNER_TEMP/signed/sdai-$FLAVOR-$FORMAT-$VERSION_NAME-native-diagnostics.zip"
- 
-       - name: Verify signed APK against the independent rebuild
+@@ -166,6 +166,7 @@ dependencies {
+     implementation(libs.shifthackz.catppuccin.legacy)
+     implementation(libs.androidx.work.runtime)
+     testImplementation(libs.test.junit)
++    testImplementation(project(":core:ui"))
+     testImplementation(libs.test.mockk)
+     testImplementation(libs.test.coroutines)
+     testImplementation(libs.test.roboelectric)
 ```
 
-**File**: `CITATION.cff` (modified, +2/-2)
+**File**: `app/android/src/test/java/com/shifthackz/aisdv1/app/ConfiguredAppNavigationTest.kt` (modified, +28/-5)
 ```diff
-@@ -2,8 +2,8 @@ cff-version: 1.2.0
- message: "If you use this software, please cite it using the metadata below."
- title: "SDAI"
- type: software
--version: "1.3.0"
--date-released: "2026-11-24"
-+version: "1.3.1"
-+date-released: "2026-11-25"
- abstract: >-
-   SDAI is an independent, open-source AI image generation client for
-   Android and iOS. It provides a unified mobile workflow for self-hosted
+@@ -5,13 +5,15 @@ import androidx.compose.ui.test.ExperimentalTestApi
+ import androidx.compose.ui.test.SemanticsMatcher
+ import androidx.compose.ui.test.assertIsDisplayed
+ import androidx.compose.ui.test.hasClickAction
++import androidx.compose.ui.test.hasContentDescription
+ import androidx.compose.ui.test.hasText
+ import androidx.compose.ui.test.isSelected
+ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+ import androidx.compose.ui.test.onNodeWithContentDescription
+ import androidx.compose.ui.test.onNodeWithText
+ import androidx.compose.ui.test.performClick
+ import androidx.compose.ui.test.performScrollToNode
++import androidx.compose.ui.test.performSemanticsAction
+ import com.shifthackz.aisdv1.core.localization.Localization
+ import com.shifthackz.aisdv1.domain.entity.ServerSource
+ import org.junit.Before
+@@ -48,18 +50,25 @@ class ConfiguredAppNavigationTest {
+ 
+     @Test
+     @Config(sdk = [34])
+-    fun `given configured installation with an empty gallery, gallery and settings tabs selected, expected correct destinations displayed`() {
++    fun `given a configured installation without images, history and gallery opened before Settings, expected empty states and correct navigation`() {
+         // Given
+         launchFlowActivity().use {
+             val gallery = bottomTab("home_tab_gallery")
+             val settings = bottomTab("home_tab_settings")
+-            compose.waitUntilAtLeastOneExists(gallery, timeoutMillis = 5_000)
++            val history = hasContentDescription(Localization.string("title_generation_history"))
++            compose.waitUntilAtLeastOneExists(history, timeoutMillis = 5_000)
+ 
+             // When
+-            compose.onNode(gallery).performClick()
++            compose.onNode(history).performClick()
+             val emptyGallery = Localization.string("gallery_empty_title")
+             compose.waitUntilAtLeastOneExists(hasText(emptyGallery), timeoutMillis = 5_000)
+             compose.onNodeWithText(emptyGallery).assertIsDisplayed()
++            compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.Dismiss))
++                .performSemanticsAction(SemanticsActions.Dismiss)
++            compose.onNodeWithText(emptyGallery).assertDoesNotExist()
++            compose.onNode(gallery).performClick()
++            compose.waitUntilAtLeastOneExists(hasText(emptyGallery), timeoutMillis = 5_000)
++            compose.onNodeWithText(emptyGallery).assertIsDisplayed()
+             compose.onNode(settings).performClick()
+ 
+             // Then
+@@ -71,7 +80,7 @@ class ConfiguredAppNavigationTest {
+ 
+     @Test
+     @Config(sdk = [35])
+-    fun `given configured installation in Settings, network usage opened and Back pressed, expected Settings restored`() {
++    fun `given configured installation in Settings, network usage reset and Civitai history opened, expected both routes return to Settings`() {
+         // Given
+         launchFlowActivity().use {
+             val settings = bottomTab("home_tab_settings")
+@@ -86,10 +95,24 @@ class ConfiguredAppNavigationTest {
+             compose.onNodeWithText(usage).performClick()
+             val resetStatistics = Localization.string("settings_usage_reset_network")
+             compose.waitUntilAtLeastOneExists(hasText(resetStatistics), timeoutMillis = 5_000)
+-            compose.onNodeWithText(resetStatistics).assertIsDisplayed()
++            compose.onNodeWithText(resetStatistics).assertIsDisplayed().performClick()
++            compose.onNodeWithText(Localization.string("settings_usage_total")).assertIsDisplayed()
+             compose.onNodeWithContentDescription(Localization.string("action_back")).performClick()
++            compose.onNode(settings and isSelected()).assertIsDisplayed()
++            val civitai = Localization.string("civitai_title")
++            compose.onNode(list).performScrollToNode(hasText(civitai))
++            compose.onNodeWithText(civitai).performClick()
++            val history = Localization.string("civitai_history")
++            compose.waitUntilAtLeastOneExists(hasText(history), timeoutMillis = 5_000)
++            compose.onNodeWithText(history).performClick()
+ 
+             // Then
++            val emptyHistory = Localization.string("civitai_history_empty")
++            compose.waitUntilAtLeastOneExists(hasText(emptyHistory), timeoutMillis = 5_000)
++            compose.onNodeWithText(emptyHistory).assertIsDisplayed()
++            compose.onNodeWithContentDescription(Localization.string("action_back")).performClick()
++            compose.onNodeWithText(Localization.string("civitai_sign_in")).assertIsDisplayed()
++            compose.onNodeWithContentDescription(Localization.string("action_back")).performClick()
+             compose.onNode(settings and isSelected()).assertIsDisplayed()
+         }
+     }
 ```
 
-**File**: `README.md` (modified, +4/-4)
+**File**: `app/android/src/test/java/com/shifthackz/aisdv1/app/SettingsDestinationFlowTest.kt` (added, +191/-0)
 ```diff
-@@ -287,25 +287,25 @@ Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff
+@@ -0,0 +1,191 @@
++package com.shifthackz.aisdv1.app
++
++import androidx.compose.ui.semantics.SemanticsActions
++import androidx.compose.ui.test.ExperimentalTestApi
++import androidx.compose.ui.test.SemanticsMatcher
++import androidx.compose.ui.test.SemanticsNodeInteraction
++import androidx.compose.ui.test.assertIsDisplayed
++import androidx.compose.ui.test.assertIsNotEnabled
++import androidx.compose.ui.test.hasAnyAncestor
++import androidx.compose.ui.test.hasClickAction
++import androidx.compose.ui.test.hasText
++import androidx.compose.ui.test.isSelected
++import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
++import androidx.compose.ui.test.onNodeWithContentDescription
++import androidx.compose.ui.test.onNodeWithText
++import androidx.compose.ui.test.performClick
++import androidx.compose.ui.test.performScrollToNode
++import com.shifthackz.aisdv1.core.localization.Localization
++import com.shifthackz.aisdv1.domain.entity.ServerSource
++import org.junit.Assert.assertEquals
++import org.junit.Before
++import org.junit.Rule
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.robolectric.RobolectricTestRunner
++import org.robolectric.RuntimeEnvironment
++import org.robolectric.annotation.Config
++
++/**
++ * Opens Settings destinations through the production activity, navigation graph and persisted preferences.
++ *
++ * @author Dmitriy Moroz
++ */
++@RunWith(RobolectricTestRunner::class)
++@OptIn(ExperimentalTestApi::class)
++@Config(
++    application = AiStableDiffusionClientApp::class,
++    qualifiers = "en-w480dp-h900dp",
++)
++class SettingsDestinationFlowTest {
++    @get:Rule
++    val compose = createEmptyComposeRule()
++
++    @Before
++    fun prepareConfiguredInstallation() {
++        val application = RuntimeEnvironment.getApplication() as AiStableDiffusionClientApp
++        val preferences = application.appServices.preferenceManager
++        preferences.onBoardingComplete = true
++        preferences.forceSetupAfterUpdate = false
++        preferences.source = ServerSource.LOCAL_MICROSOFT_ONNX
++    }
++
++    @Test
++    @Config(sdk = [31])
++    fun `given configured installation without benchmark results or a backup, Benchmark and Restore opened, expected empty score and file selection`() {
++        // Given
++        launchFlowActivity().use {
++            openSettings()
++
++            // When
++            openSettingsItem("settings_item_benchmark")
++            waitForLabel("benchmark_no_results").assertIsDisplayed()
++            waitForLabel("benchmark_hardware").assertIsDisplayed()
++            navigateBack()
++            openSettingsItem("backup_title")
++            waitForLabel("backup_create").assertIsDisplayed()
++            waitForLabel("backup_restore_tab").performClick()
++
++            // Then
++            waitForLabel("backup_choose_file").assertIsDisplayed()
++            waitForLabel("backup_restore").assertIsNotEnabled()
++        }
++    }
++
++    @Test
++    @Config(sdk = [33])
++    fun `given a configured developer installation, Settings destinations are visited in sequence, expected parent menus and provider selection retained`() {
++        // Given
++        val application = RuntimeEnvironment.getApplication() as AiStableDiffusionClientApp
++        application.appServices.preferenceManager.developerMode = true
++        launchFlowActivity().use {
++            openSettings()
++            openSettingsItem("title_debug_menu")
++
++            // When
++            waitForLabel("debug_action_logger").performClick()
++            waitForLabel("title_debug_logger").assertIsDisplayed()
++            navigateBack()
++            waitForLabel("debug_action_logger").assertIsDisplayed()
++            navigateBack()
++            openSettingsItem("settings_item_storage_usage")
++            waitForLabel("settings_usage_total").assertIsDisplayed()
++            navigateBack()
++            awaitSettings()
++            openSettingsItem("settings_item_config")
++            waitForLabel("title_server_setup").assertIsDisplayed()
++            navigateBack()
++            awaitSettings()
++            openSettingsItem("upscaler_configuration")
++            waitForLabel("upscaler_configuration").assertIsDisplayed()
++            navigateBack()
++            awaitSettings()
++            openSettingsItem("settings_item_donate")
++            selectDonateSupporters()
++            navigateBack()
++
++            // Then
++            awaitSettings()
++            assertEquals(
++                ServerSource.LOCAL_MICROSOFT_ONNX,
++                application.appServices.preferenceManager.source,
++            )
++        }
++    }
++
++    private val settingsTab: SemanticsMatcher
++        get() = hasText(Localization.string("home_tab_settings")) and hasClickAction() and
++                SemanticsMatcher.keyNotDefined(SemanticsActions.OnLongClick)
++
++    /**
++     * Opens the Settings tab from the configured app's home navigation.
++     *
++     * @author Dmitriy Moroz
++     */
++    private fun openSettings() {
++        compose.waitUntilAtLeastO
+```
+
+**File**: `app/android/src/test/java/com/shifthackz/aisdv1/app/inference/InferencePerformanceConnectionTest.kt` (modified, +150/-4)
+```diff
+@@ -7,12 +7,16 @@ import android.content.ServiceConnection
+ import android.os.Message
+ import android.os.Messenger
+ import android.os.Process
++import com.shifthackz.aisdv1.domain.entity.LocalDiffusionStatus
+ import com.shifthackz.aisdv1.domain.entity.NativeGenerationEngine
++import com.shifthackz.aisdv1.domain.entity.NativeGenerationFailure
++import com.shifthackz.aisdv1.domain.entity.NativeGenerationStage
+ import com.shifthackz.aisdv1.domain.entity.ProcessPerformanceReading
+ import io.mockk.every
+ import io.mockk.mockk
+ import io.mockk.slot
+ import kotlinx.coroutines.Deferred
++import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.ExperimentalCoroutinesApi
+ import kotlinx.coroutines.Job
+@@ -297,15 +301,135 @@ class InferencePerformanceConnectionTest {
+             assertFalse(session.commands.any { it.what == InferenceProtocol.READ_PERFORMANCE })
+         }
  
- If you mention SDAI in research, articles, benchmarks, tutorials, app collections, or public project documentation, please cite it as:
- 
--> SDAI, version 1.3.0, an open-source cross-platform AI image generation client by Dmytro Moroz (Moroz Inc.). https://github.com/ShiftHackZ/SDAI-KMP
-+> SDAI, version 1.3.1, an open-source cross-platform AI image generation client by Dmytro Moroz (Moroz Inc.). https://github.com/ShiftHackZ/SDAI-KMP
- 
- BibTeX:
- 
- ```bibtex
- @software{Moroz_SDAI_2026,
-   author = {Moroz, Dmytro},
--  date = {2026-11-22},
-+  date = {2026-11-25},
-   license = {AGPL-3.0-only},
-   month = nov,
-   title = {{SDAI}},
-   url = {https://github.com/ShiftHackZ/SDAI-KMP},
--  version = {1.3.0},
-+  version = {1.3.1},
-   year = {2026}
++    @Test
++    fun `given one inference job is connected, the worker reports stages and sampling, expected callbacks and completion in order`() =
++        runTest {
++            // Given
++            val session = connect()
++
++            // When
++            session.send(InferenceProtocol.STAGE) {
++                data.putString(InferenceProtocol.STAGE_KEY, NativeGenerationStage.TOKENIZING.name)
++            }
++            session.send(InferenceProtocol.STAGE) {
++                data.putString(InferenceProtocol.STAGE_KEY, NativeGenerationStage.DENOISING.name)
++            }
++            session.reportProgress(current = 3, total = 10)
++            session.reportProgress(current = 10, total = 10)
++            session.send(InferenceProtocol.SUCCESS)
++            pump()
++
++            // Then
++            assertEquals(
++                listOf(NativeGenerationStage.TOKENIZING, NativeGenerationStage.DENOISING),
++                session.stages
++            )
++            assertEquals(
++                listOf(LocalDiffusionStatus(3, 10), LocalDiffusionStatus(10, 10)),
++                session.progressUpdates
++            )
++            assertTrue(session.generation.await().isSuccess)
++        }
++
++    @Test
++    fun `given inference starts and the child reports a generation failure, the request terminates, expected engine failure category`() =
++        runTest {
++            // Given
++            val session = connect()
++
++            // When
++            session.send(InferenceProtocol.FAILURE)
++            pump()
++
++            // Then
++            val failure = session.generation.await().exceptionOrNull() as NativeGenerationFailure
++            assertEquals(NativeGenerationFailure.Category.ENGINE, failure.category)
++            assertNull(session.connection.readPerformance())
++        }
++
++    @Test
++    fun `given inference is active, cancellation is acknowledged by the child, expected cancellation terminal and no later sampling callbacks`() =
++        runTest {
++            // Given
++            val session = connect()
++            session.reportProgress(current = 1, total = 10)
++
++            // When
++            val cancellation = backgroundScope.async { session.connection.cancel() }
++            pump()
++            session.reportProgress(current = 2, total = 10)
++            session.send(InferenceProtocol.FAILURE)
++            pump()
++            cancellation.await()
++
++            // Then
++            assertEquals(listOf(LocalDiffusionStatus(1, 10)), session.progressUpdates)
++            assertEquals(1, session.commands.count { it.what == InferenceProtocol.CANCEL })
++            assertTrue(session.generation.await().exceptionOrNull() is CancellationException)
++        }
++
++    @Test
++    fun `given inference has completed, queued progress and stage notifications arrive, expected terminal callbacks remain unchanged`() =
++        runTest {
++            // Given
++            val session = connect()
++            session.send(InferenceProtocol.SUCCESS)
++            pump()
++
++            // When
++            session.reportProgress(current = 10, total = 10)
++            session.send(InferenceProtocol.STAGE) {
++                data.putString(
++                    InferenceProtocol.STAGE_KEY,
++                    NativeGenerationStage.WRITING_RESULT.name
++                )
++            }
++            pump()
++
++            // Then
++            assertTrue(session.generation.await().isSuccess)
++            assertTrue(session.progressUpdates.isEmpty())
++            assertTrue(session.stages.isEmpty())
++        }
++
++    @Test
++    fun `given Android cannot bind the inference process, the host runs a job, expected connection failure without submission`() =
++        runTest {
++            // Given
++            val session = Session(canBind = false).also(sessions::add)
++
++            // When
++            val run = runCatching {
++                session.connection.run(
++                    session.job,
++                    NativeGenerationEngine.MNN,
++                    {},
++                    {},
++          
+```
+
+**File**: `app/android/src/test/java/com/shifthackz/aisdv1/app/sharing/AppSharingTest.kt` (added, +193/-0)
+```diff
+@@ -0,0 +1,193 @@
++package com.shifthackz.aisdv1.app.sharing
++
++import android.app.Activity
++import android.app.Application
++import android.content.Intent
++import android.content.pm.PackageManager
++import android.net.Uri
++import androidx.core.content.FileProvider
++import com.shifthackz.aisdv1.core.sharing.shareEmail
++import com.shifthackz.aisdv1.core.sharing.shareFile
++import com.shifthackz.aisdv1.core.sharing.shareText
++import java.io.File
++import org.junit.Assert.assertArrayEquals
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Before
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.robolectric.Robolectric
++import org.robolectric.RobolectricTestRunner
++import org.robolectric.RuntimeEnvironment
++import org.robolectric.Shadows.shadowOf
++import org.robolectric.annotation.Config
++
++/**
++ * Verifies chooser intents and grants with the application's real Android file provider paths.
++ *
++ * @author Dmitriy Moroz
++ */
++@Suppress("DEPRECATION")
++@RunWith(RobolectricTestRunner::class)
++@Config(application = Application::class, sdk = [28])
++class AppSharingTest {
++    private val app = RuntimeEnvironment.getApplication()
++    private val authority = "${app.packageName}.fileprovider"
++
++    @Before
++    fun attachFileProvider() {
++        val providerInfo = checkNotNull(
++            app.packageManager.resolveContentProvider(
++                authority,
++                PackageManager.GET_META_DATA
++            )
++        )
++        FileProvider().attachInfo(app, providerInfo)
++    }
++
++    @Test
++    fun `given a generated prompt is shared from an Activity, chooser opens, expected exact text without a new task`() {
++        // Given
++        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
++        val prompt = "Mountains in morning fog\nSteps: 20"
++
++        // When
++        activity.shareText(prompt, "Send generation parameters")
++
++        // Then
++        val chooser = shadowOf(activity).nextStartedActivity
++        val outgoing = target(chooser)
++        assertEquals(Intent.ACTION_CHOOSER, chooser.action)
++        assertEquals("Send generation parameters", chooser.getCharSequenceExtra(Intent.EXTRA_TITLE))
++        assertEquals(Intent.ACTION_SEND, outgoing.action)
++        assertEquals("text/plain", outgoing.type)
++        assertEquals(prompt, outgoing.getStringExtra(Intent.EXTRA_TEXT))
++        assertFalse(chooser.hasFlag(Intent.FLAG_ACTIVITY_NEW_TASK))
++    }
++
++    @Test
++    fun `given a generated file is shared from application context, chooser opens, expected readable app URI and a new task`() {
++        // Given
++        val exported = cacheFile("images", "original.png")
++
++        // When
++        app.shareFile(exported, authority, "image/png", "Share original")
++
++        // Then
++        val chooser = shadowOf(app).nextStartedActivity
++        val outgoing = target(chooser)
++        val uri = checkNotNull(outgoing.getParcelableExtra<Uri>(Intent.EXTRA_STREAM))
++        assertEquals("content", uri.scheme)
++        assertEquals(authority, uri.authority)
++        assertEquals(exported.name, uri.lastPathSegment)
++        assertEquals("image/png", outgoing.type)
++        assertEquals(uri, checkNotNull(outgoing.clipData).getItemAt(0).uri)
++        assertTrue(chooser.hasFlag(Intent.FLAG_ACTIVITY_NEW_TASK))
++        assertTrue(chooser.hasFlag(Intent.FLAG_GRANT_READ_URI_PERMISSION))
++        assertTrue(outgoing.hasFlag(Intent.FLAG_GRANT_READ_URI_PERMISSION))
++    }
++
++    @Test
++    fun `given a support email is sent without an attachment, chooser opens, expected mail fields without an attachment URI`() {
++        // Given
++        val address = "support@example.test"
++
++        // When
++        app.shareEmail(address, "Generation report", "Model failed to load")
++
++        // Then
++        val outgoing = target(shadowOf(app).nextStartedActivity)
++        assertEquals(Intent.ACTION_SEND, outgoing.action)
++        assertEquals("message/rfc822", outgoing.type)
++        assertArrayEquals(arrayOf(address), outgoing.getStringArrayExtra(Intent.EXTRA_EMAIL))
++        assertEquals("Generation report", outgoing.getStringExtra(Intent.EXTRA_SUBJECT))
++        assertEquals("Model failed to load", outgoing.getStringExtra(Intent.EXTRA_TEXT))
++        assertNull(outgoing.getParcelableExtra<Uri>(Intent.EXTRA_STREAM))
++        assertNull(outgoing.clipData?.getItemAt(0)?.uri)
++    }
++
++    @Test
++    fun `given support reporting includes the same attachment twice, the email is opened, expected one URI stream and read grant`() {
++        // Given
++        val log = cacheFile("logs", "generation.log")
++
++        // When
++        app.shareEmail(
++            "support@example.test",
++            "Generation report",
++            file = log,
++            fileProviderPath = authority,
++            extraFiles = listOf(log)
++        )
++
++        // Then
++        val outgoing 
+```
+
+**File**: `core/common/src/androidUnitTest/kotlin/com/shifthackz/aisdv1/core/common/appbuild/BuildVersionTest.kt` (modified, +66/-0)
+```diff
+@@ -50,4 +50,70 @@ class BuildVersionTest {
+         Assert.assertEquals(true, version1 != version2)
+         Assert.assertEquals(true, version1 < version2)
+     }
++
++    @Test
++    fun `given app version metadata is absent or blank, the version is parsed, expected the same numeric default`() {
++        // Given
++        val inputs = listOf(null, "", "   ")
++
++        // When
++        val versions = inputs.map { BuildVersion(it) }
++
++        // Then
++        Assert.assertEquals(listOf("0.0.0", "0.0.0", "0.0.0"), versions.map(BuildVersion::toString))
++        Assert.assertTrue(versions.all { it == BuildVersion() })
++    }
++
++    @Test
++    fun `given version metadata has missing or invalid components, version strings are parsed, expected valid numeric parts and the channel retained`() {
++        // Given
++        val inputs = listOf("1", "2.3", "2.invalid.17-beta", "none.9.3")
++
++        // When
++        val versions = inputs.map { BuildVersion(it) }
++
++        // Then
++        Assert.assertEquals(
++            listOf("1.0.0", "2.3.0", "2.0.17-beta", "0.9.3"),
++            versions.map(BuildVersion::toString),
++        )
++    }
++
++    @Test
++    fun `given releases differ by major minor or patch, candidates are sorted newest first, expected numeric order regardless of rest of the version`() {
++        // Given
++        val versions = listOf("2.0.0", "1.9.8", "1.9.9", "1.10.0", "2.0.1")
++            .map { BuildVersion(it) }
++
++        // When
++        val latestFirst = versions.sortedDescending()
++
++        // Then
++        Assert.assertEquals(
++            listOf("2.0.1", "2.0.0", "1.10.0", "1.9.9", "1.9.8"),
++            latestFirst.map(BuildVersion::toString),
++        )
++        Assert.assertTrue(BuildVersion("2.0.1") > BuildVersion("2.0.0"))
++        Assert.assertTrue(BuildVersion("1.10.0") > BuildVersion("1.9.9"))
++        Assert.assertTrue(BuildVersion("2.0.0") > BuildVersion("1.10.0"))
++    }
++
++    @Test
++    fun `given equal numeric releases have separate distribution tags, version identity is compared, expected one key and unchanged display labels`() {
++        // Given
++        val stable = BuildVersion("1.3.0")
++        val development = BuildVersion("1.3.0-dev")
++        val other = BuildVersion("1.3.1-dev")
++
++        // When
++        val distinct = setOf(stable, development, other)
++
++        // Then
++        Assert.assertEquals(2, distinct.size)
++        Assert.assertEquals(0, stable.compareTo(development))
++        Assert.assertEquals(stable.hashCode(), development.hashCode())
++        Assert.assertTrue(stable.equals(stable))
++        Assert.assertFalse(stable.equals("1.3.0"))
++        Assert.assertEquals("1.3.0-dev", development.toString())
++    }
  }
- ```
- 
- APA:
- 
- ```
--Moroz, D. (2026). SDAI (Version 1.3.0) [Computer software]. https://github.com/ShiftHackZ/SDAI-KMP
-+Moroz, D. (2026). SDAI (Version 1.3.1) [Computer software]. https://github.com/ShiftHackZ/SDAI-KMP
- ```
 ```
+
+**File**: `core/common/src/androidUnitTest/kotlin/com/shifthackz/aisdv1/core/common/extensions/DateExtensionsTest.kt` (modified, +52/-0)
+```diff
+@@ -1,9 +1,15 @@
+ package com.shifthackz.aisdv1.core.common.extensions
+ 
++import java.util.Calendar
+ import org.junit.Assert
+ import org.junit.Test
+ import java.util.Date
+ 
++/**
++ * Checks calendar boundaries and date conversions used by the gallery.
++ *
++ * @author Dmitriy Moroz
++ */
+ class DateExtensionsTest {
+ 
+     companion object {
+@@ -30,4 +36,50 @@ class DateExtensionsTest {
+         val actual = date.getRawYear()
+         Assert.assertEquals(expected, actual)
+     }
++
++    @Test
++    fun `given an afternoon timestamp, gallery day boundaries are calculated, expected local midnight through the last millisecond`() {
++        // Given
++        val day = Calendar.getInstance().apply {
++            clear()
++            set(2024, Calendar.APRIL, 10, 15, 42)
++        }
++
++        // When
++        val (start, end) = day.time.getDayRange()
++
++        // Then
++        day.set(Calendar.HOUR_OF_DAY, 0)
++        day.set(Calendar.MINUTE, 0)
++        Assert.assertEquals(day.time, start)
++        day.add(Calendar.DAY_OF_MONTH, 1)
++        day.add(Calendar.MILLISECOND, -1)
++        Assert.assertEquals(day.time, end)
++    }
++
++    @Test
++    fun `given a calendar date, a custom display format is written and parsed, expected original calendar date retained`() {
++        // Given
++        val date = "2024-04-10".toDate()
++
++        // When
++        val formatted = date.format("dd/MM/yyyy")
++        val parsed = formatted.toDate("dd/MM/yyyy")
++
++        // Then
++        Assert.assertEquals("10/04/2024", formatted)
++        Assert.assertEquals(date, parsed)
++    }
++
++    @Test
++    fun `given an invalid date format pattern, formatting is requested, expected empty display text`() {
++        // Given
++        val invalidPattern = "yyyy-Q"
++
++        // When
++        val formatted = date.format(invalidPattern)
++
++        // Then
++        Assert.assertEquals("", formatted)
++    }
+ }
+```
+
+**File**: `core/common/src/androidUnitTest/kotlin/com/shifthackz/aisdv1/core/common/file/FileArchiveTest.kt` (added, +83/-0)
+```diff
+@@ -0,0 +1,83 @@
++package com.shifthackz.aisdv1.core.common.file
++
++import java.util.zip.ZipEntry
++import java.util.zip.ZipFile
++import java.util.zip.ZipOutputStream
++import org.junit.Assert.assertArrayEquals
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertTrue
++import org.junit.Rule
++import org.junit.Test
++import org.junit.rules.TemporaryFolder
++
++/**
++ * Exercises ZIP export and extraction with actual files in an isolated directory.
++ *
++ * @author Dmitriy Moroz
++ */
++class FileArchiveTest {
++    @get:Rule
++    val files = TemporaryFolder()
++
++    @Test
++    fun `given gallery export files, an archive is written with small chunks, expected exact bytes under each file name`() {
++        // Given
++        val source = files.newFolder("export")
++        val original =
++            source.resolve("generation.png").apply { writeBytes(ByteArray(3000) { it.toByte() }) }
++        val description =
++            source.resolve("parameters.txt").apply { writeText("Steps: 20\nSeed: 17") }
++        val archive = files.root.resolve("generation.zip")
++
++        // When
++        archive.writeFilesToZip(listOf(original, description), bufferSize = 17)
++
++        // Then
++        ZipFile(archive).use { zip ->
++            assertEquals(
++                listOf(original.name, description.name),
++                zip.entries().asSequence().map { it.name }.toList()
++            )
++            assertArrayEquals(
++                original.readBytes(),
++                zip.getInputStream(zip.getEntry(original.name)).use { it.readBytes() })
++            assertEquals(
++                description.readText(),
++                zip.getInputStream(zip.getEntry(description.name)).bufferedReader()
++                    .use { it.readText() })
++        }
++    }
++
++    @Test
++    fun `given a model archive with a directory and a multi chunk file, it is unpacked, expected directory and complete original bytes`() {
++        // Given
++        val archive = files.root.resolve("model.zip")
++        val weights = ByteArray(24_000) { (it % 137).toByte() }
++        ZipOutputStream(archive.outputStream()).use { zip ->
++            zip.putNextEntry(ZipEntry("unet/"))
++            zip.closeEntry()
++            zip.putNextEntry(ZipEntry("unet/weights.bin"))
++            zip.write(weights)
++        }
++
++        // When
++        archive.unzip()
++
++        // Then
++        assertTrue(files.root.resolve("unet").isDirectory)
++        assertArrayEquals(weights, files.root.resolve("unet/weights.bin").readBytes())
++    }
++
++    @Test
++    fun `given a downloaded file without a zip extension, unpack is requested, expected original file alone retained`() {
++        // Given
++        val ordinaryFile = files.newFile("model.bin").apply { writeText("Uncompressed bytes") }
++
++        // When
++        ordinaryFile.unzip()
++
++        // Then
++        assertEquals("Uncompressed bytes", ordinaryFile.readText())
++        assertEquals(listOf(ordinaryFile), files.root.listFiles()?.toList())
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `7db7570b` (2026-12-02)
+**Commit Message**: Bump SDAI build number to 225
 
 **File**: `app/ios/iosApp.xcodeproj/project.pbxproj` (modified, +4/-4)
 ```diff
-@@ -334,7 +334,7 @@
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+@@ -362,7 +362,7 @@
+ 				APPLICATION_EXTENSION_API_ONLY = YES;
+ 				CLANG_ENABLE_OBJC_WEAK = NO;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 224;
++				CURRENT_PROJECT_VERSION = 225;
+ 				DEVELOPMENT_TEAM = 383EQFRA4A;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = ../../feature/work/swift/LiveActivity/Info.plist;
+@@ -501,7 +501,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
  				CODE_SIGN_IDENTITY = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 221;
-+				CURRENT_PROJECT_VERSION = 222;
+-				CURRENT_PROJECT_VERSION = 224;
++				CURRENT_PROJECT_VERSION = 225;
  				DEVELOPMENT_TEAM = 383EQFRA4A;
  				ENABLE_PREVIEWS = YES;
  				FRAMEWORK_SEARCH_PATHS = (
-@@ -349,7 +349,7 @@
- 					"$(inherited)",
- 					"@executable_path/Frameworks",
- 				);
--				MARKETING_VERSION = 1.3.0;
-+				MARKETING_VERSION = 1.3.1;
- 				OTHER_LDFLAGS = (
- 					"$(inherited)",
- 					"-framework",
-@@ -370,7 +370,7 @@
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+@@ -540,7 +540,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
  				CODE_SIGN_IDENTITY = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 221;
-+				CURRENT_PROJECT_VERSION = 222;
+-				CURRENT_PROJECT_VERSION = 224;
++				CURRENT_PROJECT_VERSION = 225;
  				DEVELOPMENT_TEAM = 383EQFRA4A;
  				ENABLE_PREVIEWS = YES;
  				FRAMEWORK_SEARCH_PATHS = (
-@@ -385,7 +385,7 @@
- 					"$(inherited)",
- 					"@executable_path/Frameworks",
- 				);
--				MARKETING_VERSION = 1.3.0;
-+				MARKETING_VERSION = 1.3.1;
- 				OTHER_LDFLAGS = (
- 					"$(inherited)",
- 					"-framework",
+@@ -578,7 +578,7 @@
+ 				APPLICATION_EXTENSION_API_ONLY = YES;
+ 				CLANG_ENABLE_OBJC_WEAK = NO;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 224;
++				CURRENT_PROJECT_VERSION = 225;
+ 				DEVELOPMENT_TEAM = 383EQFRA4A;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = ../../feature/work/swift/LiveActivity/Info.plist;
 ```
 
-**File**: `feature/mnn/src/androidMain/cpp/CMakeLists.txt` (modified, +3/-0)
-```diff
-@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.22.1)
- project(sdai_mnn_runtime LANGUAGES C CXX)
- set(CMAKE_CXX_STANDARD 17)
- set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-+# Build IDs hash debug inputs before stripping and can retain build-path variance.
-+# Apply before adding any dependency targets, as recommended by F-Droid.
-+add_link_options("LINKER:--build-id=none")
- set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384")
- 
- # Keep source locations and debug/build-id inputs independent of checkout paths.
-```
-
-**File**: `gradle/libs.versions.toml` (modified, +2/-2)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
 @@ -1,7 +1,7 @@
  [versions]
  jacoco = "0.8.16"
--versionName = "1.3.0"
--versionCode = "221"
-+versionName = "1.3.1"
-+versionCode = "222"
+ versionName = "1.4.0"
+-versionCode = "224"
++versionCode = "225"
  targetSdk = "36"
  compileSdk = "36"
  minSdk = "24"
 ```
 
-**File**: `scripts/release/README.md` (modified, +63/-8)
+---
+
+### Incident Patch 3: `5cc4dbb4` (2026-11-29)
+**Commit Message**: Fix Android release packaging and iOS extension metadata
+
+**File**: `app/ios/iosApp.xcodeproj/project.pbxproj` (modified, +6/-4)
 ```diff
-@@ -2,7 +2,7 @@
- 
- [Android Release](../../.github/workflows/release_android.yml) builds selected Android
- artifacts on native Ubuntu 24.04 x86-64 GitHub runners. FOSS artifacts are built twice
--on separate fresh runners and must be byte-identical. Full and Play Store artifacts
-+on separate fresh runners with different source and SDK paths and must be byte-identical. Full and Play Store artifacts
- are built once. Every output must have the expected package, version and embedded
- Git revision before signing. Signing is enabled
- by default; no separate unsigned run or existing-release reference is required.
-@@ -105,14 +105,61 @@ installing the pinned SDK. Android archive checksums were calculated from the
- official downloads and cross-checked against Google's repository metadata. JDK,
- Gradle and bundletool checksum sources are recorded in the profile.
- 
--Build jobs install the SDK at `/opt/android-sdk`, matching the F-Droid build
--environment. Native debug information can include NDK header paths, which can
--affect linker build IDs even after debug sections are stripped from the APK.
-+The first build installs the SDK at `/opt/android-sdk`, matching the F-Droid build
-+environment. The FOSS rebuild uses `/opt/independent-android-sdk` and a different,
-+longer checkout path. Both use fresh runners and Gradle homes. Verification requires
-+the recorded source and SDK paths to differ, so repeating an identical environment
-+cannot silently replace this check. Native debug information can include NDK
-+header paths, which can affect linker build IDs even after stripping the APK.
- Signing and verification jobs use their own temporary SDK directory.
- 
--Gradle runs with a 4 GiB heap, at most two workers, no parallel project execution,
--and the Kotlin compiler inside the Gradle process. Native Ninja compilation is limited
--to two workers, including direct Ninja invocations from AGP. Each selected output
-+The two FOSS builds also use different real users, home directories, hostnames,
-+JDK/Gradle/temp paths, locales, timezones, umasks and Python hash seeds.
-+Both builds use the native system clock, with `SOURCE_DATE_EPOCH` fixed at the
-+source commit time. Runtime clock changes are outside this comparison's coverage.
-+Both builds use fresh native ext4 volumes,
-+populated in ascending and descending creation order respectively. Before building,
-+the helpers verify the copied Git source and record the actual directory traversal
-+order; verification requires those witnesses to differ. The rebuild sets source
-+mtimes one day before the commit time, preserving tracked bytes, executable bits
-+and symlinks. Source mtimes must precede newly generated Ninja manifests. Owned
-+volumes are unmounted and removed on exit. Linux is required for this preparation.
-+Verification requires the recorded differences;
-+a missing variation fails the gate. Full and Play Store retain their single build.
-+
-+Follow [F-Droid's reproducible-build guidance](https://f-droid.org/docs/Reproducible_Builds/)
-+and the [Reproducible Builds build-path guidance](https://reproducible-builds.org/docs/build-path/)
-+when adding native modules: pin downloaded sources and tools, map source/build/NDK
-+paths before adding dependency targets, and avoid embedded timestamps and host paths.
-+The FOSS native checker discovers ELF magic bytes in every archive entry, including
-+extensionless executables and native files stored in assets. There is no library,
-+module or ABI allowlist. It records and compares complete ELF hashes, build IDs
-+and ABI identities. A deterministic build ID is allowed; any differing ELF byte
-+fails the whole-archive comparison. Adding a native dependency requires no checker
-+registration. Build-time regression tests discover the actual FOSS ELF inventory
-+and verify detection of a byte change in each file and an arbitrary extensionless
-+ELF path. These are checker tests using compiled native inputs, not application QA.
-+
-+The release init script applies `-Werror=date-time` to C and C++ compilation in
-+every Android CMake and ndk-build module, including modules added later. Expanding
-+`__DATE__`, `__TIME__` or `__TIMESTAMP__` fails the FOSS build. The package gate
-+compares all APK/AAB bytes: DEX, manifests, resources, assets, native libraries,
-+archive ordering and ZIP metadata. It never strips or normalizes an artifact to
-+force equality. APK signing also retains the independent signature-copy check.
-+Gradle rejects dynamic and changing dependencies in every project's dependency
-+and buildscript configurations through `failOnNonReproducibleResolution()`.
-+
-+These checks cover the selected toolchain and exercised path variations. They do
-+not prove equivalence under every possible environment or replace an independent
-+F-Droid recipe rebuild. When a comparison fails, inspect `reproducibility-diff.json`
-+and use `diffoscope` on the retained artifacts; fix the differing build input
-+before signing. Keep the signed-versus-independent-APK signature-copy ga
+@@ -364,7 +364,7 @@
+ 				INFOPLIST_FILE = ../../feature/work/swift/LiveActivity/Info.plist;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+ 				MARKETING_VERSION = 1.4.0;
+-				PRODUCT_BUNDLE_IDENTIFIER = com.shifthackz.aisdv1.app.GenerationActivity;
++				PRODUCT_BUNDLE_IDENTIFIER = "$(SDAI_IOS_BUNDLE_ID).GenerationActivity";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = iphoneos;
+ 				SKIP_INSTALL = YES;
+@@ -428,6 +428,7 @@
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
++				SDAI_IOS_BUNDLE_ID = com.shifthackz.aisdv1.app;
+ 				SDKROOT = iphoneos;
+ 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+ 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+@@ -482,6 +483,7 @@
+ 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
++				SDAI_IOS_BUNDLE_ID = com.shifthackz.aisdv1.app;
+ 				SDKROOT = iphoneos;
+ 				SWIFT_COMPILATION_MODE = wholemodule;
+ 				VALIDATE_PRODUCT = YES;
+@@ -518,7 +520,7 @@
+ 					"-weak_framework",
+ 					UIKit,
+ 				);
+-				PRODUCT_BUNDLE_IDENTIFIER = com.shifthackz.aisdv1.app;
++				PRODUCT_BUNDLE_IDENTIFIER = "$(SDAI_IOS_BUNDLE_ID)";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+ 				SWIFT_EMIT_LOC_STRINGS = YES;
+@@ -557,7 +559,7 @@
+ 					"-weak_framework",
+ 					UIKit,
+ 				);
+-				PRODUCT_BUNDLE_IDENTIFIER = com.shifthackz.aisdv1.app;
++				PRODUCT_BUNDLE_IDENTIFIER = "$(SDAI_IOS_BUNDLE_ID)";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+ 				SWIFT_EMIT_LOC_STRINGS = YES;
+@@ -578,7 +580,7 @@
+ 				INFOPLIST_FILE = ../../feature/work/swift/LiveActivity/Info.plist;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+ 				MARKETING_VERSION = 1.4.0;
+-				PRODUCT_BUNDLE_IDENTIFIER = com.shifthackz.aisdv1.app.GenerationActivity;
++				PRODUCT_BUNDLE_IDENTIFIER = "$(SDAI_IOS_BUNDLE_ID).GenerationActivity";
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SDKROOT = iphoneos;
+ 				SKIP_INSTALL = YES;
 ```
 
-**File**: `scripts/release/build.sh` (modified, +79/-3)
+**File**: `feature/work/swift/LiveActivity/Info.plist` (modified, +2/-0)
 ```diff
-@@ -28,22 +28,94 @@ if grep -Eq '^[-+U]' "${RUNNER_TEMP:-/tmp}/sdai-submodules.txt"; then
- fi
+@@ -2,6 +2,8 @@
+ <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+ <plist version="1.0">
+ <dict>
++    <key>CFBundleDisplayName</key>
++    <string>SDAI</string>
+     <key>NSExtension</key>
+     <dict>
+         <key>NSExtensionPointIdentifier</key>
+```
+
+**File**: `gradle/coverage.gradle.kts` (modified, +10/-10)
+```diff
+@@ -20,17 +20,17 @@ val ciCoverage = tasks.register<JacocoReport>("ciCoverage") {
+     }
+ }
  
- export TZ=UTC LC_ALL=C.UTF-8 LANG=C.UTF-8
-+export SDAI_RELEASE_FLAVOR="$flavor"
-+export SDAI_NATIVE_WORKERS=2
-+export SDAI_GRADLE_WORKERS=2
-+gradle_jvm_args='-Xmx4g -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8'
-+gradle_reporting=()
-+if [[ "$flavor" == foss ]]; then
-+    gradle_reporting=(--console=plain --info)
-+    # Both FOSS builds use all available processors for Gradle and native jobs.
-+    SDAI_GRADLE_WORKERS="$(getconf _NPROCESSORS_ONLN)"
-+    SDAI_NATIVE_WORKERS="$SDAI_GRADLE_WORKERS"
-+    case "${SDAI_REPRO_PROFILE:?FOSS reproducibility profile required}" in
-+        baseline)
-+            umask 022
-+            export PYTHONHASHSEED=1
-+            ;;
-+        varied)
-+            umask 077
-+            export TZ=Pacific/Honolulu LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
-+            export PYTHONHASHSEED=8675309
-+            ;;
-+        *) echo 'Unknown FOSS reproducibility profile' >&2; exit 1 ;;
-+    esac
-+    export TMPDIR="${RUNNER_TEMP:?Runner temp required}/build-tmp-$SDAI_REPRO_PROFILE"
-+    mkdir -p "$TMPDIR"
-+    locale charmap >/dev/null
-+    gradle_jvm_args+=" -Djava.io.tmpdir=$TMPDIR"
-+fi
- export SOURCE_DATE_EPOCH
- SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
--export CMAKE_BUILD_PARALLEL_LEVEL=2
-+export CMAKE_BUILD_PARALLEL_LEVEL="$SDAI_NATIVE_WORKERS"
- export SDAI_REAL_NINJA="${ANDROID_HOME}/cmake/3.22.1/bin/ninja"
- export SDAI_NINJA_WRAPPER="${script_dir}/ninja.sh"
- export SDAI_RELEASE_PROFILE="${script_dir}/toolchain.json"
- mkdir -p "$output_dir"
- output_dir="$(cd "$output_dir" && pwd)"
-+if [[ "$flavor" == foss ]]; then
-+    python3 - "$source_dir" "$ANDROID_HOME" "$expected_sha" "$output_dir" <<'PY'
-+import json
-+import os
-+from datetime import datetime, timezone
-+from pathlib import Path
-+import pwd
-+import socket
-+import sys
+-// Variant tasks exist after Android has finalized every project's configuration.
++// Resolve variant tasks only when the coverage report is requested.
+ gradle.projectsEvaluated {
+-    val coverageProjects = subprojects.filter { it.plugins.hasPlugin("generic.jacoco") }
+-    require(coverageProjects.isNotEmpty()) { "No Android/JVM coverage modules were discovered." }
+-    coverageProjects.forEach { module ->
+-        val selectedTests = module.tasks.named("ciCoverage")
+-        val reports = module.tasks.withType<JacocoReport>().filter {
+-            it.name == "jacocoDebugReport" || it.name == "jacocoFullDebugReport"
+-        }
+-        require(reports.size == 1) { "Expected one CI coverage variant in ${module.path}." }
+-        ciCoverage.configure {
++    ciCoverage.configure {
++        val coverageProjects = subprojects.filter { it.plugins.hasPlugin("generic.jacoco") }
++        require(coverageProjects.isNotEmpty()) { "No Android/JVM coverage modules were discovered." }
++        coverageProjects.forEach { module ->
++            val selectedTests = module.tasks.named("ciCoverage")
++            val reports = module.tasks.withType<JacocoReport>().filter {
++                it.name == "jacocoDebugReport" || it.name == "jacocoFullDebugReport"
++            }
++            require(reports.size == 1) { "Expected one CI coverage variant in ${module.path}." }
+             dependsOn(selectedTests)
+             classDirectories.from(reports.map { it.classDirectories })
+             sourceDirectories.from(reports.map { it.sourceDirectories })
+```
+
+**File**: `presentation/blog/build.gradle.kts` (modified, +8/-0)
+```diff
+@@ -1,3 +1,4 @@
++import com.android.build.api.variant.HostTestBuilder
+ import org.gradle.jvm.toolchain.JavaLanguageVersion
+ import org.gradle.jvm.toolchain.JavaToolchainService
+ 
+@@ -29,6 +30,13 @@ android {
+     }
+ }
+ 
++if (providers.environmentVariable("SDAI_RELEASE_FLAVOR").isPresent) {
++    // Release packaging uses only JDK 17, and AGP resolves test launchers during variant setup.
++    androidComponents.beforeVariants { variant ->
++        variant.hostTests[HostTestBuilder.UNIT_TEST_TYPE]?.enable = false
++    }
++}
 +
-+source, sdk, sha, output = sys.argv[1:]
-+preparation = json.loads((Path(source) / ".git/sdai-repro-inputs.json").read_text())
-+current_umask = os.umask(0)
-+os.umask(current_umask)
-+(Path(output) / "build-environment.json").write_text(json.dumps({
-+    "source_path": str(Path(source).resolve()),
-+    "sdk_path": str(Path(sdk).resolve()),
-+    "source_sha": sha,
-+    "source_date_epoch": int(os.environ["SOURCE_DATE_EPOCH"]),
-+    "repro_profile": os.environ["SDAI_REPRO_PROFILE"],
-+    "reordered_directories": preparation["reordered_directories"],
-+    "filesystem": preparation["filesystem"],
-+    "creation_order": preparation["creation_order"],
-+    "directory_order_sha256": preparation["directory_order_sha256"],
-+    "java_path": str(Path(os.environ["JAVA_HOME"]).resolve()),
-+    "gradle_path": str(Path(os.environ["GRADLE_USER_HOME"]).resolve()),
-+    "home_path": str(Path.home()),
-+    "temp_path": str(Path(os.environ["TMPDIR"]).resolve()),
-+    "user": pwd.getpwuid(os.getuid()).pw_name,
-+    "hostname": socket.gethostname(),
-+    "timezone": os.environ["TZ"],
-+    "locale": os.environ["LC_ALL"],
-+    "python_hash_seed": os.environ["PYTHONHASHSEED"],
-+    "workers": int(os.environ["SDAI_NATIVE_WORKERS"]),
-+    "gradle_workers": int(os.environ["SDAI_GRADLE_WORKERS"]),
-+    "umask": oct(current_umask),
-+    "source_mtime": (Path(source) / "gradle/libs.versions.toml").stat().st_mtime_ns,
-+    "wall_clock_date": datetime.now(timezone.utc).date().isoformat(),
-+}, indent=2) + "\n")
-+PY
-+fi
+ kotlin {
+     sourceSets {
+         commonMain.dependencies {
+```
+
+**File**: `scripts/build_ios.sh` (modified, +4/-2)
+```diff
+@@ -13,7 +13,6 @@ EXPORT_DESTINATION="${SDAI_IOS_EXPORT_DESTINATION:-export}"
+ EXPORT_OPTIONS_PLIST="${SDAI_IOS_EXPORT_OPTIONS_PLIST:-}"
+ GENERATED_EXPORT_OPTIONS=""
+ IOS_TEAM_ID="${SDAI_IOS_TEAM_ID:-383EQFRA4A}"
+-IOS_BUNDLE_ID="${SDAI_IOS_BUNDLE_ID:-com.shifthackz.aisdv1.app}"
+ IOS_EXPORT_SIGNING_STYLE="${SDAI_IOS_EXPORT_SIGNING_STYLE:-automatic}"
+ export SDAI_GRADLE_JVMARGS="${SDAI_GRADLE_JVMARGS:--Xmx8g -XX:MaxMetaspaceSize=1536m -Dfile.encoding=UTF-8}"
+ export SDAI_GRADLE_MAX_WORKERS="${SDAI_GRADLE_MAX_WORKERS:-2}"
+@@ -73,10 +72,13 @@ XCODE_ARGS=(
+   -configuration "${CONFIGURATION}"
+   -destination "generic/platform=iOS"
+   DEVELOPMENT_TEAM="${IOS_TEAM_ID}"
+-  PRODUCT_BUNDLE_IDENTIFIER="${IOS_BUNDLE_ID}"
+   CODE_SIGN_STYLE=Automatic
+ )
  
- # No restored task outputs or compiler caches participate in either build.
-+if [[ "$flavor" == foss ]]; then
-+    printf 'Build profile: %s; Gradle workers: %s; native jobs: %s\n' \
-+        "$SDAI_REPRO_PROFILE" "$SDAI_GRADLE_WORKERS" "$SDAI_NATIVE_WORKERS"
++if [[ -n "${SDAI_IOS_BUNDLE_ID:-}" ]]; then
++  XCODE_ARGS+=(SDAI_IOS_BUNDLE_ID="${SDAI_IOS_BUNDLE_ID}")
 +fi
- /usr/bin/time -v "$SDAI_GRADLE" ":app:${task}" \
-     --init-script "${script_dir}/release.init.gradle" \
-     --no-daemon --no-parallel --no-build-cache --no-configuration-cache \
--    --max-workers=2 --stacktrace \
-+    --max-workers="$SDAI_GRADLE_WORKERS" --stacktrace "${gradle_reporting[@]}" \
-     -Dorg.gradle.java.home="$JAVA_HOME" \
--    '-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8' \
-+    "-Dorg.gradle.jvmargs=$gradle_jvm_args" \
-     -Dorg.gradle.vfs.watch=false \
-     -Pkotlin.compiler.execution.strategy=in-process \
-     -Porg.gradle.java.installations.auto-download=false \
-@@ -63,6 +135,10 @@ mapfile -t artifacts < <(find "$artifact_dir" -maxdepth 1 -type f -name "*.${for
- [[ "${#artifacts[@]}" == 1 ]] || { echo 'Expected exactly one unsigned artifact' >&2; exit 1; }
- cp "${artifacts[0]}" "${output_dir}/unsigned.${format}"
- cp "${script_dir}/toolchain.json" "${output_dir}/toolchain.json"
-+if [[ "$flavor" == foss ]]; then
-+    SDAI_NATIVE_TEST_PACKAGE="${output_dir}/unsigned.${format}" \
-+        python3 -m unittest discover -s "$script_dir" -p test_native_reproducibility_checker.py
-+fi
- python3 "${script_dir}/native_symbols.py" "$source_dir" "${output_dir}/unsigned.${format}" \
-     "${output_dir}/native-diagnostics.zip" --flavor "$flavor" \
-     --source-sha "$expected
++
+ if [[ "${ALLOW_PROVISIONING_UPDATES}" == "1" ]]; then
+   XCODE_ARGS+=(-allowProvisioningUpdates)
+ fi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #805** (2026-11-28): Adapt layouts and store screenshots for foldables and tablets (@ShiftHackZ)
-- **PR #804** (2026-11-27): Shard Dokka generation and cache API contract inputs (@ShiftHackZ)
-- **PR #803** (2026-11-27): Optimize Dokka generation with aggregate-only output and caching (@ShiftHackZ)
-- **PR #802** (closed): Bump agp from 8.13.2 to 9.5.3 (@dependabot[bot])
-- **PR #801** (2026-11-26): Fix native reproducibility and prepare SDAI 1.3.1 (@ShiftHackZ)
-- **PR #799** (closed): Bump com.mikepenz:multiplatform-markdown-renderer-m3 from 0.40.2 to 0.46.0 (@dependabot[bot])
+- **PR #820** (2026-12-02): Add Google Play tips and unify donation options (@ShiftHackZ)
+- **PR #819** (2026-12-01): Add native iOS tip jar and independent donation tabs (@ShiftHackZ)
+- **PR #818** (closed): Bump gradle-wrapper from 8.13 to 9.9.3 (@dependabot[bot])
+- **PR #817** (closed): Bump ktor from 3.5.0 to 3.6.2 (@dependabot[bot])
+- **PR #816** (2026-12-01): Add module-level Koin DI tests (@ShiftHackZ)
+- **PR #815** (2026-11-29): Add Google Play foldable screenshots (@ShiftHackZ)
 
 ---
 
@@ -1229,60 +1787,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. native reproducibility and prepare SDAI 1.3.1
+## X. Expand Android unit and UI test coverage
 
 **RULE**:
-When implementing operations in `.github/workflows/release_android.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiftHackZ/SDAI-KMP. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/android/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiftHackZ/SDAI-KMP. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `04ff9d96`: native reproducibility and prepare SDAI 1.3.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c94adae6`: Expand Android unit and UI test coverage. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release_android.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/android/build.gradle.kts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-          path: ${{ matrix.source_path }}
-        env:
-          FLAVOR: ${{ matrix.flavor }}
-          SDK_PATH: ${{ matrix.sdk_path }}
-          REPRO_PROFILE: ${{ matrix.repro_profile }}
-          # The second build must not reuse the first build's SDK/NDK path.
-          test ! -e "$SDK_PATH"
-          sudo install -d -o "$(id -u)" -g "$(id -g)" "$SDK_PATH"
-          tools_path="$RUNNER_TEMP/release-tools"
-          if [[ "$FLAVOR" == foss ]]; then
-            sudo apt-get update
-            sudo apt-get install --no-install-recommends -y acl e2fsprogs
-          fi
-          if [[ "$FLAVOR" == foss && "$REPRO_PROFILE" == varied ]]; then
-            tools_path="$RUNNER_TEMP/independent-toolchain-with-a-longer-path"
-            sudo locale-gen en_US.UTF-8
-          fi
-          bash ci/scripts/release/setup.sh build "$tools_path" "$SDK_PATH"
-          SOURCE_PATH: ${{ matrix.source_path }}
-          REPRO_PROFILE: ${{ matrix.repro_profile }}
-        run: |
-          if [[ "$FLAVOR" == foss ]]; then
-            bash ci/scripts/release/run_build.sh "$SOURCE_PATH" "$FLAVOR" "$FORMAT" "$RUNNER_TEMP/output" "$SOURCE_SHA" "$REPRO_PROFILE"
-          else
-            bash ci/scripts/rele
+    testImplementation(project(":core:ui"))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-          path: source
-          # Keep NDK header paths consistent with the F-Droid build environment.
-          test ! -e /opt/android-sdk
-          sudo install -d -o "$(id -u)" -g "$(id -g)" /opt/android-sdk
-          bash ci/scripts/release/setup.sh build "$RUNNER_TEMP/release-tools" /opt/android-sdk
-        run: bash ci/scripts/release/build.sh source "$FLAVOR" "$FORMAT" "$RUNNER_TEMP/output" "$SOURCE_SHA"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `04ff9d96` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c94adae6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "e5064498",
+    "sourceVersion": "e9065e59",
     "license": "Apache-2.0",
-    "contentHash": "ed3c419a3cc7eedea1d1276230e4ca5c057593d48167e5a81d346247c1850d43",
-    "lastHarvestedAt": "2026-12-02T19:02:06.923Z",
+    "contentHash": "15995eacad7c8c415e413900e0290a42c329197d220a386511738d86872c239c",
+    "lastHarvestedAt": "2026-12-03T14:19:25.395Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -11913,10 +11913,10 @@
     "repository": "matthart1983/netwatch",
     "platform": "github",
     "sourceUrl": "https://github.com/matthart1983/netwatch",
-    "sourceVersion": "b9c96faa",
+    "sourceVersion": "87740a86",
     "license": "MIT",
-    "contentHash": "b4488ef9b3fbb91f4a774325e208036fc25fae03b82b09bd965bec58af82a718",
-    "lastHarvestedAt": "2026-11-29T19:55:49.721Z",
+    "contentHash": "f0fab95a26a6e7fda5212fd1c3fba0bbc6ab6cf05bd0760d3cfa66c44cc11207",
+    "lastHarvestedAt": "2026-12-03T14:19:19.240Z",
     "learningId": "learn-github-matthart1983-netwatch"
   },
   "hf-prunaai-p-h3-image-comfy": {
@@ -12163,10 +12163,10 @@
     "repository": "ShiftHackZ/SDAI-KMP",
     "platform": "github",
     "sourceUrl": "https://github.com/ShiftHackZ/SDAI-KMP",
-    "sourceVersion": "1596e0b5",
+    "sourceVersion": "2267ea3c",
     "license": "AGPL-3.0",
-    "contentHash": "4a5e82a3a057f85c32ab6309e6869fd359eeaebfd53be48cb2ab0ddad0d6278b",
-    "lastHarvestedAt": "2026-11-28T20:14:32.240Z",
+    "contentHash": "11916833c64286ff7da10b90f3a21c5432fd2a470e2173618bfe1c4917e5ddbf",
+    "lastHarvestedAt": "2026-12-03T14:19:24.265Z",
     "learningId": "learn-github-shifthackz-sdai-kmp"
   },
   "qybaihe-bla": {

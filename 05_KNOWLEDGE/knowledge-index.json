@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T14:10:31.877Z",
+  "last_updated": "2026-12-03T14:19:33.458Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29759,
+  "total_items": 29763,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113289,10 +113289,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "e5064498",
-      "content_hash": "c2f1636989a6b18d3a6b2976a895165286b17c1ef969b0d59288525aa120ae3c",
+      "source_version": "e9065e59",
+      "content_hash": "52d3a3d0e0352823b0b27aeb0477efacf8556669d48dc097d2c8bd20f9161ece",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T19:02:07.472Z"
+      "persisted_at": "2026-12-03T14:19:25.878Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113301,10 +113301,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "e5064498",
-      "content_hash": "da262db3ca5907660840f153d1413c45b5f138fac2fcbaad8dc9da17a45a5eec",
+      "source_version": "e9065e59",
+      "content_hash": "815ff54b8add7e810a0895ebebf1577bcefe1d463cdfbd12400f961c90181d53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:02:07.707Z"
+      "persisted_at": "2026-12-03T14:19:26.067Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113362,9 +113362,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "97e7df9e7e6d265d8dc8d465140d231f93bf840ee4ebc26bf98773be6a82dc60",
+      "content_hash": "50f9fb3f292c807368d2dfcfc8336d3c09ae613579cbb0f71da1bf5ab0475c2b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T19:02:44.378Z"
+      "persisted_at": "2026-12-03T14:19:33.256Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113374,9 +113374,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "43663a154e273e655c2af6a8cfc66f26baae0c1bdd652df743a584326030b071",
+      "content_hash": "6cf748a9ee2f70c7f1a7bb576e2d8fcadb096d7579e60bac23885f4ff7c8aecf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:02:44.630Z"
+      "persisted_at": "2026-12-03T14:19:33.458Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -229976,8 +229976,8 @@
       "slug": "matthart1983-netwatch",
       "platform": "github",
       "source_url": "https://github.com/matthart1983/netwatch",
-      "source_version": "b9c96faa",
-      "content_hash": "b4488ef9b3fbb91f4a774325e208036fc25fae03b82b09bd965bec58af82a718",
+      "source_version": "87740a86",
+      "content_hash": "f0fab95a26a6e7fda5212fd1c3fba0bbc6ab6cf05bd0760d3cfa66c44cc11207",
       "dossier_path": "07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
       "promoted_rules": [
@@ -230005,6 +230005,11 @@
           "number": 9969,
           "title": "Empirical Invariant Guard in release.yml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12019,
+          "title": "build(deps): bump the cargo-minor group across 1 directory with 8 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230012,7 +230017,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T19:55:49.439Z",
+      "verified_at": "2026-12-03T14:19:19.004Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230054,10 +230059,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "repository": "matthart1983/netwatch",
-      "source_version": "b9c96faa",
-      "content_hash": "22058b2aaa4630e3ba2c3985fe3f01f9a37fa9b0fc6a5660c8e1a1b0b8182f0f",
+      "source_version": "87740a86",
+      "content_hash": "14949fb1f4e45cc6f885ee9aa6c33d3ab86c5a4fd1a97da897047549b64ae840",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T19:55:49.992Z"
+      "persisted_at": "2026-12-03T14:19:19.713Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona",
@@ -230066,10 +230071,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/matthart1983-netwatch-agent-contract-matthart1983-netwatch-autonomous-specialist.md",
       "title": "Agent Contract: matthart1983/netwatch Autonomous Specialist Persona",
       "repository": "matthart1983/netwatch",
-      "source_version": "b9c96faa",
-      "content_hash": "fb83485816d63e14f16a3c5462d886e8c0071a0c6931f64f9f9f3321a133a75a",
+      "source_version": "87740a86",
+      "content_hash": "c9c03f89fb8540a4b5d74499999546b572e84050932fa09ae9ff5949dcf918e9",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T19:55:50.194Z"
+      "persisted_at": "2026-12-03T14:19:19.908Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch",
@@ -230078,10 +230083,10 @@
       "relative_path": "08_VERIFICATION/matthart1983-netwatch-verification-protocol-empirical-defect-shield-for-matthart.md",
       "title": "Verification Protocol: Empirical Defect Shield for matthart1983/netwatch",
       "repository": "matthart1983/netwatch",
-      "source_version": "b2780b05",
-      "content_hash": "89f2a84b050d76720c86839a3d072d9676392d9c2cf8c3097d7b2c92531623ec",
+      "source_version": "87740a86",
+      "content_hash": "c81a83fd599ccbdc2427ffea35b47a39b3b68ff3a31a4fdde00bd23c9a8b7b9d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T18:21:28.998Z"
+      "persisted_at": "2026-12-03T14:19:20.092Z"
     },
     "learn-github-kgateway-dev-kgateway": {
       "learning_id": "learn-github-kgateway-dev-kgateway",
@@ -230406,9 +230411,9 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "4747c44aad742062ed5924a2633d958491c04f3792f738f84008ac45fbd67aec",
+      "content_hash": "d5bc7404d676bb6ef896f160a1d425550d987320fc001e23e220dc9ca6963807",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T19:56:35.806Z"
+      "persisted_at": "2026-12-03T14:19:30.947Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona",
@@ -230418,9 +230423,9 @@
       "title": "Agent Contract: matthart1983-netwatch-learnings Autonomous Specialist Persona",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc1b4e1524a6a4c1fbb6c5d69c998fa28a8c774a01e0ad0323c85242e886219a",
+      "content_hash": "471c0be70cc057855db44c33e63f24edfc02006c958c6893a5d01d303778f00a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T19:56:36.025Z"
+      "persisted_at": "2026-12-03T14:19:31.138Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning",
@@ -230430,9 +230435,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matthart1983-netwatch-learnings",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd0bbdd70eb687d230b29260b7e97821240229781fae4f702dfaf7094c731d3e",
+      "content_hash": "5c3e3bfea22ac4134dacd0f713ad1406458071c69d46c5c1196e9869c79b5404",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T18:21:38.466Z"
+      "persisted_at": "2026-12-03T14:19:31.311Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnin",
@@ -244430,8 +244435,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "e5064498",
-      "content_hash": "ed3c419a3cc7eedea1d1276230e4ca5c057593d48167e5a81d346247c1850d43",
+      "source_version": "e9065e59",
+      "content_hash": "15995eacad7c8c415e413900e0290a42c329197d220a386511738d86872c239c",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -244529,6 +244534,11 @@
           "number": 11825,
           "title": "build(deps): bump fork-ts-webpack-checker-plugin to 9.2",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12020,
+          "title": "build(deps): bump com.autonomousapps.dependency-analysis",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244536,7 +244546,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T19:02:06.626Z",
+      "verified_at": "2026-12-03T14:19:25.076Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246239,13 +246249,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "ShiftHackZ/SDAI-KMP",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "slug": "shifthackz-stable-diffusion-kmp",
+      "slug": "shifthackz-sdai-kmp",
       "platform": "github",
-      "source_url": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
-      "source_version": "7db7570b",
-      "content_hash": "4d89b47c97c92feed5e13e37cdd6c1dce3e0a239773603419375323d6ac9c57b",
-      "dossier_path": "07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
+      "source_url": "https://github.com/ShiftHackZ/SDAI-KMP",
+      "source_version": "2267ea3c",
+      "content_hash": "11916833c64286ff7da10b90f3a21c5432fd2a470e2173618bfe1c4917e5ddbf",
+      "dossier_path": "07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
       "promoted_rules": [
         {
           "number": 8552,
@@ -246280,7 +246290,7 @@
         {
           "number": 11836,
           "title": "Expand Android unit and UI test coverage",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246288,7 +246298,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T20:48:16.907Z",
+      "verified_at": "2026-12-03T14:19:24.019Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246562,9 +246572,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shifthackz-sdai-kmp-learnings",
       "repository": "shifthackz-sdai-kmp-learnings",
       "source_version": "HEAD",
-      "content_hash": "45843b0d438d6d726230b3e758c83a8a33a8c06eec8c0fa6d9fbe8c0d255b062",
+      "content_hash": "601688b0904bbbc28dfb3e99add09ef94e1e296c759ba2bab2daaf0929019018",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:14:39.554Z"
+      "persisted_at": "2026-12-03T14:19:32.326Z"
     },
     "candidate_directive-nix-update-prebuilt-hashes-for-v0-82-0": {
       "item_id": "candidate_directive-nix-update-prebuilt-hashes-for-v0-82-0",
@@ -295005,9 +295015,9 @@
       "title": "Quality & Verification Intelligence: shifthackz-sdai-kmp-learnings Core Invariants",
       "repository": "shifthackz-sdai-kmp-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0e35b1a1fd59cd73886368dbb6de13ed2e2792aec8c75a60d6fca42f35d850d",
+      "content_hash": "b623698ce173d67d359685fee6f0a3efe3c3b9134a1f09839850799165d60920",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T03:33:36.581Z"
+      "persisted_at": "2026-12-03T14:19:32.116Z"
     },
     "learn-huggingface-alissonerdx-bfs-best-face-swap": {
       "learning_id": "learn-huggingface-alissonerdx-bfs-best-face-swap",
@@ -405044,26 +405054,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11836,
       "title": "Expand Android unit and UI test coverage",
-      "source_url": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
-      "source_version": "7db7570b",
+      "source_url": "https://github.com/ShiftHackZ/SDAI-KMP",
+      "source_version": "2267ea3c",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T20:48:16.907Z"
+      "verified_at": "2026-12-03T14:19:24.019Z"
     },
     "candidate_directive-expand-android-unit-and-ui-test-coverage": {
       "item_id": "candidate_directive-expand-android-unit-and-ui-test-coverage",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LO9Z-expand-android-unit-and-ui-test-coverage.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5D3Q-expand-android-unit-and-ui-test-coverage.md",
       "title": "Expand Android unit and UI test coverage",
-      "repository": "shifthackz-stable-diffusion-kmp-learnings",
+      "repository": "shifthackz-sdai-kmp-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bb5888b8a829e3109f8472e2c73b2581d24f1649abe1249e0e07c89c4e94e57",
+      "content_hash": "7404b6615450d68e5498d815896a9540b0f88ba3f7f4d920d0c7b3e2c5d4acf9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:48:27.437Z"
+      "persisted_at": "2026-12-03T14:19:31.868Z"
     },
     "rule-11837": {
       "learning_id": "rule-11837",
@@ -411749,6 +411759,58 @@
       "content_hash": "738aecf0705b438670cbfde485596a3d3473a055f7f1f42bdae928e6e117e414",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T14:10:31.396Z"
+    },
+    "rule-12019": {
+      "learning_id": "rule-12019",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12019,
+      "title": "build(deps): bump the cargo-minor group across 1 directory with 8 updates",
+      "source_url": "https://github.com/matthart1983/netwatch",
+      "source_version": "87740a86",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T14:19:19.004Z"
+    },
+    "candidate_directive-build-deps-bump-the-cargo-minor-group-across-1-directory-with-8-updates": {
+      "item_id": "candidate_directive-build-deps-bump-the-cargo-minor-group-across-1-directory-with-8-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5C73-build-deps-bump-the-cargo-minor-group-across-1-directory-with-8-updates.md",
+      "title": "build(deps): bump the cargo-minor group across 1 directory with 8 updates",
+      "repository": "matthart1983-netwatch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5eb81ae94d6beb5c5cbeaf85f72876dcd01d6b456c6128fe57795c3ffeb67a6d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T14:19:30.693Z"
+    },
+    "rule-12020": {
+      "learning_id": "rule-12020",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12020,
+      "title": "build(deps): bump com.autonomousapps.dependency-analysis",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "e9065e59",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T14:19:25.076Z"
+    },
+    "candidate_directive-build-deps-bump-com-autonomousapps-dependency-analysis": {
+      "item_id": "candidate_directive-build-deps-bump-com-autonomousapps-dependency-analysis",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5DZF-build-deps-bump-com-autonomousapps-dependency-analysis.md",
+      "title": "build(deps): bump com.autonomousapps.dependency-analysis",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f28e30110a64d327cbc6a02b512063e42ff101a703302a288703c242e25e77e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T14:19:33.003Z"
     }
   },
   "ai-builder-brain": {

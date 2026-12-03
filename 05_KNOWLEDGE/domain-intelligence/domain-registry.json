@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T14:10:31.646Z",
+  "last_updated": "2026-12-03T14:19:33.256Z",
   "total_records": 3235,
   "domains": {
     "A": {
@@ -9629,8 +9629,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "c2f1636989a6b18d3a6b2976a895165286b17c1ef969b0d59288525aa120ae3c",
-      "created_at": "2026-12-02T19:02:07.472Z"
+      "content_hash": "52d3a3d0e0352823b0b27aeb0477efacf8556669d48dc097d2c8bd20f9161ece",
+      "created_at": "2026-12-03T14:19:25.878Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -9707,8 +9707,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "97e7df9e7e6d265d8dc8d465140d231f93bf840ee4ebc26bf98773be6a82dc60",
-      "created_at": "2026-12-02T19:02:44.378Z"
+      "content_hash": "50f9fb3f292c807368d2dfcfc8336d3c09ae613579cbb0f71da1bf5ab0475c2b",
+      "created_at": "2026-12-03T14:19:33.256Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -15282,8 +15282,8 @@
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "repository": "matthart1983/netwatch",
-      "content_hash": "22058b2aaa4630e3ba2c3985fe3f01f9a37fa9b0fc6a5660c8e1a1b0b8182f0f",
-      "created_at": "2026-11-29T19:55:49.992Z"
+      "content_hash": "14949fb1f4e45cc6f885ee9aa6c33d3ab86c5a4fd1a97da897047549b64ae840",
+      "created_at": "2026-12-03T14:19:19.713Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -15351,8 +15351,8 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-learnings-architecture-intelligence-matthart1983-netwatch-.md",
       "repository": "matthart1983-netwatch-learnings",
-      "content_hash": "4747c44aad742062ed5924a2633d958491c04f3792f738f84008ac45fbd67aec",
-      "created_at": "2026-11-29T19:56:35.806Z"
+      "content_hash": "d5bc7404d676bb6ef896f160a1d425550d987320fc001e23e220dc9ca6963807",
+      "created_at": "2026-12-03T14:19:30.947Z"
     },
     "DOM-D-4E8F92EB": {
       "record_id": "DOM-D-4E8F92EB",
@@ -24299,10 +24299,10 @@
       "record_id": "domain_intelligence-quality-verification-intelligence-shifthackz-sdai-kmp-core-invariants",
       "domain_letter": "K",
       "title": "Quality & Verification Intelligence: ShiftHackZ/SDAI-KMP Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-shifthackz-stable-diffusion-kmp-quality-verification-intelligence-shifthackz-sda.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-shifthackz-sdai-kmp-quality-verification-intelligence-shifthackz-sdai-kmp-core-i.md",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "content_hash": "1f60d856dcdd1eacbd7634920591aca6ebecd9475b441a3cc1677f8a4fa2905c",
-      "created_at": "2026-12-02T20:48:17.902Z"
+      "content_hash": "55e670544f3f9d6f6aa9c8a1d75a09dbbaca5494f053e9542765a209a5afebb5",
+      "created_at": "2026-12-03T14:19:24.820Z"
     },
     "domain_intelligence-architecture-intelligence-saltstack-salt-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-saltstack-salt-core-invariants",
@@ -31062,8 +31062,8 @@
       "title": "Quality & Verification Intelligence: shifthackz-sdai-kmp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-shifthackz-sdai-kmp-learnings-quality-verification-intelligence-shifthackz-sdai-.md",
       "repository": "shifthackz-sdai-kmp-learnings",
-      "content_hash": "d0e35b1a1fd59cd73886368dbb6de13ed2e2792aec8c75a60d6fca42f35d850d",
-      "created_at": "2026-11-24T03:33:36.581Z"
+      "content_hash": "b623698ce173d67d359685fee6f0a3efe3c3b9134a1f09839850799165d60920",
+      "created_at": "2026-12-03T14:19:32.116Z"
     },
     "DOM-D-5E75492A": {
       "record_id": "DOM-D-5E75492A",

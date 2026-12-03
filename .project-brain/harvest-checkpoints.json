@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T14:10:21.070Z",
+  "last_updated": "2026-12-03T14:19:25.402Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "ed3c419a3cc7eedea1d1276230e4ca5c057593d48167e5a81d346247c1850d43",
-      "verified_at": "2026-12-02T19:02:06.933Z",
+      "content_hash": "15995eacad7c8c415e413900e0290a42c329197d220a386511738d86872c239c",
+      "verified_at": "2026-12-03T14:19:25.401Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T19:02:06.933Z"
+      "last_updated": "2026-12-03T14:19:25.401Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -17931,14 +17931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matthart1983-netwatch",
-      "content_hash": "b4488ef9b3fbb91f4a774325e208036fc25fae03b82b09bd965bec58af82a718",
-      "verified_at": "2026-11-29T19:55:49.750Z",
+      "content_hash": "f0fab95a26a6e7fda5212fd1c3fba0bbc6ab6cf05bd0760d3cfa66c44cc11207",
+      "verified_at": "2026-12-03T14:19:19.247Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T19:55:49.750Z"
+      "last_updated": "2026-12-03T14:19:19.247Z"
     },
     "PrunaAI/P-H3-Image-Comfy": {
       "repository": "PrunaAI/P-H3-Image-Comfy",
@@ -18306,14 +18306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shifthackz-sdai-kmp",
-      "content_hash": "4d89b47c97c92feed5e13e37cdd6c1dce3e0a239773603419375323d6ac9c57b",
-      "verified_at": "2026-12-02T20:48:17.224Z",
+      "content_hash": "11916833c64286ff7da10b90f3a21c5432fd2a470e2173618bfe1c4917e5ddbf",
+      "verified_at": "2026-12-03T14:19:24.273Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T20:48:17.224Z"
+      "last_updated": "2026-12-03T14:19:24.273Z"
     },
     "qybaihe/bla": {
       "repository": "qybaihe/bla",

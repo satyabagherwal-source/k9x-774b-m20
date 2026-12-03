@@ -15685,3 +15685,6 @@
 | `CYCLE-20261203-TCN1` | `2026-12-03T14:10:11.389Z` | `fastify/fastify` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12017` | Yes (`c7cbcd5d...`) |
 | `CYCLE-20261203-TEMC` | `2026-12-03T14:10:13.956Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12018` | Yes (`71084ad3...`) |
 | `CYCLE-20261203-TK3K` | `2026-12-03T14:10:21.056Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10614` | Yes (`62bd538d...`) |
+| `CYCLE-20261203-53D0` | `2026-12-03T14:19:19.236Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12019` | Yes (`f0fab95a...`) |
+| `CYCLE-20261203-578M` | `2026-12-03T14:19:24.262Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11836` | Yes (`11916833...`) |
+| `CYCLE-20261203-583Z` | `2026-12-03T14:19:25.391Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12020` | Yes (`15995eac...`) |

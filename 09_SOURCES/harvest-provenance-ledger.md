@@ -15718,3 +15718,6 @@ Every entry in this ledger must capture:
 | `learn-github-fastify-fastify` | `https://github.com/fastify/fastify` | `a319fa2d` | Multi-dimensional audit evidence | 2026-12-03T14:10:11.394Z |
 | `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `9c3b32bc` | Multi-dimensional audit evidence | 2026-12-03T14:10:13.961Z |
 | `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `9fb6f7ab` | Multi-dimensional audit evidence | 2026-12-03T14:10:21.061Z |
+| `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `87740a86` | Multi-dimensional audit evidence | 2026-12-03T14:19:19.240Z |
+| `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/SDAI-KMP` | `2267ea3c` | Multi-dimensional audit evidence | 2026-12-03T14:19:24.265Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `e9065e59` | Multi-dimensional audit evidence | 2026-12-03T14:19:25.395Z |
