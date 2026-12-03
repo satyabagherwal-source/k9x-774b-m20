@@ -15545,3 +15545,5 @@ Every entry in this ledger must capture:
 | `learn-github-webrecorder-pywb` | `https://github.com/webrecorder/pywb` | `d9fc1f62` | Multi-dimensional audit evidence | 2026-12-03T01:38:05.187Z |
 | `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `4f00fd20` | Multi-dimensional audit evidence | 2026-12-03T01:38:06.527Z |
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `60280882` | Multi-dimensional audit evidence | 2026-12-03T01:38:08.675Z |
+| `learn-github-webrecorder-browsertrix-crawler` | `https://github.com/webrecorder/browsertrix-crawler` | `819c7c56` | Multi-dimensional audit evidence | 2026-12-03T01:47:47.605Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `3140b43f` | Multi-dimensional audit evidence | 2026-12-03T01:47:53.183Z |

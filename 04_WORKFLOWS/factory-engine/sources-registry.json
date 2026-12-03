@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T01:38:12.151Z",
-    "lastVerified": "2026-12-03T01:38:12.151Z",
+    "lastChecked": "2026-12-03T01:47:56.596Z",
+    "lastVerified": "2026-12-03T01:47:56.596Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T01:05:47.215Z",
-    "lastVerified": "2026-12-03T01:05:47.215Z",
+    "lastChecked": "2026-12-03T01:47:53.288Z",
+    "lastVerified": "2026-12-03T01:47:53.288Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -430,9 +430,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-02T20:57:23.272Z",
+    "lastChecked": "2026-12-03T01:47:48.367Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-02T20:57:23.272Z"
+    "lastVerified": "2026-12-03T01:47:48.367Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -756,14 +756,14 @@
     "officialUrl": "https://github.com/gardener/gardener",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T06:15:09.347Z",
-    "lastVerified": "2026-12-02T06:15:09.347Z",
+    "lastChecked": "2026-12-03T01:47:51.881Z",
+    "lastVerified": "2026-12-03T01:47:51.881Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gardener-gardener",
-    "contentHash": "81925226e3bcda845caea584fd2d5f6b593a62070dbe1d154b6ca2a85f63b0dd",
+    "contentHash": "adb13f0eb562091d51e49a320f248116af94dd72ac87824f5a471c3c499061b6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4757,9 +4757,9 @@
   "smol-rs-smol": {
     "name": "smol",
     "officialUrl": "https://github.com/smol-rs/smol",
-    "lastChecked": "2026-12-01T23:03:05.236Z",
+    "lastChecked": "2026-12-03T01:47:38.218Z",
     "revisionIdentifier": "41579301",
-    "lastVerified": "2026-12-01T23:03:05.236Z"
+    "lastVerified": "2026-12-03T01:47:38.218Z"
   },
   "hf-meta-llama-llama-2-7b": {
     "name": "meta-llama/Llama-2-7b",
@@ -6958,9 +6958,9 @@
   "pathwaycom-serviette": {
     "name": "serviette",
     "officialUrl": "https://github.com/pathwaycom/serviette",
-    "lastChecked": "2026-12-02T04:53:00.374Z",
+    "lastChecked": "2026-12-03T01:47:50.762Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-02T04:53:00.374Z"
+    "lastVerified": "2026-12-03T01:47:50.762Z"
   },
   "jhspetersson-fselect": {
     "name": "fselect",
@@ -9994,5 +9994,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "webrecorder-browsertrix-crawler": {
+    "name": "webrecorder/browsertrix-crawler",
+    "officialUrl": "https://github.com/webrecorder/browsertrix-crawler",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-03T01:47:46.118Z",
+    "lastVerified": "2026-12-03T01:47:46.118Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webrecorder-browsertrix-crawler",
+    "contentHash": "9eb8ef9f3bcb9c14fb1eb8522a39a2bebc1600d80a0fcaf19a21e211e71122c5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "signerlabs-shipswift": {
+    "name": "ShipSwift",
+    "officialUrl": "https://github.com/signerlabs/ShipSwift",
+    "lastChecked": "2026-12-03T01:47:43.140Z",
+    "revisionIdentifier": "d05d75e7",
+    "lastVerified": "2026-12-03T01:47:43.140Z"
   }
 }

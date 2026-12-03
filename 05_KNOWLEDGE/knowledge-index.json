@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T01:38:19.138Z",
+  "last_updated": "2026-12-03T01:48:00.454Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29378,
+  "total_items": 29383,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "66699fb0f295f6a8d12e7062409be41a7d8ce510f77372b30455c4e49c2b77ba",
+      "content_hash": "96950eb209982bb8e1f436bda7577313e20e29bfe8af8d605a497f685f9cbf73",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T01:05:49.838Z"
+      "persisted_at": "2026-12-03T01:48:00.254Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "05c0d718b27e96075b9ad8eae97f51e5a304f26364b29c99a50bf4b21a904d4a",
+      "content_hash": "b08492abacc8ce2da98b0fed5008a4598c33217881cc9fc64c096bcc45916d88",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:05:50.162Z"
+      "persisted_at": "2026-12-03T01:48:00.454Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221154,8 +221154,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "96ce6d51",
-      "content_hash": "81925226e3bcda845caea584fd2d5f6b593a62070dbe1d154b6ca2a85f63b0dd",
+      "source_version": "3140b43f",
+      "content_hash": "adb13f0eb562091d51e49a320f248116af94dd72ac87824f5a471c3c499061b6",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -221248,6 +221248,11 @@
           "number": 11718,
           "title": "`.spec.networks.blockCIDRs` field path in network policies doc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11883,
+          "title": "CA injection in `tokenrequestor`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221255,7 +221260,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:15:10.215Z",
+      "verified_at": "2026-12-03T01:47:52.921Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221297,10 +221302,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "96ce6d51",
-      "content_hash": "7782d61fb878e9e8a51fa8ca1a5d3bbf500d162887df328be7b6fce25e05c8f0",
+      "source_version": "3140b43f",
+      "content_hash": "79beef3bee521db034576d225777934d6f0734c4b366be3cf89f71da80e55fdc",
       "domain_letter": "L",
-      "persisted_at": "2026-12-02T06:15:10.961Z"
+      "persisted_at": "2026-12-03T01:47:53.672Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -221309,10 +221314,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "96ce6d51",
-      "content_hash": "9ae8e0fbcac595754cac0b696141cda12895f1f78a750a2169b9373a14b21550",
+      "source_version": "3140b43f",
+      "content_hash": "162a7d7dc55f4111895594588f585e2145da44da6d8fdcb9dc53ff46fa0b2147",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:15:11.176Z"
+      "persisted_at": "2026-12-03T01:47:53.879Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -221486,9 +221491,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb72ccaf467ea7072f331c5d3f6b453a129a044caec97fddecf4dee046028bcb",
+      "content_hash": "0b77afe26cde4ee4512c620d3bd1fab8531756e8e5ceb4a2f707e30de70213a6",
       "domain_letter": "L",
-      "persisted_at": "2026-12-02T06:15:24.231Z"
+      "persisted_at": "2026-12-03T01:47:59.252Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -221498,9 +221503,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bd7264059865b1ab2ec3b700a2d9a11eb4d2489eb7db2858ada341d37f574c2",
+      "content_hash": "dd27dbcebe4827fff17c82d303c92a98774258a897bb797bd41739868df9a3c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:15:24.442Z"
+      "persisted_at": "2026-12-03T01:47:59.464Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -365963,13 +365968,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SNGW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AW0N-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6a171feaaef77364d1b5925bd2c99e9a3fb30b1d5c4065b1a9a6c31bdf3a35d",
+      "content_hash": "468dbf41f4782df0b5670b8f3589586e5218167b7f8aa8ae0ec1d8acb3a6a31d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T01:05:49.527Z"
+      "persisted_at": "2026-12-03T01:48:00.026Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -373078,14 +373083,19 @@
       "slug": "webrecorder-browsertrix-crawler",
       "platform": "github",
       "source_url": "https://github.com/webrecorder/browsertrix-crawler",
-      "source_version": "3c51cd79",
-      "content_hash": "e85aa2c4ca8a2fca3c17798869ca087693203544b622567c5f5b9bbdb46b7ccd",
+      "source_version": "819c7c56",
+      "content_hash": "9eb8ef9f3bcb9c14fb1eb8522a39a2bebc1600d80a0fcaf19a21e211e71122c5",
       "dossier_path": "07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
       "promoted_rules": [
         {
           "number": 10997,
           "title": "bump to 1.16.0-beta.0",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11882,
+          "title": "break out proxy getter",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -373094,7 +373104,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T00:28:21.910Z",
+      "verified_at": "2026-12-03T01:47:47.334Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -373136,10 +373146,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-browsertrix-crawler-technical-construction-intelligence-webrecorder-.md",
       "title": "Technical Construction Intelligence: webrecorder/browsertrix-crawler Core Invariants",
       "repository": "webrecorder/browsertrix-crawler",
-      "source_version": "3c51cd79",
-      "content_hash": "997a3d157be5ef6ee881ea4bc7f0663df9520c92c6bfff139b0fd658c9cf7060",
+      "source_version": "819c7c56",
+      "content_hash": "977e252a9734863a7518fbc446fbf0544d8530b7c68ce01cbc50169d2cadb363",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T00:28:22.801Z"
+      "persisted_at": "2026-12-03T01:47:48.125Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-browsertrix-crawle": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-browsertrix-crawle",
@@ -373149,9 +373159,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrecorder-browsertrix-crawler-learnings",
       "repository": "webrecorder-browsertrix-crawler-learnings",
       "source_version": "HEAD",
-      "content_hash": "50838a849fafad13e2373ac1ad14bdbb7edd6e7560d1537fccb242fad6205be9",
+      "content_hash": "ccfc34baac0b7787f41ec1869b61622e47ffdb50591a014a01b64a05295756d5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T00:28:38.766Z"
+      "persisted_at": "2026-12-03T01:47:57.620Z"
     },
     "rule-10998": {
       "learning_id": "rule-10998",
@@ -373225,9 +373235,9 @@
       "title": "Technical Construction Intelligence: webrecorder-browsertrix-crawler-learnings Core Invariants",
       "repository": "webrecorder-browsertrix-crawler-learnings",
       "source_version": "HEAD",
-      "content_hash": "409557c484536ad08445d7e8ad419382d4f90fd0a4cad8adf1fc67b432487148",
+      "content_hash": "a16e6b4e0cecd58192784bdb568c93f0d7f5921abcec8184e1c9258237fb9919",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T00:28:38.516Z"
+      "persisted_at": "2026-12-03T01:47:57.412Z"
     },
     "candidate_directive-kubesphere-update-fake-client-initialization-and-improve-terminal-environment": {
       "item_id": "candidate_directive-kubesphere-update-fake-client-initialization-and-improve-terminal-environment",
@@ -406188,6 +406198,70 @@
       "content_hash": "9cadced1cb0f047b577b3e185080c609e0853a817b6a054bf26f045595b629d4",
       "domain_letter": "J",
       "persisted_at": "2026-12-03T01:38:13.366Z"
+    },
+    "rule-11882": {
+      "learning_id": "rule-11882",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11882,
+      "title": "break out proxy getter",
+      "source_url": "https://github.com/webrecorder/browsertrix-crawler",
+      "source_version": "819c7c56",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T01:47:47.334Z"
+    },
+    "candidate_directive-break-out-proxy-getter": {
+      "item_id": "candidate_directive-break-out-proxy-getter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AMNR-break-out-proxy-getter.md",
+      "title": "break out proxy getter",
+      "repository": "webrecorder/browsertrix-crawler",
+      "source_version": "819c7c56",
+      "content_hash": "3fb115012c3aebe6ae0c7ecc881994373adb5d398acb8b023d0bb94583e1a01b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T01:47:47.898Z"
+    },
+    "rule-11883": {
+      "learning_id": "rule-11883",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11883,
+      "title": "CA injection in `tokenrequestor`",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "3140b43f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T01:47:52.921Z"
+    },
+    "candidate_directive-ca-injection-in-tokenrequestor": {
+      "item_id": "candidate_directive-ca-injection-in-tokenrequestor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AV9C-ca-injection-in-tokenrequestor.md",
+      "title": "CA injection in `tokenrequestor`",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e02fde60b6c34caa19c5efd01f254230ffb9eb2c6b5f7e9a0f67248a8ed68f35",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T01:47:59.040Z"
+    },
+    "candidate_directive-proxy-break-out-proxy-getter": {
+      "item_id": "candidate_directive-proxy-break-out-proxy-getter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ATTI-proxy-break-out-proxy-getter.md",
+      "title": "proxy: break out proxy getter",
+      "repository": "webrecorder-browsertrix-crawler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1fd11b6178d515b50ef55d001638cca5c097b6b0d60e00fc31ffdffdec056d12",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T01:47:57.178Z"
     }
   },
   "ai-builder-brain": {

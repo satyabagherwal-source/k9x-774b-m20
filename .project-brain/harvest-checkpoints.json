@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T01:38:08.684Z",
+  "last_updated": "2026-12-03T01:47:53.191Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "81925226e3bcda845caea584fd2d5f6b593a62070dbe1d154b6ca2a85f63b0dd",
-      "verified_at": "2026-12-02T06:15:10.484Z",
+      "content_hash": "adb13f0eb562091d51e49a320f248116af94dd72ac87824f5a471c3c499061b6",
+      "verified_at": "2026-12-03T01:47:53.191Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:15:10.484Z"
+      "last_updated": "2026-12-03T01:47:53.191Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -13926,14 +13926,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrecorder-browsertrix-crawler",
-      "content_hash": "e85aa2c4ca8a2fca3c17798869ca087693203544b622567c5f5b9bbdb46b7ccd",
-      "verified_at": "2026-11-28T00:28:22.264Z",
+      "content_hash": "9eb8ef9f3bcb9c14fb1eb8522a39a2bebc1600d80a0fcaf19a21e211e71122c5",
+      "verified_at": "2026-12-03T01:47:47.614Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T00:28:22.264Z"
+      "last_updated": "2026-12-03T01:47:47.614Z"
     },
     "pointfreeco/isowords": {
       "repository": "pointfreeco/isowords",

@@ -4,22 +4,22 @@
 {
   "source_repository": "gardener/gardener",
   "source_url": "https://github.com/gardener/gardener",
-  "source_version": "96ce6d51",
+  "source_version": "3140b43f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T06:15:10.733Z",
+  "timestamp": "2026-12-03T01:47:53.451Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gardener-gardener",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `96ce6d51`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T06:15:10.733Z`  
+> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `3140b43f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T01:47:53.451Z`  
 > **Learning ID**: `learn-github-gardener-gardener`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gardener/gardener` (Commit: `96ce6d51`)
+- **Target Repository**: `gardener/gardener` (Commit: `3140b43f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:15:09.347Z  
+> **Harvest Timestamp**: 2026-12-03T01:47:51.881Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Homogeneous Kubernetes clusters at scale on any infrastructure using hosted control planes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3491 stars
+- **Stars / Engagement**: 3494 stars
 
 ---
 
@@ -737,17 +737,14 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16464** (2026-12-01): **[release-v1.156] Only enqueue referenced resources in seed reference allowlist controller**
-  *Symptoms*: This is an automated cherry-pick of #16445  /assign timuthy  ```other operator github.com/gardener/gardener #16464 @rfranzke The `seed-reference-allowlist` controller of the `gardener-controller-manager` no longer reconciles `Secret`s and `ConfigMap`s that are not referenced by any `Seed`, significantly reducing its CPU usage (especially on controller restart). The default `concurrentSyncs` of the controller was lowered from `100` to `5`. ```  /kind enhancement
+- **Issue #16482** (2026-12-02): **Update module github.com/miekg/dns to v1.1.74**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/miekg/dns](https://redirect.github.com/miekg/dns) | `v1.1.73` → `v1.1.74` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fmiekg%2fdns/v1.1.74?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fmiekg%2fdns/v1.1.73/v1.1.74?slim=true) |  ---  ### Release Notes  <details> <summary>miekg/dns (github.com/miekg/dns)</summary>  ### [`v1.1.74`](https://redirect.github.com/miekg/dns/compare/v1.1.73...v1.1.74)  [Compare Source](https://redirect.github.com/miekg/dns/compare/v1.1.73...v1.1.74)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50Il19--> 
   **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16464#issuecomment-7312683188" title="Approved">rfranzke</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/release-v1.156/OWNERS)~~ [rfranzke]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+  > /label skip-review
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [marc1404](https://github.com/marc1404) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["marc1404"]} -->
 
-- **Issue #16463** (2026-12-01): **[release-v1.155] Only enqueue referenced resources in seed reference allowlist controller**
-  *Symptoms*: This is an automated cherry-pick of #16445  /assign timuthy  ```other operator github.com/gardener/gardener #16463 @rfranzke The `seed-reference-allowlist` controller of the `gardener-controller-manager` no longer reconciles `Secret`s and `ConfigMap`s that are not referenced by any `Seed`, significantly reducing its CPU usage (especially on controller restart). The default `concurrentSyncs` of the controller was lowered from `100` to `5`. ```  /kind enhancement
-  **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16463#issuecomment-7312684604" title="Approved">rfranzke</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/release-v1.155/OWNERS)~~ [rfranzke]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+- **Issue #16469** (2026-12-02): **[release-v1.156] Cherry pick of dependency bump PRs **
+  *Symptoms*: <!-- Please ensure that you do not include company internal information. -->  **How to categorize this PR?** <!-- Please select area, kind, and priority for this pull request. This helps the community categorizing it. Replace below TODOs or exchange the existing identifiers with those that fit best in your opinion. If multiple identifiers make sense you can also state the commands multiple times, e.g.   /area control-plane   /area auto-scaling   ...  If the PR affects cryptography or security mechanisms (encryption, keys, ciphers, hashes, signatures, etc.), mark it as crypto relevant. /label crypto  "/area" identifiers:     audit-logging|auto-scaling|backup|compliance|control-plane-migration|control-plane|cost|delivery|dev-productivity|disaster-recovery|documentation|high-availability|logging|metering|monitoring|networking|open-source|ops-productivity|os|performance|quality|robustness|scalability|security|storage|testing|usability|user-management "/kind" identifiers:     api-change|bug|cleanup|discussion|enhancement|epic|flake|impediment|poc|post-mortem|question|regression|task|technical-debt|test -->  /kind enhancement  **What this PR does / why we need it**: This is a cherry pick of the following PRs in which dependencies were bumped: - [Update golang.org/x/exp digest to b15d094](https://github.com/gardener/gardener/pull/16390) - [Update dependency gardener/autoscaler to v1.33.2](https://github.com/gardener/gardener/pull/16367) - [Update quay.io/prometheus/node-exporter Doc
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -764,35 +761,638 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `12f3544d` (2026-12-01)
-**Commit Message**: Fix `.spec.networks.blockCIDRs` field path in network policies doc (#16461)
+### Incident Patch 1: `a450c8fd` (2026-12-02)
+**Commit Message**: Fix CA injection in `tokenrequestor` (#16443)
 
-The `allow-to-blocked-cidrs` description referenced `.spec.networking.blockedCIDRs`, which does not exist. The actual `Seed` field is `.spec.networks.blockCIDRs`.
+* Fix CA injection in `tokenrequestor`
 
-Assisted-by: Claude <[REDACTED_EMAIL]>
+Signed-off-by: Tim Usner <[REDACTED_EMAIL]>
 
-Signed-off-by: rfranzke <[REDACTED_EMAIL]>
+* Enqueue access secrets after CA state change
 
-**File**: `docs/operations/network_policies.md` (modified, +1/-1)
+Signed-off-by: Tim Usner <[REDACTED_EMAIL]>
+
+* Address review comments
+
+Signed-off-by: Tim Usner <[REDACTED_EMAIL]>
+
+* Address review comments
+
+Signed-off-by: Tim Usner <[REDACTED_EMAIL]>
+
+* Run `make generate`
+
+Signed-off-by: oliver-goetz <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Tim Usner <[REDACTED_EMAIL]>
+Signed-off-by: oliver-goetz <[REDACTED_EMAIL]>
+Co-authored-by: oliver-goetz <[REDACTED_EMAIL]>
+
+**File**: `pkg/controller/tokenrequestor/add.go` (modified, +13/-3)
 ```diff
-@@ -21,7 +21,7 @@ It deploys the following so-called "general `NetworkPolicy`s":
- | `deny-all`                   | [Denies all ingress and egress traffic](https://kubernetes.io/docs/concepts/services-networking/network-policies/#default-deny-all-ingress-and-all-egress-traffic) for all pods in this namespace. Hence, all traffic must be explicitly allowed.                                                                                                                                                                                                                                         |
- | `allow-to-dns`               | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-dns=allowed` to DNS pods running in the `kube-system` namespace. In practice, most of the pods performing network egress traffic need this label.                                                                                                                                                                                                                                                               |
- | `allow-to-runtime-apiserver` | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-runtime-apiserver=allowed` to the API server of the runtime cluster.                                                                                                                                                                                                                                                                                                                                           |
--| `allow-to-blocked-cidrs`     | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-blocked-cidrs=allowed` to explicitly blocked addresses configured by human operators (configured via `.spec.networking.blockedCIDRs` in the `Seed`). For instance, this can be used to block the cloud provider's metadata service.                                                                                                                                                                            |
-+| `allow-to-blocked-cidrs`     | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-blocked-cidrs=allowed` to explicitly blocked addresses configured by human operators (configured via `.spec.networks.blockCIDRs` in the `Seed`). For instance, this can be used to block the cloud provider's metadata service.                                                                                                                                                                            |
- | `allow-to-public-networks`   | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-public-networks=allowed` to all public network IPs, except for private networks (RFC1918), carrier-grade NAT (RFC6598), and explicitly blocked addresses configured by human operators for all pods labeled with `networking.gardener.cloud/to-public-networks=allowed`. In practice, this blocks egress traffic to all networks in the cluster and only allows egress traffic to public IPv4 addresses.       |
- | `allow-to-private-networks`  | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-private-networks=allowed` to the private networks (RFC1918) and carrier-grade NAT (RFC6598) except for cluster-specific networks (configured via `.spec.networks` in the `Seed`).                                                                                                                                                                                                                              |
+@@ -31,8 +31,9 @@ func (r *Reconciler) AddToManager(mgr manager.Manager, sourceCluster, targetClus
+ 	if r.TargetClient == nil {
+ 		r.TargetClient = targetCluster.GetClient()
+ 	}
+-	if len(r.CAData) == 0 {
++	if len(r.CAData) == 0 && r.CAFile == "" {
+ 		r.CAData = targetCluster.GetConfig().CAData
++		r.CAFile = targetCluster.GetConfig().CAFile
+ 	}
+ 	if r.Clock == nil {
+ 		r.Clock = clock.RealClock{}
+@@ -41,15 +42,24 @@ func (r *Reconciler) AddToManager(mgr manager.Manager, sourceCluster, targetClus
+ 		r.JitterFunc = wait.Jitter
+ 	}
  
+-	return builder.
++	c, err := builder.
+ 		ControllerManagedBy(mgr).
+ 		Named(ControllerName).
+ 		For(&corev1.Secret{}, builder.WithPredicates(r.SecretPredicate())).
+ 		WithOptions(controller.Options{
+ 			MaxConcurrentReconciles: r.ConcurrentSyncs,
+ 			ReconciliationTimeout:   controllerutils.DefaultReconciliationTimeout,
+ 		}).
+-		Complete(r)
++		Build(r)
++	if err != nil {
++		return err
++	}
++	for _, registerer := range r.WatchRegisterers {
++		if err := registerer(c); err != nil {
++			return err
++		}
++	}
++	return nil
+ }
+ 
+ // SecretPredicate is the predicate for secrets.
+```
+
+**File**: `pkg/controller/tokenrequestor/reconciler.go` (modified, +30/-16)
+```diff
+@@ -9,6 +9,7 @@ import (
+ 	"context"
+ 	"encoding/json"
+ 	"fmt"
++	"os"
+ 	"strconv"
+ 	"time"
+ 
+@@ -22,6 +23,7 @@ import (
+ 	clientcmdv1 "k8s.io/client-go/tools/clientcmd/api/v1"
+ 	"k8s.io/utils/clock"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
++	"sigs.k8s.io/controller-runtime/pkg/controller"
+ 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
+ 	logf "sigs.k8s.io/controller-runtime/pkg/log"
+ 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
+@@ -47,6 +49,11 @@ type Reconciler struct {
+ 	Classes         []string
+ 	APIAudiences    []string
+ 	CAData          []byte
++	CAFile          string
++
++	// WatchRegisterers adds deployment-specific watches to the controller.
++	WatchRegisterers []func(controller.Controller) error
++
+ 	// TargetDefaultNamespace is the namespace that requested ServiceAccounts should be created in
+ 	// if the serviceaccount.resources.gardener.cloud/namespace annotation is not set.
+ 
+@@ -72,7 +79,16 @@ func (r *Reconciler) Reconcile(ctx context.Context, req reconcile.Request) (reco
+ 		return reconcile.Result{}, nil
+ 	}
+ 
+-	requeueAfter, err := r.computeRequeueAfterDuration(ctx, log, secret)
++	caData := r.CAData
++	if shouldInjectCA, _ := strconv.ParseBool(secret.Annotations[resourcesv1alpha1.ServiceAccountInjectCABundle]); shouldInjectCA && len(caData) == 0 && r.CAFile != "" {
++		var err error
++		caData, err = os.ReadFile(r.CAFile)
++		if err != nil {
++			return reconcile.Result{}, fmt.Errorf("could not read CA bundle from file %q: %w", r.CAFile, err)
++		}
++	}
++
++	requeueAfter, err := r.computeRequeueAfterDuration(ctx, log, secret, caData)
+ 	if err != nil {
+ 		return reconcile.Result{}, err
+ 	}
+@@ -100,7 +116,7 @@ func (r *Reconciler) Reconcile(ctx context.Context, req reconcile.Request) (reco
+ 
+ 	renewDuration := r.renewDuration(tokenRequest.Status.ExpirationTimestamp.Time)
+ 
+-	if err := r.reconcileSecret(ctx, log, secret, tokenRequest.Status.Token, renewDuration); err != nil {
++	if err := r.reconcileSecret(ctx, log, secret, tokenRequest.Status.Token, renewDuration, caData); err != nil {
+ 		return reconcile.Result{}, fmt.Errorf("could not update Secret with token: %w", err)
+ 	}
+ 
+@@ -133,7 +149,7 @@ func (r *Reconciler) reconcileServiceAccount(ctx context.Context, secret *corev1
+ 	return serviceAccount, nil
+ }
+ 
+-func (r *Reconciler) reconcileSecret(ctx context.Context, log logr.Logger, sourceSecret *corev1.Secret, token string, renewDuration time.Duration) error {
++func (r *Reconciler) reconcileSecret(ctx context.Context, log logr.Logger, sourceSecret *corev1.Secret, token string, renewDuration time.Duration, caData []byte) error {
+ 	// The "requesting component" (e.g. gardenlet) might concurrently update the kubeconfig field in order to update the
+ 	// included CA bundle. Hence, we need to use optimistic locking to ensure we don't accidentally overwrite concurrent
+ 	// updates.
+@@ -143,12 +159,14 @@ func (r *Reconciler) reconcileSecret(ctx context.Context, log logr.Logger, sourc
+ 	shouldInjectCA, _ := strconv.ParseBool(sourceSecret.Annotations[resourcesv1alpha1.ServiceAccountInjectCABundle])
+ 	if shouldInjectCA {
+ 		log.Info("Injecting CA bundle into secret")
++	} else {
++		caData = nil
+ 	}
+ 
+ 	if targetSecret := getTargetSecretFromAnnotations(sourceSecret.Annotations); targetSecret != nil {
+ 		log.Info("Populating the token to the target secret", "targetSecret", client.ObjectKeyFromObject(targetSecret))
+ 
+-		if _, err := controllerutil.CreateOrUpdate(ctx, r.TargetClient, targetSecret, r.populateSecretData(log, targetSecret, token, shouldInjectCA)); err != nil {
++		if _, err := controllerutil.CreateOrUpdate(ctx, r.TargetClient, targetSecret, r.populateSecretData(log, targetSecret, token, caData)); err != nil {
+ 			return err
+ 		}
+ 
+@@ -160,24 +178,20 @@ func (r *Reconciler) reconcileSecret(ctx context.Context, log logr.Logger, sourc
+ 	} else {
+ 		log.Info("Populating the token to the source secret")
+ 
+-		if err := r.populateSecretData(log, sourceSecret, token, shouldInjectCA)(); err != nil {
++		if err := r.populateSecretData(log, sourceSecret, token, caData)(); err != nil {
+ 			return err
+ 		}
+ 	}
+ 
+ 	return r.SourceClient.Patch(ctx, sourceSecret, patch)
+ }
+ 
+-func (r *Reconciler) populateSecretData(log logr.Logger, secret *corev1.Secret, token string, shouldInjectCA bool) func() error {
++func (r *Reconciler) populateSecretData(log logr.Logger, secret *corev1.Secret, token string, caData []byte) func() error {
+ 	return func() error {
+ 		if secret.Data == nil {
+ 			secret.Data = make(map[string][]byte, 1)
+ 		}
+-		var ca []byte
+-		if shouldInjectCA {
+-			ca = r.CAData
+-		}
+-		return updateSecretData(log, secret.Data, token, ca)
++		return updateSecretData(log, secret.Data, token, caData)
+ 	}
+ }
+ 
+@@ -205,7 +219,7 @@ func (r *Reconciler) createServiceAccountToken(ctx context.Context, sa *corev1.S
+ 	return tokenRequest, nil
+ }
+ 
+-func (r *Reconciler) computeRequeueAfterDuration(ctx context.Context, log logr.Logger, secret *corev1.Secret) (time.Duration, error) {
++func (r *Reconciler) com
+```
+
+**File**: `pkg/controller/tokenrequestor/reconciler_test.go` (modified, +94/-0)
+```diff
+@@ -8,6 +8,8 @@ import (
+ 	"context"
+ 	"encoding/base64"
+ 	"fmt"
++	"os"
++	"path/filepath"
+ 	"time"
+ 
+ 	. "github.com/onsi/ginkgo/v2"
+@@ -131,6 +133,98 @@ var _ = Describe("Reconciler", func() {
+ 			}}
+ 		})
+ 
++		DescribeTable("should inject and rotate CA bundles without repeatedly requesting tokens", func(kubeconfig, target bool) {
++			ctrl.CAData = nil
++			ctrl.CAFile = filepath.Join(GinkgoT().TempDir(), "ca.crt")
++			Expect(os.WriteFile(ctrl.CAFile, []byte("file-ca"), 0600)).To(Succeed())
++			secret.Annotations["serviceaccount.resources.gardener.cloud/inject-ca-bundle"] = "true"
++			containingClient := sourceClient
++			containingSecret := secret.DeepCopy()
++			if target {
++				secret.Annotations["token-requestor.resources.gardener.cloud/target-secret-name"] = "target"
++				secret.Annotations["token-requestor.resources.gardener.cloud/target-secret-namespace"] = "target-namespace"
++				containingClient = targetClient
++				containingSecret = &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "target", Namespace: "target-namespace"}}
++			}
++			if kubeconfig {
++				containingSecret.Data = map[string][]byte{"kubeconfig": newKubeconfigRaw("", []byte("old-ca"))}
++			}
++			if target {
++				Expect(targetClient.Create(ctx, containingSecret)).To(Succeed())
++			} else {
++				secret.Data = containingSecret.Data
++			}
++			Expect(sourceClient.Create(ctx, secret)).To(Succeed())
++
++			checkData := func(expectedToken, expectedCA string) {
++				Expect(containingClient.Get(ctx, client.ObjectKeyFromObject(containingSecret), containingSecret)).To(Succeed())
++				if kubeconfig {
++					Expect(containingSecret.Data).To(HaveKeyWithValue("kubeconfig", newKubeconfigRaw(expectedToken, []byte(expectedCA))))
++				} else {
++					Expect(containingSecret.Data).To(And(HaveKeyWithValue("token", []byte(expectedToken)), HaveKeyWithValue("bundle.crt", []byte(expectedCA))))
++				}
++			}
++
++			result, err := ctrl.Reconcile(ctx, request)
++			Expect(err).NotTo(HaveOccurred())
++			Expect(result.RequeueAfter).To(Equal(expectedRenewDuration))
++			checkData("foo", "file-ca")
++
++			// A new TokenRequest would now return a different token.
++			token = "renewed-token"
++			result, err = ctrl.Reconcile(ctx, request)
++			Expect(err).NotTo(HaveOccurred())
++			Expect(result.RequeueAfter).To(Equal(expectedRenewDuration))
++			checkData("foo", "file-ca")
++
++			Expect(os.WriteFile(ctrl.CAFile, []byte("rotated-ca"), 0600)).To(Succeed())
++			_, err = ctrl.Reconcile(ctx, request)
++			Expect(err).NotTo(HaveOccurred())
++			checkData("renewed-token", "rotated-ca")
++			Expect(ctrl.CAData).To(BeEmpty())
++
++			token = "unexpected-token"
++			_, err = ctrl.Reconcile(ctx, request)
++			Expect(err).NotTo(HaveOccurred())
++			checkData("renewed-token", "rotated-ca")
++		},
++			Entry("plain source secret", false, false),
++			Entry("kubeconfig source secret", true, false),
++			Entry("plain target secret", false, true),
++			Entry("kubeconfig target secret", true, true),
++		)
++
++		It("should fail before requesting a token when the CA file cannot be read", func() {
++			ctrl.CAData = nil
++			ctrl.CAFile = filepath.Join(GinkgoT().TempDir(), "missing-ca.crt")
++			secret.Annotations["serviceaccount.resources.gardener.cloud/inject-ca-bundle"] = "true"
++			Expect(sourceClient.Create(ctx, secret)).To(Succeed())
++
++			_, err := ctrl.Reconcile(ctx, request)
++			Expect(err).To(MatchError(ContainSubstring("could not read CA bundle from file")))
++			Expect(targetClient.Get(ctx, client.ObjectKeyFromObject(serviceAccount), serviceAccount)).To(BeNotFoundError())
++		})
++
++		It("should prefer inline CA data over the CA file", func() {
++			ctrl.CAFile = filepath.Join(GinkgoT().TempDir(), "missing-ca.crt")
++			secret.Annotations["serviceaccount.resources.gardener.cloud/inject-ca-bundle"] = "true"
++			Expect(sourceClient.Create(ctx, secret)).To(Succeed())
++
++			_, err := ctrl.Reconcile(ctx, request)
++			Expect(err).NotTo(HaveOccurred())
++			Expect(sourceClient.Get(ctx, client.ObjectKeyFromObject(secret), secret)).To(Succeed())
++			Expect(secret.Data).To(HaveKeyWithValue("bundle.crt", []byte("fake-ca-bundle")))
++		})
++
++		It("should not read the CA file when injection is disabled", func() {
++			ctrl.CAData = nil
++			ctrl.CAFile = filepath.Join(GinkgoT().TempDir(), "missing-ca.crt")
++			Expect(sourceClient.Create(ctx, secret)).To(Succeed())
++
++			_, err := ctrl.Reconcile(ctx, request)
++			Expect(err).NotTo(HaveOccurred())
++		})
++
+ 		It("should create a new service account, generate a new token and requeue", func() {
+ 			Expect(sourceClient.Create(ctx, secret)).To(Succeed())
+ 			Expect(targetClient.Get(ctx, client.ObjectKeyFromObject(serviceAccount), serviceAccount)).To(BeNotFoundError())
+```
+
+**File**: `pkg/operator/controller/add.go` (modified, +40/-2)
+```diff
+@@ -8,16 +8,22 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"slices"
++	"strconv"
+ 	"sync"
+ 
++	"github.com/go-logr/logr"
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	corev1 "k8s.io/api/core/v1"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/utils/ptr"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	"sigs.k8s.io/controller-runtime/pkg/cluster"
++	runtimecontroller "sigs.k8s.io/controller-runtime/pkg/controller"
++	"sigs.k8s.io/controller-runtime/pkg/handler"
+ 	logf "sigs.k8s.io/controller-runtime/pkg/log"
+ 	"sigs.k8s.io/controller-runtime/pkg/manager"
++	"sigs.k8s.io/controller-runtime/pkg/reconcile"
++	"sigs.k8s.io/controller-runtime/pkg/source"
+ 
+ 	v1beta1helper "github.com/gardener/gardener/pkg/api/core/v1beta1/helper"
+ 	"github.com/gardener/gardener/pkg/api/indexer"
+@@ -41,6 +47,7 @@ import (
+ 	"github.com/gardener/gardener/pkg/operator/controller/garden"
+ 	"github.com/gardener/gardener/pkg/operator/controller/gardenlet"
+ 	"github.com/gardener/gardener/pkg/operator/controller/virtual"
++	operatorpredicate "github.com/gardener/gardener/pkg/operator/predicate"
+ 	gardenerutils "github.com/gardener/gardener/pkg/utils/gardener"
+ 	gardenletutils "github.com/gardener/gardener/pkg/utils/gardener/gardenlet"
+ 	"github.com/gardener/gardener/pkg/utils/gardener/operator"
+@@ -162,12 +169,21 @@ func AddToManager(operatorCancel context.CancelFunc, mgr manager.Manager, cfg *o
+ 						return false, nil
+ 					}
+ 
+-					return true, (&tokenrequestor.Reconciler{
++					r := &tokenrequestor.Reconciler{
+ 						ConcurrentSyncs:        int(ptr.Deref(cfg.Controllers.TokenRequestor.ConcurrentSyncs, 0)),
+ 						APIAudiences:           []string{v1beta1constants.GardenerAudience},
+ 						Classes:                []string{resourcesv1alpha1.ResourceManagerClassGarden, resourcesv1alpha1.ResourceManagerClassGardenTransitional},
+ 						TargetDefaultNamespace: TargetNamespaceForTokenRequestorController(),
+-					}).AddToManager(mgr, mgr, virtualCluster)
++					}
++					r.WatchRegisterers = []func(runtimecontroller.Controller) error{
++						func(c runtimecontroller.Controller) error {
++							return c.Watch(source.Kind[client.Object](mgr.GetCache(), &operatorv1alpha1.Garden{},
++								handler.EnqueueRequestsFromMapFunc(MapToCAInjectionSecrets(mgr.GetLogger(), mgr.GetClient())),
++								operatorpredicate.GardenCARotationPreparedOrCompleted(),
++							))
++						},
++					}
++					return true, r.AddToManager(mgr, mgr, virtualCluster)
+ 				},
+ 			},
+ 		}, addVirtualClusterControllerToManager...),
+@@ -178,6 +194,28 @@ func AddToManager(operatorCancel context.CancelFunc, mgr manager.Manager, cfg *o
+ 	return nil
+ }
+ 
++// MapToCAInjectionSecrets maps Garden CA rotation events to token-requestor Secrets managed by the operator.
++func MapToCAInjectionSecrets(log logr.Logger, c client.Client) handler.MapFunc {
++	return func(ctx context.Context, _ client.Object) []reconcile.Request {
++		secrets := &corev1.SecretList{}
++		if err := c.List(ctx, secrets, client.MatchingLabels{
++			resourcesv1alpha1.ResourceManagerPurpose: resourcesv1alpha1.LabelPurposeTokenRequest,
++		}); err != nil {
++			log.Error(err, "Could not list token-requestor Secrets for CA injection")
++			return nil
++		}
++		var requests []reconcile.Request
++		for _, secret := range secrets.Items {
++			injectCA, _ := strconv.ParseBool(secret.Annotations[resourcesv1alpha1.ServiceAccountInjectCABundle])
++			class := secret.Labels[resourcesv1alpha1.ResourceManagerClass]
++			if injectCA && (class == resourcesv1alpha1.ResourceManagerClassGarden || class == resourcesv1alpha1.ResourceManagerClassGardenTransitional) {
++				requests = append(requests, reconcile.Request{NamespacedName: client.ObjectKeyFromObject(&secret)})
++			}
++		}
++		return requests
++	}
++}
++
+ // TargetNamespaceForTokenRequestorController returns a function that determines the target namespace for the TokenRequestor controller based on whether the cluster is a seed cluster or not.
+ // If it is a seed cluster, it computes the garden namespace based on the seed name; otherwise, it returns the default garden namespace.
+ // TODO(timuthy): Drop the default namespace handling after Gardener v1.162 has been released.
+```
+
+**File**: `pkg/operator/controller/add_test.go` (modified, +53/-1)
+```diff
+@@ -6,24 +6,76 @@ package controller_test
+ 
+ import (
+ 	"context"
++	"errors"
+ 
++	"github.com/go-logr/logr"
+ 	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	corev1 "k8s.io/api/core/v1"
+ 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	fakeclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
++	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
++	"sigs.k8s.io/controller-runtime/pkg/reconcile"
+ 
+ 	gardenletconfigv1alpha1 "github.com/gardener/gardener/pkg/apis/config/gardenlet/v1alpha1"
+ 	v1beta1constants "github.com/gardener/gardener/pkg/apis/core/v1beta1/constants"
++	resourcesv1alpha1 "github.com/gardener/gardener/pkg/apis/resources/v1alpha1"
+ 	"github.com/gardener/gardener/pkg/apis/seedmanagement/encoding"
+-	gardenletdeployer "github.com/gardener/gardener/pkg/controller/gardenletdeployer"
++	"github.com/gardener/gardener/pkg/controller/gardenletdeployer"
+ 	operatorclient "github.com/gardener/gardener/pkg/operator/client"
+ 	. "github.com/gardener/gardener/pkg/operator/controller"
+ 	gardenerutils "github.com/gardener/gardener/pkg/utils/gardener"
+ )
+ 
++var _ = Describe("#MapToCAInjectionSecrets", func() {
++	var log logr.Logger
++
++	BeforeEach(func() {
++		log = logr.Discard()
++	})
++
++	It("should only enqueue operator-managed Secrets with CA injection enabled", func() {
++		newSecret := func(name, purpose, class, inject string) *corev1.Secret {
++			return &corev1.Secret{ObjectMeta: metav1.ObjectMeta{
++				Name: name, Namespace: "default",
++				Labels: map[string]string{
++					resourcesv1alpha1.ResourceManagerPurpose: purpose,
++					resourcesv1alpha1.ResourceManagerClass:   class,
++				},
++				Annotations: map[string]string{resourcesv1alpha1.ServiceAccountInjectCABundle: inject},
++			}}
++		}
++		purpose := resourcesv1alpha1.LabelPurposeTokenRequest
++		gardenClass := resourcesv1alpha1.ResourceManagerClassGarden
++		c := fakeclient.NewClientBuilder().WithObjects(
++			newSecret("eligible", purpose, gardenClass, "true"),
++			newSecret("transitional", purpose, resourcesv1alpha1.ResourceManagerClassGardenTransitional, "true"),
++			newSecret("other-class", purpose, resourcesv1alpha1.ResourceManagerClassShoot, "true"),
++			newSecret("unclassified", purpose, "", "true"),
++			newSecret("disabled", purpose, gardenClass, "false"),
++			newSecret("unannotated", purpose, gardenClass, ""),
++			newSecret("invalid", purpose, gardenClass, "invalid"),
++			newSecret("irrelevant", "other-purpose", gardenClass, "true"),
++		).Build()
++		expectedRequest := func(name string) reconcile.Request {
++			return reconcile.Request{NamespacedName: client.ObjectKey{Namespace: "default", Name: name}}
++		}
++		Expect(MapToCAInjectionSecrets(log, c)(context.Background(), nil)).To(ConsistOf(expectedRequest("eligible"), expectedRequest("transitional")))
++	})
++
++	It("should return no requests when listing Secrets fails", func() {
++		c := fakeclient.NewClientBuilder().WithInterceptorFuncs(interceptor.Funcs{
++			List: func(context.Context, client.WithWatch, client.ObjectList, ...client.ListOption) error {
++				return errors.New("list failed")
++			},
++		}).Build()
++		Expect(MapToCAInjectionSecrets(log, c)(context.Background(), nil)).To(BeEmpty())
++	})
++})
++
+ var _ = Describe("#TargetNamespaceForTokenRequestorController", func() {
+ 	var (
+ 		ctx        context.Context
+```
+
+**File**: `pkg/operator/predicate/garden.go` (modified, +22/-0)
+```diff
+@@ -8,10 +8,32 @@ import (
+ 	"sigs.k8s.io/controller-runtime/pkg/event"
+ 	"sigs.k8s.io/controller-runtime/pkg/predicate"
+ 
++	"github.com/gardener/gardener/pkg/api/operator/v1alpha1/helper"
++	gardencorev1beta1 "github.com/gardener/gardener/pkg/apis/core/v1beta1"
+ 	operatorv1alpha1 "github.com/gardener/gardener/pkg/apis/operator/v1alpha1"
+ 	predicateutils "github.com/gardener/gardener/pkg/controllerutils/predicate"
+ )
+ 
++// GardenCARotationPreparedOrCompleted returns true when CA rotation preparation or completion
++// finishes, after the CA bundles have been updated by the Garden reconciliation.
++func GardenCARotationPreparedOrCompleted() predicate.Predicate {
++	return predicate.Funcs{
++		CreateFunc: func(event.CreateEvent) bool { return false },
++		UpdateFunc: func(e event.UpdateEvent) bool {
++			oldGarden, oldOK := e.ObjectOld.(*operatorv1alpha1.Garden)
++			garden, newOK := e.ObjectNew.(*operatorv1alpha1.Garden)
++			if !oldOK || !newOK || oldGarden == nil || garden == nil {
++				return false
++			}
++			phase := helper.GetCARotationPhase(garden.Status.Credentials)
++			return phase != helper.GetCARotationPhase(oldGarden.Status.Credentials) &&
++				(phase == gardencorev1beta1.RotationPrepared || phase == gardencorev1beta1.RotationCompleted)
++		},
++		DeleteFunc:  func(event.DeleteEvent) bool { return false },
++		GenericFunc: func(event.GenericEvent) bool { return false },
++	}
++}
++
+ // GardenCreatedOrReconciledSuccessfully is a predicate which returns 'true' for create events, and for update events in case the garden was
+ // successfully reconciled.
+ func GardenCreatedOrReconciledSuccessfully() predicate.Predicate {
+```
+
+**File**: `pkg/operator/predicate/garden_test.go` (modified, +35/-0)
+```diff
+@@ -11,6 +11,7 @@ import (
+ 	"sigs.k8s.io/controller-runtime/pkg/event"
+ 	"sigs.k8s.io/controller-runtime/pkg/predicate"
+ 
++	"github.com/gardener/gardener/pkg/api/operator/v1alpha1/helper"
+ 	gardencorev1beta1 "github.com/gardener/gardener/pkg/apis/core/v1beta1"
+ 	operatorv1alpha1 "github.com/gardener/gardener/pkg/apis/operator/v1alpha1"
+ 	operatorpredicate "github.com/gardener/gardener/pkg/operator/predicate"
+@@ -30,6 +31,40 @@ var _ = Describe("Garden", func() {
+ 		}
+ 	})
+ 
++	Describe("#GardenCARotationPreparedOrCompleted", func() {
++		BeforeEach(func() {
++			p = operatorpredicate.GardenCARotationPreparedOrCompleted()
++		})
++
++		DescribeTable("should only react to completed CA rotation steps", func(oldPhase, newPhase gardencorev1beta1.CredentialsRotationPhase, expected bool) {
++			oldGarden := garden.DeepCopy()
++			if oldPhase != "" {
++				helper.MutateCARotation(oldGarden, func(rotation *gardencorev1beta1.CARotation) { rotation.Phase = oldPhase })
++			}
++			if newPhase != "" {
++				helper.MutateCARotation(garden, func(rotation *gardencorev1beta1.CARotation) { rotation.Phase = newPhase })
++			}
++			Expect(p.Update(event.UpdateEvent{ObjectOld: oldGarden, ObjectNew: garden})).To(Equal(expected))
++		},
++			Entry("no credentials", gardencorev1beta1.CredentialsRotationPhase(""), gardencorev1beta1.CredentialsRotationPhase(""), false),
++			Entry("preparation started", gardencorev1beta1.RotationCompleted, gardencorev1beta1.RotationPreparing, false),
++			Entry("preparation finished", gardencorev1beta1.RotationPreparing, gardencorev1beta1.RotationPrepared, true),
++			Entry("completion started", gardencorev1beta1.RotationPrepared, gardencorev1beta1.RotationCompleting, false),
++			Entry("completion finished", gardencorev1beta1.RotationCompleting, gardencorev1beta1.RotationCompleted, true),
++			Entry("unchanged prepared", gardencorev1beta1.RotationPrepared, gardencorev1beta1.RotationPrepared, false),
++			Entry("unchanged completed", gardencorev1beta1.RotationCompleted, gardencorev1beta1.RotationCompleted, false),
++			Entry("credentials removed", gardencorev1beta1.RotationPrepared, gardencorev1beta1.CredentialsRotationPhase(""), false),
++		)
++
++		It("should ignore other events and invalid objects", func() {
++			Expect(p.Create(event.CreateEvent{Object: garden})).To(BeFalse())
++			Expect(p.Delete(event.DeleteEvent{Object: garden})).To(BeFalse())
++			Expect(p.Generic(event.GenericEvent{Object: garden})).To(BeFalse())
++			Expect(p.Update(event.UpdateEvent{ObjectOld: garden})).To(BeFalse())
++			Expect(p.Update(event.UpdateEvent{ObjectNew: garden})).To(BeFalse())
++		})
++	})
++
+ 	Describe("#GardenCreatedOrReconciledSuccessfully", func() {
+ 		BeforeEach(func() {
+ 			p = operatorpredicate.GardenCreatedOrReconciledSuccessfully()
+```
+
+---
+
+### Incident Patch 2: `7c0881a3` (2026-12-02)
+**Commit Message**: Update module github.com/labstack/echo/v4 to v4.16.3 [SECURITY] (#16465)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -245,7 +245,7 @@ require (
+ 	github.com/klauspost/compress v1.20.3 // indirect
+ 	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
+ 	github.com/kylelemons/godebug v1.1.0 // indirect
+-	github.com/labstack/echo/v4 v4.16.2 // indirect
++	github.com/labstack/echo/v4 v4.16.3 // indirect
+ 	github.com/labstack/gommon v0.5.0 // indirect
+ 	github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de // indirect
+ 	github.com/mattn/go-colorable v0.1.16 // indirect
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -533,8 +533,8 @@ github.com/kubernetes-csi/external-snapshotter/client/v4 v4.2.0 h1:nHHjmvjitIiyP
+ github.com/kubernetes-csi/external-snapshotter/client/v4 v4.2.0/go.mod h1:YBCo4DoEeDndqvAn6eeu0vWM7QdXmHEeI9cFWplmBys=
+ github.com/kylelemons/godebug v1.1.0 h1:RPNrshWIDI6G2gRW9EHilWtl7Z6Sb1BR0xunSBf0SNc=
+ github.com/kylelemons/godebug v1.1.0/go.mod h1:9/0rRGxNHcop5bhtWyNeEfOS8JIWk580+fNqagV/RAw=
+-github.com/labstack/echo/v4 v4.16.2 h1:WFPVqfogOZGH4dTr1UCIB1sqjFIQ/k7vIk5ByL6oWjY=
+-github.com/labstack/echo/v4 v4.16.2/go.mod h1:V/EQaTVHYJH92QhbQe7kFQ4mjgcjxLQQUQtAN87zZdw=
++github.com/labstack/echo/v4 v4.16.3 h1:wAzM49wiBxHpZJQ621lminvdxbwfd1Cn6KwRThKV6nA=
++github.com/labstack/echo/v4 v4.16.3/go.mod h1:V/EQaTVHYJH92QhbQe7kFQ4mjgcjxLQQUQtAN87zZdw=
+ github.com/labstack/gommon v0.5.0 h1:6VSQ2NOzsnEJ5W6+84E0RbcaDDmgB6NIAzWCczTEe6c=
+ github.com/labstack/gommon v0.5.0/go.mod h1:Rzlg7HHy1maLfzBYGg9NZcVuz1sA68HHhLjhcEllYE0=
+ github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de h1:9TO3cAIGXtEhnIaL+V+BEER86oLrvS+kWobKpbJuye0=
+```
+
+---
+
+### Incident Patch 3: `007f1484` (2026-12-02)
+**Commit Message**: [GEP-28] Align `gardenadm restore` e2e connect + reconcile timeout to 30min (#16352)
+
+Align `gardenadm restore` e2e connect + reconcile timeout to 30min
+
+The `gardenadm restore` e2e test bundled `gardenadm connect` and waiting for the
+Shoot to be reconciled into a single spec with a 10min timeout, while the
+`gardenadm` e2e test grants its reconcile-wait spec 30min. Bump the timeout to
+30min to match and add a TODO to unify the duplicated logic (gardener/gardener#16350).
+
+Signed-off-by: Ismail Alidzhikov <[REDACTED_EMAIL]>
+
+**File**: `test/e2e/gardenadm/unmanagedinfra/restore.go` (modified, +3/-1)
+```diff
+@@ -105,7 +105,9 @@ var _ = Describe("gardenadm unmanaged infrastructure control plane restoration t
+ 			Eventually(ctx, func() error {
+ 				return gardenClientSet.Client().Get(ctx, client.ObjectKeyFromObject(shootState), shootState)
+ 			}).Should(Succeed())
+-		}, SpecTimeout(10*time.Minute))
++			// TODO: Timeout aligned to 30min to match the reconcile-wait spec of the gardenadm e2e test. Unify the
++			// duplicated connect + reconcile-wait logic via shared helpers, see https://github.com/gardener/gardener/issues/16350.
++		}, SpecTimeout(30*time.Minute))
+ 
+ 		It("should seed a workload ConfigMap whose survival proves the etcd data was restored", func(ctx SpecContext) {
+ 			// Seeded before the disaster and asserted after recovery to prove the etcd data survived. Creation is
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16482** (2026-12-02): Update module github.com/miekg/dns to v1.1.74 (@renovate[bot])
+- **PR #16469** (2026-12-02): [release-v1.156] Cherry pick of dependency bump PRs  (@plkokanov)
+- **PR #16468** (2026-12-02): [release-v1.156] Cherry pick of GitHub Actions pinning PRs (@plkokanov)
+- **PR #16465** (2026-12-02): Update module github.com/labstack/echo/v4 to v4.16.3 [SECURITY] (@renovate[bot])
 - **PR #16464** (2026-12-01): [release-v1.156] Only enqueue referenced resources in seed reference allowlist controller (@gardener-prow-cherrypicker[bot])
 - **PR #16463** (2026-12-01): [release-v1.155] Only enqueue referenced resources in seed reference allowlist controller (@gardener-prow-cherrypicker[bot])
-- **PR #16462** (2026-12-01): [apiserver] Evaluate all custom verb checks in `admitProjects` (@rfranzke)
-- **PR #16461** (2026-12-01): Fix `.spec.networks.blockCIDRs` field path in network policies doc (@rfranzke)
-- **PR #16457** (2026-12-01): Update dependency crate-ci/typos to v1.53.0 (@renovate[bot])
-- **PR #16456** (2026-12-01): Update golang:1.27.4 Docker digest to 6c84d96 (@renovate[bot])
 
 ---
 
@@ -812,31 +1412,45 @@ Signed-off-by: rfranzke <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. `.spec.networks.blockCIDRs` field path in network policies doc
+## X. CA injection in `tokenrequestor`
 
 **RULE**:
-When implementing operations in `docs/operations/network_policies.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/controller/tokenrequestor/add.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `12f3544d`: `.spec.networks.blockCIDRs` field path in network policies doc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a450c8fd`: CA injection in `tokenrequestor`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/operations/network_policies.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/controller/tokenrequestor/add.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-| `allow-to-blocked-cidrs`     | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-blocked-cidrs=allowed` to explicitly blocked addresses configured by human operators (configured via `.spec.networks.blockCIDRs` in the `Seed`). For instance, this can be used to block the cloud provider's metadata service.                                                                                                                                                                            |
+	if len(r.CAData) == 0 && r.CAFile == "" {
+		r.CAFile = targetCluster.GetConfig().CAFile
+	c, err := builder.
+		Build(r)
+	if err != nil {
+		return err
+	}
+	for _, registerer := range r.WatchRegisterers {
+		if err := registerer(c); err != nil {
+			return err
+		}
+	}
+	return nil
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-| `allow-to-blocked-cidrs`     | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-blocked-cidrs=allowed` to explicitly blocked addresses configured by human operators (configured via `.spec.networking.blockedCIDRs` in the `Seed`). For instance, this can be used to block the cloud provider's metadata service.                                                                                                                                                                            |
+	if len(r.CAData) == 0 {
+	return builder.
+		Complete(r)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `12f3544d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a450c8fd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

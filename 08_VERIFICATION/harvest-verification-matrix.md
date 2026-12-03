@@ -15512,3 +15512,5 @@
 | `CYCLE-20261203-Y519` | `2026-12-03T01:38:05.181Z` | `webrecorder/pywb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11879` | Yes (`c8f8bd57...`) |
 | `CYCLE-20261203-Y62I` | `2026-12-03T01:38:06.522Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11880` | Yes (`ef3605bf...`) |
 | `CYCLE-20261203-Y7Q6` | `2026-12-03T01:38:08.670Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11881` | Yes (`f9f41ebc...`) |
+| `CYCLE-20261203-AMFK` | `2026-12-03T01:47:47.600Z` | `webrecorder/browsertrix-crawler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11882` | Yes (`9eb8ef9f...`) |
+| `CYCLE-20261203-AQQI` | `2026-12-03T01:47:53.178Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11883` | Yes (`adb13f0e...`) |

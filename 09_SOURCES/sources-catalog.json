@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "96ce6d51",
+    "sourceVersion": "3140b43f",
     "license": "Apache-2.0",
-    "contentHash": "81925226e3bcda845caea584fd2d5f6b593a62070dbe1d154b6ca2a85f63b0dd",
-    "lastHarvestedAt": "2026-12-02T06:15:10.476Z",
+    "contentHash": "adb13f0eb562091d51e49a320f248116af94dd72ac87824f5a471c3c499061b6",
+    "lastHarvestedAt": "2026-12-03T01:47:53.183Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -9253,10 +9253,10 @@
     "repository": "webrecorder/browsertrix-crawler",
     "platform": "github",
     "sourceUrl": "https://github.com/webrecorder/browsertrix-crawler",
-    "sourceVersion": "3c51cd79",
+    "sourceVersion": "819c7c56",
     "license": "AGPL-3.0",
-    "contentHash": "e85aa2c4ca8a2fca3c17798869ca087693203544b622567c5f5b9bbdb46b7ccd",
-    "lastHarvestedAt": "2026-11-28T00:28:22.255Z",
+    "contentHash": "9eb8ef9f3bcb9c14fb1eb8522a39a2bebc1600d80a0fcaf19a21e211e71122c5",
+    "lastHarvestedAt": "2026-12-03T01:47:47.605Z",
     "learningId": "learn-github-webrecorder-browsertrix-crawler"
   },
   "pointfreeco-isowords": {

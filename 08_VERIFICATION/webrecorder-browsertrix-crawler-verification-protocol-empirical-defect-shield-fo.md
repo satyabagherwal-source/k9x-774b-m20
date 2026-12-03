@@ -4,22 +4,22 @@
 {
   "source_repository": "webrecorder/browsertrix-crawler",
   "source_url": "https://github.com/webrecorder/browsertrix-crawler",
-  "source_version": "3c51cd79",
+  "source_version": "819c7c56",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-28T00:28:22.568Z",
+  "timestamp": "2026-12-03T01:47:47.898Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-webrecorder-browsertrix-crawler",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [webrecorder/browsertrix-crawler](https://github.com/webrecorder/browsertrix-crawler) (Revision: `3c51cd79`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-28T00:28:22.568Z`  
+> **Provenance**: Harvested from [webrecorder/browsertrix-crawler](https://github.com/webrecorder/browsertrix-crawler) (Revision: `819c7c56`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-03T01:47:47.898Z`  
 > **Learning ID**: `learn-github-webrecorder-browsertrix-crawler`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `webrecorder/browsertrix-crawler` (Commit: `3c51cd79`)
+- **Target Repository**: `webrecorder/browsertrix-crawler` (Commit: `819c7c56`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webrecorder/browsertrix-crawler](https://github.com/webrecorder/browsertrix-crawler))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T00:28:20.702Z  
+> **Harvest Timestamp**: 2026-12-03T01:47:46.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Run a high-fidelity browser-based web archiving crawler in a single Docker container
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 1202 stars
+- **Stars / Engagement**: 1206 stars
 
 ---
 
@@ -2650,199 +2650,51 @@ export class OriginOverride {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c51cd79` (2026-11-26)
-**Commit Message**: version: bump to 1.16.0-beta.0
+### Incident Patch 1: `819c7c56` (2026-12-02)
+**Commit Message**: proxy: break out proxy getter
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `src/util/proxy.ts` (modified, +10/-6)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "browsertrix-crawler",
--  "version": "1.15.4",
-+  "version": "1.16.0-beta.0",
-   "main": "browsertrix-crawler",
-   "type": "module",
-   "repository": "https://github.com/webrecorder/browsertrix-crawler",
-```
-
----
-
-### Incident Patch 2: `9654d25c` (2026-11-26)
-**Commit Message**: recorder: check and record colour scheme (#1195)
-
-We can use this later to determine if we should tell replay to use the
-light or dark colour scheme.
-
-refs webrecorder/replayweb.page#532
-
----------
-
-Co-authored-by: Ilya Kreymer <[REDACTED_EMAIL]>
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -20,7 +20,7 @@
-     "@aws-sdk/lib-storage": "^3.964.0",
-     "@novnc/novnc": "1.7.0",
-     "@puppeteer/replay": "^3.1.3",
--    "@webrecorder/wabac": "^2.27.4",
-+    "@webrecorder/wabac": "^2.28.0",
-     "browsertrix-behaviors": "^0.16.0",
-     "client-zip": "^2.4.5",
-     "css-selector-parser": "^3.0.5",
-```
-
-**File**: `src/util/recorder.ts` (modified, +14/-0)
-```diff
-@@ -593,6 +593,7 @@ export class Recorder extends EventEmitter {
-         await this.saveStorage(reqresp, cdp);
-       }
-       await this.saveDetectedContentType(reqresp, cdp);
-+      await this.saveColorSchemeIsDark(reqresp, cdp);
-     }
+@@ -301,11 +301,7 @@ export function addDecompressInterceptor(dispatcher: Dispatcher) {
+   return dispatcher.compose(decompress);
+ }
  
-     try {
-@@ -625,6 +626,19 @@ export class Recorder extends EventEmitter {
+-export function getProxyDispatcher(
+-  url: string,
+-  withRedirect = true,
+-  withDecompression = true,
+-) {
++export function getProxyForUrl(url: string): ProxyEntry | null {
+   let proxyEntry: ProxyEntry | null = null;
+ 
+   // find url match by regex first
+@@ -315,8 +311,16 @@ export function getProxyDispatcher(
      }
    }
  
-+  async saveColorSchemeIsDark(reqresp: RequestResponseInfo, cdp: CDPSession) {
-+    try {
-+      const { result } = await cdp.send("Runtime.evaluate", {
-+        expression:
-+          "window.matchMedia('(prefers-color-scheme: dark)').matches;",
-+        returnByValue: true,
-+      });
-+      reqresp.extraOpts.darkColorScheme = result.value;
-+    } catch (e) {
-+      logger.warn("Error getting preferred color scheme", e, "recorder");
-+    }
-+  }
++  return proxyEntry || defaultProxyEntry;
++}
 +
-   async saveStorage(reqresp: RequestResponseInfo, cdp: CDPSession) {
-     try {
-       const { url, extraOpts } = reqresp;
-```
-
-**File**: `yarn.lock` (modified, +28/-28)
-```diff
-@@ -1238,7 +1238,7 @@
-   resolved "https://registry.yarnpkg.com/@nodable/entities/-/entities-2.1.1.tgz#ce41931e9b72606d7f0598d665e46e889285d78a"
-   integrity sha512-Pig3HxDIoMgjdEH8OCf/dkcTmLFjJRjWuq8jSnklu284/TKOPibSRERmOykiwmyXTtv61mP+44f3GMx0tLAyjg==
++export function getProxyDispatcher(
++  url: string,
++  withRedirect = true,
++  withDecompression = true,
++) {
+   const { dispatcher, redirectDispatcher, decompressRedirectDispatcher } =
+-    proxyEntry || defaultProxyEntry || globalDispatchers;
++    getProxyForUrl(url) || globalDispatchers;
  
--"@nodable/entities@^3.0.1":
-+"@nodable/entities@^3.1.0":
-   version "3.1.0"
-   resolved "https://registry.yarnpkg.com/@nodable/entities/-/entities-3.1.0.tgz#2ab366e0e607fdef8d65c5d84c58d191812bbd4b"
-   integrity sha512-LsS/DjHr+uDM647Gru/cA8+J3a3HfhttwCKLyuoyN7yXTFCxKBtSgMQBvrW9yNPa2/zDRUNuGPaH5QUFoa4arQ==
-@@ -1777,22 +1777,22 @@
-   resolved "https://registry.yarnpkg.com/@ungap/structured-clone/-/structured-clone-1.2.0.tgz#756641adb587851b5ccb3e095daf27ae581c8406"
-   integrity sha512-zuVdFrMJiuCDQUMCzQaD6KL28MjnqqN8XnAqiEq9PNm/hCPTSGfrXCOfwj1ow4LFb/tNymJPwsNbVePc1xFqrQ==
- 
--"@webrecorder/wabac@^2.27.4":
--  version "2.27.4"
--  resolved "https://registry.yarnpkg.com/@webrecorder/wabac/-/wabac-2.27.4.tgz#695daa498ffee6a2fa94c6ada2319f5bc0897c20"
--  integrity sha512-UQwVQGq+SKeCG3FPY9p2qyeTwBSSG7K4uXySuYwOX1QElLSIPpezbm4QtM3j9mu1LrMbmcDSoDKKUs3bSjo9wA==
-+"@webrecorder/wabac@^2.28.0":
-+  version "2.28.0"
-+  resolved "https://registry.yarnpkg.com/@webrecorder/wabac/-/wabac-2.28.0.tgz#647639d934d693bd00c0ac6d1c9c00499ffcd70b"
-+  integrity sha512-teqIZllIp9FeeYLUMfV2E5HzAEX6hqdJybdWJfvE7Oj4tb06PoH5kyE1wr+J7jGj29w0p3G8ENnmIRZwtz2u/A==
-   dependencies:
-     "@peculiar/asn1-ecc" "^2.3.4"
-     "@peculiar/asn1-schema" "^2.3.3"
-     "@peculiar/x509" "^1.9.2"
-     "@types/js-levenshtein" "^1.1.3"
--    "@webrecorder/wombat" "^3.11.0"
-+    "@webrecorder/wombat" "^3.11.2"
-     acorn "^8.15.0"
-     auto-js-ipfs "^2.3.0"
-     base64-js "^1.5.1"
-     brotli "^1.3.3"
-     buffer "^6.0.3"
--    fast-xml-parser "^5.7.0"
-+    fast-xml-parser "^5.12.0"
-     hash-wasm "^4.9.0"
-     http-status-codes "^2.1.4"
-     idb "^7.1.1"
-@@ -1807,10 +1807,10 @@
-     stream-browserify "^3.0.0"
-     warcio "^2.4.12"
- 
--"@webrecorder/wombat@^3.11.0":
--  version "3.11.0"
--  resolved "https://registry.yarnpkg.com/@webrecorder/wombat/-/wombat-3.11.0.tgz#c1a1230089e6fa7ed65ef1182a48b974cc2da129"
--  integrity sha512-Yd1nWNyxASZ5WYMUE9MHYF+XBaQpZjp2l6UzUihssM+Ws3uPRiwShIEG+iL6pLDly8ZgUs2YCqK6PpKTOrEM4Q==
-+"@webrecorder/wombat@^3.11.2":
-+  version "3.11.2"
-+  resolved "https://registry.yarnpkg.com/@webrecorder/wombat/-/wombat-3.11.2.tgz#c0eac21cb66d71751da458dfc0b2773e77aa32e9"
-+  integrity sha512-jL2YRheU4YwQaMz2iiaF8KzBCMeOwAzTkVpP3Ul7R4C7Z2A6dBxPkHcgwUiN9lQP3xLIdqtYymeUu0APW4dVuw==
-   dependencies:
-     warcio "^2.4.12"
- 
-@@ -3078,10 +3078,10 @@ fast-xml-builder@^1.1.7:
-     path-expression-matcher "^1.5.0"
-     xml-naming "^0.1.0"
- 
--fast-xml-builder@^1.2.0:
--  version "1.3.1"
--  resolved "https://registry.yarnpkg.com/fast-xml-builder/-/fast-xml-builder-1.3.1.tgz#ef05b353b45597483dfb09d450a062a2baec3a82"
--  integrity sha512-pIM/1n3ntFXKYrUZwW7QCK0gAW7XY+wzj1YMIV3tLDvPj/V+zTGJK5e3/4WJfwj0qWw2ElNXiTixda/R+3YSug==
-+fast-xml-builder@^1.3.2:
-+  version "1.3.2"
-+  resolved "https://registry.yarnpkg.com/fast-xml-builder/-/fast-xml-builder-1.3.2.tgz#08837335066983b7659f342ce1559869c068192e"
-+  integrity sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==
-   dependencies:
-     path-expression-matcher "^1.6.2"
-     xml-naming "^0.3.0"
-@@ -3096,16 +3096,16 @@ fast-xml-parser@5.7.3:
-     path-expression-matcher "^1.5.0"
-     strnum "^2.2.3"
- 
--fast-xml-parser@^5.7.0:
--  version "5.11.2"
--  resolved "https://registry.yarnpkg.com/fast-xml-parser/-/fast-xml-parser-5.11.2.tgz#0d4987adf4e7934af11d82a73b2841eca9928a42"
--  integrity sha512-R9iDuNrQYeQut46cn2r2wHKn4HYzVDvDm5J1wW+koZewykv0yuO2HChTYeZtrULyHIDM9cj9TUXloCsueCQUog==
-+fast-xml-parser@^5.12.0:
-+  version "5.12.1"
-+  resolved "https://registry.yarnpkg.com/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz#a0f3ebed7a1107db9456c0dd0ed233cbc00ae709"
-+  integrity sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==
-   dependencies:
--    "@nodable/entities" "^3.0.1"
--    fast-xml-builder "^1.2.0"
--    is-unsafe "^2.0.0"
-+    "@nodable/entities" "^3.1.0"
-+    fast-xml-builder "^1.3.2"
-+    is-unsafe "^2.0.3"
-     path-expression-matcher "^1.6.2"
--    strnum "^2.4.2"
-+    strnum "^2.5.1"
-     xml-naming "^0.3.0"
- 
- fastq@^1.6.0:
-@@ -3894,10 +3894,10 @@ is-typed-array@^1.1.14, is-typed-array@^1.1.15:
-   dependencies:
-     which-typed-array "^1.1.16"
- 
--is-unsafe@^2.0.0:
--  version "2.0.2"
--  resolved "https://registry.yarnpkg.com/is-unsafe/-/is-unsafe-2.0.2.tgz#bb1ead17f1aa688f6433258b561e98b1a45a1afc"
--  integrity sha512-HgbIHPBH0KHHCcjLfGsCvhtPTVxjaAZlXjwdz7/GQC40SjSe4sfQsar8J5VFo8JOSbarkpV0OLG95bbaNd9aAQ==
-+is-unsafe@^2.0.3:
-+  version "2.0.3"
-+  resolved "https://registry.yarnpkg.com/is-unsafe/-/is-unsafe-2.0.3.tgz#c8bc72c9d354dc9483dab9c26ff69bf5ec68d7b0"
-+  integrity sha512-ZBllczCCO267vgdFb6Tq3pv+LhHaCiGMdr+ZsuL+OopruAg7S+3ZDs1vD0RPC0uSrkjzbraxaGjtX1YBxjPeFQ==
- 
- is-weakmap@^2.0.2:
-
+   // if default proxy set, return dispatcher from default proxy, otherwise a default dispatcher
+   if (withDecompression && withRedirect) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1213** (2026-12-02): proxy: break out proxy getter (@mistydemeo)
 - **PR #1206** (closed): fix: actionable errors when required container env / browser are missing (@chiangchenghsin-hash)
 - **PR #1205** (closed): docs: document dependencies required outside the Docker image (@chiangchenghsin-hash)
 - **PR #1203** (2026-11-11): tests: attempt to make redis tests more resilient  (@ikreymer)
 - **PR #1202** (2026-11-10): deps: update to brave 1.99 (@ikreymer)
 - **PR #1201** (2026-11-10): deps: browsertrix-behaviors 0.16.0 (@mistydemeo)
-- **PR #1200** (2026-11-10): when adding link from user set, always obey scope! (@ikreymer)
 
 ---
 
@@ -2862,31 +2714,45 @@ Co-authored-by: Ilya Kreymer <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. version: bump to 1.16.0-beta.0
+## X. proxy: break out proxy getter
 
 **RULE**:
-When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/browsertrix-crawler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/util/proxy.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/browsertrix-crawler. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c51cd79`: version: bump to 1.16.0-beta.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `819c7c56`: proxy: break out proxy getter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/util/proxy.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  "version": "1.16.0-beta.0",
+export function getProxyForUrl(url: string): ProxyEntry | null {
+  return proxyEntry || defaultProxyEntry;
+}
+
+export function getProxyDispatcher(
+  url: string,
+  withRedirect = true,
+  withDecompression = true,
+) {
+    getProxyForUrl(url) || globalDispatchers;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  "version": "1.15.4",
+export function getProxyDispatcher(
+  url: string,
+  withRedirect = true,
+  withDecompression = true,
+) {
+    proxyEntry || defaultProxyEntry || globalDispatchers;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c51cd79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `819c7c56` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

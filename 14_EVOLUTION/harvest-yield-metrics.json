@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T01:38:08.681Z",
-  "total_cycles_completed": 14701,
-  "total_learnings_persisted": 14701,
-  "total_rules_promoted": 12880,
+  "last_updated": "2026-12-03T01:47:53.188Z",
+  "total_cycles_completed": 14703,
+  "total_learnings_persisted": 14703,
+  "total_rules_promoted": 12882,
   "history": [
-    {
-      "timestamp": "2026-12-02T08:33:34.480Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T08:33:45.218Z",
-      "repository": "clockworklabs/SpacetimeDB",
-      "learningId": "learn-github-clockworklabs-spacetimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T08:33:45.655Z",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T01:38:08.681Z",
       "repository": "kube-rs/kube",
       "learningId": "learn-github-kube-rs-kube",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T01:47:47.610Z",
+      "repository": "webrecorder/browsertrix-crawler",
+      "learningId": "learn-github-webrecorder-browsertrix-crawler",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T01:47:53.188Z",
+      "repository": "gardener/gardener",
+      "learningId": "learn-github-gardener-gardener",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
