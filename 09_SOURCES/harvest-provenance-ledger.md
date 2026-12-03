@@ -15823,3 +15823,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ornith-ai-ornith-1-5-122b` | `https://huggingface.co/ornith-ai/Ornith-1.5-122B` | `hf-ornith-` | Multi-dimensional audit evidence | 2026-12-03T19:26:26.779Z |
 | `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `9a10b1b0` | Multi-dimensional audit evidence | 2026-12-03T19:26:33.429Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `180ac4ef` | Multi-dimensional audit evidence | 2026-12-03T19:26:39.036Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `030c4a31` | Multi-dimensional audit evidence | 2026-12-03T19:41:47.919Z |
+| `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `2d461dc4` | Multi-dimensional audit evidence | 2026-12-03T19:41:52.185Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `29ae34d4` | Multi-dimensional audit evidence | 2026-12-03T19:41:53.732Z |
+| `learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf` | `https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-03T19:41:57.570Z |

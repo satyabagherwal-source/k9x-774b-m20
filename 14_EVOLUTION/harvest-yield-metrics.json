@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T19:26:39.041Z",
-  "total_cycles_completed": 14966,
-  "total_learnings_persisted": 14966,
-  "total_rules_promoted": 13099,
+  "last_updated": "2026-12-03T19:41:57.576Z",
+  "total_cycles_completed": 14970,
+  "total_learnings_persisted": 14970,
+  "total_rules_promoted": 13101,
   "history": [
-    {
-      "timestamp": "2026-12-03T07:16:04.159Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T07:16:06.601Z",
-      "repository": "miso-belica/jusText",
-      "learningId": "learn-github-miso-belica-justext",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T07:16:09.886Z",
-      "repository": "wzh4869/AppPorts",
-      "learningId": "learn-github-wzh4869-appports",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T07:26:57.718Z",
-      "repository": "scrapinghub/dateparser",
-      "learningId": "learn-github-scrapinghub-dateparser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T07:26:59.670Z",
       "repository": "mikelikesdesign/SwiftUI-experiments",
@@ -1403,6 +1375,34 @@
       "repository": "zama-ai/tfhe-rs",
       "learningId": "learn-github-zama-ai-tfhe-rs",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T19:41:47.980Z",
+      "repository": "metalbear-co/mirrord",
+      "learningId": "learn-github-metalbear-co-mirrord",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T19:41:52.191Z",
+      "repository": "maotoumao/MusicFree",
+      "learningId": "learn-github-maotoumao-musicfree",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T19:41:53.739Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T19:41:57.576Z",
+      "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

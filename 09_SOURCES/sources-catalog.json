@@ -2553,10 +2553,10 @@
     "repository": "maotoumao/MusicFree",
     "platform": "github",
     "sourceUrl": "https://github.com/maotoumao/MusicFree",
-    "sourceVersion": "d118b18b",
+    "sourceVersion": "2d461dc4",
     "license": "AGPL-3.0",
-    "contentHash": "0ba4e4cb27e5502982a2df288877be0a750bb0e1c0da9eb68be9871ed99f0bd3",
-    "lastHarvestedAt": "2026-10-18T21:45:52.005Z",
+    "contentHash": "3c7d2e50d638c91834614618114225051e0e5467c30b707feb474f9b898dfc34",
+    "lastHarvestedAt": "2026-12-03T19:41:52.185Z",
     "learningId": "learn-github-maotoumao-musicfree"
   },
   "nats-io-nats.go": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "b0087e8a",
+    "sourceVersion": "030c4a31",
     "license": "MIT",
-    "contentHash": "c167db75aa37fa2bfcdf6e2fb748eb88bd51c83ade3cb6f0bbe9dcc8c5204903",
-    "lastHarvestedAt": "2026-12-02T17:04:30.833Z",
+    "contentHash": "37cca57678ebb0420929e56688a52a9b54d8587c3ade0c656dabcb2f155427e2",
+    "lastHarvestedAt": "2026-12-03T19:41:47.919Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -10675,8 +10675,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
     "sourceVersion": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "2e90556a88f637d85177c763f0baa478f23575b06f7707cf04d0a664678e57dd",
-    "lastHarvestedAt": "2026-11-28T22:47:06.541Z",
+    "contentHash": "7fdfa3515ee79c0f474b54a50157e7642e8746990e998de5c1ce82b7c33450db",
+    "lastHarvestedAt": "2026-12-03T19:41:57.570Z",
     "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf"
   },
   "makecindy-cindy": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "0ed855e5",
+    "sourceVersion": "29ae34d4",
     "license": "Apache-2.0",
-    "contentHash": "31f0806172def55e1bc72efe6853a5e1a47a127cc5725d610cfaf78bc0a9e9cb",
-    "lastHarvestedAt": "2026-12-03T00:08:55.958Z",
+    "contentHash": "a6a044dd9496e75ea1bdae789a907c5a28132a18c7ff27c812ea0f696dcef6ed",
+    "lastHarvestedAt": "2026-12-03T19:41:53.732Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

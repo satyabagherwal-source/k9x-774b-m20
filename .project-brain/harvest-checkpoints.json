@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T19:26:39.044Z",
+  "last_updated": "2026-12-03T19:41:57.579Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3966,14 +3966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maotoumao-musicfree",
-      "content_hash": "0ba4e4cb27e5502982a2df288877be0a750bb0e1c0da9eb68be9871ed99f0bd3",
-      "verified_at": "2026-10-18T21:45:52.011Z",
+      "content_hash": "3c7d2e50d638c91834614618114225051e0e5467c30b707feb474f9b898dfc34",
+      "verified_at": "2026-12-03T19:41:52.193Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-18T21:45:52.011Z"
+      "last_updated": "2026-12-03T19:41:52.193Z"
     },
     "nats-io/nats.go": {
       "repository": "nats-io/nats.go",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "c167db75aa37fa2bfcdf6e2fb748eb88bd51c83ade3cb6f0bbe9dcc8c5204903",
-      "verified_at": "2026-12-02T17:04:30.841Z",
+      "content_hash": "37cca57678ebb0420929e56688a52a9b54d8587c3ade0c656dabcb2f155427e2",
+      "verified_at": "2026-12-03T19:41:47.983Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T17:04:30.841Z"
+      "last_updated": "2026-12-03T19:41:47.983Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -16041,14 +16041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-      "content_hash": "2e90556a88f637d85177c763f0baa478f23575b06f7707cf04d0a664678e57dd",
-      "verified_at": "2026-11-28T22:47:06.549Z",
+      "content_hash": "7fdfa3515ee79c0f474b54a50157e7642e8746990e998de5c1ce82b7c33450db",
+      "verified_at": "2026-12-03T19:41:57.578Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T22:47:06.549Z"
+      "last_updated": "2026-12-03T19:41:57.578Z"
     },
     "makecindy/cindy": {
       "repository": "makecindy/cindy",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "05be444a7d004dc735403d86137d66d14fe520a8e99941661baac124e74841c2",
-      "verified_at": "2026-12-03T08:41:44.277Z",
+      "content_hash": "a6a044dd9496e75ea1bdae789a907c5a28132a18c7ff27c812ea0f696dcef6ed",
+      "verified_at": "2026-12-03T19:41:53.741Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T08:41:44.277Z"
+      "last_updated": "2026-12-03T19:41:53.741Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

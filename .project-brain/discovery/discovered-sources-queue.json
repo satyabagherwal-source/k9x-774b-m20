@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T19:16:54.154Z",
+  "updated_at": "2026-12-03T19:42:02.747Z",
   "stats": {
-    "total_discovered": 13977,
-    "approved_pending_harvest": 13275,
+    "total_discovered": 13981,
+    "approved_pending_harvest": 13279,
     "harvested_count": 0,
     "rejected_count": 702,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13298,
-      "OFFICIAL_DOCUMENTATION": 386,
+      "COMMUNITY_AND_EXPERT": 13301,
+      "OFFICIAL_DOCUMENTATION": 387,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 89,
@@ -302610,6 +302610,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
         "fileName": "falkordb-falkordb-learnings.md"
+      }
+    },
+    "SRC-50A3D46BB0F8": {
+      "id": "SRC-50A3D46BB0F8",
+      "url": "https://cloud.google.com/pubsub/docs/reference/rest/v1/PubsubMessage",
+      "title": "https://cloud.google.com/pubsub/docs/reference/rest/v1/PubsubMessage",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T19:42:00.920Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
+        "fileName": "metalbear-co-mirrord-learnings.md"
+      }
+    },
+    "SRC-B6AFF90D4C42": {
+      "id": "SRC-B6AFF90D4C42",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_Message.html",
+      "title": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_Message.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T19:42:01.026Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
+        "fileName": "metalbear-co-mirrord-learnings.md"
+      }
+    },
+    "SRC-58D94BADFA70": {
+      "id": "SRC-58D94BADFA70",
+      "url": "https://github.com/maotoumao/MusicFree",
+      "title": "https://github.com/maotoumao/MusicFree",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T19:42:02.647Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-3CA53F72B846": {
+      "id": "SRC-3CA53F72B846",
+      "url": "https://musicfree.catcat.work/qa/mobile.html",
+      "title": "https://musicfree.catcat.work/qa/mobile.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T19:42:02.747Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
       }
     }
   }

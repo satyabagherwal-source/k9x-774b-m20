@@ -15790,3 +15790,7 @@
 | `CYCLE-20261203-4251` | `2026-12-03T19:26:26.773Z` | `ornith-ai/Ornith-1.5-122B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md` | Yes (`d89b52e7...`) |
 | `CYCLE-20261203-479S` | `2026-12-03T19:26:33.424Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12083` | Yes (`8b985156...`) |
 | `CYCLE-20261203-4BLI` | `2026-12-03T19:26:39.030Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12084` | Yes (`de695367...`) |
+| `CYCLE-20261203-NSWA` | `2026-12-03T19:41:47.914Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md` | Yes (`37cca576...`) |
+| `CYCLE-20261203-NW6S` | `2026-12-03T19:41:52.180Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12085` | Yes (`3c7d2e50...`) |
+| `CYCLE-20261203-NXDR` | `2026-12-03T19:41:53.727Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12086` | Yes (`a6a044dd...`) |
+| `CYCLE-20261203-O0CD` | `2026-12-03T19:41:57.565Z` | `orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | Yes (`7fdfa351...`) |
