@@ -15727,3 +15727,7 @@
 | `CYCLE-20261203-GOTN` | `2026-12-03T16:48:18.347Z` | `openbmb/MiniCPM5-15B-A2.5B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md` | Yes (`37a73073...`) |
 | `CYCLE-20261203-GQR2` | `2026-12-03T16:48:20.846Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`1db39879...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T16:49:05.902Z` | `hf-openbmb-minicpm5-15b-a2.5b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-58891F4A` [Domain D] | Yes (`9d48bfdc...`) |
+| `CYCLE-20261203-XANQ` | `2026-12-03T17:01:13.142Z` | `dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings.md` | Yes (`075becfb...`) |
+| `CYCLE-20261203-XJBH` | `2026-12-03T17:01:24.365Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/geoportapp-geoport-learnings.md` | Yes (`6d805713...`) |
+| `CYCLE-20261203-XO41` | `2026-12-03T17:01:30.577Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12047` | Yes (`980d1fcf...`) |
+| `CYCLE-20261203-XPM3` | `2026-12-03T17:01:32.523Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12048` | Yes (`42968a15...`) |

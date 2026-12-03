@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T16:48:20.862Z",
+  "last_updated": "2026-12-03T17:01:32.542Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3666,14 +3666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nolabs-ai-nono",
-      "content_hash": "f455db3491091bb19b91e8230ab65f526f22864f1518d74d1755aa8eaaa073a0",
-      "verified_at": "2026-12-02T16:25:40.384Z",
+      "content_hash": "980d1fcf81eb8e14c98c4d94bc8c42e8280cedb0baa0750ef51d191cf21bd385",
+      "verified_at": "2026-12-03T17:01:30.594Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T16:25:40.384Z"
+      "last_updated": "2026-12-03T17:01:30.594Z"
     },
     "dathere/qsv": {
       "repository": "dathere/qsv",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "20847d09ae1371c6476fab24ba1ebd81d4329e630494563702066961db49c314",
-      "verified_at": "2026-12-01T23:35:15.834Z",
+      "content_hash": "42968a1508376f8a9c07575279658758cbe1014e3539930a8ba0b26fe2f23756",
+      "verified_at": "2026-12-03T17:01:32.541Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:35:15.834Z"
+      "last_updated": "2026-12-03T17:01:32.541Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",
@@ -15576,14 +15576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-      "content_hash": "59bfa887e689d1463918793b233e58baaf02a14a84976c95899f0e17fd53e833",
-      "verified_at": "2026-11-28T20:14:25.777Z",
+      "content_hash": "075becfb2b05654780305cae3b8ce8ddca138aa58f4261de616976c5119f631a",
+      "verified_at": "2026-12-03T17:01:13.158Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:14:25.777Z"
+      "last_updated": "2026-12-03T17:01:13.158Z"
     },
     "lodestones/MOSS-Image-SFT-8-steps-dmd": {
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
@@ -20661,14 +20661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-geoportapp-geoport-desktop",
-      "content_hash": "6fb07bd9ac1bd26788bfccd7aca0be32ddc7cb107b43fce785839019f6252c20",
-      "verified_at": "2026-11-29T15:21:01.020Z",
+      "content_hash": "6d805713ca086ac03d70916be2f593a7e5fccaeb6a842461c0fb47843aff2cf3",
+      "verified_at": "2026-12-03T17:01:24.474Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T15:21:01.020Z"
+      "last_updated": "2026-12-03T17:01:24.474Z"
     },
     "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF": {
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",

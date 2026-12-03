@@ -15760,3 +15760,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm5-15b-a2-5b` | `https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-03T16:48:18.353Z |
 | `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd` | `https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-03T16:48:20.851Z |
 | `learn-dom-d-58891f4a` | `project://hf-openbmb-minicpm5-15b-a2.5b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md` | 2026-12-03T16:49:05.902Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-03T17:01:13.148Z |
+| `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `b555ae97` | Multi-dimensional audit evidence | 2026-12-03T17:01:24.371Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `ceb5c80b` | Multi-dimensional audit evidence | 2026-12-03T17:01:30.582Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `d53e2e0e` | Multi-dimensional audit evidence | 2026-12-03T17:01:32.529Z |

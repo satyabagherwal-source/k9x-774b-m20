@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T16:49:08.436Z",
-  "total_records": 3245,
+  "last_updated": "2026-12-03T17:01:41.501Z",
+  "total_records": 3246,
   "domains": {
     "A": {
       "total": 31,
@@ -2763,7 +2763,7 @@
       ]
     },
     "I": {
-      "total": 194,
+      "total": 195,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2958,7 +2958,8 @@
         "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-core-invariants",
         "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-learnings-core-in",
         "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants",
-        "domain_intelligence-content-information-intelligence-checkmarx-kics-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-checkmarx-kics-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants"
       ]
     },
     "J": {
@@ -9996,8 +9997,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "e0719b8e1950dca7175fff699edeedfa2aa8e49f6d843101d2d7415f948fdf48",
-      "created_at": "2026-12-02T16:25:41.189Z"
+      "content_hash": "586966c003d79744143e7af727c258721315232b1857c89b0c5431120e576e4a",
+      "created_at": "2026-12-03T17:01:31.386Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -10065,8 +10066,8 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-learnings-architecture-intelligence-nolabs-ai-nono-learnings-core.md",
       "repository": "nolabs-ai-nono-learnings",
-      "content_hash": "97477a4a7892d6aee9a9290ddbe8b0b886396a14c76b9aa0b197c9772a317b56",
-      "created_at": "2026-12-02T16:25:48.152Z"
+      "content_hash": "5a0c70c44c652371edd61e28c2ba8fcdf2d6f8379daa5b2957ceb8a20c9ae078",
+      "created_at": "2026-12-03T17:01:41.501Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -23879,8 +23880,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "ae20429ff3125a0796756a4120a5916025590faba50445cd3654c955bc981951",
-      "created_at": "2026-12-01T23:35:16.323Z"
+      "content_hash": "fa9c4122ddce3787dc8ca3ae98001dd42c91977c3d459a52d094c898e7a0bcfe",
+      "created_at": "2026-12-03T17:01:33.236Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -29117,8 +29118,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8-research-knowledge-intellig.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-      "content_hash": "8d701226abbedc5cfb2d182a3ddf468e5ca6ec0af748bcdfa651cdcd49bb0cd2",
-      "created_at": "2026-11-28T20:14:26.007Z"
+      "content_hash": "5de0bc84bae45a7879b1e450529de07ba83938be4dfa9a7fd82ad4733668e0cb",
+      "created_at": "2026-12-03T17:01:13.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-1017-uncensored": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-1017-uncensored",
@@ -29126,8 +29127,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8-learnings-research-knowledg.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings",
-      "content_hash": "5a8318eb7313d1898d45efd2fc84865bccfa5b075d5ea38b8e02611a82fad7b2",
-      "created_at": "2026-11-28T20:14:38.470Z"
+      "content_hash": "6a64aa37d4b5bedc0d1e17b19cf153296367649d1e05da250c5469ca91269c28",
+      "created_at": "2026-12-03T17:01:37.077Z"
     },
     "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-learnings-core-invarian": {
       "record_id": "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-learnings-core-invarian",
@@ -47756,8 +47757,8 @@
       "title": "Content & Information Intelligence: geoportapp-geoport-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-geoportapp-geoport-learnings-content-information-intelligence-geoportapp-geoport.md",
       "repository": "geoportapp-geoport-learnings",
-      "content_hash": "a65ebe6406c415612b58e0da91b06ff23e7748dca3b088235489012e2cdbdcde",
-      "created_at": "2026-11-27T04:37:01.543Z"
+      "content_hash": "b7d604026b520fbd77306ef4a134c01beb54fa03bd67c626a935bdcc503494b6",
+      "created_at": "2026-12-03T17:01:39.813Z"
     },
     "domain_intelligence-architecture-intelligence-apache-maka-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-apache-maka-core-invariants",
@@ -55823,6 +55824,15 @@
       "repository": "hf-openbmb-minicpm5-15b-a2.5b-learnings",
       "content_hash": "21f4a8ee3f7ebdf823417968847fe1cd0756e55a2fcd37ddb89560ea5298ae90",
       "created_at": "2026-12-03T16:49:06.431Z"
+    },
+    "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: GeoPortApp/geoport-desktop Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-geoportapp-geoport-content-information-intelligence-geoportapp-geoport-desktop-c.md",
+      "repository": "GeoPortApp/geoport-desktop",
+      "content_hash": "e4fa767dc33bd83fd3739c04d2f87ffa4eb71e841cd8af8d774abdd8fad0d8b7",
+      "created_at": "2026-12-03T17:01:25.172Z"
     }
   }
 }

@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "e2fa405d",
+    "sourceVersion": "ceb5c80b",
     "license": "Apache-2.0",
-    "contentHash": "f455db3491091bb19b91e8230ab65f526f22864f1518d74d1755aa8eaaa073a0",
-    "lastHarvestedAt": "2026-12-02T16:25:40.372Z",
+    "contentHash": "980d1fcf81eb8e14c98c4d94bc8c42e8280cedb0baa0750ef51d191cf21bd385",
+    "lastHarvestedAt": "2026-12-03T17:01:30.582Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "341f70b7",
+    "sourceVersion": "d53e2e0e",
     "license": "Apache-2.0",
-    "contentHash": "20847d09ae1371c6476fab24ba1ebd81d4329e630494563702066961db49c314",
-    "lastHarvestedAt": "2026-12-01T23:35:15.826Z",
+    "contentHash": "42968a1508376f8a9c07575279658758cbe1014e3539930a8ba0b26fe2f23756",
+    "lastHarvestedAt": "2026-12-03T17:01:32.529Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {
@@ -10375,8 +10375,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
     "sourceVersion": "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8",
     "license": "Open-Source",
-    "contentHash": "59bfa887e689d1463918793b233e58baaf02a14a84976c95899f0e17fd53e833",
-    "lastHarvestedAt": "2026-11-28T20:14:25.769Z",
+    "contentHash": "075becfb2b05654780305cae3b8ce8ddca138aa58f4261de616976c5119f631a",
+    "lastHarvestedAt": "2026-12-03T17:01:13.148Z",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8"
   },
   "hf-lodestones-moss-image-sft-8-steps-dmd": {
@@ -13603,10 +13603,10 @@
     "repository": "GeoPortApp/geoport-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/GeoPortApp/GeoPort",
-    "sourceVersion": "df945681",
+    "sourceVersion": "b555ae97",
     "license": "GPL-3.0",
-    "contentHash": "6fb07bd9ac1bd26788bfccd7aca0be32ddc7cb107b43fce785839019f6252c20",
-    "lastHarvestedAt": "2026-11-29T15:21:01.010Z",
+    "contentHash": "6d805713ca086ac03d70916be2f593a7e5fccaeb6a842461c0fb47843aff2cf3",
+    "lastHarvestedAt": "2026-12-03T17:01:24.371Z",
     "learningId": "learn-github-geoportapp-geoport-desktop"
   },
   "oracle-devrel-oracle-ai-developer-hub": {

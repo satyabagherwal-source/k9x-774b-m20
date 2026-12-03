@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T16:49:09.051Z",
+  "last_updated": "2026-12-03T17:01:42.385Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T16:13:32.049Z",
@@ -543,7 +543,7 @@
       "staged_for_review": 1
     },
     "nolabs-ai-nono-learnings.md": {
-      "processed_at": "2026-12-02T16:25:47.071Z",
+      "processed_at": "2026-12-03T17:01:40.459Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1498,7 +1498,7 @@
       "staged_for_review": 0
     },
     "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings.md": {
-      "processed_at": "2026-11-28T20:14:38.214Z",
+      "processed_at": "2026-12-03T17:01:36.643Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4018,7 +4018,7 @@
       "staged_for_review": 0
     },
     "geoportapp-geoport-learnings.md": {
-      "processed_at": "2026-11-29T15:21:06.119Z",
+      "processed_at": "2026-12-03T17:01:37.437Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4318,7 +4318,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7344,
+  "total_dossiers_evaluated": 7347,
   "total_canonical_promoted": 696,
-  "total_staged_for_review": 5566
+  "total_staged_for_review": 5569
 }

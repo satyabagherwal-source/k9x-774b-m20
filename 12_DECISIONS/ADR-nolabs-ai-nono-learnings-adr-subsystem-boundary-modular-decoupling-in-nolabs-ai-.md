@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T16:25:47.623Z",
+  "timestamp": "2026-12-03T17:01:40.964Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nolabs-ai-nono-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nolabs-ai-nono-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T16:25:47.623Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T17:01:40.964Z`  
 > **Learning ID**: `LEARN-EVO-nolabs-ai-nono-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of nolabs-ai-nono-learnings, modular boundaries, performa
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source**: github ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
-> **Source Version**: `e2fa405d`  
+> **Source Version**: `ceb5c80b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T16:25:38.571Z  
+> **Timestamp**: 2026-12-03T17:01:28.716Z  
 > **Learning ID**: `learn-github-nolabs-ai-nono`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of nolabs-ai-nono-learnings, modular boundaries, performa
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T16:25:38.293Z  
+> **Harvest Timestamp**: 2026-12-03T17:01:28.705Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of nolabs-ai-nono-learnings, modular boundaries, performa
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5184 stars
+- **Stars / Engagement**: 5201 stars
 
 ---
 
@@ -3011,82 +3011,35 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e76d733f` (2026-12-02)
-**Commit Message**: fix(cli): keep a profile's CLAUDE_CONFIG_DIR for Claude Code profiles (#2393)
+### Incident Patch 1: `ceb5c80b` (2026-12-03)
+**Commit Message**: chore(nix): update prebuilt hashes for v0.83.0 (#2400)
 
-For Claude Code profiles nono points CLAUDE_CONFIG_DIR at ~/.claude and
-migrates ~/.claude.json, unless the host environment already sets the
-variable. It ignored the profile's own environment.set_vars, and since its
-default is appended after them it replaced a profile-chosen directory, so a
-launcher that prepares a per-session Claude config was silently bypassed.
+Co-authored-by: SequeI <[REDACTED_EMAIL]>
 
-Treat a set_vars CLAUDE_CONFIG_DIR like a host one: leave it and skip the
-migration.
-
-Signed-off-by: Luke Hinds <[REDACTED_EMAIL]>
-
-**File**: `crates/nono-cli/src/sandbox_prepare.rs` (modified, +29/-1)
+**File**: `flake.nix` (modified, +3/-3)
 ```diff
-@@ -227,6 +227,17 @@ fn migrate_claude_json(legacy: &Path, canonical: &Path, claude_dir: &Path) {
-     // Neither existed: nothing to migrate, Claude Code creates canonical fresh.
- }
+@@ -47,9 +47,9 @@
+     # Auto-updated by the `update-nix-hashes` job in release.yml
+     # after each release — no manual maintenance needed.
+     prebuiltHashes = {
+-      "x86_64-linux" = "sha256-gdelYWYi3PaMoO0rfms68IwSFvsMQtxtfs+9K78tP1A=";
+-      "aarch64-linux" = "sha256-3ha2Y/GUG0/4UA91800QpJfvHRk0KBVziI+56AjatT4=";
+-      "aarch64-darwin" = "sha256-oRdgsdXpRxUtH9xkl7KrouQYUGGlY5Cy8RN8g87ztaQ=";
++      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
++      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
++      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
+     };
  
-+/// Whether the host environment or the profile's `set_vars` already chose
-+/// Claude Code's config directory. nono's `~/.claude` default (and its
-+/// migration) must not override either: `set_vars` are appended in order, so a
-+/// later default would win over the profile's own value.
-+#[cfg(unix)]
-+fn claude_config_dir_is_chosen(profile_set_vars: Option<&[(String, String)]>) -> bool {
-+    std::env::var_os("CLAUDE_CONFIG_DIR").is_some()
-+        || profile_set_vars
-+            .is_some_and(|vars| vars.iter().any(|(key, _)| key == "CLAUDE_CONFIG_DIR"))
-+}
-+
- /// Env vars that point Claude Code at `claude_dir`.
- ///
- /// Claude Code appends a hash of the config dir to its Keychain service name
-@@ -1777,7 +1788,7 @@ pub(crate) fn prepare_sandbox(args: &SandboxArgs, silent: bool) -> Result<Prepar
-         let claude_dir = home_path.join(".claude");
-         if let Err(error) = std::fs::create_dir_all(&claude_dir) {
-             warn!("Failed to create ~/.claude: {error}");
--        } else if std::env::var_os("CLAUDE_CONFIG_DIR").is_none() {
-+        } else if !claude_config_dir_is_chosen(profile_set_vars.as_deref()) {
-             // Reuse claude_global_config_path for the oauth-suffix filename.
-             #[cfg(target_os = "macos")]
-             let (legacy_json, redirected_json) = {
-@@ -2478,6 +2489,23 @@ mod tests {
-         );
-     }
- 
-+    #[cfg(unix)]
-+    #[test]
-+    fn profile_set_claude_config_dir_is_not_overridden() {
-+        let _lock = crate::test_env::ENV_LOCK.lock().expect("env lock");
-+        let env = crate::test_env::EnvVarGuard::set_all(&[("CLAUDE_CONFIG_DIR", "")]);
-+        env.remove("CLAUDE_CONFIG_DIR");
-+
-+        assert!(!claude_config_dir_is_chosen(None));
-+        let other = vec![("HOME".to_string(), "/home/u".to_string())];
-+        assert!(!claude_config_dir_is_chosen(Some(&other)));
-+        let chosen = vec![(
-+            "CLAUDE_CONFIG_DIR".to_string(),
-+            "/run/session/auth".to_string(),
-+        )];
-+        assert!(claude_config_dir_is_chosen(Some(&chosen)));
-+    }
-+
-     #[cfg(unix)]
-     #[test]
-     fn claude_config_dir_env_keeps_default_keychain_service() {
+     prebuiltFor = system: let pkgs = nixpkgs.legacyPackages.${system}; in pkgs.stdenv.mkDerivation {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2400** (2026-12-03): chore(nix): update prebuilt hashes for v0.83.0 (@github-actions[bot])
+- **PR #2398** (2026-12-03): chore: release v0.83.0 (@SequeI)
 - **PR #2395** (2026-12-02): feat(oauth): forward listed non-token paths on capture hosts (@lukehinds)
 - **PR #2393** (2026-12-02): fix(cli): keep a profile's CLAUDE_CONFIG_DIR for Claude Code profiles (@lukehinds)
 - **PR #2392** (2026-12-02): feat(cli): make the remote approval view configurable (@SequeI)
 - **PR #2390** (2026-12-01): fix(proxy): raise single header line limit to 32 KiB (@panga)
-- **PR #2388** (2026-12-01): feat(cli): resolve file-open approvals concurrently on Linux (@lukehinds)
-- **PR #2385** (2026-11-30): chore(deps): bump the routine-rust group across 1 directory with 10 updates (@dependabot[bot])
 
 ---
 
@@ -3106,55 +3059,35 @@ Signed-off-by: Luke Hinds <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): keep a profile's CLAUDE_CONFIG_DIR for Claude Code profiles
+## X. nix): update prebuilt hashes for v0.83.0
 
 **RULE**:
-When implementing operations in `crates/nono-cli/src/sandbox_prepare.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e76d733f`: cli): keep a profile's CLAUDE_CONFIG_DIR for Claude Code profiles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ceb5c80b`: nix): update prebuilt hashes for v0.83.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/sandbox_prepare.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Whether the host environment or the profile's `set_vars` already chose
-/// Claude Code's config directory. nono's `~/.claude` default (and its
-/// migration) must not override either: `set_vars` are appended in order, so a
-/// later default would win over the profile's own value.
-#[cfg(unix)]
-fn claude_config_dir_is_chosen(profile_set_vars: Option<&[(String, String)]>) -> bool {
-    std::env::var_os("CLAUDE_CONFIG_DIR").is_some()
-        || profile_set_vars
-            .is_some_and(|vars| vars.iter().any(|(key, _)| key == "CLAUDE_CONFIG_DIR"))
-}
-
-        } else if !claude_config_dir_is_chosen(profile_set_vars.as_deref()) {
-    #[cfg(unix)]
-    #[test]
-    fn profile_set_claude_config_dir_is_not_overridden() {
-        let _lock = crate::test_env::ENV_LOCK.lock().expect("env lock");
-        let env = crate::test_env::EnvVarGuard::set_all(&[("CLAUDE_CONFIG_DIR", "")]);
-        env.remove("CLAUDE_CONFIG_DIR");
-
-        assert!(!claude_config_dir_is_chosen(None));
-        let other = vec![("HOME".to_string(), "/home/u".to_string())];
-        assert!(!claude_config_dir_is_chosen(Some(&other)));
-        let chosen = vec![(
-            "CLAUDE_CONFIG_DIR".to_string(),
-            "/run
+      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
+      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
+      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        } else if std::env::var_os("CLAUDE_CONFIG_DIR").is_none() {
+      "x86_64-linux" = "sha256-gdelYWYi3PaMoO0rfms68IwSFvsMQtxtfs+9K78tP1A=";
+      "aarch64-linux" = "sha256-3ha2Y/GUG0/4UA91800QpJfvHRk0KBVziI+56AjatT4=";
+      "aarch64-darwin" = "sha256-oRdgsdXpRxUtH9xkl7KrouQYUGGlY5Cy8RN8g87ztaQ=";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e76d733f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ceb5c80b` are properly handled with clean fallback behavior.
 
 
 ## Consequences

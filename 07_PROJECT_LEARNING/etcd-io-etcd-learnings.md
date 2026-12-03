@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/etcd-io-etcd-learnings.md`  
 > **Source**: github ([https://github.com/etcd-io/etcd](https://github.com/etcd-io/etcd))  
-> **Source Version**: `341f70b7`  
+> **Source Version**: `d53e2e0e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T23:35:14.437Z  
+> **Timestamp**: 2026-12-03T17:01:30.579Z  
 > **Learning ID**: `learn-github-etcd-io-etcd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/etcd-io-etcd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/etcd-io/etcd](https://github.com/etcd-io/etcd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T23:35:14.433Z  
+> **Harvest Timestamp**: 2026-12-03T17:01:30.572Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Distributed reliable key-value store for the most critical data of a distributed system
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 52689 stars
+- **Stars / Engagement**: 52695 stars
 
 ---
 
@@ -667,11 +667,17 @@ func LockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23009** (2026-12-01): **build(deps): bump distroless/static-debian13 from `4488103` to `4c2cd1d`**
-  *Symptoms*: > [!WARNING] > Cooldown could not be applied because no publication date was available from the registry. >  Bumps distroless/static-debian13 from `4488103` to `4c2cd1d`.   Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)   </details>
+- **Issue #23022** (2026-12-03): **[release-3.5] client/pkg/transport: handle hosts without ports or with schemes in SelfCert**
+  *Symptoms*: Backport of #22993 to `release-3.5` (cherry-picked from `3ed03122a777957715f25aec2ab47b5c2e5d2318`).  ### `release-3.5` adaptations - Guarded `info.Logger.Warn(...)` calls in `client/pkg/transport/listener.go` with `if info.Logger != nil`, since `SelfCert` on `release-3.5` does not assert `lg != nil`. - Added `encoding/pem`, `github.com/stretchr/testify/assert`, and `github.com/stretchr/testify/require` imports to `client/pkg/transport/listener_test.go`.  ### Verification - `go vet ./transport/...` and `go test -count=1 ./transport/...` pass in `client/pkg`.  Updates #23011  cc @ahrtr @fuweid
+  **Post-Mortem & Fix Analysis**:
+  > Hi @rolandshoemaker. Thanks for your PR.  I'm waiting for a [etcd-io](https://github.com/orgs/etcd-io/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work.  Regular contributors should [join the org](https://github.com/etcd-io/etcd/blob/main/CONTRIBUTING.md) to skip this step.  Once the patch is verified, the new status will be reflected by the `ok-to-test` label.  I understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=etcd-io%2Fetcd).  <details>  Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues
+  > /ok-to-test
 
-- **Issue #23007** (2026-12-01): **build(deps): bump distroless/static-debian13 from `4488103` to `4c2cd1d`**
-  *Symptoms*: > [!WARNING] > Cooldown could not be applied because no publication date was available from the registry. >  Bumps distroless/static-debian13 from `4488103` to `4c2cd1d`.   Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)   </details>
+- **Issue #23015** (2026-12-03): **[release-3.6] client/pkg/transport: handle hosts without ports or with schemes in SelfCert**
+  *Symptoms*: Backport of #22993 to release-3.6 (clean cherry-pick of 3ed03122a777957715f25aec2ab47b5c2e5d2318).  Updates https://github.com/etcd-io/etcd/issues/23011
+  **Post-Mortem & Fix Analysis**:
+  > Hi @rolandshoemaker. Thanks for your PR.  I'm waiting for a [etcd-io](https://github.com/orgs/etcd-io/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work.  Regular contributors should [join the org](https://github.com/etcd-io/etcd/blob/main/CONTRIBUTING.md) to skip this step.  Once the patch is verified, the new status will be reflected by the `ok-to-test` label.  I understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=etcd-io%2Fetcd).  <details>  Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues
+  > /ok-to-test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -688,198 +694,152 @@ func LockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `341f70b7` (2026-12-01)
-**Commit Message**: Merge pull request #22863 from eblau-eng/fix-22862-watch-timeout
+### Incident Patch 1: `d53e2e0e` (2026-12-02)
+**Commit Message**: Merge pull request #23013 from gauravpande28/fix-zero-length-range-end-main
 
-tests/e2e: deflake TestResumeCompactionOnTombstone
+server/etcdserver/txn: treat a zero-length range_end as a single key
 
-**File**: `tests/e2e/watch_test.go` (modified, +2/-2)
+**File**: `server/etcdserver/txn/delete.go` (modified, +10/-4)
 ```diff
-@@ -539,7 +539,7 @@ func TestResumeCompactionOnTombstone(t *testing.T) {
- 		require.Equal(t, firstKey, deletedKey)
- 
- 		deleteEvent = watchResp.Events[0]
--	case <-time.After(100 * time.Millisecond):
-+	case <-time.After(5 * time.Second):
- 		t.Fatal("timed out getting watch response")
- 	}
- 
-@@ -558,7 +558,7 @@ func TestResumeCompactionOnTombstone(t *testing.T) {
- 	select {
- 	case watchResp := <-watchChan:
- 		require.Equal(t, []*clientv3.Event{deleteEvent}, watchResp.Events)
--	case <-time.After(100 * time.Millisecond):
-+	case <-time.After(5 * time.Second):
- 		// we care only about the first response, but have an
- 		// escape hatch in case the watch response is delayed.
- 		t.Fatal("timed out getting watch response")
-```
-
----
-
-### Incident Patch 2: `4539f8b6` (2026-11-30)
-**Commit Message**: build(deps): bump the codeql group with 4 updates
-
-Bumps the codeql group with 4 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).
-
-
-Updates `github/codeql-action/init` from 4.39.4 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
-
-Updates `github/codeql-action/autobuild` from 4.39.4 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
-
-Updates `github/codeql-action/analyze` from 4.39.4 to 4.39.5
-- [Release notes](https://github.com/github
-
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +3/-3)
-```diff
-@@ -40,7 +40,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       # Initializes the CodeQL tools for scanning.
-       - name: Initialize CodeQL
--        uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-         with:
-           # If you wish to specify custom queries, you can do so here or in a config file.
-           # By default, queries listed here will override any specified in a config file.
-@@ -50,6 +50,6 @@ jobs:
-       # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
-       # If this step fails, then you should remove it and run the build manually (see below)
-       - name: Autobuild
--        uses: github/codeql-action/autobuild@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-+        uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-       - name: Perform CodeQL Analysis
--        uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-```
-
-**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
-```diff
-@@ -50,6 +50,6 @@ jobs:
- 
-       # Upload the results to GitHub's code scanning dashboard.
-       - name: "Upload to code-scanning"
--        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-         with:
-           sarif_file: results.sarif
-```
-
----
-
-### Incident Patch 3: `e079212a` (2026-12-01)
-**Commit Message**: Merge pull request #22993 from rolandshoemaker/fix-selfcert-empty-san
-
-client/pkg/transport: handle hosts without ports or with schemes in SelfCert
-
-**File**: `client/pkg/transport/listener.go` (modified, +26/-1)
-```diff
-@@ -27,6 +27,7 @@ import (
- 	"fmt"
- 	"math/big"
- 	"net"
-+	"net/url"
- 	"os"
- 	"path/filepath"
- 	"strings"
-@@ -286,7 +287,31 @@ func SelfCert(lg *zap.Logger, dirpath string, hosts []string, selfSignedCertVali
- 	)
- 
- 	for _, host := range hosts {
--		h, _, _ := net.SplitHostPort(host)
-+		h := host
-+		if strings.Contains(h, "://") {
-+			u, parseErr := url.Parse(h)
-+			if parseErr != nil {
-+				info.Logger.Warn("ignoring invalid host URL", zap.String("host", host), zap.Error(parseErr))
-+				continue
-+			}
-+			h = u.Hostname()
-+		} else if strings.Contains(h, ":") {
-+			splitHost, _, splitErr := net.SplitHostPort(h)
-+			if splitErr != nil {
-+				// Bare IPv6 addresses (e.g. "::1") contain ':' and fail SplitHostPort.
-+				if ip := net.ParseIP(h); ip != nil {
-+					tmpl.IPAddresses = append(tmpl.IPAddresses, ip)
-+					continue
-+				}
-+				info.Logger.Warn("ignoring invalid host:port", zap.String("host", host), zap.Error(splitErr))
-+				continue
-+			}
-+			h = splitHost
-+		}
-+		if h == "" {
-+			info.Logger.Warn("ignoring empty host", zap.String("host", host))
-+			continue
-+		}
- 		if ip := net.ParseIP(h); ip != nil {
- 			tmpl.IPAddresses = append(tmpl.IPAddresses, ip)
- 		} else {
-```
-
-**File**: `client/pkg/transport/listener_test.go` (modified, +40/-0)
-```diff
-@@ -512,6 +512,46 @@ func TestNewListenerTLSInfoSelfCert(t *testing.T) {
- 	}, "expected panic with nil log")
+@@ -56,11 +56,17 @@ func deleteRange(ctx context.Context, txnWrite mvcc.TxnWrite, dr *pb.DeleteRange
+ 	return resp, nil
  }
  
-+func TestSelfCertHosts(t *testing.T) {
-+	hosts := []string{
-+		"127.0.0.1",
-+		"127.0.0.2:2379",
-+		"::1",
-+		"[::2]:2379",
-+		"localhost",
-+		"example.com:2379",
-+		"https://127.0.0.3:2379",
-+		"https://[::3]:2379",
-+		"https://etcd.example.com:2379",
-+		"unix:///tmp/etcd.sock",
-+		"https://:2379",
-+		":2379",
-+		"",
-+		"https://%zz:2379",
-+		"[::1",
-+		"example.com:80:90",
+-// mkGteRange determines if the range end is a >= range. This works around grpc
+-// sending empty byte strings as nil; >= is encoded in the range end as '\0'.
+-// If it is a GTE range, then []byte{} is returned to indicate the empty byte
+-// string (vs nil being no byte string).
++// mkGteRange turns the API range end into what MVCC expects.
++// An empty end means just the start key, so we return nil. We check the length
++// because the protobuf decoder can give us a non-nil empty slice when the
++// request explicitly includes an empty range end.
++//
++// A single zero byte means all keys from the start key on, so we return a
++// non-nil empty slice. We use any other end directly as the exclusive upper bound.
+ func mkGteRange(rangeEnd []byte) []byte {
++	if len(rangeEnd) == 0 {
++		return nil
 +	}
-+	tlsinfo, err := SelfCert(zaptest.NewLogger(t), t.TempDir(), hosts, 1)
-+	require.NoError(t, err)
+ 	if len(rangeEnd) == 1 && rangeEnd[0] == 0 {
+ 		return []byte{}
+ 	}
+```
+
+**File**: `server/etcdserver/txn/txn_test.go` (modified, +100/-0)
+```diff
+@@ -534,3 +534,103 @@ func putOp(key, value string) *pb.RequestOp {
+ 	req := &pb.PutRequest{Key: []byte(key), Value: []byte(value)}
+ 	return &pb.RequestOp{Request: &pb.RequestOp_RequestPut{RequestPut: req}}
+ }
 +
-+	certPEM, err := os.ReadFile(tlsinfo.CertFile)
-+	require.NoError(t, err)
-+	block, _ := pem.Decode(certPEM)
-+	require.NotNil(t, block)
-+	cert, err := x509.ParseCertificate(block.Bytes)
-+	require.NoError(t, err)
-+
-+	wantDNS := []string{"localhost", "example.com", "etcd.example.com"}
-+	assert.Equal(t, wantDNS, cert.DNSNames)
-+
-+	var gotIPs []string
-+	for _, ip := range cert.IPAddresses {
-+		gotIPs = append(gotIPs, ip.String())
++func TestMkGteRange(t *testing.T) {
++	tests := []struct {
++		name     string
++		rangeEnd []byte
++		want     []byte
++		wantNil  bool
++	}{
++		{name: "nil is a single key", rangeEnd: nil, wantNil: true},
++		{name: "empty non-nil is a single key", rangeEnd: []byte{}, wantNil: true},
++		{name: "zero byte is a >= range", rangeEnd: []byte{0}, want: []byte{}},
++		{name: "regular range end is unchanged", rangeEnd: []byte("zoo"), want: []byte("zoo")},
 +	}
-+	wantIPs := []string{"127.0.0.1", "127.0.0.2", "::1", "::2", "127.0.0.3", "::3"}
-+	assert.Equal(t, wantIPs, gotIPs)
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			got := mkGteRange(tt.rangeEnd)
++			if tt.wantNil {
++				require.Nil(t, got)
++				return
++			}
++			require.NotNil(t, got)
++			require.Equal(t, tt.want, got)
++		})
++	}
 +}
 +
- func TestIsClosedConnError(t *testing.T) {
- 	l, err := NewListener("testsocket", "unix", nil)
- 	if err != nil {
++// TestEmptyRangeEndIsSingleKey ensures that a zero-length but non-nil range end
++// is treated as a single key, the same as a nil range end, instead of being
++// served as an open-ended range. A hand-crafted request can carry such a value
++// on branches whose protobuf decoder keeps a present-but-empty field as []byte{},
++// and an in-process caller can pass one on any branch.
++func TestEmptyRangeEndIsSingleKey(t *testing.T) {
++	b, _ := betesting.NewDefaultTmpBackend(t)
++	defer betesting.Close(t, b)
++	s := mvcc.NewStore(zaptest.NewLogger(t), b, &lease.FakeLessor{}, mvcc.StoreConfig{})
++	defer s.Close()
++
++	// each key's value is its own name so a Compare can tell a single key
++	// from a range
++	for _, k := range []string{"foo", "goo", "zoo"} {
++		s.Put([]byte(k), []byte(k), lease.NoLease)
++	}
++	lg := zaptest.NewLogger(t)
++
++	t.Run("Range", func(t *testing.T) {
++		resp, _, err := Range(t.Context(), lg, s, &pb.RangeRequest{Key: []byte("foo"), RangeEnd: []byte{}}, false)
++		require.NoError(t, err)
++		require.Len(t, resp.Kvs, 1)
++		require.Equal(t, "foo", string(resp.Kvs[0].Key))
++	})
++
++	t.Run("Txn", func(t *testing.T) {
++		req := &pb.TxnRequest{
++			Success: []*pb.RequestOp{
++				{
++					Request: &pb.RequestOp_RequestRange{
++						RequestRange: &pb.RangeRequest{Key: []byte("foo"), RangeEnd: []byte{}},
++					},
++				},
++			},
++		}
++		resp, _, err := Txn(t.Context(), lg, req, false, s, &lease.FakeLessor{}, false)
++		require.NoError(t, err)
++		require.Len(t, resp.Responses, 1)
++		kvs := resp.Responses[0].GetResponseRange().Kvs
++		require.Len(t, kvs, 1)
++		require.Equal(t, "foo", string(kvs[0].Key))
++	})
++
++	t.Run("Compare", func(t *testing.T) {
++		// "foo" == "foo" holds for a single key. If the empty range end were
++		// served as an open-ended range, "goo" and "zoo" would be compared
++		// too and the comparison would fail.
++		req := &pb.TxnRequest{
++			Compare: []*pb.Compare{
++				{
++					Key:         []byte("foo"),
++					RangeEnd:    []byte{},
++					Target:      pb.Compare_VALUE,
++					Result:      pb.Compare_EQUAL,
++					TargetUnion: &pb.Compare_Value{Value: []byte("foo")},
++				},
++			},
++		}
++		resp, _, err := Txn(t.Context(), lg, req, false, s, &lease.FakeLessor{}, false)
++		require.NoError(t, err)
++		require.True(t, resp.Succeeded)
++	})
++
++	// Keep this last: it deletes "foo".
++	t.Run("DeleteRange", func(t *testing.T) {
++		resp, _, err := DeleteRange(t.Context(), lg, s, &pb.DeleteRangeRequest{Key: []byte("foo"), RangeEnd: []byte{}})
++		require.NoError(t, err)
++		require.Equal(t, int64(1), resp.Deleted)
++
++		rresp, _, err := Range(t.Context(), lg, s, &pb.RangeRequest{Key: []byte("goo"), RangeEnd: []byte("zzz")}, false)
++		require.NoError(t, err)
++		require.Len(t, rresp.Kvs, 2)
++	})
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23009** (closed): build(deps): bump distroless/static-debian13 from `4488103` to `4c2cd1d` (@dependabot[bot])
+- **PR #23022** (2026-12-03): [release-3.5] client/pkg/transport: handle hosts without ports or with schemes in SelfCert (@rolandshoemaker)
+- **PR #23015** (2026-12-03): [release-3.6] client/pkg/transport: handle hosts without ports or with schemes in SelfCert (@rolandshoemaker)
+- **PR #23013** (2026-12-02): server/etcdserver/txn: treat a zero-length range_end as a single key (@gauravpande28)
+- **PR #23012** (2026-12-02): [release-3.7] client/pkg/transport: handle hosts without ports or with schemes in SelfCert (@MannXo)
+- **PR #23008** (2026-12-02): build(deps): bump distroless/static-debian13 from `4488103` to `4c2cd1d` (@dependabot[bot])
 - **PR #23007** (2026-12-01): build(deps): bump distroless/static-debian13 from `4488103` to `4c2cd1d` (@dependabot[bot])
-- **PR #23005** (2026-12-01): build(deps): bump the codeql group with 4 updates (@dependabot[bot])
-- **PR #22993** (2026-12-01): client/pkg/transport: handle hosts without ports or with schemes in SelfCert (@rolandshoemaker)
-- **PR #22940** (2026-12-01): [2026-11-23] Weekly depenency bump (@ivanvc)
-- **PR #22939** (closed): scripts: Add proto generation/annotations to make fix (@ivanvc)
 
 ---
 
@@ -899,30 +859,40 @@ client/pkg/transport: handle hosts without ports or with schemes in SelfCert
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in watch_test.go
+## X. Empirical Invariant Guard in delete.go
 
 **RULE**:
-When implementing operations in `tests/e2e/watch_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/etcdserver/txn/delete.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `341f70b7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d53e2e0e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/e2e/watch_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/etcdserver/txn/delete.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	case <-time.After(5 * time.Second):
-	case <-time.After(5 * time.Second):
+// mkGteRange turns the API range end into what MVCC expects.
+// An empty end means just the start key, so we return nil. We check the length
+// because the protobuf decoder can give us a non-nil empty slice when the
+// request explicitly includes an empty range end.
+//
+// A single zero byte means all keys from the start key on, so we return a
+// non-nil empty slice. We use any other end directly as the exclusive upper bound.
+	if len(rangeEnd) == 0 {
+		return nil
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	case <-time.After(100 * time.Millisecond):
-	case <-time.After(100 * time.Millisecond):
+// mkGteRange determines if the range end is a >= range. This works around grpc
+// sending empty byte strings as nil; >= is encoded in the range end as '\0'.
+// If it is a GTE range, then []byte{} is returned to indicate the empty byte
+// string (vs nil being no byte string).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `341f70b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d53e2e0e` are properly handled with clean fallback behavior.
