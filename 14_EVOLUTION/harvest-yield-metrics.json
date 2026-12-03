@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T03:55:11.873Z",
-  "total_cycles_completed": 14730,
-  "total_learnings_persisted": 14730,
-  "total_rules_promoted": 12906,
+  "last_updated": "2026-12-03T04:05:51.516Z",
+  "total_cycles_completed": 14731,
+  "total_learnings_persisted": 14731,
+  "total_rules_promoted": 12907,
   "history": [
-    {
-      "timestamp": "2026-12-02T10:18:22.736Z",
-      "repository": "nats-io/nats.go",
-      "learningId": "learn-github-nats-io-nats-go",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T10:18:28.084Z",
       "repository": "langchain4j/langchain4j",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-03T03:55:11.873Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T04:05:51.516Z",
+      "repository": "u-root/u-root",
+      "learningId": "learn-github-u-root-u-root",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

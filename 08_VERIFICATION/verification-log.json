@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-USXR",
-    "timestamp": "2026-12-01T14:35:58.335Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "7c04dcd83df49fc80f04f672cd6f2c50baa875782af624c783d21f7b2abeb302",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-6YQE",
     "timestamp": "2026-12-01T14:45:25.718Z",
     "repository": "HemmingwayAI/Hemmingway-1",
@@ -7490,6 +7475,21 @@
     "repository": "siderolabs/talos",
     "learningId": "learn-github-siderolabs-talos",
     "contentHash": "3ade3ba3576424d4c33c489cf44294406538d75162d53ed52daa7b4122129b9f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-86BZ",
+    "timestamp": "2026-12-03T04:05:51.503Z",
+    "repository": "u-root/u-root",
+    "learningId": "learn-github-u-root-u-root",
+    "contentHash": "0dc8fc8d1e1fdacda0e9fb1b3e82c3ba91d1e4b04bc0b51c3d8fbf3b83aa18eb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

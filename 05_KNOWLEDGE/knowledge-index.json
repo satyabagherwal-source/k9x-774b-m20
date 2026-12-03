@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T03:55:21.986Z",
+  "last_updated": "2026-12-03T04:06:05.754Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29447,
+  "total_items": 29450,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220452,9 +220452,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "142b55f3acf96b40e558a484e51d0e02b058137d1ddbe0f1f45f7b166a297b1a",
+      "content_hash": "77db639520b4b13b34ebc9ad1872ad56d19149227882adb14023ddf496a3979d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:22:42.128Z"
+      "persisted_at": "2026-12-03T04:06:05.417Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220464,9 +220464,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "091be97b1d2650630dbeefd6b9389bfb968143dfdd02295f66626d89fb316ace",
+      "content_hash": "bbaa85c512f75dbe50119ba36d5779785a99d9d073296c7c8243ee1349c53f23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:22:42.390Z"
+      "persisted_at": "2026-12-03T04:06:05.754Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -220515,8 +220515,8 @@
       "slug": "u-root-u-root",
       "platform": "github",
       "source_url": "https://github.com/u-root/u-root",
-      "source_version": "93bf83c8",
-      "content_hash": "b5fe07ecebf5e83ad93a3fbe96f6970844296c3e2cc34e1ed04458a2dc1db9b0",
+      "source_version": "b65ce188",
+      "content_hash": "0dc8fc8d1e1fdacda0e9fb1b3e82c3ba91d1e4b04bc0b51c3d8fbf3b83aa18eb",
       "dossier_path": "07_PROJECT_LEARNING/u-root-u-root-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/u-root-u-root-learnings.md",
       "promoted_rules": [
@@ -220549,6 +220549,11 @@
           "number": 11672,
           "title": "tools/mkuinitramfs: use one Go toolchain, not two",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11907,
+          "title": "vulnerability update",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220556,7 +220561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T01:50:37.358Z",
+      "verified_at": "2026-12-03T04:05:51.146Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220598,10 +220603,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-u-root-u-root-technical-construction-intelligence-u-root-u-root-core-invariants.md",
       "title": "Technical Construction Intelligence: u-root/u-root Core Invariants",
       "repository": "u-root/u-root",
-      "source_version": "610575b9",
-      "content_hash": "ad5c8a6257f0443199832f3a12e7be374c5b7cd0f7dd8846b2c44417f6cea6c8",
+      "source_version": "b65ce188",
+      "content_hash": "3c37e3189499eeeb65368e1f6ee2c58cc2982fbfb3f10b4d4d1af2be54d49a55",
       "domain_letter": "H",
-      "persisted_at": "2026-11-23T16:53:31.679Z"
+      "persisted_at": "2026-12-03T04:05:52.204Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-u-root-u-root": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-u-root-u-root",
@@ -220610,10 +220615,10 @@
       "relative_path": "08_VERIFICATION/u-root-u-root-verification-protocol-empirical-defect-shield-for-u-root-u-root.md",
       "title": "Verification Protocol: Empirical Defect Shield for u-root/u-root",
       "repository": "u-root/u-root",
-      "source_version": "93bf83c8",
-      "content_hash": "87b273252815c8f2d268fb4da6601b881459fa8a2379cf34c6f7dea219e7537a",
+      "source_version": "b65ce188",
+      "content_hash": "0582c88bc2843434840d548c2bcb4d8e115922d886e0d7c6b1c39f944f43fb9e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T01:50:38.377Z"
+      "persisted_at": "2026-12-03T04:05:52.511Z"
     },
     "learn-github-openreplay-openreplay": {
       "learning_id": "learn-github-openreplay-openreplay",
@@ -220886,9 +220891,9 @@
       "title": "Technical Construction Intelligence: u-root-u-root-learnings Core Invariants",
       "repository": "u-root-u-root-learnings",
       "source_version": "HEAD",
-      "content_hash": "253200db0ccf4bbd7ff6ebc8ed58ac3a267cfb89428539e0a22b72eb76293556",
+      "content_hash": "cd770b13d708c2f06766d73d4c97dbd24b8f1e736bc6153c59ffc5d777f96560",
       "domain_letter": "H",
-      "persisted_at": "2026-11-23T16:53:48.269Z"
+      "persisted_at": "2026-12-03T04:06:02.247Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-u-root-u-root-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-u-root-u-root-learnings",
@@ -220898,9 +220903,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for u-root-u-root-learnings",
       "repository": "u-root-u-root-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b3132cde31972e586dda5e0d3f4f17a9e65ca3f24c5a2bfdb6b426db4275608",
+      "content_hash": "4cc8b8ded4524981bb92a0905c646d7f16ac21f745967f8201b47ef9f491ac89",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T01:50:48.462Z"
+      "persisted_at": "2026-12-03T04:06:02.549Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-hexgrad-kokoro-82m-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-hexgrad-kokoro-82m-learnings-core-invariants",
@@ -231941,9 +231946,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "91839ef1c0a8675fcc5de521d7566d8505f424b1024686176ef6d2f6c7bdf25e",
+      "content_hash": "99149321f18e991c14ba8c6d35f082038a4fb2a16f9650bd21aa4130ccf2cdd2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T02:28:25.671Z"
+      "persisted_at": "2026-12-03T04:06:03.897Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231953,9 +231958,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d0e2cc8250ffa728f93383c1dbb5b5bc79aa967db15542bee1ba129238e68b4",
+      "content_hash": "c344675c0171dbcbe4375e14e53ac1d6b3e209e714a6b23ba6568a380fdd6346",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:28:25.891Z"
+      "persisted_at": "2026-12-03T04:06:04.194Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -355125,13 +355130,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OO3V-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8GTR-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c929f1afdb13ea6df375cab61434433b29547a4d880424dbc724bf6a7ad50010",
+      "content_hash": "79a946bc732cc8935fe3e4d82f61441150e636d6e675cb340dd4cae725d20913",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:22:41.804Z"
+      "persisted_at": "2026-12-03T04:06:05.103Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -407184,6 +407189,44 @@
       "content_hash": "71114f8f0e8739978fb8da88af41eed4c1a9af96cd0eebb93e16fb782c3a765a",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T03:55:16.730Z"
+    },
+    "rule-11907": {
+      "learning_id": "rule-11907",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11907,
+      "title": "vulnerability update",
+      "source_url": "https://github.com/u-root/u-root",
+      "source_version": "b65ce188",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T04:05:51.146Z"
+    },
+    "candidate_directive-vulnerability-update": {
+      "item_id": "candidate_directive-vulnerability-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-86MP-vulnerability-update.md",
+      "title": "vulnerability update",
+      "repository": "u-root/u-root",
+      "source_version": "b65ce188",
+      "content_hash": "e73bce3f15c82024b54cb5c614042e64fc902fee59559eb9427070fe70e77cd0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T04:05:51.890Z"
+    },
+    "candidate_directive-vendor-vulnerability-update": {
+      "item_id": "candidate_directive-vendor-vulnerability-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ED4-vendor-vulnerability-update.md",
+      "title": "vendor: vulnerability update",
+      "repository": "u-root-u-root-learnings",
+      "source_version": "HEAD",
+      "content_hash": "35a0ba6ddf99eb4249197c011cf36ed99487d13d69a844e94301989a03655049",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T04:06:01.913Z"
     }
   },
   "ai-builder-brain": {

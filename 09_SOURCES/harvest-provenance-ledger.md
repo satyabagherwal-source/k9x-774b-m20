@@ -15575,3 +15575,4 @@ Every entry in this ledger must capture:
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `11f11c0e` | Multi-dimensional audit evidence | 2026-12-03T03:44:08.004Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `d936ee9f` | Multi-dimensional audit evidence | 2026-12-03T03:44:16.123Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `dfb98ab8` | Multi-dimensional audit evidence | 2026-12-03T03:55:11.865Z |
+| `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `b65ce188` | Multi-dimensional audit evidence | 2026-12-03T04:05:51.508Z |

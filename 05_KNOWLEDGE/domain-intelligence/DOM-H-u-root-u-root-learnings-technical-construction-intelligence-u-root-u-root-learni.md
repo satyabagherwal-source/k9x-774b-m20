@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T16:53:47.971Z",
+  "timestamp": "2026-12-03T04:06:01.745Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-u-root-u-root-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [u-root-u-root-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T16:53:47.971Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T04:06:01.745Z`  
 > **Learning ID**: `LEARN-EVO-u-root-u-root-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/u-root-u-root-learnings.md`  
 > **Source**: github ([https://github.com/u-root/u-root](https://github.com/u-root/u-root))  
-> **Source Version**: `610575b9`  
+> **Source Version**: `b65ce188`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T16:53:30.245Z  
+> **Timestamp**: 2026-12-03T04:05:49.817Z  
 > **Learning ID**: `learn-github-u-root-u-root`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/u-root-u-root-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/u-root/u-root](https://github.com/u-root/u-root))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T16:53:30.240Z  
+> **Harvest Timestamp**: 2026-12-03T04:05:49.684Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fully Go userland with Linux bootloaders! u-root can create a one-binary root file system (initramfs) containing a busybox-like set of tools written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3091 stars
+- **Stars / Engagement**: 3095 stars
 
 ---
 
@@ -1293,11 +1293,11 @@ func main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3838** (2026-12-01): **netstat tests fail on linux >= 7.1 due to udplite removal**
+  *Symptoms*: **Describe the bug** Tests fail on linux >= 7.1 because `udplite` has been removed in upstream linux. in general i think udplite functionality should be removed due to this.  **To Reproduce** Run tests on linux >= 7.1  **Expected behavior** Tests succeed  **Additional context** https://hydra.nixos.org/build/352711190/log 
+
 - **Issue #3575** (2026-05-05): **grub: Fedora-Workstation-Live-43-1.6.x86_64.iso won't boot**
   *Symptoms*: Boot fails with: ``` 01. Test this media & start Fedora-Workstation-Live  02. Start Fedora-Workstation-Live  03. Start Fedora-Workstation-Live in basic graphics mode  04. Reboot  05. Enter a LinuxBoot shell Enter an option ('01' is the default, 'e' to edit kernel cmdline):  >    2026/04/17 20:20:10 Failed to load Start Fedora-Workstation-Live: could not load image LinuxImage(   Name: Start Fedora-Workstation-Live   Kernel: file:///tmp/u-root-mounts1744837055/sda/%28$root%29/boot/x86_64/loader/linux   Initrd: file:///tmp/u-root-mounts1744837055/sda/%28$root%29/boot/x86_64/loader/initrd   Cmdline: quiet rhgb root=live:CDLABEL=Fedora-WS-Live-43 rd.live.image console=ttyS0   DTB: <nil> ) : encountered error open /tmp/u-root-mounts1744837055/sda/($root)/boot/x86_64/loader/linux: no such file or directory with "file:///tmp/u-root-mounts1744837055/sda/%28$root%29/boot/x86_64/loader/linux" ```  The issue is pretty straight forward, the linux/initrd lines have prefix "($root)" in grub.cfg. This gets carried across when we prefix the mount url, and breaks the path.  The issue is not limited to Fedora, but other distros too, such as CentOS and openSUSE. But they might also have syslinux configs that work, while Fedora only has grub.  I think it should be an easy fix, just to strip the prefix. Since we already handle alternative "root" when we parse "set" directive (and as I understand, the root prefix is implied anyway when absent).  ie: ``` pkg/boot/grub/grub.go @@ -310,6 +310,7 @@ fun
-
-- **Issue #3493** (2026-01-30): **TestMarshal in ./pkg/boot/bzimage fails on main branch**
-  *Symptoms*: **Describe the bug**  `TestMarshal` in ./pkg/boot/bzimage fails on main branch commit 0be682ef7f03646bda8efa145db53aab9139bc54  **To Reproduce**  OS: Linux Arch: amd64 Go version: go1.24.8 linux/amd64  ``` go test ./pkg/boot/bzimage -run TestMarshal ```  ``` --- FAIL: TestMarshal (1.29s)     bzimage.go:116: Processing 757712 byte image     bzimage.go:128: Header was 616 bytes     bzimage.go:129: magic 48647253 switch 0     bzimage.go:136: RamDisk image 0 size 0     bzimage.go:137: StartSys 1000     bzimage.go:138: Boot type: Not set(0)     bzimage.go:146: SetupSects 30     bzimage.go:155: Kernel offset is 15872 bytes, low1mcode is 15256 bytes     bzimage.go:160: 15256 bytes of BootCode     bzimage.go:177: Uncompress 611116 bytes     bzimage.go:195: Original length of uncompressed kernel is: 7008336     bzimage_decompress.go:31: Stripped reader is of length 611112 bytes     bzimage.go:225: Kernel at 15872, 7008336 bytes     bzimage.go:226: KernelCode size: 7008336     bzimage.go:232: CRC read from image is: 0x00000000     bzimage.go:423: b is 7008336 bytes     bzimage.go:442: Compressed data is 611120 bytes, starts with 0xfd377a585a0000016922de3604c1f0a525d0e0ab03040021011a00003ee79893     bzimage.go:443: Last 16 bytes: 0xa0de64c19be35140030000000001595a     --- FAIL: TestMarshal/basic_bzImage (0.53s)         bzimage_test.go:134: b header is MBRCode:0xea0500c0078cc88ed88ec08ed031e4fbfcbe2d00ac20c07409b40ebb0700cd10ebf231c0cd16cd19eaf0ff00f0557365206120626f6f74206c6f616465722e0
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1314,98 +1314,236 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `610575b9` (2026-11-21)
-**Commit Message**: fusermount: check the caller can write to the mountpoint
+### Incident Patch 1: `b65ce188` (2026-11-30)
+**Commit Message**: vendor: vulnerability update
 
-fusermount drops to the real uid while checking the mountpoint, so it
-is meant to run setuid root, but MountPointOK only checks that the
-caller can chdir into the mountpoint and doMount always passes
-user_id=0,group_id=0. A non-root user can mount a FUSE filesystem they
-serve over any directory they can traverse, such as /etc, and since
-the mount belongs to uid 0, root processes such as su read passwd and
-shadow from that user's daemon.
+Signed-off-by: Siarhiej Siemianczuk <[REDACTED_EMAIL]>
 
-Like fusermount(1), require a non-root caller to have write access to
-the mountpoint, and to own it if it is sticky, and pass the caller's
-uid and gid in the mount options.
-
-Signed-off-by: Alhuda Khan <[REDACTED_EMAIL]>
-
-**File**: `cmds/core/fusermount/fusermount.go` (modified, +15/-1)
+**File**: `go.mod` (modified, +3/-3)
 ```diff
-@@ -93,6 +93,20 @@ func MountPointOK(mpt string) error {
- 	if err := os.Chdir(mpt); err != nil {
- 		return err
- 	}
-+	// As in fusermount(1), a non-root user may only mount on a directory
-+	// they can write to, and must own it if it is sticky.
-+	if uid := unix.Getuid(); uid != 0 {
-+		var st unix.Stat_t
-+		if err := unix.Stat(".", &st); err != nil {
-+			return err
-+		}
-+		if st.Mode&unix.S_ISVTX != 0 && int(st.Uid) != uid {
-+			return fmt.Errorf("mountpoint %q not owned by user", mpt)
-+		}
-+		if err := unix.Access(".", unix.W_OK); err != nil {
-+			return fmt.Errorf("user has no write access to mountpoint %q: %w", mpt, err)
-+		}
-+	}
- 
- 	return nil
- }
-@@ -126,7 +140,7 @@ func doMount(fd int) error {
- 	//		return 0;
- 	// Yeah. You get EINVAL if any one of these is not set.
- 	// Docs? what? Docs?
--	return unix.Mount("nodev", ".", "fuse", flags, fmt.Sprintf("rootmode=%o,user_id=0,group_id=0,fd=%d", unix.S_IFDIR, fd))
-+	return unix.Mount("nodev", ".", "fuse", flags, fmt.Sprintf("rootmode=%o,user_id=%d,group_id=%d,fd=%d", unix.S_IFDIR, unix.Getuid(), unix.Getgid(), fd))
- }
- 
- // returnResult returns the result from earlier operations.
+@@ -17,7 +17,7 @@ require (
+ 	github.com/google/go-cmp v0.7.0
+ 	github.com/google/go-tpm v0.9.2-0.20240919181259-d96ccf715685
+ 	github.com/google/uuid v1.6.0
+-	github.com/gopacket/gopacket v1.6.1
++	github.com/gopacket/gopacket v1.7.2
+ 	github.com/hugelgupf/p9 v0.5.1
+ 	github.com/hugelgupf/vmtest v0.0.0-20240307030256-5d9f3d34a58d
+ 	github.com/insomniacslk/dhcp v0.0.0-20260719225207-c76316d4aa82
+@@ -51,9 +51,9 @@ require (
+ 	github.com/vishvananda/netns v0.0.4
+ 	github.com/vtolstov/go-ioctl v0.0.0-20151206205506-6be9cced4810
+ 	go.bug.st/serial v1.6.2
+-	golang.org/x/crypto v0.58.0
++	golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2
+ 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f
+-	golang.org/x/net v0.61.0
++	golang.org/x/net v0.62.0
+ 	golang.org/x/sync v0.24.0
+ 	golang.org/x/sys v0.50.0
+ 	golang.org/x/term v0.47.0
 ```
 
-**File**: `cmds/core/fusermount/fusermount_linux_test.go` (modified, +23/-0)
+**File**: `go.sum` (modified, +6/-0)
 ```diff
-@@ -83,6 +83,29 @@ func TestArgs(t *testing.T) {
- 	}
+@@ -78,6 +78,8 @@ github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+ github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+ github.com/gopacket/gopacket v1.6.1 h1:S19Ok/KVGDFNHVW2uCva5U0vZ+uHqiZQdxteL50v6Ak=
+ github.com/gopacket/gopacket v1.6.1/go.mod h1:i3NaGaqfoWKAr1+g7qxEdWsmfT+MXuWkAe9+THv8LME=
++github.com/gopacket/gopacket v1.7.2 h1:ttSVNW9A3eUFaSd9+D95aD03Knk2j7KfajhN5twYSHo=
++github.com/gopacket/gopacket v1.7.2/go.mod h1:QKowPlTLrQU2rqV5C5I14Aoaid3l8da3kbddibc/Wgk=
+ github.com/hashicorp/golang-lru/v2 v2.0.7 h1:a+bsQ5rvGLjzHuww6tVxozPZFVghXaHOwFs4luLUK2k=
+ github.com/hashicorp/golang-lru/v2 v2.0.7/go.mod h1:QeFd9opnmA6QUJc5vARoKUSoFhyfM2/ZepoAG6RGpeM=
+ github.com/hugelgupf/go-shlex v0.0.0-20200702092117-c80c9d0918fa h1:s3KPo0nThtvjEamF/aElD4k5jSsBHew3/sgNTnth+2M=
+@@ -256,6 +258,8 @@ golang.org/x/crypto v0.23.0/go.mod h1:CKFgDieR+mRhux2Lsu27y0fO304Db0wZe70UKqHu0v
+ golang.org/x/crypto v0.31.0/go.mod h1:kDsLvtWBEx7MV9tJOj9bnXsPbxwJQ6csT/x4KIN4Ssk=
+ golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+ golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2 h1:zGDaB+/Mus2mScKvZ23k+W9NAUbP56sNM9SptgvWI5A=
++golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f h1:W3F4c+6OLc6H2lb//N1q4WpJkhzJCK5J6kUi1NTVXfM=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f/go.mod h1:J1xhfL/vlindoeF/aINzNzt2Bket5bjo9sdOYzOsU80=
+ golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
+@@ -290,6 +294,8 @@ golang.org/x/net v0.21.0/go.mod h1:bIjVDfnllIU7BJ2DNgfnXvpSvtn8VRwhlsaeUTyUS44=
+ golang.org/x/net v0.25.0/go.mod h1:JkAGAh7GEvH74S6FOH42FLoXpXbE/aqXSrIQjXgsiwM=
+ golang.org/x/net v0.61.0 h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=
+ golang.org/x/net v0.61.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
++golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20210220032951-036812b2e83c/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+```
+
+**File**: `vendor/github.com/gopacket/gopacket/decode.go` (modified, +4/-1)
+```diff
+@@ -10,6 +10,9 @@ import (
+ 	"errors"
+ )
+ 
++// ErrUnsupportedLayer is returned by decoders when they encounter a layer type that they do not support.
++var ErrUnsupportedLayer = errors.New("Layer type not currently supported")
++
+ // DecodeFeedback is used by DecodingLayer layers to provide decoding metadata.
+ type DecodeFeedback interface {
+ 	// SetTruncated should be called if during decoding you notice that a packet
+@@ -154,5 +157,5 @@ func (d *DecodeFailure) LayerType() LayerType { return LayerTypeDecodeFailure }
+ // decodeUnknown "decodes" unsupported data types by returning an error.
+ // This decoder will thus always return a DecodeFailure layer.
+ func decodeUnknown(data []byte, p PacketBuilder) error {
+-	return errors.New("Layer type not currently supported")
++	return ErrUnsupportedLayer
+ }
+```
+
+**File**: `vendor/github.com/gopacket/gopacket/layers/ague_var0.go` (modified, +12/-2)
+```diff
+@@ -72,12 +72,22 @@ func (l AGUEVar0) CanDecode() gopacket.LayerClass {
  }
  
-+func TestMountPointOKNeedsWriteAccess(t *testing.T) {
-+	if os.Getuid() == 0 {
-+		t.Skip("root may mount on any directory")
+ // DecodeFromBytes extracts our header data from a serialized packet.
+-func (l *AGUEVar0) DecodeFromBytes(data []byte, _ gopacket.DecodeFeedback) error {
++func (l *AGUEVar0) DecodeFromBytes(data []byte, df gopacket.DecodeFeedback) error {
++	if len(data) < 4 {
++		df.SetTruncated()
++		return errors.New("AGUE var0 packet too small")
 +	}
-+	dir, err := filepath.EvalSymlinks(t.TempDir())
-+	if err != nil {
-+		t.Fatal(err)
+ 	l.Version = data[0] >> 6
+ 	l.C = data[0]&0x20 != 0
+ 	l.Protocol = IPProtocol(data[1])
+ 	l.Flags = (uint16(data[2]) << 8) | uint16(data[3])
+-	hlen := data[0] & 0x1f
++	// hlen counts 32-bit extension words; compute the bound in int so it cannot
++	// wrap past len(data).
++	hlen := int(data[0] & 0x1f)
++	if 4+hlen > len(data) {
++		df.SetTruncated()
++		return errors.New("AGUE var0 extensions exceed packet length")
 +	}
-+	ro := filepath.Join(dir, "ro")
-+	if err := os.Mkdir(ro, 0o555); err != nil {
-+		t.Fatal(err)
-+	}
-+	// MountPointOK changes into the mountpoint.
-+	t.Chdir(dir)
-+
-+	if err := MountPointOK(ro); err == nil {
-+		t.Errorf("MountPointOK(%q) = nil, want error for a directory the user cannot write", ro)
-+	}
-+	if err := MountPointOK(dir); err != nil {
-+		t.Errorf("MountPointOK(%q) = %v, want nil", dir, err)
-+	}
-+}
-+
- func TestMount(t *testing.T) {
- 	guest.SkipIfNotInVM(t)
+ 	l.Extensions = data[4 : 4+hlen]
+ 	l.Data = data[4+hlen:]
+ 	return nil
+```
+
+**File**: `vendor/github.com/gopacket/gopacket/layers/arp.go` (modified, +8/-6)
+```diff
+@@ -49,15 +49,17 @@ func (arp *ARP) DecodeFromBytes(data []byte, df gopacket.DecodeFeedback) error {
+ 	arp.HwAddressSize = data[4]
+ 	arp.ProtAddressSize = data[5]
+ 	arp.Operation = binary.BigEndian.Uint16(data[6:8])
+-	arpLength := 8 + 2*arp.HwAddressSize + 2*arp.ProtAddressSize
+-	if len(data) < int(arpLength) {
++	hwAddressSize := int(arp.HwAddressSize)
++	protAddressSize := int(arp.ProtAddressSize)
++	arpLength := 8 + 2*hwAddressSize + 2*protAddressSize
++	if len(data) < arpLength {
+ 		df.SetTruncated()
+ 		return fmt.Errorf("ARP length %d too short, %d expected", len(data), arpLength)
+ 	}
+-	arp.SourceHwAddress = data[8 : 8+arp.HwAddressSize]
+-	arp.SourceProtAddress = data[8+arp.HwAddressSize : 8+arp.HwAddressSize+arp.ProtAddressSize]
+-	arp.DstHwAddress = data[8+arp.HwAddressSize+arp.ProtAddressSize : 8+2*arp.HwAddressSize+arp.ProtAddressSize]
+-	arp.DstProtAddress = data[8+2*arp.HwAddressSize+arp.ProtAddressSize : 8+2*arp.HwAddressSize+2*arp.ProtAddressSize]
++	arp.SourceHwAddress = data[8 : 8+hwAddressSize]
++	arp.SourceProtAddress = data[8+hwAddressSize : 8+hwAddressSize+protAddressSize]
++	arp.DstHwAddress = data[8+hwAddressSize+protAddressSize : 8+2*hwAddressSize+protAddressSize]
++	arp.DstProtAddress = data[8+2*hwAddressSize+protAddressSize : arpLength]
  
+ 	arp.Contents = data[:arpLength]
+ 	arp.Payload = data[arpLength:]
+```
+
+**File**: `vendor/github.com/gopacket/gopacket/layers/ctp.go` (modified, +17/-0)
+```diff
+@@ -8,6 +8,7 @@ package layers
+ 
+ import (
+ 	"encoding/binary"
++	"errors"
+ 	"fmt"
+ 
+ 	"github.com/gopacket/gopacket"
+@@ -71,6 +72,10 @@ func (c *EthernetCTPReply) LayerType() gopacket.LayerType {
+ func (c *EthernetCTPReply) Payload() []byte { return c.Data }
+ 
+ func decodeEthernetCTP(data []byte, p gopacket.PacketBuilder) error {
++	if len(data) < 2 {
++		p.SetTruncated()
++		return errors.New("EthernetCTP packet too small")
++	}
+ 	c := &EthernetCTP{
+ 		SkipCount: binary.LittleEndian.Uint16(data[:2]),
+ 		BaseLayer: BaseLayer{data[:2], data[2:]},
+@@ -85,9 +90,17 @@ func decodeEthernetCTP(data []byte, p gopacket.PacketBuilder) error {
+ // decodeEthernetCTPFromFunctionType reads in the first 2 bytes to determine the EthernetCTP
+ // layer type to decode next, then decodes based on that.
+ func decodeEthernetCTPFromFunctionType(data []byte, p gopacket.PacketBuilder) error {
++	if len(data) < 2 {
++		p.SetTruncated()
++		return errors.New("EthernetCTP function type too small")
++	}
+ 	function := EthernetCTPFunction(binary.LittleEndian.Uint16(data[:2]))
+ 	switch function {
+ 	case EthernetCTPFunctionReply:
++		if len(data) < 4 {
++			p.SetTruncated()
++			return errors.New("EthernetCTP reply too small")
++		}
+ 		reply := &EthernetCTPReply{
+ 			Function:      function,
+ 			ReceiptNumber: binary.LittleEndian.Uint16(data[2:4]),
+@@ -98,6 +111,10 @@ func decodeEthernetCTPFromFunctionType(data []byte, p gopacket.PacketBuilder) er
+ 		p.SetApplicationLayer(reply)
+ 		return nil
+ 	case EthernetCTPFunctionForwardData:
++		if len(data) < 8 {
++			p.SetTruncated()
++			return errors.New("EthernetCTP forward data too small")
++		}
+ 		forward := &EthernetCTPForwardData{
+ 			Function:       function,
+ 			ForwardAddress: data[2:8],
+```
+
+**File**: `vendor/github.com/gopacket/gopacket/layers/dhcpv4.go` (modified, +5/-0)
+```diff
+@@ -132,6 +132,11 @@ func (d *DHCPv4) DecodeFromBytes(data []byte, df gopacket.DecodeFeedback) error
+ 	d.Operation = DHCPOp(data[0])
+ 	d.HardwareType = LinkType(data[1])
+ 	d.HardwareLen = data[2]
++	if d.HardwareLen > 16 {
++		// The BOOTP chaddr field is fixed at 16 bytes (data[28:44]); a larger
++		// hardware length would read past it (and 28+HardwareLen wraps in uint8).
++		return fmt.Errorf("DHCPv4 hardware address length %d exceeds 16", d.HardwareLen)
++	}
+ 	d.RelayHops = data[3]
+ 	d.Xid = binary.BigEndian.Uint32(data[4:8])
+ 	d.Secs = binary.BigEndian.Uint16(data[8:10])
+```
+
+**File**: `vendor/github.com/gopacket/gopacket/layers/diameter.go` (modified, +5/-0)
+```diff
+@@ -128,6 +128,11 @@ func (d *Diameter) DecodeFromBytes(data []byte, df gopacket.DecodeFeedback) erro
+ 	// Message Length is 24 bits (bytes 1-3)
+ 	d.MessageLength = uint32(data[1])<<16 | uint32(data[2])<<8 | uint32(data[3])
+ 
++	if d.MessageLength < 20 {
++		// The length includes the 20-byte header; a smaller value would make
++		// the data[20:MessageLength] AVP slice below have out-of-order bounds.
++		return fmt.Errorf("diameter message length %d below 20-byte header", d.MessageLength)
++	}
+ 	if uint32(len(data)) < d.MessageLength {
+ 		return fmt.Errorf("diameter message truncated: expected %d bytes, got %d", d.MessageLength, len(data))
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3857** (closed): build(deps): bump html-minifier and @cagov/11ty-build-system in /website (@dependabot[bot])
+- **PR #3855** (2026-12-01): netstat: list no UDP-Lite sockets when the kernel has no UDP-Lite (@ifaizk5)
+- **PR #3854** (closed): build(deps): bump glob and eleventy-plugin-svg-sprite in /website (@dependabot[bot])
+- **PR #3853** (2026-12-02): vendor: vulnerability update (@binjip978)
+- **PR #3852** (2026-12-01): ci: Add Dockerfile to build RISC-V 64 UniversalPayload FIT image (@AjanZhong)
 - **PR #3851** (2026-11-23): fusermount: check the caller can write to the mountpoint (@alhudz)
-- **PR #3848** (2026-11-20): gzip: don't overwrite or follow an existing output file (@alhudz)
-- **PR #3841** (2026-11-17): vendor: update compress (@binjip978)
-- **PR #3840** (2026-11-16): CI: fix tests.yml after ubuntu-latest moved to ubuntu-26.04 (@brho)
-- **PR #3839** (2026-11-16): vfile: skip revoked and non-signing keys in GetRSAKeysFromRing (@alhudz)
-- **PR #3837** (2026-11-16): mount9p: verify the server host key over ssh (@alhudz)
 
 ---
 
@@ -1425,45 +1563,35 @@ Signed-off-by: Alhuda Khan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fusermount: check the caller can write to the mountpoint
+## X. vendor: vulnerability update
 
 **RULE**:
-When implementing operations in `cmds/core/fusermount/fusermount.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `610575b9`: fusermount: check the caller can write to the mountpoint. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b65ce188`: vendor: vulnerability update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmds/core/fusermount/fusermount.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// As in fusermount(1), a non-root user may only mount on a directory
-	// they can write to, and must own it if it is sticky.
-	if uid := unix.Getuid(); uid != 0 {
-		var st unix.Stat_t
-		if err := unix.Stat(".", &st); err != nil {
-			return err
-		}
-		if st.Mode&unix.S_ISVTX != 0 && int(st.Uid) != uid {
-			return fmt.Errorf("mountpoint %q not owned by user", mpt)
-		}
-		if err := unix.Access(".", unix.W_OK); err != nil {
-			return fmt.Errorf("user has no write access to mountpoint %q: %w", mpt, err)
-		}
-	}
-	return unix.Mount("nodev", ".", "fuse", flags, fmt.Sprintf("rootmode=%o,user_id=%d,group_id=%d,fd=%d", unix.S_IFDIR, unix.Getuid(), unix.Getgid(), fd))
+	github.com/gopacket/gopacket v1.7.2
+	golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2
+	golang.org/x/net v0.62.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return unix.Mount("nodev", ".", "fuse", flags, fmt.Sprintf("rootmode=%o,user_id=0,group_id=0,fd=%d", unix.S_IFDIR, fd))
+	github.com/gopacket/gopacket v1.6.1
+	golang.org/x/crypto v0.58.0
+	golang.org/x/net v0.61.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `610575b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b65ce188` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

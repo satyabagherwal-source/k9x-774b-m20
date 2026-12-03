@@ -6043,10 +6043,10 @@
     "repository": "u-root/u-root",
     "platform": "github",
     "sourceUrl": "https://github.com/u-root/u-root",
-    "sourceVersion": "93bf83c8",
+    "sourceVersion": "b65ce188",
     "license": "BSD-3-Clause",
-    "contentHash": "b5fe07ecebf5e83ad93a3fbe96f6970844296c3e2cc34e1ed04458a2dc1db9b0",
-    "lastHarvestedAt": "2026-12-02T01:50:37.643Z",
+    "contentHash": "0dc8fc8d1e1fdacda0e9fb1b3e82c3ba91d1e4b04bc0b51c3d8fbf3b83aa18eb",
+    "lastHarvestedAt": "2026-12-03T04:05:51.508Z",
     "learningId": "learn-github-u-root-u-root"
   },
   "shoutem-ui": {
