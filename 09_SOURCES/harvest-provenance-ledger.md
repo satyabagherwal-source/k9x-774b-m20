@@ -15695,3 +15695,8 @@ Every entry in this ledger must capture:
 | `learn-github-gee1k-upic` | `https://github.com/gee1k/uPic` | `c9d8b18f` | Multi-dimensional audit evidence | 2026-12-03T12:57:16.122Z |
 | `learn-github-shiguangschedule-shiguangschedule` | `https://github.com/ShiGuangSchedule/shiguangschedule` | `46d89d65` | Multi-dimensional audit evidence | 2026-12-03T12:57:22.245Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `105b4f8f` | Multi-dimensional audit evidence | 2026-12-03T12:57:27.252Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `b4631394` | Multi-dimensional audit evidence | 2026-12-03T13:07:08.460Z |
+| `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `ec3b8571` | Multi-dimensional audit evidence | 2026-12-03T13:07:14.125Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `dc647e9d` | Multi-dimensional audit evidence | 2026-12-03T13:07:17.884Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `887ec8ea` | Multi-dimensional audit evidence | 2026-12-03T13:07:22.283Z |
+| `learn-dom-d-dd8625be` | `project://aws-aws-cdk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | 2026-12-03T13:07:54.769Z |

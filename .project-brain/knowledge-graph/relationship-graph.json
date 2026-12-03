@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-03T10:20:38.789Z",
+  "updated_at": "2026-12-03T13:07:54.766Z",
   "statistics": {
-    "total_nodes": 696,
+    "total_nodes": 697,
     "total_edges": 273,
     "domain_distribution": {
-      "D": 406,
+      "D": 407,
       "M": 1,
       "H": 145,
       "J": 23,
@@ -15531,6 +15531,28 @@
       ],
       "created_at": "2026-12-03T10:20:38.788Z",
       "updated_at": "2026-12-03T10:20:38.788Z"
+    },
+    "DOM-D-DD8625BE": {
+      "id": "DOM-D-DD8625BE",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): aws/aws-cdk",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  \n> **Source**: github ([https://github.com/aws/aws-cdk](h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  \n> **Source**: github ([https://github.com/aws/aws-cdk](h",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://aws-aws-cdk/aws-aws-cdk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T13:07:28.042Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aws-aws-cdk)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-03T13:07:54.766Z",
+      "updated_at": "2026-12-03T13:07:54.766Z"
     }
   },
   "edges": [

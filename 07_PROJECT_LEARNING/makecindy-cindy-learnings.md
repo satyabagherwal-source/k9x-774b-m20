@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source**: github ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
-> **Source Version**: `04fd5031`  
+> **Source Version**: `ec3b8571`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T18:58:30.483Z  
+> **Timestamp**: 2026-12-03T13:07:12.835Z  
 > **Learning ID**: `learn-github-makecindy-cindy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T18:58:30.476Z  
+> **Harvest Timestamp**: 2026-12-03T13:07:12.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10764 stars
+- **Stars / Engagement**: 10960 stars
 
 ---
 
@@ -536,6 +536,11 @@ mountPage({
       <span data-send-sample="hover" className="inline-flex"><style>{'[data-send-sample="hover"] .composer-send-face{background:var(--send-btn-hover-bg)!important}[data-send-sample="pressed"] .composer-send-face{background:var(--send-btn-pressed-bg)!important}'}</style><SendButton disabled={false} onClick={() => {}} /></span>
       <span data-send-sample="pressed" className="inline-flex"><SendButton disabled={false} onClick={() => {}} /></span>
       <span data-pointer="send" className="inline-flex"><SendButton disabled={false} onClick={() => {}} /></span>
+      <span>Stop (beam)</span>
+      <SendButton disabled={false} isStreaming onClick={() => {}} />
+      <span className="inline-flex"><SendButton disabled={false} isStreaming onClick={() => {}} /></span>
+      <span className="inline-flex" style={{ transform: 'scale(2)', transformOrigin: 'left center' }}><SendButton disabled={false} isStreaming onClick={() => {}} /></span>
+      <span />
     </div>
     <div data-permission-prompt className="mt-4 max-w-[600px]">
       <PermissionPrompt
@@ -803,210 +808,97 @@ export default {
 
 ```
 
-### Core Architecture Module: `apps/desktop/scripts/fixtures/orca-worker-project/ui-page.mjs`
+### Core Architecture Module: `apps/desktop/scripts/fixtures/header-icon-states.mjs`
 ```
 import assert from 'node:assert/strict';
-export default {
-  name: 'orca-worker-project',
-  entry: './worker-project-fixture.tsx',
-  viewport: { width: 560, height: 640 },
-  real: 'WorkerProjectField, selection hook, FolderPickerPopover, BranchWorktreeChip, RolePillDropdown, themes, fonts and five locales',
-  notCovered:
-    'Full Worker creation popover, model/device selection, native folder dialog, filesystem discovery, IPC and actual worktree creation',
-  cases: {
-    'attention-error': {
-      about: 'Idle Worker with unhandled task error in tabs, both menus and collapsed trigger',
-    },
-    'attention-awaiting': {
-      about: 'Waiting confirmation shown as blue avatar dots including collapsed trigger',
-    },
-    'attention-done': {
-      about:
-        'Completion unread stays green for unselected Worker and does not aggregate on trigger',
-    },
-    default: {
-      about:
-        'Inherited Lead worktree, new-worktree branch chooser, project search and dirty other project',
-    },
-    'same-repo': {
-      about:
-        'Browsing the main checkout preserves that selection; current-project row restores inherited worktree',
-    },
-    'browse-error': { about: 'Native folder dialog failure leaves the current project usable' },
-    missing: { about: 'Missing directory explains why creation cannot continue' },
-    empty: { about: 'Empty repository explains why worktree creation is unavailable' },
-    detached: {
-      about: 'Detached HEAD is displayed as a short SHA and allows choosing a real branch',
-    },
-    workers: { about: 'Worker project badge appears only for the other project' },
-    dialogue: { about: 'Dialogue Lead hides checkbox until a Git project is selected' },
-  },
-  async ready(page) {
-    await page.getByRole('button').first().waitFor();
-  },
-  async check(page, ui) {
-    if (ui.case.startsWith('attention-')) {
-      const key =
-        ui.case === 'attention-error'
-          ? 'errorBadgeAria'
-          : ui.case === 'attention-awaiting'
-            ? 'awaitingBadgeAria'
-            : 'unread';
-      const label = await ui.t(`orca.rolePill.${key}`);
-      await page.getByTestId('attention-tabs').getByLabel(label).waitFor();
-      const dropdown = page.getByTestId('attention-dropdown');
-      if (ui.case !== 'attention-done') await dropdown.getByLabel(label).waitFor();
-      await ui.capture('tabs-and-collapsed');
-      await dropdown.getByRole('button', { name: /frontend/ }).click();
-      // ERR 是行按钮的相邻徽章；蓝 / 绿点在按钮头像里。
-      if (ui.case === 'attention-error') assert.equal(await dropdown.getByLabel(label).count(), 2);
-      else
-        await dropdown
-          .getByRole('button', { name: /reviewer/ })
-          .getByLabel(label)
-          .waitFor();
-      await ui.capture('dropdown-list');
-      await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: await ui.t('orca.rolePill.layoutMenuLabel') }).click();
-      await ui.capture('layout-menu-list');
-      return;
+
+// UI regression for group/private production headers (DESIGN §4, §14.2/14.6).
+// Existing click tests do not resolve CSS or keyboard/press paint. One ordinary
+// action row is the minimum input; screenshots keep its complete header in view.
+export function readHeaderIconStyle(button) {
+  return button.evaluate(element => {
+    const style = getComputedStyle(element);
+    const face = getComputedStyle(element, '::before');
+    return { color: style.color, background: face.backgroundColor, focus: style.boxShadow,
+      width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height,
+      opacity: Number(style.opacity), disabled: element.disabled };
+  });
+}
+
+// #14061 Windows feedback: the same production buttons must sit below the
+// window drag bar on Windows and inside it on macOS. DOM-only tests cannot
+// detect geometry; one loaded conversation per entry point suffices (UI tier).
+export function chatActionsInContent(ui) {
+  return ui.platform === 'win32' && ui.role !== 'before';
+}
+
+export async function checkChatActionPlacement(page, ui, controls) {
+  const titlebar = await page.locator('header[data-plugin-ui-element="header"]').boundingBox();
+  assert.ok(titlebar, 'window title bar is visible');
+  for (const control of controls) {
+    const box = await control.boundingBox();
+    assert.ok(box, 'the conversation action is visible');
+    if (chatActionsInContent(ui)) {
+      assert.ok(box.y >= titlebar.y + titlebar.height, 'Windows conversation action is below the window title bar');
+    } else {
+      assert.ok(box.y >= titlebar.y && box.y + box.height <= titlebar.y + titlebar.height,
+        'conversation action remains inside the window title bar');
     }
-    if (ui.case === 'workers') {
-      await page.getByRole('button', { name: /frontend/ }).click();
-      await page.getByText('design-system', { exact: true }).first().waitFor();
-      await ui.capture('worker-project-badge');
-      return;
+  }
+  if (ui.platform === 'win32') await ui.capture('windows-chat-layout');
+}
+
+export async function checkHeaderIconStates(page, ui, { controls, header, widths }) {
+  const titlebarColor = await header.evaluate(element => {
+    const probe = document.createElement('span');
+    probe.style.color = 'hsl(var(--titlebar-icon))';
+    element.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  });
+  const measured = {};
+  await page.mouse.move(0, 0);
+  measured.default = await Promise.all(controls.map(readHeaderIconStyle));
+  await ui.capture('header-default', { locator: header });
+  for (const state of ['hover', 'pressed', 'focus']) {
+    measured[state] = [];
+    for (const [index, button] of controls.entries()) {
+      await page.mouse.move(0, 0);
+      if (state === 'focus') {
+        await button.focus();
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        assert.equal(await button.evaluate(element => element === document.activeElement), true);
+      } else {
+        await button.hover();
+        if (state === 'pressed') await page.mouse.down();
+      }
+      measured[state].push(await readHeaderIconStyle(button));
+      await ui.capture(`header-${state}-${index}`, { locator: header });
+      if (state === 'pressed') {
+        // Menus open on pointer-down; release outside and close that real menu
+        // before measuring the next action. Click-only actions stay closed.
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+        await page.keyboard.press('Escape');
+      }
     }
-    const current = await ui.t('orca.workerProject.current');
-    const checkbox = page.getByRole('checkbox');
-    if (ui.case === 'same-repo') {
-      await page.getByRole('button', { name: current, exact: true }).click();
-      await page
-        .getByRole('button', { name: await ui.t('newChat.folderPicker.browseProjectFolder') })
-        .click();
-      await page
-        .getByText(await ui.t('orca.workerProject.direct', { project: 'cindy', branch: 'main' }))
-        .waitFor();
-      await ui.capture('explicit-main-checkout');
-      await page.getByText(await ui.t('orca.workerProject.newWorktree'), { exact: true }).click();
-      const sourceBranch = page.getByRole('button', {
-        name: await ui.t('newChat.branchChip.label'),
-        exact: true,
-      });
-      assert.equal(await sourceBranch.textContent(), 'main');
-      await ui.capture('same-repo-source-branch');
-      await page.getByRole('button', { name: 'cindy', exact: true }).click();
-      await page.getByRole('button', { name: 'cindy /projects/cindy', exact: true }).click();
-      await page.getByRole('button', { name: current, exact: true }).waitFor();
-      await ui.capture('restored-inherited-worktree');
-      return;
+  }
+  console.log('HEADER_ICON_STATES', ui.case, ui.role, ui.theme, JSON.stringify(measured));
+  for (const [state, values] of Object.entries(measured)) {
+    for (const [index, value] of values.entries()) {
+      assert.equal(value.color, values[0].color, `${state}: same ordinary-action foreground`);
+      assert.equal(value.background, values[0].background, `${state}: same button face`);
+      assert.equal(value.width, widths[index]);
+      assert.equal(value.height, widths[index]);
+      if (state === 'focus') assert.equal(value.focus, values[0].focus, 'same keyboard focus ring');
     }
-    if (ui.case === 'browse-error') {
-      await page.getByRole('button', { name: current, exact: true }).click();
-      await page
-        .getByRole('button', { name: await ui.t('newChat.folderPicker.browseProjectFolder') })
-        .click();
-      await page
-        .getByRole('alert')
-        .getByText(await ui.t('newChat.folderPicker.browseFailed'))
-        .waitFor();
-      await ui.capture('native-folder-error');
-      await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: current, exact: true }).waitFor();
-      assert.equal(
-        await page.getByText(await ui.t('ccAgent.common.loading'), { exact: true }).count(),
-        0,
-      );
-      await ui.capture('native-folder-error-dismissed');
-      return;
-    }
-    if (ui.case === 'missing') {
-      assert.equal(await checkbox.count(), 0);
-      await page
-        .getByRole('status')
-        .getByText(await ui.t('orca.workerProject.missingDirectory'))
-        .waitFor();
-      assert.equal(
-        await page
-          .getByText(
-            await ui.t('orca.workerProject.notGit', { directory: '/projects/missing-project' }),
-            { exact: true },
-          )
-          .count(),
-        0,
-      );
-      await ui.capture('missing-directory');
-      return;
-    }
-    if (ui.case === 'empty') {
-      assert.equal(await checkbox.count(), 0);
-      await page
-        .getByText(await ui.t('orca.workerProject.emptyRepo', { directory: '/projects/cindy' }))
-        .waitFor();
-      await ui.capture('empty-repository');
-      return;
-    }
-    const detachedLabel = await ui.t('orca.workerProject.detachedHead', { sha: 'abcdef01' });
-    const sourceLabel = ui.case === 'detached' ? detachedLabel : 'feat/worker-project-picker';
-    if (ui.case === 'dialogue') assert.equal(await checkbox.count(), 0);
-    else {
-      await page.getByText(await ui.t('orca.workerProject.newWorktree'), { exact: true }).click();
-      await page
-        .getByText(await ui.t('orca.workerProject.splitWarning', { branch: sourceLabel }))
-        .waitFor();
-      await ui.capture('new-worktree');
-      await page
-        .getByRole('button', { name: await ui.t('newChat.branchChip.label'), exact: true })
-        .click();
-      await page.getByRole('option', { name: 'main', exact: true }).waitFor();
-      await ui.capture('branches');
-      if (ui.case === 'detached') {
-        await page.getByRole('option', { name: 'main', exact: true }).click();
-        const branchButton = page.getByRole('button', {
-          name: await ui.t('newChat.branchChip.label'),
-          exact: true,
-        });
-        assert.equal(await branchButton.textContent(), 'main');
-        await ui.capture('detached-pick-branch');
-      } else await page.keyboard.press('Escape');
-    }
-    await page.getByRole('button', { name: current, exact: true }).click();
-    await page.getByRole('textbox').waitFor();
-    assert.equal(
-      await page.getByText(await ui.t('newChat.folderPicker.dialogue'), { exact: true }).count(),
-      0,
-    );
-    assert.equal(
-      await page
-        .getByRole('button', { name: await ui.t('newChat.folderPicker.removeFromList') })
-        .count(),
-      0,
-    );
-    await ui.capture('projects');
-    await page.getByRole('textbox').fill('design-system');
-    await page.getByText('design-system', { exact: true }).click();
-    await page.getByText(await ui.t('orca.workerProject.dirty')).waitFor();
-    assert.equal(await checkbox.isChecked(), false, 'project changes reset worktree selection');
-    if (ui.case === 'detached') {
-      await page
-        .getByText(
-          await ui.t('orca.workerProject.directDetached', {
-            project: 'design-system',
-            branch: detachedLabel,
-          }),
-        )
-        .waitFor();
-    }
-    await ui.capture('other-project');
-    await page.getByText(await ui.t('orca.workerProject.newWorktree'), { exact: true }).click();
-    const rememberedBranch = page.getByRole('button', {
-      name: await ui.t('newChat.branchChip.label'),
-      exact: true,
-    });
-    assert.equal(await rememberedBranch.textContent(), 'release/v2');
-    await ui.capture('remembered-source-branch');
-  },
-};
+  }
+  assert.equal(measured.default[0].color, titlebarColor, 'ordinary actions use the existing titlebar token');
+  assert.notEqual(measured.focus[0].focus, 'none', 'keyboard focus remains visible');
+  return measured;
+}
 
 ```
 
@@ -1016,17 +908,11 @@ export default {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13748** (2026-11-28): **远程调用插件引擎（如 Antigravity）多账号池时，任务底栏仍显示已暂停默认账号的额度**
-  *Symptoms*: **提交人**: Aclor **客户端版本**: 0.1.149  ---  ### 现象描述 宿主机在插件引擎（如 Antigravity）的账号池中登录了两个账号：将原始默认账号（`default`）关闭/暂停（`paused: true`），只启用第二个账号（`paused: false`）。任务实际绑定并消耗的是启用的第二个账号（`plugin-engine-accounts.json` 中 `bindings` 已指向该账号），但在另一台电脑通过 Device Link 远程打开该任务（或远程调用该插件引擎）时，任务底栏及点击弹出的额度浮层仍然显示已被关闭的原始账号额度（例如剩 66%），与当前实际在用账号的真实剩余额度（例如约 98%）不符。  ### 复现步骤 1. 在宿主机安装并配置支持多账号池的插件引擎（如 Antigravity），登录两个账号（原始 `default` 账号 + 新增第二个账号）。 2. 在账号池中暂停/关闭原始 `default` 账号（`paused: true`），仅保持第二个账号启用，并用第二个账号运行一个任务（使两者剩余额度存在明显差异）。 3. 在同账号的另一台电脑上，通过 Device Link 远程查看该任务或远程调用该插件引擎。 4. 观察任务底栏的额度胶囊并点击展开额度弹层，对比宿主机实际活跃账号的剩余额度。  ### 预期行为 远程任务底栏与额度弹层应按该任务实际绑定的账号读取并显示额度；在任务尚未绑定具体账号或无会话上下文的预览/汇总场景中，也不应展示已被暂停/关闭的原始 `default` 账号额度，而应优先展示当前未暂停的活跃账号（或账号池真实状态）。  ### 定位线索 1. **渲染层远程调用丢弃了 `sessionId`**：底栏插件引擎额度组件在拉取额度时已经传入了 `sessionId`，但读取封装函数（`oAe(owner, deviceId, engineKey, sessionId)`）中存在本地限定判断：    - `const s = !deviceId && sessionId ? { sessionId } : undefined;`    - 当 `deviceId` 非空（Device Link 远程调用）时，既未在缓存键中拼接 `task:${sessionId}`，调用 `deviceLink.invoke(deviceId, "maker:get-plugin-engine-usage", [engineKey])` 时也没有传入第二参数 `{ sessionId }`。 2. **主进程缺少 `sessionId` 时无条件回退到原始 `default` 账号**：    - `maker:get-plugin-engine-usage` 处理器本身已准备接收 `{ sessionId }` 并调用 `readPluginEngineTaskUsage(engineKey, sessionId, { fallbackToOriginal: isDeviceLinkInvoke })`；    - 但因前端远程调用未传 `sessionId`，请求直接落入末尾的 `readPluginHarnessUsage(engineKey, undefined, ...)`，不传 `accountDir`，始终读取原始 `default` 账号目录的额度，完全忽略该账号在账号池中已为 `paused: true`。 3. **兜底路径同样忽略 `pause
-  **Post-Mortem & Fix Analysis**:
-  > **判断：** 远程查看已绑定的插件引擎任务时，底栏胶囊和额度浮层都应显示该任务实际使用的账号。0.1.149 的反馈给出了宿主机绑定与显示值的对照；在 `8012783d` 上，`PluginEngineUsageChip` 已收到 `sessionId`，但 [`readPluginEngineUsage`](https://github.com/makecindy/cindy/blob/8012783d8651b790c09fe1f075a9e99afd4ca1ec/apps/desktop/src/renderer/hooks/pluginEngineUsage.ts#L11-L18) 在远程分支只传引擎键，缓存键也没有任务 ID。两处界面共用这次读取，足以解释为何一起显示原登录的额度；没有证据指向实际扣错账号。此次核对未做双机实测。  **行动：** 建议桌面端开发修复这条只读链路，保留账号分配逻辑。已有任务的远程调用使用 `[engineKey, { sessionId }]`，并在原有用户、设备、引擎缓存键上区分任务。绑定要按两个入口分别解析：  - **远程打开宿主机自己的任务：** 宿主机认识原任务 ID，已有处理器可按 `task:<sessionId>` 读绑定账号，无需新通道。 - **本机任务借用另一台电脑的引擎：** [执行端启动参数](https://github.com/makecindy/cindy/blob/8012783d8651b790c09fe1f075a9e99afd4ca1ec/apps/desktop/src/main/remote-agent/host/hostedStartOptions.ts#L5-L19)用的是 `hostSessionId`，不是界面上的原 ID。应在执行端按发起任务的同账号设备与原任务 ID，复用启动时的 `hostSessionIdFor` 映射查绑定；只补前端参数仍可能读回 `default`。  **验收：** 用 `default` 已暂停、第二账号已绑定且两者余量不同的任务，在上述两个入口分别对照宿主机「设置 → 模型供应商」账号行的同一模型、同一额度窗口。胶囊和浮层都应匹配第二账号；在缓存有效期内切到同引擎、不同绑定的任务，数值应随任务切换。留下覆盖这两种绑定键和缓存隔离的回归用
-  > 我来修复远程任务底栏额度读错绑定账号的问题。会核对远程查看宿主任务、借用远端引擎两条只读路径，并补上同引擎切换任务时的缓存隔离测试。账号分配、无任务上下文的预览与旧宿主回退策略保持现有行为。
+- **Issue #15056** (2026-12-03): **bug: 历史页缓存过期后空闲期间仍持有消息内容**
+  *Symptoms*: ## 问题描述 / What happened  读取已结束任务的历史页后，如果不再读取这个精确缓存键，`createHistoryViewReader` 的 `settledPages` 会继续持有超过 30 秒期限的页及消息内容。任务 revision 变化会使旧键无法再命中，但不会主动释放其引用。长期存活的 reader 因此可以一直保留已经失效的旧页，直到容量淘汰或 reader 本身释放。  期望：保持现有 30 秒新鲜度、8 项 / 4 MiB 序列化入缓存预算、LRU 和并发合并语义；超过期限后，无需用户再次读取即可解除这条缓存强引用，清理不能发起数据库查询、写入或 IPC。  这是有界的过期引用滞留，不是无限增长泄漏。4 MiB 是 JSON UTF-8 序列化预算，不是 V8 堆的精确上限；解除一条引用也不等于操作系统 RSS 立即下降。  ## 环境 / Environment  - Cindy 基线：`041f92ddbf9a0816d301c2811e812ed028cbcf49`。 - 平台：Windows x64，Node.js `v22.23.1`。 - 安装方式：源码 checkout，通过 tsx 直接导入实际生产模块；依赖注入使用两条匿名合成消息，不连接生产数据库。 - 原实包归档后堆图是调查线索；下列修前、修后因果验收绑定当前源码基线，不将原包的内存数字视作此补丁收益。  ## 复现步骤 / Steps to reproduce  1. 通过 `createHistoryViewReader` 创建支持 outline/hydrate/revision 的 reader，`running` 返回 false，提供一条用户消息、一条助手消息和稳定 revision。 2. 调用 `reader.page('s', undefined, true)`，保留 reader，对返回 page 只保留 `WeakRef`。在跨事件循环轮次强制 GC 后，确认期限内 page 仍可达，底层读取计数为 1。 3. 真实等待 31 秒，期间不再调用 page；跨事件循环轮次执行有限次 GC。 4. 基线中 page 仍可达、底层读取仍为 1；释放 reader 后可回收。说明仅靠原来的读取时 TTL 判断不能清理空闲缓存。 5. 单元回归通过真实 `createHistoryViewReader.page` 入口和 fake timers 验证到期 timer 生命周期；在未改生产源码的基线上，新加的前两项回归均失败，修复后完整文件 58/58 通过。  ## 根因与范围  `historyViewReader.ts` 原实现只在 `settledPages.get(key)` 命中后比较 `Date.now() - cachedAt`；没有主动到期清理。revision 是 key 的一部分，所以旧 revision 页可以既不能再命中、又仍被 Map 强引用。  该 reader 由 Desktop 的 `createLocalHistoryViewReader` 和 Node Host 的 `createHostHistoryReader` 共用；`setHistoryWorkPageReader` 也会持有相应读取闭包。归档不是删除，不能依赖归档一定改变 revision，更不应该删除历史数据解决缓存保留。  补丁仅调整 settled-page 缓存到期调度及现有测试。不会修改预览缓存、SDK、数据库 schema
 
-- **Issue #13733** (2026-11-28): **Antigravity 插件：默认账号未登录时，定时用量查询会反复让 agy 弹出浏览器 Google 登录页（Windows）**
-  *Symptoms*: **提交人**: Finkel **客户端版本**: 0.1.149  ---  ## 现象  在 Windows 上安装 Antigravity 插件（作为执行引擎）后，只要 agy 的默认账号（系统默认的 `~/.gemini` 登录）处于未登录状态，浏览器就会每隔 10–15 分钟自动弹出一次 Google 账号登录/授权页，页面最后会给出一段授权码。  - 约 6 小时内弹出了 60 次左右，通常是相隔约 45 秒的两次为一组。 - 用户没有在操作 Cindy 或运行任何 Antigravity 任务时也会弹。 - 弹出的页面无法完成登录：授权码需要粘贴回发起登录的命令行，但这次调用是后台隐藏进程，没有可粘贴的地方，所以下一轮照旧再弹。 - 用户不知道这些页面是谁打开的，容易误以为是异常或钓鱼页面。  ## 环境  - Windows 11 - agy 1.5.18 - Antigravity 插件 0.6.1，自动更新到 0.7.0 后仍然出现  ## 复现  1. 在 Windows 上安装 agy，不要登录默认账号。 2. 在 Cindy 安装 Antigravity 插件。 3. 等待插件的后台用量查询触发，浏览器会自动打开 Google 登录页，并按周期重复。  在本机手动完成一次默认账号登录后，后台调用的静默登录成功，弹窗停止。  ## 诊断摘要  agy 默认目录下每次弹窗对应一份新的 CLI 日志，内容都是同一个顺序：以 print 模式启动（提示词长度 6，对应 `/usage`）→ 未认证，尝试静默登录 → 静默登录失败 → 触发交互式 OAuth → 启动浏览器登录流程。  ## 可能原因  插件读取用量时会以非交互方式执行 `agy --print /usage`。对 Cindy 添加的独立账号，调用前会先确认该账号已登录；但对默认账号没有这一步检查，直接调用。代码注释里假定“关闭 stdin 后 agy 在未登录时不会打开浏览器”，但在 Windows 的 agy 1.5.18 上这一假定不成立，print 模式仍会走交互式 OAuth 并打开浏览器。  ## 期望  - 默认账号未登录时，后台的用量/状态查询不应打开浏览器；应直接判定为未登录并跳过。 - 在插件设置页或供应商页明确提示“未登录”，由用户主动点击登录。 - 一次失败后不要按周期重复触发同样的登录页。 --- ## 提交时的任务环境  仅代表提交时快照,不一定是故障环境。OS 来自提交客户端本机,不含 SSH 远端主机;Harness / 模型来自当前任务。与运行环境无关的反馈可忽略本段。 **OS**: win32 x64 (10.0.26200) **Harness**: Claude Code **Model ID**: ` claude-fable-5-2 ` **界面语言**: zh-CN
-  **Post-Mortem & Fix Analysis**:
-  > **判断：** 默认账号未登录时，后台查不到额度是正常结果，不应打开一个无人能完成的 Google 授权页。现场 agy 日志显示，print 模式静默登录失败后转入交互式 OAuth；手动登录默认账号后，弹页停止。需要修的是后台查询，而不是新增登录入口。  **行动：** 建议 FicoHub 接续尚未合并的 [官方插件 PR #392](https://github.com/makecindy/cindy-official-plugins/pull/392)，按评审意见同步当前插件代码。在 worker 的 `usage` 入口处理未传 `accountDir` 的默认账号：先复用不会请求授权的 ACP `accountStatus` 检查。明确未登录就返回暂无额度，不启动 `agy --print /usage`；超时或状态未知也跳过本次用量读取，但不把账号标成已退出。判断只针对本次查询的账号，不要因默认账号未登录而停用整个引擎。  **验收：** 以 Cindy 0.1.149、插件 0.7.0 为对照，在 Windows 11、agy 1.5.18 上用默认账号未登录的测试环境验证修复包。不开任务、不点登录，确认首次和下一轮后台查询都实际到达：记录构建号、每次状态结果、`/usage` 启动次数及浏览器启动次数；未登录时后两项都应为零。随后从「设置 → 模型供应商 → Antigravity」确认默认账号显示「未登录」，主动登录能完成授权并立即刷新额度，不被登录期间失败查询留下的冷却挡住；已有独立账号仍可正常读自己的额度。账号统一在供应商页管理是[插件 PR #406](https://github.com/makecindy/cindy-official-plugins/pull/406) 已落地的决定。  **依据与范围：** Cindy `513a3b5` 的账号刷新可并行请求状态和额度，不能假定状态一定先到。官方插件 0.7.0 的 [`readUsage`](https://github.com/makecindy/cindy-official-plugins/blob/6b4ee77af74a8ca1fa57893c4766f9c7714fafcb/cindy-antigravity-acp/agy-usage.js) 只对独立账号检查隔离登录
-  > 我来接手这个 Windows 未登录场景，沿用官方插件 PR makecindy/cindy-official-plugins#392。先验证默认账号的后台用量查询是否会在身份未知或未登录时启动 `/usage`，再覆盖独立账号和主动登录后的刷新。Windows 实机结果会单独注明。
+- **Issue #14841** (2026-12-03): **bug: 首次创建共享 Skill 目录后缓存自失效，重复完整准备**
+  *Symptoms*: ## 问题描述 / What happened  在全新个人目录里首次准备全局 Skill 时，`prepareSharedGlobalSkillLinks()` 创建 `~/.agents/skills`，改变全局目录指纹。现有 `PreparationCache` 却把准备前的指纹记作成功结果。30 秒内第二次调用同一 owner/generation 的 `ensureSharedGlobalSkills()` 时，输入指纹与缓存不符，再次执行完整内置 Skill 验证。  期望：准备自身改变目录后，在重新核实迁移和共享链接均覆盖最终稳定状态的前提下，短期复用成功结果。外部新增/删除/修改目录输入、设置变化、owner/generation 变化、瞬态失败和缓存到期仍须重新准备。  ## 环境 / Environment  - Cindy commit：`a53521456bf7d9db22ee42d2bed64fc3f8cba1bc`（本次验收的主仓库基线，三个被修改文件与原复现版本一致）。 - 平台：Windows x64，Windows NT 10.0.26300.0，Node 22.23.1。 - 安装方式：仓库源码的生产准备入口和隔离临时目录；不是线上模型请求或打包应用 A/B。  ## 复现步骤 / Steps to reproduce  1. 使用隔离 HOME/userData/appData，保证 `~/.agents/skills` 不存在，保持 owner/generation 不变。 2. 经 `createSharedGlobalSkillsPreparation(...).ensureSharedGlobalSkills()` 执行一次准备，再在 30 秒内调用第二次。 3. 观察调用次数和目录指纹：内置 Skill 准备自身不改变全局根指纹；共享目录创建使指纹从缺失变为目录 mtime。旧代码第二次仍完整执行 `prepareBuiltInSkills()`。 4. 最小进程内回归位于 `apps/desktop/src/main/maker-host/__tests__/authAssetPreparation.test.ts`，用生产 adapter 入口驱动首次共享投影改变指纹；修前再次准备内置 Skill，修后只准备一次，并完整复核共享链接。  ## 证据与范围  - 隔离指纹探针顺序为 `before → afterBuiltin → afterMigration → afterShared → afterSecondShared`；前三者相同，`afterShared` 首次出现共享根 mtime，第二轮保持稳定。 - 最小 adapter 回归修前 1 失败 / 5 通过（断言期望完整准备 1 次，实际 2 次）。最终回归 15 项通过；最新主线真实 core + 内置 bundle、独立临时 HOME 对照：两次 ensure 的 builtin 调用由 2 降为 1，migration/shared 均保持 2 次。关联 PR 登记完整检查命令和限制。 - 此问题证明存在重复工作。首次内置准备可能在会话启动前已开始，不能把重叠 span 相加，也不能据此把整个首次会话受理等待归因于该缓存。未提供实包启动节省时间承诺。 - 不改插件批准/撤权、manifest 信任、内置 Skill 完整性校验、owner 隔离或远端运行协议。  ## 验收标
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1043,1055 +929,748 @@ export default {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6139bd09` (2026-11-28)
-**Commit Message**: fix(plugins): defer silent updates while harnesses run and recover stuck spawn gate (#13744)
+### Incident Patch 1: `8ae57c07` (2026-12-03)
+**Commit Message**: fix(voice): 修复首次本机听写切换语言时的崩溃 (#14595)
 
-* fix(plugins): defer silent updates while harnesses run and recover stuck spawn gate
+* fix(voice): serialize offline recognizer initialization and drain on shutdown
 
-Silent plugin market updates and relocation/migration idle checks did not
-account for active ACP plugin harness processes, allowing background updates
-to interrupt running tasks via stopAndWait. When stopAndWait timed out or a
-post-commit step failed before spawnIfResident, harnessSpawnBlocked stayed
-set and rejected subsequent task turns with "The plugin is stopping or
-updating; try again after it is enabled".
+Assisted-by: Cindy (Codex)
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
 
-- Export hasRunningGhostHarness() from cindy-brain and include active plugin
-  harnesses in plugin-market isGhostBusy() as well as relocation and
-  namespace-migration idle checks.
-- Add GhostNodeRuntimeBroker.whenProcessesDrained() so aborted stopAndWait
-  updates safely re-run spawnIfResident once the stalled old processes
-  actually exit (cancelled automatically on any newer stop/resume/destroy or
-  owner/install/approval change).
-- Guard post-commit failures in market and local plugin updates so an
-  already-placed confirmed package does not leave harnessSpawnBlocked stuck.
+* fix(voice): start the model load timeout after prewarm settles
 
-Assisted-by: Cind
+Assisted-by: Cindy (Codex)
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/main/cindy-brain/__tests__/ghostLocalFileIpc.test.ts` (modified, +2/-1)
-```diff
-@@ -281,11 +281,12 @@ function harness(
-     hasPendingGhostCalls: () => false,
-     hasRunningGhostErrand: () => false,
-     hasRunningGhostCindyWork: () => false,
-+    hasRunningPluginEngineTurn: () => false,
-     fsSlotSingleton: { hasInFlightRequests: () => options.fsBusy === true },
-     networkSlotSingleton: { hasInFlightRequests: () => options.networkBusy === true },
-     isGhostHandoffBusy: () => false,
-     stopPluginAppInstance: vi.fn(async () => {}),
--    getGhostNodeRuntimeBroker: () => ({ stopAndWait: vi.fn() }),
-+    getGhostNodeRuntimeBroker: () => ({ stopAndWait: vi.fn(), whenProcessesExited: vi.fn() }),
-     getGhostAgentSlot: () => ({ clearGhost: vi.fn() }),
-     getGhostErrandSlot: () => ({ clearGhost: vi.fn() }),
-     getGhostOauthAccountManager: () => ({ prepareAccountsForChangedClients: vi.fn() }),
-```
+* test(voice): reproduce queued native model load timeouts
 
-**File**: `apps/desktop/src/main/cindy-brain/__tests__/marketGhostSessionBoundary.test.ts` (modified, +72/-0)
-```diff
-@@ -228,13 +228,85 @@ describe('market Ghost session boundary', () => {
-       { functions: ['assertGhostRelocationIdle'] },
-     )({
-       hasPendingGhostCalls: () => false, hasRunningGhostErrand: () => false, hasRunningGhostCindyWork: () => false,
-+      hasRunningPluginEngineTurn: (part: string) => part === 'harness-busy',
-       fsSlotSingleton: null, networkSlotSingleton: null,
-       isGhostHandoffBusy: (part: string) => part === 'busy',
-     });
-     expect(() => assertGhostRelocationIdle('busy')).toThrow('Ghost relocation is waiting for active work to finish');
-+    expect(() => assertGhostRelocationIdle('harness-busy')).toThrow('Ghost relocation is waiting for active work to finish');
-     expect(() => assertGhostRelocationIdle('idle')).not.toThrow();
-   });
- 
-+  // 测试价值
-+  // - 生产入口与可观察结果：stopGhostNodeRuntimeForUpdate 在 stopAndWait 超时放弃后，仅当旧进程排空且
-+  //   owner、启用状态、安装目录/版本/批准指纹均未变化时调用 spawnIfResident 解除 harnessSpawnBlocked。
-+  // - Bug／规则依据：2026-11-28 实机故障（stopAndWait 超时后插件引擎启动闸永久卡死）与 plugin-security-and-authoring.md。
-+  // - 现有覆盖缺口：本文件既有边界用例仅校验正常落盘与回滚分支，未覆盖 stopAndWait 超时后的延迟恢复守门。
-+  // - 最小失败输入：同 owner 未变时恢复；切换 owner / 停用插件 / 批准变化时拒绝恢复。
-+  // - tier：unit（生产函数回调沙箱，零外部 I/O）。
-+  it('restores via spawnIfResident after stop timeout only while owner, enabled state and approval stay unchanged', async () => {
-+    const { createGhostProductionCallbacks } = await import('./ghostProductionCallbacksFixture.js');
-+    const { ghostInstallApprovalToken } = await import('../../../shared/ghost.js');
-+    const expectedOwner = { mode: 'cloud', dataOwnerId: 'u1', generation: 1 };
-+    let currentOwner = { ...expectedOwner };
-+    let boundaryPending = false;
-+    const expectedGhost = {
-+      dir: '/plugins/agy',
-+      enabled: true,
-+      manifest: { version: '1.2.0' },
-+      approval: { state: 'approved', revision: 'r1', packageSha256: 'sha-old' },
-+    };
-+    let currentGhost: typeof expectedGhost | null = { ...expectedGhost };
-+    const waiters: Array<() => void> = [];
-+    const spawnIfResident = vi.fn();
-+    const { stopGhostNodeRuntimeForUpdate } = createGhostProductionCallbacks<{
-+      stopGhostNodeRuntimeForUpdate(ghost: unknown, owner: unknown): Promise<void>;
-+    }>({ functions: ['isSameGhostMutationOwner', 'stopGhostNodeRuntimeForUpdate'] })({
-+      isAppSessionBoundaryPending: () => boundaryPending,
-+      getActiveAppSession: () => currentOwner,
-+      getGhostNodeRuntimeBroker: () => ({
-+        stopAndWait: vi.fn().mockRejectedValue(new Error('stop timed out')),
-+        whenProcessesExited: (_id: string, cb: () => void) => { waiters.push(cb); },
-+      }),
-+      installedGhostStoragePart: () => '_root__agy',
-+      findGhostForInstanceId: () => currentGhost,
-+      log: { info: vi.fn() },
-+      ghostInstallApprovalToken,
-+      spawnIfResident,
-+    });
-+
-+    // Unchanged owner & install -> resumes.
-+    await expect(stopGhostNodeRuntimeForUpdate(expectedGhost, expectedOwner)).rejects.toThrow('stop timed out');
-+    waiters.pop()!();
-+    expect(spawnIfResident).toHaveBeenCalledTimes(1);
-+
-+    // Owner changed -> must not resume.
-+    await expect(stopGhostNodeRuntimeForUpdate(expectedGhost, expectedOwner)).rejects.toThrow('stop timed out');
-+    currentOwner = { mode: 'cloud', dataOwnerId: 'u2', generation: 2 };
-+    waiters.pop()!();
-+    expect(spawnIfResident).toHaveBeenCalledTimes(1);
-+    currentOwner = { ...expectedOwner };
-+
-+    // Boundary pending -> must not resume.
-+    await expect(stopGhostNodeRuntimeForUpdate(expectedGhost, expectedOwner)).rejects.toThrow('stop timed out');
-+    boundaryPending = true;
-+    waiters.pop()!();
-+    expect(spawnIfResident).toHaveBeenCalledTimes(1);
-+    boundaryPending = false;
-+
-+    // Plugin disabled -> must not resume.
-+    currentGhost = { ...expectedGhost, enabled: false };
-+    await expect(stopGhostNodeRuntimeForUpdate(expectedGhost, expectedOwner)).rejects.toThrow('stop timed out');
-+    waiters.pop()!();
-+    expect(spawnIfResident).toHaveBeenCalledTimes(1);
-+
-+    // Package approval changed -> must not resume.
-+    currentGhost = { ...expectedGhost, approval: { state: 'approved', revision: 'r2', packageSha256: 'sha-new' } };
-+    await expect(stopGhostNodeRuntimeForUpdate(expectedGhost, expectedOwner)).rejects.toThrow('stop timed out');
-+    waiters.pop()!();
-+    expect(spawnIfResident).toHaveBeenCalledTimes(1);
-+  });
-+
-   // Codex 4431230310: the idle check passes before awaits inside the move, so new
-   // handoffs must be refused for the whole source change. Unit, real wrapper + store.
-   it('refuses new handoff holds from before the idle check until relocation ends', async () => {
-```
+Assisted-by: Cindy (https://cindy.app)
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/main/cindy-brain/__tests__/nodeRuntimeBroker.test.ts` (modified, +79/-25)
-```diff
-@@ -457,6 +457,23 @@ describe('nodeRuntimeBroker · Electron utilityProcess 适配', () => {
-     } finally { worker.kill(); }
-   });
- 
-+  // #13744, unit: fake broker processes already expose off(), so exercise
-+  // cancellation through the shared production adapter with a late native exit.
-+  it('removes a cancelled exit listener while still reporting the process exit', () => {
-+    const native = new FakeUtilityProcess();
-+    const proc = adaptPluginNodeProcess(native, true);
-+    const cancelled = vi.fn();
-+    const remaining = vi.fn();
-+    proc.once('exit', cancelled);
-+    proc.once('exit', remaining);
-+
-+    proc.off?.('exit', cancelled);
-+    native.emit('exit', 0);
-+
-+    expect(cancelled).not.toHaveBeenCalled();
-+    expect(remaining).toHaveBeenCalledExactlyOnceWith(0, null);
-+  });
-+
-   // #10189, unit: exercise the real adapter with OS outcomes injected. Native-event
-   // tests did not cover lost exits, unknown identity or kill requests without exit.
-   it.each(['EPERM', 'EACCES', 'unknown', 'alive'])('retains quota on %s until a real exit', code => {
-@@ -3604,35 +3621,72 @@ describe('nodeRuntimeBroker · 任务执行引擎进程(harnesses)', () => {
-     } finally { broker.destroyAll(); }
-   });
- 
--  // Regression (2026-11-28): an automatic update whose stop wait (2.5s) expired just before a
--  // SIGKILLed engine exited left the start gate closed until the next successful update, so every
--  // task on that engine failed with "The plugin is stopping or updating" for ~20 minutes.
--  // whenProcessesExited lets the update caller restore the old version once the process is gone,
--  // and stays silent when a newer stop (retry, disable, uninstall) owns the plugin again.
--  it.each([
--    { newerStop: false, restored: true },
--    { newerStop: true, restored: false },
--  ])('reports stuck engine exits after a failed stop wait (newer stop: $newerStop)', async ({ newerStop, restored }) => {
-+  // 测试价值
-+  // - 生产入口与可观察结果：GhostNodeRuntimeBroker.stopAndWait 超时放弃后通过 whenProcessesExited
-+  //   在全部旧引擎进程真实 exit 时解除 harnessSpawnBlocked；期间收到新的 stop()/destroyAll() 必须作废旧等待者。
-+  // - Bug／规则依据：2026-11-28 实机故障（插件市场自动更新 stopAndWait 2.5s 超时后 harnessSpawnBlocked 永不解锁，
-+  //   导致后续任务持续报 LAZY_CREATE_FAILED: The plugin is stopping or updating）。
-+  // - 现有覆盖缺口：上述 stopAndWait 用例只在立即退出后手动调 resumeHarnesses，未覆盖超时后延迟 exit 的自动恢复与串代取消。
-+  // - 最小失败输入：忽略 SIGTERM/SIGKILL 超过 PROCESS_STOP_WAIT_TIMEOUT_MS 的引擎进程；以及退出前再次 stop()/destroyAll()。
-+  // - tier：unit（vi.useFakeTimers + 进程假体）。
-+  it('recovers harnessSpawnBlocked via whenProcessesExited after stopAndWait timeout only when not superseded', async () => {
-     vi.useFakeTimers();
-     const ghost = harnessGhost();
--    const { broker } = setupHarness(ghost);
-+    const spawned: Array<FakeHarnessProcess & { holdExit: boolean }> = [];
-+    const broker = new GhostNodeRuntimeBroker({
-+      getGhost: () => ghost,
-+      spawnProcess: () => { throw new Error('worker must not start'); },
-+      spawnChildProcess: () => {
-+        const proc = Object.assign(new FakeHarnessProcess(), { holdExit: true });
-+        proc.kill = () => {
-+          proc.killed = true;
-+          if (!proc.holdExit) queueMicrotask(() => proc.emit('exit', null, 'SIGKILL'));
-+          return true;
-+        };
-+        spawned.push(proc);
-+        queueMicrotask(() => proc.emit('spawn'));
-+        return proc as unknown as NodeWorkerProcess;
-+      },
-+      log: { info: vi.fn(), warn: vi.fn() },
-+    });
-     try {
--      const proc = await broker.spawnHarness('node-ghost', 'dsh') as unknown as FakeHarnessProcess;
--      // The engine takes the signals but only exits later.
--      vi.spyOn(proc, 'kill').mockImplementation(() => { proc.killed = true; return true; });
--      const stopping = expect(broker.stopAndWait('node-ghost')).rejects.toThrow('插件 Node 进程停止超时');
--      await vi.advanceTimersByTimeAsync(2_500);
--      await stopping;
-+      await broker.spawnHarness('node-ghost', 'dsh');
-+      const stopping = broker.stopAndWait('node-ghost');
-+      const rejection = expect(stopping).rejects.toThrow('停止超时');
-+      await vi.advanceTimersByTimeAsync(2_600);
-+      await rejection;
-+
-+      // Old process is still alive: drain waiter must not fire yet, and spawn stays blocked.
-+      const onDrained = vi.fn(() => broker.resumeHarnesses('node-ghost'));
-+      broker.whenProcessesExited('node-ghost', onDrained);
-+      expect(onDrained).not.toHaveBeenCalled();
-+      await expect(broker.spawnHarness('node-ghost', 'dsh')).rejects.toThrow('stopping or updating');
- 
--      const onExited = vi.fn(() => broker.resumeHarnesses('node-ghost'));
--      broker.whenProcessesExited('node-ghost', onExited);
--      if (newerStop) broker.stop('node-ghost');
--      proc.emit('exit', null, 'SIGKILL');
--      await vi.advanceTimersByTimeAsync(0);
-+      // Once the stubborn old process finally exits, recovery fires and lifts the gate.
-+      spawned[0].emit('exit', null, 'SIGKILL');
-+      expect(onDrained).toHaveBeenCalledTimes(1);
-+      await
-```
+* fix(voice): isolate offline ASR in a recoverable utility process
 
-**File**: `apps/desktop/src/main/cindy-brain/index.ts` (modified, +56/-19)
-```diff
-@@ -437,7 +437,13 @@ import { createGhostKvStore, removeGhostKvBestEffort, type GhostKvStore } from '
- import { handleGhostModelsRequest } from './runtime/ghostModelsEndpoint.js';
- import { handleGhostHarnessesRequest } from './runtime/ghostHarnessesEndpoint.js';
- import { handleGhostEngineSettingsRequest } from './runtime/ghostEngineSettingsEndpoint.js';
--import { configurePluginHarnessRegistry, getPluginHarnessRegistry, PLUGIN_USAGE_WORKER_FAILURE, reconcilePluginHarnesses } from './pluginHarnesses.js';
-+import {
-+  configurePluginHarnessRegistry,
-+  getPluginHarnessRegistry,
-+  hasRunningPluginEngineTurn,
-+  PLUGIN_USAGE_WORKER_FAILURE,
-+  reconcilePluginHarnesses,
-+} from './pluginHarnesses.js';
- import { pluginEngineAccountRoot } from '../plugin-engine-accounts/paths.js';
- import { forgetPluginEngineAccountsOfPlugin } from '../plugin-engine-accounts/store.js';
- import { ghostPublishedModelText, parseGhostPublishedModels } from '@cindy/plugin-protocol';
-@@ -1031,6 +1037,16 @@ function captureGhostMutationOwner(): ActiveAppSession {
-   return getActiveAppSession();
- }
- 
-+function isSameGhostMutationOwner(expectedOwner: ActiveAppSession): boolean {
-+  if (isAppSessionBoundaryPending()) return false;
-+  const currentOwner = getActiveAppSession();
-+  return (
-+    currentOwner.mode === expectedOwner.mode &&
-+    currentOwner.dataOwnerId === expectedOwner.dataOwnerId &&
-+    currentOwner.generation === expectedOwner.generation
-+  );
-+}
-+
- /**
-  * Acquire a lease for a market/local Ghost filesystem mutation. When an owner
-  * was captured before asynchronous preparation, generation equality prevents
-@@ -1868,7 +1884,8 @@ function assertGhostRelocationDbReady(): void {
- 
- function assertGhostRelocationIdle(part: string): void {
-   if (hasPendingGhostCalls(part) || hasRunningGhostErrand(part) ||
--      hasRunningGhostCindyWork(part) || fsSlotSingleton?.hasInFlightRequests(part) ||
-+      hasRunningGhostCindyWork(part) || hasRunningPluginEngineTurn(part) ||
-+      fsSlotSingleton?.hasInFlightRequests(part) ||
-       networkSlotSingleton?.hasInFlightRequests(part) || isGhostHandoffBusy(part)) {
-     throw new Error('Ghost relocation is waiting for active work to finish');
-   }
-@@ -2238,7 +2255,7 @@ function getNamespaceMigrationHost(): NamespaceMigrationHost {
-       readInstalledGhostManifestSnapshot,
-       oauthLockExists: (ghostId) => fs.existsSync(ghostOauthMutationLockPath(ghostId)),
-       hasPendingWork: (ghostId) => hasPendingGhostCalls(ghostId) || hasRunningGhostErrand(ghostId) ||
--        hasRunningGhostCindyWork(ghostId),
-+        hasRunningGhostCindyWork(ghostId) || hasRunningPluginEngineTurn(ghostId),
-       runtimeState: (instanceKey) => runtimeSingleton?.stateOf(instanceKey),
-       nodeRuntimeRunning: (instanceKey) => nodeRuntimeBrokerSingleton?.stateOf(instanceKey) === 'running',
-       stopRuntime: (instanceKey) => { getGhostRuntime().stop(instanceKey); },
-@@ -7930,8 +7947,9 @@ async function withLibrariesHeld<T>(fromId: string, toId: string, run: () => Pro
-   const slot = getGhostLibrarySlot();
-   const ids = [fromId, toId];
-   const ghostBefore = findGhostForInstanceId(toId);
-+  const swapOwner = getActiveAppSession();
-   const partition = ghostBefore
--    ? ownerScopedGhostPartitionForInstalledGhost(ghostBefore, getActiveAppSession())
-+    ? ownerScopedGhostPartitionForInstalledGhost(ghostBefore, swapOwner)
-     : null;
-   return withPluginHeldForLibrarySwap({
-     stopRuntime: async () => {
-@@ -7941,7 +7959,8 @@ async function withLibrariesHeld<T>(fromId: string, toId: string, run: () => Pro
-       };
-       getGhostRuntime().stop(toId);
-       await stopPluginAppInstance(toId);
--      await getGhostNodeRuntimeBroker().stopAndWait(toId);
-+      if (ghostBefore) await stopGhostNodeRuntimeForUpdate(ghostBefore, swapOwner);
-+      else await getGhostNodeRuntimeBroker().stopAndWait(toId);
-       return running;
-     },
-     notifyPanels: (phase) => broadcastGhostWindowPush('ghosts:library-replaced', { id: toId, phase }),
-@@ -8442,15 +8461,24 @@ function readLocalGhostUpdateSource(
-  * (旧进程可能仍在，会出现两份后台进程)，但也不能让插件一直停着：等这些进程真正退出后，
-  * 若装着的仍是同一份旧版本，就走「该在场了」的统一入口恢复它，并解除任务引擎的启动闸。
-  */
--async function stopGhostNodeRuntimeForUpdate(previousGhost: InstalledGhost): Promise<void> {
-+async function stopGhostNodeRuntimeForUpdate(
-+  previousGhost: InstalledGhost,
-+  expectedOwner = getActiveAppSession(),
-+): Promise<void> {
-   const instanceId = installedGhostStoragePart(previousGhost);
-   const broker = getGhostNodeRuntimeBroker();
-   try {
-     await broker.stopAndWait(instanceId);
-   } catch (error) {
-     broker.whenProcessesExited(instanceId, () => {
--      const current = findInstalledGhostByInstanceId(getGhostManager().list(), instanceId);
--      if (!current || current.dir !== previousGhost.dir) return;
-+      if (!isSameGhostMutationOwner(expectedOwner)) return;
-+      const current = findGhostForInstanceId(instanceId);
-+      if (!current?.enabled ||
-+          current.dir !== previousGhost.dir ||
-```
+Assisted-by: Cindy (https://cindy.app)
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/main/cindy-brain/nodeRuntimeBroker.ts` (modified, +72/-17)
-```diff
-@@ -115,6 +115,7 @@ export interface NodeWorkerProcess {
-   once(event: 'spawn', listener: () => void): this;
-   once(event: 'error', listener: (error: Error) => void): this;
-   once(event: 'exit', listener: (code: number | null, signal: string | null) => void): this;
-+  off?(event: 'exit', listener: (code: number | null, signal: string | null) => void): this;
-   kill(signal?: NodeJS.Signals): boolean;
-   /**
-    * 诊断-only 的 main 侧观测；不得用于放行业务请求。晚订阅只安全回放已
-@@ -1423,6 +1424,7 @@ export class GhostNodeRuntimeBroker {
-   /** 上层确认插件已在场(启用/更新换代/回滚完成)后解除 stop 留下的引擎启动闸。 */
-   resumeHarnesses(ghostId: string): void {
-     this.harnessSpawnBlocked.delete(ghostId);
-+    this.cancelProcessDrainWaiters(ghostId);
-   }
- 
-   /** 某插件当前在世的执行引擎进程数。 */
-@@ -1618,6 +1620,7 @@ export class GhostNodeRuntimeBroker {
-   /** 停用、更新或卸载一个插件时立即停止其名下**全部** Node 进程。 */
-   stop(ghostId: string): void {
-     this.stopGeneration.set(ghostId, (this.stopGeneration.get(ghostId) ?? 0) + 1);
-+    this.cancelProcessDrainWaiters(ghostId);
-     this.stoppedGhosts.add(ghostId);
-     this.harnessSpawnBlocked.add(ghostId);
-     this.deps.onStopped?.(ghostId);
-@@ -1681,23 +1684,6 @@ export class GhostNodeRuntimeBroker {
-     });
-   }
- 
--  /**
--   * stopAndWait 等不到退出而放弃更新后调用：此刻仍在世的进程全部真实退出时回调一次(已无
--   * 在世进程则在下一个微任务回调)，由上层恢复旧版本并解除引擎启动闸。期间若又开始新的停止
--   * (再次更新、停用、卸载)，由那次操作负责收尾，本次回调作废；broker 销毁后也不回调。
--   */
--  whenProcessesExited(ghostId: string, onExited: () => void): void {
--    const generation = this.stopGeneration.get(ghostId) ?? 0;
--    this.reconcileProcessExits(ghostId);
--    const exits = [...(this.liveProcesses.get(ghostId) ?? [])].map(
--      (process) => new Promise<void>((resolve) => process.once('exit', () => resolve())),
--    );
--    void Promise.all(exits).then(() => {
--      if (this.destroyed || (this.stopGeneration.get(ghostId) ?? 0) !== generation) return;
--      onExited();
--    });
--  }
--
-   /** 原位更新时，进程异常或强杀后仍不退出都必须阻止目录替换。 */
-   private waitForProcessExit(process: NodeWorkerProcess, ghostId: string): Promise<void> {
-     return new Promise((resolve, reject) => {
-@@ -1731,8 +1717,74 @@ export class GhostNodeRuntimeBroker {
-     });
-   }
- 
-+  /**
-+   * 注册一次性“当前停止代次下已滞留旧进程全部真实 exit”回调。
-+   * 仅用于 stopAndWait 超时放弃更新后的安全恢复：
-+   * - 按注册瞬间的 liveProcesses 快照等待，不受后续新起的按需 worker 拖延；
-+   * - 若期间收到新的 stop() / resumeHarnesses() / destroyAll()，立即摘监听并作废；
-+   * - 若调用时快照已空，立刻执行（并捕获回调异常，避免掩盖上游 stopAndWait 报错）。
-+   */
-+  whenProcessesExited(ghostId: string, onDrained: () => void): void {
-+    if (this.destroyed) return;
-+    const generation = this.stopGeneration.get(ghostId) ?? 0;
-+    this.reconcileProcessExits(ghostId);
-+    const pending = new Set(this.liveProcesses.get(ghostId) ?? []);
-+    const invokeSafely = (): void => {
-+      if (this.destroyed || (this.stopGeneration.get(ghostId) ?? 0) !== generation) return;
-+      try {
-+        onDrained();
-+      } catch (error) {
-+        this.deps.log?.warn('ghost process drain recovery callback failed', {
-+          ghostId,
-+          error: error instanceof Error ? error.message : String(error),
-+        });
-+      }
-+    };
-+    if (pending.size === 0) {
-+      invokeSafely();
-+      return;
-+    }
-+    let cancelled = false;
-+    const listeners = new Map<NodeWorkerProcess, () => void>();
-+    const cleanup = (): void => {
-+      cancelled = true;
-+      for (const [proc, listener] of listeners) {
-+        proc.off?.('exit', listener);
-+      }
-+      listeners.clear();
-+      pending.clear();
-+    };
-+    const waiter = { cleanup };
-+    const waiters = this.processDrainWaiters.get(ghostId) ?? new Set<{ cleanup: () => void }>();
-+    waiters.add(waiter);
-+    this.processDrainWaiters.set(ghostId, waiters);
-+    for (const proc of pending) {
-+      const onExit = (): void => {
-+        if (cancelled) return;
-+        listeners.delete(proc);
-+        pending.delete(proc);
-+        if (pending.size > 0) return;
-+        const set = this.processDrainWaiters.get(ghostId);
-+        set?.delete(waiter);
-+        if (set && set.size === 0) this.processDrainWaiters.delete(ghostId);
-+        invokeSafely();
-+      };
-+      listeners.set(proc, onExit);
-+      proc.once('exit', onExit);
-+    }
-+  }
-+
-+  private cancelProcessDrainWaiters(ghostId: string): void {
-+    const waiters = this.processDrainWaiters.get(ghostId);
-+    if (!waiters) return;
-+    this.processDrainWaiters.delete(ghostId);
-+    for (const waiter of waiters) waiter.cleanup();
-+  }
-+
-   /** 所有已创建的 OS 进程：只认真实 exit 移除，error 不算退出证明。 */
-   private readonly liveProcesses = new Map<string, Set<NodeWorkerProcess>>();
-+  /** stopAndWait 超时后等待旧进程快照退出的恢复句柄。 */
-+  private readonly processDrainWaiters = new Map<string, Set<{ cleanup: () => void }>>();
- 
-   private trackLiveProcess(ghostId: string, process: NodeWorkerProcess): void {
-     const processes = this.liveProcesses.get(ghostId) ?? new Set<NodeWorkerProcess>();
-@@ -1860,6 +1912,9 @@ export class GhostNodeRuntimeBroker {
-   /** Cindy 退出时收掉全部随包 Node 进程。 */
-   destroyAll(): void {
-     this.destroye
-```
+* fix(voice): preserve queued dictation when the prewarm process exits
 
-**File**: `apps/desktop/src/main/cindy-brain/nodeRuntimeProcessAdapter.ts` (modified, +4/-0)
-```diff
-@@ -233,6 +233,10 @@ export function adaptPluginNodeProcess(
-       events.once(event, listener);
-       return adapter;
-     },
-+    off(event: 'exit', listener: (code: number | null, signal: string | null) => void) {
-+      events.off(event, listener);
-+      return adapter;
-+    },
-     kill(signal?: NodeJS.Signals): boolean {
-       if (exited) return false;
-       destroyed = true;
-```
-
----
-
-### Incident Patch 2: `5f31b418` (2026-11-28)
-**Commit Message**: fix(group-chat): 群 Cindy 选电脑入口不再依赖快照清单与能力位 (#13746)
-
-* fix(group-chat): 群 Cindy 选电脑入口不再依赖快照清单与能力位
-
-服务端已要求按成员绑定执行电脑，但混合部署时客户端仍可能拿不到入口：
-快照不带 assistantComputers、旧卡片不带 reason，群里只剩服务端那句
-「请在群设置中选择执行电脑」，设置里没有可选电脑，写回还会被 /me 能力位拦住。
-
-- 旧卡片没有 reason 时以房间自身的绑定判断：未绑定就是「要选电脑」，
-  不再误报「没有电脑在线」。
-- 快照省略电脑清单、但群里有 Cindy 时，至少给出这台电脑，选择不至于无路可走。
-- 选择动作交给服务端校验绑定与设备，不再因陈旧能力位在客户端拒绝。
-
-Signed-off-by: guanwei-xd <[REDACTED_EMAIL]>
-
-* fix(group-chat): 话题与实时推送沿用同一套未绑定判断
-
-评审指出主群读取已按房间绑定隐藏提示，但话题和实时推送没跟上；
-另外能力位缺失时推断出的未绑定提示会被隐藏成静默。
-
-- threadDetail / publishMessages 传入房间绑定，提示分类与隐藏口径一致。
-- 只有客户端确实能给出选电脑入口（服务端声明 groupAssistantDevice）时，
-  才把无 reason 的提示收起来；没有能力位时保留服务端提示，不静默。
-- 回归用例补话题路径。
-
-Signed-off-by: guanwei-xd <[REDACTED_EMAIL]>
-
-* fix(group-chat): 他人的无 reason 提示不再进本账号视图
-
-评审 P1：保留「本账号自己的无 reason 提示不静默」时漏了请求人判断，
-缺 groupAssistantDevice 的客户端会把别人的提示重新显示出来，违反
-bot-group-chat.md 第 9 节「等选电脑只打扰本人」。
-
-兜底只对 requesterId === selfId 生效；补桌面回归（未绑定/已绑定两种，
-修复前均红）。
-
-Signed-off-by: guanwei-xd <[REDACTED_EMAIL]>
+Assisted-by: Cindy (https://cindy.app)
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: guanwei-xd <[REDACTED_EMAIL]>
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/main/maker-ipc/__tests__/chatServer.test.ts` (modified, +61/-0)
+**File**: `apps/desktop/forge.config.ts` (modified, +1/-1)
 ```diff
-@@ -3204,6 +3204,67 @@ describe('Chat Server result delivery and refresh', () => {
-         ? [{ executionId: request(60).id, sourceMessageId: source.id, requestText: 'Sort out the weekly report' }] : undefined);
-     });
+@@ -2407,7 +2407,7 @@ const config: ForgeConfig = {
+         {
+           entry: 'src/main/voice-input/local-asr/localAsrWorker.ts',
+           config: 'vite.speaker-gate-worker.config.ts',
+-          // 本地离线 ASR（sherpa-onnx）的 ONNX 推理隔离在独立线程中，避免阻塞 Electron main。
++          // 本机识别在独立 utilityProcess 中加载 sherpa，超时可单独回收。
+           target: 'preload',
+         },
+         {
+```
+
+**File**: `apps/desktop/src/main/voice-input/__tests__/localAsr.test.ts` (modified, +110/-0)
+```diff
+@@ -17,9 +17,119 @@ import fs from 'node:fs';
+ import os from 'node:os';
+ import path from 'node:path';
+ import { createHash } from 'node:crypto';
++import { EventEmitter } from 'node:events';
++import type { LocalAsrWorkerRequest } from '../local-asr/localAsrWorkerProtocol.js';
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import type { AsrEvent } from '@cindy/voice-input-core';
  
-+    // 测试价值
-+    // - 生产入口与可观察结果：真实 getGroup / manage 经 HTTP 边界的群视图；未绑定时群设置里有可选电脑、
-+    //   发起人拿到选择电脑的卡片、选择能写到 /assistant-device。
-+    // - Bug／规则依据：2026-11-28「群 Cindy 执行电脑选择死路」——服务器要求按成员绑定执行电脑，但
-+    //   快照没有 assistantComputers、旧卡片也没有 reason，客户端只剩服务端那句「请在群设置中选择
-+    //   执行电脑」；bot-group-chat.md 第 9 节：谁问就在谁的电脑上跑。
-+    // - 现有覆盖缺口：上面的用例都以完整电脑列表和 reason 为前提，未覆盖部署错位时的清单缺失。
-+    // - 最小失败输入：/me 声明 groupAssistantDevice、快照无 assistantComputers、房间未绑定、
-+    //   executor_unavailable 卡片无 reason；修复前没有电脑列表、没有卡片，写回被能力位拦住。
-+    // - tier：unit（内存 HTTP fake，无真实网络）。
-+    // - 实测耗时：本文件 vitest run 9.8s（589 条）。
-+    it('offers this computer when the server omits the list and the notice has no reason', async () => {
-+      const source = message(70, selfId, 'Sort out the weekly report');
-+      const notice = message(71, cindyId, '', { origin: 'bot', threadRootId: source.id, content: [{ type: 'card', namespace: 'cindy.group-assistant',
-+        schemaRevision: 1, fallback: 'notice', data: { type: 'executor_unavailable', requesterId: selfId, sourceMessageId: source.id } }] });
-+      const previous = fixture.handle.getMockImplementation()!;
-+      fixture.handle.mockImplementation((route, method, body) => {
-+        if (route === '/me') return { body: { actor: { id: selfId }, deviceId: 'studio-device',
-+          capabilities: { groupAssistant: 1, groupAssistantDevice: 1 }, groupAssistantActorId: cindyId } };
-+        if (route.endsWith('/snapshot')) return { body: { room: room(roomId), members, messages: [source, notice], cursor: '1' } };
-+        if (route === `/conversations/${roomId}/messages?limit=100`) return { body: [source, notice] };
-+        if (route.startsWith(`/conversations/${roomId}/messages?threadRootId=`)) return { body: [notice] };
-+        if (route === `/conversations/${roomId}/messages/${source.id}`) return { body: source };
-+        if (route === `/conversations/${roomId}/executions`) return { body: [{ ...request(70), status: 'needs_input' }] };
-+        if (route === `/conversations/${roomId}/assistant-device` && method === 'POST') return { body: { deviceId: body.deviceId } };
-+        return previous(route, method, body);
-+      });
-+      const result = await service.getGroup(roomId);
-+      if (!result.ok) throw new Error(result.errorCode);
-+      // No binding and no reason means the requester's own computer wait, not a room-wide outage.
-+      expect(result.group.messages.map(m => m.id)).toEqual([source.id]);
-+      expect(result.group.assistantComputers).toEqual([{ id: 'studio-device', name: expect.any(String) }]);
-+      expect(result.group.assistantDeviceWaits).toEqual([{ executionId: request(70).id, sourceMessageId: source.id, requestText: expect.any(String) }]);
-+      // The topic path hides the same notice instead of reporting an outage there.
-+      const thread = await service.chatServer!.thread({ groupId: roomId, rootId: source.id });
-+      if (!thread.ok) throw new Error(thread.errorCode);
-+      expect(thread.replies).toEqual([]);
-+      expect(await service.chatServer!.manage({ groupId: roomId, action: { type: 'assistantDevice', deviceId: 'studio-device' } })).toMatchObject({ ok: true });
-+      expect(fixture.handle.mock.calls.some(([route, method]) => route === `/conversations/${roomId}/assistant-device` && method === 'POST')).toBe(true);
-+    });
++// #14592: provider tests inject a decode engine and cannot exercise the
++// background warm racing the first language-specific transcription. This unit
++// worker delivers replies asynchronously like the native worker's FIFO port.
++const { forkAsrProcess } = vi.hoisted(() => ({ forkAsrProcess: vi.fn() }));
++vi.mock('electron', () => ({ utilityProcess: { fork: forkAsrProcess } }));
 +
-+    // MagicLizi P1 (2026-11-29): the fallback that keeps this account's own no-reason notice visible
-+    // must not also re-show someone else's when the client lacks the capability (bot-group-chat.md §9).
-+    // Unit: the real getGroup against the HTTP boundary, capability absent, requester is another member.
-+    it.each([null, 'studio-device'])('keeps another member’s no-reason notice out of this view (bound=%s)', async bound => {
-+      const source = message(80, peerId, 'Weekly report');
-+      const notice = message(81, cindyId, '', { origin: 'bot', content: [{ type: 'card', namespace: 'cindy.group-assistant',
-+        schemaRevision: 1, fallback: 'notice', data: { type: 'executor_unavailable', requesterId: peerId, sourceMessageId: source.id } }] });
-+      const previous = fixture.handle.getMockImplementation()!;
-+      fixture.handle.mockImplementation((route, method, body) => {
-+        if (route === '/me') return { body: { actor: { id: selfId }, deviceId: 'studio-device',
-+          capabilities: { groupAssistant: 1 }, groupAssistantActorId: cindyId } };
-+        if (route.endsWith('/snapshot')) return { body: { room: { ...room(roomId), assistant_device_id: bound }, members, messages: [source, notice], cursor: '1' } };
-+        if (route === `/conversations/${roomId}/messages?limit=100`) return { body: [source, notice] };
-+        return previous(route, method, body);
-+      });
-+      const result = awa
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/chatServer.ts` (modified, +33/-19)
-```diff
-@@ -64,7 +64,7 @@ import {
-   botGroupQuoteAttachmentName, botGroupQuoteExcerpt, botGroupQuoteFromMessage, buildBotGroupQuoteCard, readBotGroupQuote, readBotGroupQuoteCard, type BotGroupQuoteView,
-   readBotGroupTaskCard, readBotGroupLiveTaskCard, botGroupMessageSummaryText, botGroupProcessCard, readBotGroupProcessCard,
-   readBotGroupCapabilityNotice, buildBotGroupCapabilityNotice, type BotGroupCapabilityNoticeCode,
--  BOT_GROUP_ASSISTANT_AVATAR, BOT_GROUP_ASSISTANT_NAME, botGroupAssistantClientId, botGroupCardTaskClientId, readBotGroupAssistantNotice, groupAssistantNoticeCode,
-+  BOT_GROUP_ASSISTANT_AVATAR, BOT_GROUP_ASSISTANT_NAME, botGroupAssistantClientId, botGroupCardTaskClientId, readBotGroupAssistantNotice, groupAssistantNoticeCode, groupAssistantNoticeReason,
-   isBotGroupAssistantNoticeHidden, isBotGroupAssistantWaitPrivate, isBotGroupAssistantDeviceWait, type BotGroupAssistantDeviceWait,
- } from '../../shared/botGroupChat.js';
- import type { BotGroupChatService, BotGroupChatServiceDeps, BotGroupLaneTerminal, BotGroupPreparedAttachments } from './botGroupChatService.js';
-@@ -1844,17 +1844,23 @@ function createChatServer(local: BotGroupChatService, deps: BotGroupChatServiceD
-    * What this account sees of a room's messages: the group Cindy's computer notices speak only to
-    * their requester, who gets an unbound one as a card above the composer (bot-group-chat.md 第 9 节).
-    */
--  function shownMessages<T extends Message>(messages: T[], members: readonly Member[]): T[] {
-+  function shownMessages<T extends Message>(messages: T[], members: readonly Member[], assistantDeviceId?: string | null): T[] {
-     return messages.filter(m => {
-       const notice = assistantNoticeOf(m, members);
--      return !notice || !isBotGroupAssistantNoticeHidden(notice, selfId);
-+      if (!notice) return true;
-+      if (!isBotGroupAssistantNoticeHidden({ ...notice, reason: groupAssistantNoticeReason(notice, assistantDeviceId) }, selfId)) return true;
-+      // A notice the server marked unbound is always the requester's card. A reason inferred from
-+      // the room is only kept visible for its own requester, and only when this client cannot offer
-+      // the choice: someone else's notice never enters this account's view, and a server that
-+      // advertises the capability gets the composer card instead.
-+      return notice.requesterId === selfId && notice.reason === undefined && !boundAssistantDevice;
-     });
-   }
-   function shownSnapshot<T extends Snapshot>(s: T): T {
--    const messages = shownMessages(s.messages, s.members);
-+    const messages = shownMessages(s.messages, s.members, s.room.assistant_device_id ?? null);
-     return messages.length === s.messages.length ? s : { ...s, messages };
-   }
--  function messageView(m: Message, members: Member[], ownerMembers: readonly Member[] = members): BotGroupMessageView {
-+  function messageView(m: Message, members: Member[], ownerMembers: readonly Member[] = members, assistantDeviceId?: string | null): BotGroupMessageView {
-     // Only the server-owned origin establishes a system event. A user-supplied
-     // card with the same namespace must remain an ordinary chat message.
-     if (m.origin === 'system') {
-@@ -1877,12 +1883,14 @@ function createChatServer(local: BotGroupChatService, deps: BotGroupChatServiceD
-     const member = members.find(member => member.id === m.authorId);
-     // The server's notice that the requester had no computer online for the group's Cindy.
-     const assistantNotice = member && isAssistant(member) ? readBotGroupAssistantNotice(m) : null;
-+    // An older server omits `reason`; the room's own binding says whether a choice is needed.
-+    const noticeReason = assistantNotice ? groupAssistantNoticeReason(assistantNotice, assistantDeviceId) : undefined;
-     const spokeFor = (actorId: string | null | undefined, fallback?: string) => {
-       const person = actorId ? members.find(candidate => candidate.id === actorId) : undefined;
-       return person ? memberName(person, ownerMembers) : fallback?.trim() || '';
-     };
-     // An unbound notice never reaches a view (shownMessages): its requester gets the composer card instead.
--    if (assistantNotice) return { id: m.id, sequence: Number(m.seq), serverSequence: m.seq, kind: 'notice', capabilityNoticeCode: groupAssistantNoticeCode(assistantNotice.reason),
-+    if (assistantNotice) return { id: m.id, sequence: Number(m.seq), serverSequence: m.seq, kind: 'notice', capabilityNoticeCode: groupAssistantNoticeCode(noticeReason),
-       authorKind: 'bot', isSelf: false, authorBotId: m.authorId,
-       authorName: spokeFor(assistantNotice.requesterId ?? m.actingFor?.actorId, m.actingFor?.name),
-       content: displayText(m), threadRootId: m.threadRootId, replyCount: m.replyCount ?? 0, reactions: m.reactions ?? [], mentions: { all: false, botIds: [] },
-@@ -1963,7 +1971,7 @@ function createChatServer(local: BotGroupChatService, deps: BotGroupChatServiceD
-       const existing = knownById
-```
-
-**File**: `apps/mobile/src/__tests__/chatServerClient.test.ts` (modified, +29/-0)
-```diff
-@@ -359,6 +359,35 @@ describe('group list activity', () => {
-       .rosterActivity(value.room.id, value)).toEqual({ phase: 'idle' });
-   });
- 
-+  // 测试价值
-+  // - 生产入口与可观察结果：手机直连的群投影 chatGroupView；未绑定时旧卡片的 executor_unavailable
-+  //   要变成「选择电脑」提示并带可选动作，已绑定时不误报。
-+  // - Bug／规则依据：2026-11-28 群里只剩一句「请在群设置中选择执行电脑」，没有可点的入口；旧 Chat
-+  //   Server 的卡片没有 reason。bot-group-chat.md 第 9 节：谁问就在谁的电脑上跑。
-+  // - 现有覆盖缺口：上面的用例都以 reason 存在为前提，没测无 reason + 绑定状态的分类。
-+  // - 最小失败输入：assistant 成员发的 executor_unavailable 卡片不带 reason、房间未绑定、
-+  //   requesterId 是自己；修复前提示码为 GROUP_ASSISTANT_UNAVAILABLE 且无 canChooseAssistantDevice。
-+  // - tier：unit（纯投影，无网络、无组件挂载）。
-+  // - 实测耗时：本文件 vitest run 2.5s（152 条）。
-+  it.each([
-+    { bound: null, choice: true, code: 'GROUP_ASSISTANT_DEVICE_REQUIRED' },
-+    { bound: 'mac', choice: false, code: 'GROUP_ASSISTANT_UNAVAILABLE' },
-+  ] as const)('resolves a notice without reason from the room binding (bound=$bound)', ({ bound, choice, code }) => {
-+    const source: ChatMessage = { ...message(40), authorId: id(11), content: [{ type: 'text', text: 'Weekly report' }] };
-+    const notice: ChatMessage = { ...message(41), authorId: id(20), author: { kind: 'bot', name: 'Cindy' }, origin: 'bot',
-+      content: [{ type: 'card', namespace: 'cindy.group-assistant', schemaRevision: 1, fallback: 'notice',
-+        data: { type: 'executor_unavailable', requesterId: id(11), sourceMessageId: source.id } }] };
-+    const value: ChatSnapshot = { ...snapshot(), room: { ...snapshot().room, assistant_device_id: bound },
-+      assistantComputers: [{ id: 'mac', name: 'Mac' }], messages: [source, notice], members: [
-+        { id: id(11), kind: 'human', name: 'Self', state: 'joined', ownerActorId: id(11), ownerName: 'Self', avatar: null, role: 'owner' },
-+        { id: id(20), kind: 'bot', assistant: true, name: 'Cindy', state: 'joined', ownerActorId: '', ownerName: '', avatar: null, role: 'member' },
-+      ] };
-+    const view = chatGroupView({ snapshot: value, messages: value.messages, before: null }, id(11), [], 'group');
-+    const shown = view.messages.find(m => m.id === id(41));
-+    expect(shown).toMatchObject({ capabilityNoticeCode: code });
-+    expect(shown?.canChooseAssistantDevice).toBe(choice ? true : undefined);
-+  });
-+
-   it('places a newly created empty group and a group with a new topic ahead of an older main chat', () => {
-     const old = chatRoomRow(room(1), { ...snapshot(), messages: [{ ...message(20), createdAt: '2026-10-10T12:00:00Z' }] });
-     const fresh = chatRoomRow({ ...room(2), created_at: '2026-10-11T12:00:00Z' }, { ...snapshot(), messages: [] });
-```
-
-**File**: `apps/mobile/src/chat/chatServerClient.ts` (modified, +5/-3)
-```diff
-@@ -8,7 +8,7 @@ import { parseChatInvitationShareId, parseChatInvitationToken } from '@cindy/dev
- import type { ChatInviteShares } from './chatInviteShare';
- import { createConversationListState } from '@cindy/maker-shared/chatConversationList';
- import type { ChatHistory, ChatHistoryBatch } from '@cindy/maker-shared/chat-history';
--import { isBotGroupAssistantDeviceWait, isBotGroupAssistantNoticeHidden, isBotGroupAssistantWaitPrivate, type BotGroupAssistantDeviceWait, BOT_GROUP_ASSISTANT_AVATAR, readBotGroupAssistantNotice, groupAssistantNoticeCode, readBotGroupCapabilityNotice, botGroupMessageSummaryText, botGroupQuoteFromMessage, buildBotGroupQuoteCard, readBotGroupExecutionFailure, readBotGroupLiveTaskCard, readBotGroupQuote, readBotGroupQuoteCard, readBotGroupTaskCard, readImportedBotGroupRuntimeFailureCode, type BotGroupAttachment, type BotGroupMemberView, type BotGroupMessageView, type BotGroupRemoteChatData } from '@cindy/maker-shared/botGroupChat';
-+import { isBotGroupAssistantDeviceWait, isBotGroupAssistantNoticeHidden, isBotGroupAssistantWaitPrivate, type BotGroupAssistantDeviceWait, BOT_GROUP_ASSISTANT_AVATAR, readBotGroupAssistantNotice, groupAssistantNoticeCode, groupAssistantNoticeReason, readBotGroupCapabilityNotice, botGroupMessageSummaryText, botGroupQuoteFromMessage, buildBotGroupQuoteCard, readBotGroupExecutionFailure, readBotGroupLiveTaskCard, readBotGroupQuote, readBotGroupQuoteCard, readBotGroupTaskCard, readImportedBotGroupRuntimeFailureCode, type BotGroupAttachment, type BotGroupMemberView, type BotGroupMessageView, type BotGroupRemoteChatData } from '@cindy/maker-shared/botGroupChat';
- import { chatGroupMemberName as memberName, chatGroupOwnerName, botGroupActivityAt, latestBotGroupMessage, botGroupExecutionFailureBatches, projectBotGroupExecutionFailures, extractBotGroupThreadCodeRefsFromMessages, describeBotGroupThreadRootFallback } from '@cindy/maker-shared/botGroupPresentation';
- import type { HostedRemoteCollectionItem } from '@/device-link/remoteResources';
- // The app's `@/i18n` sets up this default instance; importing it here would pull React bindings into a plain client.
-@@ -422,7 +422,9 @@ export function chatGroupView(serverPage: ChatPage, selfId: string, actors: read
-     .sort((a, b) => BigInt(chatCursor(a.seq)) < BigInt(chatCursor(b.seq)) ? -1 : BigInt(a.seq) > BigInt(b.seq) ? 1 : 0);
-   const messages: BotGroupMessageView[] = sorted.map((message, index) => {
-     const assistantNotice = page.snapshot.members.some(candidate => candidate.id === message.authorId && candidate.assistant) ? readBotGroupAssistantNotice(message) : null;
--    const capabilityNoticeCode = assistantNotice ? groupAssistantNoticeCode(assistantNotice.reason) : readBotGroupCapabilityNotice(message);
-+    // Servers that predate per-member binding omit `reason`; the room's own binding decides.
-+    const noticeReason = assistantNotice ? groupAssistantNoticeReason(assistantNotice, room.assistant_device_id ?? null) : undefined;
-+    const capabilityNoticeCode = assistantNotice ? groupAssistantNoticeCode(noticeReason) : readBotGroupCapabilityNotice(message);
-     const requester = assistantNotice && page.snapshot.members.find(candidate => candidate.id === assistantNotice.requesterId);
-     const runtimeFailureCode = readImportedBotGroupRuntimeFailureCode(message);
-     const legacy = runtimeFailureCode ? message.content.find(block => block.type === 'card' && block.namespace === 'cindy.local-history' && block.schemaRevision === 1)?.data : undefined;
-@@ -437,7 +439,7 @@ export function chatGroupView(serverPage: ChatPage, selfId: string, actors: read
-     const task = message.origin === 'system' || planCard ? null : taskCardOf(message);
-     const process = !message.deleted && message.origin !== 'system' && message.author.kind === 'bot' ? message.content.map(readBotGroupProcessCard).find(Boolean) : null;
-     return { id: message.id, sequence: index + 1, serverSequence: chatCursor(message.seq), kind: capabilityNoticeCode ? 'notice' : planCard ? 'plan' : message.origin === 'system' ? 'notice' : 'message', ...(capabilityNoticeCode ? { capabilityNoticeCode } : {}),
--      ...(assistantNotice?.reason === 'unbound' && assistantNotice.requesterId === selfId && page.snapshot.assistantComputers && !room.assistant_device_id ? { canChooseAssistantDevice: true as const } : {}),
-+      ...(noticeReason === 'unbound' && assistantNotice?.requesterId === selfId && page.snapshot.assistantComputers && !room.assistant_device_id ? { canChooseAssistantDevice: true as const } : {}),
-       ...(message.maskAttribution ? { maskAttribution: message.maskAttribution } : {}),
-       ...(task ? { task } : {}), ...(process ? { process } : {}), threadRootId: message.threadRootId, replyCount: message.replyCount, reactions: message.reactions,
-       authorKind: message.origin === 'system' ? 'system' : message.author.kind === 'human' ? 'user' : 'bot',
-```
-
-**File**: `packages/maker-shared/src/botGroupChat.ts` (modified, +14/-0)
-```diff
-@@ -137,6 +137,20 @@ export function groupAssistantNoticeCode(reason: 'unbound' | 'offline' | undefin
-   return reason === 'offline' ? 'GROUP_ASSISTANT_DEVICE_OFFLINE' : 'GROUP_ASSISTANT_UNAVAILABLE';
- }
- 
-+/**
-+ * Chat Servers that predate per-member binding send `executor_unavailable` without a `reason`.
-+ * The room's own binding is then authoritative: with no computer bound, choosing one is the only
-+ * way forward, so the notice must offer the computer choice instead of claiming none is online.
-+ * `undefined` means the caller has no room state; keep the server's verdict then.
-+ */
-+export function groupAssistantNoticeReason(
-+  notice: { reason?: 'unbound' | 'offline' },
-+  assistantDeviceId: string | null | undefined,
-+): 'unbound' | 'offline' | undefined {
-+  if (notice.reason) return notice.reason;
-+  return assistantDeviceId === null ? 'unbound' : undefined;
++class TestAsrProcess extends EventEmitter {
++  pid = 2_147_483_647;
++  private language = '';
++  private availableAt = 0;
++  kill() {
++    queueMicrotask(() => this.emit('exit', 0));
++    return true;
++  }
++  postMessage(request: LocalAsrWorkerRequest) {
++    const reply = () => {
++      if (request.op === 'init') this.language = request.language ?? 'auto';
++      this.emit('message', { id: request.id, ok: true, text: this.language });
++    };
++    if (vi.isFakeTimers() && request.op === 'init') {
++      const now = Date.now();
++      this.availableAt = Math.max(now, this.availableAt) + 35_000;
++      setTimeout(reply, this.availableAt - now);
++    } else queueMicrotask(reply);
++  }
 +}
 +
- /** Public failure categories only; never transport raw Agent errors into a group. */
- export const BOT_GROUP_RUNTIME_FAILURE_CODES = [
-   'IMAGE_INPUT_UNSUPPORTED', 'MODEL_UNAVAILABLE', 'AUTH_REQUIRED', 'RATE_LIMITED', 'UPSTREAM_OVERLOADED',
-```
-
----
-
-### Incident Patch 3: `42bd79e1` (2026-11-28)
-**Commit Message**: fix(model-groups): 启动失败与订阅账号需重新登录时智能路由换来源 (#13761)
-
-* fix(model-groups): 启动失败与订阅账号需重新登录时智能路由换来源
-
-智能路由托管的任务在 Agent 启动阶段失败（如分享来的 Antigravity 账号需要重新登录）时，
-失败以宿主码 LAZY_CREATE_FAILED / REHYDRATE_FAILED 交给路由，被当成本机问题不换来源；
-即使接管，协调器也只对伙伴启动准入放行队首重发，任务一直停在错误上。
-
-- 路由判定把这两个启动失败码当作来源问题：账号类按整条连接换，认不出的按 §4.4 立即换下一个，
-  Codex「稍后再试」仍原地重试；本机问题的宿主码照旧不换。
-- [SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] / [SUBSCRIPTION_ACCOUNT_SIGNING_IN] 归为换来源，活动行原因为登录失效。
-- 协调器把智能路由的启动接管与伙伴启动准入同等对待：重发同一条未派发的队首输入，换源期间不显示错误横幅。
-
-Assisted-by: Cindy (https://cindy.app)
-Signed-off-by: Chris <[REDACTED_EMAIL]>
-
-* fix(model-groups): 连续启动失败继续换源，带宿主码前缀的稍后重试不换源
-
-- 自动续跑 hooks 的启动接管收尾改用 isStartupTakeoverReason：智能路由换到的下一个来源也启动失败时，
-  守卫已释放上一次的等待令牌，能再次接管并继续换源。
-- [CODEX_RESUME_NOT_READY] 判定不再锚定开头：协调器交来的失败是「宿主码: 原文」。
-- 补连续两个来源启动失败、第三个成功的回归测试，以及带宿主码前缀的分类用例。
-
-Assisted-by: Cindy (https://cindy.app)
-Signed-off-by: Chris <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Chris <[REDACTED_EMAIL]>
-Co-authored-by: Chris <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/main/maker-ipc/__tests__/agent-input-coordinator.test.ts` (modified, +65/-3)
-```diff
-@@ -15015,8 +15015,10 @@ describe('AgentInputCoordinator replaceQueuedMessage(Orca lead 排队消息修
- // Only bootstrap/native execution and route application are injected. Existing
- // turn-error tests never enter the cold, unpersisted queue-head failure boundary.
- describe('Bot subscription startup admission', () => {
--  function startupHarness(bot = true, opaque = false, rehydrate = false, quota = false) {
-+  function startupHarness(bot = true, opaque = false, rehydrate = false, quota = false,
-+    routed?: { failure: string; failingSources?: number }) {
-     const scheduledQuotaInputs = new WeakSet<object>();
-+    const modelGroupOpts = new WeakSet<object>();
-     const h = createHarness({ isScheduledQuotaInput: item => scheduledQuotaInputs.has(item.createOpts) });
-     const attemptCurrent = vi.spyOn(h.coordinator, 'isAutoResumeAttemptCurrent');
-     const sid = 'startup-admission';
-@@ -15035,9 +15037,12 @@ describe('Bot subscription startup admission', () => {
-         return { accepted: true as const };
-       }),
-     };
--    const failure = new Error('[SUBSCRIPTION_ACCOUNT_LIMITED] waiting for reset\nresetAtMs=9000000');
-+    const failure = new Error(routed?.failure ?? '[SUBSCRIPTION_ACCOUNT_LIMITED] waiting for reset\nresetAtMs=9000000');
-+    let routedStarts = 0;
-     const bootstrap = vi.fn(async () => {
--      if (!backup) throw opaque ? failure : new AgentStartupStoppedError(failure);
-+      // A routed task fails on each of its first `failingSources` sources, then starts on the next.
-+      if (routed && (routedStarts += 1) <= (routed.failingSources ?? 1)) throw failure;
-+      if (!routed && !backup) throw opaque ? failure : new AgentStartupStoppedError(failure);
-       return { session, didInjectOrcaInstructions: false, didInjectProjectContext: false };
-     });
-     const transaction = createMakerSendTransaction({
-@@ -15083,6 +15088,9 @@ describe('Bot subscription startup admission', () => {
-         autoRetryLastError: (id, token) => h.coordinator.autoRetryLastError(id, token),
-       }, interruptedTurnAutoResumeGuard: guard, autoResumeBookkeeping: book,
-       botFallbackInputs, scheduledQuotaInputs, saveTurnStartedAtForDeferred: vi.fn(), beginSchedulerAutoResume: vi.fn(),
-+      modelGroupInputs: {
-+        get: opts => modelGroupOpts.has(opts) ? 'enabled' : undefined, isInterruptedTurnAutoResumeEnabled: () => true,
-+      },
-       getStableSessionForTurnBoundary: () => null,
-       pendingContinuationOnlyAutoResumeRebuilds: new Map<Session, number>(),
-       maybeApplySessionRuntimeFallback: fallback, pendingSessionRuntimeFallbackRebuilds: new Set<Session>(),
-@@ -15096,6 +15104,7 @@ describe('Bot subscription startup admission', () => {
-       agentKind: 'claude-code', model: 'claude-opus-5-5', workingDir: '/repo', planMode: true,
-     } });
-     if (bot) botFallbackInputs.add(item.createOpts);
-+    if (routed) modelGroupOpts.add(item.createOpts);
-     if (quota) {
-       item.origin = { kind: 'scheduler', scheduleId: 'daily', scheduleName: 'Daily', runId: 'daily-run' };
-       scheduledQuotaInputs.add(item.createOpts);
-@@ -15181,6 +15190,59 @@ describe('Bot subscription startup admission', () => {
-     } finally { vi.useRealTimers(); }
-   });
- 
-+  // model-groups.md §4.4, unit (2026-11-29 user report): a routed task whose source was refused at startup because
-+  // its subscription account must sign in again stayed on the error and never switched. The startup failure reached
-+  // the route as the host code LAZY_CREATE_FAILED / REHYDRATE_FAILED, which the route took for a local failure.
-+  // Real transaction + coordinator + hooks + guard; only bootstrap and route application are injected.
-+  it.each([false, true])('switches a routed task to the next source when its account must sign in again at startup (rehydrate=%s)', async rehydrate => {
-+    vi.useFakeTimers();
-+    try {
-+      const h = startupHarness(false, true, rehydrate, false,
-+        { failure: '[SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] The plugin engine account requires login' });
-+      h.coordinator.enqueue(h.sid, h.item);
-+      await flush();
-+      await h.sendToAgent.mock.results[0].value;
-+      await flush();
-+      await expect(h.sendToAgent.mock.results[0].value).resolves.toMatchObject({
-+        code: rehydrate ? 'REHYDRATE_FAILED' : 'LAZY_CREATE_FAILED',
-+      });
-+      expect(h.coordinator.getProjection(h.sid)).toMatchObject({ error: null, autoResumePending: { attempt: 1 } });
-+      expect(h.onRejectedUserTurn).not.toHaveBeenCalled();
-+      // A source problem switches at once, without the auto-resume backoff.
-+      await vi.advanceTimersByTimeAsync(0);
-+      await flush();
-+      expect(h.fallback).toHaveBeenCalledWith(h.sid, 1, expect.any(Number), true, expect.any(Function),
-+        expect.objectContaining({ retrySameSource: false, accountUnavailable: true }));
-+      expect(h.session.send).toHaveBeenCalledOnce();
-+      expect(h.sendToAgent.mock.calls[1][3].persistUserMessage).toMatchObject({ clientId: 'or
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/__tests__/botCandidateRecovery.test.ts` (modified, +14/-0)
-```diff
-@@ -476,6 +476,18 @@ describe('model group failure handling', () => {
-     ['an OpenAI account pool with no account left', { message: 'No subscription account is available' }, 'connection'],
-     ['every pooled account limited for this model', { message: '[SUBSCRIPTION_POOL_MODEL_LIMITED] Subscription usage limit for this model' }, 'connection'],
-     ['every pooled account busy', { message: '[SUBSCRIPTION_ACCOUNTS_FULL] every available subscription account has reached its concurrency limit' }, 'connection'],
-+    // 2026-11-29: a shared Antigravity whose account had to sign in again kept a routed task on the error.
-+    ['a task account that must sign in again', { message: '[SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] The plugin engine account requires login' }, 'connection'],
-+    ['a task account still signing in', { message: '[SUBSCRIPTION_ACCOUNT_SIGNING_IN] The task subscription account is signing in' }, 'connection'],
-+    ['a startup refused for a login', { reason: 'LAZY_CREATE_FAILED', message: '[SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] The task subscription account requires login' }, 'connection'],
-+    ['a startup refused for quota', { reason: 'REHYDRATE_FAILED', message: '[SUBSCRIPTION_ACCOUNT_LIMITED] The plugin engine account has reached its usage limit' }, 'connection'],
-+    ['a source that would not start for another reason', { reason: 'LAZY_CREATE_FAILED', message: 'spawn antigravity ENOENT' }, 'model'],
-+    // The coordinator hands a startup failure on as `<host code>: <message>` (sendFailureMessage).
-+    ['a resume the host asks to retry shortly', { reason: 'REHYDRATE_FAILED', message: "REHYDRATE_FAILED: [CODEX_RESUME_NOT_READY] Codex can't resume this task right now. Try again shortly." }, 'transient'],
-+    ['a prefixed startup refused for a login', { reason: 'LAZY_CREATE_FAILED', message: 'LAZY_CREATE_FAILED: [SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] The task subscription account requires login' }, 'connection'],
-+    ['a startup with a prompt too long for any source', { reason: 'LAZY_CREATE_FAILED', message: 'prompt too long' }, null],
-+    ['a missing working directory', { reason: 'WORKDIR_MISSING', message: 'working directory is missing' }, null],
-+    ['a busy credential switch', { reason: 'CREDENTIAL_SWITCH_BUSY', message: 'another Codex task is running' }, null],
-     ['a removed model', { reason: 'model_unavailable' }, 'model'],
-     ['Pi giving up after its own retries', { reason: 'pi-gateway-drop' }, 'model'],
-     ['an engine that would not start', { reason: 'agent-start-failed' }, 'model'],
-@@ -698,6 +710,8 @@ describe('model group failure handling', () => {
-     ['a dead login', { reason: 'provider_auth_or_access' }, 'auth'],
-     ['a removed model', { reason: 'model_unavailable' }, 'unavailable'],
-     ['a dead key reported only as text', { message: '401: {"message":"Invalid token"}' }, 'auth'],
-+    ['a task account that must sign in again', { reason: 'LAZY_CREATE_FAILED', message: '[SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] requires login' }, 'auth'],
-+    ['a task account at its limit', { reason: 'REHYDRATE_FAILED', message: '[SUBSCRIPTION_ACCOUNT_LIMITED] usage limit' }, 'usage-limit'],
-   ] as const)('says on the continuation which source it moved to after %s', async (_name, signals, cause) => {
-     const h = groupHarness();
-     h.fallback.mockResolvedValueOnce({ session: null, outcome: 'switched', sourceSwitch: { from: 'Claude · A', to: 'GPT · B' } });
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/agent-input-coordinator.ts` (modified, +7/-7)
-```diff
-@@ -9,7 +9,7 @@ import { getDeviceLinkInvokeContext } from '../device-link/invoke-context.js';
- import { assertSharedTaskQueueMutation } from './sharedTaskInput.js';
- import { acceptTaskActionRecoveryCopy, assertTaskActionCurrent, bindTaskActionInput, combineInputGuards, hasTaskActionAuthorization, taskActionRevocationCode, taskActionInputGuard, TASK_ACTION_INPUT_GUARD } from './taskActionAuthorization.js';
- import { isBotGroupClientId } from '../../shared/botGroupChat.js';
--import { BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON } from './botCandidateRecovery.js';
-+import { BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON, isStartupTakeoverReason } from './botCandidateRecovery.js';
- import { BotRouteWaitingForIdleError } from './modelSelectionBusyError.js';
- import { BotCapabilityRefreshDeferredError } from './botCompactRuntimeRefresh.js';
- import { RemoteAccountReadUnavailable } from '../subscription-accounts/remotePreflight.js';
-@@ -3689,7 +3689,7 @@ export class AgentInputCoordinator {
-     const startupAdmissionInput = this.pendingStartupAdmissionInput(state);
-     this.blockAutomaticOrcaReports(state);
-     this.supersedePendingAutoResumeRecoveries(sessionId);
--    if (state.autoResumePending?.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON) state.autoResumePending = null;
-+    if (isStartupTakeoverReason(state.autoResumePending?.reason)) state.autoResumePending = null;
-     this.cancelPreparedAutoResume(sessionId, state);
-     if (state.activeTurn?.reconnectRecovery) state.activeTurn.stopped = true;
-     const activeWorkerSteer = state.activeTurn?.workerRecoverySource && state.activeTurn.item;
-@@ -4144,7 +4144,7 @@ export class AgentInputCoordinator {
-     // dispatch. Retry the existing input/receipt, never clone an uncertain send.
-     const reportPreparation = opts?.auto && previousAutoResumeInfo?.reason === 'orca-report-preparation'
-       && state.pendingQueue[0]?.orcaReportDelivery && !state.pendingQueue[0].orcaReportDelivery.recoveryBlocked;
--    const startupAdmission = opts?.auto && previousAutoResumeInfo?.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON;
-+    const startupAdmission = opts?.auto && isStartupTakeoverReason(previousAutoResumeInfo?.reason);
-     const waitingQueueHead = (usageWait || reportPreparation || startupAdmission) && recovery.kind === 'queue-head'
-       && state.pendingQueue[0]?.clientId === recovery.clientId;
-     if (automatic && !waitingQueueHead && (recovery.kind !== 'active-turn' || (!continueItem && !progressKnown))) {
-@@ -4367,7 +4367,7 @@ export class AgentInputCoordinator {
-     if (removed) this.removePendingCompactWaitClientId(state, removed.clientId);
-     state.queueEditLocks = state.queueEditLocks.filter((id) => id !== clientId);
-     if (state.recovery?.kind === 'queue-head' && state.recovery.clientId === clientId) {
--      if (state.autoResumePending?.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON) {
-+      if (isStartupTakeoverReason(state.autoResumePending?.reason)) {
-         this.deps.onUserEnqueue?.(sessionId);
-         state.autoResumePending = null;
-         state.autoResumeAttemptToken = null;
-@@ -5319,7 +5319,7 @@ export class AgentInputCoordinator {
-     if (!opts?.preserveAutoResumeIntent) {
-       const startupAdmissionInput = this.pendingStartupAdmissionInput(state);
-       this.supersedePendingAutoResumeRecoveries(sessionId);
--      if (state.autoResumePending?.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON) state.autoResumePending = null;
-+      if (isStartupTakeoverReason(state.autoResumePending?.reason)) state.autoResumePending = null;
-       if (startupAdmissionInput) this.notifyRejectedUserTurn(sessionId, startupAdmissionInput);
-       // 任务被关闭：限额等待也一并撤销，到点不能把已关闭的任务重新拉起来。
-       state.usageLimitWait = null;
-@@ -5537,7 +5537,7 @@ export class AgentInputCoordinator {
-     const restoredRefusal = state.queuePausedByRestore && !state.recovery && head && this.queuedRemoteCompatRefusals.has(head)
-       ? `[${REMOTE_COMPAT_QUEUE_REFUSAL}]` : null;
-     const turnError = groupSwitchHeld || (state.autoResumePending?.reason === 'orca-report-preparation'
--      || state.autoResumePending?.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON)
-+      || isStartupTakeoverReason(state.autoResumePending?.reason))
-       ? null : state.error ?? restoredRefusal;
-     // Draining removes the queue row before asynchronous preparation starts.
-     // Keep the existing recovery projection until dispatch settles; derive it
-@@ -8845,7 +8845,7 @@ export class AgentInputCoordinator {
- 
-   private pendingStartupAdmissionInput(state: SessionInputState): AgentInputQueuedMessage | undefined {
-     const recovery = state.recovery;
--    if (state.autoResumePending?.reason !== BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON
-+    if (!isStartupTakeoverReason(state.autoResumePending?.reason)
-       || recovery?.kind !== 'queue-head') return undefined;
-     // Ending ownership must still find the original input after an allowed
-     // queue reorder. Retry eligibili
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/botCandidateRecovery.ts` (modified, +35/-3)
-```diff
-@@ -93,6 +93,28 @@ function leadingHttpStatus(text: string): number | undefined {
-   return match ? Number(match[1]) : undefined;
- }
- 
-+/**
-+ * Host send codes for a source whose agent never started this turn (model-groups.md §4.4「启动失败」). The input
-+ * coordinator hands them on as the reason of a startup failure; other host codes (missing workdir, a running
-+ * session, a busy credential switch, a blocked plugin turn) are local and keep their own handling.
-+ */
-+const MODEL_GROUP_STARTUP_FAILURE_REASONS = new Set(['LAZY_CREATE_FAILED', 'REHYDRATE_FAILED']);
++beforeEach(() => {
++  forkAsrProcess.mockReset().mockImplementation(() => new TestAsrProcess());
++});
 +
-+/**
-+ * The takeover owns a queue head whose startup was refused before dispatch, so the input coordinator resends that
-+ * same queued input instead of a continuation: a Bot's subscription admission, or a routed task's source that
-+ * would not start (only model-group recovery takes these host codes, see modelGroupFailureScope).
-+ */
-+export function isStartupTakeoverReason(reason: string | undefined): boolean {
-+  return reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON || MODEL_GROUP_STARTUP_FAILURE_REASONS.has(reason ?? '');
-+}
-+/**
-+ * The host could not resume the task yet and says to try again shortly: retry in place, not a source problem.
-+ * Not anchored: the coordinator hands the failure on as `<host code>: <message>`.
-+ */
-+const STARTUP_RETRY_SHORTLY_TEXT = /\[CODEX_RESUME_NOT_READY\]/;
-+/** The task's subscription account must sign in again, or is signing in now: that source can't take this turn. */
-+const SUBSCRIPTION_LOGIN_TEXT = /\[SUBSCRIPTION_ACCOUNT_(?:LOGIN_REQUIRED|SIGNING_IN)\]/;
- const MODEL_GROUP_AUTH_TEXT = /invalid (?:api[ _-]?key|token|x-api-key|access token)|unauthori[sz]ed|authentication (?:failed|error)|incorrect api key/i;
- const MODEL_GROUP_REJECTED_REQUEST_TEXT = /user (?:denied|rejected|cancelled|canceled)|approval (?:denied|required)|prompt too long|context.{0,20}(?:overflow|too long)|content[_ -](?:filter(?:ed)?|policy[_ -]violation)|invalid[_ -]request|request[_ -]too[_ -]large/i;
- const MODEL_GROUP_UNAVAILABLE_TEXT = /model.{0,80}(?:not found|does not exist|unavailable)|(?:failed to (?:start|spawn)|could not start) (?:the )?(?:agent|pi|codex|claude)/i;
-@@ -140,7 +162,11 @@ export function modelGroupFailureScope(input: InterruptedTurnErrorSignals): Mode
-   if (reason === UPSTREAM_STREAM_INTERRUPTED_REASON || isAcceptedTurnContinuationOnlyReason(reason)) return 'transient';
-   // Only provider/agent failure envelopes can use the unknown-error default.
-   // A distinct host/control reason (Stop, tool loop, preparation, etc.) keeps its existing owner.
--  if (reason && !PROVIDER_TURN_FAILURE_REASONS.has(reason)) return null;
-+  // A source that failed to start is a provider failure too: before 2026-11-29 its host code fell out here, so a
-+  // routed task whose source was refused at startup (a shared Antigravity whose account needed signing in) never
-+  // switched and stayed on the error.
-+  const startupFailure = MODEL_GROUP_STARTUP_FAILURE_REASONS.has(reason);
-+  if (reason && !startupFailure && !PROVIDER_TURN_FAILURE_REASONS.has(reason)) return null;
-   const message = input.message ?? tag;
-   const status = input.errorStatus ?? leadingHttpStatus(message);
-   if ([400, 413, 422].includes(status ?? 0) ||
-@@ -158,7 +184,9 @@ export function modelGroupFailureScope(input: InterruptedTurnErrorSignals): Mode
-     || /missing bearer token|no available oauth accounts|\byou['’]ve hit your session limit\b/i.test(message)
-     // 供应商里的账号池没有能接的账号(都撞了额度、都不可用或都满了)：换账号已经轮不到，交给路由换来源(§4.1)。
-     // OpenAI 的账号池只给一句普通的话，原来落到「原地再试」，同一个来源白试两次才换(2026-11-26 排查)。
--    || /\[SUBSCRIPTION_(?:ACCOUNT_LIMITED|POOL_MODEL_LIMITED|ACCOUNT_UNAVAILABLE|ACCOUNTS_FULL)\]|\bno subscription account is available\b/i.test(message)) {
-+    || /\[SUBSCRIPTION_(?:ACCOUNT_LIMITED|POOL_MODEL_LIMITED|ACCOUNT_UNAVAILABLE|ACCOUNTS_FULL)\]|\bno subscription account is available\b/i.test(message)
-+    // 任务绑定的订阅账号要重新登录或正在登录：账号池没能换号才会报到这里，换来源(§4.1)，不在原来源白试两次。
-+    || SUBSCRIPTION_LOGIN_TEXT.test(message)) {
-     return 'connection';
-   }
-   if (['model_unavailable', 'user_model_access_denied', 'agent-start-failed', 'acp-agent-exited', 'pi-gateway-drop',
-@@ -167,6 +195,8 @@ export function modelGroupFailureScope(input: InterruptedTurnErrorSignals): Mode
-     status === 403 || extractNonSecretErrorSignals(message).errorStatus === 403 ||
-     /\bthe caller does not have permission\b/i.test(message) || MODEL_GROUP_UNAVAILABLE_TEXT.test(message)) return 'model';
-   if (tag === 'permission_error' || /\bpermission denied\b/i.test(message)) return null;
-+  // §4.4: an engine that would not start switches to the next source at once, unless the host asked to retry shortly.
-+  if (startupFailure && !STARTUP_RETRY_SHORTLY_TEXT.test(message)) return 'model';
-   return 'transient';
- }
- 
-@@ -190,9 +220,11 @@ export function modelGroupSwitchCause(signals: InterruptedTurnErrorSignals, scop
-   const accountUsageLimit = signals.usageLimit === true && !isTransientRateLimitOnly(sig
++const { LocalAsrEngineHost } = await import('../local-asr/localAsrEngineHost.js');
++
++it('finishes a language-specific first dictation across background warm and recovers after shutdown', async () => {
++  const host = new LocalAsrEngineHost(() => ({ model: 'model', tokens: 'tokens' }));
++  const audio = new Float32Array(1);
++  const warm = host.warm();
++  expect(host.warm('auto')).toBe(warm);
++  const first = host.transcribe(audio, 16_000, 'en');
++  await expect(Promise.all([warm, first])).resolves.toEqual([undefined, 'en']);
++  const cancelled = host.transcribe(audio, 16_000, 'ja');
++  host.shutdown('disabled');
++  const retry = host.transcribe(audio, 16_000, 'zh');
++  await expect(cancelled).rejects.toThrow(/disabled|stopped/);
++  await expect(retry).resolves.toBe('zh');
++  host.shutdown();
++});
++
++it.each([false, true])('continues queued dictation after prewarm exits (fatal event: %s)', async (fatal) => {
++  const child = new TestAsrProcess();
++  forkAsrProcess.mockReturnValueOnce(child);
++  const host = new LocalAsrEngineHost(() => ({ model: 'model', tokens: 'tokens' }));
++  try {
++    const warm = expect(host.warm()).rejects.toThrow();
++    const first = host.transcribe(new Float32Array(1), 16_000, 'en');
++    if (fatal) child.emit('error', 'FatalError');
++    child.emit('exit', 134);
++    await warm;
++    await expect(first).resolves.toBe('en');
++    expect(forkAsrProcess).toHaveBeenCalledTimes(2);
++  } finally {
++    host.shutdown();
++  }
++});
++
++it('gives a second model its full load timeout after slow prewarm', async () => {
++  vi.useFakeTimers();
++  const host = new LocalAsrEngineHost(() => ({ model: 'model', tokens: 'tokens' }));
++  try {
++    const warm = host.warm();
++    const first = host.transcribe(new Float32Array(1), 16_000, 'en');
++    const result = expect(Promise.all([warm, first])).resolves.toEqual([undefined, 'en']);
++    await vi.advanceTimersByTimeAsync(70_000);
++    await result;
++  } finally {
++    host.shutdown();
++    vi.useRealTimers();
++  }
++});
++
++// A timed-out child may still be exiting when the next dictation starts (#14595).
++it('waits for the timed-out process to exit before starting its replacement', async () => {
++  vi.useFakeTimers();
++  const stuck = new TestAsrProcess();
++  vi.spyOn(stuck, 'postMessage').mockImplementation(() => undefined);
++  const kill = vi.spyOn(stuck, 'kill').mockReturnValue(true);
++  const forceKill = vi.spyOn(process, 'kill').mockReturnValue(true);
++  forkAsrProcess.mockReturnValueOnce(stuck);
++  const host = new LocalAsrEngineHost(() => ({ model: 'model', tokens: 'tokens' }));
++  try {
++    const timeout = expect(host.warm()).rejects.toThrow('request_timeout');
++    await vi.advanceTimersByTimeAsync(60_000);
++    await timeout;
++    expect(kill).toHaveBeenCalledOnce();
++    const retry = host.transcribe(new Float32Array(1), 16_000, 'en');
++    await vi.advanceTimersByTimeAsync(1000);
++    expect(forceKill).toHaveBeenCalledWith(stuck.pid, 'SIGKILL');
++    expect(forkAsrProcess).toHaveBeenCalledTimes(1);
++    stuck.emit('exit', 1);
++    await vi.advanceTimersByTimeAsync(35_000);
++    await expect(retry).resolves.toBe('en');
++  } finally {
++    host.shutdown();
++    forceKill.mockRestore();
++    vi.useRealTimers();
++  }
++});
++
+ // Tiny assets with real hashes exercise the same layout and marker checks as production.
+ vi.mock('../../../shared/voiceLocalAsr', async (importO
 ```
 
-**File**: `apps/desktop/src/main/maker-ipc/interruptedTurnAutoResumeHooks.ts` (modified, +3/-2)
+**File**: `apps/desktop/src/main/voice-input/local-asr/localAsrEngineHost.ts` (modified, +78/-30)
 ```diff
-@@ -11,7 +11,7 @@ import {
-   type InterruptedTurnErrorSignals,
- } from './interruptedTurnAutoResume.js';
+@@ -1,6 +1,6 @@
+ import path from 'node:path';
+-// eslint-disable-next-line no-restricted-imports -- local offline ASR inference is CPU-isolated and never touches the database.
+-import { Worker } from 'node:worker_threads';
++// eslint-disable-next-line no-restricted-imports -- isolate synchronous native ASR from Electron main.
++import { utilityProcess, type UtilityProcess } from 'electron';
+ 
  import {
--  BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON, MODEL_GROUP_SAME_SOURCE_RETRIES, canResumeAfterRuntimeFallback, isBotCandidateUnavailable,
-+  MODEL_GROUP_SAME_SOURCE_RETRIES, canResumeAfterRuntimeFallback, isBotCandidateUnavailable, isStartupTakeoverReason,
-   modelGroupFailureScope, modelGroupSwitchCause, type ModelGroupRecovery, type ModelGroupSwitchCause, type RuntimeFallbackResult,
- } from './botCandidateRecovery.js';
- import { isProviderSafetyRefusalError, PROVIDER_SAFETY_REFUSAL_REASON } from '@cindy/maker-shared/error-redaction';
-@@ -140,7 +140,8 @@ export function createInterruptedTurnAutoResumeHooks<RuntimeSession extends obje
-       const groupSwitchesNow = groupScope === 'model' || groupScope === 'connection';
-       const reportPreparation = signals.reason === 'orca-report-preparation';
-       const localPreparation = signals.reason === 'scheduler-snapshot-preparation';
--      const startupAdmission = signals.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON;
-+      // A refused startup (a Bot's admission or a routed source that would not start) retries its original queue head.
-+      const startupAdmission = isStartupTakeoverReason(signals.reason);
-       const sameRouteRetryable = reportPreparation || localPreparation || isInterruptedTurnError(signals) || groupScope === 'transient';
-       const erroredAt = Date.now();
-       const ordinaryReconnect = groupScope === null && signals.reason === 'codex_reconnect_stalled';
+   localAsrModelSpecKey,
+@@ -36,13 +36,15 @@ const INIT_TIMEOUT_MS = 60_000;
+ const TRANSCRIBE_TIMEOUT_PER_AUDIO_SECOND_MS = 500;
+ 
+ /**
+- * Owns the dedicated sherpa-onnx offline ASR worker thread.
++ * Owns the dedicated sherpa-onnx offline ASR utility process.
+  * Mirrors SpeakerEngineHost: lazy start, idle memory reclamation, clean crash
+  * recovery, and automatic reload when the model files or language change.
+  */
+ export class LocalAsrEngineHost implements LocalAsrDecodeEngine {
+-  private worker: Worker | null = null;
+-  private loadedKey: string | null = null;
++  private worker: UtilityProcess | null = null;
++  private stopping: Promise<void> | null = null;
++  private generation = 0;
++  private requestedModel: { key: string; worker: UtilityProcess | null } | null = null;
+   private readyPromise: Promise<void> | null = null;
+   private nextId = 1;
+   private readonly pending = new Map<number, Pending>();
+@@ -59,11 +61,12 @@ export class LocalAsrEngineHost implements LocalAsrDecodeEngine {
+   }
+ 
+   async transcribe(samples: Float32Array, sampleRate: number, language?: string): Promise<string> {
+-    await this.ensureReady(language);
+-    const copy = samples.slice();
+-    const audioSeconds = sampleRate > 0 ? copy.length / sampleRate : 0;
++    const ready = this.ensureReady(language);
++    await ready;
++    if (this.readyPromise !== ready) throw new Error('local ASR engine changed before transcription');
++    const audioSeconds = sampleRate > 0 ? samples.length / sampleRate : 0;
+     const response = await this.send(
+-      { op: 'transcribe', samples: copy, sampleRate },
++      { op: 'transcribe', samples, sampleRate },
+       this.requestTimeoutMs + Math.ceil(audioSeconds * TRANSCRIBE_TIMEOUT_PER_AUDIO_SECOND_MS),
+     );
+     return response.text ?? '';
+@@ -72,11 +75,37 @@ export class LocalAsrEngineHost implements LocalAsrDecodeEngine {
+   shutdown(reason = 'shutdown'): void {
+     this.clearIdleTimer();
+     const worker = this.worker;
++    this.generation++;
+     this.worker = null;
+-    this.loadedKey = null;
++    this.requestedModel = null;
+     this.readyPromise = null;
+     this.rejectAll(new Error(`local ASR engine ${reason}`));
+-    void worker?.terminate();
++    if (!worker) return;
++    let forceKill: ReturnType<typeof setTimeout> | undefined;
++    const stopped = new Promise<void>((resolve) => worker.once('exit', () => {
++      clearTimeout(forceKill);
++      resolve();
++    }));
++    this.stopping = stopped;
++    void stopped.then(() => {
++      if (this.stopping === stopped) this.stopping = null;
++    });
++    const terminate = () => {
++      const pid = worker.pid;
++      if (pid === undefined) return;
++      // A suspended or wedged native operation must not delay the next dictation.
++      forceKill = setTimeout(() => {
++        if (worker.pid === pid) {
++          try { process.kill(pid, 'SIGKILL'); } catch (error) {
++            if ((error as NodeJS.ErrnoException).code !== 'ESRCH') worker.kill();
++          }
++        }
++      }, 1000);
++      forceKill.unref?.();
++      worker.kill();
++    };
++    if (worker.pid === undefined) worker.once('spawn', terminate);
++    else terminate();
+   }
+ 
+   private ensureReady(language?: string): Promise<void> {
+@@ -86,14 +115,23 @@ export class LocalAsrEngineHost implements LocalAsrDecodeEngine {
+     }
+     const normalizedLang = (language ?? '').trim().toLowerCase();
+     const key = localAsrModelSpecKey(spec, normalizedLang === 'auto' ? '' : normalizedLang.split(/[-_]/)[0] ?? '');
+-    if (this.readyPromise && this.loadedKey === key) {
++    if (this.readyPromise && this.requestedModel?.key === key) {
+       return this.readyPromise;
+     }
+-    if (this.worker && this.loadedKey && this.loadedKey !== key) {
+-      this.shutdown('model_changed');
+-    }
+-    this.loadedKey = key;
+-    const ready = this.send({ op: 'init', spec, language }, Math.max(this.requestTimeoutMs, INIT_TIMEOUT_MS)).then(() => undefined);
++    // Init messages run in order on the same worker, including language changes
++    // requested while the initial background warm is still loading the model.
++    const model = { key, worker: null as UtilityProcess | null };
++    this.requestedModel = model;
++    const previous = this.readyPromise ?? this.stopping;
++    const generation = this.generation;
++    const initialize = () => {
++      if (generation !== this.generation) throw new Error('local ASR engine stopped before initialization');
++      const initialized = this.send({ op: 'init', spec, language }, Math.max(this.requestTimeoutMs, INIT_TIMEOUT_MS));
++      model.worke
+```
+
+**File**: `apps/desktop/src/main/voice-input/local-asr/localAsrWorker.ts` (modified, +5/-12)
+```diff
+@@ -1,5 +1,3 @@
+-// eslint-disable-next-line no-restricted-imports -- dedicated non-DB worker entry for local offline ASR inference.
+-import { parentPort } from 'node:worker_threads';
+ import { createRequire } from 'node:module';
+ import os from 'node:os';
+ 
+@@ -12,8 +10,8 @@ import {
+ } from './localAsrWorkerProtocol.js';
+ 
+ /*
+- * Local offline ASR inference thread. sherpa-onnx runs ONNX models synchronously
+- * on CPU, so inference lives in this dedicated worker thread rather than blocking
++ * Local offline ASR inference process. sherpa-onnx runs ONNX models synchronously
++ * on CPU, so inference lives in this dedicated utility process rather than blocking
+  * Electron main. Requests are processed strictly sequentially.
+  */
+ 
+@@ -34,8 +32,8 @@ type SherpaModule = {
+   OfflineRecognizer: new (config: unknown) => SherpaOfflineRecognizer;
+ };
+ 
+-const port = parentPort;
+-if (!port) throw new Error('Local ASR worker must run in a worker thread.');
++const port = process.parentPort;
++if (!port) throw new Error('Local ASR must run in an Electron utility process.');
+ 
+ let sherpa: SherpaModule | null = null;
+ let recognizer: SherpaOfflineRecognizer | null = null;
+@@ -118,15 +116,10 @@ function handle(request: LocalAsrWorkerRequest): LocalAsrWorkerResponse {
+       const text = decodeSamples(request.samples, request.sampleRate);
+       return { id: request.id, ok: true, text };
+     }
+-    case 'dispose': {
+-      recognizer = null;
+-      loadedKey = '';
+-      return { id: request.id, ok: true };
+-    }
+   }
+ }
+ 
+-port.on('message', (request: LocalAsrWorkerRequest) => {
++port.on('message', ({ data: request }: { data: LocalAsrWorkerRequest }) => {
+   try {
+     port.postMessage(handle(request));
+   } catch (error) {
+```
+
+**File**: `apps/desktop/src/main/voice-input/local-asr/localAsrWorkerProtocol.ts` (modified, +1/-2)
+```diff
+@@ -6,8 +6,7 @@ export type LocalAsrModelSpec = {
+ 
+ export type LocalAsrWorkerRequest =
+   | { id: number; op: 'init'; spec: LocalAsrModelSpec; language?: string }
+-  | { id: number; op: 'transcribe'; samples: Float32Array; sampleRate: number }
+-  | { id: number; op: 'dispose' };
++  | { id: number; op: 'transcribe'; samples: Float32Array; sampleRate: number };
+ 
+ export type LocalAsrWorkerResponse =
+   | { id: number; ok: true; text?: string }
+```
+
+---
+
+### Incident Patch 2: `3aa9baa2` (2026-12-03)
+**Commit Message**: fix(desktop): 保留 pi-manager RPC 错误的结构化 code，修复 SSH pi 会话重建卡死 (#12243) (#15003)
+
+* fix(desktop): 保留 pi-manager RPC 错误的结构化 code
+
+SSH 远端 pi 会话终止后,宿主清理旧会话会调 pi/kill;远端 registry 对已不
+在的会话回 SESSION_NOT_FOUND,调用方把它当「远端会话已不存在 = 幂等成功」,
+好让原任务能重建。withPiManagerRpc 在附加 daemon log tail 时另建了一个普通
+Error,只复制了 stack,结构化 code 被丢掉 —— 调用方认不出这个回包,清理失败,
+lazy-create 报 LAZY_CREATE_FAILED,任务永久卡在排队。
+
+改成只给原错误补 message,错误对象本身不动:code 等结构化字段原样保留,
+诊断信息也照旧带上。
+
+回归见 pi-manager-client.test.ts:pi/kill 回 SESSION_NOT_FOUND 时,有、无
+daemon log tail 两种情况清理都成功;超时这类不能证明远端会话已消失的错误
+仍然上抛。
+
+Signed-off-by: 寇云 <[REDACTED_EMAIL]>
+
+* test(desktop): 给 RpcClient mock 补类型断言
+
+CI 的 Typecheck (Desktop main) 步骤跑 tsconfig.main.json / tsconfig.main-tests.json /
+tsconfig.main-tests-b.json 三片加 check-typecheck-shards.mjs，而 apps/desktop 的
+typecheck 脚本只跑前两片加 renderer —— 这个新测试文件正好落在 main-tests-b 那一片，
+所以本地 typecheck 是假绿，CI 报 TS2740：mock 的字面量没有 RpcClient 的 private
+成员（nextId / pending / notificationHandlers / closeHandlers 等）。
+
+按仓库既有的写法补断言（as unknown as X，desktop 测试里已有很多处）。
+
+Signed-off-by: 寇云 <[REDACTED_EMAIL]>
+
+* chore: 换一个 head 重新跑一次 CI
+
+新 head 的 run 里 Typecheck (Desktop main) 已经绿了，剩下两条红是上游自己的 Windows
+定时抖动：apps/desktop/src/main/__tests__/windowsPackage
+
+**File**: `apps/desktop/src/main/maker-host/__tests__/pi-manager-client.test.ts` (modified, +87/-1)
+```diff
+@@ -20,12 +20,14 @@ const {
+   mockProbePiManager,
+   mockInstallPiManagerBundle,
+   mockEnsurePiManagerDaemon,
++  mockTailDaemonLog,
+   mockStatSync,
+   realShellQuoteRef,
+ } = vi.hoisted(() => ({
+   mockProbePiManager: vi.fn(),
+   mockInstallPiManagerBundle: vi.fn(),
+   mockEnsurePiManagerDaemon: vi.fn(),
++  mockTailDaemonLog: vi.fn(),
+   mockStatSync: vi.fn(),
+   realShellQuoteRef: { fn: null as null | ((s: string) => string) },
+ }));
+@@ -44,13 +46,14 @@ vi.mock('@cindy/maker-remote-ssh', () => ({
+   probePiManager: mockProbePiManager,
+   installPiManagerBundle: mockInstallPiManagerBundle,
+   ensurePiManagerDaemon: mockEnsurePiManagerDaemon,
++  tailDaemonLog: mockTailDaemonLog,
+   shellQuote: (s: string) => realShellQuoteRef.fn!(s),
+   // 轮 22:pi 独立化 —— node 自动安装脚本与版本(测试只断言脚本被 exec)。
+   BUNDLED_NODE_INSTALL_SH: 'NODE_INSTALL_START ${NODE_VER}\nNODE_INSTALL_DONE 22.13.0\n',
+   BUNDLED_NODE_VERSION: '22.13.0',
+ }));
+ 
+-import { shellQuote as realShellQuote } from '../pi-remote-transport.js';
++import { shellQuote as realShellQuote, killRemotePiManagerSession } from '../pi-remote-transport.js';
+ realShellQuoteRef.fn = realShellQuote;
+ 
+ // 轮 7 CRITICAL #1:mock 只覆盖需要替换的部分, PROTOCOL_VERSION 等常量从
+@@ -487,3 +490,86 @@ describe('killRemotePiManagerDaemon (round 18-U3: identity binding)', () => {
+     await expect(killRemotePiManagerDaemon(host)).rejects.toThrow(/force-kill failed/);
+   });
+ });
++
++// ---------------------------------------------------------------------------
++// withPiManagerRpc — attaching the daemon log tail must not erase the
++// structured error code.
++//
++// Upstream #12243: a terminated SSH pi session is cleaned up by pi/kill, and
++// the remote registry answers SESSION_NOT_FOUND for a session it no longer
++// holds. The caller treats that as idempotent success ("nothing left to
++// kill"), so the task can be rebuilt. The RPC wrapper attached a daemon log
++// tail to failures — and built a *plain* Error for that, dropping the
++// structured `code`. The caller could no longer recognise the answer, so the
++// cleanup failed and lazy-create died with LAZY_CREATE_FAILED.
++//
++// Test value: production entry = withPiManagerRpc → piManagerKill →
++// killRemotePiManagerSession; observable result = the cleanup resolves for
++// SESSION_NOT_FOUND (with and without a log tail) and still fails for errors
++// that do not prove the remote session is gone.
++// ---------------------------------------------------------------------------
++
++import { RpcClient } from '@cindy/maker-pi-manager';
++
++describe('withPiManagerRpc keeps the structured code when a daemon log tail is attached (#12243)', () => {
++  beforeEach(() => {
++    vi.clearAllMocks();
++    mockProbePiManager.mockResolvedValue(FULL_PROBE);
++    mockTailDaemonLog.mockResolvedValue('');
++  });
++
++  /** The RPC bridge rejects with the given error (pi-manager's RpcClientError shape). */
++  function failRpcWith(error: Error): void {
++    vi.mocked(RpcClient).mockImplementation(() => ({
++      hello: async () => ({ protocolVersion: 1 }),
++      request: async () => { throw error; },
++      notify: () => {},
++      subscribe: () => () => {},
++      subscribeClose: () => () => {},
++      dispose: () => {},
++    } as unknown as RpcClient));
++  }
++
++  function makeRpcHost(): RemoteHost {
++    return {
++      id: 'h-rpc',
++      exec: vi.fn(async () => ({ exitCode: 0, stdout: '', stderr: '' })),
++      execStream: vi.fn(async () => ({
++        write: () => true,
++        end: () => {},
++        kill: () => {},
++        onStdout: () => () => {},
++        onStdoutBytes: () => () => {},
++        onStderr: () => () => {},
++        onDrain: () => () => {},
++        onClose: () => () => {},
++        onError: () => () => {},
++      })),
++    } as unknown as RemoteHost;
++  }
++
++  it('cleans up an already-gone remote session even when a daemon log tail is attached', async () => {
++    mockTailDaemonLog.mockResolvedValue('daemon restarted, session state cleared');
++    failRpcWith(Object.assign(new Error('SESSION_NOT_FOUND: no session abc'), {
++      code: 'SESSION_NOT_FOUND',
++    }));
++
++    await expect(killRemotePiManagerSession(makeRpcHost(), 'abc')).resolves.toBeUndefined();
++  });
++
++  it('cleans up an already-gone remote session when there is no daemon log tail', async () => {
++    mockTailDaemonLog.mockResolvedValue('');
++    failRpcWith(Object.assign(new Error('SESSION_NOT_FOUND: no session abc'), {
++      code: 'SESSION_NOT_FOUND',
++    }));
++
++    await expect(killRemotePiManagerSession(makeRpcHost(), 'abc')).resolves.toBeUndefined();
++  });
++
++  it('still fails for errors that do not prove the remote session is gone', async () => {
++    mockTailDaemonLog.mockResolvedValue('daemon restarted, session state cleared');
++    failRpcWith(Object.assign(new Error('rpc timeout after 30000ms'), { code: 'RPC_TIMEOUT' }));
++
++    await expect(killRemotePiManagerSession(makeRpcHost(), 'abc')).rejects.toThrow(/rpc timeout/);
++  });
++});
+```
+
+**File**: `apps/desktop/src/main/maker-host/pi-manager-client.ts` (modified, +5/-3)
+```diff
+@@ -327,9 +327,11 @@ export async function withPiManagerRpc<R>(
+       /* tail 失败保留原错误 */
+     }
+     if (tailLine) {
+-      const enriched = new Error(`${base.message}\ndaemon log tail: ${tailLine}`);
+-      enriched.stack = base.stack;
+-      throw enriched;
++      // 诊断只补 message,不改错误对象本身:pi-manager 的 RpcClientError 带结构化
++      // `code`,上层按它判定语义(pi-remote-transport 的 killRemotePiManagerSession
++      // 把 SESSION_NOT_FOUND 当「远端会话已不存在 = 幂等成功」)。另建一个普通 Error
++      // 会把 code 降级丢掉,清理失败会让远端 pi 会话重建卡在 LAZY_CREATE_FAILED。
++      base.message = `${base.message}\ndaemon log tail: ${tailLine}`;
+     }
+     throw base;
+   } finally {
+```
+
+---
+
+### Incident Patch 3: `6d16d092` (2026-12-03)
+**Commit Message**: fix(lizi-mcps): 避免群消息工具抢占老对话历史检索并减轻发现上下文 (#15058)
+
+* fix(lizi-mcps): 避免群消息工具抢占老对话历史检索并减轻发现上下文
+
+Signed-off-by: nana <[REDACTED_EMAIL]>
+
+* fix(lizi-mcps): 保留群历史与话题动作检索别名并补齐回归单测
+
+Signed-off-by: nana <[REDACTED_EMAIL]>
+
+* fix(lizi-mcps): 保留群消息引用回复与 thread 检索别名
+
+Signed-off-by: nana <[REDACTED_EMAIL]>
+
+* fix(lizi-mcps): 收紧宽泛单名词别名避免影响相邻主场景召回
+
+Signed-off-by: nana <[REDACTED_EMAIL]>
+
+* fix(lizi-mcps): 保留 get_task_digest 与 list_history_devices 原生发现入口
+
+Signed-off-by: nana <[REDACTED_EMAIL]>
+
+* chore(ci): retrigger CI after main i18n baseline fix
+
+Signed-off-by: nana <[REDACTED_EMAIL]>
+
+* chore(ci): retry flaky Windows ProviderShareGlobalHost test
+
+Signed-off-by: nana <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: nana <[REDACTED_EMAIL]>
+
+**File**: `packages/lizi-mcps/src/__tests__/lizi_xdtHelperMcpServer.test.ts` (modified, +82/-6)
+```diff
+@@ -2396,10 +2396,10 @@ it('wires sessionUrl from top-level or history deps into send_to_session', async
+ 
+ /*
+ 测试价值
+-- 生产入口与可观察结果：createXdtHelperMcpServer + MCP Client (list_tools / call_tool)；验证群消息工具集的渐进发现、单次带 inputSchema 展开、8 个工具参数转发与校验、SSH 远程伙伴可用性及 restricted surface 拦截。
+-- Bug／规则依据：docs/product-rules/agent-user-parity.md（工具索引与作用范围说明）与群消息全场景直通需求。
+-- 现有覆盖缺口：lizi_xdtHelperMcpServer.test.ts 此前无 groups 类目发现、inline inputSchema 展开、互斥读取参数拒绝及 remoteBotOnly 放行覆盖。
+-- 最小失败输入：1) list_tools({category:'groups'}) 未内联 inputSchema 或被 remoteHostId 过滤；2) read_group_messages 同时传 message_ids 与 before_seq；3) resolveSurface='restricted' 仍暴露 groups。
++- 生产入口与可观察结果：createXdtHelperMcpServer + MCP Client (list_tools / call_tool)；验证群消息工具集按需惰性发现（类目列表不内联全量 schema、单工具 list_tools({name}) 按需取 schema）、老对话/历史查询优先命中 tasks.history 而非 groups.messages、8 个工具参数转发与校验、SSH 远程伙伴可用性及 restricted surface 拦截。
++- Bug／规则依据：docs/product-rules/agent-user-parity.md（工具索引与作用范围说明）与群消息工具误抢占老对话检索回归。
++- 现有覆盖缺口：lizi_xdtHelperMcpServer.test.ts 此前未覆盖老对话/历史查询优先命中 tasks.history 且不返回 groups.messages、groups 排在 history 之后且不内联全量 inputSchema。
++- 最小失败输入：1) list_tools({query:'老对话'|'历史'|'聊天记录'}) 未首选 tasks.history 或误命中 groups.messages；2) list_tools({category:'groups'}) 内联全量 inputSchema 或排在 history 之前；3) read_group_messages 同时传 message_ids 与 before_seq；4) resolveSurface='restricted' 仍暴露 groups。
+ - tier：unit（内存 MCP transport，无外部进程与磁盘 I/O）
+ */
+ describe('cindy_helper groups progressive tools', () => {
+@@ -2420,7 +2420,7 @@ describe('cindy_helper groups progressive tools', () => {
+     };
+   }
+ 
+-  it('discovers groups tools with inline schemas, preserves remote companion access, and routes all 8 operations', async () => {
++  it('discovers groups tools lazily without inline schemas, preserves remote companion access, and routes all 8 operations', async () => {
+     const groupChat = makeGroupCallbacks();
+     const ctx: LiziMcpSessionContext = {
+       agentKind: 'codex',
+@@ -2455,8 +2455,14 @@ describe('cindy_helper groups progressive tools', () => {
+         'set_group_reaction',
+       ]);
+       for (const tool of listed.tools) {
+-        expect(tool.inputSchema).toMatchObject({ type: 'object' });
++        expect(tool.inputSchema).toBeUndefined();
+       }
++      const described = parsePayload(
++        await client.callTool({ name: 'list_tools', arguments: { name: 'search_group_messages' } }),
++      ) as { ok: boolean; tool?: { name: string; inputSchema?: Record<string, unknown> } };
++      expect(described.ok).toBe(true);
++      expect(described.tool?.name).toBe('search_group_messages');
++      expect(described.tool?.inputSchema).toMatchObject({ type: 'object' });
+ 
+       const call = async (name: string, args: Record<string, unknown>) =>
+         parsePayload(await client.callTool({ name: 'call_tool', arguments: { name, args } }));
+@@ -2599,4 +2605,74 @@ describe('cindy_helper groups progressive tools', () => {
+       await server.close();
+     }
+   });
++
++  it('keeps old-conversation history discovery ahead of groups and avoids group collisions on generic history queries', async () => {
++    const groupChat = makeGroupCallbacks();
++    const history = {
++      listWorkdirs: vi.fn(),
++      listSessions: vi.fn(),
++      getMessages: vi.fn(),
++      searchChatHistory: vi.fn(),
++      taskDigest: vi.fn(),
++    };
++    const server = createXdtHelperMcpServer(
++      { groupChat, history, setSessionsStatus: vi.fn(), resolveSurface: async () => 'default' },
++      { agentKind: 'claude-code', workingDir: '/workspace', sessionId: 'ordinary-task' },
++    );
++    const client = new Client({ name: 'history-vs-groups', version: '1' });
++    const [ct, st] = InMemoryTransport.createLinkedPair();
++    await Promise.all([server.connect(st), client.connect(ct)]);
++    try {
++      const overview = parsePayload(await client.callTool({ name: 'list_tools', arguments: {} })) as {
++        categories: Array<{ name: string; description: string }>;
++      };
++      const names = overview.categories.map(c => c.name);
++      expect(names.indexOf('history')).toBeGreaterThanOrEqual(0);
++      expect(names.indexOf('groups')).toBeGreaterThan(names.indexOf('history'));
++      expect(overview.categories.find(c => c.name === 'groups')?.description).toContain('history');
++
++      for (const query of ['老对话', '查老对话', '聊天记录']) {
++        const res = parsePayload(await client.callTool({ name: 'list_tools', arguments: { query } })) as {
++          items: Array<{ key: string }>;
++        };
++        expect(res.items[0]?.key, `query=${query}`).toBe('tasks.history');
++        expect(res.items.map(i => i.key), `query=${query}`).not.toContain('groups.messages');
++      }
++
++      for (const query of ['历史对话', '历史', '历史消息']) {
++        const res = parsePayload(await client.callTool({ name: 'list_tools', arguments: { query } })) as {
++          items: Array<{ key: string }>;
++        };
++        expect(res.items[0]?.key, `query=${query}`).toBe('tasks.history');
++      }
++
++      // Neighboring primary controls must 
+```
+
+**File**: `packages/lizi-mcps/src/lizi_xdtHelperMcpServer.ts` (modified, +5/-5)
+```diff
+@@ -188,7 +188,7 @@ const CALL_TOOL_INPUT = {
+ 
+ // list_tools 入口类目: cindy(自省) / control(会话控制面) / history(聊天历史) / feedback(官方反馈提交) / handoff(session 间 handoff)。
+ // 协同 team 工具已拆到独立 cindy_orca server(插件开关 gate)。
+-const CATEGORY_ENUM = ['cindy', 'auth', 'control', 'history', 'groups', 'feedback', 'handoff', 'skills', 'app_update', 'bots', 'github', 'settings', 'terminal', 'files', 'storage', 'discovery', 'usage'] as const;
++const CATEGORY_ENUM = ['cindy', 'auth', 'control', 'history', 'feedback', 'handoff', 'skills', 'app_update', 'bots', 'github', 'settings', 'terminal', 'files', 'storage', 'discovery', 'usage', 'groups'] as const;
+ 
+ /**
+  * 类目概览里每个类目的一句话用途 + 作用范围(本机 / 可跨电脑)。只陈述事实:模型在概览
+@@ -272,8 +272,8 @@ export const HELPER_CATEGORY_DESCRIPTIONS: Record<(typeof CATEGORY_ENUM)[number]
+     '其余本机。',
+   ].join(''),
+   groups: [
+-    '群聊消息读、查、写（以当前登录人类用户本人身份操作）：列出与查看已加入的群（list_groups / get_group）、在云端权威消息库中单群或跨群检索消息并带回上下文（search_group_messages）、按序号或围绕消息精确读取上下文与话题楼层（read_group_messages / list_group_threads）、在主群发言或引用回复（send_group_message）、围绕消息生成新话题或回复已有话题（reply_group_thread）、添加或移除消息 emoji 表情（set_group_reaction）。',
+-    '群内任务可省略 group_id；普通任务、伙伴私聊、Subagent、Worker 及远程任务共用宿主云端群聊连接。',
++    '仅用于已加入的多人群聊（以当前登录人类用户身份）：查群、搜/读群消息与话题、发言/回复话题、点表情；',
++    '共用宿主云端群聊连接（群内任务可省略 group_id）。查普通任务、老对话或伙伴私聊请用 history。',
+   ].join(''),
+ };
+ 
+@@ -357,7 +357,7 @@ function registerListToolsEntry(
+                 tools: tools.map((t) => ({
+                   name: t.name,
+                   description: t.description,
+-                  ...(t.category === 'settings' || t.category === 'bots' || t.category === 'groups' || t.category === 'skills' || t.category === 'auth' ? {
++                  ...(t.category === 'settings' || t.category === 'bots' || t.category === 'skills' || t.category === 'auth' ? {
+                     inputSchema: z.toJSONSchema(z.strictObject(registry.get(t.name)!.inputShape)),
+                   } : {}),
+                 })),
+@@ -696,7 +696,6 @@ export function createXdtHelperMcpServer(
+   if (deps.hostDiagnostics) registerHostDiagnosticsTools(registry, deps.hostDiagnostics, () => resolveLiziMcpSessionContext(sessionCtx));
+   if (deps.subscriptionUsage) registerSubscriptionUsageTools(registry, deps.subscriptionUsage, () => resolveLiziMcpSessionContext(sessionCtx));
+   if (deps.github) registerGithubTools(registry, deps.github, () => resolveLiziMcpSessionContext(sessionCtx));
+-  if (deps.groupChat) registerGroupChatTools(registry, deps.groupChat, () => resolveLiziMcpSessionContext(sessionCtx));
+ 
+   // 'cindy' 类: 自省 (无 host 依赖, 始终注册)。
+   registerGetCapabilitiesTool(registry, deps.runtimeCapabilities
+@@ -936,6 +935,7 @@ export function createXdtHelperMcpServer(
+       callbacks: deps.botProfiles,
+     });
+   }
++  if (deps.groupChat) registerGroupChatTools(registry, deps.groupChat, () => resolveLiziMcpSessionContext(sessionCtx));
+   const sendToSessionScope = sessionDeliveryScope(!!deps.sendToRemoteSession, !!deps.sendToSharedTask);
+   const sendToSession = registry.get('send_to_session');
+   registerListToolsEntry(server, registry, allowedSurface, sessionCtx, sendToSessionScope);
+```
+
+**File**: `packages/lizi-mcps/src/xdt-helper/capabilities.ts` (modified, +1/-1)
+```diff
+@@ -97,7 +97,7 @@ export const CAPABILITIES: readonly CapabilityEntry[] = [
+       '【任务】cindy_helper history 类：list_sessions / search_chat_history(device=local|all|<deviceId>)、get_chat_history(deviceId::sessionId)、get_task_digest(一件任务的 ≤2KB 摘要：状态、已持续分钟、最后的要求与回答、待答问题、错误、模型路线、runtime_generation、PR、排队数；deviceId::sessionId 只读)、list_session_queue(deviceId::sessionId)、list_history_devices 可跨电脑；list_workdirs 仅本机。handoff 类 send_to_session：发给既有任务可跨电脑(deviceId::sessionId)，支持的宿主也可用完整复制任务链接发给当前账号已加入的共享任务；新建任务用 device 选择任务电脑。control 类 archive_sessions / unarchive_sessions / pin_sessions / unpin_sessions / snooze_sessions / delete_session / fork_session / rewind_session 以及排队消息控制、插话（steer_session）、优雅停止（stop_session_turn）、运行控制（control_session）、运行探针与设置（get_session_runtime / set_session_runtime，含权限档）均支持跨电脑(deviceId::sessionId)；改名、移动、标签与项目移除仅本机；list_projects(device) 与 create/get/update_project_info 支持跨电脑。usage 类 get_subscription_usage / get_provider_usage_history / get_provider_group 均支持 device 指定同账号已授权电脑。',
+       '【定时任务】cindy_scheduler：schedule_list / get / list_runs(device=local|all|<deviceId>，list 可用 query 做文本筛选)与 schedule_update / pause / resume / delete / run_now / schedule_create(device=<deviceId>)可跨电脑；schedule_set_pre_run_hook、当前运行的通知设置仅本机；本机定时任务可用 agentDeviceId 让每次新建的任务在其它电脑或分享来的供应商上运行（schedule_list_models 查位置与模型）。',
+       '【伙伴】cindy_helper bots 类：普通任务也可用 list_agents 可跨电脑发现伙伴，返回伙伴主对话的 session_id(另一台电脑上为 deviceId::sessionId)，发消息用 send_to_session；get_teammate_home / move_teammate_home 查看与更换任一伙伴的主力电脑(跨电脑，更换按权限档)；资料、能力仅本机。list_teammate_projects / set_teammate_project 读取与修改自身关联项目，资料按需读取，关联不授予任务责任或执行权限。',
+-      '【群聊消息】cindy_helper groups 类：list_groups / get_group / search_group_messages / read_group_messages / list_group_threads / send_group_message / reply_group_thread / set_group_reaction 以当前登录人类用户本人身份读、查、写云端群聊消息（含单群/跨群检索、上下文展开、引用回复、生成或回复话题、点或移除 emoji），群内任务可省略 group_id，普通任务、伙伴私聊、Subagent 与 Worker 共用。',
++      '【群聊消息】仅用于多人群聊（查老对话/历史任务请用上方 history 类）：cindy_helper groups 类以登录用户本人身份读、搜、写云端群消息与话题/表情，群内可省略 group_id，共用宿主云端群聊连接。',
+       '【跨电脑的前提】对方电脑在线、同一账号、已开启远程控制。离线、未开启、版本不支持或超时会按电脑写明原因，结果里的 partial=true 表示有电脑没查到。主力电脑在别处的伙伴是例外：它和主人的对话存在云端，那台电脑离线时 search_chat_history 也能查到（cloud_hits，关键词子串匹配）。',
+       '【跨电脑】send_to_session 不传 target_session_id 时新建普通任务，device 选择任务和文件所在电脑；list_projects(device) 查该电脑项目，list_available_models(device, provider_device_id) 查模型；provider_device_id 仅选择模型供应商位置。list_agents 可由普通任务发现已有伙伴，使用其 session_id 发消息。定时任务仍用 schedule_create(device=)。',
+     ].join(' '),
+```
+
+**File**: `packages/lizi-mcps/src/xdt-helper/control-catalog.ts` (modified, +3/-2)
+```diff
+@@ -62,6 +62,7 @@ export const CONTROL_CATALOG: readonly Control[] = [
+   { key: 'automations.schedule', domain: 'automations', title: '自动化设置与运行', summary: '时间、时区、模型、脚本、位置、暂停与恢复。', aliases: ['automation', 'schedule', 'cron', '自动化', '定时', '时间'], server: 'cindy_scheduler', tools: ['schedule_list', 'schedule_get', 'schedule_update', 'schedule_create', 'schedule_pause', 'schedule_resume', 'schedule_run_now', 'schedule_list_models'], notes: 'intervalMs 非空时优先于 cronExpr；改时间需同时核对时区和 nextFireAt。保存不会立即运行；run_now 是独立动作。' },
+   helper('projects.management', 'projects', '项目管理', '查询、创建、修改和删除项目；可跨电脑按名称自动分配目录、从 GitHub/GitLab 链接克隆，设置名称、图标与项目目录，并查询自动图标与来源。', ['list_projects', 'create_project', 'rename_project', 'get_project_icon', 'get_project_info', 'update_project_info', 'remove_project'], ['project', '项目', '工作目录']),
+   helper('tasks.shared-progress', 'groups-and-sharing', '查看共享任务进度', '使用已加入的共享任务链接，读取同事任务的最新运行状态和对话记录。', ['get_shared_task_progress'], ['共享任务', '同事共享', '复制任务链接', '分析任务', '监控进度', '跟进进度', 'shared task', 'monitor progress']),
++  helper('tasks.history', 'tasks', '历史对话与任务记录检索', '按关键词、话题、时间或伙伴查找和读取 Cindy 历史对话、老会话与聊天记录（附任务链接 sessionUrl）；支持本机与同账号跨电脑，并可查离线伙伴云端私聊。', ['search_chat_history', 'list_sessions', 'get_chat_history'], ['老对话', '历史对话', '历史会话', '历史记录', '历史消息', '聊天记录', '对话记录', '历史任务', '以前聊过', '之前聊过', '查对话', '找对话', '搜对话', '查历史', '搜历史', '历史', 'chat history', 'old conversation', 'past conversation', 'session history', 'search history'], '查普通任务、老对话或伙伴私聊记录默认优先用此项；单任务最新回复与待答问题摘要见 native.get_task_digest；仅当用户明确指多人群聊时才用 groups.messages。'),
+   helper('tasks.runtime', 'tasks', '任务运行设置', '本机当前/指定任务的 Harness、模型、权限、运行状态及暂停、恢复、重试、压缩。', ['get_session_runtime', 'set_session_runtime', 'get_current_session_id', 'control_session'], ['task', 'session', '任务', '思考', '权限', 'harness', '暂停', '恢复', '重试', '压缩', 'pause', 'resume', 'retry', 'compact']),
+   helper('tasks.organization', 'tasks', '归档、置顶与稍后处理', '批量归档与取消归档、置顶与取消置顶、稍后处理与取回任务；均可逆、不删数据。默认本机，也可操作同账号另一台电脑上的任务。', ['archive_sessions', 'unarchive_sessions', 'pin_sessions', 'unpin_sessions', 'snooze_sessions'], ['归档', '取消归档', '恢复归档', '置顶', '取消置顶', '稍后处理', '取回', '任务', '会话', 'archive', 'unarchive', 'restore', 'pin', 'unpin', 'snooze', 'task', 'session'], '每批最多 50 个，一次只接受一台电脑的任务；跨电脑传 deviceId::sessionId（来自 list_sessions）。远程按顺序写入，结果不明时先查询状态，不自动重发。闲置任务的自动归档设置见 tasks.auto-archive。'),
+   helper('tasks.lifecycle', 'tasks', '删除、分叉与回退', '删除明确任务，从指定消息分叉或恢复检查点，沿用宿主历史与运行清理。', ['delete_session', 'fork_session', 'rewind_session'], ['删除任务', '分叉', '回退', '检查点', 'delete task', 'fork', 'rewind'], '删除与回退风险固定为逐次确认；跨电脑使用 deviceId::sessionId，结果不明时先查询，不能自动重发。'),
+@@ -70,14 +71,14 @@ export const CONTROL_CATALOG: readonly Control[] = [
+   helper('tools.mcp', 'tools-and-extensions', '连接 MCP', '使用宿主的 MCP 配置表单。', ['request_mcp_setup'], ['mcp', '外部工具']),
+   helper('tools.skills', 'tools-and-extensions', 'Skill 管理', '按当前宿主提供的 Skill 能力发现。', ['search_skills', 'start_skill_learning', 'publish_skill'], ['skill', '技能']),
+   helper('runtimes.pi', 'runtimes-and-storage', 'Pi 托管运行环境', '读取版本、检查和安装托管 Pi；复用现有内核管理器。', ['get_pi_runtime', 'update_pi_runtime'], ['pi', '升级 pi', '更新 pi', '运行环境'], '更新不是改 JSON；正在运行的进程与后续任务使用版本分别报告。'),
+-  helper('groups.messages', 'groups-and-sharing', '群消息读查写与话题表情', '以当前登录人类用户本人身份查看群聊、单群或跨群检索消息、读取上下文与话题列表、主群发言或引用回复、生成或回复话题、点或移除 emoji 表情。', ['list_groups', 'get_group', 'search_group_messages', 'read_group_messages', 'list_group_threads', 'send_group_message', 'reply_group_thread', 'set_group_reaction'], ['群消息', '群聊', '查群', '搜群', '群历史', '回复群', '话题', '生成话题', '回复话题', '点表情', '移除表情', 'emoji', 'reaction', 'thread', 'group message', 'group chat', 'group search']),
++  helper('groups.messages', 'groups-and-sharing', '群聊消息与话题', '仅用于已加入的多人群聊（以当前登录人类用户身份）：查群、搜群消息、读上下文与群话题、发言/引用回复及点表情。', ['list_groups', 'get_group', 'search_group_messages', 'read_group_messages', 'list_group_threads', 'send_group_message', 'reply_group_thread', 'set_group_reaction'], ['群消息', '群聊', '查群', '搜群', '群历史', '群聊记录', '回复群', '引用回复', '群话题', '生成话题', '回复话题', '点表情', '移除表情', 'emoji', 'reaction', 'thread', 'group message', 'group chat', 'group search'], '仅当用户明确提到群聊/群消息或当前就在群内对话时使用；查个人历史任务、老对话或伙伴私聊请用 history 类（tasks.history）。'),
+   helper('application.update', 'application', 'Cindy 应用更新', '更新 Cindy 用 install_app_update，由宿主确认后通过内置更新器安装；check_app_update 仅检查版本。', ['check_app_update', 'install_app_update'], ['cindy 更新', 'cindy 升级', '更新 cindy', '升级 cindy', 'update cindy', 'upgrade cindy', 'app update'], '没有可安装更新或不支持安装时说明返回原因，不自行下载替换当前宿主。工具不可用时，在运行 Cindy 的电脑上使用设置中的“检查更新”。'),
+   helper('host.diagnostics', 'application', '宿主运行态与主日志诊断', '只读查看本机或同账号在线电脑的插件运行态（含启用/批准、引擎进程数、harnessSpawnBlocked 启动闸与活跃主日志路径）及脱敏后的主日志尾部（仅 main-*.log，不含会话原文与凭证）。', ['get_plugin_runtime_status', 'read_host_logs'], ['diagnostics', 'logs', 'host logs', 'main log', 'plugin status', '日志', '主日志', '插件状态', '运行态', '排障', '诊断', '卡死']),
+   // Explicit gaps remain discoverable. Metadata must never imply a working mutation.
+   ...[
+     ['application.window', 'application', '窗口行为与开机启动', '唤醒、菜单栏、关闭窗口和激活点击
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13779** (2026-11-28): fix(remote-agent): 保留项目内软链场景的托管技能发现 (@amanayayatu-tech)
-- **PR #13776** (2026-11-28): fix(quota): 在共享用量概览中逐个展示插件账号 (@FicoHub)
-- **PR #13764** (2026-11-28): fix(device-link): 保留重连中的回包并跳过离线补发 (@dashhuang)
-- **PR #13763** (2026-11-28): fix(host): 引导个人账号 CLI 选择登录方式 (@dashhuang)
-- **PR #13761** (2026-11-28): fix(model-groups): 启动失败与订阅账号需重新登录时智能路由换来源 (@zqchris)
-- **PR #13753** (2026-11-28): fix(desktop): 远程任务额度跟随绑定的插件引擎账号 (@FicoHub)
+- **PR #15244** (2026-12-03): test(desktop): 修复供应商分享审批测试的就绪竞态 (@maosiwen119)
+- **PR #15228** (closed): test(remote-agent): 稳定受邀者索引并发写入回归测试 (@maosiwen119)
+- **PR #15208** (2026-12-03): fix(plugin): 插件表单的多行字段随内容长高，到上限后框内滚动 (@MagicLizi)
+- **PR #15198** (2026-12-03): test(host): 隔离 macOS 交接夹具的启动和清理 (@dashhuang)
+- **PR #15180** (closed): test(desktop): 等供应商组设置就绪后再点击审批 (@maosiwen119)
+- **PR #15179** (closed): chore(i18n): 新增语种接线清点门禁 (@guanwei-xd)
 
 ---
 
@@ -2111,29 +1690,28 @@ Co-authored-by: Chris <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. plugins): defer silent updates while harnesses run and recover stuck spawn gate
+## X. voice): 修复首次本机听写切换语言时的崩溃
 
 **RULE**:
-When implementing operations in `apps/desktop/src/main/cindy-brain/__tests__/ghostLocalFileIpc.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/forge.config.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6139bd09`: plugins): defer silent updates while harnesses run and recover stuck spawn gate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8ae57c07`: voice): 修复首次本机听写切换语言时的崩溃. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/main/cindy-brain/__tests__/ghostLocalFileIpc.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/forge.config.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    hasRunningPluginEngineTurn: () => false,
-    getGhostNodeRuntimeBroker: () => ({ stopAndWait: vi.fn(), whenProcessesExited: vi.fn() }),
+          // 本机识别在独立 utilityProcess 中加载 sherpa，超时可单独回收。
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    getGhostNodeRuntimeBroker: () => ({ stopAndWait: vi.fn() }),
+          // 本地离线 ASR（sherpa-onnx）的 ONNX 推理隔离在独立线程中，避免阻塞 Electron main。
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6139bd09` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8ae57c07` are properly handled with clean fallback behavior.

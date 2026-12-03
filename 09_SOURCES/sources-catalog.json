@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "385726c1",
+    "sourceVersion": "887ec8ea",
     "license": "Apache-2.0",
-    "contentHash": "7e5a32d393605fdf74e590349e74ff76077e2dc6ae69825fd7018e221057062c",
-    "lastHarvestedAt": "2026-12-02T16:25:42.579Z",
+    "contentHash": "4511482b0be889d424a6c0ca6b48926203b9fdb9872aebec4aa933cbc9ed2a7e",
+    "lastHarvestedAt": "2026-12-03T13:07:22.283Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "f1e0fd34",
+    "sourceVersion": "dc647e9d",
     "license": "Apache-2.0",
-    "contentHash": "cc382d18bb175ce7bc33fcfdf6673ec5b6e2cf7640fef03dd34000a2912df0d0",
-    "lastHarvestedAt": "2026-12-02T17:48:43.342Z",
+    "contentHash": "a8ddec2bb69782ebb92f88c01917a91a8706e42aa58efbd15272bfdb01a8a9ff",
+    "lastHarvestedAt": "2026-12-03T13:07:17.884Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "fbf6c9f8",
+    "sourceVersion": "b4631394",
     "license": "Apache-2.0",
-    "contentHash": "47dcd0ab9038741c1243c79d8230e897bc527e5b15884ce4ad58d953f9286c1c",
-    "lastHarvestedAt": "2026-12-02T10:05:50.058Z",
+    "contentHash": "de4f299097442ebd9ce121088c987d9b777a0130412107bac026151a45168d8a",
+    "lastHarvestedAt": "2026-12-03T13:07:08.460Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {
@@ -10683,10 +10683,10 @@
     "repository": "makecindy/cindy",
     "platform": "github",
     "sourceUrl": "https://github.com/makecindy/cindy",
-    "sourceVersion": "04fd5031",
+    "sourceVersion": "ec3b8571",
     "license": "Apache-2.0",
-    "contentHash": "1d7bf296ddf3c24174c45b5dc445e83fd9a607897e7dcfea860195ee41d4c7d6",
-    "lastHarvestedAt": "2026-11-28T18:58:32.030Z",
+    "contentHash": "cf4208ac8754490469bc330776db35042df496162d0910732d03ce1d02a53b43",
+    "lastHarvestedAt": "2026-12-03T13:07:14.125Z",
     "learningId": "learn-github-makecindy-cindy"
   },
   "fei2411-ds-bot": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T12:57:27.263Z",
+  "last_updated": "2026-12-03T13:07:22.291Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "7e5a32d393605fdf74e590349e74ff76077e2dc6ae69825fd7018e221057062c",
-      "verified_at": "2026-12-02T16:25:42.591Z",
+      "content_hash": "4511482b0be889d424a6c0ca6b48926203b9fdb9872aebec4aa933cbc9ed2a7e",
+      "verified_at": "2026-12-03T13:07:22.290Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T16:25:42.591Z"
+      "last_updated": "2026-12-03T13:07:22.291Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "cc382d18bb175ce7bc33fcfdf6673ec5b6e2cf7640fef03dd34000a2912df0d0",
-      "verified_at": "2026-12-02T17:48:43.353Z",
+      "content_hash": "a8ddec2bb69782ebb92f88c01917a91a8706e42aa58efbd15272bfdb01a8a9ff",
+      "verified_at": "2026-12-03T13:07:17.892Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T17:48:43.353Z"
+      "last_updated": "2026-12-03T13:07:17.892Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "47dcd0ab9038741c1243c79d8230e897bc527e5b15884ce4ad58d953f9286c1c",
-      "verified_at": "2026-12-02T10:05:50.066Z",
+      "content_hash": "de4f299097442ebd9ce121088c987d9b777a0130412107bac026151a45168d8a",
+      "verified_at": "2026-12-03T13:07:08.468Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:05:50.066Z"
+      "last_updated": "2026-12-03T13:07:08.468Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",
@@ -16056,14 +16056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-makecindy-cindy",
-      "content_hash": "1d7bf296ddf3c24174c45b5dc445e83fd9a607897e7dcfea860195ee41d4c7d6",
-      "verified_at": "2026-11-28T18:58:32.040Z",
+      "content_hash": "cf4208ac8754490469bc330776db35042df496162d0910732d03ce1d02a53b43",
+      "verified_at": "2026-12-03T13:07:14.133Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T18:58:32.040Z"
+      "last_updated": "2026-12-03T13:07:14.133Z"
     },
     "Fei2411/DS-Bot": {
       "repository": "Fei2411/DS-Bot",

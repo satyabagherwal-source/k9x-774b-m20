@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T12:57:36.592Z",
+  "last_updated": "2026-12-03T13:07:27.436Z",
   "directives": [
     {
       "id": "CD-001",
@@ -100721,6 +100721,61 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-K9X0",
+      "directive_title": "[C++][Parquet] Restore a fast path for null-free dictionary-encoded BY",
+      "source_repo": "apache/arrow",
+      "source_commit": "b4631394",
+      "staged_file": "11_INBOX/candidate-directives/CD-K9X0-c-parquet-restore-a-fast-path-for-null-free-dictionary-encoded-by.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-KEAG",
+      "directive_title": "修复首次本机听写切换语言时的崩溃",
+      "source_repo": "makecindy/cindy",
+      "source_commit": "ec3b8571",
+      "staged_file": "11_INBOX/candidate-directives/CD-KEAG-.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-KKKU",
+      "directive_title": "[PXT-1821] Reject null images consistently in the FiftyOne, COCO and PyTorch exp",
+      "source_repo": "pixeltable/pixeltable",
+      "source_commit": "887ec8ea",
+      "staged_file": "11_INBOX/candidate-directives/CD-KKKU-pxt-1821-reject-null-images-consistently-in-the-fiftyone-coco-and-pytorch-exp.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-KNM8",
+      "directive_title": "GH-55896: [C++][Parquet] Restore a fast path for null-free dictionary-encoded BY",
+      "source_repo": "apache-arrow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KNM8-gh-55896-c-parquet-restore-a-fast-path-for-null-free-dictionary-encoded-by.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-KOCP",
+      "directive_title": "voice): 修复首次本机听写切换语言时的崩溃",
+      "source_repo": "makecindy-cindy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KOCP-voice.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "E"
     }
   ]
 }

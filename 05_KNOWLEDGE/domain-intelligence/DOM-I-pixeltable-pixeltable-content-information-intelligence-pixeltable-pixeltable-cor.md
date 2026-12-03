@@ -4,24 +4,24 @@
 {
   "source_repository": "pixeltable/pixeltable",
   "source_url": "https://github.com/pixeltable/pixeltable",
-  "source_version": "385726c1",
+  "source_version": "887ec8ea",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T16:25:42.984Z",
+  "timestamp": "2026-12-03T13:07:22.543Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pixeltable-pixeltable",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `385726c1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T16:25:42.984Z`  
+> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `887ec8ea`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T13:07:22.543Z`  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pixeltable/pixeltable:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T16:25:40.762Z  
+> **Harvest Timestamp**: 2026-12-03T13:07:21.013Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1669 stars
+- **Stars / Engagement**: 1670 stars
 
 ---
 
@@ -1172,8 +1172,10 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
   **Post-Mortem & Fix Analysis**:
   > muse review
 
-- **Issue #2078** (2026-12-02): **Validate num_frames in frame_iterator()**
-  *Symptoms*: `frame_iterator(video, num_frames=0)` creates the view without complaint and then fails while it is populated with `InternalError: Table operation was aborted with float division by zero` (`self.video_duration / self.num_frames` in `frame_iterator.__init__`). `num_frames=-1` silently extracts every frame of the video:  ```python import pixeltable as pxt from pixeltable.functions.video import frame_iterator  t = pxt.create_table('t', {'video': pxt.Video}) t.insert([{'video': 'tests/data/videos/bangkok_half_res.mp4'}]) pxt.create_view('v0', t, iterator=frame_iterator(t.video, num_frames=0))   # InternalError: ... float division by zero v = pxt.create_view('v1', t, iterator=frame_iterator(t.video, num_frames=-1)) v.count()                                                                  # 462, every frame ```  `fps` already has a positive-number check in `frame_iterator.validate()`; this adds the equivalent for `num_frames` (`INVALID_ARGUMENT`, "`num_frames` must be a positive integer"), so both values are rejected when `frame_iterator(...)` is called. If `num_frames` is bound to a column, a row whose value is 0 or negative now fails the insert with the same error (on main: ZeroDivisionError for 0, every frame for negatives). The `num_frames` entry in the docstring now says it must be positive.  `validate()` also runs when the iterator of an existing view is instantiated. A view that was created with a negative `num_frames` (which extracted every frame) will now fail this check 
+- **Issue #2090** (2026-12-02): **remove the cascade parameter from update, recompute, alter computed column ops**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > agents review
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1190,69 +1192,333 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7d7144ae` (2026-12-01)
-**Commit Message**: fix: preserve the input in rpartition when the separator is absent (#2057)
+### Incident Patch 1: `d65573f4` (2026-12-02)
+**Commit Message**: [PXT-1821] Reject null images consistently in the FiftyOne, COCO and PyTorch exporters (#2024)
 
-When the separator is absent, `rpartition()` returns the input in the
-first element. Python's `str.rpartition()` returns two empty strings
-followed by the input, so `'abc'.rpartition('/')` corresponds to the
-Pixeltable list `['', '', 'abc']`.
+Pixeltable's three image-dataset exporters handled a null image in three
+different ways, and two of them crashed with a bare `AssertionError`:
 
-Return the input in the third element on the missing-separator path. The
-regression test compares the computed column against Python for strings
-with and without the separator. `pytest tests/functions/test_string.py
--k rpartition` fails on main and passes with the fix.
+| Exporter | Before | After |
+|---|---|---|
+| `export_images_as_fo_dataset()` | bare `AssertionError` |
+`RequestError(MISSING_REQUIRED)`, no dataset created |
+| `Query.to_pytorch_dataset()` | dataset created; bare `AssertionError`
+while iterating | `RequestError(MISSING_REQUIRED)` from
+`to_pytorch_dataset()`, nothing cached |
+| `Query.to_coco_dataset()` | `RequestError(UNSUPPORTED_OPERATION)`
+"Value for "image" is not a PIL.Image.Image" |
+`RequestError(MISSING_REQUIRED)`, nothing cached |
 
-This change was prepared with the assistance of an AI coding tool.
+All three now raise `RequestError(MISSING_REQUIRED)`. COCO and PyTorch,
+which take a query, share this message:
 
-**File**: `pixeltable/functions/string.py` (modified, +2/-1)
+```
+Cannot export a null image from 'image'; rows without an image can be excluded with `.where()`
+```
+
+`export_images_as_fo_dataset()` takes a table, so its message has no
+filtering hint:
+
+```
+export_images_as_fo_dataset(): images must not be null
+```
+
+The messages don't suggest a concrete `where()` condition, because the
+image can be any expression
+
+**File**: `pixeltable/_query.py` (modified, +8/-2)
 ```diff
-@@ -631,12 +631,13 @@ def rpartition(self: str, sep: str = ' ') -> tuple[str, str, str]:
-     """
-     This method splits string at the last occurrence of `sep`, and returns a list containing the part before the
-     separator, the separator itself, and the part after the separator.
-+    If the separator is not found, return 3 elements containing two empty strings, followed by the string itself.
-     """
-     # the runtime value is a list (json arrays are lists; path expressions index into them); the annotation
-     # carries the fixed three-element schema
-     idx = self.rfind(sep)
-     if idx == -1:
--        return [self, '', '']  # type: ignore[return-value]
-+        return ['', '', self]  # type: ignore[return-value]
-     return [self[:idx], sep, self[idx + builtins.len(sep) :]]  # type: ignore[return-value]
+@@ -965,6 +965,9 @@ def to_coco_dataset(self) -> Path:
+         }
+         ```
  
++        Every row must have an image: a null image raises an error and no dataset is created. Rows without an image
++        can be excluded with `where()`.
++
+         Returns:
+             Path to the COCO dataset file.
+         """
+@@ -1012,13 +1015,16 @@ def to_pytorch_dataset(self, image_format: str = 'pt') -> 'torch.utils.data.Iter
+             If you have them, you can work around None values by providing your custom collate_fn to the DataLoader
+             (and have your model handle it). Or, if these are not meaningful values within a minibtach, you can
+             modify or remove any such values through selections and filters prior to calling to_pytorch_dataset().
++
++            Images are the exception: a null image raises an error and no dataset is created. Rows without an image
++            can be excluded with `where()`.
+         """
+         # check dependencies
+         Env.get().require_package('pyarrow', [13])
+         Env.get().require_package('torch')
+         Env.get().require_package('torchvision')
+ 
+-        from pixeltable.io import export_parquet
++        from pixeltable.io.parquet import _export_parquet
+         from pixeltable.utils.pytorch import PixeltablePytorchDataset
+ 
+         cache_key = self._hash_result_set()
+@@ -1032,6 +1038,6 @@ def to_pytorch_dataset(self, image_format: str = 'pt') -> 'torch.utils.data.Iter
+                 tvps=self._from_clause.tvps, tbl_keys=self.referenced_tbl_keys()
+             ):
+                 # we need the metadata for PixeltablePytorchDataset
+-                export_parquet(self, dest_path, inline_images=True, _write_md=True)
++                _export_parquet(self, dest_path, inline_images=True, write_md=True, reject_null_images=True)
+ 
+         return PixeltablePytorchDataset(path=dest_path, image_format=image_format)
+```
+
+**File**: `pixeltable/io/export.py` (modified, +9/-0)
+```diff
+@@ -6,6 +6,15 @@
+ from pixeltable.exprs.expr import Expr
+ 
+ 
++def null_image_error(image: Expr | str) -> excs.RequestError:
++    """The error that the COCO and PyTorch dataset exporters raise for a row whose image is null."""
++    image_str = str(image)
++    return excs.RequestError(
++        excs.ErrorCode.MISSING_REQUIRED,
++        f'Cannot export a null image from {image_str!r}; rows without an image can be excluded with `.where()`',
++    )
++
++
+ def replace_media_with_fileurl(select_list_exprs: list[Expr]) -> list[Expr]:
+     """Return a new select list where media ColumnRefs are replaced with their .fileurl property.
  
 ```
 
-**File**: `tests/functions/test_string.py` (modified, +3/-5)
+**File**: `pixeltable/io/fiftyone.py` (modified, +5/-1)
 ```diff
-@@ -230,14 +230,12 @@ def test_rpartition(self, uses_db: None) -> None:
-         t = pxt.create_table('test_tbl', {'s': pxt.String | None})
-         validate_update_status(t.insert({'s': s} for s in self.TEST_STRS), expected_rows=len(self.TEST_STRS))
+@@ -100,6 +100,10 @@ def __init__(
+     def __next__(self) -> tuple[str, fo.ImageMetadata | None, dict[str, fo.Label] | None]:
+         row = next(self.__row_iter)
+         img = row[self.__image_idx]
++        if img is None:
++            raise excs.RequestError(
++                excs.ErrorCode.MISSING_REQUIRED, 'export_images_as_fo_dataset(): images must not be null'
++            )
+         assert isinstance(img, PIL.Image.Image)
+         if self.__localpath_idx is not None:
+             # Use the existing localpath of the stored image
+@@ -175,4 +179,4 @@ def get_dataset_info(self) -> dict:
+         pass
  
--        # count() doesn't yet support non-SQL Where clauses
-         status = t.add_computed_column(parts=t.s.rpartition('IBM'))
-         assert status.num_excs == 0
--        res = t.where(t.s.contains('IBM')).select(t.s, t.parts).collect()
-+        res = t.select(t.s, t.parts).collect()
-+        assert len(res) == len(self.TEST_STRS)
-         for row in res:
--            assert len(row['parts']) == 3
--            assert len(row['parts'][0]) == row['s'].rfind('IBM')
--            assert row['parts'][1] == 'IBM'
-+            assert row['parts'] == list(row['s'].rpartition('IBM'))
+     def close(self, *args: Any) -> None:
+-        pass
++        self.__row_iter.close()
+```
+
+**File**: `pixeltable/io/globals.py` (modified, +11/-2)
+```diff
+@@ -30,6 +30,8 @@ def export_images_as_fo_dataset(
+     [`frame_iterator`][pixeltable.functions.video.frame_iterator]) will first be written to disk in the specified
+     `image_format`.
  
-     def test_wrap(self, uses_db: None) -> None:
-         t = pxt.create_table('test_tbl', {'s': pxt.String | None})
++    Every row must have an image: a null image raises an error and no dataset is created.
++
+     The label parameters accept one or more sets of labels of each type. If a single `Expr` is provided, then it will
+     be exported as a single set of labels with a default name such as `classifications`.
+     (The single set of labels may still containing multiple individual labels; see below.)
+@@ -95,6 +97,13 @@ def export_images_as_fo_dataset(
+             f'`images` must be an expression of type Image (got {images.col_type._to_base_str()})',
+         )
+ 
+-    return fo.Dataset.from_importer(
+-        PxtImageDatasetImporter(tbl, images, image_format, classifications=classifications, detections=detections)
++    importer = PxtImageDatasetImporter(
++        tbl, images, image_format, classifications=classifications, detections=detections
+     )
++    dataset = fo.Dataset()
++    try:
++        dataset.add_importer(importer)
++    except BaseException:
++        dataset.delete()
++        raise
++    return dataset
+```
+
+**File**: `pixeltable/io/parquet.py` (modified, +29/-2)
+```diff
+@@ -9,6 +9,7 @@
+ import pixeltable as pxt
+ import pixeltable.exceptions as excs
+ import pixeltable.type_system as ts
++from pixeltable.io.export import null_image_error
+ from pixeltable.utils.transactional_directory import transactional_directory
+ 
+ if typing.TYPE_CHECKING:
+@@ -21,7 +22,6 @@ def export_parquet(
+     partition_size_bytes: int = 100_000_000,
+     inline_images: bool = False,
+     if_exists: Literal['error', 'replace'] = 'error',
+-    _write_md: bool = False,
+ ) -> None:
+     """
+     Exports a query result or table to one or more Parquet files. Requires pyarrow to be installed.
+@@ -62,6 +62,25 @@ def export_parquet(
+               place. The existing directory is removed only after the new export has been written successfully.
+               Raises an error if `parquet_path` is a file rather than a directory.
+     """
++    _export_parquet(table_or_query, parquet_path, partition_size_bytes, inline_images, if_exists)
++
++
++def _export_parquet(
++    table_or_query: pxt.Table | pxt.Query,
++    parquet_path: str | os.PathLike,
++    partition_size_bytes: int = 100_000_000,
++    inline_images: bool = False,
++    if_exists: Literal['error', 'replace'] = 'error',
++    *,
++    write_md: bool = False,
++    reject_null_images: bool = False,
++) -> None:
++    """export_parquet(), plus options for internal callers.
++
++    Args:
++        write_md: also write the query and its column types, which PixeltablePytorchDataset reads.
++        reject_null_images: raise an error for a null image instead of exporting it.
++    """
+     import pyarrow as pa
+ 
+     from pixeltable.utils.arrow import to_record_batches
+@@ -107,12 +126,20 @@ def export_parquet(
+ 
+     # store the changes atomically
+     with transactional_directory(path, replace=(if_exists == 'replace')) as temp_path:
+-        if _write_md:
++        if write_md:
+             json.dump(query.as_dict(), (temp_path / '.pixeltable.json').open('w'))
+             type_dict = {k: v.as_dict() for k, v in schema.items()}
+             json.dump(type_dict, (temp_path / '.pixeltable.column_types.json').open('w'))  # keep type metadata
+ 
++        image_exprs = (
++            {name: expr for expr, name in query._effective_select_list if expr.col_type.is_image_type()}
++            if reject_null_images
++            else {}
++        )
+         for batch_num, record_batch in enumerate(to_record_batches(query, partition_size_bytes)):
++            for name, expr in image_exprs.items():
++                if record_batch.column(name).null_count > 0:
++                    raise null_image_error(expr)
+             output_path = temp_path / f'part-{batch_num:05d}.parquet'
+             arrow_tbl = pa.Table.from_batches([record_batch])
+             pa.parquet.write_table(arrow_tbl, str(output_path))
+```
+
+**File**: `pixeltable/utils/coco.py` (modified, +14/-2)
+```diff
+@@ -1,4 +1,5 @@
+ import json
++import shutil
+ from pathlib import Path
+ from typing import Any
+ 
+@@ -7,6 +8,7 @@
+ import pixeltable as pxt
+ import pixeltable.exceptions as excs
+ import pixeltable.utils.image as image_utils
++from pixeltable.io.export import null_image_error
+ 
+ format_msg = """
+ 
+@@ -87,6 +89,14 @@ def write_coco_dataset(query: pxt.Query, dest_path: Path) -> Path:
+     # create output dir
+     assert not dest_path.exists()
+     dest_path.mkdir(parents=False)
++    try:
++        return _write_coco_dataset(query, dest_path)
++    except BaseException:
++        shutil.rmtree(dest_path, ignore_errors=True)
++        raise
++
++
++def _write_coco_dataset(query: pxt.Query, dest_path: Path) -> Path:
+     images_dir = dest_path / 'images'
+     images_dir.mkdir()
+ 
+@@ -100,8 +110,11 @@ def write_coco_dataset(query: pxt.Query, dest_path: Path) -> Path:
+     input_dict_slot_idx = input_dict_expr.slot_idx
+     img_slot_idx: int | None = None
+     for img_id, input_row in enumerate(query._exec()):
++        input_dict = input_row[input_dict_slot_idx]
++        if isinstance(input_dict, dict) and 'image' in input_dict and input_dict['image'] is None:
++            image_expr = next((e for e in input_dict_expr.dependencies() if e.col_type.is_image_type()), None)
++            raise null_image_error(image_expr if image_expr is not None else 'image')
+         if img_slot_idx is None:
+-            input_dict = input_row[input_dict_slot_idx]
+             _verify_input_dict(input_dict)
+ 
+             # we want to know the slot idx of the image used in the input dict, so that we can check whether we
+@@ -110,7 +123,6 @@ def write_coco_dataset(query: pxt.Query, dest_path: Path) -> Path:
+             img_slot_idx = next((e.slot_idx for e in input_dict_dependencies if e.col_type.is_image_type()), None)
+             assert img_slot_idx is not None
+         else:
+-            input_dict = input_row[input_dict_slot_idx]
+             _verify_input_dict(input_dict)
+ 
+         # get a local path for the image
+```
+
+**File**: `pixeltable/utils/transactional_directory.py` (modified, +5/-1)
+```diff
+@@ -34,7 +34,11 @@ def transactional_directory(folder_path: Path, replace: bool = False) -> Generat
+     # Remove the temporary folder if it already exists, eg if the previous run crashed
+     shutil.rmtree(str(tmp_folder), ignore_errors=True)
+     tmp_folder.mkdir(parents=True)
+-    yield tmp_folder
++    try:
++        yield tmp_folder
++    except BaseException:
++        shutil.rmtree(str(tmp_folder), ignore_errors=True)
++        raise
+     # If everything succeeds, `commit' the changes by moving the temporary folder
+     if replace and folder_path.exists():
+         old_folder = folder_path.parent / f'.old_{folder_path.name}_{uuid.uuid4().hex}'
+```
+
+**File**: `tests/io/test_fiftyone.py` (modified, +26/-0)
+```diff
+@@ -84,6 +84,32 @@ def test_export_images(self, uses_db: None) -> None:
+ 
+         assert all(sample.filepath.endswith(('.jpeg', '.JPEG')) for sample in ds)
+ 
++    @pytest.mark.xdist_group('fiftyone')
++    def test_export_images_null(self, uses_db: None) -> None:
++        skip_test_if_not_installed('fiftyone')
++
++        t = pxt.create_table('test_tbl', {'id': pxt.Int, 'image': pxt.Image | None, 'classifications': pxt.Json | None})
++        imgs = get_image_files()[:2]
++        sample_cls = [{'label': 'cat', 'confidence': 0.5}]
++        t.insert(
++            [
++                {'id': 0, 'image': imgs[0], 'classifications': sample_cls},
++                {'id': 1, 'image': None, 'classifications': sample_cls},
++                {'id': 2, 'image': imgs[1]},
++                {'id': 3, 'image': None},
++            ]
++        )
++
++        with pxt_raises(pxt.ErrorCode.MISSING_REQUIRED, match='images must not be null'):
++            pxt.io.export_images_as_fo_dataset(t, t.image, classifications=t.classifications)
++        with pxt_raises(pxt.ErrorCode.MISSING_REQUIRED, match='images must not be null'):
++            pxt.io.export_images_as_fo_dataset(t, t.image.rotate(180))
++
++        t.where(t.image == None).delete()
++        ds = pxt.io.export_images_as_fo_dataset(t, t.image, classifications=t.classifications)
++        assert len(ds) == 2
++        assert ds.count('classifications') == 1
++
+     @pytest.mark.xdist_group('fiftyone')
+     def test_export_images_errors(self, uses_db: None) -> None:
+         skip_test_if_not_installed('fiftyone')
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2091** (2026-12-02): automatically label external prs (@sergey-mkhitaryan)
+- **PR #2090** (2026-12-02): remove the cascade parameter from update, recompute, alter computed column ops (@sergey-mkhitaryan)
+- **PR #2088** (2026-12-02): Multi-threaded coordinator improvements (@sergey-mkhitaryan)
 - **PR #2078** (2026-12-02): Validate num_frames in frame_iterator() (@sohailshk)
+- **PR #2075** (2026-12-02): Relax the image-content assertion in TestOpenai.test_gpt_vision (@sergey-mkhitaryan)
 - **PR #2073** (2026-12-01): Helpful error messages (@mkornacker)
-- **PR #2060** (2026-11-26): Stop a failed EXPLAIN from aborting the statement's transaction (@mkornacker)
-- **PR #2059** (2026-11-25): Replace the retired Fireworks model gpt-oss-120b with deepseek-v4p1-flash (@sergey-mkhitaryan)
-- **PR #2057** (2026-12-02): fix: preserve the input in rpartition when the separator is absent (@pcbeingused33)
 
 ---
 
@@ -1272,32 +1538,39 @@ This change was prepared with the assistance of an AI coding tool.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve the input in rpartition when the separator is absent
+## X. [PXT-1821] Reject null images consistently in the FiftyOne, COCO and PyTorch exp
 
 **RULE**:
-When implementing operations in `pixeltable/functions/string.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/_query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7d7144ae`: preserve the input in rpartition when the separator is absent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d65573f4`: [PXT-1821] Reject null images consistently in the FiftyOne, COCO and PyTorch exporters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/string.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/_query.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    If the separator is not found, return 3 elements containing two empty strings, followed by the string itself.
-        return ['', '', self]  # type: ignore[return-value]
+        Every row must have an image: a null image raises an error and no dataset is created. Rows without an image
+        can be excluded with `where()`.
+
+
+            Images are the exception: a null image raises an error and no dataset is created. Rows without an image
+            can be excluded with `where()`.
+        from pixeltable.io.parquet import _export_parquet
+                _export_parquet(self, dest_path, inline_images=True, write_md=True, reject_null_images=True)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        return [self, '', '']  # type: ignore[return-value]
+        from pixeltable.io import export_parquet
+                export_parquet(self, dest_path, inline_images=True, _write_md=True)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7d7144ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d65573f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T17:48:54.762Z",
+  "timestamp": "2026-12-03T13:07:57.234Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-aws-cdk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-aws-cdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T17:48:54.762Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T13:07:57.234Z`  
 > **Learning ID**: `LEARN-EVO-aws-aws-cdk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: B (Product Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aws-aws-cdk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `f1e0fd34`  
+> **Source Version**: `dc647e9d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T17:48:42.133Z  
+> **Timestamp**: 2026-12-03T13:07:17.262Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T17:48:42.126Z  
+> **Harvest Timestamp**: 2026-12-03T13:07:17.258Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1228,239 +1228,177 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1e0fd34` (2026-12-02)
-**Commit Message**: chore: npm-check-updates && yarn upgrade (#39962)
+### Incident Patch 1: `dc647e9d` (2026-12-03)
+**Commit Message**: chore: remove gitpod and codecatalyst development environments (#39939)
 
-Ran npm-check-updates and yarn upgrade to keep the `yarn.lock` file up-to-date.
+### Issue # (if applicable)
 
-**File**: `package.json` (modified, +2/-2)
+N/A
+
+### Reason for this change
+
+The repository describes two hosted development environments that are no
+longer open to new users. Gitpod Classic pay-as-you-go [ended on October
+15, 2025](https://ona.com/stories/gitpod-classic-payg-sunset), and Ona
+Cloud, the successor that `gitpod.io` links forward to, [shut down on
+October 31, 2026](https://ona.com/stories/ona-core-shutdown). Amazon
+CodeCatalyst [closed to new customers on November 7,
+2025](https://docs.aws.amazon.com/codecatalyst/latest/userguide/migration.html);
+existing customers can still use it.
+
+### Description of changes
+
+- Delete `.gitpod.yml`.
+- Remove the Gitpod badge from the README.
+- Remove the Gitpod and CodeCatalyst sections and their
+table-of-contents entries from `CONTRIBUTING.md`.
+- Point the alternative in "Getting Started" to the Dev Container
+section.
+- Keep the note about Windows as a development environment, without the
+two alternatives it named.
+
+### Describe any new or updated permissions being added
+
+None.
+
+### Description of how you validated changes
+
+- Searched the repository: nothing else mentions Gi
+
+**File**: `.gitpod.yml` (removed, +0/-20)
 ```diff
-@@ -33,7 +33,7 @@
-     "jsii-diff": "1.143.0",
-     "jsii-pacmak": "1.143.0",
-     "jsii-reflect": "1.143.0",
--    "jsii-rosetta": "~6.0.27",
-+    "jsii-rosetta": "~6.0.28",
-     "lerna": "^8.2.4",
-     "nx": "^24",
-     "semver": "^7.8.6",
-@@ -183,7 +183,7 @@
-   },
-   "dependencies": {
-     "string-width": "^4.2.3",
--    "tar": "^7.5.23"
-+    "tar": "^7.5.7"
-   },
-   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
- }
+@@ -1,20 +0,0 @@
+-github:
+-  prebuilds:
+-    pullRequestsFromForks: true
+-    addComment: true
+-
+-image: public.ecr.aws/jsii/superchain:1-bookworm-slim-node20
+-
+-tasks:
+-  - init: |
+-        (
+-          set -e
+-          yarn install
+-          export NODE_OPTIONS=--max-old-space-size=8192
+-          # pre-build packages
+-          npx lerna run build --scope=aws-cdk-lib --scope=@aws-cdk-testing/framework-integ --skip-nx-cache
+-        )
+-
+-vscode:
+-  extensions:
+-    - dbaeumer.vscode-eslint
 ```
 
-**File**: `packages/@aws-cdk-testing/framework-integ/package.json` (modified, +1/-1)
+**File**: `CONTRIBUTING.md` (modified, +2/-66)
 ```diff
-@@ -55,7 +55,7 @@
-     "@aws-cdk/lambda-layer-kubectl-v37": "^2.0.0",
-     "@aws-cdk/region-info": "0.0.0",
-     "aws-cdk-lib": "0.0.0",
--    "cdk8s": "2.70.129",
-+    "cdk8s": "2.70.130",
-     "cdk8s-plus-27": "2.9.5",
-     "constructs": "^10.5.0"
-   },
-```
-
-**File**: `packages/aws-cdk-lib/package.json` (modified, +3/-3)
-```diff
-@@ -129,7 +129,7 @@
-     "ignore": "^5.3.2",
-     "jsonschema": "^1.5.0",
-     "mime-types": "^2.1.35",
--    "minimatch": "^11.0.9",
-+    "minimatch": "^11.0.10",
-     "punycode": "^2.3.1",
-     "semver": "^7.8.6",
-     "yaml": "1.10.3"
-@@ -166,13 +166,13 @@
-     "@smithy/util-stream": "3.3.4",
-     "@types/aws-lambda": "^8.10.164",
-     "@types/jest": "^29.5.14",
--    "@types/lodash": "^4.17.27",
-+    "@types/lodash": "^4.17.28",
-     "@types/mime-types": "^2.1.4",
-     "@types/punycode": "^2.1.4",
-     "aws-cdk": "^2.1149.0",
-     "aws-sdk-client-mock": "4.1.0",
-     "aws-sdk-client-mock-jest": "4.1.0",
--    "cdk8s": "2.70.129",
-+    "cdk8s": "2.70.130",
-     "constructs": "^10.5.0",
-     "delay": "5.0.0",
-     "esbuild": "^0.28.2",
-```
-
-**File**: `tools/@aws-cdk/cdk-build-tools/package.json` (modified, +1/-1)
-```diff
-@@ -54,7 +54,7 @@
-     "jest": "^29.7.0",
-     "jest-junit": "^13.2.0",
-     "jsii": "~6.0.25",
--    "jsii-rosetta": "~5.9.77",
-+    "jsii-rosetta": "~5.9.78",
-     "jsii-pacmak": "1.143.0",
-     "jsii-reflect": "1.143.0",
-     "markdownlint-cli": "^0.50.1",
-```
-
-**File**: `tools/@aws-cdk/eslint-config/package.json` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@
-   "license": "Apache-2.0",
-   "dependencies": {
-     "eslint": "^9",
--    "@cdklabs/eslint-plugin": "^2.0.29",
-+    "@cdklabs/eslint-plugin": "^2.0.30",
-     "typescript-eslint": "^8",
-     "@stylistic/eslint-plugin": "^5",
-     "eslint-import-resolver-node": "^0.4.0",
-```
-
-**File**: `tools/@aws-cdk/integration-test-deployment/package.json` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@
-   },
-   "dependencies": {
-     "@aws-sdk/client-sts": "3.632.0",
--    "@cdklabs/cdk-atmosphere-client": "^0.0.129"
-+    "@cdklabs/cdk-atmosphere-client": "^0.0.130"
-   },
-   "devDependencies": {
-     "@aws-cdk/cdk-build-tools": "0.0.0",
-```
-
-**File**: `yarn.lock` (modified, +247/-240)
-```diff
-@@ -1035,12 +1035,12 @@
-     tslib "^2.6.2"
+@@ -31,8 +31,6 @@ Any code that you submit will be released under that license.
+     - [Building aws-cdk-lib](#building-aws-cdk-lib)
+     - [Pack](#pack)
+     - [Dev Container](#dev-container)
+-    - [Gitpod](#gitpod)
+-    - [Amazon CodeCatalyst Dev Environments](#amazon-codecatalyst-dev-environments)
+   - [Pull Requests](#pull-requests)
+     - [Step 1: Find something to work on](#step-1-find-something-to-work-on)
+     - [Step 2: Design](#step-2-design)
+@@ -238,8 +236,7 @@ Congratulations! Create pull request for review.
+ ## Getting Started
  
- "@aws-sdk/client-inspector2@^3":
--  version "3.1177.0"
--  resolved "https://registry.npmjs.org/@aws-sdk/client-inspector2/-/client-inspector2-3.1177.0.tgz#170d47727b04cc5760ccf512a3066808181d935a"
--  integrity sha512-vyh9FSFvjn29FzCwIcJri/0zPx4X94VBwEzYiTYjUAGjjkV7SieNVQOrkYg1QXo+dTLg/X5sK9TgT9bKmdtg2A==
-+  version "3.1183.0"
-+  resolved "https://registry.npmjs.org/@aws-sdk/client-inspector2/-/client-inspector2-3.1183.0.tgz#cdfccafe30ef31ef3c72d7fadcb12a446899bca3"
-+  integrity sha512-RERWXCRJllSNdf/1Rsk1td3XGhV3dqXBQAaW9KG/F7/JQFgswJSHCnZFiDU/NQ0vWI6OcAfV5qx+KLW0Sbptdw==
-   dependencies:
-     "@aws-sdk/core" "^3.981.2"
--    "@aws-sdk/credential-provider-node" "^3.972.99"
-+    "@aws-sdk/credential-provider-node" "^3.972.100"
-     "@aws-sdk/types" "^3.975.1"
-     "@smithy/core" "^3.41.1"
-     "@smithy/fetch-http-handler" "^5.8.1"
-@@ -1872,10 +1872,10 @@
-     "@smithy/util-stream" "^3.1.3"
-     tslib "^2.6.2"
+ The following steps describe how to set up the AWS CDK repository on your local machine.
+-The alternative is to use [Gitpod](https://www.gitpod.io/), a Cloud IDE for your development.
+-See [Gitpod section](#gitpod) on how to set up the CDK repo on Gitpod.
++The alternative is to use the [Dev Container](#dev-container), which has all dependencies pre-installed.
  
--"@aws-sdk/credential-provider-http@^3.972.88":
--  version "3.972.88"
--  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-http/-/credential-provider-http-3.972.88.tgz#1d2ef31c5ad891340fcdb6a7894b92ff63515327"
--  integrity sha512-92dpM3lwCyDjcDI3R+olUI2IG8R+qfUdnMQgxWZB4XM37P+N+oBaRd5xGc7uOH7FqMQY03XsrVKQeuWbPfIrKg==
-+"@aws-sdk/credential-provider-http@^3.972.89":
-+  version "3.972.89"
-+  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-http/-/credential-provider-http-3.972.89.tgz#8b54ce061f92dffcaa3678c4ee4796ca01f4215d"
-+  integrity sha512-vxYNKrLdpHz7PF6grBBAC9QIC5bK7sP7/SFdx0PewJwbQbjpjiR/JuNDzXQQr+ix9Pb5ABRm6HcO68Vu401JuQ==
-   dependencies:
-     "@aws-sdk/core" "^3.981.2"
-     "@aws-sdk/types" "^3.975.1"
-@@ -1902,14 +1902,14 @@
-     "@smithy/types" "^3.3.0"
-     tslib "^2.6.2"
+ ### Setup
  
--"@aws-sdk/credential-provider-ini@^3.973.32":
--  version "3.973.32"
--  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-ini/-/credential-provider-ini-3.973.32.tgz#c8d940e16a220fcc104c3f35cc00cada3da88b4b"
--  integrity sha512-MdIAf70d701Hj04Yo7AKqI1RfjTW5dFf+tEvUirYFMbs3NRHWiwqQj/C9wGFptZtmX+z/c57H3gQfzTt5Bsn8A==
-+"@aws-sdk/credential-provider-ini@^3.973.33":
-+  version "3.973.33"
-+  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-ini/-/credential-provider-ini-3.973.33.tgz#b56f42ee619fdd53720112f7829381f3f1f6d97d"
-+  integrity sha512-5h3d9kIhkUBWgzOMcmDSpnPxOKVWivwrdJe2K4E7D7n5sSJsYuBFkK6D5m2/KBnPpfcqYc/HIYfeRpQDFGVnOg==
-   dependencies:
-     "@aws-sdk/core" "^3.981.2"
-     "@aws-sdk/credential-provider-env" "^3.972.86"
--    "@aws-sdk/credential-provider-http" "^3.972.88"
-+    "@aws-sdk/credential-provider-http" "^3.972.89"
-     "@aws-sdk/credential-provider-login" "^3.972.94"
-     "@aws-sdk/credential-provider-process" "^3.972.86"
-     "@aws-sdk/credential-provider-sso" "^3.973.30"
-@@ -1951,14 +1951,14 @@
-     "@smithy/types" "^3.3.0"
-     tslib "^2.6.2"
+@@ -270,7 +267,7 @@ We recommend that you use [Visual Studio Code](https://code.visualstudio.com/) t
+ We use `ESLint` to keep our code consistent in terms of style and reducing defects. We recommend installing
+ the [ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) as well.
  
--"@aws-sdk/credential-provider-node@^3.972.96", "@aws-sdk/credential-provider-node@^3.972.99":
--  version "3.972.99"
--  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-node/-/credential-provider-node-3.972.99.tgz#d427f455efd3668633546813d6826b3be3ff317c"
--  integrity sha512-AgS2qV8P9XmT4M44LfGcFtKbbt/yLgBydETKxPvqN9y7gMnKYv8GY+QfH7JsNvu6eQgDl600uAjvzC6K7ilkJQ==
-+"@aws-sdk/credential-provider-node@^3.972.100", "@aws-sdk/credential-provider-node@^3.972.96":
-+  version "3.972.100"
-+  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-node/-/credential-provider-node-3.972.100.tgz#e32fc54aec7d7620df6ba78569c2dc1553af9120"
-+  integrity sha512-7VCE4tJSre4xuC1M77AleZv0MPwQh/KfvozgYEbfqKAbfMhUYATRv011NZgqVn4Mf+4NeVZJ0NC3Ci8OagwHrg==
-   dependencies:
-     "@aws-sdk/credential-provider-env" "^3.972.86"
--    "@aws-sdk/credential-provider-http" "^3.972.88"
--    "@aws-sdk/credential-provider-ini" "^3.973.32"
-+    "@aws-sdk/credential-provider-http" "^3.972.89"
-+    "@aws-sdk/credential-provider-ini" "^3.973.33"
-     "@aws-sdk/credential-provider-process" "^3.972.86"
-     "@aws-sdk/credential-provider-sso" "^3.973.30"
-     "@aws-sdk/credential-provider-web-identity" "^3.972.92"
-@@ -2060,18 +2060,18 @@
-     "@smithy/types" "^3.3.0"
-     tslib "^2.6.2"
+-Windows, as a development environment, has known performance and compatibility issues. To help in this case, consider using [Gitpod](#gitpod) or [Amazon CodeCatalyst DevEnv](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/codecatalyst-service.html) instead.
++Windows, as a development environment, has known performance and compatibility issues.
  
--"@aws-sdk/credential-providers@^3.1175.0":
--  version "3.1177.0"
--  resolved "https://registry.npmjs.org/@aws-sdk/credential-providers/-/credential-providers-3.1177.0.tgz#5f046e19cee456787984cc5be93156475112807e"
--  integrity sha512-jcWzP92Kab5CD9asI2pNymg57meUqjves8ugnY0WzSnDf6iueAO3bX6LaWjtdJ5A3h9RFnnsPPQkMeCnJR8PNQ==
-+"@aws-sdk/credential-providers@^3.1181.0":
-+  version "3.1183.0"
-+  resolved "https://registry.npmjs.org/@aws-sdk/credential-providers/-/credential-providers-3.1183.0.tgz#e580d4e87a03cec56806c7feb677f36e006a6076"
-+  integrity sha512-whThadsUHLzm/BoJtr4K2om23mIQeOH0vY/E1oC5HZYVH24Qyr4BtY9yyAfss5hMGCtLK9AwxN0QBpDfpLK24g==
-   dependencies:
-     "@aws-sdk/core" "^3.981.2"
-     "@aws-sdk/credential-provider-cognito-identity" "^3.972.85"
-     "@aws-sdk/credential-provider-env" "^
+ ### Repo Layout
+ 
+@@ -359,67 +356,6 @@ Please follow the [setup instructions](https://code.visualstudio.com/docs/remote
+ 
+ With VS Code setup, you will be prompted to open the `aws-cdk` repo in a Dev Container, or you can choose "Dev Containers: Reopen in Container" from the VS Code command palette.
+ 
+-### Gitpod
+-
+-You may also set up your local development environment using [Gitpod](http://gitpod.io) -
+-a service that allows you to spin up an in-browser Visual Studio Code-compatible editor,
+-with everything set up and ready to go for CDK development.
+-Just click the button below to create your private workspace:
+-
+-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/aws/aws-cdk)
+-
+-This will start a new Gitpod workspace, with the CDK repository [pre-built](https://www.gitpod.io/docs/prebuilds/).
+-You can now work on your CDK repository, as described in the [Getting Started](#getting-started) section.
+-
+-Gitpod is free for 50 hours per month - make sure to stop your workspace when you're done
+-(you can always resume it later, and it won't need to run the build again).
+-
+-For Gitpod users only! The best way to authenticate AWS in Gitpod is to use AWS IAM Identity Center(successor to AWS Single Sign-On). [Install AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html#getting-started-install-instructions) and configure it as follows:
+-
+-```shell
+-# make sure AWS CLI v2 is in your $PATH
+-$ aws --version
+-# configure the AWS profile with SSO
+-$ aws configure sso
+-# login and authenticate
+-$ aws sso login
+-# verify your current identity
+-$ aws sts get-caller-identity
+-```
+-
+-Check out [this document](https://docs.aws.amazon.com/cli/latest/userguide/sso-configure-profile-token.html) for the details.
+-
+-Alternatively, supply CDK with your AWS credentials as
+-[persisting environment variables](https://www.gitpod.io/docs/environment-variables).
+-Adding them works as follows via terminal:
+-
+-```shell
+-eval $(gp env -e AWS_ACCESS_KEY_ID=XXXXXXXXX)
+-eval $(gp env -e AWS_SECRET_ACCESS_KEY=YYYYYYY)
+-eval $(gp env -e AWS_DEFAULT_REGION=ZZZZZZZZ)
+-eval $(gp env -e)
+-```
+-
+-### Amazon CodeCatalyst Dev Environments
+-
+-Dev Environments are cloud-based development environments.
+-[Amazon CodeCatalyst](https://aws.amazon.com/codecatalyst/) allows you to checkout your linked GitHub
+-repositories in your Dev Environments with your favorite local IDEs such as VSCode or JetBrains.
+-
+-Build up `aws-cdk-lib` as well as `framework-integ` when you enter your Dev Env:
+-
+-```shell
+-$ yarn install
+-$ NODE_OPTIONS=--max-old-space-size=8192 npx lerna run build --scope=aws-cdk-lib --scope=@aws-cdk-testing/framework-integ
+-```
+-
+-You may [configure your Dev Env](https://docs.aws.amazon.com/codecatalyst/latest/userguide/devenvironment-devfile.html) with the `devfile.yaml` to further customize your Dev Env for CDK development.
+-
+-Read the links below for more details:
+-- [Dev Environments in CodeCatalyst](https://docs.aws.amazon.com/codecatalyst/latest/userguide/devenvironment.html)
+-- [Using GitHub repositories in CodeCatalyst](https://docs.aws.amazon.com/codecatalyst/latest/userguide/extensions-github.html)
+-- [Setting up to use the AWS CLI with CodeCatalyst](https://docs.aws.amazon.com/codecatalyst/latest/userguide/set-up-cli.html)
+-
+ ## Pull Requests
+ 
+ Below is a flow chart
 ```
 
----
-
-### Incident Patch 2: `9bac398b` (2026-12-02)
-**Commit Message**: ci(mergify): rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral` (#39960)
-
-Your `.mergify.yml` uses syntax that Mergify is retiring. This pull request updates it for you: **Rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral`**.
-
-**Why now:** no rush. The old syntax keeps working until 2027-02-24.
-
-### Is it safe to merge?
-🟡 **Yes, after a quick look at the diff**, hence the `review` label. Mergify runs the new syntax just as it ran the old one: the look is only to check that the diff is written the way you want.
-
-<details>
-<summary>More about this pull request</summary>
-
-- Mergify rebuilds this branch from your default branch when it needs to, so commits pushed to it are lost. Make your own changes in a separate pull request.
-- If you close this pull request, Mergify won't open it again. Once Mergify stops accepting the old syntax, after 2027-02-24, it rejects your configuration and runs none of your rules until you make this change yourself.
-- Questions? Write to [REDACTED_EMAIL].
-
-</details>
-
-**File**: `.mergify.yml` (modified, +1/-1)
+**File**: `README.md` (modified, +0/-1)
 ```diff
-@@ -202,7 +202,7 @@ pull_request_rules:
-     conditions:
-       - author!=dependabot[bot]
-       - author!=dependabot-preview[bot]
--      - status-failure=Semantic Pull Request
-+      - check-failure=Semantic Pull Request
-       - -merged
-       - -closed
-   - name: automatic merge of Dependabot PRs
+@@ -1,6 +1,5 @@
+ # AWS Cloud Development Kit (AWS CDK)
+ 
+-[![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/aws/aws-cdk)
+ [![NPM version](https://badge.fury.io/js/aws-cdk.svg)](https://badge.fury.io/js/aws-cdk)
+ [![PyPI version](https://badge.fury.io/py/aws-cdk-lib.svg)](https://badge.fury.io/py/aws-cdk-lib)
+ [![NuGet version](https://badge.fury.io/nu/Amazon.CDK.Lib.svg)](https://badge.fury.io/nu/Amazon.CDK.Lib)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1469,7 +1407,7 @@ Your `.mergify.yml` uses syntax that Mergify is retiring. This pull request upda
 - **PR #39947** (2026-12-01): chore: update Contributors File (@aws-cdk-automation)
 - **PR #39941** (2026-11-30): fix(stepfunctions-tasks): use a dedicated Lambda function for each CallAwsServiceCrossRegion task (@kumsmrit)
 - **PR #39940** (2026-12-02): chore(autoscaling): make the deletion protection integ test assert its setting (@ozelalisen)
-- **PR #39938** (closed): fix(docdb): rename DBInstanceReference.dbInstanceId to dbInstanceIdentifier after CFN schema identifier change (@kumvprat)
+- **PR #39939** (2026-12-03): chore: remove gitpod and codecatalyst development environments (@ozelalisen)
 
 ---
 
@@ -1483,39 +1421,6 @@ Your `.mergify.yml` uses syntax that Mergify is retiring. This pull request upda
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. npm-check-updates && yarn upgrade
-
-**RULE**:
-When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `f1e0fd34`: npm-check-updates && yarn upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-    "jsii-rosetta": "~6.0.28",
-    "tar": "^7.5.7"
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-    "jsii-rosetta": "~6.0.27",
-    "tar": "^7.5.23"
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1e0fd34` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

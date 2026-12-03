@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T12:57:36.911Z",
-  "total_records": 3233,
+  "last_updated": "2026-12-03T13:07:57.365Z",
+  "total_records": 3234,
   "domains": {
     "A": {
       "total": 31,
@@ -89,7 +89,7 @@
       ]
     },
     "D": {
-      "total": 1171,
+      "total": 1172,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1261,7 +1261,8 @@
         "DOM-D-8B3E3DE2",
         "DOM-D-00DDA49A",
         "DOM-D-A9C40460",
-        "DOM-D-3EEF0580"
+        "DOM-D-3EEF0580",
+        "DOM-D-DD8625BE"
       ]
     },
     "E": {
@@ -18211,8 +18212,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "172b74e19a0bf300232fc7abc32e354b36ada888c468156a12b64c5877bb4a3e",
-      "created_at": "2026-12-02T10:05:50.561Z"
+      "content_hash": "ca9e9570cc6c8a993d6389eef1a5a189c4c96689e38ecfc9f5d219939fa05387",
+      "created_at": "2026-12-03T13:07:08.941Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -18229,8 +18230,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "a09efa5c1159df7a4cb66c9be9b2588566f11e353e13296f06d04a35e722cdc0",
-      "created_at": "2026-12-02T10:06:06.295Z"
+      "content_hash": "3eb0c7d6865011b3a9f5ffbd62f6c47dd94a803e7ac7e16922e4eec1a4a1556e",
+      "created_at": "2026-12-03T13:07:26.707Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -18745,8 +18746,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "72ea1fda65a84ff3f0df2e8c3536a7e32d976682b34fc3f1571e0cc13977cdf6",
-      "created_at": "2026-12-02T17:48:44.061Z"
+      "content_hash": "8a22a62be801af13c612f4762b159c0bbb967a5a7f8a0b135cb3cb6b698ffd81",
+      "created_at": "2026-12-03T13:07:18.172Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -18814,8 +18815,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "b01736f73cd49b9095af9defb239fd6e548d9b19ec76613030b1b0073da39440",
-      "created_at": "2026-12-02T17:48:55.271Z"
+      "content_hash": "86ca11ace0c0dad67c7a162bfa5bac25ea966c486fc9b08705fce564c5808a21",
+      "created_at": "2026-12-03T13:07:57.365Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -23142,8 +23143,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "480d5080ddc6c9ef4cc0fdf98c3e4a737fe98f836d10dd84a8aeffbfdfba198e",
-      "created_at": "2026-12-02T16:25:43.305Z"
+      "content_hash": "0b88271293d21046c699e864617e9371b391b1576d73182be677b558f3e65a6a",
+      "created_at": "2026-12-03T13:07:22.753Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -49970,8 +49971,8 @@
       "title": "Architecture Intelligence: makecindy/cindy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-makecindy-cindy-architecture-intelligence-makecindy-cindy-core-invariants.md",
       "repository": "makecindy/cindy",
-      "content_hash": "56e1773b3f92b17531d329e0fbdaaf0c22366b58133145fdf8b230954813b241",
-      "created_at": "2026-11-28T18:58:32.695Z"
+      "content_hash": "047bc879de485423380e906d899eac10ca6d8a43f1cb8f3b19eaeff89b53b26c",
+      "created_at": "2026-12-03T13:07:14.604Z"
     },
     "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -49979,8 +49980,8 @@
       "title": "Architecture Intelligence: makecindy-cindy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-makecindy-cindy-learnings-architecture-intelligence-makecindy-cindy-learnings-co.md",
       "repository": "makecindy-cindy-learnings",
-      "content_hash": "c6ffe59964f8a590222a601a6c1d871e951f228b30d26c66775e949ed4001c65",
-      "created_at": "2026-11-28T18:58:37.971Z"
+      "content_hash": "ff9bd0fe8273f6d6bdcfdaa06e047690b363d8446590823624022befd635fce3",
+      "created_at": "2026-12-03T13:07:27.644Z"
     },
     "domain_intelligence-design-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-higress-group-higress-core-invariants",
@@ -55579,6 +55580,48 @@
       "repository": "shiguangschedule-shiguangschedule-learnings",
       "content_hash": "4fed9716c6b460e0ec713725d5fe2ce6e40c89cdd17cd3da488ad1f9ace34b2c",
       "created_at": "2026-12-03T12:57:33.913Z"
+    },
+    "DOM-D-DD8625BE": {
+      "record_id": "DOM-D-DD8625BE",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): aws/aws-cdk",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  \n> **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  \n> **Source Version**: `dc647e9d`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **T",
+      "content_hash": "c05149f7f777b703081dc5cf496af92c571e530967ecd0d6f280fa22f6408593",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  \n> **Source**: github ([https://github.com/aws/aws-cdk](h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  \n> **Source**: github ([https://github.com/aws/aws-cdk](h",
+      "provenance": {
+        "source_uri": "project://aws-aws-cdk/aws-aws-cdk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T13:07:28.042Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aws-aws-cdk)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of aws-aws-cdk"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T13:07:54.734Z"
     }
   }
 }

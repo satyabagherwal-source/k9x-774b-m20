@@ -15662,3 +15662,8 @@
 | `CYCLE-20261203-7KNP` | `2026-12-03T12:57:16.117Z` | `gee1k/uPic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11999` | Yes (`cbd9637f...`) |
 | `CYCLE-20261203-7PDR` | `2026-12-03T12:57:22.239Z` | `ShiGuangSchedule/shiguangschedule` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12000` | Yes (`2d195e35...`) |
 | `CYCLE-20261203-7T8W` | `2026-12-03T12:57:27.248Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12001` | Yes (`4836d04f...`) |
+| `CYCLE-20261203-K9PJ` | `2026-12-03T13:07:08.455Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12002` | Yes (`de4f2990...`) |
+| `CYCLE-20261203-KE2V` | `2026-12-03T13:07:14.119Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12003` | Yes (`cf4208ac...`) |
+| `CYCLE-20261203-KGZC` | `2026-12-03T13:07:17.880Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | Yes (`a8ddec2b...`) |
+| `CYCLE-20261203-KKDI` | `2026-12-03T13:07:22.278Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12004` | Yes (`4511482b...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T13:07:54.769Z` | `aws-aws-cdk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-DD8625BE` [Domain D] | Yes (`c05149f7...`) |
