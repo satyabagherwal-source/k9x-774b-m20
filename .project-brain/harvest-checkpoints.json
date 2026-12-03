@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T09:40:55.708Z",
+  "last_updated": "2026-12-03T09:57:31.258Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15201,14 +15201,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typewhisper-typewhisper-mac",
-      "content_hash": "5a9042499d2a97266f8c83054550f0757ce3fe4e8ade16d265188669450ef502",
-      "verified_at": "2026-11-28T15:19:24.262Z",
+      "content_hash": "88c9531370c62c33330998b67b293c8062a0e056d67368cd380c7280f75e8e41",
+      "verified_at": "2026-12-03T09:52:38.301Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T15:19:24.262Z"
+      "last_updated": "2026-12-03T09:52:38.301Z"
     },
     "vitest-dev/vitest": {
       "repository": "vitest-dev/vitest",
@@ -21149,6 +21149,36 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-03T01:37:54.577Z"
+    },
+    "Budibase/budibase": {
+      "repository": "Budibase/budibase",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-budibase-budibase",
+      "content_hash": "30458dc9cede134ed7d82dfc90fffe55ea6ffc84acbea095495a90202e554607",
+      "verified_at": "2026-12-03T09:52:39.535Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-03T09:52:39.535Z"
+    },
+    "Tencent/loopforge-cr1725-1203": {
+      "repository": "Tencent/loopforge-cr1725-1203",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-tencent-loopforge-cr1725-1203",
+      "content_hash": "b2689679a1ca38d75cc97ee77cb621777061cedba6f3d2e077e7744def7ba81a",
+      "verified_at": "2026-12-03T09:57:31.257Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-03T09:57:31.257Z"
     }
   },
   "repos": {

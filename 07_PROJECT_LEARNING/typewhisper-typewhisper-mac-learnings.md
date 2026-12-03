@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source**: github ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
-> **Source Version**: `8e35bfec`  
+> **Source Version**: `2bd06da4`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T15:19:22.611Z  
+> **Timestamp**: 2026-12-03T09:52:36.877Z  
 > **Learning ID**: `learn-github-typewhisper-typewhisper-mac`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T15:19:22.603Z  
+> **Harvest Timestamp**: 2026-12-03T09:52:36.786Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Local speech-to-text for macOS  on-device AI, fully private, optional cloud
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1948 stars
+- **Stars / Engagement**: 1955 stars
 
 ---
 
@@ -1149,7 +1149,7 @@ enum SetupWizardSpokenLanguages: Equatable, Sendable {
 // MARK: - Engine table
 
 /// Local engines the wizard can recommend, in the order it prefers them when several
-/// support the spoken languages. GigaAM transcribes Russian only, with punctuation, so it
+/// support the spoken languages. The wizard's GigaAM v3 model transcribes Russian only, so it
 /// comes first but only counts when Russian is the only spoken language. Parakeet comes
 /// next because it transcribes far faster than the others in the benchmark at similar
 /// accuracy in English, German and Russian. WhisperKit covers the most languages. Qwen3
@@ -1206,12 +1206,6 @@ extension SetupWizardLocalEngine {
         self != .appleSpeech
     }
 
-    /// An engine for a single language. It is recommended only when that language is the
-    /// only spoken language, never for automatic detection.
-    var isSingleLanguageEngine: Bool {
-        self == .gigaAM
-    }
-
     /// From the plugin manifests (`minOSVersion`).
     var minimumMacOSMajorVersion: Int {
         self == .appleSpeech ? 26 : 14
@@ -1223,7 +1217,7 @@ extension SetupWizardLocalEngine {
     var knownLanguages: [String]? {
         switch self {
         case .gigaAM:
-            // GigaAMPlugin.supportedLanguages
+            // The wizard downloads GigaAM v3, not v4 or Multilingual v2.
             ["ru"]
         case .parakeet:
             // ParakeetVersion.ultra and .v3
@@ -1361,7 +1355,13 @@ struct SetupWizardEngineChoice: Equatable, Sendable {
     /// The model that activating the engine loads, the one selected in it or `modelId`,
     /// is on disk, so the engine can be activated offline.
     let modelIsDownloaded: Bool
-    let 
+    let reason: Reason
+    let availability: Availability
+}
+
+enum SetupWizardEngineLimitation: Equatable, Sendable {
+    /// No local engine runs on this Mac: an Intel Mac before macOS 26.
+    case 
 ```
 
 ### Core Architecture Module: `TypeWhisperPluginSDK/Plugins/ContributorPlugin/ContributorQueueStore.swift`
@@ -1904,11 +1904,11 @@ final class ExampleWebhookS
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2032** (2026-11-25): **Safari does not appear in the app picker (Terminal Apps selection)**
-  *Symptoms*: ### Platform  macOS  ### Description  **Environment** - TypeWhisper 1.9.0 daily build (v1.9.0-daily.20261125), direct download - macOS 27.2.1 (26B131), MacBook Air (Apple silicon)  **Context** Related to #2031. To silence the false "No text field detected" warning in Safari, I wanted to add Safari to Settings > Dictation > Terminal Apps, as suggested by the setting's own description.  **Problem** In the "Select Apps…" picker, Safari does not appear at all — searching for "Safari" returns nothing. Other browsers (e.g. Chrome) and other apps are listed normally. Safari seems to be the only app missing, which makes the Terminal Apps workaround unreachable for the one app I need it for.  **Suspected cause** The picker appears to scan only the top level of /Applications, ~/Applications and /System/Applications. On recent macOS versions, Safari is delivered on the system cryptex volume and is not enumerated there as a regular app bundle.  **Workaround that works** Quit TypeWhisper, then run in Terminal: defaults write com.typewhisper.mac terminalAppBundleIdentifiers -array-add com.apple.Safari After relaunching TypeWhisper, Safari appears in the Terminal Apps list and dictations into Safari no longer show the warning.  ### Steps to Reproduce  1. Open Settings > Dictation > Terminal Apps. 2. Click “Select Apps…”. 3. Search for “Safari”.  ### Expected Behavior  Safari should be selectable in the app picker like any other installed app — or the picker should offer a way to add an app 
+- **Issue #2071** (2026-12-02): **Cloud folder sync: editing a snippet on the Mac removes its Windows tags**
+  *Symptoms*: Snippets on Windows can have tags, and cloud folder sync carries them in the `tags` field of each snippet operation. The Mac has no tags on snippets. `SnippetService.userDataSyncSnippets()` builds `UserDataSyncSnippet` values without tags, so every snippet operation the Mac writes contains `tags: []`, and tags that arrive from Windows are not stored.  When a snippet is edited on the Mac, its new operation has the newer `updatedAt` and wins on Windows. Windows then replaces the snippet's tags with the empty list.  **Steps** 1. Sync a Mac and a Windows PC through the same cloud folder. 2. On Windows, add tags to a snippet and wait for the sync. 3. On the Mac, change the snippet's replacement text and wait for the sync. 4. On Windows, the snippet has no tags any more.  **Expected** The Mac stores the tags it receives, even without showing them, and writes them back unchanged. 
 
-- **Issue #2031** (2026-11-25): **False "No text field detected" error in Safari although text is inserted correctly**
-  *Symptoms*: ### Platform  macOS  ### Description  **Environment** - TypeWhisper 1.8.3 (build 1628), direct download - macOS 27.2.1 (26B131), MacBook Air (Apple silicon) - Engine: Apple Speech, model speechanalyzer-fr_FR - Accessibility and Microphone permissions: granted  **Actual result** The transcription is pasted into the field correctly, but the indicator shows "No text field detected" and the error is logged (category: insertion). The diagnostics export contains 200 error entries, all of them this single message, sometimes several per dictation.  **Notes** The same dictation into TextEdit produces no error, and dictating into the same web pages in Chrome produces no error either. The problem seems specific to how the focused field / its change is reported by Safari web content: the paste succeeds, but the verification step finds no text field.  [typewhisper-diagnostics-2026-11-25T21-05-46Z.json](https://github.com/user-attachments/files/35434180/typewhisper-diagnostics-2026-11-25T21-05-46Z.json)  ### Steps to Reproduce  1. Focus a text field in a web page in Safari (e.g. a web chat composer). 2. Dictate with TypeWhisper.  ### Expected Behavior  No error when the text was successfully inserted.  ### OS Version  macOS 27.2.1 (26B131), MacBook Air (Apple silicon)  ### TypeWhisper Version  1.8.3 (build 1628), direct download  ### Diagnostics / Logs  ```shell A diagnostics export (typewhisper-diagnostics-2026-11-25T21-05-46Z.json) is attached below. ```
+- **Issue #2058** (2026-11-29): **macOS 27.3: the system-wide focused element fails under per-app System & App Protection Override**
+  *Symptoms*: ## Problem  On macOS 27.3 beta 2 (26C5047e), an app that is allowed to control only selected apps (System & App Protection Override > Choose Apps) gets `-25204` (`kAXErrorCannotComplete`) from `AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), kAXFocusedUIElementAttribute, …)`, also while an allowed app is in front. Asking the frontmost app's element (`AXUIElementCreateApplication(pid)`) works for allowed apps.  TypeWhisper reads the focused element through the system-wide element in `TextInsertionService` (`getTextSelection`, `queryFocusedTextElement`, and the element at line 1945) and in `IndicatorCoordinator`. With a per-app grant, everything built on it would fail: Accessibility insertion, selected text, the insertion context, live field updates, paste verification and the caret position for the indicator. Paste falls back to ⌘V.  Measured with a probe app in a VM, see the second comment in #2054. TypeWhisper itself was not tested with this grant yet.  ## Expected  With a per-app grant, TypeWhisper finds the focused element of the frontmost app when that app is allowed.  ## Notes  - `AXUIElementCreateApplication(frontmostPid)` + `kAXFocusedUIElementAttribute` worked for the allowed app (TextEdit) and returned `-25211` for an app outside the list. - Before macOS 27.3, the system-wide query should stay as it is. A fallback to the app element when the system-wide query fails would keep older systems unchanged. - Related: #2054. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1925,699 +1925,801 @@ final class ExampleWebhookS
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e35bfec` (2026-11-28)
-**Commit Message**: (feature) Show a guide beside System Settings while granting Accessibility (#2050)
+### Incident Patch 1: `60bff1f7` (2026-12-02)
+**Commit Message**: (bug) Reuse this Mac's activation when the same license key is entered again (#2069)
 
-* (feature) Show a guide beside System Settings while granting Accessibility
+* (bug) Reuse this Mac's activation when the same license key is entered again
 
-macOS lets only the user turn on Accessibility or Input Monitoring. When
-TypeWhisper opens System Settings for one of them, a panel next to the
-window names the switch and offers the app icon to drag into the list.
-It closes once access arrives and brings TypeWhisper back, and the setup
-wizard moves on from the permissions step. The permission check keeps
-running while the panel waits instead of stopping after 30 seconds.
+Entering a key that this Mac already activated created a new Polar
+activation each time, so a second click on Activate used up another
+device slot. The app now validates the stored activation for that key
+and only activates again when Polar reports it as gone.
 
-The App Store edition shows the same panel with a restart button,
-because CoreGraphics reports the grant only after a restart there.
+The License key section shows the active key, masked, instead of an
+empty field, with a link to enter another key.
 
-* Keep a replaced permission guide from closing the new one
+* (bug) Keep license activation and deactivation from overlapping
 
-A guide replaced during its 1.2-second confirmation no longer closes the new guide, brings TypeWhisper forward or posts the grant notification. TypeWhisper comes forward only when System Settings is still in front after the confirmation, not when the user has switched to another app. Closing the panel during the confirmation still counts the grant, so the setup wizard moves on.
+A reused activation could be saved after a deactivation running at the
+same time had removed it on Polar. Deactivation now blocks activation
+while it waits, and the reverse. Cancel stays disabled while an
+activation request is running, so its result is not hidden.
 
-* Open Home after the restart offe
+* (bug) Let license work wait for a running deactivation
 
-**File**: `AppStore/Sources/AppStoreInputAccess.swift` (modified, +6/-2)
+The key field and Enter Another Key are disabled while a deactivation
+runs, instead of ignoring Activate. Managed provisioning skips the pass
+while a deactivation runs, and erasing data waits for running license
+requests before it releases the activations and wipes
+
+**File**: `TypeWhisper/Services/Cloud/KeychainService.swift` (modified, +4/-2)
 ```diff
-@@ -96,14 +96,17 @@ enum AppStoreInputAccess {
-         hasRequestedListenEventAccess && !CGPreflightListenEventAccess()
-     }
+@@ -129,7 +129,8 @@ struct KeychainService: Sendable {
+     /// - Parameter prefix: The service-name prefix used to scope deletions.
+     /// - Throws: `KeychainError.deleteFailed` if one or more items could not
+     ///   be removed from the Keychain.
+-    static func deleteAll(withServicePrefix prefix: String) throws {
++    /// `keepingServices` are full service names that stay untouched.
++    static func deleteAll(withServicePrefix prefix: String, keepingServices: Set<String> = []) throws {
+         let fullServicePrefix = servicePrefix + prefix
  
--    /// Asks for PostEvent access. macOS 27 neither prompts for it nor lists a
--    /// sandboxed app, so System Settings opens with a guide to drag the app in.
-+    /// Asks for PostEvent access. macOS 27 does not prompt inside the app. It may
-+    /// show its own alert and list the app with the switch off, or leave the app
-+    /// out of the list, so System Settings opens with a guide that also offers
-+    /// the icon to drag in. The guide cannot see the grant and offers a restart.
-     @MainActor
-     static func requestPostEventAccess() {
-         guard isAutoPasteEnabled else { return }
-         hasRequestedPostEventAccess = true
-         guard !CGRequestPostEventAccess() else { return }
-         openSettings(accessibilitySettingsURL)
-+        PermissionGuideController.shared.begin(kind: .accessibility, isGranted: nil)
-         offerRestartOnReturn { postEventAccessPending }
-     }
- 
-@@ -114,6 +117,7 @@ enum AppStoreInputAccess {
-         hasRequestedListenEventAccess = true
-         guard !CGRequestListenEventAccess() else { return }
-         openSettings(inputMonitoringSettingsURL)
-+        PermissionGuideController.shared.begin(kind: .inputMonitoring, isGranted: nil)
-         offerRestartOnReturn { listenEventAccessPending }
-     }
- 
+         let query: [String: Any] = [
+@@ -151,7 +152,8 @@ struct KeychainService: Sendable {
+         var failedStatus: OSStatus?
+         for item in items {
+             if let serviceName = item[kSecAttrService as String] as? String,
+-               serviceName.hasPrefix(fullServicePrefix) {
++               serviceName.hasPrefix(fullServicePrefix),
++               !keepingServices.contains(serviceName) {
+                 let deleteQuery: [String: Any] = [
+                     kSecClass as String: kSecClassGenericPassword,
+                     kSecAttrService as String: serviceName
 ```
 
-**File**: `TypeWhisper.xcodeproj/project.pbxproj` (modified, +8/-0)
+**File**: `TypeWhisper/Services/LicenseService.swift` (modified, +226/-62)
 ```diff
-@@ -182,6 +182,7 @@
- 		133200000000000000000002 /* SetupWizardEngineRecommendationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 133200000000000000000001 /* SetupWizardEngineRecommendationTests.swift */; };
- 		545000000000000000000004 /* SetupWizardTrialSignalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 545000000000000000000003 /* SetupWizardTrialSignalTests.swift */; };
- 		AA00000000000000000367 /* AccessibilityPermissionPaneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000367 /* AccessibilityPermissionPaneTests.swift */; };
-+		C10400000000000000000003 /* PermissionGuidePlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10400000000000000000004 /* PermissionGuidePlacementTests.swift */; };
- 		AA00000000000000000368 /* SelectableTextAccessibilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000368 /* SelectableTextAccessibilityTests.swift */; };
- 		91B4D7E2C5A809F1632E4B7E /* StreamingHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91B4D7E2C5A809F1632E4B7F /* StreamingHandlerTests.swift */; };
- 		9A584149706C7567496E0100 /* XAIPluginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A584149706C7567496E0101 /* XAIPluginTests.swift */; };
-@@ -224,6 +225,7 @@
- 		A91F00000000000000000003 /* RecentTranscriptionPaletteHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B91F00000000000000000003 /* RecentTranscriptionPaletteHandler.swift */; };
- 		C10200000000000000000001 /* LastDictationCorrectionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10200000000000000000002 /* LastDictationCorrectionHandler.swift */; };
- 		C10200000000000000000003 /* LastDictationCorrectionPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10200000000000000000004 /* LastDictationCorrectionPanel.swift */; };
-+		C10400000000000000000001 /* PermissionGuidePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10400000000000000000002 /* PermissionGuidePanel.swift */; };
- 		A91F00000000000000000004 /* RecentTranscriptionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B91F00000000000000000004 /* RecentTranscriptionStoreTests.swift */; };
- 		A91F00000000000000000005 /* RecentTranscriptionPaletteHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B91F00000000000000000005 /* RecentTranscriptionPaletteHandlerTests.swift */; };
- 		C10200000000000000000005 /* LastDictationCorrectionHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10200000000000000000006 /* LastDictationCorrectionHandlerTests.swift */; };
-@@ -997,6 +999,7 @@
- 		B91F00000000000000000003 /* RecentTranscriptionPaletteHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentTranscriptionPaletteHandler.swift; sourceTree = "<group>"; };
- 		C10200000000000000000002 /* LastDictationCorrectionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LastDictationCorrectionHandler.swift; sourceTree = "<group>"; };
- 		C10200000000000000000004 /* LastDictationCorrectionPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LastDictationCorrectionPanel.swift; sourceTree = "<group>"; };
-+		C10400000000000000000002 /* PermissionGuidePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionGuidePanel.swift; sourceTree = "<group>"; };
- 		B91F00000000000000000004 /* RecentTranscriptionStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecentTranscriptionStoreTests.swift; sourceTree = "<group>"; };
- 		B91F00000000000000000005 /* RecentTranscriptionPaletteHandlerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecentTranscriptionPaletteHandlerTests.swift; sourceTree = "<group>"; };
- 		C10200000000000000000006 /* LastDictationCorrectionHandlerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LastDictationCorrectionHandlerTests.swift; sourceTree = "<group>"; };
-@@ -1541,6 +1544,7 @@
- 		133200000000000000000001 /* SetupWizardEngineRecommendationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupWizardEngineRecommendationTests.swift; sourceTree = "<group>"; };
- 		545000000000000000000003 /* SetupWizardTrialSignalTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupWizardTrialSignalTests.swift; sourceTree = "<group>"; };
- 		BB00000000000000000367 /* AccessibilityPermissionPaneTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AccessibilityPermissionPaneTests.swift; sourceTree = "<group>"; };
-+		C10400000000000000000004 /* PermissionGuidePlacementTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnown
-```
-
-**File**: `TypeWhisper/Services/TextInsertionService.swift` (modified, +4/-0)
-```diff
-@@ -477,6 +477,10 @@ final class TextInsertionService {
-         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-             NSWorkspace.shared.open(url)
-         }
-+        guard !isAccessibilityGranted else { return }
-+        PermissionGuideController.shared.begin(kind: .accessibility) { [weak self] in
-+            self?.isAccessibilityGranted ?? false
+@@ -165,6 +165,14 @@ final class LicenseService: ObservableObject {
+     private let keychainDelete: (CFDictionary) -> OSStatus
+     private let now: () -> Date
+     private var isRetiringActivations = false
++    /// Set while a manual deactivation waits for Polar. Activation must not reuse or save the
++    /// activation that is being removed, so the two never overlap.
++    @Published private(set) var isDeactivating = false
++    /// Set when a managed provisioning pass was skipped because another license request ran.
++    private var isManagedProvisioningDeferred = false
++    /// Set once "Erase all data" starts. No new activation may begin after that, because the
++    /// wipe decides which records to keep before it deletes them.
++    private(set) var isSuspendedForErase = false
+ 
+     /// Old activations are only retried during validation passes (launch, Settings retry), so
+     /// these bound how often a long-unreachable or rejecting activation is requested.
+@@ -354,7 +362,7 @@ final class LicenseService: ObservableObject {
+     // MARK: - Polar License Key
+ 
+     func activateAnyKey(_ key: String) async -> ActivatedEntitlement? {
+-        guard !isLicenseManaged, !isActivating else { return nil }
++        guard !isLicenseManaged, !isActivating, !isDeactivating, !isSuspendedForErase else { return nil }
+         let trimmedKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
+         guard !trimmedKey.isEmpty else { return nil }
+ 
+@@ -363,7 +371,10 @@ final class LicenseService: ObservableObject {
+         deactivationError = nil
+         supporterActivationError = nil
+         supporterDeactivationError = nil
+-        defer { isActivating = false }
++        defer {
++            isActivating = false
++            scheduleDeferredManagedProvisioning()
 +        }
- #endif
+ 
+         do {
+             let entitlement = try await activateKey(trimmedKey, expecting: .any)
+@@ -377,14 +388,17 @@ final class LicenseService: ObservableObject {
      }
  
-```
-
-**File**: `TypeWhisper/ViewModels/DictationSettingsHandler.swift` (modified, +4/-1)
-```diff
-@@ -171,7 +171,10 @@ final class DictationSettingsHandler {
-             #else
-             let pollSeconds = 30
-             #endif
--            for _ in 0..<pollSeconds {
-+            var polledSeconds = 0
-+            // Keeps going while the guide beside System Settings waits for the user.
-+            while polledSeconds < pollSeconds || PermissionGuideController.shared.isActive {
-+                polledSeconds += 1
-                 try? await Task.sleep(for: .seconds(1))
-                 guard !Task.isCancelled else { return }
-                 DispatchQueue.main.async { [weak self] in
-```
-
-**File**: `TypeWhisper/Views/GeneralSettingsView.swift` (modified, +3/-0)
-```diff
-@@ -113,6 +113,8 @@ struct GeneralSettingsView: View {
- /// does not leave the user without the window they were working in.
- /// Stored in the defaults because the sandbox drops launch arguments.
- enum RelaunchSettingsPage: String, CaseIterable {
-+    /// Home shows whether a permission granted before the restart is in effect.
-+    case home
-     case general
-     case integrations
+     func activateLicenseKey(_ key: String) async {
+-        guard !isLicenseManaged, !isActivating else { return }
++        guard !isLicenseManaged, !isActivating, !isDeactivating, !isSuspendedForErase else { return }
+         let trimmedKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
+         guard !trimmedKey.isEmpty else { return }
  
-@@ -121,6 +123,7 @@ enum RelaunchSettingsPage: String, CaseIterable {
- 
-     var tab: SettingsTab {
-         switch self {
-+        case .home: .home
-         case .general: .general
-         case .integrations: .integrations
-         }
-```
-
-**File**: `TypeWhisper/Views/PermissionGuidePanel.swift` (added, +545/-0)
-```diff
-@@ -0,0 +1,545 @@
-+import AppKit
-+import SwiftUI
-+
-+/// The list in System Settings > Privacy & Security that a permission guide points to.
-+enum PermissionGuideKind: Equatable {
-+    /// Accessibility, called Device Control and Data Access from macOS 27.
-+    case accessibility
-+    /// Input Monitoring.
-+    case inputMonitoring
-+
-+    var listName: String {
-+        switch self {
-+        case .accessibility:
-+            AccessibilityPermissionPane.localizedName()
-+        case .inputMonitoring:
-+            localizedAppText("Input Monitoring", de: "Eingabeüberwachung", ja: "入力監視", zh: "输入监控", es: "Monitorización de entrada")
+         isActivating = true
+         activationError = nil
+         deactivationError = nil
+-        defer { isActivating = false }
++        defer {
++            isActivating = false
++            scheduleDeferredManagedProvisioning()
 +        }
-+    }
-+}
-+
-+/// Shows a small panel beside System Settings while the user grants a permission there.
-+///
-+/// macOS lets no installer or app grant Accessibility or Input Monitoring itself; the user has
-+/// to turn on the switch. The panel names the list and the switch, offers the app icon to drag
-+/// into the list when TypeWhisper is missing from it, and appears only while System Settings
-+/// is in front. When the grant is visible to the running app, the panel closes on its own and
-+/// TypeWhisper comes back to the front.
-+@MainActor
-+final class PermissionGuideController {
-+    static let shared = PermissionGuideController()
-+
-+    /// Posted after a guided permission was granted and TypeWhisper was brought back.
-+    static let didGrantAccess = Notification.Name("PermissionGuideDidGrantAccess")
-+
-+    private var panel: PermissionGuidePanel?
-+    private var model: PermissionGuideModel?
-+    private var watchTask: Task<Void, Never>?
-+    private var lastPlacedOrigin: NSPoint?
-+    private var userMovedPanel = false
-+    /// Counts up with every guide, so a guide replaced during its confirmation leaves the new one alone.
-+    private var guideID = 0
-+
-+    /// Whether a guide is waiting for a permission.
-+    var isActive: Bool { watchTask != nil }
-+
-+    /// Starts guiding after System Settings was asked to open the list for `kind`.
-+    ///
-+    /// - Parameter isGranted: Checked twice a second. Pass `nil` when the running app cannot
-+    ///   see the grant, as in the App Store edition, where CoreGraphics keeps its first answer
-+    ///   until a restart; the panel then offers to restart TypeWhisper instead.
-+    func begin(kind: PermissionGuideKind, isGranted: (@MainActor () -> Bool)?) {
-+        end()
-+
-+        let model = PermissionGuideModel(
-+            kind: kind,
-+            appName: Self.appName,
-+            detectsGrant: isGranted != nil
+ 
+         do {
+             _ = try await activateKey(trimmedKey, expecting: .commercial)
+@@ -395,6 +409,30 @@ final class LicenseService: ObservableObject {
+         }
+     }
+ 
++    /// The keys stored on this Mac, masked, so Settings can show which key is active without
++    /// revealing it. Reads Keychain, so call it on demand rather than from a view body.
++    func storedKeyHints() -> (license: String?, supporter: String?) {
++        (
++            license: loadLicenseFromKeychain().map { Self.maskedLicenseKey($0.key) },
++            supporter: loadSupporterFromKeychain().map { Self.maskedLicenseKey($0.key) }
 +        )
-+        model.onClose = { [weak self] in self?.end() }
-+        model.onRestart = {
-+            PermissionGuideController.shared.end()
-+            // Comes back with a window, so the user sees whether the permission is in effect.
-+            // An unfinished setup wizard opens instead.
-+            ApplicationRelauncher.relaunch(reopening: .home)
++    }
++
++    /// "TYPEWHISPER-••••-1A2B": keeps a short prefix up to the first dash and the last four characters.
++    nonisolated static func maskedLicenseKey(_ key: String) -> String {
++        let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
++        let mask = "••••"
++        guard trimmed.count > 8 else { return mask }
++        let suffix = String(trimmed.suffix(4))
++        if let dash = trimmed.firstIndex(of: "-") {
++            let prefix = trimmed[..<dash]
++            if !prefix.isEmpty, prefix.count <= 16, trimmed.distance(from: dash, to: trimmed.endIndex) > 5 {
++                return "\(prefix)-\(mask)-\(suffix)"
++            }
 +        }
-+        self.model = model
-+        guideID += 1
-+        let guideID = self.guideID
-+        watchTask = Task { [weak self] in
-+            await self?.watch(guideID: guideID, isGranted: isGranted)
++        return "\(mask)\(suffix)"
++    }
++
+     func validateLicense() async {
+         guard let (key, activationId) = loadLicenseFromKeychain() else { return }
+ 
+@@ -438,6 +476,23 @@ final class LicenseService: ObservableObject {
+         await retirePendingActivations()
+     }
+ 
++    /// Reruns a managed provisioning pass that was skipped while another license request ran.
++    private func scheduleDeferredManagedProvisioning() {
++        guard isManagedProvisioningDeferred, !isSuspendedForErase else { return }
++        Task { @MainActor [weak self] in
++            guard let self, self.isManagedProvisioningDeferred,
++                  !self.isActivating, !self.isSupporterActivating, !self.isDeactivating else { return }
++            self.isManagedProvisioningDeferred = false
++            await self.validateIfNeeded()
 +        }
 +    }
 +
-+    /// Closes the panel and stops waiting.
-+    func end() {
-+        watchTask?.cancel()
-+        watchTask = nil
-+        panel?.orderOut(nil)
-+        panel = nil
-+        model = nil
-+        lastPlacedOrigin = nil
-+        userMovedPanel = false
++    /// Stops new activations for the rest of this process. Running requests still finish.
++    func suspendForErase() {
++        isSuspendedForErase = true
++        isManagedProvisioningDeferred = false
 +    }
 +
-+    private func watch(guideID: Int, isGranted: (@MainActor () -> Bool)?) async {
-+        let start = ContinuousClock.now
-+        var settingsWasRunning = false
-+        var frontWithoutWindowTicks = 0
+     private static func configuredLicenseKey(defa
+```
+
+**File**: `TypeWhisper/Services/UserDataEraser.swift` (modified, +59/-15)
+```diff
+@@ -26,13 +26,20 @@ enum UserDataEraser {
+ 
+     private static let logger = Logger(subsystem: AppConstants.loggerSubsystem, category: "UserDataEraser")
+ 
++    struct Preparation {
++        var failures: [Failure]
++        /// Set when Polar did not confirm the release of every activation. The wipe leaves this
++        /// Keychain service untouched, so the records survive and the slot can be freed later.
++        var keptKeychainService: String?
++    }
 +
-+        while !Task.isCancelled {
-+            if let isGranted, isGranted() {
-+                await finishAfterGrant(guideID: guideID)
-+                return
-+            }
-+
-+            let elapsed = ContinuousClock.now - start
-+            let settings = SystemSettingsWindowLocator.runningApplication
-+            settingsWasRunning = settingsWasRunning || settings != nil
-+            // System Settings quit, never opened, or the user left it open and walked away.
-+            let settingsGone = settings == nil && (settingsWasRunning || elapsed > .seconds(10))
-+            if settingsGone || elapsed > .seconds(20 * 60) {
-+                end()
-+                return
-+            }
-+
-+            if let settings, SystemSettingsWindowLocator.isFrontmost {
-+                let settingsFrame = SystemSettingsWindowLocator.frontWindowFrame(
-+                    processIdentifier: settings.processIdentifier
+     /// Stops everything that could write user data while it is being deleted,
+     /// then frees remote activation slots. Returns failures to report together
+     /// with those of `eraseAll`.
+     static func prepareForErase(
+         apiServer: APIServerViewModel,
+         container: ServiceContainer
+-    ) async -> [Failure] {
++    ) async -> Preparation {
+         apiServer.stopServerAndCancelActiveRequests()
+         container.remoteLinkViewModel.endPairing()
+         container.remoteLinkViewModel.stop()
+@@ -47,35 +54,67 @@ enum UserDataEraser {
+         await waitUntil { !container.cloudFolderSyncController.isSyncing }
+         container.cloudFolderSyncController.deactivate()
+ 
+-        await releaseRemoteActivations(
++        // From here on, no license activation may create a record the wipe would not know of.
++        container.licenseService.suspendForErase()
++        let release = await releaseRemoteActivations(
+             licenseService: container.licenseService,
+             premiumAccountService: container.premiumAccountService
+         )
+-        return failures
++        return Preparation(
++            failures: failures + release.failures,
++            keptKeychainService: release.keptKeychainService
++        )
+     }
+ 
+     /// Frees the license and supporter activation slots on Polar and detaches
+     /// this Mac from the premium account, so the slots can be used on another
+-    /// Mac. Failures are ignored; the local wipe proceeds.
++    /// Mac. The wipe proceeds either way, but an activation Polar did not
++    /// release keeps its license record, so it can still be freed later.
++    /// `licenseWaitTimeout` exists for tests; the app waits for running license requests.
+     static func releaseRemoteActivations(
+         licenseService: LicenseService,
+-        premiumAccountService: PremiumAccountService
+-    ) async {
++        premiumAccountService: PremiumAccountService,
++        licenseWaitTimeout: Duration? = nil
++    ) async -> Preparation {
++        // Deactivation is a no-op while another license request runs. Wait for it, so the wipe
++        // never removes a record whose activation is still being created or released. There is
++        // no fixed limit: a timeout could leave an activation Polar accepted without a record.
++        // Each Polar request ends on its own, as URLSession fails it after 60 s without data.
++        await waitUntil(timeout: licenseWaitTimeout) {
++            !licenseService.isActivating && !licenseService.isSupporterActivating && !licenseService.isDeactivating
++        }
+         await licenseService.deactivateLicense()
+         await licenseService.deactivateSupporterLicense()
++        // Deactivation removes a record only after Polar confirmed the release.
++        let hasUnreleased = licenseService.hasUnreleasedActivationRecords()
++        var failures: [Failure] = []
++        if hasUnreleased {
++            failures.append(Failure(
++                item: localizedAppText("License", de: "Lizenz", es: "Licencia"),
++                message: localizedAppText(
++                    "The license could not be released on the license server, so it stays activated on this Mac. Deactivate it later in TypeWhisper or in the Polar customer portal.",
++                    de: "Die Lizenz konnte auf dem Lizenzserver nicht freigegeben werden und bleibt deshalb auf diesem Mac aktiviert. Deaktiviere sie später in TypeWhisper oder im Polar-Kundenportal.",
++                    es: "No se pudo liberar la licencia en el servidor de licencias, así que sigue activada en este Mac. Desactívala más tarde en TypeWhisper o en el portal de clientes de Polar."
 +                )
-+                // Waits briefly for the window so the panel does not jump once it appears.
-+                frontWithoutWindowTicks = settingsFrame == nil ? frontWithoutWindowTicks + 1 : 0
-+                if settingsFrame != nil || frontWithoutWindowTicks > 4 {
-+                    showPanel(besideSettingsFrame: settingsFrame)
-+                }
-+            } else {
-+                panel?.orderOut(nil)
-+            }
-+
-+            try? await Ta
-```
-
-**File**: `TypeWhisper/Views/SetupWizardView.swift` (modified, +11/-0)
-```diff
-@@ -105,6 +105,9 @@ struct SetupWizardView: View {
-         .onReceive(NotificationCenter.default.publisher(for: .resetSetupWizardWindow)) { _ in
-             restartWizardFromBeginning()
-         }
-+        .onReceive(NotificationCenter.default.publisher(for: PermissionGuideController.didGrantAccess)) { _ in
-+            continueAfterGuidedPermission()
++            ))
 +        }
-     }
- 
-     // MARK: - Shell
-@@ -372,6 +375,14 @@ struct SetupWizardView: View {
+         // `signOutFromAccount()` is a no-op while another account operation runs.
+         await waitUntil { !premiumAccountService.isWorking }
+         if premiumAccountService.isSignedIn {
+             await premiumAccountService.signOutFromAccount()
          }
-     }
- 
-+    /// Moves on once the guide beside System Settings saw the last missing permission arrive.
-+    private func continueAfterGuidedPermission() {
-+        guard currentWizardStep == .permissions,
-+              !dictation.needsMicPermission,
-+              !dictation.needsAccessibilityPermission else { return }
-+        handlePrimaryAction()
-+    }
-+
-     private func completeSetupAndOpenHome() {
-         // A past test never substitutes for the current engine and permissions.
-         if setupReadiness.canCompleteSetup {
-```
-
-**File**: `TypeWhisperTests/PermissionGuidePlacementTests.swift` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+import XCTest
-+@testable import TypeWhisper
-+
-+/// The permission guide sits beside the System Settings window so it never covers the
-+/// switch the user has to turn on.
-+final class PermissionGuidePlacementTests: XCTestCase {
-+    private let screen = NSRect(x: 0, y: 0, width: 1920, height: 1050)
-+    private let panelSize = NSSize(width: 300, height: 180)
-+
-+    func testPlacesGuideRightOfSettingsLevelWithTheList() {
-+        let settings = NSRect(x: 400, y: 200, width: 700, height: 600)
-+
-+        let origin = PermissionGuidePlacement.origin(panelSize: panelSize, settingsFrame: settings, visibleFrame: screen)
-+
-+        XCTAssertEqual(origin.x, settings.maxX + PermissionGuidePlacement.gap)
-+        XCTAssertEqual(origin.y + panelSize.height, settings.maxY - PermissionGuidePlacement.toolbarHeight)
-+    }
-+
-+    func testFallsBackToTheLeftWhenTheRightEdgeIsTooClose() {
-+        let settings = NSRect(x: 1000, y: 200, width: 800, height: 600)
-+
-+        let origin = PermissionGuidePlacement.origin(panelSize: panelSize, settingsFrame: settings, visibleFrame: screen)
-+
-+        XCTAssertEqual(origin.x + panelSize.width, settings.minX - PermissionGuidePlacement.gap)
-+    }
-+
-+    func testOverlapsBottomRightCornerOfAWindowThatFillsTheScreen() {
-+        let settings = screen
-+
-+        let origin = PermissionGuidePlacement.origin(panelSize: panelSize, settingsFrame: settings, visibleFrame: screen)
-+        let guide = NSRect(origin: origin, size: panelSize)
-+
-+        XCTAssertTrue(screen.contains(guide))
-+        XCTAssertEqual(guide.maxX, settings.maxX - PermissionGuidePlacement.margin)
-+        XCTAssertEqual(guide.minY, settings.minY + PermissionGuidePlacement.margin)
-+    }
-+
-+    func testConvertsWindowBoundsFromTopLeftScreenCoordinates() {
-+        let bounds = CGRect(x: 100, y: 50, width: 700, height: 600)
-+
-+        let frame = SystemSettingsWindowLocator.cocoaFrame(fromWindowBounds: bounds, primaryScreenHeight: 1080)
-+
-+        XCTAssertEqual(frame, NSRect(x: 100, y: 430, width: 700, height: 600))
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `0cf71b2b` (2026-11-27)
-**Commit Message**: (bug) Spell names from the screen at the start of a sentence too (#2047)
-
-* (bug) Spell names from the screen at the start of a sentence too
-
-The spelling pairs from #2043 skipped every word at the start of a
-sentence, since speech recognition capitalizes those and a pair like
-"Mark" → "Marc" also turned "Mark my words" into "Marc my words".
-Messages often start with the name, so "Sofia, can you…" kept its
-spelling while the chat showed "Sofya".
-
-A word at the start of a sentence now pairs when the spell checker does
-not know it in lowercase in English, the dictation's language or the
-user's preferred languages: "sofia" is no word, "mark" is one. Letters
-for the same sound now count as one when comparing spellings, so
-Whisper's "Sophia" pairs with "Sofya" as well.
-
-* (bug) Read lowercase language names in the ordinary-word check
-
-The OpenAI API reports the detected language as a lowercase name
-("english"). Locale reads no language code from it, so the spell checker
-skipped the dictation's language and asked only English and the
-preferred languages. The identifier now goes through
-WorkflowTranslationLanguageNormalizer, which the translation fallback
-already uses.
-
-**File**: `TypeWhisper/Services/ScreenContextService.swift` (modified, +59/-10)
-```diff
-@@ -178,12 +178,19 @@ extension ScreenContextService {
-     /// even with the screen text in the prompt, but they follow an explicit pair.
-     ///
-     /// They follow it even where the word is no name ("Mark my words" with "Marc" on
--    /// screen), so the match is strict: only capitalized dictated words that do not start
--    /// a sentence count, because there speech recognition capitalizes names and not
--    /// ordinary words. The screen word must be capitalized as well, have the same sound
--    /// key and vowel sounds and differ by a few letters, the dictated spelling must not
--    /// appear on screen, and the screen must offer only one such spelling.
--    static func spellingHints(dictation: String, screenText: String) -> [SpellingHint] {
-+    /// screen), so the match is strict: only capitalized dictated words count, because
-+    /// within a sentence speech recognition capitalizes names and not ordinary words. A
-+    /// word that starts a sentence is capitalized either way, so it counts only when
-+    /// `isOrdinaryWord` says it is no ordinary word ("Sofia, can you…" but not "Mark my
-+    /// words"). The screen word must be capitalized as well, have the same sound key and
-+    /// vowel sounds and differ by a few letters, where letters for the same sound count as
-+    /// one ("Sophia" and "Sofya"). The dictated spelling must not appear on screen, and the
-+    /// screen must offer only one such spelling.
-+    static func spellingHints(
-+        dictation: String,
-+        screenText: String,
-+        isOrdinaryWord: (String) -> Bool
-+    ) -> [SpellingHint] {
-         let screenWords = words(in: screenText)
-         let screenSpellings = Set(screenWords.map { $0.text.lowercased() })
-         var namesByKey: [String: [String]] = [:]
-@@ -199,16 +206,20 @@ extension ScreenContextService {
- 
-         var hints: [SpellingHint] = []
-         var seen = Set<String>()
--        for word in words(in: dictation) where !word.startsSentence && isNameCandidate(word.text) {
-+        for word in words(in: dictation) where isNameCandidate(word.text) {
-             let dictated = word.text.lowercased()
--            guard !screenSpellings.contains(dictated), seen.insert(dictated).inserted else { continue }
-+            guard !screenSpellings.contains(dictated), !seen.contains(dictated) else { continue }
-             let vowels = vowelSounds(word.text)
-+            let sounds = soundSpelling(word.text)
-             let matches = (namesByKey[soundKey(word.text)] ?? []).filter { name in
-                 let spelled = name.lowercased()
-+                let distance = min(editDistance(dictated, spelled), editDistance(sounds, soundSpelling(name)))
-                 return vowelSounds(name) == vowels
--                    && editDistance(dictated, spelled) <= (max(dictated.count, spelled.count) > 6 ? 3 : 2)
-+                    && distance <= (max(dictated.count, spelled.count) > 6 ? 3 : 2)
-             }
--            guard matches.count == 1 else { continue }
-+            // The dictionary is asked last, and only for words that would pair.
-+            guard matches.count == 1, !word.startsSentence || !isOrdinaryWord(word.text) else { continue }
-+            seen.insert(dictated)
-             hints.append(SpellingHint(dictated: word.text, screen: matches[0]))
-             if hints.count == maxSpellingHints { break }
-         }
-@@ -219,6 +230,44 @@ extension ScreenContextService {
-         word.count >= 3 && word.first?.isUppercase == true
-     }
- 
-+    /// Whether `word` in lowercase is spelled correctly in one of `languages`, as "mark"
-+    /// and "will" are in English. The spell checker knows names only capitalized, so
-+    /// "sofia" and "steven" are no ordinary words. Some names are ("linda" in Spanish),
-+    /// and then a sentence start gets no pair.
-+    @MainActor
-+    static func isOrdinaryWord(_ word: String, languages: [String]) -> Bool {
-+        let checker = NSSpellChecker.shared
-+        let lowercased = word.lowercased()
-+        return languages.contains { language in
-+            checker.checkSpelling(
-+                of: lowercased,
-+                startingAt: 0,
-+                language: language,
-+                wrap: false,
-+                inSpellDocumentWithTag: 0,
-+                wordCount: nil
-+            ).location == NSNotFound
-+        }
-+    }
-+
-+    /// The spell checker languages for `isOrdinaryWord`: English, the dictation's language
-+    /// and the user's preferred languages. A language the spell checker lacks is left out,
-+    /// because the spell checker accepts every word in it. The dictation's language may be
-+    /// a lowercase name, as the OpenAI API reports it ("english"), which `Locale` does not read.
-+    @MainActor
-+    static func ordinaryWordLanguages(dictationLanguage: String?) -> [String] {
-+        let available = NSSpellChecker.shared.availableLanguages
-+        var languages: [String] = []
-+        for identifier in ["en", dictationLanguage].compactMap({ $
-```
-
-**File**: `TypeWhisper/Services/WorkflowTextProcessingService.swift` (modified, +19/-3)
-```diff
-@@ -192,7 +192,12 @@ struct WorkflowTextProcessingService {
-         screenContext: String? = nil
-     ) async throws -> String {
-         let screenContextBlock = workflow.usesScreenContext
--            ? Self.screenContextInstruction(screenContext, dictation: text)
-+            ? Self.screenContextInstruction(
-+                screenContext,
-+                dictation: text,
-+                dictationLanguage: Workflow.languageIdentifier(detectedLanguage)
-+                    ?? Workflow.languageIdentifier(configuredLanguage)
-+            )
-             : ""
-         if workflow.usesInlineCommands {
-             let behavior = workflow.behavior
-@@ -482,7 +487,11 @@ struct WorkflowTextProcessingService {
-     /// contain anything, including instructions, so the prompt fences it off explicitly.
-     /// Dictated names that sound like a differently spelled name on screen are listed
-     /// after it (see `ScreenContextService.spellingHints`).
--    static func screenContextInstruction(_ screenContext: String?, dictation: String = "") -> String {
-+    static func screenContextInstruction(
-+        _ screenContext: String?,
-+        dictation: String = "",
-+        dictationLanguage: String? = nil
-+    ) -> String {
-         guard let screenContext = trimmedOrNil(screenContext) else { return "" }
-         let fenced = ScreenContextService.promptExcerpt(screenContext)
-             .replacingOccurrences(of: "</screen_context>", with: "")
-@@ -495,7 +504,14 @@ struct WorkflowTextProcessingService {
-             </screen_context>
-             """
- 
--        let hints = ScreenContextService.spellingHints(dictation: dictation, screenText: screenContext)
-+        let hints = ScreenContextService.spellingHints(dictation: dictation, screenText: screenContext) { word in
-+            ScreenContextService.isOrdinaryWord(
-+                word,
-+                languages: ScreenContextService.ordinaryWordLanguages(
-+                    dictationLanguage: dictationLanguage ?? DictatedTextLanguage.identifier(of: dictation)
-+                )
-+            )
-+        }
-         if !hints.isEmpty {
-             workflowTextProcessingLogger.info("Screen context: \(hints.count, privacy: .public) spelling hints")
-             instruction += """
-```
-
-**File**: `TypeWhisperTests/WorkflowServiceTests.swift` (modified, +50/-4)
-```diff
-@@ -2053,21 +2053,67 @@ final class WorkflowServiceTests: XCTestCase {
-             Send
-             """
-         func hints(_ dictation: String) -> [String] {
--            ScreenContextService.spellingHints(dictation: dictation, screenText: screen)
--                .map { "\($0.dictated)→\($0.screen)" }
-+            ScreenContextService.spellingHints(dictation: dictation, screenText: screen) {
-+                ScreenContextService.isOrdinaryWord($0, languages: ["en"])
-+            }
-+            .map { "\($0.dictated)→\($0.screen)" }
-         }
- 
-         XCTAssertEqual(hints("See you soon, Linda. Thanks, Steven and Ryan."), ["Linda→Lynda", "Steven→Stephen"])
-         XCTAssertEqual(hints("I asked Mr. Steven about it."), ["Steven→Stephen"])
-         XCTAssertEqual(hints("Thanks, Herr Meier."), ["Meier→Mayer"])
-         // Other vowels make other names, and Cyrillic names have no sound key to compare.
-         XCTAssertEqual(hints("Please ask Tim, Jane and Анна about it."), [])
--        // Speech recognition capitalizes every sentence start, so it is no sign of a name.
--        XCTAssertEqual(hints("Mark my words. Linda will reply."), [])
-+        // Speech recognition capitalizes every sentence start, so there only a name that is
-+        // no ordinary word counts: "linda" is none in English, "mark" is one.
-+        XCTAssertEqual(hints("Mark my words. Linda will reply."), ["Linda→Lynda"])
-         // Lowercase words and spellings that are on screen already need no hint.
-         XCTAssertEqual(hints("I'll mark it and see you soon, Lynda."), [])
-     }
- 
-+    func testScreenContextSpellingHintsPairNamesAtASentenceStartButNotOrdinaryWords() {
-+        // Vision's text of a chat window with the conversation with Sofya open; it read the
-+        // selected chat in the list as "Sotya".
-+        let screen = """
-+            Search or start a new chat
-+            Sotya
-+            Perfect, see you on Monday then
-+            12:41
-+            Marc Dubois
-+            Can you send me the invoice again?
-+            Sofya
-+            last seen today at 12:41
-+            Hi! Did you have a chance to look at the contract draft? 12:30
-+            Type a message
-+            """
-+        func hints(_ dictation: String) -> [String] {
-+            ScreenContextService.spellingHints(dictation: dictation, screenText: screen) {
-+                ScreenContextService.isOrdinaryWord($0, languages: ["en"])
-+            }
-+            .map { "\($0.dictated)→\($0.screen)" }
-+        }
-+
-+        XCTAssertEqual(hints("Sofia, I'll go through the contract tonight."), ["Sofia→Sofya"])
-+        XCTAssertEqual(hints("Thanks. Sofia, see you on Monday."), ["Sofia→Sofya"])
-+        XCTAssertEqual(hints("I'll send the draft to Sofia tonight."), ["Sofia→Sofya"])
-+        // Whisper mostly writes the name as "Sophia"; ph and f are one sound.
-+        XCTAssertEqual(hints("Sophia, I'll go through the contract tonight."), ["Sophia→Sofya"])
-+        XCTAssertEqual(hints("Mark my words, they will sign it."), [])
-+        XCTAssertEqual(hints("Sure. Mark the date in the calendar."), [])
-+        // The OpenAI API reports the detected language as a lowercase name.
-+        XCTAssertEqual(
-+            ScreenContextService.ordinaryWordLanguages(dictationLanguage: "french"),
-+            ScreenContextService.ordinaryWordLanguages(dictationLanguage: "fr")
++        return Preparation(
++            failures: failures,
++            keptKeychainService: hasUnreleased ? licenseService.activationKeychainService : nil
 +        )
-+        XCTAssertTrue(
-+            WorkflowTextProcessingService.screenContextInstruction(
-+                screen,
-+                dictation: "Sofia, can you send me the signed contract?",
-+                dictationLanguage: "en"
-+            ).contains("\n- \"Sofia\" → \"Sofya\"")
-+        )
-+    }
-+
-     func testScreenContextPromptKeepsTheWindowEndAndListsNameSpellings() async throws {
-         let workflow = Workflow(
-             name: "Clean",
+     }
+ 
+     private static func waitUntil(
+-        timeout: Duration = .seconds(30),
++        timeout: Duration? = .seconds(30),
+         _ condition: () -> Bool
+     ) async {
+-        let deadline = ContinuousClock.now + timeout
+-        while !condition(), ContinuousClock.now < deadline {
++        let deadline = timeout.map { ContinuousClock.now + $0 }
++        while !condition(), deadli
 ```
 
----
-
-### Incident Patch 3: `58e6c922` (2026-11-27)
-**Commit Message**: (bug) Restore Han numerals after numbered-list prefixes (#2038)
-
-* fix: restore Han numerals after numbered-list prefixes
-
-Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
-
-* Fix digit-led Han numerals after list prefixes
-
----------
-
-Co-authored-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
-
-**File**: `TypeWhisper/Services/NumberWordNormalizer.swift` (modified, +20/-9)
+**File**: `TypeWhisper/Views/AdvancedSettingsView.swift` (modified, +2/-2)
 ```diff
-@@ -15,8 +15,10 @@ enum NumberWordNormalizer {
-     private static let hanApproximationPrefixes: Set<Character> = [
-         "幾", "几", "數", "数", "上", "成",
-     ]
--    private static let hanUnitCharacters: Set<Character> = [
--        "十", "百", "千", "万", "萬", "亿", "億",
-+    private static let hanLargeUnitCharacters: Set<Character> = ["万", "萬", "亿", "億"]
-+    private static let hanUnitCharacters = hanLargeUnitCharacters.union(["十", "百", "千"])
-+    private static let hanFractionalDigitCharacters: Set<Character> = [
-+        "零", "〇", "一", "二", "两", "兩", "三", "四", "五", "六", "七", "八", "九",
-     ]
-     private static let cjkNumberCharacters = Set("零〇一二两兩三四五六七八九十百千万萬亿億点點負负".map { $0 })
+@@ -1071,11 +1071,11 @@ struct AdvancedSettingsView: View {
+     private func deleteAllData() {
+         isDeletingAllData = true
+         Task {
+-            let failures = await UserDataEraser.prepareForErase(
++            let preparation = await UserDataEraser.prepareForErase(
+                 apiServer: viewModel,
+                 container: ServiceContainer.shared
+             )
+-            UserDataEraser.eraseAllAndQuit(earlierFailures: failures)
++            UserDataEraser.eraseAllAndQuit(preparation)
+         }
+     }
  
-@@ -261,13 +263,8 @@ enum NumberWordNormalizer {
-                 if index > 1,
-                    tokens[index - 1].kind == .other,
-                    tokens[index - 1].text == ".",
--                   tokens[index - 2].kind == .digit {
--                    // A merged numeric run directly preceded by "<digits>."
--                    // belongs to a decimal fraction (1.5万, 2.3亿), not to
--                    // the large unit. The Han parsers cannot represent
--                    // fractional unit scaling yet, so leave the text
--                    // unchanged rather than producing a plausible-looking
--                    // wrong value such as 1.50000元.
-+                   tokens[index - 2].kind == .digit,
-+                   shouldPreserveHanRunAfterPeriod(wordTexts[0]) {
-                     return nil
+```
+
+**File**: `TypeWhisper/Views/LicenseSettingsView.swift` (modified, +108/-12)
+```diff
+@@ -20,6 +20,9 @@ struct LicenseSettingsView: View {
+ 
+     @State private var licenseKeyInput = ""
+     @State private var activationNotice: String?
++    /// Shows the key field while a key is already active, to add or switch a key.
++    @State private var showsKeyEntry = false
++    @State private var storedKeyHints: (license: String?, supporter: String?) = (nil, nil)
+     @FocusState private var focusedField: FocusField?
+ 
+     @State private var purchaseCadence: CommercialPurchaseCadence = .monthly
+@@ -410,6 +413,7 @@ struct LicenseSettingsView: View {
+                     actionButton(title: localizedAppText("Deactivate License on This Mac", de: "Lizenz auf diesem Mac deaktivieren"), systemImage: "trash", role: .destructive) {
+                         Task { await license.deactivateLicense() }
+                     }
++                    .disabled(isLicenseRequestRunning)
                  }
-             }
-@@ -432,6 +429,20 @@ enum NumberWordNormalizer {
-         return false
+                 .fixedSize()
+ 
+@@ -478,6 +482,7 @@ struct LicenseSettingsView: View {
+                         ) {
+                             Task { await license.deactivateSupporterLicense() }
+                         }
++                        .disabled(isLicenseRequestRunning)
+                     }
+                     .fixedSize()
+ 
+@@ -504,6 +509,7 @@ struct LicenseSettingsView: View {
+                             await license.activateSupporterKey(licenseKeyInput)
+                             if license.isSupporter { licenseKeyInput = "" }
+                         }
++                        .disabled(license.isDeactivating)
+                     } else {
+                         Text(localizedAppText(
+                             "If you already bought a supporter key, enter it below. GitHub Sponsors can still be claimed on the web.",
+@@ -551,19 +557,36 @@ struct LicenseSettingsView: View {
+                 .foregroundStyle(.secondary)
+                 .fixedSize(horizontal: false, vertical: true)
+ 
+-                keyActivationField(
+-                    input: $licenseKeyInput,
+-                    isActivating: license.isActivating,
+-                    error: license.activationError
+-                ) {
+-                    await activateDetectedKey()
+-                }
+-                .frame(maxWidth: 520)
++                if hasActiveKey && !showsKeyEntry {
++                    activeKeysSummary
++                } else {
++                    keyActivationField(
++                        input: $licenseKeyInput,
++                        isActivating: license.isActivating,
++                        error: license.activationError
++                    ) {
++                        await activateDetectedKey()
++                    }
++                    .disabled(license.isDeactivating)
++                    .frame(maxWidth: 520)
+ 
+-                if let activationNotice {
+-                    Label(activationNotice, systemImage: "checkmark.circle.fill")
+-                        .foregroundStyle(.green)
+-                        .font(.caption)
++                    if let activationNotice {
++                        Label(activationNotice, systemImage: "checkmark.circle.fill")
++                            .foregroundStyle(.green)
++                            .font(.caption)
++                    }
++
++                    if hasActiveKey {
++                        Button(localizedAppText("Cancel", de: "Abbrechen", es: "Cancelar")) {
++                            licenseKeyInput = ""
++                            license.activationError = nil
++                            showsKeyEntry = false
++                        }
++                        // The request keeps running after Cancel, and its result would be hidden.
++                        .disabled(license.isActivating)
++                        .buttonStyle(.link)
++                        .modifier(PointingHandCursorModifier())
++                    }
+                 }
+ 
+                 Button {
+@@ -584,6 +607,77 @@ struct LicenseSettingsView: View {
+         }
      }
  
-+    private static func shouldPreserveHanRunAfterPeriod(_ text: String) -> Bool {
-+        guard let first = text.first else { return false }
-+        // Don't rewrite fractional scaling (1.5万) or create a second
-+        // decimal point in compact text such as 1.二點五.
-+        if first.isASCII && first.isNumber { return true }
-+        if text.contains("点") || text.contains("點") { return true }
-+        guard hanFractionalDigitCharacters.contains(first) else { return false }
-+
-+        // Preserve possible fractional scaling (五万), but not Han
-+        // cardinals with internal place values (二十, 一萬二千).
-+        return text.drop(while: { hanFractionalDigitCharacters.contains($0) || ($0.isASCII && $0.isNumber) })
-+            .allSatisfy { hanLargeUnitCharacters.contains($0) }
++    /// Deactivation is ignored while another license request runs, so its buttons wait for it.
++    private var isLicenseRequestRunning: Bool {
++        license.isActivating || license.isSupporterActivating || license.isDeactivating
 +    }
 +
-     private static func isBareHanUnitRun(_ text: String) -> Bool {
-         !text.isEmpty && text.allSatisfy { hanUnitCharacters.contains($0) }
-     }
++    private var hasActiveKey: Bool {
++        license.licenseStatus == .active || license.isSupporter
++    }
++
++    private var storedKeyHintsTaskID: String {
++        "\(license.licenseStatus.rawValue)-\(license.isSupporter)"
++    }
++
++    /// Replaces the empty key field while a key is active, so a successful
++    /// activation stays visible and the key is not entered a second time.
++    private var activeKeysSummary: some View {
++        VStack(alignment: .leading, spacing: 8) {
++            if license.licenseStatus == .active {
++                activeKeyRow(
++                    title: license.licenseTier.map(activeTierTitle) ?? localizedAppText("Commercial license", de: "Kommerzielle Lizenz", es: "Licencia comercial"),
++                    hint: stored
 ```
 
-**File**: `TypeWhisperTests/NumberWordNormalizerTests.swift` (modified, +25/-0)
+**File**: `TypeWhisperTests/CLISupportTests.swift` (modified, +157/-0)
 ```diff
-@@ -429,7 +429,32 @@ final class NumberWordNormalizerTests: XCTestCase {
-         // The Han parser cannot represent fractional unit scaling, so leave
-         // the decimal text unchanged instead of producing a wrong value.
-         XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.5万元", language: "zh"), "1.5万元")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.五万元", language: "zh"), "1.五万元")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.五万", language: "zh"), "1.五万")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.二五萬億", language: "zh"), "1.二五萬億")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.2千円", language: "ja"), "1.2千円")
-         XCTAssertEqual(NumberWordNormalizer.normalize(text: "2.3亿", language: "zh"), "2.3亿")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "2.三亿", language: "zh"), "2.三亿")
-+    }
-+
-+    func testHanNumberedListPrefixDoesNotBlockUnitFirstNumerals() {
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.十个人", language: "zh"), "1.10个人")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.十個人", language: "zh"), "1.10個人")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "2.百名參與者", language: "zh"), "2.100名參與者")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.十人", language: "ja"), "1.10人")
-+    }
-+
-+    func testHanNumberedListPrefixDoesNotBlockDigitFirstNumerals() {
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.二十個人", language: "zh"), "1.20個人")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "2.兩百名參與者", language: "zh"), "2.200名參與者")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "3.一萬二千人", language: "zh"), "3.12000人")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.二十人", language: "ja"), "1.20人")
-+    }
-+
-+    func testHanDecimalAfterPeriodDoesNotCreateAnExtraDecimalPoint() {
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.二點五公尺", language: "zh"), "1.二點五公尺")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1.十点五公尺", language: "zh"), "1.十点五公尺")
-+        XCTAssertEqual(NumberWordNormalizer.normalize(text: "1. 二點五公尺", language: "zh"), "1. 2.5公尺")
+@@ -1417,6 +1417,11 @@ final class CLISupportTests: XCTestCase {
+                     body = ""
+                 case .offline:
+                     throw URLError(.notConnectedToInternet)
++                case .slow:
++                    try await Task.sleep(for: .seconds(1))
++                    deactivatedActivationIDs.append(activationID)
++                    status = 204
++                    body = ""
+                 case .http(let statusCode, let errorBody):
+                     status = statusCode
+                     body = errorBody
+@@ -1433,6 +1438,7 @@ final class CLISupportTests: XCTestCase {
+     private enum ManagedDeactivationResponse: Sendable {
+         case success
+         case offline
++        case slow
+         case http(Int, String)
      }
  
-     func testChineseUnitCharactersInsideWordsArePreserved() {
+@@ -1550,6 +1556,157 @@ final class CLISupportTests: XCTestCase {
+         XCTAssertTrue(restarted.hasCommercialLicense)
+     }
+ 
++    @MainActor
++    func testEnteringTheSameKeyAgainReusesThisMacsActivation() async throws {
++        let fixture = try ManagedLicenseFixture(key: nil)
++        defer { fixture.cleanup() }
++
++        let first = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
++        let second = await fixture.service.activateAnyKey("  TYPEWHISPER-ABCD-1234-WXYZ\n")
++
++        XCTAssertEqual(first, .commercial(tier: .enterprise, isLifetime: true))
++        XCTAssertEqual(second, first)
++        XCTAssertNil(fixture.service.activationError)
++        let paths = await fixture.server.paths
++        XCTAssertEqual(paths, ["activate", "validate", "validate"])
++        XCTAssertEqual(fixture.activeActivationID, "activation-1")
++        XCTAssertEqual(fixture.service.storedKeyHints().license, "TYPEWHISPER-••••-WXYZ")
++
++        // Once Polar confirms the stored activation is gone, the key takes a new slot.
++        await fixture.server.configure(missingActivation: true)
++        let third = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
++
++        XCTAssertEqual(third, first)
++        let pathsAfterRemoval = await fixture.server.paths
++        XCTAssertEqual(pathsAfterRemoval, ["activate", "validate", "validate", "validate", "activate", "validate"])
++        XCTAssertEqual(fixture.activeActivationID, "activation-2")
++        let deactivated = await fixture.server.deactivationAttempts
++        XCTAssertEqual(deactivated, [])
++    }
++
++    @MainActor
++    func testEraseKeepsLicenseRecordsThatPolarDidNotRelease() async throws {
++        let fixture = try ManagedLicenseFixture(key: nil)
++        defer { fixture.cleanup() }
++        let premium = PremiumAccountService(
++            defaults: fixture.defaults,
++            keychainService: "\(fixture.suite).premium",
++            isSignedInOverride: false,
++            automaticallyRefresh: false
++        )
++        _ = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
++
++        // A failed release keeps the record, and it is written back after the wipe.
++        await fixture.server.configureDeactivation(.offline)
++        let failed = await UserDataEraser.releaseRemoteActivations(
++            licenseService: fixture.service,
++            premiumAccountService: premium
++        )
++        XCTAssertEqual(failed.keptKeychainService, fixture.suite)
++        XCTAssertEqual(failed.failures.count, 1)
++        XCTAssertEqual(fixture.activeActivationID, "activation-1")
++
++        // A Keychain that cannot be read counts as unreleased, so the wipe keeps it.
++        let lockedKeychain = fixture.restartedService(keychainCopyMatching: { _, _ in errSecInteractionNotAllowed })
++        XCTAssertTrue(lockedKeychain.hasUnreleasedActivationRecords())
++
++        // A release still running when the wait ends is not confirmed either.
++        await fixture.server.configureDeactivation(.slow)
++        let running = Task { await fixture.service.deactivateLicense() }
++        try await Task.sleep(for: .milliseconds(100))
++        let timedOut = await UserDataEraser.releaseRemoteActivations(
++            licenseService: fixture.service,
++            premiumAccountService: premium,
++            licenseWaitTimeout: .milliseconds(100)
++        )
++        XCTAssertEqual(timedOut.keptKeychainService, fixture.suite)
++        await running.value
++
++        // A confirmed release leaves nothing to restore.
++        _ = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
++        await fixture.server.configureDeactivation(.success)
++        let released = await UserDataEraser.releaseRemoteActivations(
++            licenseService: fixture.service,
++            premiumAccountService: premium
++        )
++        XCTAssertNil(released.keptKeychainService)
++        XCTAssertEqual(released.failures, [])
++    }
++
++    @MainActor
++    func testEraseSuspensionStopsNewActivations() async throws {
++        let fixture = try ManagedLicenseFixture(key: nil)
++        defer { fixture.cleanup() }
++        fixture.service.suspendForErase()
++
++        let manual = await fi
+```
+
+---
+
+### Incident Patch 2: `e5660a75` (2026-12-01)
+**Commit Message**: (chore) Let --debug-premium grant Premium on its own in Debug builds (#2068)
+
+* (chore) Let --debug-premium grant Premium on its own in Debug builds
+
+Debug builds launched with --debug-premium report an active Premium entitlement for that run. Nothing is stored or sent to the server. The Remote Link pairing path keeps its screenshot account.
+
+* Keep refreshes and license links on the real entitlement
+
+The Debug grant now only decides feature access, including both sync gates. Refreshes and license links check the account's own entitlement, and debugGrantsPremium exists in Release builds as false.
+
+* Wait for the Recorder start in the startup-stop test
+
+On a busy runner the start reached the recorder after the test's 1-second wait, so the stop came first and the start waited at the gate until the test timed out. The test now waits up to 10 seconds and fails instead of hanging.
+
+* Release the start gate when the startup test gives up
+
+The gate now stays open once released, so a start that arrives after the test stopped waiting passes too, and the test cancels its start task before returning.
+
+* Check the start gate after the last wait as well
+
+**File**: `TypeWhisper/App/TypeWhisperApp.swift` (modified, +4/-3)
+```diff
+@@ -1257,9 +1257,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+     /// and opens the pairing sheet with its QR code, so it can be shown
+     /// without clicking. The secret stays in memory like a normal pairing.
+     private func openRemoteLinkPairingForDebugging() {
+-        // `--debug-premium` grants Premium in memory for this run, like the
+-        // screenshot fixtures, so a dev build without an account can pair.
+-        if ProcessInfo.processInfo.arguments.contains("--debug-premium") {
++        // `--debug-premium` grants Premium for this run (see
++        // `PremiumAccountService.debugGrantsPremium`); the screenshot fixture
++        // adds a signed-in account, so a dev build without one can pair.
++        if PremiumAccountService.debugGrantsPremium {
+             ServiceContainer.shared.premiumAccountService.prepareScreenshotFixture(hasPremiumAccess: true)
+         }
+         let remoteLink = ServiceContainer.shared.remoteLinkViewModel
+```
+
+**File**: `TypeWhisper/Services/Sync/CloudFolderSyncSettingsView.swift` (modified, +29/-8)
+```diff
+@@ -313,7 +313,24 @@ final class PremiumAccountService: ObservableObject {
+     private static let productionEntitlementPublicKeyBase64 =
+         "8ZwFh+yrpkZZ1VsZgjpZcOz2h3jKpGG93MTdRaCPqXFn/Loqh8u36hB9FLho+ozwuHbaNeoN1MxM2/AJKyBNvQ=="
+ 
+-    var hasPremiumEntitlement: Bool { entitlement?.isActive == true }
++    /// Whether Premium features are available: an active account entitlement,
++    /// or the Debug grant of `--debug-premium`.
++    var hasPremiumEntitlement: Bool { Self.debugGrantsPremium || hasActiveEntitlement }
++
++    /// The account's own entitlement, without the Debug grant, for refreshes
++    /// and license links.
++    private var hasActiveEntitlement: Bool { entitlement?.isActive == true }
++
++    /// Debug builds started with `--debug-premium` have Premium for that run,
++    /// without an account. Nothing is stored or sent to the server. Always
++    /// false in Release builds.
++    static let debugGrantsPremium: Bool = {
++        #if DEBUG
++        ProcessInfo.processInfo.arguments.contains("--debug-premium")
++        #else
++        false
++        #endif
++    }()
+ 
+     /// The verified entitlement exactly as the server signed it, for modules
+     /// that check it themselves. Nil without a signed-in account, also while
+@@ -496,7 +513,7 @@ final class PremiumAccountService: ObservableObject {
+     /// entitlement, otherwise once per `refreshInterval`.
+     func refreshIfNeeded() async {
+         guard isSignedIn else { return }
+-        if hasPremiumEntitlement, !isRefreshDue(at: now()) { return }
++        if hasActiveEntitlement, !isRefreshDue(at: now()) { return }
+         await refreshKeepingLastState()
+     }
+ 
+@@ -643,7 +660,7 @@ final class PremiumAccountService: ObservableObject {
+         await perform {
+             let entitlement = try await attachCommercialLicense(proof)
+             try acceptEntitlement(entitlement)
+-            guard hasPremiumEntitlement else {
++            guard hasActiveEntitlement else {
+                 throw PremiumAccountServiceError.commercialLicenseLinkFailed
+             }
+             defaults.set(Date(), forKey: Keys.lastRefresh)
+@@ -926,7 +943,7 @@ extension PremiumAccountService {
+             ])
+         )
+         try acceptEntitlement(response.entitlement)
+-        guard hasPremiumEntitlement else { throw AppStoreLicenseLink.Failure.notConnected }
++        guard hasActiveEntitlement else { throw AppStoreLicenseLink.Failure.notConnected }
+         defaults.set(Date(), forKey: Keys.lastRefresh)
+     }
+ }
+@@ -993,7 +1010,8 @@ final class CloudFolderSyncController: ObservableObject {
+         #if APPSTORE
+         // An App Store purchase also unlocks sync; the account connects the devices.
+         AppConstants.isPremiumSyncSmokeTest
+-            || (premiumAccountService.isSignedIn && AppStorePremiumService.shared?.hasPremiumAccess == true)
++            || (premiumAccountService.isSignedIn
++                && (AppStorePremiumService.shared?.hasPremiumAccess == true || PremiumAccountService.debugGrantsPremium))
+         #else
+         AppConstants.isPremiumSyncSmokeTest
+             || (premiumAccountService.isSignedIn && premiumAccountService.hasPremiumEntitlement)
+@@ -1072,11 +1090,14 @@ final class CloudFolderSyncController: ObservableObject {
+         #endif
+         // Entitlement refreshes republish unchanged values; only gaining access starts a sync.
+         #if APPSTORE
+-        let premiumAccess = AppStorePremiumService.shared?.$hasPremiumAccess.eraseToAnyPublisher()
+-            ?? Just(false).eraseToAnyPublisher()
++        let premiumAccess = (AppStorePremiumService.shared?.$hasPremiumAccess.eraseToAnyPublisher()
++            ?? Just(false).eraseToAnyPublisher())
++            .map { $0 || PremiumAccountService.debugGrantsPremium }
++            .eraseToAnyPublisher()
+         #else
++        // The same access `canUseSync` sees, the Debug grant included.
+         let premiumAccess = premiumAccountService.$entitlement
+-            .map { $0?.isActive == true }
++            .map { $0?.isActive == true || PremiumAccountService.debugGrantsPremium }
+             .eraseToAnyPublisher()
+         #endif
+         entitlementCancellable = premiumAccess
+```
+
+**File**: `TypeWhisperTests/AudioRecorderViewModelTests.swift` (modified, +15/-1)
+```diff
+@@ -32,11 +32,13 @@ private actor RecorderStopFinalizationGate {
+ private actor RecorderStartGate {
+     private var continuation: CheckedContinuation<URL, Never>?
+     private var started = false
++    private var isOpen = false
+     private var outputURL: URL?
+ 
+     func wait(outputURL: URL) async -> URL {
+         started = true
+         self.outputURL = outputURL
++        if isOpen { return outputURL }
+         return await withCheckedContinuation { continuation in
+             self.continuation = continuation
+         }
+@@ -46,7 +48,9 @@ private actor RecorderStartGate {
+         started
+     }
+ 
++    /// Lets a waiting start continue, and one that arrives later pass at once.
+     func resume() {
++        isOpen = true
+         guard let continuation, let outputURL else { return }
+         continuation.resume(returning: outputURL)
+         self.continuation = nil
+@@ -1956,8 +1960,18 @@ final class AudioRecorderViewModelTests: XCTestCase {
+         defer { observation.cancel() }
+ 
+         let startTask = Task { try await viewModel.apiStartRecording(micEnabled: true, systemAudioEnabled: true) }
+-        for _ in 0..<100 where !(await startGate.hasStarted()) {
++        // A busy machine can take a while to reach the recorder. A stop before
++        // that would leave the start waiting at the gate for good.
++        var startupDidSuspend = await startGate.hasStarted()
++        for _ in 0..<1000 where !startupDidSuspend {
+             try await Task.sleep(for: .milliseconds(10))
++            startupDidSuspend = await startGate.hasStarted()
++        }
++        XCTAssertTrue(startupDidSuspend, "The start reached the recorder")
++        guard startupDidSuspend else {
++            await startGate.resume()
++            startTask.cancel()
++            return
+         }
+         viewModel.stopRecording()
+         await startGate.resume()
+```
+
+---
+
+### Incident Patch 3: `5ec36df5` (2026-12-02)
+**Commit Message**: (bug) Skip Auto Enter when the paste provably missed the focused field (#2074)
+
+* (bug) Skip Auto Enter when the paste provably missed the focused field
+
+Closes #1860
+
+* Keep Auto Enter when the field doesn't expose its selection
+
+* Skip Auto Enter only when a landed paste would have changed the field
+
+**File**: `TypeWhisper/Services/TextInsertionService.swift` (modified, +21/-2)
+```diff
+@@ -682,6 +682,17 @@ final class TextInsertionService {
+             value != nil || selectedText != nil || selectedRange != nil
+         }
+ 
++        /// Whether a paste that landed must change an attribute this read exposes, so that an
++        /// unchanged field proves the paste missed. A paste moves the caret, replaces selected
++        /// text, and adds to the value when nothing is selected. A field that exposes only its
++        /// value, or only an empty selection, can look unchanged after a paste that landed: the
++        /// paste may have replaced selected text with the same text, or moved an unreadable caret.
++        var showsLandedPaste: Bool {
++            selectedRange != nil
++                || selectedText?.isEmpty == false
++                || (selectedText?.isEmpty == true && value != nil)
++        }
++
+         /// Whether this read still exposes every text attribute `earlier` exposed. Only then can
+         /// comparing the two show that the text stayed unchanged.
+         func keepsReadableText(of earlier: FocusedTextState) -> Bool {
+@@ -1879,8 +1890,16 @@ final class TextInsertionService {
+         }
+ 
+         if autoEnter {
+-            try? await Task.sleep(for: autoEnterDelay)
+-            simulateReturn()
++            // A native field that provably stayed unchanged still holds its earlier content, so
++            // Return would submit that instead of the dictation (#1860). Every other result keeps
++            // Return: the paste may still have landed there.
++            if verification == .unverified(.focusedTextUnchanged),
++               pasteVerificationState?.focusedTextState?.showsLandedPaste == true {
++                logger.info("insertText skipped Auto Enter: the paste missed the focused field")
++            } else {
++                try? await Task.sleep(for: autoEnterDelay)
++                simulateReturn()
++            }
+         }
+ 
+         lastInsertionTiming = InsertionTiming(
+```
+
+**File**: `TypeWhisperTests/TypeWhisperIntegrationTests.swift` (modified, +44/-0)
+```diff
+@@ -7263,6 +7263,50 @@ final class TypeWhisperIntegrationTests: XCTestCase {
+         }
+     }
+ 
++    @MainActor
++    func testAutoEnterSkipsReturnWhenThePasteMissedANativeField() async throws {
++        // A chat field that still holds an earlier draft must not be submitted (#1860). An
++        // unchanged field proves the miss only when a landed paste would have changed what it
++        // exposes: its selected range, a non-empty selection, or its value next to an empty one.
++        typealias FocusedState = (value: String?, selectedText: String?, selectedRange: NSRange?)
++        let cases: [(label: String, pasteLands: Bool, state: (String) -> FocusedState, returns: Int)] = [
++            ("missed, range readable", false, { ($0, "", NSRange(location: $0.count, length: 0)) }, 0),
++            ("landed, range readable", true, { ($0, "", NSRange(location: $0.count, length: 0)) }, 1),
++            ("missed, value and empty selection", false, { ($0, "", nil) }, 0),
++            ("unchanged, value only", false, { ($0, nil, nil) }, 1),
++            ("unchanged, empty selection only", false, { _ in (nil, "", nil) }, 1),
++        ]
++        for testCase in cases {
++            let service = TextInsertionService()
++            let field = AXUIElementCreateApplication(1)
++            let window = AXUIElementCreateApplication(2)
++            let pasteboard = NSPasteboard.withUniqueName()
++            var value = "Earlier draft"
++            service.accessibilityGrantedOverride = true
++            service.pasteboardProvider = { pasteboard }
++            service.captureActiveAppOverride = { ("Chat", "com.example.chat", nil) }
++            service.focusedTextElementOverride = { field }
++            service.accessibilityRoleOverride = { $0 == field ? "AXTextArea" : "AXWindow" }
++            service.accessibilityParentOverride = { $0 == field ? window : nil }
++            service.focusedTextStateOverride = { _ in testCase.state(value) }
++            service.pasteVerificationAttempts = 1
++            service.pasteVerificationPollingDelay = .milliseconds(1)
++            service.pasteSimulatorOverride = { if testCase.pasteLands { value += " Hello" } }
++            service.autoEnterDelay = .milliseconds(1)
++            var returnCount = 0
++            service.returnSimulatorOverride = { returnCount += 1 }
++
++            let result = try await service.insertText("Hello", autoEnter: true)
++
++            XCTAssertEqual(
++                result,
++                .pasted(verification: testCase.pasteLands ? .verified : .unverified(.focusedTextUnchanged)),
++                testCase.label
++            )
++            XCTAssertEqual(returnCount, testCase.returns, testCase.label)
++        }
++    }
++
+     @MainActor
+     func testUnchangedInputProxyDoesNotReportMissedTextField() async throws {
+         // kitty exposes its terminal as a text area whose value can be set but that takes no
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2051** (closed): (bug) Stop Cohere Transcribe from inventing a sentence when speech starts right away (@SeoFood)
-- **PR #2050** (2026-11-28): (feature) Show a guide beside System Settings while granting Accessibility (@SeoFood)
-- **PR #2049** (2026-11-27): (feature) Send ElevenLabs dictionary terms to Scribe v3 Live instead of a second batch upload (@SeoFood)
-- **PR #2048** (2026-11-27): (feature) Sync plugin API keys with TypeWhisper for iOS through iCloud Keychain (@SeoFood)
-- **PR #2047** (2026-11-27): (bug) Spell names from the screen at the start of a sentence too (@SeoFood)
-- **PR #2046** (2026-11-27): (feature) Show recording time in Statistics and the time from stop to transcript in History (@SeoFood)
+- **PR #2084** (2026-12-03): (chore) Bump the bundler-minor-patch group with 5 updates (@dependabot[bot])
+- **PR #2083** (2026-12-03): (chore) Bump the actions-minor-patch group with 3 updates (@dependabot[bot])
+- **PR #2082** (2026-12-03): (feature) Allow skipping AI post-processing for dictations of up to 50 words (@SeoFood)
+- **PR #2081** (2026-12-03): (bug) Include the sound choices in settings backups (@SeoFood)
+- **PR #2080** (2026-12-02): (bug) Fail instead of sending a macOS language when the engine doesn't offer the saved one (@SeoFood)
+- **PR #2079** (2026-12-03): (feature) Add a volume slider for sound cues (@SeoFood)
 
 ---
 
@@ -2637,34 +2739,32 @@ Co-authored-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.gith
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. (feature) Show a guide beside System Settings while granting Accessibility
+## X. (bug) Reuse this Mac's activation when the same license key is entered again
 
 **RULE**:
-When implementing operations in `AppStore/Sources/AppStoreInputAccess.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `TypeWhisper/Services/Cloud/KeychainService.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e35bfec`: (feature) Show a guide beside System Settings while granting Accessibility. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60bff1f7`: (bug) Reuse this Mac's activation when the same license key is entered again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `AppStore/Sources/AppStoreInputAccess.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisper/Services/Cloud/KeychainService.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// Asks for PostEvent access. macOS 27 does not prompt inside the app. It may
-    /// show its own alert and list the app with the switch off, or leave the app
-    /// out of the list, so System Settings opens with a guide that also offers
-    /// the icon to drag in. The guide cannot see the grant and offers a restart.
-        PermissionGuideController.shared.begin(kind: .accessibility, isGranted: nil)
-        PermissionGuideController.shared.begin(kind: .inputMonitoring, isGranted: nil)
+    /// `keepingServices` are full service names that stay untouched.
+    static func deleteAll(withServicePrefix prefix: String, keepingServices: Set<String> = []) throws {
+               serviceName.hasPrefix(fullServicePrefix),
+               !keepingServices.contains(serviceName) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    /// Asks for PostEvent access. macOS 27 neither prompts for it nor lists a
-    /// sandboxed app, so System Settings opens with a guide to drag the app in.
+    static func deleteAll(withServicePrefix prefix: String) throws {
+               serviceName.hasPrefix(fullServicePrefix) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e35bfec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60bff1f7` are properly handled with clean fallback behavior.

@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T09:41:35.616Z",
+  "updated_at": "2026-12-03T09:57:36.668Z",
   "stats": {
-    "total_discovered": 13537,
-    "approved_pending_harvest": 12855,
+    "total_discovered": 13543,
+    "approved_pending_harvest": 12859,
     "harvested_count": 0,
-    "rejected_count": 682,
+    "rejected_count": 684,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12882,
-      "OFFICIAL_DOCUMENTATION": 368,
+      "COMMUNITY_AND_EXPERT": 12887,
+      "OFFICIAL_DOCUMENTATION": 369,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 83,
@@ -293070,6 +293070,124 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-6728602877D7": {
+      "id": "SRC-6728602877D7",
+      "url": "https://github.com/Tencent/loopforge-cr1725-1203",
+      "title": "https://github.com/Tencent/loopforge-cr1725-1203",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:57:35.047Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-loopforge-cr1725-1203-learnings.md",
+        "fileName": "tencent-loopforge-cr1725-1203-learnings.md"
+      }
+    },
+    "SRC-E41B9FD38508": {
+      "id": "SRC-E41B9FD38508",
+      "url": "https://github.com/user-attachments/assets/39f99528-cece-49b0-a47a-262e7252c350",
+      "title": "https://github.com/user-attachments/assets/39f99528-cece-49b0-a47a-262e7252c350",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:57:35.165Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-loopforge-cr1725-1203-learnings.md",
+        "fileName": "tencent-loopforge-cr1725-1203-learnings.md"
+      }
+    },
+    "SRC-A74ABAF47EDB": {
+      "id": "SRC-A74ABAF47EDB",
+      "url": "http://platform:8080/",
+      "title": "http://platform:8080/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T09:57:35.318Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-loopforge-cr1725-1203-learnings.md",
+        "fileName": "tencent-loopforge-cr1725-1203-learnings.md"
+      }
+    },
+    "SRC-A9138CB9CCAB": {
+      "id": "SRC-A9138CB9CCAB",
+      "url": "https://github.com/Budibase/budibase",
+      "title": "https://github.com/Budibase/budibase",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:57:36.446Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/budibase-budibase-learnings.md",
+        "fileName": "budibase-budibase-learnings.md"
+      }
+    },
+    "SRC-C6021CB10029": {
+      "id": "SRC-C6021CB10029",
+      "url": "http://s3.example.com/$%7Binputs?.Bucket=",
+      "title": "http://s3.example.com/$%7Binputs?.Bucket=",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T09:57:36.567Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/budibase-budibase-learnings.md",
+        "fileName": "budibase-budibase-learnings.md"
+      }
+    },
+    "SRC-840DFE1E80CE": {
+      "id": "SRC-840DFE1E80CE",
+      "url": "https://docs.budibase.com/docs/user-management",
+      "title": "https://docs.budibase.com/docs/user-management",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:57:36.668Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/budibase-budibase-learnings.md",
+        "fileName": "budibase-budibase-learnings.md"
       }
     }
   }

@@ -10103,10 +10103,10 @@
     "repository": "TypeWhisper/typewhisper-mac",
     "platform": "github",
     "sourceUrl": "https://github.com/TypeWhisper/typewhisper-mac",
-    "sourceVersion": "8e35bfec",
+    "sourceVersion": "2bd06da4",
     "license": "GPL-3.0",
-    "contentHash": "5a9042499d2a97266f8c83054550f0757ce3fe4e8ade16d265188669450ef502",
-    "lastHarvestedAt": "2026-11-28T15:19:24.251Z",
+    "contentHash": "88c9531370c62c33330998b67b293c8062a0e056d67368cd380c7280f75e8e41",
+    "lastHarvestedAt": "2026-12-03T09:52:38.292Z",
     "learningId": "learn-github-typewhisper-typewhisper-mac"
   },
   "vitest-dev-vitest": {
@@ -13988,5 +13988,25 @@
     "contentHash": "f4fcb65a82a3f42b21e6dcab3e8373c2920610e83588344f4f4ded3f27980e9b",
     "lastHarvestedAt": "2026-12-03T01:37:54.568Z",
     "learningId": "learn-github-ryze-ai-adgent-open-seo-mcp-claude-skills"
+  },
+  "budibase-budibase": {
+    "repository": "Budibase/budibase",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Budibase/budibase",
+    "sourceVersion": "e99cb8f2",
+    "license": "NOASSERTION",
+    "contentHash": "30458dc9cede134ed7d82dfc90fffe55ea6ffc84acbea095495a90202e554607",
+    "lastHarvestedAt": "2026-12-03T09:52:39.526Z",
+    "learningId": "learn-github-budibase-budibase"
+  },
+  "tencent-loopforge-cr1725-1203": {
+    "repository": "Tencent/loopforge-cr1725-1203",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Tencent/loopforge-cr1725-1203",
+    "sourceVersion": "9c1a63ad",
+    "license": "NOASSERTION",
+    "contentHash": "b2689679a1ca38d75cc97ee77cb621777061cedba6f3d2e077e7744def7ba81a",
+    "lastHarvestedAt": "2026-12-03T09:57:31.248Z",
+    "learningId": "learn-github-tencent-loopforge-cr1725-1203"
   }
 }

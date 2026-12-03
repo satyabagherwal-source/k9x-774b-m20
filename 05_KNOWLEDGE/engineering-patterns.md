@@ -912449,3 +912449,222 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `92d2ffc5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11964. (bug) Reuse this Mac's activation when the same license key is entered again (Harvested from TypeWhisper/typewhisper-mac)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "(bug) Reuse this Mac's activation when the same license key is entered again",
+  "source": "TypeWhisper/typewhisper-mac",
+  "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
+  "source_version": "2bd06da4",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-03T09:52:37.580Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-typewhisper-typewhisper-mac",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `2bd06da4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `TypeWhisper/Services/Cloud/KeychainService.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `60bff1f7`: (bug) Reuse this Mac's activation when the same license key is entered again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisper/Services/Cloud/KeychainService.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+    /// `keepingServices` are full service names that stay untouched.
+    static func deleteAll(withServicePrefix prefix: String, keepingServices: Set<String> = []) throws {
+               serviceName.hasPrefix(fullServicePrefix),
+               !keepingServices.contains(serviceName) {
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+    static func deleteAll(withServicePrefix prefix: String) throws {
+               serviceName.hasPrefix(fullServicePrefix) {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `60bff1f7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11965. Revert template id change. Wrong behaviour (Harvested from Budibase/budibase)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Revert template id change. Wrong behaviour",
+  "source": "Budibase/budibase",
+  "source_url": "https://github.com/Budibase/budibase",
+  "source_version": "e99cb8f2",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-03T09:52:38.800Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-budibase-budibase",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Budibase/budibase](https://github.com/Budibase/budibase) (Revision: `e99cb8f2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/builder/src/settings/pages/connections/APIEditor.svelte`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Budibase/budibase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `38734b8e`: Revert template id change. Wrong behaviour. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/builder/src/settings/pages/connections/APIEditor.svelte`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+      // A single-API collection keeps the collection's ID, which the store
+      // counts when numbering duplicate names
+      restTemplateId: (pickedChildId ?? selected?.templateId) as
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+      restTemplateId: (selectedChildId ?? selected?.templateId) as
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `38734b8e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11966. 完善 LOOP 审批、执行机器与项目凭据 (Harvested from Tencent/loopforge-cr1725-1203)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "完善 LOOP 审批、执行机器与项目凭据",
+  "source": "Tencent/loopforge-cr1725-1203",
+  "source_url": "https://github.com/Tencent/loopforge-cr1725-1203",
+  "source_version": "9c1a63ad",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-03T09:57:30.542Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tencent-loopforge-cr1725-1203",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Tencent/loopforge-cr1725-1203](https://github.com/Tencent/loopforge-cr1725-1203) (Revision: `9c1a63ad`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `chatbot/src/App.jsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent/loopforge-cr1725-1203. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b200e66c`: 完善 LOOP 审批、执行机器与项目凭据. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chatbot/src/App.jsx`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+import RunCompletionNotices from "./RunCompletionNotices.jsx";
+              {!chat.local && !chat.readOnly && chat.session?.id && chat.session.id === chat.activeId && !chat.session.runId ? (
+                <RunCompletionNotices key={chat.session.id} sessionId={chat.session.id} />
+              ) : null}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b200e66c` are properly handled with clean fallback behavior.

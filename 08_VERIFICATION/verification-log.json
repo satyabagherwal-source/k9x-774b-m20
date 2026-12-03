@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-CUXG",
-    "timestamp": "2026-12-01T19:29:56.884Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "b46b29118a08c8743df9e6b5aec187bfa8f7bf88aa316f339a25044468fa685f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-PDUO",
-    "timestamp": "2026-12-01T19:39:41.280Z",
-    "repository": "amazon/chronos-2",
-    "learningId": "learn-huggingface-amazon-chronos-2",
-    "contentHash": "46706652712e205f4bc4533d1abb3e0aff35fc678718ca655d54a0073ce38e44",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-PNUN",
-    "timestamp": "2026-12-01T19:39:54.239Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "a4ced8b1f63826f6fd4b4a2e6a3cd6600d88acebe6ab9339fa61bba4c387569b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-4I19",
     "timestamp": "2026-12-01T19:51:26.541Z",
     "repository": "Comfy-Org/MiniMax-H3",
@@ -7490,6 +7445,51 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "23aa7941e59be2a69bf4fc0268e9af0eb8226a0d07cfeeb9ad2c6ac49f2926c5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-M4Y7",
+    "timestamp": "2026-12-03T09:52:38.287Z",
+    "repository": "TypeWhisper/typewhisper-mac",
+    "learningId": "learn-github-typewhisper-typewhisper-mac",
+    "contentHash": "88c9531370c62c33330998b67b293c8062a0e056d67368cd380c7280f75e8e41",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-M5WH",
+    "timestamp": "2026-12-03T09:52:39.521Z",
+    "repository": "Budibase/budibase",
+    "learningId": "learn-github-budibase-budibase",
+    "contentHash": "30458dc9cede134ed7d82dfc90fffe55ea6ffc84acbea095495a90202e554607",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-SEZU",
+    "timestamp": "2026-12-03T09:57:31.242Z",
+    "repository": "Tencent/loopforge-cr1725-1203",
+    "learningId": "learn-github-tencent-loopforge-cr1725-1203",
+    "contentHash": "b2689679a1ca38d75cc97ee77cb621777061cedba6f3d2e077e7744def7ba81a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

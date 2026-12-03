@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T09:40:55.704Z",
-  "total_cycles_completed": 14803,
-  "total_learnings_persisted": 14803,
-  "total_rules_promoted": 12968,
+  "last_updated": "2026-12-03T09:57:31.254Z",
+  "total_cycles_completed": 14806,
+  "total_learnings_persisted": 14806,
+  "total_rules_promoted": 12971,
   "history": [
-    {
-      "timestamp": "2026-12-02T16:35:34.161Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T16:45:08.313Z",
-      "repository": "FalkorDB/FalkorDB",
-      "learningId": "learn-github-falkordb-falkordb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T17:04:30.838Z",
-      "repository": "metalbear-co/mirrord",
-      "learningId": "learn-github-metalbear-co-mirrord",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T17:04:43.724Z",
       "repository": "MaterializeInc/materialize",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T09:40:55.704Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T09:52:38.298Z",
+      "repository": "TypeWhisper/typewhisper-mac",
+      "learningId": "learn-github-typewhisper-typewhisper-mac",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T09:52:39.532Z",
+      "repository": "Budibase/budibase",
+      "learningId": "learn-github-budibase-budibase",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T09:57:31.254Z",
+      "repository": "Tencent/loopforge-cr1725-1203",
+      "learningId": "learn-github-tencent-loopforge-cr1725-1203",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

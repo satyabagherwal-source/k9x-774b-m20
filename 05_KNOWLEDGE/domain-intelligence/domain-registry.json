@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T09:41:36.299Z",
-  "total_records": 3218,
+  "last_updated": "2026-12-03T09:57:38.266Z",
+  "total_records": 3222,
   "domains": {
     "A": {
       "total": 31,
@@ -1952,7 +1952,7 @@
       ]
     },
     "H": {
-      "total": 784,
+      "total": 786,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2737,11 +2737,13 @@
         "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants",
         "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari",
-        "domain_intelligence-technical-construction-intelligence-dosco-graphjin-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-dosco-graphjin-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-budibase-budibase-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-budibase-budibase-learnings-core-invariants"
       ]
     },
     "I": {
-      "total": 190,
+      "total": 192,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2932,7 +2934,9 @@
         "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants",
         "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants",
-        "domain_intelligence-content-information-intelligence-lancedb-lancedb-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-lancedb-lancedb-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-core-invariants",
+        "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-learnings-core-in"
       ]
     },
     "J": {
@@ -26466,8 +26470,8 @@
       "title": "Architecture Intelligence: TypeWhisper/typewhisper-mac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-architecture-intelligence-typewhisper-typewhisper-ma.md",
       "repository": "TypeWhisper/typewhisper-mac",
-      "content_hash": "753ee1b7f60de5afa3e8d649c3f137772f8c3e2f8a4a3103b49db9ebe96bcf36",
-      "created_at": "2026-11-28T15:19:24.910Z"
+      "content_hash": "779aadc235fb27f78225c6ae360ef6a8329174afe1bcf608075db4048d5f75c7",
+      "created_at": "2026-12-03T09:52:38.855Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-viggle-remake-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-viggle-remake-learnings-core-invariant",
@@ -26484,8 +26488,8 @@
       "title": "Architecture Intelligence: typewhisper-typewhisper-mac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-learnings-architecture-intelligence-typewhisper-type.md",
       "repository": "typewhisper-typewhisper-mac-learnings",
-      "content_hash": "a50839d32e6730500e044c3a32503dc9fea77ce035bbe6aa1f161861af7ae346",
-      "created_at": "2026-11-28T15:19:40.797Z"
+      "content_hash": "72a7be33d54529e901a83ba4841cef48afc38abfa5225fd80bf1244a85a2d1f8",
+      "created_at": "2026-12-03T09:57:38.266Z"
     },
     "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-core-invariants",
@@ -55396,6 +55400,42 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-03T09:41:35.446Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-budibase-budibase-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-budibase-budibase-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Budibase/budibase Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-budibase-budibase-technical-construction-intelligence-budibase-budibase-core-inv.md",
+      "repository": "Budibase/budibase",
+      "content_hash": "03d6af8e274005c0042692b84c3f435addf8f0e0959b15521797d18b90e34cbc",
+      "created_at": "2026-12-03T09:52:40.054Z"
+    },
+    "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: Tencent/loopforge-cr1725-1203 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tencent-loopforge-cr1725-1203-content-information-intelligence-tencent-loopforge.md",
+      "repository": "Tencent/loopforge-cr1725-1203",
+      "content_hash": "e6e93e0a4b6b01b07d9a0ff1e6ef495036b6ccedc97f13172d206b9395ce943f",
+      "created_at": "2026-12-03T09:57:31.810Z"
+    },
+    "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-learnings-core-in": {
+      "record_id": "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-learnings-core-in",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: tencent-loopforge-cr1725-1203-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tencent-loopforge-cr1725-1203-learnings-content-information-intelligence-tencent.md",
+      "repository": "tencent-loopforge-cr1725-1203-learnings",
+      "content_hash": "9e7da266440ca8ab2fafc3dc52d7826c9e7f6625dd5f51321380b6e15f78dd84",
+      "created_at": "2026-12-03T09:57:35.924Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-budibase-budibase-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-budibase-budibase-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: budibase-budibase-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-budibase-budibase-learnings-technical-construction-intelligence-budibase-budibas.md",
+      "repository": "budibase-budibase-learnings",
+      "content_hash": "be66c88fef00be44b981d40c4f76235a1938133bcd1be62fd53afb66562318c2",
+      "created_at": "2026-12-03T09:57:37.222Z"
     }
   }
 }

@@ -15653,3 +15653,6 @@ Every entry in this ledger must capture:
 | `learn-github-preactjs-preact` | `https://github.com/preactjs/preact` | `05d9e9bf` | Multi-dimensional audit evidence | 2026-12-03T09:40:46.558Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `03b75867` | Multi-dimensional audit evidence | 2026-12-03T09:40:55.698Z |
 | `learn-dom-k-a297e217` | `project://cilium-cilium` | `03b75867` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md` | 2026-12-03T09:41:35.495Z |
+| `learn-github-typewhisper-typewhisper-mac` | `https://github.com/TypeWhisper/typewhisper-mac` | `2bd06da4` | Multi-dimensional audit evidence | 2026-12-03T09:52:38.292Z |
+| `learn-github-budibase-budibase` | `https://github.com/Budibase/budibase` | `e99cb8f2` | Multi-dimensional audit evidence | 2026-12-03T09:52:39.526Z |
+| `learn-github-tencent-loopforge-cr1725-1203` | `https://github.com/Tencent/loopforge-cr1725-1203` | `9c1a63ad` | Multi-dimensional audit evidence | 2026-12-03T09:57:31.248Z |

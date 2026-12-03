@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T09:41:36.586Z",
-  "total_verified_learnings": 9197,
+  "last_updated": "2026-12-03T09:57:38.728Z",
+  "total_verified_learnings": 9198,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29603,
+  "total_items": 29617,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -274144,8 +274144,8 @@
       "slug": "typewhisper-typewhisper-mac",
       "platform": "github",
       "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
-      "source_version": "8e35bfec",
-      "content_hash": "5a9042499d2a97266f8c83054550f0757ce3fe4e8ade16d265188669450ef502",
+      "source_version": "2bd06da4",
+      "content_hash": "88c9531370c62c33330998b67b293c8062a0e056d67368cd380c7280f75e8e41",
       "dossier_path": "07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
       "promoted_rules": [
@@ -274173,6 +274173,11 @@
           "number": 11116,
           "title": "(feature) Show a guide beside System Settings while granting Accessibility",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11964,
+          "title": "(bug) Reuse this Mac's activation when the same license key is entered again",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274180,7 +274185,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T15:19:23.897Z",
+      "verified_at": "2026-12-03T09:52:37.978Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274222,10 +274227,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-architecture-intelligence-typewhisper-typewhisper-ma.md",
       "title": "Architecture Intelligence: TypeWhisper/typewhisper-mac Core Invariants",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "8e35bfec",
-      "content_hash": "753ee1b7f60de5afa3e8d649c3f137772f8c3e2f8a4a3103b49db9ebe96bcf36",
+      "source_version": "2bd06da4",
+      "content_hash": "779aadc235fb27f78225c6ae360ef6a8329174afe1bcf608075db4048d5f75c7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T15:19:24.910Z"
+      "persisted_at": "2026-12-03T09:52:38.855Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac",
@@ -274234,10 +274239,10 @@
       "relative_path": "12_DECISIONS/ADR-typewhisper-typewhisper-mac-adr-subsystem-boundary-modular-decoupling-in-typewhi.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in TypeWhisper/typewhisper-mac",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "8e35bfec",
-      "content_hash": "e27b40f71fc5b519941cf3d91af960258808b6996bcb4978298a36d62ef5ef4e",
+      "source_version": "2bd06da4",
+      "content_hash": "9e273cf4ecc8e059a8b29015da53d65cae951a42814f34b2a3eb411a67d427ec",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T15:19:25.224Z"
+      "persisted_at": "2026-12-03T09:52:39.090Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac",
@@ -274246,10 +274251,10 @@
       "relative_path": "08_VERIFICATION/typewhisper-typewhisper-mac-verification-protocol-empirical-defect-shield-for-ty.md",
       "title": "Verification Protocol: Empirical Defect Shield for TypeWhisper/typewhisper-mac",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "8e35bfec",
-      "content_hash": "a626582651567e4c1c646becb9e0a75148a5d3cada4748540e0e4aef13ea1c9a",
+      "source_version": "2bd06da4",
+      "content_hash": "fe9a2ee2bbdcd8072ee5004da489b0453b2ab44f4d5f4908e952a506e63731f8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T15:19:25.498Z"
+      "persisted_at": "2026-12-03T09:52:39.312Z"
     },
     "candidate_directive-infra-fail-stalled-node-blob-cache-downloads-within-seconds": {
       "item_id": "candidate_directive-infra-fail-stalled-node-blob-cache-downloads-within-seconds",
@@ -274283,9 +274288,9 @@
       "title": "Architecture Intelligence: typewhisper-typewhisper-mac-learnings Core Invariants",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "a50839d32e6730500e044c3a32503dc9fea77ce035bbe6aa1f161861af7ae346",
+      "content_hash": "72a7be33d54529e901a83ba4841cef48afc38abfa5225fd80bf1244a85a2d1f8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T15:19:40.797Z"
+      "persisted_at": "2026-12-03T09:57:38.266Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac-learnin",
@@ -274295,9 +274300,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in typewhisper-typewhisper-mac-learnings",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "1574139117de023d0b61b279e36f6248e80235aa745d91de5129545a281a10d6",
+      "content_hash": "ac40af635c0dc461538e480426b06db88f79f57696e3dba640459e899f3ed997",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T15:19:41.094Z"
+      "persisted_at": "2026-12-03T09:57:38.520Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac-le",
@@ -274307,9 +274312,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typewhisper-typewhisper-mac-learnings",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a1b14de578a87c0e9c5020cb170b7ea9f0627c377751220954fb75ef67a7a98",
+      "content_hash": "900facd6bab7315ade9186baddd1a64d52b02083c8e5e5f3935277747fe35ede",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T15:19:41.393Z"
+      "persisted_at": "2026-12-03T09:57:38.728Z"
     },
     "rule-8839": {
       "learning_id": "rule-8839",
@@ -409458,6 +409463,199 @@
       "content_hash": "6d742d60640c03c429397ecf05791e61150460d5fd736900ff616f7737321c94",
       "domain_letter": "K",
       "persisted_at": "2026-12-03T09:41:36.009Z"
+    },
+    "rule-11964": {
+      "learning_id": "rule-11964",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11964,
+      "title": "(bug) Reuse this Mac's activation when the same license key is entered again",
+      "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
+      "source_version": "2bd06da4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T09:52:37.978Z"
+    },
+    "candidate_directive-bug-reuse-this-mac-s-activation-when-the-same-license-key-is-entered-again": {
+      "item_id": "candidate_directive-bug-reuse-this-mac-s-activation-when-the-same-license-key-is-entered-again",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SK86-bug-reuse-this-mac-s-activation-when-the-same-license-key-is-entered-again.md",
+      "title": "(bug) Reuse this Mac's activation when the same license key is entered again",
+      "repository": "typewhisper-typewhisper-mac-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69b3500fb1d18f0bb896436d14379c4ed97284501f2ffd7d080643a69052239e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T09:57:38.026Z"
+    },
+    "candidate_directive-revert-template-id-change-wrong-behaviour": {
+      "item_id": "candidate_directive-revert-template-id-change-wrong-behaviour",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SJFA-revert-template-id-change-wrong-behaviour.md",
+      "title": "Revert template id change. Wrong behaviour",
+      "repository": "budibase-budibase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd3c730e24458253819d966d88c69a0e1b0e6e133e714b68e66235c0d47d1d73",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T09:57:36.982Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-budibase-budibase-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-budibase-budibase-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-budibase-budibase-technical-construction-intelligence-budibase-budibase-core-inv.md",
+      "title": "Technical Construction Intelligence: Budibase/budibase Core Invariants",
+      "repository": "Budibase/budibase",
+      "source_version": "e99cb8f2",
+      "content_hash": "03d6af8e274005c0042692b84c3f435addf8f0e0959b15521797d18b90e34cbc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T09:52:40.054Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-budibase-budibase": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-budibase-budibase",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/budibase-budibase-verification-protocol-empirical-defect-shield-for-budibase-bud.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Budibase/budibase",
+      "repository": "Budibase/budibase",
+      "source_version": "e99cb8f2",
+      "content_hash": "58037855797b40d2acb180a29ccc116c851dfd2a9984d06c3de9f631c57604de",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T09:52:40.290Z"
+    },
+    "learn-github-tencent-loopforge-cr1725-1203": {
+      "learning_id": "learn-github-tencent-loopforge-cr1725-1203",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Tencent/loopforge-cr1725-1203",
+      "repository": "Tencent/loopforge-cr1725-1203",
+      "slug": "tencent-loopforge-cr1725-1203",
+      "platform": "github",
+      "source_url": "https://github.com/Tencent/loopforge-cr1725-1203",
+      "source_version": "9c1a63ad",
+      "content_hash": "b2689679a1ca38d75cc97ee77cb621777061cedba6f3d2e077e7744def7ba81a",
+      "dossier_path": "07_PROJECT_LEARNING/tencent-loopforge-cr1725-1203-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tencent-loopforge-cr1725-1203-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11966,
+          "title": "完善 LOOP 审批、执行机器与项目凭据",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-03T09:57:30.942Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11966": {
+      "learning_id": "rule-11966",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11966,
+      "title": "完善 LOOP 审批、执行机器与项目凭据",
+      "source_url": "https://github.com/Tencent/loopforge-cr1725-1203",
+      "source_version": "9c1a63ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T09:57:30.942Z"
+    },
+    "candidate_directive-loop": {
+      "item_id": "candidate_directive-loop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SIEP-loop.md",
+      "title": "完善 LOOP 审批、执行机器与项目凭据",
+      "repository": "tencent-loopforge-cr1725-1203-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d11cc5b02fab30856cad6b1bc6b8bf4540e9524e0057a0564a79859aa15644de",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T09:57:35.669Z"
+    },
+    "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tencent-loopforge-cr1725-1203-content-information-intelligence-tencent-loopforge.md",
+      "title": "Content & Information Intelligence: Tencent/loopforge-cr1725-1203 Core Invariants",
+      "repository": "Tencent/loopforge-cr1725-1203",
+      "source_version": "9c1a63ad",
+      "content_hash": "e6e93e0a4b6b01b07d9a0ff1e6ef495036b6ccedc97f13172d206b9395ce943f",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T09:57:31.810Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-tencent-loopforge-cr1725-1203": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tencent-loopforge-cr1725-1203",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/tencent-loopforge-cr1725-1203-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Tencent/loopforge-cr1725-1203",
+      "repository": "Tencent/loopforge-cr1725-1203",
+      "source_version": "9c1a63ad",
+      "content_hash": "7fd5c762175d8902bba4a3cce4806bf5b78c3adbf053814dfc756b77649b0759",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T09:57:32.047Z"
+    },
+    "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-learnings-core-in": {
+      "item_id": "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-learnings-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tencent-loopforge-cr1725-1203-learnings-content-information-intelligence-tencent.md",
+      "title": "Content & Information Intelligence: tencent-loopforge-cr1725-1203-learnings Core Invariants",
+      "repository": "tencent-loopforge-cr1725-1203-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9e7da266440ca8ab2fafc3dc52d7826c9e7f6625dd5f51321380b6e15f78dd84",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T09:57:35.924Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-tencent-loopforge-cr1725-1203-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tencent-loopforge-cr1725-1203-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/tencent-loopforge-cr1725-1203-learnings-verification-protocol-empirical-defect-s.md",
+      "title": "Verification Protocol: Empirical Defect Shield for tencent-loopforge-cr1725-1203-learnings",
+      "repository": "tencent-loopforge-cr1725-1203-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7f1a99e900f5c3a6793658810fa4dece020c42097738a69a96af758f2e76d5ea",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T09:57:36.156Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-budibase-budibase-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-budibase-budibase-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-budibase-budibase-learnings-technical-construction-intelligence-budibase-budibas.md",
+      "title": "Technical Construction Intelligence: budibase-budibase-learnings Core Invariants",
+      "repository": "budibase-budibase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "be66c88fef00be44b981d40c4f76235a1938133bcd1be62fd53afb66562318c2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T09:57:37.222Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-budibase-budibase-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-budibase-budibase-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/budibase-budibase-learnings-verification-protocol-empirical-defect-shield-for-bu.md",
+      "title": "Verification Protocol: Empirical Defect Shield for budibase-budibase-learnings",
+      "repository": "budibase-budibase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "93a42c8d956bc67065c4825f81012ad882abf289755fa54c4c3ff5efbe1b3619",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T09:57:37.471Z"
     }
   },
   "ai-builder-brain": {

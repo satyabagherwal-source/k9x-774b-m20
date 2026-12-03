@@ -5620,3 +5620,9 @@ https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills
 # --- Automatically Discovered by AI Scout Engine [2026-12-03T01:37:50.013Z] ---
 # [AI-AGENTS] Ryze-AI-Adgent/open-seo-mcp-claude-skills (5678 score) - Claude skills for SEO audits, keyword research, rank tracking, and AI referral a
 https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-03T09:52:21.986Z] ---
+# [AI-AGENTS] Tencent/loopforge-cr1725-1203 (4727 score [VERIFIED ORG]) - Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex an
+https://github.com/Tencent/loopforge-cr1725-1203
+# [AI-AGENTS] Budibase/budibase (15353 score) - AI agents, automations and apps that run your operations. Model agnostic.
+https://github.com/Budibase/budibase

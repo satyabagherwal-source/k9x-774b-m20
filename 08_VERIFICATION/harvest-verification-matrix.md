@@ -15620,3 +15620,6 @@
 | `CYCLE-20261203-6VRT` | `2026-12-03T09:40:46.553Z` | `preactjs/preact` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11962` | Yes (`f1a1456f...`) |
 | `CYCLE-20261203-72TQ` | `2026-12-03T09:40:55.694Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11963` | Yes (`23aa7941...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T09:41:35.495Z` | `cilium-cilium` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-A297E217` [Domain K] | Yes (`c287237d...`) |
+| `CYCLE-20261203-M4Y7` | `2026-12-03T09:52:38.287Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11964` | Yes (`88c95313...`) |
+| `CYCLE-20261203-M5WH` | `2026-12-03T09:52:39.521Z` | `Budibase/budibase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11965` | Yes (`30458dc9...`) |
+| `CYCLE-20261203-SEZU` | `2026-12-03T09:57:31.242Z` | `Tencent/loopforge-cr1725-1203` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11966` | Yes (`b2689679...`) |

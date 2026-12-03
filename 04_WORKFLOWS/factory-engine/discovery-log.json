@@ -22996,5 +22996,35 @@
     "qualityScore": 5678,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-03T01:34:06.223Z"
+  },
+  {
+    "name": "loopforge-cr1725-1203",
+    "fullName": "Tencent/loopforge-cr1725-1203",
+    "url": "https://github.com/Tencent/loopforge-cr1725-1203",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.",
+    "stars": 6223,
+    "forks": 884,
+    "openIssues": 612,
+    "language": "Go",
+    "qualityScore": 4727,
+    "verifiedOrg": true,
+    "discoveredAt": "2026-12-03T09:48:33.538Z"
+  },
+  {
+    "name": "budibase",
+    "fullName": "Budibase/budibase",
+    "url": "https://github.com/Budibase/budibase",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "AI agents, automations and apps that run your operations. Model agnostic.",
+    "stars": 28464,
+    "forks": 2238,
+    "openIssues": 304,
+    "language": "TypeScript",
+    "qualityScore": 15353,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-03T09:48:58.864Z"
   }
 ]
