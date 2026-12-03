@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md`  
 > **Source**: github ([https://github.com/Louis-CFM/coucou](https://github.com/Louis-CFM/coucou))  
-> **Source Version**: `202082ee`  
+> **Source Version**: `f4414181`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T03:13:03.367Z  
+> **Timestamp**: 2026-12-03T02:51:23.651Z  
 > **Learning ID**: `learn-github-louis-cfm-coucou`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,17 +17,17 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Louis-CFM/coucou](https://github.com/Louis-CFM/coucou))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T03:13:03.360Z  
+> **Harvest Timestamp**: 2026-12-03T02:51:23.645Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `Louis-CFM/coucou`
-- **Description**: A tiny friend in your Mac's notch and on your iPhone that keeps an eye on your AI coding agents: Claude Code, Codex, Cursor, Gemini CLI, Antigravity and more. Approve from the notch or your Lock Screen.
+- **Description**: A tiny friend in your Mac's notch and on your iPhone that keeps an eye on your AI coding agents: Claude Code, Codex, Cursor, Gemini CLI, Antigravity and more. Approve from the notch or your Lock Screen. Remembers your Claude sessions, and Mochis, small agents, work on your repos.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7461 stars
+- **Stars / Engagement**: 7560 stars
 
 ---
 
@@ -134,6 +134,21 @@ final class AppState: ObservableObject {
             if changed { tasks = repainted }
         }
     }
+    /// An outfit of the user's own for each pill's Mochi (pill id → outfit) — persisted.
+    /// Empty means bare, as before.
+    @Published var pillOutfits: [String: Outfit] = [:] {
+        didSet { PillOutfits.stored = pillOutfits }
+    }
+    /// Dresses a pill's Mochi; .none takes the outfit off.
+    func setPillOutfit(_ id: String, _ outfit: Outfit) {
+        var next = pillOutfits
+        if outfit == .none || outfit == .auto { next.removeValue(forKey: id) } else { next[id] = outfit }
+        pillOutfits = next
+    }
+    /// What a pill's Mochi wears (a session's own pill wears its client's).
+    func pillOutfit(for id: String) -> Outfit {
+        pillOutfits[PillCatalog.basePillId(id)] ?? .none
+    }
     /// Picks a colour for a pill's Mochi; nil, or the pill's own catalog colour, goes back to the default.
     func setPillColor(_ id: String, _ hex: String?) {
         guard let def = PillCatalog.definition(for: id) else { return }
@@ -234,20 +249,7 @@ final class AppState: ObservableObject {
         if provider.isLocal {
             let baseURL = provider == .ollama ? ollamaServerURL : lmstudioServerURL
             let normalised = LocalChat.normaliseURL(baseURL)
-            guard !normalised.isEmpty else {
-                providerModelFetchError[provider] = provider == .ollama
-                    ? "Connect Ollama in Settings → Chat first."
-                    : "Connect LM Studio in Settings → Chat first."
-                return
-            }
-            loadingProviderModels.insert(provider)
-            providerModelFetchError.removeValue(forKey: provider)
-            Task {
-                let result = await LocalChat.fetchModelsResult(baseURL: normalised)
-                loadingProviderModels.remove(provider)
-                switch result {
-                case .success(let models) where models.isEmpty:
-                    providerModelFetchError[provider] = provider == .ollam
+            gua
 ```
 
 ### Core Architecture Module: `NotchBuddy/Sources/App/ApprovalQueue.swift`
@@ -1793,343 +1795,1112 @@ final class SoundEngine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cac6aae2` (2026-11-24)
-**Commit Message**: Release prep: Mac 0.6.2 (build 28)
+### Incident Patch 1: `3a7eaba6` (2026-12-01)
+**Commit Message**: Coucou Cloud: every ready-made Mochi but the Memory Gardener (#1248)
 
-- project.yml and Info.plist: 0.6.2, build 28.
-- CHANGELOG: 0.6.2 dated November 24, 2026: Mochi's room.
-- README: 0.6.2 row in the Versions table; Mochi's room in Features, in
-  the Coucou window section and in How it works.
-- What's new 0.6.2 in the 16 languages: Mochi's room, your tools on the
-  wall, approve at the door. scripts/test-whats-new.py passes.
+The Cloud ran only PR Reviewer. It now runs what each Mochi needs:
+- GitHub events: new PR (PR Reviewer), new issue (Issue Triage), an issue
+  labelled for an unscheduled Night Shift, a failed run on the default
+  branch (CI Fixer, its failed logs in the prompt);
+- schedules in the user's time zone, once per slot (Night Shift takes the
+  oldest labelled issue it hasn't worked on, Deps & Security, Ship Log from
+  the week's commits);
+- a click on the Mac (POST /v1/mochis/:id/run: Release Prep, or any of them now);
+- Prod Watch every 15 minutes, no AI, a run only when an address changes.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01LJm3SRL9k3gBPaVtfPhwcT
+A Mochi that changes files is asked, once its report is written, to run a
+pack script mounted in the sandbox: the changed files go to the session's
+outputs and the Worker keeps them until the click, which makes the draft PR
+with GitHub's API (blobs, tree, commit, a mochi/ branch, the PR). Nothing is
+pushed from the sandbox, which keeps read-only tokens; each GitHub token asks
+only what its step needs. Issue Triage's reply is posted on the issue.
 
-**File**: `CHANGELOG.md` (modified, +4/-0)
+Mac: brain 0.9.1 sends kind, tools, schedule, label, addresses, runs a day
+and the ti
+
+**File**: `NotchBuddy/Resources/Localizable.xcstrings` (modified, +32/-32)
 ```diff
-@@ -1,5 +1,9 @@
- # Changelog
- 
-+## 0.6.2 — November 24, 2026
-+
-+- **Mochi's room** *(GitHub build)* — a new page at the top of the Notch section of the Coucou window, off by default: Mochi in a little room where every object is live data. He naps on the bed when nothing runs, sits at the desk while an agent works (code types itself on the screen) and runs to the door when one asks something: the permission request opens under the room with Deny, Always and Allow, each a click. The window is your weather: sun when the CI of your main branches and your last Vercel deploy are green, clouds while something builds, rain when a build fails, a storm when a deploy fails, stars at night. The frames on the wall are your connected tools with their logos — Stripe paid today, GitHub stars, the last Vercel deploy, n8n runs, your next Cal.com call — a click opens them. The clock gives the real time and the time coded with agents today, and the plant on the shelf grows with your streak. Under the room: time coded, approvals, deploys and streak for today, and the room's settings (door, weather, day and night, which tools hang on the wall). It only reads what Coucou already has, and draws nothing while it is off or the window is hidden. The idea came from the community
-+
- ## 0.6.1 — November 19, 2026
- 
- - **Mochi no longer weighs down 120 Hz Macs** — on a ProMotion screen Mochi was redrawn 120 times a second, even folded in the notch: 35 to 60 % CPU, and as much again in WindowServer. He is now drawn at 60 fps while the island is open and 30 folded, the mini Mochis at 30, with the same motion on every screen; on a ProMotion Mac he also stops moving twice as fast (#1116, found by @liztim17)
+@@ -132422,97 +132422,97 @@
+         "ar" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "حاليًا، يعمل PR Reviewer وحده في السحابة. بقية Mochis قادمة."
++            "value" : "يعمل هذا الـ Mochi بما يبقى على جهاز Mac (ذاكرتك، بريدك): لذلك يعمل على Mac."
+           }
+         },
+         "bn" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "আপাতত শুধু PR Reviewer ক্লাউডে চলে। বাকি Mochis আসছে।"
++            "value" : "এই Mochi তোমার Mac-এ থাকা জিনিস (তোমার মেমরি, তোমার মেইল) দিয়ে কাজ করে: তাই এটা Mac-এ চলে।"
+           }
+         },
+         "de" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Vorerst läuft nur der PR Reviewer in der Cloud. Die anderen Mochis folgen."
++            "value" : "Dieser Mochi arbeitet mit dem, was auf deinem Mac bleibt (dein Gedächtnis, deine Mails): Er läuft auf deinem Mac."
+           }
+         },
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "For now, only the PR Reviewer runs in the Cloud. The other Mochis are coming."
++            "value" : "This Mochi works from what stays on your Mac (your memory, your mails): it runs on your Mac."
+           }
+         },
+         "es" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Por ahora, solo el PR Reviewer funciona en la nube. Los demás Mochis están en camino."
++            "value" : "Este Mochi trabaja con lo que se queda en tu Mac (tu memoria, tus correos): funciona en tu Mac."
+           }
+         },
+         "fr" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Pour l'instant, seul le PR Reviewer tourne dans le Cloud. Les autres Mochis arrivent."
++            "value" : "Ce Mochi travaille à partir de ce qui reste sur ton Mac (ta mémoire, tes mails) : il tourne sur ton Mac."
+           }
+         },
+         "hi" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "फ़िलहाल सिर्फ़ PR Reviewer क्लाउड में चलता है। बाकी Mochis आ रहे हैं।"
++            "value" : "यह Mochi आपके Mac पर रहने वाली चीज़ों (आपकी मेमोरी, आपके मेल) से काम करता है: यह आपके Mac पर चलता है।"
+           }
+         },
+         "id" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Untuk saat ini, hanya PR Reviewer yang berjalan di Cloud. Mochi lain menyusul."
++            "value" : "Mochi ini bekerja dari yang tetap di Mac-mu (memori, email): ia berjalan di Mac-mu."
+           }
+         },
+         "ja" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "現在クラウドで動くのは PR Reviewer だけです。ほかの Mochi も準備中です。"
++            "value" : "このMochiはMacに残るもの（記憶、メール）をもとに動くので、Macで動きます。"
+           }
+         },
+         "ko" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "지금은 PR Reviewer만 클라우드에서 실행돼요. 다른 Mochi도 곧 와요."
++            "value" : "이 Mochi는 Mac에 남는 것(기억, 메일)으로 일해서 Mac에서 실행돼요."
+           }
+         },
+         "pt-BR" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Por enquanto, só o PR Reviewer roda na nuvem. Os outros Mochis estão a caminho."
++            "value" : "Este Mochi trabalha com o que fica no seu Mac (sua memória, seus e-mails): ele roda no seu Mac."
+           }
+         },
+         "ru" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Пока в облаке работает только PR Reviewer. Остальные Mochi скоро появятся."
++            "value" : "Этот Mochi работает с тем, что остаётся на твоём Mac (память, почта), поэтому работает на Mac."
+           }
+         },
+         "th" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "ตอนนี้มีเพียง PR Reviewer ที่ทำงานบนคลาวด์ Mochi อื่นๆ กำลังตามมา"
++            "value" : "Mochi ตัวนี้ทำงานจากสิ่งที่อยู่บน Mac ของคุณ (ความจำ อีเมล) จึงทำงานบน Mac"
+           }
+         },
+         "tr" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Şimdilik bulutta yalnızca PR Reviewer çalışıyor. Diğer Mochi'ler yolda."
++            "value" : "Bu Mochi Mac'inde kalanlarla (hafızan, e-postaların) çalışır: Mac'inde çalışır."
+           }
+         },
+         "zh-Hans" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "目前只有 PR Reviewer 在云端运行，其他 Mochi 即将到来。"
++            "value" : "这个 Mochi 依靠留在你 Mac 上的内容（你的记忆、你的邮件）工作，所以它在 Mac 上运行。"
+           }
+         },
+         "zh-Hant" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "目前只有 PR Reviewer 在雲端執行，其他 Mochi 即將到來。"
++            "value" : "這個 Mochi 依靠留在你 Mac 上的內容（你的記憶、你的郵件）工作，所以它在 Mac 上執行。"
+           }
+         }
+       }
+@@ -132624,97 +132624,97 @@
+         "ar" : {
+           "stringUnit" : {
 ```
 
-**File**: `NotchBuddy/Resources/Info.plist` (modified, +2/-2)
+**File**: `NotchBuddy/Sources/App/FlowHubMochiCloud.swift` (modified, +4/-3)
 ```diff
-@@ -36,9 +36,9 @@
- 	<key>CFBundlePackageType</key>
- 	<string>APPL</string>
- 	<key>CFBundleShortVersionString</key>
--	<string>0.6.1</string>
-+	<string>0.6.2</string>
- 	<key>CFBundleVersion</key>
--	<string>27</string>
-+	<string>28</string>
- 	<key>LSUIElement</key>
- 	<true/>
- 	<key>NSAccessibilityUsageDescription</key>
+@@ -19,7 +19,7 @@ struct BrainCloudStatus: Decodable {
+         let on: String?
+         let enabled: Bool
+         let cloud: Bool
+-        /// It can run in the Cloud today (for now: the PR Reviewer)
++        /// It can run in the Cloud (all but those working from the Mac: memory, mails)
+         let ready: Bool
+         var level: String? = nil
+         let reason: String?
+@@ -560,7 +560,8 @@ struct HubMochisCloudPage: View {
+ 
+     @ViewBuilder
+     private func mochisSection(_ st: BrainCloudStatus) -> some View {
+-        let repoMochis = st.mochis.filter { $0.repo != nil }
++        // the repo Mochis, and those that need no repository (Prod Watch)
++        let repoMochis = st.mochis.filter { $0.repo != nil || $0.ready || $0.cloud }
+         VStack(alignment: .leading, spacing: 10) {
+             HubLabel(String(localized: "hub.cloud.mochis-title"))
+             Text(String(localized: "hub.cloud.mochis-detail"))
+@@ -599,7 +600,7 @@ struct HubMochisCloudPage: View {
+                 Spacer(minLength: 4)
+                 if !available {
+                     MochiTag(text: String(localized: "hub.cloud.soon"), color: HubTheme.muted)
+-                        .help(String(localized: "hub.cloud.soon-detail"))
++                        .help(m.reason ?? String(localized: "hub.cloud.soon-detail"))
+                 } else if moving.contains(m.id) {
+                     ProgressView().controlSize(.mini)
+                 } else {
 ```
 
-**File**: `NotchBuddy/Resources/whats-new.json` (modified, +122/-0)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,128 @@
+@@ -74,7 +74,7 @@ Since 0.4, Coucou has its own window and sits in the Dock. On the left, **Flow**
+ Since 0.7, two more sections *(macOS, GitHub build)*:
+ 
+ - 🧠 **Memory** — Coucou remembers your Claude Code sessions and your Claude conversations: search them, fly through your projects as a galaxy, see the tasks you keep asking Claude (and turn them into skills), and which memories help the most. Claude Code reads it too, only what relates to what you ask. On your Mac only: `npm install -g coucou-brain`, then `brain index`.
+-- 🍡 **Mochis** — small agents that work from that memory: a morning brief of what moved on your projects, a draft reply when a mail arrives, or any task you write for them. They can only write, run on your Claude subscription through Claude Code, show up in the notch when they're done, and never send anything without your click. Since 0.8, nine ready-made Mochis work on your repositories too — Night Shift fixes labelled issues at night, PR Reviewer reviews new PRs, CI Fixer, Issue Triage, Prod Watch… — each in its own copy of the repository, with no network: a draft PR, a review or a reply waits for your click. Since 0.9, **Coucou Cloud** keeps them working while your Mac sleeps — for now the Mochis that review new pull requests, on your own Anthropic key, $9 a month; everything on your Mac stays free.
++- 🍡 **Mochis** — small agents that work from that memory: a morning brief of what moved on your projects, a draft reply when a mail arrives, or any task you write for them. They can only write, run on your Claude subscription through Claude Code, show up in the notch when they're done, and never send anything without your click. Since 0.8, nine ready-made Mochis work on your repositories too — Night Shift fixes labelled issues at night, PR Reviewer reviews new PRs, CI Fixer, Issue Triage, Prod Watch… — each in its own copy of the repository, with no network: a draft PR, a review or a reply waits for your click. Since 0.9, **Coucou Cloud** keeps them working while your Mac sleeps — every ready-made Mochi but the Memory Gardener (your memory stays on your Mac), on your own Anthropic key, $9 a month; everything on your Mac stays free.
+ 
+ Flow dictation and the Notetaker are on the Mac for now; Windows and Linux are next.
+ 
+```
+
+**File**: `brain/README.md` (modified, +3/-2)
+```diff
+@@ -25,13 +25,14 @@ brain mochi enable pr-reviewer on
+ brain mochi list
+ ```
+ 
+-Since 0.9, **Coucou Cloud** runs the Mochis that review new pull requests while your Mac sleeps ($9 a month, on your own
+-Anthropic key). Set it up in Coucou → Mochis → Cloud, or here:
++Since 0.9, **Coucou Cloud** runs the ready-made Mochis while your Mac sleeps — all but the Memory Gardener, whose memory
++stays on your Mac ($9 a month, on your own Anthropic key). Set it up in Coucou → Mochis → Cloud, or here:
+ 
+ ```bash
+ brain cloud login
+ brain cloud key
+ brain cloud add pr-reviewer
++brain cloud add night-shift
+ brain cloud status
+ ```
+ Your settings live in `~/CoucouBrain/.state/config.json`, so an update keeps them. MIT license.
+```
+
+**File**: `brain/package-lock.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
  {
-   "about": "What's new, shown once in the notch after Coucou updates itself (WhatsNew.swift). Every Mac release adds its entry here, in the 16 languages, before release.sh: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
-   "releases": [
-+    {
-+      "version": "0.6.2",
-+      "items": [
-+        {
-+          "icon": "sparkles",
-+          "title": {
-+            "en": "Mochi's room",
-+            "fr": "La chambre de Mochi",
-+            "es": "La habitación de Mochi",
-+            "pt-BR": "O quarto do Mochi",
-+            "ru": "Комната Мочи",
-+            "zh-Hans": "Mochi 的房间",
-+            "hi": "मोची का कमरा",
-+            "ar": "غرفة موتشي",
-+            "bn": "মোচির ঘর",
-+            "id": "Kamar Mochi",
-+            "de": "Mochis Zimmer",
-+            "tr": "Mochi'nin odası",
-+            "th": "ห้องของโมจิ",
-+            "zh-Hant": "Mochi 的房間",
-+            "ko": "모찌의 방",
-+            "ja": "モチの部屋"
-+          },
-+          "detail": {
-+            "en": "A new page of the Coucou window: Mochi, your agents and your day, live in a little room.",
-+            "fr": "Une nouvelle page de la fenêtre Coucou : Mochi, tes agents et ta journée, en direct dans une petite chambre.",
-+            "es": "Una página nueva de la ventana de Coucou: Mochi, tus agentes y tu día, en directo en una habitación.",
-+            "pt-BR": "Uma página nova da janela do Coucou: o Mochi, seus agentes e seu dia, ao vivo num quartinho.",
-+            "ru": "Новая страница окна Coucou: Мочи, твои агенты и твой день вживую в маленькой комнате.",
-+            "zh-Hans": "Coucou 窗口的新页面：Mochi、你的智能体和你的一天，都在一间小房间里实时呈现。",
-+            "hi": "Coucou विंडो का नया पेज: मोची, आपके एजेंट और आपका दिन, एक छोटे कमरे में लाइव।",
-+            "ar": "صفحة جديدة في نافذة Coucou: موتشي ووكلاؤك ويومك، مباشرة في غرفة صغيرة.",
-+            "bn": "Coucou উইন্ডোর নতুন পেজ: মোচি, আপনার এজেন্ট আর আপনার দিন, একটি ছোট ঘরে লাইভ।",
-+            "id": "Halaman baru di jendela Coucou: Mochi, agen-agenmu, dan harimu, langsung di kamar kecil.",
-+            "de": "Eine neue Seite im Coucou-Fenster: Mochi, deine Agenten und dein Tag, live in einem kleinen Zimmer.",
-+            "tr": "Coucou penceresinde yeni bir sayfa: Mochi, ajanların ve günün, küçük bir odada canlı.",
-+            "th": "หน้าใหม่ในหน้าต่าง Coucou: โมจิ เอเจนต์ และวันของคุณ แบบสดๆ ในห้องเล็กๆ",
-+            "zh-Hant": "Coucou 視窗的新頁面：Mochi、你的智慧體和你的一天，都在一間小房間裡即時呈現。",
-+            "ko": "Coucou 창의 새 페이지: 모찌와 에이전트, 그리고 당신의 하루를 작은 방에서 실시간으로.",
-+            "ja": "Coucou ウィンドウの新しいページ：モチとエージェント、あなたの一日を小さな部屋でライブ表示。"
-+          }
-+        },
-+        {
-+          "icon": "puzzle",
-+          "title": {
-+            "en": "Your tools on the wall",
-+            "fr": "Tes outils au mur",
-+            "es": "Tus herramientas en la pared",
-+            "pt-BR": "Suas ferramentas na parede",
-+            "ru": "Твои сервисы на стене",
-+            "zh-Hans": "墙上的工具",
-+            "hi": "दीवार पर आपके टूल्स",
-+            "ar": "أدواتك على الجدار",
-+            "bn": "দেয়ালে আপনার টুল",
-+            "id": "Alatmu di dinding",
-+            "de": "Deine Tools an der Wand",
-+            "tr": "Araçların duvarda",
-+            "th": "เครื่องมือของคุณบนผนัง",
-+            "zh-Hant": "牆上的工具",
-+            "ko": "벽에 걸린 도구",
-+            "ja": "壁にあなたのツール"
-+          },
-+          "detail": {
-+            "en": "Stripe, GitHub, Vercel, n8n and Cal.com in frames; your CI and deploys as the weather.",
-+            "fr": "Stripe, GitHub, Vercel, n8n et Cal.com dans des cadres ; ta CI et tes déploiements en météo.",
-+            "es": "Stripe, GitHub, Vercel, n8n y Cal.com en cuadros; tu CI y tus despliegues como el tiempo.",
-+            "pt-BR": "Stripe, GitHub, Vercel, n8n e Cal.com em quadros; seu CI e seus deploys como o tempo.",
-+            "ru": "Stripe, GitHub, Vercel, n8n и Cal.com в рамках; CI и деплои — как погода за окном.",
-+            "zh-Hans": "Stripe、GitHub、Vercel、n8n 和 Cal.com 挂在相框里；CI 和部署化作窗外天气。",
-+            "hi": "Stripe, GitHub, Vercel, n8n और Cal.com फ़्रेम में; आपका CI और डिप्लॉय मौसम बनकर।",
-+            "ar": "Stripe وGitHub وVercel وn8n وCal.com في إطارات، وCI وعمليات النشر كطقس النافذة.",
-+            "bn": "Stripe, GitHub, Vercel, n8n আর Cal.com ফ্রেমে; আপনার CI আর ডিপ্লয় জানালার আবহাওয়া।",
-+            "id": "Stripe, GitHub, Vercel, n8n, dan Cal.com di bingkai; CI dan deploy jadi cuaca di jendela.",
-+            "de": "Stripe, GitHub, Vercel, n8n und Cal.com in Bilderrahmen; CI und Deployments als Wetter.",
-+            "tr": "Stripe, GitHub, Vercel, n8n ve Cal.com çerçevelerde; CI ve dağıtımların pencerede hava.",
-+            "th": "Stripe, GitHub, Vercel, n8n และ Cal.com ในกรอบรูป ส่วน CI และดีพลอยเป็นสภาพอากาศ",
-+            "zh-Hant": "Stripe、GitHub、Vercel、n8n 和 Cal.com 掛在相框裡；CI 和部署化作窗外天氣。",
-+            "ko": "Stripe, GitHub, Vercel, n8n, Cal.com을 액자에, CI와 배포는 창밖 날씨로.",
-+ 
+   "name": "coucou-brain",
+-  "version": "0.9.0",
++  "version": "0.9.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "coucou-brain",
+-      "version": "0.9.0",
++      "version": "0.9.1",
+       "hasInstallScript": true,
+       "license": "MIT",
+       "dependencies": {
 ```
 
-**File**: `NotchBuddy/project.yml` (modified, +2/-2)
+**File**: `brain/package.json` (modified, +1/-1)
 ```diff
-@@ -140,8 +140,8 @@ targets:
-         CFBundleName: Coucou
-         CFBundleDisplayName: Coucou
-         CFBundleIdentifier: fr.louisraille.NotchBuddy
--        CFBundleVersion: "27"
--        CFBundleShortVersionString: "0.6.1"
-+        CFBundleVersion: "28"
-+        CFBundleShortVersionString: "0.6.2"
-         CFBundlePackageType: APPL
-         LSUIElement: YES
-         NSHighResolutionCapable: YES
+@@ -1,6 +1,6 @@
+ {
+   "name": "coucou-brain",
+-  "version": "0.9.0",
++  "version": "0.9.1",
+   "description": "The memory of Coucou: indexes your Claude Code sessions and Claude conversations into a local, searchable memory, and runs your Mochis (small agents working from it). Everything stays on your Mac.",
+   "keywords": [
+     "coucou",
 ```
 
-**File**: `README.md` (modified, +4/-0)
+**File**: `brain/src/agents.ts` (modified, +2/-8)
 ```diff
-@@ -62,6 +62,7 @@ Since 0.4, Coucou has its own window and sits in the Dock. On the left, **Flow**
- - ✍️ **Your words, your way** — a dictionary of names Coucou always spells right, replacements, snippets (say a short phrase, paste a whole text), and an optional clean-up by Claude, on your Claude plan through Claude Code or with your own key: as said, natural or polished, per app.
- - 📝 **Notetaker** — click Record a call: Coucou records your microphone and what your Mac plays, no bot joins the call. Then you get the transcript person by person, a summary, the key points and the to-dos, written by Claude with your key or by Apple Intelligence on your Mac. The audio is deleted once the transcript is written. Tell the people in the call that you record.
- - 📊 **Statistics** — words dictated, time saved, words per minute, days in a row and the apps you dictate in. Counted on your Mac, never sent anywhere.
-+- 🛏️ **Mochi's room** — a page of the window where every object is live data: Mochi naps on the bed, works at the desk while an agent does and waits at the door when one asks something (answer right there). The window shows your CI and Vercel deploys as the weather, the frames on the wall your Stripe, GitHub, Vercel, n8n and Cal.com, the clock the time coded today, the plant your streak. Off by default: Notch → Mochi's room.
+@@ -19,8 +19,8 @@ import { expandHome } from "./utils.js";
+ import { maskSecrets } from "./mask.js";
+ import { searchFts } from "./fts.js";
+ import { buildRepoPrompt, languageRule as languageRuleFor } from "./prompt-core.js";
+-import { DIFF_SKIP, looksLikeReport, withoutNotes } from "./cloud-core.js";
+-export { DIFF_SKIP, looksLikeReport, withoutNotes };
++import { DIFF_SKIP, looksLikeReport, replyPart, withoutNotes } from "./cloud-core.js";
++export { DIFF_SKIP, looksLikeReport, replyPart, withoutNotes };
  
- <table>
- <tr>
-@@ -98,6 +99,7 @@ Flow dictation and the Notetaker are on the Mac for now; Windows and Linux are n
- - 🗣️ **« OK Coucou »** *(macOS, GitHub build)* — talk to Mochi like Jarvis. Say « OK Coucou », then ask: « how much did I make on Stripe today? », « swap GitHub for Stripe », « play some Daft Punk », « who won the game last night? », « send an email to Enzo to tell him the image is ready ». Claude is the brain (your own Anthropic API key, set in Settings → Chat); speech recognition runs on your Mac, and only your words and the data Coucou reads to answer go to Anthropic, never audio. Mochi listens, thinks and answers out loud; emails open in the notch and leave only when you click Send. Settings → Voice.
- - 🎙️ **Dictate in the chat** *(macOS, GitHub build)* — click the mic next to the chat field and talk in any of your languages (Coucou picks the one you spoke, or right-click the mic to choose); speech recognition runs on your Mac when it supports it.
- - ↘️ **The notch or a corner** *(macOS, GitHub build)* — put Coucou in any corner of the screen: drag Mochi there, or Settings → General → Display → Position. A small tile with Mochi at rest; open, the other pills sit on a quarter circle around him.
-+- 🛏️ **Mochi's room** *(macOS, GitHub build)* — a little room in the Coucou window where every object is live: Mochi at the bed, the desk or the door with your approvals, your CI and deploys as the weather in the window, your tools in frames on the wall, the time coded on the clock, your streak as a plant.
- - 🔎 **Search the settings** — type in the Coucou window's sidebar to find any setting *(macOS GitHub build, Windows, Linux)*.
- - 🫥 **Invisible when idle** — hides away when nothing is running, peeks out when you hover the notch (the top edge of the screen on Windows and Linux).
- - 🖥️ **Any Mac, notch or not** — on an iMac, a Mac mini, or a MacBook with its lid closed on an external display, Mochi sits in a small bar at the top of the screen. With several displays, pick his screen in Settings → General, or let him follow your mouse *(macOS)*.
-@@ -166,6 +168,7 @@ macOS releases are published as `v*` tags. See [CHANGELOG.md](CHANGELOG.md) for
+ // ── Shell (injected in tests) ─────────────────────────────────────────────────
  
- | Version | Date | Highlights |
- |---------|------|------------|
-+| [0.6.2](https://github.com/Louis-CFM/coucou/releases/tag/v0.6.2) | Nov 24, 2026 | Mochi's room: a page of the Coucou window where Mochi, your CI weather and your tools are live in a little room, approvals at the door |
- | [0.6.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.6.1) | Nov 19, 2026 | Mochi light on 120 Hz Macs (60 fps open, 30 folded), Botan founders list, crash fixes for speech permission and Flow on macOS 27 |
- | [0.6.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.6.0) | Nov 12, 2026 | Start a Claude Code session from the notch, drop a file on a session, ⌘⇧2 screenshot copied, approve Antigravity commands, Android phone link, Coucoudoro |
- | [0.5.8](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.8) | Oct 31, 2026 | Fixes by @Ohualtex: approvals and questions stay put, desktop Mochi stays visible, dropped files no longer overwrite each other |
-@@ -531,6 +534,7 @@ Agents running on a server (VS Code Remote - SSH, an SSH environment in the Clau
+@@ -394,12 +394,6 @@ export function runInRepo(input: RepoRunInput): RepoRunOutput {
+ }
  
- - **Island**: a borderless `NSPanel` hugging the notch, driven by a small state machine (`hidden → petit → home`).
- - **Character**: drawn in SwiftUI `Canvas` + `TimelineView` at 60 fps — squircle body, eyes projected on a sphere, spring animations. No Rive, no Lottie, no images.
-+- **Mochi's room**: one painted picture, with what moves drawn over it in a `Canvas` (the weather cut to the 
+ 
+-/** Issue Triage writes "## Reply to post" then its notes: only the reply is posted. */
+-export function replyPart(summary: string): string {
+-  const m = /^##\s*(Réponse à poster|Reply to post)\s*\n([\s\S]*?)(?=^##\s|$(?![\s\S]))/im.exec(summary);
+-  return (m ? m[2]! : summary).trim();
+-}
+-
+ // ── Proposals: what waits for the click ───────────────────────────────────────
+ 
+ function proposalsFile(config: BrainConfig, id: string) { return path.join(stateDir(config, id), "proposals.json"); }
+```
+
+**File**: `brain/src/cli.ts` (modified, +25/-1)
+```diff
+@@ -1485,7 +1485,25 @@ mochi
+   .option("--mail <base64>", "For a mail Mochi: the mail, as JSON in base64 {from, subject, date, text, account, mailbox, messageId}")
+   .action(async (id: string, opts: { json?: boolean; scheduled?: boolean; mail?: string }) => {
+     const config = loadConfig();
+-    const { runMochi } = await import("./mochis.js");
++    const { runMochi, loadMochi } = await import("./mochis.js");
++    // a Mochi in the Cloud runs there: the Cloud starts it, its result comes back like the others
++    const inCloud = loadMochi(config, id);
++    if (inCloud?.cloud && !opts.mail) {
++      const fr = (config.language ?? "fr").startsWith("fr");
++      try {
++        const { cloudRunNow } = await import("./cloud-client.js");
++        const { started } = await cloudRunNow(config, id);
++        const output = started
++          ? (fr ? "Lancé dans le Cloud : son résultat arrive ici quand il a fini." : "Started in the Cloud: its result comes here when it's done.")
++          : (fr ? "Rien à faire pour l'instant dans le Cloud (aucune issue avec son label)." : "Nothing to do in the Cloud for now (no issue with its label).");
++        const r = { t: new Date().toISOString(), trigger: "manual", status: started ? "ok" : "skipped", ms: 0, output };
++        if (opts.json) console.log(JSON.stringify(r)); else console.log(output);
++      } catch (e) {
++        if (opts.json) console.log(JSON.stringify({ status: "error", error: (e as Error).message }));
++        else console.error(`✗ ${(e as Error).message}`);
++      }
++      return;
++    }
+     let r;
+     try {
+       const mail = opts.mail ? JSON.parse(Buffer.from(opts.mail, "base64").toString("utf8")) : undefined;
+@@ -1537,6 +1555,12 @@ mochi
+     const config = loadConfig();
+     const { setEnabled, syncScheduler } = await import("./mochis.js");
+     const ok = setEnabled(config, id, state === "on");
++    // a Cloud Mochi turned on or off here: the Cloud too
++    const { loadMochi } = await import("./mochis.js");
++    if (ok && loadMochi(config, id)?.cloud) {
++      const { syncCloudMochis } = await import("./cloud-client.js");
++      await syncCloudMochis(config).catch(() => { /* shown on the Cloud page */ });
++    }
+     let scheduler = false, error: string | undefined;
+     try { scheduler = syncScheduler(config, cliPath()); } catch (e) { error = (e as Error).message; }
+     if (opts.json) { console.log(JSON.stringify({ ok, scheduler, error })); return; }
 ```
 
 ---
 
-### Incident Patch 2: `56b1f782` (2026-11-24)
-**Commit Message**: Merge pull request #1160 from Louis-CFM/mochi-room
+### Incident Patch 2: `e66c58cb` (2026-12-01)
+**Commit Message**: Onboarding: Memory galaxy and iPhone approval mockups (#1236)
 
-Mochi's room + release prep Mac 0.6.2
+* Onboarding: the Memory and iPhone mockups, closer to the real thing
 
-**File**: `.github/workflows/build.yml` (modified, +3/-0)
+- Memory: the galaxy of Memory › Graph instead of a search window: projects as clusters of
+  stars around the black hole (the real shader), turning slowly, then a memory is picked, its
+  links light up and its card slides in.
+- iPhone: the island opens on the real approval card (amber, Deny · Allow · Always) with Mochi
+  waiting, and below it an iPhone 15 Pro shows the same request on its lock screen, the way
+  Coucou's notification looks; it is allowed from the phone. The little Mac and the link are gone,
+  and the iPhone keeps a margin at the bottom.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01LJm3SRL9k3gBPaVtfPhwcT
+
+* Onboarding: the galaxy mockup's black hole square, without touching the main actor
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01LJm3SRL9k3gBPaVtfPhwcT
+
+---------
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `NotchBuddy/Resources/Localizable.xcstrings` (modified, +303/-0)
 ```diff
-@@ -72,6 +72,9 @@ jobs:
-       - name: Test the work streak (Mochi sleepy after long work, fresh after a break)
-         run: bash scripts/test-work-streak.sh
+@@ -149181,6 +149181,309 @@
+           }
+         }
+       }
++    },
++    "onboarding.mock.phone.waiting-ok" : {
++      "extractionState" : "manual",
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "بانتظار موافقتك"
++          }
++        },
++        "bn" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "তোমার অনুমতির অপেক্ষায়"
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Wartet auf dein OK"
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Waiting for your OK"
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Espera tu OK"
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Attend ton OK"
++          }
++        },
++        "hi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "तुम्हारी मंज़ूरी का इंतज़ार"
++          }
++        },
++        "id" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Menunggu OK darimu"
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "あなたの OK 待ち"
++          }
++        },
++        "ko" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "당신의 OK를 기다리는 중"
++          }
++        },
++        "pt-BR" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Esperando seu OK"
++          }
++        },
++        "ru" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Ждёт твоего OK"
++          }
++        },
++        "th" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "รอการอนุมัติจากคุณ"
++          }
++        },
++        "tr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Onayını bekliyor"
++          }
++        },
++        "zh-Hans" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "等待你的确认"
++          }
++        },
++        "zh-Hant" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "等待你的確認"
++          }
++        }
++      }
++    },
++    "onboarding.mock.phone.allowed" : {
++      "extractionState" : "manual",
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "تم السماح"
++          }
++        },
++        "bn" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "অনুমতি দেওয়া হয়েছে"
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Erlaubt"
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Allowed"
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Permitido"
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Autorisé"
++          }
++        },
++        "hi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "अनुमति दी गई"
++          }
++        },
++        "id" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Diizinkan"
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "許可しました"
++          }
++        },
++        "ko" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "허용됨"
++          }
++        },
++        "pt-BR" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Permitido"
++          }
++        },
++        "ru" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Разрешено"
++          }
++        },
++        "th" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "อนุญาตแล้ว"
++          }
++        },
++        "tr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "İzin verildi"
++          }
++        },
++        "zh-Hans" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "已允许"
++          }
++        },
++        "zh-Hant" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "已允許"
++          }
++        }
++      }
+```
+
+**File**: `NotchBuddy/Sources/App/OnboardingMockups.swift` (modified, +307/-141)
+```diff
+@@ -467,78 +467,182 @@ private struct VoiceMock: View {
+     }
+ }
  
-+      - name: Test Mochi's room (where Mochi stands, the weather, the streak plant)
-+        run: bash scripts/test-mochi-room.sh
+-// MARK: - Memory: everything you did with your agents, found again
++// MARK: - Memory: the galaxy of everything you did with your agents
+ 
++/// A small galaxy drawn like Memory › Graph: projects as clusters of stars around the black hole
++/// (the real shader), turning slowly; then one memory is picked and its links light up.
+ private struct MemoryMock: View {
+     let color: String
++    @State private var start = Date()
++    private static let scene = MockGalaxy.make()
+ 
+     var body: some View {
+-        MockLoop(period: 9) { t in
+-            let query = String(localized: "onboarding.mock.memory.query")
+-            let fade = 1 - mockRamp(t, 8.3, 8.8)
+-            let results: [(project: String, tint: String, text: String, days: Double)] = [
+-                ("coucou", "#F5F6F8", String(localized: "onboarding.mock.memory.r1"), 3),
+-                ("coucou", "#F5F6F8", String(localized: "onboarding.mock.memory.r2"), 3),
+-                ("api", "#7C5CFF", String(localized: "onboarding.mock.memory.r3"), 21),
+-            ]
+-            MockScreen(color: color) {
+-                VStack(alignment: .leading, spacing: 9) {
+-                    HStack(spacing: 6) {
+-                        Image(systemName: "brain").font(.system(size: 11, weight: .semibold)).foregroundColor(Color(hex: color))
+-                        Text("hub.section.memory").font(.system(size: 12, weight: .semibold))
+-                    }
+-                    HStack(spacing: 6) {
+-                        Image(systemName: "magnifyingglass").font(.system(size: 10.5)).foregroundColor(HubTheme.secondary)
+-                        Text(verbatim: mockTyped(query, (t - 0.4) / 1.6)).font(.system(size: 11)).lineLimit(1)
+-                        MockCaret(t: t)
+-                        Spacer(minLength: 0)
+-                    }
+-                    .padding(.horizontal, 9)
+-                    .frame(height: 26)
+-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.white.opacity(0.06)))
+-                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color(hex: color).opacity(0.5)))
+-                    ForEach(0..<3, id: \.self) { i in
+-                        let k = mockRamp(t, 2.4 + Double(i) * 0.35, 2.8 + Double(i) * 0.35)
+-                        HStack(alignment: .top, spacing: 8) {
+-                            HStack(spacing: 4) {
+-                                Circle().fill(Color(hex: results[i].tint)).frame(width: 6, height: 6)
+-                                Text(verbatim: results[i].project).font(.system(size: 9, weight: .semibold, design: .monospaced))
+-                            }
+-                            .padding(.horizontal, 6).padding(.vertical, 3)
+-                            .background(Capsule().fill(Color.white.opacity(0.07)))
+-                            Text(verbatim: results[i].text)
+-                                .font(.system(size: 10.5))
+-                                .foregroundColor(HubTheme.body)
+-                                .lineLimit(2)
+-                                .fixedSize(horizontal: false, vertical: true)
+-                            Spacer(minLength: 4)
+-                            Text(verbatim: Self.ago(days: results[i].days))
+-                                .font(.system(size: 9))
+-                                .foregroundColor(HubTheme.secondary)
+-                        }
+-                        .padding(8)
+-                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.white.opacity(0.04)))
+-                        .opacity(k)
+-                        .offset(y: CGFloat(8 * (1 - k)))
++        TimelineView(.animation) { timeline in
++            let now = max(0, timeline.date.timeIntervalSince(start))
++            let loop = now.truncatingRemainder(dividingBy: 11)
++            let focus = mockRamp(loop, 4.2, 4.9) * (1 - mockRamp(loop, 9.8, 10.5))
++            ZStack(alignment: .topLeading) {
++                Canvas { ctx, size in
++                    Self.scene.draw(&ctx, size: size, time: now, focus: focus)
++                }
++                VStack(alignment: .leading, spacing: 1) {
++                    Text("hub.section.memory").font(.system(size: 11, weight: .semibold))
++                    Text(verbatim: String(format: String(localized: "hub.memory.galaxy.memories"), Self.scene.total))
++                        .font(.system(size: 9)).foregroundColor(HubTheme.secondary)
++                }
++                .padding(12)
++                // the memory picked, on the right, like the Memories panel
++                VStack(alignment: .leading, spacing: 6) {
++                    Text("onboarding.mock.memory.node").font(.system(size: 12, weight: .bold))
++                        .fixedSize(horizontal: false, vertical: true)
++                    Text(verbatim: Self.ago(days: 3)).font(.system(size: 8.5)).for
+```
+
+---
+
+### Incident Patch 3: `f4414181` (2026-12-03)
+**Commit Message**: Memory → Copies: keep what you copy, summed up or corrected by Claude (#1260)
+
+The last 30 texts you copy stay in memory only (gone when Coucou quits);
+Keep saves one on the Mac. Password-manager secrets and Coucou's own
+pastes are left out. A kept text can be summed up or corrected by Claude,
+the way Flow cleans up dictation; the correction replaces the text only
+on a click.
+
+
+Claude-Session: https://claude.ai/code/session_01LJm3SRL9k3gBPaVtfPhwcT
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `NotchBuddy/Resources/Localizable.xcstrings` (modified, +2222/-0)
+```diff
+@@ -165240,6 +165240,2228 @@
+           }
+         }
+       }
++    },
++    "hub.clips.copy" : {
++      "extractionState" : "manual",
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "نسخ"
++          }
++        },
++        "bn" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "কপি করুন"
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Kopieren"
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Copy"
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Copiar"
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Copier"
++          }
++        },
++        "hi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "कॉपी करें"
++          }
++        },
++        "id" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Salin"
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "コピー"
++          }
++        },
++        "ko" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "복사"
++          }
++        },
++        "pt-BR" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Copiar"
++          }
++        },
++        "ru" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Копировать"
++          }
++        },
++        "th" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "คัดลอก"
++          }
++        },
++        "tr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Kopyala"
++          }
++        },
++        "zh-Hans" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "复制"
++          }
++        },
++        "zh-Hant" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "複製"
++          }
++        }
++      }
++    },
++    "hub.clips.correct" : {
++      "extractionState" : "manual",
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "تصحيح"
++          }
++        },
++        "bn" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "সংশোধন"
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Korrigieren"
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Correct"
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Corregir"
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Corriger"
++          }
++        },
++        "hi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "सुधारें"
++          }
++        },
++        "id" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Koreksi"
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "修正"
++          }
++        },
++        "ko" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "교정"
++          }
++        },
++        "pt-BR" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Corrigir"
++          }
++        },
++        "ru" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Исправить"
++          }
++        },
++        "th" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "แก้คำผิด"
++          }
++        },
++        "tr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Düzelt"
++          }
++        },
++        "zh-Hans" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "更正"
++          }
++        },
++        "zh-Hant" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "更正"
++          }
++        }
++      }
++    },
++    "hub.clips.corrected" : {
++      "extractionState" : "manual",
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "مصحَّح"
++     
+```
+
+**File**: `NotchBuddy/Sources/App/AppDelegate.swift` (modified, +2/-0)
+```diff
+@@ -48,6 +48,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+         setupIsland()
+         MachineVitals.shared.start()
+         #if !APPSTORE
++        // Memory → Copies: the last texts you copy, in memory only until you keep one.
++        ClipKeeper.shared.start()
+         // A first launch: the onboarding, after Mochi's greeting in the notch (it opens Coucou at the end).
+         OnboardingCenter.shared.showAfterGreeting()
+         // Opened by hand (Finder, Dock, Spotlight): the Coucou window shows. Not at login.
+```
+
+**File**: `NotchBuddy/Sources/App/ClipKeeper.swift` (added, +388/-0)
+```diff
+@@ -0,0 +1,388 @@
++#if !APPSTORE
++import AppKit
++import SwiftUI
 +
-       - name: Test Notetaker transcript (speakers, echo, summary, Markdown)
-         run: bash scripts/test-notetaker.sh
- 
-```
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -1,5 +1,9 @@
- # Changelog
- 
-+## 0.6.2 — November 24, 2026
++/// Memory → Copies: the texts you copy, to keep the ones worth keeping. The last copies stay in
++/// memory only (never on disk) and go when Coucou quits; a click on Keep saves one on the Mac, in
++/// Coucou's folder. What password managers mark as secret, and Coucou's own pastes (Flow), are left
++/// out (the nspasteboard.org convention). A kept text can be summed up or corrected by Claude, the
++/// same way Flow cleans up dictation (CLIRelay through your Claude Code, or the key in Settings).
++@MainActor
++final class ClipKeeper: ObservableObject {
++    static let shared = ClipKeeper()
++    static let recentLimit = 30
++    /// Longer than this, it's a file or a log, not something to keep here.
++    static let maxLength = 50_000
 +
-+- **Mochi's room** *(GitHub build)* — a new page at the top of the Notch section of the Coucou window, off by default: Mochi in a little room where every object is live data. He naps on the bed when nothing runs, sits at the desk while an agent works (code types itself on the screen) and runs to the door when one asks something: the permission request opens under the room with Deny, Always and Allow, each a click. The window is your weather: sun when the CI of your main branches and your last Vercel deploy are green, clouds while something builds, rain when a build fails, a storm when a deploy fails, stars at night. The frames on the wall are your connected tools with their logos — Stripe paid today, GitHub stars, the last Vercel deploy, n8n runs, your next Cal.com call — a click opens them. The clock gives the real time and the time coded with agents today, and the plant on the shelf grows with your streak. Under the room: time coded, approvals, deploys and streak for today, and the room's settings (door, weather, day and night, which tools hang on the wall). It only reads what Coucou already has, and draws nothing while it is off or the window is hidden. The idea came from the community
++    struct Clip: Identifiable, Codable, Hashable {
++        var id = UUID()
++        var text: String
++        var date: Date
++        /// The app in front when it was copied
++        var app: String?
++        var summary: String?
++        /// Claude's corrected version, waiting to replace the text or be copied
++        var corrected: String?
++    }
 +
- ## 0.6.1 — November 19, 2026
++    @Published private(set) var recent: [Clip] = []
++    @Published private(set) var kept: [Clip] = []
++    /// Claude is summing up or correcting these
++    @Published private(set) var working: Set<UUID> = []
++    @Published private(set) var failed: Set<UUID> = []
++    @Published var watching: Bool {
++        didSet {
++            UserDefaults.standard.set(watching, forKey: Self.watchKey)
++            if watching { start() } else { stop() }
++        }
++    }
++
++    private static let watchKey = "clipsWatch"
++    private var timer: Timer?
++    private var lastCount = NSPasteboard.general.changeCount
++
++    /// Copies Coucou doesn't keep: secrets from password managers, and what only passes through.
++    private static let skipped: Set<String> = [
++        "org.nspasteboard.ConcealedType", "org.nspasteboard.TransientType", "org.nspasteboard.AutoGeneratedType",
++        "com.agilebits.onepassword",
++    ]
++
++    static var file: URL {
++        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
++            ?? FileManager.default.temporaryDirectory
++        return base.appendingPathComponent("Coucou/Clips/kept.json")
++    }
++
++    private init() {
++        watching = UserDefaults.standard.object(forKey: Self.watchKey) as? Bool ?? true
++        load()
++    }
++
++    // MARK: Watching the clipboard
++
++    /// A glance at the clipboard's counter once a second: nothing is read until it changes.
++    func start() {
++        guard watching, timer == nil else { return }
++        lastCount = NSPasteboard.general.changeCount
++        let t = Timer(timeInterval: 1, repeats: true) { _ in
++            Task { @MainActor in ClipKeeper.shared.poll() }
++        }
++        t.tolerance = 0.5
++        RunLoop.main.add(t, forMode: .common)
++        timer = t
++    }
++
++    func stop() {
++        timer?.invalidate()
++        timer = nil
++    }
++
++    private func poll() {
++        let board = NSPasteboard.general
++        guard board.changeCount != lastCount else { return }
++        lastCount = board.changeCount
++        if let clip = Self.read(board) { add(clip) }
++    }
++
++    private static func read(_ board: NSPasteboard) -> Clip? {
++        let types = (board.types ?? []).map(\.rawValue)
++        guard !types.contains(where: skipped.contains), let raw = board.string(forType: .string) else { return nil }
++        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !text.isEmpty, text.count <= maxLength else { return nil }
++        return Clip(text: text, date: Date(), app: NSWorkspace.shared.frontmostApplication?.localizedName)
++    }
++
++    private func add(_ clip: Clip) {
++        recent.removeAll { $0.text == clip.text }
++        recent.insert(clip, at: 0)
++        if recent.count > Self.recentLimit { recent.removeLast(recent.count - Self.recentLimit) }
++    }
++
++    // MARK: Keeping
++
++    func keep(_ clip: Clip) {
++        recent.removeAll { $0.id == clip.id }
++        guard !kept.contains(where: { $0.text == clip.text }) else { return }
++        kept.insert(clip, at: 0)
++        save()
++    }
++
++    /// What's on the clipboard now, kept even when the clipboard isn't watched. False when it holds no text.
++    @discardableResult
++    func keepClipboard() -> Bool {
++        let board = NSPasteboard.general
++        lastCount = board.changeCount
++        guard let clip = Self.read(board) else { return false }
++        keep(clip)
++        return true
++    }
++
++    func remove(_ clip: Clip) {
++        kept.removeAll { $0.id == clip.id }
++        recent.removeAll { $0.id == clip.id }
++        save()
++    }
++
++    /// Back on the clipboard; not counted as a new copy.
++    func copy(_ text: String) {
++        let board = NSPasteboard.general
++        board.clearContents()
++        board.setString(text, forType: .string
+```
+
+**File**: `NotchBuddy/Sources/App/FlowCleanup.swift` (modified, +11/-0)
+```diff
+@@ -59,6 +59,17 @@ enum FlowCleanup {
+         }
+     }
  
- - **Mochi no longer weighs down 120 Hz Macs** — on a ProMotion screen Mochi was redrawn 120 times a second, even folded in the notch: 35 to 60 % CPU, and as much again in WindowServer. He is now drawn at 60 fps while the island is open and 30 folded, the mini Mochis at 30, with the same motion on every screen; on a ProMotion Mac he also stops moving twice as fast (#1116, found by @liztim17)
-```
-
-**File**: `NotchBuddy/Assets.xcassets/Room/Contents.json` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+{
-+  "info": {
-+    "author": "xcode",
-+    "version": 1
-+  }
-+}
-\ No newline at end of file
-```
-
-**File**: `NotchBuddy/Assets.xcassets/Room/MochiRoom.imageset/Contents.json` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+{
-+  "images": [
-+    {
-+      "idiom": "universal",
-+      "scale": "1x"
-+    },
-+    {
-+      "filename": "MochiRoom.jpg",
-+      "idiom": "universal",
-+      "scale": "2x"
-+    },
-+    {
-+      "idiom": "universal",
-+      "scale": "3x"
++    /// Memory → Copies: a kept text summed up or corrected, the same way. nil when Claude couldn't answer.
++    static func rework(_ text: String, system: String) async -> String? {
++        final class Answered: @unchecked Sendable { var yes = false }
++        let answered = Answered()
++        let out = await ask(text, system: system, wait: 30, what: "copy") { reply in
++            answered.yes = !reply.isEmpty
++            return answered.yes
++        }
++        return answered.yes ? out.text : nil
 +    }
-+  ],
-+  "info": {
-+    "author": "xcode",
-+    "version": 1
-+  }
-+}
-\ No newline at end of file
++
+     /// One call to Claude: through Claude Code when it answers Flow, else with the key. `wait` is
+     /// the key's; Claude Code gets `toolStart` more. When Claude Code fails early (signed out, no
+     /// answer), the key stands in with what is left of that time.
 ```
 
-**File**: `NotchBuddy/Assets.xcassets/Room/MochiRoomWindow.imageset/Contents.json` (added, +21/-0)
+**File**: `NotchBuddy/Sources/App/FlowHub.swift` (modified, +6/-1)
 ```diff
-@@ -0,0 +1,21 @@
-+{
-+  "images": [
-+    {
-+      "idiom": "universal",
-+      "scale": "1x"
-+    },
-+    {
-+      "filename": "MochiRoomWindow.png",
-+      "idiom": "universal",
-+      "scale": "2x"
-+    },
-+    {
-+      "idiom": "universal",
-+      "scale": "3x"
-+    }
-+  ],
-+  "info": {
-+    "author": "xcode",
-+    "version": 1
-+  }
-+}
-\ No newline at end of file
+@@ -9,6 +9,8 @@ enum HubPage: String, CaseIterable, Identifiable {
+     case dictation, notes, insights, dictionary, snippets, styles
+     /// Every screenshot taken with ⌘⇧S and ⌘⇧2.
+     case captures
++    /// The texts you copy, to keep (ClipKeeper.swift).
++    case clips
+     case mailOverview
+     case memorySearch, memoryGraph, memoryRecurrences, memoryUsage
+     case mochisTeam, mochisResults, mochisCloud
+@@ -29,7 +31,7 @@ enum HubPage: String, CaseIterable, Identifiable {
+ 
+     static let flowPages: [HubPage] = [.dictation, .notes, .insights, .dictionary, .snippets, .styles]
+     static let mailPages: [HubPage] = [.mailOverview]
+-    static let memoryPages: [HubPage] = [.memorySearch, .memoryGraph, .memoryRecurrences, .captures, .memoryUsage]
++    static let memoryPages: [HubPage] = [.memorySearch, .memoryGraph, .memoryRecurrences, .captures, .clips, .memoryUsage]
+     static let mochiPages: [HubPage] = [.mochisTeam, .mochisResults, .mochisCloud]
+ 
+     static let agentPages: [HubPage] = [.agentClaude, .agentCodex, .agentGemini, .agentAntigravity, .agentCopilot,
+@@ -122,6 +124,7 @@ enum HubPage: String, CaseIterable, Identifiable {
+         case .snippets:   return String(localized: "hub.page.snippets")
+         case .styles:     return String(localized: "hub.page.styles")
+         case .captures:   return String(localized: "hub.page.captures")
++        case .clips:      return String(localized: "hub.page.clips")
+         case .settings:   return String(localized: "hub.page.dictation")
+         case .mailOverview: return String(localized: "hub.mail.overview")
+         case .mailRules:    return String(localized: "hub.mail.rules")
+@@ -148,6 +151,7 @@ enum HubPage: String, CaseIterable, Identifiable {
+         case .snippets:   return "bolt"
+         case .styles:     return "textformat"
+         case .captures:   return "camera.viewfinder"
++        case .clips:      return "doc.on.clipboard"
+         case .settings:   return "mic"
+         case .notetakerSettings: return "record.circle"
+         case .app:          return "macwindow"
+@@ -344,6 +348,7 @@ struct FlowHubView: View {
+         case .snippets:   HubSnippetsPage()
+         case .styles:     HubStylesPage(router: router)
+         case .captures:   HubCapturesPage()
++        case .clips:      HubClipsPage()
+         case .settings:          HubSettingsPage(part: .dictation)
+         case .notetakerSettings: HubSettingsPage(part: .notetaker)
+         case .privacy:           HubSettingsPage(part: .privacy)
 ```
 
-**File**: `NotchBuddy/Assets.xcassets/Room/RoomLogoCalcom.imageset/Contents.json` (added, +16/-0)
+**File**: `NotchBuddy/Sources/App/FlowHubMochis.swift` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,16 @@
-+{
-+  "images": [
-+    {
-+      "filename": "caldotcom.svg",
-+      "idiom": "universal"
-+    }
-+  ],
-+  "info": {
-+    "author": "xcode",
-+    "version": 1
-+  },
-+  "properties": {
-+    "preserves-vector-representation": true,
-+    "template-rendering-intent": "template"
-+  }
-+}
-\ No newline at end of file
-```
-
-**File**: `NotchBuddy/Assets.xcassets/Room/RoomLogoCalcom.imageset/caldotcom.svg` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+<svg role="img" viewBox="-0.2 9.3 24.4 5.4" xmlns="http://www.w3.org/2000/svg"><title>Cal.com</title><path d="M2.408 14.488C1.035 14.488 0 13.4 0 12.058c0-1.346.982-2.443 2.408-2.443.758 0 1.282.233 1.691.765l-.66.55a1.343 1.343 0 0 0-1.03-.442c-.93 0-1.44.711-1.44 1.57 0 .86.559 1.557 1.44 1.557.413 0 .765-.147 1.043-.443l.651.573c-.391.51-.929.743-1.695.743zM6.948 10.913h.89v3.49h-.89v-.51c-.185.362-.493.604-1.083.604-.943 0-1.695-.82-1.695-1.826 0-1.007.752-1.825 1.695-1.825.585 0 .898.241 1.083.604zm.026 1.758c0-.546-.374-.998-.964-.998-.568 0-.938.457-.938.998 0 .528.37.998.938.998.586 0 .964-.456.964-.998zM8.467 9.503h.89v4.895h-.89zM9.752 13.937a.53.53 0 0 1 .542-.528c.313 0 .533.242.533.528a.527.527 0 0 1-.533.537.534.534 0 0 1-.542-.537zM14.23 13.839c-.33.403-.832.658-1.426.658a1.806 1.806 0 0 1-1.84-1.826c0-1.007.778-1.825 1.84-1.825.572 0 1.07.241 1.4.622l-.687.577c-.172-.215-.396-.376-.713-.376-.568 0-.938.456-.938.998 0 .541.37.997.938.997.343 0 .58-.179.757-.42zM14.305 12.671c0-1.007.78-1.825 1.84-1.825 1.061 0 1.84.818 1.84 1.825 0 1.007-.779 1.826-1.84 1.826-1.06-.005-1.84-.82-1.84-1.826zm2.778 0c0-.546-.37-.998-.938-.998-.568-.004-.937.452-.937.998 0 .542.37.998.937.998.568 0 .938-.456.938-.998zM24 12.269v2.13h-.89v-1.911c0-.604-.281-.864-.704-.864-.396 0-.678.197-.678.864v1.91h-.89v-1.91c0-.604-.285-.864-.704-.864-.396 0-.744.197-.744.864v1.91h-.89v-3.49h.89v.484c.185-.376.52-.564 1.035-.564.489 0 .898.241 1.123.649.224-.417.554-.65 1.153-.65.731.005 1.299.56 1.299 1.442z"/></svg>
-\ No newline at end of file
-```
-
-**File**: `NotchBuddy/Assets.xcassets/Room/RoomLogoGitHub.imageset/Contents.json` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+{
-+  "images": [
-+    {
-+      "filename": "github.svg",
-+      "idiom": "universal"
-+    }
-+  ],
-+  "info": {
-+    "author": "xcode",
-+    "version": 1
-+  },
-+  "properties": {
-+    "preserves-vector-representation": true,
-+    "template-rendering-intent": "template"
-+  }
-+}
-\ No newline at end of file
+@@ -273,6 +273,8 @@ struct HubHeroTheme {
+             return .init(color: Color(hex: "#F7B32B"), cast: [m("#F7B32B", 56, 0.15, state: .working), m("#FB923C", 46, 0.6), m("#F5F6F8", 40, 0.95)])
+         case .captures:
+             return .init(color: Color(hex: "#22D3EE"), cast: [m("#22D3EE", 58, 0.2, outfit: .sunglasses), m("#F5F6F8", 46, 0.7, state: .working), m("#FB923C", 40, 1)])
++        case .clips:
++            return .init(color: Color(hex: "#F7B32B"), cast: [m("#F7B32B", 58, 0.2, outfit: .roundGlasses), m("#F5F6F8", 46, 0.7), m("#A78BFA", 40, 1, outfit: .beanie)])
+         case .styles:
+             return .init(color: Color(hex: "#F472B6"), cast: [m("#F472B6", 60, 0.25, outfit: .sunglasses), m("#F5F6F8", 48, 0.7, outfit: .bow), m("#22D3EE", 42, 1, outfit: .partyHat)])
+         case .settings:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1160** (2026-11-24): Mochi's room + release prep Mac 0.6.2 (@Louis-CFM)
-- **PR #1146** (2026-11-21): Tests: the two herdr tests sharing the pane list no longer race (@Louis-CFM)
-- **PR #1145** (2026-11-21): Release prep: Windows and Linux 0.6.0, Android 0.6.0 (@Louis-CFM)
-- **PR #1138** (closed): Feature upstream 061 (@Dev-Madhan)
-- **PR #1134** (2026-11-20): Tests: the chat PDF test gets its own temp folder (flaky on Linux CI) (@Rhytam23)
-- **PR #1133** (2026-11-21): Coucou for Android 0.6.0: start a Claude Code session from the phone, spoken alerts (@Rhytam23)
+- **PR #1260** (2026-12-03): Memory → Copies: keep what you copy, summed up or corrected by Claude (@Louis-CFM)
+- **PR #1259** (2026-12-03): Agents: the button says New Mochis (@Louis-CFM)
+- **PR #1258** (2026-12-03): Mochis: team grouped by what wakes them, Mochi sheet, create your own (@Louis-CFM)
+- **PR #1256** (2026-12-02): Screenshots move to Memory (@Louis-CFM)
+- **PR #1255** (2026-12-02): Flow → Screenshots: every ⌘⇧S and ⌘⇧2 capture, kept 30 days (@Louis-CFM)
+- **PR #1249** (2026-12-01): Release prep: Coucou 0.9.1 (@Louis-CFM)
 
 ---
 
@@ -2149,30 +2920,50 @@ Mochi's room + release prep Mac 0.6.2
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release prep: Mac 0.6.2 (build 28)
+## X. Coucou Cloud: every ready-made Mochi but the Memory Gardener
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Louis-CFM/coucou. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `NotchBuddy/Resources/Localizable.xcstrings`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Louis-CFM/coucou. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cac6aae2`: Release prep: Mac 0.6.2 (build 28). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a7eaba6`: Coucou Cloud: every ready-made Mochi but the Memory Gardener. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `NotchBuddy/Resources/Localizable.xcstrings`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-## 0.6.2 — November 24, 2026
-
-- **Mochi's room** *(GitHub build)* — a new page at the top of the Notch section of the Coucou window, off by default: Mochi in a little room where every object is live data. He naps on the bed when nothing runs, sits at the desk while an agent works (code types itself on the screen) and runs to the door when one asks something: the permission request opens under the room with Deny, Always and Allow, each a click. The window is your weather: sun when the CI of your main branches and your last Vercel deploy are green, clouds while something builds, rain when a build fails, a storm when a deploy fails, stars at night. The frames on the wall are your connected tools with their logos — Stripe paid today, GitHub stars, the last Vercel deploy, n8n runs, your next Cal.com call — a click opens them. The clock gives the real time and the time coded with agents today, and the plant on the shelf grows with your streak. Under the room: time coded, approvals, deploys and streak for today, and the room's settings (door, weather, day and night, which tools hang on the wall). It only reads what Coucou already has, and draws nothing while it is off or the window is hid
+            "value" : "يعمل هذا الـ Mochi بما يبقى على جهاز Mac (ذاكرتك، بريدك): لذلك يعمل على Mac."
+            "value" : "এই Mochi তোমার Mac-এ থাকা জিনিস (তোমার মেমরি, তোমার মেইল) দিয়ে কাজ করে: তাই এটা Mac-এ চলে।"
+            "value" : "Dieser Mochi arbeitet mit dem, was auf deinem Mac bleibt (dein Gedächtnis, deine Mails): Er läuft auf deinem Mac."
+            "value" : "This Mochi works from what stays on your Mac (your memory, your mails): it runs on your Mac."
+            "value" : "Este Mochi trabaja con lo que se queda en tu Mac (tu memoria, tus correos): funciona en tu Mac."
+            "value" : "Ce Mochi travaille à partir de ce qui reste sur ton Mac (ta mémoire, tes mails) : il tourne sur ton Mac."
+            "value" : "यह Mochi आपके Mac पर रहने वाली चीज़ों (आपकी मेमोरी, आपके मेल) से काम करता है: यह आपके Mac पर चलता है।"
+            "value" : "Mochi ini bekerja dari yang tetap di Mac-mu (memori, email): ia berjalan di Mac-mu."
+            "value" : "このMochiはMacに残るもの（記憶、メール）をもとに動くので、Macで動きます。"
+            "value" : "이 Mochi는 Mac에 남는 것(기억, 메일)으로 일해서 Mac에서 실행돼요."
+            "value" : "Este Mochi trabalha com o que fica no seu Mac (sua memória, seus e-mails): ele roda no
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            "value" : "حاليًا، يعمل PR Reviewer وحده في السحابة. بقية Mochis قادمة."
+            "value" : "আপাতত শুধু PR Reviewer ক্লাউডে চলে। বাকি Mochis আসছে।"
+            "value" : "Vorerst läuft nur der PR Reviewer in der Cloud. Die anderen Mochis folgen."
+            "value" : "For now, only the PR Reviewer runs in the Cloud. The other Mochis are coming."
+            "value" : "Por ahora, solo el PR Reviewer funciona en la nube. Los demás Mochis están en camino."
+            "value" : "Pour l'instant, seul le PR Reviewer tourne dans le Cloud. Les autres Mochis arrivent."
+            "value" : "फ़िलहाल सिर्फ़ PR Reviewer क्लाउड में चलता है। बाकी Mochis आ रहे हैं।"
+            "value" : "Untuk saat ini, hanya PR Reviewer yang berjalan di Cloud. Mochi lain menyusul."
+            "value" : "現在クラウドで動くのは PR Reviewer だけです。ほかの Mochi も準備中です。"
+            "value" : "지금은 PR Reviewer만 클라우드에서 실행돼요. 다른 Mochi도 곧 와요."
+            "value" : "Por enquanto, só o PR Reviewer roda na nuvem. Os outros Mochis estão a caminho."
+            "value" : "Пока в облаке работает только PR Reviewer. Остальные Mochi скоро появятся."
+            "value" : "ตอนนี้มีเพียง PR Reviewer ที่ทำงานบนคลาวด์ Mochi อื่
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cac6aae2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a7eaba6` are properly handled with clean fallback behavior.

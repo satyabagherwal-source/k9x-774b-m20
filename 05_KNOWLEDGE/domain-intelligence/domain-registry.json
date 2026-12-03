@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T02:41:53.949Z",
-  "total_records": 3198,
+  "last_updated": "2026-12-03T02:52:11.609Z",
+  "total_records": 3199,
   "domains": {
     "A": {
       "total": 31,
@@ -1943,7 +1943,7 @@
       ]
     },
     "H": {
-      "total": 778,
+      "total": 779,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2722,7 +2722,8 @@
         "DOM-H-C74CC29F",
         "domain_intelligence-technical-construction-intelligence-jina-ai-reader-core-invariants",
         "domain_intelligence-technical-construction-intelligence-jina-ai-reader-learnings-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-learnings"
+        "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-learnings",
+        "DOM-H-E43BA3BD"
       ]
     },
     "I": {
@@ -16277,8 +16278,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "1a494010d18ee9dc3577c07e0f320bae0b24d26ffa8a9a3360e36430ef77c870",
-      "created_at": "2026-12-02T09:28:45.507Z"
+      "content_hash": "ba2aa1cfddadebde2bfbb031f74bcfa26cb12828b84ba0b0632c80dcc1316dfc",
+      "created_at": "2026-12-03T02:51:34.766Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -23961,8 +23962,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "728bf68cfeb465ed2d98dbf9ed47192d900ac81da07ac8e64562fe5d36d8e56f",
-      "created_at": "2026-12-02T05:55:01.518Z"
+      "content_hash": "8aa055f99459b24e7326c84f38dd2ba9cbaa3a6cfd6f09a61ad473b712a3779f",
+      "created_at": "2026-12-03T02:51:34.224Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -23988,8 +23989,8 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-learnings-research-knowledge-intelligence-apache-shardings.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "c52e17979c5c4bd8af6f8bc74a0e7ac317c81af2228157a40d6d34be6533578d",
-      "created_at": "2026-12-02T05:55:06.383Z"
+      "content_hash": "cb6707ac679172818030ff72400cc9d871982e6a69ae15e099493f86dbcaded2",
+      "created_at": "2026-12-03T02:52:11.609Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants",
@@ -25225,8 +25226,8 @@
       "title": "Architecture Intelligence: Louis-CFM/coucou Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-louis-cfm-coucou-architecture-intelligence-louis-cfm-coucou-core-invariants.md",
       "repository": "Louis-CFM/coucou",
-      "content_hash": "fe6969252826381d2d2da65a9b0fd43921171fec7de91d5523db62ec43923bb5",
-      "created_at": "2026-11-26T03:13:04.407Z"
+      "content_hash": "0bf68d30e07d0b39255bed20452b8211a49d1ff8d1474f7ab276b18b4db09e08",
+      "created_at": "2026-12-03T02:51:25.509Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-mini-core-invariants",
@@ -25252,8 +25253,8 @@
       "title": "Architecture Intelligence: louis-cfm-coucou-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-louis-cfm-coucou-learnings-architecture-intelligence-louis-cfm-coucou-learnings-.md",
       "repository": "louis-cfm-coucou-learnings",
-      "content_hash": "1e45e6c480840c917f067185028dc74d7405bbee72ea3c8fa6f43a0193323a8a",
-      "created_at": "2026-11-26T03:13:19.205Z"
+      "content_hash": "7d3ac36f243706774dafbb592521a161ed0412fc0b990fa2e0332c810259414f",
+      "created_at": "2026-12-03T02:51:40.099Z"
     },
     "domain_intelligence-content-information-intelligence-prometheus-prometheus-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-prometheus-prometheus-learnings-core-invariants",
@@ -25600,8 +25601,8 @@
       "title": "Technical Construction Intelligence: inikulin/parse5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inikulin-parse5-technical-construction-intelligence-inikulin-parse5-core-invaria.md",
       "repository": "inikulin/parse5",
-      "content_hash": "5fedcf81aa41a9d371204890f21b1036ef452e5dd7ec4e616e12f41a219fe217",
-      "created_at": "2026-11-28T02:03:39.223Z"
+      "content_hash": "2382f4f4ccef95a24cde55eb2f75e5592da8c6e5cf3bb761349df4aaf89e0ea8",
+      "created_at": "2026-12-03T02:51:23.210Z"
     },
     "domain_intelligence-architecture-intelligence-wquguru-cicada-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wquguru-cicada-core-invariants",
@@ -25618,8 +25619,8 @@
       "title": "Technical Construction Intelligence: inikulin-parse5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inikulin-parse5-learnings-technical-construction-intelligence-inikulin-parse5-le.md",
       "repository": "inikulin-parse5-learnings",
-      "content_hash": "540b2310ba5b9403348dc3fcee190451f66cad75deb7d3b3dffb659166c63e60",
-      "created_at": "2026-11-28T02:03:49.123Z"
+      "content_hash": "7e3536d847728ba0289bad4d44c09bc905b0836014a95ac1dcb7f866db300b59",
+      "created_at": "2026-12-03T02:51:39.038Z"
     },
     "domain_intelligence-architecture-intelligence-wquguru-cicada-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wquguru-cicada-learnings-core-invariants",
@@ -54992,6 +54993,54 @@
       "repository": "0xcub3-wblock-learnings",
       "content_hash": "f5cb78fa88f0eacb935b08b562ecdee0137b2e94627eff6f57fb6d01f9208c25",
       "created_at": "2026-12-03T02:41:52.417Z"
+    },
+    "DOM-H-E43BA3BD": {
+      "record_id": "DOM-H-E43BA3BD",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Firebird parser treating unsigned scientific literals as column names",
+      "content": "When implementing operations in `parser/sql/engine/dialect/firebird/src/main/antlr4/imports/firebird/Literals.g4`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "19f12d4446fb4b7650bcac9d3d2e7701151b858a025196994e6e41b2b33a8da1",
+      "summary": "Prevents defects observed in production commit `d601720d`: Firebird parser treating unsigned scientific literals as column names. Unvalidate -> When implementing operations in `parser/sql/engine/dialect/firebird/src/main/antlr4/imports/firebird/Literals.g4`, engineers MUST enforce ri",
+      "provenance": {
+        "source_uri": "project://apache-shardingsphere/apache-shardingsphere-learnings.md",
+        "source_version": "d601720d",
+        "observed_at": "2026-12-03T02:51:32.378Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-shardingsphere)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of apache-shardingsphere"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T02:52:10.589Z"
     }
   }
 }

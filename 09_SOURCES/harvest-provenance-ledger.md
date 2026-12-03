@@ -15557,3 +15557,8 @@ Every entry in this ledger must capture:
 | `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `5f3d888f` | Multi-dimensional audit evidence | 2026-12-03T02:41:40.368Z |
 | `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `2c948bd4` | Multi-dimensional audit evidence | 2026-12-03T02:41:40.526Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `c53a1f06` | Multi-dimensional audit evidence | 2026-12-03T02:41:43.938Z |
+| `learn-github-inikulin-parse5` | `https://github.com/inikulin/parse5` | `c9037808` | Multi-dimensional audit evidence | 2026-12-03T02:51:22.698Z |
+| `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `f4414181` | Multi-dimensional audit evidence | 2026-12-03T02:51:24.995Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `d601720d` | Multi-dimensional audit evidence | 2026-12-03T02:51:33.720Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2602ce7a` | Multi-dimensional audit evidence | 2026-12-03T02:51:34.184Z |
+| `learn-dom-h-e43ba3bd` | `project://apache-shardingsphere` | `d601720d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-shardingsphere-learnings.md` | 2026-12-03T02:52:10.635Z |

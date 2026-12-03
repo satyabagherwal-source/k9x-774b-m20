@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T02:41:54.221Z",
+  "last_updated": "2026-12-03T02:52:11.868Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29408,
+  "total_items": 29416,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233564,10 +233564,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f69d5cd6",
-      "content_hash": "1a494010d18ee9dc3577c07e0f320bae0b24d26ffa8a9a3360e36430ef77c870",
+      "source_version": "2602ce7a",
+      "content_hash": "ba2aa1cfddadebde2bfbb031f74bcfa26cb12828b84ba0b0632c80dcc1316dfc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T09:28:45.507Z"
+      "persisted_at": "2026-12-03T02:51:34.766Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -233576,10 +233576,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2187cd4b",
-      "content_hash": "aee5436e45d7d92345156a6fd7724ebc2d871bafa3b683f2c0527b9035d7953c",
+      "source_version": "2602ce7a",
+      "content_hash": "4d243faee07163b633f81b47d1e2f2a285bd940870006993cbaef68bea61864f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:08:32.354Z"
+      "persisted_at": "2026-12-03T02:51:35.014Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -259893,8 +259893,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "d5eee9d2",
-      "content_hash": "a63e6e406b0cf62479d434a1b1068fe5298470026884c11ade2c11e2b24e92e6",
+      "source_version": "d601720d",
+      "content_hash": "21efba70462b1605b070ccc9f839810e5385b66ab5ae2de7cf13c77361caea32",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -259977,6 +259977,11 @@
           "number": 11715,
           "title": "MySQL Proxy TIMESTAMP result time zone conversion",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11895,
+          "title": "Firebird parser treating unsigned scientific literals as column names",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259984,7 +259989,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T05:55:00.485Z",
+      "verified_at": "2026-12-03T02:51:33.432Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260026,10 +260031,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "d5eee9d2",
-      "content_hash": "728bf68cfeb465ed2d98dbf9ed47192d900ac81da07ac8e64562fe5d36d8e56f",
+      "source_version": "d601720d",
+      "content_hash": "8aa055f99459b24e7326c84f38dd2ba9cbaa3a6cfd6f09a61ad473b712a3779f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T05:55:01.518Z"
+      "persisted_at": "2026-12-03T02:51:34.224Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere",
@@ -260111,9 +260116,9 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "c52e17979c5c4bd8af6f8bc74a0e7ac317c81af2228157a40d6d34be6533578d",
+      "content_hash": "cb6707ac679172818030ff72400cc9d871982e6a69ae15e099493f86dbcaded2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T05:55:06.383Z"
+      "persisted_at": "2026-12-03T02:52:11.609Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere-learning",
@@ -260123,9 +260128,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-shardingsphere-learnings",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bc530b12a0a16ae9e9774eb6eaa83c8db47f0a80724e5ceea243c2e53676287",
+      "content_hash": "2b7865c429dc5b4fa598c48a719b492965d82ab649a9f45a97f6e0ee8703d41d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:55:06.676Z"
+      "persisted_at": "2026-12-03T02:52:11.868Z"
     },
     "learn-huggingface-liconstudio-minimax-h3-vbvr": {
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
@@ -266769,14 +266774,19 @@
       "slug": "louis-cfm-coucou",
       "platform": "github",
       "source_url": "https://github.com/Louis-CFM/coucou",
-      "source_version": "202082ee",
-      "content_hash": "cd5934e1f8ee043bd57519f6519480c53a57ee4b2789f0faec6909d60fa0ecb2",
+      "source_version": "f4414181",
+      "content_hash": "cba1adb0653d63a5188b4295ec0d0f2181d325d27d8ec49f7a4c4be630cece19",
       "dossier_path": "07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
       "promoted_rules": [
         {
           "number": 9604,
           "title": "Empirical Invariant Guard in AnalyzerDictation.swift",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11894,
+          "title": "Coucou Cloud: every ready-made Mochi but the Memory Gardener",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -266785,7 +266795,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T03:13:03.697Z",
+      "verified_at": "2026-12-03T02:51:24.717Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266801,10 +266811,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-louis-cfm-coucou-architecture-intelligence-louis-cfm-coucou-core-invariants.md",
       "title": "Architecture Intelligence: Louis-CFM/coucou Core Invariants",
       "repository": "Louis-CFM/coucou",
-      "source_version": "202082ee",
-      "content_hash": "fe6969252826381d2d2da65a9b0fd43921171fec7de91d5523db62ec43923bb5",
+      "source_version": "f4414181",
+      "content_hash": "0bf68d30e07d0b39255bed20452b8211a49d1ff8d1474f7ab276b18b4db09e08",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T03:13:04.407Z"
+      "persisted_at": "2026-12-03T02:51:25.509Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou",
@@ -266813,10 +266823,10 @@
       "relative_path": "12_DECISIONS/ADR-louis-cfm-coucou-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in Louis-CFM/coucou",
       "repository": "Louis-CFM/coucou",
-      "source_version": "202082ee",
-      "content_hash": "6a9898523190e41431759742162b029740030332ee7770975f879efbd9871c0a",
+      "source_version": "f4414181",
+      "content_hash": "70a8e4e0f91d9cde794af2085ff99b0d886610705c07eb5cccd335f585005077",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T03:13:04.597Z"
+      "persisted_at": "2026-12-03T02:51:25.733Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou",
@@ -266825,10 +266835,10 @@
       "relative_path": "08_VERIFICATION/louis-cfm-coucou-verification-protocol-empirical-defect-shield-for-louis-cfm-cou.md",
       "title": "Verification Protocol: Empirical Defect Shield for Louis-CFM/coucou",
       "repository": "Louis-CFM/coucou",
-      "source_version": "202082ee",
-      "content_hash": "b56cf5907cf663f0fd81fdadfb9d477b085a5b635ca772fb66be1efd39442b28",
+      "source_version": "f4414181",
+      "content_hash": "92bcd1920995067a26b59b9144283cca2117cd23b32928e0fd46482b9b93b7bb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T03:13:04.787Z"
+      "persisted_at": "2026-12-03T02:51:25.930Z"
     },
     "rule-8757": {
       "learning_id": "rule-8757",
@@ -266941,9 +266951,9 @@
       "title": "Architecture Intelligence: louis-cfm-coucou-learnings Core Invariants",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e45e6c480840c917f067185028dc74d7405bbee72ea3c8fa6f43a0193323a8a",
+      "content_hash": "7d3ac36f243706774dafbb592521a161ed0412fc0b990fa2e0332c810259414f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T03:13:19.205Z"
+      "persisted_at": "2026-12-03T02:51:40.099Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou-learnings",
@@ -266953,9 +266963,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in louis-cfm-coucou-learnings",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e80035024eb577b99f62848a7ff358e0c9eb8afaea51c0d54e4b295231b4e1a",
+      "content_hash": "b79976389f2e71664d61de38742dd6aaf74e205ae2ae398e674a73410b3cb0ff",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T03:13:19.393Z"
+      "persisted_at": "2026-12-03T02:51:40.331Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou-learnings",
@@ -266965,9 +266975,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for louis-cfm-coucou-learnings",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "63527d2087e1f54059f67a37609554461cfd271b89644f91579d141cc857eba0",
+      "content_hash": "b1b9c71a42980d4887bd8ce707fe0c6a0954e8265f46b698d53e9859b3c680ec",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T03:13:19.548Z"
+      "persisted_at": "2026-12-03T02:51:40.530Z"
     },
     "candidate_directive-web-ui-align-literal-and-duration-keyword-parsing-with-promql": {
       "item_id": "candidate_directive-web-ui-align-literal-and-duration-keyword-parsing-with-promql",
@@ -268930,8 +268940,8 @@
       "slug": "inikulin-parse5",
       "platform": "github",
       "source_url": "https://github.com/inikulin/parse5",
-      "source_version": "de0102da",
-      "content_hash": "5ce1c10865b46482aa7b5ca522fc2dbb7f26e4c704857c879d3b354d607e9f42",
+      "source_version": "c9037808",
+      "content_hash": "b6519d05885b28c9d706312afd4b742918150828b1535425b3a20d9c5dd49e29",
       "dossier_path": "07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
       "promoted_rules": [
@@ -268954,6 +268964,11 @@
           "number": "EXISTING",
           "title": "bump typescript-eslint from 8.73.0 to 8.74.0",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11893,
+          "title": "lint with oxlint and format with oxfmt",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268961,7 +268976,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T02:03:38.469Z",
+      "verified_at": "2026-12-03T02:51:22.411Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269003,10 +269018,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inikulin-parse5-technical-construction-intelligence-inikulin-parse5-core-invaria.md",
       "title": "Technical Construction Intelligence: inikulin/parse5 Core Invariants",
       "repository": "inikulin/parse5",
-      "source_version": "de0102da",
-      "content_hash": "5fedcf81aa41a9d371204890f21b1036ef452e5dd7ec4e616e12f41a219fe217",
+      "source_version": "c9037808",
+      "content_hash": "2382f4f4ccef95a24cde55eb2f75e5592da8c6e5cf3bb761349df4aaf89e0ea8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:03:39.223Z"
+      "persisted_at": "2026-12-03T02:51:23.210Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5",
@@ -269015,10 +269030,10 @@
       "relative_path": "08_VERIFICATION/inikulin-parse5-verification-protocol-empirical-defect-shield-for-inikulin-parse.md",
       "title": "Verification Protocol: Empirical Defect Shield for inikulin/parse5",
       "repository": "inikulin/parse5",
-      "source_version": "de0102da",
-      "content_hash": "c52c07dc23fc9b18fe74575f26aa4f3f8146cef2e347c96b9b9761412ed70e1a",
+      "source_version": "c9037808",
+      "content_hash": "78599ae1b167193700e74cc0b349dda1e80a3f07ad30ccaa97c18b9da6d98283",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:03:39.459Z"
+      "persisted_at": "2026-12-03T02:51:23.440Z"
     },
     "learn-github-wquguru-cicada": {
       "learning_id": "learn-github-wquguru-cicada",
@@ -269228,9 +269243,9 @@
       "title": "Technical Construction Intelligence: inikulin-parse5-learnings Core Invariants",
       "repository": "inikulin-parse5-learnings",
       "source_version": "HEAD",
-      "content_hash": "540b2310ba5b9403348dc3fcee190451f66cad75deb7d3b3dffb659166c63e60",
+      "content_hash": "7e3536d847728ba0289bad4d44c09bc905b0836014a95ac1dcb7f866db300b59",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:03:49.123Z"
+      "persisted_at": "2026-12-03T02:51:39.038Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5-learnings",
@@ -269240,9 +269255,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for inikulin-parse5-learnings",
       "repository": "inikulin-parse5-learnings",
       "source_version": "HEAD",
-      "content_hash": "907d7159f4348b2d1a16d846cdc09eeecd0e93f4abc64cd06c1cd35f36074871",
+      "content_hash": "05869dc000082574f29d62d2b1dbddce8d366a73adb90b2de37db7c916f06624",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:03:49.335Z"
+      "persisted_at": "2026-12-03T02:51:39.254Z"
     },
     "candidate_directive-windows-a-notice-says-why-listening-stopped-and-a-disconnected-room-mic-shows": {
       "item_id": "candidate_directive-windows-a-notice-says-why-listening-stopped-and-a-disconnected-room-mic-shows",
@@ -406618,6 +406633,108 @@
       "content_hash": "bdecf1329bb358fd6c7079d8fcd2a3e07898a0cb944029c7ec65dde9be21824c",
       "domain_letter": "I",
       "persisted_at": "2026-12-03T02:41:53.625Z"
+    },
+    "rule-11893": {
+      "learning_id": "rule-11893",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11893,
+      "title": "lint with oxlint and format with oxfmt",
+      "source_url": "https://github.com/inikulin/parse5",
+      "source_version": "c9037808",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T02:51:22.411Z"
+    },
+    "candidate_directive-lint-with-oxlint-and-format-with-oxfmt": {
+      "item_id": "candidate_directive-lint-with-oxlint-and-format-with-oxfmt",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KEE0-lint-with-oxlint-and-format-with-oxfmt.md",
+      "title": "lint with oxlint and format with oxfmt",
+      "repository": "inikulin/parse5",
+      "source_version": "c9037808",
+      "content_hash": "b8983fa64933f52778e626e5417d9b172da36f4bdf1fee6c04055fd0d2bbebe1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T02:51:22.971Z"
+    },
+    "rule-11894": {
+      "learning_id": "rule-11894",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11894,
+      "title": "Coucou Cloud: every ready-made Mochi but the Memory Gardener",
+      "source_url": "https://github.com/Louis-CFM/coucou",
+      "source_version": "f4414181",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T02:51:24.717Z"
+    },
+    "candidate_directive-coucou-cloud-every-ready-made-mochi-but-the-memory-gardener": {
+      "item_id": "candidate_directive-coucou-cloud-every-ready-made-mochi-but-the-memory-gardener",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KRFL-coucou-cloud-every-ready-made-mochi-but-the-memory-gardener.md",
+      "title": "Coucou Cloud: every ready-made Mochi but the Memory Gardener",
+      "repository": "louis-cfm-coucou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e101f1d0188064a2c2f12b24751b04b7764ebb42e1b00b9301bb46477990af29",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T02:51:39.877Z"
+    },
+    "rule-11895": {
+      "learning_id": "rule-11895",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11895,
+      "title": "Firebird parser treating unsigned scientific literals as column names",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "d601720d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T02:51:33.432Z"
+    },
+    "candidate_directive-firebird-parser-treating-unsigned-scientific-literals-as-column-names": {
+      "item_id": "candidate_directive-firebird-parser-treating-unsigned-scientific-literals-as-column-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LFPS-firebird-parser-treating-unsigned-scientific-literals-as-column-names.md",
+      "title": "Firebird parser treating unsigned scientific literals as column names",
+      "repository": "apache-shardingsphere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7ad440e3c06d13b3209333fd4026b2e8b8c057c6cd3c5ecbfb11395da4174ff5",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T02:52:11.355Z"
+    },
+    "candidate_directive-nuc-188-implicit-targets-in-class-level-conditionals": {
+      "item_id": "candidate_directive-nuc-188-implicit-targets-in-class-level-conditionals",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KNB1-nuc-188-implicit-targets-in-class-level-conditionals.md",
+      "title": "NUC 188 Implicit Targets in Class-Level Conditionals",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "2602ce7a",
+      "content_hash": "e002efad6b6a6ad9e444a26c7f171247320f9163eec396d6e9ea0a5aa97c4a8e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T02:51:34.529Z"
+    },
+    "candidate_directive-build-lint-with-oxlint-and-format-with-oxfmt": {
+      "item_id": "candidate_directive-build-lint-with-oxlint-and-format-with-oxfmt",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KQM0-build-lint-with-oxlint-and-format-with-oxfmt.md",
+      "title": "build: lint with oxlint and format with oxfmt",
+      "repository": "inikulin-parse5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "864e8963c370ec340c510523e6f455fd8f067d0769fce965355f7fa5233fd748",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T02:51:38.812Z"
     }
   },
   "ai-builder-brain": {

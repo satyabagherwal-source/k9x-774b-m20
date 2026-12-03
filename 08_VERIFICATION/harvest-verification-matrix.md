@@ -15524,3 +15524,8 @@
 | `CYCLE-20261203-7WUJ` | `2026-12-03T02:41:40.363Z` | `fb55/htmlparser2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11890` | Yes (`92f636b2...`) |
 | `CYCLE-20261203-7WYX` | `2026-12-03T02:41:40.521Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11891` | Yes (`68babadf...`) |
 | `CYCLE-20261203-7ZLP` | `2026-12-03T02:41:43.933Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11892` | Yes (`1bed0e9d...`) |
+| `CYCLE-20261203-KE6D` | `2026-12-03T02:51:22.693Z` | `inikulin/parse5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11893` | Yes (`b6519d05...`) |
+| `CYCLE-20261203-KFY5` | `2026-12-03T02:51:24.989Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11894` | Yes (`cba1adb0...`) |
+| `CYCLE-20261203-KMOJ` | `2026-12-03T02:51:33.715Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11895` | Yes (`21efba70...`) |
+| `CYCLE-20261203-KN1E` | `2026-12-03T02:51:34.178Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`a4e5b57d...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T02:52:10.635Z` | `apache-shardingsphere` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E43BA3BD` [Domain H] | Yes (`19f12d44...`) |

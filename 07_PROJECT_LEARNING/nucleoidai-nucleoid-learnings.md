@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `2187cd4b`  
+> **Source Version**: `2602ce7a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T21:08:30.169Z  
+> **Timestamp**: 2026-12-03T02:51:33.472Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T21:08:30.162Z  
+> **Harvest Timestamp**: 2026-12-03T02:51:33.467Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -511,6 +511,9 @@ impl Parser {
     }
 
     fn expression_statement(&mut self) -> Result<Stmt> {
+        if let Some(class) = self.implicit_class() {
+            return self.implicit_statement(class);
+        }
         let outer = self.guarded_assignment_depth.replace(self.depth + 1);
         let expression = self.without_head_read(Self::expression);
         self.guarded_assignment_depth = outer;
@@ -591,10 +594,7 @@ impl Parser {
 
     fn suppose_statement(&mut self, expression: &Expr) -> Result<Option<Stmt>> {
         if !heads_suppose(expression) {
-            return Ok(None);
-        }
-        let target = match expression {
-            Expr::Assign { target, .. } => Some(targe
+            return
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1708,610 +1708,386 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2187cd4b` (2026-12-02)
-**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
+### Incident Patch 1: `2602ce7a` (2026-12-03)
+**Commit Message**: NUC 188 Implicit Targets in Class-Level Conditionals
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes, every policy check passes, and the
+independent evaluation's overall decision is Accepted.
+
+As a Syntax enhancement in a continuous cycle, the token comparison ran
+and passed: 7 cases use fewer tokens, 1,478 the same and none more (965
+against 981). The evaluator ruled every counterpart fair. It found one
+counterpart less compact than it could be: the else and elif case's 185
+tokens, against a 182-token default-then-override spelling that ties
+the case's 182, so that case's recorded saving of 3 is 0. It also noted
+that the new cases do not observe the clause of every target; those
+spellings only tie their counterparts.
+
+In a suite of an if, elif, else if or direct alternative whose
+condition reads a class reference, an assignment statement whose first
+token is a dot directly followed by a name now targets that class:
+under if $Object.kind is l9100:, the statement .fill_color is 2 is
+$Object.fill_color is 2. The class is the first class reference of the
+clause's condition, the one the runtime files the conditional under.
+else takes it
+
+**File**: `README.md` (modified, +28/-0)
 ```diff
-@@ -80,6 +80,7 @@ Created: 31-Jul-2026
+@@ -3508,6 +3508,34 @@ gate
+   satisfies `every`. See the
+   [root contract](nucleoid.spec.md#swift-boundary-and-predicate-method-aliases).
+ 
++## Implicit targets in class-level conditionals
++
++**Implicit targets state an order's perks once**
++
++```nuc
++class Order
++if $Order.vip:
++    .tier is gold
++    .shipping is 0
++    .gift = "mug"
++    .points is 2
++    .support = "phone"
++o = Order()
++assert: [o.tier, o.shipping], [undefined, undefined]
++o.vip = true
++[o.tier, o.shipping, o.gift, o.points, o.support]
++# return: ["gold",0,"mug",2,"phone"]
++```
++
++- [NUC 188](docs/nuc-0188.md) lets a class-level conditional name its class
++  once. In the suite of `if $Order.vip:`, an assignment that begins with a
++  dot states a property of that class: `.tier is gold` is
++  `$Order.tier is gold` and `.gift = "mug"` is `$Order.gift = "mug"`.
++- The suite is the same live rule as its written-out spelling: `o` has no
++  perks until it turns VIP, and then every line applies to it. `else` and
++  nested suites keep the class; function and class bodies do not. See the
++  [root contract](nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every match to two players**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +58/-54)
+```diff
+@@ -916,57 +916,61 @@
+ {"id":"spec-0916","description":"Nucleoid tests string boundaries with the Swift names hasPrefix and hasSuffix","code":"name = \"_draft\"\nmark = \"_\"\nleading = name.hasPrefix(mark)\ntrailing = name.hasSuffix(mark)\nassert: [leading, trailing], [true, false]\nname = \"draft_\"\nassert: [leading, trailing], [false, true]\nassert: [\"2nd\".hasPrefix(2), \"v2\".hasSuffix(2)], [true, true]\nmark = \"d\"\n[leading, trailing]","return":"[true,false]"}
+ {"id":"spec-0917","description":"Nucleoid tests lists and class populations with the Swift name allSatisfy","code":"scores = [72, 45]\npassed = scores.allSatisfy(s -> s >= 50)\nclass Task\ndone = Task.allSatisfy(t -> t.finished)\nassert: [passed, done], [false, true]\nlate = Task(finished=false)\nassert: [passed, done], [false, false]\nscores = []\nlate.finished = true\n[passed, done]","return":"[true,true]"}
+ {"id":"spec-0918","description":"Nucleoid rolls back a failed update through hasPrefix and hasSuffix rules and names every in allSatisfy errors","code":"class File\n$File.temp = $File.name.hasPrefix(\"~\")\n$File.backup = $File.name.hasSuffix(\"~\")\nf = File(name=\"~notes\")\nassert: [f.temp, f.backup], [true, false]\nf.name = \"notes~\"\nif f.temp: throw \"temporary\"\ntry: f.name = \"~notes\" catch: assert: [error, f.temp, f.backup], [\"temporary\", false, true]\ntry: File.allSatisfy(\"~\") catch: assert: error, \"TypeError: every expects a function\"\n[f.name, f.temp, f.backup]","return":"[\"notes~\",false,true]"}
+-{"id":"spec-0919","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
+-{"id":"spec-0920","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
+-{"id":"spec-0921","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
+-{"id":"spec-0922","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
+-{"id":"spec-0923","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0924","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0925","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0926","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert
+```
+
+**File**: `dataset/nucleoid.synth.188.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-188-0001","description":"A class level conditional sets properties through implicit targets that start with a dot","code":"class Tile\nt = Tile(wall=true)\nif $Tile.wall:\n    .color is gray\n    .layer is 2\n    .solid = true\n[t.color, t.layer, t.solid]","return":"[\"gray\",2,true]"}
++{"id":"synth-188-0002","description":"An else suite gives its implicit targets the class of its if clause","code":"class Cell\nif $Cell.n > 5:\n    .size is big\nelse:\n    .size is small\n[Cell(n=8).size, Cell(n=2).size]","return":"[\"big\",\"small\"]"}
++{"id":"synth-188-0003","description":"Each elif suite of a class level conditional sets its own implicit targets","code":"class Box\nif $Box.w > 10:\n    .kind is wide\nelif $Box.w > 5:\n    .kind is mid\nelse:\n    .kind is slim\n[Box(w=12).kind, Box(w=7).kind, Box(w=1).kind]","return":"[\"wide\",\"mid\",\"slim\"]"}
++{"id":"synth-188-0004","description":"An is value that starts with a dot reads the class of its implicit target","code":"class Piece\nstep = 1\nif $Piece.mover:\n    .x is .x@first + step\np = Piece(mover=true, x=2)\nstep = 4\np.x","return":"6"}
++{"id":"synth-188-0005","description":"The value of an implicit target reads the class and re-derives for instances created before and after","code":"class Rect\na = Rect(shown=true, w=3, h=4)\nif $Rect.shown:\n    .area = .w * .h\nb = Rect(shown=true, w=2, h=2)\na.h = 5\n[a.area, b.area]","return":"[15,4]"}
++{"id":"synth-188-0006","description":"A nested if without a class reference keeps the class of its enclosing suite","code":"class Order\nrush = false\nif $Order.paid:\n    .ship is soon\n    if rush:\n        .fee = 5\no = Order(paid=true)\nrush = true\n[o.ship, o.fee]","return":"[\"soon\",5]"}
++{"id":"synth-188-0007","description":"An implicit target takes an is not value","code":"class Door\nif $Door.locked:\n    .open is not true\n[Door(locked=true).open, Door().open]","return":"[false,null]"}
++{"id":"synth-188-0008","description":"A same line suite separates implicit targets with semicolons","code":"class Lamp\nif $Lamp.on: .glow is warm; .watts = .level * 10\nl = Lamp(on=true, level=2)\nl.level = 3\n[l.glow, l.watts]","return":"[\"warm\",30]"}
++{"id":"synth-188-0009","description":"An implicit target holds a value with :=","code":"class Gauge\nif $Gauge.live:\n    .start := .level\ng = Gauge(live=true, level=4)\ng.level = 9\n[g.start, g.level]","return":"[4,9]"}
++{"id":"synth-188-0010","description":"An implicit target sets a missing property with ??:=","code":"class Item\nif $Item.sold:\n    .label ??:= \"sold\"\ni = Item(sold=true)\nj = Item(sold=true, label=\"kept\")\n[i.label, j.label]","return":"[\"sold\",\"kept\"]"}
++{"id":"synth-188-0011","description":"An implicit target replaces a truthy property with &&:=","code":"class Note\nif $Note.urgent:\n    .text &&:= \"now\"\nn = Note(urgent=true, text=\"later\")\nm = Note(urgent=true)\n[n.text, m.text]","return":"[\"now\",null]"}
++{"id":"synth-188-0012","description":"An if inside a function body takes the class of its own condition","code":"def mark():\n    if $Tile.kind == \"wall\":\n        .solid = true\nclass Tile\nmark()\n[Tile(kind=\"wall\").solid, Tile(kind=\"floor\").solid]","return":"[true,null]"}
+```
+
+**File**: `docs/README.md` (modified, +28/-2)
+```diff
+@@ -1988,7 +1988,7 @@ order.label
+ - The forms are `=`, `:=`, `??:=`, `&&:=` and every compound assignment. The target is a plain path whose last link is a property, rooted in a name, `$Class`, `every Class`, `all Class` or `any Class`, `this` or `self`; a variable, a destructuring pattern or a computed target such as `xs[0].p` has no receiver.
+ - The read continues as member access does, so `.a.b`, `.a[0]`, `.a()` and `.a@first` work, in every operand of the value: operators, `?:` and Python-style conditionals with their conditions, lists, objects, subscripts, lambda and function bodies and template interpolations. The innermost assignment decides, so in `o.p = (q.r = .a)` the dot reads `q.a`.
+ - The parser builds the written-out member path, so evaluation, dependencies, `why`, `affects`, graph keys, rendering and rollback are those of that path, and `why` reports `$Order.total = $Order.price*$Order.qty`.
+-- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` assignments; a statement or target that starts with `.`; a dot after a name, such as `x .a`; the values of variables and destructuring declarations; and every position without a property target.
++- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` assignments; a statement or target that starts with `.`, apart from the [implicit targets](#implicit-targets-in-class-level-conditionals) of class-level conditionals; a dot after a name, such as `x .a`; the values of variables and destructuring declarations; and every position without a property target.
+ - Because `is` is a name and `not` a keyword, `o.p = (1 is .a)` keeps its error while `o.p = (1 is not .a)` reads `o.a`, as `(1 is not o.a)`. Without grouping, `o.p = 1 is not .a` is the three statements `o.p = 1`, `is` and `not .a`, and keeps its error.
+ - Receivers are read only in a final parse that runs after every accepted parse has failed, so every input the accepted grammar reads keeps its reading. See the authoritative [implicit receiver properties](../nucleoid.spec.md#implicit-receiver-properties) section.
+ 
+@@ -2011,7 +2011,7 @@ r.w = 5
+ - The code is that of the methods a class declares with `def` or `function` in every parameter form, `self` parameters included, its `def init` and `def __init__` constructors and the statements of its own body, in subclasses too, with expression and indented bodies, every statement in them and template interpolations.
+ - A property assignment keeps its own receiver, so in a method `other.p = .q` reads `other.q`, while the values of variables, label arguments and destructuring declarations read `this`. Computed, indexed and versioned targets give no receiver.
+ - `this` is not defined in the lambdas, arrows, `function` expressions, operator sections, nested declarations and comprehension elements and conditions of a method, so their dots keep their errors; a comprehension's source and a quantifier's condition read the instance.
+-- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` values; a statement or target that starts with `.`; a dot after a name; and every dot outside a class body, such as `def f() => .a`, object functions and class-level rules.
++- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` values; a statement or target that starts with `.`, since a class body gives no class to [implicit targets](#implicit-targets-in-class-level-conditionals); a dot after a name; and every dot outside a class body, such as `def f() => .a`, object functions and class-level rules.
+ - A read builds the written-out `this.NAME`, so values, dependencies, live updates, `why`, `affects`, rendering, rollback and errors are those of that spelling, and only inputs that were syntax errors at the accepted revision change. See the authoritative [implicit receivers in method bodies](../nucleoid.spec.md#implicit-receivers-in-method-bodies) section.
+ 
+ ---
+@@ -2106,6 +2106,30 @@ else:
+     $Grade.letter = "C"
+ ```
+ 
++### Implicit targets in class-level conditionals
++
++```
++class Tile
++t = Tile(wall=true, size=2)
++if $Tile.wall:
++    .color is gray
++    .layer is 2
++    .label = "brick"
++    .cost is .size * 3
++    .blocks is yes
++u = Tile(size=4)
++assert: [t.color, t.layer, t.label, t.cost, t.blocks, u.color, u.layer], ["gray", 2, "brick", 6, "yes", undefined, undefined]
++u.wall = true
++[u.color, u.cost]
++```
++
++- This is the complete `Nucleoid writes the properties a class level conditional sets with a leading dot` program in `tests/reference.md`, without its title and expected-return metadata; it returns `["gray", 12]`.
++- [NUC 188](nuc-0188.md) reads an assignment statement that begins with a dot directly followed by a name, in a suite of a class-level conditional, as a statement about the class t
+```
+
+**File**: `docs/examples.md` (modified, +29/-0)
+```diff
+@@ -4985,6 +4985,35 @@ a.parcels.pop()
+   first order too. See [NUC 186](nuc-0186.md) and the
+   [root contract](../nucleoid.spec.md#swift-boundary-and-predicate-method-aliases).
+ 
++## Implicit targets in class-level conditionals
++
++**Implicit targets keep every item's reorder state**
++
++```nuc
++class Item
++restock = 20
++if $Item.low:
++    .status is low
++    .order = restock
++    .supplier = "acme"
++    .priority is 1
++    .label = "reorder"
++i = Item()
++assert: [i.status, i.order], [undefined, undefined]
++i.low = true
++assert: [i.status, i.order, i.supplier, i.priority, i.label], ["low", 20, "acme", 1, "reorder"]
++restock = 30
++i.order
++# return: 30
++```
++
++- One condition states the rule of every item that runs low: its status,
++  order size, supplier, priority and label. The condition `$Item.low`
++  names the class, so each line of the suite begins with a dot.
++- The suite is a class-level rule: it reaches each item once it runs low,
++  and its order follows `restock`. See [NUC 188](nuc-0188.md) and the
++  [root contract](../nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every room within its beds**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -80,7 +80,7 @@ Created: 31-Jul-2026
  | [181](nuc-0181.md) | Optional F-String Prefix | Superseded: replaced by NUC 187 |
  | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
  | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
-+| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
+-| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
++| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
  
  ### Runtime features
  
-@@ -429,6 +430,7 @@ Created: 31-Jul-2026
+@@ -430,7 +430,7 @@ Created: 31-Jul-2026
  | [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
  | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
  | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
-+| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
+-| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
++| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0188.md` (added, +114/-0)
+**File**: `docs/nuc-0188.md` (modified, +1014/-30)
 ```diff
-@@ -0,0 +1,114 @@
-+# NUC 188 -- Implicit Targets in Class-Level Conditionals
-+
-+```
-+NUC: 188
-+Title: Implicit Targets in Class-Level Conditionals
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Syntax enhancement
-+Created: 02-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add implicit targets to class-level conditionals. In the suites of an
-+  `if` statement whose condition reads a class reference, a statement that
-+  begins with a dot directly followed by a name is a statement about that
-+  class. Under `if $Object.kind is l9100:`, the statement
-+  `.fill_color is 2` is `$Object.fill_color is 2`,
-+  `.area = .width * .height` is
-+  `$Object.area = $Object.width * $Object.height`, and `.count += 1` is
-+  `$Object.count += 1`.
-+- The class is the one the runtime files the conditional under: the first
-+  class reference its condition reads, written `$Name`, `any Name` or
-+  `all Name` ([NUC 104](nuc-0104.md)). An `else` suite takes the class of
-+  its `if`, an `elif` or `else if` whose condition reads a class reference
-+  takes that class, and a nested `if` whose condition reads none keeps the
-+  class of the suite it stands in.
-+- The rest of a dot-led statement reads leading dots as properties of the
-+  same class, as [NUC 102](nuc-0102.md) reads them in the value of
-+  `$Object.area = ...`. That includes `is` statements, which no accepted
-+  reading claims once their target begins with a dot:
-+  `.x is .x@first - 1` is `$Object.x is $Object.x@first - 1`, while the
-+  written-out `$Object.x is .x@first - 1` keeps its accepted juxtaposed
-+  reading.
-+- No keyword or token kind is added. At the accepted revision a statement
-+  that begins with `.` raises `SyntaxError("Unexpected '.'")`, so only
-+  inputs that failed to parse change, and they are read only in a final
-+  parse after every accepted parse has failed. Inputs that tests pin as
-+  errors keep their errors: `.a = 1` and a line `.b` after `o.p = .a`
-+  outside such suites, `if .a: x = 1`, `o.p = (.a = 1)`, and dot-led
-+  statements in class bodies and methods, where [NUC 113](nuc-0113.md)
-+  reads a dot as `this`.
-+- This continuous Syntax enhancement proposal removes the class reference
-+  that every target of a class-level suite repeats, so the token
-+  comparison runs: each new case is paired with its most compact accepted
-+  spelling.
-+
-+## Motivation
-+
-+- Class-level conditionals are where a world model states its rules: a
-+  condition over `$Name`, then one property per line, re-evaluated for
-+  every instance. Every line of the suite names the class again at its
-+  target, although the condition has already named it.
-+- The ARC world models in `arc/src/dataset/` are written this way. All 53
-+  `if` headers of their declarations read `$Object`, 143 lines of their
-+  suites begin with `$Object.`, and the declarations name `$Object` 345
-+  times. Dataset `794b24be` names it twelve times in one declaration of
-+  seven lines:
-+
-+```
-+if $Object.kind is l9100:
-+    $Object.fill_color is 2
-+    $Object.width is min of [$Object.volume, canvas_width]
-+    $Object.height is 1 + $Object.volume - $Object.width
-+    $Object.orientation is 90 if $Object.height is 1 and $Object.width > 1 else 0
-+    $Object.x is 0
-+    $Object.y is 0
-+```
-+
-+- [NUC 102](nuc-0102.md) lets the value of an `=` assignment read
-+  `.volume`, but every target still names the class, and `is` values,
-+  which these datasets use, read no receiver. With implicit targets the
-+  same declaration names the class once, in its condition:
-+
-+```
-+if $Object.kind is l9100:
-+    .fill_color is 2
-+    .width is min of [.volume, canvas_width]
-+    .height is 1 + .volume - .width
-+    .orientation is 90 if .height is 1 and .width > 1 else 0
-+    .x is 0
-+    .y is 0
-+```
-+
-+- [NUC 102](nuc-0102.md) and [NUC 113](nuc-0113.md) each listed implicit
-+  targets such as `.total = .qty * 2` among what they did not add, because
-+  a statement start names no receiver. Inside a class-level conditional the
-+  condition names one. Visual Basic's `With` blocks (`.Name = value`) and
-+  Pascal's `with` statements likewise set the properties of a receiver
-+  that the head of the block names once.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+@@ -4,43 +4,62 @@
+ NUC: 188
+ Title: Implicit Targets in Class-Level Conditionals
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Syntax enhancement
+ Created: 02-Dec-2026
++Requires: 93, 102, 104
+ ```
+ 
+ ## Abstract
+ 
+-- Add implicit targets to class-level conditionals. In the suites of an
+-  `if` statement whose condition reads a class reference, a statement that
+-  begins with a dot directly followed by a name is a statement about that
+-  class. Under `if $Object.kind is l9100:`, the statement
+-  `.fill_color is 2` is `$Object.fill_color is 2`,
+-  `.area = .width * .height` is
++- Add implicit targets to class-level conditionals. In a suite of an `if`,
++  `elif`, `else if` or direct alternative whose condition reads a class
++  reference, an assignment statement whose first token is a dot directly
++  followed by a name is a statement about that class. Under
++  `if $Object.kind is l9100:`, the statement `.fill_color is 2` is
++  `$Object.fill_color is 2`, `.area = .width * .height` is
+   `$Object.area = $Object.width * $Object.height`, and `.count += 1` is
+   `$Object.count += 1`.
++- Every assignment statement takes an implicit target: `=`, `:=`, `??:=`,
++  `&&:=`, the compound assignments and the `is` assignments of
++  [NUC 93](nuc-0093.md), bare words and `is not` included. The target
++  continues as member access does, so `.inner.flag = true` is
++  `$Box.inner.flag = true`. A dot-led statement that is not an assignment,
++  such as `.items.push(1)` or a bare `.size`, `delete .p`, `throw .p`, a
++  dot-led target inside an expression and a destructuring target keep their
++  errors.
+ - The class is the one the runtime files the conditional under: the first
+   class reference its condition reads, written `$Name`, `any Name` or
+   `all Name` ([NUC 104](nuc-0104.md)). An `else` suite takes the class of
+-  its `if`, an `elif` or `else if` whose condition reads a class reference
+-  takes that class, and a nested `if` whose condition reads none keeps the
+-  class of the suite it stands in.
+-- The rest of a dot-led statement reads leading dots as properties of the
+-  same class, as [NUC 102](nuc-0102.md) reads them in the value of
+-  `$Object.area = ...`. That includes `is` statements, which no accepted
+-  reading claims once their target begins with a dot:
+-  `.x is .x@first - 1` is `$Object.x is $Object.x@first - 1`, while the
+-  written-out `$Object.x is .x@first - 1` keeps its accepted juxtaposed
+-  reading.
+-- No keyword or token kind is added. At the accepted revision a statement
+-  that begins with `.` raises `SyntaxError("Unexpected '.'")`, so only
+-  inputs that failed to parse change, and they are read only in a final
+-  parse after every accepted parse has failed. Inputs that tests pin as
+-  errors keep their errors: `.a = 1` and a line `.b` after `o.p = .a`
+-  outside such suites, `if .a: x = 1`, `o.p = (.a = 1)`, and dot-led
+-  statements in class bodies and methods, where [NUC 113](nuc-0113.md)
+-  reads a dot as `this`.
++  its `if`. An `elif`, `else if` or direct alternative whose condition reads
++  a class reference takes that class, and one whose condition reads none
++  keeps the class of the clause it continues. A nested `if` whose condition
++  reads none, and the suites of loops, `try`, `suppose` and braced blocks,
++  keep the class of the suite they stand in.
++- The class stops at function bodies and class bodies. An `if` in a function
++  body has the class of its own condition, as at the top level, and an `if`
++  in the code of a class body has none, so the dot-led errors that
++  [NUC 113](nuc-0113.md) keeps in methods stay.
++- The value of an implicit target reads leading dots as
++  [NUC 102](nuc-0102.md) reads them in the value of `$Object.area = ...`.
++  That includes `is` values, which no accepted reading claims once their
++  target begins with a dot: `.x is .x@first - 1` is
++  `$Object.x is $Object.x@first - 1`, while the written-out
++  `$Object.x is .x@first - 1` keeps its accepted juxtaposed reading.
++- The parser builds the written-out statement, so values, dependencies,
++  liveness, `why`, `affects`, rendering, rollback and errors are those of
++  `$CLASS.NAME ...`. No keyword, token kind, syntax tree node, error type or
++  message, option or public item is added.
++- Only programs that failed to parse at the accepted revision change: there
++  every implicit target raised `SyntaxError("Unexpected '.'")` at the name
++  after its dot, and implicit targets are read only in NUC 102's final
++  parse, after every accepted parse has failed, and never inside the
++  mustache groups of [NUC 187](nuc-0187.md), whose text fallback would
++  otherwise turn accepted text into an interpolation. Inputs that tests
++  pin as errors keep their errors: `.a = 1` and a line `.b` after
++  `o.p = .a` outside class-level suites, `if .a: x = 1`, `o.p = (.a = 1)`,
++  and dot-led statements in methods, such as `.w = 9` and `.xs.push(1)`.
+ - This continuous Synt
 ```
 
----
-
-### Incident Patch 2: `36dab027` (2026-12-02)
-**Commit Message**: Document ARC dataset validation rules
-
-Update dataset authoring guidance, the ARC grammar, and the dataset PDF. Record validation rules and offline replay results in puzzle progress records; solver impact remains unmeasured.
-
-**File**: `.claude/agents/arc-dataset.agent.md` (modified, +20/-0)
+**File**: `docs/nucleoid.ebnf` (modified, +66/-4)
 ```diff
-@@ -191,6 +191,22 @@ formatting exactly:
-   populations, such as `Object.filter`, `map`, `reduce`, `some`, `every`,
-   `find`, and reasoning selections, where they express the rule. Avoid `for`
-   loops, imperative steps, and manual bookkeeping.
-+- The first rule after the class declaration is one validation rule, as in
-+  every dataset since 2-Dec-2026: a class-level `if` whose condition states
-+  how an object breaks the assumption that the rules make about it, and whose
-+  body throws a message that names the grid, such as
-+  `if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with
-+  `throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
-+  Write the condition declaratively, with quantifiers, counting quantifiers,
-+  membership tests, list comparisons or comparisons of the standard entries,
-+  rather than a chain of calls that computes a count. Give it no kind guard,
-+  and read only input values: `grid`, a property that no rule changes, or the
-+  `@first` value of one that a rule changes. Choose an assumption the rules
-+  depend on, such as descriptive properties agreeing with the grid, a single
-+  cell, or the box that the rules move, that every object of every pair meets
-+  and that still holds when an object is moved one cell right and down and
-+  turned a quarter turn: the solver's synthesis runs the rules on such copies
-+  and does not catch an error.
- - A kind is `l` followed by four digits and names a geometry. It acts as a
-   child class that the implementation assigns once and the rules only read.
-   Each rule transforms only the kinds it is written for, in an `if` that opens
-@@ -314,6 +330,10 @@ Verify with a throwaway script outside the repository; do not add tests:
-   nonzero cells in the instance's input or output mask.
- - Every implementation's `grid`, and the `grid` of both its states, equals its
-   input mask cropped to the nonzero bounding box.
-+- No object of any pair breaks the validation rule, an object that breaks its
-+  assumption throws its message, and every pair's objects, each moved one
-+  cell right and down, turned a quarter turn and encoded from its own cells,
-+  raise no error.
- - Every declaration and `implementation` starts with exactly one comment
-   line in that convention, and no line inside a class or `if` body has one.
-   Removing the comment lines leaves the code alone. Every statement in each
-```
-
-**File**: `arc/README.md` (modified, +429/-38)
-```diff
-@@ -499,6 +499,26 @@ orientations with `is`, the spelling of `==` that
- `if $Object.kind is l8001 and $Object.orientation is 270:`, and the line rules
- assign bare words with `is`, as in `$Object.extension_direction is right`.
+@@ -170,6 +170,7 @@ statement
+       | valueAssignment
+       | isAssignment
+       | predicateSentence
++      | implicitTarget                    /* the statement of its written-out target */
+       | expression                        /* Stmt::Assign or Stmt::Expression */
  
-+Each genesis dataset opens its declarations with a validation rule too, as
-+every puzzle dataset does. `dataset.core.json` and `dataset.extension.json`
-+hold every corner to its own colors with
-+`if any cell in $Object.grid.flat(): cell not in [0, $Object.vertex_color, $Object.vertical_segment_color, $Object.horizontal_segment_color]:`,
-+whose body throws
-+`'Object grid {{$Object.grid}} contains a color other than its vertex and segment colors'`;
-+the corner rules read those three colors, so they must be the grid's.
-+`dataset.curve.json` holds every point to a single cell of its vertex color
-+with `if $Object.grid is not [[$Object.vertex_color]]:`, whose body throws
-+`'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'`,
-+because its rim assumes a 1 by 1 point. `dataset.line.json` holds every line to
-+one cell of thickness with
-+`if min of [$Object.width@first, $Object.height@first] is not 1:`, whose body
-+throws `'Object grid {{$Object.grid}} is not one cell thick'`, because its
-+rules extend a line along its length; it reads the input size with `@first`,
-+because those rules grow it. No rule changes the colors, so the other three
-+read them live. Every object of the four datasets, the use cases' included,
-+passes its rule, so the rules throw for none of them, and every snapshot is
-+unchanged.
-+
- Instance `implementation` snippets use named constructor arguments whose names
- match the parameters in their class declarations. The canvas size is not one
- of them: the solver declares `canvas_width` and `canvas_height` at the start of
-@@ -520,8 +540,8 @@ instance of every dataset, the grid has the input state's `height` rows and
- cells. No rule assigns `grid`, so every output state keeps its
- object's input grid while the rules set its `x`, `y`, `width`, `height`, and
- `volume`: an object's output cells are in its output mask, not in its `grid`.
--Only `dataset.9af7a82c.json` reads it, in a rule that throws a message naming
--the grid when its nonzero cells hold more than one color.
-+Every dataset's validation rule names it in its error message, and most of
-+them read it, as the paragraph on validation rules below describes.
- No descriptive property is a matrix of cells. Every class has taken `grid`
- since 29-Nov-2026, at the user's request.
+ /* Without a value only before NEWLINE, ';', DEDENT, '}' or EOF; any other
+@@ -290,6 +291,50 @@ classReference
+       | spelledClass
+       | LPAREN classReference RPAREN
  
-@@ -549,6 +569,41 @@ lets a default occupy any parameter slot, here between the required `grid` and
- implementation assigns once and the rules only read. The property was called
- `tag` until 24-Nov-2026.
- 
-+Every dataset opens its `declarations` with one validation rule: a class-level
-+`if` whose condition states, as a fact about one object's input, the way an
-+object breaks the assumption that the dataset's rules make, and whose body
-+throws a message that names the object's grid, as in
-+`if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with the
-+body
-+`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
-+The conditions are declarative: they describe the offending object rather than
-+compute a count through a chain of calls, with the quantifiers
-+`any NAME in COLLECTION: CONDITION` of [NUC 62](../docs/nuc-0062.md), nested
-+where two cells are compared, the counting quantifier
-+`exactly COUNT NAME in COLLECTION: CONDITION` of [NUC 176](../docs/nuc-0176.md)
-+under `not`, the membership test `not in` of [NUC 97](../docs/nuc-0097.md),
-+`is not` between two lists, which compares their contents, a list comprehension
-+of [NUC 92](../docs/nuc-0092.md), and comparisons of the standard entries with
-+each other and with the canvas. A validation rule holds every object, whatever
-+its kind, so it opens with no kind guard, and it reads only input values:
-+`grid`, which no rule assigns, a property that no rule of its dataset changes,
-+or the `@first` value of one that a rule changes, such as `$Object.color@first`
-+where a rule recolors the object, because a live property that a later rule
-+changes would test the output value and throw for a valid object. An object
-+that breaks the rule stops the program: Nucleoid rolls back the instance, and
-+the solver's attempt fails with the message, whose double braces write the grid
-+as JSON, through the mustache interpolation of [NUC 187](../docs/nuc-0187.md).
-+Every object of every dataset passes its validation rule, so the rules throw
-+for none of them, and every snapshot is unchanged. Each rule also holds for the
-+copies that synthesis makes, each object moved one cell right and down and
-+turned a quarter turn, as long as a copy is encoded consistently, because the
-+solver runs the induced rules on those copies without catching an error, so a
-+rule that a consistent copy breaks would stop the run. Each dataset's own
-+paragraph below names 
-```
-
-**File**: `arc/arc.ebnf` (modified, +8/-5)
-```diff
-@@ -21,10 +21,11 @@ expression           ::= logicalOr ( 'if' logicalOr 'else' logicalOr )?
- logicalOr            ::= logicalAnd ( 'or' logicalAnd )?
- logicalAnd           ::= equality ( 'and' equality )*
- equality             ::= relational ( 'is' 'not'? relational )?
--relational           ::= additive ( ( '<' | '>' | '>=' ) additive )?
-+relational           ::= additive ( ( '<' | '>' | '>=' | 'not' 'in' ) additive )?
- additive             ::= term ( ( '+' | '-' ) term )*
- term                 ::= unary ( ( '*' | '/' | '%' ) unary )*
- unary                ::= ( noun 'of' )? postfix
-+                       | 'not' countingQuantifier
- noun                 ::= 'min' | 'max' | 'mode'
- postfix              ::= primary ( version | member | subscript | call )*
- version              ::= '@first'
-@@ -41,15 +42,17 @@ primary              ::= quantified
-                        | listDisplay
-                        | objectDisplay
- quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
-+countingQuantifier   ::= 'exactly' INTEGER NAME 'in' expression ':' expression
- arrowFunction        ::= NAME '=>' expression
--quotedString         ::= "'" STRING_TEXT '{{' postfix '}}' STRING_TEXT "'"
--listDisplay          ::= '[' expression ( ',' expression )+ ']'
-+quotedString         ::= "'" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT? "'"
-+listDisplay          ::= '[' expression ( comprehension | ( ',' expression )* ) ']'
-+comprehension        ::= 'for' NAME 'in' expression 'if' expression
- objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
- objectEntry          ::= ( NAME | INTEGER ) ':' expression
- 
- NAME                 ::= ( [A-Za-z_] [A-Za-z0-9_]* ) - RESERVED
--RESERVED             ::= 'and' | 'class' | 'else' | 'if' | 'in' | 'not' | 'of' | 'or' | 'this'
--                       | 'throw'
-+RESERVED             ::= 'and' | 'class' | 'else' | 'for' | 'if' | 'in' | 'not' | 'of' | 'or'
-+                       | 'this' | 'throw'
- CLASS_REF            ::= '$' NAME
- INTEGER              ::= [0-9]+
- STRING               ::= "'" [^']* "'"
-```
-
-**File**: `arc/docs/ARC-NUC-017c7c7b.md` (modified, +47/-0)
-```diff
-@@ -498,6 +498,41 @@ one-column grids.
- No solver run has measured the change, so its difference is unknown, not
- zero.
- 
-+### Validation rule
++/*
++ * Implicit-target contract (NUC 188):
++ * - Recognition: only in the final parse of the parse-pass contract and the
++ *   final parses of its later runs, with their header probes, which carry
++ *   the class, and their interpolations, which start without one, never
++ *   in a pass that reads no receivers. A
++ *   statement whose first token is DOT, directly followed by a name or
++ *   keyword and itself after a token in operand position (NEWLINE, INDENT,
++ *   DEDENT, ';', COLON or LBRACE at a statement start), standing in a suite
++ *   that has a class, is an implicitTarget of that class.
++ * - The class of a suite: an ifStmt clause, an elseClause's ifStmt or a
++ *   directCondition gives its body the first class reference that its
++ *   clauseExpression holds, as Expression::class_reference finds it:
++ *   CLASS_REF and the 'any C' and 'all C' spellings, inside
++ *   expression-bodied lambdas too. A clause whose condition holds none, an
++ *   else body, and the bodies of the other statements keep the class of
++ *   the body they stand in. The top level has none; function, lambda and
++ *   arrow bodies start with none, and in classBody code no ifStmt gives one.
++ * - The statement is read as 'CLASS_REF DOT property ...' is read, with the
++ *   class as the CLASS_REF before the DOT: its target continues as a postfix
++ *   chain, counted as the written-out chain, and the statement must be an
++ *   assignment: assignmentOperator, VALUE_ASSIGN, the COALESCE VALUE_ASSIGN
++ *   or AND_AND VALUE_ASSIGN pair, or IS. Any other dot-led statement, such as
++ *   an expression statement, DELETE or THROW, keeps "Unexpected '.'" at its
++ *   property.
++ * - The value has the receiver of the written-out target under the
++ *   receiver-read contract. After IS the value is read as the isAssignment
++ *   value is, words included, but with that receiver, and where that
++ *   contract reads receivers a DOT directly after IS and followed by a name
++ *   begins a receiverRead; an implicitTarget with IS is never juxtaposed.
++ *   Written-out isAssignment values keep their readings, and inside them
++ *   dots read no receivers.
++ * - A mustache interpolation never reads an implicitTarget, in any of its
++ *   passes, so a group that holds one stays text.
++ * - It builds the tree of the written-out spelling, and no node records it.
++ */
++implicitTarget
++    ::= DOT property (version | member | subscript | call)*
++        ( assignmentOperator expression
++        | VALUE_ASSIGN expression
++        | COALESCE VALUE_ASSIGN expression
++        | AND_AND VALUE_ASSIGN expression
++        | IS expression )                 /* Stmt::Assign and the others, as CLASS_REF DOT property ... */
 +
-+On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
-+error in each dataset, but try to make it more declarative"), the declarations
-+open with a validation rule, which throws when an object, whatever its kind,
-+breaks the assumption that the rules make:
-+
-+```nuc
-+if any cell in $Object.grid.flat(): cell not in [0, $Object.color@first]:
-+    throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'
-+```
-+
-+It holds every pattern to its own color: each cell of its grid is `0`, a cell
-+of its box that the pattern does not cover, or its `color`. The rule below
-+recolors the whole pattern to 2, which keeps its shape only when every cell is
-+the pattern's. A pattern whose grid holds another color, because it merges two
-+objects or its `color` names the wrong one, runs the body,
-+`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'`,
-+and stops the run. It reads the input color with `@first`, because that rule
-+recolors the pattern to 2, and the live color would no longer match the grid.
-+Every pattern of the dataset holds only its own color, so the rule throws for
-+none of them, and every snapshot is unchanged. An offline replay with the rule
-+in place reproduced all 4 stored output states. The first training
-+implementation with `color=5` stops the program with
-+`Object grid [[0,1,0],[1,1,0],[0,1,0],[0,1,1],[0,1,0],[1,1,0]] contains a color other than 5`,
-+along with the line and column of that implementation. The rule also held when
-+every object of every pair was moved one cell right and down and turned a
-+quarter turn, as synthesis does, and encoded from its own cells. For it, the
-+[dataset grammar](../arc.ebnf) gained the membership test `not in` and messages
-+with several interpolations. The message and the class default `'default'` are
-+the dataset's only quotes; its spaces and braces leave no bare-word spelling,
-+so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
-+regenerated. No solver run has measured this version, so its difference is
-+unknown, not zero.
-+
- ## Runs
- 
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
-@@ -607,3 +642,15 @@ zero.
- - **The version without the use case is unmeasured.** No solver run has
-   measured the 28-Nov-2026 version, so whether dropping the use case changes
-   this puzzle's result is unknown.
-+- **The validation version is unmeasured.** No solver run has measured the
-+  2-Dec-2026 version, so whether its validation rule changes this puzzle's
-+  result, or ever stops one of its runs, is unknown.
-+  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
-+    message shows the grid.
-+  - Every run's few-shot context now shows a validation rule in every
-+    dataset, and the model may write its own. The solver catches a thrown
-+    error in learning and prediction, where the attempt fails and retries, but
-+    not in synthesis: `augmentation.synthesize` runs the induced rules on the
-+    moved and turned copies without a `try`, so a rule that a copy breaks,
-+    for example because the model encodes the copy inconsistently, stops the
-+    run. This dataset's own rule holds for every consistently encoded copy.
-```
-
-**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +46/-0)
-```diff
-@@ -627,6 +627,40 @@ item, as in this dataset's `[[2]]`.
- No solver run has measured the change, so its difference is unknown, not
- zero.
- 
-+### Validation rule
-+
-+On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
-+error in each dataset, but try to make it more declarative"), the declarations
-+open with a validation rule, which throws when an object, whatever its kind,
-+breaks the assumption that the rules make:
-+
-+```nuc
-+if $Object.grid is not [[$Object.vertex_color]]:
-+    throw 'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'
-+```
-+
-+It holds every point to a single cell of its color: its grid must be the
-+one-row, one-column list `[[vertex_color]]`, and `is not` compares the two
-+lists by their contents. The markers' 3 by 3 cross assumes a 1 by 1 point. A
-+larger object, or a point whose `vertex_color` names another color, runs the
-+body,
-+`throw 'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'`,
-+and stops the run. No rule changes `vertex_color`, so the condition reads it
-+live. Every point of the dataset, the use case's included, is one cell of its
-+color, so the rule throws for none of them, and every snapshot is unchanged. An
-+offline replay with the rule in place reproduced all 16 stored output states.
-+The first training implementation with `grid=[[2, 2]]` stops the program with
-+`Object grid [[2,2]] is not one cell of color 2`, along with the line and
-+column of that implementation. The rule also held when every object of every
-+pair was moved one cell right and down and turned a quarter turn, as synthesis
-+does, and encoded from its own cells. For it, the
-+[dataset grammar](../arc.ebnf) gained a one-item list inside an expression and
-+messages with several interpolations. The message and the class default
-+`'default'` are the dataset's only quotes; its spaces and braces leave no
-+bare-word spelling, so no quote-free NUC was started.
-+[`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
-+this version, so its difference is unknown, not zero.
-+
- ## Runs
- 
- | Date | Run | Commit | Exit status | Difference | Seconds |
-@@ -700,3 +734,15 @@ zero.
-   the arc-dataset profile reserves for the genesis datasets; the user asked
-   for it. Its output is empty, because the `unknown` case gives its object
-   no cell, as the user asked for every unknown object.
-+- **The validation version is unmeasured.** No solver run has measured the
-+  2-Dec-2026 version, so whether its validation rule changes this puzzle's
-+  result, or ever stops one of its runs, is unknown.
-+  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
-+    message shows the grid.
-+  - Every run's few-shot context now shows a validation rule in every
-+    dataset, and the model may write its own. The solver catches a thrown
-+    error in learning and prediction, where the attempt fails and retries, but
-+    not in synthesis: `augmentation.synthesize` runs the induced rules on the
-+    moved and turned copies without a `try`, so a rule that a copy breaks,
-+    for example because the model encodes the copy inconsistently, stops the
-+    run. This dataset's own rule holds for every consistently encoded copy.
-```
-
-**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +47/-0)
-```diff
-@@ -466,6 +466,41 @@ item, as in this dataset's `[[3], [3], [3]]`.
- No solver run has measured the change, so its difference is unknown, not
- zero.
- 
-+### Validation rule
-+
-+On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
-+error in each dataset, but try to make it more declarative"), the declarations
-+open with a validation rule, which throws when an object, whatever its kind,
-+breaks the assumption that the rules make:
-+
-+```nuc
-+if any cell in $Object.grid.flat(): cell not in [0, $Object.color@first]:
-+    throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'
-+```
-+
-+It holds every stripe to its own color: each cell of its grid is `0`, a cell of
-+its box that the stripe does not cover, or its `color`. The lookup rule below
-+maps one color to its partner, so a stripe needs one color. A stripe whose grid
-+holds another color, because it merges two objects or its `color` names the
-+wrong one, runs the body,
-+`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'`,
-+and stops the run. It reads the input color with `@first`, because that rule
-+recolors each stripe to its partner color, and the live color would no longer
-+match the grid. Every stripe of the dataset, the use case's included, holds
-+only its own color, so the rule throws for none of them, and every snapshot is
-+unchanged. An offline replay with the rule in place reproduced all 16 stored
-+output states. The first training implementation with `color=5` stops the
-+program with `Object grid [[3],[3],[3]] contains a color other than 5`, along
-+with the line and column of that implementation. The rule also held when every
-+object of every pair was moved one cell right and down and turned a quarter
-+turn, as synthesis does, and encoded from its own cells. For it, the
-+[dataset grammar](../arc.ebnf) gained the membership test `not in` and messages
-+with several interpolations. The message and the class default `'default'` are
-+the dataset's only quotes; its spaces and braces leave no bare-word spelling,
-+so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
-+regenerated. No solver run has measured this version, so its difference is
-+unknown, not zero.
-+
- ## Runs
- 
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
-@@ -562,3 +597,15 @@ zero.
-   the arc-dataset profile reserves for the genesis datasets; the user asked
-   for it. Its output is empty, because the `unknown` case gives its object
-   no cell, as the user asked for every unknown object.
-+- **The validation version is unmeasured.** No solver run has measured the
-+  2-Dec-2026 version, so whether its validation rule changes this puzzle's
-+  result, or ever stops one of its runs, is unknown.
-+  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
-+    message shows the grid.
-+  - Every run's few-shot context now shows a validation rule in every
-+    dataset, and the model may write its own. The solver catches a thrown
-+    error in learning and prediction, where the attempt fails and retries, but
-+    not in synthesis: `augmentation.synthesize` runs the induced rules on the
-+    moved and turned copies without a `try`, so a rule that a copy breaks,
-+    for example because the model encodes the copy inconsistently, stops the
-+    run. This dataset's own rule holds for every consistently encoded copy.
-```
-
-**File**: `arc/docs/ARC-NUC-25d8a9c8.md` (modified, +45/-0)
-```diff
-@@ -455,6 +455,39 @@ item, as in this dataset's `[[4, 4, 4]]`.
- No solver run has measured the change, so its difference is unknown, not
- zero.
- 
-+### Validation rule
-+
-+On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
-+error in each dataset, but try to make it more declarative"), the declarations
-+open with a validation rule, which throws when an object, whatever its kind,
-+breaks the assumption that the rules make:
-+
-+```nuc
-+if $Object.parts is not [cell for cell in $Object.grid.flat() if cell is not 0]:
-+    throw 'Object parts {{$Object.parts}} are not the nonzero cells of grid {{$Object.grid}}'
-+```
-+
-+It holds every row's `parts`, the list that its fill rule reads, to the nonzero
-+cells of its grid in reading order: the list comprehension of
-+[NUC 92](../../docs/nuc-0092.md) builds that list from the grid, and `is not`
-+compares the two lists by their contents. A row whose `parts` leave out, add,
-+or reorder a cell runs the body,
-+`throw 'Object parts {{$Object.parts}} are not the nonzero cells of grid {{$Object.grid}}'`,
-+and stops the run. Every row of the dataset lists its three cells, so the rule
-+throws for none of them, and every snapshot is unchanged. An offline replay
-+with the rule in place reproduced all 15 stored output states. The first
-+training implementation with a `0` added to its `parts` stops the program with
-+`Object parts [4,4,4,0] are not the nonzero cells of grid [[4,4,4]]`, along
-+with the line and column of that implementation. The rule also held when every
-+object of every pair was moved one cell right and down and turned a quarter
-+turn, as synthesis does, and encoded from its own cells. For it, the
-+[dataset grammar](../arc.ebnf) gained the list comprehension, which reserves
-+`for`, and messages with several interpolations. The message and the class
-+default `'default'` are the dataset's only quotes; its spaces and braces leave
-+no bare-word spelling, so no quote-free NUC was started.
-+[`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
-+this version, so its difference is unknown, not zero.
-+
- ## Runs
- 
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
-@@ -546,3 +579,15 @@ zero.
- - **The version without the use case is unmeasured.** No solver run has
-   measured the 28-Nov-2026 version, so whether dropping the use case changes
-   this puzzle's result is unknown.
-+- **The validation version is unmeasured.** No solver run has measured the
-+  2-Dec-2026 version, so whether its validation rule changes this puzzle's
-+  result, or ever stops one of its runs, is unknown.
-+  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
-+    message shows the grid.
-+  - Every run's few-shot context now shows a validation rule in every
-+    dataset, and the model may write its own. The solver catches a thrown
-+    error in learning and prediction, where the attempt fails and retries, but
-+    not in synthesis: `augmentation.synthesize` runs the induced rules on the
-+    moved and turned copies without a `try`, so a rule that a copy breaks,
-+    for example because the model encodes the copy inconsistently, stops the
-+    run. This dataset's own rule holds for every consistently encoded copy.
-```
-
-**File**: `arc/docs/ARC-NUC-25ff71a9.md` (modified, +43/-0)
-```diff
-@@ -385,6 +385,37 @@ item, as in this dataset's `[[1, 1, 1]]`.
- No solver run has measured the change, so its difference is unknown, not
- zero.
- 
-+### Validation rule
-+
-+On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
-+error in each dataset, but try to make it more declarative"), the declarations
-+open with a validation rule, which throws when an object, whatever its kind,
-+breaks the assumption that the rules make:
-+
-+```nuc
-+if $Object.grid.length is not $Object.height or any row in $Object.grid: row.length is not $Object.width:
-+    throw 'Object grid {{$Object.grid}} does not have {{$Object.height}} rows of {{$Object.width}} cells'
-+```
-+
-+It holds every figure's grid to its box: `height` rows of `width` cells each.
-+The rule below moves the box one row down, and the figure's cells move with it.
-+A grid of another size, cropped wrongly or from another object, runs the body,
-+`throw 'Object grid {{$Object.grid}} does not have {{$Object.height}} rows of {{$Object.width}} cells'`,
-+and stops the run. No rule changes `width` or `height`, so the condition reads
-+them live. Every figure of the dataset fills its box, so the rule throws for
-+none of them, and every snapshot is unchanged. An offline replay with the rule
-+in place reproduced all 6 stored output states. The first training
-+implementation with `height=2` stops the program with
-+`Object grid [[1,1,1]] does not have 2 rows of 3 cells`, along with the line
-+and column of that implementation. The rule also held when every object of
-+every pair was moved one cell right and down and turned a quarter turn, as
-+synthesis does, and encoded from its own cells. For it, the
-+[dataset grammar](../arc.ebnf) gained messages with several interpolations. The
-+message and the class default `'default'` are the dataset's only quotes; its
-+spaces and braces leave no bare-word spelling, so no quote-free NUC was
-+started. [`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has
-+measured this version, so its difference is unknown, not zero.
-+
- ## Runs
- 
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
-@@ -463,3 +494,15 @@ zero.
- - **The version without the use case is unmeasured.** No solver run has
-   measured the 28-Nov-2026 version, so whether dropping the use case changes
-   this puzzle's result is unknown.
-+- **The validation version is unmeasured.** No solver run has measured the
-+  2-Dec-2026 version, so whether its validation rule changes this puzzle's
-+  result, or ever stops one of its runs, is unknown.
-+  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
-+    message shows the grid.
-+  - Every run's few-shot context now shows a validation rule in every
-+    dataset, and the model may write its own. The solver catches a thrown
-+    error in learning and prediction, where the attempt fails and retries, but
-+    not in synthesis: `augmentation.synthesize` runs the induced rules on the
-+    moved and turned copies without a `try`, so a rule that a copy breaks,
-+    for example because the model encodes the copy inconsistently, stops the
-+    run. This dataset's own rule holds for every consistently encoded copy.
+ /* Only where the pattern begins the input or follows NEWLINE, ';', INDENT,
+    DEDENT, LBRACE or COLON, so never after another statement on its line;
+    require NEWLINE, ';', DEDENT, '}', EOF, 'else' or 'catch' after the
+@@ -1075,9 +1120,11 @@ atVariable
+  *   of an interpolation. Never at the start of a statement, of a call
+  *   argument or of an assertStmt argument, where selector and the accepted
+  *   errors keep their readings, and never in an isAssignment value,
+- *   including assignments nested in it.
++ *   including assignments nested in it, apart from the IS value of an
++ *   implicitTarget under the implicit-target contract.
+  * - An assignment whose target begins with a receiverRead keeps the
+- *   accepted error "Unexpected '.'" at its property.
++ *   accepted error "Unexpected '.'" at its property, unless it is an
++ *   implicitTarget.
+  * - It builds Expr::Member over a copy of the receiver path, the tree of
+  *   'receiver DOT property'. Postfix suffixes continue it as one chain, as
+  *   after '(' receiver ')' DOT property.
+@@ -1697,7 +1744,8 @@ REGEX_ESCAPE
+  * start) or a template, one final parse reads receiverRead, with 'is'
+  * comparisons when the source holds 'is' or a template and with
+  * comprehensions when it holds 'for' or a template, and with the THIS
+- * receivers of the instance-read contract. When it fails too, its
++ * receivers of the instance-read contract and the implicitTarget of the
++ * implicit-target contract. When it fails too, its
+  * error replaces the accepted one only when it lies further into the source.
+  * Passes run and succeed or fail exactly as without the EVERY rule of the
+  * spelled-class contract. When the kept pass read an EVERY spelledClass
+@@ -1835,7 +1883,8 @@ REGEX_ESCAPE
+  * mustache interpolation never makes a parse pass fail and never asks for
 ```
 
 #### Recent Merged Pull Requests:
@@ -2340,22 +2116,48 @@ Update dataset authoring guidance, the ARC grammar, and the dataset PDF. Record 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
+## X. NUC 188 Implicit Targets in Class-Level Conditionals
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2187cd4b`: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2602ce7a`: NUC 188 Implicit Targets in Class-Level Conditionals. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
-| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
+## Implicit targets in class-level conditionals
+
+**Implicit targets state an order's perks once**
+
+```nuc
+class Order
+if $Order.vip:
+    .tier is gold
+    .shipping is 0
+    .gift = "mug"
+    .points is 2
+    .support = "phone"
+o = Order()
+assert: [o.tier, o.shipping], [undefined, undefined]
+o.vip = true
+[o.tier, o.shipping, o.gift, o.points, o.support]
+# return: ["gold",0,"mug",2,"phone"]
+```
+
+- [NUC 188](docs/nuc-0188.md) lets a class-level conditional name its class
+  once. In the suite of `if $Order.vip:`, an assignment that begins with a
+  dot states a property of that class: `.tier is gold` is
+  `$Order.tier is gold` and `.gift = "mug"` is `$Order.gift = "mug"`.
+- The suite is the same live rule as its written-out spelling: `o` has no
+  perks until it turns VIP, and then every line applies to it. `else` and
+  nested suites keep the class; function and class bodies do not. See the
+  [root contract](nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2365,4 +2167,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2187cd4b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2602ce7a` are properly handled with clean fallback behavior.

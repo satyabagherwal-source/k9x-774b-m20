@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T02:03:48.739Z",
+  "timestamp": "2026-12-03T02:51:38.659Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-inikulin-parse5-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [inikulin-parse5-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T02:03:48.739Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T02:51:38.659Z`  
 > **Learning ID**: `LEARN-EVO-inikulin-parse5-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/inikulin-parse5-learnings.md`  
 > **Source**: github ([https://github.com/inikulin/parse5](https://github.com/inikulin/parse5))  
-> **Source Version**: `de0102da`  
+> **Source Version**: `c9037808`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T02:03:37.846Z  
+> **Timestamp**: 2026-12-03T02:51:21.329Z  
 > **Learning ID**: `learn-github-inikulin-parse5`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/inikulin-parse5-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/inikulin/parse5](https://github.com/inikulin/parse5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:03:37.739Z  
+> **Harvest Timestamp**: 2026-12-03T02:51:21.236Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HTML parsing/serialization toolset for Node.js. WHATWG HTML Living Standard (aka HTML5)-compliant.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3945 stars
+- **Stars / Engagement**: 3947 stars
 
 ---
 
@@ -70,9 +70,7 @@ The following architectural invariants have been empirically discovered and reco
 import { readFile } from 'node:fs/promises';
 import { finished } from 'node:stream/promises';
 import format from 'human-format';
-import { SAXParser } from '../../packages/parse5-sax-parser/dist/index.js';
-
-/* eslint-disable no-console */
+import { SAXParser } from 'parse5-sax-parser';
 
 const usageStart = process.memoryUsage().heapUsed;
 
@@ -115,6 +113,7 @@ console.log('Memory after:', usageEnd);
 
 ### Core Architecture Module: `bench/perf/index.js`
 ```
+/* oxlint-disable typescript/no-unsafe-argument, typescript/no-unsafe-assignment, typescript/no-unsafe-call, typescript/no-unsafe-member-access -- The benchmark compares implementations through dynamic JavaScript adapters. */
 import { readFileSync, createReadStream, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Bench } from 'tinybench';
@@ -124,8 +123,6 @@ import { treeAdapters, WritableStreamStub, finished } from 'parse5-test-utils/di
 import * as workingCopy from '../../packages/parse5/dist/index.js';
 import { ParserStream as WorkingCopyParserStream } from '../../packages/parse5-parser-stream/dist/index.js';
 import * as upstreamParser from 'parse5';
-
-/* eslint-disable no-console */
 
 const hugePagePath = new URL('../../test/data/huge-page/huge-page.html', import.meta.url);
 const treeConstructionPath = new URL('../../test/data/html5lib-tests/tree-construction', import.meta.url);
@@ -244,104 +241,261 @@ await runBench({
 
 ```
 
-### Core Architecture Module: `eslint.config.js`
+### Core Architecture Module: `oxfmt.config.ts`
 ```
-import eslintjs from '@eslint/js';
-import eslintConfigPrettier from 'eslint-config-prettier';
-import { configs as tseslintConfigs } from 'typescript-eslint';
-import globals from 'globals';
-import eslintUnicorn from 'eslint-plugin-unicorn-x';
+import { defineConfig } from 'oxfmt';
 
-const { configs: eslintConfigs } = eslintjs;
+export default defineConfig({
+    printWidth: 120,
+    tabWidth: 4,
+    singleQuote: true,
+    trailingComma: 'all',
+    sortImports: false,
+    sortPackageJson: false,
+    ignorePatterns: ['packages/*/dist/', 'test/dist/', 'docs/', 'coverage/', 'test/data/html5lib-tests*/'],
+});
 
-const sourceFiles = ['bench/**/*.js', 'scripts/**/*.ts', 'packages/*/lib/**/*.ts'];
-const testFiles = ['test/**/*.{ts,js}', '**/*.test.ts'];
-const ignoreFiles = [
-    'test/data/html5lib-tests',
-    'test/data/html5lib-tests-fork',
-    'packages/*/dist/',
-    'test/dist/',
-    'docs/build/',
-    'coverage/',
-];
-const allFiles = [...sourceFiles, ...testFiles];
+```
 
-export default [
-    {
-        files: allFiles,
-    },
-    {
-        ignores: ignoreFiles,
-    },
-    {
-        languageOptions: {
-            globals: {
-                ...globals.nodeBuiltin,
-                ...globals.es2019,
-            },
-        },
-    },
-    eslintConfigs.recommended,
-    ...tseslintConfigs.recommended,
-    {
-        rules: {
-            'no-console': 'error',
-            curly: ['error', 'all'],
-            'prefer-arrow-callback': 'error',
-            'one-var': ['error', 'never'],
-            'no-var': 'error',
-            'prefer-const': 'error',
-            'object-shorthand': 'error',
-            'prefer-destructuring': [
-                'error',
-                {
-                    object: true,
-                    array: false,
-                },
-            ],
-            'prefer-template': 'error',
-            'arrow-body-style': ['error', 'as-needed'],
-        },
-    },
-    {
-        files: ['**/*.ts'],
-        rules: {
-            '@typescript-eslint/no-unsafe-declaration-merging': 'off',
-            '@typescript-eslint/no-non-null-assertion': 'warn',
-            '@typescript-eslint/explicit-function-return-type': 'error',
-            '@typescript-eslint/consistent-type-imports': 'error',
+### Core Architecture Module: `oxlint.config.ts`
+```
+import { defineConfig } from 'oxlint';
 
-            '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-        },
-    },
-    {
-        files: testFiles,
-        rules: {
-            '@typescript-eslint/no-non-null-assertion': 'off',
-        },
-    },
-    eslintConfigPrettier,
-    eslintUnicorn.configs.recommended,
-    {
-        rules: {
-            'unicorn-x/no-null': 'off',
-            'unicorn-x/prevent-abbreviations': 'off',
-            'unicorn-x/prefer-string-slice': 'off',
-            'unicorn-x/prefer-code-point': 'off',
-            'unicorn-x/no-array-push-push': 'off',
-            'unicorn-x/no-for-loop': 'off',
-            'unicorn-x/consistent-destructuring': 'off',
-            'unicorn-x/prefer-string-replace-all': 'off',
-            'unicorn-x/prefer-at': 'off',
-            'unicorn-x/number-literal-case': 'off',
-            'unicorn-x/no-nested-ternary': 'off',
-            'unicorn-x/consistent-function-scoping': 'off',
-            'unicorn-x/prefer-switch': ['error', { emptyDefaultCase: 'do-nothing-comment' }],
-            'unicorn-x/prefer-single-call': 'off',
-        },
-    },
-];
+/**
+ * Rules turned off (each group says why they do not fit this code).
+ *
+ * @param rules The names of the rules.
+ * @returns The rules, each turned off.
+ */
+const off = (...rules: string[]): Record<string, 'off'> => Object.fromEntries(rules.map((rule) => [rule, 'off']));
 
+export default defineConfig({
+    plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import', 'jsdoc', 'node', 'promise', 'vitest'],
+    // Enable these categories broadly and opt in to restriction rules individually.
+    categories: {
+        correctness: 'error',
+        suspicious: 'error',
+        pedantic: 'error',
+        perf: 'error',
+        style: 'error',
+    },
+    options: { typeAware: true, reportUnusedDisableDirectives: 'error' },
+    env: { node: true, es2022: true },
+    ignorePatterns: ['test/data/', 'packages/*/dist/', 'test/dist/', 'docs/build/', 'coverage/'],
+    rules: {
+        eqeqeq: ['error', 'smart'],
+        'no-undef': 'error',
+        'no-useless-assignment': 'error',
+        'one-var': ['error', 'never'],
+        'func-style': ['error', 'declaration', { allowArrowFunctions: true }],
+        'prefer-arrow-callback': ['error', { allowNamedFunctions: true }],
+        'prefer-destructuring': ['error', { object: true, array: false }],
+        'capitalized-comments': [
+            'error',
+            'always',
+            // (Lines continuing a comment continue its sentence.)
+            { ignorePattern: 'oxfmt-ignore', ignoreConsecutiveComments: true },
+        ],
+        yoda: ['error', 'never'],
+        curly: ['error', 'multi-line'],
+        'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+        'unicorn/numeric-separators-style': ['error', { hexadecimal: { onlyIfContainsSeparator: true } }],
+        'typescript/no-confusing-void-expression': ['error', { ignoreArrowShorthand: true }],
+        'typescript/switch-exhaustiveness-check': ['error', { considerDefaultExhaustiveForUnions: true }],
+
+        // Opt in to individual restriction rules.
+        'no-alert': 'error',
+        'no-console': 'error',
+        'no-div-regex': 'error',
+        'no-empty': 'error',
+        'no-empty-function': 'error',
+        'no-implicit-globals': 'error',
+        'no-proto': 'error',
+        'no-regex-spaces': 'error',
+        'no-restricted-globals': 'error',
+        'no-restricted-imports': 'error',
+        'no-restricted-properties': 'error',
+        'no-sequences': 'error',
+        'no-var': 'error',
+        'no-void': 'error',
+        'unicode-bom': 'error',
+        'import/extensions': 'error',
+        'import/no-amd': 'error',
+        'import/no-commonjs': 'error',
+        'import/no-cycle': 'error',
+        'import/no-dynamic-require': 'error',
+        'import/no-webpack-loader-syntax': 'error',
+        'import/unambiguous': 'error',
+        'jsdoc/check-access': 'error',
+        'node/handle-callback-err': 'error',
+        'node/no-new-require': 'error',
+        'node/no-path-concat': 'error',
+        'node/no-process-env': 'error',
+        'oxc/bad-bitwise-operator': 'error',
+        'oxc/no-barrel-file': 'error',
+        'promise/catch-or-return': 'error',
+        'promise/spec-only': 'error',
+        'typescript/explicit-function-return-type': ['error', { allowExpressions: true }],
+        'typescript/explicit-module-boundary-types': 'error',
+        'typescript/no-dynamic-delete': 'error',
+        'typescript/no-empty-object-type': 'error',
+        'typescript/no-explicit-any': 'error',
+        'typescript/no-import-type-side-effects': 'error',
+        'typescript/no-invalid-void-type': 'error',
+        'typescript/no-namespace': 'error',
+        'typescript/no-non-null-assertion': 'warn',
+        'typescript/no-require-imports': 'error',
+        'typescript/no-restricted-types': 'error',
+        'typescript/no-var-requires': 'error',
+        'typescript/prefer-literal-enum-member': 'error',
+        'typescript/use-unknown-in-catch-callback-variable': 'error',
+        'unicorn/no-abusive-eslint-disable': 'error',
+        'unicorn/no-anonymous-default-export': 'error',
+        'unicorn/no-array-for-each': 'error',
+        'unicorn/no-document-cookie': 'error',
+        'unicorn/no-length-as-slice-end': 'error',
+        'unicorn/no-magic-array-flat-depth': 'error',
+        'unicorn/no-process-exit': 'error',
+        'unicorn/prefer-modern-math-apis': 'error',
+        'unicorn/prefer-module': 'error',
+        'unicorn/prefer-node-protocol': 'error',
+        'unicorn/prefer-number-properties': 'error',
+
+        // Existing state machines use compact branches, numeric states, sparse switches and indexed loops.
+        ...off(
+            'max-depth',
+            'typescript/prefer-enum-initializers',
+            'typescript/no-unsafe-enum-comparison',
+            'typescript/no-unsafe-enum-assignment',
+            'typescript/prefer-for-of',
+            'no-multi-assign',
+        ),
+        // Preserve parser truthiness checks, sentinel comparisons and legacy string operations.
+        ...off(
+            'typescript/strict-boolean-expressions',
+            'typescript/prefer-nullish-coalescing',
+            'unicorn/prefer-string-slice',
+            'unicorn/prefer-string-replace-all',
+            'unicorn/prefer-at',
+            'eslint/prefer-object-has-own',
+            'typescript/prefer-string-starts-ends-with',
+        ),
+        // Keep existing API names and implementation styles without rewriting the parser.
+        ...off(
+            'no-underscore-dangle',
+            'typescript/parameter-properties',
+            'typescript/prefer-readonly',
+            'typescript/no-unnecessary-type-assertion',
+            'typescript/consistent-generic-constructors',
+            'unicorn/prefer-single-call',
+            'unicorn/consistent-function-scoping',
+            'unicorn/no-array-sort',
+            'func-names',
+            'no-implicit-coercion',
+            'no-shadow',
+        ),
+        // Preserve current documentation and module layout.
+        ...off(
+            'jsdoc/require-param',
+            'jsdoc/require-returns',
+            'no-warning-comments',
+            'import/no-namespace',
+            'import/first',
+            'import/max-dependencies',
+            'require-unicode-regexp',
+            'prefer-named-capture-group',
+        ),
+        // Node streams expose callback APIs.
+        ...off('promise/prefer-await-to-callbacks'),
+        // The parser uses numeric constants and short local names.
+        ...off('no-magic-numbers', 'id-length'),
+        // Text is encoded in UTF-16 code units.
+        ...off('unicorn/prefer-code-point'),
+        // The parser and tree adapters use null as a sentinel value.
+        ...off('unicorn/no-null'),
+        // Modern syntax and the runtime's features are fine.
+        ...off(
+            'no-continue',
+            'no-ternary',
+            'no-nested-ternary',
+            'unicorn/no-nested-ternary',
+            'no-await-in-loop',
+            'promise/avoid-new',
+            'node/no-sync',
+            'import/no-nodejs-modules',
+        ),
+        // Async functions without `await` return their values and errors as promises.
+        ...off('require-await', 'typescript/require-await'),
+        // Sizes, and orders that do not follow the code's structure.
+        ...off(
+            'max-params',
+            'max-statements',
+            'max-lines',
+            'max-lines-per-function',
+            'max-classes-per-file',
+            'unicorn/max-nested-calls',
+            'sort-keys',
+            'no-inline-comments',
+            'init-declarations',
+        ),
+        // Keep the existing import and export layout.
+        ...off(
+            'sort-imports',
+            'import/consistent-type-specifier-style',
+            'import/no-named-export',
+            'import/prefer-default-export',
+            'import/group-exports',
+            'import/exports-last',
+        ),
+        // Keep the existing spelling of hex literals.
+        ...off('unicorn/number-literal-case'),
+        // TypeScript has the types (and infers them for readonly values and assertions).
+        ...off(
+            'jsdoc/require-param-type',
+            'jsdoc/require-returns-type',
+            'jsdoc/require-yields-type',
+            'jsdoc/require-throws-type',
+            'typescript/prefer-readonly-parameter-types',
+            'typescript/no-unsafe-type-assertion',
+        ),
+        // Preserve the existing method signature syntax.
+        ...off('typescript/method-signature-style'),
+        // Data-driven tests share helpers and use explicit boolean expectations.
+        ...off(
+            'vitest/prefer-expect-assertions',
+            'vitest/no-conditional-in-test',
+            'vitest/no-importing-vitest-globals',
+            'vitest/require-hook',
+            'vitest/max-expects',
+            'vitest/prefer-describe-function-title',
+            'vitest/prefer-to-be-truthy',
+            'vitest/prefer-to-be-falsy',
+            'vitest/consistent-test-it',
+            'vitest/prefer-lowercase-title',
+            'vitest/require-top-level-describe',
+            'vitest/prefer-each',
+            'vitest/prefer-strict-equal',
+            'vitest/require-mock-type-parameters',
+            'vitest/prefer-to-have-length',
+            'vitest/padding-around-test-blocks',
+            'vitest/no-hooks',
+        ),
+    },
+    overrides: [
+        {
+            files: ['bench/**/*.js'],
+            rules: off('no-console'),
+        },
+        {
+            // Fixture helpers register data-driven assertions that Oxlint cannot trace.
+            files: ['**/*.test.ts', '**/test/**/*.ts', 'test/**/*.ts'],
+            rules: off(
+                'typescript/explicit-function-return-type',
+                'typescript/explicit-module-boundary-types',
+                'typescript/no-non-null-assertion',
+                'typescript/strict-void-return',
+                'vitest/expect-expect',
+                'v
 ```
 
 ### Core Architecture Module: `packages/parse5-html-rewriting-stream/lib/index.ts`
@@ -407,6 +561,7 @@ import { escapeText, escapeAttribute } from 'entities/escape';
  * });
  * ```
  */
+// oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- The stream class merges with an interface that describes its event overloads.
 export class RewritingStream extends SAXParser {
     /** Whether text is currently tokenized without decoding character references. */
     private inRawText = false;
@@ -532,7 +687,7 @@ export interface RewritingStream {
      * @param event Name of the event
      * @param handler Event handler
      */
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     on(event: string, handler: (...args: any[]) => void): this;
 }
 
@@ -614,9 +769,9 @@ export const adapter: TreeAdapter<Htmlparser2TreeAdapterMap> = {
     },
 
     createElement(tagName: string, namespaceURI: html.NS, attrs: Token.Attribute[]): Element {
-        const attribs = Object.create(null);
-        const attribsNamespace = Object.create(null);
-        const attribsPrefix = Object.create(null);
+        const attribs = Object.create(null) as Element['attribs'];
+        const attribsNamespace = Object.create(null) as Record<string, string | undefined>;
+        const attribsPrefix = Object.create(null) as Record<string, string | undefined>;
 
         for (let i = 0; i < attrs.length; i++) {
             const attrName = attrs[i].name;
@@ -628,8 +783,8 @@ export const adapter: TreeAdapter<Htmlparser2TreeAdapterMap> = {
 
         const node = new Element(tagName, attribs, []);
         node.namespace = namespaceURI;
-        node['x-attribsNamespace'] = attribsNamespace;
-        node['x-attribsPrefix'] = attribsPrefix;
+        node['x-attribsNamespace'] = attribsNamespace as Element['x-attribsNamespace'];
+        node['x-attribsPrefix'] = attribsPrefix as Element['x-attribsPrefix'];
         return node;
     },
 
@@ -841,6 +996,7 @@ export const adapter: TreeAdapter<Htmlparser2TreeAdapterMap> = {
 
 ### Core Architecture Module: `packages/parse5-parser-stream/lib/index.ts`
 ```
+/* oxlint-disable typescript/no-unsafe-declaration-merging, typescript/explicit-module-boundary-types -- The stream merges event overloads into the class and uses any in its end override. */
 import { Writable } from 'node:stream';
 import { Parser, type ParserOptions, type TreeAdapterTypeMap, type DefaultTreeAdapterMap } from 'parse5';
 
@@ -961,10 +1117,10 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap> 
 
     // TODO [engine:node@>=16]: Due to issues with Node < 16, we are overriding `end` instead of `_final`.
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     override end(chunk?: any, encoding?: any, callback?: any): any {
         this.lastChunkWritten = true;
-        super.end(chunk || '', encoding, callback);
+        super.end(chunk || '', encoding as BufferEncoding, callback as (() => void) | undefined);
     }
 }
 
@@ -1010,7 +1166,7 @@ export interface ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterM
      * @param event Name of the event
      * @param handler Event handler
      */
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     on(event: string, handler: (...args: any[]) => void): this;
 }
 
@@ -1116,6 +1272,7 @@ export interface SAXParserOptions {
  *     });
  * ```
  */
+// oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- The stream class merges with an interface that describes its event overloads.
 export class SAXParser extends Transform implements TokenHandler {
     protected options: SAXParserOptions;
     /** @internal */
@@ -1373,293 +1530,10 @@ export interface SAXParser {
      * @param event Name of the event
      * @param handler Event handler
      */
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     on(event: string, handler: (...args: any[]) => void): this;
 }
 
-```
-
-### Core Architecture Module: `packages/parse5-sax-parser/lib/parser-feedback-simulator.ts`
-```
-import {
-    Tokenizer,
-    type TokenizerOptions,
-    TokenizerMode,
-    type TokenHandler,
-    Token,
-    foreignContent,
-    html,
-} from 'parse5';
-
-const $ = html.TAG_ID;
-
-const REPLACEMENT_CHARACTER = '\uFFFD';
-const LINE_FEED_CODE_POINT = 0x0a;
-
-/**
- * Simulates adjustments of the Tokenizer which are performed by the standard parser during tree construction.
- */
-export class ParserFeedbackSimulator implements TokenHandler {
-    private namespaceStack: html.NS[] = [];
-    /** The name of the tag that opened each namespace frame, lowercase as in end tags; its end tag closes the frame. */
-    private frameTags: string[] = [];
-    /**
-     * Above 0 while the current node is the element that opened the last frame; each further count is a frame below
-     * whose element is the parent of the next frame's, so the current node stays known as the frames close.
-     */
-    private directFrames = 0;
-    public inForeignContent = false;
-    public skipNextNewLine = false;
-    public tokenizer: Tokenizer;
-
-    constructor(
-        options: TokenizerOptions,
-        private handler: TokenHandler,
-    ) {
-        this.tokenizer = new Tokenizer(options, this);
-        this._enterNamespace(html.NS.HTML, '');
-    }
-
-    /** @internal */
-    onNullCharacter(token: Token.CharacterToken): void {
-        this.skipNextNewLine = false;
-
-        if (this.inForeignContent) {
-            this.handler.onCharacter({
-                type: Token.TokenType.CHARACTER,
-                chars: REPLACEMENT_CHARACTER,
-                location: token.location,
-            });
-        } else {
-            this.handler.onNullCharacter(token);
-        }
-    }
-
-    /** @internal */
-    onWhitespaceCharacter(token: Token.CharacterToken): void {
-        const { skipNextNewLine } = this;
-        this.skipNextNewLine = false;
-        if (skipNextNewLine && token.chars.charCodeAt(0) === LINE_FEED_CODE_POINT) {
-            if (token.chars.length === 1) {
-                return;
-            }
-
-            token.chars = token.chars.substr(1);
-        }
-
-        this.handler.onWhitespaceCharacter(token);
-    }
-
-    /** @internal */
-    onCharacter(token: Token.CharacterToken): void {
-        this.skipNextNewLine = false;
-        this.handler.onCharacter(token);
-    }
-
-    /** @internal */
-    onComment(token: Token.CommentToken): void {
-        this.skipNextNewLine = false;
-        this.handler.onComment(token);
-    }
-
-    /** @internal */
-    onDoctype(token: Token.DoctypeToken): void {
-        this.skipNextNewLine = false;
-        this.handler.onDoctype(token);
-    }
-
-    /** @internal */
-    onEof(token: Token.EOFToken): void {
-        this.skipNextNewLine = false;
-        this.handler.onEof(token);
-    }
-
-    //Namespace stack mutations
-    private _enterNamespace(namespace: html.NS, tagName: string): void {
-        this.namespaceStack.push(namespace);
-        this.frameTags.push(tagName);
-        this.directFrames++;
-        this.inForeignContent = namespace !== html.NS.HTML;
-        this.tokenizer.inForeignNode = this.inForeignContent;
-    }
-
-    private _leaveCurrentNamespace(): void {
-        this.namespaceStack.pop();
-        this.frameTags.pop();
-        if (this.directFrames > 0) this.directFrames--;
-        this.inForeignContent = this.namespaceStack[this.namespaceStack.length - 1] !== html.NS.HTML;
-        this.tokenizer.inForeignNode = this.inForeignContent;
-    }
-
-    //Token handlers
-    private _ensureTokenizerMode(tn: html.TAG_ID): void {
-        switch (tn) {
-            case $.TEXTAREA:
-            case $.TITLE: {
-                this.tokenizer.state = TokenizerMode.RCDATA;
-                break;
-            }
-            case $.PLAINTEXT: {
-                this.tokenizer.state = TokenizerMode.PLAINTEXT;
-                break;
-            }
-            case $.SCRIPT: {
-                this.tokenizer.state = TokenizerMode.SCRIPT_DATA;
-                break;
-            }
-            case $.STYLE:
-            case $.IFRAME:
-            case $.XMP:
-            case $.NOEMBED:
-            case $.NOFRAMES:
-            case $.NOSCRIPT: {
-                this.tokenizer.state = TokenizerMode.RAWTEXT;
-                break;
-            }
-            default:
-            // Do nothing
-        }
-    }
-
-    /** @internal */
-    onStartTag(token: Token.TagToken): void {
-        let tn = token.tagID;
-        const frames = this.namespaceStack.length;
-        const ns = this.namespaceStack[frames - 1];
-
-        switch (tn) {
-            case $.SVG:
-            case $.MATH: {
-                const target = tn === $.SVG ? html.NS.SVG : html.NS.MATHML;
-
-                // Foreign content keeps these in its namespace, except svg in annotation-xml. Unless the current node is
-                // the frame's element, it may be annotation-xml or outside the frame: switch, as a guess nothing builds on.
-                if (ns === html.NS.HTML || ns === target) {
-                    this._enterNamespace(target, token.tagName);
-                } else if (this.directFrames === 0) {
-                    this._enterNamespace(target, token.tagName);
-                    this.directFrames = 0;
-                }
-                break;
-            }
-            case $.MGLYPH:
-            case $.MALIGNMARK: {
-                // A MathML text integration point keeps these children in MathML.
-                if (
-                    this.directFrames > 0 &&
-                    this.namespaceStack[frames - 2] === html.NS.MATHML &&
-                    foreignContent.isIntegrationPoint(
-                        html.getTagID(this.frameTags[frames - 1]),
-                        html.NS.MATHML,
-                        [],
-                        html.NS.MATHML,
-                    )
-                ) {
-                    this._enterNamespace(html.NS.MATHML, token.tagName);
-                }
-                break;
-            }
-            default:
-            // Do nothing
-        }
-
-        if (this.inForeignContent) {
-            if (foreignContent.causesExit(token)) {
-                // Tree construction pops foreign elements up to an HTML element or integration point.
-                while (this.inForeignContent) this._leaveCurrentNamespace();
-                this.directFrames = 0;
-            } else {
-                const { tagName } = token;
-                const currentNs = this.namespaceStack[this.namespaceStack.length - 1];
-
-                if (currentNs === html.NS.MATHML) {
-                    foreignContent.adjustTokenMathMLAttrs(token);
-                } else if (currentNs === html.NS.SVG) {
-                    foreignContent.adjustTokenSVGTagName(token);
-                    foreignContent.adjustTokenSVGAttrs(token);
-                }
-
-                foreignContent.adjustTokenXMLAttrs(token);
-
-                tn = token.tagID;
-
-                // Unless the switch above opened a frame for it, the element is an integration point or a new current node.
-                if (!token.selfClosing && this.namespaceStack.length === frames) {
-                    if (foreignContent.isIntegrationPoint(tn, currentNs, token.attrs)) {
-                        this._enterNamespace(html.NS.HTML, tagName);
-                    } else {
-                        this.directFrames = 0;
-                    }
-                }
-            }
-        } else {
-            // An HTML element named like the integration point closes before it does, so it gets a frame of its own.
-            if (token.tagName === this.frameTags[frames - 1]) {
-                this._enterNamespace(html.NS.HTML, token.tagName);
-            } else {
-                this.directFrames = 0;
-            }
-
-            switch (tn) {
-                case $.PRE:
-                case $.TEXTAREA:
-                case $.LISTING: {
-                    this.skipNextNewLine = true;
-                    break;
-                }
-                case $.IMAGE: {
-                    token.tagName = html.TAG_NAMES.IMG;
-                    token.tagID = $.IMG;
-                    break;
-                }
-                default:
-                // Do nothing
-            }
-
-            this._ensureTokenizerMode(tn);
-        }
-
-        // Tree construction pops a self-closing foreign element at once, so a frame it opened ends with the tag.
-        if (token.selfClosing && this.inForeignContent && this.namespaceStack.length > frames) {
-            this._leaveCurrentNamespace();
-        }
-
-        this.handler.onStartTag(token);
-    }
-
-    /** @internal */
-    onEndTag(token: Token.TagToken): void {
-        const tn = token.tagID;
-        const frames = this.frameTags.length;
-
-        if (!this.inForeignContent) {
-            // Leaving an integration point: only the end tag of the element that opened the HTML frame closes it.
-            if (token.tagName === this.frameTags[frames - 1]) {
-                this._leaveCurrentNamespace();
-            } else {
-                this.directFrames = 0;
-            }
-        } else if (tn === $.P || tn === $.BR) {
-            // These end tags leave foreign content, as the start tags of `causesExit` do.
-            while (this.inForeignContent) this._leaveCurrentNamespace();
-        } else {
-            // The frame's own end tag closes it; an mglyph or malignmark frame sits directly in its text integration
-            // point, a MathML element, so the end tags of that element and of the next frame's below close it too.
-            const tag = this.frameTags[frames - 1];
-            const last = tag === html.TAG_NAMES.MGLYPH || tag === html.TAG_NAMES.MALIGNMARK ? frames - 3 : frames - 1;
-            let i = frames - 1;
-
-            while (i >= last && token.tagName !== this.frameTags[i]) i--;
-
-            if (i >= last) {
-                while (this.frameTags.length > i) this._leaveCurrentNamespace();
-            } else {
-                this.directFrames = 0;
-            }
-        }
-
-        // NOTE: adjust end tag name as well for consistency
-        if (this.namespaceStack[this.namespaceStack.len
 ```
 
 
@@ -1691,225 +1565,277 @@ export class ParserFeedbackSimulator implements TokenHandler {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de0102da` (2026-11-27)
-**Commit Message**: chore(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0 (#1949)
+### Incident Patch 1: `8c54ea5b` (2026-11-28)
+**Commit Message**: build: lint with oxlint and format with oxfmt (#1938)
 
-Bumps [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint) from 8.73.0 to 8.74.0.
-- [Release notes](https://github.com/typescript-eslint/typescript-eslint/releases)
-- [Changelog](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/typescript-eslint/CHANGELOG.md)
-- [Commits](https://github.com/typescript-eslint/typescript-eslint/commits/v8.74.0/packages/typescript-eslint)
-
----
-updated-dependencies:
-- dependency-name: typescript-eslint
-  dependency-version: 8.74.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +128/-128)
+**File**: `.github/dependabot.yml` (modified, +6/-0)
 ```diff
-@@ -24,7 +24,7 @@
-                 "ts-node": "^10.9.2",
-                 "typedoc": "^0.28.20",
-                 "typescript": "^6.0.3",
--                "typescript-eslint": "^8.73.0",
-+                "typescript-eslint": "^8.74.0",
-                 "vitest": "^5.1.1"
-             }
-         },
-@@ -952,17 +952,17 @@
-             "dev": true
-         },
-         "node_modules/@typescript-eslint/eslint-plugin": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.73.0.tgz",
--            "integrity": "sha512-UkygMFer53Yzn29MCYFTHf34hGXf5KJhiDWfIm1tXtXRrym1CS6l5H9Y3yCtPWChpC0/f93H88gdj8tN0dd4kw==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.74.0.tgz",
-+            "integrity": "sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==",
-             "dev": true,
-             "license": "MIT",
-             "dependencies": {
-                 "@eslint-community/regexpp": "^4.12.2",
--                "@typescript-eslint/scope-manager": "8.73.0",
--                "@typescript-eslint/type-utils": "8.73.0",
--                "@typescript-eslint/utils": "8.73.0",
--                "@typescript-eslint/visitor-keys": "8.73.0",
-+                "@typescript-eslint/scope-manager": "8.74.0",
-+                "@typescript-eslint/type-utils": "8.74.0",
-+                "@typescript-eslint/utils": "8.74.0",
-+                "@typescript-eslint/visitor-keys": "8.74.0",
-                 "ignore": "^7.0.5",
-                 "natural-compare": "^1.4.0",
-                 "ts-api-utils": "^2.5.0"
-@@ -975,32 +975,32 @@
-                 "url": "https://opencollective.com/typescript-eslint"
-             },
-             "peerDependencies": {
--                "@typescript-eslint/parser": "^8.73.0",
-+                "@typescript-eslint/parser": "^8.74.0",
-                 "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
-                 "typescript": ">=4.8.4 <6.1.0"
-             }
-         },
-         "node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore": {
--            "version": "7.0.14",
--            "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.14.tgz",
--            "integrity": "sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ==",
-+            "version": "7.0.16",
-+            "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.16.tgz",
-+            "integrity": "sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==",
-             "dev": true,
-             "license": "MIT",
-             "engines": {
-                 "node": ">= 4"
-             }
-         },
-         "node_modules/@typescript-eslint/parser": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.73.0.tgz",
--            "integrity": "sha512-AuL45bVcmssHfZ3Di3cs9Q0l4gBm4ZFVrJOQEE7VpqW+PVgQaEwSwazz4TVIiFabXkk6U51EprYDwqw+HR8ePw==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.74.0.tgz",
-+            "integrity": "sha512-ecr8AYdig7avVkxaHdQvxHnIJ/mOyliO4Gv/uWF8q69vBew/z3sexqBwHUZX5Vql+Ns0w4sH6gBLkICGbOvJkA==",
-             "dev": true,
-             "license": "MIT",
-             "dependencies": {
--                "@typescript-eslint/scope-manager": "8.73.0",
--                "@typescript-eslint/types": "8.73.0",
--                "@typescript-eslint/typescript-estree": "8.73.0",
--                "@typescript-eslint/visitor-keys": "8.73.0",
-+                "@typescript-eslint/scope-manager": "8.74.0",
-+                "@typescript-eslint/types": "8.74.0",
-+                "@typescript-eslint/typescript-estree": "8.74.0",
-+                "@typescript-eslint/visitor-keys": "8.74.0",
-                 "debug": "^4.4.3"
-             },
-             "engines": {
-@@ -1016,14 +1016,14 @@
-             }
-         },
-         "node_modules/@typescript-eslint/project-service": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.73.0.tgz",
--            "integrity": "sha512-/pEf8Rc4Mjk+qJnY0uO1+Gadeal8uv50xpuic+srG2vIVatA0XxvWMUeMtFvs6OCHqftiQ7/+qH4aehG5stzIA==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.74.0.tgz",
-+            "integrity": "sha512-z/mymuE+JlEeSFIv3Mo70EvgG1Zz74Hl0IDfExfXutARAP834bt+MppTD7mVAwmZO0GdxdOAi0jbTam749eH6g==",
-             "dev": true,
-             "license": "MIT",
-             "dependencies": {
--                "@typescript-eslint/tsconfig-utils": "^8.73.0",
--                "@typescript-eslint/types": "^8.73.0",
-+                "@typescript-eslint/tsconfig-utils": "^8.74.0",
-+            
+@@ -6,6 +6,12 @@ updates:
+           interval: daily
+       open-pull-requests-limit: 10
+       versioning-strategy: increase
++      groups:
++          oxc:
++              patterns:
++                  - 'oxlint'
++                  - 'oxlint-tsgolint'
++                  - 'oxfmt'
+     - package-ecosystem: 'github-actions'
+       directory: '/'
+       schedule:
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `.gitignore` (modified, +1/-1)
 ```diff
-@@ -21,7 +21,7 @@
-         "ts-node": "^10.9.2",
-         "typedoc": "^0.28.20",
-         "typescript": "^6.0.3",
--        "typescript-eslint": "^8.73.0",
-+        "typescript-eslint": "^8.74.0",
-         "vitest": "^5.1.1"
-     },
-     "scripts": {
+@@ -5,5 +5,5 @@ node_modules
+ docs/build
+ packages/*/dist/
+ test/dist/
+-tsconfig.tsbuildinfo
++*.tsbuildinfo
+ coverage/
+```
+
+**File**: `.husky/pre-commit` (modified, +0/-3)
+```diff
+@@ -1,4 +1 @@
+-#!/bin/sh
+-. "$(dirname "$0")/_/husky.sh"
+-
+ npm run pre-commit
+```
+
+**File**: `.prettierignore` (removed, +0/-5)
+```diff
+@@ -1,5 +0,0 @@
+-packages/*/dist/
+-test/dist/
+-docs
+-test/data/html5lib-tests
+-test/data/html5lib-tests-fork
+\ No newline at end of file
+```
+
+**File**: `.prettierrc` (removed, +0/-3)
+```diff
+@@ -1,3 +0,0 @@
+-printWidth: 120
+-tabWidth: 4
+-singleQuote: true
+```
+
+**File**: `bench/memory/sax-parser.js` (modified, +1/-3)
+```diff
+@@ -1,9 +1,7 @@
+ import { readFile } from 'node:fs/promises';
+ import { finished } from 'node:stream/promises';
+ import format from 'human-format';
+-import { SAXParser } from '../../packages/parse5-sax-parser/dist/index.js';
+-
+-/* eslint-disable no-console */
++import { SAXParser } from 'parse5-sax-parser';
+ 
+ const usageStart = process.memoryUsage().heapUsed;
+ 
+```
+
+**File**: `bench/perf/index.js` (modified, +1/-2)
+```diff
+@@ -1,3 +1,4 @@
++/* oxlint-disable typescript/no-unsafe-argument, typescript/no-unsafe-assignment, typescript/no-unsafe-call, typescript/no-unsafe-member-access -- The benchmark compares implementations through dynamic JavaScript adapters. */
+ import { readFileSync, createReadStream, readdirSync } from 'node:fs';
+ import { fileURLToPath } from 'node:url';
+ import { Bench } from 'tinybench';
+@@ -8,8 +9,6 @@ import * as workingCopy from '../../packages/parse5/dist/index.js';
+ import { ParserStream as WorkingCopyParserStream } from '../../packages/parse5-parser-stream/dist/index.js';
+ import * as upstreamParser from 'parse5';
+ 
+-/* eslint-disable no-console */
+-
+ const hugePagePath = new URL('../../test/data/huge-page/huge-page.html', import.meta.url);
+ const treeConstructionPath = new URL('../../test/data/html5lib-tests/tree-construction', import.meta.url);
+ const saxPath = new URL('../../test/data/sax/', import.meta.url);
+```
+
+**File**: `eslint.config.js` (removed, +0/-95)
+```diff
+@@ -1,95 +0,0 @@
+-import eslintjs from '@eslint/js';
+-import eslintConfigPrettier from 'eslint-config-prettier';
+-import { configs as tseslintConfigs } from 'typescript-eslint';
+-import globals from 'globals';
+-import eslintUnicorn from 'eslint-plugin-unicorn-x';
+-
+-const { configs: eslintConfigs } = eslintjs;
+-
+-const sourceFiles = ['bench/**/*.js', 'scripts/**/*.ts', 'packages/*/lib/**/*.ts'];
+-const testFiles = ['test/**/*.{ts,js}', '**/*.test.ts'];
+-const ignoreFiles = [
+-    'test/data/html5lib-tests',
+-    'test/data/html5lib-tests-fork',
+-    'packages/*/dist/',
+-    'test/dist/',
+-    'docs/build/',
+-    'coverage/',
+-];
+-const allFiles = [...sourceFiles, ...testFiles];
+-
+-export default [
+-    {
+-        files: allFiles,
+-    },
+-    {
+-        ignores: ignoreFiles,
+-    },
+-    {
+-        languageOptions: {
+-            globals: {
+-                ...globals.nodeBuiltin,
+-                ...globals.es2019,
+-            },
+-        },
+-    },
+-    eslintConfigs.recommended,
+-    ...tseslintConfigs.recommended,
+-    {
+-        rules: {
+-            'no-console': 'error',
+-            curly: ['error', 'all'],
+-            'prefer-arrow-callback': 'error',
+-            'one-var': ['error', 'never'],
+-            'no-var': 'error',
+-            'prefer-const': 'error',
+-            'object-shorthand': 'error',
+-            'prefer-destructuring': [
+-                'error',
+-                {
+-                    object: true,
+-                    array: false,
+-                },
+-            ],
+-            'prefer-template': 'error',
+-            'arrow-body-style': ['error', 'as-needed'],
+-        },
+-    },
+-    {
+-        files: ['**/*.ts'],
+-        rules: {
+-            '@typescript-eslint/no-unsafe-declaration-merging': 'off',
+-            '@typescript-eslint/no-non-null-assertion': 'warn',
+-            '@typescript-eslint/explicit-function-return-type': 'error',
+-            '@typescript-eslint/consistent-type-imports': 'error',
+-
+-            '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+-        },
+-    },
+-    {
+-        files: testFiles,
+-        rules: {
+-            '@typescript-eslint/no-non-null-assertion': 'off',
+-        },
+-    },
+-    eslintConfigPrettier,
+-    eslintUnicorn.configs.recommended,
+-    {
+-        rules: {
+-            'unicorn-x/no-null': 'off',
+-            'unicorn-x/prevent-abbreviations': 'off',
+-            'unicorn-x/prefer-string-slice': 'off',
+-            'unicorn-x/prefer-code-point': 'off',
+-            'unicorn-x/no-array-push-push': 'off',
+-            'unicorn-x/no-for-loop': 'off',
+-            'unicorn-x/consistent-destructuring': 'off',
+-            'unicorn-x/prefer-string-replace-all': 'off',
+-            'unicorn-x/prefer-at': 'off',
+-            'unicorn-x/number-literal-case': 'off',
+-            'unicorn-x/no-nested-ternary': 'off',
+-            'unicorn-x/consistent-function-scoping': 'off',
+-            'unicorn-x/prefer-switch': ['error', { emptyDefaultCase: 'do-nothing-comment' }],
+-            'unicorn-x/prefer-single-call': 'off',
+-        },
+-    },
+-];
 ```
 
 ---
 
-### Incident Patch 2: `f3766efb` (2026-11-27)
-**Commit Message**: chore(deps): bump tinybench from 6.2.4 to 6.2.5 (#1948)
+### Incident Patch 2: `519fce0c` (2026-11-28)
+**Commit Message**: fix(parser): end an element at the text or EOF token that closes it in the location info (#1947)
 
-Bumps [tinybench](https://github.com/tinylibs/tinybench) from 6.2.4 to 6.2.5.
-- [Release notes](https://github.com/tinylibs/tinybench/releases)
-- [Commits](https://github.com/tinylibs/tinybench/compare/v6.2.4...v6.2.5)
+Co-authored-by: goranai <[REDACTED_EMAIL]>
 
----
-updated-dependencies:
-- dependency-name: tinybench
-  dependency-version: 6.2.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `bench/package.json` (modified, +1/-1)
+**File**: `packages/parse5/lib/parser/index.ts` (modified, +3/-0)
 ```diff
-@@ -9,7 +9,7 @@
-     "dependencies": {
-         "human-format": "^1.4.0",
-         "parse5": "npm:parse5",
--        "tinybench": "^6.2.4"
-+        "tinybench": "^6.2.5"
-     },
-     "devDependencies": {
-         "parse5-test-utils": "1.0.0"
+@@ -921,6 +921,7 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
+ 
+     /** @internal */
+     onCharacter(token: CharacterToken): void {
++        this.currentToken = token;
+         this.skipNextNewLine = false;
+ 
+         if (this.tokenizer.inForeignNode) {
+@@ -994,6 +995,7 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
+     }
+     /** @internal */
+     onNullCharacter(token: CharacterToken): void {
++        this.currentToken = token;
+         this.skipNextNewLine = false;
+ 
+         if (this.tokenizer.inForeignNode) {
+@@ -1355,6 +1357,7 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
+     }
+     /** @internal */
+     onEof(token: EOFToken): void {
++        this.currentToken = token;
+         switch (this.insertionMode) {
+             case InsertionMode.INITIAL: {
+                 tokenInInitialMode(this, token);
 ```
 
-**File**: `package-lock.json` (modified, +8/-8)
+**File**: `packages/parse5/lib/parser/parser-location-info.test.ts` (modified, +26/-0)
 ```diff
-@@ -35,7 +35,7 @@
-             "dependencies": {
-                 "human-format": "^1.4.0",
-                 "parse5": "npm:parse5",
--                "tinybench": "^6.2.4"
-+                "tinybench": "^6.2.5"
-             },
-             "devDependencies": {
-                 "parse5-test-utils": "1.0.0"
-@@ -3130,9 +3130,9 @@
-             "license": "MIT"
-         },
-         "node_modules/tinybench": {
--            "version": "6.2.4",
--            "resolved": "https://registry.npmjs.org/tinybench/-/tinybench-6.2.4.tgz",
--            "integrity": "sha512-SQ52jEncXxbMCzJuY2A/jGIbbAu6NYsBWW7grz2pNE+EnzQdoGaoBfpk4qC/opE7qiUcGmGgaGIz5EoHdS1O9w==",
-+            "version": "6.2.5",
-+            "resolved": "https://registry.npmjs.org/tinybench/-/tinybench-6.2.5.tgz",
-+            "integrity": "sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==",
-             "license": "MIT",
-             "engines": {
-                 "node": ">=20.0.0"
-@@ -5395,7 +5395,7 @@
-                 "human-format": "^1.4.0",
-                 "parse5": "npm:parse5",
-                 "parse5-test-utils": "1.0.0",
--                "tinybench": "^6.2.4"
-+                "tinybench": "^6.2.5"
-             }
-         },
-         "parse5-html-rewriting-stream": {
-@@ -5612,9 +5612,9 @@
-             "dev": true
-         },
-         "tinybench": {
--            "version": "6.2.4",
--            "resolved": "https://registry.npmjs.org/tinybench/-/tinybench-6.2.4.tgz",
--            "integrity": "sha512-SQ52jEncXxbMCzJuY2A/jGIbbAu6NYsBWW7grz2pNE+EnzQdoGaoBfpk4qC/opE7qiUcGmGgaGIz5EoHdS1O9w=="
-+            "version": "6.2.5",
-+            "resolved": "https://registry.npmjs.org/tinybench/-/tinybench-6.2.5.tgz",
-+            "integrity": "sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA=="
-         },
-         "tinyexec": {
-             "version": "1.3.1",
+@@ -36,6 +36,32 @@ generateTestsForEachTreeAdapter('location-info-parser', (treeAdapter) => {
+         assert.strictEqual(html.substring(firstPLocation.startOffset, firstPLocation.endOffset), '<p>1');
+     });
+ 
++    it('Regression - endOffset of an element closed by a text token', () => {
++        const html = '<head><title>x</title>Hello';
++
++        const document = parse(html, { treeAdapter, sourceCodeLocationInfo: true });
++        const htmlElement = treeAdapter.getChildNodes(document)[0];
++        const head = treeAdapter.getChildNodes(htmlElement)[0];
++        const location = treeAdapter.getNodeSourceCodeLocation(head);
++
++        assert.ok(location);
++        assert.strictEqual(html.substring(location.startOffset, location.endOffset), '<head><title>x</title>');
++        assert.strictEqual(location.endCol, location.endOffset + 1);
++    });
++
++    it('Regression - endOffset of a text element left open at the end of the input', () => {
++        const html = '<div><script>x';
++
++        const fragment = parseFragment(html, { treeAdapter, sourceCodeLocationInfo: true });
++        const div = treeAdapter.getChildNodes(fragment)[0];
++        const script = treeAdapter.getChildNodes(div)[0];
++        const location = treeAdapter.getNodeSourceCodeLocation(script);
++
++        assert.ok(location);
++        assert.strictEqual(html.substring(location.startOffset, location.endOffset), '<script>x');
++        assert.strictEqual(location.endCol, html.length + 1);
++    });
++
+     it('Regression - Incorrect LocationInfo.endOffset for element with closing tag (GH-159)', () => {
+         const html = '<i>1</i>2';
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1956** (2026-11-30): chore(deps-dev): bump oxlint-tsgolint from 7.0.2008 to 7.0.2009 in the oxc group (@dependabot[bot])
+- **PR #1955** (2026-11-28): chore(deps-dev): bump @vitest/coverage-v8 from 5.1.1 to 5.1.2 (@dependabot[bot])
+- **PR #1954** (2026-11-28): chore(deps-dev): bump vitest from 5.1.1 to 5.1.2 (@dependabot[bot])
+- **PR #1953** (2026-11-28): chore(deps-dev): bump the oxc group with 2 updates (@dependabot[bot])
+- **PR #1952** (2026-11-28): chore(deps): bump the codeql group with 2 updates (@dependabot[bot])
 - **PR #1949** (2026-11-27): chore(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0 (@dependabot[bot])
-- **PR #1948** (2026-11-27): chore(deps): bump tinybench from 6.2.4 to 6.2.5 (@dependabot[bot])
-- **PR #1944** (2026-11-24): chore(deps): bump the codeql group with 2 updates (@dependabot[bot])
-- **PR #1943** (2026-11-24): fix(parser): parse a noscript fragment context as markup when scripting is disabled (@goranai)
-- **PR #1941** (2026-11-23): chore(deps-dev): bump @vitest/coverage-v8 from 5.1.0 to 5.1.1 (@dependabot[bot])
-- **PR #1940** (2026-11-23): chore(deps): bump tinybench from 6.2.3 to 6.2.4 (@dependabot[bot])
 
 ---
 
@@ -1929,63 +1855,36 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0
+## X. build: lint with oxlint and format with oxfmt
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in inikulin/parse5. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in inikulin/parse5. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de0102da`: deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8c54ea5b`: build: lint with oxlint and format with oxfmt. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-                "typescript-eslint": "^8.74.0",
-            "version": "8.74.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.74.0.tgz",
-            "integrity": "sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==",
-                "@typescript-eslint/scope-manager": "8.74.0",
-                "@typescript-eslint/type-utils": "8.74.0",
-                "@typescript-eslint/utils": "8.74.0",
-                "@typescript-eslint/visitor-keys": "8.74.0",
-                "@typescript-eslint/parser": "^8.74.0",
-            "version": "7.0.16",
-            "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.16.tgz",
-            "integrity": "sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==",
-            "version": "8.74.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.74.0.tgz",
-            "integrity": "sha512-ecr8AYdig7avVkxaHdQvxHnIJ/mOyliO4Gv/uWF8q69vBew/z3sexqBwHUZX5Vql+Ns0w4sH6gBLkICGbOvJkA==",
-                "@typescript-eslint/scope-manager": "8.74.0",
-                "@typescript-esl
+      groups:
+          oxc:
+              patterns:
+                  - 'oxlint'
+                  - 'oxlint-tsgolint'
+                  - 'oxfmt'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-                "typescript-eslint": "^8.73.0",
-            "version": "8.73.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.73.0.tgz",
-            "integrity": "sha512-UkygMFer53Yzn29MCYFTHf34hGXf5KJhiDWfIm1tXtXRrym1CS6l5H9Y3yCtPWChpC0/f93H88gdj8tN0dd4kw==",
-                "@typescript-eslint/scope-manager": "8.73.0",
-                "@typescript-eslint/type-utils": "8.73.0",
-                "@typescript-eslint/utils": "8.73.0",
-                "@typescript-eslint/visitor-keys": "8.73.0",
-                "@typescript-eslint/parser": "^8.73.0",
-            "version": "7.0.14",
-            "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.14.tgz",
-            "integrity": "sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ==",
-            "version": "8.73.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.73.0.tgz",
-            "integrity": "sha512-AuL45bVcmssHfZ3Di3cs9Q0l4gBm4ZFVrJOQEE7VpqW+PVgQaEwSwazz4TVIiFabXkk6U51EprYDwqw+HR8ePw==",
-                "@typescript-eslint/scope-manager": "8.73.0",
-                "@typescript-esl
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de0102da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8c54ea5b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

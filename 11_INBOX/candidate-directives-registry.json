@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T02:41:53.625Z",
+  "last_updated": "2026-12-03T02:52:11.355Z",
   "directives": [
     {
       "id": "CD-001",
@@ -83705,14 +83705,14 @@
     },
     {
       "id": "CD-KQM0",
-      "directive_title": "report schema change outcomes in logs",
-      "source_repo": "risingwavelabs/risingwave",
-      "source_commit": "056dde65",
-      "staged_file": "11_INBOX/candidate-directives/CD-KQM0-report-schema-change-outcomes-in-logs.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-30",
-      "domain_letter": "I"
+      "directive_title": "build: lint with oxlint and format with oxfmt",
+      "source_repo": "inikulin-parse5-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KQM0-build-lint-with-oxlint-and-format-with-oxfmt.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
     },
     {
       "id": "CD-KY3D",
@@ -97873,6 +97873,68 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-KEE0",
+      "directive_title": "lint with oxlint and format with oxfmt",
+      "source_repo": "inikulin/parse5",
+      "source_commit": "c9037808",
+      "staged_file": "11_INBOX/candidate-directives/CD-KEE0-lint-with-oxlint-and-format-with-oxfmt.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KRFL",
+      "directive_title": "Coucou Cloud: every ready-made Mochi but the Memory Gardener",
+      "source_repo": "louis-cfm-coucou-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KRFL-coucou-cloud-every-ready-made-mochi-but-the-memory-gardener.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KNB1",
+      "directive_title": "NUC 188 Implicit Targets in Class-Level Conditionals",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "2602ce7a",
+      "staged_file": "11_INBOX/candidate-directives/CD-KNB1-nuc-188-implicit-targets-in-class-level-conditionals.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-13D08A",
+      "directive_title": "build: lint with oxlint and format with oxfmt",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "inikulin-parse5",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-13D08A-build-lint-with-oxlint-and-format-with-o.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-316E6E",
+      "directive_title": "Coucou Cloud: every ready-made Mochi but the Memory Gardener",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "louis-cfm-coucou",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-316E6E-coucou-cloud-every-ready-made-mochi-but-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-LFPS",
+      "directive_title": "Firebird parser treating unsigned scientific literals as column names",
+      "source_repo": "apache-shardingsphere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LFPS-firebird-parser-treating-unsigned-scientific-literals-as-column-names.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "D"
     }
   ]
 }
