@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T15:26:05.238Z",
-  "total_records": 3239,
+  "last_updated": "2026-12-03T15:36:49.819Z",
+  "total_records": 3242,
   "domains": {
     "A": {
       "total": 31,
@@ -1275,7 +1275,7 @@
       ]
     },
     "F": {
-      "total": 140,
+      "total": 141,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1416,7 +1416,8 @@
         "domain_intelligence-design-intelligence-vinceglb-filekit-core-invariants",
         "domain_intelligence-design-intelligence-vinceglb-filekit-learnings-core-invariants",
         "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-core-invariants",
-        "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants",
+        "DOM-F-64AEA0A4"
       ]
     },
     "G": {
@@ -2759,7 +2760,7 @@
       ]
     },
     "I": {
-      "total": 192,
+      "total": 194,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2952,7 +2953,9 @@
         "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-lancedb-lancedb-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-core-invariants",
-        "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-learnings-core-in"
+        "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-learnings-core-in",
+        "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants",
+        "domain_intelligence-content-information-intelligence-checkmarx-kics-learnings-core-invariants"
       ]
     },
     "J": {
@@ -16309,8 +16312,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "1d3435e1ca973cdc85e32de6f00019e8a773545ace19e8ba02b410ae666b32b5",
-      "created_at": "2026-12-01T08:45:12.604Z"
+      "content_hash": "2a18fee35778f3d97e1eeb743fb11415b3c2cd8cda10bb40aaaff33beb197f69",
+      "created_at": "2026-12-03T15:36:08.730Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -28817,8 +28820,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MOSS-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-moss-image-research-knowledge-intelligence-comfy-org-moss-image-cor.md",
       "repository": "Comfy-Org/MOSS-Image",
-      "content_hash": "99a5d3ab5dcc9359f327c7ba150a5699cb19cfc86ee61341a30d6d47b97ce4cd",
-      "created_at": "2026-11-28T18:58:24.373Z"
+      "content_hash": "78736687986944f725ceeecc9d5ba36dcbc33610de25408fdb479209037518e4",
+      "created_at": "2026-12-03T15:35:50.990Z"
     },
     "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -28835,8 +28838,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-moss-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-moss-image-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-moss-image-learnings",
-      "content_hash": "888819d7281c1b2c373246ddbe1ad0fd377e916ebfbb2785b73a97377ea4fba6",
-      "created_at": "2026-11-28T18:58:36.372Z"
+      "content_hash": "486abb61fb79ec6a4defd3f8489159d84e8c0dac4aa6f299ae0c3bb0a1620a31",
+      "created_at": "2026-12-03T15:36:12.243Z"
     },
     "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-learnings-core-invariants",
@@ -38527,8 +38530,8 @@
       "title": "Technical Construction Intelligence: yazinsai/OpenOats Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-technical-construction-intelligence-yazinsai-openoats-core-inv.md",
       "repository": "yazinsai/OpenOats",
-      "content_hash": "0662d9fde2211ebccf25276aeb5ba709c8152a5d37e4f32ef99b7350ebc31788",
-      "created_at": "2026-11-26T15:02:20.130Z"
+      "content_hash": "5ac59fd87e45d1413f84a26c41dd21a213573787e0f32e6b96dbe87c3e9bd944",
+      "created_at": "2026-12-03T15:35:59.101Z"
     },
     "domain_intelligence-technical-construction-intelligence-comfy-org-moss-image-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-moss-image-core-invariants",
@@ -38597,8 +38600,8 @@
       "title": "Technical Construction Intelligence: yazinsai-openoats-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-learnings-technical-construction-intelligence-yazinsai-openoat.md",
       "repository": "yazinsai-openoats-learnings",
-      "content_hash": "90e48737413cfd6e54b78527d32f9502d640f384d5f942432df9faac5365f8ce",
-      "created_at": "2026-11-26T15:02:31.722Z"
+      "content_hash": "52615e9aeea7c0af5928b2e826087fabff5e8ec208d2aa5937b265582db67a52",
+      "created_at": "2026-12-03T15:36:13.392Z"
     },
     "domain_intelligence-architecture-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-etcd-io-etcd-core-invariants",
@@ -55705,6 +55708,58 @@
       "repository": "chocoford-excalidrawz-learnings",
       "content_hash": "336f559e30ce3db9c22e9f322ae72909df4ed7a6aca0c694ef2ce1085a99b315",
       "created_at": "2026-12-03T15:11:01.904Z"
+    },
+    "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: Checkmarx/kics Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-checkmarx-kics-content-information-intelligence-checkmarx-kics-core-invariants.md",
+      "repository": "Checkmarx/kics",
+      "content_hash": "c334b63156a77775d7089b6d6abdc174e8d1248afae12390cff14f14d600e322",
+      "created_at": "2026-12-03T15:36:04.121Z"
+    },
+    "DOM-F-64AEA0A4": {
+      "record_id": "DOM-F-64AEA0A4",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "<span style=\"color:#ff0000\">Critical</span>: a hrefterraform-queriesalicloudfaaefc15-51a5-419e-bb5e-51a4b5ab3485 onc",
+      "content": "<a href=\"../terraform-queries/alicloud/faaefc15-51a5-419e-bb5e-51a4b5ab3485\" onclick=\"newWindowOpenerSafe(event, '../terraform-queries/alicloud/faaefc15-51a5-419e-bb5e-51a4b5ab3485')\">Query details</a><br><a href=\"https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#address\">Documentation</a><br/>",
+      "content_hash": "2dc18d41713f6b949b1093a71406b0a0ce48f81cb2e79612ba639004e528c468",
+      "summary": "Insecure Configurations -> <a href=\"../terraform-queries/alicloud/faaefc15-51a5-419e-bb5e-51a4b5ab3485\" onclick=\"newWindowOpenerSafe(event, '../terraform-queries/alicl",
+      "provenance": {
+        "source_uri": "project://checkmarx-kics/checkmarx-kics-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "RDS DB Instance Publicly Accessible<br/><sup><sub>faaefc15-51a5-419e-bb5e-51a4b5ab3485</sub></sup>",
+        "author_or_entity": "AI-Builder-Brain Project Learning (checkmarx-kics)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of checkmarx-kics"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T15:36:47.939Z"
+    },
+    "domain_intelligence-content-information-intelligence-checkmarx-kics-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-checkmarx-kics-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: checkmarx-kics-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-checkmarx-kics-learnings-content-information-intelligence-checkmarx-kics-learnin.md",
+      "repository": "checkmarx-kics-learnings",
+      "content_hash": "ec1d28f65bc4920bdf0c3f624455833bff2ed0307cbec08328844c89d5754f07",
+      "created_at": "2026-12-03T15:36:49.819Z"
     }
   }
 }

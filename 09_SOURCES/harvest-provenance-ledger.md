@@ -15739,3 +15739,8 @@ Every entry in this ledger must capture:
 | `learn-github-apache-maka` | `https://github.com/apache/maka` | `9ac2f058` | Multi-dimensional audit evidence | 2026-12-03T15:25:48.794Z |
 | `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `3a454ea1` | Multi-dimensional audit evidence | 2026-12-03T15:25:52.784Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `94f41e98` | Multi-dimensional audit evidence | 2026-12-03T15:25:57.164Z |
+| `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-03T15:35:50.699Z |
+| `learn-github-yazinsai-openoats` | `https://github.com/yazinsai/OpenOats` | `c7661f1a` | Multi-dimensional audit evidence | 2026-12-03T15:35:58.564Z |
+| `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `021a21ff` | Multi-dimensional audit evidence | 2026-12-03T15:36:03.573Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `cbb3636e` | Multi-dimensional audit evidence | 2026-12-03T15:36:08.182Z |
+| `learn-dom-f-64aea0a4` | `project://checkmarx-kics` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md` | 2026-12-03T15:36:47.979Z |

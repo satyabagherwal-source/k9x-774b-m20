@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T15:02:31.359Z",
+  "timestamp": "2026-12-03T15:36:12.956Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yazinsai-openoats-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yazinsai-openoats-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T15:02:31.359Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T15:36:12.956Z`  
 > **Learning ID**: `LEARN-EVO-yazinsai-openoats-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yazinsai-openoats-learnings.md`  
 > **Source**: github ([https://github.com/yazinsai/OpenOats](https://github.com/yazinsai/OpenOats))  
-> **Source Version**: `d8caac78`  
+> **Source Version**: `c7661f1a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T15:02:18.079Z  
+> **Timestamp**: 2026-12-03T15:35:57.089Z  
 > **Learning ID**: `learn-github-yazinsai-openoats`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yazinsai-openoats-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yazinsai/OpenOats](https://github.com/yazinsai/OpenOats))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T15:02:18.073Z  
+> **Harvest Timestamp**: 2026-12-03T15:35:57.084Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -912,13 +912,11 @@ public struct GeminiTranscription: TranscriptionBackend {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #787** (2026-12-02): **Keep the Meeting list highlight on the selected row when a notification opens the window**
+  *Symptoms*: Clicking a "Meeting file ready" notification sometimes opened the right Meeting but left the sidebar highlight on a different row.  The highlight was one view shared across rows via `matchedGeometryEffect`, sliding between them. When its slide was interrupted as the window opened, it stayed on the old row's frame. Now each selected row draws its own highlight, which fades between rows (as it already did with Reduce Motion), so it can't land on another row.  Couldn't reproduce the race deterministically; verified the installed build selects and highlights correctly from notification and direct opens.
+
 - **Issue #786** (2026-11-24): **Rebuild a mic the headset rebound; don't blame mics for route changes; pad tracks at Stop**
   *Symptoms*: A trimmed version of #783 by @dandaka, follow-up to #781/#782. Credit for the diagnosis and the design goes to them; this keeps their fix and drops the riskiest part.  ## Problem  When a Bluetooth headset changes profile (e.g. a call ends), AVFAudio can move a running engine's input to another device without posting `AVAudioEngineConfigurationChange`. The engine keeps running and delivers nothing. The watchdog then marks every mic that went silent as stalled, so after two route changes it can fall back to a mic that never delivers. On Stop, the mic track ends early.  ## Kept from #783  - **Watchdog detects a rebound mic:** a mic that's been silent for 1 s and is no longer bound the way its tap was made (another device, or a different usable rate or channel count) is rebuilt right away as a route change. Rebuilds are debounced and capped at one every 2 s. - **No blame for route changes:** a mic that goes silent soon after a route change isn't added to `stalledMics`. - **Recorder pads stopped tracks at Stop** so both tracks end together. Tracks that never delivered stay empty. - The `MicRebuildTests` and `RecorderTests` from #783.  ## Changed from #783  - **Dropped the input-unit property listener** (`AudioUnitAddPropertyListener` with an unmanaged context). It only made the rebuild about 2 s faster than the watchdog, and it was the riskiest code in the capture path. The watchdog's 2 s tick now catches the rebind, so the gap is about 1.5–3.5 s instead of 4–7 s. - **Padding is w
-
-- **Issue #785** (2026-11-22): **Name Meetings after their calendar event (optional)**
-  *Symptoms*: ## Summary  Meetings can be named after the calendar event they happened in. Off unless the user turns it on.  ```diff  AppModel.stop() / recorder stopped / recoverInterruptedMeetings +  nameFromCalendar(folder)        # only if titleFromCalendar == true and access is .fullAccess +    CalendarTitles.title(for: startedAt...endedAt)   # EventKit, fresh store, main app only +      CalendarEvent.title(for:in:)                   # OatsCore, pure +    status.title = event title    # wins over the Notes title, like Rename    enqueue(folder) ```  Matching (lessons from 1.x #701, #706): - only events with other attendees or a call link; all-day, cancelled, declined skipped - most overlap with the whole recording wins, shorter event on a tie - overlap ≥ ¼ of the shorter of event and recording, so the tail of the previous meeting doesn't name it  Asking (lessons from 1.x #517, #671, #711): access is requested only when the user turns it on, never from a view appearing or a timer; status re-read on every use.  ```diff  Settings › General +  Calendar: "Name Meetings after calendar events" toggle (+ Open System Settings when denied)  Onboarding +  4. Calendar (optional) [Allow]  Meeting detail (finished Meeting) +  📅 Name Meetings after your calendar events?  Turn On · Not Now   # until answered once ```  `Info.plist` gains `NSCalendarsFullAccessUsageDescription`; entitlements gain `com.apple.security.personal-information.calendars`. ADR 0006.  ## Evidence  - `CalendarTitleTests` (9): mee
-  **Post-Mortem & Fix Analysis**:
-  > risk:high because it adds the calendars entitlement and a new permission. Merge and release approved directly by @yazinsai (operator instruction).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -935,311 +933,58 @@ public struct GeminiTranscription: TranscriptionBackend {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d8caac78` (2026-11-24)
-**Commit Message**: Rebuild a mic the headset rebound; don't blame mics for route changes; pad tracks at Stop (#786)
+### Incident Patch 1: `c7661f1a` (2026-12-02)
+**Commit Message**: Meeting list highlight stays on the selected row when a notification opens the window: each row draws its own highlight instead of one shared matchedGeometryEffect highlight that could be left on the old row (#787)
 
-Trimmed from #783 by @dandaka: the watchdog detects the rebind instead of an input-unit property listener, and Stop pads silence 10 s at a time.
-
-Co-authored-by: Vlad Rafeev <[REDACTED_EMAIL]>
-
-**File**: `OpenOats/Sources/OatsCapture/LiveCapture.swift` (modified, +37/-6)
+**File**: `OpenOats/Sources/OpenOats/MeetingsWindow.swift` (modified, +3/-5)
 ```diff
-@@ -20,6 +20,9 @@ public final class LiveCapture: CaptureSource, @unchecked Sendable {
-     private var watchdog: DispatchSourceTimer?
-     /// Mics that went silent since the last default-input change; skipped when picking the next one.
-     private var stalledMics: Set<AudioDeviceID> = []
-+    /// Last default-device change or mic hardware format change, on the `Activity` clock.
-+    private var routeChangedAt = -TimeInterval.infinity
-+    private var micRebuiltAt = -TimeInterval.infinity
-     private var lastProblem: [Track: String] = [:]
-     private var assertion: IOPMAssertionID = 0
+@@ -11,7 +11,6 @@ struct MeetingsWindow: View {
+     @State private var problem: String?
+     @State private var dropping = false
+     @FocusState private var listFocused: Bool
+-    @Namespace private var selection
  
-@@ -47,12 +50,12 @@ public final class LiveCapture: CaptureSource, @unchecked Sendable {
+     private var notesFolder: URL { model.settings.load().notesFolder }
+     private var selected: MeetingEntry? { entries.first { $0.id == model.selection } }
+@@ -93,7 +92,7 @@ struct MeetingsWindow: View {
+     }
+ 
+     private func row(_ entry: MeetingEntry, recent: Bool) -> some View {
+-        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused, namespace: selection)
++        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused)
+             .id(entry.id)
+             .onTapGesture { select(entry) }
+             .contextMenu { actions(entry) }
+@@ -198,7 +197,6 @@ struct MeetingRow: View {
+     let recent: Bool
+     let selected: Bool
+     let focused: Bool
+-    let namespace: Namespace.ID
+     @State private var hover = false
+ 
+     var body: some View {
+@@ -219,10 +217,10 @@ struct MeetingRow: View {
+         .frame(maxWidth: .infinity, alignment: .leading)
+         .background {
+             if selected {
++                // Each row draws its own highlight, so it fades between rows. A highlight shared across rows
++                // (matchedGeometryEffect) could be left on the old row when the window opens on a notification.
+                 RoundedRectangle(cornerRadius: Theme.r2, style: .continuous)
+                     .fill(focused ? Theme.accent.opacity(0.14) : Theme.ink.opacity(0.07))
+-                    // One shared highlight slides between rows; with Reduce Motion each row has its own, so it fades.
+-                    .matchedGeometryEffect(id: Theme.reduceMotion ? entry.id : "selection", in: namespace)
+             } else if hover {
+                 RoundedRectangle(cornerRadius: Theme.r2, style: .continuous).fill(Theme.ink.opacity(0.04))
              }
-             IOPMAssertionCreateWithName(kIOPMAssertionTypePreventUserIdleSystemSleep as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                                         "OpenOats is recording a meeting" as CFString, &assertion)
--            listen(kAudioHardwarePropertyDefaultInputDevice) { $0.rebuild(.mic, deviceChanged: true) }
-+            listen(kAudioHardwarePropertyDefaultInputDevice) { $0.routeChanged(rebuildMic: true) }
-             // The tap is bound to the output device's UID. Output changes (Bluetooth A2DP ↔ HFP) can also silence the
-             // mic; rebuilding it here would cost ~0.5 s of speech each time, so the watchdog handles that, with every mic
-             // eligible again.
-             listen(kAudioHardwarePropertyDefaultOutputDevice) {
--                $0.stalledMics = []
-+                $0.routeChanged(rebuildMic: false)
-                 $0.rebuild(.system, deviceChanged: true)
-             }
-             let timer = DispatchSource.makeTimerSource(queue: queue)
-@@ -91,13 +94,33 @@ public final class LiveCapture: CaptureSource, @unchecked Sendable {
-         }
-     }
- 
-+    /// A default device or the mic's hardware format changed: every mic is eligible again, and silence that follows
-+    /// isn't held against the mic.
-+    private func routeChanged(rebuildMic: Bool) {
-+        let now = ProcessInfo.processInfo.systemUptime
-+        routeChangedAt = now
-+        stalledMics = []
-+        if rebuildMic { rebuild(.mic, deviceChanged: true, after: Self.routeRebuildDelay(sinceLast: now - micRebuiltAt)) }
-+    }
-+
-+    /// A burst of route changes causes one rebuild, and at most one every 2 s.
-+    static func routeRebuildDelay(sinceLast: TimeInterval) -> TimeInterval {
-+        max(0.5, 2 - sinceLast)
-+    }
-+
-+    /// Whether a mic silent for `silentFor` seconds is to blame: not if a route changed shortly before it went silent.
-+    static func blamesMic(silentFor: TimeInterval, sinceRouteChange: TimeInterval) -> Bool {
-+        sinceRouteChange > silentFor + 2
-+    }
-+
-     /// Rebuilds `track` after a short pause, so a burst of device notifications causes one rebuild.
--    private func rebuild(_ track: Track, deviceChanged: Bool) {
-+    private func rebuild(_ track: Track, deviceChanged: Bool, after delay: TimeInterval? = nil) {
-         if deviceChanged, track == .mic { stalledMics = [] }
-         pending[track]?.cancel()
-         let item = DispatchWorkItem { [weak self] in
-             guard let self, let deliver else { return }
-             pending[track] = nil
-+            if track == .mic { micRebuiltAt = ProcessInfo.processInfo.systemUptime }
-             do {
-                 if track == .mic { try startMic() } else { try system.start(deliver) }
-                 lastProblem[track] = nil
-@@ -109,16 +132,24 @@ public final class LiveCapture: CaptureSource, @unchecked Sendable {
-             }
-         }
-         pending[track] = item
--        queue.asyncAfter(deadline: .now() + (deviceChanged ? 0.5 : 0), execute: item)
-+        queue.asyncAfter(deadline: .now() + (delay ?? (deviceChanged ? 0.5 : 0)), execute: item)
-     }
- 
-     /// CoreAudio can announce a new default device before a Bluetooth device has finished connecting, or a mic can go
-     /// silent after an HFP switch, with no further notification. Rebuild whatever stopped delivering. The tap only
-     /// delivers while the output device runs, so an idle one isn't stalled; nor is one that never delivered (the
-     /// system-audio permission prompt may be up, and Core Audio blocks teardown until it is answered).
-     private func checkStalls() {
--        if mic.activity.age >= Self.stallAfter, pending[.mic] == nil {
--            stalledMics.insert(mic.device)
-+        let silent = mic.activity.age
-+        // A Bluetooth headset profile switch can rebind the input unit with no notification, leaving the engine running
-+        // and silent; a silent mic no longer bound the way its tap was made is rebuilt now, as a route change. A fresh
-+        // engine reads its binding back, so it is never rebound.
-+        if silent >= 1, pending[.mic] == nil, mic.isRebound {
-+            routeChanged(rebuildMic: true)
-+        } else if silent >= Self.stallAfter, pending[.mic] == nil {
-+            if Self.blamesMic(silent
-```
-
-**File**: `OpenOats/Sources/OatsCapture/MicCapture.swift` (modified, +34/-0)
-```diff
-@@ -5,8 +5,16 @@ import OatsObjC
- 
- /// The Mic track: an AVAudioEngine input tap on one device. Used on the LiveCapture queue only.
- final class MicCapture: @unchecked Sendable {
-+    /// What a tap was made for: the input unit's device and the hardware format.
-+    struct Binding: Equatable {
-+        var device: AudioDeviceID
-+        var rate: Double
-+        var channels: AVAudioChannelCount
-+    }
-+
-     private let queue: DispatchQueue
-     private var engine: AVAudioEngine?
-+    private var bound: Binding?
-     /// AVAudioEngine teardown races AVAudioIOUnit callbacks during route changes (AirPods); keep recently
-     /// stopped engines alive so AVFAudio's internal queues can drain.
-     private var retired: [AVAudioEngine] = []
-@@ -16,6 +24,29 @@ final class MicCapture: @unchecked Sendable {
- 
-     init(queue: DispatchQueue) { self.queue = queue }
- 
-+    /// True when the input unit moved to another device, or the hardware has a usable format other than the tap's. An
-+    /// unknown device or unusable format (mid switch) is left to the restart and the watchdog.
-+    static func rebound(_ tap: Binding, now: Binding) -> Bool {
-+        (now.device != kAudioObjectUnknown && now.device != tap.device)
-+            || (now.rate > 0 && now.channels > 0 && (now.rate != tap.rate || now.channels != tap.channels))
-+    }
-+
-+    /// Whether the running engine is no longer bound the way its tap was made. Cheap; reads the unit and node.
-+    var isRebound: Bool {
-+        guard let engine, let bound, let unit = engine.inputNode.audioUnit else { return false }
-+        let hardware = try? Self.guarded { engine.inputNode.inputFormat(forBus: 0) }
-+        let now = Binding(device: Self.device(of: unit) ?? AudioDeviceID(kAudioObjectUnknown),
-+                          rate: hardware?.sampleRate ?? 0, channels: hardware?.channelCount ?? 0)
-+        return Self.rebound(bound, now: now)
-+    }
-+
-+    private static func device(of unit: AudioUnit) -> AudioDeviceID? {
-+        var id = AudioDeviceID(kAudioObjectUnknown)
-+        var size = UInt32(MemoryLayout<AudioDeviceID>.size)
-+        let status = AudioUnitGetProperty(unit, kAudioOutputUnitProperty_CurrentDevice, kAudioUnitScope_Global, 0, &id, &size)
-+        return status == noErr && id != kAudioObjectUnknown ? id : nil
-+    }
-+
-     /// Builds a fresh engine on `device`, replacing any running one. On failure the engine is retired again.
-     func start(device: AudioDeviceID, _ deliver: @escaping @Sendable (CapturedAudio) -> Void) throws {
-         stop()
-@@ -49,6 +80,8 @@ final class MicCapture: @unchecked Sendable {
-         let channels = usable ? hardware.channelCount : output.channelCount
-         guard rate > 0, channels > 0, let tapFormat = AVAudioFormat(standardFormatWithSampleRate: rate, channels: channels)
-         else { throw CaptureError.micFailed("no usable input format") }
-+        // Read back, so a fresh engine is never rebound by construction.
-+        bound = Binding(device: Self.device(of: unit) ?? device, rate: rate, channels: channels)
-         let resampler = Resampler(.mic, deliver)
-         let activity = activity
-         try Self.guarded {
-@@ -72,6 +105,7 @@ final class MicCapture: @unchecked Sendable {
-     func stop() {
-         if let observer { NotificationCenter.default.removeObserver(observer) }
-         observer = nil
-+        bound = nil
-         guard let engine else { return }
-         _ = OatsCatchException { engine.inputNode.removeTap(onBus: 0) }
-         _ = OatsCatchException { engine.stop() }
-```
-
-**File**: `OpenOats/Sources/OatsCore/Recorder.swift` (modified, +21/-1)
-```diff
-@@ -142,10 +142,30 @@ public final class Recorder: @unchecked Sendable {
-     @discardableResult
-     public func stop() throws -> MeetingFolder {
-         source.stop()
--        try queue.sync { try finish() }
-+        try queue.sync {
-+            guard !finished else { return }
-+            try padStoppedTracks()
-+            try finish()
-+        }
-         return folder
-     }
- 
-+    /// A track that stopped delivering before Stop (a mic gone silent) ends with silence, like a gap, so the tracks end
-+    /// together. One that never delivered stays empty. Written 10 s at a time, so a long silence stays small in memory.
-+    private func padStoppedTracks() throws {
-+        try write()
-+        let end = Int(((clock() - startTime) * TrackAudio.sampleRate).rounded())
-+        let chunk = 10 * Int(TrackAudio.sampleRate), zeros = Data(count: 2 * chunk)
-+        for (track, var writer) in writers where writer.written > 0 && writer.written < end {
-+            while writer.written < end {
-+                let count = min(chunk, end - writer.written)
-+                try writer.handle.write(contentsOf: zeros.prefix(2 * count))
-+                writer.written += count
-+            }
-+            writers[track] = writer
-+        }
-+    }
-+
-     private func append(_ chunk: CapturedAudio) {
-         guard !finished, var writer = writers[chunk.track] else { return }
-         let offset = Int(((chunk.hostTime - startTime) * TrackAudio.sampleRate).rounded())
-```
-
-**File**: `OpenOats/Tests/OatsCaptureTests/MicRebuildTests.swift` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
-+import CoreAudio
-+@testable import OatsCapture
-+import Testing
-+
-+private func bound(_ device: AudioDeviceID, _ rate: Double, _ channels: UInt32) -> MicCapture.Binding {
-+    MicCapture.Binding(device: device, rate: rate, channels: channels)
-+}
-+
-+@Test func aNewHardwareFormatRebuildsTheMic() {
-+    // Bluetooth headset profile switch: AVFAudio rebinds the input to a 1 ch 44.1 kHz device under a 48 kHz tap.
-+    #expect(MicCapture.rebound(bound(125, 48_000, 2), now: bound(167, 44_100, 1)))
-+    #expect(MicCapture.rebound(bound(125, 48_000, 1), now: bound(125, 44_100, 1)))
-+    #expect(MicCapture.rebound(bound(125, 48_000, 2), now: bound(125, 48_000, 1)))
-+    // Engine 1 right after start: 3 ch 44.1 kHz → 3 ch 48 kHz.
-+    #expect(MicCapture.rebound(bound(101, 44_100, 3), now: bound(101, 48_000, 3)))
-+}
-+
-+@Test func anotherDeviceRebuildsTheMicEvenAtTheSameFormat() {
-+    #expect(MicCapture.rebound(bound(125, 48_000, 1), now: bound(167, 48_000, 1)))
-+}
-+
-+@Test func aFreshEngineIsNotRebound() {
-+    // The change a fresh engine posts just after starting reports the binding its tap was made at.
-+    #expect(!MicCapture.rebound(bound(125, 48_000, 1), now: bound(125, 48_000, 1)))
-+}
-+
-+@Test func anUnknownDeviceOrUnusableFormatIsLeftToTheWatchdog() {
-+    let unknown = AudioDeviceID(kAudioObjectUnknown)
-+    #expect(!MicCapture.rebound(bound(125, 48_000, 1), now: bound(unknown, 0, 0)))
-+    #expect(!MicCapture.rebound(bound(125, 48_000, 1), now: bound(125, 0, 1)))
-+    #expect(!MicCapture.rebound(bound(125, 48_000, 1), now: bound(125, 44_100, 0)))
-+}
-+
-+@Test func routeRebuildsAreDebouncedAndAtMostOneEvery2Seconds() {
-+    #expect(LiveCapture.routeRebuildDelay(sinceLast: .infinity) == 0.5)
-+    #expect(LiveCapture.routeRebuildDelay(sinceLast: 10) == 0.5)
-+    #expect(LiveCapture.routeRebuildDelay(sinceLast: 0.5) == 1.5)
-+    #expect(LiveCapture.routeRebuildDelay(sinceLast: 0) == 2)
-+}
-+
-+@Test func aMicSilentSinceARouteChangeIsNotBlamed() {
-+    // Rebuilt 0.5 s after the change, silent ever since.
-+    #expect(!LiveCapture.blamesMic(silentFor: 4, sinceRouteChange: 4.5))
-+    #expect(!LiveCapture.blamesMic(silentFor: 5, sinceRouteChange: 6))
-+}
-+
-+@Test func aMicThatDiesWithNoRouteChangeIsBlamed() {
-+    #expect(LiveCapture.blamesMic(silentFor: 4, sinceRouteChange: .infinity))
-+    // Worked for a while after the change, then went silent; or stayed silent through a second rebuild.
-+    #expect(LiveCapture.blamesMic(silentFor: 4, sinceRouteChange: 30))
-+    #expect(LiveCapture.blamesMic(silentFor: 4, sinceRouteChange: 8.5))
-+}
-```
-
-**File**: `OpenOats/Tests/OatsCoreTests/RecorderTests.swift` (modified, +32/-0)
-```diff
-@@ -117,6 +117,38 @@ final class EventLog: @unchecked Sendable {
-         #expect(mic[31_999] == 100 && mic[32_000] == 101 && mic[39_999] == 101 && mic[40_000] == 102)
-     }
- 
-+    @Test func padsATrackThatStoppedDeliveringToTheEndOfTheRecording() throws {
-+        let recorder = try start()
-+        source.send(.system, 200, seconds: 2, at: 0)
-+        // The mic goes silent after a second and delivers nothing more before Stop at 3 s.
-+        source.send(.mic, 100, seconds: 1, at: 0)
-+        source.now = 1003
-+        let folder = try recorder.stop()
-+
-+        let mic = try samples(folder.micTrackURL), system = try samples(folder.systemTrackURL)
-+        #expect(mic.count == 48_000 && system.count == 48_000)
-+        #expect(mic[15_999] == 100 && mic[16_000] == 0 && mic[47_999] == 0)
-+        #expect(system[31_999] == 200 && system[32_000] == 0)
-+    }
-+
-+    @Test func padsALongSilenceInChunks() throws {
-+        let recorder = try start()
-+        source.send(.mic, 100, seconds: 1, at: 0)
-+        source.now = 1025
-+        let mic = try samples(try recorder.stop().micTrackURL)
-+        #expect(mic.count == 400_000 && mic[15_999] == 100 && mic[16_000] == 0 && mic[399_999] == 0)
-+    }
-+
-+    @Test func leavesATrackThatNeverDeliveredEmpty() throws {
-+        let recorder = try start()
-+        source.send(.mic, 100, seconds: 1, at: 0)
-+        source.now = 1002
-+        let folder = try recorder.stop()
-+
-+        #expect(try samples(folder.micTrackURL).count == 32_000)
-+        #expect(try samples(folder.systemTrackURL).isEmpty)
-+    }
-+
-     @Test func systemTrackStartsAtItsFirstAudioWhenNothingPlaysAtFirst() throws {
-         let recorder = try start()
-         // The process tap delivers nothing while the output device is idle; then a meeting app starts playing,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #787** (2026-12-02): Keep the Meeting list highlight on the selected row when a notification opens the window (@yazinsai)
 - **PR #786** (2026-11-24): Rebuild a mic the headset rebound; don't blame mics for route changes; pad tracks at Stop (@yazinsai)
 - **PR #785** (2026-11-22): Name Meetings after their calendar event (optional) (@yazinsai)
 - **PR #784** (2026-11-22): Notifications default to Persistent so the "Record this meeting?" prompt waits for a click (@yazinsai)
 - **PR #783** (closed): Rebuild the mic at once when AVFAudio rebinds it during a Bluetooth route change (@dandaka)
 - **PR #782** (2026-11-24): Mic tap uses the engine's input hardware format and survives AVFAudio exceptions (@dandaka)
-- **PR #780** (2026-11-17): Stop the recording when the Mac sleeps; retry cloud calls while offline after wake (@yazinsai)
 
 ---
 
@@ -1259,56 +1004,37 @@ Co-authored-by: Vlad Rafeev <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Rebuild a mic the headset rebound; don't blame mics for route changes; pad track
+## X. Meeting list highlight stays on the selected row when a notification opens the w
 
 **RULE**:
-When implementing operations in `OpenOats/Sources/OatsCapture/LiveCapture.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `OpenOats/Sources/OpenOats/MeetingsWindow.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d8caac78`: Rebuild a mic the headset rebound; don't blame mics for route changes; pad tracks at Stop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c7661f1a`: Meeting list highlight stays on the selected row when a notification opens the window: each row draws its own highlight instead of one shared matchedGeometryEffect highlight that could be left on the old row. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `OpenOats/Sources/OatsCapture/LiveCapture.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `OpenOats/Sources/OpenOats/MeetingsWindow.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// Last default-device change or mic hardware format change, on the `Activity` clock.
-    private var routeChangedAt = -TimeInterval.infinity
-    private var micRebuiltAt = -TimeInterval.infinity
-            listen(kAudioHardwarePropertyDefaultInputDevice) { $0.routeChanged(rebuildMic: true) }
-                $0.routeChanged(rebuildMic: false)
-    /// A default device or the mic's hardware format changed: every mic is eligible again, and silence that follows
-    /// isn't held against the mic.
-    private func routeChanged(rebuildMic: Bool) {
-        let now = ProcessInfo.processInfo.systemUptime
-        routeChangedAt = now
-        stalledMics = []
-        if rebuildMic { rebuild(.mic, deviceChanged: true, after: Self.routeRebuildDelay(sinceLast: now - micRebuiltAt)) }
-    }
-
-    /// A burst of route changes causes one rebuild, and at most one every 2 s.
-    static func routeRebuildDelay(sinceLast: TimeInterval) -> TimeInterval {
-        max(0.5, 2 - sinceLast)
-    }
-
-    /// Whether a mic silent for `silentFor` seconds is to blame: not if a route changed shortly before it went silent.
-    static func blamesMic(silentFor: TimeInterval, sinceRouteChange: TimeInterval) -> Bool 
+        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused)
+                // Each row draws its own highlight, so it fades between rows. A highlight shared across rows
+                // (matchedGeometryEffect) could be left on the old row when the window opens on a notification.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            listen(kAudioHardwarePropertyDefaultInputDevice) { $0.rebuild(.mic, deviceChanged: true) }
-                $0.stalledMics = []
-    private func rebuild(_ track: Track, deviceChanged: Bool) {
-        queue.asyncAfter(deadline: .now() + (deviceChanged ? 0.5 : 0), execute: item)
-        if mic.activity.age >= Self.stallAfter, pending[.mic] == nil {
-            stalledMics.insert(mic.device)
+    @Namespace private var selection
+        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused, namespace: selection)
+    let namespace: Namespace.ID
+                    // One shared highlight slides between rows; with Reduce Motion each row has its own, so it fades.
+                    .matchedGeometryEffect(id: Theme.reduceMotion ? entry.id : "selection", in: namespace)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d8caac78` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c7661f1a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

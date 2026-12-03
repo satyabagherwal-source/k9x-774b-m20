@@ -15706,3 +15706,8 @@
 | `CYCLE-20261203-ILPW` | `2026-12-03T15:25:48.788Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12034` | Yes (`53556664...`) |
 | `CYCLE-20261203-IOSR` | `2026-12-03T15:25:52.779Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12035` | Yes (`0c00a63f...`) |
 | `CYCLE-20261203-IS6E` | `2026-12-03T15:25:57.158Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12036` | Yes (`921d6310...`) |
+| `CYCLE-20261203-VI5H` | `2026-12-03T15:35:50.693Z` | `Comfy-Org/MOSS-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md` | Yes (`5171ec8a...`) |
+| `CYCLE-20261203-VO7Z` | `2026-12-03T15:35:58.559Z` | `yazinsai/OpenOats` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12037` | Yes (`46afb2ed...`) |
+| `CYCLE-20261203-VS34` | `2026-12-03T15:36:03.568Z` | `Checkmarx/kics` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12038` | Yes (`24be4cff...`) |
+| `CYCLE-20261203-VVN4` | `2026-12-03T15:36:08.176Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12039` | Yes (`37919053...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T15:36:47.979Z` | `checkmarx-kics` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-64AEA0A4` [Domain F] | Yes (`2dc18d41...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T15:26:05.552Z",
+  "last_updated": "2026-12-03T15:36:50.098Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29811,
+  "total_items": 29819,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233118,8 +233118,8 @@
       "slug": "slatedb-slatedb",
       "platform": "github",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "a4ef070b",
-      "content_hash": "aef54d6660bfcb6221a6fd8b80535e903b3fc5ff3358039de07c462136b06c63",
+      "source_version": "cbb3636e",
+      "content_hash": "37919053adf4aff5f5cd547f7c13e0c9bc8fae5d85f52bb8c87c9dc10e64e501",
       "dossier_path": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "promoted_rules": [
@@ -233182,6 +233182,11 @@
           "number": 11538,
           "title": "Avoid version maps for single-version retention keys",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12039,
+          "title": "Dispatch row entry iterators statically instead of boxing every next",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233189,7 +233194,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T08:45:11.606Z",
+      "verified_at": "2026-12-03T15:36:07.870Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233231,10 +233236,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "repository": "slatedb/slatedb",
-      "source_version": "a4ef070b",
-      "content_hash": "1d3435e1ca973cdc85e32de6f00019e8a773545ace19e8ba02b410ae666b32b5",
+      "source_version": "cbb3636e",
+      "content_hash": "2a18fee35778f3d97e1eeb743fb11415b3c2cd8cda10bb40aaaff33beb197f69",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:45:12.604Z"
+      "persisted_at": "2026-12-03T15:36:08.730Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb",
@@ -233243,10 +233248,10 @@
       "relative_path": "08_VERIFICATION/slatedb-slatedb-verification-protocol-empirical-defect-shield-for-slatedb-slated.md",
       "title": "Verification Protocol: Empirical Defect Shield for slatedb/slatedb",
       "repository": "slatedb/slatedb",
-      "source_version": "a4ef070b",
-      "content_hash": "ca3aa81f8fc03953f47b146e44df2175755cb694fd06ee60e4c38123830a658a",
+      "source_version": "cbb3636e",
+      "content_hash": "f4224dcff4f0a2987342e8d6b976deb9c9523469a475b87e5e97610324b87ff7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:45:12.887Z"
+      "persisted_at": "2026-12-03T15:36:08.974Z"
     },
     "learn-github-nucleoidai-nucleoid": {
       "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -268095,8 +268100,8 @@
       "slug": "yazinsai-openoats",
       "platform": "github",
       "source_url": "https://github.com/yazinsai/OpenOats",
-      "source_version": "d8caac78",
-      "content_hash": "03111ccd4d0fef5f675c0d5a7f5e8ea7e82193e2d1c50b3b1c0288afbde49997",
+      "source_version": "c7661f1a",
+      "content_hash": "46afb2ed22d954635a17b03e36eeb4a6ea7273ce815e1590fea498cdb9e98b58",
       "dossier_path": "07_PROJECT_LEARNING/yazinsai-openoats-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yazinsai-openoats-learnings.md",
       "promoted_rules": [
@@ -268129,6 +268134,11 @@
           "number": 10709,
           "title": "Rebuild a mic the headset rebound; don't blame mics for route changes; pad track",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12037,
+          "title": "Meeting list highlight stays on the selected row when a notification opens the w",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268136,7 +268146,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T15:02:19.181Z",
+      "verified_at": "2026-12-03T15:35:58.256Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268190,10 +268200,10 @@
       "relative_path": "08_VERIFICATION/yazinsai-openoats-verification-protocol-empirical-defect-shield-for-yazinsai-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for yazinsai/OpenOats",
       "repository": "yazinsai/OpenOats",
-      "source_version": "8e84f291",
-      "content_hash": "562fca52c668258ea63881cd0eb13b2fa9e913c2ee76167d3837c0c91c8e2fb3",
+      "source_version": "c7661f1a",
+      "content_hash": "c65f1d8e6a4279fdd2c9aa22dbd205e7c8252bd93ca98351429b42879a8d7205",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T04:45:14.589Z"
+      "persisted_at": "2026-12-03T15:35:59.375Z"
     },
     "rule-8765": {
       "learning_id": "rule-8765",
@@ -268253,9 +268263,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yazinsai-openoats-learnings",
       "repository": "yazinsai-openoats-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9ded21b860658e11e36210dfdf3992752ec10d714749fe97de5d805587db218",
+      "content_hash": "8419c6f387babfa99823ce5d06f79260b70662c9f1a2ce1ba28335b1571ee045",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T15:02:31.962Z"
+      "persisted_at": "2026-12-03T15:36:13.639Z"
     },
     "rule-8766": {
       "learning_id": "rule-8766",
@@ -284265,7 +284275,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/MOSS-Image",
       "source_version": "hf-comfy-org-moss-image",
-      "content_hash": "4f8cacb617693acea6951d8ad71051463e99da0ca33e2cca65d1fca161625703",
+      "content_hash": "5171ec8aef82239b72b3b26b8314af6230a0c35bd045bc6c379d7f916ff6523d",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md",
       "promoted_rules": [
@@ -284290,7 +284300,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T18:58:23.688Z",
+      "verified_at": "2026-12-03T15:35:50.355Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284307,9 +284317,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MOSS-Image Core Invariants",
       "repository": "Comfy-Org/MOSS-Image",
       "source_version": "hf-comfy-org-moss-image",
-      "content_hash": "99a5d3ab5dcc9359f327c7ba150a5699cb19cfc86ee61341a30d6d47b97ce4cd",
+      "content_hash": "78736687986944f725ceeecc9d5ba36dcbc33610de25408fdb479209037518e4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T18:58:24.373Z"
+      "persisted_at": "2026-12-03T15:35:50.990Z"
     },
     "rule-8977": {
       "learning_id": "rule-8977",
@@ -284357,9 +284367,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-moss-image-learnings Core Invariants",
       "repository": "hf-comfy-org-moss-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "888819d7281c1b2c373246ddbe1ad0fd377e916ebfbb2785b73a97377ea4fba6",
+      "content_hash": "486abb61fb79ec6a4defd3f8489159d84e8c0dac4aa6f299ae0c3bb0a1620a31",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T18:58:36.372Z"
+      "persisted_at": "2026-12-03T15:36:12.243Z"
     },
     "candidate_directive-search-journal-only-successful-index-changes-align-ft-acl-categories": {
       "item_id": "candidate_directive-search-journal-only-successful-index-changes-align-ft-acl-categories",
@@ -323359,10 +323369,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-technical-construction-intelligence-yazinsai-openoats-core-inv.md",
       "title": "Technical Construction Intelligence: yazinsai/OpenOats Core Invariants",
       "repository": "yazinsai/OpenOats",
-      "source_version": "d8caac78",
-      "content_hash": "0662d9fde2211ebccf25276aeb5ba709c8152a5d37e4f32ef99b7350ebc31788",
+      "source_version": "c7661f1a",
+      "content_hash": "5ac59fd87e45d1413f84a26c41dd21a213573787e0f32e6b96dbe87c3e9bd944",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T15:02:20.130Z"
+      "persisted_at": "2026-12-03T15:35:59.101Z"
     },
     "rule-9758": {
       "learning_id": "rule-9758",
@@ -323582,9 +323592,9 @@
       "title": "Technical Construction Intelligence: yazinsai-openoats-learnings Core Invariants",
       "repository": "yazinsai-openoats-learnings",
       "source_version": "HEAD",
-      "content_hash": "90e48737413cfd6e54b78527d32f9502d640f384d5f942432df9faac5365f8ce",
+      "content_hash": "52615e9aeea7c0af5928b2e826087fabff5e8ec208d2aa5937b265582db67a52",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T15:02:31.722Z"
+      "persisted_at": "2026-12-03T15:36:13.392Z"
     },
     "rule-9761": {
       "learning_id": "rule-9761",
@@ -351942,8 +351952,8 @@
       "slug": "checkmarx-kics",
       "platform": "github",
       "source_url": "https://github.com/Checkmarx/kics",
-      "source_version": "2d912d0b",
-      "content_hash": "ddd4fe2294ea97e7a006cdba411631a948e56111b9f3dc6c73f43f57b2a44380",
+      "source_version": "021a21ff",
+      "content_hash": "24be4cff8cd6f6f2e097943333ec80d397f1439472f60a5550dd66d229eade56",
       "dossier_path": "07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
       "promoted_rules": [
@@ -351966,6 +351976,11 @@
           "number": 11833,
           "title": "update dockerfile parser fixing ARG and ENV vars resolution",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12038,
+          "title": "docs(queries): update queries catalog",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -351973,7 +351988,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T20:16:45.874Z",
+      "verified_at": "2026-12-03T15:36:03.264Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -352027,10 +352042,10 @@
       "relative_path": "08_VERIFICATION/checkmarx-kics-verification-protocol-empirical-defect-shield-for-checkmarx-kics.md",
       "title": "Verification Protocol: Empirical Defect Shield for Checkmarx/kics",
       "repository": "Checkmarx/kics",
-      "source_version": "2d912d0b",
-      "content_hash": "79cd9e8240e466c6c8942e5f6bcbd488c724c82e3b39870c9e69eb64d441cc28",
+      "source_version": "021a21ff",
+      "content_hash": "42484a458b062acde2c20d263b988b39ecccaeb1a47ebdb37e6a621bf872d211",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:16:46.905Z"
+      "persisted_at": "2026-12-03T15:36:04.364Z"
     },
     "candidate_directive-update-readme-md": {
       "item_id": "candidate_directive-update-readme-md",
@@ -352064,9 +352079,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for checkmarx-kics-learnings",
       "repository": "checkmarx-kics-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e59e4ee64ec2a25dbc65ad104c357ff1e069247a351ff8769b697c12b526f67",
+      "content_hash": "6ef7f81aba7d4fa3d0ff94a2a3c9d9bfa4de386893b80ed343c1b26311fbec6a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:17:21.020Z"
+      "persisted_at": "2026-12-03T15:36:50.098Z"
     },
     "rule-10440": {
       "learning_id": "rule-10440",
@@ -412499,6 +412514,108 @@
       "content_hash": "782afdbb3dacf37f3eec6b2fc90ba4b5adb9942334adf12a500b820baf6d90ac",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T15:26:04.892Z"
+    },
+    "rule-12037": {
+      "learning_id": "rule-12037",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12037,
+      "title": "Meeting list highlight stays on the selected row when a notification opens the w",
+      "source_url": "https://github.com/yazinsai/OpenOats",
+      "source_version": "c7661f1a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T15:35:58.256Z"
+    },
+    "candidate_directive-meeting-list-highlight-stays-on-the-selected-row-when-a-notification-opens-the-w": {
+      "item_id": "candidate_directive-meeting-list-highlight-stays-on-the-selected-row-when-a-notification-opens-the-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VZGC-meeting-list-highlight-stays-on-the-selected-row-when-a-notification-opens-the-w.md",
+      "title": "Meeting list highlight stays on the selected row when a notification opens the w",
+      "repository": "yazinsai-openoats-learnings",
+      "source_version": "HEAD",
+      "content_hash": "47472ce82542d017ac2880b2dd1b2cd46d314cf52080cd22f42cefcf32026277",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T15:36:13.117Z"
+    },
+    "rule-12038": {
+      "learning_id": "rule-12038",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12038,
+      "title": "docs(queries): update queries catalog",
+      "source_url": "https://github.com/Checkmarx/kics",
+      "source_version": "021a21ff",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T15:36:03.264Z"
+    },
+    "candidate_directive-docs-queries-update-queries-catalog": {
+      "item_id": "candidate_directive-docs-queries-update-queries-catalog",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WRK0-docs-queries-update-queries-catalog.md",
+      "title": "docs(queries): update queries catalog",
+      "repository": "checkmarx-kics-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f92ef9f6c771cb9663fee2c438120ab44a10af82a1b98c7d331ee941754191a9",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T15:36:49.547Z"
+    },
+    "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-checkmarx-kics-content-information-intelligence-checkmarx-kics-core-invariants.md",
+      "title": "Content & Information Intelligence: Checkmarx/kics Core Invariants",
+      "repository": "Checkmarx/kics",
+      "source_version": "021a21ff",
+      "content_hash": "c334b63156a77775d7089b6d6abdc174e8d1248afae12390cff14f14d600e322",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T15:36:04.121Z"
+    },
+    "rule-12039": {
+      "learning_id": "rule-12039",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12039,
+      "title": "Dispatch row entry iterators statically instead of boxing every next",
+      "source_url": "https://github.com/slatedb/slatedb",
+      "source_version": "cbb3636e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T15:36:07.870Z"
+    },
+    "candidate_directive-dispatch-row-entry-iterators-statically-instead-of-boxing-every-next": {
+      "item_id": "candidate_directive-dispatch-row-entry-iterators-statically-instead-of-boxing-every-next",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VVVB-dispatch-row-entry-iterators-statically-instead-of-boxing-every-next.md",
+      "title": "Dispatch row entry iterators statically instead of boxing every next",
+      "repository": "slatedb/slatedb",
+      "source_version": "cbb3636e",
+      "content_hash": "81ac5c3c803e52d5601fa4773dfae621257f4092ebbc77c73a08727edd99e70e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T15:36:08.476Z"
+    },
+    "domain_intelligence-content-information-intelligence-checkmarx-kics-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-checkmarx-kics-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-checkmarx-kics-learnings-content-information-intelligence-checkmarx-kics-learnin.md",
+      "title": "Content & Information Intelligence: checkmarx-kics-learnings Core Invariants",
+      "repository": "checkmarx-kics-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ec1d28f65bc4920bdf0c3f624455833bff2ed0307cbec08328844c89d5754f07",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T15:36:49.819Z"
     }
   },
   "ai-builder-brain": {

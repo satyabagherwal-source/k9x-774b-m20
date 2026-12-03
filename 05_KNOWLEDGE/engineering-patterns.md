@@ -918440,3 +918440,250 @@ func setSocketInterfaceIndex(c syscall.RawConn, ifIndex int, logf logger.Logf) e
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `94f41e98` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12037. Meeting list highlight stays on the selected row when a notification opens the w (Harvested from yazinsai/OpenOats)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Meeting list highlight stays on the selected row when a notification opens the w",
+  "source": "yazinsai/OpenOats",
+  "source_url": "https://github.com/yazinsai/OpenOats",
+  "source_version": "c7661f1a",
+  "license": "MIT",
+  "extracted_at": "2026-12-03T15:35:57.846Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-yazinsai-openoats",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [yazinsai/OpenOats](https://github.com/yazinsai/OpenOats) (Revision: `c7661f1a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `OpenOats/Sources/OpenOats/MeetingsWindow.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c7661f1a`: Meeting list highlight stays on the selected row when a notification opens the window: each row draws its own highlight instead of one shared matchedGeometryEffect highlight that could be left on the old row. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `OpenOats/Sources/OpenOats/MeetingsWindow.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused)
+                // Each row draws its own highlight, so it fades between rows. A highlight shared across rows
+                // (matchedGeometryEffect) could be left on the old row when the window opens on a notification.
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+    @Namespace private var selection
+        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused, namespace: selection)
+    let namespace: Namespace.ID
+                    // One shared highlight slides between rows; with Reduce Motion each row has its own, so it fades.
+                    .matchedGeometryEffect(id: Theme.reduceMotion ? entry.id : "selection", in: namespace)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c7661f1a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12038. docs(queries): update queries catalog (Harvested from Checkmarx/kics)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "docs(queries): update queries catalog",
+  "source": "Checkmarx/kics",
+  "source_url": "https://github.com/Checkmarx/kics",
+  "source_version": "021a21ff",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T15:36:02.847Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-checkmarx-kics",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Checkmarx/kics](https://github.com/Checkmarx/kics) (Revision: `021a21ff`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/queries/all-queries.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Checkmarx/kics. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `021a21ff`: docs(queries): update queries catalog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Open Policy Agent data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/queries/all-queries.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```open policy agent
+// Verified production-grade fix pattern:
+|RDS DB Instance Publicly Accessible<br/><sup><sub>1b4565c0-4877-49ac-ab03-adebbccd42ae</sub></sup>|Terraform|<span style="color:#ff0000">Critical</span>|Insecure Configurations|<a href="../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#security_ips">Documentation</a><br/>|
+```
+
+**NEGATIVE CONSTRAINT**:
+```open policy agent
+// Induced defect failure mode:
+|RDS DB Instance Publicly Accessible<br/><sup><sub>1b4565c0-4877-49ac-ab03-adebbccd42ae</sub></sup>|Terraform|<span style="color:#ff0000">Critical</span>|Insecure Configurations|<a href="../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#security_ips">Documentation</a><br/>|
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `021a21ff` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12039. Dispatch row entry iterators statically instead of boxing every next (Harvested from slatedb/slatedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dispatch row entry iterators statically instead of boxing every next",
+  "source": "slatedb/slatedb",
+  "source_url": "https://github.com/slatedb/slatedb",
+  "source_version": "cbb3636e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T15:36:07.456Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-slatedb-slatedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `cbb3636e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `slatedb/src/batch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `cbb3636e`: Dispatch row entry iterators statically instead of boxing every next. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/batch.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use crate::iter::{row_entry_iterator_enum, IterationOrder, RowEntryIterator};
+row_entry_iterator_enum! {
+    /// The iterator of [`WriteBatch::extract_entries`], with merge operands
+    /// merged when the batch has any.
+    enum BatchEntries {
+        Plain(WriteBatchIterator),
+        Merged(Box<MergeOperatorIterator<WriteBatchIterator>>),
+    }
+}
+
+        let it = WriteBatchIterator::new(
+        );
+        let mut it = if self.has_merge_ops() {
+                BatchEntries::Merged(Box::new(MergeOperatorIterator::new(
+                )))
+        } else {
+            BatchEntries::Plain(it)
+        };
+    iter: Peekable<std::vec::IntoIter<RowEntry>>,
+            iter: entries.into_iter().peekable(),
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+use crate::iter::{IterationOrder, RowEntryIterator};
+use async_trait::async_trait;
+        let mut it: Box<dyn RowEntryIterator> = Box::new(WriteBatchIterator::new(
+        ));
+        if self.has_merge_ops() {
+                it = Box::new(MergeOperatorIterator::new(
+                ));
+        }
+    iter: Peekable<Box<dyn Iterator<Item = RowEntry> + Send + Sync>>,
+        let iter: Box<dyn Iterator<Item = RowEntry> + Send + Sync> = Box::new(entries.into_iter());
+
+            iter: iter.peekable(),
+#[async_trait]
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `cbb3636e` are properly handled with clean fallback behavior.

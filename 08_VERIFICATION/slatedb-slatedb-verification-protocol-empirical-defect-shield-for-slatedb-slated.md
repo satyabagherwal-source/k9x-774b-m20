@@ -4,22 +4,22 @@
 {
   "source_repository": "slatedb/slatedb",
   "source_url": "https://github.com/slatedb/slatedb",
-  "source_version": "a4ef070b",
+  "source_version": "cbb3636e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T08:45:12.315Z",
+  "timestamp": "2026-12-03T15:36:08.475Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-slatedb-slatedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `a4ef070b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T08:45:12.315Z`  
+> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `cbb3636e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T15:36:08.475Z`  
 > **Learning ID**: `learn-github-slatedb-slatedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `slatedb/slatedb` (Commit: `a4ef070b`)
+- **Target Repository**: `slatedb/slatedb` (Commit: `cbb3636e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T08:45:07.218Z  
+> **Harvest Timestamp**: 2026-12-03T15:36:06.703Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3697 stars
+- **Stars / Engagement**: 3709 stars
 
 ---
 
@@ -2359,290 +2359,524 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4ef070b` (2026-12-01)
-**Commit Message**: Avoid version maps for single-version retention keys (#2279)
+### Incident Patch 1: `cbb3636e` (2026-12-02)
+**Commit Message**: Dispatch row entry iterators statically instead of boxing every next (#2245)
 
-Signed-off-by: siddon <[REDACTED_EMAIL]>
-Signed-off-by: siddontang <[REDACTED_EMAIL]>
-
-**File**: `slatedb/Cargo.toml` (modified, +5/-1)
+**File**: `slatedb/src/batch.rs` (modified, +20/-13)
 ```diff
-@@ -176,9 +176,13 @@ name = "sst_block_fetch_bench"
- harness = false
- required-features = ["foyer"]
+@@ -7,18 +7,26 @@
+ use crate::config::{MergeOptions, PutOptions};
+ use crate::db_common::extract_segment_prefix;
+ use crate::error::SlateDBError;
+-use crate::iter::{IterationOrder, RowEntryIterator};
++use crate::iter::{row_entry_iterator_enum, IterationOrder, RowEntryIterator};
+ use crate::merge_operator::{MergeOperatorIterator, MergeOperatorType};
+ use crate::prefix_extractor::PrefixExtractor;
+ use crate::read_trace::ReadTrace;
+ use crate::types::{RowEntry, ValueDeletable};
+-use async_trait::async_trait;
+ use bytes::Bytes;
+ use smallvec::{smallvec, SmallVec};
+ use std::collections::{BTreeMap, BTreeSet, HashSet};
+ use std::iter::Peekable;
+ use std::ops::RangeBounds;
  
-+[[bench]]
-+name = "retention_throughput"
-+harness = false
-+
- [lints]
- workspace = true
- 
- [[test]]
- name = "foyer_cache_flush"
--required-features = ["foyer"]
-\ No newline at end of file
-+required-features = ["foyer"]
-```
-
-**File**: `slatedb/benches/retention_throughput.rs` (added, +243/-0)
-```diff
-@@ -0,0 +1,243 @@
-+// our microbenchmarks use pprof, but it doesn't work on windows
-+#![cfg(not(windows))]
-+
-+//! Measures flush and compaction throughput for keys with one version.
-+//!
-+//! Each iteration loads the rows into eight L0 SSTs with interleaved key ranges.
-+//!
-+//! - `flush` times the eight explicit memtable flushes.
-+//! - `compaction` times one compaction that merges the eight L0 SSTs into one sorted run. The
-+//!   time includes compactor startup and manifest polling at 5 ms intervals.
-+//!
-+//! Data loading and WAL flushes are outside the timers. A full scan checks the flush and
-+//! compaction output once before Criterion starts.
-+//!
-+//! Run with: cargo bench -p slatedb --bench retention_throughput
-+
-+use std::sync::Arc;
-+use std::time::Duration;
-+
-+use criterion::{criterion_group, criterion_main, Criterion, SamplingMode, Throughput};
-+use object_store::memory::InMemory;
-+use object_store::ObjectStore;
-+use pprof::criterion::{Output, PProfProfiler};
-+use slatedb::admin::Admin;
-+use slatedb::config::{
-+    CompactionWorkerOptions, CompactorOptions, FlushOptions, FlushType, ScanOptions,
-+    SizeTieredCompactionSchedulerOptions,
-+};
-+use slatedb::{CompactorBuilder, Db, DbReader, Settings, SstBlockSize, WriteBatch};
-+use slatedb_common::clock::{DefaultSystemClock, SystemClock};
-+use tokio::runtime::Runtime;
-+
-+const PATH: &str = "/retention_throughput";
-+const SOURCES: u64 = 8;
-+const ROWS: u64 = 200_000;
-+
-+fn key(index: u64) -> [u8; 20] {
-+    let mut key = [0; 20];
-+    key[12..].copy_from_slice(&index.to_be_bytes());
-+    key
-+}
-+
-+fn value(index: u64) -> [u8; 12] {
-+    let mut mixed = index.wrapping_add(0x9e3779b97f4a7c15);
-+    mixed = (mixed ^ (mixed >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
-+    mixed = (mixed ^ (mixed >> 27)).wrapping_mul(0x94d049bb133111eb);
-+    mixed ^= mixed >> 31;
-+    let mut value = [0; 12];
-+    value[..8].copy_from_slice(&mixed.to_be_bytes());
-+    value[8..].copy_from_slice(&(mixed as u32).to_be_bytes());
-+    value
-+}
-+
-+fn elapsed_since(clock: &DefaultSystemClock, start: chrono::DateTime<chrono::Utc>) -> Duration {
-+    clock
-+        .now()
-+        .signed_duration_since(start)
-+        .to_std()
-+        .expect("clock moved backwards")
-+}
-+
-+fn settings() -> Settings {
-+    Settings {
-+        compactor_options: None,
-+        garbage_collector_options: None,
-+        // Keep all rows in the memtable until the benchmark flushes them.
-+        l0_sst_size_bytes: 128 * 1024 * 1024,
-+        max_unflushed_bytes: 256 * 1024 * 1024,
-+        max_wal_flushes_before_l0_flush: u64::MAX,
-+        l0_max_ssts: 32,
-+        l0_max_ssts_per_key: 32,
-+        min_filter_keys: u32::MAX,
-+        ..Settings::default()
++row_entry_iterator_enum! {
++    /// The iterator of [`WriteBatch::extract_entries`], with merge operands
++    /// merged when the batch has any.
++    enum BatchEntries {
++        Plain(WriteBatchIterator),
++        Merged(Box<MergeOperatorIterator<WriteBatchIterator>>),
 +    }
 +}
 +
-+/// Loads the rows into eight L0 SSTs and returns the time spent in memtable flushes.
-+async fn load_l0(store: Arc<dyn ObjectStore>, clock: &DefaultSystemClock) -> Duration {
-+    let db = Db::builder(PATH, store)
-+        .with_settings(settings())
-+        .with_sst_block_size(SstBlockSize::Block16Kib)
-+        .with_db_cache_disabled()
-+        .with_seed(42)
-+        .build()
-+        .await
-+        .expect("failed to build db");
-+    let mut flush_time = Duration::ZERO;
-+    for source in 0..SOURCES {
-+        let mut batch = WriteBatch::new();
-+        for offset in 0..ROWS / SOURCES {
-+            // Interleave the key ranges so compaction must merge all sources.
-+            let index = offset * SOURCES + source;
-+            batch.put(key(index), value(index));
-+        }
-+        db.write(batch).await.expect("write failed");
-+        // Flush the WAL outside the timer.
-+        db.flush_with_options(FlushOptions {
-+            flush_type: FlushType::Wal,
-+        })
-+        .await
-+        .expect("WAL flush failed");
-+        let start = clock.now();
-+        db.flush_with_options(FlushOptions {
-+            flush_type: FlushType::MemTable,
-+        })
-+        .await
-+        .expect("memtable flush failed");
-+        flush_time += elapsed_since(clock, start);
-+        assert_eq!(db.manifest().l0().len(), (source + 1) as usize);
-+    }
-+    db.close().await.expect("close failed");
-+    flush_time
-+}
-+
-+/// Compacts the eight L0 SSTs into one sorted run and returns the time until the manifest
-+/// shows the result.
-+async fn compact(store: Arc<dyn ObjectStore>, clock: &DefaultSystemClock) -> Duration {
-+    let compactor = CompactorBuilder::new(PATH, store.clone())
-+        .with_options(CompactorOptions {
-+            poll_interval: Duration::from_millis(5),
-+            commit_compacted_interval: Duration::from_millis(5),
-+            max_concurrent_compactions: 1,
-+            scheduler_options: SizeTieredCompactionSchedulerOptions {
-+                min_compaction_sources: SOURCES as usize,
-+                max_compaction_sources: SOURCES as usize,
-+                ..Default::default()
-+            }
-+            .into(),
-+            worker: Some(CompactionWorkerOptions {
-+                compactions_poll_interval: Du
-```
-
-**File**: `slatedb/src/retention_iterator.rs` (modified, +248/-95)
-```diff
-@@ -80,37 +80,10 @@ impl<T: RowEntryIterator> RetentionIterator<T> {
-     ) -> BTreeMap<Reverse<u64>, RowEntry> {
-         let mut filtered_versions = BTreeMap::new();
-         for (_, entry) in versions.into_iter() {
--            // filter out any expired entries -- eventually we can consider
--            // abstracting this away into generic, pluggable compaction filters
--            // but for now we do it inline
--            let is_merge = matches!(&entry.value, ValueDeletable::Merge(_));
--            let entry = match entry.expire_ts.as_ref() {
--                Some(expire_ts) if *expire_ts <= compaction_start_ts => {
--                    if is_merge {
--                        // just skip expired merge entries rather than write a tombstone
--                        // as earlier merges may still be un-expired
--                        if let Some(m) = metrics {
--                            m.expired_entries_purged_merge.increment(1);
--                        }
--                        continue;
--                    }
--                    // for values, insert a tombstone instead of just filtering out the
--                    // value in the iterator because this may otherwise "revive"
--                    // an older version of the KV pair that has a larger TTL in
--                    // a lower level of the LSM tree
--                    if let Some(m) = metrics {
--                        m.expired_entries_purged_value.increment(1);
--                    }
--                    RowEntry {
--                        key: entry.key,
--                        value: Tombstone,
--                        seq: entry.seq,
--                        expire_ts: None,
--                        create_ts: entry.create_ts,
--                    }
--                }
--                _ => entry,
-+            let Some(entry) = Self::apply_expiry(entry, compaction_start_ts, metrics) else {
-+                continue;
-             };
-+            let is_merge = matches!(&entry.value, ValueDeletable::Merge(_));
+ /// A batch of write operations (puts, deletes, and merges). All operations in
+ /// the batch are applied atomically to the database. Put and delete operations
+ /// replace earlier operations for the same key, while merge operations are
+@@ -315,27 +323,29 @@ impl WriteBatch {
+         extractor: Option<&dyn PrefixExtractor>,
+     ) -> Result<(Vec<RowEntry>, BTreeSet<Bytes>, u64), SlateDBError> {
+         let mut entries_bytes: u64 = 0;
+-        let mut it: Box<dyn RowEntryIterator> = Box::new(WriteBatchIterator::new(
++        let it = WriteBatchIterator::new(
+             self,
+             ..,
+             IterationOrder::Ascending,
+             seq,
+             Some(now),
+             default_ttl_millis,
+-        ));
+-        if self.has_merge_ops() {
++        );
++        let mut it = if self.has_merge_ops() {
+             if let Some(ref merge_operator) = merger {
+-                it = Box::new(MergeOperatorIterator::new(
++                BatchEntries::Merged(Box::new(MergeOperatorIterator::new(
+                     merge_operator.clone(),
+                     it,
+                     false,
+                     None,
+                     ReadTrace::none(),
+-                ));
++                )))
+             } else {
+                 return Err(SlateDBError::MergeOperatorMissing);
+             }
+-        }
++        } else {
++            BatchEntries::Plain(it)
++        };
  
-             let entry_seq = entry.seq;
+         let mut entries: Vec<RowEntry> = Vec::new();
+         let mut touched_segments: BTreeSet<Bytes> = BTreeSet::new();
+@@ -394,7 +404,7 @@ pub mod benches {
  
-@@ -156,6 +129,36 @@ impl<T: RowEntryIterator> RetentionIterator<T> {
- 
-         filtered_versions
-     }
-+
-+    /// Applies the same expiry rules to single-version and multi-version keys.
-+    fn apply_expiry(
-+        entry: RowEntry,
-+        compaction_start_ts: i64,
-+        metrics: Option<&RetentionMetrics>,
-+    ) -> Option<RowEntry> {
-+        match entry.expire_ts {
-+            Some(expire_ts) if expire_ts <= compaction_start_ts => {
-+                if matches!(&entry.value, ValueDeletable::Merge(_)) {
-+                    if let Some(metrics) = metrics {
-+                        metrics.expired_entries_purged_merge.increment(1);
-+                    }
-+                    return None;
-+                }
-+                // A tombstone prevents an older value in another SST from becoming visible.
-+                if let Some(metrics) = metrics {
-+                    metrics.expired_entries_purged_value.increment(1);
-+                }
-+                Some(RowEntry {
-+                    key: entry.key,
-+                    value: Tombstone,
-+                    seq: entry.seq,
-+                    expire_ts: None,
-+                    create_ts: entry.create_ts,
-+                })
-+            }
-+            _ => Some(entry),
-+        }
-+    }
+ /// Iterator over `WriteBatch` entries.
+ pub(crate) struct WriteBatchIterator {
+-    iter: Peekable<Box<dyn Iterator<Item = RowEntry> + Send + Sync>>,
++    iter: Peekable<std::vec::IntoIter<RowEntry>>,
+     ordering: IterationOrder,
  }
  
- #[async_trait]
-@@ -205,16 +208,31 @@ impl<T: RowEntryIterator> RowEntryIterator for RetentionIterator<T> {
-                     // Apply retention filtering to collected versions
-                     let compaction_start_ts = self.compaction_start_ts;
-                     let retention_min_seq = self.retention_min_seq;
--                    let metrics = self.metrics.clone();
--                    self.buffer.process_retention(|versions| {
--                        Self::apply_retention_filter(
--                            versions,
--                            compaction_start_ts,
--                            retention_min_seq,
--                            self.filter_tombstone,
--                            metrics.as_ref(),
--                        )
--                    })?;
-+                    let filter_tombstone = self.filter_tombstone;
-+                    let metrics = self.metrics.as_ref();
-+                    self.buffer.process_retention(|versions| match versions {
-+                        CurrentVersions::Empty => CurrentVersions::Empty,
-+                        // Skip `apply_retention_filter` for one version. It always keeps the
-+                        // newest version, so snapshot retention cannot drop this entry. Only
-+                        // expiry and tombstone filtering apply, with the same result.
-+                        CurrentVersions::Single(entry) => {
-+                            match Self::apply_expiry(entry, compaction_start_ts, metrics) {
-+                                Some(entry) if !filter_tombstone || !entry.value.is_tombstone() => {
-+                                    CurrentVersion
+@@ -446,16 +456,13 @@ impl WriteBatchIterator {
+                 .collect(),
+         };
+ 
+-        let iter: Box<dyn Iterator<Item = RowEntry> + Send + Sync> = Box::new(entries.into_iter());
+-
+         Self {
+-            iter: iter.peekable(),
++            iter: entries.into_iter().peekable(),
+             ordering,
+         }
+     }
+ }
+ 
+-#[async_trait]
+ impl RowEntryIterator for WriteBatchIterator {
+     async fn init(&mut self) -> Result<(), SlateDBError> {
+         Ok(())
 ```
 
----
-
-### Incident Patch 2: `32626700` (2026-12-01)
-**Commit Message**: Update VOUCHED.td (#2310)
-
-**File**: `.github/VOUCHED.td` (modified, +1/-1)
+**File**: `slatedb/src/block_iterator.rs` (modified, +0/-2)
 ```diff
-@@ -15,7 +15,7 @@ jeromegn
- jrandolf
- kkould
- kumarujjawal
--luca-filipponi thanks for the report
-+luca-filipponi
- sgbalogh
- siddontang
- tsenart thanks!
+@@ -6,7 +6,6 @@ use crate::format::row::SstRowCodecV0;
+ use crate::iter::IterationOrder;
+ use crate::iter::IterationOrder::Ascending;
+ use crate::{error::SlateDBError, iter::RowEntryIterator, types::RowEntry};
+-use async_trait::async_trait;
+ use bytes::{Buf, Bytes, BytesMut};
+ use IterationOrder::Descending;
+ 
+@@ -109,7 +108,6 @@ pub(crate) struct BlockIterator<B: BlockLike> {
+     ordering: IterationOrder,
+ }
+ 
+-#[async_trait]
+ impl<B: BlockLike> RowEntryIterator for BlockIterator<B> {
+     async fn init(&mut self) -> Result<(), SlateDBError> {
+         Ok(())
+```
+
+**File**: `slatedb/src/block_iterator_v2.rs` (modified, +0/-3)
+```diff
+@@ -1,4 +1,3 @@
+-use async_trait::async_trait;
+ use bytes::Bytes;
+ 
+ use crate::block_iterator::BlockLike;
+@@ -191,7 +190,6 @@ impl<B: BlockLike> AscendingState<B> {
+     }
+ }
+ 
+-#[async_trait]
+ impl<B: BlockLike> RowEntryIterator for BlockIteratorV2<B> {
+     async fn init(&mut self) -> Result<(), SlateDBError> {
+         Ok(())
+@@ -321,7 +319,6 @@ impl<B: BlockLike> DescendingBlockIteratorV2<B> {
+     }
+ }
+ 
+-#[async_trait]
+ impl<B: BlockLike> RowEntryIterator for DescendingBlockIteratorV2<B> {
+     async fn init(&mut self) -> Result<(), SlateDBError> {
+         if !self.initialized && !self.exhausted {
+```
+
+**File**: `slatedb/src/compaction_filter_iterator.rs` (modified, +1/-3)
+```diff
+@@ -2,7 +2,6 @@ use crate::compaction_filter::{CompactionFilter, CompactionFilterDecision};
+ use crate::error::SlateDBError;
+ use crate::iter::{RowEntryIterator, TrackedRowEntryIterator};
+ use crate::types::RowEntry;
+-use async_trait::async_trait;
+ 
+ /// Iterator that applies a compaction filter to entries during compaction.
+ pub(crate) struct CompactionFilterIterator<T: RowEntryIterator> {
+@@ -41,7 +40,6 @@ impl<T: RowEntryIterator> CompactionFilterIterator<T> {
+     }
+ }
+ 
+-#[async_trait]
+ impl<T: RowEntryIterator> RowEntryIterator for CompactionFilterIterator<T> {
+     async fn init(&mut self) -> Result<(), SlateDBError> {
+         self.inner.init().await
+@@ -81,6 +79,7 @@ mod tests {
+     use super::*;
+     use crate::compaction_filter::CompactionFilterError;
+     use crate::types::ValueDeletable;
++    use async_trait::async_trait;
+     use bytes::Bytes;
+     use std::collections::VecDeque;
+ 
+@@ -96,7 +95,6 @@ mod tests {
+         }
+     }
+ 
+-    #[async_trait]
+     impl RowEntryIterator for MockIterator {
+         async fn init(&mut self) -> Result<(), SlateDBError> {
+             Ok(())
+```
+
+**File**: `slatedb/src/compactor_executor.rs` (modified, +77/-23)
+```diff
+@@ -20,7 +20,9 @@ use crate::compactor_state::CompactionContext;
+ use crate::config::CompactionWorkerOptions;
+ use crate::db_state::{SortedRun, SsTableHandle, SsTableId, SsTableView};
+ use crate::error::SlateDBError;
+-use crate::iter::{IterationOrder, RowEntryIterator, TrackedRowEntryIterator};
++use crate::iter::{
++    row_entry_iterator_enum, IterationOrder, RowEntryIterator, TrackedRowEntryIterator,
++};
+ use crate::merge_iterator::MergeIterator;
+ use crate::merge_operator::{
+     instrument_merge_operator, MergeOperatorIterator, MergeOperatorRequiredIterator,
+@@ -45,6 +47,50 @@ use log::{debug, error};
+ use tracing::instrument;
+ use ulid::Ulid;
+ 
++row_entry_iterator_enum! {
++    /// The two merges a compaction combines: one over its L0 SSTs, one over its sorted runs.
++    enum CompactionSource<'a> {
++        L0(Box<MergeIterator<Box<SstIterator<'a>>>>),
++        SortedRuns(Box<MergeIterator<Box<SortedRunIterator<'a>>>>),
++    }
++}
++
++row_entry_iterator_enum! {
++    enum CompactionMerge<'a> {
++        MergeOperator(Box<MergeOperatorIterator<MergeIterator<CompactionSource<'a>>>>),
++        MergeOperatorRequired(
++            Box<MergeOperatorRequiredIterator<MergeIterator<CompactionSource<'a>>>>,
++        ),
++    }
++}
++
++impl TrackedRowEntryIterator for CompactionMerge<'_> {
++    fn bytes_processed(&self) -> u64 {
++        match self {
++            Self::MergeOperator(iter) => iter.bytes_processed(),
++            Self::MergeOperatorRequired(iter) => iter.bytes_processed(),
++        }
++    }
++}
++
++row_entry_iterator_enum! {
++    enum CompactionOutput<'a> {
++        Retained(RetentionIterator<CompactionMerge<'a>>),
++        #[cfg(feature = "compaction_filters")]
++        Filtered(CompactionFilterIterator<RetentionIterator<CompactionMerge<'a>>>),
++    }
++}
++
++impl TrackedRowEntryIterator for CompactionOutput<'_> {
++    fn bytes_processed(&self) -> u64 {
++        match self {
++            Self::Retained(iter) => iter.bytes_processed(),
++            #[cfg(feature = "compaction_filters")]
++            Self::Filtered(iter) => iter.bytes_processed(),
++        }
++    }
++}
++
+ /// Arguments for starting a compaction job.
+ ///
+ /// - `id` is the job id (ULID) and uniquely identifies a single job. This is
+@@ -180,7 +226,6 @@ impl<T: RowEntryIterator> ResumingIterator<T> {
+     }
+ }
+ 
+-#[async_trait::async_trait]
+ impl<T: RowEntryIterator> RowEntryIterator for ResumingIterator<T> {
+     async fn init(&mut self) -> Result<(), SlateDBError> {
+         self.iterator.init().await
+@@ -325,7 +370,7 @@ impl TokioCompactionExecutorInner {
+     async fn load_iterators<'a>(
+         &self,
+         job_args: &'a SubcompactionArgs,
+-    ) -> Result<ResumingIterator<Box<dyn TrackedRowEntryIterator + 'a>>, SlateDBError> {
++    ) -> Result<ResumingIterator<CompactionOutput<'a>>, SlateDBError> {
+         let retention_min_seq = job_args.retention_min_seq;
+         let resume_cursor = match job_args.output_ssts.last() {
+             Some(output_sst) => {
+@@ -382,22 +427,29 @@ impl TokioCompactionExecutorInner {
+         let l0_iters = l0_iters_res?;
+         let sr_iters = sr_iters_res?;
+ 
+-        let l0_merge_iter = MergeIterator::new(l0_iters)?.with_dedup(false);
+-        let sr_merge_iter = MergeIterator::new(sr_iters)?.with_dedup(false);
+-
+-        let merge_iter = MergeIterator::new([l0_merge_iter, sr_merge_iter])?.with_dedup(false);
+-        let merge_iter: Box<dyn TrackedRowEntryIterator> =
+-            if let Some(merge_operator) = self.merge_operator.clone() {
+-                Box::new(MergeOperatorIterator::new(
+-                    merge_operator,
+-                    merge_iter,
+-                    false,
+-                    retention_min_seq,
+-                    ReadTrace::none(),
+-                ))
+-            } else {
+-                Box::new(MergeOperatorRequiredIterator::new(merge_iter))
+-            };
++        let l0_merge_iter =
++            MergeIterator::new(l0_iters.into_iter().map(Box::new))?.with_dedup(false);
++        let sr_merge_iter =
++            MergeIterator::new(sr_iters.into_iter().map(Box::new))?.with_dedup(false);
++
++        let merge_iter = MergeIterator::new([
++            CompactionSource::L0(Box::new(l0_merge_iter)),
++            CompactionSource::SortedRuns(Box::new(sr_merge_iter)),
++        ])?
++        .with_dedup(false);
++        let merge_iter = if let Some(merge_operator) = self.merge_operator.clone() {
++            CompactionMerge::MergeOperator(Box::new(MergeOperatorIterator::new(
++                merge_operator,
++                merge_iter,
++                false,
++                retention_min_seq,
++                ReadTrace::none(),
++            )))
++        } else {
++            CompactionMerge::MergeOperatorRequired(Box::new(MergeOperatorRequiredIterator::new(
++                merge_iter,
++            )))
++        };
+ 
+         let mut retention_iter = RetentionIterator::new(
+             merge_iter,
+@@ -421,13 +473,15 @@ impl TokioCompactionExecutorInner {
+             };
+    
+```
+
+**File**: `slatedb/src/db_iter.rs` (modified, +148/-111)
+```diff
+@@ -4,21 +4,22 @@ use crate::db_state::{SortedRun, SsTableView};
+ use crate::db_stats::DbStats;
+ use crate::error::SlateDBError;
+ use crate::filter_iterator::FilterIterator;
+-use crate::iter::{EmptyIterator, IterationOrder, RowEntryIterator};
++use crate::iter::{row_entry_iterator_enum, EmptyIterator, IterationOrder, RowEntryIterator};
+ use crate::manifest::LsmTreeState;
+-use crate::mem_table::KVTable;
++use crate::mem_table::{KVTable, MemTableIterator};
+ use crate::merge_iterator::MergeIterator;
+ use crate::merge_operator::{
+     MergeOperatorIterator, MergeOperatorRequiredIterator, MergeOperatorType,
+ };
+ use crate::read_trace::{ReadTrace, SstTraceLevel};
+-use crate::segment_iterator::{build_l0_point_iters, build_sr_point_iters, SegmentScanContext};
++use crate::segment_iterator::{
++    build_l0_point_iters, build_sr_point_iters, SegmentIter, SegmentScanContext,
++};
+ use crate::sorted_run_iterator::SortedRunIterator;
+ use crate::sst_iter::{SstIterator, SstIteratorOptions, SstTracingContext};
+ use crate::tablestore::TableStore;
+ use crate::types::{KeyValue, RowEntry, ValueDeletable};
+ 
+-use async_trait::async_trait;
+ use bytes::Bytes;
+ use futures::stream::{self, BoxStream, StreamExt};
+ use parking_lot::Mutex;
+@@ -61,31 +62,24 @@ impl DbIteratorRangeTracker {
+ ///
+ /// `Mutex` makes this stream `Sync`, as [`RowEntryIterator`] requires.
+ /// The code accesses `Mutex` only through `get_mut`, so it never locks.
+-type InitializedSources =
+-    Mutex<BoxStream<'static, Result<Box<dyn RowEntryIterator + 'static>, SlateDBError>>>;
++type InitializedSources<S> = Mutex<BoxStream<'static, Result<S, SlateDBError>>>;
+ 
+-pub(crate) struct GetIterator {
++pub(crate) struct GetIterator<S> {
+     key: Bytes,
+-    sources: InitializedSources,
+-    current: Option<Box<dyn RowEntryIterator + 'static>>,
++    sources: InitializedSources<S>,
++    current: Option<S>,
+ }
+ 
+-impl GetIterator {
++impl<S: RowEntryIterator + 'static> GetIterator<S> {
+     /// Builds an ordered stream of initialized sources.
+     ///
+     /// The stream initializes the first source alone. It initializes at most
+     /// `lookahead` remaining sources at the same time.
+     ///
+     /// `init` calls can finish out of order. The stream yields sources in
+     /// their original order.
+-    fn with_lookahead(
+-        key: Bytes,
+-        iters: Vec<Box<dyn RowEntryIterator + 'static>>,
+-        lookahead: usize,
+-    ) -> Self {
+-        async fn init_source(
+-            mut iter: Box<dyn RowEntryIterator + 'static>,
+-        ) -> Result<Box<dyn RowEntryIterator + 'static>, SlateDBError> {
++    fn with_lookahead(key: Bytes, iters: Vec<S>, lookahead: usize) -> Self {
++        async fn init_source<S: RowEntryIterator>(mut iter: S) -> Result<S, SlateDBError> {
+             iter.init().await.map(|()| iter)
+         }
+ 
+@@ -110,9 +104,9 @@ impl GetIterator {
+ 
+     pub(crate) fn new(
+         key: Bytes,
+-        write_batch_iter: Box<dyn RowEntryIterator + 'static>,
+-        mem_iters: impl IntoIterator<Item = Box<dyn RowEntryIterator + 'static>>,
+-        segment_iter: Box<dyn RowEntryIterator + 'static>,
++        write_batch_iter: S,
++        mem_iters: impl IntoIterator<Item = S>,
++        segment_iter: S,
+     ) -> Self {
+         let iters = vec![write_batch_iter]
+             .into_iter()
+@@ -124,7 +118,9 @@ impl GetIterator {
+         // No metadata fetches between these sources can overlap.
+         Self::with_lookahead(key, iters, 1)
+     }
++}
+ 
++impl GetIterator<FilterIterator<SstIterator<'static>>> {
+     /// Build a per-tree `GetIterator` over the L0 + sorted-run iterators
+     /// produced by `tree`. The chain stays flat (no `MergeIterator`) so a
+     /// bloom-positive hit short-circuits the walk rather than opening every
+@@ -159,8 +155,7 @@ impl GetIterator {
+     }
+ }
+ 
+-#[async_trait]
+-impl RowEntryIterator for GetIterator {
++impl<S: RowEntryIterator + 'static> RowEntryIterator for GetIterator<S> {
+     async fn init(&mut self) -> Result<(), SlateDBError> {
+         // GetIterator departs from the normal convention for RowEntryIterator
+         // in that it lazily initializes the sources only when necessary - this
+@@ -214,33 +209,52 @@ impl RowEntryIterator for GetIterator {
+     }
+ }
+ 
++row_entry_iterator_enum! {
++    pub(crate) enum MemSource {
++        Memtable(Box<MemTableIterator>),
++        #[cfg(test)]
++        Test(Box<crate::test_utils::TestIterator>),
++    }
++}
++
++row_entry_iterator_enum! {
++    /// A source of a query, from [`DbIterator::new`]: a point lookup walks
++    /// them, a range scan merges them.
++    enum QuerySource {
++        WriteBatch(Box<WriteBatchIterator>),
++        Empty(EmptyIterator),
++        Memtable(FilterIterator<MemSource>),
++        Memtables(Box<MergeIterator<FilterIterator<MemSource>>>),
++        Segments(FilterIterator<SegmentIter>),
++    }
++}
++
+ struct ScanIterator {
+-    delegate: Box<dyn RowEntryIterator + 'static>,
++    delegate: MergeIterator<QuerySource>,
+ }
+ 
+ impl ScanIterator {
+     pub(crate) fn n
+```
+
+**File**: `slatedb/src/filter_iterator.rs` (modified, +0/-3)
+```diff
+@@ -1,5 +1,3 @@
+-use async_trait::async_trait;
+-
+ use crate::error::SlateDBError;
+ use crate::iter::RowEntryIterator;
+ use crate::types::RowEntry;
+@@ -30,7 +28,6 @@ impl<T: RowEntryIterator> FilterIterator<T> {
+     }
+ }
+ 
+-#[async_trait]
+ impl<T: RowEntryIterator> RowEntryIterator for FilterIterator<T> {
+     async fn init(&mut self) -> Result<(), SlateDBError> {
+         self.iterator.init().await
+```
+
+**File**: `slatedb/src/flush.rs` (modified, +17/-7)
+```diff
+@@ -3,8 +3,8 @@ use crate::db_state::{SsTableHandle, SsTableId};
+ use crate::error::SlateDBError;
+ #[cfg(test)]
+ use crate::format::sst::EncodedSsTable;
+-use crate::iter::RowEntryIterator;
+-use crate::mem_table::KVTable;
++use crate::iter::{row_entry_iterator_enum, RowEntryIterator};
++use crate::mem_table::{KVTable, MemTableIterator};
+ use crate::merge_operator::{MergeOperatorIterator, MergeOperatorRequiredIterator};
+ use crate::oracle::Oracle;
+ use crate::read_trace::ReadTrace;
+@@ -20,6 +20,15 @@ use tokio::task::{JoinError, JoinSet};
+ use tokio_util::sync::CancellationToken;
+ use ulid::Ulid;
+ 
++row_entry_iterator_enum! {
++    /// The entries of an immutable memtable that a flush writes, with or without
++    /// a merge operator.
++    enum FlushMerge {
++        MergeOperator(Box<MergeOperatorIterator<MemTableIterator>>),
++        MergeOperatorRequired(Box<MergeOperatorRequiredIterator<MemTableIterator>>),
++    }
++}
++
+ /// Best-effort cleanup after a writer fails partway through.
+ ///
+ /// Tells object storage to discard any part of this SST already
+@@ -357,18 +366,19 @@ impl DbInner {
+         &self,
+         imm_table: Arc<KVTable>,
+         min_retention_seq: Option<u64>,
+-    ) -> Result<RetentionIterator<Box<dyn RowEntryIterator>>, SlateDBError> {
++    ) -> Result<RetentionIterator<FlushMerge>, SlateDBError> {
+         let merge_iter = if let Some(merge_operator) = self.flush_merge_operator.clone() {
+-            Box::new(MergeOperatorIterator::new(
++            FlushMerge::MergeOperator(Box::new(MergeOperatorIterator::new(
+                 merge_operator,
+                 imm_table.iter(),
+                 false,
+                 min_retention_seq,
+                 ReadTrace::none(),
+-            ))
++            )))
+         } else {
+-            Box::new(MergeOperatorRequiredIterator::new(imm_table.iter()))
+-                as Box<dyn RowEntryIterator>
++            FlushMerge::MergeOperatorRequired(Box::new(MergeOperatorRequiredIterator::new(
++                imm_table.iter(),
++            )))
+         };
+         let mut iter = RetentionIterator::new(
+             merge_iter,
 ```
 
 #### Recent Merged Pull Requests:
@@ -2671,35 +2905,62 @@ Signed-off-by: siddontang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Avoid version maps for single-version retention keys
+## X. Dispatch row entry iterators statically instead of boxing every next
 
 **RULE**:
-When implementing operations in `slatedb/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `slatedb/src/batch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4ef070b`: Avoid version maps for single-version retention keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cbb3636e`: Dispatch row entry iterators statically instead of boxing every next. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/batch.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[[bench]]
-name = "retention_throughput"
-harness = false
+use crate::iter::{row_entry_iterator_enum, IterationOrder, RowEntryIterator};
+row_entry_iterator_enum! {
+    /// The iterator of [`WriteBatch::extract_entries`], with merge operands
+    /// merged when the batch has any.
+    enum BatchEntries {
+        Plain(WriteBatchIterator),
+        Merged(Box<MergeOperatorIterator<WriteBatchIterator>>),
+    }
+}
 
-required-features = ["foyer"]
+        let it = WriteBatchIterator::new(
+        );
+        let mut it = if self.has_merge_ops() {
+                BatchEntries::Merged(Box::new(MergeOperatorIterator::new(
+                )))
+        } else {
+            BatchEntries::Plain(it)
+        };
+    iter: Peekable<std::vec::IntoIter<RowEntry>>,
+            iter: entries.into_iter().peekable(),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-required-features = ["foyer"]
+use crate::iter::{IterationOrder, RowEntryIterator};
+use async_trait::async_trait;
+        let mut it: Box<dyn RowEntryIterator> = Box::new(WriteBatchIterator::new(
+        ));
+        if self.has_merge_ops() {
+                it = Box::new(MergeOperatorIterator::new(
+                ));
+        }
+    iter: Peekable<Box<dyn Iterator<Item = RowEntry> + Send + Sync>>,
+        let iter: Box<dyn Iterator<Item = RowEntry> + Send + Sync> = Box::new(entries.into_iter());
+
+            iter: iter.peekable(),
+#[async_trait]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4ef070b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cbb3636e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T15:26:04.443Z",
+  "updated_at": "2026-12-03T15:36:49.154Z",
   "stats": {
-    "total_discovered": 13895,
-    "approved_pending_harvest": 13194,
+    "total_discovered": 13900,
+    "approved_pending_harvest": 13199,
     "harvested_count": 0,
     "rejected_count": 701,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13224,
-      "OFFICIAL_DOCUMENTATION": 381,
+      "COMMUNITY_AND_EXPERT": 13228,
+      "OFFICIAL_DOCUMENTATION": 382,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 86,
@@ -300813,6 +300813,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
         "fileName": "metrolistgroup-metrolist-learnings.md"
+      }
+    },
+    "SRC-FBFED98D941F": {
+      "id": "SRC-FBFED98D941F",
+      "url": "https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket",
+      "title": "https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:36:48.596Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
+        "fileName": "checkmarx-kics-learnings.md"
+      }
+    },
+    "SRC-853A35F26349": {
+      "id": "SRC-853A35F26349",
+      "url": "https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance",
+      "title": "https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:36:48.726Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
+        "fileName": "checkmarx-kics-learnings.md"
+      }
+    },
+    "SRC-4ED0ABA7111E": {
+      "id": "SRC-4ED0ABA7111E",
+      "url": "https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/disk",
+      "title": "https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/disk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:36:48.852Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
+        "fileName": "checkmarx-kics-learnings.md"
+      }
+    },
+    "SRC-EB2CF29CF675": {
+      "id": "SRC-EB2CF29CF675",
+      "url": "https://kics.io/",
+      "title": "https://kics.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:36:49.034Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
+        "fileName": "checkmarx-kics-learnings.md"
+      }
+    },
+    "SRC-D639A8D9D0D8": {
+      "id": "SRC-D639A8D9D0D8",
+      "url": "https://docs.kics.io/latest/CONTRIBUTING",
+      "title": "https://docs.kics.io/latest/CONTRIBUTING",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:36:49.154Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
+        "fileName": "checkmarx-kics-learnings.md"
       }
     }
   }

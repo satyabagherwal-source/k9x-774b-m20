@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T15:25:57.176Z",
+  "last_updated": "2026-12-03T15:36:08.191Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3261,14 +3261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-moss-image",
-      "content_hash": "4f8cacb617693acea6951d8ad71051463e99da0ca33e2cca65d1fca161625703",
-      "verified_at": "2026-11-28T18:58:24.055Z",
+      "content_hash": "5171ec8aef82239b72b3b26b8314af6230a0c35bd045bc6c379d7f916ff6523d",
+      "verified_at": "2026-12-03T15:35:50.708Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T18:58:24.055Z"
+      "last_updated": "2026-12-03T15:35:50.708Z"
     },
     "bvaughn/react-virtualized": {
       "repository": "bvaughn/react-virtualized",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "aef54d6660bfcb6221a6fd8b80535e903b3fc5ff3358039de07c462136b06c63",
-      "verified_at": "2026-12-01T08:45:11.955Z",
+      "content_hash": "37919053adf4aff5f5cd547f7c13e0c9bc8fae5d85f52bb8c87c9dc10e64e501",
+      "verified_at": "2026-12-03T15:36:08.191Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T08:45:11.955Z"
+      "last_updated": "2026-12-03T15:36:08.191Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -8376,14 +8376,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-checkmarx-kics",
-      "content_hash": "ddd4fe2294ea97e7a006cdba411631a948e56111b9f3dc6c73f43f57b2a44380",
-      "verified_at": "2026-12-02T20:16:46.164Z",
+      "content_hash": "24be4cff8cd6f6f2e097943333ec80d397f1439472f60a5550dd66d229eade56",
+      "verified_at": "2026-12-03T15:36:03.583Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T20:16:46.164Z"
+      "last_updated": "2026-12-03T15:36:03.583Z"
     },
     "olric-data/olric": {
       "repository": "olric-data/olric",
@@ -19176,14 +19176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yazinsai-openoats",
-      "content_hash": "03111ccd4d0fef5f675c0d5a7f5e8ea7e82193e2d1c50b3b1c0288afbde49997",
-      "verified_at": "2026-11-26T15:02:19.537Z",
+      "content_hash": "46afb2ed22d954635a17b03e36eeb4a6ea7273ce815e1590fea498cdb9e98b58",
+      "verified_at": "2026-12-03T15:35:58.574Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T15:02:19.537Z"
+      "last_updated": "2026-12-03T15:35:58.574Z"
     },
     "mdiri-ai/SoduWork": {
       "repository": "mdiri-ai/SoduWork",
