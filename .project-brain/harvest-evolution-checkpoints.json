@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T21:02:02.599Z",
+  "last_updated": "2026-12-03T21:12:31.496Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T19:52:26.499Z",
@@ -1678,7 +1678,7 @@
       "staged_for_review": 1
     },
     "hf-ccore-qwen3.5-4b-3d-coder-learnings.md": {
-      "processed_at": "2026-11-29T00:28:26.173Z",
+      "processed_at": "2026-12-03T21:12:28.407Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2208,7 +2208,7 @@
       "staged_for_review": 0
     },
     "callstack-react-native-paper-learnings.md": {
-      "processed_at": "2026-12-01T14:36:04.237Z",
+      "processed_at": "2026-12-03T21:12:29.051Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4326,9 +4326,14 @@
       "processed_at": "2026-12-03T20:37:25.908Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-recursivesi-flint-v1.1-learnings.md": {
+      "processed_at": "2026-12-03T21:12:27.689Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7413,
-  "total_canonical_promoted": 701,
-  "total_staged_for_review": 5609
+  "total_dossiers_evaluated": 7416,
+  "total_canonical_promoted": 702,
+  "total_staged_for_review": 5610
 }

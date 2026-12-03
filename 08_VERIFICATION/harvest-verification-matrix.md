@@ -15823,3 +15823,9 @@
 | `CYCLE-20261203-IIXS` | `2026-12-03T21:01:40.576Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`d4258d73...`) |
 | `CYCLE-20261203-IKHL` | `2026-12-03T21:01:42.585Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`997f6b6a...`) |
 | `CYCLE-20261203-IS9F` | `2026-12-03T21:01:52.659Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12102` | Yes (`585458f0...`) |
+| `CYCLE-20261203-VA37` | `2026-12-03T21:11:35.635Z` | `RecursiveSI/flint-v1.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md` | Yes (`94866790...`) |
+| `CYCLE-20261203-VC3E` | `2026-12-03T21:11:38.234Z` | `ccore/Qwen3.5-4B-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md` | Yes (`54bfa4f9...`) |
+| `CYCLE-20261203-VI8Z` | `2026-12-03T21:11:46.211Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12103` | Yes (`f6fe7567...`) |
+| `CYCLE-20261203-VK9O` | `2026-12-03T21:11:48.828Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12104` | Yes (`91911c98...`) |
+| `CYCLE-20261203-VP6T` | `2026-12-03T21:11:55.205Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12105` | Yes (`d912df4a...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T21:12:27.689Z` | `hf-recursivesi-flint-v1.1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D2F9D25A` [Domain D] | Yes (`c7f92e20...`) |

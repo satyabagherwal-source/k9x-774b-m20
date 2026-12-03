@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T21:01:58.706Z",
+  "updated_at": "2026-12-03T21:12:30.308Z",
   "stats": {
-    "total_discovered": 14010,
-    "approved_pending_harvest": 13308,
+    "total_discovered": 14021,
+    "approved_pending_harvest": 13319,
     "harvested_count": 0,
     "rejected_count": 702,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13328,
-      "OFFICIAL_DOCUMENTATION": 389,
+      "COMMUNITY_AND_EXPERT": 13336,
+      "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 89,
@@ -303336,6 +303336,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
         "fileName": "kuddev-pebrel-learnings.md"
+      }
+    },
+    "SRC-1CD10D8A1480": {
+      "id": "SRC-1CD10D8A1480",
+      "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "title": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:27.741Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md",
+        "fileName": "hf-recursivesi-flint-v1.1-learnings.md"
+      }
+    },
+    "SRC-11EFB7744CCE": {
+      "id": "SRC-11EFB7744CCE",
+      "url": "https://fonts.google.com/knowledge/introducing_type/introducing_variable_fonts",
+      "title": "https://fonts.google.com/knowledge/introducing_type/introducing_variable_fonts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:29.222Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
+      }
+    },
+    "SRC-0F3C70CE9FD2": {
+      "id": "SRC-0F3C70CE9FD2",
+      "url": "https://snack.expo.dev/@react-native-paper/font-styles-variants",
+      "title": "https://snack.expo.dev/@react-native-paper/font-styles-variants",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:29.338Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
+      }
+    },
+    "SRC-546F00D90FC7": {
+      "id": "SRC-546F00D90FC7",
+      "url": "https://snack.expo.dev/@react-native-paper/typography-tester",
+      "title": "https://snack.expo.dev/@react-native-paper/typography-tester",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:29.453Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
+      }
+    },
+    "SRC-335D22DC366F": {
+      "id": "SRC-335D22DC366F",
+      "url": "https://github.com/th3rdwave/react-native-safe-area-context",
+      "title": "https://github.com/th3rdwave/react-native-safe-area-context",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:29.565Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
+      }
+    },
+    "SRC-FD29CA47715E": {
+      "id": "SRC-FD29CA47715E",
+      "url": "https://docs.swmansion.com/react-native-reanimated",
+      "title": "https://docs.swmansion.com/react-native-reanimated",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:29.677Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
+      }
+    },
+    "SRC-13A2A767212E": {
+      "id": "SRC-13A2A767212E",
+      "url": "https://docs.swmansion.com/react-native-worklets",
+      "title": "https://docs.swmansion.com/react-native-worklets",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:29.794Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
+      }
+    },
+    "SRC-0BE9B19CEA04": {
+      "id": "SRC-0BE9B19CEA04",
+      "url": "https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started",
+      "title": "https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:29.909Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
+      }
+    },
+    "SRC-42CADC998242": {
+      "id": "SRC-42CADC998242",
+      "url": "https://reactnavigation.org/docs/getting-st",
+      "title": "https://reactnavigation.org/docs/getting-st",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:30.079Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
+      }
+    },
+    "SRC-A1EE990D5933": {
+      "id": "SRC-A1EE990D5933",
+      "url": "https://github.com/callstack/react-native-paper/blob/main/example/src/Examples/NavigationBarReactNavigationExample.tsx",
+      "title": "https://github.com/callstack/react-native-paper/blob/main/example/src/Examples/NavigationBarReactNavigationExample.tsx",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:30.196Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
+      }
+    },
+    "SRC-154465700B0A": {
+      "id": "SRC-154465700B0A",
+      "url": "https://snack.expo.dev/@react-native-paper/integrate-appbar-with-react-navigation",
+      "title": "https://snack.expo.dev/@react-native-paper/integrate-appbar-with-react-navigation",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T21:12:30.308Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
       }
     }
   }

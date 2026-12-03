@@ -23080,5 +23080,17 @@
     "downloads": 1637,
     "qualityScore": 3947,
     "discoveredAt": "2026-12-03T20:34:16.573Z"
+  },
+  {
+    "name": "RecursiveSI/flint-v1.1",
+    "fullName": "RecursiveSI/flint-v1.1",
+    "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: RecursiveSI/flint-v1.1 (133 likes, 693 downloads)",
+    "likes": 133,
+    "downloads": 693,
+    "qualityScore": 2023,
+    "discoveredAt": "2026-12-03T21:09:19.971Z"
   }
 ]

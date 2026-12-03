@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T21:01:52.678Z",
+  "last_updated": "2026-12-03T21:11:55.219Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4671,14 +4671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-react-native-paper",
-      "content_hash": "7147f190f43a14799175e09594b3079d79b2e6f966393d00a1cd0527e07d6744",
-      "verified_at": "2026-12-01T14:35:49.537Z",
+      "content_hash": "f6fe75677c27a18ed46042cd2bce258195b9bcfe031c4f3fb1ccb172e333e223",
+      "verified_at": "2026-12-03T21:11:46.225Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:35:49.537Z"
+      "last_updated": "2026-12-03T21:11:46.225Z"
     },
     "tensorchord/pgvecto.rs": {
       "repository": "tensorchord/pgvecto.rs",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "99b423a7e5908141551d8f65a1bc8af86c39b8ef2921958fafbf9bc9e7ecc16c",
-      "verified_at": "2026-12-03T00:08:59.924Z",
+      "content_hash": "d912df4ad6b98140b1914d6c27b99be163dfc0065243fee29474374b168706d8",
+      "verified_at": "2026-12-03T21:11:55.218Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T00:08:59.924Z"
+      "last_updated": "2026-12-03T21:11:55.218Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -10326,14 +10326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kube-rs-kube",
-      "content_hash": "f9f41ebcf796c263c526718d86a85820935cc720cb17344bc222335228aec2e1",
-      "verified_at": "2026-12-03T01:38:08.684Z",
+      "content_hash": "91911c98963c0f258891dfc078fe7ab62d6982d5335b3c583553382317f39b45",
+      "verified_at": "2026-12-03T21:11:48.841Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:38:08.684Z"
+      "last_updated": "2026-12-03T21:11:48.841Z"
     },
     "weaviate/weaviate": {
       "repository": "weaviate/weaviate",
@@ -16971,14 +16971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-      "content_hash": "82ca1143e6879a793d08b3a2ec6472a14a35d44e9821558103c5531dcfff665d",
-      "verified_at": "2026-11-29T00:28:14.283Z",
+      "content_hash": "54bfa4f91ed1c205c629f233c30e0a384bfa20e40dd23849880fd0456e412bf3",
+      "verified_at": "2026-12-03T21:11:38.247Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T00:28:14.283Z"
+      "last_updated": "2026-12-03T21:11:38.247Z"
     },
     "AgileRL/AgileRL": {
       "repository": "AgileRL/AgileRL",
@@ -21239,6 +21239,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-03T20:36:31.618Z"
+    },
+    "RecursiveSI/flint-v1.1": {
+      "repository": "RecursiveSI/flint-v1.1",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-recursivesi-flint-v1-1",
+      "content_hash": "948667908ef974837a8a7f9060b7ac9c8041e729abad226c9a75a05276429264",
+      "verified_at": "2026-12-03T21:11:35.650Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-03T21:11:35.650Z"
     }
   },
   "repos": {

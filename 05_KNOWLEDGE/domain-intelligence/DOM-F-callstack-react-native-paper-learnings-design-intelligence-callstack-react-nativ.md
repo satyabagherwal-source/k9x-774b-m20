@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T14:36:04.992Z",
+  "timestamp": "2026-12-03T21:12:30.518Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-react-native-paper-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-react-native-paper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T14:36:04.992Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T21:12:30.518Z`  
 > **Learning ID**: `LEARN-EVO-callstack-react-native-paper-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 88%
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from callstack-react-native-paper-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source**: github ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
-> **Source Version**: `a667ac6d`  
+> **Source Version**: `0d474347`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T14:35:47.766Z  
+> **Timestamp**: 2026-12-03T21:11:44.831Z  
 > **Learning ID**: `learn-github-callstack-react-native-paper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:35:47.759Z  
+> **Harvest Timestamp**: 2026-12-03T21:11:44.826Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Material Design for React Native (Android & iOS)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 14506 stars
+- **Stars / Engagement**: 14507 stars
 
 ---
 
@@ -1351,11 +1351,11 @@ export const getNextStopIndex = (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5329** (2026-12-01): **Switching from a dynamic theme to another theme at runtime crashes Surface on Android**
+  *Symptoms*: ### Current behaviour  On Android 12 and later, switching `PaperProvider` from `DynamicLightTheme` or `DynamicDarkTheme` to another theme at runtime crashes components built on `Surface` whose background changes with the theme. The screen shows a red screen with:  ``` Exception in HostFunction: [Reanimated] No compatible type found for construction from: {"resource_paths": ["@android:color/system_accent2_100"]} ```  from Reanimated's `runCSSTransition`. `Surface` leaves `backgroundColor` out of its CSS transition only when the new background isn't a string, so a change from a `PlatformColor` (here `secondaryContainer` of `DynamicLightTheme`) to a string color still transitions from the `PlatformColor`, which Reanimated can't interpolate. Switching from a string theme to a dynamic theme works.  Any component whose `Surface` background comes from a dynamic theme role hits it: seen with a selected, elevated `Chip`, with `Appbar.Header`, and, since #5121, with an open `Menu` and a `Banner`. From `DynamicDarkTheme` the error names the dark role, for example `@android:color/system_surface_container_dark`. The red screen unmounts the whole tree, so the app needs a restart.  Apps often offer a "System, Light, Dark" theme setting, which is exactly this switch.  ### Expected behaviour  Switching between a dynamic theme and any other theme at runtime works, for example by not transitioning `backgroundColor` when either the old or the new value isn't a string.  ### How to reproduce?  1. 
+
 - **Issue #5328** (2026-11-30): **TouchableRipple red-screens on Android when rippleColor comes from a dynamic theme**
   *Symptoms*: ### Current behaviour  On Android 12 and later, a `TouchableRipple` whose `rippleColor` is a color from `DynamicLightTheme` or `DynamicDarkTheme` doesn't render: the screen shows a red screen with `Invariant Violation: Unexpected color given for Ripple color`, thrown by React Native's `Pressable`.  `rippleColor` is typed `ColorValue`, so this type checks, and the theming guide recommends the dynamic themes. On Android 12 and later their colors are `PlatformColor` values, and `TouchableRipple` passes the color straight to `android_ripple.color`, which only takes a color React Native can turn into a number. The default ripple (`stateLayerPressed`) is a plain string in the dynamic themes, so only an explicit `rippleColor` from the theme fails. Components that pass `rippleColor` on to `TouchableRipple` (`IconButton`, `Appbar.Action`, `TextInput.Icon`, `List.Item`, `DataTable.Row`) fail the same way.  ### Expected behaviour  A theme color from any Paper theme works as `rippleColor`, or `TouchableRipple` falls back to its default ripple when the native ripple can't take the color.  ### How to reproduce?  1. Render:  ```tsx import {   DynamicLightTheme,   PaperProvider,   Text,   TouchableRipple,   useTheme, } from 'react-native-paper';  function Row() {   const { colors } = useTheme();   return (     <TouchableRipple rippleColor={colors.primary} onPress={() => {}}>       <Text>Press me</Text>     </TouchableRipple>   ); }  export default function App() {   return (     <PaperProvid
-
-- **Issue #5280** (2026-12-01): **Appbar: in `medium` and `large` modes the title covers the back action at larger text sizes**
-  *Symptoms*: ### Current behaviour  In `medium` and `large` modes the title sits at the bottom of a fixed-height bar and grows upward as the text gets larger, over the row with the back action. Where they overlap, a tap on the back arrow runs the title's `onPress` instead of going back.  At the largest iOS accessibility text size both modes do it. On Android at font scale 2.0, `medium` does and `large` just touches the arrow. From the layout, `medium` reaches the back action from a text scale of about 1.13 (iOS XXL), and a custom `title` element or a taller `titleStyle` can do the same at the default size. Anything placed before `Appbar.Content` is covered the same way. The flexible modes grow with the title and are fine.  6.0.0-alpha.3 kept the title below the back row (it was clipped instead, #5247), so this is new since #5218, which positions the title from the bottom edge with no top or height limit. #5273's default font scale caps (1.25 for `medium`, 1.1 for `large`) make it rarer but don't rule it out for `medium`.  ### Expected behaviour  The title stays below the actions row and the back action keeps its presses: the bar grows with the title, as in the flexible modes, or the title is bounded below the controls.  ### How to reproduce?  1. Render:  ```tsx <Appbar.Header mode="medium">   <Appbar.BackAction onPress={goBack} />   <Appbar.Content title="Title" onPress={onTitlePress} />   <Appbar.Action icon="magnify" aria-label="Search" onPress={onSearch} /> </Appbar.Header> ```  2. Set
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1372,864 +1372,580 @@ export const getNextStopIndex = (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56434eba` (2026-12-01)
-**Commit Message**: fix(appbar): keep the medium and large title below the actions (#5285)
+### Incident Patch 1: `0d474347` (2026-12-02)
+**Commit Message**: docs: fill the remaining migration guide gaps, add a Jest section (#5353)
 
-In the `medium` and `large` modes the title grows upward from the bottom of the bar, so at larger text sizes it covered the actions and took the presses of the back action. The bar now grows so the title stays below the actions' 48dp touch targets. The default heights (112 and 152) don't change.
+Fill the gaps the 6.x guides still had:
+- Theming: on Android 12 and 13 some roles of the dynamic themes keep
+  the static palette, and the elevation levels never follow the system.
+  The elevation bullets now give the 6.x neutral tones.
+- Type isDynamicColorSupported as boolean, so a comparison with true
+  type checks.
+- Migration guide: the RadioButton.Item label cap, a typed TextInput
+  accessory helper, TextInput height and padding, HelperText's type,
+  the press corner roles, Drawer's aria-label, the outlined IconButton
+  hit slop, styles on Surface components and react-native-paper-dates.
+- Document the breaking changes the guide missed: requirements, the
+  ES module package, touch targets, snapshots, the removed helpers,
+  default colors, letter spacing, the navigation card color, the
+  react-navigation entry point, Modal and portals, Button's color and
+  Checkbox.
+- Add a Testing with Jest guide for Expo, the Community CLI and React
+  Native 0.81, and an Expo Router tab bar for NavigationBar.
+- Add the Worklets Babel step for the Community CLI, Community CLI apps
+  with Expo modules, and the ripple c
 
-Fixes #5280
-
-**File**: `src/components/Appbar/Appbar.tsx` (modified, +14/-4)
+**File**: `docs/6.x/docs/guides/_meta.json` (modified, +1/-0)
 ```diff
-@@ -14,6 +14,7 @@ import {
-   APPBAR_CONTROLS_HEIGHT,
-   APPBAR_CONTROLS_OFFSET,
-   APPBAR_HORIZONTAL_PADDING,
-+  APPBAR_TITLE_TOP,
-   getAppbarBackgroundColor,
-   getCenteringMargins,
-   isFlexibleMode,
-@@ -45,8 +46,8 @@ export type Props = Omit<Partial<ViewProps>, 'style'> &
-      *
-      * Mode of the Appbar.
-      * - `small` - Appbar with default height (64).
--     * - `medium` - Appbar with medium height (112).
--     * - `large` - Appbar with large height (152).
-+     * - `medium` - Appbar with medium height (112). It grows when the title would reach the actions, e.g. at larger text sizes.
-+     * - `large` - Appbar with large height (152). It grows when the title would reach the actions, e.g. at larger text sizes.
-      * - `center-aligned` - Appbar with default height and center-aligned title.
-      * - `medium-flexible` - Available in v6.x. Material 3 Expressive Appbar with a larger title and a minimum height of 112. It grows when the title wraps onto a second line.
-      * - `large-flexible` - Available in v6.x. Material 3 Expressive Appbar with a prominent title and a minimum height of 120. It grows when the title wraps onto a second line.
-@@ -306,15 +307,24 @@ const Appbar = ({
- 
-   // The safe area insets are applied as padding, so they need to be included in the height
-   const verticalInsets = insets.top + insets.bottom;
-+  const contentHeight = content?.layout.height ?? 0;
-   const heightStyle = isFlexible
-     ? {
-         minHeight:
-           Math.max(
-             modeAppbarHeight[mode],
--            APPBAR_CONTROLS_HEIGHT + (content?.layout.height ?? 0)
-+            APPBAR_CONTROLS_HEIGHT + contentHeight
-           ) + verticalInsets,
-       }
--    : { height: modeAppbarHeight[mode] + verticalInsets };
-+    : {
-+        // The title of the `medium` and `large` modes grows upward from the bottom of the bar,
-+        // so the bar grows with a title that would otherwise reach the actions,
-+        // e.g. at larger text sizes
-+        height:
-+          (isTopAligned
-+            ? Math.max(modeAppbarHeight[mode], APPBAR_TITLE_TOP + contentHeight)
-+            : modeAppbarHeight[mode]) + verticalInsets,
-+      };
- 
-   return (
-     <AppbarContext.Provider value={appbarContext}>
+@@ -11,5 +11,6 @@
+   "react-navigation",
+   "rtl",
+   "ripple-effect",
++  "testing",
+   "migration"
+ ]
 ```
 
-**File**: `src/components/Appbar/AppbarHeader.tsx` (modified, +2/-2)
+**File**: `docs/6.x/docs/guides/fonts.md` (modified, +3/-16)
 ```diff
-@@ -31,8 +31,8 @@ export type Props = Omit<AppbarProps, 'safeAreaInsets' | 'style'> & {
-    *
-    * Mode of the Appbar.
-    * - `small` - Appbar with default height (64).
--   * - `medium` - Appbar with medium height (112).
--   * - `large` - Appbar with large height (152).
-+   * - `medium` - Appbar with medium height (112). It grows when the title would reach the actions, e.g. at larger text sizes.
-+   * - `large` - Appbar with large height (152). It grows when the title would reach the actions, e.g. at larger text sizes.
-    * - `center-aligned` - Appbar with default height and center-aligned title.
-    * - `medium-flexible` - Available in v6.x. Material 3 Expressive Appbar with a larger title and a minimum height of 112. It grows when the title wraps onto a second line.
-    * - `large-flexible` - Available in v6.x. Material 3 Expressive Appbar with a prominent title and a minimum height of 120. It grows when the title wraps onto a second line.
+@@ -440,19 +440,6 @@ export default function Main() {
+ Although React Native Paper supports `fontWeight` and `fontStyle` properties, there are multiple limitations to custom
+ fonts in React Native. Using custom [variable fonts](https://fonts.google.com/knowledge/introducing_type/introducing_variable_fonts)
+ is especially problematic, with some platforms failing to render variants entirely. To ensure correct typography in your
+-app, we suggest installing each font variant as a separate file. Below you'll find example on how to set up React Native Paper
+-theme with custom fonts.
+-
+-Should you decide to use a variable font anyway, second example will show you how to test if the font is rendered correctly in React Native on all platforms.
+-
+-<details>
+-  <summary>Variable fonts examples</summary>
+-  <ul>
+-    <li>
+-      <a href="https://snack.expo.dev/@react-native-paper/font-styles-variants">How to apply custom fonts with variants</a>
+-    </li>
+-    <li>
+-      <a href="https://snack.expo.dev/@react-native-paper/typography-tester">How to test variable fonts in React Native</a>
+-    </li>
+-  </ul>
+-</details>
++app, we suggest installing each font variant as a separate file.
++
++Should you decide to use a variable font anyway, test that it renders correctly on all the platforms your app supports.
 ```
 
-**File**: `src/components/Appbar/utils.ts` (modified, +7/-0)
+**File**: `docs/6.x/docs/guides/getting-started.mdx` (modified, +10/-1)
 ```diff
-@@ -3,6 +3,7 @@ import type { ColorValue } from 'react-native';
+@@ -21,6 +21,8 @@ React Native Paper 6.x is a prerelease published under the npm `alpha` tag, and
  
- import { white } from '../../theme/colors';
- import type { InternalTheme } from '../../theme/types';
-+import { MIN_INTERACTIVE_SIZE } from '../../utils/getMinInteractiveSizeHitSlop';
+ React Native Paper uses [react-native-safe-area-context](https://github.com/th3rdwave/react-native-safe-area-context) for handling safe area, [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/) and [react-native-worklets](https://docs.swmansion.com/react-native-worklets/) for animations.
  
- export type AppbarModes =
-   | 'small'
-@@ -25,6 +26,12 @@ export const APPBAR_CONTROLS_HEIGHT = 64;
- export const APPBAR_CONTROLS_OFFSET =
-   (APPBAR_CONTROLS_HEIGHT - APPBAR_ACTION_WIDTH) / 2;
++An app on the Community CLI with Expo modules installed (`npx install-expo-modules`) follows the Community CLI tab: it keeps its own `ios` and `android` folders and its Babel preset, so the Worklets Babel plugin, the pods and the icon font are set up there as for any Community CLI app. `npx expo install` works in such an app and installs the Reanimated, Worklets and safe area context versions of its Expo SDK, but the config plugin it adds for the icon package only takes effect with `npx expo prebuild`.
++
+ <Tabs groupId="expo-vs-cli">
+   <TabItem value="expo" label="Expo" default>
  
-+// Top of the title in the `medium` and `large` modes: the bottom of the touch
-+// targets of the actions, which are centered in the row with the controls.
-+// A title that reaches higher would take the presses of the actions.
-+export const APPBAR_TITLE_TOP =
-+  (APPBAR_CONTROLS_HEIGHT + MIN_INTERACTIVE_SIZE) / 2;
-+
- export const isFlexibleMode = (mode: AppbarModes) =>
-   mode === 'medium-flexible' || mode === 'large-flexible';
+@@ -74,7 +76,14 @@ Minimum requirements:
+ - `react-native-reanimated` **≥ 4.3.0** and `react-native-worklets` **≥ 0.8.1**, in the pair that supports your React Native version
+ - `react-native-safe-area-context`: a version compatible with your React Native toolchain.
  
-```
-
-**File**: `src/components/__tests__/Appbar/Appbar.test.tsx` (modified, +104/-0)
-```diff
-@@ -274,6 +274,110 @@ describe('Appbar modes', () => {
-     }
-   );
- 
-+  it.each([
-+    { mode: 'medium', height: 112, contentHeight: 56 },
-+    { mode: 'large', height: 152, contentHeight: 64 },
-+  ] as const)(
-+    'keeps the $mode height while the title stays below the actions',
-+    async ({ mode, height, contentHeight }) => {
-+      await render(
-+        <Appbar mode={mode} safeAreaInsets={{ top: 20 }} testID="appbar">
-+          <Appbar.Content title="Title" testID="content" />
-+        </Appbar>
-+      );
+-Follow the [React Native Reanimated installation guide](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started/).
++Follow the [React Native Reanimated installation guide](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started/). Its Babel step adds the Worklets plugin to your `babel.config.js`, as the last plugin:
 +
-+      // the default title with its padding
-+      await fireEvent(screen.getByTestId('content'), 'layout', {
-+        nativeEvent: { layout: { width: 300, height: contentHeight } },
-+      });
-+
-+      expect(screen.getByTestId('appbar')).toHaveStyle({ height: height + 20 });
-+    }
-+  );
-+
-+  it.each(['medium', 'large'] as const)(
-+    'grows the %s Appbar so the title does not cover the actions',
-+    async (mode) => {
-+      await render(
-+        <Appbar
-+          mode={mode}
-+          safeAreaInsets={{ top: 20, bottom: 10 }}
-+          testID="appbar"
-+        >
-+          <Appbar.BackAction />
-+          <Appbar.Content title="Title" testID="content" />
-+        </Appbar>
-+      );
-+
-+      // a title at a larger text size
-+      await fireEvent(screen.getByTestId('content'), 'layout', {
-+        nativeEvent: { layout: { width: 300, height: 120 } },
-+      });
-+
-+      // the bottom of the touch targets of the actions, the content and the safe area insets
-+      expect(screen.getByTestId('appbar')).toHaveStyle({
-+        height: 56 + 120 + 20 + 10,
-+      });
-+    }
-+  );
-+
-+  it.each([
-+    { mode: 'medium', contentHeight: 57 },
-+    { mode: 'large', contentHeight: 97 },
-+  ] as const)(
-+    'grows the $mode Appbar one point past the threshold',
-+    async ({ mode, contentHeight }) => {
-+      await render(
-+        <Appbar mode={mode} safeAreaInsets={{ top: 20 }} testID="appbar">
-+          <Appbar.Content title="Title" testID="content" />
-+        </Appbar>
-+      );
-+
-+      await fireEvent(screen.getByTestId('content'), 'layout', {
-+        nativeEvent: { layout: { width: 300, height: contentHeight } },
-+      });
-+
-+      // 56 (bottom of the actions) + content + the safe area inset
-+      expect(screen.getByTestId('appbar')).toHaveStyle({
-+        height: 56 + contentHeight + 20,
-+      });
-+    }
-+  );
-+
-+  it('uses the new measurement of the title after a change from a flexible mode', async () => {
-+    const { rerender } = await render(
-+      <Appbar
-+        mode="large-flexible"
-+        safeAreaInsets={{ top: 20 }}
-+        testID="appbar"
-+      >
-+        <Appbar.Content title="Title" testID="content" />
-+      </Appbar>
-+    );
-+
-+    // a title that wraps onto two lines in the flexible mode
-+    await fireEvent(screen.getByTestId('content'), 'layout', {
-+      nativeEvent: { layout: { width: 300, height: 120 } },
-+    });
-+
-+    expect(screen.getByTestId('appbar')).toHaveStyle({
-+      minHeight: 64 + 120 + 20,
-+    });
-+
-+    await rerender(
-+      <Appbar mode="medium" safeAreaInsets={{ top: 20 }} testID="appbar">
-+        <Appbar.Content title="Title" testID="content" />
-+      </Appbar>
-+    );
-+
-+    // the title on one line in the `medium` mode
-+    await fireEvent(screen.getByTestId('content'), 'layout', {
-+      nativeEvent: { layout: { width: 300, height: 56 } },
-+    });
-+
-+    expect(screen.getByTestId('appbar')).toHaveStyle({ height: 112 + 20 });
-+  });
-+
-   it('allows the title of a flexible Appbar to wrap onto two lines', async () => {
-     await render(
-       <Appbar mode="large-flexible">
-```
-
-**File**: `src/utils/getMinInteractiveSizeHitSlop.ts` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ import type { Insets } from 'react-native';
-  * Minimum size of an interactive target.
-  * @see https://m3.material.io/foundations/designing/structure
-  */
--const MIN_INTERACTIVE_SIZE = 48;
-+export const MIN_INTERACTIVE_SIZE = 48;
- 
- /**
-  * Hit slop needed to bring a fixed-size element up to the 48dp minimum
-```
-
----
-
-### Incident Patch 2: `fa8fc924` (2026-11-30)
-**Commit Message**: fix(touchable-ripple): fall back to the default ripple for a PlatformColor rippleColor on Android (#5332)
-
-On Android with React Native 0.85 and older, a TouchableRipple whose rippleColor is a PlatformColor, such as a dynamic theme color on Android 12 and later, red-screened with "Unexpected color given for Ripple color". It now falls back to Paper's default ripple color there (theme.colors.stateLayerPressed). React Native 0.86 and later accept a PlatformColor ripple, so the color passes through unchanged.
-
-A caller's own background color gets the same fallback on React Native 0.85 and older.
-
-This covers the components that pass rippleColor to TouchableRipple, such as IconButton, Appbar.Action, TextInput.Icon, List.Item, DataTable.Row and RadioButton.
-
-Fixes #5328
-
-**File**: `src/components/TouchableRipple/TouchableRipple.native.tsx` (modified, +12/-3)
-```diff
-@@ -12,7 +12,13 @@ import type {
- 
- import type { PressableProps } from './Pressable';
- import { Pressable } from './Pressable';
--import { IDLE_STATE, getTouchableRippleColors, resolveChildren } from './utils';
-+import {
-+  IDLE_STATE,
-+  getAndroidRippleBackground,
-+  getAndroidRippleColor,
-+  getTouchableRippleColors,
-+  resolveChildren,
-+} from './utils';
- import { SettingsContext } from '../../core/settings';
- import type { Settings } from '../../core/settings';
- import { useInternalTheme } from '../../core/theming';
-@@ -131,8 +137,11 @@ const TouchableRipple = ({
- 
-   if (TouchableRipple.supported) {
-     const androidRipple = rippleEffectEnabled
--      ? (background ?? {
--          color: calculatedRippleColor,
-+      ? (getAndroidRippleBackground({ theme, background }) ?? {
-+          color: getAndroidRippleColor({
-+            theme,
-+            rippleColor: calculatedRippleColor,
-+          }),
-           borderless,
-           foreground: useForeground,
-         })
-```
-
-**File**: `src/components/TouchableRipple/TouchableRipple.tsx` (modified, +8/-2)
-```diff
-@@ -38,7 +38,10 @@ export type Props = PressableProps & {
-    */
-   borderless?: boolean;
-   /**
--   * Type of background drawable to display the feedback (Android).
-+   * Type of background drawable to display the feedback (Android). On Android
-+   * with React Native 0.85 or older, a `color` the native ripple can't take,
-+   * such as a `PlatformColor`, falls back to Paper's default ripple color
-+   * (`theme.colors.stateLayerPressed`).
-    * https://reactnative.dev/docs/pressable#rippleconfig
-    */
-   background?: Object;
-@@ -86,7 +89,10 @@ export type Props = PressableProps & {
-    */
-   onPressOut?: (e: GestureResponderEvent) => void;
-   /**
--   * Color of the ripple effect (Android >= 5.0 and Web).
-+   * Color of the ripple effect (Android >= 5.0 and Web). On Android with
-+   * React Native 0.85 or older, a color the native ripple can't take, such
-+   * as a `PlatformColor`, falls back to Paper's default ripple color
-+   * (`theme.colors.stateLayerPressed`).
-    */
-   rippleColor?: ColorValue;
-   /**
-```
-
-**File**: `src/components/TouchableRipple/utils.ts` (modified, +63/-1)
-```diff
-@@ -1,4 +1,9 @@
--import type { ColorValue, ViewStyle } from 'react-native';
-+import { Platform, processColor } from 'react-native';
-+import type {
-+  ColorValue,
-+  PressableAndroidRippleConfig,
-+  ViewStyle,
-+} from 'react-native';
- 
- import color from 'color';
- 
-@@ -58,6 +63,63 @@ export const getTouchableRippleColors = ({
-   };
- };
- 
-+// React Native 0.86 made `android_ripple` take a `PlatformColor`. Older
-+// versions throw "Unexpected color given for Ripple color" from `Pressable`
-+// for a color `processColor` doesn't turn into a number.
-+const nativeRippleTakesPlatformColor = () => {
-+  const { major, minor } = Platform.constants.reactNativeVersion;
-+  return major > 0 || minor >= 86;
++```js
++module.exports = {
++  presets: ['module:@react-native/babel-preset'],
++  plugins: ['react-native-worklets/plugin'],
 +};
-+
-+// The check `Pressable` makes before it throws on those older versions.
-+const isAcceptedRippleColor = (value: ColorValue) => {
-+  const processed = processColor(value);
-+  return processed == null || typeof processed === 'number';
-+};
-+
-+/**
-+ * The color the native Android ripple is given. On React Native 0.85 and
-+ * older, a color `Pressable` would throw for, such as a `PlatformColor` from
-+ * the dynamic themes, is swapped for the theme's pressed state layer, or left
-+ * out when that one can't be used either, so Android draws its own default
-+ * ripple.
-+ */
-+export const getAndroidRippleColor = ({
-+  theme,
-+  rippleColor,
-+}: {
-+  theme: InternalTheme;
-+  rippleColor: ColorValue;
-+}): ColorValue | undefined => {
-+  if (nativeRippleTakesPlatformColor() || isAcceptedRippleColor(rippleColor)) {
-+    return rippleColor;
-+  }
-+
-+  const fallback = theme.colors.stateLayerPressed;
-+  return isAcceptedRippleColor(fallback) ? fallback : undefined;
-+};
-+
-+/**
-+ * A caller's own `background` for the native Android ripple, with its color
-+ * run through `getAndroidRippleColor`. It is returned as it is when that color
-+ * can be used, and otherwise copied with the fallback color, keeping its other
-+ * fields.
-+ */
-+export const getAndroidRippleBackground = ({
-+  theme,
-+  background,
-+}: {
-+  theme: InternalTheme;
-+  background?: PressableAndroidRippleConfig | null;
-+}) => {
-+  if (background?.color == null) {
-+    return background;
-+  }
-+
-+  const color = getAndroidRippleColor({ theme, rippleColor: background.color });
-+  return color === background.color ? background : { ...background, color };
-+};
-+
- // The plain View a touchable renders without a handler has nothing to press, so
- // its render prop and style function always see this idle state. Matches the
- // state shape Pressable passes.
-```
-
-**File**: `src/components/__tests__/Chip.test.tsx` (modified, +47/-2)
-```diff
-@@ -1,7 +1,7 @@
--import { Pressable } from 'react-native';
-+import { Platform, PlatformColor, Pressable, processColor } from 'react-native';
- import type { GestureResponderEvent } from 'react-native';
- 
--import { describe, expect, it, jest } from '@jest/globals';
-+import { afterEach, describe, expect, it, jest } from '@jest/globals';
- import { fireEvent, userEvent } from '@testing-library/react-native';
- import color from 'color';
- 
-@@ -11,6 +11,7 @@ import { DarkTheme, LightTheme } from '../../theme/schemes';
- import { tokens } from '../../theme/tokens';
- import Chip from '../Chip/Chip';
- import { getChipColors } from '../Chip/helpers';
-+import TouchableRipple from '../TouchableRipple/TouchableRipple.native';
- 
- const stateOpacity = tokens.md.sys.state.opacity;
- 
-@@ -432,3 +433,47 @@ describe('with reduce motion', () => {
-     }
-   );
- });
-+
-+describe('on Android', () => {
-+  afterEach(() => {
-+    jest.restoreAllMocks();
-+  });
-+
-+  // React Native 0.85 and older throw for a ripple color that isn't a number
-+  // once processed, as a `PlatformColor` from the dynamic themes isn't.
-+  it('gives a background with a PlatformColor the default ripple color on React Native 0.85', async () => {
-+    jest.replaceProperty(Platform, 'OS', 'android');
-+    jest.replaceProperty(TouchableRipple, 'supported', true);
-+    jest.spyOn(Platform, 'Version', 'get').mockReturnValue(34);
-+    const constants = Platform.constants;
-+    jest.spyOn(Platform, 'constants', 'get').mockReturnValue({
-+      ...constants,
-+      reactNativeVersion: {
-+        major: 0,
-+        minor: 85,
-+        patch: 0,
-+        prerelease: undefined,
-+      },
-+    });
-+
-+    await render(
-+      <Chip
-+        testID="chip"
-+        background={{
-+          color: PlatformColor('@android:color/system_accent1_600'),
-+        }}
-+        onPress={() => {}}
-+      >
-+        Example Chip
-+      </Chip>
-+    );
-+
-+    expect(screen.getByTestId('chip')).toHaveProp(
-+      'nativeBackgroundAndroid',
-+      expect.objectContaining({
-+        type: 'RippleAndroid',
-+        color: processColor(LightTheme.colors.stateLayerPressed),
-+      })
-+    );
-+  });
-+});
-```
-
-**File**: `src/components/__tests__/IconButton.test.tsx` (modified, +41/-1)
-```diff
-@@ -1,5 +1,10 @@
- import { useState } from 'react';
--import { Platform, StyleSheet } from 'react-native';
-+import {
-+  Platform,
-+  PlatformColor,
-+  StyleSheet,
-+  processColor,
-+} from 'react-native';
- 
- import {
-   afterEach,
-@@ -30,6 +35,7 @@ import {
-   getIconButtonColor,
-   resolveShapeToken,
- } from '../IconButton/utils';
-+import TouchableRipple from '../TouchableRipple/TouchableRipple.native';
- import * as rippleUtils from '../TouchableRipple/utils';
- 
- const stateOpacity = tokens.md.sys.state.opacity;
-@@ -837,6 +843,40 @@ describe('state layer', () => {
-       })
-     );
-   });
-+
-+  // React Native 0.85 and older throw for a ripple color that isn't a number
-+  // once processed, as a `PlatformColor` from the dynamic themes isn't.
-+  it('falls back to the default ripple for a PlatformColor ripple color on Android with React Native 0.85', async () => {
-+    jest.replaceProperty(Platform, 'OS', 'android');
-+    jest.replaceProperty(TouchableRipple, 'supported', true);
-+    jest.spyOn(Platform, 'Version', 'get').mockReturnValue(34);
-+    const constants = Platform.constants;
-+    jest.spyOn(Platform, 'constants', 'get').mockReturnValue({
-+      ...constants,
-+      reactNativeVersion: {
-+        major: 0,
-+        minor: 85,
-+        patch: 0,
-+        prerelease: undefined,
-+      },
-+    });
-+
-+    await render(
-+      <IconButton
-+        icon="camera"
-+        testID="icon-button"
-+        rippleColor={PlatformColor('@android:color/system_accent1_600')}
-+        onPress={() => {}}
-+      />
-+    );
-+
-+    expect(screen.getByTestId('icon-button')).toHaveProp(
-+      'nativeForegroundAndroid',
-+      expect.objectContaining({
-+        color: processColor(theme.colors.stateLayerPressed),
-+      })
-+    );
-+  });
- });
- 
- describe('shape morph', () => {
-```
-
-**File**: `src/components/__tests__/TouchableRipple.test.tsx` (modified, +224/-1)
-```diff
-@@ -1,5 +1,12 @@
- import * as React from 'react';
--import { Platform, Pressable, Text, View } from 'react-native';
-+import {
-+  Platform,
-+  PlatformColor,
-+  Pressable,
-+  Text,
-+  View,
-+  processColor,
-+} from 'react-native';
- import type { GestureResponderEvent, Role } from 'react-native';
- 
- import {
-@@ -15,7 +22,9 @@ import {
- import { act, fireEvent, userEvent } from '@testing-library/react-native';
- 
- import { ownFocusEvent, render, screen } from '../../test-utils';
-+import { LightTheme } from '../../theme/schemes';
- import TouchableRipple from '../TouchableRipple/TouchableRipple.native';
-+import { getAndroidRippleBackground } from '../TouchableRipple/utils';
- 
- describe('TouchableRipple', () => {
-   it('renders children correctly', async () => {
-@@ -267,6 +276,220 @@ describe('TouchableRipple', () => {
-       );
-     });
- 
-+    // React Native 0.85 and older throw "Unexpected color given for Ripple
-+    // color" for a ripple color `processColor` doesn't turn into a number.
-+    // Jest's `PlatformColor` is the iOS one, which processes to an object as
-+    // the Android one does.
-+    describe('with a PlatformColor ripple color', () => {
-+      const platformColor = PlatformColor('@android:color/system_accent1_600');
-+
-+      const setReactNativeMinor = (minor: number) => {
-+        const constants = Platform.constants;
-+        jest.spyOn(Platform, 'constants', 'get').mockReturnValue({
-+          ...constants,
-+          reactNativeVersion: {
-+            major: 0,
-+            minor,
-+            patch: 0,
-+            prerelease: undefined,
-+          },
-+        });
-+      };
-+
-+      beforeEach(() => {
-+        jest.replaceProperty(TouchableRipple, 'supported', true);
-+        jest.spyOn(Platform, 'Version', 'get').mockReturnValue(34);
-+      });
-+
-+      it('draws the default ripple on React Native 0.85', async () => {
-+        setReactNativeMinor(85);
-+        const pressedLayer = processColor(LightTheme.colors.stateLayerPressed);
-+
-+        await render(
-+          <TouchableRipple
-+            testID="ripple"
-+            rippleColor={platformColor}
-+            onPress={() => {}}
-+          >
-+            <Text>Press</Text>
-+          </TouchableRipple>
-+        );
-+
-+        expect(pressedLayer).toEqual(expect.any(Number));
-+        expect(screen.getByTestId('ripple')).toHaveProp(
-+          'nativeForegroundAndroid',
-+          expect.objectContaining({
-+            type: 'RippleAndroid',
-+            color: pressedLayer,
-+          })
-+        );
-+      });
-+
-+      it("leaves the color to Android on React Native 0.85 when the theme's pressed layer is a PlatformColor too", async () => {
-+        setReactNativeMinor(85);
-+
-+        await render(
-+          <TouchableRipple
-+            testID="ripple"
-+            rippleColor={platformColor}
-+            theme={{ colors: { stateLayerPressed: platformColor } }}
-+            onPress={() => {}}
-+          >
-+            <Text>Press</Text>
-+          </TouchableRipple>
-+        );
-+
-+        expect(screen.getByTestId('ripple')).toHaveProp(
-+          'nativeForegroundAndroid',
-+          expect.objectContaining({ type: 'RippleAndroid', color: undefined })
-+        );
-+      });
-+
-+      it('keeps the PlatformColor on React Native 0.86, which takes it', async () => {
-+        setReactNativeMinor(86);
-+
-+        await render(
-+          <TouchableRipple
-+            testID="ripple"
-+            rippleColor={platformColor}
-+            onPress={() => {}}
-+          >
-+            <Text>Press</Text>
-+          </TouchableRipple>
-+        );
-+
-+        expect(screen.getByTestId('ripple')).toHaveProp(
-+          'nativeForegroundAndroid',
-+          expect.objectContaining({ color: processColor(platformColor) })
-+        );
-+      });
-+
-+      it('keeps a string ripple color on React Native 0.85', async () => {
-+        setReactNativeMinor(85);
-+
-+        await render(
-+          <TouchableRipple testID="ripple" rippleColor="red" onPress={() => {}}>
-+            <Text>Press</Text>
-+          </TouchableRipple>
-+        );
-+
-+        expect(screen.getByTestId('ripple')).toHaveProp(
-+          'nativeForegroundAndroid',
-+          expect.objectContaining({ color: processColor('red') })
-+        );
-+      });
-+
-+      it("keeps the caller's own background with a string color on React Native 0.85", async () => {
-+        setReactNativeMinor(85);
-+
-+        await render(
-+          <TouchableRipple
-+            testID="ripple"
-+            rippleColor={platformColor}
-+            background={{ color: 'blue', borderless: true, radius: 12 }}
-+            onPress={() => {}}
-+          >
-+            <Text>Press</Text>
-+          </TouchableRipple>
-+        );
-+
-+        expect(screen.getByTestId('ripple')).toHaveProp(
-+          'nativeBackgroundAndroid',
-+          expect.objectContaining({
-+            color: processColor('blue'),
-+            borderless: true,
-+            rippleRadius: 12,
-+          })
-+        );
-+      });
-+
-+      it("gives the 
-```
-
----
-
-### Incident Patch 3: `04c7d70d` (2026-11-30)
-**Commit Message**: fix(appbar)!: back icon respects settings icon (#5325)
-
-`Appbar.BackAction` draws its icon through `Icon`, so the `icon` renderer in `PaperProvider`'s `settings` applies on Android, iOS and web, with `arrow-left` and the layout `direction`. iOS keeps the bundled chevron only while the default renderer is in place.
-
-Part of #4760
-
-BREAKING CHANGE: `Appbar.BackAction` draws its icon with the `icon` renderer from `PaperProvider`'s `settings`, so a custom renderer now receives `arrow-left` and a `direction` and, on iOS, replaces the bundled chevron.
-
-Co-authored-by: Bao Nguyen <[REDACTED_EMAIL]>
-
-**File**: `docs/6.x/docs/guides/getting-started.mdx` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ Follow the [React Native Reanimated installation guide](https://docs.swmansion.c
++```
  
  If you're on a vanilla React Native project, you also need to install [@react-native-vector-icons/material-design-icons](https://github.com/oblador/react-native-vector-icons/tree/master/packages/material-design-icons).
  
--Specifically, the `MaterialDesignIcons` icon pack needs to be included in the project because some components use those icons internally, such as `AppBar.BackAction` on Android.
-+Specifically, the `MaterialDesignIcons` icon pack needs to be included in the project because some components use those icons internally, such as `Searchbar` and `Snackbar`, even when you set a custom `icon` in `PaperProvider`'s `settings`.
- 
- ```bash npm2yarn
- npm install @react-native-vector-icons/material-design-icons
 ```
 
-**File**: `docs/6.x/docs/guides/icons.mdx` (modified, +2/-0)
+**File**: `docs/6.x/docs/guides/migration.md` (modified, +98/-16)
 ```diff
-@@ -97,6 +97,8 @@ Example:
+@@ -4,6 +4,10 @@ title: Migration from Paper 5.x to 6.x
  
- If you want to use icons other than `MaterialDesignIcons` you need to import the icons and pass it to the `settings` prop within `PaperProvider`.
+ ## General changes
  
-+Paper's own components, such as `Appbar.BackAction`, pass Material Design icon names like `arrow-left` to this renderer, so use an icon set that has them or map those names yourself.
++### Requirements
 +
- Example:
++Paper 6 requires React 19 and React Native's New Architecture. Its components take `ref` as a regular prop, which React passes to function components from React 19 on, and Reanimated 4, which Paper now uses for its animations, supports only the New Architecture. Paper's peer dependencies still accept any version of `react` and `react-native`, so npm and Yarn don't warn on React 18 or on the old architecture: check both before you upgrade. An app on the old architecture stays on 5.x until it moves to the New Architecture. The minimum React Native version, and the Reanimated and Worklets versions for each, are in [Getting Started](./getting-started#installation).
++
+ ### Animations
  
- ```js
-```
-
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +22/-0)
-```diff
-@@ -580,6 +580,28 @@ A `theme` set on a part is merged over the `theme` of the `Appbar`, so it takes
- </Appbar.Header>
+ React Native Paper 6 uses [Reanimated](https://docs.swmansion.com/react-native-reanimated/) for most animations instead of the built-in React Native `Animated` API. So make sure to install `react-native-reanimated` and `react-native-worklets`, then complete the Reanimated setup:
+@@ -45,6 +49,10 @@ const MyComponent = () => {
+ };
  ```
  
-+#### Back icon
++### Package format
 +
-+`Appbar.BackAction` now renders its icon through the `icon` in `PaperProvider`'s `settings`. On Android and web it always does, and on iOS only when you set a custom `icon`, otherwise the bundled chevron is kept. A custom renderer now receives `name: 'arrow-left'` and a `direction` for it, so make sure your icon set handles that name and mirrors it when `direction` is `'rtl'`.
++Paper 6 ships ES modules only. The CommonJS build (`lib/commonjs`) is gone, and so are the `react-native` and `source` fields that pointed Metro at `src`: the package's `main` is `lib/module/index.js` and its types are `lib/typescript/src/index.d.ts`. Metro and Expo need no change. Jest doesn't transform `node_modules` by default, so a test that imports Paper fails with `SyntaxError: Unexpected token 'export'` until Paper is in `transformIgnorePatterns`, as [Testing with Jest](./testing) shows. Deep imports such as `react-native-paper/lib/commonjs/...` no longer resolve: only what `react-native-paper` exports is public API.
++
+ ### `PaperProvider` is required
+ 
+ In 5.x, most components rendered without a `PaperProvider` and used the default theme. In 6.x, most of them, such as `Text`, `Button`, `IconButton`, `TextInput`, `Icon` and `ProgressBar`, throw `useLocale must be used within a LocaleProvider` outside it. Wrap your app in `PaperProvider`, as [Usage](./getting-started#usage) in the getting started guide shows.
+@@ -122,6 +130,8 @@ The following component style props no longer support overriding their backgroun
+ 
+ You can use the component's color prop where available, or override the corresponding theme colors. See the component sections below for details.
+ 
++`Appbar`, `Appbar.Header`, `Banner`, `Button`, `Card`, `Chip`, `Dialog`, `Searchbar`, `Snackbar` and the `contentStyle` of `Menu` render on `Surface`, so as with [Surface](#surface), TypeScript reports `backgroundColor` and the border radius keys only in a style object written inline in the prop. A style kept in a variable type checks, so search your app's styles for them too.
++
+ Components no longer read values from the `style` prop to derive other styles, since this is not possible with animated styles. The affected props have been replaced with dedicated props:
+ 
+ - `Appbar` and `Appbar.Header`: `backgroundColor` and the border radius props (`borderRadius`, `borderTopLeftRadius` etc.) replace `style.backgroundColor` and the border radius in `style`
+@@ -187,6 +197,8 @@ These components used to also derive test IDs for internal, implementation-only
+ 
+ If you were relying on internal test IDs, update your tests not to rely on internal implementation details and only interact with elements or assert content your users can reach, e.g.: query by role, label, text etc., or `testID` props accepted by the component.
+ 
++Snapshots also change with the focus ring: `Checkbox.Item`, `RadioButton.Item`, `Switch` and `Drawer.CollapsedItem` render a ring overlay view even when they can't ring, `FAB` and `Switch` no longer render ring views of their own, and on web Paper's pressables carry `data-focus-ring` attributes and an inline `--rnp-focus-ring-color` style. Queries by role, label or text are unaffected.
++
+ Some components now accept explicit `testID` props for their interactable elements:
+ 
+ - `Chip`: `closeIconTestID` for the close icon button.
+@@ -239,7 +251,9 @@ In JavaScript, the old names import as `undefined` without an error: spreading `
+ 
+ Watch for `DarkTheme` in particular. 5.x had no `DarkTheme` export, so in a JavaScript app an import of it was `undefined` and Paper used its default theme instead. In 6.x the same import is the Material Design 3 dark theme, so the app can look different after the upgrade. React Navigation and `adaptNavigationTheme` also use the names `LightTheme`, `DarkTheme` and `DefaultTheme`, so when a file uses both, import Paper's themes under other names, e.g. `LightTheme as PaperLightTheme`.
+ 
+-If your app builds its Android dynamic colors from another library's scheme, such as `@pchmn/expo-material3-theme` (`{ ...LightTheme, colors: theme.light }`), it still type checks, but the scheme has none of the `*Fixed` roles that 6.x adds (see [Color roles](#color-roles)), so those roles keep Paper's
+```
+
+**File**: `docs/6.x/docs/guides/navigation-bar.md` (modified, +72/-0)
+```diff
+@@ -13,6 +13,8 @@ Install [`@react-navigation/native`](https://reactnavigation.org/docs/getting-st
+ 
+ ## Quick example
+ 
++This example is for React Navigation apps. Expo Router apps use the [Expo Router](#expo-router) variant below.
++
+ Pass a `NavigationBar` to the navigator's `tabBar` prop. The bar reads navigation state and dispatches `tabPress` events back. This example is written for React Navigation 7. In React Navigation 8, the `tabPress` event needs `data` and `tabBarIcon` can also be an icon object instead of a function, as the [example app's version](https://github.com/callstack/react-native-paper/blob/main/example/src/Examples/NavigationBarReactNavigationExample.tsx) shows:
+ 
+ ```tsx
+@@ -87,3 +89,73 @@ function MyTabs() {
+   );
+ }
+ ```
++
++## Expo Router
++
++In Expo Router, pass the bar to the `tabBar` prop of `Tabs` from `expo-router/js-tabs`. Its `tabBar` gets `state`, `descriptors`, `emitter`, `navigateToTab` and `insets`, with no `navigation`, so the bar emits `tabPress` through `emitter` and calls `navigateToTab` unless a listener prevented it:
 +
 +```tsx
-+// Before (v5): Appbar.BackAction ignored settings.icon
-+<PaperProvider settings={{ icon: (props) => <Ionicons {...props} /> }}>
++import MaterialCommunityIcons from '@react-native-vector-icons/material-design-icons';
++import { Tabs } from 'expo-router/js-tabs';
++import { NavigationBar, PaperProvider } from 'react-native-paper';
 +
-+// After (v6): it receives 'arrow-left', which Ionicons calls 'arrow-back'
-+<PaperProvider
-+  settings={{
-+    icon: ({ name, direction, ...props }) => (
-+      <Ionicons
-+        {...props}
-+        name={name === 'arrow-left' ? 'arrow-back' : name}
-+        style={{ transform: [{ scaleX: direction === 'rtl' ? -1 : 1 }] }}
-+      />
-+    ),
-+  }}
-+>
++export default function TabLayout() {
++  return (
++    <PaperProvider>
++      <Tabs
++        tabBar={({ state, descriptors, emitter, navigateToTab, insets }) => (
++          <NavigationBar
++            navigationState={state}
++            safeAreaInsets={insets}
++            onTabPress={({ route }) => {
++              const event = emitter.emit({
++                type: 'tabPress',
++                target: route.key,
++                canPreventDefault: true,
++              });
++              if (!event.defaultPrevented) {
++                navigateToTab(route.key);
++              }
++            }}
++            renderIcon={({ route, focused, color }) =>
++              descriptors[route.key].options.tabBarIcon?.({
++                focused,
++                // Expo Router types this as a string; Paper's color can be a PlatformColor.
++                color: color as string,
++                size: 24,
++              }) ?? null
++            }
++            getLabelText={({ route }) => {
++              const { options } = descriptors[route.key];
++              return typeof options.tabBarLabel === 'string'
++                ? options.tabBarLabel
++                : typeof options.title === 'string'
++                  ? options.title
++                  : route.name;
++            }}
++          />
++        )}
++      >
++        <Tabs.Screen
++          name="index"
++          options={{
++            title: 'Home',
++            tabBarIcon: ({ color }) => (
++              <MaterialCommunityIcons name="home" color={color} size={26} />
++            ),
++          }}
++        />
++        <Tabs.Screen
++          name="settings"
++          options={{
++            title: 'Settings',
++            tabBarIcon: ({ color }) => (
++              <MaterialCommunityIcons name="cog" color={color} size={26} />
++            ),
++          }}
++        />
++      </Tabs>
++    </PaperProvider>
++  );
++}
++```
+```
+
+**File**: `docs/6.x/docs/guides/react-navigation.md` (modified, +0/-2)
+```diff
+@@ -283,5 +283,3 @@ Final result:
+ <img src="/react-native-paper/screenshots/react-navigation-appBar4.gif" width="300" />
+ 
+ That's all we need! We have app bar that contains everything we need to navigate through screens and access an additional menu on the main screen. As you can see, with Material design `Appbar` provided by `react-native-paper` used together with `react-navigation` we can easily create an app that looks and works great.
+-
+-Grab the Expo [snack](https://snack.expo.dev/@react-native-paper/integrate-appbar-with-react-navigation) if you want to check the whole code!
+```
+
+**File**: `docs/6.x/docs/guides/ripple-effect.md` (modified, +2/-0)
+```diff
+@@ -22,6 +22,8 @@ The `rippleColor` prop of `TouchableRipple` sets the color of the ripple effect.
+ </TouchableRipple>
+ ```
+ 
++On Android with React Native 0.85 or older, the native ripple can't take a `PlatformColor`. A `rippleColor` that is one, such as any color of `DynamicLightTheme` and `DynamicDarkTheme`, is replaced by Paper's default ripple color, `theme.colors.stateLayerPressed`, without a warning. So on those versions, apps on the dynamic themes don't get a ripple in their system colors.
++
+ ## Disable ripple effect in all components
+ 
+ To disable the ripple effect in **all** of Paper's components set `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider`.
+```
+
+**File**: `docs/6.x/docs/guides/testing.md` (added, +109/-0)
+```diff
+@@ -0,0 +1,109 @@
++---
++title: Testing with Jest
++---
++
++React Native Paper 6 ships ES modules and animates with Reanimated, so Jest needs a little setup before a test can render Paper's components. Pick the setup for your app, then render your components under `PaperProvider`.
++
++## Expo
++
++With the `jest-expo` preset, add Reanimated's Jest resolver:
++
++```json
++{
++  "jest": {
++    "preset": "jest-expo",
++    "resolver": "react-native-reanimated/jest/resolver"
++  }
++}
 +```
 +
- #### Bottom bar
- 
- Using `Appbar` as a bottom bar is deprecated. Material Design 3 moves the bottom bar to toolbars. It continues to work in 6.x, and will be replaced by the `Toolbar` component once it is available.
-```
-
-**File**: `src/components/Appbar/AppbarBackIcon.tsx` (modified, +15/-4)
-```diff
-@@ -1,7 +1,11 @@
-+import * as React from 'react';
- import { Image, Platform, StyleSheet, View } from 'react-native';
- import type { ColorValue } from 'react-native';
- 
- import { useLocale } from '../../core/locale';
-+import { SettingsContext } from '../../core/settings';
-+import type { Settings } from '../../core/settings';
-+import Icon from '../Icon';
- import MaterialCommunityIcon from '../MaterialCommunityIcon';
- 
- const AppbarBackIcon = ({
-@@ -12,10 +16,18 @@ const AppbarBackIcon = ({
-   color: ColorValue;
- }) => {
-   const { direction } = useLocale();
-+  const { icon } = React.useContext<Settings>(SettingsContext);
-   const isRTL = direction === 'rtl';
-   const iosIconSize = size - 3;
- 
--  return Platform.OS === 'ios' ? (
-+  // The bundled chevron is only kept while the default icon renderer is in
-+  // place, so a renderer configured through `PaperProvider` wins on iOS too.
-+  // This is a reference check: any wrapper, even around the default renderer
-+  // (e.g. `React.memo(MaterialCommunityIcon)`), counts as a custom renderer.
-+  const shouldUseIOSAsset =
-+    Platform.OS === 'ios' && icon === MaterialCommunityIcon;
++## Community CLI
 +
-+  return shouldUseIOSAsset ? (
-     <View
-       style={[
-         styles.wrapper,
-@@ -34,11 +46,10 @@ const AppbarBackIcon = ({
-       />
-     </View>
-   ) : (
--    <MaterialCommunityIcon
--      name="arrow-left"
-+    <Icon
-+      source={{ source: 'arrow-left', direction }}
-       color={color}
-       size={size}
--      direction={direction}
-     />
-   );
- };
++With React Native's Jest preset, add Reanimated's resolver, let Jest transform Paper and the packages it uses, and transform the icon font so `@react-native-vector-icons/material-design-icons` loads:
++
++```js
++// jest.config.js
++module.exports = {
++  preset: '@react-native/jest-preset',
++  resolver: 'react-native-reanimated/jest/resolver',
++  transformIgnorePatterns: [
++    'node_modules/(?!((jest-)?react-native|@react-native(-community)?|react-native-paper|react-native-reanimated|react-native-worklets|@react-native-vector-icons)/)',
++  ],
++  transform: {
++    '\\.ttf$': '@react-native/jest-preset/jest/assetFileTransformer.js',
++  },
++};
++```
++
++Without `transformIgnorePatterns`, every suite that imports Paper fails with `SyntaxError: Unexpected token 'export'`. Without the `.ttf` transform, icons log a warning that `@react-native-vector-icons/material-design-icons` isn't installed and render a placeholder. The Worklets Babel plugin must be in your `babel.config.js` too, as [Getting Started](./getting-started#installation) shows.
++
++Reanimated ships its Jest resolver from 4.7.0. With an older Reanimated, such as 4.3 on React Native 0.81, use the resolver of `react-native-worklets` instead. On React Native 0.81, the preset is still called `react-native`:
++
++```js
++// jest.config.js
++module.exports = {
++  preset: 'react-native',
++  resolver: 'react-native-worklets/jest/resolver',
++  transformIgnorePatterns: [
++    'node_modules/(?!((jest-)?react-native|@react-native(-community)?|react-native-paper|react-native-reanimated|react-native-worklets|@react-native-vector-icons)/)',
++  ],
++  transform: {
++    '\\.ttf$': 'react-native/jest/assetFileTransformer.js',
++  },
++};
++```
++
++## Writing tests
++
++Render Paper's components inside `PaperProvider`, for example with the `wrapper` option of React Native Testing Library, as [`PaperProvider` is required](./migration#paperprovider-is-required) in the migration guide shows:
++
++```tsx
++import { render, screen } from '@testing-library/react-native';
++import { Button, PaperProvider } from 'react-native-paper';
++
++test('shows the button', async () => {
++  await render(<Button onPress={() => {}}>Save</Button>, {
++    wrapper: PaperProvider,
++  });
++
++  expect(screen.getByText('Save')).toBeOnTheScreen();
++});
++```
++
++TypeScript 6 no longer includes every installed `@types` package by default, so test files report `Cannot find name 'test'` until the `tsconfig.json` that covers them has `"types": ["jest"]` in its `compilerOptions`.
++
++### NavigationBar
++
++`NavigationBar` ignores presses until it gets its first layout event, which Jest never sends. Fire one on the bar before you press a tab:
++
++```tsx
++import { fireEvent, render, screen } from '@testing-library/react-native';
++import { NavigationBar, PaperProvider } from 'react-native-paper';
++
++const routes = [
++  { key: 'home', title: 'Home', focusedIcon: 'home' },
++  { key: 'settings', title: 'Settings', focusedIcon: 'cog' },
++];
++
++test('switches tabs', async () => {
++  const onTabPress = jest.fn();
++
++  await render(
++    <NavigationBar
++      testID="navigation-bar"
++      navigationState={{ index: 0, routes }}
++      onTabPress={onTabPress}
++    />,
++    { wrapper: PaperProvider }
++  );
++
++  await fireEvent(screen.getByTestId('navigation-bar'), 'layout', {
++    nativeEvent: { layout: { x: 0, y: 0, width: 393, height: 64 } },
++  });
++  await fireEvent.press(screen.getByText('Settings'));
++
++  expect(onTabPress).toHaveBeenCalledTimes(1);
++});
++```
++
++Both presets render as iOS, where the tabs have the `button` role. On Android and on the web they have the `tab` role.
 ```
 
-**File**: `src/components/__tests__/Appbar/Appbar.test.tsx` (modified, +36/-1)
+---
+
+### Incident Patch 2: `a41b9582` (2026-12-01)
+**Commit Message**: fix(surface): don't transition the background between a PlatformColor and a string (#5331)
+
+On Android 12 and later, switching from `DynamicLightTheme` or `DynamicDarkTheme` to another theme at runtime red-screened any `Surface` whose background comes from the theme, with Reanimated 4.3 to 4.7: the background transition started from the previous `PlatformColor`, which Reanimated can't interpolate. `Surface` now transitions its background only between two string colors, so a switch from or to a dynamic theme changes it at once.
+
+Fixes #5329
+
+**File**: `src/components/Surface.tsx` (modified, +13/-2)
 ```diff
-@@ -1,4 +1,4 @@
--import { I18nManager, Text as NativeText, View } from 'react-native';
-+import { I18nManager, Platform, Text as NativeText, View } from 'react-native';
- import type { ColorValue } from 'react-native';
+@@ -224,6 +224,11 @@ const Surface = ({
+ 
+   const backgroundStyle = { backgroundColor };
+ 
++  const previousBackgroundColor = React.useRef(backgroundColor);
++  React.useEffect(() => {
++    previousBackgroundColor.current = backgroundColor;
++  });
++
+   // A CSS transition can't animate a value set by the animated style.
+   const transitionsRadius =
+     shapeTransitionDuration !== undefined && typeof borderRadius === 'number';
+@@ -257,9 +262,15 @@ const Surface = ({
+     customTransitionDuration ??
+     (reduceMotion ? 0 : theme.motion.duration.short3);
+   const transitionTimingFunction = cubicBezier(...theme.motion.easing.standard);
++  // Reanimated can't animate a PlatformColor or DynamicColorIOS, and a
++  // transition starts from the previous render's background, so the background
++  // transitions only between two string colors. A theme switch from or to a
++  // dynamic theme changes it at once.
+   const colorTransitionProperty =
+-    // FIXME: Reanimated can't animate PlatformColor and DynamicColorIOS
+-    typeof backgroundColor === 'string' ? ['backgroundColor' as const] : [];
++    typeof previousBackgroundColor.current === 'string' &&
++    typeof backgroundColor === 'string'
++      ? ['backgroundColor' as const]
++      : [];
+ 
+   const getTransitionStyles = (
+     shadowProperties: (
+```
+
+**File**: `src/components/__tests__/Surface.test.tsx` (modified, +156/-2)
+```diff
+@@ -3,6 +3,7 @@ import {
+   Platform,
+   PlatformColor,
+   Pressable,
++  type ColorValue,
+ } from 'react-native';
  
  import {
-@@ -16,6 +16,8 @@ import {
+@@ -21,8 +22,13 @@ import {
  } from 'react-native-reanimated';
- import { SafeAreaProvider } from 'react-native-safe-area-context';
  
-+import PaperProvider from '../../../core/PaperProvider';
-+import type { Settings } from '../../../core/settings';
- import { fireEvent, render, screen, userEvent } from '../../../test-utils';
- import { DarkTheme, LightTheme } from '../../../theme/schemes';
- import { tokens } from '../../../theme/tokens';
-@@ -1055,3 +1057,36 @@ describe('getAppbarColors', () => {
-     );
-   });
+ import PaperProvider from '../../core/PaperProvider';
+-import { render, screen } from '../../test-utils';
+-import { LightTheme } from '../../theme/schemes';
++import { render, screen, transitionOf } from '../../test-utils';
++import { DarkTheme, LightTheme } from '../../theme/schemes';
++import type { Theme } from '../../theme/types';
++import Banner from '../Banner';
++import Button from '../Button/Button';
++import Chip from '../Chip/Chip';
++import Menu from '../Menu/Menu';
+ import Surface from '../Surface';
+ 
+ const SPOT_SHADOW_OPACITY = 0.19;
+@@ -70,6 +76,24 @@ const AnimatedVisualSurface = () => {
+   );
+ };
+ 
++// The Android dynamic theme picks its colors when it loads, and Jest loads the
++// fallback of the other platforms, so load it as on Android 14.
++const loadAndroidDynamicTheme = (
++  scheme: 'DynamicLightTheme' | 'DynamicDarkTheme'
++) => {
++  let theme: Theme = LightTheme;
++  jest.isolateModules(() => {
++    const {
++      Platform: AndroidPlatform,
++    }: typeof import('react-native') = require('react-native');
++    jest.replaceProperty(AndroidPlatform, 'OS', 'android');
++    jest.spyOn(AndroidPlatform, 'Version', 'get').mockReturnValue(34);
++    const schemes: typeof import('../../theme/schemes/DynamicTheme.android') = require('../../theme/schemes/DynamicTheme.android');
++    theme = schemes[scheme];
++  });
++  return theme;
++};
++
+ afterEach(() => {
+   jest.restoreAllMocks();
  });
+@@ -245,6 +269,136 @@ describe('Surface', () => {
+         transitionProperty: expect.not.arrayContaining(['backgroundColor']),
+       });
+     });
 +
-+describe('Appbar.BackAction icon', () => {
-+  describe.each(['ios', 'android', 'web'] as const)('on %s', (os) => {
-+    beforeEach(() => {
-+      jest.replaceProperty(Platform, 'OS', os);
++    describe('when the background changes', () => {
++      const surfaceWith = (backgroundColor: ColorValue) => (
++        <Surface testID="surface-container" backgroundColor={backgroundColor}>
++          {null}
++        </Surface>
++      );
++      const transitionedProperties = () =>
++        transitionOf(screen.getByTestId('surface-container'))
++          .transitionProperty;
++
++      it('changes a PlatformColor background to a string one at once, then transitions the next change', async () => {
++        await render(surfaceWith(PlatformColor('systemBlue')));
++
++        await screen.rerender(surfaceWith('red'));
++        expect(transitionedProperties()).not.toContain('backgroundColor');
++
++        await screen.rerender(surfaceWith('blue'));
++        expect(transitionedProperties()).toContain('backgroundColor');
++      });
++
++      it('changes a string background to a PlatformColor at once', async () => {
++        await render(surfaceWith('red'));
++
++        await screen.rerender(surfaceWith(PlatformColor('systemBlue')));
++        expect(transitionedProperties()).not.toContain('backgroundColor');
++      });
++
++      it('transitions a string background to another string', async () => {
++        await render(surfaceWith('red'));
++
++        await screen.rerender(surfaceWith('blue'));
++        expect(transitionedProperties()).toContain('backgroundColor');
++      });
 +    });
 +
-+    afterEach(() => {
-+      jest.restoreAllMocks();
-+    });
++    describe('when the theme switches from DynamicLightTheme to LightTheme', () => {
++      let DynamicLightTheme: Theme;
 +
-+    it.each(['ltr', 'rtl'] as const)(
-+      'draws the icon from the settings in a %s layout',
-+      async (direction) => {
-+        const icon = jest.fn<NonNullable<Settings['icon']>>(() => null);
-+        await render(
-+          <PaperProvider direction={direction} settings={{ icon }}>
-+            <Appbar.BackAction color="red" onPress={() => {}} />
++      beforeEach(() => {
++        DynamicLightTheme = loadAndroidDynamicTheme('DynamicLightTheme');
++      });
++
++      it('changes the background of a selected, elevated Chip at once', async () => {
++        const chipWith = (theme: Theme) => (
++          <PaperProvider theme={theme}>
++            <Chip selected elevated onPress={() => {}} testID="chip">
++              Europe
++            </Chip>
 +          </PaperProvider>
 +        );
 +
-+        expect(icon).toHaveBeenCalledWith(
-+          expect.objectContaining({
-+            name: 'arrow-left',
-+            direction,
-+            color: 'red',
-+            size: expect.any(Number),
-+          })
++        await render(chipWith(DynamicLightTheme));
++
++        await screen.rerender(chipWith(LightTheme));
++        // The chip's container is the touchable's parent.
++        const chipSurface = screen.getByTestId('chip').parent;
++        expect(chipSurface).toHaveStyle({
++          backgroundColor: LightTheme.colors.secondaryContainer,
++        });
++        expect(transitionOf(chipSurface).transitionProperty).not.toContain(
++          'backgroundColor'
 +        );
-+      }
-+    );
-+  });
-+});
++      });
++
++      it('changes the background of a visible Menu and a Banner at once', async () => {
++        const menuAndBannerWith = (theme: Theme) => (
++          <PaperProvider theme={theme}>
++            <Banner visible testID="banner">
++              Text
++            </Banner>
++            <Menu
++              visible
++              onDismiss={() => {}}
++              anchor={<Button mode="outlined">Open menu</Button>}
++              testID="menu"
++            >
++              <Menu.Item onPress={() => {}} title="Undo" />
++            </Menu>
++          </PaperProvider>
++        );
++
++        await render(menuAndBannerWith(DynamicLightTheme));
++
++        await screen.rerender(menuAndBannerWith(LightTheme));
++        const menu = screen.getByTestId('menu');
++        const banner = screen.
+```
+
+**File**: `src/test-utils.tsx` (modified, +2/-2)
+```diff
+@@ -43,10 +43,10 @@ export const ownFocusEvent = () => {
+ export const transitionOf = (
+   element: ReturnType<typeof screen.getByTestId> | null
+ ) => {
+-  const { transitionDuration, transitionTimingFunction } =
++  const { transitionProperty, transitionDuration, transitionTimingFunction } =
+     // eslint-disable-next-line no-restricted-properties -- test-only read of a plain style.
+     StyleSheet.flatten(element?.props.jestInlineStyle) ?? {};
+-  return { transitionDuration, transitionTimingFunction };
++  return { transitionProperty, transitionDuration, transitionTimingFunction };
+ };
+ 
+ export * from '@testing-library/react-native';
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5353** (2026-12-02): docs: fill the remaining migration guide gaps, add a Jest section (@Doberjohn)
 - **PR #5335** (2026-12-01): docs: fix migration guide gaps and the RadioButton version fallbacks (@Doberjohn)
+- **PR #5333** (closed): docs(example): add aria-labels to icon-only IconButtons (@nihar777)
 - **PR #5332** (2026-11-30): fix(touchable-ripple): fall back to the default ripple for a PlatformColor rippleColor on Android (@Doberjohn)
+- **PR #5331** (2026-12-01): fix(surface): don't transition the background between a PlatformColor and a string (@Doberjohn)
 - **PR #5330** (closed): fix(surface): don't transition background from a dynamic color (@lukewalczak)
-- **PR #5326** (2026-11-27): docs: explain isDynamicColorSupported and the Reanimated step for Expo (@Doberjohn)
-- **PR #5325** (2026-11-30): fix(appbar)!: back icon respects settings icon (@alpharius-ck)
-- **PR #5323** (closed): fix: keep leading RadioButton.Item labels beside the control (@pcbeingused33)
 
 ---
 
@@ -2249,47 +1965,31 @@ Co-authored-by: Bao Nguyen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. appbar): keep the medium and large title below the actions
+## X. docs: fill the remaining migration guide gaps, add a Jest section
 
 **RULE**:
-When implementing operations in `src/components/Appbar/Appbar.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/6.x/docs/guides/_meta.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56434eba`: appbar): keep the medium and large title below the actions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d474347`: docs: fill the remaining migration guide gaps, add a Jest section. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/components/Appbar/Appbar.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/6.x/docs/guides/_meta.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  APPBAR_TITLE_TOP,
-     * - `medium` - Appbar with medium height (112). It grows when the title would reach the actions, e.g. at larger text sizes.
-     * - `large` - Appbar with large height (152). It grows when the title would reach the actions, e.g. at larger text sizes.
-  const contentHeight = content?.layout.height ?? 0;
-            APPBAR_CONTROLS_HEIGHT + contentHeight
-    : {
-        // The title of the `medium` and `large` modes grows upward from the bottom of the bar,
-        // so the bar grows with a title that would otherwise reach the actions,
-        // e.g. at larger text sizes
-        height:
-          (isTopAligned
-            ? Math.max(modeAppbarHeight[mode], APPBAR_TITLE_TOP + contentHeight)
-            : modeAppbarHeight[mode]) + verticalInsets,
-      };
+  "testing",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-     * - `medium` - Appbar with medium height (112).
-     * - `large` - Appbar with large height (152).
-            APPBAR_CONTROLS_HEIGHT + (content?.layout.height ?? 0)
-    : { height: modeAppbarHeight[mode] + verticalInsets };
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56434eba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d474347` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

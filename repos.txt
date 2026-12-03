@@ -5642,3 +5642,7 @@ https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B
 # --- Automatically Discovered by AI Scout Engine [2026-12-03T20:36:24.884Z] ---
 # [HUGGINGFACE-AI-MODELS] OpenUncensored/Ergo-Uncensored (3947 score) - Verified Hugging Face Model: OpenUncensored/Ergo-Uncensored (231 likes, 1637 dow
 https://huggingface.co/OpenUncensored/Ergo-Uncensored
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-03T21:11:28.938Z] ---
+# [HUGGINGFACE-AI-MODELS] RecursiveSI/flint-v1.1 (2023 score) - Verified Hugging Face Model: RecursiveSI/flint-v1.1 (133 likes, 693 downloads)
+https://huggingface.co/RecursiveSI/flint-v1.1

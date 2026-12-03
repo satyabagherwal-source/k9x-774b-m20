@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T21:02:01.911Z",
-  "total_records": 3261,
+  "last_updated": "2026-12-03T21:12:30.973Z",
+  "total_records": 3264,
   "domains": {
     "A": {
       "total": 31,
@@ -90,7 +90,7 @@
       ]
     },
     "D": {
-      "total": 1179,
+      "total": 1182,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1270,7 +1270,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm5-15b-a2-5b-learnings-core-inv",
         "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants",
         "DOM-D-72BA340E",
-        "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-ergo-uncensored-learnings-core"
+        "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-ergo-uncensored-learnings-core",
+        "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-v1-1-core-invariants",
+        "DOM-D-D2F9D25A",
+        "domain_intelligence-research-knowledge-intelligence-hf-recursivesi-flint-v1-1-learnings-core-invaria"
       ]
     },
     "E": {
@@ -12241,8 +12244,8 @@
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "repository": "callstack/react-native-paper",
-      "content_hash": "d382de82b7573493e7009116729a167ac78b3f338b13dedeba9040214852b951",
-      "created_at": "2026-12-01T14:35:50.247Z"
+      "content_hash": "1334c7e43b052c756f655941138b287100d5c9961061a25f2bf42b59708f5359",
+      "created_at": "2026-12-03T21:11:46.740Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants",
@@ -12328,8 +12331,8 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-learnings-design-intelligence-callstack-react-nativ.md",
       "repository": "callstack-react-native-paper-learnings",
-      "content_hash": "4f7504484c68a6adca047c39c02730da5cdf48b02e5c72e18921477ee6759bd0",
-      "created_at": "2026-12-01T14:36:05.491Z"
+      "content_hash": "a4bbe53c9ec2ad7c3ac37863f1b72d65c65b4af57d5c859e294666710d789dff",
+      "created_at": "2026-12-03T21:12:30.973Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants",
@@ -19131,8 +19134,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "7cd03315cdf2da12af78f9944369c904e16dd8edcac08352bc98868db457cb19",
-      "created_at": "2026-12-03T00:09:00.655Z"
+      "content_hash": "dec7d7ce6b4c31ebfef06069fd6a0aa1c537c3360e3795c0cdbde1d4f5d0b2fb",
+      "created_at": "2026-12-03T21:11:55.765Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -29848,8 +29851,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-3d-coder-research-knowledge-intelligence-ccore-qwen3-5-4b-3d.md",
       "repository": "ccore/Qwen3.5-4B-3D-Coder",
-      "content_hash": "c6635bde291d510b7f1f4871e60199a37569dc655b203325f7664474a078004c",
-      "created_at": "2026-11-29T00:28:14.519Z"
+      "content_hash": "bde11731ce15c3a9c0629a779e9fbfe7ef1dc6d909c3c7e1cb6e359236efde48",
+      "created_at": "2026-12-03T21:11:38.498Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva",
@@ -29857,8 +29860,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-3d-coder-learnings-research-knowledge-intelligence-hf-ccore-.md",
       "repository": "hf-ccore-qwen3.5-4b-3d-coder-learnings",
-      "content_hash": "38729638366a31599de7df35cd65a17d050ab5714dd4b6e26ddcad6e556d538c",
-      "created_at": "2026-11-29T00:28:26.440Z"
+      "content_hash": "beb8a13e480db8453f40266858978fbdeaa548d2ead19987e9eeaba24479efbf",
+      "created_at": "2026-12-03T21:12:28.761Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-invariants",
@@ -43322,8 +43325,8 @@
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "repository": "kube-rs/kube",
-      "content_hash": "1f6c0a85d6d6f25429d0534e9adea9c0443c2a22b10b784005fb1c187269aa66",
-      "created_at": "2026-12-03T01:38:09.187Z"
+      "content_hash": "891e224ab2a0307bc88db5d56240b2cf1876f789fe986fc3462fe77bca713fe2",
+      "created_at": "2026-12-03T21:11:49.363Z"
     },
     "DOM-H-01E5EB37": {
       "record_id": "DOM-H-01E5EB37",
@@ -56154,6 +56157,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-03T20:50:20.725Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-v1-1-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-v1-1-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: RecursiveSI/flint-v1.1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-v1-1-research-knowledge-intelligence-recursivesi-flint-v1-1.md",
+      "repository": "RecursiveSI/flint-v1.1",
+      "content_hash": "a20f12008d1e9cde9df6d0215a8d1d563f01ede117dbfa3f5862243e076f5ac4",
+      "created_at": "2026-12-03T21:11:35.909Z"
+    },
+    "DOM-D-D2F9D25A": {
+      "record_id": "DOM-D-D2F9D25A",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): RecursiveSI/flint-v1.1",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/RecursiveSI/flint-v1.1](https://huggingface.co/RecursiveSI/flint-v1.1))  \n> **Source Version**: `hf-recursive`  \n> **License**: Open-Source  \n> **Synth",
+      "content_hash": "c7f92e20bb775f62cc2bdff71e4e2efd7a422a04af2894d3043bfcfa05e0951d",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md`  \n> **Source**: huggingface ([https://huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md`  \n> **Source**: huggingface ([https://huggin",
+      "provenance": {
+        "source_uri": "project://hf-recursivesi-flint-v1.1/hf-recursivesi-flint-v1.1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T21:11:58.876Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-recursivesi-flint-v1.1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-recursivesi-flint-v1.1"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T21:12:27.643Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-recursivesi-flint-v1-1-learnings-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-recursivesi-flint-v1-1-learnings-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-v1.1-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-v1-1-learnings-research-knowledge-intelligence-hf-recursive.md",
+      "repository": "hf-recursivesi-flint-v1.1-learnings",
+      "content_hash": "5f232a5aa24f3f0604f6906a95e70c1620e0ad277b077a02085b283faea999f0",
+      "created_at": "2026-12-03T21:12:28.132Z"
     }
   }
 }

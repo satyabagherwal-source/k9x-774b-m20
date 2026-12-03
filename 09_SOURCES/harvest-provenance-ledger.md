@@ -15856,3 +15856,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-03T21:01:40.583Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `802dd1a5` | Multi-dimensional audit evidence | 2026-12-03T21:01:42.591Z |
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `537f03ee` | Multi-dimensional audit evidence | 2026-12-03T21:01:52.665Z |
+| `learn-huggingface-recursivesi-flint-v1-1` | `https://huggingface.co/RecursiveSI/flint-v1.1` | `hf-recursi` | Multi-dimensional audit evidence | 2026-12-03T21:11:35.640Z |
+| `learn-huggingface-ccore-qwen3-5-4b-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-03T21:11:38.239Z |
+| `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `0d474347` | Multi-dimensional audit evidence | 2026-12-03T21:11:46.217Z |
+| `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `d7ae199c` | Multi-dimensional audit evidence | 2026-12-03T21:11:48.833Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `9f14d94d` | Multi-dimensional audit evidence | 2026-12-03T21:11:55.210Z |
+| `learn-dom-d-d2f9d25a` | `project://hf-recursivesi-flint-v1.1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md` | 2026-12-03T21:12:27.689Z |

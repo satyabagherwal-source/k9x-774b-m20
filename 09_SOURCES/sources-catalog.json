@@ -3033,10 +3033,10 @@
     "repository": "callstack/react-native-paper",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/react-native-paper",
-    "sourceVersion": "a667ac6d",
+    "sourceVersion": "0d474347",
     "license": "MIT",
-    "contentHash": "7147f190f43a14799175e09594b3079d79b2e6f966393d00a1cd0527e07d6744",
-    "lastHarvestedAt": "2026-12-01T14:35:49.526Z",
+    "contentHash": "f6fe75677c27a18ed46042cd2bce258195b9bcfe031c4f3fb1ccb172e333e223",
+    "lastHarvestedAt": "2026-12-03T21:11:46.217Z",
     "learningId": "learn-github-callstack-react-native-paper"
   },
   "tensorchord-pgvecto.rs": {
@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "3c1eac4c",
+    "sourceVersion": "9f14d94d",
     "license": "Apache-2.0",
-    "contentHash": "99b423a7e5908141551d8f65a1bc8af86c39b8ef2921958fafbf9bc9e7ecc16c",
-    "lastHarvestedAt": "2026-12-03T00:08:59.912Z",
+    "contentHash": "d912df4ad6b98140b1914d6c27b99be163dfc0065243fee29474374b168706d8",
+    "lastHarvestedAt": "2026-12-03T21:11:55.210Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -6843,10 +6843,10 @@
     "repository": "kube-rs/kube",
     "platform": "github",
     "sourceUrl": "https://github.com/kube-rs/kube",
-    "sourceVersion": "60280882",
+    "sourceVersion": "d7ae199c",
     "license": "Apache-2.0",
-    "contentHash": "f9f41ebcf796c263c526718d86a85820935cc720cb17344bc222335228aec2e1",
-    "lastHarvestedAt": "2026-12-03T01:38:08.675Z",
+    "contentHash": "91911c98963c0f258891dfc078fe7ab62d6982d5335b3c583553382317f39b45",
+    "lastHarvestedAt": "2026-12-03T21:11:48.833Z",
     "learningId": "learn-github-kube-rs-kube"
   },
   "weaviate-weaviate": {
@@ -11295,8 +11295,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
     "sourceVersion": "hf-ccore-qwen3.5-4b-3d-coder",
     "license": "Open-Source",
-    "contentHash": "82ca1143e6879a793d08b3a2ec6472a14a35d44e9821558103c5531dcfff665d",
-    "lastHarvestedAt": "2026-11-29T00:28:14.275Z",
+    "contentHash": "54bfa4f91ed1c205c629f233c30e0a384bfa20e40dd23849880fd0456e412bf3",
+    "lastHarvestedAt": "2026-12-03T21:11:38.239Z",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder"
   },
   "agilerl-agilerl": {
@@ -14048,5 +14048,15 @@
     "contentHash": "e19b6b7b8069a0855e89af534b9fcd42f4dce5e4fc1eae5d6dedb6d4b3383954",
     "lastHarvestedAt": "2026-12-03T20:36:31.609Z",
     "learningId": "learn-huggingface-openuncensored-ergo-uncensored"
+  },
+  "hf-recursivesi-flint-v1.1": {
+    "repository": "RecursiveSI/flint-v1.1",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/RecursiveSI/flint-v1.1",
+    "sourceVersion": "hf-recursivesi-flint-v1.1",
+    "license": "Open-Source",
+    "contentHash": "948667908ef974837a8a7f9060b7ac9c8041e729abad226c9a75a05276429264",
+    "lastHarvestedAt": "2026-12-03T21:11:35.640Z",
+    "learningId": "learn-huggingface-recursivesi-flint-v1-1"
   }
 }

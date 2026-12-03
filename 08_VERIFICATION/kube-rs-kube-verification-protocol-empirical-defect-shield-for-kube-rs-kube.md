@@ -4,22 +4,22 @@
 {
   "source_repository": "kube-rs/kube",
   "source_url": "https://github.com/kube-rs/kube",
-  "source_version": "60280882",
+  "source_version": "d7ae199c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T01:38:08.957Z",
+  "timestamp": "2026-12-03T21:11:49.111Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kube-rs-kube",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `60280882`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T01:38:08.957Z`  
+> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `d7ae199c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T21:11:49.111Z`  
 > **Learning ID**: `learn-github-kube-rs-kube`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kube-rs/kube` (Commit: `60280882`)
+- **Target Repository**: `kube-rs/kube` (Commit: `d7ae199c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:38:07.289Z  
+> **Harvest Timestamp**: 2026-12-03T21:11:47.437Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1718,44 +1718,174 @@ fn test_to_plural_native() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60280882` (2026-12-02)
-**Commit Message**: Chore(deps): Update rstest requirement from 0.28.0 to 0.29.0 (#2182)
+### Incident Patch 1: `d7ae199c` (2026-12-03)
+**Commit Message**: fix(runtime): wake all readers waiting on a store's readiness (#2184)
 
-Updates the requirements on [rstest](https://github.com/la10736/rstest) to permit the latest version.
-- [Release notes](https://github.com/la10736/rstest/releases)
-- [Changelog](https://github.com/la10736/rstest/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/la10736/rstest/compare/v0.28.0...v0.29.0)
+Signed-off-by: Matt Hamrick <[REDACTED_EMAIL]>
 
----
-updated-dependencies:
-- dependency-name: rstest
-  dependency-version: 0.29.0
-  dependency-type: direct:production
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `kube-runtime/src/controller/mod.rs` (modified, +27/-0)
 ```diff
-@@ -68,7 +68,7 @@ pin-project = "1.1.3"
- proc-macro2 = "1.0.93"
- quote = "1.0.44"
- rand = "0.10.0"
--rstest = "0.28.0"
-+rstest = "0.29.0"
- runtime-macros = "1.1.1"
- rustls = { version = "0.23.27", default-features = false }
- rustls-platform-verifier = "0.7.0"
+@@ -1679,4 +1679,31 @@ mod tests {
+         .expect("applier cleanup timeout expired, individual reconciler likely deadlocked?")
+         .unwrap();
+     }
++
++    #[tokio::test(start_paused = true)]
++    async fn applier_must_not_starve_other_store_waiters() {
++        let (store_rx, mut store_tx) = reflector::store::<ConfigMap>();
++        let waiter = tokio::spawn({
++            let store = store_rx.clone();
++            async move { store.wait_until_ready().await }
++        });
++        let (_queue_tx, queue_rx) = futures::channel::mpsc::unbounded::<ObjectRef<ConfigMap>>();
++        let applier = applier(
++            |_obj, _| Box::pin(async move { Ok(Action::await_change()) }),
++            |_: Arc<ConfigMap>, _: &Infallible, _| Action::await_change(),
++            Arc::new(()),
++            store_rx,
++            queue_rx.map(Result::<_, Infallible>::Ok),
++            Config::default(),
++        );
++        let running = tokio::spawn(applier.for_each(|_| async {}));
++        tokio::task::yield_now().await;
++        store_tx.apply_watcher_event(&watcher::Event::InitDone);
++        let woken = timeout(Duration::from_secs(1), waiter).await;
++        assert!(
++            woken.is_ok(),
++            "the store's waiter wasn't woken while the applier ran"
++        );
++        running.abort();
++    }
+ }
+```
+
+**File**: `kube-runtime/src/utils/delayed_init.rs` (modified, +25/-51)
+```diff
+@@ -1,8 +1,7 @@
+-use std::{fmt::Debug, sync::Mutex, task::Poll};
++use std::fmt::Debug;
+ 
+-use futures::{FutureExt, channel};
++use futures::{FutureExt, channel, future::Shared};
+ use thiserror::Error;
+-use tracing::trace;
+ 
+ /// The sending counterpart to a [`DelayedInit`]
+ pub struct Initializer<T>(channel::oneshot::Sender<T>);
+@@ -27,21 +26,14 @@ impl<T> Debug for Initializer<T> {
+ /// the value produced is retained for subsequent calls to [`Self::get`].
+ #[derive(Debug)]
+ pub struct DelayedInit<T> {
+-    state: Mutex<ReceiverState<T>>,
++    rx: Shared<channel::oneshot::Receiver<T>>,
+ }
+-#[derive(Debug)]
+-enum ReceiverState<T> {
+-    Waiting(channel::oneshot::Receiver<T>),
+-    Ready(Result<T, InitDropped>),
+-}
+-impl<T> DelayedInit<T> {
++impl<T: Clone> DelayedInit<T> {
+     /// Returns an empty `DelayedInit` that has no value, along with a linked [`Initializer`]
+     #[must_use]
+     pub fn new() -> (Initializer<T>, Self) {
+         let (tx, rx) = channel::oneshot::channel();
+-        (Initializer(tx), DelayedInit {
+-            state: Mutex::new(ReceiverState::Waiting(rx)),
+-        })
++        (Initializer(tx), DelayedInit { rx: rx.shared() })
+     }
+ }
+ impl<T: Clone + Send + Sync> DelayedInit<T> {
+@@ -54,43 +46,7 @@ impl<T: Clone + Send + Sync> DelayedInit<T> {
+     ///
+     /// Fails if the associated [`Initializer`] has been dropped before calling [`Initializer::init`].
+     pub async fn get(&self) -> Result<T, InitDropped> {
+-        Get(self).await
+-    }
+-}
+-
+-// Using a manually implemented future because we don't want to hold the lock across poll calls
+-// since that would mean that an unpolled writer would stall all other tasks from being able to poll it
+-struct Get<'a, T>(&'a DelayedInit<T>);
+-impl<T> Future for Get<'_, T>
+-where
+-    T: Clone,
+-{
+-    type Output = Result<T, InitDropped>;
+-
+-    #[tracing::instrument(name = "DelayedInit::get", level = "trace", skip(self, cx))]
+-    fn poll(
+-        self: std::pin::Pin<&mut Self>,
+-        cx: &mut std::task::Context<'_>,
+-    ) -> std::task::Poll<Self::Output> {
+-        let mut state = self.0.state.lock().unwrap();
+-        trace!("got lock lock");
+-        match &mut *state {
+-            ReceiverState::Waiting(rx) => {
+-                trace!("channel still active, polling");
+-                if let Poll::Ready(value) = rx.poll_unpin(cx).map_err(|_| InitDropped) {
+-                    trace!("got value on slow path, memoizing");
+-                    *state = ReceiverState::Ready(value.clone());
+-                    Poll::Ready(value)
+-                } else {
+-                    trace!("channel is still pending");
+-                    Poll::Pending
+-                }
+-            }
+-            ReceiverState::Ready(v) => {
+-                trace!("slow path but value was already initialized, another writer already initialized");
+-                Poll::Ready(v.clone())
+-            }
+-        }
++        self.rx.clone().await.map_err(|_| InitDropped)
+     }
+ }
+ 
+@@ -100,10 +56,11 @@ pub struct InitDropped;
+ 
+ #[cfg(test)]
+ mod tests {
+-    use std::{pin::pin, task::Poll};
++    use std::{pin::pin, sync::Arc, task::Poll, time::Duration};
+ 
+     use super::DelayedInit;
+     use futures::poll;
++    use tokio::time::timeout;
+     use tracing::Level;
+     use tracing_subscriber::util::SubscriberInitExt;
+ 
+@@ -168,4 +125,21 @@ mod tests {
+         assert_eq!(poll!(get2), Poll::Ready(Ok(1)));
+         assert_eq!(poll!(get1), Poll::Ready(Ok(1)));
+     }
++
++    #[tokio::test(start_paused = true)]
++    async fn must_wake_every_waiting_reader_on_init() {
++        let _tracing = setup_tracing();
++        let (tx, rx) = DelayedInit::<u8>::new();
++        let rx = Arc::new(rx);
++        let readers = [0, 1, 2].map(|_| {
++            let rx = Arc::clone(&rx);
++            tokio::spawn(async move { rx.get().await })
++        });
++        tokio::task::yield_now().await;
++        tx.init(1);
++        for (index, reader) in readers.into_iter().enumerate() {
++            let woken = timeout(Duration::from_secs(1), reader).await;
++            assert!(woken.is_ok(), "reader {index} wasn't woken by init");
++        }
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2187** (2026-12-01): Return errors instead of panicking when parsing Duration (@doxxx93)
 - **PR #2186** (2026-12-02): Forward all ListParams query parameters in delete_collection (@doxxx93)
 - **PR #2185** (2026-12-01): Fix exec and attach hangs after the switch to simplex pipes (@doxxx93)
+- **PR #2184** (2026-12-03): fix(runtime): wake all readers waiting on a store's readiness (@diminishedprime)
 - **PR #2183** (2026-11-30): fix(runtime): fix graceful shutdown before store is ready (@kwohlfahrt)
 - **PR #2182** (2026-12-02): Chore(deps): Update rstest requirement from 0.28.0 to 0.29.0 (@dependabot[bot])
-- **PR #2179** (2026-12-02): core: validate and encode object name properly (@pan93412)
 
 ---
 
@@ -1775,31 +1905,57 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): Update rstest requirement from 0.28.0 to 0.29.0
+## X. runtime): wake all readers waiting on a store's readiness
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kube-runtime/src/controller/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60280882`: deps): Update rstest requirement from 0.28.0 to 0.29.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7ae199c`: runtime): wake all readers waiting on a store's readiness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `kube-runtime/src/controller/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-rstest = "0.29.0"
+
+    #[tokio::test(start_paused = true)]
+    async fn applier_must_not_starve_other_store_waiters() {
+        let (store_rx, mut store_tx) = reflector::store::<ConfigMap>();
+        let waiter = tokio::spawn({
+            let store = store_rx.clone();
+            async move { store.wait_until_ready().await }
+        });
+        let (_queue_tx, queue_rx) = futures::channel::mpsc::unbounded::<ObjectRef<ConfigMap>>();
+        let applier = applier(
+            |_obj, _| Box::pin(async move { Ok(Action::await_change()) }),
+            |_: Arc<ConfigMap>, _: &Infallible, _| Action::await_change(),
+            Arc::new(()),
+            store_rx,
+            queue_rx.map(Result::<_, Infallible>::Ok),
+            Config::default(),
+        );
+        let running = tokio::spawn(applier.for_each(|_| async {}));
+        tokio::task::yield_now().await;
+        store_tx.apply_watcher_event(&watcher::Event::InitDone);
+        let woken = timeout(Duration::from_secs(1), waiter).await;
+        assert!(
+            woken.is_ok(),
+            "the store's waiter wasn't woken while the applier ran"
+        );
+        running.abort();
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-rstest = "0.28.0"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60280882` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7ae199c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

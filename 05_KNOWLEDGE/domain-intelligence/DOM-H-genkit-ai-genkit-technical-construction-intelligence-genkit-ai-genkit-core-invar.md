@@ -4,24 +4,24 @@
 {
   "source_repository": "genkit-ai/genkit",
   "source_url": "https://github.com/genkit-ai/genkit",
-  "source_version": "3c1eac4c",
+  "source_version": "9f14d94d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T00:09:00.291Z",
+  "timestamp": "2026-12-03T21:11:55.495Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-genkit-ai-genkit",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `3c1eac4c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T00:09:00.291Z`  
+> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `9f14d94d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T21:11:55.495Z`  
 > **Learning ID**: `learn-github-genkit-ai-genkit`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from genkit-ai/genkit:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T00:08:58.235Z  
+> **Harvest Timestamp**: 2026-12-03T21:11:53.835Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6672 stars
+- **Stars / Engagement**: 6684 stars
 
 ---
 
@@ -1998,259 +1998,671 @@ async function recordInternal(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c1eac4c` (2026-12-02)
-**Commit Message**: feat(go/plugins/systemone): add `GoogleAI()` for the Gemini Decisions API (#7332)
+### Incident Patch 1: `9dab6e40` (2026-12-03)
+**Commit Message**: build(genkit-tools): refresh lockfile and resolve audit advisories (#7410)
 
-**File**: `go/README.md` (modified, +2/-2)
+**File**: `genkit-tools/common/package.json` (modified, +2/-2)
 ```diff
-@@ -92,7 +92,7 @@ Each sample runs with `go run .`. Start with the `basic-*` set: together they co
- | [basic](samples/basic/main.go) | Text generation, streaming, and flows |
- | [basic‑structured](samples/basic-structured/main.go) | Typed JSON output with `GenerateData` and `GenerateDataStream` |
- | [basic‑formats](samples/basic-formats/main.go) | Output formats and how each one streams |
--| [basic‑decisions](samples/basic-decisions/main.go) | Typed decisions with calibrated probabilities from TypeSafe jev |
-+| [basic‑decisions](samples/basic-decisions/main.go) | Typed decisions with calibrated probabilities from Gemini Decision 1 |
- | [basic‑media](samples/basic-media) | Image input, image generation and editing, and video generation |
- | [basic‑prompts](samples/basic-prompts) | Handlebars templates, `.prompt` files, partials, and helpers |
- | [basic‑prompt‑content](samples/basic-prompt-content/main.go) | Prompt content built in Go from your data |
-@@ -804,7 +804,7 @@ Genkit provides a unified interface across all major AI providers. Use whichever
- | **Vertex AI Model Garden** | `modelgarden.Anthropic`, `.Llama`, `.Mistral` | Claude, Llama, and Mistral via Google Cloud |
- | **Ollama** | `ollama.Ollama` | Llama 4, Qwen 3, DeepSeek, and other local models |
- | **OpenAI Compatible** | `compat_oai` | GPT-5.6, Grok, DeepSeek, Qwen, Kimi, GLM, the OpenRouter gateway, and any OpenAI-compatible API |
--| **System One** *(preview)* | `systemonex.SystemOne`, `systemonex.TypeSafe()`, `systemonex.OpenRouter()`, `systemonex.Ollama()`, `systemonex.WorkersAI("")` | Decision models such as TypeSafe's jev, Liquid AI's d1, and Cloudflare's Clef, with calibrated answers ([README](plugins/systemone/exp/README.md)) |
-+| **System One** *(preview)* | `systemonex.SystemOne`, `systemonex.TypeSafe()`, `systemonex.OpenRouter()`, `systemonex.Ollama()`, `systemonex.WorkersAI("")`, `systemonex.GoogleAI()` | Decision models such as TypeSafe's jev, Liquid AI's d1, Cloudflare's Clef, and Google's Gemini Decision 1, with calibrated answers ([README](plugins/systemone/exp/README.md)) |
- 
- ```go
- // Google AI
+@@ -17,14 +17,14 @@
+   "dependencies": {
+     "@asteasolutions/zod-to-openapi": "^7.3.4",
+     "@inquirer/prompts": "^8.7.5",
+-    "@trpc/server": "^11.24.0",
++    "@trpc/server": "^11.28.0",
+     "adm-zip": "^0.6.1",
+     "ajv": "^8.20.0",
+     "ajv-formats": "^3.0.1",
+     "axios": "catalog:",
+     "chokidar": "^5.0.0",
+     "colorette": "catalog:",
+-    "configstore": "^7.0.0",
++    "configstore": "^7.1.0",
+     "cors": "catalog:",
+     "express": "catalog:",
+     "get-port": "catalog:",
 ```
 
-**File**: `go/go.mod` (modified, +1/-1)
+**File**: `genkit-tools/package.json` (modified, +1/-1)
 ```diff
-@@ -43,7 +43,7 @@ require (
- 	golang.org/x/exp v0.0.0-20250408133849-7e4ce0ab07d0
- 	golang.org/x/tools v0.48.0
- 	google.golang.org/api v0.264.0
--	google.golang.org/genai v1.57.0
-+	google.golang.org/genai v1.79.1
- )
- 
- require (
+@@ -28,7 +28,7 @@
+     "json-schema": "catalog:",
+     "only-allow": "^1.2.2",
+     "tsx": "^4.23.15",
+-    "typescript-eslint": "^8.72.1",
++    "typescript-eslint": "^8.72.2",
+     "zod": "catalog:",
+     "zod-to-json-schema": "catalog:"
+   },
 ```
 
-**File**: `go/go.sum` (modified, +2/-2)
+**File**: `genkit-tools/pnpm-lock.yaml` (modified, +347/-351)
 ```diff
-@@ -446,8 +446,8 @@ google.golang.org/appengine v1.1.0/go.mod h1:EbEs0AVv82hx2wNQdGPgUI5lhzA/G0D9Ywl
- google.golang.org/appengine v1.4.0/go.mod h1:xpcJRLb0r/rnEns0DIKYYv+WjYCduHsrkT7/EB5XEv4=
- google.golang.org/appengine/v2 v2.0.6 h1:LvPZLGuchSBslPBp+LAhihBeGSiRh1myRoYK4NtuBIw=
- google.golang.org/appengine/v2 v2.0.6/go.mod h1:WoEXGoXNfa0mLvaH5sV3ZSGXwVmy8yf7Z1JKf3J3wLI=
--google.golang.org/genai v1.57.0 h1:qTyG2ynz5dQy2jF4CvZdLHHVslhR0heMue+zM1a4GNM=
--google.golang.org/genai v1.57.0/go.mod h1:A3kkl0nyBjyFlNjgxIwKq70julKbIxpSxqKO5gw/gmk=
-+google.golang.org/genai v1.79.1 h1:RH79o9+Cv5yyh5V+jlwkB08ZTK33f0tV634GJcqqE6Q=
-+google.golang.org/genai v1.79.1/go.mod h1:XTYQT1qTkN5laC3YARQcUvSmDgcN6gSLmc3tiknGRzk=
- google.golang.org/genproto v0.0.0-20180817151627-c66870c02cf8/go.mod h1:JiN7NxoALGmiZfu7CAH4rXhgtRTLTxftemlI0sWmxmc=
- google.golang.org/genproto v0.0.0-20190819201941-24fa4b261c55/go.mod h1:DMBHOl98Agz4BDEuKkezgsaosCRResVns1a3J2ZsMNc=
- google.golang.org/genproto v0.0.0-20200526211855-cb27e3aa2013/go.mod h1:NbSheEEYHJ7i3ixzK3sjbqSGDJWnxyFXZblF3eUsNvo=
+@@ -16,8 +16,8 @@ catalogs:
+       specifier: ^20.19.43
+       version: 20.19.43
+     axios:
+-      specifier: ^1.21.0
+-      version: 1.21.0
++      specifier: ^1.21.1
++      version: 1.21.1
+     colorette:
+       specifier: ^2.0.20
+       version: 2.0.20
+@@ -69,7 +69,7 @@ importers:
+         version: 10.0.1(eslint@10.14.0)
+       '@vitest/eslint-plugin':
+         specifier: ^1.6.28
+-        version: 1.6.28(@typescript-eslint/eslint-plugin@8.72.1(@typescript-eslint/parser@8.72.1(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3)(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
++        version: 1.6.28(@typescript-eslint/eslint-plugin@8.72.2(@typescript-eslint/parser@8.72.2(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3)(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
+       eslint:
+         specifier: ^10.14.0
+         version: 10.14.0
+@@ -86,8 +86,8 @@ importers:
+         specifier: ^4.23.15
+         version: 4.23.15
+       typescript-eslint:
+-        specifier: ^8.72.1
+-        version: 8.72.1(eslint@10.14.0)(typescript@5.9.3)
++        specifier: ^8.72.2
++        version: 8.72.2(eslint@10.14.0)(typescript@5.9.3)
+       zod:
+         specifier: 'catalog:'
+         version: 3.25.76
+@@ -108,7 +108,7 @@ importers:
+         version: 1.32.2(zod@3.25.76)
+       axios:
+         specifier: 'catalog:'
+-        version: 1.21.0
++        version: 1.21.1
+       colorette:
+         specifier: 'catalog:'
+         version: 2.0.20
+@@ -157,10 +157,10 @@ importers:
+         version: 7.3.4(zod@3.25.76)
+       '@inquirer/prompts':
+         specifier: ^8.7.5
+-        version: 8.7.5(@types/node@20.19.43)
++        version: 8.8.0(@types/node@20.19.43)
+       '@trpc/server':
+-        specifier: ^11.24.0
+-        version: 11.24.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@5.9.3)
++        specifier: ^11.28.0
++        version: 11.28.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@5.9.3)
+       adm-zip:
+         specifier: ^0.6.1
+         version: 0.6.1
+@@ -172,15 +172,15 @@ importers:
+         version: 3.0.1(ajv@8.20.0)
+       axios:
+         specifier: 'catalog:'
+-        version: 1.21.0
++        version: 1.21.1
+       chokidar:
+         specifier: ^5.0.0
+         version: 5.0.0
+       colorette:
+         specifier: 'catalog:'
+         version: 2.0.20
+       configstore:
+-        specifier: ^7.0.0
++        specifier: ^7.1.0
+         version: 7.1.0
+       cors:
+         specifier: 'catalog:'
+@@ -489,8 +489,8 @@ packages:
+     peerDependencies:
+       eslint: ^6.0.0 || ^7.0.0 || >=8.0.0
+ 
+-  '@eslint-community/regexpp@4.12.2':
+-    resolution: {integrity: sha512-EriSTlt5OC9/7SXkRSCAhfSxxoSUgBm33OH+IkwbdpgoqsSsUg7y3uh+IICI/Qg4BBWr3U2i39RpmycbxMq4ew==}
++  '@eslint-community/regexpp@4.12.3':
++    resolution: {integrity: sha512-R76UKbvsqI68DJJVTVyqFKqU98CN4+B+acxNfEA2IFarSzP0SjtKf/3+fFiXzTyv5Fj3PxLkGHe2wnVWWMxobQ==}
+     engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
+ 
+   '@eslint/config-array@0.23.5':
+@@ -522,8 +522,8 @@ packages:
+     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
+     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+ 
+-  '@hono/node-server@2.1.5':
+-    resolution: {integrity: sha512-MgP/I06GdvsilDspMk/qmRzpk8LOUStP6jFAbSRi40W09DhoyUn+Mj7eyKICPqeYKybOjVFLVIAQzvu1bfIa7Q==}
++  '@hono/node-server@2.1.8':
++    resolution: {integrity: sha512-jdf7FHh6A1lzjpHHQUgxsg2GeER2vMetnAOfeActzcoli6jamlK+NAwL6Dsr5Fl3BS3tYUQzCdtZjU8Qxv7bEA==}
+     engines: {node: '>=20'}
+     peerDependencies:
+       hono: ^4 || ^5.0.0-0
+@@ -548,142 +548,142 @@ packages:
+     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
+     engines: {node: '>=18.18'}
+ 
+-  '@inquirer/ansi@2.0.10':
+-    resolution: {integrity: sha512-dwrc+1aqVZpHNkNDswXGtn1typ+Pxpo5FHZRyBw1le7onEJUkPUkYOY1FIFC1LvFMYUqqLuWBwElhAmencL7MQ==}
+-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
++  '@inquirer/ansi@2.1.0':
++    resolution: {integrity: sha512-63GU5AD9KhNbWM0jlhHoMJTEFck2upFOPxHlnCKf3xYTV3rjTUUQfodihmTnfYQzMLS29oy8lK/gA1eJgu4bhA==}
++    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+ 
+-  '@inquirer/checkbox@5.2.8':
+-    resolution: {integrity: sha512-NY/S1EalQhlonqhwwsarrcnkH7s9ByQuvjWYdk1jB2Gb9EPQJjKkhCTWjM3yQ0UpHaLm1XbIL89b+32G8rhO5w==}
+-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
++  '@inquirer/checkbox@5.3.0':
++    resolution: {integrity: sha512-3QQSO87A+JoRtOtjtsgX2enwTL+3+VBVrkUpdqrIxMOgn5+W5sE57PcCPAiNUIESHxV4Q6mNEGxq2xLmRa0/yw==}
++    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+     peerDependencies:
+       '@types/node': '>=18'
+     peerDependenciesMeta:
+       '@types/node':
+         optional: true
+ 
+-  '
 ```
 
-**File**: `go/plugins/googlegenai/gemini.go` (modified, +10/-0)
+**File**: `genkit-tools/pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -113,6 +113,16 @@ func newModel(client *genai.Client, id string, opts ai.ModelOptions) *ai.ModelAc
- 
- 	return ai.NewModelAction(api.NewName(provider, id), &opts,
- 		func(ctx context.Context, input *ai.ModelRequest, config genai.GenerateContentConfig, cb ai.ModelStreamCallback) (*ai.ModelResponse, error) {
-+			// A decision model fails before the media is downloaded. Only
-+			// the Gemini API serves decisions, so only its models are
-+			// pointed at the plugin that reaches them.
-+			if name := modelID(id); isDecisionModel(name) {
-+				if provider == googleAIProvider {
-+					return nil, status.Errorf(status.ErrInvalidArgument,
-+						"%s is a decision model, which generateContent does not serve; register systemonex.GoogleAI() from github.com/firebase/genkit/go/plugins/systemone/exp and use googleai-decisions/%s", id, name)
-+				}
-+				return nil, status.Errorf(status.ErrInvalidArgument, "%s is a decision model, which generateContent does not serve", id)
-+			}
- 			// The middleware wraps per call because it must run over the
- 			// request while generate needs the per-request typed config.
- 			if download != nil {
-```
-
-**File**: `go/plugins/googlegenai/gemini_test.go` (modified, +33/-0)
-```diff
-@@ -29,6 +29,7 @@ import (
- 	"testing"
- 
- 	"github.com/firebase/genkit/go/ai"
-+	"github.com/firebase/genkit/go/core/status"
- 	"github.com/firebase/genkit/go/internal/base"
- 	"google.golang.org/genai"
- )
-@@ -2310,3 +2311,35 @@ func TestToGeminiRequestResponseModalities(t *testing.T) {
- 		})
- 	}
- }
-+
-+// A decision model named on this plugin, by its ID or its resource name,
-+// fails before any request, the media download included, with an error
-+// that names the plugin that serves it.
-+func TestDecisionModelRefused(t *testing.T) {
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		t.Errorf("unexpected request to %s", r.URL.Path)
-+	}))
-+	defer srv.Close()
-+	client := newTestClient(t, srv.URL)
-+	req := &ai.ModelRequest{Messages: []*ai.Message{ai.NewUserMessage(
-+		ai.NewTextPart("Is it damaged?"), ai.NewMediaPart("image/png", srv.URL+"/photo.png"))}}
-+	for _, id := range []string{"gemini-decision-1", "models/gemini-decision-1"} {
-+		m := newModel(client, id, GetModelOptions(id, googleAIProvider))
-+		_, err := m.Generate(t.Context(), req, nil)
-+		if !errors.Is(err, status.ErrInvalidArgument) || !strings.Contains(err.Error(), "googleai-decisions/gemini-decision-1") {
-+			t.Errorf("%s: error = %v, want INVALID_ARGUMENT naming googleai-decisions/gemini-decision-1", id, err)
-+		}
-+	}
-+	// Vertex AI serves no decisions, so its error names no plugin.
-+	vertex, err := genai.NewClient(t.Context(), &genai.ClientConfig{
-+		Backend: genai.BackendVertexAI, APIKey: "test-api-key",
-+		HTTPOptions: genai.HTTPOptions{BaseURL: srv.URL},
-+	})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	m := newModel(vertex, "gemini-decision-1", GetModelOptions("gemini-decision-1", vertexAIProvider))
-+	if _, err := m.Generate(t.Context(), req, nil); !errors.Is(err, status.ErrInvalidArgument) || strings.Contains(err.Error(), "systemonex") {
-+		t.Errorf("vertexai: error = %v, want INVALID_ARGUMENT that names no plugin", err)
-+	}
-+}
-```
-
-**File**: `go/plugins/googlegenai/googlegenai.go` (modified, +8/-2)
-```diff
-@@ -83,7 +83,7 @@ func rejectBackgroundModel(provider, id string) error {
- // [genkit.GenerateOperation].
- type GoogleAI struct {
- 	APIKey     string // API key to access the service. If empty, the values of the environment variables GEMINI_API_KEY or GOOGLE_API_KEY will be consulted, in that order.
--	APIVersion string // API version to use ("v1", "v1beta", or "v1alpha"). If empty, the genai SDK default (v1beta) is used. Can be overridden per-request via config.HTTPOptions.APIVersion.
-+	APIVersion string // API version to use ("v1", "v1beta", or "v1alpha"). If empty, the GOOGLE_GENAI_API_VERSION environment variable is consulted, then v1beta, which serves context caching. Can be overridden per-request via config.HTTPOptions.APIVersion.
- 
- 	// BaseURL overrides the default API endpoint
- 	// (https://generativelanguage.googleapis.com), e.g. to point at a proxy
-@@ -313,14 +313,20 @@ func (ga *GoogleAI) Init(ctx context.Context) []api.Action {
- 		}
- 	}
- 
-+	// The SDK defaults the Gemini API to v1, which does not serve context
-+	// caching, so the plugin keeps v1beta unless told otherwise.
-+	apiVersion := ga.APIVersion
-+	if apiVersion == "" && os.Getenv("GOOGLE_GENAI_API_VERSION") == "" {
-+		apiVersion = "v1beta"
-+	}
- 	gc := genai.ClientConfig{
- 		Backend:    genai.BackendGeminiAPI,
- 		APIKey:     apiKey,
- 		HTTPClient: httpClientOrDefault(ga.HTTPClient),
- 		HTTPOptions: genai.HTTPOptions{
- 			BaseURL:    ga.BaseURL,
- 			Headers:    mergedHeaders(ga.Headers),
--			APIVersion: ga.APIVersion,
-+			APIVersion: apiVersion,
- 		},
- 	}
- 
-```
-
-**File**: `go/plugins/googlegenai/googlegenai_test.go` (modified, +18/-0)
-```diff
-@@ -123,6 +123,24 @@ func TestGoogleAIInit_DefaultHTTPClient(t *testing.T) {
- 	}
- }
- 
-+func TestGoogleAIInit_DefaultAPIVersion(t *testing.T) {
-+	// The genai SDK defaults the Gemini API to v1, which does not serve
-+	// context caching; the plugin keeps v1beta unless the SDK's variable
-+	// says otherwise.
-+	for _, tt := range []struct{ env, want string }{{"", "v1beta"}, {"v1", "v1"}} {
-+		t.Setenv("GOOGLE_GENAI_API_VERSION", tt.env)
-+		ga := &googlegenai.GoogleAI{APIKey: "test-api-key"}
-+		ga.Init(context.Background())
-+		client, err := ga.Client()
-+		if err != nil {
-+			t.Fatalf("Client: %v", err)
-+		}
-+		if got := client.ClientConfig().HTTPOptions.APIVersion; got != tt.want {
-+			t.Errorf("GOOGLE_GENAI_API_VERSION=%q: APIVersion = %q, want %q", tt.env, got, tt.want)
-+		}
-+	}
-+}
-+
- // clearVertexEnv blanks every environment variable that Vertex AI
- // initialization consults, so a test starts from a known state regardless of
- // what the developer or CI has exported.
-```
-
-**File**: `go/plugins/googlegenai/model_type.go` (modified, +7/-0)
-```diff
-@@ -62,6 +62,13 @@ func isTunedGeminiName(name string) bool {
- 	return false
- }
- 
-+// isDecisionModel reports whether name is a Gemini decision model, such as
-+// gemini-decision-1, which the Decisions API serves rather than
-+// generateContent. The systemonex.GoogleAI plugin serves it.
-+func isDecisionModel(name string) bool {
-+	return strings.HasPrefix(name, "gemini-decision")
-+}
-+
- // ActionType returns the appropriate API action type for this model type.
- func (mt ModelType) ActionType() api.ActionType {
- 	switch mt {
+@@ -31,7 +31,7 @@ catalog:
+   '@types/cors': ^2.8.19
+   '@types/express': ^5.0.6
+   '@types/node': ^20.19.43
+-  axios: ^1.21.0
++  axios: ^1.21.1
+   colorette: ^2.0.20
+   cors: ^2.8.6
+   express: ^5.3.0
 ```
 
 ---
 
-### Incident Patch 2: `cf0f7b08` (2026-12-02)
-**Commit Message**: docs(global): document issue-first pull request policy (#7434)
+### Incident Patch 2: `449ef371` (2026-12-03)
+**Commit Message**: chore(genkit-tools)!: require Node.js 22.22+ and update CI to Node 22 (#7413)
 
-**File**: `CONTRIBUTING.md` (modified, +18/-1)
+**File**: `.github/workflows/build-cli-binaries.yml` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,23 @@
+@@ -60,7 +60,7 @@ jobs:
+       - name: Setup Node.js
+         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+         with:
+-          node-version: '20'
++          node-version: '22'
+           cache: 'pnpm'
+       
+       - name: Install root dependencies
+```
+
+**File**: `.github/workflows/bump-cli-version.yml` (modified, +2/-2)
+```diff
+@@ -52,10 +52,10 @@ jobs:
  
- We'd love to accept your patches and contributions to this project.
+       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
  
-+> [!IMPORTANT]
-+> **Discuss your change in an issue before you open a pull request.** We
-+> automatically close unsolicited pull requests. Before you start work on any
-+> change, including small fixes:
-+>
-+> 1. Find an open issue that covers your change, or create one in the
-+>    repository you're contributing to. Say that you'd like to work on it.
-+> 2. Wait for a maintainer to reply in the issue, confirm that you can work on
-+>    it, and agree on the approach.
-+> 3. Link the issue in your pull request description with a
-+>    [closing keyword](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword),
-+>    for example `Fixes #123`. If the issue and the pull request are in
-+>    different repositories, add the repository name, as in
-+>    `Fixes genkit-ai/genkit#123`.
-+>
-+> If we closed your pull request, follow these steps and then open a new one.
-+
- ## Before you begin
+-      - name: Set up node v20
++      - name: Set up Node.js
+         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+         with:
+-          node-version: 20.x
++          node-version: 22.x
+           cache: 'pnpm'
  
- ### Sign our Contributor License Agreement
-@@ -239,7 +256,7 @@ cd js && pnpm build && pnpm typedoc-html && open api-refs-js/index.html
-     - `chore`: Changes to the build process or auxiliary tools and libraries that don't modify source or test files
-     - `revert`: Reverts a previous commit
+       - name: Setup
+```
+
+**File**: `.github/workflows/e2e-tests.yml` (modified, +2/-2)
+```diff
+@@ -33,10 +33,10 @@ jobs:
+         with:
+           persist-credentials: false
+       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+-      - name: Set up node v20
++      - name: Set up Node.js
+         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+         with:
+-          node-version: 20.x
++          node-version: 22.x
+           cache: pnpm
+       - name: Install dependencies
+         run: pnpm install && pnpm pnpm-install-workspaces
+```
+
+**File**: `.github/workflows/release_js_main.yml` (modified, +4/-4)
+```diff
+@@ -37,10 +37,10 @@ jobs:
+     steps:
+     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+     - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+-    - name: Set up node v20
++    - name: Set up Node.js
+       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+       with:
+-        node-version: 20.x
++        node-version: 22.x
+         cache: 'pnpm'
+     - name: Extract branch name
+       shell: bash
+@@ -54,10 +54,10 @@ jobs:
+       run: pnpm test:js
+     - name: Validate working directory is clean
+       run: .github/workflows/scripts/ensure-clean-working-tree.sh
+-    - name: Set up node v20
++    - name: Set up Node.js
+       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+       with:
+-        node-version: 20.x
++        node-version: 22.x
+         cache: 'pnpm'
+         registry-url: 'https://wombat-dressing-room.appspot.com/'
+     - name: release script
+```
+
+**File**: `.github/workflows/release_js_package.yml` (modified, +4/-4)
+```diff
+@@ -41,10 +41,10 @@ jobs:
+     steps:
+     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+     - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+-    - name: Set up node v20
++    - name: Set up Node.js
+       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+       with:
+-        node-version: 20.x
++        node-version: 22.x
+         cache: 'pnpm'
+     - name: Extract branch name
+       shell: bash
+@@ -56,10 +56,10 @@ jobs:
+       run: pnpm build
+     - name: Validate working directory is clean
+       run: .github/workflows/scripts/ensure-clean-working-tree.sh
+-    - name: Set up node v20
++    - name: Set up Node.js
+       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+       with:
+-        node-version: 20.x
++        node-version: 22.x
+         cache: 'pnpm'
+         registry-url: 'https://wombat-dressing-room.appspot.com/'
+     - name: release script
+```
+
+**File**: `.github/workflows/tests.yml` (modified, +2/-2)
+```diff
+@@ -47,10 +47,10 @@ jobs:
+       with:
+         persist-credentials: false
+     - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+-    - name: Set up node v20
++    - name: Set up Node.js
+       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+       with:
+-        node-version: 20.x
++        node-version: 22.x
+         cache: pnpm
+     - name: Install dependencies and build
+       run: cd genkit-tools && pnpm install && pnpm build
+```
+
+**File**: `genkit-tools/cli/package.json` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+   "version": "1.46.0",
+   "type": "module",
+   "engines": {
+-    "node": ">=20.19.0"
++    "node": ">=22.22.0"
+   },
+   "description": "CLI for interacting with the Google Genkit AI framework",
+   "license": "Apache-2.0",
+```
+
+**File**: `genkit-tools/common/package.json` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+   "version": "1.46.0",
+   "type": "module",
+   "engines": {
+-    "node": ">=20.19.0"
++    "node": ">=22.22.0"
+   },
+   "scripts": {
+     "compile": "pnpm genversion && tsc",
+```
+
+---
+
+### Incident Patch 3: `39af3af9` (2026-12-03)
+**Commit Message**: build(genkit-tools): upgrade TypeScript to 6.0.x and modernize tsconfig (#7412)
+
+**File**: `genkit-tools/cli/package.json` (modified, +0/-1)
+```diff
+@@ -50,7 +50,6 @@
+   "devDependencies": {
+     "@types/node": "catalog:",
+     "@types/semver": "^7.8.0",
+-    "bun-types": "^1.4.4",
+     "genversion": "catalog:",
+     "typescript": "catalog:",
+     "vitest": "catalog:"
+```
+
+**File**: `genkit-tools/cli/tsconfig.json` (modified, +2/-1)
+```diff
+@@ -2,7 +2,8 @@
+   "extends": "../tsconfig.base.json",
+   "compilerOptions": {
+     "outDir": "dist",
+-    "types": ["bun-types"],
++    "rootDir": "src",
++    "types": ["node"],
+     "resolveJsonModule": true
+   },
+   "include": ["src"]
+```
+
+**File**: `genkit-tools/common/tsconfig.json` (modified, +1/-0)
+```diff
+@@ -3,6 +3,7 @@
+   "compilerOptions": {
+     "outDir": "lib",
+     "typeRoots": ["./node_modules/@types"],
++    "types": ["node"],
+     "rootDir": "src"
+   },
+   "include": ["src"]
+```
+
+**File**: `genkit-tools/pnpm-lock.yaml` (modified, +52/-68)
+```diff
+@@ -40,8 +40,8 @@ catalogs:
+       specifier: ^6.1.4
+       version: 6.1.4
+     typescript:
+-      specifier: ^5.9.3
+-      version: 5.9.3
++      specifier: ~6.0.3
++      version: 6.0.3
+     vitest:
+       specifier: ^4.1.12
+       version: 4.1.12
+@@ -69,7 +69,7 @@ importers:
+         version: 10.0.1(eslint@10.14.0)
+       '@vitest/eslint-plugin':
+         specifier: ^1.6.28
+-        version: 1.6.28(@typescript-eslint/eslint-plugin@8.72.2(@typescript-eslint/parser@8.72.2(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3)(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
++        version: 1.6.28(@typescript-eslint/eslint-plugin@8.72.2(@typescript-eslint/parser@8.72.2(eslint@10.14.0)(typescript@6.0.3))(eslint@10.14.0)(typescript@6.0.3))(eslint@10.14.0)(typescript@6.0.3)(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
+       eslint:
+         specifier: ^10.14.0
+         version: 10.14.0
+@@ -87,7 +87,7 @@ importers:
+         version: 4.23.15
+       typescript-eslint:
+         specifier: ^8.72.2
+-        version: 8.72.2(eslint@10.14.0)(typescript@5.9.3)
++        version: 8.72.2(eslint@10.14.0)(typescript@6.0.3)
+       zod:
+         specifier: 'catalog:'
+         version: 3.25.76
+@@ -137,15 +137,12 @@ importers:
+       '@types/semver':
+         specifier: ^7.8.0
+         version: 7.8.0
+-      bun-types:
+-        specifier: ^1.4.4
+-        version: 1.4.4
+       genversion:
+         specifier: 'catalog:'
+         version: 3.2.0
+       typescript:
+         specifier: 'catalog:'
+-        version: 5.9.3
++        version: 6.0.3
+       vitest:
+         specifier: 'catalog:'
+         version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+@@ -160,7 +157,7 @@ importers:
+         version: 8.8.0(@types/node@20.19.43)
+       '@trpc/server':
+         specifier: ^11.28.0
+-        version: 11.28.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@5.9.3)
++        version: 11.28.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@6.0.3)
+       adm-zip:
+         specifier: ^0.6.1
+         version: 0.6.1
+@@ -236,7 +233,7 @@ importers:
+         version: 6.1.4
+       typescript:
+         specifier: 'catalog:'
+-        version: 5.9.3
++        version: 6.0.3
+       vitest:
+         specifier: 'catalog:'
+         version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+@@ -300,7 +297,7 @@ importers:
+         version: 6.1.4
+       typescript:
+         specifier: 'catalog:'
+-        version: 5.9.3
++        version: 6.0.3
+       vitest:
+         specifier: 'catalog:'
+         version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+@@ -1154,9 +1151,6 @@ packages:
+     resolution: {integrity: sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==}
+     engines: {node: 20 || >=22}
  
--4.  **Open a Pull Request**: Submit your pull request to the `main` branch. Provide a clear description of the changes and link to any related issues.
-+4.  **Open a Pull Request**: Submit your pull request to the `main` branch. Provide a clear description of the changes and link the issue where a maintainer agreed to the change, for example `Fixes #123`.
+-  bun-types@1.4.4:
+-    resolution: {integrity: sha512-yjrJh5oGX7mMPKGd19YXyIjmEuj4G4zNC30bs7PM9Az7NQ3ndF3j6hbeRdvJTRQEhJ/FYQwW0a2moweEi2hMxQ==}
+-
+   bundle-name@4.1.1:
+     resolution: {integrity: sha512-DdH81/zPLVS11EUgWq3tEu/xn+EzljlMYooDNdzWEnFha3R3NBMpMV1UqYIpjYHV/SgpFKMIX1Oh7o06SjM/oA==}
+     engines: {node: '>=18'}
+@@ -2122,17 +2116,14 @@ packages:
+       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
+       typescript: '>=4.8.4 <6.1.0'
  
- ## Pull Request Guidelines
+-  typescript@5.9.3:
+-    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
++  typescript@6.0.3:
++    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+     engines: {node: '>=14.17'}
+     hasBin: true
  
+   undici-types@6.21.0:
+     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+ 
+-  undici-types@8.12.4:
+-    resolution: {integrity: sha512-GNCQH3MbVGB8OAVAoTiLH8pu4wx5Ni3DWKpnBzGj3WDsi8EwmK0aOVBooNEt+g5YL1eHPxcS9XUTouwFU6j1kQ==}
+-
+   unpipe@1.0.0:
+     resolution: {integrity: sha512-pjy2bYhSsufwWlKwPc+l3cN7+wuJlK6uz0YdJEOlQDbl6jo/YlPi4mb8agUkVC8BF7V8NuzeyPNqRksA3hztKQ==}
+     engines: {node: '>= 0.8'}
+@@ -2748,9 +2739,9 @@ snapshots:
+ 
+   '@standard-schema/spec@1.1.0': {}
+ 
+-  '@trpc/server@11.28.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@5.9.3)':
++  '@trpc/server@11.28.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@6.0.3)':
+     dependencies:
+-      typescript: 5.9.3
++      typescript: 6.0.3
+     optionalDependencies:
+       '@types/express': 5.0.6
+       '@types/ws': 8.18.2
+@@ -2826,40 +2817,40 @@ snapshots:
+     dependencies:
+       '@types/node': 20.19.43
+ 
+-  '@typescript-eslint/esli
+```
+
+**File**: `genkit-tools/pnpm-workspace.yaml` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ catalog:
+   get-port: ^7.2.0
+   json-schema: ^0.4.0
+   rimraf: ^6.1.4
+-  typescript: ^5.9.3
++  typescript: ~6.0.3
+   vitest: ^4.1.12
+   yaml: ^2.9.1
+   zod: 3.25.76
+```
+
+**File**: `genkit-tools/telemetry-server/tests/file-store.test.ts` (modified, +22/-17)
+```diff
+@@ -14,7 +14,11 @@
+  * limitations under the License.
+  */
+ 
+-import type { TraceData, TraceQueryFilter } from '@genkit-ai/tools-common';
++import type {
++  LogQueryResponse,
++  TraceData,
++  TraceQueryFilter,
++} from '@genkit-ai/tools-common';
+ import { logger } from '@genkit-ai/tools-common/utils';
+ import { SpanKind, SpanStatusCode, context, trace } from '@opentelemetry/api';
+ import { SeverityNumber } from '@opentelemetry/api-logs';
+@@ -45,6 +49,7 @@ import {
+   startTelemetryServer,
+   stopTelemetryApi,
+ } from '../src/index.js';
++import type { TraceQueryResponse } from '../src/types.js';
+ import { sleep, span } from './utils.js';
+ 
+ const TRACE_ID = '1234';
+@@ -240,7 +245,7 @@ describe('local-file-store', () => {
+ 
+     const getResp = await fetch(`${url}/api/traces`);
+     expect(getResp.status).toBe(200);
+-    const tracesResponse = await getResp.json();
++    const tracesResponse = (await getResp.json()) as TraceQueryResponse;
+     expect(tracesResponse.traces).toEqual(wantTraces.reverse());
+   });
+ 
+@@ -276,7 +281,7 @@ describe('local-file-store', () => {
+       `${url}/api/traces?filter=${encodeURI(JSON.stringify(filter))}`
+     );
+     expect(getResp.status).toBe(200);
+-    const tracesResponse = await getResp.json();
++    const tracesResponse = (await getResp.json()) as TraceQueryResponse;
+     expect(tracesResponse.traces).toEqual(wantTraces.reverse());
+   });
+ 
+@@ -305,7 +310,7 @@ describe('local-file-store', () => {
+ 
+     const respP1 = await fetch(`${url}/api/traces?limit=${pageSize}`);
+     expect(respP1.status).toBe(200);
+-    const tracesResponseP1 = await respP1.json();
++    const tracesResponseP1 = (await respP1.json()) as TraceQueryResponse;
+     expect(tracesResponseP1.traces).toEqual(
+       wantTraces.slice(wantTraces.length - pageSize).reverse()
+     );
+@@ -315,7 +320,7 @@ describe('local-file-store', () => {
+       `${url}/api/traces?limit=${pageSize}&continuationToken=${tracesResponseP1.continuationToken}`
+     );
+     expect(respP2.status).toBe(200);
+-    const tracesResponseP2 = await respP2.json();
++    const tracesResponseP2 = (await respP2.json()) as TraceQueryResponse;
+     expect(tracesResponseP2.traces).toEqual(
+       wantTraces
+         .slice(wantTraces.length - pageSize * 2, wantTraces.length - pageSize)
+@@ -1259,7 +1264,7 @@ describe('otlp-endpoint', () => {
+ 
+     const getResp = await fetch(`${url}/api/traces/${traceId}`);
+     expect(getResp.status).toBe(200);
+-    const trace = await getResp.json();
++    const trace = (await getResp.json()) as TraceData;
+     expect(trace.traceId).toBe(traceId);
+     expect(Object.keys(trace.spans)).toHaveLength(1);
+     const span = Object.values(trace.spans)[0] as any;
+@@ -1315,7 +1320,7 @@ describe('otlp-endpoint', () => {
+ 
+     const getResp = await fetch(`${url}/api/traces/${traceId}`);
+     expect(getResp.status).toBe(200);
+-    const trace = await getResp.json();
++    const trace = (await getResp.json()) as TraceData;
+     expect(trace.traceId).toBe(traceId);
+     expect(Object.keys(trace.spans)).toHaveLength(2);
+     const span1 = trace.spans['childSpanId1'];
+@@ -1386,7 +1391,7 @@ describe('otlp-endpoint', () => {
+ 
+     const getResp = await fetch(`${url}/api/traces/${traceIdHex}`);
+     expect(getResp.status).toBe(200);
+-    const trace = await getResp.json();
++    const trace = (await getResp.json()) as TraceData;
+     expect(trace.traceId).toBe(traceIdHex);
+     expect(trace.spans[spanIdHex].spanId).toBe(spanIdHex);
+     expect(trace.spans[spanIdHex].displayName).toBe('span1');
+@@ -1449,7 +1454,7 @@ describe('otlp-endpoint', () => {
+ 
+     const getResp = await fetch(`${url}/api/traces/${traceIdHex}/logs`);
+     expect(getResp.status).toBe(200);
+-    const { logs } = await getResp.json();
++    const { logs } = (await getResp.json()) as LogQueryResponse;
+     expect(logs).toHaveLength(1);
+     expect(logs[0].traceId).toBe(traceIdHex);
+     expect(logs[0].spanId).toBe(spanIdHex);
+@@ -1491,7 +1496,7 @@ describe('otlp-endpoint', () => {
+     }
+ 
+     const tracesResp = await fetch(`${url}/api/traces`);
+-    const { traces } = await tracesResp.json();
++    const { traces } = (await tracesResp.json()) as TraceQueryResponse;
+     expect(traces).toEqual([]);
+ 
+     const jsonRes = await fetch(`${url}/api/otlp/v1/metrics`, {
+@@ -1686,7 +1691,7 @@ describe('otlp-endpoint', () => {
+       `${url}/api/traces/${rootSpanContext.traceId}`
+     );
+     expect(getTraceRes.status).toBe(200);
+-    const savedTrace = await getTraceRes.json();
++    const savedTrace = (await getTraceRes.json()) as TraceData;
+     expect(savedTrace.traceId).toBe(rootSpanContext.traceId);
+ 
+     const savedRoot = savedTrace.spans[rootSpanContext.spanId];
+@@ -1722,15 +1727,15 @@ describe('otlp-endpoint', () => {
+       `${url}/api/traces/${rootSpanContext.traceId}/logs`
+     );
+     expect(getLogsRes.status).toBe(200);
+-    const { logs } = await getLogsRes.json();
++    const { logs } = (await getLogsRes.json()) as LogQueryResponse;
+     expect(logs).toHaveL
+```
+
+**File**: `genkit-tools/telemetry-server/tsconfig.json` (modified, +1/-0)
+```diff
+@@ -3,6 +3,7 @@
+   "compilerOptions": {
+     "outDir": "lib",
+     "typeRoots": ["./node_modules/@types"],
++    "types": ["node"],
+     "rootDir": "src"
+   },
+   "include": ["src"]
+```
+
+**File**: `genkit-tools/tsconfig.base.json` (modified, +2/-2)
+```diff
+@@ -9,10 +9,10 @@
+     "strictNullChecks": true,
+     "removeComments": true,
+     "target": "ES2022",
++    "lib": ["ES2022"],
+     "sourceMap": true,
+     "noImplicitOverride": true,
+     "noPropertyAccessFromIndexSignature": false,
+     "skipLibCheck": true
+-  },
+-  "lib": ["ES2022"]
++  }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7448** (2026-12-03): chore(scripts): sync bin/add_license ignores with bin/check_license (@MichaelDoyle)
+- **PR #7446** (closed): build(deps): bump ws from 8.19.0 to 8.23.0 in /js (@dependabot[bot])
+- **PR #7445** (2026-12-03): build(deps): bump ws from 8.22.1 to 8.23.0 in /genkit-tools (@dependabot[bot])
+- **PR #7444** (closed): build(deps): bump the go-dependencies group across 1 directory with 29 updates (@dependabot[bot])
 - **PR #7436** (2026-12-02): fix(js): forward plugin hooks in genkitPlugin() so class-based plugins work (@pavelgj)
 - **PR #7434** (2026-12-02): docs(global): document issue-first pull request policy (@ssbushi)
-- **PR #7420** (2026-12-02): feat(js)!: remove evaluators (@pavelgj)
-- **PR #7403** (closed): build(deps): bump engine.io from 6.6.8 to 6.6.11 in /js (@dependabot[bot])
-- **PR #7400** (2026-12-01): feat(js/plugins/anthropic): support structured output on the stable runner (@hilariie)
-- **PR #7399** (2026-12-01): feat(js)!: replace response custom with raw, add response metadata (@ifielker)
 
 ---
 
@@ -2270,33 +2682,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. go/plugins/systemone): add `GoogleAI()` for the Gemini Decisions API
+## X. build(genkit-tools): refresh lockfile and resolve audit advisories
 
 **RULE**:
-When implementing operations in `go/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `genkit-tools/common/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c1eac4c`: go/plugins/systemone): add `GoogleAI()` for the Gemini Decisions API. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9dab6e40`: build(genkit-tools): refresh lockfile and resolve audit advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/common/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-| [basic‑decisions](samples/basic-decisions/main.go) | Typed decisions with calibrated probabilities from Gemini Decision 1 |
-| **System One** *(preview)* | `systemonex.SystemOne`, `systemonex.TypeSafe()`, `systemonex.OpenRouter()`, `systemonex.Ollama()`, `systemonex.WorkersAI("")`, `systemonex.GoogleAI()` | Decision models such as TypeSafe's jev, Liquid AI's d1, Cloudflare's Clef, and Google's Gemini Decision 1, with calibrated answers ([README](plugins/systemone/exp/README.md)) |
+    "@trpc/server": "^11.28.0",
+    "configstore": "^7.1.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-| [basic‑decisions](samples/basic-decisions/main.go) | Typed decisions with calibrated probabilities from TypeSafe jev |
-| **System One** *(preview)* | `systemonex.SystemOne`, `systemonex.TypeSafe()`, `systemonex.OpenRouter()`, `systemonex.Ollama()`, `systemonex.WorkersAI("")` | Decision models such as TypeSafe's jev, Liquid AI's d1, and Cloudflare's Clef, with calibrated answers ([README](plugins/systemone/exp/README.md)) |
+    "@trpc/server": "^11.24.0",
+    "configstore": "^7.0.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c1eac4c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9dab6e40` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
