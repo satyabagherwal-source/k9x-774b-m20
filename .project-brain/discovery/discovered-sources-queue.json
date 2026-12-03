@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T11:59:49.159Z",
+  "updated_at": "2026-12-03T12:19:37.628Z",
   "stats": {
-    "total_discovered": 13675,
-    "approved_pending_harvest": 12982,
+    "total_discovered": 13701,
+    "approved_pending_harvest": 13008,
     "harvested_count": 0,
     "rejected_count": 693,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13015,
+      "COMMUNITY_AND_EXPERT": 13041,
       "OFFICIAL_DOCUMENTATION": 371,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -296029,6 +296029,578 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
         "fileName": "electron-electron-learnings.md"
+      }
+    },
+    "SRC-FBEC003FF4E8": {
+      "id": "SRC-FBEC003FF4E8",
+      "url": "https://renovatebot.com/diffs/npm/rolldown-plugin-dts/0.30.2/0.30.3",
+      "title": "https://renovatebot.com/diffs/npm/rolldown-plugin-dts/0.30.2/0.30.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:33.889Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-21DFC8E716B1": {
+      "id": "SRC-21DFC8E716B1",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/rolldown-plugin-dts/0.30.3?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/rolldown-plugin-dts/0.30.3?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:33.993Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-8A4CF50A5783": {
+      "id": "SRC-8A4CF50A5783",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/rolldown-plugin-dts/0.30.2/0.30.3?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/rolldown-plugin-dts/0.30.2/0.30.3?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:34.097Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-2DF47674F5DB": {
+      "id": "SRC-2DF47674F5DB",
+      "url": "https://redirect.github.com/sxzz/rolldown-plugin-dts/releases/tag/v0.30.3",
+      "title": "https://redirect.github.com/sxzz/rolldown-plugin-dts/releases/tag/v0.30.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:34.222Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-B0F14919E0D4": {
+      "id": "SRC-B0F14919E0D4",
+      "url": "https://redirect.github.com/sxzz/rolldown-plugin-dts/compare/v0.30.2...v0.30.3",
+      "title": "https://redirect.github.com/sxzz/rolldown-plugin-dts/compare/v0.30.2...v0.30.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:34.317Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-4EAD0A2669E4": {
+      "id": "SRC-4EAD0A2669E4",
+      "url": "https://redirect.github.com/sxzz/rolldown-plugin-dts/issues/371",
+      "title": "https://redirect.github.com/sxzz/rolldown-plugin-dts/issues/371",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:34.457Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-C3DFA6D49DB2": {
+      "id": "SRC-C3DFA6D49DB2",
+      "url": "https://redirect.github.com/sxzz/rolldown-plugin-dts/commit/2aeadc1",
+      "title": "https://redirect.github.com/sxzz/rolldown-plugin-dts/commit/2aeadc1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:34.554Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-0219EFB4EC15": {
+      "id": "SRC-0219EFB4EC15",
+      "url": "https://redirect.github.com/sxzz/rolldown-plugin-dts/issues/372",
+      "title": "https://redirect.github.com/sxzz/rolldown-plugin-dts/issues/372",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:34.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-B8647A48FE82": {
+      "id": "SRC-B8647A48FE82",
+      "url": "https://redirect.github.com/sxzz/rolldown-plugin-dts/commit/e",
+      "title": "https://redirect.github.com/sxzz/rolldown-plugin-dts/commit/e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:34.746Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-1B7E115E6CD6": {
+      "id": "SRC-1B7E115E6CD6",
+      "url": "https://renovatebot.com/diffs/npm/vite/8.4.0/8.4.1",
+      "title": "https://renovatebot.com/diffs/npm/vite/8.4.0/8.4.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:34.941Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-6919638D4021": {
+      "id": "SRC-6919638D4021",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/vite/8.4.1?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/vite/8.4.1?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:35.037Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-07016FDC8EAF": {
+      "id": "SRC-07016FDC8EAF",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/vite/8.4.0/8.4.1?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/vite/8.4.0/8.4.1?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:35.135Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-A86506217AFB": {
+      "id": "SRC-A86506217AFB",
+      "url": "https://redirect.github.com/vitejs/vite/compare/v8.4.0...v8.4.1",
+      "title": "https://redirect.github.com/vitejs/vite/compare/v8.4.0...v8.4.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:35.292Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-2844D2C141BB": {
+      "id": "SRC-2844D2C141BB",
+      "url": "https://redirect.github.com/vitejs/vite/issues/24230",
+      "title": "https://redirect.github.com/vitejs/vite/issues/24230",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:35.385Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-678FE7636669": {
+      "id": "SRC-678FE7636669",
+      "url": "https://redirect.github.com/vitejs/vite/commit/b7462b45d30e0059334324febcc4ff01d7ccd190",
+      "title": "https://redirect.github.com/vitejs/vite/commit/b7462b45d30e0059334324febcc4ff01d7ccd190",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:35.484Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-507E1F90FEA9": {
+      "id": "SRC-507E1F90FEA9",
+      "url": "https://redirect.github.com/vitejs/vite/issues/24285",
+      "title": "https://redirect.github.com/vitejs/vite/issues/24285",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:35.583Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-27D7AC0789A7": {
+      "id": "SRC-27D7AC0789A7",
+      "url": "https://redirect.github.com/vitejs/vite/commit/e0954f2a6aa2c93562e53f84df5b9838d23ceb3d",
+      "title": "https://redirect.github.com/vitejs/vite/commit/e0954f2a6aa2c93562e53f84df5b9838d23ceb3d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:35.675Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-06E2B2D2D06C": {
+      "id": "SRC-06E2B2D2D06C",
+      "url": "https://redirect.github.com/polka/compression",
+      "title": "https://redirect.github.com/polka/compression",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:35.769Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-05097ADFFE94": {
+      "id": "SRC-05097ADFFE94",
+      "url": "https://redirect.github.com/vitejs/vite/issues/24267",
+      "title": "https://redirect.github.com/vitejs/vite/issues/24267",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:35.862Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-DE7FDFF866E4": {
+      "id": "SRC-DE7FDFF866E4",
+      "url": "https://github.com/dubzzz/fast-check/blob/jest/v1.8.2/packages/jest/README.md",
+      "title": "https://github.com/dubzzz/fast-check/blob/jest/v1.8.2/packages/jest/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:36.055Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-C0DDD38DD3CA": {
+      "id": "SRC-C0DDD38DD3CA",
+      "url": "https://jestjs.io/docs/ecmascript-modules",
+      "title": "https://jestjs.io/docs/ecmascript-modules",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:36.149Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-45FA96F4492A": {
+      "id": "SRC-45FA96F4492A",
+      "url": "https://github.com/dubzzz/fast-check/blob/main/packages/test-jest-bundle-esm/package.json",
+      "title": "https://github.com/dubzzz/fast-check/blob/main/packages/test-jest-bundle-esm/package.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:36.243Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-AEDC6D12DC98": {
+      "id": "SRC-AEDC6D12DC98",
+      "url": "https://github.com/dubzzz/fast-check/pull/4004",
+      "title": "https://github.com/dubzzz/fast-check/pull/4004",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:36.336Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-31C640E14656": {
+      "id": "SRC-31C640E14656",
+      "url": "https://github.com/benjamn/ast-types/issues/944",
+      "title": "https://github.com/benjamn/ast-types/issues/944",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:36.444Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-4926C31991C1": {
+      "id": "SRC-4926C31991C1",
+      "url": "https://github.com/dubz",
+      "title": "https://github.com/dubz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:36.533Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
+        "fileName": "dubzzz-fast-check-learnings.md"
+      }
+    },
+    "SRC-4B064603E937": {
+      "id": "SRC-4B064603E937",
+      "url": "https://github.com/iliyami/MacSai/releases/latest/download/appcast.xml",
+      "title": "https://github.com/iliyami/MacSai/releases/latest/download/appcast.xml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T12:19:37.628Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iliyami-macsai-learnings.md",
+        "fileName": "iliyami-macsai-learnings.md"
       }
     }
   }

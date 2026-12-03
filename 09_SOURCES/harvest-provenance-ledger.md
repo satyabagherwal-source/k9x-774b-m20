@@ -15682,3 +15682,6 @@ Every entry in this ledger must capture:
 | `learn-github-avajs-ava` | `https://github.com/avajs/ava` | `9ea5e5e1` | Multi-dimensional audit evidence | 2026-12-03T11:59:35.871Z |
 | `learn-github-electron-electron` | `https://github.com/electron/electron` | `bca345b7` | Multi-dimensional audit evidence | 2026-12-03T11:59:39.291Z |
 | `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `d64421a1` | Multi-dimensional audit evidence | 2026-12-03T12:09:26.351Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `eb788fcf` | Multi-dimensional audit evidence | 2026-12-03T12:19:25.181Z |
+| `learn-github-dubzzz-fast-check` | `https://github.com/dubzzz/fast-check` | `034b1ca5` | Multi-dimensional audit evidence | 2026-12-03T12:19:27.060Z |
+| `learn-github-iliyami-macsai` | `https://github.com/iliyami/MacSai` | `afc252e8` | Multi-dimensional audit evidence | 2026-12-03T12:19:28.170Z |

@@ -1303,10 +1303,10 @@
     "repository": "iliyami/MacSai",
     "platform": "github",
     "sourceUrl": "https://github.com/iliyami/MacSai",
-    "sourceVersion": "8aa34cc8",
+    "sourceVersion": "afc252e8",
     "license": "BSD-3-Clause",
-    "contentHash": "6591ad9cb7f29b26462a658339785ca23b1b3efcec79705382ccf06795c9a5b8",
-    "lastHarvestedAt": "2026-11-26T12:11:33.318Z",
+    "contentHash": "ef0b5226be9f8f5f16f9f2e71b4851b355d3b54e52a1c6bf48315b2c50cd51b3",
+    "lastHarvestedAt": "2026-12-03T12:19:28.170Z",
     "learningId": "learn-github-iliyami-macsai"
   },
   "duty1g-x64dbg-mcp-server": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "4fef7d96",
+    "sourceVersion": "eb788fcf",
     "license": "NOASSERTION",
-    "contentHash": "145172dbed705edd07c49bced5d8a37f367144943826c9913f56eeb2e728a2ce",
-    "lastHarvestedAt": "2026-12-02T09:28:31.952Z",
+    "contentHash": "cb3f5bff22745cab738f53fdd49beed0432dd8b66c55e3c0b8d30a91a1f3f06a",
+    "lastHarvestedAt": "2026-12-03T12:19:25.181Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {
@@ -10263,10 +10263,10 @@
     "repository": "dubzzz/fast-check",
     "platform": "github",
     "sourceUrl": "https://github.com/dubzzz/fast-check",
-    "sourceVersion": "2240fb54",
+    "sourceVersion": "034b1ca5",
     "license": "MIT",
-    "contentHash": "c2727bdd2d91afb6736151b6694790b49c8eea503c9ffb9e2536d974a7c9b89c",
-    "lastHarvestedAt": "2026-11-28T14:29:24.835Z",
+    "contentHash": "cdfbf90ad6eeac43dad8c9cbda33e340b4a971fe83daaebe531e521252b988d5",
+    "lastHarvestedAt": "2026-12-03T12:19:27.060Z",
     "learningId": "learn-github-dubzzz-fast-check"
   },
   "react-react-native": {

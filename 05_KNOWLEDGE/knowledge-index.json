@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T12:09:39.517Z",
+  "last_updated": "2026-12-03T12:19:38.503Z",
   "total_verified_learnings": 9199,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29682,
+  "total_items": 29690,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112785,10 +112785,10 @@
       "relative_path": "08_VERIFICATION/iliyami-macsai-verification-protocol-empirical-defect-shield-for-iliyami-macsai.md",
       "title": "Verification Protocol: Empirical Defect Shield for iliyami/MacSai",
       "repository": "iliyami/MacSai",
-      "source_version": "8aa34cc8",
-      "content_hash": "1d0cadd309796493eeec706825195bec30017f28d093b099655d55fb58f2f4ca",
+      "source_version": "afc252e8",
+      "content_hash": "ab3c3a56adb0e1bda06e2016a167af2f385d282668e271676eb03da6788e4464",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:11:34.195Z"
+      "persisted_at": "2026-12-03T12:19:28.902Z"
     },
     "candidate_directive-merge-pull-request-23479-from-asheesh7298-bug-asheesh7298-23478": {
       "item_id": "candidate_directive-merge-pull-request-23479-from-asheesh7298-bug-asheesh7298-23478",
@@ -112870,9 +112870,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iliyami-macsai-learnings",
       "repository": "iliyami-macsai-learnings",
       "source_version": "HEAD",
-      "content_hash": "15edc40a8d725a6dbede7a8ee2e2005a33007c4defba9c963492e51b865175b7",
+      "content_hash": "518164a43be63ec8f6cda908cefe6702935b6807da7393d8f3eb1dcfe84fc250",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:11:41.311Z"
+      "persisted_at": "2026-12-03T12:19:38.503Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshery-meshery-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meshery-meshery-learnings-core-invariants",
@@ -238747,8 +238747,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "4fef7d96",
-      "content_hash": "145172dbed705edd07c49bced5d8a37f367144943826c9913f56eeb2e728a2ce",
+      "source_version": "eb788fcf",
+      "content_hash": "cb3f5bff22745cab738f53fdd49beed0432dd8b66c55e3c0b8d30a91a1f3f06a",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -238816,6 +238816,11 @@
           "number": 11746,
           "title": "AOT and bun check: fix module loading, test runs and errors that depend on threa",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11989,
+          "title": "fix races in worker, terminal, retry, WebSocket and database tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238823,7 +238828,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T09:28:31.636Z",
+      "verified_at": "2026-12-03T12:19:24.886Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238851,10 +238856,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "4fef7d96",
-      "content_hash": "5874cadc32c74c5ee6cd34457d30229a8a1b3b61b840ec315c932bf78d8940db",
+      "source_version": "eb788fcf",
+      "content_hash": "7eb110c7f9b78fb535fcb366d9cf8402ab0c362947386f239a7a5941c6d711f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:28:32.683Z"
+      "persisted_at": "2026-12-03T12:19:25.962Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -238915,9 +238920,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdc4d44b8ca25058a142b01bf133b34dad192349fc9342d4dc775f3b1cba6782",
+      "content_hash": "f237f044f63291d6b3a18b4ef1dfdd16bd6b7297b2dd7836c7da4108047a6fd6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:28:49.575Z"
+      "persisted_at": "2026-12-03T12:19:33.245Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -265368,10 +265373,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "4fef7d96",
-      "content_hash": "027db0916301c542ce82132f8be3b1b105ff2b653183b4470a976fdf4172f7af",
+      "source_version": "eb788fcf",
+      "content_hash": "383f7587d70c9f6f305e9c48b86de66d56189ebc88d3daa0053b0816e3d8462e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:28:32.867Z"
+      "persisted_at": "2026-12-03T12:19:26.178Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -265393,9 +265398,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2c3c068614532a2200c1091630635e72716e304588ccfef4128d26046515375",
+      "content_hash": "b853d4c7f54f23a8911e1ad499dfc80d61310df7043b37653adffb422db68861",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:28:49.765Z"
+      "persisted_at": "2026-12-03T12:19:33.448Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -281118,8 +281123,8 @@
       "slug": "dubzzz-fast-check",
       "platform": "github",
       "source_url": "https://github.com/dubzzz/fast-check",
-      "source_version": "2240fb54",
-      "content_hash": "c2727bdd2d91afb6736151b6694790b49c8eea503c9ffb9e2536d974a7c9b89c",
+      "source_version": "034b1ca5",
+      "content_hash": "cdfbf90ad6eeac43dad8c9cbda33e340b4a971fe83daaebe531e521252b988d5",
       "dossier_path": "07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
       "promoted_rules": [
@@ -281152,6 +281157,11 @@
           "number": 11107,
           "title": "📝(vitest) Update compatibility requirements and README links",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11990,
+          "title": "📝(jest) Quick README rework",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281159,7 +281169,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T14:29:24.584Z",
+      "verified_at": "2026-12-03T12:19:26.726Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281380,9 +281390,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dubzzz-fast-check-learnings",
       "repository": "dubzzz-fast-check-learnings",
       "source_version": "HEAD",
-      "content_hash": "81d88e7df67428f490a3f51ad7f1a6f1498b1cb8df1065b01ae43bac50ebe6de",
+      "content_hash": "4eeaa5f55c48f439c6ac2df626c99883dfac9021f883b11644b2c7b1be7e35d4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T14:29:43.118Z"
+      "persisted_at": "2026-12-03T12:19:37.305Z"
     },
     "domain_intelligence-technical-construction-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-trinodb-trino-learnings-core-invariants",
@@ -321239,8 +321249,8 @@
       "slug": "iliyami-macsai",
       "platform": "github",
       "source_url": "https://github.com/iliyami/MacSai",
-      "source_version": "8aa34cc8",
-      "content_hash": "6591ad9cb7f29b26462a658339785ca23b1b3efcec79705382ccf06795c9a5b8",
+      "source_version": "afc252e8",
+      "content_hash": "ef0b5226be9f8f5f16f9f2e71b4851b355d3b54e52a1c6bf48315b2c50cd51b3",
       "dossier_path": "07_PROJECT_LEARNING/iliyami-macsai-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iliyami-macsai-learnings.md",
       "promoted_rules": [
@@ -321253,6 +321263,11 @@
           "number": 10671,
           "title": "#262: show download and upload speed in the menu bar",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11991,
+          "title": "Keep the update feed answering between a release and its curated appcast",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -321260,7 +321275,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T12:11:32.972Z",
+      "verified_at": "2026-12-03T12:19:27.883Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321302,10 +321317,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-iliyami-macsai-technical-construction-intelligence-iliyami-macsai-core-invariant.md",
       "title": "Technical Construction Intelligence: iliyami/MacSai Core Invariants",
       "repository": "iliyami/MacSai",
-      "source_version": "8aa34cc8",
-      "content_hash": "9da68cfad5e38c8213b96d3921bce983a77e82e38ed326368cdff85221fa5d63",
+      "source_version": "afc252e8",
+      "content_hash": "b42cff814edda107c66b1dee6e301a2f68d5ca67ad85a50550a0e7837adc7af3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T12:11:33.906Z"
+      "persisted_at": "2026-12-03T12:19:28.677Z"
     },
     "rule-9708": {
       "learning_id": "rule-9708",
@@ -321341,9 +321356,9 @@
       "title": "Technical Construction Intelligence: iliyami-macsai-learnings Core Invariants",
       "repository": "iliyami-macsai-learnings",
       "source_version": "HEAD",
-      "content_hash": "d98a96d16bb198b0591f0626b5f57da1c8d12d5b3ea4fdad561e95c8425dea90",
+      "content_hash": "2409892f49b4f0cbb58801f30bfee62d19ca2f89069575e2d8888c8d8b7acd6b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T12:11:41.026Z"
+      "persisted_at": "2026-12-03T12:19:38.278Z"
     },
     "rule-9709": {
       "learning_id": "rule-9709",
@@ -359824,10 +359839,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oven-sh-bun-quality-verification-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Quality & Verification Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "4fef7d96",
-      "content_hash": "f1b2c5d35ae186866ab2b370a301e7000af0ee3c1487a56aa4c7787300fe32a6",
+      "source_version": "eb788fcf",
+      "content_hash": "1ec185a9717232d4518a795917193a53a242b4cc265db279017d3e0bce57ae49",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:28:32.463Z"
+      "persisted_at": "2026-12-03T12:19:25.721Z"
     },
     "rule-10642": {
       "learning_id": "rule-10642",
@@ -359889,9 +359904,9 @@
       "title": "Quality & Verification Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7cc7f83b3cf9d8f41788f8660e15407cbd90616e2b365d045d36b074c2eea37",
+      "content_hash": "894e56eaf16067ed50b0cc2baddfa98c573ae9c82dff975690b8b7eab0ea54a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:28:49.362Z"
+      "persisted_at": "2026-12-03T12:19:33.017Z"
     },
     "rule-10644": {
       "learning_id": "rule-10644",
@@ -410606,6 +410621,108 @@
       "content_hash": "726a2a0a4b497f31c05a9f7e531a49db80f14f68d196e6b357455b727c220d13",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T12:09:36.713Z"
+    },
+    "rule-11989": {
+      "learning_id": "rule-11989",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11989,
+      "title": "fix races in worker, terminal, retry, WebSocket and database tests",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "eb788fcf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T12:19:24.886Z"
+    },
+    "candidate_directive-fix-races-in-worker-terminal-retry-websocket-and-database-tests": {
+      "item_id": "candidate_directive-fix-races-in-worker-terminal-retry-websocket-and-database-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UWM1-fix-races-in-worker-terminal-retry-websocket-and-database-tests.md",
+      "title": "fix races in worker, terminal, retry, WebSocket and database tests",
+      "repository": "oven-sh/bun",
+      "source_version": "eb788fcf",
+      "content_hash": "79f9c7c86e8149ab1eb2bbc70a964749ddb9aa5c8ebcb195b6ac6b0a59533c72",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T12:19:25.469Z"
+    },
+    "rule-11990": {
+      "learning_id": "rule-11990",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11990,
+      "title": "📝(jest) Quick README rework",
+      "source_url": "https://github.com/dubzzz/fast-check",
+      "source_version": "034b1ca5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T12:19:26.726Z"
+    },
+    "candidate_directive-jest-quick-readme-rework": {
+      "item_id": "candidate_directive-jest-quick-readme-rework",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V5DT-jest-quick-readme-rework.md",
+      "title": "📝(jest) Quick README rework",
+      "repository": "dubzzz-fast-check-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ab2d83101f0127df9b20f400ef028284fc40663694b18d01c4a6d420c5161b65",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T12:19:36.836Z"
+    },
+    "rule-11991": {
+      "learning_id": "rule-11991",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11991,
+      "title": "Keep the update feed answering between a release and its curated appcast",
+      "source_url": "https://github.com/iliyami/MacSai",
+      "source_version": "afc252e8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T12:19:27.883Z"
+    },
+    "candidate_directive-keep-the-update-feed-answering-between-a-release-and-its-curated-appcast": {
+      "item_id": "candidate_directive-keep-the-update-feed-answering-between-a-release-and-its-curated-appcast",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V6AY-keep-the-update-feed-answering-between-a-release-and-its-curated-appcast.md",
+      "title": "Keep the update feed answering between a release and its curated appcast",
+      "repository": "iliyami-macsai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c10d72bd9aee55415ff2d7c789fd8c543f64997e92f7a84cefba3fc1fd700a7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T12:19:38.029Z"
+    },
+    "candidate_directive-test-fix-races-in-worker-terminal-retry-websocket-and-database-tests": {
+      "item_id": "candidate_directive-test-fix-races-in-worker-terminal-retry-websocket-and-database-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V294-test-fix-races-in-worker-terminal-retry-websocket-and-database-tests.md",
+      "title": "test: fix races in worker, terminal, retry, WebSocket and database tests",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce2357b684662315b8eaa0d582bc8f188b86776cabd7d0f690e57026d1fb69cd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T12:19:32.780Z"
+    },
+    "domain_intelligence-product-intelligence-dubzzz-fast-check-learnings-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-dubzzz-fast-check-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-dubzzz-fast-check-learnings-product-intelligence-dubzzz-fast-check-learnings-cor.md",
+      "title": "Product Intelligence: dubzzz-fast-check-learnings Core Invariants",
+      "repository": "dubzzz-fast-check-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b6a31974d5cbd3723f6d9bc90fab2d802e03e092e17443284a2dc20e60fafa94",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T12:19:37.064Z"
     }
   },
   "ai-builder-brain": {

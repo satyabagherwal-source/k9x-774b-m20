@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T12:09:39.274Z",
-  "total_records": 3227,
+  "last_updated": "2026-12-03T12:19:38.278Z",
+  "total_records": 3229,
   "domains": {
     "A": {
       "total": 31,
@@ -41,7 +41,7 @@
       ]
     },
     "B": {
-      "total": 32,
+      "total": 34,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -74,7 +74,9 @@
         "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants",
         "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants",
         "domain_intelligence-product-intelligence-0xcub3-wblock-core-invariants",
-        "domain_intelligence-product-intelligence-0xcub3-wblock-learnings-core-invariants"
+        "domain_intelligence-product-intelligence-0xcub3-wblock-learnings-core-invariants",
+        "domain_intelligence-product-intelligence-dubzzz-fast-check-core-invariants",
+        "domain_intelligence-product-intelligence-dubzzz-fast-check-learnings-core-invariants"
       ]
     },
     "C": {
@@ -38321,8 +38323,8 @@
       "title": "Technical Construction Intelligence: iliyami/MacSai Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-iliyami-macsai-technical-construction-intelligence-iliyami-macsai-core-invariant.md",
       "repository": "iliyami/MacSai",
-      "content_hash": "9da68cfad5e38c8213b96d3921bce983a77e82e38ed326368cdff85221fa5d63",
-      "created_at": "2026-11-26T12:11:33.906Z"
+      "content_hash": "b42cff814edda107c66b1dee6e301a2f68d5ca67ad85a50550a0e7837adc7af3",
+      "created_at": "2026-12-03T12:19:28.677Z"
     },
     "domain_intelligence-technical-construction-intelligence-iliyami-macsai-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-iliyami-macsai-learnings-core-invariants",
@@ -38330,8 +38332,8 @@
       "title": "Technical Construction Intelligence: iliyami-macsai-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-iliyami-macsai-learnings-technical-construction-intelligence-iliyami-macsai-lear.md",
       "repository": "iliyami-macsai-learnings",
-      "content_hash": "d98a96d16bb198b0591f0626b5f57da1c8d12d5b3ea4fdad561e95c8425dea90",
-      "created_at": "2026-11-26T12:11:41.026Z"
+      "content_hash": "2409892f49b4f0cbb58801f30bfee62d19ca2f89069575e2d8888c8d8b7acd6b",
+      "created_at": "2026-12-03T12:19:38.278Z"
     },
     "domain_intelligence-technical-construction-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-materializeinc-materialize-core-invariants",
@@ -46601,8 +46603,8 @@
       "title": "Quality & Verification Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oven-sh-bun-quality-verification-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "f1b2c5d35ae186866ab2b370a301e7000af0ee3c1487a56aa4c7787300fe32a6",
-      "created_at": "2026-12-02T09:28:32.463Z"
+      "content_hash": "1ec185a9717232d4518a795917193a53a242b4cc265db279017d3e0bce57ae49",
+      "created_at": "2026-12-03T12:19:25.721Z"
     },
     "domain_intelligence-quality-verification-intelligence-oven-sh-bun-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oven-sh-bun-learnings-core-invariants",
@@ -46610,8 +46612,8 @@
       "title": "Quality & Verification Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oven-sh-bun-learnings-quality-verification-intelligence-oven-sh-bun-learnings-co.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "e7cc7f83b3cf9d8f41788f8660e15407cbd90616e2b365d045d36b074c2eea37",
-      "created_at": "2026-12-02T09:28:49.362Z"
+      "content_hash": "894e56eaf16067ed50b0cc2baddfa98c573ae9c82dff975690b8b7eab0ea54a5",
+      "created_at": "2026-12-03T12:19:33.017Z"
     },
     "DOM-D-439581EA": {
       "record_id": "DOM-D-439581EA",
@@ -55519,6 +55521,24 @@
       "repository": "goodnight000-api-anything-learnings",
       "content_hash": "45fe66a066a979fd109ede3322ff2ab247f07db2340c78ed12b7649cceaf20ef",
       "created_at": "2026-12-03T11:12:28.325Z"
+    },
+    "domain_intelligence-product-intelligence-dubzzz-fast-check-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-dubzzz-fast-check-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: dubzzz/fast-check Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-dubzzz-fast-check-product-intelligence-dubzzz-fast-check-core-invariants.md",
+      "repository": "dubzzz/fast-check",
+      "content_hash": "d757d330d06ebf4f7eede04b9b49b7afccdab235d55946fa754d50d8c411de13",
+      "created_at": "2026-12-03T12:19:27.594Z"
+    },
+    "domain_intelligence-product-intelligence-dubzzz-fast-check-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-dubzzz-fast-check-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: dubzzz-fast-check-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-dubzzz-fast-check-learnings-product-intelligence-dubzzz-fast-check-learnings-cor.md",
+      "repository": "dubzzz-fast-check-learnings",
+      "content_hash": "b6a31974d5cbd3723f6d9bc90fab2d802e03e092e17443284a2dc20e60fafa94",
+      "created_at": "2026-12-03T12:19:37.064Z"
     }
   }
 }

@@ -4,17 +4,17 @@
 {
   "source_repository": "oven-sh/bun",
   "source_url": "https://github.com/oven-sh/bun",
-  "source_version": "4fef7d96",
+  "source_version": "eb788fcf",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T09:28:32.240Z",
+  "timestamp": "2026-12-03T12:19:25.468Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oven-sh-bun",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `4fef7d96`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T09:28:32.240Z`  
+> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `eb788fcf`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T12:19:25.468Z`  
 > **Learning ID**: `learn-github-oven-sh-bun`
 
 
@@ -30,7 +30,7 @@ During deep inspection of oven-sh/bun, modular boundaries, performance character
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T09:28:30.579Z  
+> **Harvest Timestamp**: 2026-12-03T12:19:23.637Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of oven-sh/bun, modular boundaries, performance character
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97163 stars
+- **Stars / Engagement**: 97194 stars
 
 ---
 
@@ -618,15 +618,11 @@ await run();
 #if defined(LIBUS_USE_EPOLL) || defined(LIBUS_USE_KQUEUE)
 
 void Bun__internal_dispatch_ready_poll(void* loop, void* poll);
-// void Bun__internal_dispatch_ready_poll(void* loop, void* poll) {}
 
-#ifndef WIN32
-/* Cannot include this one on Windows */
 #include <unistd.h>
 #include <stdint.h>
 #include <errno.h>
 #include <string.h> // memset
-#endif
 
 /* Pointer tags are used to indicate a Bun pointer versus a uSockets pointer */
 #define UNSET_BITS_49_UNTIL_64 0x0000FFFFFFFFFFFF
@@ -652,10 +648,8 @@ void us_loop_free(struct us_loop_t *loop) {
 }
 
 /* Poll */
-struct us_poll_t *us_create_poll(struct us_loop_t *loop, int fallthrough, unsigned int ext_size) {
-    if (!fallthrough) {
-        loop->num_polls++;
-    }
+struct us_poll_t *us_create_poll(struct us_loop_t *loop, unsigned int ext_size) {
+    loop->num_polls++;
     return CLEAR_POINTER_TAG(us_xmalloc(sizeof(struct us_poll_t) + ext_size));
 }
 
@@ -808,7 +802,7 @@ static int bun_kevent64_wait(int kqfd, struct kevent64_s *eventlist, int nevents
 #endif
 
 /* Loop */
-struct us_loop_t *us_create_loop(void (*wakeup_cb)(struct us_loop_t *loop), void (*pre_cb)(struct us_loop_t *loop), void (*post_cb)(struct us_loop_t *loop), unsigned int ext_size) {
+struct us_loop_t *us_create_loop(void (*pre_cb)(struct us_loop_t *loop), void (*post_cb)(struct us_loop_t *loop), unsigned int ext_size) {
     struct us_loop_t *loop = (struct us_loop_t *) us_xcalloc(1, sizeof(struct us_loop_t) + ext_size);
     loop->num_polls = 0;
     /* These could be accessed if we close a poll before starting the loop */
@@ -829,15 +823,12 @@ struct us_loop_t *us_create_loop(void (*wakeup_cb)(struct us_loop_t *loop), void
 #else
     loop->fd = kqueue();
 #endif
-    /* EMFILE/ENFILE: the caller decides whether this is fatal. */
-    if (loop->fd == -1) {
+    /* The caller reads errno and decides whether this is fatal. */
+    if (loop->fd == -1 || us_internal_loop_data_init(loop, pre_cb, post_cb) != 0) {
+        int err = errno;
+        if (loop->fd != -1) close(loop->fd);
         us_free(loop);
-        return NULL;
-    }
-
-    if (us_internal_loop_data_init(loop, wakeup_cb, pre_cb, post_cb) != 0) {
-        close(loop->fd);
-        us_free(loop);
+        errno = err;
         return NULL;
     }
     return loop;
@@ -858,7 +849,11 @@ static void us_internal_dispatch_ready_polls(struct us_loop_t *loop) {
              * read as errno 8 (ENOEXEC) in the JS error path. */
             const int error = !!(events & EPOLLERR);
             /* A read-side FIN is EPOLLIN + recv()==0; EPOLLHUP means both directions
-             * are down and is level-trigge
+             * are down and is level-triggered, so tag it for the dispatch to close. */
+            const int eof = (events & EPOLLHUP) ? LIBUS_POLL_HANGUP : 0;
+            events &= us_poll_events(poll);
+            if (events || error || eof) {
+                us_inter
 ```
 
 ### Core Architecture Module: `packages/bun-usockets/src/internal/eventing/epoll_kqueue.h`
@@ -947,7 +942,7 @@ static inline int kevent64(int kq, const struct kevent64_s *changelist, int ncha
 struct us_loop_t {
     alignas(LIBUS_EXT_ALIGNMENT) struct us_internal_loop_data_t data;
 
-    /* Number of non-fallthrough polls in the loop */
+    /* Number of polls that keep the loop running */
     int num_polls;
 
     /* Number of ready polls this iteration */
@@ -991,11 +986,11 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #49883** (2026-12-02): **bun:test: `expect(p).rejects` fails with the rejection reported as thrown when `p` rejects via a returned async call from a timer, after an earlier test**
+  *Symptoms*: ### What version of Bun is running?  1.4.5 (a7733435c); also reproduces on 1.4.4 (38afee6c8)  ### What platform is your computer?  Windows 11 x64  ### What steps can reproduce the bug?  `rejects.test.ts`:  ```ts import { expect, test } from 'bun:test';  // an async function that returns another async function's promise const respondWith = (answer: () => unknown) => async () => {     const respond = async () => ({ data: await answer() });     return respond(); }; // the work starts from a timer const viaTimer = <T>(send: () => Promise<T>) =>     new Promise<T>((resolve, reject) =>         setTimeout(() => send().then(resolve, reject), 1)     );  test('first: succeeds', async () => {     expect(await viaTimer(respondWith(() => 1))).toEqual({ data: 1 }); });  test('second: rejects', async () => {     await expect(         viaTimer(respondWith(() => { throw new Error('boom'); }))     ).rejects.toThrow('boom'); }); ```  ``` bun test rejects.test.ts ```  ### What is the expected behavior?  Both tests pass: the promise in `second` rejects with `boom`, and `expect().rejects.toThrow('boom')` matches it.  ### What do you see instead?  ``` 19 |         viaTimer(respondWith(() => { throw new Error('boom'); })) error: boom (fail) second: rejects  1 pass  1 fail ```  The error is printed as if it were thrown, not as a failed match. `.rejects.toBeInstanceOf(Error)` fails the same way.  ### Additional information  It needs all of these; changing any one makes `second` pass:  | Change | Resul
+
 - **Issue #49808** (2026-12-01): **bun:test: `expect().rejects` / `.resolves` inside a MessagePort `onmessage` continuation permanently stalls the port**
   *Symptoms*: ### What version of Bun is running?  1.4.4+38afee6c8 (also reproduces on 1.4.5)  ### What platform is your computer?  Darwin 27.2.0 arm64  ### What steps can reproduce the bug?  A `MessageChannel` used as a "next task" scheduler (the pattern `@agentclientprotocol/sdk` >= 2.9.0 uses to dispatch every inbound message). From code running in the port's `onmessage` continuation, `await expect(p).rejects` on a promise that needs the port to deliver one more message:  ```ts // nested.test.ts import { expect, test } from "bun:test";  const { port1: receiver, port2: sender } = new MessageChannel(); const waiting: (() => void)[] = []; receiver.onmessage = () => {   waiting.shift()?.(); }; const nextTask = () =>   new Promise<void>((resolve) => {     waiting.push(resolve);     sender.postMessage(undefined);   });  test("expect().rejects inside a MessagePort-dispatched continuation", async () => {   await nextTask(); // the rest of this test now runs in the port's drain   const failing = (async () => {     await nextTask(); // needs the port to deliver one more message     throw new Error("boom");   })();   await expect(failing).rejects.toThrow("boom"); }, 2000);  test("the port still delivers afterwards", async () => {   await nextTask(); }, 2000); ```  `bun test ./nested.test.ts`   ### What is the expected behavior?  Both tests pass, as they do when the matcher is replaced by a plain await:  ```ts expect(await failing.then(() => null, (e: Error) => e.message)).toBe("boom"); ```  ### Wh
-
-- **Issue #49710** (2026-11-28): **Bun.build: a build queued behind another reuses its directory listings and cannot resolve a file created in between**
-  *Symptoms*: ### What version of Bun is running?  1.4.4+38afee6c8  ### What platform is your computer?  Linux 6.17.0 x86_64  ### What steps can reproduce the bug?  Save as `repro.ts` and run `bun repro.ts`:  ```ts // Two Bun.build calls queued together. The first lists dir/ and, while it runs, creates dir/created.js. // The second imports dir/created.js and fails with "Could not resolve". import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs' import { tmpdir } from 'node:os' import { join } from 'node:path'  const base = mkdtempSync(join(tmpdir(), 'bun-stale-listing-')) const dir = join(base, 'dir') mkdirSync(dir) const listed = join(dir, 'listed.js') const created = join(dir, 'created.js') writeFileSync(listed, 'export default "listed"') const entry = (name: string, target: string) => { 	const path = join(base, name) 	writeFileSync(path, `export { default } from ${JSON.stringify(target)}`) 	return path } const createOnLoad: Bun.BunPlugin = { 	name: 'create-on-load', 	setup(build) { 		build.onLoad({ filter: /listed\.js$/ }, () => { 			if (!existsSync(created)) writeFileSync(created, 'export default "created"') 			return undefined 		}) 	}, }  const first = Bun.build({ entrypoints: [entry('first.js', listed)], plugins: [createOnLoad], throw: false }) const second = Bun.build({ entrypoints: [entry('second.js', created)], throw: false }) console.log('first:', (await first).success) const result = await second console.log('second:', result.success, result.logs.map(String).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1012,768 +1007,763 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb0ed8ad` (2026-12-01)
-**Commit Message**: AOT and bun check: fix module loading, test runs and errors that depend on threads (#49574)
-
-Fixes programs compiled with `--aot` and test runs under `bun test
---aot`, and makes the type checker give the same errors on any number of
-threads in more programs. Without `--aot`, a race in `fs.watchFile()`
-and failing `node:net` socket writes are fixed, and `bun check` changes.
-Pins the preview build of oven-sh/WebKit#1095.
-
-**Without `--aot`**
-
-- `fs.watchFile()`: a watcher that is started while a pass of the stat
-watcher is under way is watched.
-- A socket write whose rest cannot be kept in memory is an error instead
-of a crash; a TLS write fails as a plain one does.
-
-**Executables**
-
-- `BUN_INSPECT` is ignored unless the executable was built with
-`--compile-inspector`. It was an error at startup. `--inspect` in
-`BUN_OPTIONS` still is.
-- A copy of a file under a query keeps its query where a parser refuses
-the file under a type.
-- `require.resolve()` finds the names that the build followed.
-`Module._resolveFilename()` gives the build path.
-- A spread of an iterator without `next` says that `undefined` is not a
-function.
-- A `require()` that is made of the own file, or taken off `impor
-
-**File**: `docs/compiler/compatibility.mdx` (modified, +18/-10)
-```diff
-@@ -62,8 +62,8 @@ These throw a `TypeError`:
- - Replacing, redefining or deleting a member that exists: `Array.prototype.push = f`, `Object.defineProperty(Array.prototype, "push", d)`, `delete Array.prototype.push`. The same goes for `Promise`, `Date`, `RegExp`, `Map`, `Set`, `Buffer`, the typed arrays, `Request`, `Response`, `Headers` and `URL`, for `createRequire` of `node:module`, and for what `process` inherits, as in `Object.getPrototypeOf(process).on = f`.
- - Changing what one of these inherits from: `Object.setPrototypeOf(Array.prototype, null)`.
- - Anything added to `Object.prototype`: `Object.prototype.extra = 1`.
--- Replacing a global that the language itself uses: `globalThis.Array = List`, `globalThis.Map = Other`.
--- What the language looks up by itself, added to a prototype that doesn't have it: `Array.prototype[Symbol.toPrimitive]`, `Array.prototype.then`, `Array.prototype.toJSON`, `RegExp.prototype.toJSON`, `Array.prototype[0]`.
-+- Replacing, redefining or deleting one of these globals: `Object`, `Array`, `String`, `Number`, `Boolean`, `BigInt`, `Symbol`, `RegExp`, `Map`, `Set`, `WeakSet`, `Math`, `JSON`, `Reflect`, `Proxy`, `Atomics`, `ArrayBuffer`, the typed arrays, `globalThis` and `process`. So `Array = List`, `globalThis.Array = List`, `Object.defineProperty(globalThis, "Math", d)` and `delete globalThis.JSON` throw.
-+- What the language looks up by itself, added to a prototype that doesn't have it: `Array.prototype[Symbol.toPrimitive]`, `Array.prototype.then`, `Array.prototype.toJSON`, `RegExp.prototype.toJSON`, `Array.prototype[0]`, `Function.prototype.prototype`.
- - `process.versions`, `process.release` and `process.isBun`, which tell a program what runtime it's on.
- 
- `Reflect.set()`, `Reflect.defineProperty()`, `Reflect.deleteProperty()` and `Reflect.setPrototypeOf()` return `false` for these, as they do for any read-only property.
-@@ -95,7 +95,7 @@ bun compile ./strings.ts && ./strings
- There's one exception. Some libraries make many similar functions from a template, as in `eval(template.replace("NAME", "add"))` or `new Function("a", "b", "return a " + operator + " b")`. Where the build can work out such strings from the constants of the file, and those that it imports from other files, it compiles the function. For `eval` the string has to be one function in parentheses. The executable uses the function where the strings turn out to be the same.
- 
- - Where the build can't tell that a call evaluates code, the call throws an `EvalError`. `fn[name](code)` does if `"constructor"` isn't written anywhere in your code.
--- Code from a string can `import()` your entry points. Any other file may throw `Cannot load`. Pass the module to that code instead. From a JSON file in the executable it gets the `default` export. A named one throws a `ReferenceError` when it's read, unless an `import` of yours names it. `new Function("path", "return import(path)")` and `eval("import('./a.js')")`, with strings that are written out like that, are compiled as that `import()`. If your program has replaced `eval` or `Function` when such a call runs, the replacement is called where the build can see that you replace it (`globalThis.eval = f`, `Object.assign(globalThis, { eval: f })`, `Object.defineProperty(globalThis, "eval", { value: f })`). Otherwise the call throws an `EvalError`.
-+- Code from a string can `import()` your entry points. Any other file may throw `Cannot load`, and a `require()` written in such code may throw `MODULE_NOT_FOUND`. Pass the module to that code instead. From a JSON file in the executable it gets the `default` export. A named one throws a `ReferenceError` when it's read, unless an `import` of yours names it. `new Function("path", "return import(path)")` and `eval("import('./a.js')")`, with strings that are written out like that, are compiled as that `import()`. If your program has replaced `eval` or `Function` when such a call runs, the replacement is called where the build can see that you replace it (`globalThis.eval = f`, `Object.assign(globalThis, { eval: f })`, `Object.defineProperty(globalThis, "eval", { value: f })`). Otherwise the call throws an `EvalError`.
- - Code from a string finds the `module` of a file only if your own code uses one. If it doesn't, `process.mainModule` may be `undefined`, and what `process.mainModule.children` holds throws `Cannot access the module object`. Write `void module.children;` in one of your files.
- - A script from a string can't declare a built-in global at its top level. `vm.runInThisContext("let Array = 5")` throws a `SyntaxError`, and `function Array() {}` a `TypeError`. It works in a block, in a function or in a `node:vm` context of its own.
- 
-@@ -201,6 +201,8 @@ Where the build can't tell which file a Worker starts from, it also compiles the
- 
- Code that's loaded from disk is interpreted. It can use globals, built-in modules, files and packages on disk, and what your program passes to it. It can't import the files that were compiled
-```
-
-**File**: `docs/compiler/debugging.mdx` (modified, +3/-2)
-```diff
-@@ -189,10 +189,11 @@ A test of how your code copes with one of these has to run under `bun test`.
- 
- ### Module mocks
- 
--`mock.module()`, `vi.mock()`, `jest.mock()` and `spyOn()` on a module's exports work as in [`bun test`](/test/mocks), with two differences.
-+`mock.module()`, `vi.mock()`, `jest.mock()` and `spyOn()` on a module's exports work as in [`bun test`](/test/mocks), with three differences.
- 
--- A file's top-level code runs once. When a mock ends, `bun test` runs the files that imported the mocked module again at their next import. With `--aot` their imports follow the change, but `export const reading = "read " + level` keeps what it computed from the mock, in the next test file too. Read the import inside a function, or run with `--isolate`. The run ends with a list of these files.
-+- When a mock ends, `bun test` runs the files that imported the mocked module again at their next import. With `--aot` a file that can't run again keeps what its top-level code computed. The run ends with a list of the ones it knows of, each with the test file that was running.
- - The original of a mocked module runs from source, not compiled. That goes for `importOriginal()`, `vi.importActual()`, `jest.requireActual()` and a mock that has no factory. The tests still work, but that code isn't what your executable runs.
-+- If a preload has loaded a CommonJS file with `require()` alone, and a test file mocks it and then imports it, `bun test` can keep the mock for the test files after it, until the modules are reset. With `--aot` the mock ends with its test file.
- 
- ## Run under the compiler's rules
- 
-```
-
-**File**: `docs/compiler/types.mdx` (modified, +1/-1)
-```diff
-@@ -102,6 +102,6 @@ class Cursor {
- }
- ```
- 
--The build has to prove that every value you store in an `int32` is a whole number in range. Where it can't, it stops (`TS100031`), and the error says what to write. That's usually `| 0`.
-+The build has to prove that every value you store in an `int32` is a whole number in range. Where it can't, it stops (`TS100031`), and the error says what to write. That's usually `| 0`. Like TypeScript, it takes an assertion such as `value as 1 | 2` or `value!` at its word, and a test that a later call undoes. Where that word doesn't hold, the value is what it is under `bun run`.
- 
- `int32` only counts as the whole type of a variable, field, parameter or return value. Inside `int32[]` or `Map<string, int32>` it's a `number`.
-```
-
-**File**: `misctools/cold-jsc-start.cpp` (modified, +9/-7)
-```diff
-@@ -54,7 +54,7 @@ JSC_DEFINE_HOST_FUNCTION(jsFunctionWrite, (JSC::JSGlobalObject * globalObject,
- 
-   auto string = toWriteArg.toWTFString(globalObject);
-   RETURN_IF_EXCEPTION(scope, {});
--  auto utf8 = string.utf8();
-+  auto utf8 = makeUTF8CString(string);
-   auto length = utf8.length();
-   auto written = write(fd, utf8.data(), length);
-   return JSValue::encode(jsNumber(written));
-@@ -150,9 +150,10 @@ int main(int argc, char **argv) {
- #endif
- 
-     if (evaluationException) {
--      fprintf(
--          stderr, "Exception: %s\n",
--          evaluationException->value().toWTFString(globalObject).utf8().data());
-+      fprintf(stderr, "Exception: %s\n",
-+              makeUTF8CString(
-+                  evaluationException->value().toWTFString(globalObject))
-+                  .data());
-       return 1;
-     } else {
-       return 0;
-@@ -179,9 +180,10 @@ int main(int argc, char **argv) {
- #endif
- 
-     if (evaluationException) {
--      fprintf(
--          stderr, "Exception: %s\n",
--          evaluationException->value().toWTFString(globalObject).utf8().data());
-+      fprintf(stderr, "Exception: %s\n",
-+              makeUTF8CString(
-+                  evaluationException->value().toWTFString(globalObject))
-+                  .data());
-       return 1;
-     } else {
-       return 0;
-```
-
-**File**: `packages/bun-inspector-protocol/src/protocol/jsc/protocol.json` (modified, +1/-1)
-```diff
-@@ -3514,7 +3514,7 @@
-       "domain": "ScriptProfiler",
-       "description": "Profiler domain exposes JavaScript evaluation timing and profiling.",
-       "debuggableTypes": ["itml", "javascript", "web-page", "wasm-debugger"],
--      "targetTypes": ["itml", "javascript", "page", "worker", "wasm-debugger"],
-+      "targetTypes": ["frame", "itml", "javascript", "page", "worker", "wasm-debugger"],
-       "types": [
-         {
-           "id": "EventType",
-```
-
-**File**: `scripts/build/deps/webkit.sha256` (modified, +80/-80)
-```diff
-@@ -1,80 +1,80 @@
--74039104ab3164b77adca08043d67b376b4c370eec80d734cee8490a6860ee7e  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-aot-sources.tar.gz
--9846295108c656668bd27a5b0b571a787159e1e3b44555249c9c84ced22a9f44  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-amd64-aot.tar.gz
--d286dfde402039327f2017003df31baf874f3afa44014209db1037d5fddbdd8d  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-amd64-debug-aot.tar.gz
--504fd1d373faa8790ee9ba380654e2f9419b86209a2cce4447e57b65cb06b8a0  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-amd64-lto-aot.tar.gz
--a38415bc7890940f9e27534168118a198053ddd9a2891963304ef59e696dd70e  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-amd64-lto.tar.gz
--1ea8e0f33ddb2493fffdd0b5cd1b8adf23420b965b232fd01113d94b1bc123de  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-amd64.tar.gz
--b5737611d4499248520a51bfa0a4fffc00c9b16a3232ec57c6c708cdb4fe55e0  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-arm64-aot.tar.gz
--56533a574a67dc0b0bd24d0d6ad11576a35bf4dcc1f4767c3b6f62ecb42ff192  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-arm64-debug-aot.tar.gz
--ee2ebd9e7c192a822f7a4f5151b444eab9135c5e3904ae5469ba10b4e9b5a853  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-arm64-lto-aot.tar.gz
--d16de5250e11d509d1b3275d9458100dec98c9dbdf97b737f2e0a159cff1f04b  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-arm64-lto.tar.gz
--de8134fbe120b503f8c0877ca1830a5b109a63dbfc74509857abf96c096bbbc4  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-arm64.tar.gz
--acd300d0e4245e4e29bb6b4fb11b417538cd6ffb3b77394d9e8187641697de17  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-android-aot.tar.gz
--abe01299e86b96b4b43212f8d9e13c1657de2b4cb47bf8e75eec651c10308a1c  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-android-debug-aot.tar.gz
--4b90fe493e0a4b374a42119e486a977c6f10ce8c89ea772d844d8f57cf98d221  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-android-lto-aot.tar.gz
--46643d39c6b9665bcad6044c0aaaebc5cade7b748f2e192aa4ef4d613c0b2a28  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-android-lto.tar.gz
--eec2cffee5c8d7dffa907761f2cf18fd879a84a7fc226c1f8ff2df5448ee0d32  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-android.tar.gz
--2de70650dd4a38779d8d3a97525d2a579f133a6f239ddba561bc455fc8c87f12  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-aot.tar.gz
--c77786554b26f4eea3b030c2fca8b8dd4ffc19b2371cbea2e0f85da8fd18aae2  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-asan-aot.tar.gz
--4010ece3baa67205620c516e92cb65c1bb1e5773bfc75c3b3deec73bf8135e96  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-assertions-aot.tar.gz
--b4bd6ee1ccbab66b38f764c09a574090b7727009f4817ebb305e7e09d763d268  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-assertions-coverage-aot.tar.gz
--52c4622a8b6c9f90a3c5dbf4e7541a502fe7f35c67adaad33e598faaf61aa593  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-coverage-aot.tar.gz
--ca5676fc83d6d1e528848fc2ea69ea9eda33129300d0e079df6f56f6c695e725  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-debug-aot.tar.gz
--dfa2a80f161cfa2028e4ce0170218f406717c2aa444fb121768180cc803fc34e  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-debug-asan-aot.tar.gz
--89ee9e46356657288ea4c10bd38a012053f81c20fa6746aa3cdbacea4f5d216b  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-hardened-aot.tar.gz
--6d2d03a444be5371b9bd2b0821eeaf299bb8eedd59f4dce7e77d7ff9a6641c00  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-lto-aot.tar.gz
--f56857f805f0dfdc679172ff8234a5f5d1173f8447d6a772c7e6bf4a03702a53  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-lto-hardened-aot-no-webassembly.tar.gz
--629e8afd3b7e2d9b2e6b76591728043289074baf2166d3d1786f5d64931e1a61  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-lto-hardened-aot.tar.gz
--5f3dc18acbd078b25c8ea774787f149bb510c24df195109b89e9f0b946b681c2  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-lto-hardened.tar.gz
--901efd83f2394a24bde0e456f020cf904f4126f0a93c683e49df241815b1aeb9  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-lto.tar.gz
--0c733d35b46ecc00589bf6a47a28798962b6e3fa1bdf0246a69e379a8cb8a6e2  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-musl-aot.tar.gz
--d10287a3a959488f3960ca1eda88265435f31aecf468428375ed6cdbf0c94512  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-musl-debug-aot.tar.gz
--03de8cf2e096e70570f5844fb2cdbb548e02774a00d9db7a3ebd80
-```
-
-**File**: `scripts/build/deps/webkit.ts` (modified, +3/-1)
-```diff
-@@ -6,7 +6,7 @@
-  * After changing it, run `bun run pin-webkit`: webkit.sha256 pins the sha256
-  * of this version's tarballs, and a build refuses one that is not in there.
-  */
--export const WEBKIT_VERSION = "32300d4d274b67f5cd3b3f109da0f0589aff742f";
-+export const WEBKIT_VERSION = "838ebf9cbed30429fb668166905650b001d34a45";
- 
- /**
-  * WebKit (JavaScriptCore) — the JS engine, with WTF and bmalloc.
-@@ -466,6 +466,7 @@ const rows: Row[] = [
-   ["ENABLE_WEBKIT_OVERFLOW_SCROLLING_CSS_PROPERTY", 0],
-   ["ENABLE_WEBKIT_TOUCH_CALLOUT_CSS_PROPERTY", 0],
-   ["ENABLE_WEBXR", 0],
-+  ["ENABLE_WEBXR_ANCHORS", 0],
-   ["ENABLE_WEBXR_HIT_TEST", 0],
-   ["ENABLE_WEBXR_LAYERS", 0],
-   ["ENABLE_WEBXR_PLANE_DETECTION", 0],
-@@ -487,6 +488,7 @@ const rows: Row[] = [
-   ["HAVE_LOCALTIME_R", probe(1)],
-   ["HAVE_MALLOC_TRIM", probe(c => on(c.linux && c.abi === "gnu"))],
-   ["HAVE_MAP_ALIGNED", probe(c => on(c.freebsd))],
-+  ["HAVE_MKOSTEMPS", probe(1)],
-   ["HAVE_MMAP", probe(1)],
-   ["HAVE_PTHREAD_MAIN_NP", probe(c => on(c.freebsd))],
-   ["HAVE_PTHREAD_NP_H", probe(c => on(c.freebsd))],
-```
-
-**File**: `scripts/verify-baseline-static/allowlist-x64-windows.txt` (modified, +35/-22)
-```diff
-@@ -7,8 +7,10 @@
- 
- # ----------------------------------------------------------------------------
- # simdutf. MSVC-mangled names.
--# (172 symbols)
-+# (191 symbols)
- # ----------------------------------------------------------------------------
-+simdutf::haswell::`anonymous namespace'::avx2_convert_utf16_to_utf8_with_errors<0>       [AVX, AVX2]
-+simdutf::haswell::`anonymous namespace'::avx2_convert_utf16_to_utf8_with_errors<1>       [AVX, AVX2]
- simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<0,0,0,char16_t>  [AVX, AVX2, BMI1]
- simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<0,0,0,char>      [AVX, AVX2, BMI1]
- simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<0,0,1,char16_t>  [AVX, AVX2, BMI1]
-@@ -21,6 +23,9 @@ simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<1,0,0,ch
- simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<1,0,0,char>      [AVX, AVX2, BMI1]
- simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<1,1,0,char16_t>  [AVX, AVX2, BMI1]
- simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<1,1,0,char>      [AVX, AVX2, BMI1]
-+simdutf::haswell::`anonymous namespace'::encode_base64_12<0>                             [AVX, AVX2]
-+simdutf::haswell::`anonymous namespace'::encode_base64_12<1>                             [AVX, AVX2]
-+simdutf::haswell::`anonymous namespace'::utf8_validation::generic_validate_utf8          [AVX, AVX2]
- simdutf::haswell::implementation::binary_to_base64                                       [AVX, AVX2]
- simdutf::haswell::implementation::binary_to_base64_with_lines                            [AVX, AVX2]
- simdutf::haswell::implementation::change_endianness_utf16                                [AVX, AVX2]
-@@ -34,12 +39,14 @@ simdutf::haswell::implementation::convert_utf16be_to_utf32
- simdutf::haswell::implementation::convert_utf16be_to_utf32_with_errors                   [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf16be_to_utf8                                [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf16be_to_utf8_with_errors                    [AVX, AVX2]
-+simdutf::haswell::implementation::convert_utf16be_to_utf8_with_replacement               [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf16le_to_latin1                              [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf16le_to_latin1_with_errors                  [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf16le_to_utf32                               [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf16le_to_utf32_with_errors                   [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf16le_to_utf8                                [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf16le_to_utf8_with_errors                    [AVX, AVX2]
-+simdutf::haswell::implementation::convert_utf16le_to_utf8_with_replacement               [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf32_to_latin1                                [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf32_to_latin1_with_errors                    [AVX, AVX2]
- simdutf::haswell::implementation::convert_utf32_to_utf16be                               [AVX, AVX2]
-@@ -78,7 +85,7 @@ simdutf::haswell::implementation::utf16_length_from_utf8
- simdutf::haswell::implementation::utf32_length_from_utf16be                              [AVX, AVX2]
- simdutf::haswell::implementation::utf32_length_from_utf16le                              [AVX, AVX2]
- simdutf::haswell::implementation::utf32_length_from_utf8                                 [AVX, AVX2]
--simdutf::haswell::implementation::binary_length_from_base64                              [AVX, AVX2]
-+simdutf::haswell::implementation::binary_length_from_base64                              [AVX, AVX2, BMI1]
- simdutf::haswell::implementation::utf8_length_from_latin1                                [AVX, AVX2]
- simdutf::haswell::implementation::utf8_length_from_utf16be                               [AVX, AVX2]
- simdutf::haswell::implementation::utf8_length_from_utf16be_with_replacement              [AVX, AVX2]
-@@ -96,21 +103,24 @@ simdutf::haswell::implementation::validate_utf16le_with_errors
- simdutf::haswell::implementation::validate_utf32                                         [AVX, AVX2]
- simdutf::haswell::implementation::validate_utf32_with_errors                             [AVX, AVX2]
- simdutf::haswell::implementation::validate_utf8                                          [AVX, AVX2]
-+simdutf::haswell::implementation::validate_utf8_with_counts                              [AVX, AVX2]
- simdutf::haswell::implementation::validate_utf8_with_errors                              [AVX, AVX2]
- simdutf::icelake::`anonymous namespace'::compress_decode_base64<0,0,0,char16_t>          [AVX, AVX512BW, AVX512F, AVX512_VBMI, AVX512_VBMI2, BMI1, BMI2]
- simdutf::icelake::`anonymous namespace'
-```
-
----
-
-### Incident Patch 2: `3e556662` (2026-12-02)
-**Commit Message**: test: fix races in fifteen test files (#49859)
+### Incident Patch 1: `70bfc9b9` (2026-12-03)
+**Commit Message**: test: fix races in worker, terminal, retry, WebSocket and database tests (#49905)
 
 ### What does this PR do?
 
-Fixes races in fifteen test files, about 300 flaky results since
-November 20. No runtime change.
+Fixes flaky tests. Only tests and the test containers change.
 
-- `init`: every test installed from npm. Those about what `bun init`
-writes use a local registry. The four that typecheck and build still
-install for real.
-- `node-net` partial writev: the server drained as fast as the client
-wrote. They take turns through files.
-- `node-http` reset fixture: macOS can drop a reset behind data. A
-keepalive probe brings another.
-- `abort-signal-leak`: 1000 resets on one HTTP/2 connection trip the
-server's limit. 750 for each server, and other errors surface.
-- `fetch.stream`: the C server printed its port before `listen`.
-- `tty`: another thread closed a descriptor after the last open.
-- `vm`, `vi-utils`, `server-timeouts`: short limits ran out before the
-code under test began.
-- `fs`, `node-http-with-ws`: assumed an order of two independent events.
-- `stripANSI`, `structured-clone-fastpath`, `postgres-listen-notify`:
-measured GC noise. The first two retain their results, so a copy shows.
-The third allows 12 MiB under ASAN, and a leak is 24.
-- `gc-controller-cadence`: 15 s include
+| Test | Cause | Before → after |
+| --- | --- | --- |
+| `postgres-copy` | `open()` fails with EINTR while overlayfs copies a
+baked data file up | mechanism reproduced; files are copied up at start
+|
+| `websocket-buffered-amount` | Windows takes the whole queue once the
+socket is writable | 40/40 → 0/40 |
+| `terminal` | fds are closed on another thread | 60/200 → 0/200 |
+| `retry-flag` | the last attempt has the time limit too | 36/480 →
+0/520 |
+| `worker_threads` | the worker ends before `terminate()` | 60/60 → 0/60
+|
+| `fetch-keepalive` | the upload can finish | 44/300 → 0/300 |
+| `node-sqlite`, `ssl-ctx-cache` | GC timing | 43/100, 113/200 → 0 |
+| `module-graph-isolation` | a queued step runs late | 5/25 → 0/25 |
+| napi `vm` timeout | fires before the addon is reached | 2/300 → 0/1200
+|
+| `setInterval`, `websocket`, abort timeout, waiter thread | wall-clock
+bounds | order or a wider bound |
 
-**File**: `test/cli/init/init.test.ts` (modified, +47/-24)
+Not reproduced, fixed from the CI output: `worker_destruction` (Server
+2019, arm64), `napi-value-ffi` (built every addon
+
+**File**: `test/cli/test/retry-flag.test.ts` (modified, +30/-23)
 ```diff
-@@ -1,32 +1,49 @@
--import { beforeAll, describe, expect, test } from "bun:test";
-+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
- import fs, { readdirSync } from "fs";
--import { bunEnv, bunExe, isWindows, tempDir, tempDirWithFiles } from "harness";
-+import { bunEnv, bunExe, isWindows, tempDir } from "harness";
- import path from "path";
-+import { TestRegistry } from "registry";
- 
- // Whether `bun init` emits CLAUDE.md depends on a `claude` binary being on
- // PATH, which varies by CI machine — disable the detection so the directory
- // snapshots are stable everywhere.
--const initEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
-+const realInstallEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
-+
-+// Every `bun init` runs `bun install`, and goes on if that fails. For the tests of what `bun init` itself writes, the
-+// registry has empty packages for the blank template and nothing for the others.
-+const storage = tempDir("bun-init-registry", {});
-+const registry = new TestRegistry({ storage: String(storage) }).start();
-+const initEnv = { ...realInstallEnv, BUN_CONFIG_REGISTRY: registry.url };
-+
-+beforeAll(async () => {
-+  for (const [name, version] of [
-+    ["typescript", "7.0.0"],
-+    ["@types/bun", "1.0.0"],
-+  ]) {
-+    const manifest = { name, version };
-+    const tarball = `${path.posix.basename(name)}-${version}.tgz`;
-+    await Bun.write(
-+      path.join(String(storage), name, "package.json"),
-+      JSON.stringify({
-+        name,
-+        "dist-tags": { latest: version },
-+        "versions": { [version]: { ...manifest, dist: { tarball: `${registry.url}${name}/-/${tarball}` } } },
-+      }),
-+    );
-+    await Bun.Archive.write(
-+      path.join(String(storage), name, tarball),
-+      { "package/package.json": JSON.stringify(manifest) },
-+      { compress: "gzip" },
-+    );
-+  }
-+});
- 
--(isWindows ? describe : describe.concurrent)("bun init", () => {
--  // Every test's `bun init` runs a real `bun install`. bun dedupes downloads
--  // within a process but not across them, so on a cold CI cache the concurrent
--  // inits each re-fetch the same tarballs. Prime the shared install cache once,
--  // serially: `--react=shadcn`'s lockfile is a superset of the other react
--  // templates', and `-y` covers the blank template (typescript + @types/bun).
--  beforeAll(async () => {
--    for (const flag of ["-y", "--react=shadcn"]) {
--      const temp = tempDirWithFiles("bun-init-cache-prime", {});
--      await using proc = Bun.spawn({
--        cmd: [bunExe(), "init", flag],
--        cwd: temp,
--        stdio: ["ignore", "ignore", "ignore"],
--        env: initEnv,
--      });
--      await proc.exited;
--    }
--  }, 240_000);
-+afterAll(() => {
-+  registry.stop();
-+  storage[Symbol.dispose]();
-+});
- 
-+(isWindows ? describe : describe.concurrent)("bun init", () => {
-   test("bun init works", async () => {
-     await using temp = tempDir("bun-init-works", {});
- 
-@@ -456,7 +473,7 @@ const initEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
-         cmd: [bunExe(), "init", flag],
-         cwd: temp,
-         stdio: ["ignore", "pipe", "pipe"],
--        env: initEnv,
-+        env: realInstallEnv,
-       });
-       const [initStdout, initStderr, initExited] = await Promise.all([
-         init.stdout.text(),
-@@ -555,7 +572,12 @@ const initEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
-         cmd: [bunExe(), "init", "-y", "app"],
-         cwd: temp,
-         stdio: ["ignore", "ignore", "inherit"],
--        env: { ...bunEnv, PATH: `${path.join(temp, "bin")}:${bunEnv.PATH}`, CURSOR_AGENT_RULE_DISABLED: "1" },
-+        env: {
-+          ...initEnv,
-+          BUN_AGENT_RULE_DISABLED: undefined,
-+          PATH: `${path.join(temp, "bin")}:${bunEnv.PATH}`,
-+          CURSOR_AGENT_RULE_DISABLED: "1",
-+        },
-       });
-       expect(await init.exited).toBe(0);
-       expect(fs.readFileSync(path.join(temp, "app/CLAUDE.md"), "utf8")).toStartWith("Default to using Bun");
-@@ -608,7 +630,8 @@ const initEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
-       cwd: temp,
-       stdio: ["ignore", "inherit", "inherit"],
-       env: {
--        ...bunEnv,
-+        ...initEnv,
-+        BUN_AGENT_RULE_DISABLED: undefined,
-         // Simulate Cursor being installed via CURSOR_TRACE_ID env var
-         CURSOR_TRACE_ID: "test-trace-id",
-       },
-```
-
-**File**: `test/flaky-tests.txt` (modified, +0/-3)
-```diff
-@@ -65,7 +65,6 @@ test/js/bun/test/parallel/test-docker-build-distroless.ts  # 2 of 80 builds; deb
- test/js/bun/test/parallel/test-http-client-should-be-able-to-send-array-of-[key-value]-as-headers.ts  # 1 of 80 builds; mac; timeout
- test/js/bun/test/parallel/test-integration-rspack.ts  # 1 of 80 builds; ubuntu, debian; timeout
- test/js/bun/util/filesink.test.ts  # 1 of 80 builds; highWaterMark -> "(rope) abcdefghijklmnopqrstuvwxyz😋 Get Emoji: All Emojis to ✂️ C...
--test/js/bun/util/stripANSI.test.ts  # 3 of 80 builds; parallel batch; returns same string object when no ANSI sequences present: expect(received).toBe(expec...
- test/js/bun/websocket/websocket-server.test.ts  # returns 0 when the topic has no subscribers: Expected 101 status code (1 build, darwin 14 x64); server.publish() batched reports dropped / backpressure (1 build, darwin 14 aarch64)
- test/js/bun/webview/webview-chrome.test.ts  # 1 of 80 builds; alpine
- test/js/bun/webview/webview.test.ts  # 1 of 80 builds; parallel batch; survives more than 64 lifetime create/navigate/close cycles: test timed out (in the pa...
-@@ -85,7 +84,6 @@ test/js/node/test/parallel/test-watch-mode-kill-signal-default.mjs  # 4 of 80 bu
- test/js/node/test/parallel/test-watch-mode-kill-signal-override.mjs  # 2 of 80 builds; timeout
- test/js/node/tls/node-tls-server.test.ts  # 2 of 80 builds; mac
- test/js/node/tls/renegotiation.test.ts  # 1 of 80 builds; pauseOnConnect acts on the first handshake only, not on a renegotiation: expect(receiv...
--test/js/node/vm/vm.test.ts  # 6 of 80 builds; microtasks left on an afterEvaluate context by a timed-out script stay bounded: expect...
- test/js/node/watch/fs.watch.rewrite.test.ts  # 7 of 80 builds; parallel batch; recursive watch reports new path after subdirectory rename: expect(received).toBe(expe...
- test/js/node/worker_threads/worker_threads.test.ts  # terminate(): nothing of the worker's runs after the request: Received [12, 0] (build 109446, debian 13 x64-asan)
- test/js/sql/postgres-listen-notify.test.ts  # 1 of 80 builds; windows
-@@ -98,7 +96,6 @@ test/js/third_party/express/res.redirect.test.ts  # 1 of 80 builds; parallel bat
- test/js/third_party/express/res.send.test.ts  # 3 of 80 builds; mac; error: expected "ETag" header field
- test/js/third_party/express/res.sendFile.test.ts  # 1 of 80 builds; parallel batch; should error for non-absolute path: expected body '<!DOCTYPE html>\n' + (in the ...
- test/js/third_party/socket.io/socket.io-connection-state-recovery.test.ts  # 1 of 80 builds; should not run middlewares upon recovery by default: JSON Parse error: Unable to parse...
--test/js/web/fetch/abort-signal-leak.test.ts  # 4 of 80 builds; parallel batch; 'abort' event on req.signal should not cause AbortSignal to never be GCed: test timed ...
- test/js/web/fetch/body.test.ts  # 10 of 80 builds; rejects a fetch textStream() when the connection drops after an empty decode: expect(r...
- test/js/web/fetch/fetch-backpressure.test.ts  # stalled no consumer drains the full body: test timed out (16 builds). The stall gate needs 512 KiB of socket buffers; #41014 lowers it to the client high-water mark
- test/js/web/fetch/fetch-gzip.test.ts  # 2 of 80 builds; parallel batch; BUN_FEATURE_FLAG_NO_LIBDEFLATE=0: expect(received).toEqual(expected) (in the parallel ...
-```
-
-**File**: `test/js/bun/gc/gc-controller-cadence.test.ts` (modified, +7/-3)
-```diff
-@@ -1,6 +1,6 @@
- import { afterAll, describe, expect, test } from "bun:test";
- import { readFileSync } from "fs";
--import { bunEnv, bunExe, isASAN, isDebug, isLinux, isWindows, tempDir } from "harness";
-+import { bunEnv, bunExe, isASAN, isCI, isDebug, isLinux, isWindows, tempDir } from "harness";
- import { join } from "path";
- 
- // Bun's GarbageCollectionController used to sample `blockBytesAllocated +
-@@ -435,6 +435,10 @@ describe.skipIf(isDebug || isASAN)("the last idle collection drops code that can
-     return { ...observed(), same, log, exitCode };
-   }
- 
-+  // The child gives up after 12 s. In front of that are the build, and on macOS the system's check of a new executable,
-+  // which waits for those of all other tests. CI has its own time for each test.
-+  const timeout = isCI ? undefined : 30_000;
-+
-   test.concurrent(
-     "the second of two drops it, and it comes back",
-     async () => {
-@@ -445,7 +449,7 @@ describe.skipIf(isDebug || isASAN)("the last idle collection drops code that can
-       expect(same, log).toBe(true);
-       expect(exitCode).toBe(0);
-     },
--    15_000, // It may be the one that writes the executable, of 100 MB and more.
-+    timeout,
-   );
- 
-   // The first of two is a collection like any other: it has run, and the code is still there.
-@@ -457,7 +461,7 @@ describe.skipIf(isDebug || isASAN)("the last idle collection drops code that can
-       expect(idleCollections, log).toBe(1);
-       expect(after, log).toBeGreaterThan(before - 40);
-     },
--    15_000,
-+    timeout,
-   );
+@@ -315,10 +315,26 @@ retry = 3
+   expect(exitCode).toBe(0);
  });
  
-```
-
-**File**: `test/js/bun/test/vi-utils.test.ts` (modified, +1/-1)
-```diff
-@@ -1733,7 +1733,7 @@ describe.concurrent("a wait that is still pending", () => {
-         const before = globalThis.calls;
-         console.log("b");
-         let polls = 0;
--        await vi.waitFor(() => expect(++polls).toBe(40), { interval: 1 });
-+        await vi.waitFor(() => expect(++polls).toBe(40), { interval: 1, timeout: 1_000_000 });
-         expect(globalThis.calls).toBe(before);
-         Bun.gc(true);
-         expect(heapStats().objectTypeCounts.ViWait).toBeLessThan(10);
-```
-
-**File**: `test/js/bun/util/stripANSI.test.ts` (modified, +6/-5)
-```diff
-@@ -8,12 +8,13 @@ describe("Bun.stripANSI", () => {
-   test("returns same string object when no ANSI sequences present", () => {
-     var input = "hello world";
-     const stripANSI = Bun.stripANSI;
--    const numStrings = heapStats().objectTypeCounts.string;
--    const result = stripANSI(input);
--    // Make sure the string wasn't modified
--    expect(result).toBe(input);
-+    const liveStrings = () => (Bun.gc(true), heapStats().objectTypeCounts.string);
-+    const before = liveStrings();
-+    const results = Array.from({ length: 20_000 }, () => stripANSI(input));
-     // Verify it's the same object, not a copy
--    expect(heapStats().objectTypeCounts.string).toBe(numStrings);
-+    expect(liveStrings() - before).toBeLessThan(results.length / 2);
-+    // Make sure the string wasn't modified
-+    expect(new Set(results)).toEqual(new Set([input]));
++// The time limit that ends the first attempt is the one of the last attempt too, which a busy machine can run past.
++async function runWithTimeLimit(cwd: string, args: string[]) {
++  for (let limit = 250; ; limit *= 4) {
++    await using proc = Bun.spawn({
++      cmd: [bunExe(), "test", ...args],
++      env: { ...bunEnv, LIMIT: String(limit) },
++      cwd,
++      stdout: "pipe",
++      stderr: "pipe",
++    });
++    const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
++    if (!stderr.includes("timed out") || limit === 4000) return { stdout, stderr, exitCode };
++  }
++}
++
+ test("leftover work from an earlier attempt doesn't end or fail the retry", async () => {
+   using dir = tempDir("retry-stale", {
+     "stale.test.ts": `
+       import { test, expect } from "bun:test";
++      const timeout = Number(process.env.LIMIT);
+       const turn = () => new Promise(resolve => setImmediate(resolve));
+       const turns = async () => { for (let i = 0; i < 5; i++) await turn(); };
+       const attempts = {};
+@@ -337,15 +353,15 @@ test("leftover work from an earlier attempt doesn't end or fail the retry", asyn
+         if (!secondAttempt("fulfilled late")) return fulfilledLate.promise;
+         fulfilledLate.resolve();
+         await failAtTheEnd("fulfilled late");
+-      }, { retry: 1, timeout: 500 });
++      }, { retry: 1, timeout });
+ 
+       const rejectedLate = Promise.withResolvers();
+       test("times out, then its promise is rejected", async () => {
+         if (!secondAttempt("rejected late")) return rejectedLate.promise;
+         rejectedLate.reject(new Error("rejected late: the first attempt"));
+         await turns();
+         console.log("rejected late: the second attempt ran to its end");
+-      }, { retry: 1, timeout: 500 });
++      }, { retry: 1, timeout });
+ 
+       test("done(error), then throws", async done => {
+         if (!secondAttempt("done")) {
+@@ -361,7 +377,7 @@ test("leftover work from an earlier attempt doesn't end or fail the retry", asyn
+         if (!secondAttempt("late done")) return void (lateDone = done);
+         lateDone();
+         failAtTheEnd("late done").catch(done);
+-      }, { retry: 1, timeout: 500 });
++      }, { retry: 1, timeout });
+ 
+       test("a rejection nobody handles, and the end of the test", async () => {
+         if (!secondAttempt("floating")) return void Promise.reject(new Error("floating: the first attempt"));
+@@ -372,15 +388,7 @@ test("leftover work from an earlier attempt doesn't end or fail the retry", asyn
+     `,
    });
  
-   test("returns new string when ANSI sequences are removed", () => {
+-  await using proc = Bun.spawn({
+-    cmd: [bunExe(), "test", "stale.test.ts"],
+-    env: bunEnv,
+-    cwd: String(dir),
+-    stdout: "pipe",
+-    stderr: "pipe",
+-  });
+-
+-  const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
++  const { stdout, stderr, exitCode } = await runWithTimeLimit(String(dir), ["stale.test.ts"]);
+ 
+   expect(stdout.split("\n").filter(line => line.includes("ran to its end"))).toEqual([
+     "fulfilled late: the second attempt ran to its end",
+@@ -410,31 +418,30 @@ test("a first attempt that throws after its time limit doesn't fail the run", as
+   using dir = tempDir("retry-throws-after-timeout", {
+     "late.test.ts": `
+       import { afterEach, beforeEach, test } from "bun:test";
++      const timeout = Number(process.env.LIMIT);
+       const turn = () => new Promise(resolve => setImmediate(resolve));
+       const late = { test: Promise.withResolvers(), hook: Promise.withResolvers() };
+       let attempt = 0;
++      let calls = 0;
+ 
+       beforeEach(async () => {
+         if (++attempt === 1) await late.hook.promise;
+-      }, 250);
++      }, timeout);
+ 
+       test("retried", async () => {
+-        if (attempt === 2) await late.test.promise;
++        if (++calls === 1) await late.test.promise;
+         late.hook.reject(new Error("thrown late by the hook"));
+         late.test.reject(new Error("thrown late by the test"));
+         for (let i = 0; i < 5; i++) await turn();
+         console.log("attempt", attempt, "ran to its end");
+-      }, { retry: 2, timeout: 250 });
++      }, { retry: 2, timeout });
+     `,
+   });
+-  await using proc = Bun.spawn({
+-    cmd: [bunExe(), "test", "late.test.ts", "--reporter=junit", "--reporter-outfile=junit.xml"],
+-    env: bunEnv,
+-    cwd: String(dir),
+-    stdout: "pipe",
+-    stderr: "pipe",
+-  });
+-  const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
++  const { stdout, stderr, exitCode } = await runWithTimeLimit(String(dir), [
++    "late.test.ts",
++    "--reporter=junit",
++    "--reporter-outfile=junit.xml",
++  ]);
+   expect(stderr).not.toContain("thrown late");
+   expect(stderr).toContain("(pass) retried (attempt 3)");
+   expect(stdout).toContain("attempt 3 ran to its end\n");
 ```
 
-**File**: `test/js/node/fs/fs.test.ts` (modified, +5/-2)
+**File**: `test/docker/docker-compose.yml` (modified, +12/-0)
 ```diff
-@@ -8057,12 +8057,15 @@ describe("a throw from a node-style callback is an uncaughtException", () => {
-       const log = [];
-       fs.stat(${file}, (err, st) => {
-         log.push("fs-cb:" + (err === null) + ":" + st.isFile());
-+        setTimeout(() => log.push("setTimeout"), 1);
-+        setImmediate(() => log.push("setImmediate"));
-         process.nextTick(() => log.push("tick-from-fs-cb"));
-+        // The timer is due now, so it would come first if this callback ran among the immediates.
-+        Bun.sleepSync(5);
-       });
--      setImmediate(() => log.push("setImmediate"));
-       process.on("exit", () => console.log(log.join(",")));
-     `);
--    expect(stdout).toBe("fs-cb:true:true,tick-from-fs-cb,setImmediate");
-+    expect(stdout).toBe("fs-cb:true:true,tick-from-fs-cb,setImmediate,setTimeout");
-     expect(exitCode).toBe(0);
+@@ -8,12 +8,22 @@ services:
+   # `init: true` and no shell in the health check: as PID 1 the postmaster adopts
+   # the pg_isready that a timed-out CMD-SHELL check orphans and takes its exit
+   # status 2 for a crashed backend (all sessions die, recovery).
++  #
++  # The entrypoint copies the files to the CoW layer before the server starts.
++  # Otherwise the first open() of a file does, and on overlayfs another one that
++  # waits for it fails with EINTR at a signal, which fails the query.
+   postgres_plain:
+     build:
+       context: .
+       dockerfile: Dockerfile.postgres-plain
+     image: bun-postgres-plain:local
+     init: true
++    entrypoint: &postgres-entrypoint
++      - sh
++      - -c
++      - find "$$PGDATA" -type f ! -path "*/pg_wal/*" -print0 | xargs -0 -P 8 -n 64 truncate -s +0 && exec docker-entrypoint.sh "$$@"
++      - sh
++    command: postgres
+     ports:
+       - target: 5432
+         published: 0
+@@ -32,6 +42,7 @@ services:
+       dockerfile: Dockerfile
+     image: bun-postgres-tls:local
+     init: true
++    entrypoint: *postgres-entrypoint
+     ports:
+       - target: 5432
+         published: 0
+@@ -58,6 +69,7 @@ services:
+       dockerfile: Dockerfile.postgres-auth
+     image: bun-postgres-auth:local
+     init: true
++    entrypoint: *postgres-entrypoint
+     ports:
+       - target: 5432
+         published: 0
+```
+
+**File**: `test/js/bun/module-graph/module-graph-isolation.test.ts` (modified, +4/-3)
+```diff
+@@ -66,10 +66,11 @@ const dir = String(
+       graph.dispose();
+       // What the graph had already queued runs once; nothing that starts settles, so the loop takes
+       // no step after that.
+-      await hostTurnsPass(50);
+       const before = state.ticks;
+-      await hostTurnsPass(50);
+-      const quiet = state.ticks === before;
++      await hostTurnsPass(100);
++      // The next step of a loop that went on would take about as long as that one.
++      if (state.ticks === before + 1) await hostTurnsPass(2 * hostTurns);
++      const quiet = state.ticks <= before + 1;
+       writeSync(1, quiet ? "stops\\n" : "keeps running\\n");
+       process.exit(0);
+     `,
+```
+
+**File**: `test/js/bun/spawn/spawn_waiter_thread-fixture.js` (modified, +9/-0)
+```diff
+@@ -8,3 +8,12 @@ if (!process.env.WITHOUT_WAITER_THREAD) {
+ 
+ // It ends with this process, which has the other end of its stdin.
+ spawn(process.argv0, ["-e", "await Bun.stdin.text()"]);
++
++// Prints the share of the time with a running child that this process spent on a CPU.
++const cpu = process.cpuUsage();
++const start = performance.now();
++setTimeout(() => {
++  const { user, system } = process.cpuUsage(cpu);
++  console.log((user + system) / 1000 / (performance.now() - start));
++  process.exit(0);
++}, 500);
+```
+
+**File**: `test/js/bun/spawn/spawn_waiter_thread.test.ts` (modified, +14/-37)
+```diff
+@@ -1,50 +1,27 @@
+ import { spawn } from "bun";
+ import { expect, test } from "bun:test";
+-import { bunEnv, bunExe, isLinux, isWindows } from "harness";
++import { bunEnv, bunExe, isLinux } from "harness";
+ import { join } from "path";
+ 
+-async function run(withWaiterThread: boolean) {
+-  const proc = spawn({
+-    env: {
+-      ...bunEnv,
+-      ...(withWaiterThread
+-        ? { BUN_GARBAGE_COLLECTOR_LEVEL: "1", BUN_FEATURE_FLAG_FORCE_WAITER_THREAD: "1" }
+-        : { WITHOUT_WAITER_THREAD: "1" }),
+-    },
++test.concurrent.each([
++  ["without the waiter thread", { WITHOUT_WAITER_THREAD: "1" }],
++  ...(isLinux
++    ? [["with the waiter thread", { BUN_GARBAGE_COLLECTOR_LEVEL: "1", BUN_FEATURE_FLAG_FORCE_WAITER_THREAD: "1" }]]
++    : []),
++] as [string, Record<string, string>][])("issue #9404 %s", async (_, env) => {
++  await using proc = spawn({
++    env: { ...bunEnv, ...env },
+     stderr: "inherit",
+-    stdout: "inherit",
++    stdout: "pipe",
+     stdin: "ignore",
+     cmd: [bunExe(), join(__dirname, "spawn_waiter_thread-fixture.js")],
+   });
+-
+-  setTimeout(
+-    () => {
+-      proc.kill(process.platform !== "win32" ? "SIGKILL" : undefined);
+-    },
+-    isWindows ? 5000 : 1000,
+-  ).unref();
+-
+-  await proc.exited;
+-
+-  const resourceUsage = proc.resourceUsage()!;
++  const [stdout, exitCode] = await Promise.all([proc.stdout.text(), proc.exited]);
+ 
+   // Assert we didn't use 100% of CPU time
+-  console.log(resourceUsage.cpuTime);
+-  expect(resourceUsage?.cpuTime.total).toBeLessThan(750_000n * (isWindows ? 5n : 1n));
+-}
+-
+-test(
+-  "issue #9404",
+-  async () => {
+-    const promises = [run(false)];
+-    if (process.platform === "linux") {
+-      promises.push(run(true));
+-    }
+-
+-    await Promise.all(promises);
+-  },
+-  isWindows ? 6_000 : 5_000,
+-);
++  expect(JSON.parse(stdout)).toBeLessThan(0.75);
++  expect(exitCode).toBe(0);
++});
+ 
+ // Not everything retries a system call after EINTR: a native addon, bun:ffi, LeakSanitizer when the process exits.
+ test.skipIf(!isLinux)("a child that exits does not interrupt a system call of the main thread", async () => {
+```
+
+**File**: `test/js/bun/terminal/terminal.test.ts` (modified, +9/-4)
+```diff
+@@ -849,7 +849,7 @@ describe("Bun.Terminal", () => {
+         // Collection runs the finalizer, which hands the remaining pty fds to
+         // a close thread; poll both conditions rather than a delay.
+         let fdsAfter = openFds();
+-        for (let i = 0; i < 50 && (collected < N || fdsAfter > fdsBefore); i++) {
++        for (const end = Date.now() + 3000; Date.now() < end && (collected < N || fdsAfter > fdsBefore); ) {
+           churn();
+           Bun.gc(true);
+           await new Promise(r => setImmediate(r));
+@@ -1141,7 +1141,7 @@ describe("Bun.Terminal", () => {
+       }
+     }
+ 
+-    test("can create many terminals with FD cleanup", () => {
++    test("can create many terminals with FD cleanup", async () => {
+       const terminals: Bun.Terminal[] = [];
+       const TERMINAL_COUNT = 50;
+ 
+@@ -1166,11 +1166,16 @@ describe("Bun.Terminal", () => {
+         expect(terminal.closed).toBe(true);
+       }
+ 
+-      // Give time for cleanup
+       Bun.gc(true);
+ 
++      // Another thread closes some of them.
++      let finalFds = countOpenFds();
++      for (const end = Date.now() + 3000; finalFds - baselineFds >= TERMINAL_COUNT * 2 && Date.now() < end;) {
++        await Bun.sleep(1);
++        finalFds = countOpenFds();
++      }
++
+       // FD count should return to near baseline (within acceptable delta for GC timing)
+-      const finalFds = countOpenFds();
+       if (baselineFds >= 0 && finalFds >= 0) {
+         const fdDelta = finalFds - baselineFds;
+         // Allow some delta for async cleanup, but should be much less than the opened count
+```
+
+**File**: `test/js/node/child_process/fixtures/ipc_fixture.js` (modified, +2/-2)
+```diff
+@@ -16,8 +16,8 @@ if (process.argv[2] === "child") {
+     console.log("Parent received:", JSON.stringify(message));
    });
  
+-  // Handle child process exit
+-  child.on("exit", code => {
++  // 'exit' can come while the channel is still open.
++  child.on("close", code => {
+     console.log(`Child process exited with code ${code}`);
+     try {
+       console.log("send returned", child.send({ msg: "uh oh" }));
 ```
 
-**File**: `test/js/node/http/node-http-server-timeouts.test.ts` (modified, +2/-0)
+**File**: `test/js/node/http/node-http-server-close-drain.test.ts` (modified, +2/-2)
 ```diff
-@@ -252,6 +252,8 @@ describe("node:http server timeout enforcement", () => {
-   test("server.setTimeout callback does not fire after the socket is destroyed (#39681)", async () => {
-     const { promise: done, resolve: onDone } = Promise.withResolvers<void>();
-     const server = http.createServer((req, res) => {
-+      // The request can take more than 5ms to arrive. Its arrival starts the timer again.
-+      timeoutCalls.length = 0;
-       res.end();
-       // Hold the event loop until the socket's 5ms inactivity timer is overdue,
-       // so the destroy below races a 'timeout' that is already due.
-```
-
-**File**: `test/js/node/http/node-http-throw-behind-raw-write-fixture.js` (modified, +2/-0)
-```diff
-@@ -129,6 +129,8 @@ async function scenario(mode) {
-     if (until !== "close" && response.endsWith(until)) finished.resolve();
-   });
-   await once(client, isTLS ? "secureConnect" : "connect");
-+  // macOS can drop a reset that arrives behind data. The probe of an idle connection brings another one.
-+  if (resets) client.setKeepAlive(true, 1000);
-   client.write(written);
-   await thrown.promise;
-   await turn();
+@@ -6,6 +6,7 @@ import { Agent as HttpsAgent, createServer as createHttpsServer, get as httpsGet
+ import type { AddressInfo } from "node:net";
+ import { connect, createServer as createNetServer } from "node:net";
+ import { connect as tlsConnect } from "node:tls";
++import { untilRefused } from "../../../_util/until-refused";
+ 
+ // Node's net.Server#close callback (and the 'close' event) only fires once
+ // every accepted connection has ended. A connection that was mid-request
+@@ -313,8 +314,7 @@ test.each([
+     expect(await closed.promise).toBeUndefined();
+     expect(called).toBe(false);
+     // The port is free again: no second listener is left behind.
+-    const refused = connect((address as AddressInfo).port, "127.0.0.1");
+-    expect((await once(refused, "error"))[0].code).toBe("ECONNREFUSED");
++    await untilRefused((address as AddressInfo).port);
+   } finally {
+     server.close();
+   }
 ```
 
 ---
 
-### Incident Patch 3: `d862e142` (2026-12-02)
-**Commit Message**: test: fix the Ctrl-Z race of no-orphans, and leave no process behind (#49873)
+### Incident Patch 2: `c8d0838d` (2026-12-02)
+**Commit Message**: test: fix races in spawn, HTTP/2, test runner, watch and socket tests (#49909)
 
 ### What does this PR do?
 
-Tests only.
+Fixes races in 15 test files. Tests only. Numbers are failures before →
+after, with threads or processes stalled at random.
 
-- **`no-orphans`, Ctrl-Z** (60 flaky results since November 20). `bun
-run` hands the terminal to the script after the spawn, and the test sent
-`^Z` as soon as the script had started, so it could reach `bun run`. The
-script now says that it is ready once it is in the foreground. The
-stand-in for the shell no longer takes the terminal back by a late
-`tcsetpgrp`.
-- **Processes left behind.** `does-not-hang.js` left a `sleep 999999`
-and `spawn_waiter_thread-fixture.js` a Bun that sleeps for days, on each
-run. Both children now end with the test.
-- **Follow-ups from the reviews of #49857 and #49859.** The S3 leak test
-sets the `S3_*` names, which win over `AWS_*`, and uses
-`withoutAsanQuarantine`. `s3.test.ts` restores
-`NODE_TLS_REJECT_UNAUTHORIZED` and accepts a region from the
-environment. `init.test.ts` has an install cache of its own.
+| test | cause | |
+|---|---|---|
+| `spawn-signal` | fixed waits for the child | 56/60 → 0/60, Windows
+21/200 → 0/200 |
+| `serve-http2-lifecycle` | slept instead of waiting for the paused read
+| 40/40 → 0/40 |
+| `parallel` | a sleep had to outlast the other workers | 24/40 → 0/40 |
+| `websocket` big messages | own timer | 28/30 → 0/30 |
+| `expect-deferred`, `02499` | limits below a slow run | 16/16 → 0/16 |
+| `process-stdin` | needed 3 of 8 tries at an order that is one in two
+on a busy machine | Windows 53/128 → 0/128 |
+| `process-execve` | listened again on a port that another test can get;
+now counts sockets | 1 in CI |
+| `fs` | 100 ms limit | 7/40 → 0/40 |
+| `26142` | killed the server after 3 s | |
+| `fake-timers` | 100 ms bound on real time | |
+| `hot/watch` | truncate + write can be two reloads | 3 in CI, not
+reproduced |
+| `filter-workspace` | counted lines over several redraws | 1 on macOS,
+not reproduced on Linux |
+| `node-net`, `socket`, `webso
+
+**File**: `test/cli/hot/watch.test.ts` (modified, +6/-15)
+```diff
+@@ -27,21 +27,12 @@ describe("--watch works", async () => {
+       expect(done).toBe(false);
+       expect(line).toBe("hello #1");
+ 
+-      await writeFile(tmpfile, "console.log('hello #2')");
+-      ({ value: line } = await iter.next());
+-      expect(line).toBe("hello #2");
+-
+-      await writeFile(tmpfile, "console.log('hello #3')");
+-      ({ value: line } = await iter.next());
+-      expect(line).toBe("hello #3");
+-
+-      await writeFile(tmpfile, "console.log('hello #4')");
+-      ({ value: line } = await iter.next());
+-      expect(line).toBe("hello #4");
+-
+-      await writeFile(tmpfile, "console.log('hello #5')");
+-      ({ value: line } = await iter.next());
+-      expect(line).toBe("hello #5");
++      for (let i = 2; i <= 5; i++) {
++        // One system call. A write that also truncates can cause two reloads, or one that finds the file empty.
++        await writeFile(tmpfile, `console.log('hello #${i}')`, { flag: "r+" });
++        ({ value: line } = await iter.next());
++        expect(line).toBe(`hello #${i}`);
++      }
+ 
+       process.kill("SIGKILL");
+       await process.exited;
+```
+
+**File**: `test/cli/run/filter-workspace.test.ts` (modified, +1/-1)
+```diff
+@@ -711,7 +711,7 @@ describe("bun", () => {
+   test("respects --elide-lines argument", () => {
+     runElideLinesTest({
+       elideLines: 15,
+-      target_pattern: [/\[5 lines elided\]/, /(?:log_line[\s\S]*?){20}/],
++      target_pattern: [/\[5 lines elided\](?:[^\n]*\n[^\n]*log_line){15}/],
+     });
+   });
+ 
+```
+
+**File**: `test/cli/test/parallel.test.ts` (modified, +7/-2)
+```diff
+@@ -1124,8 +1124,13 @@ test("--parallel work-stealing balances an uneven directory split", async () =>
+   // worker 3 owns the three fast files and finishes first. It then steals
+   // from the back of the largest a-range. Assertions: all 11 complete, and the
+   // PID that ran d/ also ran at least one a/ file (the steal).
+-  const slow = `import {test,expect} from "bun:test"; import {appendFileSync} from "fs";
+-    test("t", async () => { appendFileSync(process.env.LOG, JSON.stringify({pid: process.pid, file: import.meta.path}) + "\\n"); await Bun.sleep(250); expect(1).toBe(1); });`;
++  // An a/ file ends once all four workers are in one.
++  const slow = `import {test} from "bun:test"; import {appendFileSync, mkdirSync, readdirSync} from "fs";
++    test("t", async () => {
++      appendFileSync(process.env.LOG, JSON.stringify({pid: process.pid, file: import.meta.path}) + "\\n");
++      mkdirSync("in-a/" + process.pid, { recursive: true });
++      while (readdirSync("in-a").length < 4) await Bun.sleep(5);
++    }, 30_000);`;
+   const fast = `import {test,expect} from "bun:test"; import {appendFileSync} from "fs";
+     test("t", () => { appendFileSync(process.env.LOG, JSON.stringify({pid: process.pid, file: import.meta.path}) + "\\n"); expect(1).toBe(1); });`;
+   const files: Record<string, string> = {};
+```
+
+**File**: `test/js/bun/http/serve-http2-fixture.ts` (modified, +3/-4)
+```diff
+@@ -231,13 +231,12 @@ async function handler(req: Request, server: Bun.Server<undefined>): Promise<Res
+           },
+         }),
+       );
+-    case "/slow-read": {
+-      // Consumes the body with a pause after every chunk; ?ms= sets the pause.
+-      const ms = Number(url.searchParams.get("ms") ?? "0");
++    case "/paused-read": {
++      // Reads one chunk, and the rest once GET /release-late-read arrives.
+       let n = 0;
+       for await (const c of req.body!) {
++        if (n === 0) await (lateRead ??= Promise.withResolvers()).promise;
+         n += c.length;
+-        if (ms) await Bun.sleep(ms);
+       }
+       return new Response(String(n));
+     }
+```
+
+**File**: `test/js/bun/http/serve-http2-lifecycle.test.ts` (modified, +5/-17)
+```diff
+@@ -1,11 +1,9 @@
+ import { drainMicrotasks } from "bun:jsc";
+ import { describe, expect, test } from "bun:test";
+ import { bunEnv, bunExe, tempDir, tls as tlsCert } from "harness";
+-import http2 from "node:http2";
+ import tls from "node:tls";
+ import {
+   F,
+-  H2Result,
+   RawH2,
+   T,
+   baseHeaders,
+@@ -198,23 +196,13 @@ describe.concurrent("Bun.serve http2 lifecycle", () => {
+   });
+ 
+   test("a paused (slowly read) request body does not idle out the connection", async () => {
+-    // usockets ticks timeouts in 4 s steps, so this needs real seconds.
++    // usockets ticks timeouts in 4 s steps, and with this timeout each tick closes whatever is not paused.
+     await using fx = await startFixture({ tls: false, idleTimeout: 2 });
++    const tick = async () => (await RawH2.connect(fx.port, false)).waitForClose();
++    await tick();
+     const session = await connectH2(fx.port, false);
+-    const res = await new Promise<H2Result>((resolve, reject) => {
+-      const r = session.request({ ":path": "/slow-read?ms=700", ":method": "POST" }, { endStream: false });
+-      const chunks: Buffer[] = [];
+-      let headers: http2.IncomingHttpHeaders = {};
+-      r.on("response", h => (headers = h));
+-      r.on("data", (c: Buffer) => chunks.push(c));
+-      r.on("end", () => resolve({ status: Number(headers[":status"]), headers, body: Buffer.concat(chunks) }));
+-      r.on("error", reject);
+-      // 12 × 512 KB; at 700 ms per delivered chunk the stream sits paused
+-      // (window closed) for well over idleTimeout in total.
+-      let i = 0;
+-      const next = () => (i++ < 12 ? r.write(Buffer.alloc(512 * 1024), next) : r.end());
+-      next();
+-    });
++    const response = request(session, { ":path": "/paused-read", ":method": "POST" }, Buffer.alloc(12 * 512 * 1024));
++    const [res] = await Promise.all([response, tick().then(() => request(session, { ":path": "/release-late-read" }))]);
+     expect(res.body.toString()).toBe(String(12 * 512 * 1024));
+     session.close();
+   }, 40000);
+```
+
+**File**: `test/js/bun/net/socket.test.ts` (modified, +3/-3)
+```diff
+@@ -211,7 +211,7 @@ describe.concurrent("socket", () => {
+     connect({
+       data,
+       hostname: "localhost",
+-      port: 55555,
++      port: 1,
+       socket: {
+         connectError(socket, error) {
+           expect(socket).toBeDefined();
+@@ -261,7 +261,7 @@ describe.concurrent("socket", () => {
+       for (let i = 0; i < quantity; i++) {
+         promises[i] = connect({
+           hostname: "localhost",
+-          port: 55555,
++          port: 1,
+           socket: {
+             connectError(socket, error) {},
+             data() {},
+@@ -286,7 +286,7 @@ describe.concurrent("socket", () => {
+     connect({
+       data,
+       hostname: "localhost",
+-      port: 55555,
++      port: 1,
+       socket: {
+         connectError(socket, error) {
+           expect(socket).toBeDefined();
+```
+
+**File**: `test/js/bun/spawn/spawn-signal.test.ts` (modified, +14/-13)
+```diff
+@@ -4,7 +4,6 @@ import { bunEnv, bunExe } from "harness";
+ test("spawn AbortSignal works after spawning", async () => {
+   const controller = new AbortController();
+   const { signal } = controller;
+-  const start = performance.now();
+   const subprocess = Bun.spawn({
+     cmd: [bunExe(), "--eval", "await Bun.sleep(100000)"],
+     env: bunEnv,
+@@ -16,8 +15,7 @@ test("spawn AbortSignal works after spawning", async () => {
+   await Bun.sleep(1);
+   controller.abort();
+   expect(await subprocess.exited).not.toBe(0);
+-  const end = performance.now();
+-  expect(end - start).toBeLessThan(100);
++  expect(subprocess.signalCode).toBe("SIGTERM");
+ });
+ 
+ test("spawn AbortSignal throws if already aborted", async () => {
+@@ -121,7 +119,6 @@ test("spawn AbortSignal args validation", async () => {
+ });
+ 
+ test("spawnSync AbortSignal works as timeout", async () => {
+-  const start = performance.now();
+   const subprocess = Bun.spawnSync({
+     cmd: [bunExe(), "--eval", "await Bun.sleep(100000)"],
+     env: bunEnv,
+@@ -132,18 +129,22 @@ test("spawnSync AbortSignal works as timeout", async () => {
+   });
+ 
+   expect(subprocess.success).toBeFalse();
+-  const end = performance.now();
+-  expect(end - start).toBeLessThan(100);
++  expect(subprocess.signalCode).toBe("SIGTERM");
+ });
+ 
+ test("spawnSync kills the child immediately when AbortSignal.timeout() has already elapsed", () => {
+-  const signal = AbortSignal.timeout(1);
+-  // The timer is due but cannot fire until the next event loop iteration.
+-  Bun.sleepSync(20);
+-  const start = performance.now();
+-  const { signalCode } = Bun.spawnSync({ cmd: [bunExe(), "--eval", "await Bun.sleep(100000)"], env: bunEnv, signal });
+-  expect(signalCode).toBe("SIGTERM");
+-  expect(performance.now() - start).toBeLessThan(500);
++  // A busy machine makes a process start and end late, so the fastest counts.
++  let fastest = Infinity;
++  for (let attempt = 0; attempt < 5 && fastest >= 500; attempt++) {
++    const signal = AbortSignal.timeout(1);
++    // The timer is due but cannot fire until the next event loop iteration.
++    Bun.sleepSync(20);
++    const start = performance.now();
++    const { signalCode } = Bun.spawnSync({ cmd: [bunExe(), "--eval", "await Bun.sleep(100000)"], env: bunEnv, signal });
++    fastest = Math.min(fastest, performance.now() - start);
++    expect(signalCode).toBe("SIGTERM");
++  }
++  expect(fastest).toBeLessThan(500);
+ });
+ 
+ test("spawn AbortSignal that nothing else references still kills the child after GC", async () => {
+```
+
+**File**: `test/js/bun/test/expect-deferred.test.ts` (modified, +1/-1)
+```diff
+@@ -1099,7 +1099,7 @@ describe.concurrent(".resolves and .rejects", () => {
+           }
+         }
+         console.log((await Promise.all(matchers)).length);
+-      });
++      }, 60_000);
+     `);
+     expect(stdout).toEqual(["300"]);
+     expect(exitCode).toBe(0);
+```
+
+---
+
+### Incident Patch 3: `eb788fcf` (2026-12-03)
+**Commit Message**: Test spreads of views of shared memory that another thread changes (#49872)
+
+### What does this PR do?
+
+Adds two programs to `test/aot/parallel/copies-by-spread`. Each spreads
+a view of shared memory while another thread changes that memory:
+
+- `another-thread-grows-shared-memory-under-the-view-that-is-spread.ts`:
+the list is as long as the view was when it was asked.
+- `another-thread-stores-into-the-view-that-is-spread.ts`: the elements
+of the list are numbers.
+
+They test oven-sh/WebKit#1102, which the engine that `main` pins
+(`0a291857`) holds. oven-sh/WebKit#1110 changes the same code; they do
+not wait for it.
+
+There is no other change. The branch carries older commits whose content
+is not part of the diff, so please squash.
 
 ### How did you verify your code works?
 
-- `no-orphans` on two cores: 2 of 600 fail before, 0 of 1500 after.
-- No process is left after the spawn tests.
-- The files pass on Linux debug or release, but for the four real
-installs of `in
+Debug build of `main` with the pinned engine: `bun-debug
+test/aot/run-parallel.ts` on both programs, all four builds of each,
+three runs: all pass. With oven-sh/WebKit#1110 on top of the pinned
+engine, one run: all pass. On an engine from before oven-sh/WebKit#1102
+both programs crashed.
 
-**File**: `test/cli/init/init.test.ts` (modified, +2/-2)
+Only Linux x64 was run by hand.
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
+---------
+
+Co-authored-by: robobun <[R
+
+**File**: `test/aot/parallel/copies-by-spread/another-thread-grows-shared-memory-under-the-view-that-is-spread.ts` (added, +32/-0)
 ```diff
-@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
- import fs, { readdirSync } from "fs";
- import { bunEnv, bunExe, isWindows, tempDir } from "harness";
- import path from "path";
--import { TestRegistry } from "registry";
-+import { installEnv, TestRegistry } from "registry";
- 
- // Whether `bun init` emits CLAUDE.md depends on a `claude` binary being on
- // PATH, which varies by CI machine — disable the detection so the directory
-@@ -13,7 +13,7 @@ const realInstallEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
- // registry has empty packages for the blank template and nothing for the others.
- const storage = tempDir("bun-init-registry", {});
- const registry = new TestRegistry({ storage: String(storage) }).start();
--const initEnv = { ...realInstallEnv, BUN_CONFIG_REGISTRY: registry.url };
-+const initEnv = { ...installEnv(String(storage), realInstallEnv), BUN_CONFIG_REGISTRY: registry.url };
- 
- beforeAll(async () => {
-   for (const [name, version] of [
+@@ -0,0 +1,32 @@
++// Another thread lengthens the memory that a view follows while the view is spread: what is copied is as long as the view was when it was asked.
++const rounds = 40;
++if (Bun.isMainThread) {
++  const flags = new Int32Array(new SharedArrayBuffer(8));
++  const buffers = Array.from({ length: rounds }, () => new SharedArrayBuffer(3200, { maxByteLength: 1 << 20 }));
++  const worker = new Worker(import.meta.url);
++  worker.postMessage({ flags, buffers });
++  const spread = (view: Int32Array) => [...view];
++  const spreadBehind = (view: Int32Array) => [1, 2, ...view];
++  const spreadNumbers = (view: Float64Array) => [0.5, ...view];
++  let wrong = 0;
++  for (let round = 0; round < rounds; round++) {
++    const integers = new Int32Array(buffers[round]!);
++    const numbers = new Float64Array(buffers[round]!);
++    Atomics.store(flags, 0, round + 1);
++    while (Atomics.load(flags, 1) <= round) {
++      const lists = [spread(integers), spreadBehind(integers), spreadNumbers(numbers)];
++      for (const list of lists) if (list.length < 400 || list.at(-1) !== 0) wrong++;
++    }
++  }
++  console.log(wrong);
++  worker.terminate();
++} else {
++  onmessage = ({ data: { flags, buffers } }: MessageEvent<{ flags: Int32Array; buffers: SharedArrayBuffer[] }>) => {
++    for (let round = 0; round < buffers.length; round++) {
++      while (Atomics.load(flags, 0) <= round);
++      for (let turn = 0; turn < 2000 + round * 37; turn++) Atomics.load(flags, 0);
++      buffers[round]!.grow(1 << 20);
++      Atomics.store(flags, 1, round + 1);
++    }
++  };
++}
 ```
 
-**File**: `test/cli/run/no-orphans.test.ts` (modified, +5/-5)
+**File**: `test/aot/parallel/copies-by-spread/another-thread-stores-into-the-view-that-is-spread.ts` (added, +27/-0)
 ```diff
-@@ -804,25 +804,25 @@ test.concurrent.skipIf(!isPosix || !hasPerl)(
-       `perl -MPOSIX -e '` +
-       `$|=1; ` +
-       `$SIG{CONT}=sub{ print "RESUMED\\n" }; ` +
-+      // `give()` runs behind the spawn, and until then ^Z goes to `bun run`.
-+      `select(undef, undef, undef, 0.001) until tcgetpgrp(0) == getpgrp(); ` +
-       `printf "READY %d\\n", getpgrp(); ` +
-       `sleep 1 while 1'`;
- 
-     // Minimal interactive-shell stand-in. SIGTTOU ignored so `tcsetpgrp` from
-     // the background succeeds instead of EIO (session-leader pgroup is
--    // orphaned). BUN_PGID is printed *before* handing off the foreground so
--    // ordering vs. READY is deterministic. `${^CHILD_ERROR_NATIVE}` — not
-+    // orphaned). `${^CHILD_ERROR_NATIVE}` — not
-     // `$?` — carries the raw WIFSTOPPED bits on a WUNTRACED return.
-     const shellSim =
-       `use POSIX qw(:sys_wait_h setpgid tcsetpgrp WIFSTOPPED);` +
-       `$|=1; $SIG{TTOU}="IGNORE"; ` +
-       `my $bun = fork(); ` +
-       // Child sets its own pgroup AND makes itself foreground *before* exec
--      // so `JobControl.give()`'s `tcgetpgrp(0)==getpgrp()` gate is satisfied
--      // regardless of whether the parent's tcsetpgrp won the fork race.
-+      // so `JobControl.give()`'s `tcgetpgrp(0)==getpgrp()` gate is satisfied. A
-+      // tcsetpgrp in the parent could come late and take it from the script.
-       `if ($bun == 0) { setpgid(0,0); tcsetpgrp(0,$$); ` +
-       `  exec($ENV{BUN_EXE}, "run", "--no-orphans", "--silent", "dev") or die $!; } ` +
-       `setpgid($bun, $bun); ` +
--      `tcsetpgrp(0, $bun); ` +
-       `print "BUN_PGID $bun\\n"; ` +
-       `while (1) { ` +
-       `  my $w = waitpid($bun, WUNTRACED); last if $w <= 0; ` +
-```
-
-**File**: `test/js/bun/s3/s3.leak.test.ts` (modified, +10/-8)
-```diff
-@@ -1,5 +1,5 @@
- import { afterAll, expect, it } from "bun:test";
--import { bunEnv, bunExe } from "harness";
-+import { bunEnv, bunExe, isCI, withoutAsanQuarantine } from "harness";
- import path from "path";
- import { spawnServer } from "s3-server";
- 
-@@ -15,14 +15,16 @@ it.each(["s3().stream()", "s3().text()", "s3().writer().write()", "s3().write()"
-     await using proc = Bun.spawn({
-       cmd: [bunExe(), "--smol", path.join(import.meta.dir, "s3-leak-fixture.js"), transfer],
-       env: {
--        ...bunEnv,
--        ASAN_OPTIONS: [bunEnv.ASAN_OPTIONS, "quarantine_size_mb=4"].filter(Boolean).join(":"),
-+        ...withoutAsanQuarantine(bunEnv),
-         BUN_JSC_gcMaxHeapSize: "503316",
-         NODE_EXTRA_CA_CERTS: cert,
--        AWS_ACCESS_KEY_ID: s3Options.accessKeyId,
--        AWS_SECRET_ACCESS_KEY: s3Options.secretAccessKey,
--        AWS_ENDPOINT: s3Options.endpoint,
--        AWS_BUCKET: s3Options.bucket,
-+        S3_ACCESS_KEY_ID: s3Options.accessKeyId,
-+        S3_SECRET_ACCESS_KEY: s3Options.secretAccessKey,
-+        S3_ENDPOINT: s3Options.endpoint,
-+        S3_BUCKET: s3Options.bucket,
-+        S3_REGION: s3Options.region,
-+        S3_SESSION_TOKEN: undefined,
-+        AWS_SESSION_TOKEN: undefined,
-       },
-       stderr: "pipe",
-       stdout: "pipe",
-@@ -34,5 +36,5 @@ it.each(["s3().stream()", "s3().text()", "s3().writer().write()", "s3().write()"
-     expect(parseInt(stdout)).toBeLessThan(50);
-     expect(exitCode).toBe(0);
-   },
--  30 * 1000,
-+  isCI ? undefined : 30_000,
- );
-```
-
-**File**: `test/js/bun/s3/s3.test.ts` (modified, +5/-2)
-```diff
-@@ -24,16 +24,19 @@ const [localServer, tlsServer] = await Promise.all([
-   spawnServer({ ...serverOptions, region: "us-east-1" }),
-   spawnServer({
-     ...serverOptions,
--    region: "auto",
-+    // What a client that is told no region signs for.
-+    region: process.env.S3_REGION || process.env.AWS_REGION || "auto",
-     tls: {
-       cert: path.join(import.meta.dir, "../http/fixtures/cert.pem"),
-       key: path.join(import.meta.dir, "../http/fixtures/cert.key"),
-     },
-   }),
- ]);
-+const { NODE_TLS_REJECT_UNAUTHORIZED } = process.env;
- process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
- afterAll(async () => {
--  delete process.env.NODE_TLS_REJECT_UNAUTHORIZED;
-+  if (NODE_TLS_REJECT_UNAUTHORIZED === undefined) delete process.env.NODE_TLS_REJECT_UNAUTHORIZED;
-+  else process.env.NODE_TLS_REJECT_UNAUTHORIZED = NODE_TLS_REJECT_UNAUTHORIZED;
-   await Promise.all([localServer.stop(), tlsServer.stop()]);
- });
- const localCredentials: S3Credentials = {
-```
-
-**File**: `test/js/bun/spawn/does-not-hang.js` (modified, +3/-3)
-```diff
-@@ -1,7 +1,7 @@
--import { shellExe } from "harness";
--
- const s = Bun.spawn({
--  cmd: [shellExe(), "-c", "sleep 999999"],
-+  // It ends when the test closes the pipe.
-+  cmd: [process.execPath, "-e", "await Bun.stdin.text()"],
-+  stdin: "inherit",
- });
- 
- s.unref();
-```
-
-**File**: `test/js/bun/spawn/spawn.test.ts` (modified, +5/-2)
-```diff
-@@ -713,10 +713,13 @@ describe("spawn unref and kill should not hang", () => {
-   it("should not hang after unref", async () => {
-     const proc = spawn({
-       cmd: [bunExe(), path.join(import.meta.dir, "does-not-hang.js")],
-+      env: bunEnv,
-+      stdin: "pipe",
-     });
- 
--    await proc.exited;
--    expect().pass();
-+    const exitCode = await proc.exited;
-+    await proc.stdin.end();
-+    expect(exitCode).toBe(0);
-   });
- });
- 
-```
-
-**File**: `test/js/bun/spawn/spawn_waiter_thread-fixture.js` (modified, +2/-1)
-```diff
-@@ -6,4 +6,5 @@ if (!process.env.WITHOUT_WAITER_THREAD) {
-   }
- }
- 
--spawn(process.argv0, ["-e", "Bun.sleepSync(999999999)"]);
-+// It ends with this process, which has the other end of its stdin.
-+spawn(process.argv0, ["-e", "await Bun.stdin.text()"]);
+@@ -0,0 +1,27 @@
++// Another thread stores into shared memory while a view of it is spread: the elements of the list are numbers, whatever its bits were in between.
++if (Bun.isMainThread) {
++  const shared = new SharedArrayBuffer(512);
++  const numbers = new Float64Array(shared);
++  const started = new Int32Array(shared, 0, 1);
++  const worker = new Worker(import.meta.url);
++  worker.postMessage(shared);
++  while (Atomics.load(started, 0) === 0);
++  const spread = (view: Float64Array) => [...view];
++  let others = 0;
++  for (let turn = 0; turn < 300_000; turn++) {
++    const list = spread(numbers);
++    for (let place = 0; place < list.length; place++) if (typeof list[place] !== "number" || !(place in list)) others++;
++  }
++  console.log(others);
++  worker.terminate();
++} else {
++  onmessage = ({ data }: MessageEvent<SharedArrayBuffer>) => {
++    const words = new BigUint64Array(data);
++    const started = new Int32Array(data, 0, 1);
++    for (;;) {
++      words[30] = 0xfffe000000000010n;
++      Atomics.store(started, 0, 1);
++      words[30] = 0x3ff0000000000000n;
++    }
++  };
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49878** (2026-12-02): windows: convert Bun.file() paths like node:fs does (@dylan-conway)
-- **PR #49876** (2026-12-02): windows: check what unlink and rmdir opened before deleting it (@dylan-conway)
-- **PR #49873** (2026-12-02): test: fix the Ctrl-Z race of no-orphans, and leave no process behind (@dylan-conway)
-- **PR #49867** (2026-12-02): Bun.write: send small writes to s3:// paths straight to S3 (@dylan-conway)
-- **PR #49866** (closed): install: fix EBUSY on Windows when installs share a cold cache (@dylan-conway)
-- **PR #49860** (2026-12-02): windows: fix spawning packaged apps by their full path (@dylan-conway)
+- **PR #49936** (closed): windows: do not recreate WSL symlinks in fs.cp (@dylan-conway)
+- **PR #49923** (closed): windows: do not read WSL symlinks as Windows symlinks (@dylan-conway)
+- **PR #49922** (2026-12-03): windows: deliver a queued console key in the first turn in raw mode (@dylan-conway)
+- **PR #49921** (2026-12-03): windows: read all queued console input in one turn in raw mode (@dylan-conway)
+- **PR #49920** (2026-12-03): pm diff: show a carriage return unless it is known to change nothing (@alii)
+- **PR #49919** (closed): fs.Utf8Stream: do not lose writes (@dylan-conway)
 
 ---
 
@@ -1793,35 +1783,82 @@ installs of `in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. AOT and bun check: fix module loading, test runs and errors that depend on threa
+## X. test: fix races in worker, terminal, retry, WebSocket and database tests
 
 **RULE**:
-When implementing operations in `docs/compiler/compatibility.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/cli/test/retry-flag.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb0ed8ad`: AOT and bun check: fix module loading, test runs and errors that depend on threads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70bfc9b9`: test: fix races in worker, terminal, retry, WebSocket and database tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/compiler/compatibility.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/cli/test/retry-flag.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Replacing, redefining or deleting one of these globals: `Object`, `Array`, `String`, `Number`, `Boolean`, `BigInt`, `Symbol`, `RegExp`, `Map`, `Set`, `WeakSet`, `Math`, `JSON`, `Reflect`, `Proxy`, `Atomics`, `ArrayBuffer`, the typed arrays, `globalThis` and `process`. So `Array = List`, `globalThis.Array = List`, `Object.defineProperty(globalThis, "Math", d)` and `delete globalThis.JSON` throw.
-- What the language looks up by itself, added to a prototype that doesn't have it: `Array.prototype[Symbol.toPrimitive]`, `Array.prototype.then`, `Array.prototype.toJSON`, `RegExp.prototype.toJSON`, `Array.prototype[0]`, `Function.prototype.prototype`.
-- Code from a string can `import()` your entry points. Any other file may throw `Cannot load`, and a `require()` written in such code may throw `MODULE_NOT_FOUND`. Pass the module to that code instead. From a JSON file in the executable it gets the `default` export. A named one throws a `ReferenceError` when it's read, unless an `import` of yours names it. `new Function("path", "return import(path)")` and `eval("import('./a.js')")`, with strings that are written out like that, are compiled as that `import()`. If your program has replaced `ev
+// The time limit that ends the first attempt is the one of the last attempt too, which a busy machine can run past.
+async function runWithTimeLimit(cwd: string, args: string[]) {
+  for (let limit = 250; ; limit *= 4) {
+    await using proc = Bun.spawn({
+      cmd: [bunExe(), "test", ...args],
+      env: { ...bunEnv, LIMIT: String(limit) },
+      cwd,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
+    if (!stderr.includes("timed out") || limit === 4000) return { stdout, stderr, exitCode };
+  }
+}
+
+      const timeout = Number(process.env.LIMIT);
+      }, { retry: 1, timeout });
+      }, { retry: 1, timeout });
+      }, { retry: 1, timeout });
+  const { stdout, stderr, exitCode } = await runWithTimeLimit(String(dir), ["stale.test.ts"]);
+      const timeout = Number(process.env.LIMIT);
+      let calls = 0;
+      }, timeout);
+        if (++calls === 1) await late.test.promise;
+      }, { retry: 2, timeout });
+  const { stdout, stderr, exitCode } = await runWithTimeLimit(String(dir), [
+    "late.test.ts",
+    "--reporter=junit",
+    "--reporter-outfile=junit.xml",
+  ]);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Replacing a global that the language itself uses: `globalThis.Array = List`, `globalThis.Map = Other`.
-- What the language looks up by itself, added to a prototype that doesn't have it: `Array.prototype[Symbol.toPrimitive]`, `Array.prototype.then`, `Array.prototype.toJSON`, `RegExp.prototype.toJSON`, `Array.prototype[0]`.
-- Code from a string can `import()` your entry points. Any other file may throw `Cannot load`. Pass the module to that code instead. From a JSON file in the executable it gets the `default` export. A named one throws a `ReferenceError` when it's read, unless an `import` of yours names it. `new Function("path", "return import(path)")` and `eval("import('./a.js')")`, with strings that are written out like that, are compiled as that `import()`. If your program has replaced `eval` or `Function` when such a call runs, the replacement is called where the build can see that you replace it (`globalThis.eval = f`, `Object.assign(globalThis, { eval: f })`, `Object.defineProperty(globalThis, "eval", { value: f })`). Otherwise the call throws an `EvalError`.
+      }, { retry: 1, timeout: 500 });
+      }, { retry: 1, timeout: 500 });
+      }, { retry: 1, timeout: 500 });
+  await using proc = Bun.spawn({
+    cmd: [bunExe(), "test", "stale.test.ts"],
+    env: bunEnv,
+    cwd: String(dir),
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+
+  const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
+      }, 250);
+        if (attempt === 2) await late.test.promise;
+      }, { retry: 2, timeout: 250 });
+  await using proc = Bun.spawn({
+    cmd: [bunExe(), "test", "late.test.ts", "--reporter=junit", "--reporter-outfile=junit.xml"],
+    env: bunEnv,
+    cwd: String(dir),
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+  const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb0ed8ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70bfc9b9` are properly handled with clean fallback behavior.
 
 
 ## Consequences

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T12:09:36.090Z",
-    "lastVerified": "2026-12-03T12:09:36.090Z",
+    "lastChecked": "2026-12-03T12:19:32.064Z",
+    "lastVerified": "2026-12-03T12:19:32.064Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T11:34:16.307Z",
+    "lastChecked": "2026-12-03T12:19:32.056Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T11:34:16.307Z"
+    "lastVerified": "2026-12-03T12:19:32.056Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -710,9 +710,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-03T06:55:30.866Z",
+    "lastChecked": "2026-12-03T12:19:27.276Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-12-03T06:55:30.866Z"
+    "lastVerified": "2026-12-03T12:19:27.276Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -3617,9 +3617,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-02T15:44:30.257Z",
+    "lastChecked": "2026-12-03T12:19:29.754Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-02T15:44:30.257Z"
+    "lastVerified": "2026-12-03T12:19:29.754Z"
   },
   "vi-websocat": {
     "name": "websocat",
@@ -4505,8 +4505,8 @@
     "officialUrl": "https://github.com/hashicorp/terraform",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T17:04:32.306Z",
-    "lastVerified": "2026-12-02T17:04:32.306Z",
+    "lastChecked": "2026-12-03T12:19:24.773Z",
+    "lastVerified": "2026-12-03T12:19:24.773Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-hashicorp-terraform",
@@ -8066,14 +8066,14 @@
     "officialUrl": "https://github.com/oven-sh/bun",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T09:28:30.579Z",
-    "lastVerified": "2026-12-02T09:28:30.579Z",
+    "lastChecked": "2026-12-03T12:19:23.637Z",
+    "lastVerified": "2026-12-03T12:19:23.637Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "145172dbed705edd07c49bced5d8a37f367144943826c9913f56eeb2e728a2ce",
+    "contentHash": "cb3f5bff22745cab738f53fdd49beed0432dd8b66c55e3c0b8d30a91a1f3f06a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11427,5 +11427,39 @@
     "lastChecked": "2026-12-03T12:09:26.047Z",
     "revisionIdentifier": "2c391bc9",
     "lastVerified": "2026-12-03T12:09:26.047Z"
+  },
+  "dubzzz-fast-check": {
+    "name": "dubzzz/fast-check",
+    "officialUrl": "https://github.com/dubzzz/fast-check",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-03T12:19:25.562Z",
+    "lastVerified": "2026-12-03T12:19:25.562Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dubzzz-fast-check",
+    "contentHash": "cdfbf90ad6eeac43dad8c9cbda33e340b4a971fe83daaebe531e521252b988d5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "iliyami-macsai": {
+    "name": "iliyami/MacSai",
+    "officialUrl": "https://github.com/iliyami/MacSai",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-03T12:19:26.684Z",
+    "lastVerified": "2026-12-03T12:19:26.684Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-iliyami-macsai",
+    "contentHash": "ef0b5226be9f8f5f16f9f2e71b4851b355d3b54e52a1c6bf48315b2c50cd51b3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

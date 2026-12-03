@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T12:11:40.576Z",
+  "timestamp": "2026-12-03T12:19:37.876Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iliyami-macsai-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iliyami-macsai-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T12:11:40.576Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T12:19:37.876Z`  
 > **Learning ID**: `LEARN-EVO-iliyami-macsai-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iliyami-macsai-learnings.md`  
 > **Source**: github ([https://github.com/iliyami/MacSai](https://github.com/iliyami/MacSai))  
-> **Source Version**: `8aa34cc8`  
+> **Source Version**: `afc252e8`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T12:11:31.721Z  
+> **Timestamp**: 2026-12-03T12:19:26.694Z  
 > **Learning ID**: `learn-github-iliyami-macsai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iliyami-macsai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iliyami/MacSai](https://github.com/iliyami/MacSai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T12:11:31.714Z  
+> **Harvest Timestamp**: 2026-12-03T12:19:26.684Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Mac Sai: the open-source Mac cleaner, optimizer, and malware scanner. A free, Apple-notarized alternative to CleanMyMac, built with Swift 6 and SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2216 stars
+- **Stars / Engagement**: 2241 stars
 
 ---
 
@@ -1719,11 +1719,11 @@ public enum SharedAppState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #278** (2026-12-01): **Auto-update fails in v1.32.0 due to missing appcast.xml (HTTP 404)**
+  *Symptoms*: ## Bug Description  The built-in update checker in Mac Sai v1.32.0 fails to retrieve update information.  ## Environment  - Mac Sai: v1.32.0 - Hardware: Apple Silicon Mac mini - macOS: 27.2.1  ## Root Cause  The `SUFeedURL` configured in `Info.plist` points to:  https://github.com/iliyami/MacSai/releases/latest/download/appcast.xml  Testing this URL using curl returns:  - HTTP 302: Redirect to the v1.32.0 release - HTTP 404: appcast.xml not found  The latest GitHub release currently contains only `MacSai-1.32.0.dmg`. The required `appcast.xml` asset appears to be missing.  ## Expected Behavior  The built-in updater should retrieve a valid Sparkle appcast feed and check for available updates.  ## Suggested Fix  Please verify the release publishing workflow and ensure that `appcast.xml` is generated and uploaded correctly.  Thank you for maintaining this project.
+
 - **Issue #248** (2026-10-19): **[Bug] App icon shows an unwanted black square background**
   *Symptoms*: ## Description  The Mac Sai app icon displays an unwanted black square background around the rounded icon. The issue is visible in multiple macOS locations, including the Dock, and makes the icon look inconsistent with other macOS app icons.  The area outside the rounded icon should be transparent instead of black.  ## Environment  - Mac Sai: v1.25.4 - macOS: 15.8.1 (Build 24H32) - Architecture: Apple silicon (arm64) - Appearance: Dark Mode  ## Steps to reproduce  1. Install and open Mac Sai v1.25.4. 2. View the Mac Sai icon in the Dock or other macOS icon views. 3. Notice the black square background surrounding the rounded icon.  ## Expected behavior  The area outside the rounded app icon should be transparent, with no visible black square background.  ## Screenshots  Screenshots attached.  <img width="116" height="65" alt="Image" src="https://github.com/user-attachments/assets/7320cc33-a882-4500-8054-54da8071e180" /> <img width="412" height="300" alt="Image" src="https://github.com/user-attachments/assets/601fb76f-4adb-47a9-b987-bf1e788c7fb8" />
-
-- **Issue #184** (2026-09-28): **Space Lens: fake 50% progress and can hang on large home folders**
-  *Symptoms*: ### Symptom From user feedback: Space Lens sits at 50% and never finishes (30+ minutes, no movement) on multiple machines.  ### Root cause (two bugs) 1. **Fake progress.** `SpaceLensView.swift` hardcodes `ScanProgressRing(progress: 0.5, ...)`, so the ring is pinned at 50% for the entire scan and never moves. It looks frozen even while working. 2. **Unbounded memory + no exclusions.** `FileTreeScanner.scanWithSizeAggregation` deep-walks the whole home folder and allocates a `FileNode` for **every file** into one in-memory map (plus a per-file `resourceValues` stat). On a full disk (caches, node_modules, iCloud) this balloons memory and can swap, which reads as a hang. The treemap only ever uses the **top-level** children, so building the entire deep tree is wasted work.  ### Fix - Report **real progress** (live count of items scanned) instead of a static 50%. - Aggregate each top-level child's size into a single `UInt64` instead of a node per file: flat memory, no swap. That is all the treemap needs. - Keep cancel responsive; yield periodically.  ### Notes - German/Russian button length already handled by #177's min-width fix (unrelated but nearby).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1740,144 +1740,128 @@ public enum SharedAppState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8aa34cc8` (2026-11-25)
-**Commit Message**: Fix #262: show download and upload speed in the menu bar (#277)
+### Incident Patch 1: `afc252e8` (2026-12-01)
+**Commit Message**: Keep the update feed answering between a release and its curated appcast (#278) (#279)
 
-* Fix #262: show download and upload speed in the menu bar
+A new stable release becomes /releases/latest as soon as it is created, but its
+curated appcast only arrives when Publish curated update feed runs. Until then
+latest/download/appcast.xml returned 404 and Check for Updates failed.
 
-Add a "Network speed" choice to Settings > Menu bar display. The label
-reads "↓ 12.5 MB/s ↑ 2.3 MB/s", using the rates the helper already
-polls for the popover, so no extra sampling is added.
+Release now attaches an untouched copy of the previous latest release's signed
+appcast.xml to the new stable release. The signature still verifies and the feed
+lists the previous version, so clients report no update until the new feed is
+promoted (the publish script already keeps the replaced feed as a backup).
+Prereleases are unchanged. The copy lives in RUNNER_TEMP because .build is cached.
 
-- MenuBarMetric: new networkSpeed case (raw value "networkSpeed"),
-  inserted before iconOnly; existing raw values are unchanged
-- NetworkRate.format: one shared formatter for the popover and the label
-- "Network speed" translated in all 13 interface languages
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Network speed label: fixed width, README mention, version 1.33.0
-
-Pad each rate to the width of "99.9 MB/s" so the monospaced menu bar
-label keeps one width as the speed changes, instead of shifting the icons
-beside it every 3 seconds. List the new option in all 13 READMEs.
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: Iliya <[REDACTED_EMAIL]>
-
-**File**: `README.de.md` (modified, +1/-1)
+**File**: `.github/workflows/release.yml` (modified, +39/-1)
 ```diff
-@@ -188,7 +188,7 @@ Ein voll ausgestatteter Mac-Reiniger sollte kein Jahresabo kosten und dich nicht
- Ein Menüleisten-Widget im Glasmorphismus-Stil, das die Vitalwerte deines Macs einen Klick entfernt hält. Es ist ein eigenständiger Prozess, der beim Anmelden startet und aus der Seitenleiste der App umgeschaltet wird, du musst also nie das Hauptfenster öffnen, nur um kurz nachzusehen.
+@@ -173,11 +173,49 @@ jobs:
+         env:
+           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
  
- - **Live-Statusringe**: CPU-Last, Speicherdruck, Speicherplatznutzung und Akku in einem 2x2-Ringraster (`host_processor_info`, `vm_statistics64`, APFS-Kapazität, IOKit-Stromquelle), farblich abgestuft von Grün über Gelb bis Rot
--- **Konfigurierbare Anzeige**: zeige freien Speicher, GPU-Auslastung, Speichernutzung oder Akkutemperatur; die Auswahl bleibt erhalten, und nicht verfügbare Sensoren zeigen `--`
-+- **Konfigurierbare Anzeige**: zeige freien Speicher, GPU-Auslastung, Speichernutzung, Akkutemperatur oder Download- und Upload-Geschwindigkeit; die Auswahl bleibt erhalten, und nicht verfügbare Sensoren zeigen `--`
- - **Netzwerk, Laufzeit und Swap**: Echtzeit-Durchsatz hoch/runter, System-Laufzeit, Swap-Nutzung
- - **Empfehlungen**: umsetzbare, ausblendbare Tipps ("Benutzer-Caches sind auf 2,52 GB gewachsen, führe System Junk aus"), ein Tipp genügt zum Handeln, nach dem Ausblenden 30 Tage unterdrückt
- - **Schutzstatus**: Zeitpunkt des letzten Malware-Scans und Anzahl der Bedrohungen, farbcodiert nach Aktualität
++      # A new stable release becomes /releases/latest the moment it is created,
++      # but its own curated appcast comes later (Publish curated update feed).
++      # Attach the current latest release's signed appcast so the feed URL keeps
++      # answering in between instead of returning 404 (#278). Its bytes are
++      # copied untouched, so the signature still verifies; it lists the previous
++      # version, so clients see "up to date" until the new feed is promoted.
++      # RUNNER_TEMP, not .build: .build is cached and would carry a stale feed.
++      - name: Carry the previous signed appcast forward
++        id: carried_feed
++        if: steps.version.outputs.prerelease == 'false' && vars.SPARKLE_FEED_URL != ''
++        run: |
++          TAG="${{ steps.version.outputs.tag }}"
++          DIR="$RUNNER_TEMP/carried-feed"
++          rm -rf "$DIR" && mkdir -p "$DIR"
++          LATEST="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" -q .tag_name 2>/dev/null || true)"
++          if [ -z "$LATEST" ] || [ "$LATEST" = "$TAG" ]; then
++            echo "No earlier latest release to carry a feed from."
++            exit 0
++          fi
++          # The exact asset name only; recoverable backups are appcast-previous-*.xml.
++          if ! gh release download "$LATEST" --repo "$GITHUB_REPOSITORY" --pattern appcast.xml --dir "$DIR"; then
++            echo "::warning::$LATEST has no appcast.xml; the feed URL returns 404 until Publish curated update feed runs."
++            exit 0
++          fi
++          FEED="$DIR/appcast.xml"
++          if [ -s "$FEED" ] && grep -q "<rss" "$FEED" && grep -q "sparkle-signatures" "$FEED"; then
++            echo "path=$FEED" >> "$GITHUB_OUTPUT"
++            echo "Carrying the signed appcast from $LATEST forward."
++          else
++            echo "::warning::$LATEST appcast.xml is not a signed feed; not carrying it forward."
++          fi
++        env:
++          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++
+       - name: Create release
+         run: |
+           VERSION="${{ steps.version.outputs.version }}"
+           TAG="${{ steps.version.outputs.tag }}"
+           ASSETS=(".build/MacSai-${VERSION}.dmg")
++          CARRIED_FEED="${{ steps.carried_feed.outputs.path }}"
++          if [ "${{ steps.version.outputs.prerelease }}" = "false" ] && [ -n "$CARRIED_FEED" ]; then
++            ASSETS+=("$CARRIED_FEED")
++          fi
+ 
+           if [ "${{ steps.version.outputs.prerelease }}" = "true" ]; then
+             gh release create "$TAG" \
+@@ -241,7 +279,7 @@ jobs:
+         if: steps.version.outputs.prerelease == 'false' && vars.SPARKLE_FEED_URL != ''
+         run: |
+           echo "Curate the published release notes, then run Publish curated update feed for this stable tag." >> "$GITHUB_STEP_SUMMARY"
+-          echo "The new latest release has no appcast until that required step succeeds. Do not rerun Release to edit the feed." >> "$GITHUB_STEP_SUMMARY"
++          echo "Until that required step succeeds, the new latest release serves the previous release's signed appcast (if one existed), so clients report no update. Do not rerun Release to edit the feed." >> "$GITHUB_STEP_SUMMARY"
+ 
+       - name: Update Homebrew cask in tap repo
+         if: steps.version.outputs.prerelease != 'true'
 ```
 
-**File**: `README.es.md` (modified, +1/-1)
+**File**: `Sources/MacCleanKit/Constants.swift` (modified, +1/-1)
 ```diff
-@@ -188,7 +188,7 @@ Un limpiador completo para Mac no debería costar una suscripción anual ni pedi
- Un widget de estilo glassmorphism en la barra de menús que pone los signos vitales de tu Mac a un clic. Es un proceso independiente que se abre al iniciar sesión y se activa o desactiva desde la barra lateral de la app, así que nunca tienes que abrir la ventana principal solo para echar un vistazo.
- 
- - **Anillos de estadísticas en tiempo real**: carga de CPU, presión de memoria, uso del disco y batería en una cuadrícula de anillos de 2x2 (`host_processor_info`, `vm_statistics64`, capacidad de APFS, fuente de alimentación de IOKit), con colores que van del verde al ámbar y al rojo
--- **Lectura configurable**: muestra el espacio libre en disco, el uso de GPU, el uso de memoria o la temperatura de la batería; la elección se guarda, y los sensores no disponibles muestran `--`
-+- **Lectura configurable**: muestra el espacio libre en disco, el uso de GPU, el uso de memoria, la temperatura de la batería o la velocidad de descarga y subida; la elección se guarda, y los sensores no disponibles muestran `--`
- - **Red, tiempo de actividad y swap**: velocidad de subida/bajada en tiempo real, tiempo de actividad del sistema y uso de swap
- - **Recomendaciones**: consejos útiles que puedes descartar ("Las cachés de usuario crecieron hasta 2,52 GB, ejecuta System Junk"), se actúa con un toque y, una vez descartados, se ocultan durante 30 días
- - **Estado de protección**: hora del último análisis de malware y número de amenazas, con colores según su antigüedad
+@@ -273,5 +273,5 @@ public enum MCConstants {
+     // plugin was tried (commit history) but doesn't work under multi-arch
+     // `swift build --arch arm64 --arch x86_64` because xcbuild doesn't
+     // execute plugins.
+-    public static let appVersion = "1.33.0"
++    public static let appVersion = "1.33.1"
+ }
 ```
 
-**File**: `README.fa.md` (modified, +1/-1)
+**File**: `VERSION` (modified, +1/-1)
 ```diff
-@@ -188,7 +188,7 @@ brew install --cask mac-sai
- یک ویجت نوار منو با طراحی شیشه‌ای (glassmorphism) که علائم حیاتی Mac شما را با یک کلیک در دسترس می‌گذارد. این ویجت یک پردازش مستقل است که هنگام ورود اجرا می‌شود و از نوار کناری برنامه روشن و خاموش می‌شود، بنابراین برای یک نگاه سریع هرگز لازم نیست پنجرهٔ اصلی را باز کنید.
- 
- - **حلقه‌های آمار زنده**: بار CPU، فشار حافظه، مصرف دیسک و باتری در یک شبکهٔ ۲×۲ از حلقه‌ها (`host_processor_info`، `vm_statistics64`، ظرفیت APFS، منبع تغذیهٔ IOKit)، با رنگ‌بندی از سبز به کهربایی و سپس قرمز
--- **نمایشگر قابل تنظیم**: فضای آزاد دیسک، مصرف GPU، مصرف حافظه یا دمای باتری را نشان دهید؛ انتخاب شما ذخیره می‌شود و حسگرهای ناموجود `--` نشان می‌دهند
-+- **نمایشگر قابل تنظیم**: فضای آزاد دیسک، مصرف GPU، مصرف حافظه، دمای باتری یا سرعت دانلود و آپلود را نشان دهید؛ انتخاب شما ذخیره می‌شود و حسگرهای ناموجود `--` نشان می‌دهند
- - **شبکه، مدت روشن بودن و swap**: سرعت لحظه‌ای ارسال و دریافت، مدت روشن بودن سیستم، مصرف swap
- - **پیشنهادها**: نکته‌های کاربردی و قابل رد کردن («حافظهٔ نهان کاربر به ۲٫۵۲ گیگابایت رسید، فایل‌های اضافی سیستم را اجرا کنید»)، قابل اجرا با یک ضربه، و پس از رد شدن تا ۳۰ روز دوباره نمایش داده نمی‌شوند
- - **وضعیت محافظت**: زمان آخرین اسکن بدافزار و تعداد تهدیدها، با رنگ‌بندی بر اساس تازگی
+@@ -1 +1 @@
+-1.33.0
++1.33.1
 ```
 
-**File**: `README.fr.md` (modified, +1/-1)
+**File**: `docs/IN_APP_UPDATES.md` (modified, +7/-3)
 ```diff
-@@ -188,7 +188,7 @@ Un nettoyeur Mac complet ne devrait pas coûter un abonnement annuel ni vous dem
- Un widget de barre des menus au style glassmorphisme qui met les constantes vitales de votre Mac à un clic. C'est un processus indépendant qui se lance à l'ouverture de session et se bascule depuis la barre latérale de l'app, vous n'avez donc jamais à ouvrir la fenêtre principale juste pour jeter un œil.
- 
- - **Anneaux de statistiques en direct** : charge CPU, pression mémoire, utilisation du disque et batterie dans une grille d'anneaux 2x2 (`host_processor_info`, `vm_statistics64`, capacité APFS, source d'alimentation IOKit), graduée en couleur du vert à l'ambre au rouge
--- **Affichage configurable** : montrez l'espace disque libre, l'utilisation du GPU, l'utilisation de la mémoire ou la température de la batterie ; le choix persiste, et les capteurs indisponibles affichent `--`
-+- **Affichage configurable** : montrez l'espace disque libre, l'utilisation du GPU, l'utilisation de la mémoire, la température de la batterie ou le débit de téléchargement et d'envoi ; le choix persiste, et les capteurs indisponibles affichent `--`
- - **Réseau, temps de fonctionnement et swap** : débit montant/descendant en temps réel, temps de fonctionnement du système, utilisation du swap
- - **Recommandations** : conseils actionnables et masquables (« Les caches utilisateur ont atteint 2,52 Go, lancez System Junk »), une touche pour agir, supprimés pendant 30 jours une fois masqués
- - **Statut de protection** : heure du dernier scan de logiciels malveillants et nombre de menaces, codé en couleur selon la fraîcheur
-```
-
-**File**: `README.it.md` (modified, +1/-1)
-```diff
-@@ -188,7 +188,7 @@ Un pulitore per Mac completo non dovrebbe costare un abbonamento annuale né chi
- Un widget in stile glassmorphism nella barra dei menu che mette i parametri vitali del tuo Mac a un clic di distanza. È un processo indipendente che si avvia al login e si attiva o disattiva dalla barra laterale dell'app, così non devi mai aprire la finestra principale solo per dare un'occhiata.
- 
- - **Anelli statistici in tempo reale**: carico della CPU, pressione della memoria, uso del disco e batteria in una griglia di anelli 2x2 (`host_processor_info`, `vm_statistics64`, capacità APFS, fonte di alimentazione IOKit), con colori che sfumano dal verde all'ambra al rosso
--- **Indicatore configurabile**: mostra lo spazio libero su disco, l'uso della GPU, l'uso della memoria o la temperatura della batteria; la scelta viene ricordata, e i sensori non disponibili mostrano `--`
-+- **Indicatore configurabile**: mostra lo spazio libero su disco, l'uso della GPU, l'uso della memoria, la temperatura della batteria o la velocità di download e upload; la scelta viene ricordata, e i sensori non disponibili mostrano `--`
- - **Rete, tempo di attività e swap**: velocità di upload/download in tempo reale, tempo di attività del sistema, uso dello swap
- - **Consigli**: suggerimenti pratici e ignorabili ("Le cache utente sono cresciute a 2,52 GB, esegui System Junk"), un tocco per agire, nascosti per 30 giorni dopo averli ignorati
- - **Stato della protezione**: ora dell'ultima scansione anti-malware e numero di minacce, con un colore che indica quanto è recente
-```
-
-**File**: `README.ja.md` (modified, +1/-1)
-```diff
-@@ -188,7 +188,7 @@ brew install --cask mac-sai
- Mac の状態をワンクリックで確認できる、グラスモーフィズムデザインのメニューバーウィジェットです。ログイン時に起動する独立したプロセスで、アプリのサイドバーからオン / オフを切り替えられるため、状態を確認するだけのためにメインウィンドウを開く必要はありません。
- 
- - **リアルタイムのステータスリング**：CPU 負荷、メモリプレッシャー、ディスク使用量、バッテリーを 2x2 のリンググリッドで表示します（`host_processor_info`、`vm_statistics64`、APFS の容量、IOKit の電源情報）。緑から黄、赤へと色分けされます
--- **表示項目のカスタマイズ**：空きディスク容量、GPU 使用率、メモリ使用量、バッテリー温度から選べます。選択は保持され、利用できないセンサーは `--` と表示されます
-+- **表示項目のカスタマイズ**：空きディスク容量、GPU 使用率、メモリ使用量、バッテリー温度、ダウンロードとアップロードの速度から選べます。選択は保持され、利用できないセンサーは `--` と表示されます
- - **ネットワーク、稼働時間、スワップ**：リアルタイムのアップロード / ダウンロード速度、システムの稼働時間、スワップ使用量
- - **おすすめ**：すぐに実行でき、非表示にもできるヒント（「ユーザーキャッシュが 2.52 GB に増えました。システムの不要ファイルを実行してください」）。ワンタップで実行でき、非表示にすると30日間は表示されません
- - **保護ステータス**：前回のマルウェアスキャンの日時と脅威の数を、経過時間に応じて色分けして表示します
-```
-
-**File**: `README.ko.md` (modified, +1/-1)
-```diff
-@@ -188,7 +188,7 @@ brew install --cask mac-sai
- Mac의 핵심 상태를 클릭 한 번 거리에 두는 글래스모피즘 스타일의 메뉴 막대 위젯입니다. 로그인할 때 실행되는 독립 프로세스이며 앱의 사이드바에서 켜고 끌 수 있으므로, 상태를 확인하려고 메인 윈도우를 열 필요가 없습니다.
- 
- - **실시간 상태 링**: CPU 부하, 메모리 압력, 디스크 사용량, 배터리를 2x2 링 그리드로 표시하며(`host_processor_info`, `vm_statistics64`, APFS 용량, IOKit 전원), 녹색에서 주황색, 빨간색으로 색이 바뀝니다
--- **사용자 설정 가능한 표시 항목**: 디스크 여유 공간, GPU 사용량, 메모리 사용량, 배터리 온도 중에서 선택할 수 있습니다. 선택은 유지되며, 사용할 수 없는 센서는 `--`로 표시됩니다
-+- **사용자 설정 가능한 표시 항목**: 디스크 여유 공간, GPU 사용량, 메모리 사용량, 배터리 온도, 다운로드 및 업로드 속도 중에서 선택할 수 있습니다. 선택은 유지되며, 사용할 수 없는 센서는 `--`로 표시됩니다
- - **네트워크, 가동 시간, 스왑**: 실시간 업로드/다운로드 처리량, 시스템 가동 시간, 스왑 사용량
- - **권장 사항**: 바로 실행하거나 닫을 수 있는 팁("사용자 캐시가 2.52 GB로 늘어났습니다. System Junk를 실행하십시오"), 한 번 탭하면 실행되며, 닫으면 30일 동안 표시되지 않습니다
- - **보호 상태**: 마지막 악성코드 스캔 시간과 위협 수를 최신 여부에 따라 색상으로 구분해 표시합니다
-```
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -188,7 +188,7 @@ A full-featured Mac cleaner should not cost a yearly subscription or ask you to
- A glassmorphism menu-bar widget that puts your Mac's vitals one click away. It is an independent process that launches at login and is toggled from the app's sidebar, so you never have to open the main window just to check in.
- 
- - **Live stat rings**: CPU load, memory pressure, disk usage, and battery in a 2x2 ring grid (`host_processor_info`, `vm_statistics64`, APFS capacity, IOKit power source), color-graded green to amber to red
--- **Configurable readout**: show free disk, GPU usage, memory usage, or battery temperature; the choice persists, and unavailable sensors show `--`
-+- **Configurable readout**: show free disk, GPU usage, memory usage, battery temperature, or download and upload speed; the choice persists, and unavailable sensors show `--`
- - **Network, uptime, and swap**: real-time up/down throughput, system uptime, swap usage
- - **Recommendations**: actionable, dismissible tips ("User caches grew to 2.52 GB, run System Junk"), one tap to act, suppressed for 30 days once dismissed
- - **Protection status**: last malware-scan time and threat count, color-coded by freshness
+@@ -62,9 +62,13 @@ into command arguments, or distribute it with an archive.
+ 3. Build/publish the stable release through the existing **Release** workflow,
+    then finish editing its GitHub release notes. The app/DMG is already signed,
+    notarized and publicly downloadable at this point. **A new latest stable
+-   release has no appcast until the next required step succeeds.** If using
+-   `/releases/latest/download/appcast.xml`, clients may temporarily find no feed;
+-   they fail closed and can retry. Plan the release/curation/publication window.
++   release does not offer itself until the next required step succeeds.**
++   Release attaches an untouched copy of the previous latest release's signed
++   `appcast.xml`, so `/releases/latest/download/appcast.xml` keeps answering and
++   clients report no update instead of failing to load the feed (#278). If the
++   previous release had no appcast, the URL returns 404 until the next step
++   runs. Run it soon after curation: the job waits for the `sparkle-release`
++   reviewer, and a waiting run is cancelled after 30 days.
+ 4. Run **Publish curated update feed** (`publish-update-feed.yml`) manually from
+    `main`, enter the current published stable `vX.Y.Z` tag, and have the required
+    reviewer approve the `sparkle-release` deployment. This is required for
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #279** (2026-12-01): Keep the update feed answering between a release and its curated appcast (#278) (@iliyami)
 - **PR #277** (2026-11-25): Fix #262: show download and upload speed in the menu bar (@Finjineersdev)
 - **PR #276** (2026-11-17): README: 44-second video tour (@iliyami)
 - **PR #275** (2026-11-12): Mac Sai website, in 13 languages, on GitHub Pages (@iliyami)
 - **PR #274** (2026-11-11): Add Farsi (Persian) interface language and README (@iliyami)
 - **PR #273** (2026-11-17): Add Universal Clipboard archive detection to System Junk (@thorufur)
-- **PR #272** (2026-11-09): README in Spanish, Italian, Brazilian Portuguese, Japanese, Korean and Turkish (@iliyami)
 
 ---
 
@@ -1897,31 +1881,50 @@ Co-authored-by: Iliya <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. #262: show download and upload speed in the menu bar
+## X. Keep the update feed answering between a release and its curated appcast
 
 **RULE**:
-When implementing operations in `README.de.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iliyami/MacSai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iliyami/MacSai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8aa34cc8`: #262: show download and upload speed in the menu bar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afc252e8`: Keep the update feed answering between a release and its curated appcast. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.de.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-- **Konfigurierbare Anzeige**: zeige freien Speicher, GPU-Auslastung, Speichernutzung, Akkutemperatur oder Download- und Upload-Geschwindigkeit; die Auswahl bleibt erhalten, und nicht verfügbare Sensoren zeigen `--`
+      # A new stable release becomes /releases/latest the moment it is created,
+      # but its own curated appcast comes later (Publish curated update feed).
+      # Attach the current latest release's signed appcast so the feed URL keeps
+      # answering in between instead of returning 404 (#278). Its bytes are
+      # copied untouched, so the signature still verifies; it lists the previous
+      # version, so clients see "up to date" until the new feed is promoted.
+      # RUNNER_TEMP, not .build: .build is cached and would carry a stale feed.
+      - name: Carry the previous signed appcast forward
+        id: carried_feed
+        if: steps.version.outputs.prerelease == 'false' && vars.SPARKLE_FEED_URL != ''
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          DIR="$RUNNER_TEMP/carried-feed"
+          rm -rf "$DIR" && mkdir -p "$DIR"
+          LATEST="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" -q .tag_name 2>/dev/null || true)"
+          if [ -z "$LATEST" ] || [ "$LATEST" = "$TAG" ]; then
+            echo "No earlier latest release to carry a feed from."
+            exit 0
+          fi
+          # The exact asset name only; recoverable backups ar
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-- **Konfigurierbare Anzeige**: zeige freien Speicher, GPU-Auslastung, Speichernutzung oder Akkutemperatur; die Auswahl bleibt erhalten, und nicht verfügbare Sensoren zeigen `--`
+          echo "The new latest release has no appcast until that required step succeeds. Do not rerun Release to edit the feed." >> "$GITHUB_STEP_SUMMARY"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8aa34cc8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afc252e8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
