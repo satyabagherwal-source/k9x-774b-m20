@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T22:18:07.346Z",
+  "last_updated": "2026-12-03T22:27:56.204Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17226,14 +17226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-vl-2b",
-      "content_hash": "eaeb35609325b6203b153c0f7545181d930a1c7fe093ce9f71c7faea98a61849",
-      "verified_at": "2026-11-29T01:44:06.261Z",
+      "content_hash": "060127d8599ea62a50a1ab77013924425d8e3e527852ce50e31288ab19b594c3",
+      "verified_at": "2026-12-03T22:27:56.203Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T01:44:06.261Z"
+      "last_updated": "2026-12-03T22:27:56.203Z"
     },
     "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF": {
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",

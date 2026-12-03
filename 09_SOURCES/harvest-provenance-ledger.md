@@ -15880,3 +15880,4 @@ Every entry in this ledger must capture:
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `cb90037b` | Multi-dimensional audit evidence | 2026-12-03T22:17:53.698Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `15c040c6` | Multi-dimensional audit evidence | 2026-12-03T22:18:02.114Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `60ec64a8` | Multi-dimensional audit evidence | 2026-12-03T22:18:07.337Z |
+| `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-03T22:27:56.195Z |

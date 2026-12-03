@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T22:18:14.868Z",
+  "last_updated": "2026-12-03T22:28:10.835Z",
   "total_records": 3267,
   "domains": {
     "A": {
@@ -10000,8 +10000,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2a89ad18266b238023d191ab9ae9538768805872bdeee6b85e91a19ee6e1b58e",
-      "created_at": "2026-12-03T22:08:13.346Z"
+      "content_hash": "732531a4db168bcd44a74179161d8be30804dbb7a37364e91870c5711365dd4b",
+      "created_at": "2026-12-03T22:28:09.443Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -22377,8 +22377,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-VL-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-vl-2b-research-knowledge-intelligence-liquidai-lfm3-vl-2b-core-.md",
       "repository": "LiquidAI/LFM3-VL-2B",
-      "content_hash": "00e84f0500889e9ae6f307f871f5d8c5392aeb15f4809842d4d0195fcca369a5",
-      "created_at": "2026-11-29T01:44:06.575Z"
+      "content_hash": "35d67c31c648853283385ab08d27128c5e287578e08648ac4ac1fe2e44df60a2",
+      "created_at": "2026-12-03T22:27:56.469Z"
     },
     "DOM-D-98B9F9F9": {
       "record_id": "DOM-D-98B9F9F9",
@@ -22428,8 +22428,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-vl-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-vl-2b-learnings-research-knowledge-intelligence-hf-liquidai-lfm.md",
       "repository": "hf-liquidai-lfm3-vl-2b-learnings",
-      "content_hash": "b969b4c1426871254302d5ca117dfadce5e4d08ee2d708ce99c84becce89c959",
-      "created_at": "2026-11-29T01:44:25.837Z"
+      "content_hash": "6b0190a1b5e962c9d0da2010e3d11a65f642953b97f9b74fcb36a3773dc5048c",
+      "created_at": "2026-12-03T22:28:08.460Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-glb-3d-coder-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-glb-3d-coder-core-invariants",
@@ -47214,8 +47214,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c811e94077b9b5037fb50d7db4c8f77746c56d5b6bdfa22851fd480c7aa959a0",
-      "created_at": "2026-12-03T21:32:57.313Z"
+      "content_hash": "75acbd8602d66432681b54a925bb9e1e9823eebdb4b7930497a778fee89f001c",
+      "created_at": "2026-12-03T22:28:10.835Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

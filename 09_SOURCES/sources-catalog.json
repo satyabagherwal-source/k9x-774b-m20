@@ -11455,8 +11455,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
     "sourceVersion": "hf-liquidai-lfm3-vl-2b",
     "license": "Open-Source",
-    "contentHash": "eaeb35609325b6203b153c0f7545181d930a1c7fe093ce9f71c7faea98a61849",
-    "lastHarvestedAt": "2026-11-29T01:44:06.250Z",
+    "contentHash": "060127d8599ea62a50a1ab77013924425d8e3e527852ce50e31288ab19b594c3",
+    "lastHarvestedAt": "2026-12-03T22:27:56.195Z",
     "learningId": "learn-huggingface-liquidai-lfm3-vl-2b"
   },
   "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf": {

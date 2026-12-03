@@ -15847,3 +15847,4 @@
 | `CYCLE-20261203-8JKT` | `2026-12-03T22:17:53.693Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12114` | Yes (`d4df0e95...`) |
 | `CYCLE-20261203-8Q2L` | `2026-12-03T22:18:02.109Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12115` | Yes (`9b31e987...`) |
 | `CYCLE-20261203-8U3N` | `2026-12-03T22:18:07.331Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12116` | Yes (`9980484f...`) |
+| `CYCLE-20261203-LGGU` | `2026-12-03T22:27:56.190Z` | `LiquidAI/LFM3-VL-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md` | Yes (`060127d8...`) |
